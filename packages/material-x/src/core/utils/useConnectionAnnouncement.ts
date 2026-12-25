@@ -1,4 +1,5 @@
-import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import type { ControlledElement } from '@ydinjs/core/element.js';
 
 /**
  * The type of the event by which a child announces its connection. It isn't
@@ -18,9 +19,7 @@ export const CHILD_CONNECTED = 'mx-child-connected';
  * @internal
  */
 export function useConnectionAnnouncement(host: ControlledElement): void {
-  use(host, {
-    connected() {
-      host.dispatchEvent(new Event(CHILD_CONNECTED));
-    },
+  useConnected(host, () => {
+    host.dispatchEvent(new Event(CHILD_CONNECTED));
   });
 }

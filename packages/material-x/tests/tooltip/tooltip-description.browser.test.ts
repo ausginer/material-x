@@ -115,6 +115,20 @@ describe.each(FIELD_TAGS)('the ariaDescribedByElements of %s', (tag) => {
     expect(getInput(host).ariaDescribedByElements).toEqual([page]);
   });
 
+  it("should be the element that the host's aria-describedby names after the host is removed and inserted again", async () => {
+    const host = await render(
+      PAGE + component(tag, SUPPORT, 'aria-describedby="page"'),
+    );
+    host.remove();
+    await nextFrame();
+    document.body.append(host);
+    await nextFrame();
+
+    expect(getInput(host).ariaDescribedByElements).toEqual([
+      document.querySelector('#page'),
+    ]);
+  });
+
   it("should end with the tooltip's text", async () => {
     const host = await render(inTooltip(component(tag, SUPPORT)));
 

@@ -1,0 +1,25 @@
+// Loaded by NODE_OPTIONS=--import before Vitest, it changes only how the site's
+// test server sends a page, never the row: the first BYTES bytes of each HTML
+// page go out at once and the rest HOLD ms later, as on a slow connection or a
+// busy machine. ICONS=<ms> and CSS=<ms>: the icon font's file, and each style
+// sheet, goes out that much later. MISSING=<part of a name>: the connection for
+// that file is cut in place of an answer.
+import { ServerResponse } from 'node:http';
+const { BYTES = '16', HOLD = '500', ICONS, CSS, MISSING } = process.env;
+const { end } = ServerResponse.prototype;
+ServerResponse.prototype.end = function (body, ...rest) {
+  if (MISSING && this.req.url.includes(MISSING)) {
+    this.socket.destroy();
+    return this;
+  }
+  const late = this.req.url.includes('material-symbols') ? ICONS : this.req.url.endsWith('.css') ? CSS : undefined;
+  if (late && Buffer.isBuffer(body)) {
+    setTimeout(() => end.call(this, body, ...rest), Number(late));
+    return this;
+  }
+  if (!Buffer.isBuffer(body) || !body.subarray(0, 15).toString().toLowerCase().startsWith('<!doctype html>')) return end.call(this, body, ...rest);
+  this.socket?.setNoDelay(true);
+  this.write(body.subarray(0, Number(BYTES)));
+  setTimeout(() => end.call(this, body.subarray(Number(BYTES))), Number(HOLD));
+  return this;
+};

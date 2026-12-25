@@ -382,6 +382,63 @@ describe('mx-circular-progress-indicator', () => {
     });
   });
 
+  // Each row reads the troughs 600 ms after its changes, past a 500 ms change.
+  describe('changes of the shape in one task', () => {
+    async function troughsAfterChange(
+      indicator: CircularProgressIndicator,
+    ): Promise<readonly number[]> {
+      seekShape(indicator, 600);
+      pauseAt(indicator, 2000);
+
+      return radii(await read(indicator), [20, 60]);
+    }
+
+    it('should draw the whole wave when the progress passes 0.1 in the task of the connection (#1058)', async () => {
+      const indicator = createIndicator({ value: '0.05', wavy: '' });
+      indicator.setAttribute('value', '0.5');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 18.8) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+
+    it('should draw the whole wave when wavy is set in the task of the connection (#1058)', async () => {
+      const indicator = createIndicator({ value: '0.5' });
+      indicator.setAttribute('wavy', '');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 18.8) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+
+    it('should draw the whole wave when the progress passes 0.95 and returns in one task (#1058)', async () => {
+      const indicator = await createRendered({ value: '0.5', wavy: '' });
+      indicator.setAttribute('value', '0.97');
+      indicator.setAttribute('value', '0.5');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 18.8) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+
+    it('should draw the ring when the progress passes 0.95 in the task of the connection (#1058)', async () => {
+      const indicator = createIndicator({ value: '0.5', wavy: '' });
+      indicator.setAttribute('value', '0.97');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 22) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+  });
+
   describe('rest and the first drawing', () => {
     /** Finishes the transitions that a change of the value started. */
     function finishTransitions(indicator: CircularProgressIndicator): void {

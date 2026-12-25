@@ -1,0 +1,159 @@
+// Probe for the architect's rulings on feature-1 and feature-2 of #974's feature proof (repo:RD-227, #945): where the `click` of a press across
+// two parts of a split button or an input chip goes in the containers of the package that listen for a `click` on themselves.
+// Readings: ../checks/ruling-containers.txt. Run: copy to packages/material-x/tests/zz-containers.browser.test.ts, then, in packages/material-x,
+// one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-containers.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/sortable-list.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { centreOf, nextFrame } from './browser.ts';
+import { pressAcross, type Point } from './support/press-across.ts';
+
+const SPLIT = '<mx-split-button id="s" slot="actions" secondarylabel="More">Go</mx-split-button>';
+const CHIP = '<mx-input-chip id="s" slot="actions" removelabel="Remove">Chip</mx-input-chip>';
+const ONLY = '<mx-input-chip id="s" slot="actions" removelabel="Remove" removeonly>Chip</mx-input-chip>';
+const NATIVE = '<button id="one" slot="actions">one</button><button id="two" slot="actions">two</button>';
+const EVENTS = ['click', 'secondaryaction', 'remove'];
+const out: string[] = [];
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.localName : 'document');
+const native = (host: Element, sel: string) => host.shadowRoot!.querySelector(sel)!.shadowRoot!.querySelector('.host')!;
+const wait = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+function places(): Record<string, Point> {
+  const s = document.querySelector('#s');
+  if (!s) return { first: centreOf(document.querySelector('#one')!), second: centreOf(document.querySelector('#two')!) };
+  if (s.localName === 'mx-split-button') {
+    const lead = native(s, 'mx-button').getBoundingClientRect();
+    const tail = native(s, 'mx-icon-button').getBoundingClientRect();
+    return { first: centreOf(native(s, 'mx-button')), second: centreOf(native(s, 'mx-icon-button')), gap: [(lead.right + tail.left) / 2, lead.top + lead.height / 2] };
+  }
+  const r = s.shadowRoot!.querySelector('.primary')!.getBoundingClientRect();
+  return { first: [r.left + 16, r.top + r.height / 2], second: centreOf(s.shadowRoot!.querySelector('.remove')!) };
+}
+
+/** Bubble listeners on each id, and a capture listener on the body, in the order in which they hear. */
+function listen(ids: string[], isCaptured = false) {
+  const heard: string[] = [];
+  const say = (at: string) => (e: Event) => { heard.push(at + ' hears ' + e.type + '@' + name(e.target) + (e.isTrusted ? '' : ' (script)')); };
+  for (const id of ids) for (const type of EVENTS) document.querySelector('#' + id)?.addEventListener(type, say(id));
+  if (isCaptured) document.querySelector('#top')?.addEventListener('click', say('capture above'), { capture: true });
+  return heard;
+}
+async function put(html: string) {
+  await commands.pointerMove(5, 600, 1);
+  document.body.innerHTML = '<div id="top">' + html + '</div>';
+  await nextFrame(); await nextFrame();
+}
+const tell = (what: string, heard: string[], more = '') => { out.push(what + ': ' + (heard.join('; ') || 'nothing') + (more && ' | ' + more)); };
+
+const inItem = (tag: string, inner: string, attrs = '', list = 'mx-list') =>
+  '<' + list + ' id="list" style="inline-size: 600px"><' + tag + ' id="item" ' + (tag.includes('link') ? 'href="#went" ' : '') + attrs + '>Item' + inner + '</' + tag + '></' + list + '>';
+
+it('probe', async () => {
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+    for (const [what, inner, slides] of [
+      ['split', SPLIT, ['first second', 'second first', 'first gap', 'gap second', 'gap gap', 'first first', 'second second']],
+      ['chip', CHIP, ['first second', 'second first', 'first first', 'second second']],
+      ['remove-only chip', ONLY, ['first second', 'second first']],
+      ['native', NATIVE, ['first second']],
+    ] as const)
+      for (const slide of slides) {
+        location.hash = '';
+        await put(inItem(tag, inner));
+        const p = places();
+        const [from, to] = slide.split(' ') as [string, string];
+        const item = document.querySelector('#item')!;
+        const heard = listen(['s', 'item', 'list'], true);
+        item.shadowRoot!.querySelector('.host')!.addEventListener('click', () => heard.push('the native element hears click'));
+        await pressAcross(p[from]!, p[to]!);
+        const press = getComputedStyle(item).getPropertyValue('--_press') || '0';
+        const waves = item.shadowRoot!.querySelector('.ripple')!.getAnimations({ subtree: true }).length;
+        tell(tag + ' / ' + what + ', ' + from + ' to ' + to, heard, 'hash=' + location.hash + ' active=' + name(document.activeElement) + ' press=' + press + ' waves=' + waves);
+      }
+    // From the split button to the item's label, and the reverse.
+    for (const isOut of [true, false]) {
+      location.hash = '';
+      await put(inItem(tag, SPLIT));
+      const r = document.querySelector('#item')!.getBoundingClientRect();
+      const label: Point = [r.left + 30, r.top + r.height / 2];
+      const heard = listen(['s', 'item', 'list']);
+      const { first } = places();
+      await (isOut ? pressAcross(first!, label) : pressAcross(label, first!));
+      tell(tag + ' / split, ' + (isOut ? 'first to the label' : 'the label to first'), heard, 'hash=' + location.hash);
+    }
+    // A script's clicks on the item after such a press.
+    for (const how of ['click()', 'dispatched, detail 1', 'dispatched copy of the click that the list heard']) {
+      location.hash = '';
+      await put(inItem(tag, SPLIT));
+      const p = places();
+      const item = document.querySelector<HTMLElement>('#item')!;
+      let last: MouseEvent | undefined;
+      document.querySelector('#list')!.addEventListener('click', (e) => { last = e as MouseEvent; });
+      await pressAcross(p.first!, p.second!);
+      const heard = listen(['item', 'list']);
+      item.addEventListener('click', (e) => { e.preventDefault(); });
+      if (how === 'click()') item.click();
+      else item.dispatchEvent(new PointerEvent('click', how.includes('copy') ? last : { bubbles: true, composed: true, cancelable: true, detail: 1 }));
+      tell(tag + " / split, then the item's " + how, heard);
+    }
+    for (const [what, attrs, list, more] of [['disabled', 'disabled', 'mx-list', ''], ['with a handle in a sortable list', '', 'mx-sortable-list', '<span slot="actions" data-handle>=</span>']] as const) {
+      await put(inItem(tag, SPLIT + more, attrs, list));
+      const p = places();
+      const heard = listen(['s', 'item', 'list']);
+      await pressAcross(p.first!, p.second!);
+      tell(tag + ' ' + what + ' / split, first to second', heard);
+    }
+    // The list in a <summary>, with the clicks cancelled above it or not.
+    for (const isCancelled of [false, true]) {
+      await put('<details id="d"><summary>' + inItem(tag, SPLIT) + '</summary>text</details>');
+      const d = document.querySelector<HTMLDetailsElement>('#d')!;
+      let toggles = 0;
+      d.addEventListener('toggle', () => { toggles += 1; });
+      if (isCancelled) d.addEventListener('click', (e) => { e.preventDefault(); }, { capture: true });
+      const p = places();
+      await pressAcross(p.first!, p.second!);
+      await wait(100);
+      out.push(tag + ' in a <summary>' + (isCancelled ? ', cancelled above' : '') + ' / split, first to second: open=' + d.open + ' toggles=' + toggles);
+    }
+  }
+  // A static item, which has no activation of its own.
+  await put(inItem('mx-list-item', SPLIT));
+  {
+    const p = places();
+    const heard = listen(['s', 'item', 'list']);
+    await pressAcross(p.first!, p.second!);
+    tell('mx-list-item / split, first to second', heard);
+  }
+  // A persistent rich tooltip, which a click on its anchor opens.
+  for (const slide of ['first first', 'first second', 'second first']) {
+    await put('<mx-rich-tooltip id="tip" persistent style="margin: 100px">' + SPLIT.replace(' slot="actions"', '') + '<span slot="supporting-text">Text</span></mx-rich-tooltip>');
+    const p = places();
+    const [from, to] = slide.split(' ') as [string, string];
+    const heard = listen(['s', 'tip']);
+    await pressAcross(p[from]!, p[to]!);
+    await wait(100);
+    tell('mx-rich-tooltip persistent / split as its anchor, ' + from + ' to ' + to, heard, 'open=' + document.querySelector('#tip')!.shadowRoot!.querySelector('[popover]')!.matches(':popover-open'));
+  }
+  // The usual test of a page's own <dialog> for a press on its backdrop.
+  for (const [what, inner] of [['split', SPLIT], ['chip', CHIP], ['native', NATIVE]] as const) {
+    await put('<dialog id="dlg">' + inner + '</dialog>');
+    const dlg = document.querySelector<HTMLDialogElement>('#dlg')!;
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.showModal();
+    await nextFrame();
+    const p = places();
+    const heard = listen(['s', 'dlg']);
+    await pressAcross(p.first!, p.second!);
+    tell('<dialog> that closes on a click whose target is itself / ' + what + ', first to second', heard, 'open=' + dlg.open);
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n') + '\nEND');
+}, 400000);

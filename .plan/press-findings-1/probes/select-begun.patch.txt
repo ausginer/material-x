@@ -1,0 +1,47 @@
+diff --git a/packages/material-x/src/select/hooks/useListbox.ts b/packages/material-x/src/select/hooks/useListbox.ts
+index 6958f514d..4adb266b4 100644
+--- a/packages/material-x/src/select/hooks/useListbox.ts
++++ b/packages/material-x/src/select/hooks/useListbox.ts
+@@ -38,6 +38,10 @@ export function useListbox(
+   let hasBegun = false;
+   let hasEnded = false;
+ 
++  const forgetPress = () => {
++    hasBegun = false;
++  };
++
+   const isOpen = () => menu.matches(':popover-open');
+ 
+   const open = (option?: Option) => {
+@@ -63,9 +67,6 @@ export function useListbox(
+   };
+ 
+   useFormDisabled(host, (disabled) => {
+-    // A press on a disabled select takes no focus, so no `focusout` ends it.
+-    hasBegun = false;
+-
+     if (disabled) {
+       menu.hidePopover();
+     }
+@@ -85,6 +86,10 @@ export function useListbox(
+   host.addEventListener('pointerdown', (event) => {
+     wasOpen = isOpen();
+     hasBegun = event.composedPath()[0] !== host;
++    host.ownerDocument.addEventListener('pointerdown', forgetPress, {
++      capture: true,
++      once: true,
++    });
+   });
+   host.addEventListener('pointerup', (event) => {
+     hasEnded = hasBegun && event.composedPath()[0] !== host;
+@@ -128,10 +133,6 @@ export function useListbox(
+   host.addEventListener('focusout', ({ relatedTarget }) => {
+     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+     if (!host.contains(relatedTarget as Node | null)) {
+-      // A press that ended outside sends the host nothing. The next press
+-      // outside takes the focus, so it doesn't continue that one.
+-      hasBegun = false;
+-
+       if (isOpen()) {
+         menu.hidePopover();
+       }

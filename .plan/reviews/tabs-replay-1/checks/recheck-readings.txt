@@ -1,0 +1,206 @@
+Read 2026-12-23 at c84e4e8ad, one engine at a time. Shifts are in px from the indicator's place; "a" is an animation on it.
+
+PART 1: probes/recheck-skipped.browser.test.ts.txt. "closed" is hidden by the way that starts the line.
+
+SOURCE the head, chromium
+details, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+until-found, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+hidden, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+auto, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+popover, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+no width: width 0, animations 0, style ""
+plain selection: animations 1, style ""
+
+SOURCE the head, firefox
+details, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+until-found, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+hidden, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+auto, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, closed during the motion, open after 700ms: last frame out of place in 8 runs: 2 2 2 2 2 2 2 2
+popover, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+no width: width 0, animations 0, style ""
+plain selection: animations 1, style ""
+
+SOURCE the head, webkit
+details, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+until-found, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+hidden, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+auto, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+auto, closed during the motion, open after 700ms: last frame out of place in 8 runs: 1 1 1 1 1 1 0 1
+popover, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+no width: width 0, animations 0, style ""
+plain selection: animations 1, style ""
+
+SOURCE M11, checkVisibility() without contentVisibilityAuto, chromium
+details, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+until-found, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+hidden, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+auto, closed, select 4, open after 100ms: task -600a 42a 42a 54a 44a 31a 19a 8a | task -600a 42a 42a 54a 44a 31a 19a 8a
+auto, link-tabs, closed, select 4, open after 100ms: task -600a 56a 56a 44a 31a 19a 8a 1a | task -600a 42a 42a 54a 44a 31a 19a 8a
+auto, select 4, close, 1 and 4 while closed, open after 150ms: task 6a 2a 2a 0a 0a -1a -1a 0a | task 6a 2a 2a 0a 0a -1a -1a 0a
+auto, select 4, close, 2 while closed, open after 150ms: task 406a 106a 106a -4a -29a -38a -37a -30a | task 406a 192a 192a 40a -4a -29a -38a -37a
+auto, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+popover, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+no width: width 0, animations 0, style ""
+plain selection: animations 1, style ""
+
+SOURCE M11, checkVisibility() without contentVisibilityAuto, firefox
+details, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+until-found, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+hidden, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+auto, closed, select 4, open after 100ms: task -600a -600a -600a -547a -430a -287a -157a -62a | task -600a -600a -600a -543a -425a -281a -156a -61a
+auto, link-tabs, closed, select 4, open after 100ms: task -600a -600a -600a -543a -424a -281a -152a -58a | task -600a -600a -600a -548a -423a -284a -159a -61a
+auto, select 4, close, 1 and 4 while closed, open after 150ms: task -559a -559a -559a -510a -393a -268a -147a -54a | task -563a -563a -563a -509a -398a -264a -149a -55a
+auto, select 4, close, 2 while closed, open after 150ms: task -165a -165a -165a -149a -116a -77a -44a -16a | task -158a -158a -158a -144a -112a -76a -41a -16a
+auto, closed during the motion, open after 700ms: last frame out of place in 8 runs: 2 2 2 2 2 2 2 2
+popover, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+no width: width 0, animations 0, style ""
+plain selection: animations 1, style ""
+
+SOURCE M11, checkVisibility() without contentVisibilityAuto, webkit
+details, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+details, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+until-found, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+hidden, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+auto, closed, select 4, open after 100ms: task -596a -596a 43a 56a 51a 44a 32a 19a | task -589a -589a 46a 57a 48a 41a 26a 19a
+auto, link-tabs, closed, select 4, open after 100ms: task -592a -592a 46a 57a 54a 44a 32a 20a | task -582a -582a 49a 57a 49a 42a 29a 18a
+auto, select 4, close, 1 and 4 while closed, open after 150ms: task 15a 15a 1a -1a -1a -1a -1a -1a | task 22a 22a 1a -2a -2a -2a -1a -1a
+auto, select 4, close, 2 while closed, open after 150ms: task 419a 419a 91a -4a -28a -37a -40a -37a | task 410a 410a 86a -17a -37a -40a -37a -29a
+auto, closed during the motion, open after 700ms: last frame out of place in 8 runs: 1 1 1 1 1 1 1 1
+popover, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, link-tabs, closed, select 4, open after 100ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 1 and 4 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, select 4, close, 2 while closed, open after 150ms: task 0 0 0 0 0 0 0 0 | task 0 0 0 0 0 0 0 0
+popover, closed during the motion, open after 700ms: last frame out of place in 8 runs: 0 0 0 0 0 0 0 0
+no width: width 0, animations 0, style ""
+plain selection: animations 1, style ""
+
+PART 2: probes/recheck-frames.browser.test.ts.txt on the head. Nothing reads the layout in the task of the opening.
+
+chromium
+details, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+until-found, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+hidden, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+auto, closed during the motion, open after 700ms: last frame out of place, 16 runs: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+firefox
+details, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+until-found, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+hidden, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+auto, closed during the motion, open after 700ms: last frame out of place, 16 runs: 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+
+webkit
+details, closed during the motion, open after 700ms: last frame out of place, 16 runs: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+until-found, closed during the motion, open after 700ms: last frame out of place, 16 runs: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+hidden, closed during the motion, open after 700ms: last frame out of place, 16 runs: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+auto, closed during the motion, open after 700ms: last frame out of place, 16 runs: 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+PART 3: the author's probes and the first review's, on the head
+tabs-transition.browser.test.ts.txt: in place in 42 of 42 ways in chromium, firefox and webkit.
+skipped-box-review.browser.test.ts.txt: a tab selected again in the closed box reads 0 with no animation in each run, in chromium, firefox and webkit.
+readings.browser.test.ts.txt: the 16 curves are equal to main's in readings.txt, character for character, in chromium, firefox and webkit.
+
+PART 4: repeated rows, 40 runs of each
+"mx-tabs indicator motion" at the head, 18 rows: all pass in chromium, firefox and webkit.
+"secondary tabs in a primary tab's panel" of be900149d, rows and source, chromium: "during the motion" fails in 18 of 40, "after the motion" passes.

@@ -1,0 +1,58 @@
+probes/type-only-two-traits.ts.txt
+main is c0c661a77, branch is f90bc34fb's source. {} means that the class has none of the keys. W: is a trait-member-conflict warning. An error is cut at 170 characters. Node, 2026-12-23.
+
+## two traits, one method; abstract field
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w1/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w2/foo.ts:19:3 ] │ 19 │ describe(): string { return 'b'; } │ ────┬─── │ ╰───── `describe` has
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w3/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w4/foo.ts:19:3 ] │ 19 │ describe(): string { return 'b'; } │ ────┬─── │ ╰───── `describe` has
+  vite     same   {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+## two traits, one method; abstract method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w7/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w9/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+## two traits, one pair; abstract accessor
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w13/foo.ts:22:7 ] │ 22 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w14/foo.ts:20:7 ] │ 20 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w15/foo.ts:22:7 ] │ 22 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w16/foo.ts:20:7 ] │ 20 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+  vite     same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+## two traits, one method; declare field
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w19/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w20/foo.ts:19:3 ] │ 19 │ describe(): string { return 'b'; } │ ────┬─── │ ╰───── `describe` ha
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w21/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w22/foo.ts:19:3 ] │ 19 │ describe(): string { return 'b'; } │ ────┬─── │ ╰───── `describe` ha
+  vite     same   {"describe":"fn:b"}
+## two traits, one method; optional method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w25/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"fn:b"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-cpenCW/w27/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"fn:b"}
+  vite     same   {"describe":"fn:b"}
+## one pair; abstract accessor; a subclass defines it
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w31/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w32/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w33/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-cpenCW/w34/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+  vite     same   {"label":"\"sub\""}
+## static method, later simple static; no own member
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-cpenCW/w37/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alrea
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-cpenCW/w39/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alrea
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  vite     same   {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+## static pair, later simple static; no own member
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-cpenCW/w43/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alrea
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-cpenCW/w45/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alrea
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  vite     same   {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+## static method, later simple static; declare static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-cpenCW/w49/foo.ts:20:10 ] │ 20 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-cpenCW/w51/foo.ts:20:10 ] │ 20 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}

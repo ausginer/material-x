@@ -1,0 +1,27 @@
+#!/bin/bash
+# The script of `verify`'s step in verify.yml, run with a NEEDS of its own
+# (`repo:RD-231` property 6). Run from the root: bash <this file> [verify.yml]
+set -u
+workflow="${1:-.github/workflows/verify.yml}"
+script="$(mktemp)"
+# The step's block, without its indentation.
+awk '/MODE: \$\{\{ needs.scope.outputs.mode \}\}/ { step = 1; next }
+  step && /run: \|/ { on = 1; next }
+  on && /^          / { print substr($0, 11); next }
+  on { exit }' "$workflow" > "$script"
+
+full='{"scope":"success","records":"skipped","system-deps":"success","static":"success","windows":"success","chromium":"success","firefox":"success","webkit":"success","docs":"success"}'
+reduced='{"scope":"success","records":"success","system-deps":"skipped","static":"skipped","windows":"skipped","chromium":"skipped","firefox":"skipped","webkit":"skipped","docs":"skipped"}'
+
+check() {
+  needs="$(jq -c --arg w "$3" '.windows = $w | map_values({ result: . })' <<< "$2")"
+  output="$(NEEDS="$needs" MODE="$1" bash -e -o pipefail "$script")"
+  echo "$1, windows $3: exit $?, expected $4 | $(grep '^windows' <<< "$output")"
+}
+check full "$full" success 0
+check full "$full" failure 1
+check full "$full" cancelled 1
+check full "$full" skipped 1
+check reduced "$reduced" skipped 0
+check reduced "$reduced" success 1
+rm -f "${script:?}"

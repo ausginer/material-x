@@ -1,0 +1,49 @@
+# probes/types-after-default.ts.txt, with the plugin of 3157b554c ("head") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1.
+head rolldown | types, default | array/call | builds ["base","named"]
+head rolldown | types, default | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head rolldown | default, types | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+head rolldown | default, types | tuple/array | builds ["base","named"]
+head rolldown | default, types in a subpath reached relatively | array/call | builds ["base","named"]
+head rolldown | default, types in a subpath reached relatively | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head rolldown | versioned, default | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+head rolldown | versioned, default | tuple/array | builds ["base","named"]
+head tsdown | types, default | array/call | builds ["base","named"]
+head tsdown | types, default | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head tsdown | default, types | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+head tsdown | default, types | tuple/array | builds ["base","named"]
+head tsdown | default, types in a subpath reached relatively | array/call | builds ["base","named"]
+head tsdown | default, types in a subpath reached relatively | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head tsdown | versioned, default | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+head tsdown | versioned, default | tuple/array | builds ["base","named"]
+head vite | types, default | array/call | builds ["base","named"]
+head vite | types, default | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head vite | default, types | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+head vite | default, types | tuple/array | builds ["base","named"]
+head vite | default, types in a subpath reached relatively | array/call | builds ["base","named"]
+head vite | default, types in a subpath reached relatively | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head vite | versioned, default | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+head vite | versioned, default | tuple/array | builds ["base","named"]
+base rolldown | types, default | array/call | builds ["base","named"]
+base rolldown | types, default | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base rolldown | default, types | array/call | builds ["base","named"]
+base rolldown | default, types | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base rolldown | default, types in a subpath reached relatively | array/call | builds ["base","named"]
+base rolldown | default, types in a subpath reached relatively | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base rolldown | versioned, default | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+base rolldown | versioned, default | tuple/array | builds ["base","named"]
+base tsdown | types, default | array/call | builds ["base","named"]
+base tsdown | types, default | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base tsdown | default, types | array/call | builds ["base","named"]
+base tsdown | default, types | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base tsdown | default, types in a subpath reached relatively | array/call | builds ["base","named"]
+base tsdown | default, types in a subpath reached relatively | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base tsdown | versioned, default | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+base tsdown | versioned, default | tuple/array | builds ["base","named"]
+base vite | types, default | array/call | builds ["base","named"]
+base vite | types, default | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base vite | default, types | array/call | builds ["base","named"]
+base vite | default, types | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base vite | default, types in a subpath reached relatively | array/call | builds ["base","named"]
+base vite | default, types in a subpath reached relatively | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+base vite | versioned, default | array/call | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at node_modules/pkg/dist/index.js:2:21
+base vite | versioned, default | tuple/array | builds ["base","named"]

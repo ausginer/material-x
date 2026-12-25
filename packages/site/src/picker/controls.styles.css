@@ -57,9 +57,16 @@
   cursor: pointer;
 }
 
+/*
+ * Forced colours would replace the seed with the page's background, and put
+ * that background behind the check, over the shape. The seed is the control's
+ * content, and white is at least 3:1 with each seed, so both keep their own
+ * colours.
+ */
 .swatch .shape,
 .swatch mx-icon {
   grid-area: 1 / 1;
+  forced-color-adjust: none;
   pointer-events: none;
 }
 
@@ -71,11 +78,16 @@
   clip-path: var(--md-shape-cookie-9-sided);
 }
 
+/*
+ * The state layer is black in both schemes, because the seed and the white
+ * check are the same in both. A light layer, as `on-surface` is in the dark
+ * scheme, would bring the green seed below 3:1 with the check (#1057).
+ */
 .swatch .shape::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--md-sys-color-on-surface);
+  background-color: #000;
   opacity: 0;
 }
 

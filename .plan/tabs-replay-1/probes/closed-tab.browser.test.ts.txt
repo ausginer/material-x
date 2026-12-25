@@ -1,0 +1,24 @@
+/**
+ * Probe beside #745: where the active indicator starts when the page removes or
+ * hides the selected tab and selects another in the same task. Run it as
+ * `tabs-transition.browser.test.ts.txt`. It always fails: the readings are in
+ * the failure's message.
+ */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const how of ['remove', 'hide'] as const) {
+    document.body.replaceChildren();
+    const { tabs, items } = await createTabs({ selected: 1, width: 800, variant: 'secondary' });
+    tabs.style.marginInlineStart = '200px';
+    await nextFrame();
+    if (how === 'remove') items[1]!.remove(); else items[1]!.style.display = 'none';
+    select(items, items[2]!);
+    const at: string[] = [];
+    for (let i = 0; i < 26; i++) { const b = indicatorOf(items[2]!).getBoundingClientRect(); at.push(Math.round(b.left) + '/' + Math.round(b.width)); await nextFrame(); }
+    lines.push(how + ': left/width ' + at.slice(0, 7).join(' ') + ' ... ' + at.at(-1));
+  }
+  expect.fail('PROBE\n' + lines.join('\n') + '\nEND');
+});

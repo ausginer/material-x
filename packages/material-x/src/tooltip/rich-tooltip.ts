@@ -17,13 +17,13 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import template from './rich-tooltip.tpl.html' with { type: 'html' };
-import sharedStyles from './styles/main.css.ts' with { type: 'css' };
-import richStyles from './styles/rich/main.css.ts' with { type: 'css' };
 import {
   useTooltipBehavior,
   type TooltipControl,
-} from './useTooltipBehavior.ts';
+} from './hooks/useTooltipBehavior.ts';
+import template from './rich-tooltip.tpl.html' with { type: 'html' };
+import sharedStyles from './styles/main.css.ts' with { type: 'css' };
+import richStyles from './styles/rich/main.css.ts' with { type: 'css' };
 
 @trait
 export class RichTooltipLike extends AnyElement {
@@ -77,7 +77,8 @@ const RichTooltipConstructor: Composed<
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
  * An anchor that has the page's `aria-describedby` or
- * `ariaDescribedByElements` keeps it, and the tooltip adds nothing.
+ * `ariaDescribedByElements` keeps it, and the tooltip adds nothing until the
+ * page removes it.
  *
  * A text field or a select has its own supporting text in its description, and
  * the tooltip's text comes after it. Its host's `ariaDescribedByElements`

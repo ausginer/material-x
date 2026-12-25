@@ -322,6 +322,8 @@ describe.skipIf(server.browser === 'webkit')(
         {
           name: 'mx-floating-toolbar',
           html: `<mx-floating-toolbar aria-label="Actions"><mx-icon-button aria-label="Check">${ICON}</mx-icon-button></mx-floating-toolbar>`,
+          part: (element: HTMLElement) =>
+            element.shadowRoot!.querySelector<HTMLElement>('[part=container]')!,
         },
       ] satisfies Case[])(
         "should give $name's container a 1px CanvasText edge inset by 1px",

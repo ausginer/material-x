@@ -22,6 +22,8 @@
 
 **Dated 2026-12-03 by the architect: the branch rule changed with `RD-96` property 7.** The owner's `PUT` of the [plan's step 2](../auto-merge-1/auto-merge-plan.md#step-2--the-owners-ruleset-edit) updated _Main protection_ (20963220) at `2026-12-03T18:24:28Z`, and the architect read it back through the API. `verify` from GitHub Actions is still its one required check (property 8). The strict up-to-date check is off, which the status above recorded as the owner's choice, and a merge queue lands every pull request into `main`. The queue is adopted only if the plan's step 3 readings hold (`RD-96` property 11).
 
+**Superseded in part 2026-12-23 by [`RD-231`](RD-231.md),** from the merge of the pull request that implements it: `verify` has one job on Windows, `windows`. In property 2, _"Every job runs on a GitHub-hosted runner named `ubuntu-24.04`"_ doesn't hold for that job, and the list of the gate jobs in property 3 and the list in property 8 gain it. The properties' text is unchanged, and the rest of it holds.
+
 **Properties.**
 
 1. **Triggers (O1).** A push to `main`; a `pull_request` event of type `opened`, `reopened`, `synchronize` or `ready_for_review`; and `workflow_dispatch`. Every job skips a draft pull request. No other trigger, and no `pull_request_target`. A newer run for the same pull request cancels the older one. A run for a push to `main` is never cancelled.

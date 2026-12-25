@@ -1,0 +1,65 @@
+Readings of the feature proof of #1064, 2026-12-24, at 75d4b9114, in a worktree of its own. One engine at a time, except where a line says otherwise.
+
+## Affected files, unmutated, Chromium
+circular-progress-indicator.browser, .spec.browser, -a11y.browser, progress-indicator-upgrade.browser, circular-template.node, reduced-motion.browser, reduced-motion-document.browser, axe.browser
+Test Files 8 passed (8), Tests 408 passed (408)
+
+## CI, run 51608589701 on 75d4b9114
+firefox: Test Files 287 passed | 3 skipped (290), Tests 12268 passed | 12 expected fail | 548 skipped
+webkit:  Test Files 286 passed | 4 skipped (290), Tests 12037 passed | 791 skipped
+File (tests)                                    firefox       webkit
+circular-progress-indicator.browser             55 pass       54 pass, 1 skipped
+circular-progress-indicator.spec.browser        32 pass       30 pass, 2 skipped
+circular-progress-indicator-a11y.browser        5 pass, 2 sk. 5 pass, 2 skipped
+progress-indicator-upgrade.browser              6 pass        6 pass
+reduced-motion.browser                          95 pass       95 pass
+reduced-motion-document.browser                 42 pass       42 pass
+axe.browser                                     164 skipped   164 skipped
+
+## Mutations, circular-progress-indicator.browser.test.ts
+M1 no append.
+  chromium, firefox: 3 failed: the three "should draw the whole wave when ..." rows of "changes of the shape in one task". webkit: 0 failed.
+M2 arc.append(grow) in place of arc.append(animate).
+  chromium, firefox: 1 failed: "should draw the ring when the progress passes 0.95 in the task of the connection (#1058)".
+  webkit: 1 failed: "should start a change back from the current wave".
+M3 no matchMedia in the duration.
+  each engine: 2 failed: "reduced motion > should change the wave at once" and "... should flatten the wave at once when an indicator first drawn indeterminate ...".
+M4 the duration is always 1ms.
+  each engine: 3 failed: the three rows of "amplitude's change".
+
+## probes/review-1064, fuzz: 160 rounds (53 due the wave, 107 the ring)
+with the repair: chromium 0 wrong, firefox 0 wrong, webkit 0 wrong
+M1:              chromium 28 wrong, webkit 0 wrong (read beside a Firefox run of another probe)
+
+## probes/review-1064, reconnect on the running clock, read 100, 800 and 2300 ms after the reconnection
+each engine, with the repair: 0.5 0.97 out 0.5: wave | wave | wave;  0.97 0.5 out 0.97: ring | ring | ring;  0.5 0.97 out 0.97: ring | ring | ring
+
+## probes/review-1064-reduced, fuzz under reduced motion: 100 rounds (30 due the wave, 70 the ring)
+with the repair: chromium 0 wrong, firefox 0 wrong, webkit 0 wrong
+(A first run called 10 indeterminate rounds wrong in each engine. The probe's angles were wrong, not the shape: without the 90 degree spins the arc is turned by 540 degrees at 3000 ms, so a crest lies where the probe looked for a trough. The probe here accepts both.)
+
+## .plan/circular-wave-2/probes/tied-rounds, "row", Firefox, 300 rounds, 300 ms idle before each
+with the repair: tied 197, flat 0
+M1:              tied 103, flat 103
+(An earlier run with the repair gave tied 190, flat 0. It is left out, because the mutation control ran beside it.)
+
+## The same probe, "later"
+chromium, firefox and webkit, with the repair and with M1, all six the same:
+[["0.5",250,[19.2,19.19]],["0.05",100,[19.08,null]],["0.5",1,[21.97,22]],["0.5",100,[20.39,20.4]],["0.5",600,[18.81,18.79]]]
+[["0.05",250,[19.42,null]],["0.5",100,[19.33,19.36]],["0.05",1,[18.92,null]],["0.05",100,[18.97,null]],["0.05",600,[21.95,null]]]
+
+## Sizes: size-limit of the package, and the same rolldown bundle written out
+                     minified  gzip -9  Brotli
+entry, base            13103     4325    3753
+entry, head            13115     4330    3768
+complete, base        362099    79248   56856
+complete, head        362111    79255   56761
+complete, bundled over the build in the implementer's worktree, without the repair
+                      362167    79274   56799
+The head's bundle differs from the base's by one insertion: "i.append(n),"
+CI's size report on #1064: entry 3753 -> 3768, complete 56856 -> 56761
+
+Brotli of the base's complete with other text at that place, against the base:
+";" +77, "a" -31, "ab" -95, "abc" -53, "abcd" -63, 5 spaces -70, 10 spaces +88, 16 spaces -10, "x.append(e)," -41
+One space at 19 other places: -33 -118 -73 -71 -8 -86 -68 -78 -22 -89 -70 -63 -25 -80 -39 -70 -61 -29 -69
+";n.append(r)" at 19 other places: -43 -36 4 -61 -23 -17 -86 59 -47 -84 19 -61 -53 -35 -32 -15 11 -132 -19

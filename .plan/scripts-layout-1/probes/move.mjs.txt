@@ -1,0 +1,52 @@
+// The trial of the layout: node move.mjs <checkout>. It moves the files, rewrites
+// the paths outside every .plan/, and changes no other text.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync, chmodSync, existsSync } from 'node:fs';
+import { dirname, join, posix, relative } from 'node:path';
+
+const root = process.argv[2];
+const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' });
+const FOLDERS = {
+  coordinator: ['coordinator.ts', 'coordinator-arm.ts', 'coordinator-checkout.ts', 'coordinator-edit.ts', 'coordinator-github.ts', 'coordinator-wait.ts', 'coordinator.node.test.ts'],
+  records: ['entry.ts', 'entry.node.test.ts', 'next-id.ts', 'next-id.node.test.ts', 'finding.ts', 'finding.node.test.ts', 'fixtures/entry-drag2-D-210.txt', 'fixtures/entry-duplicates-1cf222c32.txt'],
+  build: ['vite-config.ts', 'vite-plugins.ts', 'ce-hmr.ts', 'tsdown-library.ts', 'tsdown-component.ts', 'package-files.ts', 'css/collect-props.ts', 'css/debug.ts'],
+  vitest: ['vitest-config.ts', 'vitest-one-shot.ts', 'safari-window.ts', 'safari-window.browser.ts', 'no-error-overlay.browser.ts', 'macros.node.test.ts', 'fixtures/macros/counter.ts'],
+  docs: ['docs-api.ts', 'docs-smoke.ts', 'storybook.ts', 'storybook-theme.ts'],
+  checks: ['ci-scope.ts', 'ci-scope.node.test.ts', 'exact-versions.ts', 'exact-versions.node.test.ts', 'release-check.ts', 'release-check.node.test.ts', 'fixtures/release-check/fixture.tgz', 'size-reading.ts', 'size-report.ts', 'size-report.node.test.ts'],
+  dev: ['zed-test.sh', 'link-tsserver.ts', 'oxlint-migrate.ts', 'dura-prune.sh'],
+  shared: ['lock.ts', 'utils.ts'],
+};
+const moved = new Map(Object.entries(FOLDERS).flatMap(([d, fs]) => fs.map((f) => ['.scripts/' + f, '.scripts/' + d + '/' + f])));
+const old = new Map([...moved].map(([a, b]) => [b, a]));
+for (const [a, b] of moved) { if (!existsSync(join(root, a))) continue; mkdirSync(join(root, dirname(b)), { recursive: true }); git('mv', a, b); }
+
+const files = git('ls-files', '-z').split('\0').filter((f) => f && !/(^|\/)\.plan\//.test(f) && !f.startsWith('m3-spec/') && !/\.(tgz|png|woff2)$/.test(f) && f !== '.scripts/records/fixtures/entry-drag2-D-210.txt' && existsSync(join(root, f)));
+const keys = [...moved.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.]/g, '\\.'));
+const PATHS = new RegExp('(?<![\\w-])(' + keys.join('|') + ')(?![\\w-])', 'g');
+let n = 0;
+for (const f of files) {
+  if (git('ls-files', '-s', f).startsWith('120000')) continue;
+  const before = readFileSync(join(root, f), 'utf8');
+  let text = before.replace(PATHS, (m) => moved.get(m));
+  if (f.startsWith('.scripts/') && f.endsWith('.ts')) {
+    const was = old.get(f) ?? f;
+    text = text.replace(/(['"])(\.\.?\/[^'"\n]*)\1/g, (m, q, spec) => {
+      const target = posix.normalize(posix.join(posix.dirname(was), spec));
+      const now = moved.get(target) ?? target;
+      if (now === target && was === f) return m;
+      if (!existsSync(join(root, now)) && !/^packages\//.test(target)) return m;
+      let r = posix.relative(posix.dirname(f), now);
+      if (!r.startsWith('.')) r = './' + r;
+      if (spec.endsWith('/') ) r += '/';
+      return posix.join(posix.dirname(was), spec) === '.' || r === spec ? m : q + r + q;
+    });
+  }
+  if (text !== before) { writeFileSync(join(root, f), text); n++; }
+}
+for (const [w, t] of [['entry', 'records/entry'], ['next-id', 'records/next-id'], ['coordinator', 'coordinator/coordinator']]) {
+  const p = join(root, '.scripts', w + '.sh');
+  writeFileSync(p, readFileSync(p, 'utf8').replace('/' + w + '.ts" "$@"', '/' + t + '.ts" "$@"'));
+}
+const p = join(root, '.scripts/finding.sh');
+writeFileSync(p, '#!/usr/bin/env sh\nset -eu\nexec node "$(dirname "$0")/records/finding.ts" "$@"\n'); chmodSync(p, 0o755);
+console.log(n + ' files rewritten');

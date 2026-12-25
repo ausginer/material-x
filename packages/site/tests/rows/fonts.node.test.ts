@@ -724,11 +724,19 @@ describe('FN6: an icon that the font lacks', () => {
 
 describe('FN7: the typefaces', () => {
   it('should load the six faces of /, and draw a line in each text font as wide as that font does', async () => {
-    await withPage('', {}, async (page) => {
+    // The page's timers don't run, so its limit on the wait can't turn the text
+    // fonts off when a busy machine is late with the page.
+    const prepare = async (page: Page) => {
+      await page.clock.install({ time: 0 });
+      await page.clock.pauseAt(1000);
+    };
+
+    await withPage('', { prepare }, async (page) => {
       await waitForFonts(page);
 
-      await expect(
-        page.evaluate(() =>
+      const readLoadedFaces = async () => {
+        await page.screenshot();
+        return await page.evaluate(() =>
           [...document.fonts]
             .filter(({ status }) => status === 'loaded')
             .map(
@@ -736,15 +744,23 @@ describe('FN7: the typefaces', () => {
                 `${family.replaceAll(/["']/gu, '')} ${weight}`,
             )
             .sort(),
-        ),
-      ).resolves.toEqual([
-        'Material Symbols Outlined 400',
-        'Roboto 400',
-        'Roboto 500',
-        'Roboto 700',
-        'Roboto Flex 1000',
-        'Roboto Mono 400',
-      ]);
+        );
+      };
+
+      // The icon font can start to load after the wait has ended. WebKit can
+      // also set every face back to `unloaded` once the page has loaded, and
+      // loads them again when it next draws the page, which the screenshot
+      // makes it do.
+      await expect
+        .poll(readLoadedFaces, { timeout: 10_000 })
+        .toEqual([
+          'Material Symbols Outlined 400',
+          'Roboto 400',
+          'Roboto 500',
+          'Roboto 700',
+          'Roboto Flex 1000',
+          'Roboto Mono 400',
+        ]);
 
       for (const [font, width] of [
         ['400 100px "Roboto"', 1549.7],

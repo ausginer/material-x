@@ -1,19 +1,9 @@
-import { readdir } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 import {
   applyStoredScheme,
   SCHEME_KEY,
 } from '../../src/theme/apply-stored-scheme.ts';
-import { DIST, readBuiltFile } from '../support/site.ts';
-
-/** Every page that the build writes, by its path under the output. */
-async function listPages(): Promise<string[]> {
-  const entries = await readdir(DIST, { recursive: true });
-
-  return entries
-    .filter((entry) => entry.endsWith('.html') && !entry.startsWith('pagefind'))
-    .sort();
-}
+import { listPages, readBuiltFile } from '../support/site.ts';
 
 describe('G2: no client runtime', () => {
   it('should build each stub page and 404.html', async () => {

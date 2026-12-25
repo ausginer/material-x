@@ -25,13 +25,19 @@ const COLUMNS: ReadonlyArray<readonly [Column, string, string]> = [
   ['next', 'Next', 'planned'],
   ['later', 'Later', 'considered'],
 ];
+const SUBJECT =
+  'What Material X is building now, what comes next and what shipped recently, each with its issue.';
 ---
 
-<Page title="Roadmap" section="roadmap" mainClass="roadmap">
+<Page
+  title="Roadmap"
+  description={SUBJECT}
+  section="roadmap"
+  mainClass="roadmap"
+>
   <p class="roadmap-intro">
-    What Material X is building now, what comes next and what shipped recently,
-    each with its issue. Where each entry stands comes from the project's work
-    queue, read on <time datetime={date}>{readingDate}</time>.
+    {SUBJECT} Where each entry stands comes from the project's work queue, read
+    on <time datetime={date}>{readingDate}</time>.
   </p>
   <div class="roadmap-columns">
     {COLUMNS.map(([column, name, note]) => (

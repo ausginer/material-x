@@ -37,7 +37,7 @@ Two of the owner's three runs were used. [Run 51055411513](https://github.com/au
 
 | Way | What it does | What it costs |
 | --- | --- | --- |
-| **Turn the preference off for Firefox** | Firefox refuses the late import map, so it never resets a module. Vitest reads that and mocks a module through its server | One launch option in `.scripts/vitest-config.ts` |
+| **Turn the preference off for Firefox** | Firefox refuses the late import map, so it never resets a module. Vitest reads that and mocks a module through Playwright's request interception | One launch option in `.scripts/vitest-config.ts` |
 | Playwright 1.66.1, with Firefox 162.0.1 | Mozilla rewrote the reset (bug 2061323), and the forced order doesn't crash it | Chromium and WebKit change with it, and perhaps the baselines |
 | Run the job again when it crashes | Hides the crash | The job stays unsound |
 

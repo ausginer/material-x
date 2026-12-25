@@ -1,0 +1,62 @@
+Readings of 2026-12-23, at 9f9e94be3, in slot r. Chromium alone. The machine ran other sessions' work.
+
+1. The site's build (aube exec just build in packages/site)
+   snapshot: 113 pages of dist in 89770 ms; the whole recipe 103 s; Pagefind indexed 112 pages
+   dist: 59 MB, 402 files, 113 HTML pages. material-x's build before it: 31.2 s
+
+2. walk.ts, the 113 pages at 1280px, each once its elements are defined
+   pages with an error, a failed request or an undefined element: 0
+   pages wider than the window: 0      pages without exactly one <h1>: 0
+   pages with <meta name="description">: 0    with og:title: 0    with a canonical link: 0
+   third-party origins requested: https://firebasestorage.googleapis.com (the spec's images)
+   links under the base that don't resolve:
+     /material-x/storybook/            on 113 pages
+     /material-x/api/                  on 113 pages
+     /material-x/storybook/?path=...   27 addresses on 28 links of the component pages
+   none else. Each of the 27 docs ids is an entry of the deployed Storybook's index.json (292 entries).
+
+3. crop.ts
+   the lines of the size chart's label "checkbox" on Home, by window width:
+     412: 1   600: 1   840: 1   1024: 1   1280: 2   1440: 2   1920: 2
+   the heights in px of /roadmap/'s issue links that differ from the others' 30px:
+     412, 600: none
+     840:  #520 52, #190 36, #669 36
+     1024: #520 42, #190 31, #669 36
+     1280: #520 37, #680 31, #190 43, #669 31
+     1440: #520 42, #680 41, #190 42, #669 36
+     1920: #520 53, #531 33, #680 39, #190 53
+
+4. The composition: dist at .docs/, Storybook built with the base /material-x/storybook/ into
+   .docs/storybook/, the API reference in .docs/api/. 76 MB.
+   Storybook's build: 29.5 s
+   smoke.ts: 410 of 410 pages passed at http://mx-docs.test:33887/material-x/ in 90.0 s
+     (Storybook's manager, its 292 entries, 113 site pages, the API index and its 3 sections)
+   links.ts, the links under the server's origin on Storybook's 48 docs pages:
+     DEAD 404 /  navigation-bar--docs, navigation-rail--docs   (a demo's href="/", dead today too)
+     DEAD 404 /material-x/storybook/api/core/index.html        reference-api--docs
+     DEAD 404 /material-x/storybook/api/box-quad/index.html    reference-api--docs
+     DEAD 404 /material-x/storybook/api/material-x/index.html  reference-api--docs
+   a location.replace on /material-x/?path=/docs/button-regular--docs&globals=theme:dark
+     -> /material-x/storybook/?path=/docs/button-regular--docs&globals=theme:dark
+        "Button / Regular - Docs - Storybook"
+
+5. The roadmap's recipe, with no credential, into a scratch directory
+   exit 0, 20 issues, checks/roadmap-reading-2026-12-23.json. The committed reading is of 2026-12-13.
+   What changed: #174 from "In progress" to closed as completed on 2026-12-15. No entry is "In progress".
+   On the board and in no entry: #936 date pickers, #937 side sheets, #938 carousel, #939 time pickers,
+   each "In progress"; #883 FAB menu, "Waiting on owner"; #882 toolbars, completed on 2026-12-21.
+
+6. GitHub Pages
+   the type of a .md file, read with curl from two other sites that GitHub Pages serves (server: GitHub.com):
+     https://mikeyobrien.github.io/ralph-orchestrator/getting-started/index.md   text/markdown; charset=utf-8
+     https://strandsagents.com/faq/index.md                                     text/markdown; charset=utf-8
+     and of their llms.txt: text/plain; charset=utf-8
+   https://ausginer.github.io/ and https://ausginer.github.io/robots.txt: 404
+   the site's own .md files: not read, since nothing serves them yet
+
+7. npm, by its registry: @ydinjs/box-quad 1.0.0 is published. material-x, core, drag, tproc and
+   vite-traits-plugin aren't.
+
+8. verify's docs job on main, five runs of 2026-12-22 and 2026-12-23
+   the job: 2 min 13 s to 2 min 27 s, with a limit of 5 min
+   docs-build: 26 to 34 s    docs-smoke: 54 to 63 s
