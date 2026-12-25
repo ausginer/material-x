@@ -4,7 +4,7 @@
 
 **Read at** `038257e1a`, against `3b12349b3`. **Contract:** #1023 r4.
 
-**Scope.** The one changed file, `packages/vite-traits-plugin/tests/optimizer.node.test.ts`, against the contract's four properties and Vite's source. I repeated each witness on the file of the head and on the file of the base ([readings](checks/readings.txt)). The unit changes no source and no visual row, so there is no baselines proposal to inspect.
+**Scope.** The one changed file, `packages/vite-traits-plugin/tests/optimizer.node.test.ts`, against the contract's four properties and Vite's source. I repeated each witness on the file of the head, and those of properties 1 and 3 on the file of the base too ([readings](checks/readings.txt)). The unit changes no source and no visual row, so there is no baselines proposal to inspect.
 
 ## The four properties
 
