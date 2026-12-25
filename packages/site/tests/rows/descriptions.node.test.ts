@@ -207,6 +207,13 @@ describe('SD4: the picture', () => {
       .map((index) => [index % width, Math.floor(index / width)]);
   }
 
+  /** The columns of `pixels`, from the left. */
+  function sortColumns(
+    pixels: ReadonlyArray<readonly [number, number]>,
+  ): readonly number[] {
+    return pixels.map(([x]) => x).toSorted((a, b) => a - b);
+  }
+
   it('should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme', () => {
     const { width, height, data } = picture;
 
@@ -222,7 +229,7 @@ describe('SD4: the picture', () => {
 
     expect(plate.length, 'plate').toBeGreaterThan(0);
 
-    const xs = plate.map(([x]) => x).toSorted((a, b) => a - b);
+    const xs = sortColumns(plate);
     const [left, right] = [xs[0]!, xs.at(-1)!];
     // The pixels are in the order of their rows.
     const [top, bottom] = [plate[0]![1], plate.at(-1)![1]];
@@ -237,5 +244,17 @@ describe('SD4: the picture', () => {
     expect(countLeft(light.primary), 'heading').toBeGreaterThan(0);
     expect(countInside(light.onSurface), "mark's squares").toBeGreaterThan(0);
     expect(countInside(light.primary), "mark's dot").toBeGreaterThan(0);
+  });
+
+  // The heading's lines in `primary` are 510px wide without the tracking.
+  // Another heading has another width.
+  it("should draw the heading with the letters of the pages' display text", () => {
+    const [plateLeft] = sortColumns(findPixels(light.primaryContainer));
+    const xs = sortColumns(findPixels(light.primary)).filter(
+      (x) => x < plateLeft!,
+    );
+    const width = xs.at(-1)! - xs[0]! + 1;
+
+    expect(Math.abs(width - 493), `${width}px`).toBeLessThanOrEqual(3);
   });
 });
