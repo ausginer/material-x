@@ -54,3 +54,115 @@ a file without axes rejects: hb_subset_input_pin_axis_location (harfbuzz) return
 1280 / [ 'complete', 'loaded' ] 0 
 1280 /spec/ [ 'complete', 'loaded' ] 0 
 1280 /spec/components/navigation-rail/ [ 'interactive', 'loaded' ] 1 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fi
+
+The implementer's runs of 2026-12-25, on the merge with main at 8bbc48fc7, for the family in FN11 and the width in SD4.
+Each fault is an edit of the source, a build of the site and a run of FN11, and in the first one of SD4 too. The runs
+left out the setup's builds of the fixtures, which these rows don't read. The edit is above its result.
+
+## main h1 without the family, and the picture's heading without the tracking | chromium
+ packages/site/src/preview/integration.ts   | 1 -
+ packages/site/src/styles/chrome.styles.css | 1 -
+ 2 files changed, 2 deletions(-)
+-    letter-spacing: ${TRACKING};
+-  font-family: var(--site-display-font);
+build exit 0
+rows exit 1
+        Tests  3 failed | 8 passed | 53 skipped (64)
+       × should draw the heading with the letters of the pages' display text 350ms
+       × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 908ms
+       × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1213ms
+   Test Files  2 failed (2)
+  AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+  AssertionError: 510px: expected 17 to be less than or equal to 3
+
+## Home's figures without the family | chromium
+ packages/site/src/styles/home.styles.css | 1 -
+ 1 file changed, 1 deletion(-)
+-    font-family: var(--site-display-font);
+build exit 0
+rows exit 1
+        Tests  2 failed | 6 passed | 56 skipped (64)
+       × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 909ms
+       × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 978ms
+   Test Files  1 failed | 1 skipped (2)
+  AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+
+## the coverage figures without the family | chromium
+ packages/site/src/styles/coverage.styles.css | 1 -
+ 1 file changed, 1 deletion(-)
+-    font-family: var(--site-display-font);
+build exit 0
+rows exit 1
+        Tests  2 failed | 6 passed | 56 skipped (64)
+       × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1337ms
+       × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1279ms
+   Test Files  1 failed | 1 skipped (2)
+  AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+
+## the step numbers without the family | chromium
+ packages/site/src/styles/get-started.styles.css | 1 -
+ 1 file changed, 1 deletion(-)
+-      font-family: var(--site-display-font);
+build exit 0
+rows exit 1
+        Tests  2 failed | 6 passed | 56 skipped (64)
+       × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 892ms
+       × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 822ms
+   Test Files  1 failed | 1 skipped (2)
+  AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+
+## the definition with Roboto first | chromium
+ packages/site/src/styles/chrome.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-  --site-display-font: 'Roboto Flex', 'Roboto', Arial, Helvetica, sans-serif;
++  --site-display-font: 'Roboto', 'Roboto Flex', Arial, Helvetica, sans-serif;
+build exit 0
+rows exit 1
+        Tests  8 failed | 56 skipped (64)
+       × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 856ms
+       × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 862ms
+       × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 787ms
+       × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 928ms
+       × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1147ms
+       × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1273ms
+       × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 750ms
+       × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 671ms
+   Test Files  1 failed | 1 skipped (2)
+  AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+  AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+
+## both trackings of spec.styles.css back, and Home's figures at weight 1000 | chromium
+ packages/site/src/styles/home.styles.css | 2 +-
+ packages/site/src/styles/spec.styles.css | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+-    font-weight: var(--site-display-weight);
++    font-weight: 1000;
++    letter-spacing: var(--md-sys-typescale-display-medium-tracking);
++    letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+build exit 0
+rows exit 1
+        Tests  3 failed | 5 passed | 56 skipped (64)
+       × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1284ms
+       × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 847ms
+       × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 4727ms
+   Test Files  1 failed | 1 skipped (2)
+  AssertionError: /: expected '1000' to be '680' // Object.is equality
+  AssertionError: /spec/: expected NaN to be close to -0.02, received difference is NaN, but expected 0.0005
+
+## no fault | firefox
+build exit 0
+rows exit 0
+        Tests  8 passed | 56 skipped (64)
+   Test Files  1 passed | 1 skipped (2)
+
+## no fault | webkit
+build exit 0
+rows exit 0
+        Tests  8 passed | 56 skipped (64)
+   Test Files  1 passed | 1 skipped (2)
+
+## no fault | chromium
+build exit 0
+rows exit 0
+        Tests  11 passed | 53 skipped (64)
+   Test Files  2 passed (2)
