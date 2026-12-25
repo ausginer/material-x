@@ -70,6 +70,8 @@ const FilterChipConstructor: Composed<
  * @event change - Fired after `input`.
  */
 export default class FilterChip extends FilterChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useChipCore(this, filterChipTemplate, [filterStyles]);

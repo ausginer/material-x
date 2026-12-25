@@ -213,6 +213,7 @@ export function useTooltipBehavior(
   // `repo:RD-155` property 14). `describe` takes the records of the tooltip's
   // own writes, so each record that arrives here is of a write of the page's,
   // and a write of the tooltip's doesn't run `describe` again.
+  // oxlint-disable-next-line ydin/no-mutation-observer -- nothing else reports the page's writes on the anchor
   const anchorObserver = new MutationObserver(() => {
     readPageWrite();
     describe();

@@ -1,0 +1,122 @@
+
+import { it } from 'vitest';
+import { userEvent, commands } from 'vitest/browser';
+import { useRovingTabindex } from '../src/controllers/useRovingTabindex.ts';
+import { trackSlottedItems } from '../src/utils/slottedItems.ts';
+import { ControlledElement } from '../src/element.ts';
+let n = 0;
+function def(init: (h: any) => void) {
+  const name = 'zz-host-' + n++;
+  customElements.define(name, class extends ControlledElement { constructor() { super(); init(this); } });
+  return document.createElement(name);
+}
+const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+const say = (k: string, v: unknown) => commands.writeFile('zz-out/' + k + '.json', JSON.stringify(v));
+
+it('own item with slotted focusable', async () => {
+  let items: HTMLElement[] = [];
+  const el = def((h) => {
+    const root = h.attachShadow({ mode: 'open' });
+    root.innerHTML = '<div class=i id=a tabindex=0><slot name=a></slot></div><div class=i id=b tabindex=0><slot name=b></slot></div><div class=i id=c tabindex=0><slot name=c></slot></div>';
+    items = [...root.querySelectorAll('.i')] as HTMLElement[];
+    useRovingTabindex(h, () => items);
+  });
+  el.innerHTML = '<button slot=a>a</button><button slot=b>b</button><button slot=c>c</button>';
+  document.body.append(el);
+  await frame();
+  const t = () => items.map((i) => i.tabIndex).join();
+  const out: unknown[] = [t()];
+  (el.children[1] as HTMLElement).focus();
+  out.push('focus slotted in b', t(), items[1]!.matches(':focus-within'));
+  (el.children[2] as HTMLElement).focus();
+  out.push('focus slotted in c', t());
+  await userEvent.keyboard('{ArrowLeft}');
+  out.push('ArrowLeft', el.shadowRoot!.activeElement?.id, t());
+  await say('slotted-in-own', out);
+});
+
+it('own item with slotted focusable: Tab and update', async () => {
+  let items: HTMLElement[] = [];
+  let update!: () => void;
+  const el = def((h) => {
+    const root = h.attachShadow({ mode: 'open' });
+    root.innerHTML = '<div class=i id=a tabindex=0>a<slot name=a></slot></div><div class=i id=b tabindex=0>b<slot name=b></slot></div>';
+    items = [...root.querySelectorAll('.i')] as HTMLElement[];
+    update = useRovingTabindex(h, () => items);
+  });
+  el.innerHTML = '<button slot=a tabindex=-1>a</button><button slot=b tabindex=-1>b</button>';
+  const before = document.createElement('button'); before.id = 'before';
+  document.body.append(before, el);
+  await frame();
+  const out: unknown[] = [];
+  (el.children[1] as HTMLElement).focus();
+  await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+  out.push('after Shift+Tab', document.activeElement?.id || document.activeElement?.localName, el.shadowRoot!.activeElement?.id);
+  (el.children[1] as HTMLElement).focus();
+  const t0 = items.map((i) => i.tabIndex).join();
+  update(); await frame();
+  out.push('before and after the component asks', t0, items.map((i) => i.tabIndex).join());
+  await say('slotted-in-own-tab', out);
+});
+
+it('closed root and no root', async () => {
+  for (const mode of ['closed', 'none']) {
+    const out: unknown[] = [mode];
+    try {
+      const h: any = document.createElement(def(() => {}).localName);
+      const b = [document.createElement('button'), document.createElement('button')];
+      if (mode === 'closed') h.attachShadow({ mode: 'closed' }).append(...b);
+      useRovingTabindex(h, () => b);
+      out.push('no throw');
+    } catch (e) { out.push(String(e)); }
+    await say('root-' + mode, out);
+  }
+});
+
+it('removal of the focused item, own', async () => {
+  let items: HTMLElement[] = [];
+  let update!: () => void;
+  const ev: string[] = [];
+  const el = def((h) => {
+    const root = h.attachShadow({ mode: 'open' });
+    items = [0, 1, 2].map((i) => { const b = document.createElement('button'); b.id = 'i' + i; root.append(b); return b; });
+    update = useRovingTabindex(h, () => items.filter((i) => i.isConnected));
+    root.addEventListener('focusout', () => ev.push('focusout'));
+  });
+  document.body.append(el);
+  await frame();
+  items[1]!.focus();
+  items[1]!.remove();
+  const a = items.map((i) => i.tabIndex).join();
+  await frame();
+  const b = items.map((i) => i.tabIndex).join();
+  update();
+  await frame();
+  await say('remove-own', [ev, a, b, items.map((i) => i.tabIndex).join()]);
+});
+
+it('removal of the focused slotted item', async () => {
+  let update!: () => void;
+  const calls: string[] = [];
+  const ev: string[] = [];
+  const el = def((h) => {
+    const root = h.attachShadow({ mode: 'open' });
+    root.innerHTML = '<slot></slot>';
+    const get = trackSlottedItems(root.querySelector('slot')!, () => update());
+    update = useRovingTabindex(h, get);
+    root.addEventListener('focusout', () => ev.push('root'));
+    h.addEventListener('focusout', () => ev.push('host'));
+  });
+  const items = [0, 1, 2].map(() => el.appendChild(document.createElement('button')));
+  document.body.append(el);
+  await frame();
+  items[1]!.focus();
+  items[1]!.remove();
+  const a = items.map((i) => i.getAttribute('tabindex')).join();
+  await frame();
+  const b = items.map((i) => i.getAttribute('tabindex')).join();
+  items[2]!.focus();
+  items[2]!.slot = 'none';
+  await frame();
+  await say('remove-slotted', [ev, a, b, items.map((i) => i.getAttribute('tabindex')).join(), calls]);
+});

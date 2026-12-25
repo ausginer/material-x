@@ -68,6 +68,7 @@ export function useTextFieldARIA(
 
   // Both run after `useARIA`'s, which clear the description.
   useConnected(host, describe);
+  // oxlint-disable-next-line ydin/no-mutation-observer -- a second write of `ariaDescribedByElements` leaves the attribute as it was, which runs no attribute callback
   useMutationObserver(host, describe, {
     attributeFilter: ['aria-describedby'],
   });

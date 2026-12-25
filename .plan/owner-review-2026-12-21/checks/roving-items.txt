@@ -1,0 +1,137 @@
+Readings for repo:RD-230, by the architect, 2026-12-23, in slot b on
+core/roving-children-1 at c0c661a77, against the uncommitted prototype
+../prototypes/roving-items.patch.txt. Chromium only. The prototype names the slot
+reader useSlottedItems, in controllers/. The decision names it trackSlottedItems,
+in utils/.
+
+1. SIZE, Brotli bytes of size-limit's rows. Rows that aren't listed don't change.
+   "option": one function with a getItems option, reports acted on at once.
+   "split": the prototype as saved, with live items and the queued choice.
+
+                                        main          option           split
+button/button                           7992      7978 (-14)      7978 (-14)
+button/icon-button                      8314      8340 (+26)      8340 (+26)
+button/link-button                      7924      7976 (+52)      7976 (+52)
+button/link-icon-button                 8352       8360 (+8)       8360 (+8)
+button/switch-button                    8467      8519 (+52)      8519 (+52)
+button/switch-icon-button               9028      9008 (-20)      9008 (-20)
+button/split-button                    11625     11612 (-13)    11345 (-280)
+button-group/connected-button-group     5920      5951 (+31)     5611 (-309)
+chip/assist-chip                        4720      4733 (+13)      4733 (+13)
+chip/chip-set                           4067       4074 (+7)     3753 (-314)
+chip/filter-chip                        5263      5277 (+14)      5277 (+14)
+chip/input-chip                         5605      5625 (+20)      5625 (+20)
+chip/suggestion-chip                    4739      4751 (+12)      4751 (+12)
+list/list-item                          3496      3516 (+20)      3516 (+20)
+list/list-button-item                   7712       7714 (+2)       7714 (+2)
+list/list-link-item                     7927      7974 (+47)      7974 (+47)
+list/sortable-list                     10776     10733 (-43)     10733 (-43)
+search/search-view                      4644       4649 (+5)      4661 (+17)
+tabs/tabs                               3945      3972 (+27)     3662 (-283)
+tabs/tab                                5135      5148 (+13)      5148 (+13)
+tabs/link-tabs                          3544      3589 (+45)     3256 (-288)
+tabs/link-tab                           5169      5190 (+21)      5190 (+21)
+text-field/text-field                  12078     12102 (+24)     12102 (+24)
+toolbar/docked-toolbar                  3221      3205 (-16)     2885 (-336)
+toolbar/floating-toolbar                3688       3681 (-7)     3362 (-326)
+complete                               56559     56521 (-38)      56553 (-6)
+
+mx-split-button imports the connected group, so its row carries that one's change.
+
+2. STYLE READS (probes/roving-items-count.browser.test.ts.txt): the calls of
+getComputedStyle while a page sets the attribute on every second item in one task,
+and until two frames later. The prototype also stops at the first item that can take
+focus, where main reads the style of every item without the attribute. So one queued
+choice makes one read here, and main's one choice makes as many as items are left.
+
+main
+mx-chip-set hidden 5/10: 0 in the task, 5 in all
+mx-chip-set disabled 5/10: 0 in the task, 5 in all
+mx-chip-set hidden 25/50: 0 in the task, 25 in all
+mx-chip-set disabled 25/50: 0 in the task, 25 in all
+mx-chip-set hidden 100/200: 0 in the task, 100 in all
+mx-chip-set disabled 100/200: 0 in the task, 100 in all
+mx-docked-toolbar hidden 5/10: 0 in the task, 5 in all
+mx-docked-toolbar disabled 5/10: 0 in the task, 5 in all
+mx-docked-toolbar hidden 25/50: 0 in the task, 25 in all
+mx-docked-toolbar disabled 25/50: 0 in the task, 25 in all
+mx-docked-toolbar hidden 100/200: 0 in the task, 100 in all
+mx-docked-toolbar disabled 100/200: 0 in the task, 100 in all
+mx-connected-button-group hidden 5/10: 0 in the task, 5 in all
+mx-connected-button-group disabled 5/10: 0 in the task, 5 in all
+mx-connected-button-group hidden 25/50: 0 in the task, 25 in all
+mx-connected-button-group disabled 25/50: 0 in the task, 25 in all
+mx-connected-button-group hidden 100/200: 0 in the task, 100 in all
+mx-connected-button-group disabled 100/200: 0 in the task, 100 in all
+
+split, each report acted on at once
+mx-chip-set hidden 5/10: 5 in the task, 5 in all
+mx-chip-set disabled 5/10: 5 in the task, 5 in all
+mx-chip-set hidden 25/50: 25 in the task, 25 in all
+mx-chip-set disabled 25/50: 25 in the task, 25 in all
+mx-chip-set hidden 100/200: 100 in the task, 100 in all
+mx-chip-set disabled 100/200: 100 in the task, 100 in all
+mx-docked-toolbar hidden 5/10: 5 in the task, 5 in all
+mx-docked-toolbar disabled 5/10: 5 in the task, 5 in all
+mx-docked-toolbar hidden 25/50: 25 in the task, 25 in all
+mx-docked-toolbar disabled 25/50: 25 in the task, 25 in all
+mx-docked-toolbar hidden 100/200: 100 in the task, 100 in all
+mx-docked-toolbar disabled 100/200: 100 in the task, 100 in all
+mx-connected-button-group hidden 5/10: 5 in the task, 5 in all
+mx-connected-button-group disabled 5/10: 5 in the task, 5 in all
+mx-connected-button-group hidden 25/50: 25 in the task, 25 in all
+mx-connected-button-group disabled 25/50: 25 in the task, 25 in all
+mx-connected-button-group hidden 100/200: 100 in the task, 100 in all
+mx-connected-button-group disabled 100/200: 100 in the task, 100 in all
+
+split, one queued choice
+mx-chip-set hidden 5/10: 0 in the task, 1 in all
+mx-chip-set disabled 5/10: 0 in the task, 1 in all
+mx-chip-set hidden 25/50: 0 in the task, 1 in all
+mx-chip-set disabled 25/50: 0 in the task, 1 in all
+mx-chip-set hidden 100/200: 0 in the task, 1 in all
+mx-chip-set disabled 100/200: 0 in the task, 1 in all
+mx-docked-toolbar hidden 5/10: 0 in the task, 1 in all
+mx-docked-toolbar disabled 5/10: 0 in the task, 1 in all
+mx-docked-toolbar hidden 25/50: 0 in the task, 1 in all
+mx-docked-toolbar disabled 25/50: 0 in the task, 1 in all
+mx-docked-toolbar hidden 100/200: 0 in the task, 1 in all
+mx-docked-toolbar disabled 100/200: 0 in the task, 1 in all
+mx-connected-button-group hidden 5/10: 0 in the task, 1 in all
+mx-connected-button-group disabled 5/10: 0 in the task, 1 in all
+mx-connected-button-group hidden 25/50: 0 in the task, 1 in all
+mx-connected-button-group disabled 25/50: 0 in the task, 1 in all
+mx-connected-button-group hidden 100/200: 0 in the task, 1 in all
+mx-connected-button-group disabled 100/200: 0 in the task, 1 in all
+
+3. TIME (probes/roving-items-time.browser.test.ts.txt), the same change, median of
+9, from the first write to the end of the microtasks. The machine was shared with
+other sessions, and repeats of main read 15, 71 and 62 ms for the same case
+(mx-docked-toolbar, disabled, 100 of 200). No decision rests on these times.
+
+mx-chip-set, hidden 100/200: main 3.5 ms; at once 27.1 ms, and 9.8 ms with a choice
+that stops at the first item; queued 4.0 and 4.9 ms.
+
+4. THE TABS (the second test of the same probe). A scrollable bar of 30 tabs, tab
+20 selected, the bar scrolled back to 0, then the tab hidden and shown.
+bar.scrollLeft and the tab stop after each:
+
+the prototype:
+  READ TABS ["revealed",true,"hidden",0,[0],"shown",0,[20],"again",true]
+main:
+  READ TABS ["revealed",true,"hidden",0,[0],"shown",0,[20],"again",true]
+the prototype with every report of a selected tab taken as a new selection:
+  READ TABS ["revealed",true,"hidden",0,[0],"shown",1309,[20],"again",true]
+
+5. THE EXISTING ROWS on the prototype.
+core, tests/controllers/useRovingTabindex.browser.test.ts, with its fixture moved
+to the two functions: 174 of 177 pass. The three that fail read the tab stop in the
+task of the component's signal:
+  should fall back to the first enabled item when neither value nor active item is usable
+  should move the tab stop to the first item when the host value stops matching and focus chose none
+  should move the tab stop to the new current item at once
+material-x, projects browser and spec, tests/{tabs,toolbar,chip,button-group,list,
+search,button}, axe and traits-baseline: 3695 of 3696 pass. The one that fails is the
+traits-baseline snapshot, which gains "hidden" on 12 elements.
+material-x's typecheck passes. Not run on the final form: core's typecheck, the node
+and visual projects, lint, Firefox and WebKit.

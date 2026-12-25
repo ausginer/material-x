@@ -124,7 +124,7 @@ export function useChipBehavior(
     }),
   });
 
-  useChildContext(
+  const notify = useChildContext(
     host,
     chipContext,
     {
@@ -138,4 +138,6 @@ export function useChipBehavior(
       },
     },
   );
+
+  useAttributes(host, { disabled: notify, hidden: notify });
 }

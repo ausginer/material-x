@@ -105,6 +105,8 @@ const InputChipConstructor: Composed<
  *   and isn't cancelable. The chip doesn't remove itself.
  */
 export default class InputChip extends InputChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useCore(
