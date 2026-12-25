@@ -24,7 +24,8 @@ The stories are under **Scroll field (prototype P1)**. The command was run on 20
 | What he tried | His evaluation |
 | --- | --- |
 | **How Far A Fling Goes,** with a finger on his Android phone | A fling goes 81 to 97 numbers in about 2800ms, by the lines that the story prints. It feels right to him, without a reservation |
-| **End And Loop, Weight,** on the phone | Fine in general. At the end of the list he would like a small spring, as a page has that is scrolled to its end. It is a task of its own, [#1129](https://github.com/ausginer/material-x/issues/1129), and doesn't hold the element |
+| **End And Loop, Weight,** on the phone | Fine in general. At the end of the list he would like a small spring, as a page has that is scrolled to its end. In Brave on the same phone the field has it, from the browser, and in Firefox, where he looked first, it has none. That settles it for him ([#1129](https://github.com/ausginer/material-x/issues/1129)) |
+| **Weight,** in Firefox on the phone, inside Storybook's interface | As the field reaches 30.0 it sometimes jumps to 41.0. A bug, whose [cause](scroll-field-plan.md#the-jump-back-in-firefox) is known. Production must not have it |
 | **The mouse and the keyboard** | Fine. One doubt, and no request for a change: the wheel seems to have a little less inertia than he expects |
 
 The relayed evaluation names no browser, mouse or trackpad, and doesn't go through points 5 to 7 below one by one. The doubt about the wheel is read in the plan's [last step after a wheel](scroll-field-plan.md#the-last-step-after-a-wheel).
@@ -209,6 +210,8 @@ So it adds 3,573 bytes to the whole library. The repair is 247 of the entry's by
 
 ## Known defects
 
+- **In Firefox with a finger, the field can jump back to a number that the user has scrolled away from,** after two or more quick flicks ([the cause](scroll-field-plan.md#the-jump-back-in-firefox)).
+- **In Firefox, a notch that comes just after the field's last step began can be lost** ([the cause](scroll-field-plan.md#a-notch-during-the-last-step)). Production must not lose it.
 - **A notch that comes while the field goes to its number can lose a part of its way:** 12 notches at 315ms apart went 24 numbers of 27.7 in Chromium, with Playwright's wheel. No defect, by the decision of 2026-12-25 ([why](#the-owners-evaluation)).
 - **Slow notches are movements of their own:** a stand of more than 200ms between two can give a `change` each. In Chromium, 40 notches about 220ms apart gave 4, where they gave 1 before the repair. Up to 183ms apart, one movement gives one `change` in the three engines. Accepted on 2026-12-25 ([why](#the-owners-evaluation)).
 - A page's listener in the capture phase above the field also gets the text field's and the range's own `input`, before the value changes and also for a refused character.

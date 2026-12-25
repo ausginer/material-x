@@ -1,0 +1,96 @@
+P1 at d94d466f1
+## one fling | from 72 | value 34.5, at row 9.00 (34.5)
+0 touchstart 84.0 72
+38-38 1 scrolls 80.3/70 -> 80.3/70 gap 0
+40 touchend 80.3 70
+56-3314 162 scrolls 74.9/67.5 -> 8.6/34.5 gap 43
+3347 scrollend 8.6 34.5
+3347 SCROLLTO 9.00 smooth at 8.6
+3381-3798 26 scrolls 8.6/34.5 -> 9.0/34.5 gap 18
+3814 scrollend 9.0 34.5
+4000 change 34.5
+## one fling, the page busy for 700ms | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+33-33 1 scrolls 79.7/70 -> 79.7/70 gap 0
+38 touchend 79.7 70
+58-317 16 scrolls 73.2/66.5 -> 37.9/49 gap 39
+336 busy 700
+1045-1045 1 scrolls 0.0/30 -> 0.0/30 gap 0
+1238 change 30
+1611 scrollend 0.0 30
+## two flings, 300ms apart | from 72 | value 50.5, at row 41.00 (50.5)
+0 touchstart 84.0 72
+33-33 1 scrolls 80.3/70 -> 80.3/70 gap 0
+34 touchend 80.3 70
+48-347 15 scrolls 79.0/69.5 -> 41.0/50.5 gap 37
+347 scrollend 41.0 50.5
+347 SCROLLTO 41.00 smooth at 41.0
+361 scrollend 41.0 50.5
+381-511 7 scrolls 29.6/50.5 -> 0.0/50.5 gap 35
+719 SCROLLTO 41.00 instant at 0.0
+719 change 50.5
+727-727 1 scrolls 41.0/50.5 -> 41.0/50.5 gap 0
+727 scrollend 41.0 50.5
+747 scrollend 41.0 50.5
+## two flings, 700ms apart | from 72 | value 42.5, at row 25.00 (42.5)
+0 touchstart 84.0 72
+28-28 1 scrolls 81.5/71 -> 81.5/71 gap 0
+34 touchend 81.5 71
+44-741 32 scrolls 79.0/69.5 -> 24.8/42.5 gap 40
+741 scrollend 24.8 42.5
+741 SCROLLTO 25.00 smooth at 24.8
+757 scrollend 24.8 42.5
+778-850 4 scrolls 16.4/42.5 -> 0.0/42.5 gap 37
+1065 SCROLLTO 25.00 instant at 0.0
+1066 change 42.5
+1068-1068 1 scrolls 25.0/42.5 -> 25.0/42.5 gap 0
+1068 scrollend 25.0 42.5
+1092 scrollend 25.0 42.5
+## three flings, 150ms apart | from 72 | value 58, at row 56.00 (58)
+0 touchstart 84.0 72
+31-31 1 scrolls 80.3/70 -> 80.3/70 gap 0
+34 touchend 80.3 70
+44-180 7 scrolls 79.0/69.5 -> 56.5/58 gap 33
+194 scrollend 56.5 58
+194 SCROLLTO 56.00 smooth at 56.5
+208 scrollend 56.5 58
+229-378 8 scrolls 46.6/58 -> 12.1/58 gap 33
+378 scrollend 12.1 58
+394-428 3 scrolls 9.6/58 -> 0.0/58 gap 17
+633 SCROLLTO 56.00 instant at 0.0
+635 change 58
+644-644 1 scrolls 56.0/58 -> 56.0/58 gap 0
+644 scrollend 56.0 58
+659 scrollend 56.0 58
+
+The same flings, 6 of each, with the smooth scrolls of the field dropped: where the scrolling got to
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 46.00 smooth at 46.2
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 32.00 smooth at 32.4
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 46.00 smooth at 46.2
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 35.00 smooth at 34.8
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 47.00 smooth at 46.9
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 30.00 smooth at 29.9
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 48.00 smooth at 47.7
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 34.00 smooth at 34.1
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 46.00 smooth at 45.7
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 33.00 smooth at 32.9
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 47.00 smooth at 47.0
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | SCROLLTO 33.00 smooth at 33.4
+
+P1 with a correction tried in a copy
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 300ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+two flings, 500ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+one fling | from 72 | value 51.5, at row 43.00 (51.5) | lowest 43 | SCROLLTO 43.00 smooth at 43.3
+one hard fling | from 72 | value 43.5, at row 27.00 (43.5) | lowest 26.6 | SCROLLTO 27.00 smooth at 26.6
+three flings, 150ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
+three flings, 150ms | from 72 | value 30, at row 0.00 (30) | lowest 0 | 
