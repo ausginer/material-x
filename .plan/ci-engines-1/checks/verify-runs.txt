@@ -1,0 +1,56 @@
+The architect's reading of 2026-12-25, with probes/verify-runs.ts, whose output
+follows for two periods. Minutes are the time on the clock of the jobs, at the
+last attempt of each run.
+
+$ node .plan/ci-engines-1/probes/verify-runs.ts 2026-12-24T00:00:00Z 2026-12-25T19:30:00Z
+2026-12-24T00:00:00Z to 2026-12-25T19:30:00Z: 218 runs of verify
+pull_request: 148 runs (3 running, 102 success, 34 cancelled, 6 failure, 3 skipped), 7192 minutes of jobs, 3981 of them in firefox and webkit
+merge_group: 36 runs (1 running, 35 success), 3635 minutes of jobs, 2179 of them in firefox and webkit
+push: 34 runs (34 success), 3582 minutes of jobs, 2076 of them in firefox and webkit
+workflow_dispatch: 0 runs (), 0 minutes of jobs, 0 of them in firefox and webkit
+all events: 14408 minutes
+firefox and webkit on pull_request: 27.6 % of all
+firefox and webkit on merge_group: 15.1 % of all
+firefox and webkit on push: 14.4 % of all
+firefox and webkit on workflow_dispatch: 0.0 % of all
+
+failed runs whose failed test jobs are only firefox or webkit:
+
+push runs on main: 34, of which 34 have a successful merge_group run in the period on the same commit. That run's last change came 3 s before the push run at the least, and 28 s in the median
+
+$ node .plan/ci-engines-1/probes/verify-runs.ts 2026-12-16T00:00:00Z 2026-12-25T19:30:00Z
+2026-12-16T00:00:00Z to 2026-12-25T19:30:00Z: 1032 runs of verify
+pull_request: 722 runs (3 running, 470 success, 199 cancelled, 40 failure, 10 skipped), 32710 minutes of jobs, 18707 of them in firefox and webkit
+merge_group: 164 runs (154 success, 10 failure), 14994 minutes of jobs, 9292 of them in firefox and webkit
+push: 146 runs (140 success, 6 failure), 13915 minutes of jobs, 8243 of them in firefox and webkit
+workflow_dispatch: 0 runs (), 0 minutes of jobs, 0 of them in firefox and webkit
+all events: 61619 minutes
+firefox and webkit on pull_request: 30.4 % of all
+firefox and webkit on merge_group: 15.1 % of all
+firefox and webkit on push: 13.4 % of all
+firefox and webkit on workflow_dispatch: 0.0 % of all
+
+failed runs whose failed test jobs are only firefox or webkit:
+2026-12-23T17:10:34Z pull_request 51390836538 repo/site-shape-row-1: firefox failure
+2026-12-23T09:50:23Z pull_request 51302212041 material-x/tooltip-return-1: firefox failure
+2026-12-20T18:41:49Z pull_request 50664702353 repo/site-tabs-1: webkit failure
+2026-12-20T16:19:02Z pull_request 50649349516 repo/site-logo-frame-1: webkit failure
+2026-12-20T16:11:09Z pull_request 50648518970 repo/site-wait-paint-1: webkit failure
+2026-12-20T15:13:08Z pull_request 50642276513 repo/site-logo-frame-1: webkit failure
+2026-12-19T19:14:47Z pull_request 50528481194 repo/site-fab-directions-1: webkit failure, firefox failure
+2026-12-19T18:34:54Z pull_request 50524374941 repo/site-fab-directions-1: firefox failure, webkit failure
+2026-12-17T09:21:41Z pull_request 50019604562 material-x/manifest-inputmode-1: firefox failure
+2026-12-16T13:11:11Z pull_request 49804543505 material-x/menu-placement-1: webkit failure
+2026-12-16T08:11:56Z pull_request 49750836734 repo/site-home-1: webkit failure
+2026-12-23T18:26:29Z merge_group 51406535985 gh-readonly-queue/main/pr-1046-c4fa0c922ab4c77b15f3a54082189d721c258548: firefox failure
+2026-12-23T12:23:00Z merge_group 51331236730 gh-readonly-queue/main/pr-1005-ed73d0c2467f08cbcd94bc365ef1f5a9e2d21284: webkit failure
+2026-12-23T10:38:53Z merge_group 51311568067 gh-readonly-queue/main/pr-990-be900149dbe4a9a6d596aafd544e225c66ed170a: webkit failure
+2026-12-20T14:35:38Z merge_group 50638277550 gh-readonly-queue/main/pr-890-a6e4a4d187a1dab1d4e156cc7274ea4d89e93eec: webkit failure
+2026-12-20T09:15:50Z merge_group 50606428036 gh-readonly-queue/main/pr-829-c246f4efed01b5ca0722d416e6109ff444166391: webkit failure
+2026-12-17T08:18:49Z merge_group 50008789572 gh-readonly-queue/main/pr-806-3b6e7392788d6beab05b4223f4380ed6650256db: firefox failure
+2026-12-22T12:51:33Z push 51062068386 main: webkit failure
+2026-12-22T09:15:15Z push 51019772223 main: webkit failure
+2026-12-16T18:28:08Z push 49872142610 main: firefox failure
+2026-12-16T18:08:57Z push 49868044340 main: firefox failure
+
+push runs on main: 146, of which 146 have a successful merge_group run in the period on the same commit. That run's last change came 3 s before the push run at the least, and 27 s in the median
