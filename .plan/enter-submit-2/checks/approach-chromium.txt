@@ -1,0 +1,47 @@
+===== chromium =====
+native button: change, click at button, submit by button#b {"t":"a"}
+native button, two fields: change, click at button, submit by button#b {"t":""}
+mx-button: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":"a"}
+mx-button, two fields: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":""}
+mx-icon-button: change, click at mx-icon-button, click at mx-icon-button, submit by mx-icon-button#i {"t":"a"}
+mx-button submit after a type=button and a reset: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":"a"}
+mx-button of an unknown type: change, click at mx-button, click at mx-button, submit by mx-button {"t":"a"}
+mx-button before a button: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":"a"}
+disabled button: change
+disabled mx-button: change
+mx-button of a disabled group: change, click at mx-button
+mx-button of a disabled fieldset: change
+split button: change
+no button: change, submit by nothing {"t":"a"}
+no button, two: change
+no button, and a native input: change
+no button, and a checkbox, a textarea and a multiline: change, submit by nothing {"t":"a"}
+image, then a button: change, click at button, submit by button#b {"t":"a"}
+a button outside with form=: change, submit by mx-button#out {"t":"a"}
+keydown prevented on the form: nothing
+keypress prevented on the window: nothing
+keydown and keypress stopped on the form: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":"a"}
+Shift+Enter: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":"a"}
+Control+Enter: nothing
+Alt+Enter: nothing
+Meta+Enter: nothing
+invalid field: change, click at mx-button, click at mx-button
+readonly: click at mx-button, click at mx-button, submit by mx-button#m {"t":""}
+multiline: nothing
+slider: nothing
+typed email, wrong: change, click at mx-button, click at mx-button, submit by mx-button#m {"t":"a"}
+native input beside a native text, no button: change
+native input beside a native search, no button: change
+native input beside a native tel, no button: change
+native input beside a native url, no button: change
+native input beside a native email, no button: change
+native input beside a native password, no button: change
+native input beside a native number, no button: change
+native input beside a native date, no button: change, submit by nothing {}
+native input beside a native month, no button: change, submit by nothing {}
+native input beside a native week, no button: change, submit by nothing {}
+native input beside a native time, no button: change, submit by nothing {}
+native input beside a native datetime-local, no button: change, submit by nothing {}
+native input beside a native color, no button: change, submit by nothing {}
+native input beside a native range, no button: change, submit by nothing {}
+native input beside a native file, no button: change, submit by nothing {}
