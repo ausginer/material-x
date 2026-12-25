@@ -18,6 +18,7 @@ The step in `handoff.md` is in the same pull request as the recipe, as the coord
 - **`.ts`, `.css.ts`, `.css` and `.html` files are all read,** the CSS inside a `.css.ts` module and a template too. `.mdx` isn't.
 - **A test file is read when it is named.** In a scan of all of `packages/`, tests are skipped.
 - **With no opt-out, each command starts a second `node` process,** which outlives the command and tries to reach the network. With `{ "telemetry": false }` in `.mwgrc` at the root, no such process starts and no internet socket opens, from the root or from a package's directory.
+- **78 of the 217 guides print `npx` commands,** 234 in all, and each one reads another guide at `@latest` ([readings](checks/guide-commands.txt)). `aube exec` prints 114 of the 121 guides that they name. For the other 7 it prints a request to opt in to volatile features, with one more `npx` command.
 
 ## The work
 
@@ -35,4 +36,5 @@ The step in `handoff.md` is in the same pull request as the recipe, as the coord
 | 2 | The recipe finds a planted pattern in a `.ts`, a `.css.ts`, a `.css` and a `.html` file, and in a directory. It exits with 0 |
 | 2, 6 | Under [`telemetry.sh`](probes/telemetry.sh), the recipe and the step's command for a guide start no second `node` process and open no internet socket. **Mutation:** without `.mwgrc`, both do |
 | 3, 7 | The step's commands run as they are written |
+| 7 | Under [`guide-commands.mjs`](probes/guide-commands.mjs.txt), the step's command prints each guide that an `npx` command in a guide names, or asks to opt in |
 | 5 | No workflow and no other recipe names `legacy-scan` |
