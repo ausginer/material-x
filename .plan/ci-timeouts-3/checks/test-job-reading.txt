@@ -1,0 +1,130 @@
+The test jobs' durations in the 30 latest runs of `verify` in full mode whose three test jobs have ended,
+every event, read by the implementer at 2026-12-25T19:22:56Z. `verify.yml` at `9dd1db0b5` gives `chromium` 44
+minutes (2640 s), `firefox` 56 (3360 s) and `webkit` 31 (1860 s).
+
+The runs:   gh api "repos/ausginer/material-x/actions/workflows/verify.yml/runs?per_page=100", newest first
+Each run:   gh api "repos/ausginer/material-x/actions/runs/<id>/jobs?filter=all&per_page=100"
+            a job's duration is completed_at - started_at, in seconds, for each attempt.
+The newest run counted is 51829853420, the oldest 51811497325. A run counts when each of its three
+test jobs started and none was queued or running at the reading. The other 21 runs from 51835541702 down
+to the oldest one counted are left out:
+
+- 8 had a test job in progress:
+  51834210933 51833780308 51833086596 51833083396 51832415246 51830445941 51830443763
+  51829015364
+- 13 had no test job that started, because they were skipped or cancelled before that:
+  51835541702 51832242856 51828834224 51828166726 51827563759 51825833731 51824959246
+  51824861881 51824861299 51822264375 51821908642 51821422672 51812042910
+
+The jobs that had ended in the runs in progress wouldn't change a limit. One of these runs is 51829015364,
+whose `webkit` was cancelled at its limit in attempt 1, at 1866 s, and was running again in attempt 2.
+
+`chromium`, every attempt, longest first:
+
+run          event         attempt  conclusion  seconds
+51818771510  pull_request  1        success     2140
+51819915334  pull_request  1        success     2077
+51822070708  pull_request  1        success     2067
+51824215264  push          1        success     2065
+51827097780  merge_group   1        success     2062
+51821181354  pull_request  1        success     2059
+51819506482  push          1        success     2059
+51811497325  pull_request  1        success     2058
+51814556954  pull_request  1        success     2046
+51824217737  merge_group   1        success     2045
+51819509822  merge_group   1        success     1971
+51817376215  pull_request  1        failure     1912
+51819523030  pull_request  1        success     1904
+51829245929  pull_request  1        success     1853
+51827095343  push          1        success     1822
+51815507878  pull_request  1        success     1802
+51814334605  push          1        success     1775
+51829154007  pull_request  1        success     1756
+51812960264  pull_request  1        failure     1749
+51825845946  pull_request  1        success     1748
+51814338120  merge_group   1        success     1739
+51813654821  push          1        success     1731
+51818320342  merge_group   1        success     1730
+51829853420  pull_request  1        cancelled   1716
+51823249407  pull_request  1        success     1696
+51813658948  merge_group   1        success     1691
+51818318250  push          1        success     1673
+51814680789  pull_request  1        success     1662
+51825890090  pull_request  1        cancelled   713
+51812173936  pull_request  1        cancelled   186
+
+`firefox`, every attempt, longest first:
+
+run          event         attempt  conclusion  seconds
+51817376215  pull_request  1        failure     2590
+51825845946  pull_request  1        success     2518
+51819509822  merge_group   1        success     2501
+51827095343  push          1        success     2495
+51819915334  pull_request  1        success     2494
+51811497325  pull_request  1        success     2490
+51829245929  pull_request  1        success     2461
+51814556954  pull_request  1        success     2456
+51823249407  pull_request  1        success     2426
+51824217737  merge_group   1        success     2404
+51818320342  merge_group   1        success     2345
+51819506482  push          1        success     2343
+51822070708  pull_request  1        success     2245
+51818771510  pull_request  1        success     2245
+51824215264  push          1        success     2226
+51819523030  pull_request  1        success     2224
+51813658948  merge_group   1        success     2221
+51821181354  pull_request  1        success     2220
+51827097780  merge_group   1        success     2202
+51814680789  pull_request  1        success     2183
+51813654821  push          1        success     2183
+51815507878  pull_request  1        success     2182
+51814338120  merge_group   1        success     2177
+51814334605  push          1        success     2173
+51829154007  pull_request  1        success     2169
+51818318250  push          1        success     2168
+51812960264  pull_request  1        cancelled   2127
+51829853420  pull_request  1        cancelled   1617
+51825890090  pull_request  1        cancelled   887
+51812173936  pull_request  1        cancelled   117
+
+`webkit`, every attempt, longest first:
+
+run          event         attempt  conclusion  seconds
+51829154007  pull_request  1        success     1653
+51811497325  pull_request  1        success     1652
+51829853420  pull_request  1        success     1597
+51821181354  pull_request  1        success     1595
+51813654821  push          1        success     1586
+51814556954  pull_request  1        success     1525
+51813658948  merge_group   1        success     1507
+51818771510  pull_request  1        success     1491
+51829245929  pull_request  1        success     1486
+51819506482  push          1        success     1472
+51824215264  push          1        success     1450
+51814338120  merge_group   1        success     1445
+51823249407  pull_request  1        success     1420
+51819523030  pull_request  1        success     1404
+51819915334  pull_request  1        success     1361
+51819509822  merge_group   1        success     1357
+51827097780  merge_group   1        success     1353
+51824217737  merge_group   1        success     1349
+51822070708  pull_request  1        success     1345
+51815507878  pull_request  1        success     1345
+51818320342  merge_group   1        success     1342
+51825845946  pull_request  1        success     1341
+51814680789  pull_request  1        success     1341
+51818318250  push          1        success     1340
+51814334605  push          1        success     1338
+51827095343  push          1        success     1336
+51817376215  pull_request  1        failure     1335
+51812960264  pull_request  1        success     1334
+51825890090  pull_request  1        cancelled   977
+51812173936  pull_request  1        cancelled   155
+
+The longest successful job of each test job, and the limit it gives: twice its duration, rounded up
+to a whole minute. The least limit is the one that #480 r2 requires.
+
+job        seconds  run          2 x seconds  timeout-minutes  least limit
+chromium   2140     51818771510  4280         72               72
+firefox    2518     51825845946  5036         84               84
+webkit     1653     51829154007  3306         56               56
