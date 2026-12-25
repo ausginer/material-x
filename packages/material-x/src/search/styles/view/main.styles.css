@@ -277,10 +277,10 @@
     }
   }
 
-  /* WebKit starts a backdrop's transition from `@starting-style` again after
-   * it ends, so the scrim would fade in twice. An animation runs once. The
-   * transition stays where a closing view is drawn, because it turns back from
-   * where it is. */
+  /* In WebKit, this view's scrim starts its transition from `@starting-style`
+   * again after it ends, and so fades in more than once. An animation runs
+   * once. The transition stays where a closing view is drawn, because it turns
+   * back from where it is. */
   @supports not (overlay: auto) {
     .host[open]::backdrop {
       animation: fade-in var(--_enter-duration) var(--_enter-easing);
