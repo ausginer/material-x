@@ -36,7 +36,7 @@ const FIXTURE_SCOPE = '@fixture/';
 export function loader(
   files: Readonly<Record<string, string>> = {},
 ): ModuleLoader {
-  return {
+  const host: ModuleLoader = {
     resolve: (specifier, importer) => {
       if (specifier.startsWith('.')) {
         return Promise.resolve(
@@ -64,9 +64,13 @@ export function loader(
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     resolveTypes: typesResolver(),
     bundledSpecifier: () => null,
+    gives: async (specifier, id, importer) =>
+      (await host.resolve(specifier, importer)) === id,
     isExternal: () => false,
     externalSpecifier: () => Promise.resolve(null),
   };
+
+  return host;
 }
 
 /** One module after both plugin steps. */

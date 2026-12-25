@@ -1,0 +1,18 @@
+# One mutation of packages/vite-traits-plugin/src at a time, and the plugin's whole suite, which had 1029 rows then.
+
+- links followed for every trait member: Tests  2 failed | 1027 passed (1029) | × should be no entry of the optimizer when the component has its own member in place of the one that reads it ; × should fail no library build when the component has its own member in place of the one that reads it
+- dev server asks the host: Tests  2 failed | 1027 passed (1029) | × should compose core's Nameable, whose module reads another of core's ; × should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
+- no outside tracking: Tests  12 failed | 1017 passed (1029) | × should fail with trait-unresolved with rolldown when the library leaves pkg external and has another version of dep ; × should fail with trait-unresolved with tsdown when the library leaves pkg external and has another version of dep
+- an importer in the build does not count: Tests  2 failed | 1027 passed (1029) | × should not keep the component from a module of a trait that it also names itself, in the list [typeof Named, ...List] ; × should not keep the component from a module of a trait that it also names itself, in the list [...List, typeof Named]
+- external by another specifier counts as bundled: Tests  1029 passed (1029) | Tests  1029 passed (1029)
+- external module bundled by the specifier: Tests  1 failed | 1028 passed (1029) | × should fail with trait-unresolved for a listed trait whose module the build doesn't leave out ; Tests  1 failed | 1028 passed (1029)
+- candidate not compared: Tests  71 failed | 958 passed (1029) | × should be imported by its name for a listed trait that its own import map names ; × should be imported by its name for a listed trait that its own import map names
+- candidate never used: Tests  4 failed | 992 passed | 33 skipped (1029) | × should compose core's Nameable, whose module reads another of core's ; × should be written as it is with rolldown when it gives the component the same module
+- path in place of an external specifier: Tests  66 failed | 963 passed (1029) | × should be imported by its name for a trait of a list in the trait's module ; × should be imported by its name for a trait of a list in another module
+- a listed specifier kept whoever writes it: Tests  37 failed | 992 passed (1029) | × should be imported by its name for a listed trait that its own import map names ; × should be imported by its name for a listed trait that its own import map names
+- no entry for a linked module: Tests  22 failed | 1007 passed (1029) | × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has ; × should link a trait that the module of the package's tuple alias declares to the copy
+- an entry for a query: Tests  1 failed | 1028 passed (1029) | × should be served from the file that pkg gets ; Tests  1 failed | 1028 passed (1029)
+- no query on a path: Tests  2 failed | 1027 passed (1029) | × should give the component the text that pkg gets in Vite's application build ; × should be served from the file that pkg gets
+
+# The one that no row caught removed the condition "the host bundles what the candidate gives" for a module that the build bundles.
+# It is redundant: the id of what the host leaves external isn't the file's path in these builds. The condition is removed.

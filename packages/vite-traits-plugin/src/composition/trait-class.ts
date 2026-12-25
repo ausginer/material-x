@@ -105,8 +105,8 @@ export type Resolver = Readonly<{
   consumerId: string;
   loader: ModuleLoader;
   ctxCache: Map<string, ModuleCtx>;
-  /** Per origin module: its relative import specifiers, rebased onto a package. */
-  rebaseCache: Map<string, ReadonlyMap<string, string | null>>;
+  /** The consumer's specifier for each import, by its module and specifier. */
+  importCache: Map<string, Promise<string | null>>;
   /** Modules the analysis read, for watch tracking. */
   dependencies: Set<string>;
 }>;
@@ -146,106 +146,183 @@ export async function declaresClass(
   ).has(name);
 }
 
+/** The query of a specifier, such as `?raw`, which its module's id doesn't have. */
+function queryOf(specifier: string): string {
+  return /\?.*$/u.exec(specifier)?.[0] ?? '';
+}
+
+/** The path of module `id` from the consumer, as a specifier. */
+function pathSpecifier(r: Resolver, id: string): string {
+  const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
+
+  return path.startsWith('.') ? path : `./${path}`;
+}
+
 /**
- * The specifier the consumer imports module `originId` through: empty for the
- * consumer itself, a package specifier as it is, the package's own specifier for
- * a module of an external package, the name of the host's bundled copy when it
- * serves the module from one, and otherwise a path from the consumer.
+ * The specifier that gives the consumer module `id` itself, and not another
+ * version of it: the name of the host's bundled copy when it serves the module
+ * from one, `candidate` when it gives the module, the package's own specifier
+ * for a module that the build doesn't bundle, and otherwise its path. `null`
+ * when no specifier gives a module that the build doesn't bundle.
  *
- * Trait `name` of an external package that no such specifier reaches fails at
- * `pos`, an offset in the consumer: a path would bundle a second copy of it.
+ * @param query - The query that the import has. The host makes a module of its
+ *   own for one, from the package's file.
+ */
+async function moduleSpecifier(
+  r: Resolver,
+  id: string,
+  candidate: string | null,
+  query = '',
+): Promise<string | null> {
+  const bundled = query ? null : r.loader.bundledSpecifier(id);
+  if (bundled) {
+    return bundled;
+  }
+  if (candidate && (await r.loader.gives(candidate, id, r.consumerId))) {
+    return candidate;
+  }
+
+  return r.loader.isExternal(id)
+    ? await r.loader.externalSpecifier(id, r.consumerId)
+    : pathSpecifier(r, id) + query;
+}
+
+/**
+ * The specifier the consumer imports trait `name`'s module `originId` through:
+ * empty for the consumer itself, the consumer's own package specifier as it is,
+ * and otherwise as {@link moduleSpecifier} gives it.
+ *
+ * A trait that no specifier reaches, where the build doesn't bundle its module,
+ * fails at `pos`, an offset in the consumer.
+ *
+ * @param rawSpecifier - The specifier of the import that names the trait. Empty
+ *   for a trait that the module of the list declares.
+ * @param origin - The import that reaches `originId`. `undefined` only for the
+ *   consumer itself.
  */
 export async function consumerSpecifier(
   r: Resolver,
   originId: string,
   rawSpecifier: string,
+  origin: ImportOrigin | undefined,
   name: string,
   pos: number,
 ): Promise<string> {
   if (originId === r.consumerId) {
     return '';
   }
-  // A module of the package names another one by no specifier, by a path or
-  // through its manifest's `imports`, and the consumer can use none of them.
-  if (r.loader.isExternal(originId) && /^(?:$|[.#])/u.test(rawSpecifier)) {
-    return (
-      (await r.loader.externalSpecifier(originId, r.consumerId)) ??
-      fail(
-        CODE.TRAIT_UNRESOLVED,
-        `trait ${name} is in ${originId}, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build`,
-        pos,
-      )
-    );
-  }
-  if (rawSpecifier && !rawSpecifier.startsWith('.')) {
+  const { specifier, importer } = origin!;
+  const named = rawSpecifier !== '' && !rawSpecifier.startsWith('.');
+  if (named && importer === r.consumerId) {
     return rawSpecifier;
   }
-  const bundled = r.loader.bundledSpecifier(originId);
-  if (bundled) {
-    return bundled;
-  }
-  const path = relative(dirname(r.consumerId), originId).replaceAll('\\', '/');
 
-  return path.startsWith('.') ? path : `./${path}`;
+  return (
+    (await moduleSpecifier(r, originId, named ? rawSpecifier : null)) ??
+    fail(
+      CODE.TRAIT_UNRESOLVED,
+      `trait ${name}, imported from ${specifier} by ${importer}, is in ${originId}, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file, whose path would bundle a second copy of it`,
+      pos,
+    )
+  );
 }
 
 /**
- * A relative import of an origin module, as a specifier the consumer can use:
- * its path from the consumer when both are in one package, and otherwise
- * `<name>/<path from the package root>`, through the nearest `package.json`.
- * `null` when no package is found.
+ * The specifier that gives the consumer the module that `specifier` gives in
+ * module `writer`. A relative import of a module in the consumer's own package
+ * becomes its path from the consumer, and one in another package
+ * `<name>/<path from the package root>` when that gives the module. `null` when
+ * no specifier gives it.
  */
-async function rebase(
+async function findImport(
   r: Resolver,
-  originId: string,
   specifier: string,
+  writer: string,
 ): Promise<string | null> {
-  const id = await r.loader.resolve(specifier, originId);
+  const isRelative = specifier.startsWith('.');
+  const query = queryOf(specifier);
+  const id = await r.loader.resolve(specifier, writer);
   if (!id) {
-    return null;
+    // A module that isn't a file, such as a built-in or a virtual one, has one
+    // name in every module.
+    return isRelative ? null : specifier;
+  }
+  if (!isRelative) {
+    return await moduleSpecifier(r, id, specifier, query);
   }
   const found = await packageOf(r.loader, id);
   if (!found) {
-    return null;
+    return await moduleSpecifier(r, id, null, query);
   }
   const { dir, name } = found;
   // A consumer in the same package reaches the module by its path. Both ids
   // have the host's separators, so both start with the directory and the
   // separator after it.
   if (r.consumerId.startsWith(id.slice(0, dir.length + 1))) {
-    const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
-    return path.startsWith('.') ? path : `./${path}`;
+    return pathSpecifier(r, id) + query;
   }
-  const path = relative(dir, id).replaceAll('\\', '/');
 
-  return path ? `${name}/${path}` : name;
+  return await moduleSpecifier(
+    r,
+    id,
+    `${name}/${relative(dir, id).replaceAll('\\', '/')}${query}`,
+    query,
+  );
 }
 
-/** Every relative import of module `ctx`, rebased onto a package. */
-async function rebases(
+/** {@link findImport}, once per import of a module. */
+async function importSpecifier(
   r: Resolver,
-  ctx: ModuleCtx,
-): Promise<ReadonlyMap<string, string | null>> {
-  const cached = r.rebaseCache.get(ctx.id);
-  if (cached) {
-    return cached;
-  }
-  const specifiers = new Set(
-    [...ctx.imports.values()]
-      .map(({ specifier }) => specifier)
-      .filter((specifier) => specifier.startsWith('.')),
-  );
-  const map = new Map(
-    await Promise.all(
-      [...specifiers].map(
-        async (specifier) =>
-          [specifier, await rebase(r, ctx.id, specifier)] as const,
-      ),
-    ),
-  );
-  r.rebaseCache.set(ctx.id, map);
+  specifier: string,
+  writer: string,
+): Promise<string | null> {
+  const key = `${writer}\0${specifier}`;
+  const found = r.importCache.get(key) ?? findImport(r, specifier, writer);
+  r.importCache.set(key, found);
 
-  return map;
+  return await found;
+}
+
+/**
+ * Trait `trait` with the consumer's own specifier in each link to a module that
+ * the trait's module imports. A link is followed only here, once the trait has
+ * just what the component takes from it: on a dev server, following one can
+ * make the host bundle its module. A link that the consumer can't reach fails
+ * at the code that reads it.
+ */
+export async function reachImports(
+  r: Resolver,
+  trait: TraitIR,
+): Promise<TraitIR> {
+  const reach = async <T extends CopiedSourceIR>(copied: T): Promise<T> => ({
+    ...copied,
+    links: await Promise.all(
+      copied.links.map(async (link) => {
+        const { writer, ...ref } = link.ref;
+        if (!writer) {
+          return link;
+        }
+        const specifier =
+          (await importSpecifier(r, ref.specifier, writer.id)) ??
+          fail(
+            CODE.TRAIT_UNRESOLVED,
+            `${trait.name} reads ${link.name}, imported from ${ref.specifier}, and no specifier gives the component the module that this gives the trait`,
+            writer.pos,
+            writer.id,
+          );
+
+        return { ...link, ref: { ...ref, specifier } };
+      }),
+    ),
+  });
+
+  return {
+    ...trait,
+    members: await Promise.all(trait.members.map(reach)),
+    fields: await Promise.all(trait.fields.map(reach)),
+    constructorBody:
+      trait.constructorBody && (await reach(trait.constructorBody)),
+  };
 }
 
 /**
@@ -258,37 +335,25 @@ type Linker = (name: string, pos: number) => BindingRef;
 /**
  * A linker for module `ctx`, reached from the consumer through `specifier`:
  *
- * - a value the module imports through a package specifier is imported from
- *   it again, and one imported relatively through its rebased specifier;
+ * - a value the module imports is imported again, from the module that the
+ *   import gives there, which {@link reachImports} finds;
  * - a binding the module exports is imported from it;
  * - a private binding is imported under the build-only name the trait
  *   module's transform exports it as;
  * - in the consumer itself, every binding is used by its name.
  */
-function linker(
-  ctx: ModuleCtx,
-  specifier: string,
-  rebased: ReadonlyMap<string, string | null>,
-  traitName: string,
-): Linker {
+function linker(ctx: ModuleCtx, specifier: string, traitName: string): Linker {
   return (name, pos) => {
     if (specifier === '') {
       return { specifier: '', exportName: name, local: true };
     }
     const imported = ctx.imports.get(name);
     if (imported) {
-      const target = imported.specifier.startsWith('.')
-        ? rebased.get(imported.specifier)
-        : imported.specifier;
-      if (!target) {
-        return fail(
-          CODE.TRAIT_UNRESOLVED,
-          `${traitName} reads ${name}, imported from ${imported.specifier}, which no package specifier reaches`,
-          pos,
-          ctx.id,
-        );
-      }
-      return { specifier: target, exportName: imported.imported };
+      return {
+        specifier: imported.specifier,
+        exportName: imported.imported,
+        writer: { id: ctx.id, pos },
+      };
     }
     const exported = ctx.exported.get(name);
     if (exported) {
@@ -613,7 +678,7 @@ export async function normalizeTraitClass(
 ): Promise<TraitIR> {
   const { ctx, cls, name } = ref;
   const local = ref.specifier === '';
-  const link = linker(ctx, ref.specifier, await rebases(r, ctx), name);
+  const link = linker(ctx, ref.specifier, name);
   const members: MemberIR[] = [];
   const statics: StaticIR[] = [];
   const privateFields: Array<

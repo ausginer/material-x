@@ -45,6 +45,7 @@ import {
 import {
   moduleCtx,
   normalizeTraitClass,
+  reachImports,
   type ModuleCtx,
   type Resolver,
 } from './composition/trait-class.ts';
@@ -151,6 +152,13 @@ function emit(
  */
 function optimizerOf({ environment }: Readonly<{ environment?: Environment }>) {
   return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+}
+
+/** Whether the host is a dev server, which serves the module. */
+function isServed({
+  environment,
+}: Readonly<{ environment?: Environment }>): boolean {
+  return environment?.mode === 'dev';
 }
 
 /** Whether the host is Vite. A context of another host has no environment. */
@@ -411,9 +419,14 @@ function hostLoader(
   const optimizer = optimizerOf(context);
   // The package files that the dev server serves from the optimizer's copies.
   const bundled = new Set<string>();
-  // The modules that the loader read of packages that the build leaves external,
-  // and the specifiers, other than paths, that it resolved to each.
-  const external = new Map<string, Set<string>>();
+  // The modules that the loader read of packages that the build leaves external.
+  const external = new Set<string>();
+  // Whether only a module outside the build imports each module that the build
+  // would bundle.
+  const outside = new Map<string, boolean>();
+  // The specifiers, other than paths, that the loader resolved to each module
+  // outside the build.
+  const specifiers = new Map<string, Set<string>>();
   let resolver: ResolverFactory | undefined;
   const resolveTypes = typesResolver();
 
@@ -431,12 +444,54 @@ function hostLoader(
     return path ? asHost(path) : null;
   };
 
-  const addExternal = (id: string, specifier: string): void => {
-    const specifiers = external.get(id) ?? new Set();
-    external.set(id, specifiers);
+  // The file that the optimizer bundles for an import, found without the host.
+  const bundledFile = async (
+    specifier: string,
+    importer: string,
+  ): Promise<string | undefined> =>
+    (await resolveBundled!(context.environment, specifier, importer))?.split(
+      '?',
+      1,
+    )[0];
+
+  const isExternal = (id: string): boolean =>
+    external.has(id) || outside.get(id) === true;
+
+  const addSpecifier = (id: string, specifier: string): void => {
     if (!specifier.startsWith('.')) {
-      specifiers.add(specifier);
+      specifiers.set(id, (specifiers.get(id) ?? new Set()).add(specifier));
     }
+  };
+
+  const gives = async (
+    specifier: string,
+    id: string,
+    importer: string,
+  ): Promise<boolean> => {
+    if (isServed(context)) {
+      // The host registers a package's module that it resolves with the
+      // optimizer, so it isn't asked. It serves a module outside `node_modules`
+      // from its own file by every specifier.
+      return (
+        !/[\\/]node_modules[\\/]/u.test(id) &&
+        (await bundledFile(specifier, importer)) === id
+      );
+    }
+    if (external.has(id) && installed(specifier, importer) !== id) {
+      return false;
+    }
+    let resolved: Awaited<ReturnType<PluginContext['resolve']>>;
+    try {
+      resolved = await context.resolve(specifier, importer, { skipSelf: true });
+    } catch {
+      // Vite throws for a subpath that `exports` doesn't name.
+      return false;
+    }
+
+    // The host can bundle a module by one specifier and leave it out by another.
+    return external.has(id)
+      ? Boolean(resolved?.external)
+      : resolved?.id.split('?', 1)[0] === id;
   };
 
   const loadDeclared = async (id: string): Promise<string> =>
@@ -451,9 +506,7 @@ function hostLoader(
           (name) => specifier === name || specifier.startsWith(`${name}/`),
         )
       ) {
-        const source = (
-          await resolveBundled!(context.environment, specifier, importer)
-        )?.split('?', 1)[0];
+        const source = await bundledFile(specifier, importer);
         if (!source || !isAbsolute(source)) {
           return null;
         }
@@ -483,8 +536,13 @@ function hostLoader(
           // The host gives a file for an external module's import of another
           // module of its package.
           if (external.has(importer) && /^[.#]/u.test(specifier)) {
-            addExternal(onDisk, specifier);
+            external.add(onDisk);
           }
+          outside.set(
+            onDisk,
+            isExternal(importer) && outside.get(onDisk) !== false,
+          );
+          addSpecifier(onDisk, specifier);
 
           return onDisk;
         }
@@ -498,7 +556,8 @@ function hostLoader(
       ) {
         const path = installed(specifier, importer);
         if (path) {
-          addExternal(path, specifier);
+          external.add(path);
+          addSpecifier(path, specifier);
         }
 
         return path;
@@ -522,11 +581,12 @@ function hostLoader(
 
       return path && asHost(path);
     },
-    isExternal: (id) => external.has(id),
+    gives,
+    isExternal,
     // A specifier that the loader resolved can be one that only the module that
     // has it can use, so each candidate is resolved from the importer.
     externalSpecifier: async (id, importer) => {
-      const candidates = [...external.get(id)!];
+      const candidates = [...(specifiers.get(id) ?? [])];
       const found = await packageOf({ loadDeclared }, id);
       if (found) {
         const { dir, name, exports } = found;
@@ -539,14 +599,8 @@ function hostLoader(
         );
       }
       for (const specifier of candidates) {
-        // The host is asked only about a specifier that gives the module. It can
-        // bundle the module by one specifier and leave it out by another.
-        if (
-          installed(specifier, importer) === id &&
-          // oxlint-disable-next-line no-await-in-loop
-          (await context.resolve(specifier, importer, { skipSelf: true }))
-            ?.external
-        ) {
+        // oxlint-disable-next-line no-await-in-loop
+        if (await gives(specifier, id, importer)) {
           return specifier;
         }
       }
@@ -638,6 +692,9 @@ async function analyzeSite(
   checkMergedStatics(site.consumer, traits, pos);
   const layers = checkLayers(site.consumer, traits, pos);
   warnings.push(...layers.warnings);
+  const taken = await Promise.all(
+    layers.traits.map((trait) => reachImports(r, trait)),
+  );
   checkMemberScope(ctx, site.consumer, traits, pos);
   checkPrivateNames(site.consumer, traits, pos);
   checkComponentFields(site.consumer, traits);
@@ -653,8 +710,8 @@ async function analyzeSite(
   const baseSource = ctx.code.slice(base.start, base.end);
 
   return {
-    traits: layers.traits,
-    constructorSite: constructorSite(site.consumer, traits, pos),
+    traits: taken,
+    constructorSite: constructorSite(site.consumer, taken, pos),
     kinds: staticKinds(traits, { name: baseSource, kinds: baseKinds }, pos),
     baseSource,
     declarationSpan: [site.statement.start, site.statement.end],
@@ -708,7 +765,7 @@ export async function flattenModule(
     consumerId: id,
     loader,
     ctxCache: new Map([[id, ctx]]),
-    rebaseCache: new Map(),
+    importCache: new Map(),
     dependencies: new Set(),
   };
   await linkConverters(r, ctx, removals, edit);
