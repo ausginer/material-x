@@ -225,14 +225,18 @@ const githubLabel =
       >
         <mx-icon>palette</mx-icon>
       </mx-icon-button>
-      <mx-switch-icon-button
+      {/* The icon and the name say what a press does. The chrome's styles
+      display one of the two icons before any script runs, and
+      `scheme-switch.ts` writes the name. */}
+      <mx-icon-button
         slot="trail"
         class="scheme"
         color="standard"
-        aria-label="Dark theme"
+        aria-label="Switch to dark theme"
       >
-        <mx-icon>dark_mode</mx-icon>
-      </mx-switch-icon-button>
+        <mx-icon class="to-dark">dark_mode</mx-icon>
+        <mx-icon class="to-light">light_mode</mx-icon>
+      </mx-icon-button>
       <mx-link-button
         slot="trail"
         class="wide"
