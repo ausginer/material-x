@@ -343,8 +343,44 @@ The site's run in Chromium has the tile's repair and not yet the speed's, which 
 
 **Not run:** the visual rows, whose baselines are in #1098, the site's other rows, `docs-build`, `docs-smoke` and a screen reader.
 
+## After the second recheck
+
+**Status: implemented,** by the [ruling](../reviews/bottom-sheets-1/feature-proof-recheck-2-ruling-claude.md) on `reviewer-9` and the owner's answer to Q5. No component's behavior, style or type changes, and neither does a visual row.
+
+**What changed:**
+
+- **`reviewer-9`, B12's uneven ends,** in `e040b5bd2`: four cases, with moves 16 ms apart. Four moves of 16px and a last one of 2px expand or close the sheet, and ten of 3.2px and a last one of 12px leave it collapsed.
+- **Q5 (a), a list on the sheet's color,** in `b6643bc44`:
+  - `bottom-sheet.mdx` gives the reason and the rule under _Basic usage_. The rule has `:not([selected])`, so a selected item keeps its fill;
+  - the stories have the same rule for the lists of the actions, the places and the song. The page's own list behind the sheet keeps its color;
+  - the site's playground has the property in the `style` of its `mx-list`. That is shorter to copy than a rule, but it would also clear the fill of a selected item. The playground selects none.
+- **The merge of `main`** at `788327334`, `9f34c6b7d`, with #1110 and #1102. Two conflicts, each of two additions at one place, and both sides stay:
+  - `tests/reduced-motion.browser.test.ts`: the sheet's `openSheet` and the search view's `openSearchView`;
+  - `RD-172.md`: this unit's paragraph on the amendment of 2026-12-23, then the one of 2026-12-24 on `RD-245`.
+- **#1110's new form** changes nothing in the sheet or in `mx-dialog`. `useRovingTabindex` takes its items from the component now, and neither calls it, nor does `useDialogLayer`. A list in a sheet has no group of its own.
+- **The lint line** of `ydin/no-mutation-observer` is above the observer of `useDialogLayer.ts`, in `da05def50`.
+
+**Witness,** made alone and restored, in Chromium: a speed of the last two moves alone, whatever their time, fails B12's four uneven ends and no other row of the drag's file ([output](checks/uneven-ends-witness.txt)).
+
+**Pictures,** in [`checks/list-fill/`](checks/list-fill/), in both schemes at 412×800: the stories _Actions_, _Long list_, _Player_ and _Page controls_, and the site's sheet. [`probes/list-fill.ts`](probes/list-fill.ts) takes them and [reads the colors](checks/list-fill.txt): the items in the sheet are transparent, and in the stories a selected list button keeps its fill. They are from before the merge.
+
+**What ran after the merge,** in Chromium, one suite at a time:
+
+| Rows | Result |
+| --- | --- |
+| `material-x`'s behavior, spec and Node rows, all of them | 11205 pass, 26 skipped |
+| drag's whole suite | 1381 pass, 1 skipped |
+| the site's `components` and `code-card` rows | 238 pass |
+
+The root typecheck and the root lint pass.
+
+**The scan of `repo:RD-247`** over the unit's 45 changed files has four findings. None is a defect.
+
+**Size,** Brotli bytes: `bottom-sheet/bottom-sheet` 6312, of 6400, and `complete` 59396.
+
+**Not run:** the visual rows, whose six images `verify` compared and passed on `9a548d474`, the site's other rows, `docs-smoke`, a screen reader, and Firefox and WebKit, which `verify` runs.
+
 ## What is left
 
-- **The baselines** of the visual rows, which #1098 proposes.
-- **The recheck** of the repair after the recheck.
-- **The owner's answer to Q5.**
+- **The third recheck,** of what changed after `9a548d474`.
+- **`verify`** on the new head.
