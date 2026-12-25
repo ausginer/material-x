@@ -51,6 +51,8 @@ The rows of the scheme (G7), of the picker (PK9) and of a restored page name the
 
 By hand, in the report: a screenshot of the bar in each scheme, at 1280px and 400px.
 
+**Amended 2026-12-25:** SM3 and SM5 leave two clauses of `RD-244` property 4 without a row, the springs' curves and `aria-expanded` at the opening. #1106 has their witnesses, and they aren't owed on this branch. The four screenshots are beside the review ([below](#rulings-on-the-feature-proof)).
+
 ## What it costs
 
 - **A page:** one more icon in the HTML and a few lines of CSS. The chrome no longer loads the switch icon button.
@@ -84,3 +86,21 @@ This unit waits for none of them. Whichever merges second merges `main` and does
 - The first frame of the button with two icons: SM1 reads it.
 - The popover's motion under 600px: SM3 reads it.
 - A released Safari.
+
+## Rulings on the feature proof
+
+**Dated 2026-12-25 by the architect,** on the three findings of the [feature proof](../reviews/site-motion-1/feature-proof-claude.md), which accepted `d0d1e9253`. All three are true, and none is owed before the merge.
+
+| Finding | Tier | Ruling |
+| --- | --- | --- |
+| `motion-1`, the curves | B | Accepted. The plan's gap: SM3 asked for the times alone. Owed after the merge, in #1106 |
+| `motion-2`, `aria-expanded` at the opening | B | Accepted. The plan's gap: SM5 asked for it at the closing alone. Owed after the merge, in #1106 |
+| `motion-3`, the screenshots | C | Accepted, and met. The four beside the review are the record's: [light](../reviews/site-motion-1/checks/bar-light1280.png) and [dark](../reviews/site-motion-1/checks/bar-dark1280.png) at 1280px, [light](../reviews/site-motion-1/checks/bar-light400.png) and [dark](../reviews/site-motion-1/checks/bar-dark400.png) at 400px. Nothing more is owed |
+
+**Why the rows wait.** The review read both clauses on the site in the three engines, and they hold. A change of the rows now would need a full `verify` and a recheck, and the site would be the same after it. The rows only guard later changes, and they do that as well from a later merge.
+
+**Why both are owed at all.** `RD-244` names the two springs, and a wrong curve is hard to see in a review. For `aria-expanded` the risk is smaller: one statement in `palette.ts` writes it for the opening and the closing, so SM5 in Chromium already catches a wait that is added there. But the row that holds the opening's transitions can read it too, so a narrower property would save almost nothing.
+
+**#1106 needs no unit of its own.** It can go with the next unit that changes `picker.node.test.ts`.
+
+**Accepted for the closure of #1078** at `d0d1e9253`, the last commit that changes more than records. This rests on the feature proof and on attempt 2 of `verify` run `51796357865`, which passes on that commit. In Firefox and WebKit the popover opens with its motion and leaves at once when it closes, as property 4 allows.
