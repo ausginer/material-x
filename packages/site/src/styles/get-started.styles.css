@@ -1,6 +1,5 @@
 /*
- * Get started (`repo:RD-173` property 10): the banner, the numbered steps and
- * the cards of _Next_.
+ * Get started (`repo:RD-173` property 10): the banner and the numbered steps.
  */
 
 .get-started {
@@ -85,41 +84,6 @@
 
 #next {
   margin-block-start: 48px;
-}
-
-.next-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 12px;
-  margin: 24px 0 40px;
-  padding: 0;
-  list-style: none;
-
-  mx-link-card {
-    --md-card-container-color: var(--md-sys-color-surface-container-low);
-    --md-card-container-shape: 20px;
-    --md-card-padding-block: 20px;
-    --md-card-padding-inline: 20px;
-
-    block-size: 100%;
-  }
-
-  mx-icon {
-    color: var(--md-sys-color-primary);
-    font-size: 28px;
-  }
-
-  h3 {
-    margin: 12px 0 4px;
-    font-size: var(--md-sys-typescale-title-medium-size);
-    font-weight: var(--md-sys-typescale-title-medium-weight);
-  }
-
-  p {
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-medium-size);
-    line-height: var(--md-sys-typescale-body-medium-line-height);
-  }
 }
 
 @media (width < 600px) {

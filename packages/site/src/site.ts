@@ -1,5 +1,6 @@
 /** The kinds of page, which select a navigation item and tag search results. */
 export type Section =
+  | 'api'
   | 'home'
   | 'components'
   | 'get-started'
@@ -42,6 +43,7 @@ export const GET_STARTED: Destination = {
 
 /** A search result's section label. */
 export const SECTION_LABELS: Readonly<Record<Section, string>> = {
+  api: 'API',
   home: 'Home',
   components: 'Components',
   'get-started': 'Get started',

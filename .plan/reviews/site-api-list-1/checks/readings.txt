@@ -1,0 +1,175 @@
+== The search, with and without the names (search.mts)
+with the names | box-quad | results 2 | place of /api/ 1 | API reference. material-x, core, <mark>box-quad.</mark> The TypeScript reference of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as
+with the names | box quad | results 3 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. @ydinjs/core. Controllers and traits for custom elements. <mark>@ydinjs/box-quad.</mark> <mark>Border-box</mark> <mark>quads</mark> of transformed elements.
+with the names | core | results 13 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. <mark>@ydinjs/core.</mark> Controllers and traits for custom elements. @ydinjs/box-quad. Border-box quads of transformed elements.
+with the names | material-x | results 4 | place of /api/ 2 | API reference. <mark>material-x,</mark> core, box-quad. The TypeScript reference of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as
+with the names | @ydinjs/box-quad | results 2 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. @ydinjs/core. Controllers and traits for custom elements. <mark>@ydinjs/box-quad.</mark> Border-box quads of transformed elements.
+with the names | @ydinjs/core | results 3 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. <mark>@ydinjs/core.</mark> Controllers and traits for custom elements. @ydinjs/box-quad. Border-box quads of transformed elements.
+with the names | typescript | results 2 | place of /api/ 2 | API reference. material-x, core, box-quad. The <mark>TypeScript</mark> reference of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as
+with the names | api | results 7 | place of /api/ 1 | <mark>API</mark> reference. material-x, core, box-quad. The TypeScript reference of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as
+with the names | reference | results 49 | place of /api/ 1 | API <mark>reference.</mark> material-x, core, box-quad. The TypeScript <mark>reference</mark> of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as
+with the names | quads | results 3 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. @ydinjs/core. Controllers and traits for custom elements. <mark>@ydinjs/box-quad.</mark> Border-box <mark>quads</mark> of transformed elements.
+without the names | box-quad | results 1 | place of /api/ none |
+without the names | box quad | results 3 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. @ydinjs/core. Controllers and traits for custom elements. <mark>@ydinjs/box-quad.</mark> <mark>Border-box</mark> <mark>quads</mark> of transformed elements.
+without the names | core | results 13 | place of /api/ 2 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. <mark>@ydinjs/core.</mark> Controllers and traits for custom elements. @ydinjs/box-quad. Border-box quads of transformed elements.
+without the names | material-x | results 3 | place of /api/ none |
+without the names | @ydinjs/box-quad | results 2 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. @ydinjs/core. Controllers and traits for custom elements. <mark>@ydinjs/box-quad.</mark> Border-box quads of transformed elements.
+without the names | @ydinjs/core | results 3 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. <mark>@ydinjs/core.</mark> Controllers and traits for custom elements. @ydinjs/box-quad. Border-box quads of transformed elements.
+without the names | typescript | results 2 | place of /api/ 2 | API reference. The <mark>TypeScript</mark> reference of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each
+without the names | api | results 7 | place of /api/ 1 | <mark>API</mark> reference. The TypeScript reference of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each
+without the names | reference | results 49 | place of /api/ 1 | API <mark>reference.</mark> The TypeScript <mark>reference</mark> of the ydinjs packages, generated from their source. Material X's elements are documented on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each
+without the names | quads | results 3 | place of /api/ 1 | on their component pages. @ydinjs/material-x. Material 3 Expressive as custom elements. Each component has its own page. @ydinjs/core. Controllers and traits for custom elements. <mark>@ydinjs/box-quad.</mark> Border-box <mark>quads</mark> of transformed elements.
+
+== The page's layout and Typedoc's link, by engine and width (page-and-typedoc.mts)
+chromium light 1280 {"sw":1280,"h1":[["57px",64,1120,1120]],"cards":[[128,272,365,148],[505,272,365,148],[883,272,365,148]],"overflow":[false,false,false]}
+chromium light 840 {"sw":840,"h1":[["57px",64,696,696]],"cards":[[120,272,224,188],[356,272,224,188],[592,272,224,188]],"overflow":[false,false,false]}
+chromium light 600 {"sw":600,"h1":[["57px",64,456,456]],"cards":[[120,296,456,148],[120,456,456,128],[120,596,456,128]],"overflow":[false,false,false]}
+chromium light 375 {"sw":375,"h1":[["45px",52,327,327]],"cards":[[24,308,327,148],[24,468,327,148],[24,628,327,148]],"overflow":[false,false,false]}
+chromium light 320 {"sw":320,"h1":[["45px",104,272,272]],"cards":[[24,384,272,168],[24,564,272,148],[24,724,272,148]],"overflow":[false,false,false]}
+chromium dark 1280 {"sw":1280,"h1":[["57px",64,1120,1120]],"cards":[[128,272,365,148],[505,272,365,148],[883,272,365,148]],"overflow":[false,false,false]}
+chromium dark 375 {"sw":375,"h1":[["45px",52,327,327]],"cards":[[24,308,327,148],[24,468,327,148],[24,628,327,148]],"overflow":[false,false,false]}
+chromium api/core/ 1280 200 [["tsd-toolbar-links","All packages",true,18,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+chromium api/core/ 800 200 [["tsd-toolbar-links","All packages",true,18,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+chromium api/core/ 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+chromium api/core/ 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/ 1280 200 [["tsd-toolbar-links","All packages",true,18,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/ 800 200 [["tsd-toolbar-links","All packages",true,18,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/ 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/ 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/functions/ancestry.html 1280 200 [["tsd-toolbar-links","All packages",true,18,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/functions/ancestry.html 800 200 [["tsd-toolbar-links","All packages",true,18,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/functions/ancestry.html 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+chromium api/box-quad/functions/ancestry.html 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+firefox light 840 {"sw":840,"h1":[["57px",64,696,696]],"cards":[[120,272,224,188],[356,272,224,188],[592,272,224,188]],"overflow":[false,false,false]}
+firefox light 600 {"sw":600,"h1":[["57px",64,456,456]],"cards":[[120,296,456,148],[120,456,456,128],[120,596,456,128]],"overflow":[false,false,false]}
+firefox light 375 {"sw":375,"h1":[["45px",52,327,327]],"cards":[[24,308,327,148],[24,468,327,148],[24,628,327,148]],"overflow":[false,false,false]}
+firefox light 320 {"sw":320,"h1":[["45px",104,272,272]],"cards":[[24,384,272,168],[24,564,272,148],[24,724,272,148]],"overflow":[false,false,false]}
+firefox dark 1280 {"sw":1280,"h1":[["57px",64,1120,1120]],"cards":[[128,272,365,148],[505,272,365,148],[883,272,365,148]],"overflow":[false,false,false]}
+firefox dark 375 {"sw":375,"h1":[["45px",52,327,327]],"cards":[[24,308,327,148],[24,468,327,148],[24,628,327,148]],"overflow":[false,false,false]}
+firefox api/core/ 1280 200 [["tsd-toolbar-links","All packages",true,19,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+firefox api/core/ 800 200 [["tsd-toolbar-links","All packages",true,19,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+firefox api/core/ 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+firefox api/core/ 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/ 1280 200 [["tsd-toolbar-links","All packages",true,19,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/ 800 200 [["tsd-toolbar-links","All packages",true,19,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/ 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/ 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/functions/ancestry.html 1280 200 [["tsd-toolbar-links","All packages",true,19,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/functions/ancestry.html 800 200 [["tsd-toolbar-links","All packages",true,19,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/functions/ancestry.html 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+firefox api/box-quad/functions/ancestry.html 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+webkit light 840 {"sw":840,"h1":[["57px",64,696,696]],"cards":[[120,272,224,188],[356,272,224,188],[592,272,224,188]],"overflow":[false,false,false]}
+webkit light 600 {"sw":600,"h1":[["57px",64,456,456]],"cards":[[120,296,456,148],[120,456,456,128],[120,596,456,128]],"overflow":[false,false,false]}
+webkit light 375 {"sw":375,"h1":[["45px",52,327,327]],"cards":[[24,308,327,148],[24,468,327,148],[24,628,327,148]],"overflow":[false,false,false]}
+webkit light 320 {"sw":320,"h1":[["45px",104,272,272]],"cards":[[24,384,272,168],[24,564,272,148],[24,724,272,148]],"overflow":[false,false,false]}
+webkit dark 1280 {"sw":1280,"h1":[["57px",64,1120,1120]],"cards":[[128,272,365,148],[505,272,365,148],[883,272,365,148]],"overflow":[false,false,false]}
+webkit dark 375 {"sw":375,"h1":[["45px",52,327,327]],"cards":[[24,308,327,148],[24,468,327,148],[24,628,327,148]],"overflow":[false,false,false]}
+webkit api/core/ 1280 200 [["tsd-toolbar-links","All packages",true,18,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+webkit api/core/ 800 200 [["tsd-toolbar-links","All packages",true,18,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+webkit api/core/ 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+webkit api/core/ 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/ 1280 200 [["tsd-toolbar-links","All packages",true,18,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/ 800 200 [["tsd-toolbar-links","All packages",true,18,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/ 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/ 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/functions/ancestry.html 1280 200 [["tsd-toolbar-links","All packages",true,18,1101],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/functions/ancestry.html 800 200 [["tsd-toolbar-links","All packages",true,18,621],["tsd-sidebar-links","All packages",false,0,0]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/functions/ancestry.html 600 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,118]]] -> /material-x/api/ API reference · Material X
+webkit api/box-quad/functions/ancestry.html 375 200 ["MENU",[["tsd-toolbar-links","All packages",false,0,0],["tsd-sidebar-links","All packages",true,28,62]]] -> /material-x/api/ API reference · Material X
+
+== The heading's longer word, with the rule under 600px and without it (heading.mts)
+chromium as built 320 {"font":"45px","word":220,"wordRight":244,"boxRight":296,"scrollW":320}
+chromium as built 360 {"font":"45px","word":220,"wordRight":335,"boxRight":336,"scrollW":360}
+chromium as built 375 {"font":"45px","word":220,"wordRight":335,"boxRight":351,"scrollW":375}
+chromium as built 599 {"font":"45px","word":220,"wordRight":335,"boxRight":575,"scrollW":599}
+chromium rule removed 320 {"font":"57px","word":283,"wordRight":307,"boxRight":296,"scrollW":320}
+chromium rule removed 360 {"font":"57px","word":283,"wordRight":307,"boxRight":336,"scrollW":360}
+chromium rule removed 375 {"font":"57px","word":283,"wordRight":307,"boxRight":351,"scrollW":375}
+chromium rule removed 599 {"font":"57px","word":283,"wordRight":422,"boxRight":575,"scrollW":599}
+firefox as built 320 {"font":"45px","word":220,"wordRight":244,"boxRight":296,"scrollW":320}
+firefox as built 360 {"font":"45px","word":220,"wordRight":335,"boxRight":336,"scrollW":360}
+firefox as built 375 {"font":"45px","word":220,"wordRight":335,"boxRight":351,"scrollW":375}
+firefox as built 599 {"font":"45px","word":220,"wordRight":335,"boxRight":575,"scrollW":599}
+firefox rule removed 320 {"font":"57px","word":283,"wordRight":307,"boxRight":296,"scrollW":320}
+firefox rule removed 360 {"font":"57px","word":283,"wordRight":307,"boxRight":336,"scrollW":360}
+firefox rule removed 375 {"font":"57px","word":283,"wordRight":307,"boxRight":351,"scrollW":375}
+firefox rule removed 599 {"font":"57px","word":283,"wordRight":422,"boxRight":575,"scrollW":599}
+webkit as built 320 {"font":"45px","word":207,"wordRight":231,"boxRight":296,"scrollW":320}
+webkit as built 360 {"font":"45px","word":208,"wordRight":319,"boxRight":336,"scrollW":360}
+webkit as built 375 {"font":"45px","word":208,"wordRight":319,"boxRight":351,"scrollW":375}
+webkit as built 599 {"font":"45px","word":208,"wordRight":319,"boxRight":575,"scrollW":599}
+webkit rule removed 320 {"font":"57px","word":263,"wordRight":287,"boxRight":296,"scrollW":320}
+webkit rule removed 360 {"font":"57px","word":263,"wordRight":287,"boxRight":336,"scrollW":360}
+webkit rule removed 375 {"font":"57px","word":263,"wordRight":287,"boxRight":351,"scrollW":375}
+webkit rule removed 599 {"font":"57px","word":263,"wordRight":398,"boxRight":575,"scrollW":599}
+
+== What each component page documents (component-pages.mjs)
+app-bars | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/top-app-bar--docs
+badges | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/badge--docs
+button-groups | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/button-group-standard--docs
+buttons | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/button-regular--docs
+cards | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/card--docs
+checkbox | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/checkbox--docs
+chips | Playground,Tokens,Accessibility | events: 2 ial.io Playground Tokens Accessibility Playground event Add to calendar Get directions &lt;mx-chip-set ar // &quot;icon&quot; aria-hidden=&quot;true&quot;&gt; event&lt;/mx-icon&gt; Add to calendar &lt;/mx-assist-ch | attributes: 0  | /material-x/storybook/?path=/docs/chip-assist--docs
+dialogs | Playground,Discard draft?,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/dialog--docs
+divider | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/divider--docs
+extended-fab | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/fab-regular--docs
+floating-action-button | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/fab-regular--docs
+icon-buttons | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/button-icon--docs
+lists | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/list--docs
+loading-indicator | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/loading-indicator--docs
+menus | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/menu--docs
+navigation-bar | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/navigation-bar--docs
+navigation-rail | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/navigation-rail--docs
+progress-indicators | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/linear-progress-indicator--docs
+radio-button | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/radio--docs
+search | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/search--docs
+sliders | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/slider--docs
+snackbar | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/snackbar--docs
+split-button | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/button-split--docs
+switch | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/switch--docs
+tabs | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/tabs--docs
+text-fields | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/text-field-regular--docs
+toolbars | Playground,Variants,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/docked-toolbar--docs
+tooltips | Playground,Tokens,Accessibility | events: 0  | attributes: 0  | /material-x/storybook/?path=/docs/tooltip--docs
+
+== Get started, base's page and styles against the head's: pixels that differ (get-started.mts)
+320, 600, 840 and 1280px, light and dark: 0 in each of the 8 pairs
+
+== Typedoc files with a link to /material-x/api/
+core 146 of 146, box-quad 10 of 10, drag 79 of 79 (built apart)
+
+== The site's suite in Chromium, local, a fresh build of the head
+Test Files 25 passed (25), Tests 902 passed (902)
+
+== verify, run 51643375340, on the head
+-- chromium
+ ✓  rows/site  tests/rows/home.node.test.ts (109 tests) 69594ms
+ ✓  rows/site  tests/rows/chrome.node.test.ts (85 tests) 23130ms
+ ✓  rows/site  tests/rows/search.node.test.ts (14 tests) 10509ms
+ ✓  rows/site  tests/rows/publish.node.test.ts (16 tests) 10500ms
+ ✓  rows/site  tests/rows/output.node.test.ts (2 tests) 312ms
+ ✓  rows/site  tests/rows/api.node.test.ts (8 tests) 3556ms
+ Test Files  413 passed (413)
+      Tests  16221 passed | 36 skipped (16257)
+-- firefox
+ ✓  rows/site/firefox  tests/rows/home.node.test.ts (109 tests) 75622ms
+ ✓  rows/site/firefox  tests/rows/chrome.node.test.ts (85 tests) 45711ms
+ ✓  rows/site/firefox  tests/rows/search.node.test.ts (14 tests) 16661ms
+ ✓  rows/site/firefox  tests/rows/publish.node.test.ts (16 tests) 17730ms
+ ✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests) 189ms
+ ✓  rows/site/firefox  tests/rows/api.node.test.ts (8 tests) 6256ms
+ Test Files  289 passed | 4 skipped (293)
+      Tests  12404 passed | 12 expected fail | 552 skipped (12968)
+-- webkit
+ ✓  rows/site/webkit  tests/rows/home.node.test.ts (109 tests | 2 skipped) 56314ms
+ ✓  rows/site/webkit  tests/rows/search.node.test.ts (14 tests) 13773ms
+ ✓  rows/site/webkit  tests/rows/chrome.node.test.ts (85 tests) 32520ms
+ ✓  rows/site/webkit  tests/rows/publish.node.test.ts (16 tests) 12735ms
+ ✓  rows/site/webkit  tests/rows/api.node.test.ts (8 tests) 4089ms
+ ✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests) 173ms
+ Test Files  288 passed | 5 skipped (293)
+      Tests  12167 passed | 797 skipped (12964)
+-- docs
+API sections linked from api/index.html: api/core/, api/box-quad/
+409 of 409 pages passed at http://mx-docs.test:40331/material-x/ in 78.3 s

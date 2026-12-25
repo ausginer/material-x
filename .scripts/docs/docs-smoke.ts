@@ -8,7 +8,7 @@
  * - every page of the site that `sitemap.xml` lists, and `404.html`;
  * - Storybook's manager, at `storybook/`, and its `iframe.html` for every
  *   entry of its `index.json`;
- * - `api/index.html`, and every section under `api/` that it links.
+ * - every section under `api/` that the site's page `api/` links.
  *
  * A Storybook entry passes when Storybook's preview reports it rendered, and
  * the manager when the preview it embeds reports that; every other page passes
@@ -19,7 +19,9 @@
  * Once a page has passed or failed, the check reads its links. A link to an
  * address under the base fails the run when `.docs` holds no file for it, when
  * it names an entry that Storybook's index doesn't have, or when only Home's
- * redirect of Storybook's old addresses would bring it to its page.
+ * redirect of Storybook's old addresses would bring it to its page. A section of
+ * the API reference also fails when its page has no link to `api/`, which only
+ * the option `navigationLinks` of its `typedoc.json` gives it.
  *
  * The result depends only on the build and the pinned browser: every request
  * outside the server's origin is answered by the check with an empty `200`
@@ -95,6 +97,8 @@ type Target = Readonly<{
   // Whether the page runs Storybook's preview, itself or embedded in the
   // manager, which reports its render.
   preview: boolean;
+  // The path of a page that this one must link.
+  parent?: string;
 }>;
 
 const started = performance.now();
@@ -123,14 +127,23 @@ if (entries.length === 0) {
   throw new Error('.docs/storybook/index.json lists no entries');
 }
 
-// Every section that the API index links within `api/`. Reading them from the
-// built index, rather than from a list kept here, makes a package's section
-// that the index links and the build lacks fail the check, without anyone
-// adding a target for it.
-const apiIndex = await readFile(new URL('api/index.html', docs), 'utf8');
+// Every section that the page `api/` links within `api/`. Reading them from the
+// built page, rather than from a list kept here, makes a package's section
+// that the page links and the build lacks fail the check, without anyone
+// adding a target for it. The page holds each address twice: on a card, and on
+// the link of the card's shadow root.
+const apiList = await readFile(new URL('api/index.html', docs), 'utf8');
 const apiSections = [
-  ...apiIndex.matchAll(/<a href="\.\/([^"?#]+\/index\.html)"/gu),
-].map(([, path]) => `api/${path}`);
+  ...new Set(
+    [...apiList.matchAll(/ href="([^"?#]+)"/gu)]
+      .map(([, address]) => address!)
+      .filter((address) => address.startsWith(`${base}api/`))
+      .map((address) => address.slice(base.length)),
+  ),
+].filter((path) => path !== 'api/');
+if (apiSections.length === 0) {
+  throw new Error('.docs/api/index.html links no section of the API reference');
+}
 process.stdout.write(
   `API sections linked from api/index.html: ${apiSections.join(', ')}\n`,
 );
@@ -147,8 +160,12 @@ const targets: readonly Target[] = [
     path: `storybook/iframe.html?id=${encodeURIComponent(entry.id)}&viewMode=${entry.type}`,
     preview: true,
   })),
-  { name: 'api/index.html', path: 'api/index.html', preview: false },
-  ...apiSections.map((path) => ({ name: path, path, preview: false })),
+  ...apiSections.map((path) => ({
+    name: path,
+    path,
+    preview: false,
+    parent: 'api/',
+  })),
 ];
 
 /**
@@ -379,7 +396,14 @@ async function check(browser: Browser, target: Target): Promise<string[]> {
   }
 
   try {
-    for (const link of await page.evaluate(readLinks)) {
+    const links = await page.evaluate(readLinks);
+    if (
+      target.parent !== undefined &&
+      !links.includes(`${origin}${base}${target.parent}`)
+    ) {
+      observed.push(`no link to ${base}${target.parent}`);
+    }
+    for (const link of links) {
       // oxlint-disable-next-line no-await-in-loop -- keeps the page's order
       const failure = await findLinkFailure(link);
       if (failure !== null) {
