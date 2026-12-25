@@ -1,0 +1,179 @@
+# Readings at 5dfc75383, by the probes in probes/recheck-2/.
+
+## The tile, probes/recheck-2/tile.ts.txt, Chromium, from the site built at 5dfc75383
+360 light bottom-sheets {"preview":{"left":32,"right":328,"top":388,"bottom":524,"height":136},"card":{"left":111,"right":249,"top":398,"bottom":514,"height":116},"padding":"16px","lines":[["mx-divider",4],["p",48]]}
+360 light dialogs {"preview":{"left":32,"right":328,"top":388,"bottom":524,"height":136},"card":{"left":101,"right":259,"top":400,"bottom":512,"height":112},"padding":"16px","lines":[["strong",19],["p",24]]}
+599 light bottom-sheets {"preview":{"left":32,"right":286,"top":388,"bottom":524,"height":136},"card":{"left":90,"right":228,"top":398,"bottom":514,"height":116},"padding":"16px","lines":[["mx-divider",4],["p",48]]}
+599 light dialogs {"preview":{"left":32,"right":286,"top":388,"bottom":524,"height":136},"card":{"left":80,"right":238,"top":400,"bottom":512,"height":112},"padding":"16px","lines":[["strong",19],["p",24]]}
+840 light bottom-sheets {"preview":{"left":128,"right":336,"top":388,"bottom":524,"height":136},"card":{"left":163,"right":301,"top":398,"bottom":514,"height":116},"padding":"16px","lines":[["mx-divider",4],["p",48]]}
+840 light dialogs {"preview":{"left":128,"right":336,"top":388,"bottom":524,"height":136},"card":{"left":153,"right":311,"top":400,"bottom":512,"height":112},"padding":"16px","lines":[["strong",19],["p",24]]}
+1280 light bottom-sheets {"preview":{"left":128,"right":330,"top":388,"bottom":524,"height":136},"card":{"left":160,"right":298,"top":398,"bottom":514,"height":116},"padding":"16px","lines":[["mx-divider",4],["p",48]]}
+1280 light dialogs {"preview":{"left":358,"right":559,"top":704,"bottom":840,"height":136},"card":{"left":379,"right":538,"top":716,"bottom":828,"height":112},"padding":"16px","lines":[["strong",19],["p",24]]}
+360 dark bottom-sheets {"preview":{"left":32,"right":328,"top":388,"bottom":524,"height":136},"card":{"left":111,"right":249,"top":398,"bottom":514,"height":116},"padding":"16px","lines":[["mx-divider",4],["p",48]]}
+360 dark dialogs {"preview":{"left":32,"right":328,"top":388,"bottom":524,"height":136},"card":{"left":101,"right":259,"top":400,"bottom":512,"height":112},"padding":"16px","lines":[["strong",19],["p",24]]}
+1280 dark bottom-sheets {"preview":{"left":128,"right":330,"top":388,"bottom":524,"height":136},"card":{"left":160,"right":298,"top":398,"bottom":514,"height":116},"padding":"16px","lines":[["mx-divider",4],["p",48]]}
+1280 dark dialogs {"preview":{"left":358,"right":559,"top":704,"bottom":840,"height":136},"card":{"left":379,"right":538,"top":716,"bottom":828,"height":112},"padding":"16px","lines":[["strong",19],["p",24]]}
+
+## A release's speed, probes/recheck-2/speed.browser.test.ts.txt
+PROBE chromium | 4 moves | {"px":-40,"every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":40,"every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-40,"every":51,"speed":0.784,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":40,"every":51,"speed":0.784,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-40,"every":60,"speed":0.667,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":40,"every":60,"speed":0.667,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-40,"every":79,"speed":0.506,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":40,"every":79,"speed":0.506,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-40,"every":81,"speed":0.494,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves | {"px":40,"every":81,"speed":0.494,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-80,"every":101,"speed":0.792,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":80,"every":101,"speed":0.792,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-80,"every":150,"speed":0.533,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":80,"every":150,"speed":0.533,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-24,"every":60,"speed":0.4,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves | {"px":24,"every":60,"speed":0.4,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-24,"every":47,"speed":0.511,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":24,"every":47,"speed":0.511,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves | {"px":-24,"every":49,"speed":0.49,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves | {"px":24,"every":49,"speed":0.49,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 2 moves 60 ms apart, 40px each | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 2 moves 60 ms apart, 40px each | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 1 move of 80px | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 1 move of 80px | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | slow, then 2 moves of 40px 60 ms apart | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | slow, then 2 moves of 40px 60 ms apart | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | slow, then 1 move of 40px 60 ms later | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | slow, then 1 move of 40px 60 ms later | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | slow, a rest of 300 ms, 1 move of 60px (given up) | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | slow, a rest of 300 ms, 1 move of 60px (given up) | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | fast 60 ms apart, then slow 60 ms apart | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | fast 60 ms apart, then slow 60 ms apart | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | fast 60 ms apart, released after 99 ms | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | fast 60 ms apart, released after 99 ms | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | fast 60 ms apart, released after 101 ms | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | fast 60 ms apart, released after 101 ms | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | two moves of one time, 60 ms after the others | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | two moves of one time, 60 ms after the others | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-179,"gaps":[17,17,17,17,17,17,17,16,17,17,12],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-187,"gaps":[9,17,17,17,17,17,16,17,16,17,16,12],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-187,"gaps":[9,17,17,17,17,17,16,18,17,17,17,11],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":187,"gaps":[9,17,17,17,25,9,17,17,16,17,17,11],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":187,"gaps":[9,17,24,17,9,24,9,17,17,17,17,11],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":187,"gaps":[9,16,17,16,17,17,24,9,17,17,16,12],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-187,"gaps":[43,41,33,42,28],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-154,"gaps":[42,42,43,28],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-187,"gaps":[33,43,41,43,28],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":154,"gaps":[43,41,43,27],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":154,"gaps":[43,41,42,28],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":154,"gaps":[42,42,43,28],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-187,"gaps":[50,59,58,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-137,"gaps":[59,57,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-137,"gaps":[59,58,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":137,"gaps":[59,58,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":187,"gaps":[50,58,59,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":137,"gaps":[59,57,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-120,"gaps":[75,45],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-120,"gaps":[76,44],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-120,"gaps":[76,44],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":120,"gaps":[67,54],"whole":0.99,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":188,"gaps":[67,75,45],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":188,"gaps":[67,76,45],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-104,"gaps":[93,11],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-104,"gaps":[92,12],"whole":-0.98,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-187,"gaps":[83,92,11],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":187,"gaps":[83,93,11],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":103,"gaps":[92,11],"whole":0.98,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":103,"gaps":[92,11],"whole":0.98,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":120,"dir":"up","travel":-70,"gaps":[70],"whole":0,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":120,"dir":"up","travel":-70,"gaps":[70],"whole":0,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":120,"dir":"up","travel":-70,"gaps":[70],"whole":0,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":120,"dir":"down","travel":70,"gaps":[70],"whole":0,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":120,"dir":"down","travel":70,"gaps":[70],"whole":0,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":120,"dir":"down","travel":71,"gaps":[71],"whole":0,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-40,"every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":40,"every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-40,"every":51,"speed":0.784,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":40,"every":51,"speed":0.784,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-40,"every":60,"speed":0.667,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":40,"every":60,"speed":0.667,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-40,"every":79,"speed":0.506,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":40,"every":79,"speed":0.506,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-40,"every":81,"speed":0.494,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves | {"px":40,"every":81,"speed":0.494,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-80,"every":101,"speed":0.792,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":80,"every":101,"speed":0.792,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-80,"every":150,"speed":0.533,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":80,"every":150,"speed":0.533,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-24,"every":60,"speed":0.4,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves | {"px":24,"every":60,"speed":0.4,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-24,"every":47,"speed":0.511,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":24,"every":47,"speed":0.511,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves | {"px":-24,"every":49,"speed":0.49,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves | {"px":24,"every":49,"speed":0.49,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 2 moves 60 ms apart, 40px each | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 2 moves 60 ms apart, 40px each | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 1 move of 80px | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 1 move of 80px | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | slow, then 2 moves of 40px 60 ms apart | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | slow, then 2 moves of 40px 60 ms apart | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | slow, then 1 move of 40px 60 ms later | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | slow, then 1 move of 40px 60 ms later | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | slow, a rest of 300 ms, 1 move of 60px (given up) | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | slow, a rest of 300 ms, 1 move of 60px (given up) | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | fast 60 ms apart, then slow 60 ms apart | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | fast 60 ms apart, then slow 60 ms apart | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | fast 60 ms apart, released after 99 ms | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | fast 60 ms apart, released after 99 ms | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | fast 60 ms apart, released after 101 ms | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | fast 60 ms apart, released after 101 ms | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | two moves of one time, 60 ms after the others | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | two moves of one time, 60 ms after the others | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-40,"every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":40,"every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-40,"every":51,"speed":0.784,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":40,"every":51,"speed":0.784,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-40,"every":60,"speed":0.667,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":40,"every":60,"speed":0.667,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-40,"every":79,"speed":0.506,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":40,"every":79,"speed":0.506,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-40,"every":81,"speed":0.494,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves | {"px":40,"every":81,"speed":0.494,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-80,"every":101,"speed":0.792,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":80,"every":101,"speed":0.792,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-80,"every":150,"speed":0.533,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":80,"every":150,"speed":0.533,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-24,"every":60,"speed":0.4,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves | {"px":24,"every":60,"speed":0.4,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-24,"every":47,"speed":0.511,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":24,"every":47,"speed":0.511,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 4 moves | {"px":-24,"every":49,"speed":0.49,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves | {"px":24,"every":49,"speed":0.49,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 2 moves 60 ms apart, 40px each | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 2 moves 60 ms apart, 40px each | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | 1 move of 80px | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 1 move of 80px | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | slow, then 2 moves of 40px 60 ms apart | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | slow, then 2 moves of 40px 60 ms apart | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | slow, then 1 move of 40px 60 ms later | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | slow, then 1 move of 40px 60 ms later | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | slow, a rest of 300 ms, 1 move of 60px (given up) | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | slow, a rest of 300 ms, 1 move of 60px (given up) | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | fast 60 ms apart, then slow 60 ms apart | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | fast 60 ms apart, then slow 60 ms apart | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | fast 60 ms apart, released after 99 ms | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | fast 60 ms apart, released after 99 ms | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | fast 60 ms apart, released after 101 ms | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | fast 60 ms apart, released after 101 ms | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | two moves of one time, 60 ms after the others | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | two moves of one time, 60 ms after the others | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+
+## Uneven moves, probes/recheck-2/uneven.browser.test.ts.txt, the code of 5dfc75383
+PROBE chromium | a flick at 1px/ms whose last move is 2px in 8 ms | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | a flick at 1px/ms whose last move is 2px in 8 ms | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | a slow drag at 0.2px/ms whose last move is 6px in 8 ms | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | a slow drag at 0.2px/ms whose last move is 6px in 8 ms | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+
+## The same, with the last two moves alone as the speed
+PROBE chromium | a flick at 1px/ms whose last move is 2px in 8 ms | {"dir":"up","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | a flick at 1px/ms whose last move is 2px in 8 ms | {"dir":"down","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | a slow drag at 0.2px/ms whose last move is 6px in 8 ms | {"dir":"up","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | a slow drag at 0.2px/ms whose last move is 6px in 8 ms | {"dir":"down","result":"closed","events":["cancel","close"],"cls":"host"}
