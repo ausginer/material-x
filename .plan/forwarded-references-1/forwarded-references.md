@@ -6,7 +6,7 @@ Read on 2026-12-25 in Playwright's Chromium 158, Firefox 159 and WebKit 27.2, fr
 
 ## The slider: a finding
 
-An `mx-slider` that a `<label>` names has no name in the three engines while a page's wrapper forwards an empty `label` slot to it. The slider names its control by its own label container as soon as an element is assigned to the slot, so the container, which is empty, takes the place of the `<label>`. The issue that this directory's pull request names is the finding.
+An `mx-slider` that a `<label>` names has no name in the three engines while a page's wrapper forwards an empty `label` slot to it. The slider names its control by its own label container as soon as an element is assigned to the slot, so the container, which is empty, takes the place of the `<label>`. The finding is #1139.
 
 With a host `aria-label` or `aria-labelledby`, the slider keeps its name. Its height is the same with the empty forwarded slot and without it.
 
