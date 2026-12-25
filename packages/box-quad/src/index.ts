@@ -1,5 +1,5 @@
 /**
- * One caller-owned box measurement in eight numeric slots:
+ * One caller-owned measurement of a box in eight numeric slots:
  *
  * - `[0]` `a`, `[1]` `b`, `[2]` `c`, `[3]` `d`, `[4]` `e`, `[5]` `f` — the
  *   affine matrix from the element's untransformed local border-box space into
