@@ -1,19 +1,23 @@
 # A button that the page copies with its tooltip, and a tooltip that repeats the label — report
 
-**Implemented 2026-12-25 on `material-x/tooltip-copy-1`,** from `a33cc48d2`, for #1025 r3 and #1028 r1, by [`repo:RD-155`](../decisions/RD-155.md) properties 7, 12 and 14.
+**Implemented 2026-12-25 on `material-x/tooltip-copy-1`,** from `a33cc48d2`, for #1025 r3 and #1028 r1, by [`repo:RD-155`](../decisions/RD-155.md) properties 7, 12 and 14, and after the architect's rulings for #1028 r2 and [`repo:RD-249`](../decisions/RD-249.md).
 
 ## What changes
 
 - **The tooltip marks its anchor with `data-mx-described`** exactly while the anchor's list is the tooltip's. An anchor that comes with the mark, an empty `aria-describedby` and no element in its list is a copy, and the tooltip around it describes it. A value or an element there is the page's, and the mark goes.
 - **The two tooltip pages** say what the mark is, that a copy is described by the tooltip around it, and how a page turns the description off: in the markup, on a described anchor, and on a copy.
 - **An icon button whose tooltip repeats its label has an empty `aria-describedby`** in the first example of `tooltip.mdx`, in the stories of `mx-tooltip` and in the markup of the site's playground. The tooltip's behavior doesn't change for it.
-- **`accessibility.md`** says both, and its path of the hook is corrected.
+- **The site's Tooltips page** says in its note on the description when an anchor has the empty attribute and when it goes without it.
+- **The site's snapshot** passes `data-mx-described` on an element whose `ariaDescribedByElements` holds an element.
+- **`accessibility.md`** says that a copy is described and what a page does about a text that repeats the name, and its path of the hook is corrected.
 
 ## Rows
 
 Ten rows are new, in `tests/tooltip/tooltip-copy.browser.test.ts`: the six witnesses of #1025, and four that no witness reads. Four fail with the hook of `a33cc48d2`. Each of the 8 [mutations](checks/mutations.txt) fails at least one row.
 
-In each of Chromium, Firefox and WebKit, the behavior and the visual-contract rows of `tests/tooltip` pass. In Chromium, so do the axe rows, and the site's rows of the component pages and of the snapshot. Two rows of the site changed, and [the next section](#for-the-architect) says why.
+In each of Chromium, Firefox and WebKit, the behavior and the visual-contract rows of `tests/tooltip` pass. In Chromium, so do the axe rows. The site's rows of the component pages and of the snapshot pass in the three engines ([readings](checks/snapshot-rows.txt)).
+
+Two rows of the site changed, those of CC15, and [the next section](#for-the-architect) says why. Two are new, those of PL-7 for `RD-249`, and each fails with its witness.
 
 ## For the architect
 

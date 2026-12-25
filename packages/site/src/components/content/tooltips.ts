@@ -24,7 +24,7 @@ const entry: ContentEntry = {
     {
       icon: 'description',
       title: 'Description',
-      text: 'The tooltip describes its anchor with its text, so a screen reader reads it with the anchor.',
+      text: 'The tooltip describes its anchor with its text, so a screen reader reads it with the anchor. An anchor whose label the text repeats, such as the button of the playground, has an empty aria-describedby, and a button whose tooltip says something else goes without it.',
     },
     {
       icon: 'keyboard',
