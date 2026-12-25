@@ -5,7 +5,7 @@ const [e] = process.argv.slice(2) as [string];
 const b = await launch(e), s1 = await serveSite('$S/base-dist'), s2 = await serveSite('$S/unit-dist');
 for (const c of ['buttons', 'cards', 'text-fields', 'chips']) for (const colorScheme of ['light', 'dark']) for (const width of [320, 840, 1280]) {
   const h: any[] = [];
-  for (const s of [s1, s2]) { const p = await open(b, s, 'components/' + c + '/', { viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce' }); 
+  for (const s of [s1, s2]) { const p = await open(b, s, 'components/' + c + '/', { viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce' });
     const l = p.locator('.playground-instance'); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
     const st = await l.evaluate((x: Element) => { const g = getComputedStyle(x), r = x.getBoundingClientRect(); return [g.backgroundImage, g.backgroundSize, g.backgroundPosition, g.backgroundRepeat, r.width, r.height].join('|'); });
     h.push([createHash('sha1').update(await l.screenshot()).digest('hex').slice(0, 10), st]); await p.context().close(); }
