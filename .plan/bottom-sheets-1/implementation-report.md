@@ -272,7 +272,54 @@ The root typecheck passes, and so do format and lint on the unit's files in `mat
 
 **Not run:** the visual rows, which have no baselines yet, drag's suite, `docs-build`, `docs-smoke` and a screen reader.
 
+## The repair after the feature proof
+
+**Status: implemented,** on `56b490ebb`, by the [ruling](../reviews/bottom-sheets-1/feature-proof-ruling-claude.md) on the six findings of the [feature proof](../reviews/bottom-sheets-1/feature-proof-claude.md), and by `RD-197` and `RD-151` as amended on 2026-12-25. The owner's question on a list's fill, Q5, is open, and nothing here depends on it.
+
+**What changed:**
+
+- **`useDialogEvents`** fires the host's `cancel` and `close` only for an event whose target is the native dialog, for the sheet and for `mx-dialog`. The amended properties name both events. No native element is known to fire a `close` that bubbles, but a page's own element can.
+- **`dialog/hooks/useDialogEvents.ts` is deleted.** The unit moved it to `core/utils/`, and the merge of `main` brought the old file back. Nothing imported it.
+- **`useHeights`** keeps the moves of the last 50 ms and reads the release's speed from the first and the last of them. A fast release upward no longer requests the close. A release or an interruption of a sheet that isn't drawn returns before it reads a height.
+- **The documentation:** both pages say that a file input's `cancel` bubbles, and the sheet's page has the fast release upward.
+
+**`visibility: hidden` on the host doesn't hide an open sheet.** The dialog computes to `visible` in Chromium, and the sheet stays drawn, so a release settles it. No row holds that.
+
+**The rows.** B8's row on a slotted element is in the sheet's file and in `mx-dialog`'s, for `cancel` and for `close`. B12 has the flick, a drag of one move, the throw back, the interruption and the hidden sheet. B12's slow and fast releases now have fixed event times too, because two moves of the driver on a loaded machine can be more than 50 ms apart, and one move has no speed. The row on a rest keeps the driver's own times.
+
+**Witnesses,** each made alone and restored, in Chromium:
+
+| Change | Rows that fail |
+| --- | --- |
+| a mean that starts at 0, as at `2081d97f4` | B12's flick of two moves and after a slow drag, and the throw back of a sheet of one height, 5 |
+| a mean that keeps the moves before the last 50 ms | B12's flick after a slow drag, and the throw back, 4 |
+| the place of a release read before its direction | B12's throw back, 2 |
+| an interrupted drag that settles nothing | B12's interruption, up by 200px |
+| an interrupted drag that requests the close | B12's interruption, down by 300px |
+| a hidden sheet settled by its place | B12's hidden sheet, at the release and at the interruption, 2 |
+| a drag of one move, with no check for it | B12's drag of one move, and its 10px sideways, expanded, 2 |
+| a speed that outlasts a rest | B12's rest |
+| the speed at 0 | B12's fast rows, its flicks and its throw back, 10 |
+| the host's `cancel` for any `cancel` that reaches the dialog | B8's row, and `mx-dialog`'s |
+| the host's `close` for any `close` that reaches the dialog | the same two rows, for `close` |
+
+**What ran,** one engine at a time:
+
+| Rows | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| `tests/bottom-sheet`, `tests/dialog`, `tests/search` and `useDialogLayer`'s | 634 pass, 1 skipped | 618 pass, 17 skipped | 608 pass, 27 skipped |
+| drag's browser and shipped rows | 668 pass, 1 skipped | 657 pass, 12 skipped | 656 pass, 12 skipped, 1 fails |
+
+After these runs, the drag of one move got its own row, which starts from the expanded sheet. The sheet's drag file then passed in Chromium, 44 rows, and the sheet's four files in Firefox, 166 rows, and in WebKit, 162. Format, lint and typecheck pass on the changed files.
+
+**The failure in WebKit isn't the unit's.** `drag:DRD-47`'s row in `tests/hot-path.browser.test.ts`, _should read as many rects at a pointer drop with a warm cache for 20 items as for 400_, reads 1 rect in one list and 2 in the other. It failed in 2 of 4 runs here, and in 2 of 8 runs of the same file on `core/roving-children-1` at `582f5c547`, whose `packages/drag` has `main`'s source and tests. The repair changes nothing in `packages/drag` but a record.
+
+**Size,** Brotli bytes: `bottom-sheet/bottom-sheet` 6327, of 6400, and `complete` 58886.
+
+**Not run:** the visual rows, whose baselines are in #1098. The repair changes no style and no template, and no visual row drags. `docs-build`, `docs-smoke`, the site's suite and a screen reader didn't run either.
+
 ## What is left
 
-- **The baselines** of the visual rows, from CI's proposal.
-- **The feature proof.**
+- **The baselines** of the visual rows, which #1098 proposes.
+- **The recheck** of the repair.
+- **The owner's answer to Q5.**
