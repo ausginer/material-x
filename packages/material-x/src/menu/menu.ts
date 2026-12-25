@@ -1,23 +1,20 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import {
   ControlledElement,
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
-import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
-import { revealItem } from '../core/utils/revealItem.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
+import { useMenuKeyboard } from './hooks/useMenuKeyboard.ts';
 import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
 import menuTemplate from './menu.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
-import { menuItemLabels } from './utils.ts';
 
 export type { MenuColor } from './menu-like.ts';
 export type {
@@ -42,20 +39,14 @@ const MenuConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * A key that types a character: one code point. The caller leaves out `Alt`,
- * `Ctrl` and `Meta`.
- */
-function isCharacter(key: string): boolean {
-  return key.length === String.fromCodePoint(key.codePointAt(0)!).length;
-}
-
-/**
  * **Opening.** The menu is a popover: it writes `popover="auto"` when it
  * connects without a `popover`. A button with `popovertarget`, or with
  * `commandfor` and `command="toggle-popover"`, opens it, and so does
  * `showPopover()`. A second press on the button closes the menu. The popover's
  * `beforetoggle` and `toggle` report the open state, and no attribute or
- * property of the menu sets it.
+ * property of the menu sets it. A menu that is removed from the document while
+ * it is open, alone or with an element around it, closes and fires neither
+ * event. A move is such a removal, except one by `moveBefore()`.
  *
  * ```html
  * <button popovertarget="actions">Actions</button>
@@ -150,8 +141,10 @@ function isCharacter(key: string): boolean {
  *
  * @state vibrant - The menu draws the vibrant colour style.
  *
- * @event beforetoggle - The popover's: fired before the menu opens or closes.
- * @event toggle - The popover's: fired after the menu opens or closes.
+ * @event beforetoggle - The popover's: fired before the menu opens or closes,
+ *   except when it closes because it is removed from the document.
+ * @event toggle - The popover's: fired after the menu opens or closes, except
+ *   when it closes because it is removed from the document.
  */
 export default class Menu extends MenuConstructor {
   constructor() {
@@ -163,9 +156,6 @@ export default class Menu extends MenuConstructor {
     ]);
 
     const slot = root.querySelector('slot')!;
-    const typeahead = new Typeahead<MenuItem>((item) =>
-      menuItemLabels.get(item)!(),
-    );
     const innards = internals(this);
     // The menu's own items: the `mx-menu-item` elements of its flat content.
     const getItems = () =>
@@ -195,93 +185,20 @@ export default class Menu extends MenuConstructor {
       });
     };
 
-    // The consumer's `popover` stands.
-    const claims = new AttributeClaimer(this);
-
-    useConnected(this, () => {
-      claims.set({ popover: 'auto' });
-    });
+    useDefaultAttributes(this, { popover: 'auto' });
 
     useAttributes(this, {
       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     });
 
     this.addEventListener('click', onClick);
-    this.addEventListener('toggle', (event) => {
-      if (event.newState === 'open') {
+    this.addEventListener('toggle', ({ newState }) => {
+      if (newState === 'open') {
         getItems()[0]?.focus();
       }
     });
-    this.addEventListener('keydown', (event) => {
-      const { key, altKey, ctrlKey, metaKey } = event;
 
-      // Tab pressed in the menu closes it when, once the key's task has ended,
-      // no element of the menu's flat tree has focus and nobody cancelled the
-      // key (RD-188). That task holds the browser's move of focus and every
-      // listener's move in it, wherever the listener is, and a microtask would
-      // run before the browser's move. The menu reads its own `:focus-within`
-      // and not the focus events that reached it, because their order depends
-      // on where the page's listeners are. No other move of focus closes the
-      // menu: the popover's light dismiss closes it on a press outside, and
-      // spares the button that names it, whose `click` would open a closed
-      // menu again. Before the check of the modifiers, because Safari moves
-      // focus with Alt+Tab.
-      if (key === 'Tab') {
-        setTimeout(() => {
-          if (
-            !event.defaultPrevented &&
-            !this.matches(':focus-within') &&
-            this.matches(':popover-open')
-          ) {
-            this.hidePopover();
-          }
-        });
-      }
-
-      if (altKey || ctrlKey || metaKey) {
-        return;
-      }
-
-      const items = getItems();
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const index = items.indexOf(event.target as MenuItem);
-
-      if (index < 0) {
-        return;
-      }
-
-      const item = items[index]!;
-      let next: MenuItem | undefined;
-
-      if (key === 'ArrowDown') {
-        next = items[(index + 1) % items.length];
-      } else if (key === 'ArrowUp') {
-        next = items.at(index - 1);
-      } else if (key === 'Home') {
-        [next] = items;
-      } else if (key === 'End') {
-        next = items.at(-1);
-      } else if (
-        key === 'Enter' ||
-        (key === ' ' && !typeahead.isTyping(event.timeStamp))
-      ) {
-        item.click();
-      } else if (isCharacter(key)) {
-        next = typeahead.find(key, event.timeStamp, items, item);
-      } else {
-        // `Escape` is the popover's close request, and `Tab` moves focus on.
-        return;
-      }
-
-      event.preventDefault();
-
-      if (next) {
-        next.focus();
-        // The slot is the menu's scroll container. A composing element's slot
-        // that scrolls in place of it isn't the menu's to scroll.
-        revealItem(slot, next);
-      }
-    });
+    useMenuKeyboard(this, slot, getItems);
   }
 }
 

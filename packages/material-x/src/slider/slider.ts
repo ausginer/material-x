@@ -1,5 +1,4 @@
-import { Bool, Num, setAttribute } from '@ydinjs/core/attribute.js';
-import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import { Bool, Num } from '@ydinjs/core/attribute.js';
 import {
   transfer,
   useAttributes,
@@ -10,7 +9,6 @@ import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import {
   ControlledElement,
   internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
@@ -27,8 +25,10 @@ import {
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import { readEdit } from '../core/utils/readEdit.ts';
-import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useValueRestore } from '../core/utils/useValueRestore.ts';
+import { useSliderARIA } from './hooks/useSliderARIA.ts';
+import { useSliderPress } from './hooks/useSliderPress.ts';
 import type { SliderLike, SliderLikeProps } from './slider-like.ts';
 import sliderTemplate from './slider.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -56,29 +56,6 @@ const SliderConstructor: Composed<
   ControlledElementConstructor,
   [typeof SliderLike, typeof Disableable, typeof Nameable, typeof Validatable]
 > = compose(ControlledElement);
-
-/**
- * What the browser has decided about a press that isn't a mouse's:
- * - `idle`: there is none to decide on, and an `input` is the user's;
- * - `pressed`: it hasn't moved, so its first `input` is held back;
- * - `held`: its `input` is held back;
- * - `cancelled`: it wasn't the slider's, and what the engine fires after it
- *   isn't the user's.
- */
-type PressPhase = 'idle' | 'pressed' | 'held' | 'cancelled';
-
-/**
- * The host's `aria-*` that the control doesn't take as they are: the native
- * range reports its own value and bounds, and ids don't resolve in the shadow
- * tree, so {@link useARIAReferences} passes the referenced elements.
- */
-const UNMIRRORED_ARIA: readonly string[] = [
-  'aria-valuenow',
-  'aria-valuemin',
-  'aria-valuemax',
-  'aria-labelledby',
-  'aria-describedby',
-];
 
 /**
  * **The value is the user's.** The handle follows the pointer and the keyboard
@@ -192,10 +169,9 @@ export default class Slider extends SliderConstructor {
       { delegatesFocus: true },
     );
 
-    const input = root.querySelector<HTMLInputElement>('.input')!;
     const innards = internals(this);
 
-    this.#input = input;
+    this.#input = root.querySelector<HTMLInputElement>('.input')!;
     this.#track = root.querySelector<HTMLElement>('.track')!;
     this.#text = root.querySelector<HTMLElement>('.text')!;
     // The user's edit in a prerendered slider is the number that the user
@@ -203,7 +179,7 @@ export default class Slider extends SliderConstructor {
     this.#requested = edit && Number(edit.value);
     this.#write();
 
-    useValidatable(this, input);
+    useValidatable(this, this.#input);
 
     const write = () => this.#write();
 
@@ -211,11 +187,13 @@ export default class Slider extends SliderConstructor {
     // one, it would count them from its `value` attribute, the default value
     // that carries the host's into a serialized root.
     useAttributes(this, {
-      min: transfer(input, 'min', (value) => Num.to(Num.from(value) ?? 0)),
-      max: transfer(input, 'max'),
+      min: transfer(this.#input, 'min', (value) =>
+        Num.to(Num.from(value) ?? 0),
+      ),
+      max: transfer(this.#input, 'max'),
       // Not `any`, which the native range accepts.
-      step: transfer(input, 'step', (value) => Num.to(Num.from(value))),
-      value: transfer(input, 'value', (value) => Num.to(Num.from(value))),
+      step: transfer(this.#input, 'step', (value) => Num.to(Num.from(value))),
+      value: transfer(this.#input, 'value', (value) => Num.to(Num.from(value))),
     });
     useAttributes(this, {
       value: write,
@@ -227,68 +205,15 @@ export default class Slider extends SliderConstructor {
         toggleState(innards, 'indicator', value);
         this.#writeIndicator();
       }),
-      valuetext: (_, value) => {
-        if (!this.hasAttribute('aria-valuetext')) {
-          setAttribute(input, 'aria-valuetext', value);
-        }
-
-        this.#writeIndicator();
-      },
+      valuetext: () => this.#writeIndicator(),
       error: via(Bool, (_, value) => {
         toggleState(innards, 'error', value);
       }),
     });
 
-    // An input by touch may be a press that the browser turns into a scroll, so
-    // it is held back until the browser has decided.
-    let press: PressPhase = 'idle';
-    // The pointer of the press in progress.
-    let pointer: number | null = null;
-    let pressedValue = '';
-    let isUncommitted = false;
-
-    const reportHeld = () => {
-      if (press === 'held') {
-        press = 'idle';
-
-        if (input.value !== this.#shown) {
-          input.dispatchEvent(
-            new Event('input', { bubbles: true, composed: true }),
-          );
-        }
-      }
-    };
-
-    const dropHeld = () => {
-      if (press === 'held') {
-        press = 'idle';
-        this.#write();
-      }
-    };
-
-    const setPressed = (pressed: boolean) => {
-      toggleState(innards, 'pressed', pressed);
-    };
-
-    const endPress = () => {
-      dropHeld();
-      setPressed(false);
-    };
-
-    const commit = () => {
-      isUncommitted = false;
-      this.dispatchEvent(new Event('change', { bubbles: true }));
-    };
-
-    use(this, { disconnected: endPress });
-
     // The callback is also the `disabled` attribute's.
     useFormDisabled(this, (disabled) => {
-      input.disabled = disabled;
-
-      if (disabled) {
-        endPress();
-      }
+      this.#input.disabled = disabled;
     });
 
     useFormReset(this, () => {
@@ -296,122 +221,31 @@ export default class Slider extends SliderConstructor {
       this.#write();
     });
 
-    // Firefox can hand an element that upgrades after parsing another
-    // element's state, and set the form value to it, so only a state that
-    // names the element is its own, and the form value is written again either
-    // way. A value that follows the attribute gives no state to restore. The
-    // state is from an earlier visit, so it doesn't replace an edit from this
-    // one.
-    use(this, {
-      formStateRestore: (state) => {
-        const prefix = `${this.localName}:`;
-
-        if (!edit && typeof state === 'string' && state.startsWith(prefix)) {
-          this.#requested = Number(state.slice(prefix.length));
-        }
-
-        this.#write();
+    useValueRestore(
+      this,
+      edit,
+      (value) => {
+        this.#requested = Number(value);
       },
-    });
+      write,
+    );
 
-    useARIA(this, input, (name, value) => {
-      if (UNMIRRORED_ARIA.includes(name)) {
-        return null;
-      }
+    useSliderARIA(
+      this,
+      this.#input,
+      root.querySelector<HTMLElement>('.label')!,
+    );
 
-      return name === 'aria-valuetext' ? (value ?? this.valuetext) : value;
-    });
-
-    // The name's sources, in order, are the host's `aria-labelledby`, the
-    // label slot, the host's `aria-label`, which `useARIA` mirrors, and the
-    // host's `<label>`s. The label slot's container names the input.
-    const label = root.querySelector<HTMLElement>('.label')!;
-    const labelSlot = label.querySelector('slot')!;
-    const resolveReferences = useARIAReferences(this, [input], [input], () => {
-      if (labelSlot.assignedElements().length > 0) {
-        return [label];
-      }
-
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      return this.ariaLabel?.trim()
-        ? null
-        : ([...innards.labels] as HTMLLabelElement[]);
-    });
-    labelSlot.addEventListener('slotchange', resolveReferences);
-
-    input.addEventListener('focus', resolveReferences);
-    input.addEventListener('input', (event) => {
-      if (press === 'pressed') {
-        press = 'held';
-        event.stopImmediatePropagation();
-      } else if (
-        press === 'cancelled' &&
-        // Firefox puts back the number that it had at the press, which the
-        // bounds may have changed since.
-        (input.value === pressedValue || input.value === this.#shown)
-      ) {
-        event.stopImmediatePropagation();
-        this.#write();
-      } else {
-        press = 'idle';
-        isUncommitted = true;
-        this.#requested = input.valueAsNumber;
+    useSliderPress(
+      this,
+      this.#input,
+      () => this.#shown,
+      write,
+      () => {
+        this.#requested = this.#input.valueAsNumber;
         this.#sync();
-      }
-    });
-    input.addEventListener('change', () => {
-      // Chromium fires it at the lift after the cancel if a script wrote.
-      if (press !== 'cancelled') {
-        reportHeld();
-        commit();
-      }
-    });
-    // A key after a cancelled press is the user's.
-    input.addEventListener('keydown', () => {
-      if (press === 'cancelled') {
-        press = 'idle';
-      }
-    });
-    input.addEventListener(
-      'pointerdown',
-      ({ button, isPrimary, pointerId, pointerType }) => {
-        // The tracking and the look ignore another pointer, and the range
-        // doesn't. A primary pointer's press begins anew, in case a release
-        // was missed.
-        if (pointer === null || isPrimary) {
-          press = pointerType === 'mouse' ? 'idle' : 'pressed';
-          pointer = pointerId;
-          pressedValue = input.value;
-          isUncommitted = false;
-          setPressed(button === 0);
-        }
       },
     );
-    input.addEventListener('pointermove', ({ pointerId }) => {
-      if (press === 'pressed' && pointerId === pointer) {
-        press = 'idle';
-      }
-    });
-    input.addEventListener('pointerup', ({ pointerId }) => {
-      if (pointerId === pointer) {
-        reportHeld();
-        press = 'idle';
-        pointer = null;
-        setPressed(false);
-      }
-    });
-    // The browser took the press for a scroll, or the system took a slide.
-    input.addEventListener('pointercancel', ({ pointerId }) => {
-      if (pointerId === pointer) {
-        endPress();
-        press = 'cancelled';
-        pointer = null;
-
-        if (isUncommitted) {
-          commit();
-        }
-      }
-    });
   }
 
   override get value(): number {
@@ -439,18 +273,18 @@ export default class Slider extends SliderConstructor {
 
   /** Shows the input's value in the drawing and in the form value. */
   #sync(): void {
-    const { value } = this.#input;
-    this.#shown = value;
+    this.#shown = this.#input.value;
     const min = this.min ?? 0;
     // Equal bounds divide zero by zero.
-    const fraction = (Number(value) - min) / ((this.max ?? 100) - min) || 0;
+    const fraction =
+      (Number(this.#shown) - min) / ((this.max ?? 100) - min) || 0;
 
     this.#track.style.setProperty('--_fraction', String(fraction));
     // The number that the user or a script asked for is also the state that
     // the browser restores, after the element's tag name.
     internals(this).setFormValue(
-      value,
-      this.#requested === undefined ? null : `${this.localName}:${value}`,
+      this.#shown,
+      this.#requested === undefined ? null : `${this.localName}:${this.#shown}`,
     );
     this.#writeIndicator();
   }

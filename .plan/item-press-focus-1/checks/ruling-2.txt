@@ -1,0 +1,87 @@
+# The architect's readings for the second amendment of RD-234 (#989), 2026-12-24, in slot n. Playwright's Chromium, Firefox and WebKit, one at a time.
+# Probe: ../probes/ruling-2.browser.test.ts.txt. The run also had an mx-link-fab, which has no disabled state, and its lines are left out.
+# Each line: the case | the focus after the same press outside a list | in the item, with ListInteractiveItemCore.ts of 6cf5f6d39 ==> with the approach of the plan.
+# The approach: something disabled is what matches :disabled, a <fieldset> aside, or a link with aria-disabled="true"; an element with an open root that delegates
+# focus takes focus when something in that root does, also through another such root; and no disabled attribute of an element is read.
+# mx-list-button-item and mx-list-link-item gave the same readings in every line. One reading means that the three engines agree.
+# A text field, "field", has the focus before each press. "mx-test-body" is no element. a, w, f and c are the elements of the case. In no line does the item get the focus.
+
+#### a mouse
+mx-icon-button in a disabled mx-button-group | mx-test-body | mx-test-body ==> field
+mx-button in a disabled mx-button-group | mx-test-body | mx-test-body ==> field
+mx-switch-icon-button in a disabled mx-connected-button-group | mx-test-body | mx-test-body ==> field
+mx-icon-button in a disabled mx-button-group in a focusable span | chromium mx-test-body ; firefox w ; webkit mx-test-body | chromium mx-test-body ; firefox w ; webkit mx-test-body ==> chromium mx-test-body ; firefox w ; webkit mx-test-body
+mx-link-icon-button in a disabled mx-button-group | mx-test-body | mx-test-body ==> field
+mx-icon-button in an enabled mx-button-group | a>host | a>host ==> a>host
+disabled mx-link-button | mx-test-body | mx-test-body ==> field
+enabled mx-link-button | a>host | a>host ==> a>host
+mx-link-button without href | mx-test-body | mx-test-body ==> mx-test-body
+disabled mx-link-button in a focusable span | chromium mx-test-body ; firefox w ; webkit mx-test-body | chromium mx-test-body ; firefox w ; webkit mx-test-body ==> chromium mx-test-body ; firefox w ; webkit mx-test-body
+disabled mx-link-icon-button in trail of an enabled mx-text-field | chromium mx-test-body ; firefox f>field ; webkit mx-test-body | chromium mx-test-body ; firefox f>field ; webkit mx-test-body ==> chromium mx-test-body ; firefox f>field ; webkit mx-test-body
+page link with aria-disabled and no href | mx-test-body | mx-test-body ==> field
+page link with aria-disabled and an href | a | a ==> a
+page link with aria-disabled and a tabindex | a | a ==> a
+page link without href | mx-test-body | mx-test-body ==> mx-test-body
+page button with aria-disabled | a | a ==> a
+mx-icon-button with aria-disabled | a>host | a>host ==> a>host
+disabled mx-input-chip | mx-test-body | field ==> field
+disabled mx-split-button | mx-test-body | mx-test-body ==> field
+disabled button in a link with a disabled attribute | w | field ==> w
+disabled button in a disabled fieldset with a tabindex | chromium w ; firefox mx-test-body ; webkit w | field ==> chromium w ; firefox mx-test-body ; webkit w
+disabled button in a root that delegates to an input | w>inner | w>inner ==> w>inner
+disabled button in such a root with a disabled attribute that does nothing | w>inner | field ==> w>inner
+disabled button in a root that delegates to a disabled input | mx-test-body | mx-test-body ==> field
+disabled button in a root that delegates to nothing | mx-test-body | mx-test-body ==> field
+disabled button beside an input, both in the slot of such a root | mx-test-body | mx-test-body ==> field
+disabled button in a root that delegates through another root | w>nested>inner | w>nested>inner ==> w>nested>inner
+disabled button in a root that delegates through another root to a disabled input | mx-test-body | mx-test-body ==> field
+
+#### a touch, Chromium, a tap by the DevTools protocol
+mx-icon-button in a disabled mx-button-group | mx-test-body | mx-test-body ==> field
+mx-button in a disabled mx-button-group | mx-test-body | mx-test-body ==> field
+mx-switch-icon-button in a disabled mx-connected-button-group | mx-test-body | mx-test-body ==> field
+mx-icon-button in a disabled mx-button-group in a focusable span | mx-test-body | mx-test-body ==> mx-test-body
+mx-link-icon-button in a disabled mx-button-group | mx-test-body | mx-test-body ==> field
+mx-icon-button in an enabled mx-button-group | a>host | a>host ==> a>host
+disabled mx-link-button | mx-test-body | mx-test-body ==> field
+enabled mx-link-button | a>host | a>host ==> a>host
+mx-link-button without href | mx-test-body | mx-test-body ==> mx-test-body
+disabled mx-link-button in a focusable span | mx-test-body | mx-test-body ==> mx-test-body
+disabled mx-link-icon-button in trail of an enabled mx-text-field | mx-test-body | mx-test-body ==> mx-test-body
+page link with aria-disabled and no href | mx-test-body | mx-test-body ==> field
+page link with aria-disabled and an href | a | a ==> a
+page link with aria-disabled and a tabindex | a | a ==> a
+page link without href | mx-test-body | mx-test-body ==> mx-test-body
+page button with aria-disabled | a | a ==> a
+mx-icon-button with aria-disabled | a>host | a>host ==> a>host
+disabled mx-input-chip | mx-test-body | field ==> field
+disabled mx-split-button | mx-test-body | mx-test-body ==> field
+disabled button in a link with a disabled attribute | w | field ==> w
+disabled button in a disabled fieldset with a tabindex | w | field ==> w
+disabled button in a root that delegates to an input | w>inner | w>inner ==> w>inner
+disabled button in such a root with a disabled attribute that does nothing | w>inner | field ==> w>inner
+disabled button in a root that delegates to a disabled input | mx-test-body | mx-test-body ==> field
+disabled button in a root that delegates to nothing | mx-test-body | mx-test-body ==> field
+disabled button beside an input, both in the slot of such a root | mx-test-body | mx-test-body ==> field
+disabled button in a root that delegates through another root | w>nested>inner | w>nested>inner ==> w>nested>inner
+disabled button in a root that delegates through another root to a disabled input | mx-test-body | mx-test-body ==> field
+
+#### the events of a press on a disabled link, the three engines, and a tap in Chromium
+disabled mx-link-button, 6cf5f6d39: pointerdown, mousedown, click
+disabled mx-link-button, the approach: pointerdown, click
+
+#### the earlier probes with the approach, against their readings of 6cf5f6d39 and of the first amendment's form
+../probes/ruling.browser.test.ts.txt: every line is the same in the three engines, and with a tap in Chromium.
+../../reviews/item-press-focus-1/probes/recheck.browser.test.ts.txt: these lines differ, for both items, in the three engines and with a tap in Chromium. The others are the same.
+an mx-icon-button, an mx-button, an mx-switch-icon-button and an mx-link-icon-button in a disabled group: mx-test-body ==> field
+disabled mx-link-button and mx-link-icon-button: mx-test-body ==> field
+disabled button in a link with a disabled attribute: field ==> w
+disabled button in a disabled fieldset with a tabindex: field ==> w ; firefox mx-test-body, as outside a list
+
+#### the present rows with the approach, Chromium
+tests/list/list-item-actions.browser.test.ts: 108 passed
+
+#### sizes, "just size", which rounds to 10 bytes, at 16dd2e6f8 and with the approach
+list/list-button-item: 7.90 kB -> 7.94 kB
+list/list-link-item: 8.10 kB -> 8.18 kB
+complete: 56.90 kB -> 56.91 kB

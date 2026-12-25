@@ -1,0 +1,112 @@
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import { settleAnimations, nextFrame, nextPaint, capture, clickCentre } from '../browser.ts';
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'];
+const r = (n) => Math.round(n * 100) / 100;
+const span = (t = 'Email', slot = 'label') => { const s = document.createElement('span'); s.slot = slot; s.textContent = t; return s; };
+function make(tag, { label, value, icon, support, dir = 'ltr', props = {}, attrs = [], outlined = true }) {
+  const f = document.createElement(tag);
+  if (outlined) f.setAttribute('outlined', '');
+  for (const a of attrs) f.setAttribute(a, '');
+  f.dir = dir; f.style.inlineSize = '260px';
+  for (const [k, v] of Object.entries(props)) f.style.setProperty(k, v);
+  if (icon) { const i = span('', 'lead'); i.style.cssText = 'display:inline-block;inline-size:24px;block-size:24px'; f.append(i); }
+  if (support) f.append(span('Help', 'support'));
+  if (label) f.append(span());
+  if (tag === 'mx-select') for (const t of ['Ann', 'Bob']) { const o = document.createElement('mx-option'); o.textContent = t; f.append(o); }
+  if (value != null) f.value = value;
+  return f;
+}
+const secs = (f) => [...f.shadowRoot.querySelector('.notched-outline').children];
+function gap(f) {
+  const [a, m, b] = secs(f); const A = a.getBoundingClientRect(), B = b.getBoundingClientRect();
+  const room = getComputedStyle(f).direction === 'rtl' ? A.left - B.right : B.left - A.right;
+  let g = room; for (const p of ['::before', '::after']) { const s = getComputedStyle(m, p); g -= parseFloat(s.width) * new DOMMatrix(s.transform).a; }
+  return r(g);
+}
+const all = (f) => { const h = f.getBoundingClientRect(); return [...secs(f), f.shadowRoot.querySelector('.input'), f.shadowRoot.querySelector('.label'), f.querySelector('[slot=label]')].map((e) => { if (!e) return null; const b = e.getBoundingClientRect(); return [r(b.left - h.left), r(b.top - h.top), r(b.right - h.left), r(b.bottom - h.top)]; }); };
+const STATES = { rest: {}, value: { value: 'Ann' }, focus: { focus: true }, focusValue: { focus: true, value: 'Ann' }, errorValue: { value: 'Ann', attrs: ['error'] }, errorFocus: { focus: true, attrs: ['error'] }, disabledValue: { value: 'Ann', attrs: ['disabled'] } };
+it('matrix', async () => {
+  const PROPS = { d: {}, h40: { '--md-text-field-container-height': '40px' }, pill: { '--md-text-field-container-shape': '28px' }, pad: { '--md-text-field-container-padding-inline': '30px' } };
+  const out = {};
+  for (const tag of TAGS) for (const label of [false, true]) for (const icon of [false, true]) for (const dir of ['ltr', 'rtl']) for (const [pn, props] of Object.entries(PROPS)) for (const [sn, st] of Object.entries(STATES)) {
+    const f = make(tag, { ...st, label, icon, dir, props }); document.body.append(f); if (st.focus) f.focus(); await nextFrame(); await settleAnimations(f);
+    out[[tag, label ? 'label' : 'nolabel', icon ? 'icon' : 'plain', dir, pn, sn].join(' ')] = { gap: gap(f), boxes: all(f) }; f.remove();
+  }
+  await commands.writeFile('./zz-out/matrix-NAME.json', JSON.stringify(out));
+}, 400000);
+it('dynamic', async () => {
+  const out = [];
+  for (const tag of TAGS) for (const dir of ['ltr', 'rtl']) for (const [sn, st] of [['value', { value: 'Ann' }], ['focus', { focus: true }], ['rest', {}], ...(tag === 'mx-select' ? [['open', { open: true }], ['open value', { open: true, value: 'Ann' }]] : [])]) {
+    const f = make(tag, { ...st, dir }); document.body.append(f); await nextPaint(); if (st.focus) f.focus(); if (st.open) await clickCentre(f); await nextFrame(); await settleAnimations(f);
+    const seq = [st.open ? 'open=' + f.shadowRoot.querySelector('[popover]')?.matches(':popover-open') : ''];
+    const want = () => { const ls = [...f.querySelectorAll('[slot=label]')]; if (!ls.length || sn === 'rest') return 0; const b = f.shadowRoot.querySelector('.label').getBoundingClientRect(); const sc = parseFloat(getComputedStyle(f.shadowRoot.querySelector('.label slot')).scale) || 1; return r(b.width * sc + 8); };
+    const step = async (name, fn) => { fn(); await Promise.resolve(); await Promise.resolve(); const micro = gap(f);
+      const frame = await new Promise((res) => requestAnimationFrame(() => res(gap(f)))); await nextFrame(); await settleAnimations(f); const g = gap(f);
+      seq.push(name + ' ' + g + (Math.abs(g - want()) > 0.1 ? ' WANT ' + want() : '') + (micro === g && frame === g ? '' : ' (micro ' + micro + ' frame ' + frame + ')')); };
+    const a = span(), b = span('Another name');
+    await step('none', () => {});
+    await step('add', () => f.append(a));
+    await step('longer text', () => { a.textContent = 'A longer label'; });
+    await step('second', () => f.append(b));
+    await step('remove one', () => a.remove());
+    await step('remove last', () => b.remove());
+    const c = document.createElement('span'); c.textContent = 'Xyz';
+    if (tag !== 'mx-select') { await step('child, no slot', () => f.append(c)); await step('slot set', () => { c.slot = 'label'; }); await step('slot off', () => c.removeAttribute('slot')); c.remove(); }
+    await step('add', () => f.append(a));
+    await step('replace', () => a.replaceWith(b));
+    await step('text emptied', () => { b.textContent = ''; });
+    await step('hidden', () => { b.textContent = 'x'; b.hidden = true; });
+    await step('shown', () => { b.hidden = false; });
+    if (sn === 'value') { await step('removed while detached', () => { f.remove(); b.remove(); document.body.append(f); });
+      await step('added while detached', () => { f.remove(); f.append(b); document.body.append(f); }); }
+    await step('off and on in a task', () => { b.remove(); f.append(b); });
+    await step('on and off in a task', () => { b.remove(); f.append(b); b.remove(); });
+    await step('outlined off, label', () => { f.removeAttribute('outlined'); f.append(b); });
+    await step('outlined on', () => { f.setAttribute('outlined', ''); });
+    await step('outlined off, no label', () => { f.removeAttribute('outlined'); b.remove(); });
+    await step('outlined on', () => { f.setAttribute('outlined', ''); });
+    if (sn === 'value') { await step('value emptied, label', () => { f.append(b); f.value = tag === 'mx-select' ? null : ''; }); }
+    out.push([tag, dir, sn, seq.join(' | ')].join(' ')); f.remove();
+  }
+  // A label that comes or goes while the state's own transition runs
+  for (const tag of TAGS) for (const kind of ['add', 'remove']) {
+    const f = make(tag, { label: kind === 'remove' }); document.body.append(f); await nextPaint(); await settleAnimations(f); await nextPaint();
+    f.focus(); const s = [];
+    const fr = async (n) => { for (let i = 0; i < n; i++) { await nextFrame(); s.push(gap(f)); } };
+    await fr(4); s.push(kind); if (kind === 'add') f.append(span()); else f.querySelector('[slot=label]').remove(); await fr(4); await settleAnimations(f); s.push('end', gap(f));
+    f.blur(); await fr(2); await settleAnimations(f); s.push('blurred', gap(f));
+    out.push(['mid-transition', tag, s.join(' ')].join(' ')); f.remove();
+  }
+  // First frames of a populated field with a label from the start
+  for (const tag of TAGS) { const f = make(tag, { label: true, value: 'Ann' }); document.body.append(f); const s = [gap(f)]; for (let i = 0; i < 4; i++) s.push(await new Promise((res) => requestAnimationFrame(() => res(gap(f))))); await settleAnimations(f); s.push('end', gap(f)); out.push(['first frames', tag, s.join(' ')].join(' ')); f.remove(); }
+  // A page's own anchor of the same name in the field's content
+  for (const tag of TAGS) for (const label of [false, true]) { const st = document.createElement('style'); st.textContent = '.pg { anchor-name: --label; display: inline-block; inline-size: 77px; }'; document.head.append(st);
+    const f = make(tag, { label, value: 'Ann', support: true }); f.querySelector('[slot=support]').className = 'pg'; document.body.append(f); await nextFrame(); await settleAnimations(f); out.push(['page anchor --label on the support', tag, label ? 'label' : 'nolabel', gap(f)].join(' ')); f.remove(); st.remove(); }
+  // A page's anchor named on the part, and a wrapper that forwards
+  for (const tag of TAGS) { const w = document.createElement('div'); w.attachShadow({ mode: 'open' }); w.shadowRoot.innerHTML = '<' + tag + ' outlined><slot name="label" slot="label"></slot></' + tag + '>'; document.body.append(w); const f = w.shadowRoot.firstElementChild; f.value = 'Ann'; f.focus(); await nextPaint(); await settleAnimations(f); const n = gap(f); w.append(span()); await nextPaint(); await settleAnimations(f); const s = gap(f); w.replaceChildren(); await nextPaint(); await settleAnimations(f); out.push(['forwarded', tag, 'empty ' + n, 'label ' + s, 'emptied ' + gap(f)].join(' ')); w.remove(); }
+  await commands.writeFile('./zz-out/dynamic-NAME.txt', out.join('\n') + '\n');
+}, 400000);
+it('pixels', async () => {
+  const out = [];
+  for (const tag of TAGS) for (const label of [false, true]) for (const dir of ['ltr', 'rtl']) for (const off of [0, 0.3, 0.5]) for (const sn of ['rest', 'value', 'focus', 'errorValue', 'disabledValue']) {
+    const st = STATES[sn]; const box = document.createElement('div'); box.style.cssText = 'background:#fff;inline-size:320px;block-size:100px;position:relative;overflow:hidden';
+    const f = make(tag, { ...st, label, dir }); f.style.position = 'absolute'; f.style.left = 20 + off + 'px'; f.style.top = '20px'; f.style.caretColor = 'transparent'; box.append(f); document.body.append(box); await nextPaint(); if (st.focus) f.focus(); await nextFrame(); await settleAnimations(f);
+    const { data, width } = await capture(box); const k = width / 320; const cols = [];
+    for (let x = Math.ceil((20 + 6) * k); x < Math.floor((280 - 6) * k); x++) { let d = 0; for (let y = Math.floor(19 * k); y < Math.ceil(24 * k); y++) { const i = (y * width + x) * 4; d += 765 - data[i] - data[i + 1] - data[i + 2]; } cols.push(d); }
+    const count = new Map(); for (const c of cols) count.set(c, (count.get(c) ?? 0) + 1); const mode = [...count].sort((p, q) => q[1] - p[1])[0][0];
+    const blank = cols.filter((c) => c < mode * 0.1).length, odd = cols.filter((c) => c !== mode && c >= mode * 0.1);
+    out.push([tag, label ? 'label' : 'nolabel', dir, off, sn, 'dpr' + k, 'blank columns ' + blank, 'edge ' + mode, 'other ' + (odd.length ? odd.length + ' from ' + Math.min(...odd) + ' to ' + Math.max(...odd) : 'none')].join(' '));
+    box.remove();
+  }
+  await commands.writeFile('./zz-out/pixels-NAME.txt', out.join('\n') + '\n');
+  const box = document.createElement('div'); box.style.cssText = 'background:#fff;padding:16px;inline-size:860px;display:grid;grid-template-columns:repeat(3,260px);gap:20px'; document.body.append(box);
+  for (const label of [false, true]) for (const sn of ['value', 'focusValue', 'errorValue', 'disabledValue']) for (const tag of TAGS) { if (sn === 'focusValue' && tag !== 'mx-text-field') { const f = make(tag, { ...STATES.value, icon: true, label }); box.append(f); continue; } const f = make(tag, { ...STATES[sn], label }); box.append(f); if (sn === 'focusValue' && !label) f.focus(); await settleAnimations(f); }
+  await nextPaint(); await commands.writeFile('./zz-out/pic-NAME.b64', await page0(box)); 
+}, 400000);
+import { page } from 'vitest/browser';
+async function page0(e) { return await page.screenshot({ element: e, save: false }); }

@@ -9,6 +9,7 @@
     "controllers/useFormActivation",
     "controllers/useFormDisabled",
     "controllers/useFormReset",
+    "controllers/useFormStateRestore",
     "controllers/useIntersectionObserver",
     "controllers/useMutationObserver",
     "controllers/useResizeObserver",
@@ -29,6 +30,7 @@
     "utils/AttributeClaimer",
     "utils/DOM",
     "utils/runtime",
+    "utils/slottedItems",
     "utils/spring",
     "utils/Typeahead"
   ],

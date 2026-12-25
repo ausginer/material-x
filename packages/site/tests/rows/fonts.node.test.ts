@@ -1,6 +1,7 @@
 /**
- * The rows of the site's own fonts and of a page's wait for them, FN1 to FN10
- * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`), and
+ * The rows of the site's own fonts and of a page's wait for them, FN1 to FN11
+ * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`,
+ * `.plan/site-heading-font-1/site-heading-font-plan.md`), and
  * the rows of an address with a fragment (#860) and of a wait that ends before
  * the first frame (#895), in the engine of the project.
  */
@@ -380,8 +381,11 @@ describe("FN1: every font is the site's", () => {
 
 describe('FN2: no font moves the page', () => {
   for (const [path, width] of [
-    ['', 440],
-    ['get-started/', 375],
+    // At these widths, / and /get-started/ move in every engine when the three
+    // text fonts replace their fallbacks late together. Roboto Flex moves
+    // nothing here when it alone is late.
+    ['', 1000],
+    ['get-started/', 700],
     ['roadmap/', 1280],
     ['spec/', 1280],
     ['spec/components/navigation-rail/', 700],
@@ -428,13 +432,13 @@ describe('FN2: no font moves the page', () => {
             ).resolves.toEqual([]);
 
             const [site, fallback] = await Promise.all([
-              readLineWidth(page, '1000 100px var(--site-display-font)'),
-              readLineWidth(page, '1000 100px Arial, Helvetica, sans-serif'),
+              readLineWidth(page, '680 100px var(--site-display-font)'),
+              readLineWidth(page, '680 100px Arial, Helvetica, sans-serif'),
             ]);
 
             if (delay < 3000) {
               expect(first.at).toBeGreaterThan(delay);
-              expect(site).toBeGreaterThan(fallback + 20);
+              expect(site).toBeLessThan(fallback - 10);
             } else {
               expect(first.at).toBeLessThan(delay);
               expect(site).toBe(fallback);
@@ -724,11 +728,19 @@ describe('FN6: an icon that the font lacks', () => {
 
 describe('FN7: the typefaces', () => {
   it('should load the six faces of /, and draw a line in each text font as wide as that font does', async () => {
-    await withPage('', {}, async (page) => {
+    // The page's timers don't run, so its limit on the wait can't turn the text
+    // fonts off when a busy machine is late with the page.
+    const prepare = async (page: Page) => {
+      await page.clock.install({ time: 0 });
+      await page.clock.pauseAt(1000);
+    };
+
+    await withPage('', { prepare }, async (page) => {
       await waitForFonts(page);
 
-      await expect(
-        page.evaluate(() =>
+      const readLoadedFaces = async () => {
+        await page.screenshot();
+        return await page.evaluate(() =>
           [...document.fonts]
             .filter(({ status }) => status === 'loaded')
             .map(
@@ -736,22 +748,29 @@ describe('FN7: the typefaces', () => {
                 `${family.replaceAll(/["']/gu, '')} ${weight}`,
             )
             .sort(),
-        ),
-      ).resolves.toEqual([
-        'Material Symbols Outlined 400',
-        'Roboto 400',
-        'Roboto 500',
-        'Roboto 700',
-        'Roboto Flex 1000',
-        'Roboto Mono 400',
-      ]);
+        );
+      };
+
+      // The icon font can start to load after the wait has ended. WebKit can
+      // also set every face back to `unloaded` once the page has loaded, and
+      // loads them again when it next draws the page, which the screenshot
+      // makes it do.
+      await expect
+        .poll(readLoadedFaces, { timeout: 10_000 })
+        .toEqual([
+          'Material Symbols Outlined 400',
+          'Roboto 400',
+          'Roboto 500',
+          'Roboto 700',
+          'Roboto Flex 680',
+          'Roboto Mono 400',
+        ]);
 
       for (const [font, width] of [
         ['400 100px "Roboto"', 1549.7],
         ['500 100px "Roboto"', 1562.8],
         ['700 100px "Roboto"', 1574],
-        // WebKit on Linux draws the font at another optical size.
-        ['1000 100px "Roboto Flex"', ENGINE === 'webkit' ? 1736.5 : 1864.8],
+        ['680 100px "Roboto Flex"', 1649.6],
         ['400 100px "Roboto Mono"', 1980.3],
       ] as const) {
         // oxlint-disable-next-line no-await-in-loop -- one line at a time
@@ -868,6 +887,53 @@ describe("FN10: the document's sheets", () => {
       'adopted/index.html: document: sheet 1 differs from its given text',
     );
   });
+});
+
+describe("FN11: the display text's letters", () => {
+  for (const [place, selector, pseudo, paths] of [
+    ['the page titles', 'main h1', null, PATHS],
+    ["Home's figures", '.why-figures strong', null, ['']],
+    ['the coverage figures', '.coverage-counts strong', null, ['', 'roadmap/']],
+    ['the step numbers', '.steps > li', '::before', ['get-started/']],
+  ] as const) {
+    for (const width of [360, 1280]) {
+      it(`should give ${place} Roboto Flex at weight 680 with a tracking of -0.02em at ${width}px`, async () => {
+        for (const path of paths) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await withPage(path, { width }, async (page) => {
+            // A drawn frame has the page's style sheets. The load event waits
+            // for the images of other origins, which don't come here.
+            await page.waitForFunction(
+              () => window.__fontFrames!.at(-1)?.isDrawn,
+            );
+
+            const letters = await page.locator(selector).evaluateAll(
+              (elements, part) =>
+                elements.map((element) => {
+                  const { fontFamily, fontSize, fontWeight, letterSpacing } =
+                    getComputedStyle(element, part);
+                  return {
+                    // Some engines write the name in quotes.
+                    family: fontFamily.split(',')[0]!.replaceAll(/["']/gu, ''),
+                    weight: fontWeight,
+                    tracking: parseFloat(letterSpacing) / parseFloat(fontSize),
+                  };
+                }),
+              pseudo,
+            );
+
+            expect(letters.length, `/${path}`).toBeGreaterThan(0);
+
+            for (const { family, weight, tracking } of letters) {
+              expect(family, `/${path}`).toBe('Roboto Flex');
+              expect(weight, `/${path}`).toBe('680');
+              expect(tracking, `/${path}`).toBeCloseTo(-0.02, 3);
+            }
+          });
+        }
+      });
+    }
+  }
 });
 
 describe('#860: an address with a fragment', () => {

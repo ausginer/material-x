@@ -78,7 +78,7 @@ export default class ListLinkItem extends ListLinkItemConstructor {
     const root = useInteractiveListItemCore(this, template);
     const target = root.querySelector<HTMLAnchorElement>('.host')!;
     const actions = root.querySelector<HTMLSlotElement>('.actions')!;
-    useListItemBehavior(
+    const updateSortable = useListItemBehavior(
       this,
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
@@ -92,6 +92,7 @@ export default class ListLinkItem extends ListLinkItemConstructor {
       root.querySelector<HTMLElement>('.ripple')!,
       actions,
       'page',
+      updateSortable,
     );
     useLinkable(this, target);
     const setDisabledTreatment = useDisableableLinkable(this, target);

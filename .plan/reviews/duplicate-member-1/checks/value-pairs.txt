@@ -1,0 +1,32 @@
+The elements that lost a trait's value pair, in Chromium, from source, with the plugin built from c0c661a77 (main) and from 5d3a4c389 (branch).
+reads: value and the attribute after each write of the attribute or the property, and value after a form reset.
+
+## Option
+  same reads: true; same observedAttributes: true; same source, enumerable and configurable of each level's value: true; same set of own keys at each level: true; enumerable keys: 369 and 369
+  reads: [["initial","",null],["attr","",""],["attr","3","3"],["attr","x","x"],["attr",null,""],["prop","7","7","7"],["prop","y","y","y"],["prop",null,"",null],["prop",5,"5","5"],["reset","5"]]
+  level 0, own keys, main:   constructor,value,disabled,Symbol(Valuable),Symbol(Disableable)
+  level 0, own keys, branch: constructor,disabled,value,Symbol(Valuable),Symbol(Disableable)
+  level 1: own keys in the same order
+
+## Slider
+  same reads: true; same observedAttributes: true; same source, enumerable and configurable of each level's value: true; same set of own keys at each level: true; enumerable keys: 369 and 369
+  reads: [["initial",50,null],["attr","",50],["attr","3",3],["attr","x",50],["attr",null,50],["prop","7",7,null],["prop","y",50,null],["prop",null,50,null],["prop",5,5,null],["reset",50]]
+  level 0, own keys, main:   constructor,value,min,max,step,size,indicator,valuetext,disabled,name,error,required,validity,validationMessage,willValidate,form,labels,checkValidity,reportValidity,setCustomValidity,Symbol(SliderLike),Symbol(Disableable),Symbol(Nameable),Symbol(Validatable)
+  level 0, own keys, branch: constructor,min,max,step,size,indicator,valuetext,disabled,name,error,required,validity,validationMessage,willValidate,form,labels,checkValidity,reportValidity,setCustomValidity,value,Symbol(SliderLike),Symbol(Disableable),Symbol(Nameable),Symbol(Validatable)
+  level 1: own keys in the same order
+
+## TextField
+  same reads: true; same observedAttributes: true; same source, enumerable and configurable of each level's value: true; same set of own keys at each level: true; enumerable keys: 369 and 369
+  reads: [["initial","",null],["attr","",""],["attr","3","3"],["attr","x","x"],["attr",null,""],["prop","7","7",null],["prop","y","y",null],["prop",null,"",null],["prop",5,"5",null],["reset",""]]
+  level 0: own keys in the same order
+  level 1, own keys, main:   constructor,type,inputmode,outlined,readonly,disabled,value,name,error,required,validity,validationMessage,willValidate,form,labels,checkValidity,reportValidity,setCustomValidity,isPopulated,Symbol(TextFieldLike),Symbol(Disableable),Symbol(Valuable),Symbol(Nameable),Symbol(Validatable)
+  level 1, own keys, branch: constructor,type,inputmode,outlined,readonly,disabled,name,error,required,validity,validationMessage,willValidate,form,labels,checkValidity,reportValidity,setCustomValidity,isPopulated,value,Symbol(TextFieldLike),Symbol(Disableable),Symbol(Valuable),Symbol(Nameable),Symbol(Validatable)
+  level 2: own keys in the same order
+
+## MultilineTextField
+  same reads: true; same observedAttributes: true; same source, enumerable and configurable of each level's value: true; same set of own keys at each level: true; enumerable keys: 369 and 369
+  reads: [["initial","",null],["attr","",""],["attr","3","3"],["attr","x","x"],["attr",null,""],["prop","7","7",null],["prop","y","y",null],["prop",null,"",null],["prop",5,"5",null],["reset",""]]
+  level 0: own keys in the same order
+  level 1, own keys, main:   constructor,type,inputmode,outlined,readonly,disabled,value,name,error,required,validity,validationMessage,willValidate,form,labels,checkValidity,reportValidity,setCustomValidity,isPopulated,Symbol(TextFieldLike),Symbol(Disableable),Symbol(Valuable),Symbol(Nameable),Symbol(Validatable)
+  level 1, own keys, branch: constructor,type,inputmode,outlined,readonly,disabled,name,error,required,validity,validationMessage,willValidate,form,labels,checkValidity,reportValidity,setCustomValidity,isPopulated,value,Symbol(TextFieldLike),Symbol(Disableable),Symbol(Valuable),Symbol(Nameable),Symbol(Validatable)
+  level 2: own keys in the same order

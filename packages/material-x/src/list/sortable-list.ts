@@ -4,11 +4,11 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { useSortable } from './hooks/useSortable.ts';
 import { type ListCoreCSSProperties, useListCore } from './ListCore.ts';
 import type { ReorderEvent } from './ReorderEvent.ts';
 import template from './sortable-list.tpl.html' with { type: 'html' };
 import sortableStyles from './styles/sortable/main.css.ts' with { type: 'css' };
-import { useSortable } from './useSortable.ts';
 
 export { ReorderEvent, type ReorderEventInit } from './ReorderEvent.ts';
 
@@ -93,7 +93,6 @@ const SortableListConstructor: Composed<
  *   a framework render. After 500 ms the item lands where the DOM has it.
  *   `preventDefault()` rejects the move, and the item lands home.
  *
- * @cssprop --md-list-container-color - Overrides the list container color.
  * @cssprop --md-list-container-shape - Overrides the list container shape.
  */
 export default class SortableList extends SortableListConstructor {

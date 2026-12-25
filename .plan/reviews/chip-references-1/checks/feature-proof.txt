@@ -1,0 +1,132 @@
+# Feature proof of #950's repair at 31bd7ce37, the reviewer, 2026-12-23. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, one engine at a time,
+# in a detached worktree. Other sessions ran tests in the container at the same time.
+
+## The two changed test files, unmutated and with each mutation alone
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/core/utils/useARIAReferences.browser.test.ts tests/chip/chip.browser.test.ts
+# M0 is no mutation. M1 to M9 are the author's, by the numbers of .plan/chip-references-1/checks/mutations.txt. R1 and R2 are the reviewer's.
+# In Firefox and WebKit, 18 rows that read Chromium's tree are skipped.
+# R1 useButtonARIA.ts: useARIAReferences(host, [primary], described) -> useARIAReferences(host, [], described)
+# R2 ChipCore.ts: the two calls in the other order
+chromium M0: Tests  347 passed (347)
+chromium M1: Tests  27 failed | 320 passed (347)
+chromium M2: Tests  347 passed (347)
+chromium M3: Tests  5 failed | 342 passed (347)
+chromium M4: Tests  6 failed | 341 passed (347)
+chromium M5: Tests  2 failed | 345 passed (347)
+chromium M6: Tests  1 failed | 346 passed (347)
+chromium M7: Tests  4 failed | 343 passed (347)
+chromium M8: Tests  3 failed | 344 passed (347)
+chromium M9: Tests  2 failed | 345 passed (347)
+chromium R1: Tests  4 failed | 343 passed (347)
+chromium R2: Tests  27 failed | 320 passed (347)
+firefox M0: Tests  329 passed | 18 skipped (347)
+firefox M1: Tests  24 failed | 305 passed | 18 skipped (347)
+firefox M2: Tests  329 passed | 18 skipped (347)
+firefox M3: Tests  4 failed | 325 passed | 18 skipped (347)
+firefox M4: Tests  5 failed | 324 passed | 18 skipped (347)
+firefox M5: Tests  2 failed | 327 passed | 18 skipped (347)
+firefox M6: Tests  1 failed | 328 passed | 18 skipped (347)
+firefox M7: Tests  4 failed | 325 passed | 18 skipped (347)
+firefox M8: Tests  3 failed | 326 passed | 18 skipped (347)
+firefox M9: Tests  2 failed | 327 passed | 18 skipped (347)
+firefox R1: Tests  4 failed | 325 passed | 18 skipped (347)
+firefox R2: Tests  24 failed | 305 passed | 18 skipped (347)
+webkit M0: Tests  329 passed | 18 skipped (347)
+webkit M1: Tests  24 failed | 305 passed | 18 skipped (347)
+webkit M2: Tests  329 passed | 18 skipped (347)
+webkit M3: Tests  4 failed | 325 passed | 18 skipped (347)
+webkit M4: Tests  5 failed | 324 passed | 18 skipped (347)
+webkit M5: Tests  2 failed | 327 passed | 18 skipped (347)
+webkit M6: Tests  1 failed | 328 passed | 18 skipped (347)
+webkit M7: Tests  4 failed | 325 passed | 18 skipped (347)
+webkit M8: Tests  3 failed | 326 passed | 18 skipped (347)
+webkit M9: Tests  2 failed | 327 passed | 18 skipped (347)
+webkit R1: Tests  4 failed | 325 passed | 18 skipped (347)
+webkit R2: Tests  24 failed | 305 passed | 18 skipped (347)
+
+## The same two files on the source of 46a493889, Chromium
+Tests  42 failed | 305 passed (347)
+
+## tests/chip, tests/core/utils and tests/tooltip, unmutated, Chromium
+# Without the probe's own 4 rows, of which one failed in that run on a wrong id in the probe. The probe below is the repaired one.
+750 passed | 2 skipped (752)
+
+## Sizes, aube exec just size --json, 46a493889 -> 31bd7ce37
+chip/assist-chip 4720 -> 4890
+chip/chip-set 4067 -> 4067
+chip/filter-chip 5263 -> 5426
+chip/input-chip 5769 -> 5973
+chip/suggestion-chip 4739 -> 4910
+complete 56671 -> 56648
+
+## The probe, ../probes/chip-references.browser.test.ts.txt
+# For each button of the chip: L and D are the elements that aria-labelledby and aria-describedby reference, by their text, and - is no attribute.
+# tree: Chromium's own tree, each button's name and description.
+# Firefox and WebKit give the same 66 lines without the tree, compared line by line.
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+A mx-assist-chip aria-labelledby: host L=[Ref] D=- label=null | tree [["Ref",""]]
+A mx-assist-chip aria-describedby: host L=- D=[Ref] label=null | tree [["Label","Ref"]]
+A mx-suggestion-chip aria-labelledby: host L=[Ref] D=- label=null | tree [["Ref",""]]
+A mx-suggestion-chip aria-describedby: host L=- D=[Ref] label=null | tree [["Label","Ref"]]
+A mx-filter-chip aria-labelledby: host L=[Ref] D=- label=null | tree [["Ref",""]]
+A mx-filter-chip aria-describedby: host L=- D=[Ref] label=null | tree [["Label","Ref"]]
+A mx-input-chip aria-labelledby: primary L=[Ref] D=- label=null; remove L=- D=- label=Remove | tree [["Ref",""],["Remove",""]]
+A mx-input-chip aria-describedby: primary L=- D=[Ref] label=null; remove L=- D=- label=Remove | tree [["Label","Ref"],["Remove",""]]
+A mx-input-chip removeonly aria-labelledby: primary L=[Ref] D=- label=null; remove L=- D=- label=Remove | tree [["Remove",""]]
+A mx-input-chip removeonly aria-describedby: primary L=- D=- label=null; remove L=- D=[Ref] label=Remove | tree [["Remove","Ref"]]
+A2 mx-assist-chip aria-label and aria-labelledby: host L=[Ref] D=- label=Own | tree [["Ref",""]]
+A3 mx-assist-chip then no aria-labelledby: host L=- D=- label=Own | tree [["Own",""]]
+A2 mx-suggestion-chip aria-label and aria-labelledby: host L=[Ref] D=- label=Own | tree [["Ref",""]]
+A3 mx-suggestion-chip then no aria-labelledby: host L=- D=- label=Own | tree [["Own",""]]
+A2 mx-filter-chip aria-label and aria-labelledby: host L=[Ref] D=- label=Own | tree [["Ref",""]]
+A3 mx-filter-chip then no aria-labelledby: host L=- D=- label=Own | tree [["Own",""]]
+A2 mx-input-chip aria-label and aria-labelledby: primary L=[Ref] D=- label=Own; remove L=- D=- label=Remove | tree [["Ref",""],["Remove",""]]
+A3 mx-input-chip then no aria-labelledby: primary L=- D=- label=Own; remove L=- D=- label=Remove | tree [["Own",""],["Remove",""]]
+A2 mx-input-chip removeonly aria-label and aria-labelledby: primary L=[Ref] D=- label=Own; remove L=- D=- label=Remove | tree [["Remove",""]]
+A3 mx-input-chip removeonly then no aria-labelledby: primary L=- D=- label=Own; remove L=- D=- label=Remove | tree [["Remove",""]]
+B mx-tooltip mx-assist-chip: host L=- D=[Tip] label=null | tree [["Label","Tip"]]
+B5 mx-tooltip mx-assist-chip taken out of the tooltip: host L=- D=- label=null | tree [["Label",""]]
+B mx-tooltip mx-suggestion-chip: host L=- D=[Tip] label=null | tree [["Label","Tip"]]
+B5 mx-tooltip mx-suggestion-chip taken out of the tooltip: host L=- D=- label=null | tree [["Label",""]]
+B mx-tooltip mx-filter-chip: host L=- D=[Tip] label=null | tree [["Label","Tip"]]
+B5 mx-tooltip mx-filter-chip taken out of the tooltip: host L=- D=- label=null | tree [["Label",""]]
+B mx-tooltip mx-input-chip: primary L=- D=[Tip] label=null; remove L=- D=- label=Remove | tree [["Label","Tip"],["Remove",""]]
+B2 mx-tooltip mx-input-chip toggled: primary L=- D=- label=null; remove L=- D=[Tip] label=Remove | tree [["Remove","Tip"]]
+B3 mx-tooltip text added: primary L=- D=- label=null; remove L=- D=[Tip,More] label=Remove | tree [["Remove","Tip More"]]
+B4 mx-tooltip toggled back: primary L=- D=[Tip,More] label=null; remove L=- D=- label=Remove | tree [["Label","Tip More"],["Remove",""]]
+B5 mx-tooltip mx-input-chip taken out of the tooltip: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Label",""],["Remove",""]]
+B mx-tooltip mx-input-chip removeonly: primary L=- D=- label=null; remove L=- D=[Tip] label=Remove | tree [["Remove","Tip"]]
+B2 mx-tooltip mx-input-chip removeonly toggled: primary L=- D=[Tip] label=null; remove L=- D=- label=Remove | tree [["Label","Tip"],["Remove",""]]
+B3 mx-tooltip text added: primary L=- D=[Tip,More] label=null; remove L=- D=- label=Remove | tree [["Label","Tip More"],["Remove",""]]
+B4 mx-tooltip toggled back: primary L=- D=- label=null; remove L=- D=[Tip,More] label=Remove | tree [["Remove","Tip More"]]
+B5 mx-tooltip mx-input-chip removeonly taken out of the tooltip: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Remove",""]]
+B mx-rich-tooltip mx-assist-chip: host L=- D=[Sub,Tip] label=null | tree [["Label","Sub Tip"]]
+B5 mx-rich-tooltip mx-assist-chip taken out of the tooltip: host L=- D=- label=null | tree [["Label",""]]
+B mx-rich-tooltip mx-suggestion-chip: host L=- D=[Sub,Tip] label=null | tree [["Label","Sub Tip"]]
+B5 mx-rich-tooltip mx-suggestion-chip taken out of the tooltip: host L=- D=- label=null | tree [["Label",""]]
+B mx-rich-tooltip mx-filter-chip: host L=- D=[Sub,Tip] label=null | tree [["Label","Sub Tip"]]
+B5 mx-rich-tooltip mx-filter-chip taken out of the tooltip: host L=- D=- label=null | tree [["Label",""]]
+B mx-rich-tooltip mx-input-chip: primary L=- D=[Sub,Tip] label=null; remove L=- D=- label=Remove | tree [["Label","Sub Tip"],["Remove",""]]
+B2 mx-rich-tooltip mx-input-chip toggled: primary L=- D=- label=null; remove L=- D=[Sub,Tip] label=Remove | tree [["Remove","Sub Tip"]]
+B3 mx-rich-tooltip text added: primary L=- D=- label=null; remove L=- D=[Sub,Tip,More] label=Remove | tree [["Remove","Sub Tip More"]]
+B4 mx-rich-tooltip toggled back: primary L=- D=[Sub,Tip,More] label=null; remove L=- D=- label=Remove | tree [["Label","Sub Tip More"],["Remove",""]]
+B5 mx-rich-tooltip mx-input-chip taken out of the tooltip: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Label",""],["Remove",""]]
+B mx-rich-tooltip mx-input-chip removeonly: primary L=- D=- label=null; remove L=- D=[Sub,Tip] label=Remove | tree [["Remove","Sub Tip"]]
+B2 mx-rich-tooltip mx-input-chip removeonly toggled: primary L=- D=[Sub,Tip] label=null; remove L=- D=- label=Remove | tree [["Label","Sub Tip"],["Remove",""]]
+B3 mx-rich-tooltip text added: primary L=- D=[Sub,Tip,More] label=null; remove L=- D=- label=Remove | tree [["Label","Sub Tip More"],["Remove",""]]
+B4 mx-rich-tooltip toggled back: primary L=- D=- label=null; remove L=- D=[Sub,Tip,More] label=Remove | tree [["Remove","Sub Tip More"]]
+B5 mx-rich-tooltip mx-input-chip removeonly taken out of the tooltip: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Remove",""]]
+C1 removeonly rewritten: primary L=- D=- label=null; remove L=- D=[Ref] label=Remove | tree [["Remove","Ref"]]
+C2 describedby changed with removeonly: primary L=- D=- label=null; remove L=- D=[Two] label=Remove | tree [["Remove","Two"]]
+C3 describedby removed: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Remove",""]]
+C4 many in a task: primary L=- D=- label=null; remove L=- D=[Two] label=Remove | tree [["Remove","Two"]]
+C5 lost while out: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Label",""],["Remove",""]]
+C6 changed while out: primary L=- D=- label=null; remove L=- D=[Two] label=Remove | tree [["Remove","Two"]]
+C7 created, list then removeonly: primary L=- D=- label=null; remove L=- D=[Ref] label=R | tree [["R","Ref"]]
+C8 clone: primary L=- D=- label=null; remove L=- D=[Ref] label=Remove | tree [["Remove","Ref"]]
+C9 aria-label changed with removeonly: primary L=- D=- label=Own2; remove L=- D=[Ref] label=Remove | tree [["Remove","Ref"]]
+C10 active after change: none
+C11 disabled: primary L=- D=- label=null; remove L=- D=[Ref] label=Remove | tree [["Remove","Ref"]]
+C12 before the late text: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Label",""],["Remove",""]]
+C12 after the late text: primary L=- D=- label=null; remove L=- D=- label=Remove | tree [["Label",""],["Remove",""]]
+C12 then removeonly: primary L=- D=- label=null; remove L=- D=[Late] label=Remove | tree [["Remove","Late"]]

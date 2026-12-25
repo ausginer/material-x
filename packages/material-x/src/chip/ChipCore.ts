@@ -23,6 +23,10 @@ import {
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
+import {
   type ChildContext,
   useChildContext,
 } from '../core/utils/useChildContext.ts';
@@ -102,7 +106,8 @@ export function useChipBehavior(
   target: HTMLButtonElement,
   ripple: HTMLElement,
 ): void {
-  useARIA(host, target);
+  useARIA(host, target, withoutReferences);
+  useARIAReferences(host, [target], [target]);
   useFocusForwarding(host, target);
   useRipple(host, ripple, target);
   useHasSlottedPolyfill(host, [target.querySelector('slot[name="icon"]')!]);
@@ -119,7 +124,7 @@ export function useChipBehavior(
     }),
   });
 
-  useChildContext(
+  const notify = useChildContext(
     host,
     chipContext,
     {
@@ -133,4 +138,6 @@ export function useChipBehavior(
       },
     },
   );
+
+  useAttributes(host, { disabled: notify, hidden: notify });
 }

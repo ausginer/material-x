@@ -1,0 +1,61 @@
+The built .js, .css, .d.ts and .map files of packages/core and packages/material-x, 756 files, by the
+plugin of c0c661a77 and by the branch's. Neither build prints trait-member-conflict. Six files differ:
+three .js and their maps. The .js, main's against the branch's:
+
+diff -r -u main/TextFieldCore.js branch/TextFieldCore.js
+--- main/TextFieldCore.js	2026-12-23 09:31:27.925384747 +0000
++++ branch/TextFieldCore.js	2026-12-23 09:30:51.965934111 +0000
+@@ -103,12 +103,6 @@
+ 	set disabled(value) {
+ 		setAttribute(this, "disabled", Bool.to(value));
+ 	}
+-	get value() {
+-		return Str.from(this.getAttribute("value"));
+-	}
+-	set value(value) {
+-		setAttribute(this, "value", Str.to(value));
+-	}
+ 	get name() {
+ 		return Str.from(this.getAttribute("name"));
+ 	}
+diff -r -u main/option.js branch/option.js
+--- main/option.js	2026-12-23 09:31:27.925093279 +0000
++++ branch/option.js	2026-12-23 09:30:51.965780529 +0000
+@@ -7,7 +7,7 @@
+ import css$1 from "./styles/option/main.css.js";
+ import { optionContext } from "./utils.js";
+ import { impl } from "@ydinjs/core/traits/composition.js";
+-import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
++import { Bool, setAttribute } from "@ydinjs/core/attribute.js";
+ import { useAttributes, via } from "@ydinjs/core/controllers/useAttributes.js";
+ import { ControlledElement, internals } from "@ydinjs/core/element.js";
+ import { toggleState } from "@ydinjs/core/utils/DOM.js";
+@@ -43,12 +43,6 @@
+ 		...__mxflat_Valuable_observedAttributes_624f2c17,
+ 		...__mxflat_Disableable_observedAttributes_e2af3a58
+ 	];
+-	get value() {
+-		return Str.from(this.getAttribute("value"));
+-	}
+-	set value(value) {
+-		setAttribute(this, "value", Str.to(value));
+-	}
+ 	get disabled() {
+ 		return Bool.from(this.getAttribute("disabled"));
+ 	}
+diff -r -u main/slider.js branch/slider.js
+--- main/slider.js	2026-12-23 09:31:27.925278671 +0000
++++ branch/slider.js	2026-12-23 09:30:51.965873497 +0000
+@@ -117,12 +117,6 @@
+ 		...__mxflat_Nameable_observedAttributes_67a1e6b9,
+ 		...__mxflat_Validatable_observedAttributes_52822859
+ 	];
+-	get value() {
+-		return Num.from(this.getAttribute("value"));
+-	}
+-	set value(value) {
+-		setAttribute(this, "value", Num.to(value));
+-	}
+ 	get min() {
+ 		return Num.from(this.getAttribute("min"));
+ 	}

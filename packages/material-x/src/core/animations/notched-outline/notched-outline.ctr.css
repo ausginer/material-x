@@ -19,7 +19,7 @@
   * The component names its label's box `--label`, as an anchor. The notch takes
   * w from that box, so it follows the label in the font that the engine draws,
   * before the component's script runs and without it. A component that names no
-  * label gets a closed outline.
+  * label and gives no padding gets a closed outline.
   *
   * `anchor-size()` applies to an absolutely positioned box only, and only to an
   * anchor inside the box's containing block. So the notch and the last section

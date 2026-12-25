@@ -18,8 +18,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-// eslint-disable-next-line import-x/no-relative-packages
-import { SCRATCH_GIT_ENV } from '../../../.scripts/scratch-git.ts';
+// eslint-disable-next-line import-x/no-relative-packages -- `.scripts/` belongs to no package, so its modules have no other name
+import { SCRATCH_GIT_ENV } from '../../../.scripts/vitest/scratch-git.ts';
 import type { Mutation, MutationFile } from '../src/format.ts';
 import { differing, type Outcome, type Report } from '../src/report.ts';
 

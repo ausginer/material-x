@@ -1,0 +1,40 @@
+The repair of #1038 r0, read on 2026-12-23 in the development container, on the site's build of ed73d0c24,
+at load averages of 40 to 65. Each run is a process and a browser of its own, one engine at a time.
+row.config.mjs is .plan/site-fonts-row-1/probes/row.config.mjs.txt. held2.mjs is this directory's probe.
+
+The repair
+  waitForFonts   also asks that document.readyState is "complete" (as recommended)
+  FN7's row      polls its list for up to 10 s (as recommended)
+  FN7's row      holds the page's timers, and takes a screenshot before each read of the list (both added here)
+
+1. The final row
+  The six conditions of the finding (held-html.mjs):   18 of 18 pass
+  Later pages (held2.mjs), each in the three engines:  15 of 15 pass
+    WHOLE=1 CSS=4000 | WHOLE=1 CSS=2000 TEXT=1000 | WHOLE=1 TEXT=4000 | BYTES=760 HOLD=4000 | WHOLE=1 ICONS=4000
+  WHOLE=1 MISSING=roboto-mono-latin, WHOLE=1 MISSING=material-symbols:  6 of 6 fail, with the five other faces in the message
+  Nothing held:  chromium 20 of 20 | webkit 19 of 20 | firefox 20 of 20
+  webkit, the row looped with a fresh browser for each load:  299 of 299 pass
+    (BYTES=16: 50, BYTES=19200: 60 + 73, nothing held: 49 + 67; the 73 and the 67 in a copy of the row that traces its steps)
+  waitForFonts on a page held after 760 bytes for 2 s:  returns after the rest was sent, in the three engines
+  just test in packages/site, chromium:  808 of 808 pass
+
+  The one webkit failure: "Test timed out in 30000ms", and the run then took 30 s more to end. Where it stopped isn't known.
+  140 loads traced step by step after it had no stall.
+
+2. Why the page's timers are held
+  With the recommended repair alone, firefox fails with CSS=4000 and with CSS=2000 TEXT=1000: the list has the icon font only.
+  The site's limit of 3 s on its wait turns the text fonts' rules off, and no later read finds them.
+
+3. Why the poll takes a screenshot
+  With the timers held and no screenshot, webkit gave an empty list for all 10 s in 3 of 13 runs with held or missing files
+  (BYTES=16, BYTES=19200, MISSING=material-symbols). One of 60 looped loads then met the state with its page read:
+    readyState complete, fonts.status loaded, no data-fonts, the rules on, and 40 of 40 faces "unloaded"
+    2 s later, and after a read of the layout: the same.  After a screenshot: the six faces loaded, Roboto's line 1549.67 wide
+  A second load met it (6 loaded, 0 after 2 s, 6 after a screenshot).
+  The final row's loops didn't meet the state, so they don't show the recovery. The two loads above do.
+  What makes webkit unload the faces isn't known. Turning the rules off and on, adding a sheet, and a /proc/meminfo that shows
+  6 to 40 % of the memory available don't do it.
+
+4. The finding's open point, the weaker wait ("interactive") in webkit
+  The whole file, nothing held: FN7 passed in 5 runs of 5. The failure wasn't seen again.
+  The state of part 3 would give such a failure. That it did is not established.

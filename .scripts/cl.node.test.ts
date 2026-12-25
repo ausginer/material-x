@@ -14,7 +14,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { SCRATCH_GIT_ENV } from './scratch-git.ts';
+import { SCRATCH_GIT_ENV } from './vitest/scratch-git.ts';
 
 Object.assign(process.env, SCRATCH_GIT_ENV);
 

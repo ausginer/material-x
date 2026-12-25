@@ -1,0 +1,706 @@
+# The readings of probes/own-writes.browser.test.ts.txt, the reviewer, 2026-12-23, in slot h, one engine at a time.
+# A list is the elements of the anchor's aria-describedby, "none" is no attribute, and each arrow is a read after the step.
+# A field's reading is its description in Chromium's accessibility tree, and its input's list in Firefox and WebKit, where the select has none to read.
+# "base" is useTooltipBehavior.ts as at 9f932ee32. It was read before the sequence "the anchor replaced, the page writes on the former one" was added.
+
+#### 87e4dad69, chromium
+native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+native, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+native, page id, text replaced, id removed, one task: [Tip] -> [New]
+native, text replaced, page id, one task: [Tip] -> [Page]
+native, page id between the text slotchange and the next task: [Tip] -> [Page]
+native, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+native, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+native, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+native, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [New 2] -> none
+native, attribute removed, the same: [Tip] -> [Tip 2] -> none
+native, into the second and back, one task: [Tip] -> [Tip] -> [New]
+native, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [New] -> none
+native, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+native, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+native, the anchor replaced, the page writes on the former one, the text replaced: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+native, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+native, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> [New]
+native, tooltip out, text replaced there, back: [Tip] -> [Tip] -> [New]
+native, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> none
+native, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> [Tip 2]
+native, tooltip out and the anchor into the second, one task: [Tip] -> [Tip 2]
+native, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> none -> none
+native, empty attribute: [Tip] -> []
+native, empty attribute, a second text added: [Tip] -> [] -> []
+native, empty attribute, text replaced: [Tip] -> [] -> []
+native, empty attribute, text of the element changed: [Tip] -> [] -> []
+native, empty attribute, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the anchor moved out, one task: [Tip] -> []
+native, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+native, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+native, empty attribute, then removed: [Tip] -> [] -> [Tip]
+native, empty list, the anchor moved out: [Tip] -> [] -> []
+native, the anchor replaced by its clone: [Tip] -> none
+  the clone: []
+mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+mx-button, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+mx-button, page id, text replaced, id removed, one task: [Tip] -> [New]
+mx-button, text replaced, page id, one task: [Tip] -> [Page]
+mx-button, page id between the text slotchange and the next task: [Tip] -> [Page]
+mx-button, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+mx-button, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+mx-button, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+mx-button, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [New 2] -> none
+mx-button, attribute removed, the same: [Tip] -> [Tip 2] -> none
+mx-button, into the second and back, one task: [Tip] -> [Tip] -> [New]
+mx-button, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [New] -> none
+mx-button, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+mx-button, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+mx-button, the anchor replaced, the page writes on the former one, the text replaced: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+mx-button, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> [New]
+mx-button, tooltip out, text replaced there, back: [Tip] -> [Tip] -> [New]
+mx-button, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> none
+mx-button, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> [Tip 2]
+mx-button, tooltip out and the anchor into the second, one task: [Tip] -> [Tip 2]
+mx-button, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> none -> none
+mx-button, empty attribute: [Tip] -> []
+mx-button, empty attribute, a second text added: [Tip] -> [] -> []
+mx-button, empty attribute, text replaced: [Tip] -> [] -> []
+mx-button, empty attribute, text of the element changed: [Tip] -> [] -> []
+mx-button, empty attribute, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor moved out, one task: [Tip] -> []
+mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then removed: [Tip] -> [] -> [Tip]
+mx-button, empty list, the anchor moved out: [Tip] -> [] -> []
+mx-button, the anchor replaced by its clone: [Tip] -> none
+  the clone: []
+mx-text-field, text replaced: "Own Tip" -> "Own New"
+mx-text-field, text removed, later another: "Own Tip" -> "Own" -> "Own New"
+mx-text-field, a second text: "Own Tip" -> "Own Tip More"
+mx-text-field, the element text changed: "Own Tip" -> "Own Changed"
+mx-text-field, page id, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-text-field, page id, text replaced under it, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Page" -> (host [Page]) -> "Own New"
+mx-text-field, page id and text replaced and id removed, one task: "Own Tip" -> "Own New"
+mx-text-field, page elements, then null: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-text-field, empty list, then null: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-text-field, empty attribute, then removed: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-text-field, support removed, later added: "Own Tip" -> "Tip" -> "Own 2 Tip"
+mx-text-field, moved out, and back: "Own Tip" -> "Own" -> "Own Tip"
+mx-text-field, into the second tooltip, and its text replaced: "Own Tip" -> "Own Tip 2" -> "Own New 2"
+mx-text-field, removed, later into the second tooltip: "Own Tip" -> "Own Tip 2"
+mx-text-field, tooltip out, text replaced, back: "Own Tip" -> "Own New"
+mx-text-field, a button before it takes its place, and leaves: "Own Tip" -> "Own" -> "Own Tip"
+  the button: [Tip]
+  the button: []
+mx-multiline-text-field, text replaced: "Own Tip" -> "Own New"
+mx-multiline-text-field, text removed, later another: "Own Tip" -> "Own" -> "Own New"
+mx-multiline-text-field, a second text: "Own Tip" -> "Own Tip More"
+mx-multiline-text-field, the element text changed: "Own Tip" -> "Own Changed"
+mx-multiline-text-field, page id, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-multiline-text-field, page id, text replaced under it, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Page" -> (host [Page]) -> "Own New"
+mx-multiline-text-field, page id and text replaced and id removed, one task: "Own Tip" -> "Own New"
+mx-multiline-text-field, page elements, then null: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-multiline-text-field, empty list, then null: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-multiline-text-field, empty attribute, then removed: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-multiline-text-field, support removed, later added: "Own Tip" -> "Tip" -> "Own 2 Tip"
+mx-multiline-text-field, moved out, and back: "Own Tip" -> "Own" -> "Own Tip"
+mx-multiline-text-field, into the second tooltip, and its text replaced: "Own Tip" -> "Own Tip 2" -> "Own New 2"
+mx-multiline-text-field, removed, later into the second tooltip: "Own Tip" -> "Own Tip 2"
+mx-multiline-text-field, tooltip out, text replaced, back: "Own Tip" -> "Own New"
+mx-multiline-text-field, a button before it takes its place, and leaves: "Own Tip" -> "Own" -> "Own Tip"
+  the button: [Tip]
+  the button: []
+mx-select, text replaced: "Own Tip" -> "Own New"
+mx-select, text removed, later another: "Own Tip" -> "Own" -> "Own New"
+mx-select, a second text: "Own Tip" -> "Own Tip More"
+mx-select, the element text changed: "Own Tip" -> "Own Changed"
+mx-select, page id, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-select, page id, text replaced under it, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Page" -> (host [Page]) -> "Own New"
+mx-select, page id and text replaced and id removed, one task: "Own Tip" -> "Own New"
+mx-select, page elements, then null: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-select, empty list, then null: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-select, empty attribute, then removed: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-select, support removed, later added: "Own Tip" -> "Tip" -> "Own 2 Tip"
+mx-select, moved out, and back: "Own Tip" -> "Own" -> "Own Tip"
+mx-select, into the second tooltip, and its text replaced: "Own Tip" -> "Own Tip 2" -> "Own New 2"
+mx-select, removed, later into the second tooltip: "Own Tip" -> "Own Tip 2"
+mx-select, tooltip out, text replaced, back: "Own Tip" -> "Own New"
+mx-select, a button before it takes its place, and leaves: "Own Tip" -> "Own" -> "Own Tip"
+  the button: [Tip]
+  the button: []
+
+#### 87e4dad69, firefox
+native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+native, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+native, page id, text replaced, id removed, one task: [Tip] -> [New]
+native, text replaced, page id, one task: [Tip] -> [Page]
+native, page id between the text slotchange and the next task: [Tip] -> [Page]
+native, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+native, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+native, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+native, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [New 2] -> none
+native, attribute removed, the same: [Tip] -> [Tip 2] -> none
+native, into the second and back, one task: [Tip] -> [Tip] -> [New]
+native, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [New] -> none
+native, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+native, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+native, the anchor replaced, the page writes on the former one, the text replaced: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+native, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+native, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> [New]
+native, tooltip out, text replaced there, back: [Tip] -> [Tip] -> [New]
+native, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> none
+native, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> [Tip 2]
+native, tooltip out and the anchor into the second, one task: [Tip] -> [Tip 2]
+native, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> none -> none
+native, empty attribute: [Tip] -> []
+native, empty attribute, a second text added: [Tip] -> [] -> []
+native, empty attribute, text replaced: [Tip] -> [] -> []
+native, empty attribute, text of the element changed: [Tip] -> [] -> []
+native, empty attribute, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the anchor moved out, one task: [Tip] -> []
+native, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+native, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+native, empty attribute, then removed: [Tip] -> [] -> [Tip]
+native, empty list, the anchor moved out: [Tip] -> [] -> []
+native, the anchor replaced by its clone: [Tip] -> none
+  the clone: []
+mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+mx-button, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+mx-button, page id, text replaced, id removed, one task: [Tip] -> [New]
+mx-button, text replaced, page id, one task: [Tip] -> [Page]
+mx-button, page id between the text slotchange and the next task: [Tip] -> [Page]
+mx-button, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+mx-button, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+mx-button, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+mx-button, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [New 2] -> none
+mx-button, attribute removed, the same: [Tip] -> [Tip 2] -> none
+mx-button, into the second and back, one task: [Tip] -> [Tip] -> [New]
+mx-button, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [New] -> none
+mx-button, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+mx-button, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+mx-button, the anchor replaced, the page writes on the former one, the text replaced: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+mx-button, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> [New]
+mx-button, tooltip out, text replaced there, back: [Tip] -> [Tip] -> [New]
+mx-button, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> none
+mx-button, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> [Tip 2]
+mx-button, tooltip out and the anchor into the second, one task: [Tip] -> [Tip 2]
+mx-button, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> none -> none
+mx-button, empty attribute: [Tip] -> []
+mx-button, empty attribute, a second text added: [Tip] -> [] -> []
+mx-button, empty attribute, text replaced: [Tip] -> [] -> []
+mx-button, empty attribute, text of the element changed: [Tip] -> [] -> []
+mx-button, empty attribute, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor moved out, one task: [Tip] -> []
+mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then removed: [Tip] -> [] -> [Tip]
+mx-button, empty list, the anchor moved out: [Tip] -> [] -> []
+mx-button, the anchor replaced by its clone: [Tip] -> none
+  the clone: []
+mx-text-field, text replaced: [support + Tip] -> [support + New]
+mx-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+mx-multiline-text-field, text replaced: [support + Tip] -> [support + New]
+mx-multiline-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-multiline-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-multiline-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-multiline-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-multiline-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-multiline-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-multiline-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-multiline-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-multiline-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-multiline-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-multiline-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+
+#### 87e4dad69, webkit
+native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+native, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+native, page id, text replaced, id removed, one task: [Tip] -> [New]
+native, text replaced, page id, one task: [Tip] -> [Page]
+native, page id between the text slotchange and the next task: [Tip] -> [Page]
+native, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+native, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+native, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+native, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [New 2] -> none
+native, attribute removed, the same: [Tip] -> [Tip 2] -> none
+native, into the second and back, one task: [Tip] -> [Tip] -> [New]
+native, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [New] -> none
+native, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+native, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+native, the anchor replaced, the page writes on the former one, the text replaced: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+native, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+native, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> [New]
+native, tooltip out, text replaced there, back: [Tip] -> [Tip] -> [New]
+native, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> none
+native, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> [Tip 2]
+native, tooltip out and the anchor into the second, one task: [Tip] -> [Tip 2]
+native, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> none -> none
+native, empty attribute: [Tip] -> [Tip]
+native, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip]
+native, empty attribute, text replaced: [Tip] -> [Tip] -> []
+native, empty attribute, text of the element changed: [Tip] -> [Tip] -> [Changed]
+native, empty attribute, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+native, empty attribute and the anchor moved out, one task: [Tip] -> [Tip]
+native, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip]
+native, empty attribute, tooltip out and back: [Tip] -> [Tip] -> [Tip] -> [Tip]
+native, empty attribute, then removed: [Tip] -> [Tip] -> [Tip]
+native, empty list, the anchor moved out: [Tip] -> [] -> []
+native, the anchor replaced by its clone: [Tip] -> none
+  the clone: []
+mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+mx-button, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+mx-button, page id, text replaced, id removed, one task: [Tip] -> [New]
+mx-button, text replaced, page id, one task: [Tip] -> [Page]
+mx-button, page id between the text slotchange and the next task: [Tip] -> [Page]
+mx-button, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+mx-button, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+mx-button, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+mx-button, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [New 2] -> none
+mx-button, attribute removed, the same: [Tip] -> [Tip 2] -> none
+mx-button, into the second and back, one task: [Tip] -> [Tip] -> [New]
+mx-button, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [New] -> none
+mx-button, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+mx-button, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+mx-button, the anchor replaced, the page writes on the former one, the text replaced: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+mx-button, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> [New]
+mx-button, tooltip out, text replaced there, back: [Tip] -> [Tip] -> [New]
+mx-button, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> none
+mx-button, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> [Tip 2]
+mx-button, tooltip out and the anchor into the second, one task: [Tip] -> [Tip 2]
+mx-button, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> none -> none
+mx-button, empty attribute: [Tip] -> [Tip]
+mx-button, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip]
+mx-button, empty attribute, text replaced: [Tip] -> [Tip] -> []
+mx-button, empty attribute, text of the element changed: [Tip] -> [Tip] -> [Changed]
+mx-button, empty attribute, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+mx-button, empty attribute and the anchor moved out, one task: [Tip] -> [Tip]
+mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip]
+mx-button, empty attribute, tooltip out and back: [Tip] -> [Tip] -> [Tip] -> [Tip]
+mx-button, empty attribute, then removed: [Tip] -> [Tip] -> [Tip]
+mx-button, empty list, the anchor moved out: [Tip] -> [] -> []
+mx-button, the anchor replaced by its clone: [Tip] -> none
+  the clone: []
+mx-text-field, text replaced: [support + Tip] -> [support + New]
+mx-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+mx-multiline-text-field, text replaced: [support + Tip] -> [support + New]
+mx-multiline-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-multiline-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-multiline-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-multiline-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-multiline-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-multiline-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-multiline-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-multiline-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-multiline-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-multiline-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-multiline-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+
+#### base, chromium
+native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+native, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+native, page id, text replaced, id removed, one task: [Tip] -> []
+native, text replaced, page id, one task: [Tip] -> [Page]
+native, page id between the text slotchange and the next task: [Tip] -> [Page]
+native, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+native, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+native, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+native, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [] -> []
+native, attribute removed, the same: [Tip] -> [Tip 2] -> none
+native, into the second and back, one task: [Tip] -> [Tip] -> []
+native, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [] -> []
+native, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+native, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+native, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+native, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> []
+native, tooltip out, text replaced there, back: [Tip] -> [Tip] -> []
+native, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> []
+native, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> []
+native, tooltip out and the anchor into the second, one task: [Tip] -> []
+native, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> [] -> []
+native, empty attribute: [Tip] -> []
+native, empty attribute, a second text added: [Tip] -> [] -> []
+native, empty attribute, text replaced: [Tip] -> [] -> []
+native, empty attribute, text of the element changed: [Tip] -> [] -> []
+native, empty attribute, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the anchor moved out, one task: [Tip] -> []
+native, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+native, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+native, empty attribute, then removed: [Tip] -> [] -> [Tip]
+native, empty list, the anchor moved out: [Tip] -> [] -> []
+native, the anchor replaced by its clone: [Tip] -> []
+  the clone: []
+mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+mx-button, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+mx-button, page id, text replaced, id removed, one task: [Tip] -> []
+mx-button, text replaced, page id, one task: [Tip] -> [Page]
+mx-button, page id between the text slotchange and the next task: [Tip] -> [Page]
+mx-button, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+mx-button, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+mx-button, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+mx-button, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [] -> []
+mx-button, attribute removed, the same: [Tip] -> [Tip 2] -> none
+mx-button, into the second and back, one task: [Tip] -> [Tip] -> []
+mx-button, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [] -> []
+mx-button, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+mx-button, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+mx-button, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+mx-button, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> []
+mx-button, tooltip out, text replaced there, back: [Tip] -> [Tip] -> []
+mx-button, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> []
+mx-button, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> []
+mx-button, tooltip out and the anchor into the second, one task: [Tip] -> []
+mx-button, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute: [Tip] -> []
+mx-button, empty attribute, a second text added: [Tip] -> [] -> []
+mx-button, empty attribute, text replaced: [Tip] -> [] -> []
+mx-button, empty attribute, text of the element changed: [Tip] -> [] -> []
+mx-button, empty attribute, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor moved out, one task: [Tip] -> []
+mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then removed: [Tip] -> [] -> [Tip]
+mx-button, empty list, the anchor moved out: [Tip] -> [] -> []
+mx-button, the anchor replaced by its clone: [Tip] -> []
+  the clone: []
+mx-text-field, text replaced: "Own Tip" -> "Own New"
+mx-text-field, text removed, later another: "Own Tip" -> "Own" -> "Own New"
+mx-text-field, a second text: "Own Tip" -> "Own Tip More"
+mx-text-field, the element text changed: "Own Tip" -> "Own Changed"
+mx-text-field, page id, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-text-field, page id, text replaced under it, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Page" -> (host [Page]) -> "Own New"
+mx-text-field, page id and text replaced and id removed, one task: "Own Tip" -> "Own New"
+mx-text-field, page elements, then null: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-text-field, empty list, then null: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-text-field, empty attribute, then removed: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-text-field, support removed, later added: "Own Tip" -> "Tip" -> "Own 2 Tip"
+mx-text-field, moved out, and back: "Own Tip" -> "Own" -> "Own Tip"
+mx-text-field, into the second tooltip, and its text replaced: "Own Tip" -> "Own Tip 2" -> "Own New 2"
+mx-text-field, removed, later into the second tooltip: "Own Tip" -> "Own Tip 2"
+mx-text-field, tooltip out, text replaced, back: "Own Tip" -> "Own New"
+mx-text-field, a button before it takes its place, and leaves: "Own Tip" -> "Own" -> "Own Tip"
+  the button: [Tip]
+  the button: []
+mx-multiline-text-field, text replaced: "Own Tip" -> "Own New"
+mx-multiline-text-field, text removed, later another: "Own Tip" -> "Own" -> "Own New"
+mx-multiline-text-field, a second text: "Own Tip" -> "Own Tip More"
+mx-multiline-text-field, the element text changed: "Own Tip" -> "Own Changed"
+mx-multiline-text-field, page id, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-multiline-text-field, page id, text replaced under it, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Page" -> (host [Page]) -> "Own New"
+mx-multiline-text-field, page id and text replaced and id removed, one task: "Own Tip" -> "Own New"
+mx-multiline-text-field, page elements, then null: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-multiline-text-field, empty list, then null: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-multiline-text-field, empty attribute, then removed: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-multiline-text-field, support removed, later added: "Own Tip" -> "Tip" -> "Own 2 Tip"
+mx-multiline-text-field, moved out, and back: "Own Tip" -> "Own" -> "Own Tip"
+mx-multiline-text-field, into the second tooltip, and its text replaced: "Own Tip" -> "Own Tip 2" -> "Own New 2"
+mx-multiline-text-field, removed, later into the second tooltip: "Own Tip" -> "Own Tip 2"
+mx-multiline-text-field, tooltip out, text replaced, back: "Own Tip" -> "Own New"
+mx-multiline-text-field, a button before it takes its place, and leaves: "Own Tip" -> "Own" -> "Own Tip"
+  the button: [Tip]
+  the button: []
+mx-select, text replaced: "Own Tip" -> "Own New"
+mx-select, text removed, later another: "Own Tip" -> "Own" -> "Own New"
+mx-select, a second text: "Own Tip" -> "Own Tip More"
+mx-select, the element text changed: "Own Tip" -> "Own Changed"
+mx-select, page id, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-select, page id, text replaced under it, then removed: "Own Tip" -> "Page" -> (host [Page]) -> "Page" -> (host [Page]) -> "Own New"
+mx-select, page id and text replaced and id removed, one task: "Own Tip" -> "Own New"
+mx-select, page elements, then null: "Own Tip" -> "Page" -> (host [Page]) -> "Own Tip"
+mx-select, empty list, then null: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-select, empty attribute, then removed: "Own Tip" -> "" -> (host []) -> "Own Tip"
+mx-select, support removed, later added: "Own Tip" -> "Tip" -> "Own 2 Tip"
+mx-select, moved out, and back: "Own Tip" -> "Own" -> "Own Tip"
+mx-select, into the second tooltip, and its text replaced: "Own Tip" -> "Own Tip 2" -> "Own New 2"
+mx-select, removed, later into the second tooltip: "Own Tip" -> "Own Tip 2"
+mx-select, tooltip out, text replaced, back: "Own Tip" -> "Own New"
+mx-select, a button before it takes its place, and leaves: "Own Tip" -> "Own" -> "Own Tip"
+  the button: [Tip]
+  the button: []
+
+#### base, firefox
+native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+native, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+native, page id, text replaced, id removed, one task: [Tip] -> []
+native, text replaced, page id, one task: [Tip] -> [Page]
+native, page id between the text slotchange and the next task: [Tip] -> [Page]
+native, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+native, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+native, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+native, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [] -> []
+native, attribute removed, the same: [Tip] -> [Tip 2] -> none
+native, into the second and back, one task: [Tip] -> [Tip] -> []
+native, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [] -> []
+native, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+native, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+native, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+native, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> []
+native, tooltip out, text replaced there, back: [Tip] -> [Tip] -> []
+native, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> []
+native, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> []
+native, tooltip out and the anchor into the second, one task: [Tip] -> []
+native, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> [] -> []
+native, empty attribute: [Tip] -> []
+native, empty attribute, a second text added: [Tip] -> [] -> []
+native, empty attribute, text replaced: [Tip] -> [] -> []
+native, empty attribute, text of the element changed: [Tip] -> [] -> []
+native, empty attribute, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the anchor moved out, one task: [Tip] -> []
+native, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+native, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+native, empty attribute, then removed: [Tip] -> [] -> [Tip]
+native, empty list, the anchor moved out: [Tip] -> [] -> []
+native, the anchor replaced by its clone: [Tip] -> []
+  the clone: []
+mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+mx-button, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+mx-button, page id, text replaced, id removed, one task: [Tip] -> []
+mx-button, text replaced, page id, one task: [Tip] -> [Page]
+mx-button, page id between the text slotchange and the next task: [Tip] -> [Page]
+mx-button, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+mx-button, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+mx-button, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+mx-button, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [] -> []
+mx-button, attribute removed, the same: [Tip] -> [Tip 2] -> none
+mx-button, into the second and back, one task: [Tip] -> [Tip] -> []
+mx-button, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [] -> []
+mx-button, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+mx-button, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+mx-button, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+mx-button, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> []
+mx-button, tooltip out, text replaced there, back: [Tip] -> [Tip] -> []
+mx-button, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> []
+mx-button, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> []
+mx-button, tooltip out and the anchor into the second, one task: [Tip] -> []
+mx-button, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute: [Tip] -> []
+mx-button, empty attribute, a second text added: [Tip] -> [] -> []
+mx-button, empty attribute, text replaced: [Tip] -> [] -> []
+mx-button, empty attribute, text of the element changed: [Tip] -> [] -> []
+mx-button, empty attribute, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor moved out, one task: [Tip] -> []
+mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute, tooltip out and back: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then removed: [Tip] -> [] -> [Tip]
+mx-button, empty list, the anchor moved out: [Tip] -> [] -> []
+mx-button, the anchor replaced by its clone: [Tip] -> []
+  the clone: []
+mx-text-field, text replaced: [support + Tip] -> [support + New]
+mx-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+mx-multiline-text-field, text replaced: [support + Tip] -> [support + New]
+mx-multiline-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-multiline-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-multiline-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-multiline-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-multiline-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-multiline-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-multiline-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-multiline-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-multiline-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-multiline-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-multiline-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+
+#### base, webkit
+native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+native, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+native, page id, text replaced, id removed, one task: [Tip] -> []
+native, text replaced, page id, one task: [Tip] -> [Page]
+native, page id between the text slotchange and the next task: [Tip] -> [Page]
+native, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+native, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+native, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+native, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [] -> []
+native, attribute removed, the same: [Tip] -> [Tip 2] -> none
+native, into the second and back, one task: [Tip] -> [Tip] -> []
+native, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [] -> []
+native, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+native, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+native, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+native, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> []
+native, tooltip out, text replaced there, back: [Tip] -> [Tip] -> []
+native, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> []
+native, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> []
+native, tooltip out and the anchor into the second, one task: [Tip] -> []
+native, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> [] -> []
+native, empty attribute: [Tip] -> [Tip]
+native, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip + More]
+native, empty attribute, text replaced: [Tip] -> [Tip] -> []
+native, empty attribute, text of the element changed: [Tip] -> [Tip] -> [Changed]
+native, empty attribute, the anchor moved out: [Tip] -> [Tip] -> none
+native, empty attribute and the anchor moved out, one task: [Tip] -> none
+native, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip 2]
+native, empty attribute, tooltip out and back: [Tip] -> [Tip] -> [Tip] -> [Tip]
+native, empty attribute, then removed: [Tip] -> [Tip] -> [Tip]
+native, empty list, the anchor moved out: [Tip] -> [] -> []
+native, the anchor replaced by its clone: [Tip] -> []
+  the clone: []
+mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+mx-button, the same elements, then null: [Tip] -> [Tip] -> [Tip]
+mx-button, page id, text replaced, id removed, one task: [Tip] -> []
+mx-button, text replaced, page id, one task: [Tip] -> [Page]
+mx-button, page id between the text slotchange and the next task: [Tip] -> [Page]
+mx-button, page id, then moved into the second tooltip, one task: [Tip] -> [Page] -> [Tip 2]
+mx-button, moved into the second tooltip, then page id, one task: [Tip] -> [Page] -> [Page]
+mx-button, attribute removed, moved into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+mx-button, into a second tooltip out of the document, which is inserted, one task: [Tip] -> [Tip 2] -> [] -> []
+mx-button, attribute removed, the same: [Tip] -> [Tip 2] -> none
+mx-button, into the second and back, one task: [Tip] -> [Tip] -> []
+mx-button, into the second and back with its connection between, one task: [Tip] -> [Tip] -> [] -> []
+mx-button, second and back, a task each, three times: [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> [Tip 2] -> [Tip] -> none
+mx-button, two anchors change places, one task: [Tip] -> [Tip] -> [Tip 2]
+  the other: [Tip]
+mx-button, tooltip out, page id, tooltip back: [Tip] -> [Tip] -> [] -> [Page] -> [Tip]
+mx-button, tooltip out, page id and removal in one task, back: [Tip] -> [Tip] -> [Tip] -> []
+mx-button, tooltip out, text replaced there, back: [Tip] -> [Tip] -> []
+mx-button, tooltip out, the anchor taken from it and inserted outside: [Tip] -> [Tip] -> []
+mx-button, tooltip out, the anchor taken from it into the second: [Tip] -> [Tip] -> []
+mx-button, tooltip out and the anchor into the second, one task: [Tip] -> []
+mx-button, tooltip cleared by innerHTML, the anchor inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute: [Tip] -> [Tip]
+mx-button, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip + More]
+mx-button, empty attribute, text replaced: [Tip] -> [Tip] -> []
+mx-button, empty attribute, text of the element changed: [Tip] -> [Tip] -> [Changed]
+mx-button, empty attribute, the anchor moved out: [Tip] -> [Tip] -> none
+mx-button, empty attribute and the anchor moved out, one task: [Tip] -> none
+mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip 2]
+mx-button, empty attribute, tooltip out and back: [Tip] -> [Tip] -> [Tip] -> [Tip]
+mx-button, empty attribute, then removed: [Tip] -> [Tip] -> [Tip]
+mx-button, empty list, the anchor moved out: [Tip] -> [] -> []
+mx-button, the anchor replaced by its clone: [Tip] -> []
+  the clone: []
+mx-text-field, text replaced: [support + Tip] -> [support + New]
+mx-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+mx-multiline-text-field, text replaced: [support + Tip] -> [support + New]
+mx-multiline-text-field, text removed, later another: [support + Tip] -> [support] -> [support + New]
+mx-multiline-text-field, a second text: [support + Tip] -> [support + Tip + More]
+mx-multiline-text-field, the element text changed: [support + Tip] -> [support + Changed]
+mx-multiline-text-field, page id, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, page id, text replaced under it, then removed: [support + Tip] -> [Page] -> (host [Page]) -> [Page] -> (host [Page]) -> [support + New]
+mx-multiline-text-field, page id and text replaced and id removed, one task: [support + Tip] -> [support + New]
+mx-multiline-text-field, page elements, then null: [support + Tip] -> [Page] -> (host [Page]) -> [support + Tip]
+mx-multiline-text-field, empty list, then null: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, empty attribute, then removed: [support + Tip] -> [] -> (host []) -> [support + Tip]
+mx-multiline-text-field, support removed, later added: [support + Tip] -> [Tip] -> [support + Tip]
+mx-multiline-text-field, moved out, and back: [support + Tip] -> [support] -> [support + Tip]
+mx-multiline-text-field, into the second tooltip, and its text replaced: [support + Tip] -> [support + Tip 2] -> [support + New 2]
+mx-multiline-text-field, removed, later into the second tooltip: [support + Tip] -> [support + Tip 2]
+mx-multiline-text-field, tooltip out, text replaced, back: [support + Tip] -> [support + New]
+mx-multiline-text-field, a button before it takes its place, and leaves: [support + Tip] -> [support] -> [support + Tip]
+  the button: [Tip]
+  the button: []
+
+#### 87e4dad69 with the observer that stays on a former anchor: the lines that differ, the same in the three engines
+  the new anchor: []
+  the new anchor: []
+
+#### 87e4dad69 with a text field and a select observed: no line differs, in the three engines

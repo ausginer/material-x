@@ -1,0 +1,59 @@
+// Copy to packages/vite-traits-plugin/tests/built-supertrait.node.test.ts. For the
+// other two commits, put their `src` in tests/fixtures/gen-src-main and
+// tests/fixtures/gen-src-1024. Run with --silent=false.
+// A trait of a built package that composes another trait, in a build that bundles
+// the package: what the component gets.
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { afterAll, describe, it } from 'vitest';
+import { viteTraitsPlugin as here } from '../src/plugin.ts';
+import { viteTraitsPlugin as main } from './fixtures/gen-src-main/src/plugin.ts';
+import { viteTraitsPlugin as keys } from './fixtures/gen-src-1024/src/plugin.ts';
+const HERE = import.meta.dirname;
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const C = '@ydinjs/core/traits/composition.js';
+const T = `import { bound, trait, type Bound } from '${C}';
+const TBase: Bound<object> = bound();
+@trait
+export class Described extends TBase {
+  static readonly names: readonly string[] = ['described'];
+  describe(): string { return 'described'; }
+}
+`;
+const O = `import { compose, bound, trait, type Bound, type Composed } from '${C}';
+import { type Described } from './traits.ts';
+const TBase: Bound<object> = bound();
+const TOver: Composed<typeof TBase, [typeof Described]> = compose(TBase);
+@trait
+export class Over extends TOver { over(): string { return 'over'; } }
+`;
+const dirs: string[] = [];
+afterAll(async () => { for (const d of dirs) await rm(d, { recursive: true, force: true }); });
+describe.each(Object.entries({ here, main, '#1024': keys }))('%s', (at, plugin) => {
+  it.each(['built package', 'own source'])('%s', async (from) => {
+    const dir = await mkdtemp(join(HERE, 'fixtures/gen-super-')); dirs.push(dir);
+    const pkg = join(dir, 'node_modules/published');
+    const files: Record<string, string> = {
+      [join(dir, 'package.json')]: JSON.stringify({ name: 'library', version: '1.0.0', type: 'module' }),
+      [join(dir, 'traits.ts')]: T, [join(dir, 'composed.ts')]: O,
+      [join(pkg, 'package.json')]: JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', exports: { './traits.js': { types: './traits.d.ts', default: './traits.js' }, './composed.js': { types: './composed.d.ts', default: './composed.js' } } }),
+      [join(dir, 'component.ts')]: `import { compose, type Composed } from '${C}';
+import type { Over } from '${from === 'own source' ? './composed.ts' : 'published/composed.js'}';
+class Base {}
+const B: Composed<typeof Base, [typeof Over]> = compose(Base);
+export class Component extends B {}
+` };
+    for (const [f, t] of Object.entries(files)) { await mkdir(dirname(f), { recursive: true }); await writeFile(f, t); }
+    await tsdown({ config: false, cwd: dir, entry: [join(dir, 'traits.ts'), join(dir, 'composed.ts')], outDir: join(dir, 'built'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: true, plugins: plugin(), logLevel: 'silent' });
+    await cp(join(dir, 'built'), pkg, { recursive: true });
+    if (at === 'here' && from === 'built package') console.log('BUILT\n' + await readFile(join(pkg, 'composed.js'), 'utf8') + '\nDTS\n' + await readFile(join(pkg, 'composed.d.ts'), 'utf8'));
+    const failed = await (async () => { const b = await rolldown({ input: join(dir, 'component.ts'), external: [/^@ydinjs\//u], plugins: plugin(), logLevel: 'silent' }); await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close(); })().then(() => null, (e: Error) => e.message);
+    if (failed) { console.log(`@@ ${at} | ${from} | fails: ${failed.slice(0, 300)}`); return; }
+    const { Component } = await import(pathToFileURL(join(dir, 'out/component.js')).href);
+    const i = new Component();
+    console.log(`@@ ${at} | ${from} | over: ${typeof i.over} | describe: ${typeof i.describe} | names: ${JSON.stringify(Component.names)}`);
+  });
+});

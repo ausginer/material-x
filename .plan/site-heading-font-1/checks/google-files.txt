@@ -1,0 +1,16 @@
+The files that Google Fonts sends for each request, in bytes, read 2026-12-24.
+
+family=Roboto+Flex:opsz,wght@8..144,1000
+  latin 84764, latin-ext 59352, cyrillic 41888, cyrillic-ext 26608, greek 27384, vietnamese 22844
+family=Roboto+Flex:opsz,wdth,wght@72,112,680
+  latin 195612, latin-ext 143828, cyrillic 104156, cyrillic-ext 66536, greek 67944, vietnamese 53664
+family=Roboto+Flex:opsz,wdth,wght@144,112,680
+  latin 195612, latin-ext 143828, cyrillic 104156, cyrillic-ext 66536, greek 67944, vietnamese 53664
+family=Roboto+Flex:wdth,wght@112,680
+  latin 59364, latin-ext 42756, cyrillic 32020, cyrillic-ext 21300, greek 22744, vietnamese 15852
+family=Roboto+Flex:opsz,wdth,wght@8..144,112,680
+  latin 195612, latin-ext 143828, cyrillic 104156, cyrillic-ext 66536, greek 67944, vietnamese 53664
+family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,680
+  latin 195612, latin-ext 143828, cyrillic 104156, cyrillic-ext 66536, greek 67944, vietnamese 53664
+family=Roboto+Flex:opsz,wght@72,680
+  latin 84764, latin-ext 59352, cyrillic 41888, cyrillic-ext 26608, greek 27384, vietnamese 22844

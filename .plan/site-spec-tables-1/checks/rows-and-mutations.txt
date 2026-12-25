@@ -1,0 +1,76 @@
+The rows of #1079 and #851 and the row of the samples' colors, in packages/site/tests/rows/spec-rendering.node.test.ts and components.node.test.ts, 2026-12-24, one engine at a time. Each mutation is made in the built files.
+
+== chromium | the build without the repair, all rows of the two files, which found the samples by their old class name
+       × should draw each image's alt text at 4.5:1 or more with its surface in the dark scheme (#1079)
+     × should keep the first table of components/all-buttons inside its area at 1280px, with a first column that isn't the widest
+     × should keep the first table of foundations/content-design/style-guide inside its area at 1280px, with a first column that isn't the widest
+     × should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+     × should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+     × should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+     × should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+     × should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+     × should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+     × should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+     × should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+     × should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+     × should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+      Tests  13 failed | 219 passed (232)
+
+== chromium | repair (scratch config)
+      Tests  29 passed | 203 skipped (232)
+
+== firefox | repair
+      Tests  29 passed | 203 skipped (232)
+
+== webkit | repair
+      Tests  29 passed | 203 skipped (232)
+
+== chromium | no-wrap rule on every first cell, as before (1 built files changed)
+      Tests  2 failed | 27 passed | 203 skipped (232)
+     × should keep the first table of components/all-buttons inside its area at 1280px, with a first column that isn't the widest
+     × should keep the first table of foundations/content-design/style-guide inside its area at 1280px, with a first column that isn't the widest
+AssertionError: expected 58 to be +0 // Object.is equality
+AssertionError: expected 80 to be +0 // Object.is equality
+
+== chromium | no no-wrap rule (1 built files changed)
+      Tests  2 failed | 27 passed | 203 skipped (232)
+     × should keep each token's name on one line with its copy button at 1280px
+     × should keep each token's name on one line with its copy button at 360px
+AssertionError: expected [ …(152) ] to deeply equal []
+AssertionError: expected [ …(25) ] to deeply equal []
+
+== chromium | alt text in the page's color (1 built files changed)
+       × should draw each image's alt text at 4.5:1 or more with its surface in the dark scheme (#1079)
+      Tests  1 failed | 28 passed | 203 skipped (232)
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(47) ] to deeply equal []
+
+== chromium | the sample may shrink (1 built files changed)
+      Tests  4 failed | 25 passed | 203 skipped (232)
+     × should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+     × should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+     × should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+     × should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+AssertionError: expected { before: Set{ …(2) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { before: Set{ …(4) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { …(2) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+
+== chromium | the sample has the seeds' class name (3 built files changed)
+      Tests  11 failed | 18 passed | 203 skipped (232)
+     × should draw a color's sample in its role's color, in the light and the dark scheme
+     × should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+     × should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+     × should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+     × should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+     × should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+     × should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+     × should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+     × should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+     × should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+     × should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+AssertionError: expected [ [ 'rgba(0, 0, 0, 0)', …(1) ], …(39) ] to deeply equal []
+AssertionError: expected [ [ +0, +0, 404.359375, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 376.359375, 36.5 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 431.0625, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 403.0625, 36.5 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(8) ]
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }

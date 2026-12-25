@@ -75,10 +75,6 @@
     margin-block: var(--_input-margin-block);
   }
 
-  .label {
-    anchor-name: --label;
-  }
-
   .notched-outline {
     --_notched-outline-border: var(--_outline-width) solid
       color-mix(
@@ -87,7 +83,6 @@
         transparent
       );
     --_notched-outline-border-radius: var(--_container-shape);
-    --_notched-outline-notch-padding: var(--_label-populated-padding);
     --_notched-outline-start-width: var(--_padding-inline-start);
     --_notched-outline-notch-scale: var(--_label-text-populated-scale);
     --_notched-outline-transition-easing: var(--_outline-transition-easing);
@@ -95,6 +90,21 @@
 
     background: none;
     border: none;
+  }
+}
+
+/*
+ * The outline's gap is as wide as the label's box and the padding on each side
+ * of it. A field without a label gives the outline neither, so its outline is
+ * closed in every state.
+ */
+:host(:state(outlined)):has(.label :has-slotted) {
+  .label {
+    anchor-name: --label;
+  }
+
+  .notched-outline {
+    --_notched-outline-notch-padding: var(--_label-populated-padding);
   }
 }
 

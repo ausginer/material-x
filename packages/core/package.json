@@ -47,6 +47,10 @@
       "types": "./controllers/useFormReset.d.ts",
       "default": "./controllers/useFormReset.js"
     },
+    "./controllers/useFormStateRestore.js": {
+      "types": "./controllers/useFormStateRestore.d.ts",
+      "default": "./controllers/useFormStateRestore.js"
+    },
     "./controllers/useIntersectionObserver.js": {
       "types": "./controllers/useIntersectionObserver.d.ts",
       "default": "./controllers/useIntersectionObserver.js"
@@ -126,6 +130,10 @@
     "./utils/runtime.js": {
       "types": "./utils/runtime.d.ts",
       "default": "./utils/runtime.js"
+    },
+    "./utils/slottedItems.js": {
+      "types": "./utils/slottedItems.d.ts",
+      "default": "./utils/slottedItems.js"
     },
     "./utils/spring.js": {
       "types": "./utils/spring.d.ts",

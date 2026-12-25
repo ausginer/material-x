@@ -1,0 +1,152 @@
+# On Linux, 2026-12-25, at 6a3f7d294, in Node, except the dev server's probe, which is in Chromium.
+
+## The plugin's rows
+unmutated | 926 of 926 pass
+on Windows, read from the job windows of run 51803536865 (6a3f7d294 merged into 42c8d6a58) | 926 of 926 pass, and 75 and 304 of the other two build plugins
+
+## Mutations, each alone, on the 926 rows
+# declarations.node.test.ts sometimes times out at 5 s while three runs share the machine. Those are left out, and A3, D3 and D5 were run again alone.
+A1 | annotation.ts | a trait's list is read without the import that reaches the trait | 2 rows fail: 2 in built-supertrait.node.test.ts
+A2 | annotation.ts | a listed trait keeps no import | 6 rows fail: 6 in package-types.node.test.ts
+A3 | annotation.ts | the import of a listed trait names the module and not the declarations file | no row fails
+A4 | annotation.ts | a trait that the list's own module declares takes no import from it | 3 rows fail: 3 in package-types.node.test.ts
+A5 | annotation.ts | the list is read from the module's code | 16 rows fail: 14 in built-supertrait.node.test.ts, 2 in optimizer.node.test.ts
+A6 | annotation.ts | a trait's list is expanded without the trait's name | 6 rows fail: 4 in built-supertrait.node.test.ts, 2 in diagnostics.node.test.ts
+A7 | annotation.ts | a list that is missing is no error | 2 rows fail: 2 in built-supertrait.node.test.ts
+A8 | annotation.ts | a built trait's compose(TBase) is refused | 4 rows fail: 4 in built-supertrait.node.test.ts
+A9 | annotation.ts | every trait class counts as a built one | 2 rows fail: 2 in diagnostics.node.test.ts
+A10 | annotation.ts | a call with no argument is a composition | 408 rows fail: 42 in built-static.node.test.ts, 12 in built-supertrait.node.test.ts, 53 in external.node.test.ts, 14 in global-names.node.test.ts, 118 in package-types.node.test.ts, 168 in shared-key.node.test.ts, 1 in trait-place.node.test.ts
+A11 | annotation.ts | trait-unresolved does not name the module that has the list | 2 rows fail: 2 in built-supertrait.node.test.ts
+A12 | annotation.ts | a cycle does not name the trait | 1 rows fail: 1 in diagnostics.node.test.ts
+D1 | declarations.ts | the installed package is not taken first | 16 rows fail: 16 in package-types.node.test.ts
+D2 | declarations.ts | exports without subpaths is not read as one entry | 3 rows fail: 3 in package-types.node.test.ts
+D3 | declarations.ts | a pattern gives a subpath that another key names in full | no row fails
+D4 | declarations.ts | a file that is not TypeScript is tried | no row fails
+D5 | declarations.ts | every condition counts (#1032) | no row fails
+D6 | declarations.ts | the subpath of the import is not tried first | 3 rows fail: 3 in package-types.node.test.ts
+D7 | declarations.ts | an array of targets is not read in order | 6 rows fail: 6 in package-types.node.test.ts
+D8 | declarations.ts | no guard for null in pathsOf | 9 rows fail: 2 in optimizer.node.test.ts, 7 in package-types.node.test.ts
+D9 | declarations.ts | no guard for null in triedPaths | 3 rows fail: 3 in package-types.node.test.ts
+D10 | declarations.ts | the resolver's file is ignored | 21 rows fail: 2 in built-supertrait.node.test.ts, 1 in optimizer.node.test.ts, 18 in package-types.node.test.ts
+D11 | declarations.ts | the text for * in a key is read as a replacement pattern | no row fails
+D12 | declarations.ts | a manifest without a name counts | no row fails
+D13 | declarations.ts | the text for * in a target is read as a replacement pattern | no row fails
+D14 | declarations.ts | the first path is taken unread | 44 rows fail: 2 in optimizer.node.test.ts, 42 in package-types.node.test.ts
+D15 | declarations.ts | an alias's module takes no import | 3 rows fail: 3 in package-types.node.test.ts
+D16 | declarations.ts | only the first * of a target counts for the length | no row fails
+D17 | declarations.ts | no guard for null in subpathsTo | 4 rows fail: 4 in package-types.node.test.ts
+T1 | trait-class.ts | the type of a trait's static is read without the import | 6 rows fail: 6 in package-types.node.test.ts
+
+## The earlier probes, run again
+package-forms, same-name, list-alias (with and without CORE_IN=1), trait-shape, base-chain, dev-server-chromium | each line as in readings.txt and recheck-7ee122bfb.txt
+
+## probes/manifest-chain.ts.txt
+# the list | where the package has its declarations | the build | what the component gives
+tuple | beside, exports | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | beside, exports | external | a=a b=b c=c names=["a","b","c"]
+tuple | types/, main and types | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | types/, main and types | external | a=a b=b c=c names=["a","b","c"]
+tuple | types/, types after default | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | types/, types after default | external | a=a b=b c=c names=["a","b","c"]
+tuple | dist/ and types/, a pattern | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | dist/ and types/, a pattern | external | FAILS trait-flattener (trait-unresolved): trait A is in <dir>/node_modules/published/dist/a.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+tuple | dist/ and types/, a pattern, types after default | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | dist/ and types/, a pattern, types after default | external | FAILS trait-flattener (trait-unresolved): trait A is in <dir>/node_modules/published/dist/a.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+tuple | a named manifest in dist/, types after default | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | a named manifest in dist/, types after default | external | a=a b=b c=c names=["a","b","c"]
+tuple | an array of targets with null | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | an array of targets with null | external | a=a b=b c=c names=["a","b","c"]
+tuple | require gives another file first (the conditions that count) | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | require gives another file first (the conditions that count) | external | a=a b=b c=c names=["a","b","c"]
+tuple | a pattern beside an exact subpath (the exact one counts) | bundled | a=a b=b c=c names=["a","b","c"]
+tuple | a pattern beside an exact subpath (the exact one counts) | external | a=a b=b c=c names=["a","b","c"]
+tuple | no declarations | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+tuple | no declarations | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | beside, exports | bundled | a=a b=b c=c names=["a","b","c"]
+alias | beside, exports | external | a=a b=b c=c names=["a","b","c"]
+alias | types/, main and types | bundled | a=a b=b c=c names=["a","b","c"]
+alias | types/, main and types | external | a=a b=b c=c names=["a","b","c"]
+alias | types/, types after default | bundled | a=a b=b c=c names=["a","b","c"]
+alias | types/, types after default | external | a=a b=b c=c names=["a","b","c"]
+alias | dist/ and types/, a pattern | bundled | a=a b=b c=c names=["a","b","c"]
+alias | dist/ and types/, a pattern | external | FAILS trait-flattener (trait-unresolved): trait A is in <dir>/node_modules/published/dist/a.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+alias | dist/ and types/, a pattern, types after default | bundled | a=a b=b c=c names=["a","b","c"]
+alias | dist/ and types/, a pattern, types after default | external | FAILS trait-flattener (trait-unresolved): trait A is in <dir>/node_modules/published/dist/a.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+alias | a named manifest in dist/, types after default | bundled | a=a b=b c=c names=["a","b","c"]
+alias | a named manifest in dist/, types after default | external | a=a b=b c=c names=["a","b","c"]
+alias | an array of targets with null | bundled | a=a b=b c=c names=["a","b","c"]
+alias | an array of targets with null | external | a=a b=b c=c names=["a","b","c"]
+alias | require gives another file first (the conditions that count) | bundled | a=a b=b c=c names=["a","b","c"]
+alias | require gives another file first (the conditions that count) | external | a=a b=b c=c names=["a","b","c"]
+alias | a pattern beside an exact subpath (the exact one counts) | bundled | a=a b=b c=c names=["a","b","c"]
+alias | a pattern beside an exact subpath (the exact one counts) | external | a=a b=b c=c names=["a","b","c"]
+alias | no declarations | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | no declarations | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+
+## The same with TSDOWN=1: tsdown puts the declaration of A in a file that has no module, a-<hash>.d.ts
+tuple | beside, exports | bundled | FAILS trait-flattener (trait-unresolved): trait A can't be resolved from <dir>/node_modules/published/b.js
+tuple | beside, exports | external | FAILS trait-flattener (trait-unresolved): trait A can't be resolved from <dir>/node_modules/published/b.js
+alias | beside, exports | bundled | FAILS trait-flattener (trait-list): in the list of B, from <dir>/node_modules/published/b.js: ListA isn't a tuple alias that can be read
+alias | beside, exports | external | FAILS trait-flattener (trait-list): in the list of B, from <dir>/node_modules/published/b.js: ListA isn't a tuple alias that can be read
+
+## The same probe with a mutation: the lines that change
+# A1: a trait's list is read without the import that reaches the trait
+tuple | types/, main and types | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+tuple | types/, main and types | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | types/, main and types | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | types/, main and types | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+# A2: a listed trait keeps no import
+alias | dist/ and types/, a pattern, types after default | external | FAILS trait-flattener (trait-unresolved): trait B is in <dir>/node_modules/published/dist/b.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+# A3: the import of a listed trait names the module and not the declarations file
+tuple | types/, main and types | bundled | FAILS trait-flattener (trait-list): B composes other traits, and the declarations of <dir>/node_modules/published/b.js don't give their list
+tuple | types/, main and types | external | FAILS trait-flattener (trait-list): B composes other traits, and the declarations of <dir>/node_modules/published/b.js don't give their list
+tuple | dist/ and types/, a pattern, types after default | external | FAILS trait-flattener (trait-unresolved): trait B is in <dir>/node_modules/published/dist/b.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+alias | dist/ and types/, a pattern | external | FAILS trait-flattener (trait-unresolved): trait B is in <dir>/node_modules/published/dist/b.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+# A4: a trait that the list's own module declares takes no import from it
+alias | types/, main and types | bundled | FAILS trait-flattener (trait-list): B composes other traits, and the declarations of <dir>/node_modules/published/b.js don't give their list
+alias | types/, main and types | external | FAILS trait-flattener (trait-list): B composes other traits, and the declarations of <dir>/node_modules/published/b.js don't give their list
+# D1: the installed package is not taken first
+tuple | a named manifest in dist/, types after default | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/dist/c.js don't give their list
+tuple | a named manifest in dist/, types after default | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/dist/c.js don't give their list
+alias | a named manifest in dist/, types after default | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/dist/c.js don't give their list
+alias | a named manifest in dist/, types after default | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/dist/c.js don't give their list
+# D10: the resolver's file is ignored
+tuple | types/, main and types | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+tuple | types/, main and types | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | types/, main and types | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | types/, main and types | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+# D11: the text for * in a key is read as a replacement pattern
+no line changes
+# D12: a manifest without a name counts
+no line changes
+# D15: an alias's module takes no import
+alias | types/, main and types | bundled | FAILS trait-flattener (trait-list): in the list of C, from <dir>/node_modules/published/c.js: ListB isn't a tuple alias that can be read
+alias | types/, main and types | external | FAILS trait-flattener (trait-list): in the list of C, from <dir>/node_modules/published/c.js: ListB isn't a tuple alias that can be read
+# D3: a pattern gives a subpath that another key names in full
+tuple | a pattern beside an exact subpath (the exact one counts) | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+tuple | a pattern beside an exact subpath (the exact one counts) | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | a pattern beside an exact subpath (the exact one counts) | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | a pattern beside an exact subpath (the exact one counts) | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+# D4: a file that is not TypeScript is tried
+no line changes
+# D5: every condition counts (#1032)
+tuple | require gives another file first (the conditions that count) | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+tuple | require gives another file first (the conditions that count) | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | dist/ and types/, a pattern | external | FAILS trait-flattener (trait-unresolved): trait B is in <dir>/node_modules/published/dist/b.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+alias | require gives another file first (the conditions that count) | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | require gives another file first (the conditions that count) | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+# D6: the subpath of the import is not tried first
+no line changes
+# D7: an array of targets is not read in order
+tuple | an array of targets with null | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+tuple | an array of targets with null | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | an array of targets with null | bundled | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+alias | an array of targets with null | external | FAILS trait-flattener (trait-list): C composes other traits, and the declarations of <dir>/node_modules/published/c.js don't give their list
+
+## The built packages, with main's annotation.ts (8bbc48fc7) and with the merged one
+906 files of core (96), drag (90), material-x (673, build-prepare and build-lib) and tproc (47) | the same SHA-256
+
+## #1023, with .plan/prebundled-base-1/probes/slow-copy.config.ts.txt, 8 runs, beside two builds
+main's row, "link a trait ... to the instance that the package has" | default cacheDir 0 fail, cacheDir outside node_modules 1 fails
+this unit's row, "give a component the trait that the package's trait composes, of the package's instance" | default cacheDir 0 fail, cacheDir outside node_modules 1 fails
+# each failure: AssertionError: expected [Function Named] to be [Function Named]

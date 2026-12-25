@@ -1,12 +1,8 @@
 import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
@@ -22,27 +18,23 @@ import {
 } from '@ydinjs/core/traits/validatable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
-import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
-import { descriptionContext } from '../core/utils/descriptionContext.ts';
-import { useChildContext } from '../core/utils/useChildContext.ts';
-import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
 import '../menu/menu.ts';
 import type { MenuLike, MenuLikeProps } from '../menu/menu-like.ts';
-import Option from './option.ts';
+import { useListbox } from './hooks/useListbox.ts';
+import { useSelection } from './hooks/useSelection.ts';
+import { useSelectKeyboard } from './hooks/useSelectKeyboard.ts';
+import { useSlottedReferences } from './hooks/useSlottedReferences.ts';
+import type Option from './option.ts';
+import './option.ts';
 import type { SelectLike, SelectLikeProps } from './select-like.ts';
 import selectTemplate from './select.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
-import {
-  type OptionActions,
-  optionContext,
-  type OptionValues,
-} from './utils.ts';
 
 export type {
   OptionCSSProperties,
@@ -87,38 +79,6 @@ const SelectConstructor: Composed<
     typeof Validatable,
   ]
 > = compose(ControlledElement);
-
-/** The host's attributes that its name and description read. */
-const OBSERVED: MutationObserverInit = {
-  attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
-};
-
-/** The options that a page key moves by. */
-const PAGE = 10;
-
-/** The offset of each key that moves the active option while open. */
-const MOVES: Readonly<Record<string, number>> = {
-  ArrowDown: 1,
-  ArrowUp: -1,
-  PageDown: PAGE,
-  PageUp: -PAGE,
-  Home: -Infinity,
-  End: Infinity,
-};
-
-function isEnabled(option: Option): boolean {
-  return !option.disabled;
-}
-
-/**
- * A key that types a character: one code point, with no `Alt`. The caller
- * leaves out `Ctrl` and `Meta`.
- */
-function isCharacter({ key, altKey }: KeyboardEvent): boolean {
-  return (
-    !altKey && key.length === String.fromCodePoint(key.codePointAt(0)!).length
-  );
-}
 
 /**
  * **The value is the consumer's.** Choosing an option changes nothing: it
@@ -206,8 +166,10 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * below the space available. A length, not a percentage: the menu is never
  * higher than it. Defaults to none.
  *
+ * @cssstate open - The menu is open. A tooltip around the select doesn't show
+ * on hover, focus or a long press then.
+ *
  * @state populated - An option is selected.
- * @state open - The menu is open.
  * @state outlined - The select is outlined.
  * @state error - The error display is shown.
  *
@@ -220,6 +182,11 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  */
 export default class Select extends SelectConstructor {
   static override formAssociated = true;
+  static override readonly observedAttributes: readonly string[] = [
+    'aria-label',
+    'aria-labelledby',
+    'aria-describedby',
+  ];
 
   constructor() {
     super();
@@ -233,144 +200,11 @@ export default class Select extends SelectConstructor {
 
     const innards = internals(this);
     const menu = root.querySelector<HTMLElement>('.menu')!;
-    const field = root.querySelector<HTMLElement>('.input')!;
     const slot = menu.querySelector('slot')!;
-    const labelSlot = root.querySelector<HTMLSlotElement>('slot[name=label]')!;
-    const supportSlot =
-      root.querySelector<HTMLSlotElement>('slot[name=support]')!;
 
-    const active = new ActiveDescendant<Option>(
-      innards,
-      slot,
-      (previous, next) => {
-        if (previous) {
-          options.giveTo(previous, { active: false });
-        }
-
-        if (next) {
-          options.giveTo(next, { active: true });
-        }
-      },
-    );
-    // The option's label, which the field shows and typeahead matches.
-    const label = (option: Option) => options.actionsOf(option).label();
-    const typeahead = new Typeahead<Option>(label);
-    let selected: Option | undefined;
-    // Whether the menu was open when the current press began. Light dismiss
-    // closes it before the press's `click`, which then doesn't open it again.
-    let wasOpen = false;
-
-    const isOpen = () => menu.matches(':popover-open');
-    const getEnabled = () => options.get().filter(isEnabled);
-
-    // Reads the options and the value, and shows the selected option: its
-    // label in the field, its states, and the form value.
-    const update = () => {
-      const assigned = options.get();
-      const value = this.getAttribute('value');
-      const next =
-        value == null
-          ? undefined
-          : assigned.find((option) => option.value === value);
-
-      if (active.active && !assigned.includes(active.active)) {
-        active.set(null);
-      }
-
-      for (const option of assigned) {
-        options.giveTo(option, { selected: option === next });
-      }
-
-      selected = next;
-      field.textContent = next ? label(next) : '';
-
-      toggleState(innards, 'populated', !!next);
-      innards.setFormValue(next ? next.value : null);
-    };
-
-    // An option calls `update` when its label, `value` or `disabled` changes.
-    const options = useChildren<OptionValues, OptionActions, Option>(
-      this,
-      slot,
-      optionContext,
-      { update, change: update },
-    );
-
-    // Opens the menu with `option` active, or the selected or first enabled.
-    const open = (option?: Option) => {
-      menu.showPopover();
-      active.set(
-        option ??
-          (selected && isEnabled(selected) ? selected : getEnabled()[0]) ??
-          null,
-      );
-    };
-
-    // Closes the menu, and fires `input` and `change` at `option` unless it is
-    // the selected one.
-    const choose = (option: Option | null) => {
-      menu.hidePopover();
-
-      if (option && isEnabled(option) && option !== selected) {
-        option.dispatchEvent(
-          new Event('input', { bubbles: true, composed: true }),
-        );
-        option.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    };
-
-    // The field's container, which the reported message points at.
-    useValidatable(
-      this,
-      innards,
-      root.querySelector<HTMLElement>('.notched-outline')!,
-    );
-
-    // The text of the tooltip that the select is the anchor of.
-    let tooltipText: readonly Element[] = [];
-
-    // The label slot names the combobox only while the host has no name of
-    // its own: the internals' references are the default for
-    // `aria-labelledby`, which the name computation takes before a host
-    // `aria-label`. The support slot and the tooltip's text describe it in the
-    // same way, while the page doesn't.
-    const sync = () => {
-      update();
-
-      const labels = labelSlot.assignedElements();
-      innards.ariaLabelledByElements =
-        labels.length > 0 &&
-        !this.hasAttribute('aria-labelledby') &&
-        !this.hasAttribute('aria-label')
-          ? labels
-          : null;
-
-      const descriptions = [...supportSlot.assignedElements(), ...tooltipText];
-      innards.ariaDescribedByElements =
-        descriptions.length > 0 && !this.hasAttribute('aria-describedby')
-          ? descriptions
-          : null;
-    };
-
-    // The consumer's `tabindex` stands.
-    const claims = new AttributeClaimer(this);
-
-    useConnected(this, () => {
-      claims.set({ tabindex: '0' });
-      sync();
-    });
-    useMutationObserver(this, sync, OBSERVED);
-    labelSlot.addEventListener('slotchange', sync);
-    supportSlot.addEventListener('slotchange', sync);
-    useChildContext(this, descriptionContext, {
-      description(value = []) {
-        tooltipText = value;
-        sync();
-      },
-    });
+    useDefaultAttributes(this, { tabindex: '0' });
 
     useAttributes(this, {
-      value: update,
       outlined: via(Bool, (_, value) => {
         toggleState(innards, 'outlined', value);
       }),
@@ -382,129 +216,40 @@ export default class Select extends SelectConstructor {
       },
     });
 
-    // A restore after a navigation may write another element's state into the
-    // form value, so the form value is written again from the selected option,
-    // which only the consumer changes (#214).
-    use(this, {
-      formStateRestore: () => {
-        innards.setFormValue(selected ? selected.value : null);
+    // The field's container, which the reported message points at.
+    useValidatable(
+      this,
+      innards,
+      root.querySelector<HTMLElement>('.notched-outline')!,
+    );
+
+    useSlottedReferences(
+      this,
+      root.querySelector<HTMLSlotElement>('slot[name=label]')!,
+      root.querySelector<HTMLSlotElement>('slot[name=support]')!,
+    );
+
+    const active = new ActiveDescendant<Option>(
+      innards,
+      slot,
+      (previous, next) => {
+        if (previous) {
+          selection.giveTo(previous, { active: false });
+        }
+
+        if (next) {
+          selection.giveTo(next, { active: true });
+        }
       },
-    });
-
-    useFormDisabled(this, (disabled) => {
-      if (disabled) {
-        menu.hidePopover();
-      }
-    });
-
-    menu.addEventListener('beforetoggle', (event) => {
-      const willOpen = event.newState === 'open';
-
-      toggleState(innards, 'open', willOpen);
-      innards.ariaExpanded = String(willOpen);
-
-      if (!willOpen) {
-        active.set(null);
-      }
-    });
-
-    this.addEventListener('keydown', (event) => {
-      if (event.ctrlKey || event.metaKey) {
-        return;
-      }
-
-      const { key, altKey } = event;
-      const enabled = getEnabled();
-
-      if (!isOpen()) {
-        if (
-          altKey
-            ? key === 'ArrowDown'
-            : ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)
-        ) {
-          open();
-        } else if (!altKey && (key === 'Home' || key === 'End')) {
-          open(enabled.at(key === 'Home' ? 0 : -1));
-        } else if (isCharacter(event)) {
-          open(typeahead.find(key, event.timeStamp, enabled, selected));
-        } else {
-          return;
-        }
-
-        event.preventDefault();
-        return;
-      }
-
-      if (key === 'Tab') {
-        // Focus moves on, as the default action of the key.
-        choose(active.active);
-        return;
-      }
-
-      if (altKey ? key === 'ArrowUp' : key === 'Enter') {
-        choose(active.active);
-      } else if (key === ' ' && !typeahead.isTyping(event.timeStamp)) {
-        choose(active.active);
-      } else if (altKey) {
-        return;
-      } else if (Object.hasOwn(MOVES, key)) {
-        active.move(enabled, MOVES[key]!);
-      } else if (isCharacter(event)) {
-        const match = typeahead.find(
-          key,
-          event.timeStamp,
-          enabled,
-          active.active ?? undefined,
-        );
-
-        if (match) {
-          active.set(match);
-        }
-      } else {
-        // `Escape` is the popover's close request.
-        return;
-      }
-
-      event.preventDefault();
-    });
-    this.addEventListener('pointerdown', () => {
-      wasOpen = isOpen();
-    });
-    this.addEventListener('click', (event) => {
-      const path = event.composedPath();
-      const option = path.find(
-        (node): node is Option =>
-          node instanceof Option && options.get().includes(node),
-      );
-      const pressedOpen = wasOpen;
-
-      wasOpen = false;
-
-      if (option) {
-        if (isEnabled(option)) {
-          choose(option);
-        }
-      } else if (
-        // A label's activation has the host as its target, and a press on
-        // the menu's own box isn't a press on the field. A menu that is out
-        // of the document can't be shown.
-        this.isConnected &&
-        path[0] !== this &&
-        !path.includes(menu) &&
-        !pressedOpen
-      ) {
-        open();
-      }
-    });
-    this.addEventListener('focusout', (event) => {
-      if (
-        isOpen() &&
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        !this.contains(event.relatedTarget as Node | null)
-      ) {
-        menu.hidePopover();
-      }
-    });
+    );
+    const selection = useSelection(
+      this,
+      slot,
+      root.querySelector<HTMLElement>('.input')!,
+      active,
+    );
+    const listbox = useListbox(this, menu, active, selection);
+    useSelectKeyboard(this, active, selection, listbox);
 
     // TODO: Remove when :has-slotted and :host:has() are baseline.
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));

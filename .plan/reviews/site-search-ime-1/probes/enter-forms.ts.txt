@@ -1,0 +1,38 @@
+/**
+ * Each form of Enter in the search field, dispatched, then a real Enter (#1095).
+ * Copy it to `packages/site/tests/rows/enter-forms.node.test.ts`, with a built
+ * site.
+ */
+import type { Page } from 'playwright';
+import { expect, it } from 'vitest';
+import { serveSite } from '../support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+it('PROBE each form of Enter', async () => {
+  const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+  const page: Page = await openPage(browser, { viewport: { width: 1280, height: 800 } });
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'Linux x86_64' }));
+  await page.goto(server.url + 'components/');
+  await waitForChrome(page);
+  await page.keyboard.press('Control+K');
+  await page.keyboard.type('shipped');
+  await page.waitForFunction(() => document.querySelector('mx-search-view [role="status"]')?.textContent);
+  const out = await page.evaluate(() => {
+    const paths: string[] = [];
+    navigation.addEventListener('navigate', (e) => { e.preventDefault(); paths.push(new URL(e.destination.url).pathname); });
+    const input = document.querySelector('mx-search-view')!.shadowRoot!.querySelector('input')!;
+    const send = (isComposing: boolean, keyCode: number) => {
+      const e = new KeyboardEvent('keydown', { key: 'Enter', isComposing, keyCode, bubbles: true, composed: true, cancelable: true } as any);
+      input.dispatchEvent(e);
+      return { isComposing: e.isComposing, keyCode: e.keyCode, prevented: e.defaultPrevented, went: paths.splice(0) };
+    };
+    (window as any).__paths = paths;
+    return [send(true, 229), send(true, 13), send(false, 229), send(false, 13)];
+  });
+  await page.keyboard.press('Enter');
+  const real = await page.evaluate(() => (window as any).__paths);
+  console.log('PROBE ' + browser.version() + ' ' + JSON.stringify(out) + ' real Enter: ' + JSON.stringify(real));
+  await browser.close(); await server.close();
+  expect(out.map((o) => o.went.length)).toEqual([0, 0, 0, 1]);
+  expect(real).toEqual(['/material-x/roadmap/']);
+});

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# mutate.sh <engine> <build>…: the rows of the mutated property against each build, one at a time
+set -u
+S=/tmp/claude-1000/s/283494456242/scratchpad; engine=$1; shift
+mkdir -p "$S/mut"; cd /workspaces/worktrees/d/packages/site
+for m in "$@"; do
+  case $m in
+    no-min*) f='#1088';; *snackbar*) f='of Snackbar, as an open one';; no-card*) f='tiles of Cards and Dialogs';;
+    auto-fit*|no-small*|unequal*) f='two links side by side';; entries*|error*) f='tiles? of|a control for error';; *) f='#1086|#1088|whole previews';;
+  esac
+  NODE_OPTIONS="--import $S/redirect.mjs" DIST_DIR="$S/dists/$m" MX_TEST_ENGINES=$engine aube exec -- vitest run -c "$S/nobuild.config.ts" tests/rows/components.node.test.ts -t "$f" > "$S/mut/$m-$engine.txt" 2>&1
+  echo "== $m, $engine: $(sed 's/\x1b\[[0-9;]*m//g' "$S/mut/$m-$engine.txt" | grep -E '^ +Tests ')"
+  sed 's/\x1b\[[0-9;]*m//g' "$S/mut/$m-$engine.txt" | grep -E '^ +×' | sort -u | cut -c1-230
+done

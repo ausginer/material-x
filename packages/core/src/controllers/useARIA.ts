@@ -101,6 +101,7 @@ export function useARIA(
 
   // It isn't tied to the connection, because an attribute that the host loses
   // while disconnected is a change too.
+  // oxlint-disable-next-line ydin/no-mutation-observer -- `aria-*` is an open set of names, which `observedAttributes` can't list
   const observer = new MutationObserver((records) => {
     for (const { attributeName } of records) {
       sync(attributeName);

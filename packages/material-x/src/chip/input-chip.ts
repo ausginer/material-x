@@ -1,5 +1,4 @@
-import { Bool, setAttribute, Str } from '@ydinjs/core/attribute.js';
-import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import { Bool, Str } from '@ydinjs/core/attribute.js';
 import {
   transfer,
   useAttributes,
@@ -33,9 +32,11 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { chipContext } from './ChipCore.ts';
+import { usePressParts } from '../core/utils/usePressParts.ts';
+import { useButtonARIA } from './hooks/useButtonARIA.ts';
+import { useChipActions } from './hooks/useChipActions.ts';
+import { useTabStops } from './hooks/useTabStops.ts';
 import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
 import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
 
@@ -70,8 +71,15 @@ const InputChipConstructor: Composed<
  * `remove`, and the chip changes nothing. With `removeonly`, the remove
  * button is the chip's one action.
  *
+ * A press that starts on one of the two buttons and ends on the other
+ * activates neither, and the chip's parent gets a `click` for it.
+ *
  * The arrow keys move between the two buttons, mirrored in right-to-left
  * text.
+ *
+ * An `aria-label` or `aria-labelledby` on the chip names the primary button.
+ * An `aria-describedby` on it, or the text of a tooltip around it, describes
+ * the primary button, or the remove button with `removeonly`.
  *
  * @attr {boolean} disabled - Disables the chip.
  * @attr {string} removelabel - The accessible name of the remove button, such
@@ -97,6 +105,8 @@ const InputChipConstructor: Composed<
  *   and isn't cancelable. The chip doesn't remove itself.
  */
 export default class InputChip extends InputChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useCore(
@@ -110,29 +120,12 @@ export default class InputChip extends InputChipConstructor {
     const remove = root.querySelector<HTMLButtonElement>('.remove')!;
     const innards = internals(this);
 
-    useARIA(this, primary);
+    // The chip's edge, which is its own box, is the primary button's part.
+    usePressParts(this, [remove]);
+    useButtonARIA(this, primary, remove);
     useFocusForwarding(this, primary);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, this, primary);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot[name]'));
-
-    // In a set, the chip is the set's tab stop or not. The tab stop is the
-    // button that had focus last, so that Shift+Tab from the remove button
-    // leaves the set. Outside a set, each button is a tab stop.
-    let tabStop: boolean | undefined;
-    let last = primary;
-
-    const updateTabStops = () => {
-      setAttribute(
-        primary,
-        'tabindex',
-        tabStop !== undefined && (!tabStop || last !== primary) ? '-1' : null,
-      );
-      setAttribute(
-        remove,
-        'tabindex',
-        tabStop !== undefined && (!tabStop || last !== remove) ? '-1' : null,
-      );
-    };
 
     useAttributes(this, {
       disabled: via(Bool, (_, disabled) => {
@@ -144,109 +137,12 @@ export default class InputChip extends InputChipConstructor {
       removeonly: via(Bool, (_, removeOnly) => {
         toggleState(innards, 'removeonly', removeOnly);
         primary.inert = removeOnly;
-        last = removeOnly ? remove : primary;
-        useFocusForwarding(this, last);
-        updateTabStops();
+        useFocusForwarding(this, removeOnly ? remove : primary);
       }),
     });
 
-    useChildContext(
-      this,
-      chipContext,
-      {
-        tabStop(value) {
-          tabStop = value;
-          updateTabStops();
-        },
-      },
-      {
-        focusLast() {
-          remove.focus();
-        },
-      },
-    );
-
-    const dispatchRemove = () => {
-      this.dispatchEvent(new Event('remove', { bubbles: true }));
-    };
-
-    // The remove button's `click` would reach the host retargeted, where the
-    // page listens for the primary action's.
-    remove.addEventListener('click', (event) => {
-      event.stopPropagation();
-      dispatchRemove();
-    });
-
-    // A key from either button: Backspace and Delete remove the chip, and the
-    // inline arrows move between the buttons. A key whose default is prevented
-    // here doesn't reach a chip set's arrows.
-    const onKeyDown = (event: KeyboardEvent) => {
-      const { key } = event;
-      const [button] = event.composedPath();
-
-      if (
-        (button !== primary && button !== remove) ||
-        event.defaultPrevented ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey
-      ) {
-        return;
-      }
-
-      if (key === 'Backspace' || key === 'Delete') {
-        event.preventDefault();
-        dispatchRemove();
-        return;
-      }
-
-      if ((key !== 'ArrowLeft' && key !== 'ArrowRight') || this.removeonly) {
-        return;
-      }
-
-      const isForward =
-        (key === 'ArrowRight') !== (getComputedStyle(this).direction === 'rtl');
-      const target = isForward ? remove : primary;
-
-      if (button !== target) {
-        event.preventDefault();
-        target.focus();
-      }
-    };
-
-    // A `click` aimed at the host, such as the page's `click()` or a press
-    // outside both buttons, is the primary button's activation. With
-    // `removeonly`, it is also a press on the inert primary button, which
-    // does nothing.
-    this.addEventListener(
-      'click',
-      (event) => {
-        if (event.composedPath()[0] !== this) {
-          return;
-        }
-
-        event.stopImmediatePropagation();
-
-        if (!this.removeonly) {
-          primary.click();
-        }
-      },
-      { capture: true },
-    );
-    this.addEventListener('keydown', onKeyDown);
-
-    // Focus that moves between the two buttons fires no `focusin` at the
-    // host, so each button reports its own focus.
-    const trackFocus = (button: HTMLButtonElement) => {
-      button.addEventListener('focus', () => {
-        last = button;
-        updateTabStops();
-      });
-    };
-
-    trackFocus(primary);
-    trackFocus(remove);
+    useTabStops(this, primary, remove);
+    useChipActions(this, primary, remove);
   }
 }
 
