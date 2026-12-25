@@ -78,3 +78,22 @@ AssertionError: expected [ 'display', 'opacity', 'scale' ] to deeply equal [ 'di
 ## SM5 a closing popover takes presses (build 101 s)
       Tests  12 passed | 75 skipped (87)
 done
+
+# The three mutations of #1106, on 2026-12-25, at ccc529271, SM3 to SM5 in Chromium
+
+## both easings "linear" in motion.ts
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 3422ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 2726ms
+      Tests  2 failed | 4 passed | 76 skipped (82)
+AssertionError: expected { opacity: 'linear', scale: 'linear' } to deeply equal { …(2) }
+
+## the two easings exchanged in motion.ts
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1546ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1018ms
+      Tests  2 failed | 4 passed | 76 skipped (82)
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+## aria-expanded="true" written after the opening's animations have ended, in palette.ts
+     × should set aria-expanded without waiting for the motion 1224ms
+      Tests  1 failed | 5 passed | 76 skipped (82)
+AssertionError: expected 'false' to be 'true' // Object.is equality

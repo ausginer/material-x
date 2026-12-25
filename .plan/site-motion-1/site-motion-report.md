@@ -41,7 +41,24 @@ Bytes, and with Brotli. _Before_ is a build at `5e9315760`, and _after_ a build 
 
 The pages' HTML is smaller because the build writes the button's shadow root into it, and the switch's was larger.
 
+## The rows of #1106, and the merge of `main` at `3b120e9da`
+
+**Dated 2026-12-25,** on the coordinator's task, which moved #1106 into this unit. The site's sources don't change.
+
+- **The curves** are in SM3's two rows. They compare the easing of each transition with tproc's. The page's engine reports both, so an engine that rounds a curve's numbers, as WebKit does, rounds them on both sides.
+- **`aria-expanded`** at the opening has a row of its own in SM3. It reads the attribute at the opening's `toggle` event, while the transitions are held at their start.
+- **Each of the three mutations of #1106** fails its row and no other of SM3 to SM5, in Chromium: the end of [`mutations.txt`](checks/mutations.txt).
+- **The icon font** is the output of `just fonts` on the merged tree. It holds `main`'s icons and `light_mode`, in 12,800 bytes. The recipe wrote the other font files with the bytes that `main` has.
+
+| Run, at `ccc529271` | Result |
+| --- | --- |
+| `picker`, `scheme`, `fonts` and `back-forward-cache` in Chromium | 153 of 153 |
+| `picker`, `scheme` and `fonts` in Firefox | 144 of 144, with 1 skipped |
+| `picker`, `scheme` and `fonts` in WebKit | 129 of 129, with 12 skipped |
+
+The Chromium run was on the same files, just before they were committed.
+
 ## Not checked
 
-- Firefox and WebKit: CI runs the rows there.
+- Firefox and WebKit, for the other files: CI runs their rows there.
 - A released Safari.
