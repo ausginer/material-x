@@ -27,7 +27,7 @@ New, in `packages/site/tests/rows/code-card.node.test.ts` under _"#1131: the pre
 The new rows pass in the three. No failure in Firefox or WebKit is the unit's:
 
 - **Four in each** read the output of a build that must fail, which a run without the builds doesn't have. They pass in Chromium's run, and don't depend on the engine.
-- **Two in each** failed once on a machine under load, up to 20 with other sessions' work, and passed five times of five alone: in Firefox, the section bar's frames with the script refused (CC4) and Enter in the search field (G10); in WebKit, the filter after a reload (CP4) and Tab over the links of `/components/` (PL-1).
+- **Two in each** failed once on a loaded machine, whose load average was about 20 over the last 15 minutes of the run, and passed five times of five alone: in Firefox, the section bar's frames with the script refused (CC4) and Enter in the search field (G10); in WebKit, the filter after a reload (CP4) and Tab over the links of `/components/` (PL-1).
 
 **The mutations,** each made in the built pages and read in Chromium:
 
