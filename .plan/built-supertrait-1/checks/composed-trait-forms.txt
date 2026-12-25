@@ -1,0 +1,88 @@
+# probes/composed-trait-forms.ts.txt, on Linux, 2026-12-23, with rolldown 1.3.2, tsdown 0.23.7 and Vite 8.4.0-beta.1.
+# The form of the package | the build of the component | the package in that build | what the component gets.
+
+## At d378e07ef
+
+core external | rolldown | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+core external | rolldown | external | over over, describe undefined, names undefined, instanceof true false
+core external | tsdown | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+core external | tsdown | external | over over, describe undefined, names undefined, instanceof true false
+core external | Vite library | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+core external | Vite library | external | over over, describe undefined, names undefined, instanceof true false
+core external | Vite application | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+core external | Vite application | external | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | rolldown | bundled | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | rolldown | external | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | tsdown | bundled | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | tsdown | external | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | Vite library | bundled | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | Vite library | external | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | Vite application | bundled | over over, describe undefined, names undefined, instanceof true false
+core bundled (the probe of the finding) | Vite application | external | over over, describe undefined, names undefined, instanceof true false
+one index module | rolldown | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+one index module | rolldown | external | over over, describe undefined, names undefined, instanceof true false
+one index module | tsdown | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+one index module | tsdown | external | over over, describe undefined, names undefined, instanceof true false
+one index module | Vite library | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+one index module | Vite library | external | over over, describe undefined, names undefined, instanceof true false
+one index module | Vite application | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+one index module | Vite application | external | over over, describe undefined, names undefined, instanceof true false
+minified, core external | rolldown | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | rolldown | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | tsdown | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | tsdown | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite library | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite library | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite application | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite application | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+no .d.ts | rolldown | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+no .d.ts | rolldown | external | over over, describe undefined, names undefined, instanceof true false
+no .d.ts | tsdown | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+no .d.ts | tsdown | external | over over, describe undefined, names undefined, instanceof true false
+no .d.ts | Vite library | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+no .d.ts | Vite library | external | over over, describe undefined, names undefined, instanceof true false
+no .d.ts | Vite application | bundled | fails: trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+no .d.ts | Vite application | external | over over, describe undefined, names undefined, instanceof true false
+
+## With the repair
+
+core external | rolldown | bundled | over over, describe described2, names ["described"], instanceof true true
+core external | rolldown | external | over over, describe described2, names ["described"], instanceof true true
+core external | tsdown | bundled | over over, describe described2, names ["described"], instanceof true true
+core external | tsdown | external | over over, describe described2, names ["described"], instanceof true true
+core external | Vite library | bundled | over over, describe described2, names ["described"], instanceof true true
+core external | Vite library | external | over over, describe described2, names ["described"], instanceof true true
+core external | Vite application | bundled | over over, describe described2, names ["described"], instanceof true true
+core external | Vite application | external | over over, describe described2, names ["described"], instanceof true true
+core bundled (the probe of the finding) | rolldown | bundled | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | rolldown | external | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | tsdown | bundled | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | tsdown | external | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | Vite library | bundled | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | Vite library | external | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | Vite application | bundled | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+core bundled (the probe of the finding) | Vite application | external | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+one index module | rolldown | bundled | over over, describe described2, names ["described"], instanceof true true
+one index module | rolldown | external | over over, describe described2, names ["described"], instanceof true true
+one index module | tsdown | bundled | over over, describe described2, names ["described"], instanceof true true
+one index module | tsdown | external | over over, describe described2, names ["described"], instanceof true true
+one index module | Vite library | bundled | over over, describe described2, names ["described"], instanceof true true
+one index module | Vite library | external | over over, describe described2, names ["described"], instanceof true true
+one index module | Vite application | bundled | over over, describe described2, names ["described"], instanceof true true
+one index module | Vite application | external | over over, describe described2, names ["described"], instanceof true true
+minified, core external | rolldown | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | rolldown | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | tsdown | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | tsdown | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite library | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite library | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite application | bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+minified, core external | Vite application | external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+no .d.ts | rolldown | bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | rolldown | external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | tsdown | bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | tsdown | external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | Vite library | bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | Vite library | external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | Vite application | bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+no .d.ts | Vite application | external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
