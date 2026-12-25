@@ -18,7 +18,7 @@ SM5's row also reads that a press on a closing popover reaches the page below it
 
 **The run.** The whole site suite in Chromium, with `main` at `7cebbce38` merged: 904 of 905 rows passed. The one that failed is CG2's search for _morph_ in `components.node.test.ts`, which gives the search 1 s to answer, on a machine with a load of about 50. It passed in two later runs of CG2 alone, at loads of 15 and 9.
 
-**After the merge of `main` at `8bbc48fc7`,** which has #1066 and #1009, seven files of rows ran in Chromium, at a load of 32 to 39: `descriptions`, `picker`, `scheme`, `back-forward-cache`, `components`, `chrome` and `fonts`. 433 of 434 rows passed. The one that failed is FN3's for `/` with scripts disabled, which polls for 1 s for the first contentful paint and found none. In three later runs of FN3 alone, at loads of 34 to 58, three rows failed in the first run and none in the other two. The cause isn't established: no run was made on an idle machine or on `main` alone.
+**After the merge of `main` at `8bbc48fc7`,** which has #1066 and #1009, seven files of rows ran in Chromium, on a machine whose load was about 1 before the run and 32 at its end: `descriptions`, `picker`, `scheme`, `back-forward-cache`, `components`, `chrome` and `fonts`. 433 of 434 rows passed. The one that failed is FN3's for `/` with scripts disabled, which polls for 1 s for the first contentful paint and found none. In three later runs of FN3 alone, which started at loads of 34, 58 and 41, three rows failed in the first run and none in the other two. The cause isn't established: no run was made on an idle machine or on `main` alone.
 
 ## Mutations
 
