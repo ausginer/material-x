@@ -27,7 +27,9 @@
 
 The [prototype](prototypes/roving-items.patch.txt) has the source of the first eight rows. It is evidence and a starting point, isn't linted, and names the slot reader `useSlottedItems`. The documentation comments of core's two functions are still to write.
 
-**The suppressions of the lint rule,** each with its reason from RD-207 property 5 or RD-230 property 7: `useMutationObserver.ts`, which is the hook itself; `useARIA.ts`, `AttributeClaimer.ts` and `slottedItems.ts` in core; `badge.ts`, `option.ts`, `useARIAReferences.ts` and the text fields' description hook in material-x. A ninth place is a finding.
+**The suppressions of the lint rule,** each with its reason from RD-207 property 5 or RD-230 property 7: `useMutationObserver.ts`, which is the hook itself; `useARIA.ts`, `AttributeClaimer.ts` and `slottedItems.ts` in core; `badge.ts`, `option.ts`, `useARIAReferences.ts`, the text fields' description hook and `useTooltipBehavior.ts`, for the tooltip's anchor, in material-x. These are nine, and a tenth place is a finding.
+
+_(Corrected 2026-12-25, on `reviewer-5` of the [feature proof](../reviews/owner-review-2026-12-21/feature-proof-unit-8-claude.md). The list left out the tooltip and ended "A ninth place is a finding." RD-207 property 5 allows the tooltip's observer since its amendment of 2026-12-23, and RD-230 property 7 keeps it. The code was right.)_
 
 ## Three traps
 
@@ -62,4 +64,8 @@ No appearance changes, so no baseline changes.
 ## What a user sees
 
 - **A user of `@ydinjs/core`:** `useRovingTabindex` takes the items as its second argument, and `trackSlottedItems` finds them for a component that has them in a slot. The returned function acts in a microtask.
-- **A user of the components:** nothing. The tabs, the chip set, the connected group and the toolbars are about 300 B smaller each.
+- **A user of the components:** almost nothing. The tabs, the chip set, the connected group and the toolbars are about 300 B smaller each. The implementer's record lists [what a page can see](unit-8.md#what-a-page-can-see), and the feature proof found two more differences from `main`. Neither needs a repair or a change of RD-230:
+  - **`disabled` that a page writes on a tab** moves the tab stop only at the next choice, where `main` moved it at once. RD-230's limits accept this: a tab has no `disabled`, and the tabs' page lists disabled tabs among what the component doesn't have.
+  - **A key that a script dispatches in the task that inserts an item** reaches that item, where on `main` it didn't. RD-230 property 2 asks for this: the items are read at each key. A user's key can't come within that task.
+
+_(Corrected 2026-12-25, on the same feature proof. The item on the components said "nothing".)_
