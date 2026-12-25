@@ -242,7 +242,37 @@ These runs are the first in Firefox and WebKit after the forced-colors change to
 
 **Size,** Brotli bytes: `bottom-sheet/bottom-sheet` 6276, of 6400, and `complete` 58346.
 
+## The merge of `main`
+
+**Status: merged at `a3c449c38`,** from `main` at `8bbc48fc7`, which has #1009.
+
+**Conflicts.** The branch carried an earlier state of #1009, so ten files conflicted. The sheet's unit changes only one of them, `dialog.ts`, and `main` hadn't changed that file since the state that the branch had, so the unit's version stays. The other nine are `main`'s. After the merge, every file that the unit doesn't change is the same as on `main`.
+
+**What changed in the unit:**
+
+- **Nothing in the sheet's behavior, API or styles.** #1009 has the dialog's events in `dialog/hooks/useDialogEvents.ts`, and the unit moves that file to `core/utils/`, unchanged, because the sheet uses it too.
+- **American spelling** (`repo:RD-243`) in the comments, the documentation and the row names that the unit adds.
+- The site gives the sheet's page its description and its preview data from the page's summary (`repo:RD-240`), with no change here.
+
+**What ran,** one engine at a time, on the merged tree:
+
+| Rows | Engine | Result |
+| --- | --- | --- |
+| `tests/bottom-sheet`, `tests/dialog`, `tests/core`, `tests/support` and the files directly in `tests/` | Chromium and Node | 2840 pass, 12 skipped, 1 timed out |
+| `tests/bottom-sheet`, `tests/dialog` and `useDialogLayer`'s | Firefox | 307 pass, 11 skipped |
+| the same | WebKit | 298 pass, 20 skipped |
+| the site's whole suite | its own | 910 pass, 3 fail |
+
+- **The row that timed out** is _should pack every shape file_, whose `npm pack` took more than 5 s. Its file then passed alone, 99 rows.
+- **The site's three failures** are CG2's search for _morph_, and FN3 on `/get-started/` and on the spec page of the navigation rail, first drawn after 1004 and 1032 ms with a limit of 1000. In a second run of the two groups, these three passed and FN3 failed on `/components/`. The machine's load average was 42 to 49 in all of these runs. That the load is the cause isn't proven here: `verify` reads these rows on CI's runner.
+
+The root typecheck passes, and so do format and lint on the unit's files in `material-x` and the site.
+
+**Size,** Brotli bytes: `bottom-sheet/bottom-sheet` 6267, of 6400. `complete` is 58804, and 57511 without the sheet's entry, so the sheet adds 1293, of 1700.
+
+**Not run:** the visual rows, which have no baselines yet, drag's suite, `docs-build`, `docs-smoke` and a screen reader.
+
 ## What is left
 
-- **#1009 isn't on `main`.** The branch then merges `main`, and its pull request opens with `record-baselines`.
-- **After the pull request opens:** the baselines from CI, and the status sentences with its number.
+- **The baselines** of the visual rows, from CI's proposal.
+- **The feature proof.**
