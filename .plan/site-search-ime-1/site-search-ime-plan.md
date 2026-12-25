@@ -28,7 +28,7 @@ In `packages/site/tests/rows/search.node.test.ts`, under _"G10: Enter follows th
 
 **How a row knows that the page stays.** A wait for a navigation that must not come proves little on a busy machine. The Navigation API's `navigate` event is fired in the same task as `location.assign()` in the three engines ([readings](checks/composition.txt)). So a row cancels and records each `navigate`, and reads the record after the key, with no wait. The Enter after the composition is the row's own control: the same record then has the first result.
 
-**Verification.** Each row fails on the listener of `8bbc48fc7`, and the second row fails with `isComposing` alone. The readings go in `checks/`.
+**Verification.** Each row fails on the listener of `8bbc48fc7`, and the second row fails with `isComposing` alone. The [readings](checks/rows.txt) are in Chromium, and CI runs the second row in Firefox and WebKit too.
 
 ## Beside it
 
