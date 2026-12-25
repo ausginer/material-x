@@ -362,8 +362,8 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-menu><mx-menu-item>A</mx-menu-item></mx-menu>'),
     expects: 'scale',
   },
-  // An open view has the animations of its entry, and a closed one the
-  // transitions of its exit.
+  // An open view has the animations of its entry, and a closed one those of
+  // its exit.
   ...['', ' layout="docked"'].flatMap((layout): Case[] => [
     {
       name: `mx-search-view${layout}, open`,
@@ -374,7 +374,7 @@ const CASES: readonly Case[] = [
     {
       name: `mx-search-view${layout}, closed`,
       mount: () => mount(`<mx-search-view${layout}></mx-search-view>`),
-      expects: 'margin-inline',
+      expects: '@header-narrow',
     },
   ]),
   {

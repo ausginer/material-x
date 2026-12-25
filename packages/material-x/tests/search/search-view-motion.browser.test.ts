@@ -15,7 +15,7 @@ import {
   vi,
   type Mock,
 } from 'vitest';
-import { commands, page, server } from 'vitest/browser';
+import { commands, page, server, userEvent } from 'vitest/browser';
 import {
   capture,
   nextFrame,
@@ -140,6 +140,13 @@ function insetOf({ dialog, header }: View): readonly [number, number] {
   const outer = dialog.getBoundingClientRect();
   const inner = header.getBoundingClientRect();
   return [inner.left - outer.left, outer.right - inner.right];
+}
+
+/** The part of the results' height that their clip cuts off, in percent. */
+function cutOf({ results }: View): number {
+  return Number.parseFloat(
+    /[\d.]+(?=%)/u.exec(getComputedStyle(results).clipPath)?.[0] ?? '0',
+  );
 }
 
 async function openSettled(view: View): Promise<void> {
@@ -320,6 +327,15 @@ describe('mx-search-view entry', () => {
     }).toEqual({ header: '1', dialog: '1', results: '0', isCut: true });
   });
 
+  it('should cut a part of the docked results off in the middle of the motion', async () => {
+    const view = await createView({ layout: 'docked', results: 3 });
+    view.view.showModal();
+    holdAt(view, 40);
+
+    expect(cutOf(view)).toBeGreaterThan(0);
+    expect(cutOf(view)).toBeLessThan(100);
+  });
+
   it('should keep the results’ content in place', async () => {
     const view = await createView({ layout: 'docked', results: 3 });
     view.view.showModal();
@@ -342,7 +358,7 @@ describe.runIf(TRANSITIONS_OVERLAY)('mx-search-view exit', () => {
       'docked',
       'docked',
       [
-        on('results', 'clip-path', SPATIAL),
+        on('results', '@results-fold', SPATIAL),
         on('results', 'opacity', EXIT),
         on('::backdrop', 'opacity', EXIT),
       ],
@@ -358,14 +374,23 @@ describe.runIf(TRANSITIONS_OVERLAY)('mx-search-view exit', () => {
       expect([view.dialog.checkVisibility(), runningIn(view)]).toEqual([
         true,
         sorted([
-          on('header', 'margin-left', SPATIAL),
-          on('header', 'margin-right', SPATIAL),
+          on('header', '@header-narrow', SPATIAL),
           ...presence,
           ...running,
         ]),
       ]);
     },
   );
+
+  it('should cut a part of the docked results off in the middle of the motion', async () => {
+    const view = await createView({ layout: 'docked', results: 3 });
+    await openSettled(view);
+    view.view.close();
+    holdAt(view, 40);
+
+    expect(cutOf(view)).toBeGreaterThan(0);
+    expect(cutOf(view)).toBeLessThan(100);
+  });
 
   it.each(LAYOUTS)(
     'should not draw a %s view after the exit’s time',
@@ -397,6 +422,78 @@ describe.skipIf(TRANSITIONS_OVERLAY)(
       expect([view.dialog.checkVisibility(), runningIn(view)]).toEqual([
         false,
         [],
+      ]);
+    });
+  },
+);
+
+// Of the three engines, only Firefox focuses a scrolling area that holds
+// nothing focusable.
+describe.runIf(server.browser === 'firefox')(
+  'mx-search-view after the motion',
+  () => {
+    /** An area taller than any box of the row, with nothing focusable in it. */
+    function createMessage(): HTMLElement {
+      const message = document.createElement('div');
+      message.style.blockSize = '900px';
+      message.textContent = 'No results';
+      return message;
+    }
+
+    /**
+     * How many pixels to the left of `area`, at its middle, change when Tab
+     * focuses it: the width of its focus ring there.
+     */
+    async function ringWidth(area: HTMLElement): Promise<number> {
+      const before = await capture(document.body);
+      await userEvent.keyboard('{Tab}');
+      const after = await capture(document.body);
+      const body = document.body.getBoundingClientRect();
+      const { left, top, height } = area.getBoundingClientRect();
+      const scale = after.width / body.width;
+      const edge = Math.round((left - body.left) * scale);
+      const row =
+        Math.round((top - body.top + height / 2) * scale) * after.width;
+      let width = 0;
+
+      for (let x = edge - Math.round(10 * scale); x < edge; x += 1) {
+        const index = (row + x) * 4;
+        const isChanged = [0, 1, 2].some(
+          (channel) =>
+            before.data[index + channel] !== after.data[index + channel],
+        );
+        width += Number(isChanged);
+      }
+
+      return width;
+    }
+
+    it('should draw the focus ring of docked results as wide as that of a scrolling element of the page', async () => {
+      const { style } = document.body;
+      const { cssText } = style;
+      onTestFinished(() => {
+        style.cssText = cssText;
+      });
+      // On gray, the ring's blue and its white both show.
+      style.background = 'gray';
+      style.minBlockSize = '600px';
+      const view = await createView({ layout: 'docked' });
+      const area = document.createElement('div');
+      area.style.cssText =
+        'overflow: auto; margin: 40px; block-size: 200px; border-radius: 12px; background: white;';
+      area.append(createMessage());
+      view.opener.after(area);
+      view.opener.focus();
+      const expected = await ringWidth(area);
+      area.remove();
+      view.view.append(createMessage());
+      await openSettled(view);
+      const actual = await ringWidth(view.results);
+
+      expect(expected).toBeGreaterThan(1);
+      expect([actual, view.results.matches(':focus-visible')]).toEqual([
+        expected,
+        true,
       ]);
     });
   },
