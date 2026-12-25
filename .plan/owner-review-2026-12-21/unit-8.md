@@ -36,4 +36,4 @@ The toolbars, the chip set, the connected group and the tabs containers are 244 
 
 ## Verification
 
-Core's suite and material-x's behaviour, spec and node rows pass in Chromium, and the affected files pass in Firefox and WebKit too. The mutations of the plan and six more each fail a row. The [readings](checks/unit-8.txt) have both. No appearance changes, so no baseline changes. The plan asks for a feature proof.
+Core's suite and material-x's behaviour, spec and node rows pass in Chromium, and the affected files pass in Firefox and WebKit too. The plan's four mutations and eight more each fail a row. The [readings](checks/unit-8.txt) have both. No appearance changes, so no baseline changes. The plan asks for a feature proof.
