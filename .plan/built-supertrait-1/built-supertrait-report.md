@@ -78,6 +78,15 @@ The reviewer's probes `list-alias.ts.txt`, with `CORE_IN=1`, and `trait-shape.ts
 - **`annotation.ts` has both.** A trait's list is read as this unit reads it, from the declarations that #1024 finds for the import that reaches the trait. The start of a list's errors is `errorPrefix`, because `origin` is now the name of that import.
 - **One new row guards the two together,** in `tests/built-supertrait.node.test.ts`: a package whose declarations only the manifest's `types` field gives, bundled and external. Without the import, both of its cases fail with `trait-list`, and no other row does.
 
+### The recheck's open finding, ruled by the architect, 2026-12-25
+
+**`reviewer-3` is real, its tier is C, and it doesn't hold this unit. It is #1107.** The code is right, the line is `main`'s, and no property of #1029 owes a row for it. A row here would need a new head, with a new run and a new recheck, and would change nothing that a user gets.
+
+- **It hides more than the review says.** When the import starts at the module, a valid component fails with a message, as the review says. A tuple static of a listed trait then also builds with no message ([readings](checks/unguarded-origins.txt)). #1107 has both as witnesses.
+- **A subpath that `exports` names in full, beside a pattern,** is #1032's property 2, new in r2. It is the same gap in the same file.
+- **The other four changes of `declarations.ts` that leave every row passing get no finding:** `D4`, `D11`, `D13` and `D16`. Each needs a name with `$` in it, a target with two `*`, or a target that is neither JavaScript nor TypeScript, and no such package is known. `D12` is #1072.
+- **#1023 r3 names this unit's row** in `tests/optimizer.node.test.ts` beside `main`'s.
+
 ## Limits
 
 - **A minified package** is `trait-unresolved`, _"Over isn't a class decorated @trait"_, as before.
