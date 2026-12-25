@@ -1,6 +1,6 @@
 # The search view's motion (#1083)
 
-**Status: decided as [`repo:RD-246`](../decisions/RD-246.md), with no question open. Implemented by #1102, with four departures that are [ruled below](#the-rulings-on-the-implementation).** Written by the architect on 2026-12-25, on the coordinator's task, on `material-x/search-view-motion-1` from `origin/main` at `8bbc48fc7`. The properties are the decision's, and their witnesses are in #1083's body. Size: large.
+**Status: decided as [`repo:RD-246`](../decisions/RD-246.md), with no question open. Implemented by #1102, with four departures that are [ruled below](#the-rulings-on-the-implementation). Its feature proof found a clip left at rest, and [the second rulings](#the-rulings-on-the-feature-proof) change how the view closes.** Written by the architect on 2026-12-25, on the coordinator's task, on `material-x/search-view-motion-1` from `origin/main` at `8bbc48fc7`. The properties are the decision's, and their witnesses are in #1083's body. Size: large.
 
 ## What a user sees
 
@@ -24,7 +24,7 @@ In [`motion.txt`](checks/motion.txt), by the [probe](probes/motion.browser.test.
 **CSS does the motion, as in `mx-dialog` and `mx-menu`.** Script adds only what the sheet can't know: the anchor's width.
 
 1. **The entry of what is inside the dialog is a keyframe animation.** Chromium ignores `@starting-style` on the elements inside an anchored dialog. It works in the full-screen layout and on the dialog itself, so the failure is easy to miss.
-2. **The exit is transitions,** with `display` and `overlay` `allow-discrete` on the dialog for the time of the fade.
+2. **The exit's fades are transitions,** with `display` and `overlay` `allow-discrete` on the dialog for the time of the fade. **What the header and the results do in the exit is keyframe animations,** by [the second rulings](#the-rulings-on-the-feature-proof): a transition of the results' clip needs a clip at rest to start from.
 3. **The anchor's width is read with its place,** in `useDockedPlace`. It gives the header's start (property 1). The closing view's box doesn't come from it, by [ruling 3](#the-rulings-on-the-implementation).
 
 ## What the implementer needs to know
@@ -45,6 +45,21 @@ By the architect on 2026-12-25, on the four points of the [report](search-view-m
 2. **The scrim fades in by an animation where the engine doesn't transition `overlay`, and by a transition where it does.** No property changes. The transition is worth its second rule only where a closing view is drawn, because only there can the fade turn back (property 9). When WebKit transitions `overlay`, it takes the transition, and the row of the scrim's one fade shows whether its fault is still there. The fault isn't one of every backdrop: `mx-dialog` fades its scrim by the same kind of transition, and it ran once in WebKit in three readings. Why the search view differs isn't established.
 3. **A closing view keeps its box by the lengths that it writes in the dialog's `beforetoggle`, in both layouts.** Property 5 now names both. The plan's way, the anchor's lengths, is bounded by the window's size, so it fails the property when the window shrinks. The box is also kept under a CSS `zoom`, in a right-to-left page and in a transformed parent, to 0.02px. It doesn't bring #858 back: also when the host is hidden at the closing, where the dialog has no box to read, the written values have no `anchor()` and no `anchor-size()` in any of the three engines for a docked view, and none in Chromium and WebKit for a full-screen one.
 4. **The forced-colors edge has its motion inside the forced-colors rule.** No property changes, because property 8 is about forced colors alone. Outside it there is no edge to move.
+
+## The rulings on the feature proof
+
+By the architect on 2026-12-25, on the [feature proof](../reviews/search-view-motion-1/feature-proof-claude.md) of `74a9e7ac1`. The [readings](checks/exit-animations.txt) are of a candidate sheet, [`exit-animations.diff.txt`](probes/exit-animations.diff.txt), by this [probe](probes/exit-animations.browser.test.ts.txt). The candidate shows that the way works. It isn't the implementation.
+
+1. **proof-1 and proof-2: repaired together. The open view keeps no clip at rest** (`RD-246` property 10). The results' clip is there at rest only because a transition can't start from no clip. As keyframe animations, the header's and the results' closing need nothing at rest.
+   - In the candidate, the docked image is the committed one with CI's text settings, and Firefox's ring is 3px wide again.
+   - The closing is the same: at 0, 30, 60, 100 and 130 ms, in both layouts, the header's place, the clip and the opacity are those of `74a9e7ac1`.
+   - No baseline changes, so nothing is recorded.
+   - An earlier ruling of the same day, sent to the coordinator, accepted the changed image. It is withdrawn: it was given before the ring was known.
+2. **proof-3: no sheet is added to `repo:RD-153`'s list, and `RD-153` doesn't change.** The view's style query goes. The build gives the closing animations no time under reduced motion, and an animation that takes no time and has no fill leaves the header and the results where they are. That is `RD-246` property 7 with no rule of its own. The row that lists the sheets then passes as it is, and no built style query is left that the other row doesn't see.
+3. **proof-4 is the implementer's,** as the review says.
+4. **proof-5: property 1 is narrower,** and the code stays. `RD-246` has the reason.
+
+What it costs is the first case of `RD-246` property 9. A view that closes while it opens shows its header at its full width for the first frame of the closing, where it was at its start before.
 
 ## Documentation
 
