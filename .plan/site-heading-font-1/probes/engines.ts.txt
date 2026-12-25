@@ -1,0 +1,52 @@
+/**
+ * Draws lines in the pinned file and in Google's variable file at the same
+ * instance, in the three engines. Usage: node engines.ts <google dir> <out> <repo>
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , dir, out, repo] = process.argv;
+const pw = createRequire(repo + '/packages/site/package.json')('playwright');
+const { PNG } = createRequire(repo + '/packages/site/package.json')('pngjs');
+const LINES: Record<string, string> = {
+  latin: 'Material 3 Expressive, AVATo 0123456789 58% fi',
+  'latin-ext': 'Łódź Žižkov Ğüneş',
+  cyrillic: 'Компоненты Гдe Ёж',
+  'cyrillic-ext': 'Ѣѳѵ ҟ Ҩ',
+  greek: 'Ελληνικά ΑΥΤΟ',
+  vietnamese: 'Tiếng Việt Ố ợ',
+};
+const url = async (f: string) => `url(data:font/woff2;base64,${(await readFile(f)).toString('base64')})`;
+const faces = (await Promise.all(Object.keys(LINES).flatMap((s) => [
+  url(`${dir}/q1-${s}.woff2`).then((u) => `@font-face{font-family:"v-${s}";font-weight:680;font-stretch:112%;src:${u}}`),
+  url(`${out}/pinned-${s}.woff2`).then((u) => `@font-face{font-family:"p-${s}";font-weight:680;font-stretch:112%;src:${u}}`),
+]))).join('');
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await pw[engine].launch();
+  const page = await browser.newPage({ viewport: { width: 1600, height: 400 } });
+  await page.setContent(`<style>${faces} body{margin:0;background:#fff} div{white-space:nowrap;line-height:1.5} span{display:inline-block}</style><div id=a><span></span></div>`);
+  for (const [subset, line] of Object.entries(LINES)) for (const size of [100, 57, 32]) {
+    const shots = []; const widths = [];
+    for (const [family, css] of [['v-' + subset, 'font-variation-settings:"opsz" 72;font-optical-sizing:none'], ['p-' + subset, ''], ['v-' + subset, '']]) {
+      const w = await page.evaluate(async ([family, css, line, size]: any) => {
+        const span = document.querySelector('span')!;
+        span.setAttribute('style', `font:680 ${size}px "${family}",monospace;${css}`);
+        span.textContent = line; await document.fonts.load(`680 ${size}px "${family}"`, line); await document.fonts.ready;
+        return span.getBoundingClientRect().width;
+      }, [family, css, line, size]);
+      widths.push(Math.round(w * 100) / 100);
+      shots.push(PNG.sync.read(await page.screenshot()));
+    }
+    let differ = 0, most = 0;
+    for (let i = 0; i < shots[0].data.length; i += 4) { const d = Math.abs(shots[0].data[i] - shots[1].data[i]); if (d) differ++; if (d > most) most = d; }
+    console.log(engine, subset, size + 'px', 'variable at opsz 72:', widths[0], 'pinned:', widths[1], 'variable, automatic opsz:', widths[2], 'pixels that differ (first two):', differ, 'most', most);
+  }
+  // What the rows of fonts.node.test.ts would read, and a stale weight.
+  console.log(engine, await page.evaluate(async () => {
+    const out: any = {};
+    for (const font of ['680 16px "p-latin"', '1000 84px "p-latin"']) out[font] = (await document.fonts.load(font)).length;
+    const c = document.createElement('span'); document.body.append(c); c.textContent = 'Material 3 Expressive,'; c.style.whiteSpace='nowrap';
+    for (const w of [680, 1000]) { c.style.font = w + ' 100px "p-latin"'; out['width at ' + w] = c.getBoundingClientRect().width; }
+    return out;
+  }));
+  await browser.close();
+}

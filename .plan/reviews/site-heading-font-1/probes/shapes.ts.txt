@@ -1,0 +1,48 @@
+/**
+ * The h1, figures and step numbers of built pages as served, against the same page with Google's
+ * variable Latin file drawn at wght 680, wdth 112, opsz 72; and "ydin" in the site's display style at
+ * 88px against the logo's outlines. Usage: node shapes.ts <repo> <dist> <google latin> <engine> <out>
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , repo, dist, google, engine, out] = process.argv;
+const req = createRequire(repo + '/packages/site/package.json'); const pw = req('playwright'); const { PNG } = req('pngjs');
+const { NAME_OUTLINES } = await import(repo + '/packages/site/src/layouts/logo.ts');
+const types: any = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml', json: 'application/json' };
+const browser = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const open = async (variant: string) => {
+  const context = await browser.newContext({ deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  await context.route('**/*', async (route: any) => {
+    const url = new URL(route.request().url()); if (url.host !== '127.0.0.1') return route.abort();
+    let file = url.pathname.replace('/material-x/', ''); if (file === '' || file.endsWith('/')) file += 'index.html';
+    try { const isLatin = /roboto-flex-latin\./.test(file);
+      let body: any = await readFile(isLatin && variant !== 'site' ? google : dist + '/' + file);
+      if (variant === 'variable' && file.endsWith('.html')) body = body.toString().replace('</head>', () => '<style>main h1, main h1 *, .why-figures strong, .coverage-counts strong, .steps > li::before, .probe{font-variation-settings:"wght" 680,"wdth" 112,"opsz" 72;font-optical-sizing:none}</style></head>');
+      await route.fulfill({ body, contentType: types[file.split('.').at(-1)!] ?? 'application/octet-stream' }); }
+    catch { await route.fulfill({ status: 404, body: '' }); }
+  });
+  return await context.newPage();
+};
+const pages: any = { site: await open('site'), variable: await open('variable'), automatic: await open('automatic') };
+const ready = (p: any) => p.waitForFunction(() => document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts'));
+const diff = (a: any, b: any) => { if (a.width !== b.width || a.height !== b.height) return 'size ' + a.width + 'x' + a.height + ' / ' + b.width + 'x' + b.height; let n = 0, most = 0; for (let i = 0; i < a.data.length; i += 4) { const d = Math.max(Math.abs(a.data[i] - b.data[i]), Math.abs(a.data[i + 1] - b.data[i + 1]), Math.abs(a.data[i + 2] - b.data[i + 2])); if (d) n++; if (d > most) most = d; } return n + ' px differ of ' + a.width * a.height + ', most ' + most; };
+for (const width of [360, 1280]) for (const [path, sel] of [['', 'main h1'], ['', '.why-figures p:first-child strong'], ['', '.coverage-counts strong'], ['get-started/', 'main h1'], ['get-started/', '.steps > li:first-child'], ['roadmap/', 'main h1'], ['spec/', 'main h1'], ['spec/components/navigation-rail/', 'main h1']]) {
+  const shots: any = {}; const boxes: any = {};
+  for (const [name, p] of Object.entries(pages) as any) {
+    await p.setViewportSize({ width, height: 900 }); await p.goto('http://127.0.0.1/material-x/' + path); await ready(p);
+    const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(100); shots[name] = PNG.sync.read(await l.screenshot());
+    boxes[name] = await l.evaluate((e: any) => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().width * 100) / 100; });
+  }
+  console.log(engine, width, '/' + path, sel, '| widths', boxes.site, boxes.variable, '| the variable file:', diff(shots.site, shots.variable), '| its automatic opsz:', boxes.automatic, diff(shots.site, shots.automatic));
+}
+// the logo's outlines
+const p = pages.site; await p.setViewportSize({ width: 1280, height: 900 }); await p.goto('http://127.0.0.1/material-x/'); await ready(p);
+const logo = await p.evaluate((d: string) => { const box = document.createElement('div'); box.id = 'cmp'; box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;color:#000';
+  box.innerHTML = '<svg style="position:absolute;left:20px;top:20px" width="400" height="160" viewBox="0 -110 400 160"><path fill="#000" d="' + d + '"/></svg><span id="t" style="position:absolute;left:20px;top:300px;white-space:nowrap;line-height:1;font-kerning:none;font:var(--site-display-weight) 88px/1 var(--site-display-font);letter-spacing:var(--site-display-tracking)">ydin</span>'; document.body.append(box);
+  const t = document.getElementById('t')!; t.style.fontKerning = 'none'; return t.getBoundingClientRect().width; }, NAME_OUTLINES.ydin);
+await p.waitForTimeout(200);
+const img = PNG.sync.read(await p.screenshot({ clip: { x: 0, y: 0, width: 420, height: 440 } })); await writeFile(out + '/logo-' + engine + '.png', PNG.sync.write(img));
+const ink = (y0: number, y1: number) => { let l = 1e9, r = -1, t = 1e9, b = -1, sum = 0; for (let y = y0; y < y1; y++) for (let x = 0; x < img.width; x++) { const v = 255 - img.data[(y * img.width + x) * 4]; if (v > 40) { sum += v; l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y); } } return { l, r, t, b, sum: Math.round(sum / 255) }; };
+const a = ink(0, 220), b = ink(220, 440); let same = 0, dif = 0; for (let y = 0; y <= a.b - a.t; y++) for (let x = a.l; x <= a.r; x++) { const d = Math.abs(img.data[((a.t + y) * img.width + x) * 4] - img.data[((b.t + y) * img.width + x - a.l + b.l) * 4]); if (d > 128) dif++; else same++; }
+console.log(engine, 'ydin outlines', JSON.stringify(a), 'site text', JSON.stringify(b), 'advance', logo, 'pixels more than half apart', dif);
+await browser.close();

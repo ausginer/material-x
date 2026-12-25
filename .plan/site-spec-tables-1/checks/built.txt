@@ -1,0 +1,189 @@
+The builds of 2bbb3569b (before) and of the repair (after), read with probes/built.ts, 2026-12-24.
+
+== before, chromium 158.0.8127.18
+first table, spec/components/all-buttons/ at 1280px {"overflow":80,"height":2707,"columns":[632,101,123,87]}
+first table, spec/foundations/content-design/style-guide/ at 1280px {"overflow":58,"height":1839,"columns":[706,110,107]}
+18 of 152 tables without tokens are wider than their area at 840px [
+  'spec/components/all-buttons/ by 520px',
+  'spec/components/badges/ by 281px',
+  'spec/components/buttons/ by 25px',
+  'spec/components/chips/ by 193px',
+  'spec/components/chips/ by 191px',
+  'spec/components/icon-buttons/ by 9px',
+  'spec/components/lists/ by 10px',
+  'spec/components/menus/ by 29px',
+  'spec/components/sliders/ by 45px',
+  'spec/components/switch/ by 17px',
+  'spec/components/text-fields/ by 58px',
+  'spec/components/text-fields/ by 58px',
+  'spec/components/time-pickers/ by 56px',
+  'spec/foundations/content-design/style-guide/ by 498px',
+  'spec/foundations/designing/ by 99px',
+  'spec/foundations/layout/breakpoints/ by 103px',
+  'spec/foundations/layout/breakpoints/ by 40px',
+  'spec/styles/motion/overview/ by 20px'
+]
+2 of 152 tables without tokens are wider than their area at 1280px [
+  'spec/components/all-buttons/ by 80px',
+  'spec/foundations/content-design/style-guide/ by 58px'
+]
+samples at 360px, popup closed {"8x20, 6px":129,"9x20, 6px":102,"10x20, 6px":99,"11x20, 6px":170,"12x20, 6px":70,"13x20, 6px":12,"7x20, 6px":21}
+samples at 600px, popup closed {"12x20, 6px":201,"13x20, 6px":75,"11x20, 6px":70,"9x20, 6px":165,"10x20, 6px":62,"14x20, 6px":15,"15x20, 6px":2,"8x20, 6px":13}
+samples at 840px, popup closed {"11x20, 6px":184,"12x20, 6px":101,"10x20, 6px":52,"8x20, 6px":70,"9x20, 6px":167,"13x20, 6px":29}
+samples at 1280px, popup closed {"20x20, 6px":256,"18x20, 6px":89,"14x20, 6px":72,"15x20, 6px":26,"16x20, 6px":40,"17x20, 6px":52,"19x20, 6px":31,"13x20, 6px":37}
+samples at 1920px, popup closed {"20x20, 6px":603}
+samples at 360px, popup open {"22x48, 50%":14,"24x48, 50%":12,"25x48, 50%":89,"20x48, 50%":69,"28x48, 50%":37,"21x48, 50%":92,"29x48, 50%":2,"26x48, 50%":10,"30x48, 50%":65,"27x48, 50%":131,"31x48, 50%":5,"23x48, 50%":2,"19x48, 50%":52,"32x48, 50%":12,"18x48, 50%":11}
+samples at 600px, popup open {"27x48, 50%":46,"30x48, 50%":25,"21x48, 50%":90,"29x48, 50%":41,"22x48, 50%":71,"31x48, 50%":56,"25x48, 50%":1,"23x48, 50%":42,"26x48, 50%":25,"32x48, 50%":14,"28x48, 50%":141,"33x48, 50%":3,"24x48, 50%":5,"20x48, 50%":20,"34x48, 50%":12,"19x48, 50%":11}
+samples at 840px, popup open {"25x48, 50%":62,"28x48, 50%":40,"20x48, 50%":75,"21x48, 50%":78,"29x48, 50%":11,"26x48, 50%":11,"24x48, 50%":1,"22x48, 50%":42,"30x48, 50%":64,"27x48, 50%":157,"31x48, 50%":5,"23x48, 50%":4,"19x48, 50%":29,"32x48, 50%":13,"18x48, 50%":11}
+samples at 1280px, popup open {"48x48, 50%":244,"43x48, 50%":91,"34x48, 50%":61,"35x48, 50%":8,"39x48, 50%":30,"46x48, 50%":9,"41x48, 50%":7,"44x48, 50%":2,"45x48, 50%":22,"42x48, 50%":4,"38x48, 50%":20,"47x48, 50%":2,"37x48, 50%":19,"36x48, 50%":7,"31x48, 50%":35,"40x48, 50%":18,"32x48, 50%":12,"33x48, 50%":12}
+samples at 1920px, popup open {"48x48, 50%":568,"47x48, 50%":35}
+alt text, light {"rgb(26, 28, 22) on rgb(255, 255, 255)":8}
+alt text, dark {"rgb(226, 227, 216) on rgb(255, 255, 255)":8}
+
+== after, chromium 158.0.8127.18
+first table, spec/components/all-buttons/ at 1280px {"overflow":0,"height":1087,"columns":[226,132,402,104]}
+first table, spec/foundations/content-design/style-guide/ at 1280px {"overflow":0,"height":879,"columns":[205,136,522]}
+4 of 152 tables without tokens are wider than their area at 840px [
+  'spec/components/all-buttons/ by 11px',
+  'spec/components/chips/ by 73px',
+  'spec/components/chips/ by 27px',
+  'spec/foundations/layout/breakpoints/ by 103px'
+]
+0 of 152 tables without tokens are wider than their area at 1280px []
+samples at 360px, popup closed {"20x20, 6px":603}
+samples at 600px, popup closed {"20x20, 6px":603}
+samples at 840px, popup closed {"20x20, 6px":603}
+samples at 1280px, popup closed {"20x20, 6px":603}
+samples at 1920px, popup closed {"20x20, 6px":603}
+samples at 360px, popup open {"20x20, 6px":603}
+samples at 600px, popup open {"20x20, 6px":603}
+samples at 840px, popup open {"20x20, 6px":603}
+samples at 1280px, popup open {"20x20, 6px":603}
+samples at 1920px, popup open {"20x20, 6px":603}
+alt text, light {"rgb(31, 31, 31) on rgb(255, 255, 255)":8}
+alt text, dark {"rgb(31, 31, 31) on rgb(255, 255, 255)":8}
+
+== before, firefox 159.0
+first table, spec/components/all-buttons/ at 1280px {"overflow":80,"height":2707,"columns":[632,101,123,87]}
+first table, spec/foundations/content-design/style-guide/ at 1280px {"overflow":58,"height":1839,"columns":[706,110,107]}
+18 of 152 tables without tokens are wider than their area at 840px [
+  'spec/components/all-buttons/ by 520px',
+  'spec/components/badges/ by 281px',
+  'spec/components/buttons/ by 25px',
+  'spec/components/chips/ by 115px',
+  'spec/components/chips/ by 191px',
+  'spec/components/icon-buttons/ by 9px',
+  'spec/components/lists/ by 10px',
+  'spec/components/menus/ by 29px',
+  'spec/components/sliders/ by 45px',
+  'spec/components/switch/ by 17px',
+  'spec/components/text-fields/ by 58px',
+  'spec/components/text-fields/ by 58px',
+  'spec/components/time-pickers/ by 56px',
+  'spec/foundations/content-design/style-guide/ by 498px',
+  'spec/foundations/designing/ by 99px',
+  'spec/foundations/layout/breakpoints/ by 103px',
+  'spec/foundations/layout/breakpoints/ by 40px',
+  'spec/styles/motion/overview/ by 20px'
+]
+2 of 152 tables without tokens are wider than their area at 1280px [
+  'spec/components/all-buttons/ by 80px',
+  'spec/foundations/content-design/style-guide/ by 58px'
+]
+samples at 360px, popup closed {"8x20, 6px":129,"9x20, 6px":102,"10x20, 6px":99,"11x20, 6px":170,"12x20, 6px":70,"13x20, 6px":12,"7x20, 6px":21}
+samples at 600px, popup closed {"12x20, 6px":201,"13x20, 6px":75,"11x20, 6px":70,"9x20, 6px":165,"10x20, 6px":62,"14x20, 6px":15,"15x20, 6px":2,"8x20, 6px":13}
+samples at 840px, popup closed {"11x20, 6px":184,"12x20, 6px":101,"10x20, 6px":52,"8x20, 6px":70,"9x20, 6px":167,"13x20, 6px":27,"14x20, 6px":2}
+samples at 1280px, popup closed {"20x20, 6px":256,"18x20, 6px":89,"14x20, 6px":72,"15x20, 6px":26,"16x20, 6px":40,"17x20, 6px":52,"19x20, 6px":31,"13x20, 6px":37}
+samples at 1920px, popup closed {"20x20, 6px":603}
+samples at 360px, popup open {"22x48, 50%":14,"24x48, 50%":12,"25x48, 50%":89,"20x48, 50%":69,"28x48, 50%":37,"21x48, 50%":92,"29x48, 50%":2,"26x48, 50%":10,"30x48, 50%":65,"27x48, 50%":131,"31x48, 50%":5,"23x48, 50%":2,"19x48, 50%":52,"32x48, 50%":12,"18x48, 50%":11}
+samples at 600px, popup open {"27x48, 50%":63,"30x48, 50%":25,"21x48, 50%":90,"29x48, 50%":41,"22x48, 50%":71,"31x48, 50%":56,"25x48, 50%":1,"23x48, 50%":42,"26x48, 50%":8,"32x48, 50%":14,"28x48, 50%":141,"33x48, 50%":3,"24x48, 50%":5,"20x48, 50%":20,"34x48, 50%":12,"19x48, 50%":11}
+samples at 840px, popup open {"25x48, 50%":62,"28x48, 50%":40,"20x48, 50%":75,"21x48, 50%":78,"29x48, 50%":11,"26x48, 50%":11,"24x48, 50%":1,"22x48, 50%":42,"30x48, 50%":64,"27x48, 50%":157,"31x48, 50%":5,"23x48, 50%":4,"19x48, 50%":29,"32x48, 50%":13,"18x48, 50%":11}
+samples at 1280px, popup open {"48x48, 50%":244,"43x48, 50%":91,"34x48, 50%":61,"35x48, 50%":8,"39x48, 50%":30,"46x48, 50%":9,"41x48, 50%":7,"44x48, 50%":2,"45x48, 50%":22,"42x48, 50%":4,"38x48, 50%":20,"47x48, 50%":2,"37x48, 50%":19,"36x48, 50%":7,"31x48, 50%":35,"40x48, 50%":18,"32x48, 50%":12,"33x48, 50%":12}
+samples at 1920px, popup open {"48x48, 50%":568,"47x48, 50%":35}
+alt text, light {"rgb(26, 28, 22) on rgb(255, 255, 255)":8}
+alt text, dark {"rgb(226, 227, 216) on rgb(255, 255, 255)":8}
+
+== after, firefox 159.0
+first table, spec/components/all-buttons/ at 1280px {"overflow":0,"height":1087,"columns":[226,132,402,104]}
+first table, spec/foundations/content-design/style-guide/ at 1280px {"overflow":0,"height":879,"columns":[205,136,522]}
+3 of 152 tables without tokens are wider than their area at 840px [
+  'spec/components/all-buttons/ by 11px',
+  'spec/components/chips/ by 27px',
+  'spec/foundations/layout/breakpoints/ by 103px'
+]
+0 of 152 tables without tokens are wider than their area at 1280px []
+samples at 360px, popup closed {"20x20, 6px":603}
+samples at 600px, popup closed {"20x20, 6px":603}
+samples at 840px, popup closed {"20x20, 6px":603}
+samples at 1280px, popup closed {"20x20, 6px":603}
+samples at 1920px, popup closed {"20x20, 6px":603}
+samples at 360px, popup open {"20x20, 6px":603}
+samples at 600px, popup open {"20x20, 6px":603}
+samples at 840px, popup open {"20x20, 6px":603}
+samples at 1280px, popup open {"20x20, 6px":603}
+samples at 1920px, popup open {"20x20, 6px":603}
+alt text, light {"rgb(31, 31, 31) on rgb(255, 255, 255)":8}
+alt text, dark {"rgb(31, 31, 31) on rgb(255, 255, 255)":8}
+
+== before, webkit 27.2
+first table, spec/components/all-buttons/ at 1280px {"overflow":80,"height":2707,"columns":[632,101,123,87]}
+first table, spec/foundations/content-design/style-guide/ at 1280px {"overflow":58,"height":1839,"columns":[706,110,107]}
+18 of 152 tables without tokens are wider than their area at 840px [
+  'spec/components/all-buttons/ by 520px',
+  'spec/components/badges/ by 281px',
+  'spec/components/buttons/ by 25px',
+  'spec/components/chips/ by 193px',
+  'spec/components/chips/ by 192px',
+  'spec/components/icon-buttons/ by 9px',
+  'spec/components/lists/ by 10px',
+  'spec/components/menus/ by 29px',
+  'spec/components/sliders/ by 45px',
+  'spec/components/switch/ by 17px',
+  'spec/components/text-fields/ by 58px',
+  'spec/components/text-fields/ by 58px',
+  'spec/components/time-pickers/ by 56px',
+  'spec/foundations/content-design/style-guide/ by 498px',
+  'spec/foundations/designing/ by 99px',
+  'spec/foundations/layout/breakpoints/ by 103px',
+  'spec/foundations/layout/breakpoints/ by 40px',
+  'spec/styles/motion/overview/ by 20px'
+]
+2 of 152 tables without tokens are wider than their area at 1280px [
+  'spec/components/all-buttons/ by 80px',
+  'spec/foundations/content-design/style-guide/ by 58px'
+]
+samples at 360px, popup closed {"8x20, 6px":129,"9x20, 6px":102,"10x20, 6px":99,"11x20, 6px":170,"12x20, 6px":70,"13x20, 6px":12,"7x20, 6px":21}
+samples at 600px, popup closed {"10x20, 6px":100,"11x20, 6px":175,"8x20, 6px":125,"9x20, 6px":99,"12x20, 6px":71,"13x20, 6px":12,"14x20, 6px":1,"7x20, 6px":20}
+samples at 840px, popup closed {"9x20, 6px":102,"10x20, 6px":103,"8x20, 6px":125,"11x20, 6px":170,"12x20, 6px":71,"13x20, 6px":12,"7x20, 6px":20}
+samples at 1280px, popup closed {"20x20, 6px":153,"17x20, 6px":55,"13x20, 6px":71,"19x20, 6px":40,"14x20, 6px":38,"15x20, 6px":33,"18x20, 6px":85,"16x20, 6px":76,"11x20, 6px":35,"12x20, 6px":17}
+samples at 1920px, popup closed {"20x20, 6px":603}
+samples at 360px, popup open {"22x48, 50%":14,"24x48, 50%":12,"25x48, 50%":89,"20x48, 50%":69,"28x48, 50%":37,"21x48, 50%":92,"29x48, 50%":2,"26x48, 50%":10,"30x48, 50%":65,"27x48, 50%":131,"31x48, 50%":5,"23x48, 50%":2,"19x48, 50%":52,"32x48, 50%":12,"18x48, 50%":11}
+samples at 600px, popup open {"22x48, 50%":15,"24x48, 50%":12,"25x48, 50%":89,"20x48, 50%":67,"28x48, 50%":38,"21x48, 50%":91,"29x48, 50%":2,"26x48, 50%":10,"30x48, 50%":65,"27x48, 50%":131,"31x48, 50%":5,"23x48, 50%":4,"19x48, 50%":51,"32x48, 50%":12,"18x48, 50%":11}
+samples at 840px, popup open {"22x48, 50%":14,"24x48, 50%":12,"25x48, 50%":89,"20x48, 50%":68,"28x48, 50%":37,"21x48, 50%":93,"29x48, 50%":2,"26x48, 50%":10,"30x48, 50%":65,"27x48, 50%":131,"31x48, 50%":5,"23x48, 50%":2,"19x48, 50%":52,"32x48, 50%":12,"18x48, 50%":11}
+samples at 1280px, popup open {"48x48, 50%":73,"39x48, 50%":76,"31x48, 50%":30,"43x48, 50%":23,"45x48, 50%":40,"38x48, 50%":33,"34x48, 50%":4,"41x48, 50%":24,"42x48, 50%":7,"37x48, 50%":24,"46x48, 50%":17,"40x48, 50%":16,"30x48, 50%":48,"47x48, 50%":17,"44x48, 50%":2,"36x48, 50%":12,"33x48, 50%":37,"28x48, 50%":28,"29x48, 50%":2,"32x48, 50%":9,"26x48, 50%":35,"35x48, 50%":44,"27x48, 50%":2}
+samples at 1920px, popup open {"48x48, 50%":568,"47x48, 50%":35}
+alt text, light {"rgb(26, 28, 22) on rgb(255, 255, 255)":8}
+alt text, dark {"rgb(226, 227, 216) on rgb(255, 255, 255)":8}
+
+== after, webkit 27.2
+first table, spec/components/all-buttons/ at 1280px {"overflow":0,"height":1167,"columns":[208,101,468,87]}
+first table, spec/foundations/content-design/style-guide/ at 1280px {"overflow":0,"height":1039,"columns":[170,110,585]}
+4 of 152 tables without tokens are wider than their area at 840px [
+  'spec/components/all-buttons/ by 11px',
+  'spec/components/chips/ by 73px',
+  'spec/components/chips/ by 27px',
+  'spec/foundations/layout/breakpoints/ by 103px'
+]
+0 of 152 tables without tokens are wider than their area at 1280px []
+samples at 360px, popup closed {"20x20, 6px":603}
+samples at 600px, popup closed {"20x20, 6px":603}
+samples at 840px, popup closed {"20x20, 6px":603}
+samples at 1280px, popup closed {"20x20, 6px":603}
+samples at 1920px, popup closed {"20x20, 6px":603}
+samples at 360px, popup open {"20x20, 6px":603}
+samples at 600px, popup open {"20x20, 6px":603}
+samples at 840px, popup open {"20x20, 6px":603}
+samples at 1280px, popup open {"20x20, 6px":603}
+samples at 1920px, popup open {"20x20, 6px":603}
+alt text, light {"rgb(31, 31, 31) on rgb(255, 255, 255)":8}
+alt text, dark {"rgb(31, 31, 31) on rgb(255, 255, 255)":8}

@@ -1,0 +1,50 @@
+Readings of probes/third-change.browser.test.ts.txt on 2026-12-24, one engine at a time.
+The troughs' radius in dp: 18.8 is the whole wave, and 22 is the ring. Each step is a value and the time after it.
+
+## 3e6891cd3, without the repair, chromium
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.28, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 18.80, 0.97 +250 ms: 19.29, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.19, 0.97 +100 ms: 19.01, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.28, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.35, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.39, 0.97 +250 ms: 19.40, 0.97 +700 ms: 21.99
+
+## 3e6891cd3, without the repair, firefox
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.29, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 18.80, 0.97 +250 ms: 19.29, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.20, 0.97 +100 ms: 19.01, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.34, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.39, 0.97 +250 ms: 19.40, 0.97 +700 ms: 21.99
+
+## 3e6891cd3, without the repair, webkit
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.29, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 18.80, 0.97 +250 ms: 19.29, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.19, 0.97 +100 ms: 19.01, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.35, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.39, 0.97 +250 ms: 19.40, 0.97 +700 ms: 21.99
+
+## 4009d6d8e, with the repair of #1058, chromium
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.28, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 18.80, 0.97 +250 ms: 19.29, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.19, 0.97 +100 ms: 19.01, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.28, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.35, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.39, 0.97 +250 ms: 19.40, 0.97 +700 ms: 21.99
+
+## 4009d6d8e, with the repair of #1058, firefox
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.29, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 18.80, 0.97 +250 ms: 19.29, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.20, 0.97 +100 ms: 19.01, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.34, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.39, 0.97 +250 ms: 19.40, 0.97 +700 ms: 21.99
+
+## 4009d6d8e, with the repair of #1058, webkit
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.29, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 18.80, 0.97 +250 ms: 19.29, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.19, 0.97 +100 ms: 19.01, 0.5 +1 ms: 21.99, 0.5 +100 ms: 20.39, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.35, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.39, 0.97 +250 ms: 19.40, 0.97 +700 ms: 21.99

@@ -22,17 +22,18 @@ clean-build:
 
 # Start the Storybook dev server (full stack: the core and box-quad API sections
 # and material-x Storybook). The API sections are named, not every project with
-# the target: a package's section joins the site with its release.
+# the target: a package's section joins the site with its release. The list of
+# the sections is a page of the site, so this server has none at `/api/`.
 docs-dev:
     nx run-many -t docs:api:prepare --projects=core,box-quad --skipNxCache --tui=false
-    node .scripts/docs/docs-api.ts --out node_modules/.cache/docs/api
     MATERIAL_X_API_STATIC_DIR=$PWD/node_modules/.cache/docs/api nx run @ydinjs/material-x:docs:dev --skipNxCache --tui=false
 
 # Build what GitHub Pages serves into an empty `.docs`: the site at its root,
-# Storybook in `storybook/` and the API reference in `api/` (`repo:RD-235`).
-# The site's build indexes its own pages before the other two join it, and it
-# reads material-x's build, which Nx builds first. Storybook collects every
-# package's stories, and the packages they import resolve to their builds:
+# Storybook in `storybook/` and each package's API reference in `api/`, beside
+# the site's page that lists them (`repo:RD-235`, `repo:RD-242`). The site's
+# build indexes its own pages before the other two join it, and it reads
+# material-x's build, which Nx builds first. Storybook collects every package's
+# stories, and the packages they import resolve to their builds:
 # `_package-builds` builds them first, as it does for the tests.
 docs-build: _package-builds
     rm -rf .docs
@@ -40,11 +41,11 @@ docs-build: _package-builds
     cp -R packages/site/dist .docs
     nx run @ydinjs/material-x:docs:build --skipNxCache --tui=false
     nx run-many -t docs:api:build --projects=core,box-quad --skipNxCache --tui=false
-    node .scripts/docs/docs-api.ts --out .docs/api
 
 # Load the built docs in Chromium: every page of the site, every Storybook entry,
-# the manager, the API index and every section it links. Fails on any page error
-# and on any link between them that leads nowhere (`repo:RD-235`).
+# the manager, and every section that the site's page `api/` links. Fails on any
+# page error, on any link between them that leads nowhere (`repo:RD-235`), and on
+# a section without a link back to `api/` (`repo:RD-242`).
 # Reads `.docs` and builds nothing: run `docs-build` first.
 docs-smoke:
     node .scripts/docs/docs-smoke.ts

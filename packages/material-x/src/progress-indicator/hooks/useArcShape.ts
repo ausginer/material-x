@@ -9,12 +9,11 @@ import {
  * its wave isn't flat, and else the circle's.
  *
  * A change of the shape begins the `<animate>` toward it, which starts from
- * the current shape. Until the element connects, the path itself takes the
- * shape, so the first drawing shows it. An element upgraded in the document runs
- * its constructor and its attributes' callbacks while connected, before its
- * states are known, and an `<animate>` begun then would stay over the one that
- * its connection begins at the same time. On a connection, and under reduced
- * motion, the change takes 1ms: SMIL doesn't read the media query.
+ * the current shape. Until the connection's callback, the path itself takes the
+ * shape, so the first drawing shows it. An element upgraded in the document is
+ * already connected while its constructor and its attributes' callbacks run, so
+ * `isConnected` can't tell that time. On a connection, and under reduced motion,
+ * the change takes 1ms: SMIL doesn't read the media query.
  *
  * @returns The function that reads the host's states again. With `immediate`,
  *   the shape changes at once.
@@ -50,6 +49,10 @@ export function useArcShape(
         ? '1ms'
         : duration,
     );
+    // Of two that begin at the same time, the later in the document wins, and
+    // the SVG's clock can stand still between two changes.
+    // oxlint-disable-next-line ydin/no-added-nodes -- It reorders the template's own two elements in their parent, and adds none.
+    arc.append(animate);
     animate.beginElement();
   };
 

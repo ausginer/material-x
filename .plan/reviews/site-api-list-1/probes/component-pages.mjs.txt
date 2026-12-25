@@ -1,0 +1,7 @@
+import {readdirSync,readFileSync} from 'node:fs';
+const d='.docs/components/'; const heads={};
+for(const n of readdirSync(d)){ if(n.includes('.'))continue; const h=readFileSync(d+n+'/index.html','utf8'); const m=h.slice(h.indexOf('<main'),h.indexOf('</main>')).replace(/<template[^>]*>[\s\S]*?<\/template>/g,' ').replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/g,' ');
+ const hs=[...m.matchAll(/<h2[^>]*>([^<]*)/g)].map(x=>x[1]); const t=m.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+ const ev=[...t.matchAll(/.{0,50}\bevents?\b.{0,50}/gi)].map(x=>x[0]); const at=[...t.matchAll(/.{0,30}\battributes?\b.{0,30}/gi)].map(x=>x[0]);
+ const links=[...m.matchAll(/href="([^"]*(?:storybook|api)[^"]*)"/g)].map(x=>x[1]);
+ console.log(n,'|',hs.join(','),'| events:',ev.length,ev.slice(0,2).join(' // '),'| attributes:',at.length,at.slice(0,2).join(' // '),'|',links.slice(0,2).join(' ')); }
