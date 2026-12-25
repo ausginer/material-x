@@ -60,11 +60,17 @@ const RichTooltipConstructor: Composed<
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes focus from the keyboard, and when a touch has
- * held the anchor for 500 ms. It hides 1500 ms after the pointer and focus
- * have left the anchor and the tooltip and the touch has ended. Escape and a
- * press outside close it, and one tooltip is open at a time. An engine without
- * `popover="hint"`, such as Safari before 27.3, leaves the others open and
- * doesn't close one on Escape or a press outside.
+ * held the anchor for 500 ms. A press on the anchor before the 250 ms shows
+ * nothing until the pointer has left and come back. It hides 1500 ms after the
+ * pointer and focus have left the anchor and the tooltip and the touch has
+ * ended. Escape and a press outside close it, and one tooltip is open at a
+ * time. An engine without `popover="hint"`, such as Safari before 27.3, leaves
+ * the others open and doesn't close one on Escape or a press outside.
+ *
+ * Hover, focus and a long press don't show a transient tooltip while the anchor
+ * has the custom state `open`, as an `mx-select` has while its list is open.
+ * That holds for a page's own element with that state too. `show()` opens the
+ * tooltip in either case.
  *
  * Every focusable element of this package, and every other anchor that takes
  * focus itself, as a `<button>` does, shows the tooltip on focus. A page's own
@@ -88,7 +94,8 @@ const RichTooltipConstructor: Composed<
  * @attr {boolean} persistent - A click on the anchor shows the tooltip, and
  * closes it. It stays open until a press outside it, Escape or `close()`.
  * Hover, focus and a touch don't show it. A change takes effect at the next
- * opening.
+ * opening. It isn't for an anchor whose press opens a list of its own, such as
+ * an `mx-select`.
  *
  * @slot - The anchor: one element, such as an `mx-button`.
  * @slot subhead - The subhead.
