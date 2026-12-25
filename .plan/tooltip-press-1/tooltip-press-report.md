@@ -13,7 +13,9 @@
 
 ## Rows
 
-30 rows are new, in `tests/tooltip/tooltip-press.browser.test.ts` (#1021) and `tests/tooltip/tooltip-open-anchor.browser.test.ts` (#1014). 20 fail with the hook of `8bbc48fc7`, and the other 10 guard the repair. Each of the 12 [mutations](checks/mutations.txt) fails at least one row.
+33 rows are new, in `tests/tooltip/tooltip-press.browser.test.ts` (#1021) and `tests/tooltip/tooltip-open-anchor.browser.test.ts` (#1014). 23 fail with the hook of `8bbc48fc7`, and the other 10 guard the repair. Each of the 14 [mutations](checks/mutations.txt) fails at least one row.
+
+Three of the 33 answer feature-2 of the [feature proof](../reviews/tooltip-press-1/feature-proof-claude.md): a page's own element that gets the state `open` during the 500 ms of a touch, and, for each of the two tooltips, a pointer that moves to another element of the anchor after the press. For feature-1, the page's own element has no `autofocus` in its markup, so no document focuses it on insertion. The row of the focus that a popover gives sets the property once the element is in the closed popover.
 
 Three rows go beyond the findings' witnesses: a page's own element with the state `open`, on a hover, on a focus, and on a focus that a popover gives it. The select can't show that the focus reads the state, because it keeps focus while its list is open.
 
@@ -27,5 +29,5 @@ Each tooltip grows by 32 or 33 B of Brotli, `mx-fab` shrinks by 11 B and `mx-lin
 
 ## Limits
 
-- Firefox and WebKit are CI's. The pen and the real touch are read in Chromium alone, which holds them in the tests.
+- In Firefox and WebKit, only the tooltips' files were run here, after the feature proof. The rest is CI's. The pen and the real touch are read in Chromium alone, which holds them in the tests.
 - The row of a tooltip around `mx-fab-menu`, FM-T17, is #883's, because that component isn't on `main`.

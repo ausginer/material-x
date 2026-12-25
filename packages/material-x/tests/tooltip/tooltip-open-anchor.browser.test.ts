@@ -45,7 +45,7 @@ class Surface extends HTMLElement {
 customElements.define('test-surface', Surface);
 
 const SURFACE =
-  '<test-surface tabindex="0" autofocus style="display: inline-block">Page</test-surface>';
+  '<test-surface tabindex="0" style="display: inline-block">Page</test-surface>';
 
 function fakeTimers(): void {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
@@ -276,6 +276,21 @@ describe("mx-tooltip around a page's own element with the state open", () => {
     ]);
   });
 
+  it('should stay closed on a long touch when it opens during the touch, and leave the default of its touchend', async () => {
+    const host = await createTooltip(SURFACE);
+    dispatchTouch(anchorOf(host), 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS - 1);
+    surfaceOf(host).open();
+    vi.advanceTimersByTime(1);
+    const held = host.open;
+    dispatchTouch(anchorOf(host), 'pointerup');
+
+    expect({ held, prevented: dispatchTouchEnd(anchorOf(host)) }).toEqual({
+      held: false,
+      prevented: false,
+    });
+  });
+
   it('should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip', async () => {
     vi.useRealTimers();
     const outer = document.createElement('div');
@@ -286,6 +301,9 @@ describe("mx-tooltip around a page's own element with the state open", () => {
     opener.setAttribute('popovertarget', 'outer');
     document.body.append(opener, outer);
     const host = await createTooltip(SURFACE, 'Text', outer);
+    // The popover focuses the element that has the attribute as it opens. Markup
+    // with it would also let the document focus the element on insertion.
+    surfaceOf(host).autofocus = true;
     // The platform refuses to show the tooltip during the focus, so the tooltip
     // waits for a task. This listener runs after the tooltip's own.
     host.addEventListener('focusin', () => {

@@ -24,6 +24,10 @@ import {
 /** A time before the end of the hover's delay. */
 const WITHIN_DELAY = 100;
 
+/** A native `<button>` anchor of two elements, between which the pointer moves. */
+const BUTTON_OF_PARTS =
+  '<button><span>Save</span> <span>a copy</span></button>';
+
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
 });
@@ -35,13 +39,13 @@ afterEach(async () => {
 });
 
 describe.each([
-  ['mx-tooltip', () => createTooltip(NATIVE_BUTTON)],
-  ['mx-rich-tooltip', () => createRichTooltip({ anchor: NATIVE_BUTTON })],
+  ['mx-tooltip', (anchor: string) => createTooltip(anchor)],
+  ['mx-rich-tooltip', (anchor: string) => createRichTooltip({ anchor })],
 ] as const)('%s on a press within the delay of the hover', (tag, create) => {
   it.each(['left', 'right'] as const)(
     'should stay closed after a press of the %s button',
     async (button) => {
-      const host = await create();
+      const host = await create(NATIVE_BUTTON);
       const anchor = anchorOf(host);
       // The browser's own menu would take the next rows' input.
       anchor.addEventListener('contextmenu', (event) => {
@@ -61,7 +65,7 @@ describe.each([
   it.runIf(server.browser === 'chromium')(
     'should stay closed after a press of a pen',
     async () => {
-      const host = await create();
+      const host = await create(NATIVE_BUTTON);
       const [x, y] = centreOf(anchorOf(host));
       let pressed: string | undefined;
       host.addEventListener('pointerdown', ({ pointerType }) => {
@@ -76,7 +80,7 @@ describe.each([
   );
 
   it('should stay closed while the press is held past the delay', async () => {
-    const host = await create();
+    const host = await create(NATIVE_BUTTON);
     const anchor = anchorOf(host);
     await hover(anchor);
     vi.advanceTimersByTime(WITHIN_DELAY);
@@ -84,6 +88,21 @@ describe.each([
     vi.advanceTimersByTime(HOVER_DELAY);
 
     expect(host.open).toBe(false);
+  });
+
+  it('should stay closed when the pointer moves to another element of the anchor after the press', async () => {
+    const host = await create(BUTTON_OF_PARTS);
+    const [first, second] = anchorOf(host).children;
+    await hover(first!);
+    vi.advanceTimersByTime(WITHIN_DELAY);
+    await click(first!);
+    await hover(second!);
+    vi.advanceTimersByTime(HOVER_DELAY);
+
+    expect({
+      hovered: second!.matches(':hover'),
+      open: host.open,
+    }).toEqual({ hovered: true, open: false });
   });
 
   it('should stay closed while the menu that the press opened is open', async () => {
@@ -100,7 +119,7 @@ describe.each([
   });
 
   it('should show on the next hover, once the pointer has left and come back', async () => {
-    const host = await create();
+    const host = await create(NATIVE_BUTTON);
     const anchor = anchorOf(host);
     await hover(anchor);
     vi.advanceTimersByTime(WITHIN_DELAY);
@@ -120,7 +139,7 @@ describe.each([
     const previous = document.createElement('button');
     previous.textContent = 'Previous';
     document.body.append(previous);
-    const host = await create();
+    const host = await create(NATIVE_BUTTON);
     const anchor = anchorOf(host);
     await hover(anchor);
     vi.advanceTimersByTime(WITHIN_DELAY);

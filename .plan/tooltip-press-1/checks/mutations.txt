@@ -36,3 +36,25 @@ failed at random in M9, M10 and M11: Chromium at times sends a mouse pointerover
 own after the pen's press. In 24 repeats with the repair, the tooltip was closed in each,
 and 6 had that event. The row now reads the pointer type of the press. M4, M9, M10, M11
 and the hook at 8bbc48fc7 are read with the final rows, and the others with the first ones.
+
+After the feature proof, 2026-12-25: 33 rows, over 522984f58, one engine at a time. Of the mutations above, M2 and M4 were
+run again. The other counts are of the 30 rows. R1 and R2 are the feature proof's.
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' <files> --maxWorkers=1
+
+                                                               Chromium            Firefox             WebKit
+Unmutated, passed
+  tooltip-open-anchor alone                                    17                  16, 1 skipped       16, 1 skipped
+  tooltip-press alone                                          16                  14, 2 skipped       14, 2 skipped
+  -t "own element with the state open"                         4                   4                   4
+  each of these 4 rows alone                                   passes              passes              passes
+  tests/tooltip, without the visual rows                       340, 2 skipped      289, 42 skipped,    298, 44 skipped
+                                                                                   11 expected to fail
+Mutated, failed rows of the two files
+  R1  the long press reads the state at the pointerdown        1                   1                   1
+  R2  the press forgets the hover                              2                   2                   2
+  M2  the hover doesn't read the state                         5                   5                   5
+  M4  the focus that waits for a task doesn't read the state   1                   1                   1
+  the hook at 8bbc48fc7                                        23                  20                  20
+
+R1 fails the page's element that opens during a long touch. R2 fails the pointer that moves to another element of the
+anchor, for each of the two tooltips. M2 fails the page's element on a hover in each engine.
