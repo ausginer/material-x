@@ -1,5 +1,7 @@
+import { once } from 'node:events';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
+import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -194,6 +196,19 @@ async function optimized({ environments }: ViteDevServer): Promise<void> {
 }
 
 /**
+ * Starts the HTTP server of `server` and returns its origin. The system chooses
+ * the port as the server binds it. For `port: 0`, `server.listen()` finds a free
+ * port, releases it and then binds its number, so another process can take the
+ * port in between.
+ */
+async function listen({ httpServer }: ViteDevServer): Promise<string> {
+  httpServer!.listen(0, '127.0.0.1');
+  await once(httpServer!, 'listening');
+
+  return `http://127.0.0.1:${(httpServer!.address() as AddressInfo).port}`;
+}
+
+/**
  * Starts a dev server on `dir` and asks for `paths` in turn, as a page does,
  * and then for the optimizer's copies that the last one imports. The server
  * closes once the optimizer has written its cache, so the next server on `dir`
@@ -222,13 +237,12 @@ async function serve(
     configFile: false,
     customLogger,
     plugins: [viteTraitsPlugin()],
-    server: { host: '127.0.0.1', port: 0 },
     ...config,
   });
   try {
-    await server.listen();
+    const origin = await listen(server);
     const ask = async (path: string): Promise<Response> =>
-      await fetch(new URL(path, server.resolvedUrls!.local[0]), {
+      await fetch(new URL(path, origin), {
         headers: { accept: path === '/' ? 'text/html' : '*/*' },
       });
     const statuses: number[] = [];
@@ -272,6 +286,23 @@ async function serve(
   } finally {
     await server.close();
   }
+}
+
+/**
+ * The class `Named` that the optimizer's copy of `src` exports. Await each call
+ * before the next one: when two imports need a module at the same time, Vitest
+ * can evaluate it twice, which gives two classes for one file.
+ */
+async function copiedTrait(
+  entries: readonly Entry[],
+  src: string,
+): Promise<unknown> {
+  const { file } = entries.find((entry) => entry.src === src)!;
+  const { Named }: Readonly<{ Named: unknown }> = await import(
+    pathToFileURL(file).href
+  );
+
+  return Named;
 }
 
 const PAGE = ['/', '/main.ts', '/component.ts'];
@@ -438,21 +469,18 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
       }),
     );
     const { statuses, code, entries } = await serve(dir, PAGE, cached(dir));
-    const copyOf = (name: string): string =>
-      entries.find(
-        ({ src }) => src === viteJoin(dir, 'node_modules/pkg', name),
-      )!.file;
-    const [trait, pkg] = (await Promise.all(
-      [copyOf('named.js'), copyOf('index.js')].map(
-        async (path) => await import(pathToFileURL(path).href),
-      ),
-    )) as ReadonlyArray<Readonly<{ Named: unknown }>>;
+    const module = viteJoin(dir, 'node_modules/pkg/named.js');
+    const trait = await copiedTrait(entries, module);
+    const exported = await copiedTrait(
+      entries,
+      viteJoin(dir, 'node_modules/pkg/index.js'),
+    );
 
     expect([statuses, traitPaths(code)]).toEqual([
       [200, 200, 200],
-      [copyOf('named.js').slice(dir.length)],
+      [entries.find(({ src }) => src === module)!.file.slice(dir.length)],
     ]);
-    expect(trait!.Named).toBe(pkg!.Named);
+    expect(trait).toBe(exported);
   });
 
   it("should link a trait that the module of the package's tuple alias declares to the copy", async () => {
@@ -524,18 +552,14 @@ export declare class Over extends TOver {
       PAGE,
       cached(dir),
     );
-    const [trait, pkg] = (await Promise.all(
-      ['named.js', 'index.js'].map(
-        async (name) =>
-          await import(
-            pathToFileURL(
-              entries.find(
-                ({ src }) => src === viteJoin(dir, 'node_modules/pkg', name),
-              )!.file,
-            ).href
-          ),
-      ),
-    )) as ReadonlyArray<Readonly<{ Named: unknown }>>;
+    const trait = await copiedTrait(
+      entries,
+      viteJoin(dir, 'node_modules/pkg/named.js'),
+    );
+    const exported = await copiedTrait(
+      entries,
+      viteJoin(dir, 'node_modules/pkg/index.js'),
+    );
 
     expect({ statuses, errors }).toEqual({
       statuses: [200, 200, 200],
@@ -544,7 +568,7 @@ export declare class Over extends TOver {
     expect(code).toContain(MERGED);
     expect(code).toMatch(/name\(\) \{[^}]*\}\s*over\(\) \{/u);
     expect(code).toMatch(/impl\(this, \w+, \w+\)/u);
-    expect(trait!.Named).toBe(pkg!.Named);
+    expect(trait).toBe(exported);
   });
 
   it("should serve the optimizer's copy as the optimizer wrote it", async () => {
