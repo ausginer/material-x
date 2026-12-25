@@ -6,6 +6,8 @@
 
 **Amended again 2026-12-25 by the architect,** on the owner's evaluation of P2 ([record](prototype-p2.md#the-owners-evaluation)), which he accepts as a whole, and `RD-218`'s second amendment of that day. **The plan is ready for production,** which waits for #682 and #883 ([_Work_](#work)). The rows DP-34 to DP-42 are new and DP-31 changes. One question is open, [Q5](#q5--does-the-keyboards-enter-key-say-done-in-a-date-dialog), and production doesn't wait for it.
 
+**Amended a third time 2026-12-25 by the architect,** on the owner's three rules for Enter in a form ([`repo:RD-251`](https://github.com/ausginer/material-x/blob/material-x/enter-submit-2/.plan/decisions/RD-251.md)) and `RD-218`'s third amendment of that day. The rows DP-43 to DP-46 are new, DP-41 changes, and unit 2 uses the hook of #1135's unit.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -215,8 +217,12 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-38 | `RD-217` 9 | A write of the date that the picker already has leaves alone a half-typed text, an unreadable text, a selection in progress, the caret and the focus, and no event fires. In the field and in both dialogs | The setter without the comparison |
 | DP-39 | `RD-217` 9 | A write of another date replaces the user's, also when the page wrote the same date before | Compare with the page's last write |
 | DP-40 | `RD-217` 10 | ISO text written to `value`, `min`, `max`, `start` and `end` gives the `PlainDate`, and a text that isn't a date gives `null` and doesn't throw. The declarations take a string and give `Temporal.PlainDate \| null` (declaration row) | Set the text as it is |
-| DP-41 | `RD-218` 4 | An Enter with `isComposing`, and one with `keyCode` 229, reads no text in the field and confirms nothing in a dialog's text field | Read `key` alone |
+| DP-41 | `RD-218` 4 | An Enter with `isComposing`, and one with `keyCode` 229, reads no text in the field, submits nothing, and confirms nothing in a dialog's text field | Read `key` alone |
 | DP-42 | `RD-218` 4 | A date that the user typed in a prerendered field before the script ran is the field's text and value after the upgrade | Build the field from its attribute |
+| DP-43 | `RD-218` 4 | In a form with an `mx-button`, a typed date and Enter with no calendar open: `change`, and then one `submit` by the button, whose form data has the typed date in ISO. A second Enter submits again and fires no `change`. The same in a field that is modal, with the date typed by the keyboard | Leave the hook out, or read the text after the submission |
+| DP-44 | `RD-218` 9 | In the same form, with the docked calendar opened by a mouse press on the field: the first Enter fires `change`, closes the calendar, leaves the focus in the field and submits nothing. The second submits once. The same with a text that isn't a date | Leave the first key's default |
+| DP-45 | `RD-218` 9 | Enter on a day of the docked calendar, on a day of the field's dialog and in its text field makes the date the field's and submits nothing, and the calendar stays closed | Leave the key's default, which presses the calendar icon |
+| DP-46 | `RD-218` 9 | `mx-modal-date-picker` inside a form and outside it, opened by a script while a native text field of that form has the focus: Enter in the dialog's text field is _OK_, the focus returns to the form's text field, and the form isn't submitted | Leave the key's default |
 
 **Visual contracts and visual rows:** each part's tokens against the three sets, in light and dark; the states of the page's figure, for an unselected, today's, selected and in-range day and for a year; the docked calendar with a month of four, five and six weeks; its lists; both dialogs in both modes; the one-date dialog with its header beside the calendar; the range in both layouts; right-to-left; and forced colours.
 
@@ -226,11 +232,11 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 
 **Production starts when #682 and #883 are on `main`,** as the coordinator ordered. #900 is there. Each unit has its own branch, pull request and feature proof, because focus, popovers, scrolling and forms differ between engines. The units go one after the other, in this order:
 
-1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view and the low window. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32 and DP-35 to DP-41.
-2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34 and DP-42.
+1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view and the low window. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41 and DP-46.
+2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34 and DP-42 to DP-45. **It starts after #1135's unit is on `main`,** which gives core the hook for Enter.
 3. **The range dialog,** with the vertical months and the two fields. Its rows: DP-23 and DP-24.
 
-**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, and DP-20 to DP-22, DP-35 and DP-36 for the range.
+**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, and DP-20 to DP-22, DP-35, DP-36 and DP-46 for the range.
 
 **The branch.** Unit 1 continues on `material-x/date-pickers-1`, which has this plan's first version. It merges `main` and takes `.plan/` from `proto/date-pickers-1`: this directory, `RD-217` and `RD-218`. The prototype's code isn't merged. It is a source to take from, and `proto/date-pickers-1` stays.
 
@@ -248,7 +254,7 @@ Each unit adds its MDX page, which states the floor and the `tsconfig` library, 
 - says what empties a text that isn't a date: the form's reset and the `clear` action, and not `value = null`;
 - names `RD-218`'s known limits.
 
-Each updates `architecture.md`'s list of categories. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5.
+Each updates `architecture.md`'s list of categories. The field's page says what Enter does in a form, with a calendar open and without one. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5.
 
 **Size:** the unit reports each entry's Brotli size beside P2's (reading 20). There is no ceiling before the package's first publication (`repo:RD-24`).
 
