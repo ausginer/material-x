@@ -724,6 +724,12 @@ describe('FN6: an icon that the font lacks', () => {
       'A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads',
     ]);
   });
+
+  it("should fail the build from a roadmap whose entry isn't shown, naming the entry's icon and the recipe (#1061)", () => {
+    expect(inject('roadmapIconFailOutput') ?? '').toContain(
+      "The icon font doesn't hold paragliding: run `just fonts` in packages/site and commit its diff",
+    );
+  });
 });
 
 describe('FN7: the typefaces', () => {
