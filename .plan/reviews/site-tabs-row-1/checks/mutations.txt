@@ -1,0 +1,26 @@
+The seven rows that stall inside the section bar's script, with each mutation in a copy of the test file (and of tests/support/serve.ts for the two rules).
+Read by the reviewer on 2026-12-24 at afd7d93ce, in the development container, one engine at a time, on the build that the unmutated Chromium run made, by feature-proof's own harness: ../probes/copies.txt says what each copy changes.
+"head" is the reviewed test file, "main" the one at 159b844b4. P passes, F fails. Order of the six rows: held bare, held #tokens, refused bare, refused #tokens, served bare, served #tokens. Then the row in print.
+The first Firefox and WebKit runs overlapped by mistake and were discarded. These are the repeated ones.
+
+                                                    chromium        firefox         webkit
+head, no mutation                                   PPPPPP P        PPPPPP P        PPPPPP P
+head, one more cut after the script's end tag, 1 s  PPPPPP P        PPPPPP P        PPPPPP P
+head, the same cut, 6 s there                       PPPPPP P        PPPPPP P        PPPPPP P
+head, the hold's rule taken out                     FFFFFF P        FFFFFF P        FFFFFF P
+head, the rule from before repo:RD-202              FFFFFF P        FFFFFF P        FFFFFF P
+head, no cut                                        FFFFFF F        FFFFFF F        FFFFFF F
+head, the cut at the end of the script's text       FFFFFF F        FFFFFF F        FFFFFF F
+main, one more cut after the script's end tag       FFFFFF P        FFFFFF P        FFFFFF P
+main, no cut                                        FFFFFF P        PPFFPF F        FFFFFF F
+head without the length condition, no cut           FFFFFF F        FPPPPF F        FFFFFF F
+
+First failure:
+  the two rules, and main with the extra cut: expected [ { loading: true, ... }, ... ] to deeply equal []   (the frames that draw the tabs)
+  head with no cut, or the cut at the end:    expected [] to not deeply equal []   (no stalled frame); in print: expected false to be true
+  main with no cut:                           expected false to be true   (no frame inside the script)
+
+======================================================================
+The whole file, unmutated, with a fresh build, in Chromium
+======================================================================
+just test tests/rows/components.node.test.ts, MX_TEST_ENGINES=chromium: 200 passed (200), 501.59 s

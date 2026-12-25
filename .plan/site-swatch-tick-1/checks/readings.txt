@@ -1,0 +1,88 @@
+probes/contrast.ts.txt on a build of the repair, 2026-12-24. Each state has the colour drawn beside the tick
+and its contrast with white, the tick's colour.
+
+== chromium 158.0.8127.18
+forced none | light | .recolour | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | light | .recolour | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced none | light | .recolour | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced none | light | .recolour | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced none | light | #picker | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | light | #picker | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced none | light | #picker | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced none | light | #picker | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced none | dark | .recolour | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | dark | .recolour | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced none | dark | .recolour | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced none | dark | .recolour | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced none | dark | #picker | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | dark | #picker | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced none | dark | #picker | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced none | dark | #picker | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced active | light | .recolour | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | light | .recolour | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced active | light | .recolour | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced active | light | .recolour | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced active | light | #picker | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | light | #picker | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced active | light | #picker | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced active | light | #picker | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced active | dark | .recolour | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | dark | .recolour | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced active | dark | .recolour | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced active | dark | .recolour | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+forced active | dark | #picker | green | rest 63a002 3.20 | hover 5b9301 3.74 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | dark | #picker | blue | rest 2f6bff 4.50 | hover 2b62eb 5.19 | pressed 2a60e5 5.38 | focus 2a60e5 5.38 | chosen true
+forced active | dark | #picker | coral | rest f0553c 3.46 | hover dd4e37 4.02 | pressed d74c35 4.22 | focus d74c35 4.22 | chosen true
+forced active | dark | #picker | violet | rest 8a4dff 4.58 | hover 7f46eb 5.28 | pressed 7b45e5 5.49 | focus 7b45e5 5.49 | chosen true
+
+== firefox 159.0
+forced none | light | .recolour | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | light | .recolour | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | light | .recolour | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | light | .recolour | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced none | light | #picker | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | light | #picker | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | light | #picker | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | light | #picker | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced none | dark | .recolour | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | dark | .recolour | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | dark | .recolour | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | dark | .recolour | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced none | dark | #picker | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | dark | #picker | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | dark | #picker | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | dark | #picker | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced active | light | .recolour | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | light | .recolour | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced active | light | .recolour | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced active | light | .recolour | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced active | light | #picker | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | light | #picker | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced active | light | #picker | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced active | light | #picker | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced active | dark | .recolour | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | dark | .recolour | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced active | dark | .recolour | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced active | dark | .recolour | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced active | dark | #picker | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced active | dark | #picker | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced active | dark | #picker | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced active | dark | #picker | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+
+== webkit 27.2
+forced none | light | .recolour | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | light | .recolour | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | light | .recolour | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | light | .recolour | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced none | light | #picker | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | light | #picker | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | light | #picker | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | light | #picker | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced none | dark | .recolour | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | dark | .recolour | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | dark | .recolour | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | dark | .recolour | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true
+forced none | dark | #picker | green | rest 63a002 3.20 | hover 5a9201 3.79 | pressed 588f01 3.93 | focus 588f01 3.93 | chosen true
+forced none | dark | #picker | blue | rest 2f6bff 4.50 | hover 2b62ea 5.20 | pressed 2a5fe4 5.45 | focus 2a5fe4 5.45 | chosen true
+forced none | dark | #picker | coral | rest f0553c 3.46 | hover dc4e37 4.05 | pressed d64c35 4.25 | focus d64c35 4.25 | chosen true
+forced none | dark | #picker | violet | rest 8a4dff 4.58 | hover 7e46ea 5.31 | pressed 7b44e4 5.54 | focus 7b44e4 5.54 | chosen true

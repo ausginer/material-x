@@ -1,7 +1,7 @@
 # The repository's verification: formatting, lint and types, the test suite in
-# Chromium, Firefox and Playwright's WebKit, on Linux and headless, and the docs
-# site, built and loaded in Chromium. Real Safari runs outside the gate, in
-# `safari.yml`, weekly and on demand (`repo:RD-12`).
+# Chromium, Firefox and Playwright's WebKit, on Linux and headless, and what
+# GitHub Pages serves, built and loaded in Chromium. Real Safari runs outside
+# the gate, in `safari.yml`, weekly and on demand (`repo:RD-12`).
 # `verify` is the one check the branch rule requires (`repo:RD-6`). `deploy`
 # publishes the docs build to GitHub Pages from `main` only (`repo:RD-14`).
 # `measurements` reports sizes and allocations and never fails the run
@@ -44,7 +44,8 @@ env:
 
 # Each job's timeout-minutes is about twice its longest run observed on pull
 # request #27 (`.plan/ci-verification-1/ci-verification-report.md`), and
-# `docs`'s on its first runs (`.plan/docs-gate-1/docs-gate-report.md`).
+# `docs`'s on its first two with the site in it
+# (`.plan/site-publish-1/site-publish-report.md`).
 # `chromium`'s, `firefox`'s and `webkit`'s are twice their longest successful
 # runs in the 30 runs of `.plan/ci-timeouts-2/checks/test-job-reading.txt`,
 # rounded up to a whole minute. `windows`'s is about twice its longest run in
@@ -78,7 +79,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node .scripts/ci-scope.ts
+        run: node .scripts/checks/ci-scope.ts
       - run: .scripts/entry.sh --duplicates
       - run: .scripts/entry.sh --frozen
 
@@ -113,7 +114,7 @@ jobs:
       - run: aube exec just typecheck
       # Through the root `test` recipe, which builds what the Vitest config
       # loads, as in every other gate job.
-      - run: aube exec -- just test --project repo .scripts/entry.node.test.ts
+      - run: aube exec -- just test --project repo .scripts/records/entry.node.test.ts
 
   # Fetches each engine's system packages once per cache key, before any test
   # job starts, and installs nothing (`repo:RD-21` property 1). Playwright
@@ -370,13 +371,14 @@ jobs:
         env:
           MX_TEST_ENGINES: webkit
 
-  # Builds the docs site and loads every page of it (`repo:RD-14`). On `main`,
-  # its artifact is what `deploy` publishes.
+  # Builds the site with Storybook and the API reference below it, and loads
+  # every page of the three (`repo:RD-14`, `repo:RD-235`). On `main`, its
+  # artifact is what `deploy` publishes.
   docs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -396,6 +398,29 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: chromium
+      # The site's roadmap shows the board as this run reads it, and nothing is
+      # committed (`repo:RD-236`). A failed recipe writes nothing, so the build
+      # then reads the committed reading. A warning's line breaks are `%0A`.
+      - name: Read the roadmap's board
+        working-directory: packages/site
+        run: |
+          status=0
+          output="$(timeout 60 aube exec just roadmap 2>&1)" || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "$output"
+          else
+            message="The recipe exited with $status, so the site shows the reading of $(jq -r .date roadmap-reading.json)."$'\n'"$output"
+            message="${message//'%'/%25}"
+            message="${message//$'\r'/%0D}"
+            echo "::warning title=Roadmap::${message//$'\n'/%0A}"
+          fi
+      # The site's GitHub button has no count when this step can't read it.
+      - name: Read the star count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count="$(timeout 60 gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)" || count=
+          echo "MX_STAR_COUNT=$count" >> "$GITHUB_ENV"
       - run: aube exec just docs-build
       - run: aube exec just docs-smoke
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
@@ -451,13 +476,18 @@ jobs:
 
   # Holds the Pages token, and runs only for `main`. Outside the gate: it needs
   # only `docs`, so a failure elsewhere doesn't hold the docs back. Deployments
-  # run one at a time, and each waits rather than being cancelled.
+  # run one at a time, and each waits rather than being cancelled. A commit older
+  # than one that Pages has served isn't published: the job then succeeds and
+  # names the newer commit (#1060). The job reads what was served itself, so no
+  # other deployment comes between that reading and its own.
   deploy:
     needs: docs
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      contents: read
+      deployments: read
       pages: write
       id-token: write
     environment:
@@ -468,8 +498,22 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # Only for the script. It reads `main` from GitHub: `origin/main` is this
+      # run's own commit here, also when `main` has moved on.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - id: order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .scripts/checks/deploy-order.ts
+      - if: steps.order.outputs.publish == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - id: deployment
+        if: steps.order.outputs.publish == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # Outside the gate: `verify` doesn't need it, and nothing in it fails the run.

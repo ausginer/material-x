@@ -34,7 +34,11 @@ export const CODE = {
   TRAIT_ACCESSOR_HALF: 'trait-accessor-half',
   /** A static's declared kind can't be merged. */
   STATIC_KIND: 'static-kind',
-  /** Two contributors give one static key different kinds. */
+  /**
+   * Two contributors give one static key different kinds, or a trait's array or
+   * object static has the key of a static method or accessor of another trait or
+   * of the component.
+   */
   STATIC_KIND_MISMATCH: 'static-kind-mismatch',
   /** The component declares one half of a trait's accessor pair. */
   CLASS_ACCESSOR_HALF: 'class-accessor-half',
@@ -50,7 +54,9 @@ export const CODE = {
   COMPONENT_CONSTRUCTOR: 'component-constructor',
   /**
    * The list has a trait with a constructor, and an instance field
-   * initializer of the component references `this` or `super`.
+   * initializer of the component references `this` or `super`; or a trait
+   * supplies the key of a field of the component that has no value and no
+   * `declare` or `abstract`.
    */
   COMPONENT_FIELD: 'component-field',
   /**

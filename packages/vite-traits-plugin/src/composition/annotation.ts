@@ -32,6 +32,7 @@ import {
   resolveAlias,
   staticField,
   type DeclarationScope,
+  type ImportOrigin,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -232,7 +233,7 @@ type Expansion = Readonly<{
    * The start of the text of the list's errors: the trait that composes the
    * list, and its module. Empty for the list of a component.
    */
-  origin: string;
+  errorPrefix: string;
 }>;
 
 /**
@@ -259,7 +260,7 @@ async function expandList(
   type: TSType,
 ): Promise<void> {
   const refuse = (detail: string): never =>
-    fail(CODE.TRAIT_LIST, `${x.origin}${detail}`, x.pos);
+    fail(CODE.TRAIT_LIST, `${x.errorPrefix}${detail}`, x.pos);
 
   if (type.type === 'TSTypeOperator') {
     if (type.operator !== 'readonly') {
@@ -319,10 +320,12 @@ async function addTrait(
   let ctx: ModuleCtx;
   let className = name;
   let rawSpecifier = '';
+  let origin: ImportOrigin | undefined;
   // The module of a tuple alias is read for its code only when it declares
   // the trait's class, whose members are copied.
   if (await declaresClass(x.r, scope.moduleId, name)) {
     ctx = await loadCtx(x.r, scope.moduleId);
+    ({ origin } = scope);
   } else {
     const imported = scope.imports.get(name);
     const id = imported
@@ -345,6 +348,7 @@ async function addTrait(
           )?.[0] ?? name)
         : imported.imported;
     rawSpecifier = imported.specifier;
+    origin = { specifier: rawSpecifier, importer: scope.file };
   }
   const found = findTrait(ctx, className);
   if (!found) {
@@ -357,13 +361,18 @@ async function addTrait(
 
   const key = `${ctx.id}\0${className}`;
   if (x.path.has(key)) {
-    fail(CODE.TRAIT_LIST, `${x.origin}${name} composes itself`, x.pos);
+    fail(CODE.TRAIT_LIST, `${x.errorPrefix}${name} composes itself`, x.pos);
   }
   if (x.out.some((ref) => ref.ctx.id === ctx.id && ref.name === className)) {
     return;
   }
   if (supertraitCall(ctx, found.cls.node)) {
-    const scopeOfTrait = await declarationsOf(x.r.loader, ctx.id, ctx.code);
+    const scopeOfTrait = await declarationsOf(
+      x.r.loader,
+      ctx.id,
+      ctx.code,
+      origin,
+    );
     const list = scopeOfTrait && supertraitList(scopeOfTrait, className);
     if (!list) {
       fail(
@@ -374,7 +383,7 @@ async function addTrait(
     }
     x.path.add(key);
     await expandList(
-      { ...x, origin: `in the list of ${name}, from ${ctx.id}: ` },
+      { ...x, errorPrefix: `in the list of ${name}, from ${ctx.id}: ` },
       scopeOfTrait,
       list,
     );
@@ -385,6 +394,7 @@ async function addTrait(
     name: className,
     ctx,
     rawSpecifier,
+    origin,
     install: found.install,
     cls: found.cls,
   });
@@ -396,13 +406,13 @@ export async function listTraits(
   ctx: ModuleCtx,
   site: Site,
 ): Promise<readonly ListedTrait[]> {
-  const scope = await declarationsOf(r.loader, ctx.id, ctx.code);
+  const scope = await declarationsOf(r.loader, ctx.id, ctx.code, undefined);
   const x: Expansion = {
     r,
     out: [],
     path: new Set(),
     pos: site.declarator.start,
-    origin: '',
+    errorPrefix: '',
   };
   await expandList(x, scope!, site.list);
 
@@ -434,13 +444,23 @@ export async function reachTraits(
   );
 }
 
-/** The class `name` names in module `ctx`, followed through one import. */
+/**
+ * The class `name` names in module `ctx`, followed through one import, whose
+ * specifier is given.
+ */
 async function heritageClass(
   r: Resolver,
   ctx: ModuleCtx,
   name: string,
 ): Promise<
-  Readonly<{ ctx: ModuleCtx; name: string; cls: TopClass }> | 'global' | null
+  | Readonly<{
+      ctx: ModuleCtx;
+      name: string;
+      cls: TopClass;
+      specifier?: string;
+    }>
+  | 'global'
+  | null
 > {
   const local = ctx.classes.get(name);
   if (local) {
@@ -465,7 +485,7 @@ async function heritageClass(
     className === undefined ? undefined : origin.classes.get(className);
 
   return cls && className !== undefined
-    ? { ctx: origin, name: className, cls }
+    ? { ctx: origin, name: className, cls, specifier: imported.specifier }
     : null;
 }
 
@@ -493,6 +513,8 @@ export async function baseStaticKind(
       site.declarator.start,
     );
   let module = ctx;
+  let importer = ctx.id;
+  let origin: ImportOrigin | undefined;
   let heritage = unwrapTS(base as Expression);
   for (;;) {
     if (heritage.type !== 'Identifier') {
@@ -506,8 +528,16 @@ export async function baseStaticKind(
     if (!found) {
       return refuse();
     }
+    if (found.specifier !== undefined) {
+      origin = { specifier: found.specifier, importer };
+    }
     // oxlint-disable-next-line no-await-in-loop
-    const scope = await declarationsOf(r.loader, found.ctx.id, found.ctx.code);
+    const scope = await declarationsOf(
+      r.loader,
+      found.ctx.id,
+      found.ctx.code,
+      origin,
+    );
     const declared = scope
       ? staticField(declaredClass(scope, found.name), key)
       : undefined;
@@ -536,6 +566,7 @@ export async function baseStaticKind(
       return null;
     }
     module = found.ctx;
+    importer = scope?.file ?? found.ctx.id;
     heritage = unwrapTS(found.cls.node.superClass);
   }
 }
@@ -649,7 +680,12 @@ export async function chainTraits(
     ) {
       // A composition in the chain's source: its list, then its base.
       // oxlint-disable-next-line no-await-in-loop
-      const scope = await declarationsOf(r.loader, module.id, module.code);
+      const scope = await declarationsOf(
+        r.loader,
+        module.id,
+        module.code,
+        undefined,
+      );
       if (!scope) {
         return refuse();
       }
@@ -658,7 +694,7 @@ export async function chainTraits(
         out: [],
         path: new Set(),
         pos: site.declarator.start,
-        origin: '',
+        errorPrefix: '',
       };
       // oxlint-disable-next-line no-await-in-loop
       await expandList(x, scope, annotation.typeArguments.params[1]);

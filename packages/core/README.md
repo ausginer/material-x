@@ -117,6 +117,7 @@ A component calls its hooks in its constructor.
 | `@ydinjs/core/controllers/useFormActivation.js` | Submit or reset the host's form, as a native submit or reset button does |
 | `@ydinjs/core/controllers/useFormDisabled.js` | A form-associated host's disabled state, from its own `disabled` or a `<fieldset>` |
 | `@ydinjs/core/controllers/useFormReset.js` | A form-associated host's form reset |
+| `@ydinjs/core/controllers/useFormStateRestore.js` | The browser's restore of a form-associated host's state, after a navigation or by autofill |
 | `@ydinjs/core/controllers/useCSSProps.js` | Read and parse the host's computed CSS variables; `parseMs` reads a CSS time in milliseconds |
 | `@ydinjs/core/controllers/useConnected.js` | Connected / disconnected callbacks |
 | `@ydinjs/core/controllers/useRovingTabindex.js` | Roving focus over a composite's items, with or without selection following focus |
@@ -138,7 +139,7 @@ toggleState(internals, 'checked', true); // add/remove a custom state from Eleme
 | `@ydinjs/core/utils/ActiveDescendant.js` | The active item of a widget whose focus stays on one element: `aria-activedescendant`, clamped navigation and scrolling the item into view |
 | `@ydinjs/core/utils/Typeahead.js` | Find the item that the user's typing names, as a listbox's or a menu's typeahead |
 | `@ydinjs/core/utils/AttributeClaimer.js` | Write attributes on a consumer's element only while the consumer hasn't |
-| `@ydinjs/core/utils/spring.js` | `Spring` moves a numeric CSS property as a damped spring with Web Animations, keeping its velocity when its target changes. `springTransition` draws a spring as a CSS `linear()` easing and its duration |
+| `@ydinjs/core/utils/spring.js` | `Spring` moves a numeric CSS property as a damped spring with Web Animations, keeping its velocity when its target changes. `startTogether` starts several springs with one computation of the style. `springTransition` draws a spring as a CSS `linear()` easing and its duration |
 
 ## Building a Component
 

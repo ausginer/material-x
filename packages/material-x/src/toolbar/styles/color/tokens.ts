@@ -47,25 +47,17 @@ const DISABLED_TOKENS = {
 export function createColorTokens(
   container?: string,
 ): readonly [ReadonlySignal<TokenPackage>, ReadonlySignal<TokenPackage>] {
-  const render =
-    (host: string, buttons: string): DeclarationBlockRenderer =>
-    (path, declarations) => {
-      if (host === buttons) {
-        return { path, declarations, selectors: [host] };
-      }
-
-      const { [CONTAINER_COLOR]: containerColor, ...buttonColors } =
-        declarations;
-
-      return [
-        {
-          path,
-          declarations: { [CONTAINER_COLOR]: containerColor! },
-          selectors: [host],
-        },
-        { path, declarations: buttonColors, selectors: [buttons] },
-      ];
-    };
+  const render = (host: string, buttons: string): DeclarationBlockRenderer =>
+    host === buttons
+      ? (path, declarations) => ({ path, declarations, selectors: [host] })
+      : (path, { [CONTAINER_COLOR]: containerColor, ...buttonColors }) => [
+          {
+            path,
+            declarations: { [CONTAINER_COLOR]: containerColor! },
+            selectors: [host],
+          },
+          { path, declarations: buttonColors, selectors: [buttons] },
+        ];
 
   const standard = computed(() =>
     t

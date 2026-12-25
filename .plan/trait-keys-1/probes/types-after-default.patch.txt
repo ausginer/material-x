@@ -1,0 +1,85 @@
+A sketch for a reading, and not the design: the changes to 3157b554c that "proto" has in the two readings.
+
+diff -ru packages/vite-traits-plugin/src/composition/declarations.ts packages/vtp-proto/src/composition/declarations.ts
+--- packages/vite-traits-plugin/src/composition/declarations.ts	2026-12-23 12:32:49.000000000 +0000
++++ packages/vtp-proto/src/composition/declarations.ts	2026-12-23 12:49:36.284355547 +0000
+@@ -78,8 +78,25 @@
+   return target ? Object.values(target).flatMap(pathsOf) : [];
+ }
+ 
++/**
++ * The paths that `target` gives under TypeScript's conditions, in the order in
++ * which TypeScript tries them.
++ */
++function triedPaths(target: ExportTarget): readonly string[] {
++  if (typeof target === 'string') {
++    return [target];
++  }
++  if (Array.isArray(target)) {
++    return target.flatMap(triedPaths);
++  }
++
++  return Object.entries(target ?? {}).flatMap(([condition, value]) =>
++    ['types', 'import', 'default'].includes(condition) ? triedPaths(value) : [],
++  );
++}
++
+ /** The subpaths of a package that `exports` maps to the file `path`. */
+-function subpathsTo(exports: ExportTarget, path: string): readonly string[] {
++function subpathsTo(exports: ExportTarget, path: string): ReadonlyArray<Readonly<{subpath: string; tried: readonly string[]}>> {
+   const entries: ReadonlyArray<readonly [string, ExportTarget]> =
+     exports &&
+     typeof exports === 'object' &&
+@@ -101,7 +118,7 @@
+ 
+       return pattern.replaceAll('*', () => star) === path &&
+         (subpath === key || !exact.has(subpath))
+-        ? [subpath]
++        ? [{ subpath, tried: triedPaths(target).map((p) => p.replaceAll('*', () => star)) }]
+         : [];
+     }),
+   );
+@@ -125,15 +142,17 @@
+   }
+   const found = await manifestOf(loader, id);
+   if (found) {
+-    const path = `./${relative(found.dir, id).replaceAll('\\', '/')}`;
+-    for (const subpath of subpathsTo(found.manifest.exports ?? null, path)) {
+-      // oxlint-disable-next-line no-await-in-loop
+-      const types = await loader.resolveTypes(
+-        found.manifest.name + subpath.slice(1),
+-        join(found.dir, 'package.json'),
+-      );
+-      if (types) {
+-        return types;
++    const { dir, manifest } = found;
++    const path = `./${relative(dir, id).replaceAll('\\', '/')}`;
++    const reached = subpathsTo(manifest.exports ?? null, path);
++    const named = reached.filter(({ subpath }) => origin?.specifier === manifest.name + subpath.slice(1));
++    for (const { tried } of [...named, ...reached]) {
++      for (const target of tried) {
++        const file = join(dir, target.replace(/\.(m|c)?js$/u, '.d.$1ts'));
++        try {
++          await loader.loadDeclared(file);
++          return file;
++        } catch {}
+       }
+     }
+   }
+diff -ru packages/vite-traits-plugin/src/plugin.ts packages/vtp-proto/src/plugin.ts
+--- packages/vite-traits-plugin/src/plugin.ts	2026-12-23 12:32:49.000000000 +0000
++++ packages/vtp-proto/src/plugin.ts	2026-12-23 12:50:15.406524546 +0000
+@@ -462,12 +462,12 @@
+     }
+   }
+   checkLanguages(refs, traits, ctx.id, pos);
++  checkMergedStatics(site.consumer, traits, pos);
+   const layers = checkLayers(site.consumer, traits, pos);
+   warnings.push(...layers.warnings);
+   checkMemberScope(ctx, site.consumer, traits, pos);
+   checkPrivateNames(site.consumer, traits, pos);
+   checkComponentFields(site.consumer, traits);
+-  checkMergedStatics(site.consumer, traits, pos);
+   const base = site.call.arguments[0]!;
+   const superClass = site.consumer.superClass!;
+   const baseKinds = new Map<string, StaticKind | null>();

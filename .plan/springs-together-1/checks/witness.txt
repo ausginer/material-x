@@ -1,0 +1,8 @@
+witness.browser.test.ts as a file of packages/core/tests/utils/ at ed73d0c24, beside the module that
+candidate.mjs makes of spring.ts at 715c7f770, in Chromium 158, two runs with the same numbers.
+Style updates, by Performance.getMetrics, across one task in which each of so many springs starts once:
+
+main, one after another   1 spring: 0   5 springs: 4   40 springs: 40
+started together          1 spring: 0   5 springs: 0   40 springs: 1
+
+The elements' style isn't changed before the first call, so the first call can find it up to date.

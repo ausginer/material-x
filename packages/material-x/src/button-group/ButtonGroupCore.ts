@@ -17,7 +17,7 @@ import {
   groupContext,
   type GroupMemberActions,
   type GroupMemberValues,
-} from '../button/useGroupMember.ts';
+} from '../button/hooks/useGroupMember.ts';
 import {
   type Children,
   type ChildrenCallbacks,

@@ -9,8 +9,6 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -32,6 +30,7 @@ import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
+import { useDialogEvents } from './hooks/useDialogEvents.ts';
 import styles from './styles/main.css.ts' with { type: 'css' };
 
 export type DialogLayout = 'basic' | 'full-screen';
@@ -127,6 +126,10 @@ const DialogConstructor: Composed<
  * @event close - Fired each time the dialog closes.
  */
 export default class Dialog extends DialogConstructor {
+  static override readonly observedAttributes: readonly string[] = [
+    'aria-label',
+  ];
+
   readonly #dialog: HTMLDialogElement;
   readonly #content: HTMLSlotElement;
   readonly #slots: readonly HTMLSlotElement[];
@@ -135,65 +138,50 @@ export default class Dialog extends DialogConstructor {
     super();
     const root = useCore(this, [template], {}, [styles]);
 
-    const dialog = root.querySelector<HTMLDialogElement>('.host')!;
-    const content = root.querySelector<HTMLSlotElement>('.content')!;
-
-    this.#dialog = dialog;
-    this.#content = content;
+    this.#dialog = root.querySelector<HTMLDialogElement>('.host')!;
+    this.#content = root.querySelector<HTMLSlotElement>('.content')!;
     this.#slots = [...root.querySelectorAll('slot')];
 
     useHasSlottedPolyfill(this, this.#slots);
 
     // The headline names the dialog, unless the host's `aria-label` does.
-    useARIA(this, dialog, (name, value) =>
+    useARIA(this, this.#dialog, (name, value) =>
       name === 'aria-label' ? value : null,
     );
-
-    const name = () => {
-      setOwnARIA(
-        dialog,
-        'aria-labelledby',
-        this.hasAttribute('aria-label') ? null : 'headline',
-      );
-    };
-
-    useConnected(this, name);
-    useMutationObserver(this, name, { attributeFilter: ['aria-label'] });
+    setOwnARIA(this.#dialog, 'aria-labelledby', 'headline');
 
     useAttributes(this, {
-      closedby: transfer(dialog, 'closedby', (value) =>
+      'aria-label': (_, value) => {
+        setOwnARIA(
+          this.#dialog,
+          'aria-labelledby',
+          value === null ? 'headline' : null,
+        );
+      },
+      closedby: transfer(this.#dialog, 'closedby', (value) =>
         value === 'any' ? 'any' : 'closerequest',
       ),
       alert: (_, value) => {
-        setAttribute(dialog, 'role', value === null ? null : 'alertdialog');
+        setAttribute(
+          this.#dialog,
+          'role',
+          value === null ? null : 'alertdialog',
+        );
         setOwnARIA(
-          dialog,
+          this.#dialog,
           'aria-describedby',
           value === null ? null : 'content',
         );
       },
     });
 
-    // A dialog's `cancel` and `close` don't bubble and aren't composed,
-    // so the host fires its own. The page prevents the host's `cancel`.
-    dialog.addEventListener('cancel', (event) => {
-      if (
-        !this.dispatchEvent(
-          new Event('cancel', { cancelable: event.cancelable }),
-        )
-      ) {
-        event.preventDefault();
-      }
-    });
-    dialog.addEventListener('close', () => {
-      this.dispatchEvent(new Event('close'));
-    });
+    useDialogEvents(this, this.#dialog);
 
     // The full-screen header takes its on-scroll colour while the content is
     // scrolled from its start. Each opening reads the position again, because
     // a closed dialog's content fires no `scroll`.
-    content.addEventListener('scroll', () => {
-      toggleState(internals(this), 'scrolled', content.scrollTop > 0);
+    this.#content.addEventListener('scroll', () => {
+      toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
     });
   }
 
@@ -219,16 +207,14 @@ export default class Dialog extends DialogConstructor {
    * nothing on an open dialog.
    */
   showModal(): void {
-    const dialog = this.#dialog;
-
-    if (dialog.open) {
+    if (this.#dialog.open) {
       return;
     }
 
     // Engines differ on the value that a reopened dialog keeps after a close
     // request, so each opening starts from none.
-    dialog.returnValue = '';
-    dialog.showModal();
+    this.#dialog.returnValue = '';
+    this.#dialog.showModal();
     toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
 
     // Engines differ on what a dialog focuses when its content is slotted:
@@ -243,7 +229,7 @@ export default class Dialog extends DialogConstructor {
     );
 
     if (!(marked && focuses(marked)) && !elements.some(focuses)) {
-      dialog.focus();
+      this.#dialog.focus();
     }
   }
 

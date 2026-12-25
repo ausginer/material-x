@@ -1,0 +1,65 @@
+/**
+ * Applies each mutation of the plan to the site's sources, builds the site,
+ * runs the mutation's row in Chromium without the global setup's builds, and
+ * puts the sources back. The argument is a Vitest config that builds nothing,
+ * as `.plan/home-upgrade-rows-1/probes/nobuild.config.ts.txt` is, and a
+ * second one names the mutations to run by a part of their names.
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const SITE = '<root>/packages/site';
+const PAGE = 'src/pages/index.astro';
+const STYLES = 'src/styles/home.styles.css';
+const [config, only = ''] = process.argv.slice(2);
+const run = promisify(execFile);
+const options = {
+  cwd: SITE,
+  env: { ...process.env, NO_COLOR: '1' },
+  maxBuffer: 64 * 1024 * 1024,
+};
+
+const MUTATIONS: ReadonlyArray<readonly [name: string, row: string, file: string, old: string, next: string]> = [
+  ['none', 'HM1:|HM12:|HM13:', PAGE, 'const SHAPES', 'const SHAPES'],
+  ["HM12: the least width of a shape removed, so all six are on a phone's line", 'HM12:', STYLES, 'repeat(\n      auto-fill,\n      minmax(min(100px, 100% / 3 - 8px), 1fr)\n    )', 'repeat(6, minmax(0, 1fr))'],
+  ["HM12: the clipping of the shapes that don't fit removed", 'HM12:', STYLES, '  margin-block: 32px;\n  overflow: clip;', '  margin-block: 32px;'],
+  ["HM13: one shape's role replaced by the default theme's value of it", 'HM13:', PAGE, "['pentagon', 'var(--md-sys-color-tertiary)']", "['pentagon', 'light-dark(#386663, #a0d0cb)']"],
+  ['HM13: the forced-colours rule removed', 'HM13:', STYLES, '  forced-color-adjust: none;', ''],
+  ["HM13: a shape with another one's outline", 'HM13:', PAGE, "['pentagon', 'var(--md-sys-color-tertiary)']", "['sunny', 'var(--md-sys-color-tertiary)']"],
+  ['HM1: a word of text in the room', 'HM1:', PAGE, '    {SHAPES.map(', '    Shapes\n    {SHAPES.map('],
+  ['HM1: a shape that takes focus', 'HM1:', PAGE, '      <span\n        style={`clip-path', '      <span\n        tabindex="0"\n        style={`clip-path'],
+];
+
+for (const [name, row, file, old, next] of MUTATIONS) {
+  if (!name.includes(only)) {
+    continue;
+  }
+
+  const path = `${SITE}/${file}`;
+  const text = await readFile(path, 'utf8');
+
+  if (text.split(old).length !== 2) {
+    throw new Error(`${name}: ${file} doesn't have the text once`);
+  }
+
+  await writeFile(path, text.replace(old, () => next));
+
+  try {
+    await run('aube', ['exec', 'just', 'build'], options);
+    const { code, stdout, stderr } = await run(
+      'aube',
+      ['exec', '--', 'vitest', 'run', '-c', config!, '--project', 'rows', 'tests/rows/home.node.test.ts', '-t', row],
+      options,
+    ).then(
+      (result) => ({ code: 0, ...result }),
+      (error: Readonly<{ code: number; stdout: string; stderr: string }>) => error,
+    );
+    const lines = `${stdout}\n${stderr}`.split('\n');
+    const failed = new Set(lines.filter((line) => line.trimStart().startsWith('FAIL')).map((line) => line.trim()));
+
+    process.stdout.write(`== ${name}\nexit ${code}; ${lines.find((line) => /^\s+Tests\s/u.test(line))?.trim() ?? 'no test ran'}\n${[...failed].map((line) => `${line}\n`).join('')}`);
+  } finally {
+    await writeFile(path, text);
+  }
+}

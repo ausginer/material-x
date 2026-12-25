@@ -1,7 +1,9 @@
 /**
  * The rows of Home and Get started, HM1 to HM8, HM10, HM11, GS1, SR1 and SR2
- * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`). The code card's are
- * in `code-card.node.test.ts`, HM9 in `picker.node.test.ts` and SR3 in
+ * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`), and of Home's shape
+ * row, HM12 and HM13 (`repo:RD-237`,
+ * `.plan/site-shape-row-1/site-shape-row-plan.md`). The code card's are in
+ * `code-card.node.test.ts`, HM9 in `picker.node.test.ts` and SR3 in
  * `search.node.test.ts`.
  */
 import { execFile } from 'node:child_process';
@@ -20,6 +22,12 @@ import {
   readReading,
   type Column,
 } from '../../src/roadmap/roadmap.ts';
+import type { Schemes } from '../../src/theme/schemes.ts';
+import {
+  schemeKey,
+  STARTING_SEED,
+  STARTING_VARIANT,
+} from '../../src/theme/seeds.ts';
 import {
   byClass,
   byTag,
@@ -33,8 +41,10 @@ import {
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
+  ENGINE,
   launchBrowser,
   openPage,
+  readBuiltFile,
   waitForFonts,
 } from '../support/site.ts';
 import {
@@ -174,11 +184,37 @@ describe("HM1: Home's sections", () => {
     });
   }
 
-  it("should keep the shape row's room empty and out of the accessibility tree", () => {
+  it("should keep the shape row's room out of the accessibility tree", () => {
     const [room] = byClass(home, 'home-shapes');
 
-    expect(room!.childNodes).toEqual([]);
     expect(attribute(room!, 'aria-hidden')).toBe('true');
+  });
+
+  it("should have no text in the shape row's room", () => {
+    const [room] = byClass(home, 'home-shapes');
+
+    expect(textOf(room!).trim()).toBe('');
+  });
+
+  it("should have nothing that takes focus in the shape row's room", async () => {
+    const page = await open('', 1280);
+
+    try {
+      const focused = await page
+        .locator('.home-shapes, .home-shapes *')
+        .evaluateAll((elements) =>
+          (elements as HTMLElement[])
+            .filter((element) => {
+              element.focus();
+              return element.matches(':focus');
+            })
+            .map(({ outerHTML }) => outerHTML),
+        );
+
+      expect(focused).toEqual([]);
+    } finally {
+      await page.context().close();
+    }
   });
 
   for (const width of [840, 1280]) {
@@ -955,6 +991,299 @@ describe('HM11: contrast', () => {
       }
     });
   }
+});
+
+/** The shape row's shapes, each with its role (`repo:RD-237` property 1). */
+const SHAPE_ROW = [
+  ['flower', 'primary'],
+  ['clover-4-leaf', 'tertiary-container'],
+  ['sunny', 'primary-container'],
+  ['pentagon', 'tertiary'],
+  ['cookie-4-sided', 'secondary-container'],
+  ['puffy-diamond', 'secondary'],
+] as const;
+
+type ShapeRow = Readonly<{
+  room: Readonly<{ width: number; height: number }>;
+  /**
+   * The shapes that a visitor sees any part of, by their places in the HTML, as
+   * boxes from the room's corner.
+   */
+  drawn: ReadonlyArray<
+    Readonly<{
+      index: number;
+      left: number;
+      top: number;
+      width: number;
+      height: number;
+    }>
+  >;
+}>;
+
+/**
+ * Reads the shape row. A shape is drawn where a hit test finds it, because a
+ * hit test follows both the room's clip and the shape's outline.
+ */
+function readShapeRow(page: Page): Promise<ShapeRow> {
+  return page.locator('.home-shapes').evaluate((element) => {
+    element.scrollIntoView({ block: 'center', behavior: 'instant' });
+
+    const room = element.getBoundingClientRect();
+    const steps = Array.from({ length: 20 }, (_, step) => (step + 0.5) / 20);
+
+    return {
+      room: { width: room.width, height: room.height },
+      drawn: [...element.children].flatMap((shape, index) => {
+        const { left, top, width, height } = shape.getBoundingClientRect();
+        const isDrawn = steps.some((x) =>
+          steps.some(
+            (y) =>
+              document.elementFromPoint(left + width * x, top + height * y) ===
+              shape,
+          ),
+        );
+
+        return isDrawn
+          ? [
+              {
+                index,
+                left: left - room.left,
+                top: top - room.top,
+                width,
+                height,
+              },
+            ]
+          : [];
+      }),
+    };
+  });
+}
+
+describe('HM12: the shape row fits', () => {
+  /** How far a box can be from its place because of the engine's rounding. */
+  const ROUNDING = 0.1;
+
+  for (const [width, least, most] of [
+    [320, 3, 3],
+    [412, 3, 3],
+    [599, 3, 6],
+    [600, 3, 6],
+    [840, 3, 6],
+    [1280, 6, 6],
+    [1920, 6, 6],
+  ] as const) {
+    describe(`at ${width}px`, () => {
+      let row: ShapeRow;
+
+      beforeAll(async () => {
+        const page = await open('', width);
+
+        try {
+          row = await readShapeRow(page);
+        } finally {
+          await page.context().close();
+        }
+      });
+
+      it(`should draw the first ${least === most ? least : `${least} or more`} shapes and no part of another`, () => {
+        expect(row.drawn.length).toBeGreaterThanOrEqual(least);
+        expect(row.drawn.length).toBeLessThanOrEqual(most);
+        expect(row.drawn.map(({ index }) => index)).toEqual(
+          row.drawn.map((_, place) => place),
+        );
+      });
+
+      it('should draw each shape whole', () => {
+        expect(
+          row.drawn.filter(
+            (box) =>
+              box.left < -ROUNDING ||
+              box.top < -ROUNDING ||
+              box.left + box.width > row.room.width + ROUNDING ||
+              box.top + box.height > row.room.height + ROUNDING,
+          ),
+        ).toEqual([]);
+      });
+
+      it('should draw square shapes of one size on one line', () => {
+        const [first] = row.drawn;
+
+        for (const box of row.drawn) {
+          expect(Math.abs(box.width - box.height)).toBeLessThan(ROUNDING);
+          expect(Math.abs(box.width - first!.width)).toBeLessThan(ROUNDING);
+          expect(Math.abs(box.top - first!.top)).toBeLessThan(ROUNDING);
+        }
+      });
+
+      it("should take the room's width, with gaps from 8px to a third of a shape", () => {
+        const size = row.drawn[0]!.width;
+        const gaps = row.drawn
+          .slice(1)
+          .map(({ left }, place) => left - row.drawn[place]!.left - size);
+        const last = row.drawn.at(-1)!;
+
+        expect(Math.min(...gaps)).toBeGreaterThan(8 - ROUNDING);
+        expect(Math.max(...gaps)).toBeLessThan(size / 3 + ROUNDING);
+        // The space at each end is less than a gap.
+        expect(row.drawn[0]!.left).toBeLessThan(Math.min(...gaps));
+        expect(row.room.width - last.left - size).toBeLessThan(
+          Math.min(...gaps),
+        );
+      });
+
+      it(`should have a room ${width < 600 ? 112 : 200}px high`, () => {
+        expect(row.room.height).toBeCloseTo(width < 600 ? 112 : 200, 1);
+      });
+    });
+  }
+
+  it('should draw the same row at 1280px with scripts disabled', async () => {
+    const [scripted, still] = await Promise.all(
+      [true, false].map(async (javaScriptEnabled) => {
+        const page = await open('', 1280, { javaScriptEnabled });
+
+        try {
+          return await readShapeRow(page);
+        } finally {
+          await page.context().close();
+        }
+      }),
+    );
+
+    expect(still!.drawn).toHaveLength(6);
+    expect(still).toEqual(scripted);
+  });
+});
+
+describe("HM13: the shape row's colours", () => {
+  let schemes: Schemes;
+
+  beforeAll(async () => {
+    schemes = JSON.parse(await readBuiltFile('schemes.json')) as Schemes;
+  });
+
+  /** The six roles' colours in a scheme of the starting variant. */
+  const colorsOf = (seed: string, colorScheme: 'light' | 'dark') =>
+    SHAPE_ROW.map(([, role]) => {
+      const pair =
+        schemes.schemes[schemeKey(seed, STARTING_VARIANT)]![
+          schemes.roles.indexOf(role)
+        ]!;
+      const channels = pair[colorScheme === 'light' ? 0 : 1]
+        .match(/[\da-f]{2}/giu)!
+        .map((channel) => Number.parseInt(channel, 16));
+
+      return `rgb(${channels.join(', ')})`;
+    });
+  const readColors = (page: Page) =>
+    page
+      .locator('.home-shapes > *')
+      .evaluateAll((shapes) =>
+        shapes.map((shape) => getComputedStyle(shape).backgroundColor),
+      );
+
+  /**
+   * The scheme that the engine draws the page in, by the page's background in
+   * the forced colours of Playwright's engines.
+   */
+  const FORCED_SCHEMES: Readonly<Record<string, 'light' | 'dark'>> = {
+    'rgb(255, 255, 255)': 'light',
+    'rgb(0, 0, 0)': 'dark',
+  };
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    it(`should give each shape its role's colour in the ${colorScheme} scheme`, async () => {
+      const page = await open('', 1280, { colorScheme });
+
+      try {
+        await expect(readColors(page)).resolves.toEqual(
+          colorsOf(STARTING_SEED, colorScheme),
+        );
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should give each shape the new scheme's colour after a pick of Blue in the bar in the ${colorScheme} scheme`, async () => {
+      const page = await open('', 1280, { colorScheme });
+
+      try {
+        await page.locator('.recolour input[value="blue"]').click();
+        await expect
+          .poll(() => readColors(page))
+          .toEqual(colorsOf('blue', colorScheme));
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    // Playwright's WebKit has no forced colours. A full-page screenshot turns
+    // the emulation off in Chromium, so the row takes none. Firefox draws the
+    // page in the light scheme here, also when the dark one is emulated.
+    it.skipIf(ENGINE === 'webkit')(
+      `should keep the colours of the page's scheme in forced colours with the ${colorScheme} scheme emulated`,
+      async () => {
+        const page = await open('', 1280, {
+          colorScheme,
+          forcedColors: 'active',
+        });
+
+        try {
+          const [isForced, background] = await page.evaluate(() => [
+            matchMedia('(forced-colors: active)').matches,
+            getComputedStyle(document.body).backgroundColor,
+          ]);
+          const colors = await readColors(page);
+          const drawnScheme = FORCED_SCHEMES[background];
+
+          expect(isForced).toBe(true);
+          expect(drawnScheme).toBeDefined();
+          expect(colors).not.toContain(background);
+          expect(colors).toEqual(colorsOf(STARTING_SEED, drawnScheme!));
+        } finally {
+          await page.context().close();
+        }
+      },
+    );
+  }
+
+  it("should give each shape its shape's outline", async () => {
+    const outlines = await Promise.all(
+      SHAPE_ROW.map(async ([name]) => {
+        const css = await readFile(
+          resolve(MATERIAL_X, `shape/${name}.css`),
+          'utf8',
+        );
+
+        return /polygon\([^)]*\)/u.exec(css)![0];
+      }),
+    );
+    const page = await open('', 1280);
+
+    try {
+      const [drawn, expected] = await page.evaluate((polygons) => {
+        const probe = document.createElement('div');
+        document.body.append(probe);
+        const computed = polygons.map((polygon) => {
+          probe.style.clipPath = polygon;
+          return getComputedStyle(probe).clipPath;
+        });
+        probe.remove();
+
+        return [
+          [...document.querySelectorAll('.home-shapes > *')].map(
+            (shape) => getComputedStyle(shape).clipPath,
+          ),
+          computed,
+        ];
+      }, outlines);
+
+      expect(expected).not.toContain('none');
+      expect(drawn).toEqual(expected);
+    } finally {
+      await page.context().close();
+    }
+  });
 });
 
 describe('GS1: Get started', () => {

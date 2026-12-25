@@ -1,13 +1,13 @@
 import { ControlledElement } from '@ydinjs/core/element.js';
 import type { EmptyObject } from 'type-fest';
 import { useCore } from '../core/utils/useCore.ts';
-import sharedStyles from './styles/main.css.ts' with { type: 'css' };
-import plainStyles from './styles/plain/main.css.ts' with { type: 'css' };
-import template from './tooltip.tpl.html' with { type: 'html' };
 import {
   useTooltipBehavior,
   type TooltipControl,
-} from './useTooltipBehavior.ts';
+} from './hooks/useTooltipBehavior.ts';
+import sharedStyles from './styles/main.css.ts' with { type: 'css' };
+import plainStyles from './styles/plain/main.css.ts' with { type: 'css' };
+import template from './tooltip.tpl.html' with { type: 'html' };
 
 export type TooltipProperties = EmptyObject;
 export type TooltipEvents = Readonly<{
@@ -47,7 +47,7 @@ export type TooltipCSSProperties = EmptyObject;
  * The anchor's `ariaDescribedByElements` is the slotted text, so a screen
  * reader reads the text with the anchor, while the tooltip is closed too. An
  * anchor that has the page's `aria-describedby` or `ariaDescribedByElements`
- * keeps it, and the tooltip adds nothing.
+ * keeps it, and the tooltip adds nothing until the page removes it.
  *
  * A text field or a select has its own supporting text in its description, and
  * the tooltip's text comes after it. Its host's `ariaDescribedByElements`

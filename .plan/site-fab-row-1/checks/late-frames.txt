@@ -1,0 +1,700 @@
+What the rows of "#853: the extended FAB opens to the right, to the left and down" read when a frame is late.
+Read on 2026-12-23 in the development container (12 cores), at c0c661a77 of main, on a build of its site, in Playwright's Chromium, Firefox and WebKit.
+packages/site/src/components/unfolding.ts, packages/site/tests/support/site.ts and the rows are the same at c47272b22 and c0c661a77.
+
+======================================================================
+1. The failures in CI
+======================================================================
+Run 51019772223, c47272b22 on main, attempts 1 and 2, job webkit (157517026617, 157549399945), and run 51101342196, 40edb8e0e merged into 55f1570bb, attempt 1, job chromium (157797389139).
+The three differences are the same. In each job it is the one failed row.
+
+--- job 157517026617
+ FAIL   rows/site/webkit  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -20,13 +20,13 @@
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3955:27
+    3953|           }
+    3954|
+
+--- job 157549399945
+ FAIL   rows/site/webkit  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -20,13 +20,13 @@
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3955:27
+    3953|           }
+    3954|
+
+--- job 157797389139
+ FAIL   rows/site  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -20,13 +20,13 @@
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3955:27
+    3953|           }
+    3954|
+
+The row's time in passing jobs of verify's successful runs of 2026-12-22, in ms:
+  webkit, a pointer that hovers: 17 jobs, 7992 to 8985, median 8477
+  webkit, the keyboard: 17 jobs, 7990 to 8722, median 8372
+  webkit, touch: 17 jobs, 8009 to 8958, median 8576
+  chromium, a pointer that hovers: 17 jobs, 7763 to 8177, median 7817
+  chromium, the keyboard: 17 jobs, 7664 to 8032, median 7791
+  chromium, touch: 17 jobs, 7877 to 8297, median 8012
+  chromium, a pen that hovers: 17 jobs, 7732 to 8072, median 7846
+  chromium, a pen that can't hover: 17 jobs, 7748 to 8065, median 7854
+The failed ones: webkit, a pointer that hovers: 9363 and 8849. chromium, a pen that can't hover: 7974.
+
+======================================================================
+2. The row's steps, with the FAB's own state: probes/fab-row.ts.txt
+======================================================================
+late: for Right, Left and Down, when the script sets extended="open", in ms of the page, then after how many ms the box first grows and is full in a frame. null: not before the FAB closes again.
+grown: how much the box has grown at the row's reading, 800 ms after the step, in px. The row wants 24 or more.
+
+--- WebKit, a mouse, two cores with 12 busy loops: load.sh 12 10,11 node fab-row.ts <repo> webkit mouse 4
+{"run":0,"late":[[7232,208,208],[10646,1072,1072],[14182,147,147]],"reads":[8137,11561,15047]}
+{"run":0,"i":0,"grown":78.015625,"attr":"open","open":true,"label":[69.390625,24],"anims":["--mx-az@879/finished","column-gap@879/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":0,"i":1,"grown":0.90625,"attr":"open","open":true,"label":[0,24],"anims":["--mx-az@916/finished","column-gap@916/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":0,"i":2,"grown":77.84375,"attr":"open","open":true,"label":[24,69.390625],"anims":["--mx-az@848/finished","column-gap@848/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":1,"late":[[6182,39,1106],[9505,166,166],[12665,134,134]],"reads":[7095,10389,13529]}
+{"run":1,"i":0,"grown":2.875,"attr":"open","open":true,"label":[0,24],"anims":["--mx-az@934/finished","column-gap@934/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":1,"i":1,"grown":77.96875,"attr":"open","open":true,"label":[69.390625,24],"anims":["--mx-az@860/finished","column-gap@860/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":1,"i":2,"grown":77.875,"attr":"open","open":true,"label":[24,69.390625],"anims":["--mx-az@846/finished","column-gap@846/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":2,"late":[[6628,164,164],[9638,95,1013],[12581,130,130]],"reads":[7494,10501,13442]}
+{"run":2,"i":0,"grown":78.140625,"attr":"open","open":true,"label":[69.390625,24],"anims":["--mx-az@847/finished","column-gap@847/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":2,"i":1,"grown":76,"attr":"open","open":true,"label":[69.390625,24],"anims":["--mx-az@846/finished","column-gap@846/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":2,"i":2,"grown":77.546875,"attr":"open","open":true,"label":[24,69.390625],"anims":["--mx-az@844/finished","column-gap@844/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":3,"late":[[6443,173,173],[9479,108,1073],[12546,1053,1053]],"reads":[7306,10347,13461]}
+{"run":3,"i":0,"grown":78.078125,"attr":"open","open":true,"label":[69.390625,24],"anims":["--mx-az@840/finished","column-gap@840/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":3,"i":1,"grown":75.140625,"attr":"open","open":true,"label":[69.390625,24],"anims":["--mx-az@848/finished","column-gap@848/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"run":3,"i":2,"grown":1.46875,"attr":"open","open":true,"label":[24,0],"anims":["--mx-az@916/finished","column-gap@916/finished"],"closesAgain":false,"afterAttr":"closed"}
+{"engine":"webkit","way":"mouse","runs":"4","failed":3}
+
+--- Chromium, a pen that can't hover, the GPU process stopped for 1.5 s after Down opens: STOP=1500 node fab-row.ts <repo> chromium pen 3
+{"run":0,"late":[[1507,43,93],[3981,35,86],[6470,null,null]],"reads":[2325,4807,7290]}
+{"run":0,"i":0,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":0,"i":1,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":0,"i":2,"grown":0,"attr":"open","open":true,"label":[24,0],"anims":["column-gap@0/running","grid-template-columns@0/running"],"closesAgain":true,"afterAttr":"closed"}
+{"run":1,"late":[[1182,43,93],[3654,38,88],[6118,null,null]],"reads":[1996,4463,6932]}
+{"run":1,"i":0,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":1,"i":1,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":1,"i":2,"grown":0,"attr":"open","open":true,"label":[24,0],"anims":["column-gap@0/running","grid-template-columns@0/running"],"closesAgain":true,"afterAttr":"closed"}
+{"run":2,"late":[[1332,50,99],[3816,47,98],[6287,null,null]],"reads":[2158,4635,7103]}
+{"run":2,"i":0,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":2,"i":1,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":2,"i":2,"grown":0,"attr":"open","open":true,"label":[24,0],"anims":["column-gap@0/running","grid-template-columns@0/running"],"closesAgain":true,"afterAttr":"closed"}
+{"engine":"chromium","way":"pen","runs":"3","failed":3}
+
+--- Chromium, the same pen, two cores with 12 busy loops: load.sh 12 10,11 node fab-row.ts <repo> chromium pen 3
+{"run":0,"late":[[4325,41,80],[7237,45,90],[10085,67,104]],"reads":[5278,8149,11043]}
+{"run":0,"i":0,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":0,"i":1,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":0,"i":2,"grown":77.390625,"attr":"open","open":true,"label":[24,69.390625],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":1,"late":[[3859,48,107],[6776,39,78],[9669,30,91]],"reads":[4809,7701,10580]}
+{"run":1,"i":0,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":1,"i":1,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":1,"i":2,"grown":77.390625,"attr":"open","open":true,"label":[24,69.390625],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":2,"late":[[3526,50,75],[6357,55,84],[9235,40,108]],"reads":[4435,7310,10167]}
+{"run":2,"i":0,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":2,"i":1,"grown":77.390625,"attr":"open","open":true,"label":[69.390625,24],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"run":2,"i":2,"grown":77.390625,"attr":"open","open":true,"label":[24,69.390625],"anims":[],"closesAgain":true,"afterAttr":"closed"}
+{"engine":"chromium","way":"pen","runs":"3","failed":0}
+
+======================================================================
+3. The rows themselves, unmodified: vitest run -c row.config.mjs
+======================================================================
+DELAY, STOP and STOP_PEN are probes/late-frames.mjs.txt, loaded with NODE_OPTIONS=--import. The load is probes/load.sh.txt, two cores with 12 busy loops.
+CI's difference is `grows` and `labelDrawn` false, for Down alone.
+
+--- Chromium, nothing changed
+  ✓ … by a pointer that hovers 7990ms
+  ✓ … by the keyboard 7725ms
+  ✓ … by touch 8144ms
+  ✓ … by a pen that hovers 7891ms
+  ✓ … by a pen that can't hover 8140ms
+      Tests  5 passed | 195 skipped (200)
+
+--- Chromium, STOP=1500. The pen that can't hover passes, because its own events wait for the frame: see STOP_PEN
+  × … by a pointer that hovers 9722ms
+  × … by the keyboard 9881ms
+  × … by touch 10963ms
+  × … by a pen that hovers 10666ms
+  ✓ … by a pen that can't hover 10575ms
+      Tests  4 failed | 1 passed | 195 skipped (200)
+  difference, by a pointer that hovers; by touch; by a pen that hovers:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+  difference, by the keyboard:
+          "side": "right",
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- Chromium, STOP_PEN=1500, run 1 of 5
+  × … by a pen that can't hover 9779ms
+      Tests  1 failed | 199 skipped (200)
+  difference, by a pen that can't hover:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- Chromium, STOP_PEN=1500, run 2 of 5
+  × … by a pen that can't hover 9058ms
+      Tests  1 failed | 199 skipped (200)
+  difference, by a pen that can't hover:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- Chromium, STOP_PEN=1500, run 3 of 5
+  × … by a pen that can't hover 9283ms
+      Tests  1 failed | 199 skipped (200)
+  difference, by a pen that can't hover:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- Chromium, STOP_PEN=1500, run 4 of 5
+  × … by a pen that can't hover 9061ms
+      Tests  1 failed | 199 skipped (200)
+  difference, by a pen that can't hover:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- Chromium, STOP_PEN=1500, run 5 of 5
+  × … by a pen that can't hover 9001ms
+      Tests  1 failed | 199 skipped (200)
+  difference, by a pen that can't hover:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- WebKit, under the load, first run
+  × … by a pointer that hovers 19973ms
+  × … by the keyboard 16756ms
+  × … by touch 26606ms
+      Tests  3 failed | 197 skipped (200)
+  difference, by a pointer that hovers:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+  difference, by the keyboard:
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+          "side": "right",
+    -     "framesWhileOpening": true,
+    +     "framesWhileOpening": false,
+          "side": "left",
+    -     "framesWhileOpening": true,
+    -     "grows": true,
+    +     "framesWhileOpening": false,
+    +     "grows": false,
+          "side": "down",
+  difference, by touch:
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+          "side": "right",
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+          "side": "left",
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+
+--- WebKit, under the load, second run
+  × … by a pointer that hovers 18359ms
+  × … by the keyboard 18794ms
+  × … by touch 23840ms
+      Tests  3 failed | 197 skipped (200)
+  difference, by a pointer that hovers:
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "right",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "left",
+  difference, by the keyboard:
+    -     "closesAgain": true,
+    -     "framesWhileOpening": true,
+    +     "closesAgain": false,
+    +     "framesWhileOpening": false,
+          "side": "right",
+    -     "framesWhileOpening": true,
+    +     "framesWhileOpening": false,
+          "side": "left",
+    -     "closesAgain": true,
+    -     "framesWhileOpening": true,
+    -     "grows": true,
+    +     "closesAgain": false,
+    +     "framesWhileOpening": false,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+  difference, by touch:
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+          "side": "right",
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+          "side": "left",
+    -     "closesAgain": true,
+    +     "closesAgain": false,
+
+--- Chromium, DELAY=1500
+  × … by a pointer that hovers 8305ms
+  × … by the keyboard 7862ms
+  × … by touch 8919ms
+  × … by a pen that hovers 8993ms
+  × … by a pen that can't hover 8410ms
+      Tests  5 failed | 195 skipped (200)
+  difference, by a pointer that hovers; by the keyboard; by touch; by a pen that hovers; by a pen that can't hover:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "right",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "left",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- Firefox, DELAY=1500
+  × … by a pointer that hovers 10625ms
+  × … by the keyboard 8586ms
+  × … by touch 9102ms
+      Tests  3 failed | 197 skipped (200)
+  difference, by a pointer that hovers; by the keyboard; by touch:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "right",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "left",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- WebKit, DELAY=1500
+  × … by a pointer that hovers 9371ms
+  × … by the keyboard 9604ms
+  × … by touch 9425ms
+      Tests  3 failed | 197 skipped (200)
+  difference, by a pointer that hovers; by the keyboard; by touch:
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "right",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "left",
+    -     "grows": true,
+    +     "grows": false,
+    -     "labelDrawn": true,
+    +     "labelDrawn": false,
+          "side": "down",
+
+--- the row of a released mouse, Chromium, DELAY=1500
+  × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 failed | 199 skipped (200)
+  difference,  FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between:
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "right",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "right",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "right",
+          "way": "outside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "left",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "left",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "left",
+          "way": "outside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "down",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "down",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+
+--- the row of a released mouse, Firefox, DELAY=1500
+  × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 failed | 199 skipped (200)
+  difference,  FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between:
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "right",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "right",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "right",
+          "way": "outside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "left",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "left",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "left",
+          "way": "outside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "down",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "down",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+
+--- the row of a released mouse, WebKit, DELAY=1500
+  × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 failed | 199 skipped (200)
+  difference,  FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between:
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "right",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "right",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "right",
+          "way": "outside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "left",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "left",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "left",
+          "way": "outside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    -     "grows": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+    +     "grows": false,
+    -     "openAfterClick": true,
+    -     "openAfterHoverAndClick": true,
+    -     "openAfterRelease": true,
+    +     "openAfterClick": false,
+    +     "openAfterHoverAndClick": false,
+    +     "openAfterRelease": false,
+          "side": "down",
+          "way": "beside",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+          "side": "down",
+          "way": "slip",
+    -     "closedAfterLeaving": true,
+    -     "closedAfterLeavingAgain": true,
+    +     "closedAfterLeaving": false,
+    +     "closedAfterLeavingAgain": false,
+
+======================================================================
+4. The copy that waits for the end of the motion and a frame: probes/waiting-copy.diff.txt
+======================================================================
+
+--- Chromium, DELAY=1500
+  ✓ … by a pointer that hovers 10327ms
+  ✓ … by the keyboard 13397ms
+  ✓ … by touch 10643ms
+  ✓ … by a pen that hovers 10148ms
+  ✓ … by a pen that can't hover 10271ms
+      Tests  5 passed | 195 skipped (200)
+
+--- Chromium, STOP=1500
+  ✓ … by a pointer that hovers 4850ms
+  ✓ … by the keyboard 7828ms
+  ✓ … by touch 5817ms
+  ✓ … by a pen that hovers 4809ms
+  ✓ … by a pen that can't hover 5845ms
+      Tests  5 passed | 195 skipped (200)
+
+--- WebKit, under the load, first run
+  ✓ … by a pointer that hovers 26702ms
+  ✓ … by the keyboard 49761ms
+  ✓ … by touch 26241ms
+      Tests  3 passed | 197 skipped (200)
+
+--- WebKit, under the load, second run
+  ✓ … by a pointer that hovers 19366ms
+  ✓ … by the keyboard 22275ms
+  ✓ … by touch 25243ms
+      Tests  3 passed | 197 skipped (200)
+
+--- the row of a released mouse, Chromium, nothing changed
+  ✓ should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 passed | 199 skipped (200)
+
+--- the row of a released mouse, Chromium, DELAY=1500
+  ✓ should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 passed | 199 skipped (200)
+
+--- Firefox, DELAY=1500
+  ✓ … by a pointer that hovers 11937ms
+  ✓ … by the keyboard 12913ms
+  ✓ … by touch 10192ms
+      Tests  3 passed | 197 skipped (200)
+
+--- WebKit, DELAY=1500
+  ✓ … by a pointer that hovers 10798ms
+  ✓ … by the keyboard 13319ms
+  ✓ … by touch 11060ms
+      Tests  3 passed | 197 skipped (200)
+
+--- Chromium, STOP_PEN=1500
+  ✓ … by a pen that can't hover 5207ms
+      Tests  1 passed | 199 skipped (200)
+
+--- the row of a released mouse, Firefox, DELAY=1500
+  ✓ should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 passed | 199 skipped (200)
+
+--- the row of a released mouse, WebKit, DELAY=1500
+  ✓ should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outs
+      Tests  1 passed | 199 skipped (200)

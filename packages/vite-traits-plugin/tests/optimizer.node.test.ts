@@ -796,18 +796,83 @@ describe('a linked package that the optimizer includes', () => {
   });
 });
 
+describe('a linked package whose links the host keeps in its ids', () => {
+  it('should have its own declarations', async () => {
+    const dir = await project(
+      OVER_PACKAGE_BASE,
+      Object.fromEntries(
+        Object.entries({
+          'package.json':
+            '{"name":"pkg","version":"1.0.0","type":"module","main":"./index.js","types":"./types/index.d.ts"}',
+          'index.js': base("(() => ['base'])()"),
+          'types/index.d.ts': baseTypes('readonly string[]'),
+        }).map(([name, text]) => [`linked/pkg/${name}`, text]),
+      ),
+      { 'node_modules/pkg': '../linked/pkg' },
+    );
+    const { statuses, code } = await serve(dir, PAGE, {
+      resolve: { preserveSymlinks: true },
+    });
+
+    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
+  });
+});
+
+describe('an import that an alias takes to another package', () => {
+  const aliased = async (
+    own: string,
+    type: string,
+  ): Promise<Awaited<ReturnType<typeof serve>>> =>
+    await serve(
+      await project(OVER_PACKAGE_BASE, {
+        ...installed({
+          'index.js': base("['pkg']"),
+          'index.d.ts': baseTypes(own),
+        }),
+        ...packageAt('node_modules/other', {
+          'index.js': base("['other']"),
+          'index.d.ts': baseTypes(type),
+        }),
+      }),
+      PAGE,
+      { resolve: { alias: { pkg: 'other' } } },
+    );
+
+  it('should have the declarations of the package that the server takes', async () => {
+    const { statuses, code } = await aliased(
+      'readonly [string]',
+      'readonly string[]',
+    );
+
+    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
+  });
+
+  it('should refuse a static that they declare as a tuple', async () => {
+    const { statuses, errors } = await aliased(
+      'readonly string[]',
+      'readonly [string]',
+    );
+
+    expect(statuses).toEqual([200, 200, 500]);
+    expect(errors).toMatch(
+      /\(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*\/node_modules\/other\/index\.d\.ts:2:3/u,
+    );
+  });
+});
+
 describe("a null target in a package's exports", () => {
   const nullFirst = async (): Promise<string> =>
     await project(
       OVER_PACKAGE_BASE,
       installed(
         {
-          'index.js': base("['base']"),
-          'index.d.ts': baseTypes('readonly string[]'),
+          // Only the declarations give the kind, and only `exports` gives them.
+          'index.js': base("(() => ['base'])()"),
+          'types/index.d.ts': baseTypes('readonly string[]'),
         },
         {
           './internal/*': null,
-          '.': { types: './index.d.ts', default: './index.js' },
+          '.': { default: './index.js', types: './types/index.d.ts' },
         },
       ),
     );

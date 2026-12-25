@@ -1,0 +1,119 @@
+// The architect's probe for the amendment of RD-234 (#989): a press on something disabled in `actions`, with something around it or in it that takes focus.
+// Readings: ../checks/ruling.txt. Run: copy to packages/material-x/tests/zz-ruling.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-ruling.browser.test.ts
+// Once with ListInteractiveItemCore.ts of 46a493889, once with that of 83cd254fd and once with the form at the end of the readings. Remove the copy afterwards.
+import { it } from 'vitest';
+import { cdp, commands, server } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/switch/switch.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+customElements.define('x-face', class extends HTMLElement {
+  static formAssociated = true;
+  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot><input class="inner" style="width:60px">'; }
+});
+customElements.define('x-closed', class extends HTMLElement {
+  constructor() { super(); this.style.display = 'inline-block'; this.attachShadow({ mode: 'closed' }).innerHTML = '<input class="inner" style="width:60px">'; }
+});
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const out: string[] = [];
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+type P = readonly [number, number];
+const centre = (e: Element): P => centreOf((e.getBoundingClientRect().width > 0 ? e : (e.shadowRoot?.querySelector('.host') ?? e)) as HTMLElement) as unknown as P;
+type Case = { html: string; at?: () => P; before?: () => void; attrs?: string };
+const optionAt = (i: number, n: number) => (): P => { const r = $('#s').getBoundingClientRect(); return [r.left + 12, r.top + (r.height * (i + 0.5)) / n]; };
+const labelAt = (): P => { const r = $('#item').getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; };
+const CASES: Record<string, Case> = {
+  'select, disabled option': { html: '<select id="s" size="3"><option>one<option disabled>two<option>three</select>', at: optionAt(1, 3) },
+  'select, option in a disabled optgroup': { html: '<select id="s" size="3"><optgroup label="g" disabled><option>one<option>two</optgroup></select>', at: optionAt(1, 3) },
+  'disabled select, option': { html: '<select id="s" size="3" disabled><option>one<option>two<option>three</select>', at: optionAt(1, 3) },
+  'link in a disabled FACE': { html: '<x-face id="f" disabled><a href="#q" id="a">link</a></x-face>' },
+  'text in a disabled FACE': { html: '<x-face id="f" disabled><b id="a">text</b></x-face>' },
+  'link without href in a disabled FACE': { html: '<x-face id="f" disabled><a id="a">link</a></x-face>' },
+  'tabindex=-1 in a disabled FACE': { html: '<x-face id="f" disabled><b tabindex="-1" id="a">text</b></x-face>' },
+  'contenteditable in a disabled FACE': { html: '<x-face id="f" disabled><b contenteditable id="a">text</b></x-face>' },
+  'contenteditable=false in a disabled FACE': { html: '<x-face id="f" disabled><b contenteditable="false" id="a">text</b></x-face>' },
+  'summary in a disabled FACE': { html: '<x-face id="f" disabled><details><summary id="a">text</summary></details></x-face>' },
+  'input in the root of a disabled FACE': { html: '<x-face id="f" disabled></x-face>', at: () => centre($('#f').shadowRoot!.querySelector('.inner')!) },
+  'input in the root of a FACE in a disabled fieldset': { html: '<fieldset disabled><x-face id="f"></x-face></fieldset>', at: () => centre($('#f').shadowRoot!.querySelector('.inner')!) },
+  'input in a closed root in a disabled FACE': { html: '<x-face id="f" disabled><x-closed id="a"></x-closed></x-face>' },
+  'disabled FACE with tabindex, its text': { html: '<x-face id="f" disabled tabindex="0"><b id="a">text</b></x-face>' },
+  'button in trail of a disabled mx-text-field': { html: '<mx-text-field id="f" disabled style="width:200px">L<button slot="trail" id="a">b</button></mx-text-field>' },
+  'mx-icon-button in trail of a disabled mx-text-field': { html: '<mx-text-field id="f" disabled style="width:200px">L<mx-icon-button slot="trail" id="a" aria-label="b">b</mx-icon-button></mx-text-field>' },
+  'link in support of a disabled mx-text-field': { html: '<mx-text-field id="f" disabled style="width:200px">L<span slot="support">see <a id="a" href="#q">help</a></span></mx-text-field>' },
+  'text in support of a disabled mx-text-field': { html: '<mx-text-field id="f" disabled style="width:200px">L<span slot="support" id="a">help</span></mx-text-field>' },
+  'disabled mx-icon-button in trail of an enabled mx-text-field': { html: '<mx-text-field id="f" style="width:200px">L<mx-icon-button slot="trail" id="a" disabled aria-label="b">b</mx-icon-button></mx-text-field>' },
+  'disabled button in trail of an enabled mx-text-field': { html: '<mx-text-field id="f" style="width:200px">L<button slot="trail" id="a" disabled>b</button></mx-text-field>' },
+  'disabled button in a focusable span': { html: '<span id="w" tabindex="0"><button id="a" disabled>x</button></span>' },
+  'disabled mx-icon-button in a focusable span': { html: '<span id="w" tabindex="0"><mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button></span>' },
+  'disabled button in a hidden-by-inert focusable span': { html: '<span id="w" tabindex="0" inert><button id="a" disabled>x</button></span>' },
+  'disabled button in a label of an input': { html: '<label id="w"><input id="c"><button id="a" disabled>x</button></label>' },
+  'disabled button in an unfocusable [contenteditable=false]': { html: '<span id="w" contenteditable="false"><button id="a" disabled>x</button></span>' },
+  'video with controls in a disabled FACE': { html: '<x-face id="f" disabled><video controls id="a" style="width:200px;height:60px"></video></x-face>' },
+  'text in a contenteditable=false in a disabled FACE': { html: '<x-face id="f" disabled><i contenteditable="false"><b id="a">text</b></i></x-face>' },
+  'disabled button in a contenteditable': { html: '<span contenteditable id="w">t<button id="a" disabled>x</button></span>' },
+  'disabled button in a span whose tabindex is empty': { html: '<span id="w" tabindex=""><button id="a" disabled>x</button></span>' },
+  'checkbox in a disabled FACE': { html: '<x-face id="f" disabled><input type="checkbox" id="a"></x-face>' },
+  'read-only textarea in a disabled FACE': { html: '<x-face id="f" disabled><textarea readonly id="a"></textarea></x-face>' },
+  'disabled button': { html: '<button id="a" disabled>x</button>' },
+  'disabled mx-icon-button': { html: '<mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button>' },
+  'disabled mx-text-field': { html: '<mx-text-field id="a" disabled style="width:120px">L</mx-text-field>' },
+  'disabled mx-select': { html: '<mx-select id="a" disabled style="width:120px">L</mx-select>' },
+  'disabled mx-switch': { html: '<mx-switch id="a" disabled aria-label="c"></mx-switch>' },
+  'disabled mx-slider': { html: '<mx-slider id="a" disabled aria-label="c" style="width:120px"></mx-slider>' },
+  'disabled mx-input-chip': { html: '<mx-input-chip id="a" disabled removelabel="r">Chip</mx-input-chip>' },
+  'disabled mx-icon-button in an mx-tooltip': { html: '<mx-tooltip><mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button><span slot="tooltip">t</span></mx-tooltip>' },
+  'link in a disabled fieldset': { html: '<fieldset disabled><a href="#q" id="a">link</a></fieldset>' },
+  'text in a disabled fieldset': { html: '<fieldset disabled><b id="a">text</b></fieldset>' },
+  'disabled button in a disabled fieldset': { html: '<fieldset disabled><button id="a">x</button></fieldset>' },
+  'enabled button': { html: '<button id="a">x</button>' },
+  'pointerdown listener calls item.focus() and cancels': { html: '<button id="a">x</button>', before: () => { $('#a').addEventListener('pointerdown', (e) => { e.preventDefault(); $('#item').focus(); }); } },
+  'label of the item': { html: '<button>x</button>', at: labelAt },
+  'label of a disabled item': { html: '<button>x</button>', attrs: 'href="#w" disabled', at: labelAt },
+};
+const tap = async (x: number, y: number) => {
+  // The test runs in a frame, and the protocol takes the page's coordinates.
+  const f = window.frameElement?.getBoundingClientRect();
+  const s = f ? f.width / window.innerWidth : 1;
+  const point = { x: (f?.left ?? 0) + x * s, y: (f?.top ?? 0) + y * s };
+  const c = cdp() as never as { send: (m: string, p: unknown) => Promise<unknown> };
+  await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+  await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await new Promise((r) => { setTimeout(r, 100); });
+};
+
+it('probe', async () => {
+  for (const pointer of server.browser === 'chromium' ? ['mouse', 'touch'] : ['mouse']) {
+    for (const tag of ['mx-list-button-item', 'mx-list-link-item', 'outside']) {
+      for (const [label, c] of Object.entries(CASES)) {
+        if (tag === 'outside' && /item/.test(label)) { continue; }
+        const inner = '<span slot="actions" style="display:inline-block">' + c.html + '</span>';
+        document.body.innerHTML = '<input id="field">' + (tag === 'outside' ? '<div style="padding:20px">' + inner + '</div>'
+          : '<mx-list style="width:600px"><' + tag + ' id="item" ' + (c.attrs ?? 'href="#went"') + '>Item' + inner + '</' + tag + '></mx-list>');
+        const seen = new AbortController();
+        let hit = '';
+        try {
+          await nextPaint(); await nextPaint();
+          $('#field').focus(); c.before?.(); await nextPaint();
+          for (const t of ['pointerdown', 'mousedown', 'click']) { window.addEventListener(t, (e) => { hit += t + '@' + name(e.composedPath()[0]!) + ' '; }, { capture: true, signal: seen.signal }); }
+          const p = c.at ? c.at() : centre($('#a'));
+          if (pointer === 'touch') { await tap(p[0], p[1]); } else { await commands.pointerPress(p[0], p[1]); await commands.pointerRelease(); }
+          await nextPaint();
+          out.push([pointer, tag, label, deep(), hit].join(' | '));
+        } catch (error) { out.push([pointer, tag, label, 'ERROR ' + String(error).slice(0, 120), ''].join(' | ')); }
+        seen.abort();
+      }
+    }
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.map((l) => 'R ' + l).join('\n'));
+}, 240000);

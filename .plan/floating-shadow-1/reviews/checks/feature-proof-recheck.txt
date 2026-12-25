@@ -1,0 +1,124 @@
+# Read 2026-12-23 by the reviewer in slot m at 54c4e3fe7, one engine at a time, in Playwright's Chromium, Firefox and WebKit.
+# In packages/material-x: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <files>. Each mutation was restored.
+# After each "==": the engine, the run's name and the files that differ from HEAD. Vitest's own lines are reduced to its totals and the failed rows.
+# base: elevation, fab, chip, interactive-card, floating-toolbar, docked-toolbar, forced-colors, navigation-bar, navigation-rail and top-app-bar .spec, default-keywords and private-properties.
+# cut: ../probes/frame-cut.browser.test.ts.txt. card-variant: the interactive card's boxes generated only under :host([variant]).
+# card-variant-oldfile: the same, with default-keywords.browser.test.ts of 55f1570bb and -t card.
+
+== chromium base: 
+exit 0
+      Tests  1137 passed (1137)
+ Test Files  12 passed (12)
+== chromium cut: ?? packages/material-x/tests/review-cut.browser.test.ts 
+exit 0
+      Tests  1 passed (1)
+ Test Files  1 passed (1)
+diff --git a/packages/material-x/src/card/styles/interactive/main.styles.css b/packages/material-x/src/card/styles/interactive/main.styles.css
+index 411a8a56e..3ab0c24bd 100644
+--- a/packages/material-x/src/card/styles/interactive/main.styles.css
++++ b/packages/material-x/src/card/styles/interactive/main.styles.css
+@@ -30,11 +30,11 @@
+   background-color: var(--md-card-container-color, var(--_container-color));
+   -webkit-tap-highlight-color: transparent;
+ 
+-  /* For the shadow. */
+-  &::before,
+-  &::after {
+-    content: '';
+-  }
++}
++
++:host([variant]) .host::before,
++:host([variant]) .host::after {
++  content: '';
+ }
+ 
+ /*
+== chromium card-variant:  M packages/material-x/src/card/styles/interactive/main.styles.css 
+exit 1
+      Tests  2 failed | 28 passed (30)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:549 > mx-button-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:549 > mx-link-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ Test Files  1 failed (1)
+== chromium card-variant-oldfile:  M packages/material-x/src/card/styles/interactive/main.styles.css  M packages/material-x/tests/default-keywords.browser.test.ts 
+exit 0
+      Tests  3 passed | 27 skipped (30)
+ Test Files  1 passed (1)
+== firefox card-variant:  M packages/material-x/src/card/styles/interactive/main.styles.css 
+exit 1
+      Tests  2 failed | 28 passed (30)
+ FAIL  |browser/firefox (firefox)| tests/default-keywords.browser.test.ts:549 > mx-button-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ FAIL  |browser/firefox (firefox)| tests/default-keywords.browser.test.ts:549 > mx-link-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ Test Files  1 failed (1)
+== firefox card-variant-oldfile:  M packages/material-x/src/card/styles/interactive/main.styles.css  M packages/material-x/tests/default-keywords.browser.test.ts 
+exit 0
+      Tests  3 passed | 27 skipped (30)
+ Test Files  1 passed (1)
+== webkit card-variant:  M packages/material-x/src/card/styles/interactive/main.styles.css 
+exit 1
+      Tests  2 failed | 28 passed (30)
+ FAIL  |browser/webkit (webkit)| tests/default-keywords.browser.test.ts:549 > mx-button-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ FAIL  |browser/webkit (webkit)| tests/default-keywords.browser.test.ts:549 > mx-link-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ Test Files  1 failed (1)
+== webkit card-variant-oldfile:  M packages/material-x/src/card/styles/interactive/main.styles.css  M packages/material-x/tests/default-keywords.browser.test.ts 
+exit 0
+      Tests  3 passed | 27 skipped (30)
+ Test Files  1 passed (1)
+== end:
+
+######## What the visual rows' 16px frame leaves out, in Chromium
+# ../probes/frame-cut-compare.ts.txt on the log of the run "cut", with @blazediff/core 1.10.0, threshold 0.01 and includeAA true, the visual project's options.
+# Each toolbar has four empty icon buttons and an empty FAB, so it is narrower than the one in the visual rows. "same" is the toolbar's own shadow:
+# LAYERS standard 0 3px 4.2px 0 color(srgb 0 0 0 / 0.2), 0 4.5px 4.5px 0 color(srgb 0 0 0 / 0.14), 0 9px 12px 0 color(srgb 0 0 0 / 0.12) background rgb(255, 255, 255)
+standard: 196x96 in the 16px frame; darkest channel outside it 253; pixels counted when the shadow outside it is removed: 0
+  standard, no umbra: 1134 counted in the 16px frame, 1134 in a 40px one
+  standard, no penumbra: 1220 counted in the 16px frame, 1220 in a 40px one
+  standard, no ambient: 2628 counted in the 16px frame, 2628 in a 40px one
+  standard, ambient 1px lower: 23 counted in the 16px frame, 23 in a 40px one
+  standard, ambient 0.5px lower: 11 counted in the 16px frame, 11 in a 40px one
+  standard, ambient blur +1px: 12 counted in the 16px frame, 12 in a 40px one
+  standard, ambient blur +2px: 16 counted in the 16px frame, 16 in a 40px one
+  standard, ambient blur +4px: 219 counted in the 16px frame, 273 in a 40px one
+  standard, ambient alpha x0.9: 170 counted in the 16px frame, 170 in a 40px one
+  standard, ambient alpha x0.8: 1408 counted in the 16px frame, 1408 in a 40px one
+  standard, every layer x1.1: 966 counted in the 16px frame, 966 in a 40px one
+  standard, a fourth layer, 14px down, blur 12px: 2774 counted in the 16px frame, 3200 in a 40px one
+vibrant: 196x96 in the 16px frame; darkest channel outside it 253; pixels counted when the shadow outside it is removed: 0
+  vibrant, no umbra: 1137 counted in the 16px frame, 1137 in a 40px one
+  vibrant, no penumbra: 1222 counted in the 16px frame, 1222 in a 40px one
+  vibrant, no ambient: 2629 counted in the 16px frame, 2629 in a 40px one
+  vibrant, ambient 1px lower: 23 counted in the 16px frame, 23 in a 40px one
+  vibrant, ambient 0.5px lower: 11 counted in the 16px frame, 11 in a 40px one
+  vibrant, ambient blur +1px: 12 counted in the 16px frame, 12 in a 40px one
+  vibrant, ambient blur +2px: 16 counted in the 16px frame, 16 in a 40px one
+  vibrant, ambient blur +4px: 219 counted in the 16px frame, 273 in a 40px one
+  vibrant, ambient alpha x0.9: 170 counted in the 16px frame, 170 in a 40px one
+  vibrant, ambient alpha x0.8: 1406 counted in the 16px frame, 1406 in a 40px one
+  vibrant, every layer x1.1: 966 counted in the 16px frame, 966 in a 40px one
+  vibrant, a fourth layer, 14px down, blur 12px: 2774 counted in the 16px frame, 3200 in a 40px one
+vertical: 96x196 in the 16px frame; darkest channel outside it 255; pixels counted when the shadow outside it is removed: 0
+  vertical, no umbra: 1123 counted in the 16px frame, 1123 in a 40px one
+  vertical, no penumbra: 1089 counted in the 16px frame, 1089 in a 40px one
+  vertical, no ambient: 2367 counted in the 16px frame, 2367 in a 40px one
+  vertical, ambient 1px lower: 6 counted in the 16px frame, 6 in a 40px one
+  vertical, ambient 0.5px lower: 3 counted in the 16px frame, 3 in a 40px one
+  vertical, ambient blur +1px: 3 counted in the 16px frame, 3 in a 40px one
+  vertical, ambient blur +2px: 1 counted in the 16px frame, 1 in a 40px one
+  vertical, ambient blur +4px: 331 counted in the 16px frame, 331 in a 40px one
+  vertical, ambient alpha x0.9: 69 counted in the 16px frame, 69 in a 40px one
+  vertical, ambient alpha x0.8: 862 counted in the 16px frame, 862 in a 40px one
+  vertical, every layer x1.1: 343 counted in the 16px frame, 343 in a 40px one
+  vertical, a fourth layer, 14px down, blur 12px: 2521 counted in the 16px frame, 2521 in a 40px one
+rtl: 196x96 in the 16px frame; darkest channel outside it 253; pixels counted when the shadow outside it is removed: 0
+  rtl, no umbra: 1135 counted in the 16px frame, 1135 in a 40px one
+  rtl, no penumbra: 1221 counted in the 16px frame, 1221 in a 40px one
+  rtl, no ambient: 2627 counted in the 16px frame, 2627 in a 40px one
+  rtl, ambient 1px lower: 22 counted in the 16px frame, 22 in a 40px one
+  rtl, ambient 0.5px lower: 10 counted in the 16px frame, 10 in a 40px one
+  rtl, ambient blur +1px: 11 counted in the 16px frame, 11 in a 40px one
+  rtl, ambient blur +2px: 17 counted in the 16px frame, 17 in a 40px one
+  rtl, ambient blur +4px: 219 counted in the 16px frame, 273 in a 40px one
+  rtl, ambient alpha x0.9: 170 counted in the 16px frame, 170 in a 40px one
+  rtl, ambient alpha x0.8: 1408 counted in the 16px frame, 1408 in a 40px one
+  rtl, every layer x1.1: 967 counted in the 16px frame, 967 in a 40px one
+  rtl, a fourth layer, 14px down, blur 12px: 2775 counted in the 16px frame, 3201 in a 40px one

@@ -1,0 +1,103 @@
+# probes/types-after-default.ts.txt after the repair: "main" is ed73d0c24, "now" is 23df14ebb. rolldown 1.3.2 and tsc 7.0.2. The implementer, 2026-12-23.
+types, default | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+types, default | tuple/array | tsc types/index.d.ts
+    main: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+default, types | tuple/array | tsc types/index.d.ts
+    main: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types, no subpath | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+default, types, no subpath | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+import{default, types} | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+import{default, types} | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+import{default}, types | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+import{default}, types | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default{import}, types | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+default{import}, types | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types{import} | array/call | tsc types/index.d.ts
+    main: FAILS Build failed with 1 error: TypeError: The "path" argument must be of type string. Received an instance of Ob
+    now: builds ["base","named"]
+default, types{import} | tuple/array | tsc types/index.d.ts
+    main: FAILS Build failed with 1 error: TypeError: The "path" argument must be of type string. Received an instance of Ob
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+pattern default, types | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+pattern default, types | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+array [default, types] | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+array [default, types] | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+array [js, {types}] | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+array [js, {types}] | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types, .d.ts beside | array/call | tsc dist/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+default, types, .d.ts beside | tuple/array | tsc dist/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at dist/index.d.ts:2:3
+two subpaths, both default first | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+two subpaths, both default first | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+two subpaths, the other types first | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+two subpaths, the other types first | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+relative, default first | array/call | tsc (relative)
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+relative, default first | tuple/array | tsc (relative)
+    main: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+relative, import first | array/call | tsc (relative)
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: builds ["base","named"]
+relative, import first | tuple/array | tsc (relative)
+    main: builds ["base","named"]
+    now: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+versioned, default | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+versioned, default | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]
+default, versioned | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    now: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+default, versioned | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    now: builds ["base","named"]

@@ -1,0 +1,170 @@
+# The mutations of the recheck of RD-234, each a diff of packages/material-x/src/list/ListInteractiveItemCore.ts at 6cf5f6d39, applied alone.
+
+#### 00 cancelled whatever takes focus there
+@@ -199,3 +199,3 @@
+       ) {
+-        passOverTarget();
++        event.preventDefault();
+       } else {
+
+#### 01 list without a[href]
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'button,input,select,textarea,summary,[tabindex],:read-write';
+
+#### 02 list without button
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],input,select,textarea,summary,[tabindex],:read-write';
+
+#### 03 list without input
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,select,textarea,summary,[tabindex],:read-write';
+
+#### 04 list without select
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,textarea,summary,[tabindex],:read-write';
+
+#### 05 list without textarea
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,summary,[tabindex],:read-write';
+
+#### 06 list without summary
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,textarea,[tabindex],:read-write';
+
+#### 07 list without [tabindex]
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,textarea,summary,:read-write';
+
+#### 08 list without :read-write
+@@ -53,3 +53,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,textarea,summary,[tabindex]';
+
+#### 09 list without a root that delegates focus
+@@ -196,3 +196,3 @@
+             !node.matches(':disabled,[disabled]') &&
+-            (node.matches(FOCUSABLE) || node.shadowRoot?.delegatesFocus),
++            node.matches(FOCUSABLE),
+         )
+
+#### 10 disabled attribute not read
+@@ -195,3 +195,3 @@
+             // says that it is disabled.
+-            !node.matches(':disabled,[disabled]') &&
++            !node.matches(':disabled') &&
+             (node.matches(FOCUSABLE) || node.shadowRoot?.delegatesFocus),
+
+#### 11 only the disabled attribute read, not :disabled
+@@ -195,3 +195,3 @@
+             // says that it is disabled.
+-            !node.matches(':disabled,[disabled]') &&
++            !node.matches('[disabled]') &&
+             (node.matches(FOCUSABLE) || node.shadowRoot?.delegatesFocus),
+
+#### 12 native element not inert in the pointerdown branch
+@@ -199,3 +199,3 @@
+       ) {
+-        passOverTarget();
++        
+       } else {
+
+#### 13 native element inert for every press
+@@ -166,3 +166,3 @@
+         event.preventDefault();
+-      } else if (event.composedPath().includes(actions)) {
++      } else {
+         passOverTarget();
+
+#### 14 something disabled looked for in the whole path
+@@ -183,3 +183,2 @@
+       const elements = path
+-        .slice(0, Math.max(0, path.indexOf(actions)))
+         .filter((node) => node instanceof Element);
+
+#### 15 Math.max left out
+@@ -183,3 +183,3 @@
+       const elements = path
+-        .slice(0, Math.max(0, path.indexOf(actions)))
++        .slice(0, path.indexOf(actions))
+         .filter((node) => node instanceof Element);
+
+#### 16 fieldset not left out
+@@ -186,3 +186,3 @@
+ 
+-      if (!elements.some((node) => node.matches(':disabled:not(fieldset)'))) {
++      if (!elements.some((node) => node.matches(':disabled'))) {
+         return;
+
+#### 17 disabled control not cancelled
+@@ -201,3 +201,3 @@
+       } else {
+-        event.preventDefault();
++        
+       }
+
+#### 18 every pointerdown in actions cancelled
+@@ -182,2 +182,3 @@
+       const path = event.composedPath();
++      if (path.includes(actions)) { event.preventDefault(); return; }
+       const elements = path
+
+#### 19 native element never inert
+@@ -151,3 +151,2 @@
+   const passOverTarget = () => {
+-    target.inert = true;
+     setTimeout(() => {
+
+#### 20 native element left inert
+@@ -153,3 +153,2 @@
+     setTimeout(() => {
+-      target.inert = false;
+     });
+
+#### 21 inert ends in a microtask
+@@ -152,3 +152,3 @@
+     target.inert = true;
+-    setTimeout(() => {
++    queueMicrotask(() => {
+       target.inert = false;
+
+#### 22 mousedown not in capture
+@@ -170,3 +170,2 @@
+     },
+-    { capture: true },
+   );
+
+#### 23 pointerdown not in capture
+@@ -204,3 +204,2 @@
+     },
+-    { capture: true },
+   );
+
+#### 24 a given click taken whatever its target
+@@ -214,4 +214,4 @@
+       if (
+-        ((event.isTrusted && event.detail > 0) || isGivenClick(event)) &&
+-        isOnSpace(event)
++        isGivenClick(event) ||
++        (event.isTrusted && event.detail > 0 && isOnSpace(event))
+       ) {
+
+#### 25 the space's mousedown not cancelled
+@@ -165,3 +165,2 @@
+       if (isOnSpace(event)) {
+-        event.preventDefault();
+       } else if (event.composedPath().includes(actions)) {

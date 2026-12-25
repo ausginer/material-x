@@ -67,10 +67,12 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
-/* A card: its icon beside its title, summary and links. */
+/* A card: its icon beside its title, summary and links. A card that is taller
+ * than its content, as beside a longer one, keeps the rows at their heights. */
 .roadmap-card {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
   column-gap: 16px;
   block-size: 100%;
   box-sizing: border-box;

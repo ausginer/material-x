@@ -1,0 +1,47 @@
+/** Writes the owner's five pictures of Home, from the built site, into the directory that is the first argument. */
+import {
+  DIST,
+  launchBrowser,
+  openPage,
+  waitForChrome,
+} from '../../../packages/site/tests/support/site.ts';
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+
+const [directory] = process.argv.slice(2);
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+
+for (const [name, width, height, colorScheme, isRecoloured] of [
+  ['desktop-light', 1440, 1000, 'light', false],
+  ['desktop-dark', 1440, 1000, 'dark', false],
+  ['phone-light', 412, 915, 'light', false],
+  ['phone-dark', 412, 915, 'dark', false],
+  ['desktop-light-blue-vibrant', 1440, 1000, 'light', true],
+] as const) {
+  const page = await openPage(browser, {
+    viewport: { width, height },
+    colorScheme,
+  });
+  await page.goto(server.url);
+  await waitForChrome(page);
+
+  if (isRecoloured) {
+    await page.locator('.recolour input[value="blue"]').click();
+    await page.locator('.recolour').getByText('Vibrant').click();
+    await page.mouse.move(0, 0);
+  }
+
+  // The components' transitions end.
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: `${directory}/${name}.png` });
+  const fonts = await page.evaluate(() =>
+    [...document.fonts]
+      .filter(({ status }) => status === 'loaded')
+      .map(({ family }) => family),
+  );
+  process.stdout.write(
+    `${name}: loaded ${[...new Set(fonts)].join(', ')}\n`,
+  );
+  await page.context().close();
+}
+
+await Promise.all([browser.close(), server.close()]);
