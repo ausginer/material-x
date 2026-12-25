@@ -1,0 +1,46 @@
+Readings of the recheck of #1064 after its merge of main, 2026-12-25, at 182957953, in a worktree of its own. One engine at a time in this review. Other sessions ran on the machine at the same time.
+
+## Affected files, unmutated, Chromium
+circular-progress-indicator.browser, .spec.browser, -a11y.browser, progress-indicator-upgrade.browser, circular-template.node, reduced-motion.browser, reduced-motion-document.browser, reduced-motion.node, axe.browser, traits-baseline.browser
+Test Files 10 passed (10), Tests 414 passed (414)
+
+## Mutations of hooks/useArcShape.ts, circular-progress-indicator.browser.test.ts (55 rows)
+M1 no append.
+  chromium, firefox: 3 failed, 52 passed. The three are, in "changes of the shape in one task":
+    should draw the whole wave when the progress passes 0.1 in the task of the connection (#1058)
+    should draw the whole wave when wavy is set in the task of the connection (#1058)
+    should draw the whole wave when the progress passes 0.95 and returns in one task (#1058)
+  webkit: 0 failed, 54 passed, 1 skipped.
+M2 arc.append(grow) in place of arc.append(animate).
+  chromium, firefox: 1 failed: "should draw the ring when the progress passes 0.95 in the task of the connection (#1058)".
+  webkit: 1 failed: "should start a change back from the current wave".
+
+## probes/review-1064, fuzz: 160 rounds (53 due the wave, 107 the ring)
+merged code: chromium 0 wrong, firefox 0 wrong, webkit 0 wrong
+M1:          chromium 26 wrong
+
+## probes/review-1064-reduced, fuzz under reduced motion: 100 rounds (30 due the wave, 70 the ring)
+merged code: chromium 0 wrong, firefox 0 wrong, webkit 0 wrong
+
+## probes/review-1064, reconnect on the running clock
+each engine: 0.5 0.97 out 0.5: wave | wave | wave;  0.97 0.5 out 0.97: ring | ring | ring;  0.5 0.97 out 0.97: ring | ring | ring
+
+## Lint and format of hooks/useArcShape.ts
+no report
+
+## CI, run 51791655074 on 182957953, attempt 1: success
+chromium: Test Files 414 passed (414), Tests 16335 passed | 36 skipped
+firefox:  Test Files 289 passed | 4 skipped (293), Tests 12499 passed | 12 expected fail | 556 skipped
+webkit:   Test Files 288 passed | 5 skipped (293), Tests 12262 passed | 801 skipped
+File (tests)                                    firefox       webkit
+circular-progress-indicator.browser             55 pass       54 pass, 1 skipped
+circular-progress-indicator.spec.browser        32 pass       30 pass, 2 skipped
+circular-progress-indicator-a11y.browser        5 pass, 2 sk. 5 pass, 2 skipped
+progress-indicator-upgrade.browser              6 pass        6 pass
+reduced-motion.browser                          95 pass       95 pass
+reduced-motion-document.browser                 42 pass       42 pass
+traits-baseline.browser                         1 pass        1 pass
+axe.browser                                     164 skipped   164 skipped
+
+## CI's size report on #1064, Brotli
+entry 3773 -> 3772, complete 57488 -> 57396
