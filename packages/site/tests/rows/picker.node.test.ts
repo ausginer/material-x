@@ -531,6 +531,8 @@ declare global {
   interface Window {
     /** The popover's transitions as its opening started them, held. */
     __opening?: readonly CSSTransition[];
+    /** The palette icon's `aria-expanded` at the opening's `toggle` event. */
+    __openingExpanded?: string | null;
     /** What `holdClosing` read as the popover closed. */
     __closing?: Closing;
   }
@@ -547,7 +549,9 @@ type Closing = Readonly<{
 
 /**
  * Holds the popover's transitions at the start of its next opening. The
- * opening focuses a swatch in the call that shows the popover.
+ * opening focuses a swatch in the call that shows the popover. The read of
+ * `aria-expanded` is in a `toggle` listener that runs after the palette
+ * icon's.
  */
 async function holdOpening(page: Page): Promise<void> {
   await page.locator('#picker').evaluate((popover) => {
@@ -559,6 +563,15 @@ async function holdOpening(page: Page): Promise<void> {
         for (const transition of window.__opening) {
           transition.pause();
         }
+      },
+      { once: true },
+    );
+    popover.addEventListener(
+      'toggle',
+      () => {
+        window.__openingExpanded = document
+          .querySelector('.palette')!
+          .getAttribute('aria-expanded');
       },
       { once: true },
     );
@@ -626,6 +639,12 @@ function readOpening(page: Page) {
         effect!.getTiming().duration,
       ]),
     );
+    const easings = Object.fromEntries(
+      transitions.map(({ transitionProperty, effect }) => [
+        transitionProperty,
+        effect!.getTiming().easing,
+      ]),
+    );
     const start = readAt(0);
     const middle = readAt(50);
 
@@ -633,8 +652,28 @@ function readOpening(page: Page) {
       transition.finish();
     }
 
-    return { durations, start, middle, end: read() };
+    return { durations, easings, start, middle, end: read() };
   });
+}
+
+/**
+ * tproc's curves of the opening, by property, as the engine reports them. An
+ * engine can report a curve's numbers with fewer digits than tproc has.
+ */
+function readExpectedEasings(page: Page): Promise<Record<string, string>> {
+  return page.evaluate(
+    (easings) =>
+      Object.fromEntries(
+        Object.entries(easings).map(([property, easing]) => [
+          property,
+          new KeyframeEffect(null, null, { easing }).getTiming().easing!,
+        ]),
+      ),
+    {
+      opacity: motion['expressive.fast-effects'],
+      scale: motion['expressive.fast-spatial'],
+    },
+  );
 }
 
 const FADE = Number.parseFloat(motion['expressive.fast-effects.duration']);
@@ -645,16 +684,18 @@ describe('SM3: the opening', () => {
     { width: 1280, left: null, right: 1264 },
     { width: 400, left: 0, right: 400 },
   ]) {
-    it(`should fade in and grow from its top edge at ${width}px`, async () => {
+    it(`should fade in and grow from its top edge, on tproc's springs, at ${width}px`, async () => {
       await withPage(
         await open({ context: { viewport: { width, height: 800 } } }),
         async (page) => {
           await holdOpening(page);
           await openPicker(page);
 
-          const { durations, start, middle, end } = await readOpening(page);
+          const { durations, easings, start, middle, end } =
+            await readOpening(page);
 
           expect(durations).toEqual({ opacity: FADE, scale: GROWTH });
+          expect(easings).toEqual(await readExpectedEasings(page));
           expect(start.opacity).toBe('0');
           expect(start.height / end.height).toBeCloseTo(0.8, 3);
           expect(Number(middle.opacity)).toBeGreaterThan(0);
@@ -676,6 +717,18 @@ describe('SM3: the opening', () => {
       );
     });
   }
+
+  it('should set aria-expanded without waiting for the motion', async () => {
+    await withPage(await open(), async (page) => {
+      await holdOpening(page);
+      await openPicker(page);
+      await page.waitForFunction(() => window.__openingExpanded !== undefined);
+
+      await expect(page.evaluate(() => window.__openingExpanded)).resolves.toBe(
+        'true',
+      );
+    });
+  });
 });
 
 describe('SM4: reduced motion', () => {
