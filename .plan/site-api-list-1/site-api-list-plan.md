@@ -2,6 +2,8 @@
 
 **Status: decided as [`repo:RD-242`](../decisions/RD-242.md), with no question open.** Written by the architect on 2026-12-24, on the coordinator's task for #1080, on `repo/site-api-list-1` from `origin/main` at `d1589f5ee`. The implementer continues on this branch, and the plan and its implementation share one pull request.
 
+**Amended 2026-12-25 by the architect,** on the [feature proof](../reviews/site-api-list-1/feature-proof-claude.md) of #1089. For `reviewer-1`, _Approach_ says what Storybook's _Reference/API_ page tells a reader of each source. For `reviewer-2`, _Rows_ says that no row reads the heading's smaller size, and why.
+
 ## What a visitor sees change
 
 - **_API_ in the top bar or the footer** opens a page with the site's bar, rail, colours and fonts, in place of an unstyled list. It has three cards: material-x, core and box-quad.
@@ -25,7 +27,7 @@
 - **The icons are ones that the icon font holds,** such as `widgets`, `extension` and `data_object`, so the unit doesn't write the font.
 - **`navigationLinks`** goes into the `typedoc.json` of core, box-quad and drag, whose section then has it from its first day. The address is `/material-x/api/`, because Typedoc writes the option's text unchanged on pages at every depth, so a relative address can't work.
 - **`docs-api.ts` is deleted,** with its two calls in the `Justfile` and the comments that name it. `docs-dev` then has no list at `/api/`, and its Storybook links each section directly.
-- **`api.mdx`** links the component pages for material-x, and no longer says that a section is reserved or that Storybook is the canonical reference.
+- **`api.mdx`** links the component pages for material-x, and no longer says that a section is reserved or that Storybook is the canonical reference. It says of each source only what that source has: the component pages have a playground, tokens, accessibility notes and, on some, variants, and Storybook's pages have the tables of each element's attributes, slots, CSS parts, CSS custom properties and events. The second sentence of `/api/` stays general, because each component page links Storybook.
 
 ## Rows
 
@@ -40,6 +42,8 @@
 - **AL1:** one card removed; a card's address changed.
 - **AL2:** the page without its section.
 - **AL3:** the script's present pattern for the sections kept; box-quad taken out of `docs-build`'s project list; `navigationLinks` taken out of one `typedoc.json`.
+
+**No row reads the heading's smaller size under 600px.** At the display size in a 320px window, _reference_ passes the heading's box by 11px in Chromium and Firefox, and fits it in WebKit ([proof](../reviews/site-api-list-1/feature-proof-claude.md)). The page's margin there is 24px, so the word stays in the window, nothing is cut and nothing scrolls. The rule keeps the margin even, which is a matter of looks. A row for it would measure a word in one font, would find nothing in WebKit, and would guard no property of `RD-242`. AL1's rows at 320px read only that nothing scrolls sideways, with the rule or without it.
 
 **A feature proof is asked for,** because the unit changes what the gate checks.
 
