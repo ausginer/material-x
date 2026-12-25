@@ -1,0 +1,88 @@
+// Whose declarations the plugin reads when the build takes an import to another package than the one that is installed under
+// the import's name (#1002, fp-7 of the recheck of #1024 at 71293140d).
+// Run from the repository's root, with core and the plugins built: copy this file there as a .ts file, and run it with node.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { BUILDS, builtFile } from './packages/vite-traits-plugin/tests/builds.ts';
+import { viteTraitsPlugin } from './packages/vite-traits-plugin/src/plugin.ts';
+
+const ARRAY = 'readonly string[]';
+const TUPLE = 'readonly [string]';
+const J = (value: string): string => `export class Base { static names = ${value}; }\n`;
+const dts = (type: string): string => `export declare class Base { static readonly names: ${type}; }\n`;
+type Files = Record<string, string>;
+const pkg = (dir: string, type: string | undefined, fields: object = { exports: { '.': { types: './types/index.d.ts', default: './dist/index.js' } } }, value = `['${dir.slice(dir.lastIndexOf('/') + 1)}']`): Files => ({
+  [`${dir}/package.json`]: JSON.stringify({ name: dir.slice(dir.lastIndexOf('node_modules/') + 13), version: '1.0.0', type: 'module', ...fields }),
+  [`${dir}/dist/index.js`]: J(value),
+  ...(type ? { [`${dir}/types/index.d.ts`]: dts(type) } : {}),
+});
+const N = 'node_modules/';
+const FOO = `import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from 'pkg';
+const Bound = bound<object>();
+@trait
+class Named extends Bound { static readonly names: readonly string[] = ['named']; }
+const FooBase: Composed<typeof Base, [typeof Named]> = compose(Base);
+export class Foo extends FooBase {}
+`;
+const AFTER = { exports: { '.': { default: './dist/index.js', types: './types/index.d.ts' } } };
+const MAIN = { main: './dist/index.js', types: './types/index.d.ts' };
+/** The files, and what `pkg` is resolved to when it isn't itself. */
+const cases: Record<string, readonly [files: Files, to: string | undefined]> = {
+  'the other declares an array': [{ ...pkg(N + 'pkg', TUPLE), ...pkg(N + 'other', ARRAY) }, 'other'],
+  'the other declares a tuple': [{ ...pkg(N + 'pkg', ARRAY), ...pkg(N + 'other', TUPLE) }, 'other'],
+  'an array, types after default': [{ ...pkg(N + 'pkg', TUPLE), ...pkg(N + 'other', ARRAY, AFTER) }, 'other'],
+  'a tuple, types after default': [{ ...pkg(N + 'pkg', ARRAY), ...pkg(N + 'other', TUPLE, AFTER) }, 'other'],
+  'a tuple, main and types': [{ ...pkg(N + 'pkg', ARRAY), ...pkg(N + 'other', TUPLE, MAIN) }, 'other'],
+  'an array that only the declarations give, main and types': [{ ...pkg(N + 'pkg', ARRAY), ...pkg(N + 'other', ARRAY, MAIN, "(() => ['other'])()") }, 'other'],
+  'another copy of the package, which declares an array': [{ ...pkg(N + 'pkg', TUPLE), ...pkg(N + 'x/node_modules/pkg', ARRAY, undefined, "['copy']") }, 'copy'],
+  'another copy of the package, which declares a tuple': [{ ...pkg(N + 'pkg', ARRAY), ...pkg(N + 'x/node_modules/pkg', TUPLE, undefined, "['copy']") }, 'copy'],
+  'another module of the package, which declares an array': [{ ...pkg(N + 'pkg', TUPLE, { exports: { '.': { types: './types/index.d.ts', default: './dist/index.js' }, './lite': { types: './types/lite.d.ts', default: './dist/lite.js' } } }), [N + 'pkg/dist/lite.js']: J("['lite']"), [N + 'pkg/types/lite.d.ts']: dts(ARRAY) }, 'pkg/lite'],
+  'a tuple, main and types, pkg not installed': [pkg(N + 'other', TUPLE, MAIN), 'other'],
+  'a tuple, scoped': [{ ...pkg(N + 'pkg', ARRAY), ...pkg(N + '@s/other', TUPLE) }, '@s/other'],
+  'no alias, an array': [pkg(N + 'pkg', ARRAY), undefined],
+  'no alias, a tuple': [pkg(N + 'pkg', TUPLE), undefined],
+  'no alias, a tuple under @types': [{ ...pkg(N + 'pkg', undefined, { main: './dist/index.js' }), ...pkg(N + '@types/pkg', TUPLE, { types: './types/index.d.ts' }) }, undefined],
+  'no alias, a tuple, main, module and types': [{ ...pkg(N + 'pkg', TUPLE, { ...MAIN, main: './dist/index.cjs', module: './dist/index.js' }), [N + 'pkg/dist/index.cjs']: '' }, undefined],
+  'no alias, a tuple, installed under another name': [{ ...pkg(N + 'pkg', TUPLE, { name: 'real', exports: { '.': { types: './types/index.d.ts', default: './dist/index.js' } } }) }, undefined],
+};
+const report = async (files: Files, run: (dir: string) => Promise<unknown>): Promise<string> => {
+  const dir = await mkdtemp(join(import.meta.dirname, 'packages/vite-traits-plugin/tests/fixtures/gen-'));
+  try {
+    for (const [path, text] of Object.entries({ 'package.json': '{"type":"module"}', 'foo.ts': FOO, ...files })) {
+      await mkdir(dirname(join(dir, path)), { recursive: true });
+      await writeFile(join(dir, path), text);
+    }
+    await run(dir);
+    const { Foo } = await import(pathToFileURL(await builtFile(join(dir, 'out'))).href);
+    return JSON.stringify(Foo.names);
+  } catch (error) {
+    const text = String((error as Error).message);
+    return /trait-flattener \([\w-]+\): [^\n]*/.exec(text)?.[0].replaceAll(dir, '') ?? text.slice(0, 200);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+};
+for (const [name, [files, to]] of Object.entries(cases)) {
+  console.log(name);
+  for (const [host, build] of Object.entries(BUILDS)) {
+    const alias = {
+      name: 'alias',
+      resolveId: { order: 'pre' as const, handler(this: any, id: string, importer: string | undefined) {
+        return !to || id !== 'pkg' ? null
+          : to === 'copy' ? this.resolve('pkg', join(dirname(importer!), N, 'x/index.js'), { skipSelf: true })
+          : this.resolve(to, importer, { skipSelf: true });
+      } },
+    };
+    console.log(`  ${host.padEnd(9)}${await report(files, (dir) => build(join(dir, 'foo.ts'), join(dir, 'out'), [alias, viteTraitsPlugin()] as any))}`);
+  }
+}
+// The project's `paths` alone, which rolldown and tsdown read themselves.
+for (const [name, a, b] of [['an array', TUPLE, ARRAY], ['a tuple', ARRAY, TUPLE]] as const) {
+  console.log(`paths alone, the other declares ${name}`);
+  const files = { ...pkg(N + 'pkg', a), ...pkg(N + 'other', b, { main: './index.js', types: './index.d.ts' }), [N + 'other/index.js']: J("['other']"), [N + 'other/index.d.ts']: dts(b), 'tsconfig.json': JSON.stringify({ compilerOptions: { module: 'esnext', moduleResolution: 'bundler', target: 'esnext', paths: { pkg: ['./node_modules/other'] } } }) };
+  for (const host of ['rolldown', 'tsdown'] as const) {
+    console.log(`  ${host.padEnd(9)}${await report(files, (dir) => BUILDS[host](join(dir, 'foo.ts'), join(dir, 'out'), [viteTraitsPlugin()] as any, join(dir, 'tsconfig.json')))}`);
+  }
+}

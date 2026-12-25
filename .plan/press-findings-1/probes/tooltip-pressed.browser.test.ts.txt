@@ -1,0 +1,73 @@
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+
+const out: string[] = ['===== ' + server.browser + ' ====='];
+const log = (...a: unknown[]) => out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); };
+const save = () => commands.writeFile('__probe__/tooltip-' + server.browser + '.txt', out.join('\n') + '\n');
+// Reads a tooltip whose anchor is pressed, before and after the 250 ms of the hover.
+const MENU = '<mx-menu id="m"><mx-menu-item>Edit</mx-menu-item><mx-menu-item>Share</mx-menu-item></mx-menu>';
+const BUTTON = '<button id="b" popovertarget="m">Actions</button>';
+const PLAIN = '<button id="b">Save</button>';
+let clicks = 0;
+async function render(anchor: string, extra = '', tag = 'mx-tooltip', top = 300) {
+  document.body.innerHTML = '<button id="away" style="position:fixed;left:900px;top:600px">away</button><' + tag + ' style="position:fixed;left:150px;top:' + top + 'px">' + anchor + '<span slot="supporting-text">Tip text of it</span></' + tag + '>' + extra;
+  clicks = 0; $('#b').addEventListener('click', () => { clicks++; });
+  await commands.pointerMove(1000, 500, 1); await wait(60);
+}
+const host = () => $('mx-tooltip, mx-rich-tooltip');
+const pop = () => $('mx-tooltip, mx-rich-tooltip').shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+const tip = () => pop().matches(':popover-open');
+const menuOpen = () => $('#m').matches(':popover-open');
+const centre = (el: Element) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] as const; };
+const reset = async () => { await commands.pointerRelease().catch(() => {}); await commands.pointerMove(1000, 500, 1); await userEvent.keyboard('{Escape}{Escape}'); document.body.replaceChildren(); await wait(50); };
+const hover = async (el: Element) => { await commands.pointerMove(...centre(el), 1); };
+const away = () => commands.pointerMove(1000, 500, 1);
+const overlap = () => { const a = pop().getBoundingClientRect(); const b = $('#m').getBoundingClientRect(); return Math.round(Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))) + 'px of its height'; };
+
+for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) it('1 a plain button pressed: ' + tag, async () => {
+  await render(PLAIN, '', tag); await press(...centre(host())); log('##', tag, '1 pressed at once: tip', tip(), 'clicks', clicks); await wait(500); log('500 ms later: tip', tip());
+  await away(); await wait(100); await hover(host()); await wait(400); log('away and back, 400 ms: tip', tip()); await reset();
+  await render(PLAIN, '', tag); await hover(host()); await wait(400); log('## 1b shown by the hover: tip', tip()); await press(...centre(host())); await wait(50); log('pressed: tip', tip()); await wait(600); log('600 ms later, the pointer unmoved: tip', tip());
+  await commands.pointerMove(centre(host())[0] + 4, centre(host())[1] + 2, 2); await wait(400); log('moved inside the button, 400 ms: tip', tip()); await reset(); await save();
+});
+for (const top of [300, 8]) it('2 a button with popovertarget at top ' + top, async () => {
+  await render(BUTTON, MENU, 'mx-tooltip', top); await press(...centre(host())); log('## 2 top', String(top), 'pressed at once: menu', menuOpen(), 'tip', tip()); await wait(600); log('600 ms later: menu', menuOpen(), 'tip', tip(), tip() ? 'over the menu by ' + overlap() : '');
+  await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: menu', menuOpen(), 'tip', tip()); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 2: menu', menuOpen(), 'tip', tip()); await reset(); await save();
+});
+it('3 shown by the hover, then the press opens the menu, and the pointer leaves and comes back', async () => {
+  await render(BUTTON, MENU); await hover(host()); await wait(400); await press(...centre(host())); await wait(400); log('## 3 menu', menuOpen(), 'tip', tip());
+  await away(); await wait(100); await hover(host()); await wait(400); log('away and back: menu', menuOpen(), 'tip', tip()); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: menu', menuOpen(), 'tip', tip()); await reset(); await save();
+});
+it('4 a package button whose click shows the menu', async () => {
+  await render('<mx-icon-button id="b" aria-label="More"><mx-icon>more_vert</mx-icon></mx-icon-button>', MENU); $('#b').addEventListener('click', () => ($('#m') as any).showPopover({ source: $('#b') }));
+  await press(...centre(host())); await wait(600); log('## 4 mx-icon-button: menu', menuOpen(), 'tip', tip()); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: menu', menuOpen(), 'tip', tip()); await reset(); await save();
+});
+it('5 a press that opens a modal dialog', async () => {
+  await render(PLAIN, '<dialog id="d"><button autofocus>OK</button></dialog>'); $('#b').addEventListener('click', () => $<HTMLDialogElement>('#d').showModal());
+  await press(...centre(host())); await wait(600); log('## 5 dialog', $<HTMLDialogElement>('#d').open, 'tip', tip()); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: dialog', $<HTMLDialogElement>('#d').open, 'tip', tip()); await reset(); await save();
+});
+it('6 a press held for longer than the delay', async () => {
+  await render(BUTTON, MENU); await commands.pointerPress(...centre(host())); await wait(450); log('## 6 held 450 ms: tip', tip()); await commands.pointerRelease(); await wait(400); log('released: menu', menuOpen(), 'tip', tip()); await reset(); await save();
+});
+it('7 the right button, and a pen', async () => {
+  await render(PLAIN); $('#b').addEventListener('contextmenu', (e) => e.preventDefault()); await commands.pointerPress(...centre(host()), 'right'); await commands.pointerRelease('right'); await wait(500); log('## 7 right button: tip', tip()); await reset();
+  if (server.browser === 'chromium') { await render(BUTTON, MENU); const c = centre(host()); await commands.pen('down', ...c); await commands.pen('up', ...c); await wait(500); log('pen: menu', menuOpen(), 'tip', tip()); await reset(); } await save();
+});
+it('8 focus still shows it', async () => {
+  await render(PLAIN); $('#away').focus(); await press(...centre(host())); await wait(500); await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); await wait(30); await userEvent.keyboard('{Tab}'); await wait(100); log('## 8 pressed, then focus by Tab: focused', document.activeElement?.id ?? '', 'tip', tip()); await reset();
+  await render('<mx-text-field id="b"><span slot="label">Name</span></mx-text-field>'); await press(...centre(host())); log('a text field pressed: tip at once', tip()); await wait(500); log('500 ms later', tip()); await reset(); await save();
+});
+it('9 a key opens the menu', async () => {
+  await render(BUTTON, MENU); $('#b').focus(); await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Tab}'); await wait(100); log('## 9 Tab: tip', tip()); await userEvent.keyboard('{Enter}'); await wait(400); log('Enter: menu', menuOpen(), 'tip', tip()); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: menu', menuOpen(), 'tip', tip()); await reset(); await save(); expect(out.length).toBeGreaterThan(3);
+});

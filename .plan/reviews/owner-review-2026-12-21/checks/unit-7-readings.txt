@@ -118,3 +118,82 @@ column adds up to 869 and not to 302.
 
 With useRemovedFocus's find and indexOf as one indexOf, complete is 2 bytes
 smaller minified and 7 in Brotli.
+
+== 5. The recheck at b7b5e810b
+
+Unmutated, in Chromium: 111 files of the behaviour and spec projects, 6524 rows
+passed, 0 failed, 15 skipped. They are tests/{button,button-group,list,switch,fab,
+card,chip,dialog,search,select,tabs,toolbar,core} and the files at the top of
+tests/ for the press target, the form restore, parents and children, the disabled
+fieldset and axe.
+
+Mutations, one engine at a time. A run has several mutations, each aimed at a test
+file of its own. The counts are of the rows that failed, the same rows in Chromium,
+Firefox and WebKit. No row failed that isn't counted here.
+
+run 1, the nine changed test files
+  x1      chip-set.ts: useBackwardKey after useRovingTabindex             2, both new
+  m11     useLinkTreatment.ts: a disabled anchor gets the tabindex        2, both new
+  m12     useConnectedMembers.ts: no onUpdate() after a read              1, new
+  tabs    TabsCore.ts: no updateTabStop() after a read                    2, both new
+  m17     useResultsKeyboard.ts: defaultPrevented isn't read              1, new
+  press   press.ts: the comparison of the two pointer ids removed         1, new
+  cancel  useDialogEvents.ts: no cancel listener                          8
+  s1      useSelectKeyboard.ts: Alt+Space doesn't choose                  1, new
+run 2, the same nine files
+  m6      useRemovedFocus.ts: remove is heard in the bubble phase         1, new
+  close   useDialogEvents.ts: no close listener                           6
+  s9      useSlottedReferences.ts: no slotchange listener on the label    1, new
+run 3, chip-set, select and select-a11y
+  m8      useTabStops.ts: removeonly doesn't move the tab stop            1, new
+  s2      useSelection.ts: no useFormStateRestore                         1, new
+runs 4 to 6, select and select-a11y
+  s13     useSelectKeyboard.ts: metaKey isn't read                        2, both new
+  s16     closed: Alt with Home, End or a character opens                 3, all new
+  s17     open: Alt with a move key or a character moves                  6, all new
+
+The restore, by probes/unit-7-restore.browser.test.ts.txt. A page has the select in
+a form and defines it in a classic script. The page sets value to b, goes to another
+page and comes back, and the markup has no value. So the form must submit nothing.
+Each cell: the form value when the browser calls formStateRestoreCallback, then the
+one at the end without the select's hook. With the hook, the end is always nothing.
+
+                                        Chromium       Firefox        WebKit
+script before the form, two options     b, b           b, nothing     nothing, nothing
+script before the form, no option       b, b           b, b           nothing, nothing
+script after the form, either           nothing twice  nothing twice  nothing twice
+
+A script between the select and the end of the form changes nothing.
+
+== 6. The merge of main, at fabcdbccc, 2026-12-24
+
+The base is main at 458ef2d87. Both ran in scratch worktrees, one engine at a time.
+
+Unmutated, in Chromium:
+  tests/{chip,tooltip,core,dialog,menu,select,button,button-group,tabs,toolbar}
+      75 files, 4351 passed, 8 skipped, 0 failed
+  tests/{list,card,switch,checkbox,search,forced-colors} and, at the top of
+  tests/, reduced-motion*, default-keywords, parent-child*, traits-baseline,
+  manifest-exports, form-state-restore and axe
+      46 files, 2477 passed, 3 failed, axe's 164 rows skipped, at a load of about 50
+      the 3 are rows of list/sortable-list.spec: an opacity of 0.03 to 0.06, not 0.1
+      list/sortable-list.spec alone: 41 passed. axe alone: 164 passed
+  core: 33 files, 573 passed
+
+probes/unit-7-registrations, main against fabcdbccc, 57 elements:
+  476 groups of one target, event type and phase, 34 of them with several listeners.
+  Each group has the same number of listeners, in the same order.
+  The slider's disconnected and formDisabled differ as in section 3. The attribute
+  callbacks of the input chip and the slider are one more each, because a hook has
+  its own useAttributes.
+
+Mutations. Run A has the first three, on chip, chip-set, tooltip, rich-tooltip and
+tooltip-description. Run B has the last, on chip.
+                                                       chromium firefox webkit
+  input-chip.ts: usePressParts after useChipActions          13      13     13
+  useTabStops.ts: removeonly doesn't move the tab stop        1       1      1
+  useTooltipBehavior.ts: no anchorObserver.observe            4       4      4
+  input-chip.ts: useARIA in place of useButtonARIA            7       5      5
+The same rows fail in each engine. The two that only Chromium runs are "should
+describe the first button of mx-input-chip" and "of a remove-only mx-input-chip by
+the text of a tooltip around it".

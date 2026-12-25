@@ -1,0 +1,64 @@
+Read 2026-12-22 at a920c7061 with probes/closed-box.browser.test.ts.txt, run as the other probe. main: src/tabs of 55f1570bb. Three runs each.
+
+SOURCE branch, chromium
+details, closed same task, open again after 100ms: moves -600 -546 -423 -284 -157 -59 6 43 | moves -600 -545 -423 -284 -158 -59 6 42 | moves -600 -546 -424 -284 -157 -59 6 42
+details, closed same task, open again after 1000ms: moves -600 -546 -423 -284 -158 -59 6 42 | moves -600 -545 -423 -283 -158 -59 6 42 | moves -600 -545 -424 -284 -157 -60 6 42
+details, closed timer, then the next frame callback, open again after 100ms: moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8 | moves -545 43 56 54 44 31 19 8
+details, closed timer, then the next frame callback, open again after 1000ms: moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0
+details, closed one second later, open again after 100ms: in place | in place | in place
+details, closed one second later, open again after 1000ms: in place | in place | in place
+until-found, closed same task, open again after 100ms: moves -600 -545 -423 -283 -157 -59 6 42 | moves -600 -545 -423 -283 -157 -59 6 42 | moves -600 -545 -423 -284 -157 -60 6 43
+until-found, closed same task, open again after 1000ms: moves -600 -545 -423 -284 -157 -59 6 42 | moves -600 -545 -423 -284 -157 -59 6 42 | moves -600 -545 -423 -284 -158 -59 6 42
+until-found, closed timer, then the next frame callback, open again after 100ms: moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8
+until-found, closed timer, then the next frame callback, open again after 1000ms: moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0
+until-found, closed one second later, open again after 100ms: in place | in place | in place
+until-found, closed one second later, open again after 1000ms: in place | in place | in place
+selected again 3 frames after another: the line is at 338px, and the motion starts at 338px
+
+SOURCE main, chromium
+details, closed same task, open again after 100ms: moves -545 56 54 44 31 19 8 1 | moves -545 56 54 44 31 19 8 1 | moves -545 56 54 44 31 19 8 1
+details, closed same task, open again after 1000ms: moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0
+details, closed timer, then the next frame callback, open again after 100ms: moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8
+details, closed timer, then the next frame callback, open again after 1000ms: moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0
+details, closed one second later, open again after 100ms: in place | in place | in place
+details, closed one second later, open again after 1000ms: in place | in place | in place
+until-found, closed same task, open again after 100ms: moves -545 56 54 44 31 19 8 1 | moves -545 56 54 44 31 19 8 1 | moves -545 56 54 44 31 19 8 1
+until-found, closed same task, open again after 1000ms: moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0
+until-found, closed timer, then the next frame callback, open again after 100ms: moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8 | moves -545 42 56 54 44 31 19 8
+until-found, closed timer, then the next frame callback, open again after 1000ms: moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0 | moves -545 0 0 0 0 0 0 0
+until-found, closed one second later, open again after 100ms: in place | in place | in place
+until-found, closed one second later, open again after 1000ms: in place | in place | in place
+selected again 3 frames after another: the line is at 339px, and the motion starts at 296px
+
+SOURCE branch, firefox
+details, closed same task, open again after 100ms: moves -600 43 56 54 44 32 19 9 | moves -600 43 56 54 44 32 19 8 | moves -600 43 56 54 44 31 19 8
+details, closed same task, open again after 1000ms: moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0
+details, closed timer, then the next frame callback, open again after 100ms: moves -600 43 56 54 44 31 19 8 | moves -600 42 56 54 44 31 19 8 | moves -600 42 56 54 44 32 19 9
+details, closed timer, then the next frame callback, open again after 1000ms: moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0
+details, closed one second later, open again after 100ms: in place | in place | in place
+details, closed one second later, open again after 1000ms: in place | in place | in place
+until-found, closed same task, open again after 100ms: moves -600 41 56 54 45 31 19 9 | moves -600 42 56 54 44 31 19 8 | moves -600 43 56 54 44 31 19 8
+until-found, closed same task, open again after 1000ms: moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0
+until-found, closed timer, then the next frame callback, open again after 100ms: moves -600 42 56 54 44 32 19 9 | moves -600 43 56 54 44 31 19 8 | moves -600 43 56 54 44 31 19 8
+until-found, closed timer, then the next frame callback, open again after 1000ms: moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0 | moves -600 0 0 0 0 0 0 0
+until-found, closed one second later, open again after 100ms: in place | in place | in place
+until-found, closed one second later, open again after 1000ms: in place | in place | in place
+selected again 3 frames after another: the line is at 341px, and the motion starts at 341px
+
+SOURCE branch, webkit
+details, closed same task, open again after 100ms: moves 29 51 49 35 24 13 3 -2 | moves 40 57 55 47 35 22 11 3 | moves 43 55 54 45 32 19 8 2
+details, closed same task, open again after 1000ms: in place | in place | in place
+details, closed timer, then the next frame callback, open again after 100ms: moves 37 56 56 48 36 24 13 4 | moves 43 54 54 45 32 20 9 2 | moves 40 51 48 36 23 13 2 -1
+details, closed timer, then the next frame callback, open again after 1000ms: in place | in place | in place
+details, closed one second later, open again after 100ms: in place | in place | in place
+details, closed one second later, open again after 1000ms: in place | in place | in place
+until-found, closed same task, open again after 100ms: moves 40 55 54 47 35 22 11 3 | moves 37 56 55 48 36 23 12 4 | moves 40 55 55 47 35 22 12 3
+until-found, closed same task, open again after 1000ms: in place | in place | in place
+until-found, closed timer, then the next frame callback, open again after 100ms: moves 37 54 56 48 36 24 13 4 | moves 37 57 54 42 32 20 7 2 | moves 42 57 55 45 33 20 11 2
+until-found, closed timer, then the next frame callback, open again after 1000ms: in place | in place | in place
+until-found, closed one second later, open again after 100ms: in place | in place | in place
+until-found, closed one second later, open again after 1000ms: in place | in place | in place
+selected again 3 frames after another: the line is at 340px, and the motion starts at 333px
+
+SOURCE branch with M6 (moveIndicatorFrom returns while the indicator's own motion runs), chromium
+selected again 3 frames after another: the line is at 279px, and the motion starts at 630px

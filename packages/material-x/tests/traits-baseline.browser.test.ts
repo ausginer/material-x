@@ -213,11 +213,10 @@ function reflection(tag: string, name: string) {
 }
 
 /**
- * An object's own keys, sorted by name. Engines list them in different
- * orders: a class constructor's `length`, `name` and `prototype`, and a key
- * that one class body defines twice, which WebKit places at its last
- * definition and Chromium at its first. So the order isn't part of the shape;
- * `observedAttributes` keeps the traits' order.
+ * An object's own keys, sorted by name. Engines list some of them in different
+ * orders, such as a class constructor's `length`, `name` and `prototype`. So
+ * the order isn't part of the shape; `observedAttributes` keeps the traits'
+ * order.
  */
 function sortedKeys(target: object): Array<string | symbol> {
   return Reflect.ownKeys(target).toSorted((a, b) => {

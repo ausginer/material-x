@@ -1,0 +1,25 @@
+/** Which scheme a page has in forced colours, on its root, its body and the shape row; at the start and after the bar's Dark switch. */
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '<root>/packages/site/tests/support/site.ts';
+import { serveSite } from '<root>/packages/site/tests/support/serve.ts';
+const [dir] = process.argv.slice(2);
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+console.log(ENGINE, browser.version());
+for (const forced of ['none', 'active'] as const) for (const colorScheme of ['light', 'dark'] as const) {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, colorScheme, forcedColors: forced });
+  await page.goto(server.url); await waitForChrome(page);
+  const read = () => page.evaluate(() => {
+    const probe = (adjust: string) => { const e = document.createElement('i'); e.style.cssText = 'forced-color-adjust:' + adjust + ';color:light-dark(rgb(1,1,1),rgb(2,2,2))'; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+    const row = document.querySelector('.home-shapes')!; const cs = getComputedStyle;
+    return { forced: matchMedia('(forced-colors: active)').matches, prefersDark: matchMedia('(prefers-color-scheme: dark)').matches, rootScheme: cs(document.documentElement).colorScheme, rowScheme: cs(row).colorScheme, body: cs(document.body).backgroundColor, h1: cs(document.querySelector('h1')!).color, lightDarkNone: probe('none'), lightDarkAuto: probe('auto'), first: cs(row.firstElementChild!).backgroundColor, dark: (document.querySelector('.recolour mx-switch, .recolour [role=switch], .recolour input[type=checkbox]') as any)?.checked ?? null };
+  });
+  console.log(ENGINE, 'forced', forced, 'emulated', colorScheme, JSON.stringify(await read()));
+  if (forced === 'active') {
+    const label = page.locator('.recolour').getByText('Dark', { exact: true });
+    await label.click(); await page.waitForTimeout(500);
+    console.log(ENGINE, '  after the Dark switch', JSON.stringify(await read()));
+    await page.locator('.home-shapes').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.screenshot({ path: dir + '/' + ENGINE + '-forced-' + colorScheme + '-switched.png' });
+  }
+  await page.context().close();
+}
+await Promise.all([browser.close(), server.close()]);

@@ -1,0 +1,45 @@
+import { launchBrowser, openPage, waitForFonts, ENGINE } from './tests/support/site.ts';
+import { serveSite } from './tests/support/serve.ts';
+import { resolve } from 'node:path';
+const b = await launchBrowser();
+for (const name of ['control', 'columns-removed']) {
+  const s = await serveSite(resolve('.review-dist', name));
+  const page = await openPage(b, { viewport: { width: 1200, height: 900 } });
+  await page.goto(s.url); await waitForFonts(page);
+  const seen: string[] = []; let worst = { over: -99, width: 0 }; let overlaps: number[] = []; let broken: number[] = []; let sideways: number[] = [];
+  for (let w = 320; w <= 1920; w += 4) {
+    await page.setViewportSize({ width: w, height: 900 });
+    const m = await page.evaluate(() => {
+      const r = document.createRange();
+      const items = [...document.querySelectorAll('.size-chart li')].map((li) => {
+        const code = li.querySelector('code')!, bar = li.querySelector('.size-bar')!;
+        r.selectNodeContents(code); const t = r.getBoundingClientRect(), l = li.getBoundingClientRect(), q = bar.getBoundingClientRect();
+        const text = code.firstChild as Text; let brk = false, prev = -1e9;
+        for (let i = 0; i < text.length; i++) { r.setStart(text, i); r.setEnd(text, i + 1); const top = r.getBoundingClientRect().top; if (i && top > prev + 1 && text.data[i - 1] !== '-') brk = true; prev = top; }
+        return { n: code.textContent, l: +(l.left - t.left).toFixed(2), r: +(t.right - l.right).toFixed(2), li: +l.width.toFixed(2), bar: +q.width.toFixed(2), barOff: +((q.left + q.right) / 2 - (l.left + l.right) / 2).toFixed(2), brk, t: t.toJSON() };
+      });
+      return { items, overlap: items.some((a, i) => items[i + 1] && items[i + 1]!.t.top < a.t.bottom && items[i + 1]!.t.left < a.t.right), side: document.documentElement.scrollWidth > innerWidth };
+    });
+    if (m.overlap) overlaps.push(w); if (m.items.some((i) => i.brk)) broken.push(w); if (m.side) sideways.push(w);
+    for (const i of m.items) if (Math.max(i.l, i.r) > worst.over) worst = { over: Math.max(i.l, i.r), width: w };
+    if (w === 1200) seen.push(...m.items.filter((i) => i.l > 0 || i.r > 0 || i.barOff !== 0).map(({ t, ...x }) => JSON.stringify(x)), 'bars ' + m.items.map((i) => i.bar).join());
+    if (w === 1200) await page.locator('.size-chart').screenshot({ path: process.env['OUT'] + '/chart-' + ENGINE + '-' + name + '.png' });
+  }
+  console.log(ENGINE, name, 'worst', JSON.stringify(worst), 'overlaps', overlaps.join(), 'broken', broken.join(), 'sideways', sideways.join(), '\n  at 1200: ' + seen.join('\n  '));
+  await page.context().close(); await s.close();
+}
+// Back, after a real press on a link and after a typed address
+for (const name of ['control', 'assign-in-head']) {
+  const s = await serveSite(resolve('.review-dist', name));
+  const page = await openPage(b);
+  await page.route('**/storybook/**', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Storybook</title>' }));
+  const old = s.url + '?path=/docs/x--docs&globals=theme:dark#y';
+  await page.goto(s.url + 'components/'); await waitForFonts(page);
+  await page.evaluate((h) => { const a = document.createElement('a'); a.href = h; a.id = 'old'; a.textContent = 'old'; a.style.cssText = 'position:fixed;inset:0 auto auto 0;z-index:99999;padding:20px;background:#fff'; document.body.append(a); }, old);
+  await page.locator('#old').click({ force: true }); await page.waitForURL('**/storybook/**');
+  const l1 = await page.evaluate(() => history.length); await page.goBack(); const back1 = page.url();
+  await page.goto(old).catch(() => {}); await page.waitForURL('**/storybook/**'); await page.goBack();
+  console.log(ENGINE, name, 'press: history', l1, 'back', back1.replace(s.url, '/'), '| typed: back', page.url().replace(s.url, '/'));
+  await page.context().close(); await s.close();
+}
+await b.close();

@@ -132,3 +132,108 @@ list/list-link-item                            7946   7939 -7
 switch/switch                                  6920   6936 +16
 text-field/text-field                         12133  12123 -10
 complete                                      56935  56834 -101
+
+After the merge of main, on 2026-12-24. Bytes of Brotli, by
+.scripts/checks/size-reading.ts. "accepted" is the source at b7b5e810b, from the
+two tables above, and the number after it is the unit's change from d80bf83bd.
+"main" is 458ef2d87, by CI's measurements job, and "merged" is fabcdbccc, read
+here and by CI with the same result. The last number is the unit's change from
+main. Every row that the unit changes, before or after the merge. A row without
+an accepted reading ("-") had no change there. No row is over its limit.
+
+row                                          accepted  unit    main  merged  unit
+button/button                                    7991    -1    7987    7990    +3
+button/icon-button                               8285   -29    8307    8354   +47
+button/link-button                               7951   +27    7951    7992   +41
+button/link-icon-button                          8390   +38    8399    8440   +41
+button/switch-button                             8554   +58    8538    8537    -1
+button/switch-icon-button                        8961    +5    8989    8976   -13
+button/split-button                             11661   +36   11770   11791   +21
+button-group/button-group                        4470    +8    4463    4473   +10
+button-group/connected-button-group              5962   +42    5922    5982   +60
+card/link-card                                   4157    +8    4149    4154    +5
+card/button-card                                 4065    +4    4060    4064    +4
+checkbox/checkbox                                5680   +24    5664    5674   +10
+chip/assist-chip                                 4727    +7    4883    4903   +20
+chip/chip-set                                    4107   +40    4075    4107   +32
+chip/filter-chip                                 5257    -6    5425    5431    +6
+chip/input-chip                                  5620   +15    5962    5960    -2
+chip/suggestion-chip                             4734    -5    4898    4912   +14
+dialog/dialog                                    3778    -4    3784    3785    +1
+fab/fab                                          5283    -7    5271    5289   +18
+fab/link-fab                                     5331   +14    5334    5329    -5
+menu/menu                                        4856   +17    4864    4842   -22
+navigation/navigation-bar                        1991    +2    1985    1989    +4
+navigation/navigation-item                       4781    +8    4775    4782    +7
+navigation/navigation-rail                       2830   -12    2841    2853   +12
+progress-indicator/circular-progress-indicator    3772    +8    3753    3773   +20
+list/list-item                                   3511   +15    3507    3493   -14
+list/list-button-item                            7714    +2    7762    7755    -7
+list/list-link-item                              7939   +12    7987    8008   +21
+list/sortable-list                              10778    +2   10762   10785   +23
+radio/radio                                      4932    +2    4934    4945   +11
+search/search-bar                                   -     0    3860    3873   +13
+search/search-view                               4665   +21    4645    4656   +11
+select/option                                    2662   +18    2629    2625    -4
+select/select                                    9952   +39    9943    9976   +33
+slider/slider                                    4671   +21    4645    4672   +27
+snackbar/snackbar                                2686   -20    2719    2687   -32
+switch/switch                                    6936    -1    6960    6952    -8
+tabs/tabs                                        3966   +21    3950    3966   +16
+tabs/tab                                         5144    +9    5061    5074   +13
+tabs/tab-panel                                   1148    +9    1139    1148    +9
+tabs/link-tabs                                   3571   +27    3559    3551    -8
+tabs/link-tab                                    5197   +28    5107    5124   +17
+text-field/multiline-text-field                  5812   +25    5780    5806   +26
+text-field/text-field                           12123   +45   12115   12147   +32
+toolbar/docked-toolbar                           3235   +14    3216    3235   +19
+toolbar/floating-toolbar                         3699   +11    3626    3634    +8
+tooltip/rich-tooltip                             3710   -23    3769    3764    -5
+tooltip/tooltip                                  3003   -18    3052    3043    -9
+complete                                        56834  +238   56856   57036  +180
+
+A mutation again, on the 160 rows of chip.browser.test.ts, in Chromium:
+useARIA in place of useButtonARIA                                          7
+
+After the second merge of main, on 2026-12-24. Bytes of Brotli, by
+.scripts/checks/size-reading.ts. "main" is 29c2de1b7, by CI's measurements job,
+and "merged" is ce27f7ea9, read here. The rows that differ from the table of the
+first merge. No row is over its limit.
+
+row                                             main  merged  unit
+tooltip/rich-tooltip                            3805    3798    -7
+tooltip/tooltip                                 3090    3080   -10
+complete                                       56886   57111  +225
+
+A mutation, on the 309 rows of tests/tooltip, in Chromium: the hook as it was at
+6c0eb908b, without #1013's change. 9 rows fail, all in
+rich-tooltip.browser.test.ts:
+
+- should set the list to the new element when the page replaces the text
+- should set the list to a text that the page adds after it removed the first
+- should clear the list from an anchor that leaves the document and returns outside the tooltip
+- should set a second tooltip's list on an anchor that leaves the document and enters it
+- should clear the list from an anchor that leaves in one task with the text
+- should set the list to the new element when the page replaces the text after it set the same elements
+- should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+- should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+- should keep the page's aria-describedby that names the text alone on an anchor that leaves the tooltip
+
+After the third merge of main, on 2026-12-24. Bytes of Brotli, by
+.scripts/checks/size-reading.ts, both read here. "main" is the source of core and
+material-x at e7fe2aaed, and "merged" is 4dff6a1b5. The rows that differ from the
+readings before this merge. No row is over its limit.
+
+row                                             main  merged  unit
+button/button                                   8089    8126   +37
+button/icon-button                              8447    8434   -13
+button/link-button                              8050    8075   +25
+button/link-icon-button                         8447    8550  +103
+button/switch-button                            8628    8662   +34
+button/switch-icon-button                       9172    9145   -27
+button/split-button                            11901   11932   +31
+list/list-button-item                           7865    7866    +1
+list/list-link-item                             8097    8118   +21
+switch/switch                                   7076    7089   +13
+text-field/text-field                          12245   12281   +36
+complete                                       56919   57178  +259

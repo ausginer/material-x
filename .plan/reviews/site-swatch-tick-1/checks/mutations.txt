@@ -1,0 +1,194 @@
+The rows named #1057 on a32ea2d27, 2026-12-24, one engine at a time. Each mutation is made in both built copies of the styles.
+The unmutated file in Chromium, on the run's own build: Tests  76 passed (76).
+
+== chromium | layer in on-surface
+  × in Home's bar in the dark scheme with forced colours none 2605ms
+  × in the popover in the dark scheme with forced colours none 2663ms
+  × in Home's bar in the dark scheme with forced colours active 2753ms
+  × in the popover in the dark scheme with forced colours active 2917ms
++   "green, hover: 2.98",
++   "green, pressed: 2.94",
++   "green, focus: 2.94",
+      Tests  4 failed | 4 passed | 68 skipped (76)
+== chromium | no layer
+  × in Home's bar in the light scheme with forced colours none 2518ms
+  × in the popover in the light scheme with forced colours none 2848ms
+  × in Home's bar in the dark scheme with forced colours none 3006ms
+  × in the popover in the dark scheme with forced colours none 2451ms
+  × in Home's bar in the light scheme with forced colours active 2501ms
+  × in the popover in the light scheme with forced colours active 2651ms
+  × in Home's bar in the dark scheme with forced colours active 2833ms
+  × in the popover in the dark scheme with forced colours active 3637ms
++   "green, hover",
++   "green, pressed",
++   "green, focus",
++   "blue, hover",
++   "blue, pressed",
++   "blue, focus",
++   "coral, hover",
++   "coral, pressed",
++   "coral, focus",
++   "violet, hover",
++   "violet, pressed",
++   "violet, focus",
+      Tests  8 failed | 68 skipped (76)
+== chromium | no hover rule
+  × in Home's bar in the light scheme with forced colours none 2827ms
+  × in the popover in the light scheme with forced colours none 2777ms
+  × in Home's bar in the dark scheme with forced colours none 2668ms
+  × in the popover in the dark scheme with forced colours none 2442ms
+  × in Home's bar in the light scheme with forced colours active 2500ms
+  × in the popover in the light scheme with forced colours active 2487ms
+  × in Home's bar in the dark scheme with forced colours active 2328ms
+  × in the popover in the dark scheme with forced colours active 2602ms
++   "green, hover",
++   "blue, hover",
++   "coral, hover",
++   "violet, hover",
+      Tests  8 failed | 68 skipped (76)
+== chromium | no focus selectors
+  × in Home's bar in the light scheme with forced colours none 2895ms
+  × in the popover in the light scheme with forced colours none 3141ms
+  × in Home's bar in the dark scheme with forced colours none 2444ms
+  × in the popover in the dark scheme with forced colours none 2116ms
+  × in Home's bar in the light scheme with forced colours active 2201ms
+  × in the popover in the light scheme with forced colours active 2861ms
+  × in Home's bar in the dark scheme with forced colours active 3030ms
+  × in the popover in the dark scheme with forced colours active 3076ms
++   "green, focus",
++   "blue, focus",
++   "coral, focus",
++   "violet, focus",
+      Tests  8 failed | 68 skipped (76)
+== chromium | no active selector
+
+
+      Tests  8 passed | 68 skipped (76)
+== chromium | no .keyed selector
+
+
+      Tests  8 passed | 68 skipped (76)
+== firefox | layer in on-surface
+  × in Home's bar in the dark scheme with forced colours none 3152ms
+  × in the popover in the dark scheme with forced colours none 2893ms
++   "green, hover: 2.98",
++   "green, pressed: 2.90",
++   "green, focus: 2.90",
+      Tests  2 failed | 6 passed | 68 skipped (76)
+== firefox | no layer
+  × in Home's bar in the light scheme with forced colours none 4201ms
+  × in the popover in the light scheme with forced colours none 3155ms
+  × in Home's bar in the dark scheme with forced colours none 2960ms
+  × in the popover in the dark scheme with forced colours none 2740ms
+  × in Home's bar in the light scheme with forced colours active 2537ms
+  × in the popover in the light scheme with forced colours active 2276ms
+  × in Home's bar in the dark scheme with forced colours active 1857ms
+  × in the popover in the dark scheme with forced colours active 1880ms
++   "green, hover",
++   "green, pressed",
++   "green, focus",
++   "blue, hover",
++   "blue, pressed",
++   "blue, focus",
++   "coral, hover",
++   "coral, pressed",
++   "coral, focus",
++   "violet, hover",
++   "violet, pressed",
++   "violet, focus",
+      Tests  8 failed | 68 skipped (76)
+== firefox | no hover rule
+  × in Home's bar in the light scheme with forced colours none 3402ms
+  × in the popover in the light scheme with forced colours none 2612ms
+  × in Home's bar in the dark scheme with forced colours none 2216ms
+  × in the popover in the dark scheme with forced colours none 2420ms
+  × in Home's bar in the light scheme with forced colours active 2097ms
+  × in the popover in the light scheme with forced colours active 2216ms
+  × in Home's bar in the dark scheme with forced colours active 1859ms
+  × in the popover in the dark scheme with forced colours active 1874ms
++   "green, hover",
++   "blue, hover",
++   "coral, hover",
++   "violet, hover",
+      Tests  8 failed | 68 skipped (76)
+== firefox | no focus selectors
+  × in Home's bar in the light scheme with forced colours none 3578ms
+  × in the popover in the light scheme with forced colours none 2370ms
+  × in Home's bar in the dark scheme with forced colours none 1987ms
+  × in the popover in the dark scheme with forced colours none 2356ms
+  × in Home's bar in the light scheme with forced colours active 1836ms
+  × in the popover in the light scheme with forced colours active 2218ms
+  × in Home's bar in the dark scheme with forced colours active 2362ms
+  × in the popover in the dark scheme with forced colours active 2011ms
++   "green, focus",
++   "blue, focus",
++   "coral, focus",
++   "violet, focus",
+      Tests  8 failed | 68 skipped (76)
+== firefox | no active selector
+
+
+      Tests  8 passed | 68 skipped (76)
+== firefox | no .keyed selector
+
+
+      Tests  8 passed | 68 skipped (76)
+== webkit | layer in on-surface
+  × in Home's bar in the dark scheme with forced colours none 10327ms
+  × in the popover in the dark scheme with forced colours none 16394ms
++   "green, hover: 2.98",
++   "green, pressed: 2.90",
++   "green, focus: 2.90",
+      Tests  2 failed | 2 passed | 68 skipped (72)
+== webkit | no layer
+  × in Home's bar in the light scheme with forced colours none 14389ms
+  × in the popover in the light scheme with forced colours none 14941ms
+  × in Home's bar in the dark scheme with forced colours none 12616ms
+  × in the popover in the dark scheme with forced colours none 13273ms
++   "green, hover",
++   "green, pressed",
++   "green, focus",
++   "blue, hover",
++   "blue, pressed",
++   "blue, focus",
++   "coral, hover",
++   "coral, pressed",
++   "coral, focus",
++   "violet, hover",
++   "violet, pressed",
++   "violet, focus",
+      Tests  4 failed | 68 skipped (72)
+== webkit | no hover rule
+  × in Home's bar in the light scheme with forced colours none 17867ms
+  × in the popover in the light scheme with forced colours none 17831ms
+  × in Home's bar in the dark scheme with forced colours none 16775ms
+  × in the popover in the dark scheme with forced colours none 18486ms
++   "green, hover",
++   "blue, hover",
++   "coral, hover",
++   "violet, hover",
+      Tests  4 failed | 68 skipped (72)
+== webkit | no focus selectors
+  × in Home's bar in the light scheme with forced colours none 11873ms
+  × in the popover in the light scheme with forced colours none 15624ms
+  × in Home's bar in the dark scheme with forced colours none 14131ms
+  × in the popover in the dark scheme with forced colours none 14484ms
++   "green, focus",
++   "blue, focus",
++   "coral, focus",
++   "violet, focus",
+      Tests  4 failed | 68 skipped (72)
+== webkit | no active selector
+
+
+      Tests  4 passed | 68 skipped (72)
+== webkit | no .keyed selector
+  × in Home's bar in the light scheme with forced colours none 15473ms
+  × in the popover in the light scheme with forced colours none 12763ms
+  × in Home's bar in the dark scheme with forced colours none 12321ms
+  × in the popover in the dark scheme with forced colours none 12713ms
++   "green, focus",
++   "blue, focus",
++   "coral, focus",
++   "violet, focus",
+      Tests  4 failed | 68 skipped (72)

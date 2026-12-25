@@ -4,6 +4,8 @@ Decorators and calls that the build expands, for Vite 8 and tsdown. A macro is a
 
 The package ships one macro, `@bind`. A project writes its own call macros.
 
+It works on Windows as on Linux, and `verify` runs its tests on both.
+
 ## Quick start
 
 ```ts

@@ -1,0 +1,29 @@
+
+// Serves a directory at /material-x/ over HTTPS as GitHub Pages does: a directory without its slash gets a 301 that keeps the query,
+// /x answers with x.html, and everything else gets 404.html with status 404.
+import { createServer } from 'node:https';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+const TYPES: Record<string,string> = {'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.md':'text/markdown; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml','.woff2':'font/woff2','.png':'image/png'};
+export async function servePages(dir: string, certDir: string) {
+  const isFile = async (p: string) => { try { return (await stat(p)).isFile(); } catch { return false; } };
+  const isDir = async (p: string) => { try { return (await stat(p)).isDirectory(); } catch { return false; } };
+  const server = createServer({ key: await readFile(certDir+'/key.pem'), cert: await readFile(certDir+'/cert.pem') }, async (req, res) => {
+    const url = new URL(req.url!, 'https://ausginer.github.io');
+    const p = decodeURIComponent(url.pathname);
+    const send = async (f: string, status = 200) => { res.writeHead(status, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(await readFile(f)); };
+    if (p === '/material-x') { res.writeHead(301, { location: '/material-x/' + url.search }).end(); return; }
+    if (p.startsWith('/material-x/')) {
+      const f = join(dir, p.slice('/material-x/'.length));
+      if (await isDir(f)) {
+        if (!p.endsWith('/')) { res.writeHead(301, { location: url.pathname + '/' + url.search }).end(); return; }
+        if (await isFile(join(f, 'index.html'))) return send(join(f, 'index.html'));
+      } else if (await isFile(f)) return send(f);
+      else if (await isFile(f + '.html')) return send(f + '.html');
+      return send(join(dir, '404.html'), 404);
+    }
+    res.writeHead(404).end();
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  return { port: (server.address() as any).port as number, close: () => server.close() };
+}

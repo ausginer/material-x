@@ -1,0 +1,10 @@
+# Read 2026-12-22 in Playwright's Chromium at 8a578424d, by the architect, with ../../elements-record-1/probes/floating-shadow.browser.test.ts.txt,
+# whose `boxOf` finds '[part=container], .host' and whose two sheets that generate the pseudo-elements are left out.
+# P: the computed box-shadow of the container and of its two pseudo-elements. Q: the red channel under the middle of the container on white,
+# 1, 3, 5, 7, 9, 12, 15, 18 and 21px below its edge. On main at a6a375170, "as it is" read 223 231 243 252 255 255 255 255 255.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+P mx-floating-toolbar: own box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px, color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px, color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px | ::before content=none box-shadow=none | ::after content=none box-shadow=none
+P mx-floating-toolbar vertical: own box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px, color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px, color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px | ::before content=none box-shadow=none | ::after content=none box-shadow=none
+Q as it is: 168 190 216 234 241 247 252 254 255
+Q the documented rule: 255 255 255 255 255 255 255 255 255

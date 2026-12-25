@@ -1,0 +1,216 @@
+Run 3: https://github.com/ausginer/material-x/actions/runs/51339033234
+Taken from the job's log, without its colours.
+
+## The step "Environment"
+
+set +e
+node --version; aube --version; git --version; bash --version | head -1
+echo "BASH=$BASH"; type -a bash
+git config --show-origin --get-all core.autocrlf
+git ls-files --eol packages/macros/src | head -3
+aube store path
+ls -la node_modules/@ydinjs
+ls -la node_modules/.bin | grep -E ' (just|nx|vitest|tsdown)(\.|$| )'
+head -20 node_modules/.bin/just
+printf 'set shell := ["bash", "-c"]\nwhich:\n    echo "$BASH"; uname -a; cygpath -w "$BASH"\n' > "$RUNNER_TEMP/justfile"
+aube exec -- just --version
+aube exec -- just --justfile "$RUNNER_TEMP/justfile" which
+exit 0
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  NODE_VERSION: 26
+  AUBE_VERSION: 2.10.0
+v26.15.1
+2.10.0 windows-x64 (2026-11-09)
+git version 2.56.1.windows.2
+GNU bash, version 5.3.20(1)-release (x86_64-pc-cygwin)
+BASH=/usr/bin/bash
+bash is /usr/bin/bash
+bash is /bin/bash
+bash is /c/Windows/system32/bash
+bash is /usr/bin/bash
+file:C:/Program Files/Git/etc/gitconfig	true
+file:C:/Users/runneradmin/.gitconfig	false
+i/lf    w/lf    attr/                 	packages/macros/src/bind.macro.ts
+i/lf    w/lf    attr/                 	packages/macros/src/bind.ts
+i/lf    w/lf    attr/                 	packages/macros/src/expand.ts
+C:\Users\runneradmin\AppData\Local\aube\store/v1
+total 132
+drwxr-xr-x 1 runneradmin 197121  0 Dec 23 13:05 .
+drwxr-xr-x 1 runneradmin 197121  0 Dec 23 13:05 ..
+lrwxrwxrwx 1 runneradmin 197121 44 Dec 23 13:05 box-quad -> /d/a/material-x/material-x/packages/box-quad
+lrwxrwxrwx 1 runneradmin 197121 40 Dec 23 13:05 core -> /d/a/material-x/material-x/packages/core
+lrwxrwxrwx 1 runneradmin 197121 40 Dec 23 13:05 drag -> /d/a/material-x/material-x/packages/drag
+lrwxrwxrwx 1 runneradmin 197121 42 Dec 23 13:05 macros -> /d/a/material-x/material-x/packages/macros
+lrwxrwxrwx 1 runneradmin 197121 46 Dec 23 13:05 material-x -> /d/a/material-x/material-x/packages/material-x
+lrwxrwxrwx 1 runneradmin 197121 43 Dec 23 13:05 mutator -> /d/a/material-x/material-x/packages/mutator
+lrwxrwxrwx 1 runneradmin 197121 49 Dec 23 13:05 oxlint-plugin -> /d/a/material-x/material-x/packages/oxlint-plugin
+lrwxrwxrwx 1 runneradmin 197121 40 Dec 23 13:05 site -> /d/a/material-x/material-x/packages/site
+lrwxrwxrwx 1 runneradmin 197121 41 Dec 23 13:05 tproc -> /d/a/material-x/material-x/packages/tproc
+lrwxrwxrwx 1 runneradmin 197121 62 Dec 23 13:05 vite-custom-element-assets -> /d/a/material-x/material-x/packages/vite-custom-element-assets
+lrwxrwxrwx 1 runneradmin 197121 54 Dec 23 13:05 vite-traits-plugin -> /d/a/material-x/material-x/packages/vite-traits-plugin
+-rwxr-xr-x 1 runneradmin 197121 423 Dec 23 13:06 just
+-rw-r--r-- 1 runneradmin 197121 216 Dec 23 13:06 just.cmd
+-rwxr-xr-x 1 runneradmin 197121 688 Dec 23 13:06 just.ps1
+-rwxr-xr-x 1 runneradmin 197121 411 Dec 23 13:06 nx
+-rw-r--r-- 1 runneradmin 197121 204 Dec 23 13:06 nx.cmd
+-rwxr-xr-x 1 runneradmin 197121 664 Dec 23 13:06 nx.ps1
+-rwxr-xr-x 1 runneradmin 197121 415 Dec 23 13:06 tsdown
+-rw-r--r-- 1 runneradmin 197121 208 Dec 23 13:06 tsdown.cmd
+-rwxr-xr-x 1 runneradmin 197121 672 Dec 23 13:06 tsdown.ps1
+-rwxr-xr-x 1 runneradmin 197121 411 Dec 23 13:06 vitest
+-rw-r--r-- 1 runneradmin 197121 204 Dec 23 13:06 vitest.cmd
+-rwxr-xr-x 1 runneradmin 197121 664 Dec 23 13:06 vitest.ps1
+#!/bin/sh
+basedir=$(dirname "$(echo "$0" | sed -e 's,\\,/,g')")
+
+case `uname` in
+    *CYGWIN*|*MINGW*|*MSYS*)
+        if command -v cygpath > /dev/null 2>&1; then
+            basedir=`cygpath -w "$basedir"`
+        fi
+    ;;
+esac
+
+export NODE_PATH="$basedir/.."
+if [ -x "$basedir/node" ]; then
+  exec "$basedir/node" "$basedir/../rust-just/lib/index.mjs" "$@"
+else
+  exec node "$basedir/../rust-just/lib/index.mjs" "$@"
+fi
+just 1.59.0
+echo "$BASH"; uname -a; cygpath -w "$BASH"
+/usr/bin/bash
+MINGW64_NT-10.0-26100 runnervm8z2it 3.6.12-d25c02bd.x86_64 2026-11-13 15:51 UTC x86_64 Msys
+C:\Program Files\Git\usr\bin\bash.exe
+
+## The step "Paths", .plan/windows-plugins-1/probes/host-paths.ts.txt
+
+cp .plan/windows-plugins-1/probes/host-paths.ts.txt host-paths-probe.ts
+node host-paths-probe.ts
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  NODE_VERSION: 26
+  AUBE_VERSION: 2.10.0
+join D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | no importer
+rolldown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown | this.resolve | ./a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts","external":false}
+rolldown | this.resolve | ./a.ts?raw | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts?raw","external":false}
+rolldown | this.resolve | pkg | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\node_modules\\pkg\\index.js","external":false}
+rolldown | this.resolve | @ydinjs/core/attribute.js | {"id":"@ydinjs/core/attribute.js","external":true}
+rolldown | this.resolve | ./none.ts | null
+rolldown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\main.ts","external":false}
+rolldown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts","external":false}
+rolldown | resolveId | ./a.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown | resolveId | pkg | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+rolldown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+rolldown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+rolldown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+rolldown | modules [
+  'D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\main.ts'
+] [ '../packages/macros/tests/gen-paths-aRyFhY/main.ts' ]
+tsdown | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | no importer
+tsdown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+tsdown | this.resolve | ./a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts","external":false}
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.d.ts
+tsdown | this.resolve | ./a.ts?raw | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts?raw","external":false}
+tsdown | this.resolve | pkg | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\node_modules\\pkg\\index.js","external":false}
+tsdown | this.resolve | @ydinjs/core/attribute.js | {"id":"D:\\a\\material-x\\material-x\\packages\\core\\attribute.js","external":false}
+tsdown | this.resolve | ./none.ts | null
+tsdown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\main.ts","external":false}
+tsdown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts","external":false}
+tsdown | resolveId | ./a.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+tsdown | resolveId | pkg | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+tsdown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+tsdown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+vite build | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | no importer
+vite build | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite build | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite build | this.resolve | ./a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts","external":false}
+vite build | this.resolve | ./a.ts?raw | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts?raw","external":false}
+vite build | this.resolve | pkg | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/pkg/index.js","external":false}
+vite build | this.resolve | @ydinjs/core/attribute.js | {"id":"@ydinjs/core/attribute.js","external":true}
+vite build | this.resolve | ./none.ts | null
+vite build | this.resolve | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts","external":false}
+vite build | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts","external":false}
+vite build | resolveId | ./a.ts | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite build | resolveId | pkg | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite build | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/pkg/index.js
+vite build | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+vite build | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/pkg/index.js
+vite build | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+vite dev | config.root | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY | cacheDir | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/.vite
+vite dev | resolveId | index.html | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\index.html
+vite dev | resolveId | /main.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\index.html
+vite dev | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite dev | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite dev | this.resolve | ./a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts"}
+vite dev | this.resolve | ./a.ts?raw | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts?raw"}
+vite dev | this.resolve | pkg | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/.vite/deps/pkg.js?v=9666d45b"}
+vite dev | this.resolve | @ydinjs/core/attribute.js | {"id":"D:/a/material-x/material-x/packages/core/attribute.js"}
+vite dev | this.resolve | ./none.ts | null
+vite dev | this.resolve | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts"}
+vite dev | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts"}
+vite dev | resolveId | ./a.ts | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite dev | resolveId | pkg | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/main.ts
+vite dev | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+vite dev | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+vite dev | optimizer | {"id":"pkg","file":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/.vite/deps/pkg.js","src":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/pkg/index.js"} | isOptimizedDepFile | true
+vite dev | createIdResolver | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/node_modules/pkg/index.js | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+vite dev | getWatched | ["D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY","D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\out"]
+vite dev | watchChange | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+vite dev | handleHotUpdate | D:/a/material-x/material-x/packages/macros/tests/gen-paths-aRyFhY/a.ts
+rolldown watch | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | no importer
+rolldown watch | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown watch | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown watch | this.resolve | ./a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts","external":false}
+rolldown watch | this.resolve | ./a.ts?raw | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts?raw","external":false}
+rolldown watch | this.resolve | pkg | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\node_modules\\pkg\\index.js","external":false}
+rolldown watch | this.resolve | @ydinjs/core/attribute.js | {"id":"@ydinjs/core/attribute.js","external":true}
+rolldown watch | this.resolve | ./none.ts | null
+rolldown watch | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\main.ts","external":false}
+rolldown watch | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\a.ts","external":false}
+rolldown watch | resolveId | ./a.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown watch | resolveId | pkg | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\main.ts
+rolldown watch | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+rolldown watch | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+rolldown watch | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+rolldown watch | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+rolldown watch | watchChange | D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\a.ts
+Node import.meta.resolve D:\a\material-x\material-x\packages\core\attribute.js
+ResolverFactory D:\a\material-x\material-x\packages\macros\tests\gen-paths-aRyFhY\node_modules\pkg\index.js
+worker by paths | answers "error: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'd:'"
+worker by URLs | reports D:\a\material-x\material-x\packages\vite-custom-element-assets\css\styles-import.js
+worker by URLs | reports D:\a\material-x\material-x\packages\vite-custom-element-assets\utils-B3W-W7Fr.js
+worker by URLs | reports D:\a\material-x\material-x\packages\vite-custom-element-assets\css\css-worker.js
+worker by URLs | answers {"id":1,"message":"Cannot find module 'D:\\a\\material-x\\material-x\\file:\\D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-aRyFhY\\main.css.ts' imported from D:\\a\\material-x\\material-x\\packages\\vite-custom-element-assets\\css\\css-worker.js","stack":"Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\\a\\material-x\\material-x\\file:\\D:\\a\\material-x\\material-x\\packa
+
+## The recipe
+
+ RUN  v5.1.0 D:/a/material-x/material-x/packages/vite-traits-plugin
+ Test Files  18 passed (18)
+      Tests  483 passed (483)
+   Duration  8.95s (tests 77%, import 17%, transform 6%, worker 1%)
+ RUN  v5.1.0 D:/a/material-x/material-x/packages/vite-custom-element-assets
+ Test Files  4 passed (4)
+      Tests  75 passed (75)
+   Duration  1.71s (tests 74%, import 15%, transform 10%, worker 1%)
+ RUN  v5.1.0 D:/a/material-x/material-x/packages/macros
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 302 passed (304)
+   Duration  4.59s (tests 82%, import 10%, transform 8%)
+
+## The rows that failed (2), each with the first lines of its error
+
+tests/plugin.node.test.ts > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the cache directory outside node_modules
+    Error: Failed to load url /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-Va7qJe/.cache/vite/deps/lib.js (resolved id: /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-Va7qJe/.cache/vite/deps/lib.js). Does the file exist?
+tests/plugin.node.test.ts > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the default cache directory
+    Error: Failed to load url /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-23bQjI/node_modules/.vite/deps/lib.js (resolved id: /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-23bQjI/node_modules/.vite/deps/lib.js). Does the file exist?
+     Test Files  1 failed | 4 passed (5)
+          Tests  2 failed | 302 passed (304)

@@ -1,5 +1,5 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   addMapping,
@@ -8,7 +8,7 @@ import {
   toEncodedMap,
 } from '@jridgewell/gen-mapping';
 import { rolldown, type Plugin, type RolldownLog } from 'rolldown';
-import { createServer, build as viteBuild } from 'vite';
+import { createServer, normalizePath, build as viteBuild } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { viteTraitsPlugin } from '../src/plugin.ts';
 import { FIXTURES } from './helpers.ts';
@@ -74,16 +74,22 @@ function tree(text: string, consumer = CONSUMER): Promise<string> {
   return directory({ 'refused.ts': text, 'consumer.ts': consumer });
 }
 
+/** Joins a path as a host writes it. Vite writes `/` on every system. */
+type Join = (...parts: string[]) => string;
+
+const viteJoin: Join = (...parts) => normalizePath(join(...parts));
+
 /** `file:line:column`, each from 1, of the first `at` in `file`'s `text`. */
 function placeOf(
   dir: string,
   text: string,
   at: string,
   file = 'refused.ts',
+  path: Join = join,
 ): string {
   const lines = text.slice(0, text.indexOf(at)).split('\n');
 
-  return `${join(dir, file)}:${lines.length}:${lines.at(-1)!.length + 1}`;
+  return `${path(dir, file)}:${lines.length}:${lines.at(-1)!.length + 1}`;
 }
 
 /** What a rolldown build of `consumer.ts` prints, with its errors. */
@@ -343,7 +349,7 @@ describe("the dev server's error about a trait of another module", () => {
       expect(error).toMatchObject({
         message: expect.stringMatching(
           new RegExp(
-            `\\(${code}\\).*, at ${RegExp.escape(placeOf(dir, text, at))}$`,
+            `\\(${code}\\).*, at ${RegExp.escape(placeOf(dir, text, at, 'refused.ts', viteJoin))}$`,
             'u',
           ),
         ) as string,
@@ -448,199 +454,205 @@ const OWN_MODULES: ReadonlyArray<
 ];
 
 describe.each([
-  ['a build', failure],
-  ['the dev server', served],
-])("%s's error about the kind of a base's static (#942)", (_, fails) => {
-  /** Expects the error's message, and no position in the component's module. */
-  const expectPlace = (
-    error: Readonly<Record<string, unknown>>,
-    detail: string,
-    place: string,
-  ): void => {
-    expect([
-      error['message'],
-      error['pos'],
-      error['loc'],
-      error['frame'],
-    ]).toEqual([
-      `trait-flattener (static-kind): ${detail}, at ${place}`,
-      undefined,
-      undefined,
-      undefined,
-    ]);
-  };
+  ['a build', failure, join],
+  ['the dev server', served, viteJoin],
+] as const)(
+  "%s's error about the kind of a base's static (#942)",
+  (_, fails, path) => {
+    /** Expects the error's message, and no position in the component's module. */
+    const expectPlace = (
+      error: Readonly<Record<string, unknown>>,
+      detail: string,
+      place: string,
+    ): void => {
+      expect([
+        error['message'],
+        error['pos'],
+        error['loc'],
+        error['frame'],
+      ]).toEqual([
+        `trait-flattener (static-kind): ${detail}, at ${place}`,
+        undefined,
+        undefined,
+        undefined,
+      ]);
+    };
 
-  describe.each(OWN_MODULES)("in the component's module, %s", (__, own) => {
+    describe.each(OWN_MODULES)("in the component's module, %s", (__, own) => {
+      it.each(REFUSED_STATICS)(
+        'should be at the static in the file as written, for a refused %s',
+        async (___, member, detail) => {
+          const text = own(member);
+          const dir = await directory({
+            'named.ts': NAMED,
+            'consumer.ts': text,
+          });
+          const { line, column } = hostPlaceOf(text, member);
+          const error = await fails(dir);
+
+          expect(error).toMatchObject({
+            message: `trait-flattener (static-kind): Base.names ${detail}`,
+            id: path(dir, 'consumer.ts'),
+            loc: { file: path(dir, 'consumer.ts'), line, column },
+          });
+          expect(marked(error['frame']).startsWith(member)).toBe(true);
+        },
+      );
+    });
+
     it.each(REFUSED_STATICS)(
-      'should be at the static in the file as written, for a refused %s',
-      async (___, member, detail) => {
-        const text = own(member);
-        const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
-        const { line, column } = hostPlaceOf(text, member);
-        const error = await fails(dir);
-
-        expect(error).toMatchObject({
-          message: `trait-flattener (static-kind): Base.names ${detail}`,
-          id: join(dir, 'consumer.ts'),
-          loc: { file: join(dir, 'consumer.ts'), line, column },
-        });
-        expect(marked(error['frame']).startsWith(member)).toBe(true);
-      },
-    );
-  });
-
-  it.each(REFUSED_STATICS)(
-    'should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused %s',
-    async (__, member, detail) => {
-      const text = `${IMPORTS}
+      'should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused %s',
+      async (__, member, detail) => {
+        const text = `${IMPORTS}
 @trait
 export class Open extends AnyElement { ${ACCESSORS} } export class Base { ${member} }
 `;
+        const dir = await directory({
+          'named.ts': NAMED,
+          'base.ts': text,
+          'consumer.ts': IMPORTED,
+        });
+
+        expectPlace(
+          await fails(dir),
+          `Base.names ${detail}`,
+          placeOf(dir, text, member, 'base.ts', path),
+        );
+      },
+    );
+
+    it.each(REFUSED_STATICS)(
+      'should name the superclass that declares the static, and its place, for a refused %s',
+      async (__, member, detail) => {
+        const text = `export class Root {\n  ${member}\n}\n`;
+        const dir = await directory({
+          'named.ts': NAMED,
+          'root.ts': text,
+          'base.ts':
+            "import { Root } from './root.ts';\n\nexport class Base extends Root {}\n",
+          'consumer.ts': IMPORTED,
+        });
+
+        expectPlace(
+          await fails(dir),
+          `Root.names ${detail}`,
+          placeOf(dir, text, member, 'root.ts', path),
+        );
+      },
+    );
+
+    it('should name a base that the component imports under another name as its module does', async () => {
+      const [[, member, detail]] = REFUSED_STATICS;
+      const text = `export class Widget {\n  ${member}\n}\n`;
       const dir = await directory({
         'named.ts': NAMED,
         'base.ts': text,
-        'consumer.ts': IMPORTED,
+        'consumer.ts': over("import { Widget as Base } from './base.ts';"),
       });
 
       expectPlace(
         await fails(dir),
-        `Base.names ${detail}`,
-        placeOf(dir, text, member, 'base.ts'),
+        `Widget.names ${detail}`,
+        placeOf(dir, text, member, 'base.ts', path),
       );
-    },
-  );
-
-  it.each(REFUSED_STATICS)(
-    'should name the superclass that declares the static, and its place, for a refused %s',
-    async (__, member, detail) => {
-      const text = `export class Root {\n  ${member}\n}\n`;
-      const dir = await directory({
-        'named.ts': NAMED,
-        'root.ts': text,
-        'base.ts':
-          "import { Root } from './root.ts';\n\nexport class Base extends Root {}\n",
-        'consumer.ts': IMPORTED,
-      });
-
-      expectPlace(
-        await fails(dir),
-        `Root.names ${detail}`,
-        placeOf(dir, text, member, 'root.ts'),
-      );
-    },
-  );
-
-  it('should name a base that the component imports under another name as its module does', async () => {
-    const [[, member, detail]] = REFUSED_STATICS;
-    const text = `export class Widget {\n  ${member}\n}\n`;
-    const dir = await directory({
-      'named.ts': NAMED,
-      'base.ts': text,
-      'consumer.ts': over("import { Widget as Base } from './base.ts';"),
     });
 
-    expectPlace(
-      await fails(dir),
-      `Widget.names ${detail}`,
-      placeOf(dir, text, member, 'base.ts'),
-    );
-  });
+    it.each([
+      [
+        'the field in the class',
+        "export class Base {\n  static names = ['a'];\n}\n",
+      ],
+      [
+        'an assignment after the class',
+        "export class Base {}\nBase.names = ['a'];\n",
+      ],
+    ])(
+      'should name the place in the .d.ts of a refused type in built JavaScript, with %s',
+      async (__, code) => {
+        const text =
+          "export declare class Base {\n  run(): void;\n  static readonly names: readonly ['a'];\n}\n";
+        const dir = await directory({
+          'named.ts': NAMED,
+          'base.js': code,
+          'base.d.ts': text,
+          'consumer.ts': over("import { Base } from './base.js';"),
+        });
 
-  it.each([
-    [
-      'the field in the class',
-      "export class Base {\n  static names = ['a'];\n}\n",
-    ],
-    [
-      'an assignment after the class',
-      "export class Base {}\nBase.names = ['a'];\n",
-    ],
-  ])(
-    'should name the place in the .d.ts of a refused type in built JavaScript, with %s',
-    async (__, code) => {
-      const text =
-        "export declare class Base {\n  run(): void;\n  static readonly names: readonly ['a'];\n}\n";
+        expectPlace(
+          await fails(dir),
+          "Base.names is declared as a tuple, which doesn't merge",
+          placeOf(dir, text, 'static readonly', 'base.d.ts', path),
+        );
+      },
+    );
+
+    it('should name the place in the .js of a refused value in built JavaScript with no .d.ts', async () => {
+      const text = 'export class Base {\n  static names = new Map();\n}\n';
       const dir = await directory({
         'named.ts': NAMED,
-        'base.js': code,
-        'base.d.ts': text,
+        'base.js': text,
         'consumer.ts': over("import { Base } from './base.js';"),
       });
 
       expectPlace(
         await fails(dir),
-        "Base.names is declared as a tuple, which doesn't merge",
-        placeOf(dir, text, 'static readonly', 'base.d.ts'),
+        "Base.names has a value whose kind can't be read",
+        placeOf(dir, text, 'static names', 'base.js', path),
       );
-    },
-  );
-
-  it('should name the place in the .js of a refused value in built JavaScript with no .d.ts', async () => {
-    const text = 'export class Base {\n  static names = new Map();\n}\n';
-    const dir = await directory({
-      'named.ts': NAMED,
-      'base.js': text,
-      'consumer.ts': over("import { Base } from './base.js';"),
     });
 
-    expectPlace(
-      await fails(dir),
-      "Base.names has a value whose kind can't be read",
-      placeOf(dir, text, 'static names', 'base.js'),
-    );
-  });
-
-  it('should name the place in the .js of a refused value that the .d.ts declares with no type', async () => {
-    const text = 'export class Base {\n  static names = new Map();\n}\n';
-    const dir = await directory({
-      'named.ts': NAMED,
-      'base.js': text,
-      'base.d.ts': 'export declare class Base {\n\n\n  static names;\n}\n',
-      'consumer.ts': over("import { Base } from './base.js';"),
-    });
-
-    expectPlace(
-      await fails(dir),
-      "Base.names has a value whose kind can't be read",
-      placeOf(dir, text, 'static names', 'base.js'),
-    );
-  });
-
-  it.each([
-    [
-      "a class chain that can't be read",
-      'export const Base = Object(HTMLElement);\n',
-      "static-kind): Base.names: the base's class chain can't be read to find its kind",
-    ],
-    [
-      "a class chain whose superclass can't be read",
-      "import { Root } from './root.ts';\n\nexport class Base extends Root {}\n",
-      "static-kind): Base.names: the base's class chain can't be read to find its kind",
-    ],
-    [
-      "a kind that differs from the trait's",
-      "export class Base {\n  static readonly names: string = 'a';\n}\n",
-      'static-kind-mismatch): names is simple in the base Base and array in Named',
-    ],
-  ])(
-    'should stay at the composition, and name the base, for %s',
-    async (__, text, message) => {
+    it('should name the place in the .js of a refused value that the .d.ts declares with no type', async () => {
+      const text = 'export class Base {\n  static names = new Map();\n}\n';
       const dir = await directory({
         'named.ts': NAMED,
-        'root.ts': 'export const Root = Object(HTMLElement);\n',
-        'base.ts': text,
-        'consumer.ts': IMPORTED,
+        'base.js': text,
+        'base.d.ts': 'export declare class Base {\n\n\n  static names;\n}\n',
+        'consumer.ts': over("import { Base } from './base.js';"),
       });
-      const { line, column } = hostPlaceOf(IMPORTED, 'B: Composed');
 
-      expect(await fails(dir)).toMatchObject({
-        message: `trait-flattener (${message}`,
-        id: join(dir, 'consumer.ts'),
-        loc: { line, column },
-      });
-    },
-  );
-});
+      expectPlace(
+        await fails(dir),
+        "Base.names has a value whose kind can't be read",
+        placeOf(dir, text, 'static names', 'base.js', path),
+      );
+    });
+
+    it.each([
+      [
+        "a class chain that can't be read",
+        'export const Base = Object(HTMLElement);\n',
+        "static-kind): Base.names: the base's class chain can't be read to find its kind",
+      ],
+      [
+        "a class chain whose superclass can't be read",
+        "import { Root } from './root.ts';\n\nexport class Base extends Root {}\n",
+        "static-kind): Base.names: the base's class chain can't be read to find its kind",
+      ],
+      [
+        "a kind that differs from the trait's",
+        "export class Base {\n  static readonly names: string = 'a';\n}\n",
+        'static-kind-mismatch): names is simple in the base Base and array in Named',
+      ],
+    ])(
+      'should stay at the composition, and name the base, for %s',
+      async (__, text, message) => {
+        const dir = await directory({
+          'named.ts': NAMED,
+          'root.ts': 'export const Root = Object(HTMLElement);\n',
+          'base.ts': text,
+          'consumer.ts': IMPORTED,
+        });
+        const { line, column } = hostPlaceOf(IMPORTED, 'B: Composed');
+
+        expect(await fails(dir)).toMatchObject({
+          message: `trait-flattener (${message}`,
+          id: path(dir, 'consumer.ts'),
+          loc: { line, column },
+        });
+      },
+    );
+  },
+);
 
 describe("a build's diagnostic in the component's own module (#942)", () => {
   it.each(OWN_MODULES)(
@@ -775,7 +787,7 @@ const adding = (
 ): Plugin => ({
   name: 'adding',
   transform: (code, id) =>
-    id.endsWith('/consumer.ts')
+    basename(id) === 'consumer.ts'
       ? { code: `${BANNER}${code}`, ...map(code, id) }
       : null,
 });
@@ -814,7 +826,7 @@ const twoSources = (
 ): Plugin => ({
   name: 'two-sources',
   transform(code, id) {
-    if (!id.endsWith('/consumer.ts')) {
+    if (basename(id) !== 'consumer.ts') {
       return null;
     }
     const partial = join(dirname(id), 'partial.ts');
@@ -845,7 +857,11 @@ describe("the place in the component's module after a plugin whose map has anoth
         const { line, column } = hostPlaceOf(text, MEMBER);
         const { loc, frame } = await served(dir, before);
 
-        expect(loc).toEqual({ file: join(dir, 'consumer.ts'), line, column });
+        expect(loc).toEqual({
+          file: viteJoin(dir, 'consumer.ts'),
+          line,
+          column,
+        });
         expect(marked(frame).startsWith(MEMBER)).toBe(true);
       },
     );
@@ -865,11 +881,11 @@ describe("the place in the component's module after a plugin whose map has anoth
   });
 
   it.each([
-    ['a build', failure],
-    ['the dev server', served],
-  ])(
+    ['a build', failure, join],
+    ['the dev server', served, viteJoin],
+  ] as const)(
     'should be at the static in its own source in %s, when the map names another source first',
-    async (_, fails) => {
+    async (_, fails, path) => {
       const text = over(`class Base {\n  ${MEMBER}\n}`);
       const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
       const { line, column } = hostPlaceOf(text, MEMBER);
@@ -877,7 +893,7 @@ describe("the place in the component's module after a plugin whose map has anoth
 
       expect(error).toMatchObject({
         message: MESSAGE,
-        loc: { file: join(dir, 'consumer.ts'), line, column },
+        loc: { file: path(dir, 'consumer.ts'), line, column },
       });
       expect(marked(error['frame']).startsWith(MEMBER)).toBe(true);
     },
@@ -930,7 +946,7 @@ describe("a build's diagnostic by what the host's map has of the module (#942)",
       {
         name: 'loading',
         async load(id) {
-          if (!id.endsWith('/consumer.ts')) {
+          if (basename(id) !== 'consumer.ts') {
             return null;
           }
           const code = await readFile(id, 'utf8');
@@ -1000,7 +1016,7 @@ describe("a build's diagnostic by what the host's map has of the module (#942)",
   it('should have the line and the frame in a module whose id is no path on the disk', async () => {
     const id = '\0virtual:consumer.ts';
     const dir = await directory({ 'named.ts': NAMED });
-    const text = OWN.replace('./named.ts', join(dir, 'named.ts'));
+    const text = OWN.replace('./named.ts', viteJoin(dir, 'named.ts'));
     const { pos, line, column, frame } = hostPlaceOf(text, MEMBER);
     const { errors } = await build(
       dir,
@@ -1049,7 +1065,7 @@ describe("a build's diagnostic by what the host's map has of the module (#942)",
         {
           message: MESSAGE,
           pos,
-          loc: { file: join(dir, 'consumer.ts'), line, column },
+          loc: { file: viteJoin(dir, 'consumer.ts'), line, column },
           frame: expect.stringContaining(frame) as string,
         },
       ],

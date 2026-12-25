@@ -4,7 +4,7 @@
 
 **Governing records:** [`repo:RD-205`](../../decisions/RD-205.md), [`RD-206`](../../decisions/RD-206.md), [`RD-207`](../../decisions/RD-207.md), `CONTRIBUTING.md`, and the [plan](../../owner-review-2026-12-21/owner-review-plan.md#unit-7-the-other-components)'s unit 7. The implementer's record is [`unit-7.md`](../../owner-review-2026-12-21/unit-7.md).
 
-**Verdict: accepted at `b8d246696`.** I found no difference that a user of the package can see. `verify` passes on this head in the three engines. The four findings are of tier C and don't block the unit.
+**Verdict: accepted at `b8d246696`.** I found no difference that a user of the package can see. `verify` passes on this head in the three engines. The four findings are of tier C and don't block the unit. The [recheck](#recheck-at-b7b5e810b) accepts `b7b5e810b`.
 
 | Finding | Tier | Whose |
 | --- | --- | --- |
@@ -105,3 +105,77 @@
 - **Not run by me:** the visual rows, the documentation site, and the root lint and typecheck, which CI ran.
 
 **For later:** `tooltip/useTooltipBehavior.ts`, which #991 and #1013 (for #1007) change, is now `tooltip/hooks/useTooltipBehavior.ts`, with one comment added.
+
+## Recheck at `b7b5e810b`
+
+**Files read at `b7b5e810b`,** in slot b, on 2026-12-23. The range is `df06e38a7..b7b5e810b`. The governing records are the plan's [rulings after the feature proof](../../owner-review-2026-12-21/owner-review-plan.md#unit-7-after-the-feature-proof) and the implementer's [record of them](../../owner-review-2026-12-21/unit-7.md#after-the-feature-proof).
+
+**Verdict: accepted at `b7b5e810b`.** `verify` passes on this head in the three engines. Each new row fails when its behaviour is lost, in the three engines, and nothing changes for a user. One new finding and one that is still open are of tier C and don't block the unit.
+
+| Finding | State |
+| --- | --- |
+| `reviewer-1`: the old paths in `accessibility.md` | **open.** Lines 55, 178 and 454 still have them, and neither the plan nor `unit-7.md` says who corrects them |
+| `reviewer-2`: the record of `m13` | closed |
+| `reviewer-3`: six behaviours without a row | closed |
+| `reviewer-4`: the lint message and `RD-206` | not in this range. It still depends on the order of the merges |
+| `reviewer-5`: the record says that no navigation shows the select's restore, and one does | new, tier C, the implementer's |
+
+### The rows
+
+I removed each behaviour and ran the changed test files in Chromium, Firefox and WebKit. The same rows fail in each engine, and only the rows of the behaviour that was removed.
+
+| Rows | What was removed | New rows that fail, in each engine |
+| --- | --- | --- |
+| The chip set's order of the two `keydown` listeners | `x1` | 2 |
+| Focus after a chip's own `remove` listener | `m6` | 1 |
+| The tab stop of a remove-only chip | `m8` | 1 |
+| The disabled link in a toolbar | `m11` | 2, one for each toolbar |
+| The connected group's tab stop after a join | `m12` | 1 |
+| The same in `mx-tabs` and `mx-link-tabs` | the call in `TabsCore.ts` | 2 |
+| The cancelled ArrowDown in the search view | `m17` | 1 |
+| The select: Alt+Space | its condition | 1 |
+| The select: Alt with other keys, closed and open | the two conditions | 3 and 6 |
+| The select: keys with Meta | `metaKey` | 2 |
+| The select: a later label | the `slotchange` listener | 1 |
+| The select: the form value after a restore | `useFormStateRestore` | 1 |
+| The press: another pointer's release | the comparison of the ids | 1 |
+
+- **The select's rows with Alt and Meta don't differ** between the engines.
+- **The row that nobody asked for is right to be there.** `usePress` says that it listens for _"that pointer's release"_, and this range renames both sides of that comparison. By his record, no other row reads it, and none of the nine changed files has one.
+
+### The restore row is enough: `reviewer-5`, tier C
+
+**The row does what a browser does.** For a select that is defined before its form, Chromium and Firefox write the old form value and then call `formStateRestoreCallback`. The row does the same two steps, and it fails without the hook in the three engines.
+
+**A navigation does need the hook.** My [probe](probes/unit-7-restore.browser.test.ts.txt) defines `mx-select` in a classic script, as a page with one bundled script does. The page sets `value`, goes away and comes back, and the markup selects nothing:
+
+| The page | The form submits, without the hook |
+| --- | --- |
+| The script is before the form, and the select has options | the old value in Chromium. Nothing in Firefox and WebKit |
+| The script is before the form, and the select has no options | the old value in Chromium and in Firefox. Nothing in WebKit |
+| The script is after the form | nothing, in the three engines |
+
+With the hook, the form submits nothing in every case.
+
+- **Current behavior.** `unit-7.md` says _"No navigation that I tried shows the property"_, and _"A page that writes its form after the definition gets no restore in Chromium"_. The first is true of the pages that he tried. The second isn't true of a page whose parser reaches the form after the definition.
+- **Why it is a problem.** A reader can conclude that the hook does nothing in a browser, and remove it with its row.
+- **Required property.** The record says that a navigation needs the hook, and which one.
+- **Whether a row with a navigation is owed.** I don't think so. The row that exists holds the behaviour in the three engines.
+
+### The source
+
+- **`useDialogEvents`: nothing changes.** The two listeners have the same code, on the same element, at the same place in the constructor. Without the `cancel` listener eight rows of the dialog fail, and without `close` six, in each engine. So it owes no row, as the ruling says.
+- **`press.ts`: nothing changes.** The parameter reads four fields that don't change after the event is made. The conditions, the order of the listeners and the timer are the same.
+- **The rulings are followed:** the hook is in `dialog/hooks/`, the `scroll` listener stays in the constructor, and `dragstart` keeps its event.
+
+### The record of `m13`
+
+It is right now. `unit-7.md` counts ten mutations that fail a row in Chromium, one more in Firefox and six that failed none, which is 17. The [readings](../../owner-review-2026-12-21/checks/unit-7.txt) name the spec row, and the description of #1009 agrees.
+
+### What ran for the recheck
+
+- **CI:** `verify`'s run [51347839804](https://github.com/ausginer/material-x/actions/runs/51347839804) on `b7b5e810b` passes in each job, `chromium`, `firefox` and `webkit` among them. It is the unmutated pass in Firefox and WebKit.
+- **Chromium, unmutated:** 111 files, 6524 rows passed and 15 skipped.
+- **Mutations repeated in the three engines:** all 16 of this range, in section 5 of the [readings](checks/unit-7-readings.txt). None is read from his record alone.
+- **Not repeated:** the sizes, and the visual rows, which are CI's. No baseline changes, so there is no proposal to inspect.
+- **Not covered:** the merge of `main`, which gets its own recheck.

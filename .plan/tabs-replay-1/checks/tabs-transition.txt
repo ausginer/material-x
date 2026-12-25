@@ -1,0 +1,291 @@
+Read 2026-12-22 by the architect with probes/tabs-transition.browser.test.ts.txt, one engine at a time, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2.
+main: packages/material-x/src/tabs of 55f1570bb. transition: the same with the design of tabs-replay-plan.md.
+Each case ran 3 times. "from the task of the return" is the distance in px from the indicator's place, in that task and on each of the next frames; the first 7 of 27 readings are printed, and "in place" counts the runs where all 27 are 0 with no animation.
+
+SOURCE main, ENGINE chromium
+FAIL tabs, panel, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -60 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -546 -423 -284 -158 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -59 6; animations: 1 1 1 1 1 1 1
+ok   tabs, panel, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, panel, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -546 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -158 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -59 6; animations: 1 1 1 1 1 1 1
+ok   tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -546 -424 -284 -158 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -60 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -424 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+ok   tabs, ancestor display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, ancestor display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, remove, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -158 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, away same task: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -60 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -546 -423 -284 -158 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -546 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away same task: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+ok   tabs, remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, remove, lost after the start, away same task: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, remove, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -545 -424 -284 -158 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, away same task: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -424 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -545 -424 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away same task: in place 0 of 3; from the task of the return: -600 -545 -423 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -546 -424 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+ok   tabs, ancestor remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost after the start, away same task: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL link-tabs, display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -545 -424 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -545 -422 -284 -157 -59 6; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -545 -423 -283 -157 -59 6; animations: 1 1 1 1 1 1 1
+ok   link-tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL link-tabs, display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+selected again during its motion: starts 157px from the former tab's indicator
+selected again during its motion: starts 157px from the former tab's indicator
+selected again during its motion: starts 157px from the former tab's indicator
+a selection, 800px: -600 -546 -424 -283 -157 -59 6 42 56 54 44 31 19 8 1 -3 -5 -5 -4 -3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+SOURCE main, ENGINE firefox
+FAIL tabs, panel, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -548 -424 -289 -157 -59 7; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -542 -416 -281 -152 -58 8; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -548 -424 -289 -157 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -548 -424 -282 -159 -59 5; animations: 1 1 1 1 1 1 1
+ok   tabs, panel, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, panel, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -549 -424 -290 -159 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -542 -424 -281 -159 -58 8; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -424 -281 -159 -59 8; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -546 -429 -284 -158 -63 5; animations: 1 1 1 1 1 1 1
+ok   tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -549 -425 -290 -159 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -425 -290 -159 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -422 -281 -155 -58 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -543 -416 -282 -153 -59 8; animations: 1 1 1 1 1 1 1
+ok   tabs, ancestor display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, ancestor display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, remove, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -543 -424 -281 -158 -58 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, away same task: in place 0 of 3; from the task of the return: -600 -546 -429 -286 -157 -60 4; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -543 -424 -281 -159 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -421 -283 -160 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away same task: in place 0 of 3; from the task of the return: -600 -545 -431 -288 -158 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -543 -424 -281 -159 -58 8; animations: 1 1 1 1 1 1 1
+ok   tabs, remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, remove, lost after the start, away same task: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, remove, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -547 -430 -286 -163 -61 4; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, away same task: in place 0 of 3; from the task of the return: -600 -542 -424 -281 -152 -58 8; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -542 -424 -280 -159 -57 6; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -549 -425 -282 -159 -59 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away same task: in place 0 of 3; from the task of the return: -600 -549 -424 -281 -159 -58 5; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -548 -424 -289 -159 -63 5; animations: 1 1 1 1 1 1 1
+ok   tabs, ancestor remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost after the start, away same task: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL link-tabs, display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -548 -423 -288 -157 -62 6; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -424 -288 -157 -61 6; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -548 -423 -285 -159 -59 5; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -542 -424 -281 -159 -58 8; animations: 1 1 1 1 1 1 1
+ok   link-tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL link-tabs, display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+selected again during its motion: starts 156px from the former tab's indicator
+selected again during its motion: starts 154px from the former tab's indicator
+selected again during its motion: starts 159px from the former tab's indicator
+a selection, 800px: -600 -549 -424 -284 -156 -60 7 43 56 54 44 31 19 9 1 -3 -5 -5 -4 -3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+SOURCE main, ENGINE webkit
+FAIL tabs, panel, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, panel, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -524 -426 -292 -169 -71 -3; animations: 1 1 1 1 1 1 1
+ok   tabs, panel, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, panel, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+ok   tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -549 -426 -292 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -426 -292 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -176 -71 -3; animations: 1 1 1 1 1 1 1
+ok   tabs, ancestor display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, ancestor display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, remove, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, away same task: in place 0 of 3; from the task of the return: -600 -489 -300 -284 -162 -66 3; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -481 -276 -148 -61 6 42; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -426 -292 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away same task: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, remove, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -481 -376 -292 -162 -71 -3; animations: 1 1 1 1 1 1 1
+ok   tabs, remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, remove, lost after the start, away same task: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, remove, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, away same task: in place 0 of 3; from the task of the return: -600 -531 -426 -292 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -474 -367 -284 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -176 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away same task: in place 0 of 3; from the task of the return: -600 -543 -434 -300 -169 -71 -3; animations: 1 1 1 1 1 1 1
+FAIL tabs, ancestor remove, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -543 -426 -292 -169 -66 0; animations: 1 1 1 1 1 1 1
+ok   tabs, ancestor remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost after the start, away same task: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL tabs, ancestor remove, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+FAIL link-tabs, display, lost same task, away 10: in place 0 of 3; from the task of the return: -600 -531 -434 -300 -176 -76 -3; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, after a read, away 10: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+FAIL link-tabs, display, lost same task, after a read, away same task, after a read: in place 0 of 3; from the task of the return: -600 -549 -434 -300 -176 -76 -7; animations: 1 1 1 1 1 1 1
+ok   link-tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+FAIL link-tabs, display, lost after the start, away same task, after a read: in place 0 of 3; from the task of the return: -600 0 0 0 0 0 0; animations: 1 0 0 0 0 0 0
+selected again during its motion: starts 142px from the former tab's indicator
+selected again during its motion: starts 148px from the former tab's indicator
+selected again during its motion: starts 162px from the former tab's indicator
+a selection, 800px: -600 -543 -434 -292 -169 -71 -3 37 54 56 48 36 24 13 4 -1 -4 -5 -5 -4 -3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+SOURCE transition, ENGINE chromium
+ok   tabs, panel, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+selected again during its motion: starts 0px from the former tab's indicator
+selected again during its motion: starts 0px from the former tab's indicator
+selected again during its motion: starts 0px from the former tab's indicator
+a selection, 800px: -600 -545 -424 -284 -157 -59 6 42 56 54 44 31 19 8 1 -3 -5 -5 -4 -3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+SOURCE transition, ENGINE firefox
+ok   tabs, panel, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+selected again during its motion: starts 0px from the former tab's indicator
+selected again during its motion: starts 0px from the former tab's indicator
+selected again during its motion: starts 0px from the former tab's indicator
+a selection, 800px: -600 -549 -424 -281 -159 -58 5 42 56 54 44 32 19 9 1 -3 -5 -5 -4 -3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+SOURCE transition, ENGINE webkit
+ok   tabs, panel, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, panel, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, remove, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away same task: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   tabs, ancestor remove, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, after a read, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost same task, after a read, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost after the start, away 10: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+ok   link-tabs, display, lost after the start, away same task, after a read: in place 3 of 3; from the task of the return: 0 0 0 0 0 0 0; animations: 0 0 0 0 0 0 0
+selected again during its motion: starts 0px from the former tab's indicator
+selected again during its motion: starts 0px from the former tab's indicator
+selected again during its motion: starts 0px from the former tab's indicator
+a selection, 800px: -600 -531 -450 -317 -183 -82 -10 33 53 56 49 38 25 15 5 -1 -4 -5 -5 -4 -3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

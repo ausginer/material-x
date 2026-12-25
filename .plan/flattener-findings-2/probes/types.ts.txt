@@ -1,0 +1,251 @@
+// One file for each case. Copy each into its own .ts file in packages/vite-traits-plugin to typecheck it.
+// === t01.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare static make: readonly string[];}
+// === t02.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: Readonly<Record<string, string>> = { a: 'a' };}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare static make: Readonly<Record<string, string>>;}
+// === t03.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: string = 'a';}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare static make: string;}
+// === t04.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: string = 'a';}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare static make: 'a';}
+// === t05.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static get make(): readonly string[] { return ['own']; }}
+// === t06.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+@trait
+class T1 extends Bound {static get make(): readonly string[] { return ['b']; }}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+// === t07.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static get make(): readonly string[] { return ['a']; }}
+@trait
+class T1 extends Bound {static make: readonly string[] = ['b'];}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+// === t08.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: Readonly<Record<string, string>> = { a: 'a' };}
+@trait
+class T1 extends Bound {static make(): string { return 'b'; }}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+// === t09.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+@trait
+class T1 extends Bound {static make: Readonly<Record<string, string>> = { b: 'b' };}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+// === t10.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+// === t11.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: string = 'own';}
+// === t12.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: readonly string[];}
+// === t13.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; }}
+@trait
+class T1 extends Bound {describe(): string { return 'b'; }}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {declare describe: () => string;}
+// === t14.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: Readonly<Record<string, string>> = { own: 'own' };}
+// === t15.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {get label(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare readonly label: string;}
+// === t16.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: Readonly<Record<string, string>> = { a: 'a' };}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make(): string { return 'own'; }}
+// === t17.ts
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Nameable } from '@ydinjs/core/traits/nameable.js';
+class Base extends HTMLElement {}
+const FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);
+export class Foo extends FooBase { static get observedAttributes(): readonly string[] { return ['label']; } }
+// === t18.ts
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Nameable } from '@ydinjs/core/traits/nameable.js';
+class Base extends HTMLElement {}
+const FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);
+export class Foo extends FooBase { static override get observedAttributes(): readonly string[] { return ['label']; } }
+// === t19.ts
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Nameable } from '@ydinjs/core/traits/nameable.js';
+class Base extends HTMLElement {}
+const FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);
+export class Foo extends FooBase { declare static observedAttributes: readonly string[]; }
+// === t20.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: string = 'a';}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: string;}
+// === t21.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: readonly string[] = ['a'];}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: readonly string[];}
+// === t22.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make: Readonly<Record<string, string>> = { a: 'a' };}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: Readonly<Record<string, string>>;}
+// === t23.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe?(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {describe?: () => string;}
+// === t24.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; } get label(): string { return 'a'; } set label(_v: string) {}}
+@trait
+class T1 extends Bound {describe(): string { return 'b'; }}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {label!: string;}
+// === t25.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export abstract class Foo extends FooBase {abstract describe: () => string;}
+// === t26.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; } get label(): string { return 'a'; } set label(_v: string) {}}
+@trait
+class T1 extends Bound {describe(): string { return 'b'; }}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {declare label: string;}
+// === t27.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare static make: () => string;}
+// === t28.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {describe!: () => string;}
+// === t29.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: () => string;}
+// === t30.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare describe: () => string;}
