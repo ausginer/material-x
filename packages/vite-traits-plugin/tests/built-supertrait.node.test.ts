@@ -128,8 +128,9 @@ async function library(
     outDir: join(dir, 'node_modules', PACKAGE),
     clean: false,
     format: 'esm',
-    // Each module keeps declarations of its own. Bundled, those that two
-    // modules use go to a file that no JavaScript module is beside.
+    // Each module keeps declarations of its own. With `chained` among the
+    // entries, a bundled build moves those of `Described` to a file that no
+    // JavaScript module is beside.
     unbundle: true,
     fixedExtension: false,
     platform: 'neutral',
@@ -318,6 +319,13 @@ export class Component extends B {}
         names: [...EXPECTED.names, 'chained'],
         members: [...EXPECTED.members, ['chained', 'chained']],
       });
+    });
+
+    it("should give a component both traits when only the manifest's types field gives the declarations, and one names the other in a list alias (#1107)", async () => {
+      const dir = await library(FROM_MAIN, 'List');
+      await separateDeclarations(dir);
+
+      expect(surface(await build(dir, external))).toEqual(EXPECTED);
     });
 
     it("should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)", async () => {

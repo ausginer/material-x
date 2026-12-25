@@ -53,6 +53,15 @@ const manifest = (fields: object, name = 'pkg'): Files => ({
 /** A manifest with a name of its own, for a directory of the package. */
 const INNER = '{"name":"pkg-esm","type":"module"}';
 
+/** The manifest's fields for the two directories, in the two orders. */
+const ORDERS: ReadonlyArray<readonly [name: string, fields: object]> = [
+  ['types and default', SPLIT],
+  [
+    'types after default',
+    { exports: { '.': { default: CODE, types: TYPES } } },
+  ],
+];
+
 /** A pattern that also gives the subpath that the next key names in full. */
 const PATTERN_FIRST = {
   exports: {
@@ -116,6 +125,19 @@ const FORMS: ReadonlyArray<
     },
     { 'types/other.d.ts': base('readonly [string]') },
     'pkg/base',
+  ],
+  [
+    'types and default, and other types for require first (#1032)',
+    {
+      exports: {
+        '.': {
+          require: { types: './types/bad.d.ts', default: './dist/i.cjs' },
+          types: TYPES,
+          default: CODE,
+        },
+      },
+    },
+    { 'types/bad.d.ts': base('readonly [string]') },
   ],
   [
     'types after default, and other types for require first (#1032)',
@@ -523,35 +545,41 @@ describe.each(Object.entries(BUILDS))(
       },
     );
 
-    it("should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)", async () => {
-      const name = `${host}-linked`;
-      await linkPackage(name);
+    it.each(ORDERS)(
+      "should give the kind of a base's static with %s in a linked package with a manifest with no name in dist (#1072)",
+      async (order, fields) => {
+        const name = `${host}-linked-${order}`;
+        await linkPackage(name);
 
-      await expect(
-        names(build, name, overBase('pkg'), {
-          ...PACKAGE,
-          'dist/package.json': '{"type":"module"}',
-          ...manifest(SPLIT),
-        }),
-      ).resolves.toEqual(['base', 'named']);
-    });
+        await expect(
+          names(build, name, overBase('pkg'), {
+            ...PACKAGE,
+            'dist/package.json': '{"type":"module"}',
+            ...manifest(fields),
+          }),
+        ).resolves.toEqual(['base', 'named']);
+      },
+    );
 
-    it("should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)", async () => {
-      const name = `${host}-linked-tuple`;
-      await linkPackage(name);
+    it.each(ORDERS)(
+      "should refuse a base's static that the declarations of %s declare as a tuple in a linked package with a manifest with no name in dist (#1072)",
+      async (order, fields) => {
+        const name = `${host}-linked-tuple-${order}`;
+        await linkPackage(name);
 
-      await expect(
-        names(build, name, overBase('pkg'), {
-          'dist/index.js':
-            "export class Base {\n  static names = ['base'];\n}\n",
-          'types/index.d.ts': base('readonly [string]'),
-          'dist/package.json': '{"type":"module"}',
-          ...manifest(SPLIT),
-        }),
-      ).rejects.toThrow(
-        /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]types[\\/]index\.d\.ts:2:3/u,
-      );
-    });
+        await expect(
+          names(build, name, overBase('pkg'), {
+            'dist/index.js':
+              "export class Base {\n  static names = ['base'];\n}\n",
+            'types/index.d.ts': base('readonly [string]'),
+            'dist/package.json': '{"type":"module"}',
+            ...manifest(fields),
+          }),
+        ).rejects.toThrow(
+          /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]types[\\/]index\.d\.ts:2:3/u,
+        );
+      },
+    );
 
     // tsdown reads no `module` here, so the import's module is outside `sub` and
     // the build's module is in it.
