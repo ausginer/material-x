@@ -15,8 +15,8 @@ The pictures are Chromium's, at four image pixels to a CSS pixel. The [probe](pr
 
 The label's `::before` is a copy of the shape, behind it, in `outline`. It isn't in the shape, because the shape's clip would cut it off, and the state layer would darken it.
 
-- **The copy has the shape's 44px box and is scaled to 47px.** With a box of 47px, which is half a pixel off, Chromium drew the line of a turned swatch at 0.5 to 2.4px. With a box of 48px and a clip inset by half a pixel, Firefox drew it off the center too.
-- **A swatch that isn't chosen has a turn of 40deg, and the chosen one 80deg.** They had none and 40deg. The shape has nine equal lobes, so both turns leave its outline the same, and a chosen swatch still turns by one lobe. With no turn at rest, Chromium drew the seed and its line around different centers in Home's bar, which isn't at a whole pixel, and the line was 0.9 to 1.9px wide.
+- **The copy has the shape's 44px box and is scaled to 47px.** With a box of 47px, which is half a pixel off, Chromium and Firefox drew the line of a turned swatch at 0.5 to 2.4px, and WebKit drew it evenly ([the review's readings](../reviews/site-seed-line-1/checks/readings.txt)). With a box of 48px and a clip inset by half a pixel, Firefox drew it off the center too.
+- **A swatch that isn't chosen has a turn of 40deg, and the chosen one 80deg.** They had none and 40deg. The shape has nine equal lobes, so both turns keep the form of its outline, and a chosen swatch still turns by one lobe. The shape's center is 0.46px lower than its box's, so each turn by a lobe moves the outline by up to 0.35px ([the review](../reviews/site-seed-line-1/feature-proof-claude.md#the-new-turn-at-rest)). With no turn at rest, Chromium drew the seed and its line around different centers in Home's bar, which isn't at a whole pixel, and the line was 0.9 to 1.9px wide.
 
 ## Readings
 
