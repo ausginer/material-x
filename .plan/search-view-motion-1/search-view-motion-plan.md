@@ -1,12 +1,13 @@
 # The search view's motion (#1083)
 
-**Status: decided as [`repo:RD-246`](../decisions/RD-246.md), with no question open. Ready for an implementer on this branch.** Written by the architect on 2026-12-25, on the coordinator's task, on `material-x/search-view-motion-1` from `origin/main` at `8bbc48fc7`. The properties are the decision's, and their witnesses are in #1083's body. Size: large.
+**Status: decided as [`repo:RD-246`](../decisions/RD-246.md), with no question open. Implemented by #1102, with four departures that are [ruled below](#the-rulings-on-the-implementation).** Written by the architect on 2026-12-25, on the coordinator's task, on `material-x/search-view-motion-1` from `origin/main` at `8bbc48fc7`. The properties are the decision's, and their witnesses are in #1083's body. Size: large.
 
 ## What a user sees
 
 - **Docked,** at 600px and wider on the site: the bar itself widens a little, the results unfold from under it, and the page behind darkens. Closing runs it back into the bar. [Opening](checks/docked-entry.png), [closing](checks/docked-exit.png).
 - **Full-screen,** in compact windows: the view fades in over the page while its search field widens. [Opening](checks/full-screen-entry.png), [closing](checks/full-screen-exit.png).
 - **The time:** most of the opening is over in 0.1 s, and all of it in 0.35 s. Closing takes 0.14 s in Chromium. In Firefox and Safari the view closes at once, as dialogs and menus do there.
+- **With reduced motion set:** the view only fades, in both directions. Nothing widens or unfolds.
 
 The site, and any other page that uses the view, needs no change of its own.
 
@@ -24,17 +25,26 @@ In [`motion.txt`](checks/motion.txt), by the [probe](probes/motion.browser.test.
 
 1. **The entry of what is inside the dialog is a keyframe animation.** Chromium ignores `@starting-style` on the elements inside an anchored dialog. It works in the full-screen layout and on the dialog itself, so the failure is easy to miss.
 2. **The exit is transitions,** with `display` and `overlay` `allow-discrete` on the dialog for the time of the fade.
-3. **The anchor's width is read with its place,** in `useDockedPlace`. It gives the header's start (property 1). It can also give the closing view its width, because the present `anchor-size()` applies to an open dialog alone.
+3. **The anchor's width is read with its place,** in `useDockedPlace`. It gives the header's start (property 1). The closing view's box doesn't come from it, by [ruling 3](#the-rulings-on-the-implementation).
 
 ## What the implementer needs to know
 
-- **A closing view has lost `[open]`,** and with it the column, the place, the width and the height limits that the sheet gives `.host[open]`. It needs them until the exit ends. It can't take them from `anchor()` or `anchor-size()` in a rule that also matches a closed view: in WebKit such a view keeps the page from drawing (#858). `mx-menu` and the tooltip have one solution, an animation that runs only while the closing element is drawn. The lengths that the script has read are another.
+- **A closing view has lost `[open]`,** and with it the column, the place, the width and the height limits that the sheet gives `.host[open]`. It needs them until the exit ends. It can't take them from `anchor()` or `anchor-size()` in a rule that also matches a closed view: in WebKit such a view keeps the page from drawing (#858). `mx-menu` and the tooltip have one solution, an animation that runs only while the closing element is drawn. Lengths that the script writes are another, and the unit has them, by [ruling 3](#the-rulings-on-the-implementation).
 - **A closing view is still visible to `checkVisibility()`.** `readPlace` then reads an anchor element without its rules, and in the probe a change of the window's size moved the view across the window. The reads of the two frames after an opening have the same fault when the view closes within them.
 - **The anchor's element is 100px wide to give the CSS `zoom`.** The width that is read has to be in the same unit as the view's own lengths.
 - **The build multiplies each animation's time for reduced motion** (`repo:RD-148`), and an animation whose keyframes also set a motion property counts as motion. So the fades have keyframes of their own. The sweep in `reduced-motion.browser.test.ts` lists the keyframes that keep their time.
 - **The forced-colors edge** of the docked results is drawn by the dialog and not by the results (property 8).
 - **A change of `layout` on an open view** may run the docked entry or not. The decision doesn't fix it. `RD-113` property 6 holds either way.
 - **Rows that read the header's or the results' box, or press a result, right after an opening** now read a frame of the motion. They wait for its end with `settleAnimations`, and keep what they prove. The visual rows already do, so no baseline should change. The site's rows that open the search are in the same position.
+
+## The rulings on the implementation
+
+By the architect on 2026-12-25, on the four points of the [report](search-view-motion-report.md#for-the-architect-to-rule-on), at `627a280e7`. All four are accepted. The [readings](checks/rulings.txt) are by this [probe](probes/rulings.browser.test.ts.txt).
+
+1. **Under reduced motion, a closing view's header and results stay in place while the view fades.** `RD-246` property 7 now says so. The plan didn't see that the start, which is right for an exit with motion, hides the fade of an exit without one.
+2. **The scrim fades in by an animation where the engine doesn't transition `overlay`, and by a transition where it does.** No property changes. The transition is worth its second rule only where a closing view is drawn, because only there can the fade turn back (property 9). When WebKit transitions `overlay`, it takes the transition, and the row of the scrim's one fade shows whether its fault is still there. The fault isn't one of every backdrop: `mx-dialog` fades its scrim by the same kind of transition, and it ran once in WebKit in three readings. Why the search view differs isn't established.
+3. **A closing view keeps its box by the lengths that it writes in the dialog's `beforetoggle`, in both layouts.** Property 5 now names both. The plan's way, the anchor's lengths, is bounded by the window's size, so it fails the property when the window shrinks. The box is also kept under a CSS `zoom`, in a right-to-left page and in a transformed parent, to 0.02px. It doesn't bring #858 back: also when the host is hidden at the closing, where the dialog has no box to read, the written values have no `anchor()` and no `anchor-size()` in any of the three engines for a docked view, and none in Chromium and WebKit for a full-screen one.
+4. **The forced-colors edge has its motion inside the forced-colors rule.** No property changes, because property 8 is about forced colors alone. Outside it there is no edge to move.
 
 ## Documentation
 
@@ -57,6 +67,6 @@ The unit waits for none. #1091 (`repo:RD-244`) gives the site's color popover a 
 
 ## Not read
 
-- A CSS `zoom`, a right-to-left page, forced colors and reduced motion with the motion. The witnesses read them.
+- Forced colors in WebKit, which the test browser doesn't emulate.
 - A view whose results change during the motion.
 - A released Safari, and a slow device.
