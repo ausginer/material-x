@@ -381,6 +381,24 @@ describe('mx-circular-progress-indicator', () => {
       ).toBeLessThan(0.1);
     });
 
+    it('should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 100, grow);
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 250, shrink);
+      const start = 22 - 3.2 * STANDARD(0.2);
+
+      expect(
+        Math.abs(
+          (await troughs(indicator)) -
+            (start + (22 - start) * EMPHASIZED_ACCELERATE(0.5)),
+        ),
+      ).toBeLessThan(0.1);
+    });
+
     // In the next three rows, the last change goes back to a shape that isn't
     // the connection's.
     it('should start a change back to the wave from the current wave when connected flat (#1065)', async () => {
