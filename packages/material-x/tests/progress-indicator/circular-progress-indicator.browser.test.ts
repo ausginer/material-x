@@ -380,6 +380,75 @@ describe('mx-circular-progress-indicator', () => {
         Math.abs((await troughs(indicator)) - (22 - 3.2 * STANDARD(0.5))),
       ).toBeLessThan(0.1);
     });
+
+    // In the next three rows, the last change goes back to a shape that isn't
+    // the connection's.
+    it('should start a change back to the wave from the current wave when connected flat (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 600, grow);
+      indicator.setAttribute('value', '0.97');
+      seekShape(indicator, 250, shrink);
+      indicator.setAttribute('value', '0.5');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, grow);
+
+      expect(
+        Math.abs(
+          (await troughs(indicator)) -
+            (18.8 + 3.2 * EMPHASIZED_ACCELERATE(0.5)),
+        ),
+      ).toBeLessThan(0.1);
+    });
+
+    it('should start a change back to the ring from the current wave when connected wavy (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.5', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.97');
+      seekShape(indicator, 600, shrink);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 100, grow);
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, shrink);
+
+      expect(
+        Math.abs((await troughs(indicator)) - (22 - 3.2 * STANDARD(0.2))),
+      ).toBeLessThan(0.1);
+    });
+
+    it('should start a third change from the current wave while the second one runs (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 250, grow);
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 100, shrink);
+      const before = await troughs(indicator);
+      indicator.setAttribute('value', '0.5');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, grow);
+
+      expect(Math.abs((await troughs(indicator)) - before)).toBeLessThan(0.1);
+    });
+
+    it('should end in the wave when a change turns back while the indicator is hidden', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow] = animatesOf(indicator);
+      indicator.style.display = 'none';
+      await nextFrame();
+      indicator.setAttribute('value', '0.5');
+      indicator.setAttribute('value', '0.05');
+      indicator.setAttribute('value', '0.5');
+      indicator.style.display = '';
+      await nextFrame();
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 600, grow);
+
+      expect(Math.abs((await troughs(indicator)) - 18.8)).toBeLessThan(0.1);
+    });
   });
 
   // Each row reads the troughs 600 ms after its changes, past a 500 ms change.
