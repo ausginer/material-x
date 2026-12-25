@@ -1,0 +1,111 @@
+chromium 158.0.8127.18
+chromium | 1 notches 0ms apart | none | 1 events of 120 in mode 0 | first stop at 2.31 rows, 183ms after the last event | rests at 2.31 rows, 183ms | longest pause 17ms | back 0px | 0 change
+chromium | 3 notches 60ms apart | none | 3 events of 120 in mode 0 | first stop at 6.92 rows, 155ms after the last event | rests at 6.92 rows, 155ms | longest pause 22ms | back 0px | 0 change
+chromium | 8 notches 40ms apart | none | 8 events of 120 in mode 0 | first stop at 18.46 rows, 168ms after the last event | rests at 18.46 rows, 168ms | longest pause 22ms | back 0px | 0 change
+chromium | 12 notches 315ms apart | none | 12 events of 120 in mode 0 | first stop at 27.69 rows, 201ms after the last event | rests at 27.69 rows, 201ms | longest pause 18ms | back 0px | 0 change
+chromium | 12 notches 500ms apart | none | 12 events of 120 in mode 0 | first stop at 27.69 rows, 172ms after the last event | rests at 27.69 rows, 172ms | longest pause 22ms | back 0px | 0 change
+chromium | falling deltas, 30 to 1px | none | 47 events of 30 in mode 0 | first stop at 8.02 rows, 0ms after the last event | rests at 8.02 rows, 0ms | longest pause 0ms | back 0px | 0 change
+chromium | 1 notches 0ms apart | y mandatory | 1 events of 120 in mode 0 | first stop at 3.00 rows, 354ms after the last event | rests at 3.00 rows, 354ms | longest pause 17ms | back 0px | 0 change
+chromium | 3 notches 60ms apart | y mandatory | 3 events of 120 in mode 0 | first stop at 7.00 rows, 318ms after the last event | rests at 7.00 rows, 318ms | longest pause 50ms | back 0px | 0 change
+chromium | 8 notches 40ms apart | y mandatory | 8 events of 120 in mode 0 | first stop at 19.00 rows, 322ms after the last event | rests at 19.00 rows, 322ms | longest pause 17ms | back 0px | 0 change
+chromium | 12 notches 315ms apart | y mandatory | 12 events of 120 in mode 0 | first stop at 36.00 rows, 372ms after the last event | rests at 36.00 rows, 372ms | longest pause 33ms | back 0px | 0 change
+chromium | 12 notches 500ms apart | y mandatory | 12 events of 120 in mode 0 | first stop at 36.00 rows, 355ms after the last event | rests at 36.00 rows, 355ms | longest pause 22ms | back 0px | 0 change
+chromium | falling deltas, 30 to 1px | y mandatory | 47 events of 30 in mode 0 | first stop at 8.00 rows, 149ms after the last event | rests at 8.00 rows, 149ms | longest pause 33ms | back 17px | 0 change
+chromium | 1 notches 0ms apart | y proximity | 1 events of 120 in mode 0 | first stop at 3.00 rows, 349ms after the last event | rests at 3.00 rows, 349ms | longest pause 17ms | back 0px | 0 change
+chromium | 3 notches 60ms apart | y proximity | 3 events of 120 in mode 0 | first stop at 7.00 rows, 323ms after the last event | rests at 7.00 rows, 323ms | longest pause 51ms | back 0px | 0 change
+chromium | 8 notches 40ms apart | y proximity | 8 events of 120 in mode 0 | first stop at 19.00 rows, 323ms after the last event | rests at 19.00 rows, 323ms | longest pause 22ms | back 0px | 0 change
+chromium | 12 notches 315ms apart | y proximity | 12 events of 120 in mode 0 | first stop at 36.00 rows, 372ms after the last event | rests at 36.00 rows, 372ms | longest pause 34ms | back 0px | 0 change
+chromium | 12 notches 500ms apart | y proximity | 12 events of 120 in mode 0 | first stop at 36.00 rows, 356ms after the last event | rests at 36.00 rows, 356ms | longest pause 34ms | back 0px | 0 change
+chromium | falling deltas, 30 to 1px | y proximity | 47 events of 30 in mode 0 | first stop at 8.00 rows, 150ms after the last event | rests at 8.00 rows, 150ms | longest pause 34ms | back 17px | 0 change
+chromium | 1 notches 0ms apart | P1 | 1 events of 120 in mode 0 | first stop at 2.31 rows, 191ms after the last event | rests at 2.00 rows, 472ms | longest pause 246ms | back 16px | 1 change
+chromium | 3 notches 60ms apart | P1 | 3 events of 120 in mode 0 | first stop at 6.92 rows, 172ms after the last event | rests at 7.00 rows, 440ms | longest pause 250ms | back 0px | 1 change
+chromium | 8 notches 40ms apart | P1 | 8 events of 120 in mode 0 | first stop at 18.46 rows, 158ms after the last event | rests at 18.00 rows, 454ms | longest pause 247ms | back 24px | 1 change
+chromium | 12 notches 315ms apart | P1 | 12 events of 120 in mode 0 | first stop at 27.69 rows, 202ms after the last event | rests at 28.00 rows, 486ms | longest pause 250ms | back 0px | 1 change
+chromium | 12 notches 500ms apart | P1 | 12 events of 120 in mode 0 | first stop at 24.31 rows, 172ms after the last event | rests at 24.00 rows, 456ms | longest pause 249ms | back 192px | 1 change
+chromium | falling deltas, 30 to 1px | P1 | 47 events of 30 in mode 0 | first stop at 8.00 rows, 249ms after the last event | rests at 8.00 rows, 249ms | longest pause 0ms | back 1px | 1 change
+chromium | 1 notches 0ms apart | P1, forward | 1 events of 120 in mode 0 | first stop at 2.31 rows, 174ms after the last event | rests at 3.00 rows, 489ms | longest pause 247ms | back 0px | 1 change
+chromium | 3 notches 60ms apart | P1, forward | 3 events of 120 in mode 0 | first stop at 6.92 rows, 173ms after the last event | rests at 7.00 rows, 439ms | longest pause 249ms | back 0px | 1 change
+chromium | 8 notches 40ms apart | P1, forward | 8 events of 120 in mode 0 | first stop at 18.46 rows, 155ms after the last event | rests at 19.00 rows, 473ms | longest pause 249ms | back 0px | 1 change
+chromium | 12 notches 315ms apart | P1, forward | 12 events of 120 in mode 0 | first stop at 27.69 rows, 175ms after the last event | rests at 28.00 rows, 457ms | longest pause 247ms | back 0px | 1 change
+chromium | 12 notches 500ms apart | P1, forward | 12 events of 120 in mode 0 | first stop at 35.27 rows, 184ms after the last event | rests at 36.00 rows, 511ms | longest pause 249ms | back 0px | 1 change
+chromium | falling deltas, 30 to 1px | P1, forward | 47 events of 30 in mode 0 | first stop at 8.02 rows, 0ms after the last event | rests at 8.00 rows, 250ms | longest pause 250ms | back 1px | 1 change
+chromium | 1 notches 0ms apart | P1, forward at once | 1 events of 120 in mode 0 | first stop at 2.31 rows, 173ms after the last event | rests at 3.00 rows, 489ms | longest pause 248ms | back 0px | 1 change
+chromium | 3 notches 60ms apart | P1, forward at once | 3 events of 120 in mode 0 | first stop at 6.92 rows, 158ms after the last event | rests at 7.00 rows, 424ms | longest pause 248ms | back 0px | 1 change
+chromium | 8 notches 40ms apart | P1, forward at once | 8 events of 120 in mode 0 | first stop at 18.46 rows, 156ms after the last event | rests at 19.00 rows, 472ms | longest pause 249ms | back 0px | 1 change
+chromium | 12 notches 315ms apart | P1, forward at once | 12 events of 120 in mode 0 | first stop at 27.69 rows, 185ms after the last event | rests at 28.00 rows, 469ms | longest pause 249ms | back 0px | 1 change
+chromium | 12 notches 500ms apart | P1, forward at once | 12 events of 120 in mode 0 | first stop at 35.27 rows, 190ms after the last event | rests at 36.00 rows, 518ms | longest pause 249ms | back 0px | 1 change
+chromium | falling deltas, 30 to 1px | P1, forward at once | 47 events of 30 in mode 0 | first stop at 8.02 rows, 1ms after the last event | rests at 8.00 rows, 250ms | longest pause 250ms | back 1px | 1 change
+firefox 159.0
+firefox | 1 notches 0ms apart | none | 1 events of 126 in mode 0 | first stop at 2.42 rows, 209ms after the last event | rests at 2.42 rows, 209ms | longest pause 33ms | back 0px | 0 change
+firefox | 3 notches 60ms apart | none | 3 events of 126 in mode 0 | first stop at 7.27 rows, 172ms after the last event | rests at 7.27 rows, 172ms | longest pause 34ms | back 0px | 0 change
+firefox | 8 notches 40ms apart | none | 8 events of 126 in mode 0 | first stop at 19.38 rows, 87ms after the last event | rests at 19.38 rows, 87ms | longest pause 35ms | back 0px | 0 change
+firefox | 12 notches 315ms apart | none | 12 events of 126 in mode 0 | first stop at 29.08 rows, 221ms after the last event | rests at 29.08 rows, 221ms | longest pause 34ms | back 0px | 0 change
+firefox | 12 notches 500ms apart | none | 12 events of 126 in mode 0 | first stop at 29.08 rows, 215ms after the last event | rests at 29.08 rows, 215ms | longest pause 34ms | back 0px | 0 change
+firefox | falling deltas, 30 to 1px | none | 47 events of 30 in mode 0 | first stop at 8.02 rows, 32ms after the last event | rests at 8.02 rows, 32ms | longest pause 0ms | back 0px | 0 change
+firefox | 1 notches 0ms apart | y mandatory | 1 events of 126 in mode 0 | first stop at 2.00 rows, 566ms after the last event | rests at 2.00 rows, 566ms | longest pause 35ms | back 0px | 0 change
+firefox | 3 notches 60ms apart | y mandatory | 3 events of 126 in mode 0 | first stop at 6.00 rows, 598ms after the last event | rests at 6.00 rows, 598ms | longest pause 35ms | back 0px | 0 change
+firefox | 8 notches 40ms apart | y mandatory | 8 events of 126 in mode 0 | first stop at 16.00 rows, 633ms after the last event | rests at 16.00 rows, 633ms | longest pause 35ms | back 0px | 0 change
+firefox | 12 notches 315ms apart | y mandatory | 12 events of 126 in mode 0 | first stop at 24.00 rows, 593ms after the last event | rests at 24.00 rows, 593ms | longest pause 35ms | back 0px | 0 change
+firefox | 12 notches 500ms apart | y mandatory | 12 events of 126 in mode 0 | first stop at 24.00 rows, 590ms after the last event | rests at 24.00 rows, 590ms | longest pause 35ms | back 0px | 0 change
+firefox | falling deltas, 30 to 1px | y mandatory | 47 events of 30 in mode 0 | first stop at 47.00 rows, 16ms after the last event | rests at 47.00 rows, 16ms | longest pause 0ms | back 0px | 0 change
+firefox | 1 notches 0ms apart | y proximity | 1 events of 126 in mode 0 | first stop at 2.00 rows, 569ms after the last event | rests at 2.00 rows, 569ms | longest pause 35ms | back 0px | 0 change
+firefox | 3 notches 60ms apart | y proximity | 3 events of 126 in mode 0 | first stop at 6.00 rows, 613ms after the last event | rests at 6.00 rows, 613ms | longest pause 35ms | back 0px | 0 change
+firefox | 8 notches 40ms apart | y proximity | 8 events of 126 in mode 0 | first stop at 16.00 rows, 622ms after the last event | rests at 16.00 rows, 622ms | longest pause 35ms | back 0px | 0 change
+firefox | 12 notches 315ms apart | y proximity | 12 events of 126 in mode 0 | first stop at 24.00 rows, 572ms after the last event | rests at 24.00 rows, 572ms | longest pause 35ms | back 0px | 0 change
+firefox | 12 notches 500ms apart | y proximity | 12 events of 126 in mode 0 | first stop at 24.00 rows, 566ms after the last event | rests at 24.00 rows, 566ms | longest pause 35ms | back 0px | 0 change
+firefox | falling deltas, 30 to 1px | y proximity | 47 events of 30 in mode 0 | first stop at 20.02 rows, 16ms after the last event | rests at 20.02 rows, 16ms | longest pause 0ms | back 0px | 0 change
+firefox | 1 notches 0ms apart | P1 | 1 events of 126 in mode 0 | first stop at 2.42 rows, 208ms after the last event | rests at 2.00 rows, 887ms | longest pause 238ms | back 22px | 1 change
+firefox | 3 notches 60ms apart | P1 | 3 events of 126 in mode 0 | first stop at 7.27 rows, 163ms after the last event | rests at 7.00 rows, 791ms | longest pause 238ms | back 14px | 1 change
+firefox | 8 notches 40ms apart | P1 | 8 events of 126 in mode 0 | first stop at 19.38 rows, 90ms after the last event | rests at 19.00 rows, 768ms | longest pause 220ms | back 20px | 1 change
+firefox | 12 notches 315ms apart | P1 | 12 events of 126 in mode 0 | first stop at 29.08 rows, 217ms after the last event | rests at 29.00 rows, 776ms | longest pause 238ms | back 4px | 1 change
+firefox | 12 notches 500ms apart | P1 | 12 events of 126 in mode 0 | first stop at 29.07 rows, 200ms after the last event | rests at 29.00 rows, 744ms | longest pause 238ms | back 29px | 1 change
+firefox | falling deltas, 30 to 1px | P1 | 47 events of 30 in mode 0 | first stop at 8.02 rows, 28ms after the last event | rests at 8.00 rows, 249ms | longest pause 221ms | back 1px | 1 change
+firefox | 1 notches 0ms apart | P1, forward | 1 events of 126 in mode 0 | first stop at 2.42 rows, 204ms after the last event | rests at 3.00 rows, 915ms | longest pause 219ms | back 0px | 1 change
+firefox | 3 notches 60ms apart | P1, forward | 3 events of 126 in mode 0 | first stop at 7.27 rows, 146ms after the last event | rests at 8.00 rows, 857ms | longest pause 220ms | back 0px | 1 change
+firefox | 8 notches 40ms apart | P1, forward | 8 events of 126 in mode 0 | first stop at 19.38 rows, 84ms after the last event | rests at 20.00 rows, 796ms | longest pause 221ms | back 0px | 1 change
+firefox | 12 notches 315ms apart | P1, forward | 12 events of 126 in mode 0 | first stop at 29.08 rows, 228ms after the last event | rests at 29.00 rows, 769ms | longest pause 219ms | back 4px | 1 change
+firefox | 12 notches 500ms apart | P1, forward | 12 events of 126 in mode 0 | first stop at 30.10 rows, 232ms after the last event | rests at 31.00 rows, 959ms | longest pause 236ms | back 3px | 1 change
+firefox | falling deltas, 30 to 1px | P1, forward | 47 events of 30 in mode 0 | first stop at 8.02 rows, 32ms after the last event | rests at 8.00 rows, 252ms | longest pause 220ms | back 1px | 1 change
+firefox | 1 notches 0ms apart | P1, forward at once | 1 events of 126 in mode 0 | first stop at 3.00 rows, 734ms after the last event | rests at 3.00 rows, 734ms | longest pause 35ms | back 0px | 1 change
+firefox | 3 notches 60ms apart | P1, forward at once | 3 events of 126 in mode 0 | first stop at 8.00 rows, 687ms after the last event | rests at 8.00 rows, 687ms | longest pause 35ms | back 0px | 1 change
+firefox | 8 notches 40ms apart | P1, forward at once | 8 events of 126 in mode 0 | first stop at 20.00 rows, 610ms after the last event | rests at 20.00 rows, 610ms | longest pause 35ms | back 0px | 1 change
+firefox | 12 notches 315ms apart | P1, forward at once | 12 events of 126 in mode 0 | first stop at 14.00 rows, 545ms after the last event | rests at 14.00 rows, 545ms | longest pause 34ms | back 0px | 1 change
+firefox | 12 notches 500ms apart | P1, forward at once | 12 events of 126 in mode 0 | first stop at 24.00 rows, 714ms after the last event | rests at 24.00 rows, 714ms | longest pause 37ms | back 0px | 1 change
+firefox | falling deltas, 30 to 1px | P1, forward at once | 47 events of 30 in mode 0 | first stop at 8.02 rows, 35ms after the last event | rests at 8.00 rows, 267ms | longest pause 232ms | back 1px | 1 change
+webkit 27.2
+webkit | 1 notches 0ms apart | none | 1 events of 62 in mode 0 | first stop at 1.19 rows, 64ms after the last event | rests at 1.19 rows, 64ms | longest pause 17ms | back 0px | 0 change
+webkit | 3 notches 60ms apart | none | 3 events of 62 in mode 0 | first stop at 3.58 rows, 64ms after the last event | rests at 3.58 rows, 64ms | longest pause 17ms | back 0px | 0 change
+webkit | 8 notches 40ms apart | none | 8 events of 62 in mode 0 | first stop at 9.54 rows, 165ms after the last event | rests at 9.54 rows, 165ms | longest pause 17ms | back 0px | 0 change
+webkit | 12 notches 315ms apart | none | 12 events of 62 in mode 0 | first stop at 14.31 rows, 71ms after the last event | rests at 14.31 rows, 71ms | longest pause 17ms | back 0px | 0 change
+webkit | 12 notches 500ms apart | none | 12 events of 62 in mode 0 | first stop at 14.31 rows, 75ms after the last event | rests at 14.31 rows, 75ms | longest pause 16ms | back 0px | 0 change
+webkit | falling deltas, 30 to 1px | none | 47 events of 30 in mode 0 | first stop at 8.02 rows, 15ms after the last event | rests at 8.02 rows, 15ms | longest pause 0ms | back 0px | 0 change
+webkit | 1 notches 0ms apart | y mandatory | 1 events of 62 in mode 0 | first stop at 1.00 rows, 68ms after the last event | rests at 1.00 rows, 68ms | longest pause 17ms | back 0px | 0 change
+webkit | 3 notches 60ms apart | y mandatory | 3 events of 62 in mode 0 | first stop at 3.00 rows, 61ms after the last event | rests at 3.00 rows, 61ms | longest pause 16ms | back 0px | 0 change
+webkit | 8 notches 40ms apart | y mandatory | 8 events of 62 in mode 0 | first stop at 10.10 rows, 184ms after the last event | rests at 10.10 rows, 184ms | longest pause 17ms | back 0px | 0 change
+webkit | 12 notches 315ms apart | y mandatory | 12 events of 62 in mode 0 | first stop at 12.00 rows, 65ms after the last event | rests at 12.00 rows, 65ms | longest pause 16ms | back 0px | 0 change
+webkit | 12 notches 500ms apart | y mandatory | 12 events of 62 in mode 0 | first stop at 12.00 rows, 65ms after the last event | rests at 12.00 rows, 65ms | longest pause 17ms | back 0px | 0 change
+webkit | falling deltas, 30 to 1px | y mandatory | 47 events of 30 in mode 0 | first stop at 24.00 rows, 48ms after the last event | rests at 24.00 rows, 48ms | longest pause 16ms | back 0px | 0 change
+webkit | 1 notches 0ms apart | y proximity | 1 events of 62 in mode 0 | first stop at 1.00 rows, 60ms after the last event | rests at 1.00 rows, 60ms | longest pause 17ms | back 0px | 0 change
+webkit | 3 notches 60ms apart | y proximity | 3 events of 62 in mode 0 | first stop at 3.02 rows, 53ms after the last event | rests at 3.02 rows, 53ms | longest pause 16ms | back 0px | 0 change
+webkit | 8 notches 40ms apart | y proximity | 8 events of 62 in mode 0 | first stop at 10.60 rows, 207ms after the last event | rests at 10.60 rows, 207ms | longest pause 17ms | back 0px | 0 change
+webkit | 12 notches 315ms apart | y proximity | 12 events of 62 in mode 0 | first stop at 12.00 rows, 65ms after the last event | rests at 12.00 rows, 65ms | longest pause 17ms | back 0px | 0 change
+webkit | 12 notches 500ms apart | y proximity | 12 events of 62 in mode 0 | first stop at 12.00 rows, 59ms after the last event | rests at 12.00 rows, 59ms | longest pause 17ms | back 0px | 0 change
+webkit | falling deltas, 30 to 1px | y proximity | 47 events of 30 in mode 0 | first stop at 24.00 rows, 48ms after the last event | rests at 24.00 rows, 48ms | longest pause 17ms | back 0px | 0 change
+webkit | 1 notches 0ms apart | P1 | 1 events of 62 in mode 0 | first stop at 1.19 rows, 68ms after the last event | rests at 1.00 rows, 277ms | longest pause 209ms | back 10px | 1 change
+webkit | 3 notches 60ms apart | P1 | 3 events of 62 in mode 0 | first stop at 3.58 rows, 74ms after the last event | rests at 4.00 rows, 299ms | longest pause 209ms | back 0px | 1 change
+webkit | 8 notches 40ms apart | P1 | 8 events of 62 in mode 0 | first stop at 9.54 rows, 173ms after the last event | rests at 10.00 rows, 398ms | longest pause 209ms | back 0px | 1 change
+webkit | 12 notches 315ms apart | P1 | 12 events of 62 in mode 0 | first stop at 12.19 rows, 77ms after the last event | rests at 12.00 rows, 294ms | longest pause 217ms | back 120px | 1 change
+webkit | 12 notches 500ms apart | P1 | 12 events of 62 in mode 0 | first stop at 12.19 rows, 74ms after the last event | rests at 12.00 rows, 287ms | longest pause 202ms | back 120px | 11 change
+webkit | falling deltas, 30 to 1px | P1 | 47 events of 30 in mode 0 | first stop at 8.02 rows, 15ms after the last event | rests at 8.00 rows, 225ms | longest pause 210ms | back 1px | 1 change
+webkit | 1 notches 0ms apart | P1, forward | 1 events of 62 in mode 0 | first stop at 1.19 rows, 79ms after the last event | rests at 2.00 rows, 335ms | longest pause 206ms | back 0px | 1 change
+webkit | 3 notches 60ms apart | P1, forward | 3 events of 62 in mode 0 | first stop at 3.58 rows, 82ms after the last event | rests at 4.00 rows, 306ms | longest pause 208ms | back 0px | 1 change
+webkit | 8 notches 40ms apart | P1, forward | 8 events of 62 in mode 0 | first stop at 9.54 rows, 185ms after the last event | rests at 10.00 rows, 411ms | longest pause 209ms | back 0px | 1 change
+webkit | 12 notches 315ms apart | P1, forward | 12 events of 62 in mode 0 | first stop at 18.87 rows, 67ms after the last event | rests at 19.00 rows, 284ms | longest pause 217ms | back 12px | 1 change
+webkit | 12 notches 500ms apart | P1, forward | 12 events of 62 in mode 0 | first stop at 23.19 rows, 77ms after the last event | rests at 24.00 rows, 328ms | longest pause 217ms | back 0px | 1 change
+webkit | falling deltas, 30 to 1px | P1, forward | 47 events of 30 in mode 0 | first stop at 8.02 rows, 15ms after the last event | rests at 8.00 rows, 227ms | longest pause 212ms | back 1px | 1 change
+webkit | 1 notches 0ms apart | P1, forward at once | 1 events of 62 in mode 0 | first stop at 2.00 rows, 127ms after the last event | rests at 2.00 rows, 127ms | longest pause 19ms | back 0px | 1 change
+webkit | 3 notches 60ms apart | P1, forward at once | 3 events of 62 in mode 0 | first stop at 4.00 rows, 102ms after the last event | rests at 4.00 rows, 102ms | longest pause 21ms | back 0px | 1 change
+webkit | 8 notches 40ms apart | P1, forward at once | 8 events of 62 in mode 0 | first stop at 10.00 rows, 242ms after the last event | rests at 10.00 rows, 242ms | longest pause 18ms | back 0px | 1 change
+webkit | 12 notches 315ms apart | P1, forward at once | 12 events of 62 in mode 0 | first stop at 24.00 rows, 127ms after the last event | rests at 24.00 rows, 127ms | longest pause 19ms | back 0px | 1 change
+webkit | 12 notches 500ms apart | P1, forward at once | 12 events of 62 in mode 0 | first stop at 24.00 rows, 115ms after the last event | rests at 24.00 rows, 115ms | longest pause 19ms | back 0px | 12 change
+webkit | falling deltas, 30 to 1px | P1, forward at once | 47 events of 30 in mode 0 | first stop at 8.02 rows, 16ms after the last event | rests at 8.00 rows, 225ms | longest pause 209ms | back 1px | 1 change

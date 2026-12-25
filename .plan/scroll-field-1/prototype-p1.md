@@ -1,6 +1,6 @@
 # Prototype P1 of the scroll field — report
 
-**Status: repaired. The owner has tried it on his phone, and the mouse and the keyboard wait for him** ([his evaluation](#the-owners-evaluation)). On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) is built, and the readings below are of the repaired code, commit `da900fc35`. It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 and 2026-12-23 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1`. It builds (a) of Q1 to Q5. The owner has answered Q1, and Q2 to Q5 are the recommended answers.
+**Status: accepted by the owner on 2026-12-25** ([his evaluation](#the-owners-evaluation)), as a prototype. On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) is built, and the readings below are of the repaired code, commit `da900fc35`. Its code isn't accepted for production, which has its own work, tests and review in the plan. Written by the implementer on 2026-12-22 and 2026-12-23 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1`. It builds (a) of Q1 to Q5. The owner has answered Q1, and Q2 to Q5 are the recommended answers.
 
 **No reading contradicts `RD-225`,** and none of the plan's stopping conditions was met. One reading beyond the field's standing time changed, and [Known defects](#known-defects) has it.
 
@@ -19,25 +19,22 @@ The stories are under **Scroll field (prototype P1)**. The command was run on 20
 
 ## The owner's evaluation
 
-Written by the architect on 2026-12-25, as the coordinator relayed it. The owner tried the repaired prototype, at `d94d466f1`, with a finger on his Android phone. This is what he accepted there, and not an acceptance of the prototype as a whole.
+**The owner accepted the prototype as a whole on 2026-12-25,** at `d94d466f1`. Written by the architect, as the coordinator relayed it.
 
-| Scenario | On the phone |
+| What he tried | His evaluation |
 | --- | --- |
-| **How Far A Fling Goes** | A fling goes 81 to 97 numbers in about 2800ms, by the lines that the story prints. **It feels right to him, without a reservation.** So the finger's part of `RD-225` property 6 is confirmed on a phone |
-| **End And Loop, Weight** | Fine in general. At the end of the list he would like a small spring, as a page has that is scrolled to its end. It is a task of its own, [#1129](https://github.com/ausginer/material-x/issues/1129), and doesn't hold the element |
+| **How Far A Fling Goes,** with a finger on his Android phone | A fling goes 81 to 97 numbers in about 2800ms, by the lines that the story prints. It feels right to him, without a reservation |
+| **End And Loop, Weight,** on the phone | Fine in general. At the end of the list he would like a small spring, as a page has that is scrolled to its end. It is a task of its own, [#1129](https://github.com/ausginer/material-x/issues/1129), and doesn't hold the element |
+| **The mouse and the keyboard** | Fine. One doubt, and no request for a change: the wheel seems to have a little less inertia than he expects |
 
-**Not judged yet:**
+The relayed evaluation names no browser, mouse or trackpad, and doesn't go through points 5 to 7 below one by one. The doubt about the wheel is read in the plan's [last step after a wheel](scroll-field-plan.md#the-last-step-after-a-wheel).
 
-- **The mouse and the keyboard,** points 2 to 4 below: slow notches, ArrowUp as the previous number, Enter, Space and Escape.
-- **Points 5 to 7 below:** a field that takes the page's wheel or swipe, the attributes and the page's button, and the sizes. The relayed evaluation doesn't name them.
-- **Q2 to Q6** of the plan.
-
-**The points that this report left to the architect** are answered in `RD-225`, in its amendment of 2026-12-25 and property 11:
+**The points that this report left to the architect** are answered in `RD-225`, in its amendment of 2026-12-25:
 
 | Point | Answer |
 | --- | --- |
-| Slow notches that give a `change` each | They stay. A movement ends after 200ms without a scroll. What he finds with a mouse can change the time |
-| 12 notches at 315ms apart that go 24 numbers of 27.7 | No repair. In Chromium each goes 2 whole numbers for the 2.3 that it asks, and it is the same at 500ms apart |
+| Slow notches that give a `change` each | They stay. A movement ends after 200ms without a scroll |
+| 12 notches at 315ms apart that go 24 numbers of 27.7 | No repair. A notch that comes after the field has gone to its number starts from that number. With the X server's wheel they went 28 at 315ms, and 24 at 500ms ([output](checks/wheel.txt)) |
 | `change` at once after a key or a press | It stays. They choose their number at once, and the scrolling only shows it |
 
 ## What to try and decide
@@ -179,7 +176,7 @@ So it adds 3,573 bytes to the whole library. The repair is 247 of the entry's by
 
 ## Known defects
 
-- **A notch that comes while the field goes to its number can lose a part of its way:** 12 notches at 315ms apart went 24 numbers of 27.7 in Chromium. Accepted on 2026-12-25 ([why](#the-owners-evaluation)).
+- **A notch that comes while the field goes to its number can lose a part of its way:** 12 notches at 315ms apart went 24 numbers of 27.7 in Chromium, with Playwright's wheel. No defect, by the decision of 2026-12-25 ([why](#the-owners-evaluation)).
 - **Slow notches are movements of their own:** a stand of more than 200ms between two can give a `change` each. In Chromium, 40 notches about 220ms apart gave 4, where they gave 1 before the repair. Up to 183ms apart, one movement gives one `change` in the three engines. Accepted on 2026-12-25 ([why](#the-owners-evaluation)).
 - A page's listener in the capture phase above the field also gets the text field's and the range's own `input`, before the value changes and also for a refused character.
 - A press on the text field selects the whole number, so the mouse can't place the caret. The arrow keys can.

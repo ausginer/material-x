@@ -1,8 +1,8 @@
 # `mx-scroll-field` — plan
 
-**Status: decided as [`repo:RD-225`](../decisions/RD-225.md), with a prototype checkpoint before the production design. The owner answered [Q1](#the-owners-questions) on 2026-12-22, and Q2 to Q6 wait for him.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-225`](../decisions/RD-225.md), and complete for production since 2026-12-25, when the owner accepted the prototype as a whole. [Q6 and Q7](#the-owners-questions) are open, and neither holds the production element.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next, since 2026-12-25:** P1 is built and [repaired](#the-repair-of-p1) ([report](prototype-p1.md)), and the owner has tried it on his phone ([his evaluation](prototype-p1.md#the-owners-evaluation)). He goes on with the mouse and the keyboard, and with Q2 to Q6. The architect then amends `RD-225` and this plan, and the implementer builds the production element. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it. **The spring at the end of a list (#1129) isn't in this unit** and starts from the element on `main`.
+**What comes next, since 2026-12-25:** the owner accepted P1 ([his evaluation](prototype-p1.md#the-owners-evaluation)), and `RD-225` has what it settled. An implementer builds [the wheel's two variants](#the-last-step-after-a-wheel) in the prototype while production waits, and the owner answers Q7. Then the implementer does [the work](#work). **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it. **The spring at the end of a list (#1129) isn't in this unit** and starts from the element on `main`.
 
 ## Readings
 
@@ -169,9 +169,55 @@ And **all of `probes/p1.ts` again** in the three engines, because the scrolling 
 
 **The time pickers' prototype (#939) has the same snapping.** It gets this with the element when it is built on it, and isn't repaired by itself.
 
+## The last step after a wheel
+
+**The owner's doubt, 2026-12-25:** the wheel seems to have a little less inertia than he expects. He isn't sure of it, and doesn't ask for a change.
+
+### The wheel in the three engines
+
+[`probes/wheel.ts`](probes/wheel.ts), output in [`checks/wheel.txt`](checks/wheel.txt), in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 on Linux, with notches of a real X server's wheel, once each. It compares P1 with plain lists of 52px rows without our code. One notch is 120px in Chromium, 126px in Firefox and 62px in WebKit.
+
+| One notch | Asked, in rows | A plain list | A list that the browser snaps | P1 |
+| --- | --: | --- | --- | --- |
+| Chromium | 2.31 | 2.31 after 183ms | **3** after 354ms, in one movement | 2.31 after 191ms, still for about 250ms, then **back** to 2, after 472ms |
+| Firefox | 2.42 | 2.42 after 209ms | 2 after 566ms, in one movement | 2.42 after 208ms, still for about 240ms, then back to 2, after 887ms |
+| WebKit | 1.19 | 1.19 after 64ms | 1 after 68ms, in one movement | 1.19 after 68ms, still for about 210ms, then back to 1, after 277ms |
+
+- **P1 loses no way of the wheel itself.** Until its first stop it goes as far as a plain list, and as fast.
+- **The last step is what differs.** The browsers' own snapping has one movement without a stop. P1 stops between two numbers, waits, and then moves again, and where the nearest number is behind it moves against the wheel. 8 quick notches in Chromium went 18.46 rows and then back to 18, and the browser's snapping went on to 19.
+- **The engines don't agree on the direction.** Chromium went on to the next number, and Firefox and WebKit stopped at the one before.
+- **What a system gives:** a mouse's notched wheel has no momentum, and a trackpad goes on after the fingers leave, because the system goes on sending wheel events ([Chromium's announcement of `momentum`](https://groups.google.com/a/chromium.org/g/blink-dev/c/GEdIlHNm7mM), [a note on macOS](https://lists.apple.com/archives/cocoa-dev/2018/Jun/msg00043.html)). So the glide of a notch is the browser's smooth scrolling alone, about 65 to 210ms here, and P1 has it.
+- **A trackpad's falling deltas,** imitated with Playwright's wheel, went 8.02 rows in a plain list and 8 in P1. The browsers' own snapping went 8 in Chromium, 47 in Firefox and 24 in WebKit, which is one more reason against it.
+- **The slow notches are a part of it.** 12 notches at 500ms apart, each with its step back, went 24 rows of 27.7 in Chromium and 12 of 14.3 in WebKit.
+
+**Two variants of P1 were tried,** each by lines that the probe replaces on their way to the browser:
+
+- **Forward, after the same wait:** no step back. In Chromium one notch rests at 3 and 8 quick ones at 19, as with its own snapping. The stop of about 250ms stays.
+- **Forward, as soon as the scroll ends:** in Firefox and WebKit it is one movement. In Chromium nothing changes, because the stop stays. In Firefox, 12 notches at 315ms apart went 14 rows of 29, because a notch that comes during the last step loses its way. So it isn't ready to try.
+
+**Not read:** the owner's browser and mouse, a real trackpad, macOS, Windows, a wheel with fine steps, and whether the stop or the step back is what he feels.
+
+### The decision
+
+**P1's last step stays for production, unless he chooses the other one after he has felt it.** The probe says what differs, and not which is better: going on costs precision, because one notch then goes 3 numbers in Chromium, where it goes 2 today. That is a matter of feel, so it is his, as [Q7](#the-owners-questions).
+
+### The task, a later step in the prototype
+
+**For an implementer, on `proto/scroll-field-1`,** before production starts. It holds nothing, and production doesn't wait for it: without an answer to Q7, P1's step is built.
+
+1. **A story _Wheel_ with two fields side by side,** (a) as it is and (b) below, with the same list and the lines that **How Far A Fling Goes** prints. Whatever chooses the variant is the prototype's alone, and no attribute.
+2. **(b) has these properties:**
+   - After notches that each move a row or more, the field goes on to the next number in the wheel's direction, and never back. It doesn't stop between the notch's glide and the last step.
+   - A notch that comes during the last step loses no way: it goes on from the number that the field was going to.
+   - Small steps, as a trackpad gives, add up and end as in (a).
+   - One movement still gives one `change`, and a finger, a key and a press are as in (a).
+3. **The readings of `probes/wheel.ts` again,** with (b) in place of its two variants, and R4 and R6 of [the repair](#the-task) for both fields.
+
+**The implementer stops and returns to the architect if** an engine needs its own path for (b), or (b) needs the wheel's default prevented.
+
 ## Required properties and their witnesses
 
-**A draft,** which the amendment after P1 fixes. Rows name no engine.
+**Fixed on 2026-12-25,** after P1. Rows name no engine. If Q7 is (b), the architect changes S15 with the amendment.
 
 | # | Property (`RD-225`) | Witness |
 | --- | --- | --- |
@@ -184,7 +230,7 @@ And **all of `probes/p1.ts` again** in the three engines, because the scrolling 
 | S7 | **Keyboard** (8). Each key of property 8 in both kinds of list and both directions of text. Enter and Space open the typing, and Enter and the loss of focus end it. Escape ends it with the value from before it, also inside an open modal dialog, which stays open and closes on the next Escape. In `input`, the first Escape closes the dialog | Browser rows with real keys |
 | S8 | **The accessible control** (9). One slider with its value and bounds, then one text field. Its name from each source and in their order, its description and its value's text | Browser rows, and the tree for the roles |
 | S9 | **The events** (11). A wheel, a key, a press, an adjustment and typed digits fire `input` with the new value and then `change`. 40 notches of a wheel at most 150ms apart fire one `change`, which comes at least 200ms after the last scroll. After a key and a press, `change` comes in the same task as `input`. A page's write, the first drawing, and a field that is hidden and shown fire neither | Browser rows with real input. It fails if `change` is `scrollend` alone, and if a key's `change` waits for the scrolling |
-| S10 | **The form** (10). The submitted text with `mindigits` and in a language with a comma, a disabled fieldset, the reset, the restored value and one entered before the script | Browser rows, and the suites that list form controls |
+| S10 | **The form** (10). The submitted text with `mindigits` and in a language with a comma, a disabled fieldset, the reset, the restored value and one entered before the script. With `mode="input"`, a reported validation message points at the text field | Browser rows, and the suites that list form controls |
 | S11 | **The size** (12). The three widths, a longer number, and the same width at each value of a list. A height and a width of the page's. The values above and below take a press in 48px | Spec rows and a browser row |
 | S12 | **The looks.** Each token in the eight states of the page, and the error | Spec rows |
 | S13 | **Reduced motion and forced colors.** The field's own scrolling and the growth of the value take no time. The field has an edge, and the typed one in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
@@ -197,13 +243,13 @@ And **all of `probes/p1.ts` again** in the three engines, because the scrolling 
 
 ## Work
 
-After P1's checkpoint and the amendment, the branch merges `main` with the units that production waits for. Then:
+On `material-x/scroll-field-1`, which first merges `proto/scroll-field-1` with P1's code and records, and then `main` with the units that production waits for. P1's code is the start and owes what its report lists as [missing](prototype-p1.md#missing). Then:
 
 1. `src/scroll-field/`: the element, its template and styles, and its hooks in `hooks/`. The scrolling hook moves to a shared place when the second element (#957) uses it, and not before.
 2. `files.json`, `react.ts` and the exports through the usual build.
 3. The rows, the visual rows, and the suites that list elements.
 4. **`scroll-field.mdx`:** when to use a slider, a text field or a time picker instead; the page's button and its two lines of code; several fields with labels; the unit in the name or in `aria-valuetext`; `error` with the page's message; long lists and `step`; the width and the height; and the known limits.
-5. `architecture.md`: the controlled principle's paragraph names the scroll field, and so do the category _Native control_ and the list of components. `RD-125`'s list of exceptions gets the language, if Q5 is (a).
+5. `architecture.md`: the controlled principle's paragraph names the scroll field, and so do the category _Native control_ and the list of components. `RD-125`'s list of exceptions gets the language.
 6. A report here, and `RD-225`'s status sentence once the pull request has its number.
 
 **The implementer stops and returns to the architect if** a list that ends can't rest on its last value in an engine, one movement can't be told from two, an engine closes the dialog on a prevented Escape, the scrolling hook needs to know a number, or the time picker's stand-in needs something of the field's shadow tree.
@@ -233,10 +279,14 @@ A component's state is the page's, and you gave exceptions to the text fields, t
 - **(a) Recommended: yes, as the slider.** The browser itself scrolls the field. A page reads `value` and may set it.
 - **(b) No:** the page sets `value` after each `input`. It keeps the principle, and the field would jump back whenever a page is slow or forgets.
 
+**Answer, 2026-12-25: (a),** by the prototype that he accepted, which has it. He wasn't asked this one by itself.
+
 ### Q3 — The names
 
 - **(a) Recommended:** the element `mx-scroll-field`; `min`, `max`, `step`, `value`, `name`, `disabled` and `error` as in the slider; `mode="scroll|input"` as in the time picker; `loop` for a list that repeats; and `mindigits="2"` to draw 7 as 07.
 - **(b) The same with `digits` for `mindigits`.** Shorter, but it reads as the exact number of digits, and 123 has three.
+
+**Answer, 2026-12-25: (a),** by the prototype that he accepted, which has it. He wasn't asked this one by itself.
 
 ### Q4 — How high is a field when the page doesn't say?
 
@@ -245,6 +295,8 @@ A component's state is the page's, and you gave exceptions to the text fields, t
 
 The prototype has both, so you can also answer after you try it.
 
+**Answer, 2026-12-25: (a),** by the prototype that he accepted, which has it. He wasn't asked this one by itself.
+
 ### Q5 — Which decimal separator does a field draw?
 
 - **(a) Recommended: the language's, 2,7 on a German page,** by the rule that you gave the pickers: the nearest `lang`, else the browser's. It extends their exception to your rule that a component reads nothing outside itself. The form submits `2.7` in every language.
@@ -252,9 +304,18 @@ The prototype has both, so you can also answer after you try it.
 
 In both, the user can type a point or a comma.
 
+**Answer, 2026-12-25: (a),** by the prototype that he accepted, which has it. He wasn't asked this one by itself.
+
 ### Q6 — What kind of component is the time picker now?
 
 Your list of five kinds decides which element is the box and where the focus goes, and a component that fits none comes to you. With the scroll field, `mx-time-picker` is made of other components, but it also has the AM and PM buttons of its own, and its own box, because it names the group.
 
 - **(a) Recommended: widen the kind _composite_,** which is the split button's today: its host may be the box when it carries a role, and it may have native controls of its own beside the components.
 - **(b) A sixth kind** for components like this one. The split button's kind stays exact, and the list grows for one component. The date pickers may be the second.
+
+### Q7 — How does the field end after a notch of a mouse's wheel?
+
+You felt a little less inertia than you expect. The field goes as far as a page does with each notch. Then it stops between two numbers for about a quarter of a second, and mostly goes a little back to the nearest one ([readings](#the-wheel-in-the-three-engines)). **You need to answer only after you have felt both side by side,** and until then (a) is built.
+
+- **(a) Recommended until you have felt (b): to the nearest number, after a short stop,** as in the prototype that you accepted. One notch goes 2 numbers in Chromium and Firefox, so a single number is easier to reach.
+- **(b) On to the next number, without a stop and never back,** as Chromium's own snapping does. It should feel as if the wheel carries on. One notch then goes 3 numbers.
