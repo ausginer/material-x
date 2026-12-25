@@ -2,6 +2,8 @@
 
 **Status: decided as [`repo:RD-245`](../decisions/RD-245.md), with no question open. An implementer can start.** Written by the architect on 2026-12-24, on the coordinator's task for #1081, on `repo/site-highlight-1` from `origin/main` at `d1589f5ee`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1081`.
 
+**Amended 2026-12-25 by the architect,** on the [feature proof](../reviews/site-highlight-1/feature-proof-claude.md) of #1092. For `feature-1`, _Rows_ says that no row reads the weight and the slant, and why.
+
 ## What a visitor sees change
 
 - **Home and Get started:** each code card is colored: HTML, JavaScript, React, Vue, Angular, CSS and the terminal's commands.
@@ -73,6 +75,8 @@ SP8 says today that the view shows the `.md` file. It keeps what it proves, and 
 - **SH5:** the file loaded with the page; the text not escaped.
 - **SH6:** the script writing the tag as text, as today; a value without its quotes colored.
 - **SH7:** one light color made lighter, to 4:1; a color replaced by the role `primary`.
+
+**No row reads that the highlighting leaves the weight and the slant alone,** the last sentence but one of property 7. The build can't change them: Shiki's theme here names only colors, and `highlight.ts` writes only a kind's class for each part. SH1 refuses an inline style, and SH6 holds the page's script to the build's HTML. So only a declaration that someone adds to the rules of `code.styles.css` can break the sentence. That is a choice of looks, made in a file that names property 7, and the diff shows it. It breaks no text and no contrast. The proof read the sentence on the built pages, where it holds. A change that gives the parts a style other than a color owes an amendment of property 7, and a row with it.
 
 By hand, in the report: a screenshot of each kind of block in both themes, at 1280px and 400px, and one in forced colors.
 
