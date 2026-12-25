@@ -47,6 +47,39 @@ The relayed evaluation names no browser, mouse or trackpad, and doesn't go throu
 6. **Modes, Timer, German, In Form:** are the attributes and the page's button right?
 7. **Sizes:** the field without a size of the page, one that the page makes 200px high, and one that fills its container.
 
+## The story Wheel
+
+**Written by the implementer on 2026-12-25,** for the plan's [task](scroll-field-plan.md#the-task-a-later-step-in-the-prototype) and its [Q7](scroll-field-plan.md#the-owners-questions). The story has two fields with the same list, side by side. The left one is the accepted field, (a), and the right one is (b), which goes on to the next number without a stop. Only the story turns (b) on, through `goesOnAfterWheel` in `hooks/useScrolling.ts`. Every other field is as it was.
+
+**What to do in it:** turn the mouse's wheel by one notch on each field, then by a few quick ones, then slowly. Look at the end of each movement: whether the number stops for a moment and goes back, and whether the field goes farther than you want.
+
+**How (b) works:** the field adds up where the notches ask to go. When the glide of the last notch has slowed down to a few pixels, the field scrolls to the first number that isn't before that position. So a glide that an engine drops loses no way. The three engines have the same path, and the wheel's default isn't prevented.
+
+[`probes/wheel.ts`](probes/wheel.ts), output in [`checks/wheel-story.txt`](checks/wheel-story.txt), with notches of the X server's wheel, once each, on a busy machine:
+
+| Notches | Engine | (a) | (b) |
+| --- | --- | --- | --- |
+| 1 | Chromium | 2 numbers after 502ms, with a stop of 306ms and 16px back | 3 after 274ms, no stop |
+| 1 | Firefox | 2 after 942ms, with a stop of 270ms and 22px back | 3 after 716ms, no stop |
+| 1 | WebKit | 1 after 288ms, with a stop of 201ms and 10px back | 2 after 122ms, no stop |
+| 8, 40ms apart | Chromium, Firefox, WebKit | 18, 19, 10 | 19, 20, 10 |
+| 12, 500ms apart | Chromium, Firefox, WebKit | 24, 29, 12 | 36, 36, 24 |
+
+_No stop_ is a longest pause of at most 51ms between two frames that moved. A plain list has up to 35ms.
+
+- **A notch during the last step loses no way in (b).** Two notches 350 to 500ms apart went 6 numbers in 24 of 24 in Chromium and in Firefox ([`checks/wheel-second-notch.txt`](checks/wheel-second-notch.txt)). **In (a), Firefox dropped the second notch in 2 of 6 at 450ms:** the field went 3 numbers in all, and not 5.
+- **Small steps are the same in both.** The rows of 3, 2 and 8px go 4 numbers. A trackpad's falling steps, imitated from 30px and from 100px, end 8 and 19 numbers on.
+- **A finger, a key and a press** give the readings of (a), by R1, R5 and R6 ([`checks/witnesses-story.txt`](checks/witnesses-story.txt), from [`probes/witnesses.ts`](probes/witnesses.ts) with `a` or `b`). No line fails its witness.
+
+**Where (b) isn't exact:**
+
+- In Firefox it paused for 68 to 101ms in 4 of 34 movements, two of them after 8 quick notches. The other 30 have 38ms at most.
+- One movement in Chromium, of two notches 250ms apart, went 3px back.
+- (b) rests sooner, so notches 500ms apart are more often movements of their own: 12 gave 9 `change` events in Chromium, and 1 in (a). That follows the 200ms of `RD-225` property 11.
+- **Without a glide, each notch is rounded up sooner.** Playwright's headless wheel jumps. There 40 notches 65ms apart went 120 numbers in Chromium and Firefox, for 92 asked. A system with smooth scrolling turned off may do the same, which wasn't read.
+
+**Not read:** a real mouse, a real trackpad, macOS, Windows, a wheel with fine steps, and how either feels.
+
 ## What was built
 
 | Path in `packages/material-x/src/scroll-field/` | What it has |

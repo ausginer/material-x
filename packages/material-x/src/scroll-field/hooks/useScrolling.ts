@@ -47,6 +47,24 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const REST_MS = 200;
 
 /**
+ * A field of `goesOnAfterWheel` goes on to the next number when the glide of a
+ * notch has slowed down to `GLIDE_END` pixels in one scroll event. An engine can
+ * drop the glide, and a quick swipe on a trackpad has steps of more than a row
+ * and no glide, so without one the field goes on when it has stood still for
+ * `GLIDE_MS`.
+ */
+const GLIDE_END = 6;
+const GLIDE_MS = 50;
+
+/**
+ * The fields that go on after a notch of a wheel: to the next number in the
+ * wheel's direction, without a stop and never back. The prototype's story is
+ * the only place that adds one.
+ */
+export const goesOnAfterWheel: WeakSet<HTMLElement> =
+  new WeakSet<HTMLElement>();
+
+/**
  * The most rows that the scroll container has a place for. An engine limits how
  * high a box can be, and a list that loops has no height of its own.
  */
@@ -104,6 +122,15 @@ export function useScrolling(
   let isWheeled = false;
   // Where the last wheel went: 1 is towards the end of the list.
   let direction = 0;
+  // In a field that goes on after a wheel: the scroll position that the notches
+  // of this movement ask for, or null, and whether the last one was a row or
+  // more. An engine can drop a glide, and the position asked for stays.
+  let asked: number | null = null;
+  let isGoingOn = false;
+  // The scroll position at the last event, and how far it was from the one
+  // before. A wheel sets the second to 0, because a glide starts slowly too.
+  let top = 0;
+  let moved = 0;
   let rest: ReturnType<typeof setTimeout> | undefined;
   let chosen: HTMLElement | undefined;
 
@@ -150,6 +177,10 @@ export function useScrolling(
     clearTimeout(rest);
     rest = undefined;
   };
+  const forgetNotches = () => {
+    asked = null;
+    isGoingOn = false;
+  };
   /**
    * Puts the row at `next` in the middle at once, as far from both ends of the
    * container as the list allows. The cell in the middle stays there.
@@ -167,6 +198,7 @@ export function useScrolling(
     destination = null;
     isPlaced = true;
     stopWaiting();
+    forgetNotches();
 
     scroller.style.setProperty('--_places', String(places));
     drawn.length = 0;
@@ -197,6 +229,7 @@ export function useScrolling(
   /** Waits until the field stands still, and ends the movement. */
   const wait = () => {
     stopWaiting();
+    const time = isGoingOn ? GLIDE_MS : REST_MS;
     rest = setTimeout(() => {
       rest = undefined;
 
@@ -204,7 +237,7 @@ export function useScrolling(
         return;
       }
 
-      if (destination === null && isOff(placeAt(0))) {
+      if (destination === null && (isGoingOn || isOff(placeAt(0)))) {
         settle();
         return;
       }
@@ -221,12 +254,14 @@ export function useScrolling(
 
       destination = null;
       rested = middle;
+      forgetNotches();
       report();
-    }, REST_MS);
+    }, time);
   };
   /** Scrolls to a place and chooses its row. */
   const travel = (next: number) => {
     destination = next;
+    forgetNotches();
     take(indexAt(next));
 
     // A listener can write another choice, which the field then shows.
@@ -235,8 +270,21 @@ export function useScrolling(
       scrollTo(next, REDUCED_MOTION.matches ? 'instant' : 'smooth');
     }
   };
-  /** Goes to the nearest row, and after a wheel one row at least. */
+  /**
+   * Goes to the nearest row, and after a wheel one row at least. A field that
+   * goes on after a wheel goes to the first row that isn't before the position
+   * asked for. An engine can round that position by a pixel.
+   */
   const settle = () => {
+    if (isGoingOn) {
+      travel(
+        direction > 0
+          ? Math.ceil((asked! - 1) / rowHeight())
+          : Math.floor((asked! + 1) / rowHeight()),
+      );
+      return;
+    }
+
     const nearest = placeAt(0);
 
     travel(
@@ -301,12 +349,24 @@ export function useScrolling(
       return;
     }
 
+    const before = moved;
+    moved = Math.abs(scroller.scrollTop - top);
+    top = scroller.scrollTop;
     middle = placeAt(0);
     draw();
     wait();
 
     if (destination === null) {
       take(indexAt(middle));
+
+      // The glide of the notch is about to end, and the field goes on at once.
+      if (
+        isGoingOn &&
+        moved <= GLIDE_END &&
+        (moved < before || Math.abs(top - asked!) < 2)
+      ) {
+        settle();
+      }
     }
   });
   scroller.addEventListener('scrollend', () => {
@@ -325,7 +385,24 @@ export function useScrolling(
   // From here the scrolling is the user's again.
   scroller.addEventListener(
     'wheel',
-    ({ deltaY }) => {
+    ({ ctrlKey, deltaY }) => {
+      // With the control key, the wheel zooms the page.
+      if (goesOnAfterWheel.has(host) && !ctrlKey) {
+        const height = rowHeight();
+        // A fling that is still under way has no row to start from.
+        const isFlung =
+          !isWheeled && destination === null && rest !== undefined;
+        asked = clamp(
+          (asked ??
+            (isFlung ? scroller.scrollTop : (destination ?? rested) * height)) +
+            deltaY,
+          0,
+          (places - 1) * height,
+        );
+        isGoingOn = Math.abs(deltaY) >= height;
+        moved = 0;
+      }
+
       // The movement goes on from the row that the field was going to.
       rested = destination ?? rested;
       stop();
@@ -340,6 +417,7 @@ export function useScrolling(
     () => {
       isTouched = true;
       isWheeled = false;
+      forgetNotches();
       stop();
       stopWaiting();
     },

@@ -1,7 +1,9 @@
 // The witnesses R1 to R6 of the repair of prototype P1 (#956): real input on the stories of mx-scroll-field, in
 // Playwright's engines, one at a time. A Storybook has to run first (prototype-p1.md says how).
 //
-// node .plan/scroll-field-1/probes/witnesses.ts <chromium|firefox|webkit> [port] [witness]
+// node .plan/scroll-field-1/probes/witnesses.ts <chromium|firefox|webkit> [port] [witness] [a|b]
+//
+// With a or b, R1, R4, R5 and R6 read that field of the story Wheel, and not Weight.
 //
 // Each line is a reading, and one that starts with FAILS contradicts its witness. Chromium alone can be given a touch.
 import { chromium, firefox, webkit, type Page } from 'playwright';
@@ -9,6 +11,11 @@ import { chromium, firefox, webkit, type Page } from 'playwright';
 const name = process.argv[2] as 'chromium' | 'firefox' | 'webkit';
 const port = process.argv[3] ?? '6006';
 const only = process.argv[4];
+const variant = process.argv[5];
+/** The story and the field that R1, R4, R5 and R6 read, and the number of rows for one. */
+const [STORY, INDEX, ROWS] = variant
+  ? (['wheel', variant === 'b' ? 1 : 0, 1] as const)
+  : (['weight', 0, 2] as const);
 const browser = await { chromium, firefox, webkit }[name].launch(
   name === 'chromium' ? { channel: 'chromium' } : {},
 );
@@ -236,8 +243,8 @@ await witness('R1', async () => {
     act: (page: Page, at: [number, number]) => Promise<unknown>,
     isTouched = false,
   ) => {
-    const page = await open('weight', { isTouched });
-    const at = await middle(page);
+    const page = await open(STORY, { index: INDEX, isTouched });
+    const at = await middle(page, INDEX);
     if (!isTouched) {
       await page.mouse.move(...at);
     }
@@ -400,8 +407,8 @@ if (name === 'chromium') {
   });
 
   await witness('R5', async () => {
-    const page = await open('weight', { isTouched: true });
-    const [x, y] = await middle(page);
+    const page = await open(STORY, { index: INDEX, isTouched: true });
+    const [x, y] = await middle(page, INDEX);
     const session = await page.context().newCDPSession(page);
     const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', dy = 0) =>
       session.send('Input.dispatchTouchEvent', {
@@ -468,8 +475,8 @@ if (name === 'chromium') {
 }
 
 await witness('R4', async () => {
-  const page = await open('weight');
-  await page.mouse.move(...(await middle(page)));
+  const page = await open(STORY, { index: INDEX });
+  await page.mouse.move(...(await middle(page, INDEX)));
   for (const [notches, dy, gap] of [
     [40, 120, 16],
     [40, 120, 65],
@@ -490,7 +497,7 @@ await witness('R4', async () => {
     await wheel(page, notches, dy, gap);
     await page.waitForTimeout(1500);
     const all = await report(page);
-    const gone = (all.value - 60) * 2;
+    const gone = (all.value - 60) * ROWS;
     const isSmall = Math.abs(dy) < 10;
     line(
       `R4, ${notches} notches of ${dy}px, ${gap}ms apart`,
@@ -511,8 +518,12 @@ await witness('R6', async () => {
     act: (page: Page, at: [number, number]) => Promise<unknown>,
     isTouched = false,
   ) => {
-    const page = await open('weight', { isTouched, isReduced: true });
-    const at = await middle(page);
+    const page = await open(STORY, {
+      index: INDEX,
+      isTouched,
+      isReduced: true,
+    });
+    const at = await middle(page, INDEX);
     if (!isTouched) {
       await page.mouse.move(...at);
     }
@@ -539,6 +550,89 @@ await witness('R6', async () => {
     );
   }
 });
+
+// What the two fields of the story Wheel do with a notch beside another input.
+if (variant) {
+  await witness('mixed', async () => {
+    const page = await open(STORY, { index: INDEX });
+    const at = await middle(page, INDEX);
+    await page.mouse.move(...at);
+    const run = async (
+      key: string,
+      from: number,
+      act: () => Promise<unknown>,
+    ) => {
+      await page.evaluate(`field.value = ${from}`);
+      await page.waitForTimeout(400);
+      await clear(page);
+      await act();
+      await page.waitForTimeout(1500);
+      const all = await report(page);
+      line(
+        `mixed, ${key}`,
+        `from ${from} to ${all.value}; ${events(all)[1]}`,
+        isAtRest(all) &&
+          !all.idle &&
+          all.frames.at(-1)!.text === String(all.value),
+      );
+    };
+    const notch = (dy: number) => page.mouse.wheel(0, dy);
+    await run('a notch down, and one up 80ms later', 60, async () => {
+      await notch(120);
+      await page.waitForTimeout(80);
+      await notch(-120);
+    });
+    await run('a notch, and ArrowDown 80ms later', 60, async () => {
+      await page.evaluate('field.focus()');
+      await notch(120);
+      await page.waitForTimeout(80);
+      await page.keyboard.press('ArrowDown');
+    });
+    await run('a notch, and ArrowDown 260ms later', 60, async () => {
+      await notch(120);
+      await page.waitForTimeout(260);
+      await page.keyboard.press('ArrowDown');
+    });
+    await run("a notch, and a page's write 80ms later", 60, async () => {
+      await notch(120);
+      await page.waitForTimeout(80);
+      await page.evaluate('field.value = 500');
+    });
+    await run('ArrowDown, and a notch 80ms later', 60, async () => {
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(80);
+      await notch(120);
+    });
+    await run('3 notches over the last number', 1998, () =>
+      wheel(page, 3, 120, 60),
+    );
+    await run('and one back', 2000, () => notch(-120));
+    await run('3 notches over the first number', 1, () =>
+      wheel(page, 3, -120, 60),
+    );
+    await run('a small step of 20px after a notch', 60, async () => {
+      await notch(120);
+      await page.waitForTimeout(80);
+      await notch(20);
+    });
+    // A trackpad's quick swipe: its first steps are longer than a row.
+    await run('falling deltas from 100px to 1px, 16ms apart', 60, async () => {
+      let sum = 0;
+      for (let delta = 100; delta >= 1; delta *= 0.9) {
+        sum += Math.round(delta);
+        await notch(Math.round(delta));
+        await page.waitForTimeout(16);
+      }
+      line('mixed, the falling deltas ask', `${(sum / 52).toFixed(2)} rows`);
+    });
+    await run('a notch with the control key', 60, async () => {
+      await page.keyboard.down('Control');
+      await notch(120);
+      await page.keyboard.up('Control');
+    });
+    await page.context().close();
+  });
+}
 
 // What the structure adds: a position that moves, and a list that is longer than the container.
 await witness('places', async () => {

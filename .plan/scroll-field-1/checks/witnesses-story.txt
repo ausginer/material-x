@@ -1,0 +1,254 @@
+field (a)
+chromium R1, a wheel of 100px: rests on 1002, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a wheel of 100px: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, ArrowDown: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a press below: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a wheel past the 30th row: rests on 1046, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a wheel past the 30th row: 20 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, End, past the 30th row: rests on 2000, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a page's write: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+chromium R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium R1, a page's write in a movement: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+chromium R6, a page's write in a movement: 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium R1, a fling: rests on 1019, whose sizes are 45 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a fling: 19 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 92 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 46 gone; 20 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 24 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24 gone; 12 input, 0 of them without another number, 12 change, off the middle by 0 0 0 0 0 0 0 0 0 0 0 0px
+chromium R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 8 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, -6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium R5, a finger that rests 700ms: from 52075.0px to 52075.0px in 41 frames, off the middle by -23px, 0 change
+chromium R5, a finger that rests 700ms, after it left: 1001, 0 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R5, a finger that stops a fling: from 52955.0px to 52955.0px in 43 frames, off the middle by -19px, 0 change
+chromium R5, a finger that stops a fling, after it left: 1018, 0 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R5, a finger that stops a key's way: from 62574.0px to 62574.0px in 42 frames, off the middle by -18px, 0 change
+chromium R5, a finger that stops a key's way, after it left: 1204
+chromium R6, reduced motion, a wheel of 70px: rests on 1001, the last step is one frame of -18.0px; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R6, reduced motion, a fling: rests on 1019, the last step is one frame of 25.0px; 19 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch down, and one up 80ms later: from 60 to 60; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch, and ArrowDown 80ms later: from 60 to 63; 2 input, 0 of them without another number, 1 change, off the middle by -16px
+chromium mixed, a notch, and ArrowDown 260ms later: from 60 to 63; 2 input, 0 of them without another number, 1 change, off the middle by -9px
+chromium mixed, a notch, and a page's write 80ms later: from 60 to 500; 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium mixed, ArrowDown, and a notch 80ms later: from 60 to 63; 2 input, 0 of them without another number, 2 change, off the middle by 0 0px
+chromium mixed, 3 notches over the last number: from 1998 to 2000; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, and one back: from 2000 to 1998; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, 3 notches over the first number: from 1 to 0; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a small step of 20px after a notch: from 60 to 63; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, the falling deltas ask: 19.06 rows
+chromium mixed, falling deltas from 100px to 1px, 16ms apart: from 60 to 79; 16 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch with the control key: from 60 to 62; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a wheel of 100px: rests on 1002, whose sizes are 45 46 49 51 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, a wheel of 100px: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, ArrowDown: rests on 1001, whose sizes are 45 46 51 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a press below: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a wheel past the 30th row: rests on 1046, whose sizes are 45 46 49 51 54 56 58 57; the most that a chosen number shrank is 1px
+firefox R6, a wheel past the 30th row: 20 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, End, past the 30th row: rests on 2000, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a page's write: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+firefox R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+firefox R1, a page's write in a movement: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+firefox R6, a page's write in a movement: 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+firefox R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 92 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 46 gone; 20 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 29 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 27 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 5 gone; 13 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, -6 gone; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R6, reduced motion, a wheel of 70px: rests on 1001, the last step is one frame of -18.0px; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a notch down, and one up 80ms later: from 60 to 60; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a notch, and ArrowDown 80ms later: from 60 to 63; 2 input, 0 of them without another number, 1 change, off the middle by -16px
+firefox mixed, a notch, and ArrowDown 260ms later: from 60 to 63; 2 input, 0 of them without another number, 1 change, off the middle by -15.7px
+firefox mixed, a notch, and a page's write 80ms later: from 60 to 500; 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+firefox mixed, ArrowDown, and a notch 80ms later: from 60 to 63; 2 input, 0 of them without another number, 2 change, off the middle by 0 0px
+firefox mixed, 3 notches over the last number: from 1998 to 2000; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, and one back: from 2000 to 1998; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, 3 notches over the first number: from 1 to 0; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a small step of 20px after a notch: from 60 to 63; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, the falling deltas ask: 19.06 rows
+firefox mixed, falling deltas from 100px to 1px, 16ms apart: from 60 to 79; 16 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a notch with the control key: from 60 to 60; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit R1, a wheel of 100px: rests on 1002, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, a wheel of 100px: 2 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, ArrowDown: rests on 1001, whose sizes are 45 46 48 51 54 55 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, a press below: rests on 1001, whose sizes are 45 47 50 52 54 56 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, a wheel past the 30th row: rests on 1046, whose sizes are 45 46 48 51 53 56 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, a wheel past the 30th row: 43 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, End, past the 30th row: rests on 2000, whose sizes are 45 46 48 51 53 55 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, a page's write: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+webkit R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit R1, a page's write in a movement: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+webkit R6, a page's write in a movement: 4 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92 gone; 83 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 92 gone; 92 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 46 gone; 46 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 27 gone; 27 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24 gone; 24 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 12 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+webkit R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+webkit R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, -6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+webkit R6, reduced motion, a wheel of 70px: rests on 1001, the last step is one frame of -18.0px; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch down, and one up 80ms later: from 60 to 60; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch, and ArrowDown 80ms later: from 60 to 63; 3 input, 0 of them without another number, 1 change, off the middle by -6px
+webkit mixed, a notch, and ArrowDown 260ms later: from 60 to 63; 3 input, 0 of them without another number, 1 change, off the middle by -16px
+webkit mixed, a notch, and a page's write 80ms later: from 60 to 500; 2 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit mixed, ArrowDown, and a notch 80ms later: from 60 to 63; 3 input, 0 of them without another number, 2 change, off the middle by 0 0px
+webkit mixed, 3 notches over the last number: from 1998 to 2000; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, and one back: from 2000 to 1998; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, 3 notches over the first number: from 1 to 0; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a small step of 20px after a notch: from 60 to 63; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, the falling deltas ask: 19.06 rows
+webkit mixed, falling deltas from 100px to 1px, 16ms apart: from 60 to 79; 19 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch with the control key: from 60 to 62; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+field (b)
+chromium R1, a wheel of 100px: rests on 1002, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a wheel of 100px: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, ArrowDown: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a press below: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a wheel past the 30th row: rests on 1047, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a wheel past the 30th row: 21 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, End, past the 30th row: rests on 2000, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R1, a page's write: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+chromium R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium R1, a page's write in a movement: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+chromium R6, a page's write in a movement: 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium R1, a fling: rests on 1019, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+chromium R6, a fling: 19 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 93 gone; 41 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 120 gone; 78 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 60 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 36 gone; 24 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 36 gone; 24 input, 0 of them without another number, 12 change, off the middle by 0 0 0 0 0 0 0 0 0 0 0 0px
+chromium R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 6 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, -6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+chromium R5, a finger that rests 700ms: from 52075.0px to 52075.0px in 41 frames, off the middle by -23px, 0 change
+chromium R5, a finger that rests 700ms, after it left: 1001, 0 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R5, a finger that stops a fling: from 52962.0px to 52962.0px in 42 frames, off the middle by 26px, 0 change
+chromium R5, a finger that stops a fling, after it left: 1019, 0 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R5, a finger that stops a key's way: from 62160.0px to 62160.0px in 42 frames, off the middle by -20px, 0 change
+chromium R5, a finger that stops a key's way, after it left: 1196
+chromium R6, reduced motion, a wheel of 70px: rests on 1002, the last step is one frame of 34.0px; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium R6, reduced motion, a fling: rests on 1019, the last step is one frame of 25.0px; 19 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch down, and one up 80ms later: from 60 to 60; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch, and ArrowDown 80ms later: from 60 to 64; 3 input, 0 of them without another number, 1 change, off the middle by -16px
+chromium mixed, a notch, and ArrowDown 260ms later: from 60 to 64; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch, and a page's write 80ms later: from 60 to 500; 2 input, 0 of them without another number, 0 change, off the middle by nothingpx
+chromium mixed, ArrowDown, and a notch 80ms later: from 60 to 64; 3 input, 0 of them without another number, 2 change, off the middle by 0 0px
+chromium mixed, 3 notches over the last number: from 1998 to 2000; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, and one back: from 2000 to 1997; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, 3 notches over the first number: from 1 to 0; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a small step of 20px after a notch: from 60 to 64; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, the falling deltas ask: 19.06 rows
+chromium mixed, falling deltas from 100px to 1px, 16ms apart: from 60 to 79; 16 input, 0 of them without another number, 1 change, off the middle by 0px
+chromium mixed, a notch with the control key: from 60 to 62; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a wheel of 100px: rests on 1002, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, a wheel of 100px: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, ArrowDown: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a press below: rests on 1001, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a wheel past the 30th row: rests on 1047, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, a wheel past the 30th row: 21 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, End, past the 30th row: rests on 2000, whose sizes are 45 46 49 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+firefox R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R1, a page's write: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+firefox R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+firefox R1, a page's write in a movement: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+firefox R6, a page's write in a movement: 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+firefox R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 93 gone; 41 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 120 gone; 79 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 60 gone; 40 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 36 gone; 24 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 36 gone; 24 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 5 gone; 13 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, -6 gone; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox R6, reduced motion, a wheel of 70px: rests on 1002, the last step is one frame of 34.0px; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a notch down, and one up 80ms later: from 60 to 60; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a notch, and ArrowDown 80ms later: from 60 to 64; 3 input, 0 of them without another number, 1 change, off the middle by -16px
+firefox mixed, a notch, and ArrowDown 260ms later: from 60 to 64; 3 input, 0 of them without another number, 1 change, off the middle by 14.07px
+firefox mixed, a notch, and a page's write 80ms later: from 60 to 500; 1 input, 0 of them without another number, 0 change, off the middle by nothingpx
+firefox mixed, ArrowDown, and a notch 80ms later: from 60 to 64; 3 input, 0 of them without another number, 2 change, off the middle by 0 0px
+firefox mixed, 3 notches over the last number: from 1998 to 2000; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, and one back: from 2000 to 1997; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, 3 notches over the first number: from 1 to 0; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a small step of 20px after a notch: from 60 to 64; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, the falling deltas ask: 19.06 rows
+firefox mixed, falling deltas from 100px to 1px, 16ms apart: from 60 to 79; 16 input, 0 of them without another number, 1 change, off the middle by 0px
+firefox mixed, a notch with the control key: from 60 to 60; 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit R1, a wheel of 100px: rests on 1002, whose sizes are 45 46 48 51 53 55 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, a wheel of 100px: 2 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, ArrowDown: rests on 1001, whose sizes are 45 46 48 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, ArrowDown: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, a press below: rests on 1001, whose sizes are 45 46 48 51 54 56 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, a press below: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, a wheel past the 30th row: rests on 1047, whose sizes are 45 46 48 51 53 55 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, a wheel past the 30th row: 42 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, End, past the 30th row: rests on 2000, whose sizes are 45 46 48 51 53 55 57 58 57; the most that a chosen number shrank is 1px
+webkit R6, End, past the 30th row: 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R1, a page's write: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+webkit R6, a page's write: 0 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit R1, a page's write in a movement: rests on 150, whose sizes are 57; the most that a chosen number shrank is 0px
+webkit R6, a page's write in a movement: 4 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit R4, 40 notches of 120px, 16ms apart: 92.3 rows asked, 93 gone; 82 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 40 notches of 120px, 65ms apart: 92.3 rows asked, 93 gone; 93 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 20 notches of 120px, 165ms apart: 46.2 rows asked, 60 gone; 60 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 12 notches of 120px, 315ms apart: 27.7 rows asked, 36 gone; 36 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 12 notches of 120px, 500ms apart: 27.7 rows asked, 36 gone; 36 input, 0 of them without another number, 12 change, off the middle by 0 0 0 0 0 0 0 0 0 0 0 0px
+webkit R4, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4 gone; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 12 notches of 20px, 250ms apart: 4.6 rows asked, 12 gone; 12 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit R4, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+webkit R4, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+webkit R4, 6 notches of -20px, 700ms apart: -2.3 rows asked, -6 gone; 6 input, 0 of them without another number, 6 change, off the middle by 0 0 0 0 0 0px
+webkit R6, reduced motion, a wheel of 70px: rests on 1002, the last step is one frame of 40.0px; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch down, and one up 80ms later: from 60 to 60; 6 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch, and ArrowDown 80ms later: from 60 to 63; 3 input, 0 of them without another number, 1 change, off the middle by -3px
+webkit mixed, a notch, and ArrowDown 260ms later: from 60 to 64; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch, and a page's write 80ms later: from 60 to 500; 2 input, 0 of them without another number, 0 change, off the middle by nothingpx
+webkit mixed, ArrowDown, and a notch 80ms later: from 60 to 64; 4 input, 0 of them without another number, 2 change, off the middle by 0 0px
+webkit mixed, 3 notches over the last number: from 1998 to 2000; 2 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, and one back: from 2000 to 1997; 3 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, 3 notches over the first number: from 1 to 0; 1 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a small step of 20px after a notch: from 60 to 64; 4 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, the falling deltas ask: 19.06 rows
+webkit mixed, falling deltas from 100px to 1px, 16ms apart: from 60 to 79; 19 input, 0 of them without another number, 1 change, off the middle by 0px
+webkit mixed, a notch with the control key: from 60 to 62; 2 input, 0 of them without another number, 1 change, off the middle by 0px

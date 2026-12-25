@@ -2,17 +2,19 @@
 // after notches of a real X server's wheel, and after wheel events with a trackpad's falling deltas.
 //
 // Xvfb :97 -screen 0 1280x1000x24 &
-// DISPLAY=:97 node .plan/scroll-field-1/probes/wheel.ts <chromium|firefox|webkit> [port]
+// DISPLAY=:97 node .plan/scroll-field-1/probes/wheel.ts <chromium|firefox|webkit> [port] [<notches>x<ms apart>x<times>]
+//
+// With the third argument, only (a) and (b) are read, with these notches as many times.
 //
 // A Storybook has to run first (prototype-p1.md says how). plain, mandatory and proximity are lists of 52px rows without
-// any code of ours. Two variants are P1 with lines replaced on their way to the browser. "P1, forward": after a wheel the
-// field goes on to the next number in the wheel's direction, and not to the nearest one. "P1, forward at once": and after a
-// notch of a row or more it does so as soon as its scroll ends, and not after it has stood still for 200ms.
+// any code of ours. (a) and (b) are the two fields of the story Wheel: (a) goes to the nearest number after a stop, and (b)
+// goes on to the next number. The probe with the two variants that the plan tried before (b) is at bdc776665.
 import { execFileSync } from 'node:child_process';
 import { chromium, firefox, webkit, type Page } from 'playwright';
 
 const name = process.argv[2] as 'chromium' | 'firefox' | 'webkit';
 const port = process.argv[3] ?? '6006';
+const repeated = process.argv[4]?.split('x').map(Number);
 const WHEEL = `
 import ctypes, sys, time
 X = ctypes.CDLL('libX11.so.6'); T = ctypes.CDLL('libXtst.so.6')
@@ -39,38 +41,12 @@ const list = (snap: string) => `<!doctype html><style>
 </style><div id="scroller">${'<i>row</i>'.repeat(341)}</div>`;
 
 async function open(kind: string): Promise<Page> {
-  const page = await browser.newPage({ viewport: { width: 500, height: 500 } });
-  if (kind.startsWith('P1')) {
-    if (kind !== 'P1') {
-      await page.route(/useScrolling\.ts/u, async (route) => {
-        const response = await route.fetch();
-        const text = await response.text();
-        let next = text;
-        const replace = (from: RegExp, to: string) => {
-          if (!from.test(next)) {
-            throw new Error(`The line to replace is gone: ${from}`);
-          }
-          next = next.replace(from, () => to);
-        };
-        replace(
-          /const nearest = placeAt\(0\);/u,
-          'const at = scroller.scrollTop / rowHeight(); const nearest = !isWheeled ? placeAt(0) : clamp(direction > 0 ? Math.ceil(at - 0.1) : Math.floor(at + 0.1), 0, places - 1);',
-        );
-        if (kind === 'P1, forward at once') {
-          replace(
-            /isWheeled = true;/u,
-            'isWheeled = true; scroller.isCoarse = Math.abs(deltaY) >= rowHeight();',
-          );
-          replace(
-            /!isTouched\s*&&\s*!isWheeled\s*&&/u,
-            '!isTouched && (!isWheeled || scroller.isCoarse) &&',
-          );
-        }
-        await route.fulfill({ response, body: next });
-      });
-    }
+  const page = await browser.newPage({
+    viewport: { width: 1000, height: 500 },
+  });
+  if (kind.startsWith('(')) {
     await page.goto(
-      `http://127.0.0.1:${port}/iframe.html?viewMode=story&id=scroll-field-prototype-p1--weight`,
+      `http://127.0.0.1:${port}/iframe.html?viewMode=story&id=scroll-field-prototype-p1--wheel`,
     );
     await page.waitForSelector('mx-scroll-field', {
       state: 'attached',
@@ -80,26 +56,29 @@ async function open(kind: string): Promise<Page> {
   } else {
     await page.setContent(list(kind));
   }
-  await page.evaluate(() => {
-    const w = window as any;
-    const field = document.querySelector('mx-scroll-field') as any;
-    const scroller = field
-      ? field.shadowRoot.querySelector('.scroller')
-      : document.querySelector('#scroller');
-    Object.assign(w, { field, scroller, frames: [], wheels: [], changes: 0 });
-    addEventListener(
-      'wheel',
-      ({ deltaY, deltaMode }) =>
-        w.wheels.push([Math.round(performance.now()), deltaY, deltaMode]),
-      { capture: true, passive: true },
-    );
-    field?.addEventListener('change', () => (w.changes += 1));
-    const tick = () => {
-      w.frames.push([performance.now(), scroller.scrollTop]);
-      requestAnimationFrame(tick);
-    };
-    tick();
-  });
+  await page.evaluate(
+    (at) => {
+      const w = window as any;
+      const field = document.querySelectorAll('mx-scroll-field')[at] as any;
+      const scroller = field
+        ? field.shadowRoot.querySelector('.scroller')
+        : document.querySelector('#scroller');
+      Object.assign(w, { field, scroller, frames: [], wheels: [], changes: 0 });
+      addEventListener(
+        'wheel',
+        ({ deltaY, deltaMode }) =>
+          w.wheels.push([Math.round(performance.now()), deltaY, deltaMode]),
+        { capture: true, passive: true },
+      );
+      field?.addEventListener('change', () => (w.changes += 1));
+      const tick = () => {
+        w.frames.push([performance.now(), scroller.scrollTop]);
+        requestAnimationFrame(tick);
+      };
+      tick();
+    },
+    kind === '(b)' ? 1 : 0,
+  );
   return page;
 }
 
@@ -164,14 +143,9 @@ const print = (
     `${name} | ${act} | ${kind} | ${r.wheels} events of ${r.delta} | first stop at ${r.asked.toFixed(2)} rows, ${r.toStop}ms after the last event | rests at ${r.went.toFixed(2)} rows, ${r.toEnd}ms | longest pause ${r.pause}ms | back ${r.back}px | ${r.changes} change`,
   );
 
-for (const kind of [
-  'none',
-  'y mandatory',
-  'y proximity',
-  'P1',
-  'P1, forward',
-  'P1, forward at once',
-]) {
+for (const kind of repeated
+  ? ['(a)', '(b)']
+  : ['none', 'y mandatory', 'y proximity', '(a)', '(b)']) {
   const page = await open(kind);
   const [x, y] = await page.evaluate(() => {
     const box = (window as any).scroller.getBoundingClientRect();
@@ -185,26 +159,46 @@ for (const kind of [
         box.height / 2,
     ];
   });
-  for (const [count, gap] of [
-    [1, 0],
-    [3, 60],
-    [8, 40],
-    [12, 315],
-    [12, 500],
-  ] as const) {
+  const acts: ReadonlyArray<readonly [number, number, number?]> = repeated
+    ? Array.from({ length: repeated[2]! }, () => [repeated[0]!, repeated[1]!])
+    : [
+        [1, 0],
+        [3, 60],
+        [8, 40],
+        [12, 315],
+        [12, 500],
+        [2, 250],
+        [2, 350],
+        [2, 450],
+        [1, 0, 4],
+        [8, 40, 4],
+      ];
+  for (const [count, gap, button = 5] of acts) {
     await rest(page);
     execFileSync('python3', [
       '-I',
       '-c',
       WHEEL,
-      ...[x!, y!, 5, count, gap].map((value) => String(Math.round(value))),
+      ...[x!, y!, button, count, gap].map((value) => String(Math.round(value))),
     ]);
     await page.waitForTimeout(1800);
-    print(kind, `${count} notches ${gap}ms apart`, await read(page));
+    print(
+      kind,
+      `${count} notches ${button === 4 ? 'up, ' : ''}${gap}ms apart`,
+      await read(page),
+    );
+  }
+  if (repeated) {
+    await page.close();
+    continue;
   }
   // Two fingers, and then the falling deltas that a system sends after they left.
   await rest(page);
-  await page.mouse.move(120, 120);
+  const [left, top] = await page.evaluate(() => {
+    const box = (window as any).scroller.getBoundingClientRect();
+    return [box.x + box.width / 2, box.y + box.height / 2];
+  });
+  await page.mouse.move(left!, top!);
   for (let delta = 30; delta >= 1; delta *= 0.93) {
     await page.mouse.wheel(0, Math.round(delta));
     await page.waitForTimeout(16);

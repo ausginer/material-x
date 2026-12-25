@@ -10,6 +10,7 @@ import {
 } from 'react';
 import '../button/icon-button.ts';
 import '../icon/icon.ts';
+import { goesOnAfterWheel } from './hooks/useScrolling.ts';
 import { onTypedComplete } from './hooks/useTyping.ts';
 import type ScrollField from './scroll-field.ts';
 // oxlint-disable-next-line import/no-duplicates
@@ -555,9 +556,16 @@ export const LongList = (): JSX.Element => (
 /** A field that prints how many numbers each movement went. */
 function Fling({
   label,
+  hint = 'Fling it',
+  goesOn = false,
   ...props
 }: ComponentProps<'mx-scroll-field'> &
-  Readonly<{ label: string }>): JSX.Element {
+  Readonly<{
+    label: string;
+    hint?: string;
+    /** Whether the field goes on to the next number after a wheel. */
+    goesOn?: boolean;
+  }>): JSX.Element {
   const ref = useRef<ScrollField>(null);
   const [lines, setLines] = useState<readonly string[]>([]);
 
@@ -568,6 +576,10 @@ function Fling({
     let { value } = field;
     let gone = 0;
     let start = 0;
+
+    if (goesOn) {
+      goesOnAfterWheel.add(field);
+    }
 
     field.addEventListener(
       'input',
@@ -592,8 +604,11 @@ function Fling({
       { signal },
     );
 
-    return () => controller.abort();
-  }, []);
+    return () => {
+      controller.abort();
+      goesOnAfterWheel.delete(field);
+    };
+  }, [goesOn]);
 
   return (
     <div>
@@ -601,7 +616,7 @@ function Fling({
       <mx-scroll-field ref={ref} aria-label={label} {...props} />
       <div>
         <output style={{ whiteSpace: 'pre' }}>
-          {lines.join('\n') || 'Fling it'}
+          {lines.join('\n') || hint}
         </output>
       </div>
     </div>
@@ -616,5 +631,27 @@ export const HowFarAFlingGoes = (): JSX.Element => (
   <div style={COLUMN}>
     <Fling label="0 to 2000" max={2000} value={1000} />
     <Fling label="0 to 59, loops" max={59} value={30} mindigits={2} loop />
+  </div>
+);
+
+/**
+ * Two ends of a wheel's movement, side by side. Everything else is the same in
+ * both fields: the list, a finger, a key and a press.
+ */
+export const Wheel = (): JSX.Element => (
+  <div style={{ ...ROW, gap: '64px' }}>
+    <Fling
+      label="Stops for a moment, then goes to the nearest number"
+      hint="Turn the wheel on it"
+      max={2000}
+      value={1000}
+    />
+    <Fling
+      label="Goes on to the next number without a stop"
+      hint="Turn the wheel on it"
+      max={2000}
+      value={1000}
+      goesOn
+    />
   </div>
 );
