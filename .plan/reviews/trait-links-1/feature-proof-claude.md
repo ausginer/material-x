@@ -1,10 +1,79 @@
 # Feature proof of a component's modules from a trait's own package (#1003)
 
+**Verdict at `7be53503c`: not accepted, for `reviewer-5`.** `reviewer-1` to `reviewer-4` are repaired. On Vite's dev server, a component whose trait reads some forms of a virtual module is no longer served, and `main` serves it. `reviewer-6` is a silent mix of two versions that `main` has too, and it goes to the architect. `verify` ran on this head when this was written: `static`, `windows`, `docs` and `measurements` had passed, and the three browser jobs were pending.
+
+## Recheck at `7be53503c`
+
+**Contract:** #1003 r3 and the [rulings](../../trait-links-1/rulings.md) at `9fd938bfe`. **Scope:** what changed since `b2b2df714`: the module runner, the imports that give no file, the 36 new rows, and three points of the implementer. The readings are [a new probe](checks/recheck-probe.txt) with the plugin of `c491047ec`, `b2b2df714` and `7be53503c`, [the first probe again](checks/recheck-forms.txt), and [the mutations](checks/recheck-mutations.txt).
+
+A module that only a pattern of `exports` gives, in the module runner, is left out. The architect has ruled that it must be reached by that specifier, and it is repaired after this recheck.
+
+| Finding | At `7be53503c` |
+| --- | --- |
+| `reviewer-1` (A), the module runner | **Repaired.** With one version, `instanceof` is true and `dep` is evaluated once, by default and with `pkg` alone in `noExternal`. An installed `@ydinjs/core` is linked by its name again. Vitest gives one instance with an environment for a server and with one for a page |
+| `reviewer-2` (A), two imports with no file | **Repaired.** The names of `imports` and the external `dep` with only `browser` fail with `trait-unresolved`. The repair causes one form of `reviewer-5` |
+| `reviewer-3` (C), the contract | **Settled** by r3. The results are the same as before |
+| `reviewer-4` (C), rows | **Repaired.** Each of the three faults fails a row now, and so does `no_specifier_bundled` |
+
+In the first probe, only the forms of `reviewer-1` and `reviewer-2` have another result than at `b2b2df714`. All 32 readings of a page in Chromium are right.
+
+### The implementer's three points
+
+**The optimizer's entry before the path.** What he says holds from the second start on: with `noExternal: true` and discovery, another version of `dep` has one instance. The price on the first start is more than a reload when the server uses `ssrLoadModule`:
+
+- The first request fails with _"There is a new version of the pre-bundle"_. The second and the third request to the same server fail too, and a new server works.
+- With the environment's own runner, only the first request fails.
+- `main` does the same with one version, so this isn't new behavior of the setting. With two versions, `main` gives no error and runs the wrong version.
+
+The architect has ruled that this order fits property 7. I report the price because the report and its reason name a reload only.
+
+**The three faults that my first reading doesn't name.**
+
+- **The linked package** is served, and its row fails with the source of `b2b2df714`.
+- **The built-in with a namesake package** builds. The same change makes another case silent: `reviewer-6`.
+- **The rows that could fail by chance** look for the quoted value now, which a directory's name can't hold.
+
+**The built files** of `core` (96) and `material-x` (709) are the same by SHA-256 with this plugin and with `main`'s at `4e6cd36db`. I built both sides again.
+
+### reviewer-5 (A): on the dev server, a component whose trait reads a virtual module isn't served
+
+- **Contract.** Property 1: an import that gives the trait's module no file, such as a virtual module, keeps its specifier in the component. It holds in every build and on Vite's dev server.
+- **Current behavior.** Two forms fail on a page and in the module runner. The trait is in the project, and the application build of both works.
+
+  | A plugin of the project | `c491047ec` | `b2b2df714` | `7be53503c` |
+  | --- | --- | --- | --- |
+  | gives a virtual module in place of an installed package: `dep` is `\0dep` | served | served | `trait-unresolved` |
+  | gives a virtual module an id that is an absolute path: `virtual:t` is `/__t.js` | served | _"Failed to resolve import"_ | _"Failed to resolve import"_ |
+
+- **The cause that I read.** On the dev server the plugin asks Vite's resolver without the project's plugins. For the first form that resolver finds the installed `dep`, so the import counts as one that gives the component a file. For the second, the id counts as a file's, and the component gets a relative path to a file that doesn't exist.
+- **Why it is a problem.** A valid component builds and isn't served. `main` serves both. The second form was there at `b2b2df714`, and my first reading missed it, because it read a virtual module only in a build.
+- **Evidence.** Sections Q and U of the new probe. The unit's row for a virtual module is in the application build alone, as the contract's witness is.
+- **Required property.** On the dev server too, a virtual module that a plugin of the project gives the trait's module is the one that the component gets, whatever its id is and whether or not a package of that name is installed.
+
+### reviewer-6 (A, also on `main`): a library that leaves a package with a built-in's name external mixes two versions silently
+
+- **Contract.** Property 6: when the specifier gives another file from the component, the build fails with `trait-unresolved`. Property 1 lets a built-in keep its specifier. The contract doesn't say which one `events` is when a package of that name is installed.
+- **Current behavior.** `pkg` depends on version 2 of the npm package `events`, the project has version 1, and the library leaves `events` external. The plugin takes the name for Node's built-in and builds. An application for a browser that is built from the library then runs version 1's function in the component. The same component in an application of its own runs version 2's. At `b2b2df714` the library failed with `trait-unresolved`.
+- **Why it is a problem.** In a browser, `events`, `buffer` or `util` is the npm package, and this library is for browsers. For a library that Node runs, the implementer's choice is the right one, and the error of `b2b2df714` was wrong. The specifier alone doesn't tell the two apart, except with `node:`. The unit now chooses the silent result.
+- **Evidence.** Section R of the new probe. `main` gives the same result.
+- **Required property.** The contract says whether such a name is the built-in or the package. The architect decides.
+
+### Verification of the recheck
+
+- **Rows:** the plugin's 1089 pass on Linux, and on Windows in the job `windows` of run 51862026928. On a merge with `main` at `3f56183b3` and #1121 at `f3e8de1c3`, which has no conflict, 1122 pass.
+- **The new rows:** 17 of the rows fail with the source of `b2b2df714`, as the report says.
+- **Checks:** format, lint and typecheck of the changed files pass.
+- **Mutations:** 21, each alone, on all the rows. 19 fail a row, among them the one that removes the mechanism of each repaired property. Two of mine fail none: a browser's file is looked for before Node's (`browser_first`), and an import with a query takes another specifier of its package (`query_takes_specifier`). I didn't look for a package that either changes. Of the implementer's 23, I read these from his record alone: links followed for every member, an importer in the build that doesn't count, no outside tracking, an entry for a query, no query on a path, the component's file found through the host, and the browser's file found for the package alone. No mutation has a run in three engines, because every row runs in Node.
+- **Baselines:** the unit changes no visual row and has no proposal.
+- **Not covered:** `verify`'s `chromium`, `firefox` and `webkit` jobs; the suites of `macros`, `core` and `material-x`, read from the report alone; Vitest's browser mode as a case of its own; a page in Firefox and WebKit; the probes on Windows; a server framework; and the pattern of `exports` in the module runner.
+
+## The first reading, at `b2b2df714`
+
 **Verdict at `b2b2df714`: not accepted, for `reviewer-1` alone.** In a page and in every build that was read, the finding's witnesses hold. In Vite's module runner, which server-side rendering on the dev server uses, the component now gets a second instance of a module that it shared with the package on `main`, also when only one version is installed. `reviewer-2` is a fault that `main` has too, `reviewer-3` is about the contract's text, and `reviewer-4` is about rows. `verify` ran on this head when this was written: `static`, `windows`, `docs` and `measurements` had passed, and the three browser jobs were pending.
 
 **Contract:** #1003 r2 and `repo:RD-26` property 2. **Read at** `b2b2df714`, against `c491047ec`. The readings are [the probe on the base](checks/probe-base.txt), [the probe on the head](checks/probe-head.txt) and [the mutations](checks/mutations.txt).
 
-## The properties
+### The properties
 
 | Property | Reading |
 | --- | --- |
@@ -17,7 +86,7 @@
 
 **In a page in Chromium,** I read two forms of a trait, with one version and with two, on both starts, under four settings of `optimizeDeps`: the default, and `exclude` with `pkg`, with `dep` and with both. The version, `instanceof` and the single evaluation of `dep` are right in all 32 readings. The row for an excluded `pkg` drops the query of the URLs that it compares, and the page shows that the module is one all the same.
 
-## The questions of the prompt
+### The questions of the prompt
 
 **The mutations on the final source.** I repeated the 12 that can still be made. Each still fails a row, so the removed condition and the refactoring lost nothing that they showed. The 13th changed the condition that is gone.
 
@@ -33,9 +102,9 @@
 
 **With #1121.** The two hold together. `b2b2df714` merges with `f3e8de1c3` without a conflict, and #1121 changes no source. All 1086 rows pass on the merge. Four changes of the kind that #1121's rows guard against, made on the merge, still fail those rows.
 
-## Findings
+### Findings
 
-### reviewer-1 (A): in Vite's module runner the component gets its own copy of the package's dependency
+#### reviewer-1 (A): in Vite's module runner the component gets its own copy of the package's dependency
 
 - **Contract.** Properties 1 and 3: on Vite's dev server, the component and the trait's package share one instance of each module.
 - **Current behavior.** The dev server's environment for a server has no optimizer by default. The plugin links each module in `node_modules` by its path there, such as `/node_modules/dep/named.js`. The runner evaluates a path itself, and leaves a package's name to Node. Node loads `pkg` with its own `dep`, so `dep` is evaluated twice.
@@ -50,7 +119,7 @@
 - **Evidence.** Sections C, G and I of the probe.
 - **Required property.** On the dev server, the component gets the instance that the trait's package runs in an environment without an optimizer too. The contract's witnesses read only a page, so no row can show this. If the module runner isn't meant to be covered, the contract says so.
 
-### reviewer-2 (A, also on `main`): two imports with no file keep a specifier that means something else in the component
+#### reviewer-2 (A, also on `main`): two imports with no file keep a specifier that means something else in the component
 
 - **Contract.** Property 1, and property 6: when the specifier gives another file from the component, the build fails with `trait-unresolved`.
 - **Current behavior.** `findImport` keeps the specifier when the loader finds no file. Its comment says that such a module _"has one name in every module"_. That is false in two forms:
@@ -60,7 +129,7 @@
 - **Evidence.** Section E of the probe.
 - **Required property.** An import that gives no file keeps its specifier only when that names the same module in the component. The architect decides whether this unit covers it.
 
-### reviewer-3 (C, the contract): a sentence of property 6 forbids a copy that does no harm
+#### reviewer-3 (C, the contract): a sentence of property 6 forbids a copy that does no harm
 
 - **Contract.** Property 6: _"The same applies to a module that a package which stays external imports. The library never gets a copy of the module by its path."_ What stays allowed: a second instance when the library bundles `dep`, leaves `pkg` external and both get the same file.
 - **Current behavior.** `pkg` is external and `other` is bundled, both get the same `dep`, and the project can't reach it. With the lists of both, in either order, the library links `dep` by its path and builds. `instanceof` against `pkg`'s class is false. With `pkg`'s list alone, and `other` only imported, the build fails with `trait-unresolved`.
@@ -68,7 +137,7 @@
 - **Evidence.** Section B of the probe, and the unit's two rows that list `typeof Named` beside `List`.
 - **Required property.** The contract says whether property 6 covers a module that the component's own lists also reach through what the build bundles.
 
-### reviewer-4 (C): three faults in the new code fail no row
+#### reviewer-4 (C): three faults in the new code fail no row
 
 - **Contract.** Properties 1 and 2, and the unit's stated limit on an import with no file.
 - **Current behavior.** All 1053 rows pass with each of these changes:
@@ -78,7 +147,7 @@
 - **Why it is a problem.** The first is a form of #1003's own defect. The code is right today.
 - **Required property.** A row fails for each of the three.
 
-## Verification
+### Verification
 
 - **Rows:** the plugin's 1053 pass on Linux. `verify`'s job `windows` of run 51855015124 passes on this head, so Windows, which the report lists as not read, has a reading.
 - **Checks:** format, lint and typecheck of the changed files pass.
