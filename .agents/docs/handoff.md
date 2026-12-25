@@ -49,6 +49,24 @@ Source and tooling changes owe their applicable typechecks and tests. An impleme
 
 A repair is part of the diff, and the review reads it there. The handoff names only the errors that you report.
 
+### The scan for legacy patterns
+
+At the end of a unit that changes `.ts`, `.css` or `.html` files of `packages/`, the implementer scans them once with Chrome's Modern Web Guidance (`repo:RD-247`), from the repository root. Leave out a deleted file, because the scan stops at a path that doesn't exist.
+
+```sh
+aube exec just legacy-scan <changed files>
+```
+
+**The result is advice, like a lint warning,** and never blocks a merge. `CONTRIBUTING.md`, the decisions and the Material 3 spec come before it.
+
+- Fix a real defect that your unit causes.
+- Report a real defect that your unit doesn't cause.
+- Skip anything else, and don't record it.
+
+To read the guide that a finding names, run `aube exec modern-web-guidance retrieve <guide-id>`. Don't run the `npx` command that the output gives.
+
+When the version of `modern-web-guidance` changes, run `aube exec just legacy-scan packages` once.
+
 ### Markdown
 
 Every created or updated Markdown file owes these checks. A unit changing only Markdown does not also require TypeScript builds or tests.

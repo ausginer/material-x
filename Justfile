@@ -217,6 +217,13 @@ lint-fix:
     oxlint --fix --ignore-pattern 'packages/**' .
     eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' --fix .
 
+# Scan files or directories for patterns that a newer web platform feature
+# replaces, with Chrome's Modern Web Guidance (`repo:RD-247`). Its findings are
+# advice: it exits with 0 when it has some, and no other recipe and no workflow
+# runs it. `.mwgrc` turns the package's telemetry off.
+legacy-scan +PATHS:
+    modern-web-guidance legacy-scan {{ PATHS }}
+
 # ---------------------------------------------------------------------------
 # Misc
 # ---------------------------------------------------------------------------
