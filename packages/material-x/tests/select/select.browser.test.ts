@@ -3301,3 +3301,118 @@ describe('mx-select out of the document', () => {
     ).toStrictEqual([]);
   });
 });
+
+/** What a select says of its menu, beside whether the menu is open. */
+function readMenuState(select: Select) {
+  const innards = internals(select);
+
+  return {
+    isMenuOpen: isOpen(select),
+    ariaExpanded: innards.ariaExpanded,
+    open: select.matches(':state(open)'),
+    activeDescendant: innards.ariaActiveDescendantElement,
+    activeOption: activeOf(select),
+  };
+}
+
+const CLOSED = {
+  isMenuOpen: false,
+  ariaExpanded: 'false',
+  open: false,
+  activeDescendant: null,
+  activeOption: undefined,
+};
+
+/** The state of a select whose open menu has its first option active. */
+function openStateOf(select: Select) {
+  return {
+    isMenuOpen: true,
+    ariaExpanded: 'true',
+    open: true,
+    activeDescendant: optionsOf(select)[0],
+    activeOption: optionsOf(select)[0],
+  };
+}
+
+/** Opens the menu by a press that leaves the focus where it was. */
+async function pressWithoutFocus(select: Select): Promise<void> {
+  select.addEventListener('mousedown', (event) => event.preventDefault());
+  await press(fieldOf(select));
+}
+
+describe('mx-select that leaves its place while its menu is open (#1017)', () => {
+  /** A select in a parent of its own, and an empty element beside that. */
+  const createPlaces = () => {
+    const parent = document.createElement('div');
+    const target = document.createElement('div');
+    document.body.append(parent, target);
+
+    return { parent, target, select: createSelect({ parent }) };
+  };
+
+  type Places = Readonly<ReturnType<typeof createPlaces>>;
+
+  const LEAVES: ReadonlyArray<readonly [string, (places: Places) => void]> = [
+    ['is removed', ({ select }) => select.remove()],
+    ['is removed with its parent', ({ parent }) => parent.remove()],
+    [
+      'is appended to another parent',
+      ({ select, target }) => target.append(select),
+    ],
+    [
+      'is appended to another place with its parent',
+      ({ parent, target }) => target.append(parent),
+    ],
+  ];
+
+  describe.each([
+    ['with the focus', true, focusAndOpen],
+    ['without the focus', false, pressWithoutFocus],
+  ] as const)('%s', (_, hasFocus, openMenu) => {
+    const openInPlace = async () => {
+      const places = createPlaces();
+      await openMenu(places.select);
+
+      expect({
+        ...readMenuState(places.select),
+        hasFocus: document.activeElement === places.select,
+      }).toEqual({ ...openStateOf(places.select), hasFocus });
+
+      return places;
+    };
+
+    it.each(LEAVES)(
+      'should say that its menu is closed as the call returns when it %s',
+      async (_name, leave) => {
+        const places = await openInPlace();
+
+        leave(places);
+
+        expect(readMenuState(places.select)).toEqual(CLOSED);
+      },
+    );
+
+    it('should open on ArrowDown, and say so, after it is appended to another parent', async () => {
+      const { select, target } = await openInPlace();
+      target.append(select);
+
+      await focusAndOpen(select);
+
+      expect(readMenuState(select)).toEqual(openStateOf(select));
+    });
+
+    // The browsers differ: Chromium keeps the menu open, and Firefox closes it.
+    it.runIf('moveBefore' in Element.prototype)(
+      'should say what its menu is as moveBefore() returns',
+      async () => {
+        const { select, target } = await openInPlace();
+
+        target.moveBefore(select, null);
+
+        expect(readMenuState(select)).toEqual(
+          isOpen(select) ? openStateOf(select) : CLOSED,
+        );
+      },
+    );
+  });
+});

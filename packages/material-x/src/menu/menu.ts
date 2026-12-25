@@ -44,7 +44,9 @@ const MenuConstructor: Composed<
  * `commandfor` and `command="toggle-popover"`, opens it, and so does
  * `showPopover()`. A second press on the button closes the menu. The popover's
  * `beforetoggle` and `toggle` report the open state, and no attribute or
- * property of the menu sets it.
+ * property of the menu sets it. A menu that is removed from the document while
+ * it is open, alone or with an element around it, closes and fires neither
+ * event. A move is such a removal, except one by `moveBefore()`.
  *
  * ```html
  * <button popovertarget="actions">Actions</button>
@@ -139,8 +141,10 @@ const MenuConstructor: Composed<
  *
  * @state vibrant - The menu draws the vibrant colour style.
  *
- * @event beforetoggle - The popover's: fired before the menu opens or closes.
- * @event toggle - The popover's: fired after the menu opens or closes.
+ * @event beforetoggle - The popover's: fired before the menu opens or closes,
+ *   except when it closes because it is removed from the document.
+ * @event toggle - The popover's: fired after the menu opens or closes, except
+ *   when it closes because it is removed from the document.
  */
 export default class Menu extends MenuConstructor {
   constructor() {
