@@ -3,7 +3,6 @@ import {
   use,
   type ControlledElement,
 } from '@ydinjs/core/element.js';
-import { AMPLITUDE, BOX, RADIUS } from '../styles/circular/wave.ts';
 
 /** A coordinate of a path's `d`. */
 const COORDINATE = /-?[\d.]+/gu;
@@ -15,6 +14,9 @@ const COORDINATE = /-?[\d.]+/gu;
  * A change of the shape begins the `<animate>` toward it, whose `from` is the
  * shape on the screen. Without a `from`, it would start from what lies under
  * it, and beginning it again ends an effect that may lie under the other one.
+ * During another change, that shape is computed from the SVG's clock. The path's
+ * geometry would force a layout, and in WebKit it is out of date for the rest
+ * of a task that moved an `<animate>`.
  *
  * Until the connection's callback, the path itself takes the shape, so the
  * first drawing shows it. An element upgraded in the document is already
@@ -28,33 +30,18 @@ const COORDINATE = /-?[\d.]+/gu;
  */
 export function useArcShape(
   host: ControlledElement,
-  arc: SVGPathElement,
+  arc: Element,
 ): (immediate: boolean) => void {
   const { states } = internals(host);
   const [grow, shrink] = arc.querySelectorAll('animate');
-  const duration = grow!.getAttribute('dur')!;
+  // In ms, as the template writes it.
+  const duration = Number.parseFloat(grow!.getAttribute('dur')!);
   let wave: boolean | undefined;
   let connected = false;
-  // On the SVG's clock, in seconds.
-  let settledAt = 0;
-
-  // The ring and the wave are the same lines, so a shape between them is each
-  // coordinate's mix at one amplitude. The path's middle is the trough at 6
-  // o'clock, where the amplitude moves the path straight up.
-  const readShape = () => {
-    const amplitude =
-      (BOX / 2 + RADIUS - arc.getPointAtLength(arc.getTotalLength() / 2).y) /
-      (2 * AMPLITUDE);
-    const ends = grow!.getAttribute('to')!.match(COORDINATE)!;
-
-    return shrink!
-      .getAttribute('to')!
-      .replace(COORDINATE, (start) =>
-        String(
-          Number(start) + (Number(ends.shift()) - Number(start)) * amplitude,
-        ),
-      );
-  };
+  // The last change that takes time: the amplitude that it started from, where 0
+  // is the ring and 1 is the wave, and its begin on the SVG's clock, in seconds.
+  let startAmplitude = 0;
+  let begunAt = -Infinity;
 
   const update = (immediate: boolean) => {
     const next = states.has('wavy') && !states.has('flat-wave');
@@ -76,20 +63,48 @@ export function useArcShape(
       immediate || matchMedia('(prefers-reduced-motion: reduce)').matches;
     let start = end;
 
-    if (!instant) {
-      // Reading the shape forces a layout, so only a change during another one
-      // reads it.
-      start =
-        animate.getCurrentTime() < settledAt
-          ? readShape()
-          : other.getAttribute('to')!;
+    if (instant) {
+      begunAt = -Infinity;
+    } else {
+      const now = animate.getCurrentTime();
+      const elapsed = (now - begunAt) * 1000;
+
+      if (elapsed < duration) {
+        // The other element's change runs. The browser evaluates its easing at
+        // that time on an animation that never plays, whose `fill` keeps the
+        // progress at 1 if the browser rounds the time up to the end.
+        const former = new Animation(
+          new KeyframeEffect(null, null, {
+            duration,
+            easing: `cubic-bezier(${other.getAttribute('keySplines')!.replaceAll(' ', ',')})`,
+            fill: 'forwards',
+          }),
+        );
+        former.currentTime = elapsed;
+        startAmplitude +=
+          (Number(!next) - startAmplitude) *
+          former.effect!.getComputedTiming().progress!;
+        // The ring and the wave are the same lines, so a shape between them is
+        // each coordinate's mix at one amplitude.
+        const waves = grow!.getAttribute('to')!.match(COORDINATE)!;
+        start = shrink!
+          .getAttribute('to')!
+          .replace(COORDINATE, (ring) =>
+            String(
+              Number(ring) +
+                (Number(waves.shift()) - Number(ring)) * startAmplitude,
+            ),
+          );
+      } else {
+        startAmplitude = Number(!next);
+        start = other.getAttribute('to')!;
+      }
+
+      begunAt = now;
     }
 
     animate.setAttribute('from', start);
-    animate.setAttribute('dur', instant ? '1ms' : duration);
-    settledAt = instant
-      ? 0
-      : animate.getCurrentTime() + animate.getSimpleDuration();
+    animate.setAttribute('dur', `${instant ? 1 : duration}ms`);
     // Of two that begin at the same time, the later in the document wins, and
     // the SVG's clock can stand still between two changes.
     // oxlint-disable-next-line ydin/no-added-nodes -- It reorders the template's own two elements in their parent, and adds none.

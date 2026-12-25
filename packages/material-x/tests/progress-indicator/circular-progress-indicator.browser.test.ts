@@ -399,7 +399,7 @@ describe('mx-circular-progress-indicator', () => {
       ).toBeLessThan(0.1);
     });
 
-    // In the next three rows, the last change goes back to a shape that isn't
+    // In the next four rows, the last change goes back to a shape that isn't
     // the connection's.
     it('should start a change back to the wave from the current wave when connected flat (#1065)', async () => {
       const indicator = await createRendered({ value: '0.05', wavy: '' });
@@ -450,6 +450,20 @@ describe('mx-circular-progress-indicator', () => {
       seekShape(indicator, 1, grow);
 
       expect(Math.abs((await troughs(indicator)) - before)).toBeLessThan(0.1);
+    });
+
+    it('should start the second of two changes in one task from the whole wave when connected flat (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 600, grow);
+      await nextFrame();
+      indicator.setAttribute('value', '1');
+      indicator.setAttribute('value', '0.2');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, grow);
+
+      expect(Math.abs((await troughs(indicator)) - 18.8)).toBeLessThan(0.1);
     });
 
     it('should end in the wave when a change turns back while the indicator is hidden', async () => {

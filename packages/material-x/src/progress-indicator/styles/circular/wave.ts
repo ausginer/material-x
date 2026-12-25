@@ -16,10 +16,10 @@
 export const BOX = 48;
 
 /** The radius of the stroke's centre: the box less a 4dp stroke, halved. */
-export const RADIUS: number = (BOX - 4) / 2;
+const RADIUS = (BOX - 4) / 2;
 
 /** `active-indicator.wave.amplitude`: the crests' depth on each side. */
-export const AMPLITUDE = 1.6;
+const AMPLITUDE = 1.6;
 
 /**
  * Compose's `max(5, round(2πr / wavelength))` crests, with the 15dp
