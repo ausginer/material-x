@@ -70,3 +70,35 @@ material-x, tests/manifest-exports.node.test.ts
   the manifest's plugin leaves hidden in: 1 fails
 lint
   a suppression that names another rule: ydin/no-mutation-observer reports the line
+
+4. AFTER THE FEATURE PROOF, 2026-12-25, on the repairs of reviewer-1 to reviewer-4.
+
+SIZE. Every row that the repairs change, in bytes of Brotli. The other rows of
+section 1 stand.
+
+row                                              main before  after after - main
+button/split-button                             11932  11659  11681 -251
+button-group/connected-button-group              5982   5647   5701 -281
+chip/chip-set                                    4107   3807   3817 -290
+search/search-view                               4656   4671   4674 +18
+tabs/tabs                                        3966   3722   3729 -237
+tabs/link-tabs                                   3551   3307   3311 -240
+toolbar/docked-toolbar                           3235   2925   2938 -297
+toolbar/floating-toolbar                         3634   3335   3339 -295
+complete                                        57396  57425  57350 -46
+
+ROWS, one engine at a time.
+                                            Chromium  Firefox          WebKit
+core's useRovingTabindex                    191       191              191
+tests/search and tests/tabs of material-x,  477       464, 13 skipped  458, 19 skipped
+  projects browser and spec
+Chromium alone: roving-children, parent-child, parent-child-sequences, and the folders
+toolbar, chip, button-group and list, in the projects browser and spec: 2377 pass.
+The row of tabs-reduced-motion on nested tabs, which failed once in the feature proof,
+passed in each engine.
+
+MUTATIONS, in Chromium. Each is of the source, and was undone.
+  a focusin's item comes from the event's target: 3 rows of core fail
+  focusout ignored: 4 rows of core fail
+  no look at an appended tab: 2 rows of tests/tabs fail
+  the search view ignores a change of its items: 1 row of tests/search fails

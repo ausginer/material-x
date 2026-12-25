@@ -255,7 +255,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
         selected,
       });
 
-      return { bar: barOf(tabs), items };
+      return { tabs, bar: barOf(tabs), items };
     };
 
     it('should stay where the user scrolled the bar when the page hides and shows the selected tab', async () => {
@@ -272,6 +272,20 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await nextFrame();
 
       expect([revealed > 0, hidden, bar.scrollLeft]).toEqual([true, 0, 0]);
+    });
+
+    it('should stay where it is when the page appends a selected hidden tab and shows it in the same task', async () => {
+      const { tabs, bar, items } = await createBar(0);
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+      added.hidden = true;
+
+      items[0]!.toggleAttribute('selected', false);
+      tabs.append(added);
+      added.hidden = false;
+      await nextFrame();
+
+      expect(bar.scrollLeft).toBe(0);
     });
 
     it('should bring a tab into view that the page selects again', async () => {

@@ -26,7 +26,10 @@ export function useTabsCore(
 
 /** What a container does when its items or their selection change. */
 export type TabsCallbacks = Readonly<{
-  /** Runs after each read of the items, and each change of a selection. */
+  /**
+   * Runs after each read of the items, and each time an item reports a change
+   * of its `selected` or its `hidden`.
+   */
   update?: (items: readonly TabItem[]) => void;
 }>;
 

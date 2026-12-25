@@ -154,13 +154,26 @@ class RovingItems<T extends HTMLElement> {
    */
   get focused(): T | undefined {
     // The items answer for themselves, so the tree around the host isn't
-    // read. An item matches while focus is on it, in its shadow tree or in its
-    // descendants, and the first in tree order is the outermost.
+    // read. An item matches while focus is on it, in its shadow tree, in its
+    // descendants or in what a slot of these shows, and the first in tree order
+    // is the outermost.
     return this.#getItems().find((item) => item.matches(':focus-within'));
   }
 
   /**
-   * The item that is or contains `node`.
+   * The item that `event` comes from, if any.
+   */
+  from(event: Event): T | undefined {
+    // The path also names an item of the host's own shadow tree, where the
+    // event's target can be an element slotted into the item or, at the host,
+    // the host itself. Read once, because each call builds it.
+    const path = event.composedPath();
+    return this.#getItems().find((item) => path.includes(item));
+  }
+
+  /**
+   * The item that is or contains `node`. It doesn't see that an item shows a
+   * `node` that is slotted into it.
    */
   holding(node: EventTarget | null | undefined): T | undefined {
     return node instanceof Node
@@ -235,9 +248,9 @@ class RovingItems<T extends HTMLElement> {
  *
  * The items are the elements that `getItems` returns, in tree order, from the
  * host's slots or its shadow tree. The controller calls it at each choice of the
- * tab stop and at each key, reads no slot and observes nothing. A component whose items are the elements of a slot
- * gets the function from `trackSlottedItems` in
- * `@ydinjs/core/utils/slottedItems.js`.
+ * tab stop and at each key, reads no slot and observes nothing. A component
+ * whose items are the elements of a slot gets the function from
+ * `trackSlottedItems` in `@ydinjs/core/utils/slottedItems.js`.
  *
  * An item can take focus when it has no `disabled` attribute, and neither it
  * nor an element between it and the host has a `hidden` attribute or a computed
@@ -249,10 +262,10 @@ class RovingItems<T extends HTMLElement> {
  * With `options.applyTabStop`, the component applies the tab stop instead, and
  * the controller writes no `tabindex`.
  *
- * While focus is in an item that can take focus, that item is the tab stop.
- * Otherwise, it is the first of these that can take focus: the current item
- * that `options.getCurrent` returns; the item that focus was in last, while it
- * is an item; the first item. The tab stop is chosen again when focus enters or
+ * While focus is in an item that can take focus, or in an element slotted into
+ * it, that item is the tab stop. Otherwise, it is the first of these that can
+ * take focus: the current item that `options.getCurrent` returns; the item that
+ * focus was in last, while it is an item; the first item. The tab stop is chosen again when focus enters or
  * leaves an item, when the host connects, and when the component calls the
  * returned function. The component calls it after each change of its items, of
  * its current item, and of an item's `hidden` or `disabled` attribute. The
@@ -274,7 +287,9 @@ class RovingItems<T extends HTMLElement> {
  * chosen again only at the next choice.
  *
  * @typeParam T - The component's items.
- * @param host - Host element of the items.
+ * @param host - Host element of the items. It must have an open shadow root
+ *   when this function is called, also when no item is in it: the controller
+ *   follows the items' focus there.
  * @param getItems - Returns the component's items now, in tree order.
  * @param options - The component's current item, axis, ends, selection and tab
  *   stop.
@@ -350,10 +365,7 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
       return;
     }
 
-    // At the host, the target of a key from the host's own shadow tree is the
-    // host, so the path names the item. Read once, because each call builds it.
-    const path = event.composedPath();
-    const from = getItems().find((item) => path.includes(item));
+    const from = items.from(event);
     if (!from) {
       return;
     }
@@ -397,9 +409,9 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
   // nothing at the host, so its root hears it. An event of a slotted item passes
   // through the root too.
   const root = host.shadowRoot!;
-  root.addEventListener('focusin', ({ target }) => {
+  root.addEventListener('focusin', (event) => {
     // Clicking an item should update the tab stop immediately.
-    const item = items.holding(target);
+    const item = items.from(event);
 
     if (item && !item.hasAttribute('disabled')) {
       items.choose(item);
@@ -407,8 +419,10 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
   });
   root.addEventListener('focusout', (event) => {
     // Focus moving into another item gives it the tab stop at its `focusin`.
-    // The related target is `null` when focus leaves the document. The DOM
-    // types know no focus events of a shadow root.
+    // Focus moving into an element that is slotted into an item makes a choice
+    // here first, because the event has no path of the related target. The
+    // related target is `null` when focus leaves the document. The DOM types
+    // know no focus events of a shadow root.
     if (!items.holding((event as FocusEvent).relatedTarget)) {
       chooseTabStop(undefined);
     }

@@ -1958,6 +1958,75 @@ describe('useRovingTabindex', () => {
         expect([during, added!.getAttribute('tabindex')]).toEqual(['-1', own]);
       },
     );
+
+    describe('with slotted content that takes focus', () => {
+      /**
+       * A host with three items of its own shadow tree, each with a slot that
+       * shows one of the page's buttons. The first item is the current one.
+       */
+      async function mountSlotted() {
+        const contents = createButtons(3);
+        const items = contents.map((content, index) => {
+          const item = document.createElement('div');
+          const slot = document.createElement('slot');
+          // Out of the Tab order, so that Tab stops at the items alone.
+          content.tabIndex = -1;
+          content.slot = `${index}`;
+          slot.name = `${index}`;
+          item.append(slot);
+          return item;
+        });
+        const before = document.createElement('input');
+
+        const el = host((h) => {
+          h.attachShadow({ mode: 'open' }).append(...items);
+          useRovingTabindex(h, () => items, { getCurrent: () => items[0] });
+        }, ControlledElement);
+
+        el.append(...contents);
+        document.body.append(before, el);
+        await nextFrame();
+
+        return { before, contents, items, root: el.shadowRoot! };
+      }
+
+      it('should give the tab stop to the item whose content focus enters', async () => {
+        const { contents, items } = await mountSlotted();
+
+        contents[1]!.focus();
+
+        expectTabStop(items, items[1]);
+      });
+
+      it("should give the tab stop to the item whose content focus enters from another item's content", async () => {
+        const { contents, items } = await mountSlotted();
+
+        contents[1]!.focus();
+        contents[2]!.focus();
+
+        expectTabStop(items, items[2]);
+      });
+
+      it('should give the tab stop back to the current item when focus leaves the content', async () => {
+        const { before, contents, items } = await mountSlotted();
+
+        contents[1]!.focus();
+        before.focus();
+
+        expectTabStop(items, items[0]);
+      });
+
+      it("should be left with Shift+Tab from the content's item", async () => {
+        const { before, contents, items, root } = await mountSlotted();
+
+        contents[1]!.focus();
+        await browserUserEvent.keyboard('{Shift>}{Tab}{/Shift}');
+        const first = root.activeElement;
+        await browserUserEvent.keyboard('{Shift>}{Tab}{/Shift}');
+
+        expect([first, document.activeElement]).toEqual([items[1], before]);
+      });
+    });
   });
 
   describe('selection following focus', () => {
