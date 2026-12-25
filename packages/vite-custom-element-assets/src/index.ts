@@ -1,4 +1,3 @@
-import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   RolldownMagicString,
   VERSION,
@@ -13,7 +12,7 @@ import {
   releaseGeneration,
 } from './css/generation.ts';
 import { compileHTML, includeHTML } from './html.ts';
-import { loadPropList } from './utils.ts';
+import { asHost, loadPropList } from './utils.ts';
 
 export type ConstructCSSTokensOptions = Readonly<{
   isProd?: boolean;
@@ -23,20 +22,9 @@ export type ConstructCSSStylesOptions = Readonly<{
   isProd?: boolean;
 }>;
 
-function normalizePath(target: string, base?: string): string {
-  if (!base && !target.includes('?') && !target.includes('#')) {
-    return target;
-  }
-
-  const url = new URL(
-    target,
-    base ? pathToFileURL(base) : pathToFileURL(process.cwd()),
-  );
-
-  url.search = '';
-  url.hash = '';
-
-  return fileURLToPath(url);
+/** The module id without its query and hash. */
+function fileOf(id: string): string {
+  return id.split(/[?#]/u, 1)[0]!;
 }
 
 export function constructCSSStyles(
@@ -65,13 +53,9 @@ export function constructCSSStyles(
         },
       },
       async handler(id) {
-        const cleanId = normalizePath(id);
+        const cleanId = fileOf(id);
         const source = await this.fs.readFile(cleanId, { encoding: 'utf8' });
-        const { code, map } = await compileCSS(
-          pathToFileURL(cleanId),
-          source,
-          options,
-        );
+        const { code, map } = await compileCSS(cleanId, source, options);
 
         this.addWatchFile(cleanId);
 
@@ -118,7 +102,7 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
         },
       },
       async handler(id) {
-        const cleanId = normalizePath(id);
+        const cleanId = fileOf(id);
         const read = async (file: string): Promise<string> => {
           this.addWatchFile(file);
 
@@ -211,7 +195,7 @@ export function constructCSSTokens(
         },
       },
       async handler(id) {
-        const cleanId = normalizePath(id);
+        const cleanId = fileOf(id);
 
         if (!acquired) {
           acquired = true;
@@ -223,15 +207,14 @@ export function constructCSSTokens(
         entries.add(cleanId);
 
         for (const dep of deps) {
-          tracked.add(dep);
-          this.addWatchFile(dep);
+          // Node gives the worker its paths, and the host names a changed file
+          // as it writes its ids.
+          const file = asHost(dep, cleanId);
+          tracked.add(file);
+          this.addWatchFile(file);
         }
 
-        const { code, map } = await compileCSS(
-          pathToFileURL(cleanId),
-          source,
-          options,
-        );
+        const { code, map } = await compileCSS(cleanId, source, options);
 
         this.addWatchFile(cleanId);
 
@@ -293,7 +276,7 @@ export function constructCSSTokens(
                     code: s.toString(),
                     map: s
                       .generateMap({
-                        source: normalizePath(id),
+                        source: fileOf(id),
                         includeContent: true,
                         hires: true,
                       })

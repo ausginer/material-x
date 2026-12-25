@@ -32,6 +32,7 @@ export function useShadowDOM(
   }
 
   if (focused) {
+    // Goes down from the root, by the indices.
     let target: Element | ShadowRoot | undefined = root;
 
     for (const index of focused) {
@@ -52,8 +53,8 @@ export function useShadowDOM(
 function placeOf(root: ShadowRoot): number[] | undefined {
   const place: number[] = [];
 
-  // A child of the root has no parent element. The root's style elements
-  // aren't in the template's tree.
+  // Goes up from the focused element. A child of the root has no parent
+  // element. The root's style elements aren't in the template's tree.
   for (
     let element = root.activeElement;
     element;

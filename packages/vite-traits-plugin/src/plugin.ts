@@ -4,7 +4,7 @@ import {
   type SourceMapPayload,
   type SourceMapping,
 } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import {
   RolldownMagicString,
   VERSION,
@@ -12,17 +12,21 @@ import {
   type PluginContext,
   type TransformPluginContext,
 } from 'rolldown';
+import { ResolverFactory } from 'rolldown/experimental';
 import type { createIdResolver, Environment, Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
 import {
   baseStaticKind,
   chainTraits,
   findSites,
-  resolveTraits,
+  listTraits,
+  reachTraits,
   traitIdentities,
+  type ListedTrait,
   type Site,
 } from './composition/annotation.ts';
 import { linkConverters, mayReadConverters } from './composition/converters.ts';
+import { packageOf } from './composition/declarations.ts';
 import {
   lowerCompositions,
   type AnalyzedComposition,
@@ -32,6 +36,7 @@ import {
   checkLanguages,
   checkLayers,
   checkMemberScope,
+  checkMergedStatics,
   checkPrivateNames,
   constructorSite,
   copiesInstanceState,
@@ -60,6 +65,7 @@ import {
   type ImportRemovals,
   type ModuleLoader,
 } from './syntax.ts';
+import { typesResolver } from './types-resolver.ts';
 
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
@@ -145,6 +151,13 @@ function emit(
  */
 function optimizerOf({ environment }: Readonly<{ environment?: Environment }>) {
   return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+}
+
+/** Whether the host is Vite. A context of another host has no environment. */
+function isVite({
+  environment,
+}: Readonly<{ environment?: Environment }>): boolean {
+  return environment !== undefined;
 }
 
 /**
@@ -370,13 +383,14 @@ function loweredForReader(
 }
 
 /**
- * A loader through the host's resolver, and Node's for `@ydinjs/*` packages. On
- * Vite's dev server, an import that resolves to the dependency optimizer's copy
- * of a package gives the package's own file, as in a build. An import in such a
- * file gives the file that the optimizer bundles for it, through
- * `resolveBundled`: the host would answer it from the project's entries, whose
- * package can be of another version, and would register what it doesn't have,
- * which reloads the page.
+ * A loader through the host's resolver, and Node's resolution for a package that
+ * the build leaves external. Each path that it gives has the separators of the
+ * host's own ids, so one file has one id. On Vite's dev server, an import that
+ * resolves to the dependency optimizer's copy of a package gives the package's
+ * own file, as in a build. An import in such a file gives the file that the
+ * optimizer bundles for it, through `resolveBundled`: the host would answer it
+ * from the project's entries, whose package can be of another version, and would
+ * register what it doesn't have, which reloads the page.
  *
  * It reads a module for its code with the build's macros expanded, when the
  * build has `@ydinjs/macros`'s expansion, in `context`, so the component that
@@ -397,6 +411,36 @@ function hostLoader(
   const optimizer = optimizerOf(context);
   // The package files that the dev server serves from the optimizer's copies.
   const bundled = new Set<string>();
+  // The modules that the loader read of packages that the build leaves external,
+  // and the specifiers, other than paths, that it resolved to each.
+  const external = new Map<string, Set<string>>();
+  let resolver: ResolverFactory | undefined;
+  const resolveTypes = typesResolver();
+
+  // Vite writes its ids with `/` on Windows too, and rolldown writes the
+  // system's separator, as Node does.
+  const asHost = (path: string): string =>
+    isVite(context) ? path.replaceAll(sep, '/') : path;
+
+  // The file that Node gives an import, for a package that the build leaves
+  // external.
+  const installed = (specifier: string, importer: string): string | null => {
+    resolver ??= new ResolverFactory({ conditionNames: ['node', 'import'] });
+    const { path } = resolver.sync(resolve(dirname(importer)), specifier);
+
+    return path ? asHost(path) : null;
+  };
+
+  const addExternal = (id: string, specifier: string): void => {
+    const specifiers = external.get(id) ?? new Set();
+    external.set(id, specifiers);
+    if (!specifier.startsWith('.')) {
+      specifiers.add(specifier);
+    }
+  };
+
+  const loadDeclared = async (id: string): Promise<string> =>
+    loweredForReader(id, await readFile(id, 'utf8'));
 
   return {
     resolve: async (specifier, importer) => {
@@ -410,7 +454,7 @@ function hostLoader(
         const source = (
           await resolveBundled!(context.environment, specifier, importer)
         )?.split('?', 1)[0];
-        if (!source?.startsWith('/')) {
+        if (!source || !isAbsolute(source)) {
           return null;
         }
         bundled.add(source);
@@ -435,20 +479,31 @@ function hostLoader(
 
           return source;
         }
-        if (onDisk.startsWith('/')) {
+        if (isAbsolute(onDisk)) {
+          // The host gives a file for an external module's import of another
+          // module of its package.
+          if (external.has(importer) && /^[.#]/u.test(specifier)) {
+            addExternal(onDisk, specifier);
+          }
+
           return onDisk;
         }
       }
-      // A workspace package is external to a consumer's build, so the bundler
-      // gives no file to read. Its built modules are on disk, and Node finds
-      // them.
-      if (specifier.startsWith('@ydinjs/')) {
-        try {
-          return fileURLToPath(import.meta.resolve(specifier));
-        } catch {
-          return null;
+      // The bundler gives no file to read for a package that it leaves external.
+      // The package's built modules are on disk, and Node's resolution of an
+      // import in the importer finds them.
+      if (
+        resolved?.external &&
+        (!specifier.startsWith('.') || external.has(importer))
+      ) {
+        const path = installed(specifier, importer);
+        if (path) {
+          addExternal(path, specifier);
         }
+
+        return path;
       }
+
       return null;
     },
     load: async (id) => {
@@ -461,8 +516,43 @@ function hostLoader(
 
       return loweredForReader(id, expansion?.code ?? code, expansion);
     },
-    loadDeclared: async (id) =>
-      loweredForReader(id, await readFile(id, 'utf8')),
+    loadDeclared,
+    resolveTypes: async (specifier, importer, id) => {
+      const path = await resolveTypes(specifier, importer, id);
+
+      return path && asHost(path);
+    },
+    isExternal: (id) => external.has(id),
+    // A specifier that the loader resolved can be one that only the module that
+    // has it can use, so each candidate is resolved from the importer.
+    externalSpecifier: async (id, importer) => {
+      const candidates = [...external.get(id)!];
+      const found = await packageOf({ loadDeclared }, id);
+      if (found) {
+        const { dir, name, exports } = found;
+        candidates.push(
+          `${name}/${relative(dir, id).replaceAll('\\', '/')}`,
+          name,
+          ...Object.keys(exports ?? {})
+            .filter((key) => key.startsWith('./') && !key.includes('*'))
+            .map((key) => name + key.slice(1)),
+        );
+      }
+      for (const specifier of candidates) {
+        // The host is asked only about a specifier that gives the module. It can
+        // bundle the module by one specifier and leave it out by another.
+        if (
+          installed(specifier, importer) === id &&
+          // oxlint-disable-next-line no-await-in-loop
+          (await context.resolve(specifier, importer, { skipSelf: true }))
+            ?.external
+        ) {
+          return specifier;
+        }
+      }
+
+      return null;
+    },
     // An entry of the optimizer is a specifier of its copy. A module that has none
     // gets one for its file, whether or not its package exports it, and the
     // optimizer then shares the module between that entry's copy and the others.
@@ -504,7 +594,7 @@ function hostLoader(
           )
         : placeIn(code, pos);
 
-      return writtenPlace(file, place, expansion);
+      return writtenPlace(asHost(file), place, expansion);
     },
   };
 }
@@ -514,10 +604,11 @@ async function analyzeSite(
   r: Resolver,
   ctx: ModuleCtx,
   site: Site,
+  listed: readonly ListedTrait[],
   warnings: FlattenerWarning[],
 ): Promise<AnalyzedComposition> {
   const pos = site.declarator.start;
-  const refs = await resolveTraits(r, ctx, site);
+  const refs = await reachTraits(r, site, listed);
   const traits: TraitIR[] = [];
   for (const ref of refs) {
     // oxlint-disable-next-line no-await-in-loop
@@ -542,6 +633,9 @@ async function analyzeSite(
     }
   }
   checkLanguages(refs, traits, ctx.id, pos);
+  // Before the check of `super`, which a getter that extends the merged value
+  // reads: only this error says what to write in its place.
+  checkMergedStatics(site.consumer, traits, pos);
   const layers = checkLayers(site.consumer, traits, pos);
   warnings.push(...layers.warnings);
   checkMemberScope(ctx, site.consumer, traits, pos);
@@ -565,6 +659,7 @@ async function analyzeSite(
     baseSource,
     declarationSpan: [site.statement.start, site.statement.end],
     superClassSpan: [superClass.start, superClass.end],
+    typesOnly: layers.typesOnly,
     consumer: site.consumer,
   };
 }
@@ -626,10 +721,15 @@ export async function flattenModule(
   }
 
   const warnings: FlattenerWarning[] = [];
-  const compositions: AnalyzedComposition[] = [];
+  const lists: Array<readonly [Site, readonly ListedTrait[]]> = [];
   for (const site of sites) {
     // oxlint-disable-next-line no-await-in-loop
-    compositions.push(await analyzeSite(r, ctx, site, warnings));
+    lists.push([site, await listTraits(r, ctx, site)]);
+  }
+  const compositions: AnalyzedComposition[] = [];
+  for (const [site, listed] of lists) {
+    // oxlint-disable-next-line no-await-in-loop
+    compositions.push(await analyzeSite(r, ctx, site, listed, warnings));
   }
   const lowering = edit();
   lowerCompositions(lowering, code, program, compositions, removals);
@@ -685,7 +785,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       if (
         kind === 'serve' ||
         id.includes('?') ||
-        !id.startsWith('/') ||
+        !isAbsolute(id) ||
         !CANDIDATE.test(id)
       ) {
         return null;

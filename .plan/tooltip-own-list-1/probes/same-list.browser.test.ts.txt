@@ -1,0 +1,44 @@
+// The architect's probe for the twelfth amendment of repo:RD-155 (#1007): a page's write that leaves the list as the tooltip gave it. Readings, no expectation.
+// Run: copy to packages/material-x/tests/tooltip/zz-same-list.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-same-list.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/tooltip/tooltip.ts';
+
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+const own = (e: Element) => (e.hasAttribute('aria-describedby') ? '[' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none');
+const span = (text: string) => { const e = document.createElement('span'); e.slot = 'supporting-text'; e.textContent = text; return e; };
+const text = (t = '#t') => $(t + ' > [slot="supporting-text"]');
+const empty = (a: Element) => { a.setAttribute('aria-describedby', ''); };
+const out: string[] = [];
+type Body = (a: HTMLElement, read: () => Promise<void>) => Promise<void>;
+const CASES: [string, Body][] = [
+  ['empty attribute, the text replaced, the anchor moved out', async (a, read) => { empty(a); await read(); text().replaceWith(span('New')); await read(); $('#w').append(a); await read(); }],
+  ['empty attribute, the anchor removed, later inserted outside', async (a, read) => { empty(a); await read(); a.remove(); await read(); $('#w').append(a); await read(); }],
+  ['empty attribute, the anchor removed, later into the second tooltip', async (a, read) => { empty(a); await read(); a.remove(); await read(); $('#t2').append(a); await read(); }],
+  ['empty attribute twice, the anchor moved out', async (a, read) => { empty(a); await read(); empty(a); await read(); $('#w').append(a); await read(); }],
+  ['empty attribute, then an empty list, the text replaced', async (a, read) => { empty(a); await read(); a.ariaDescribedByElements = []; await read(); text().replaceWith(span('New')); await read(); }],
+  ['empty attribute and the anchor removed in one task, later inserted outside', async (a, read) => { empty(a); a.remove(); await read(); $('#w').append(a); await read(); }],
+  ['empty attribute and the anchor removed in one task, later into the second tooltip', async (a, read) => { empty(a); a.remove(); await read(); $('#t2').append(a); await read(); }],
+  ['empty attribute and the text replaced in one task, the anchor moved out', async (a, read) => { empty(a); text().replaceWith(span('New')); await read(); $('#w').append(a); await read(); }],
+  ['empty attribute and the text removed in one task, the text back', async (a, read) => { const x = text(); empty(a); x.remove(); await read(); $('#t').append(x); await read(); $('#w').append(a); await read(); }],
+  ['empty list and the text replaced in one task, the anchor moved out', async (a, read) => { a.ariaDescribedByElements = []; text().replaceWith(span('New')); await read(); $('#w').append(a); await read(); }],
+  ['the same elements and the text replaced in one task', async (a, read) => { a.ariaDescribedByElements = [text()]; text().replaceWith(span('New')); await read(); }],
+  ['the anchor replaced, later the page writes on the former one and replaces the text in one task', async (a, read) => { const b = document.createElement('button'); a.replaceWith(b); $('#w').append(a); await read(); a.setAttribute('aria-describedby', 'p'); text().replaceWith(span('New')); await read(); out.push('  the new anchor: ' + own(b)); }],
+  ['the anchor replaced, later the page writes on the former one, later replaces the text', async (a, read) => { const b = document.createElement('button'); a.replaceWith(b); $('#w').append(a); await read(); a.setAttribute('aria-describedby', 'p'); await read(); text().replaceWith(span('New')); await read(); out.push('  the new anchor: ' + own(b)); }],
+];
+it('probe', async () => {
+  for (const [name, html] of [['native', '<button id="a">Save</button>'], ['mx-button', '<mx-button id="a">Save</mx-button>']] as const) {
+    for (const [what, body] of CASES) {
+      document.body.innerHTML = '<p id="p">Page</p><div id="w"><mx-tooltip id="t">' + html + '<span slot="supporting-text">Tip</span></mx-tooltip><mx-tooltip id="t2"><span slot="supporting-text">Tip 2</span></mx-tooltip></div>';
+      await settle(); await settle();
+      const a = $('#a'); const v = [own(a)];
+      const read = async () => { await settle(); await settle(); v.push(own(a)); };
+      const at = out.length; await body(a, read); out.splice(at, 0, name + ', ' + what + ': ' + v.join(' -> '));
+    }
+  }
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 300000);

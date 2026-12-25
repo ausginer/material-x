@@ -13,6 +13,7 @@ import type {
 } from '@oxc-project/types';
 import { parseSync } from 'oxc-parser';
 import type { RolldownMagicString } from 'rolldown';
+import { addPatternNames } from './free-references.ts';
 
 /** Range in a module's source, as `[start, end)` offsets. */
 export type Span = readonly [number, number];
@@ -493,12 +494,8 @@ export function collectTopClasses(program: Program): Map<string, TopClass> {
  */
 export function collectTopLevelNames(program: Program): Set<string> {
   const names = new Set<string>();
-  const addPattern = (pattern: Node): void => {
-    walk(pattern, (node) => {
-      if (node.type === 'Identifier') {
-        names.add(node.name);
-      }
-    });
+  const refuse = (): never => {
+    throw new Error('unreachable');
   };
 
   for (const node of program.body) {
@@ -511,7 +508,7 @@ export function collectTopLevelNames(program: Program): Set<string> {
   for (const [declaration] of topDeclarations(program)) {
     if (declaration.type === 'VariableDeclaration') {
       for (const declarator of declaration.declarations ?? []) {
-        addPattern(declarator.id);
+        addPatternNames(declarator.id, names, refuse);
       }
       continue;
     }
@@ -580,9 +577,28 @@ export interface ModuleLoader {
    */
   loadDeclared(id: string): Promise<string>;
   /**
+   * The file that TypeScript reads the types of `specifier` from, imported in
+   * the file `importer`, which the build takes to module `id`. `null` when it
+   * finds JavaScript alone, or nothing, and when `id` is in another package than
+   * the one that `specifier` names, as by an alias.
+   */
+  resolveTypes(
+    specifier: string,
+    importer: string,
+    id: string,
+  ): Promise<string | null>;
+  /**
    * The specifier that reaches module `id` in the host's bundled copy of its
    * package, where the module's path would give a second instance. `null` for a
    * module that the host serves from its own file.
    */
   bundledSpecifier(id: string): string | null;
+  /** Whether module `id` is of a package that the build leaves external. */
+  isExternal(id: string): boolean;
+  /**
+   * The specifier by which module `importer` imports module `id` of an external
+   * package from the package, so the build keeps the import. `null` when no
+   * specifier of the package does.
+   */
+  externalSpecifier(id: string, importer: string): Promise<string | null>;
 }

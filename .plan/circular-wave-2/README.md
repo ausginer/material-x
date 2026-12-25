@@ -42,3 +42,20 @@ By the architect, 2026-12-24, at `4009d6d8e`, on the implementer's two questions
 | Flat (control) | Growing for 100 ms, back to the ring | 20.40dp | 20.39dp |
 
 A change that goes back to the shape of the connection is right, because the path's own `d` has that shape.
+
+## The merge of `main` with #1009
+
+Merged on 2026-12-25, `8bbc48fc7` into `5c982c3b3`, under the four conditions of the [acceptance of #1058](https://github.com/ausginer/material-x/issues/1058#issuecomment-8038296791). #1009 moved the function that this repair changes from the element's constructor to [`hooks/useArcShape.ts`](../../packages/material-x/src/progress-indicator/hooks/useArcShape.ts).
+
+- **The one conflict** was in `circular-progress-indicator.ts`. The file is `main`'s, unchanged. The move of the `<animate>`, its comment and its one-line disable are in the hook, before `beginElement()`.
+- **The hook's documentation** has this branch's text on the time before the connection's callback. `main`'s text said that an `<animate>` begun before the connection would stay over the connection's own, which the move makes false.
+- **Nothing else of the indicator differs from `main`** in `src/`.
+
+| Reading on the merged code | Result |
+| --- | --- |
+| The files of `tests/progress-indicator/` without the visual ones, and the three `reduced-motion` files, in Chromium | 12 files, 330 rows passed |
+| The same in Firefox | 12 files, 326 rows passed, 4 skipped |
+| The same in WebKit | 12 files, 321 rows passed, 9 skipped |
+| `circular-progress-indicator.browser.test.ts` in Chromium, without the `append` | The three rows that expect the wave (#1058) fail, and the other 52 pass |
+
+The engines ran one at a time. Rows of other sessions could run on the machine at the same time.

@@ -1,0 +1,13 @@
+diff --git a/packages/material-x/src/tooltip/useTooltipBehavior.ts b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+index 54e747f96..258bf4ea4 100644
+--- a/packages/material-x/src/tooltip/useTooltipBehavior.ts
++++ b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+@@ -256,6 +256,8 @@ export function useTooltipBehavior(
+ 
+     openAtPress = isOpen();
+     held = false;
++    // A press ends the wait of the hover.
++    clearTimeout(showTimer);
+ 
+     if (pointerType === 'touch' && isTransient()) {
+       touching = true;

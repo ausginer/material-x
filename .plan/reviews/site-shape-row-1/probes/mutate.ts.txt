@@ -1,0 +1,39 @@
+/** Applies each mutation to the built site (dist), runs its row in the engine of argv[2] without a build, and puts dist back. */
+import { execFile } from 'node:child_process';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+const SITE = '<root>/packages/site';
+const [engine, only = ''] = process.argv.slice(2);
+const run = promisify(execFile);
+const sheets = await readdir(SITE + '/dist/_astro');
+const html = SITE + '/dist/index.html';
+let css = '';
+for (const f of sheets.filter((f) => f.endsWith('.css'))) if ((await readFile(SITE + '/dist/_astro/' + f, 'utf8')).includes('.home-shapes{')) { if (css) throw new Error('two sheets'); css = SITE + '/dist/_astro/' + f; }
+const PENT = 'background-color: var(--md-sys-color-tertiary)"';
+const M: ReadonlyArray<readonly [string, string, string, string, string, string?]> = [
+  ['none', 'HM1:|HM12:|HM13:', html, '<div class="home-shapes"', '<div class="home-shapes"'],
+  ['P2 least width under 600px removed, six columns', 'HM12:', css, 'repeat(auto-fill,minmax(min(100px,33.3333% - 8px),1fr))', 'repeat(6,minmax(0,1fr))'],
+  ['P2 clip of the shapes that do not fit removed', 'HM12:', css, 'display:grid;overflow:clip;&>span{aspect-ratio', 'display:grid;&>span{aspect-ratio'],
+  ['P2 gap removed', 'HM12:', css, 'place-items:center;gap:8px;block-size:200px', 'place-items:center;gap:0;block-size:200px'],
+  ['P2 the 112px cap of a shape under 600px removed', 'HM12:', css, 'inline-size:min(100%,112px)', 'inline-size:100%'],
+  ['P3 room height 200px to 180px', 'HM12:', css, 'gap:8px;block-size:200px;margin-block:32px', 'gap:8px;block-size:180px;margin-block:32px'],
+  ['P1 two shapes swapped with their roles', 'HM13:', html, 'clip-path: var(--md-shape-sunny); background-color: var(--md-sys-color-primary-container)', 'clip-path: var(--md-shape-pentagon); background-color: var(--md-sys-color-primary-container)'],
+  ['P4 a role replaced by its default value', 'HM13:', html, 'clip-path: var(--md-shape-pentagon); background-color: var(--md-sys-color-tertiary)', 'clip-path: var(--md-shape-pentagon); background-color: light-dark(#386663, #a0d0cb)'],
+  ['P5 forced-color-adjust removed', 'HM13:', css, '.home-shapes{forced-color-adjust:none;', '.home-shapes{'],
+  ['P6 aria-hidden removed', 'HM1:', html, '<div class="home-shapes" aria-hidden="true">', '<div class="home-shapes">'],
+  ['P6 a word of text', 'HM1:', html, '<div class="home-shapes" aria-hidden="true">', '<div class="home-shapes" aria-hidden="true">Shapes'],
+  ['P6 a shape that takes focus', 'HM1:', html, '<span style="clip-path: var(--md-shape-flower)', '<span tabindex="0" style="clip-path: var(--md-shape-flower)'],
+];
+for (const [name, row, file, old, next] of M) {
+  if (only && !name.includes(only)) continue;
+  const text = await readFile(file, 'utf8');
+  if (text.split(old).length !== 2) { console.log('== ' + name + ': NOT FOUND ONCE (' + (text.split(old).length - 1) + ')'); continue; }
+  await writeFile(file, text.replace(old, () => next));
+  try {
+    const r: any = await run('aube', ['exec', '--', 'vitest', 'run', '-c', '<S>/nobuild.config.ts', 'tests/rows/home.node.test.ts', '-t', row], { cwd: SITE, env: { ...process.env, NO_COLOR: '1', MX_TEST_ENGINES: engine! }, maxBuffer: 1 << 28 }).then((x) => ({ code: 0, ...x }), (e) => e);
+    const lines = (r.stdout + '\n' + r.stderr).split('\n');
+    const failed = new Set(lines.filter((l: string) => l.trimStart().startsWith('FAIL')).map((l: string) => l.trim().replace(/^FAIL\s+/, '')));
+    console.log('== [' + engine + '] ' + name + '\nexit ' + r.code + '; ' + (lines.find((l: string) => /^\s+Tests\s/u.test(l))?.trim() ?? 'no test ran\n' + lines.slice(-30).join('\n')));
+    for (const f of failed) console.log('  ' + f);
+  } finally { await writeFile(file, text); }
+}

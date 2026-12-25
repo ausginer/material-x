@@ -14,6 +14,9 @@ if (!values.out) {
   throw new Error('Expected --out <path> for API docs output.');
 }
 
+// The pages' links to the site and to Storybook are those of the deployed docs.
+// The dev server has no site, and its Storybook is at the root, so there they
+// lead nowhere.
 const outputRoot = new URL(values.out.replace(/\/?$/u, '/'), root);
 const materialXRoot = new URL('material-x/', outputRoot);
 
@@ -72,7 +75,7 @@ await writeFile(
         <li><a href="./core/index.html">@ydinjs/core Typedoc</a></li>
         <li><a href="./box-quad/index.html">@ydinjs/box-quad Typedoc</a></li>
         <li><a href="./material-x/index.html">material-x API landing page</a></li>
-        <li><a href="../?path=/docs/reference-api--docs">Storybook API overview</a></li>
+        <li><a href="../storybook/?path=/docs/reference-api--docs">Storybook API overview</a></li>
       </ul>
     `,
   }),
@@ -87,11 +90,13 @@ await writeFile(
     body: `
       <p>
         This section is reserved for future package-level API reference.
-        For now, the canonical documentation for components lives in Storybook.
+        For now, the site's component pages document the components, and
+        Storybook holds their stories.
       </p>
       <ul>
-        <li><a href="../../?path=/docs/reference-api--docs">Storybook API overview</a></li>
-        <li><a href="../../">Storybook component docs</a></li>
+        <li><a href="../../components/">Component pages</a></li>
+        <li><a href="../../storybook/">Component stories in Storybook</a></li>
+        <li><a href="../../storybook/?path=/docs/reference-api--docs">Storybook API overview</a></li>
         <li><a href="../core/index.html">@ydinjs/core Typedoc</a></li>
         <li><a href="../box-quad/index.html">@ydinjs/box-quad Typedoc</a></li>
       </ul>

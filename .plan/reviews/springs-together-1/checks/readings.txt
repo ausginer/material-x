@@ -1,0 +1,17 @@
+sequences.browser.test.ts, at 7051f05ba, whose source is that of 03d07e52d: 8 of 8 pass in Chromium, Firefox and WebKit.
+400 random sequences of 1 to 7 calls on three springs, two of them of one property on one element, each
+interrupted at a random time: the values at 0, 20, 60, 150 and 500ms, the number and the order of the
+animations, and a call made after them are equal one after another and together. 60 under reduced motion too.
+
+An animation of the property that the callback makes after the spring's set(0.9), with the value 0.5:
+chromium: one after another 0.5, together 0.9
+firefox: one after another 0.5, together 0.9
+webkit: one after another 0.5, together 0.9
+
+components.browser.test.ts, Chromium: the style updates in each event. The ripple's are in down.
+The middle button of a group and a button alone have the same counts.
+PRINT standalone: down 3, up 1, down 3, up 1, keydown 1, keyup 2, disable 2
+PRINT group: down 3, up 1, down 3, up 1, keydown 1, keyup 2, disable 2
+PRINT connected group: down 3, up 1, down 3, up 1, keydown 1, keyup 2, disable 2
+PRINT switch: down 3, up 1, down 3, up 1, keydown 1, keyup 2, disable 1
+PRINT list item: down 3, up 1, down 3, up 1, keydown 0, keyup 2, disable 1

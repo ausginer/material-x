@@ -1,5 +1,5 @@
 # load.sh <loops> <cores> <command…>: runs the command on the cores, with busy loops beside it.
+# Each loop runs only while this script does, so none is left when the script is killed, which runs no trap.
 loops=$1; cores=$2; shift 2
-for n in $(seq "$loops"); do taskset -c "$cores" sh -c 'while :; do :; done' & done
-trap 'kill $(jobs -p) 2>/dev/null' EXIT
+for n in $(seq "$loops"); do taskset -c "$cores" sh -c 'while kill -0 "$1" 2>/dev/null; do :; done' load-loop $$ & done
 taskset -c "$cores" "$@"

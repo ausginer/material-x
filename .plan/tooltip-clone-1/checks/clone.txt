@@ -1,0 +1,439 @@
+# Probes: ../probes/clone.browser.test.ts.txt and ../probes/clone-rows.browser.test.ts.txt.
+# Playwright's Chromium, Firefox and WebKit, one at a time, the architect, 2026-12-23, in slot b, while other sessions ran tests in the container.
+# "head" is b5d531a36, whose source is that of 87e4dad69. "before" is the same tree with useTooltipBehavior.ts as at 9f932ee32, without #1013.
+# "form" is b5d531a36 with the source change at the end of this file: the thirteenth amendment's form, and the mark. It isn't a required text.
+# A reading is the anchor's aria-describedby and, in brackets, the text of the elements in its ariaDescribedByElements. "none" is no attribute.
+# "before" gives the lines of "head" in each engine, so they aren't repeated.
+
+#### head: chromium
+native, the tooltip cloned: "" [Tip] -> "" []
+native, its description in the tree: ""
+native, then the page removes the attribute: "" [Tip]
+native, the rich tooltip cloned: "" [Head + Tip] -> "" []
+native, the clone cloned: "" []
+native, the body replaced by its clone: "" []
+native, the same markup through innerHTML: "" []
+native, the anchor replaced by its clone: "" []
+native, a clone of the anchor outside: "" []
+native, the clone given the page id before its insertion: "p" [Page]
+native, the clone given the page element before its insertion: "" [Page]
+native, with the page id, cloned: "p" [Page] -> "p" [Page]
+native, with an empty attribute of the page, cloned: "" [] -> "" []
+native, with an empty list of the page, cloned: "" [] -> "" []
+native, with an element of the page, cloned: "" [Page] -> "" []
+mx-button, the tooltip cloned: "" [Tip] -> "" []
+mx-button, its description in the tree: ""
+mx-button, then the page removes the attribute: "" [Tip]
+mx-button, the rich tooltip cloned: "" [Head + Tip] -> "" []
+mx-button, the clone cloned: "" []
+mx-button, the body replaced by its clone: "" []
+mx-button, the same markup through innerHTML: "" []
+mx-button, the anchor replaced by its clone: "" []
+mx-button, a clone of the anchor outside: "" []
+mx-button, the clone given the page id before its insertion: "p" [Page]
+mx-button, the clone given the page element before its insertion: "" [Page]
+mx-button, with the page id, cloned: "p" [Page] -> "p" [Page]
+mx-button, with an empty attribute of the page, cloned: "" [] -> "" []
+mx-button, with an empty list of the page, cloned: "" [] -> "" []
+mx-button, with an element of the page, cloned: "" [Page] -> "" []
+split, the tooltip cloned: "" [Tip] -> "" []
+split, its description in the tree: ""
+split, then the page removes the attribute: "" [Tip]
+split, the rich tooltip cloned: "" [Head + Tip] -> "" []
+split, the clone cloned: "" []
+split, the body replaced by its clone: "" []
+split, the same markup through innerHTML: "" []
+split, the anchor replaced by its clone: "" []
+split, a clone of the anchor outside: "" []
+split, the clone given the page id before its insertion: "p" [Page]
+split, the clone given the page element before its insertion: "" [Page]
+split, with the page id, cloned: "p" [Page] -> "p" [Page]
+split, with an empty attribute of the page, cloned: "" [] -> "" []
+split, with an empty list of the page, cloned: "" [] -> "" []
+split, with an element of the page, cloned: "" [Page] -> "" []
+mx-text-field, the tooltip cloned: host none, input "" [Tip]
+connected group, tabindex of the second button null, of its clone outside null, tabIndex of its native button 0
+
+#### head: firefox
+native, the tooltip cloned: "" [Tip] -> "" []
+native, then the page removes the attribute: "" [Tip]
+native, the rich tooltip cloned: "" [Head + Tip] -> "" []
+native, the clone cloned: "" []
+native, the body replaced by its clone: "" []
+native, the same markup through innerHTML: "" []
+native, the anchor replaced by its clone: "" []
+native, a clone of the anchor outside: "" []
+native, the clone given the page id before its insertion: "p" [Page]
+native, the clone given the page element before its insertion: "" [Page]
+native, with the page id, cloned: "p" [Page] -> "p" [Page]
+native, with an empty attribute of the page, cloned: "" [] -> "" []
+native, with an empty list of the page, cloned: "" [] -> "" []
+native, with an element of the page, cloned: "" [Page] -> "" []
+mx-button, the tooltip cloned: "" [Tip] -> "" []
+mx-button, then the page removes the attribute: "" [Tip]
+mx-button, the rich tooltip cloned: "" [Head + Tip] -> "" []
+mx-button, the clone cloned: "" []
+mx-button, the body replaced by its clone: "" []
+mx-button, the same markup through innerHTML: "" []
+mx-button, the anchor replaced by its clone: "" []
+mx-button, a clone of the anchor outside: "" []
+mx-button, the clone given the page id before its insertion: "p" [Page]
+mx-button, the clone given the page element before its insertion: "" [Page]
+mx-button, with the page id, cloned: "p" [Page] -> "p" [Page]
+mx-button, with an empty attribute of the page, cloned: "" [] -> "" []
+mx-button, with an empty list of the page, cloned: "" [] -> "" []
+mx-button, with an element of the page, cloned: "" [Page] -> "" []
+split, the tooltip cloned: "" [Tip] -> "" []
+split, then the page removes the attribute: "" [Tip]
+split, the rich tooltip cloned: "" [Head + Tip] -> "" []
+split, the clone cloned: "" []
+split, the body replaced by its clone: "" []
+split, the same markup through innerHTML: "" []
+split, the anchor replaced by its clone: "" []
+split, a clone of the anchor outside: "" []
+split, the clone given the page id before its insertion: "p" [Page]
+split, the clone given the page element before its insertion: "" [Page]
+split, with the page id, cloned: "p" [Page] -> "p" [Page]
+split, with an empty attribute of the page, cloned: "" [] -> "" []
+split, with an empty list of the page, cloned: "" [] -> "" []
+split, with an element of the page, cloned: "" [Page] -> "" []
+mx-text-field, the tooltip cloned: host none, input "" [Tip]
+connected group, tabindex of the second button null, of its clone outside null, tabIndex of its native button 0
+
+#### head: webkit
+native, the tooltip cloned: "" [Tip] -> "" []
+native, then the page removes the attribute: "" [Tip]
+native, the rich tooltip cloned: "" [Head + Tip] -> "" []
+native, the clone cloned: "" []
+native, the body replaced by its clone: "" []
+native, the same markup through innerHTML: "" []
+native, the anchor replaced by its clone: "" []
+native, a clone of the anchor outside: "" []
+native, the clone given the page id before its insertion: "p" [Page]
+native, the clone given the page element before its insertion: "" [Page]
+native, with the page id, cloned: "p" [Page] -> "p" [Page]
+native, with an empty attribute of the page, cloned: "" [] -> "" []
+native, with an empty list of the page, cloned: "" [] -> "" []
+native, with an element of the page, cloned: "" [Page] -> "" []
+mx-button, the tooltip cloned: "" [Tip] -> "" []
+mx-button, then the page removes the attribute: "" [Tip]
+mx-button, the rich tooltip cloned: "" [Head + Tip] -> "" []
+mx-button, the clone cloned: "" []
+mx-button, the body replaced by its clone: "" []
+mx-button, the same markup through innerHTML: "" []
+mx-button, the anchor replaced by its clone: "" []
+mx-button, a clone of the anchor outside: "" []
+mx-button, the clone given the page id before its insertion: "p" [Page]
+mx-button, the clone given the page element before its insertion: "" [Page]
+mx-button, with the page id, cloned: "p" [Page] -> "p" [Page]
+mx-button, with an empty attribute of the page, cloned: "" [] -> "" []
+mx-button, with an empty list of the page, cloned: "" [] -> "" []
+mx-button, with an element of the page, cloned: "" [Page] -> "" []
+split, the tooltip cloned: "" [Tip] -> "" []
+split, then the page removes the attribute: "" [Tip]
+split, the rich tooltip cloned: "" [Head + Tip] -> "" []
+split, the clone cloned: "" []
+split, the body replaced by its clone: "" []
+split, the same markup through innerHTML: "" []
+split, the anchor replaced by its clone: "" []
+split, a clone of the anchor outside: "" []
+split, the clone given the page id before its insertion: "p" [Page]
+split, the clone given the page element before its insertion: "" [Page]
+split, with the page id, cloned: "p" [Page] -> "p" [Page]
+split, with an empty attribute of the page, cloned: "" [] -> "" []
+split, with an empty list of the page, cloned: "" [] -> "" []
+split, with an element of the page, cloned: "" [Page] -> "" []
+mx-text-field, the tooltip cloned: host none, input "" [Tip]
+connected group, tabindex of the second button null, of its clone outside null, tabIndex of its native button 0
+
+#### form: chromium
+native, the tooltip cloned: "" [Tip] -> "" [Tip]
+native, its description in the tree: "Tip"
+native, then the page removes the attribute: "" [Tip]
+native, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+native, the clone cloned: "" [Tip]
+native, the body replaced by its clone: "" [Tip]
+native, the same markup through innerHTML: "" [Tip]
+native, the anchor replaced by its clone: "" [Tip]
+native, a clone of the anchor outside: "" []
+native, the clone given the page id before its insertion: "p" [Page]
+native, the clone given the page element before its insertion: "" [Page]
+native, with the page id, cloned: "p" [Page] -> "p" [Page]
+native, with an empty attribute of the page, cloned: "" [] -> "" []
+native, with an empty list of the page, cloned: "" [] -> "" []
+native, with an element of the page, cloned: "" [Page] -> "" []
+mx-button, the tooltip cloned: "" [Tip] -> "" [Tip]
+mx-button, its description in the tree: "Tip"
+mx-button, then the page removes the attribute: "" [Tip]
+mx-button, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+mx-button, the clone cloned: "" [Tip]
+mx-button, the body replaced by its clone: "" [Tip]
+mx-button, the same markup through innerHTML: "" [Tip]
+mx-button, the anchor replaced by its clone: "" [Tip]
+mx-button, a clone of the anchor outside: "" []
+mx-button, the clone given the page id before its insertion: "p" [Page]
+mx-button, the clone given the page element before its insertion: "" [Page]
+mx-button, with the page id, cloned: "p" [Page] -> "p" [Page]
+mx-button, with an empty attribute of the page, cloned: "" [] -> "" []
+mx-button, with an empty list of the page, cloned: "" [] -> "" []
+mx-button, with an element of the page, cloned: "" [Page] -> "" []
+split, the tooltip cloned: "" [Tip] -> "" [Tip]
+split, its description in the tree: "Tip"
+split, then the page removes the attribute: "" [Tip]
+split, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+split, the clone cloned: "" [Tip]
+split, the body replaced by its clone: "" [Tip]
+split, the same markup through innerHTML: "" [Tip]
+split, the anchor replaced by its clone: "" [Tip]
+split, a clone of the anchor outside: "" []
+split, the clone given the page id before its insertion: "p" [Page]
+split, the clone given the page element before its insertion: "" [Page]
+split, with the page id, cloned: "p" [Page] -> "p" [Page]
+split, with an empty attribute of the page, cloned: "" [] -> "" []
+split, with an empty list of the page, cloned: "" [] -> "" []
+split, with an element of the page, cloned: "" [Page] -> "" []
+mx-text-field, the tooltip cloned: host none, input "" [Tip]
+connected group, tabindex of the second button null, of its clone outside null, tabIndex of its native button 0
+
+#### form: firefox
+native, the tooltip cloned: "" [Tip] -> "" [Tip]
+native, then the page removes the attribute: "" [Tip]
+native, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+native, the clone cloned: "" [Tip]
+native, the body replaced by its clone: "" [Tip]
+native, the same markup through innerHTML: "" [Tip]
+native, the anchor replaced by its clone: "" [Tip]
+native, a clone of the anchor outside: "" []
+native, the clone given the page id before its insertion: "p" [Page]
+native, the clone given the page element before its insertion: "" [Page]
+native, with the page id, cloned: "p" [Page] -> "p" [Page]
+native, with an empty attribute of the page, cloned: "" [] -> "" []
+native, with an empty list of the page, cloned: "" [] -> "" []
+native, with an element of the page, cloned: "" [Page] -> "" []
+mx-button, the tooltip cloned: "" [Tip] -> "" [Tip]
+mx-button, then the page removes the attribute: "" [Tip]
+mx-button, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+mx-button, the clone cloned: "" [Tip]
+mx-button, the body replaced by its clone: "" [Tip]
+mx-button, the same markup through innerHTML: "" [Tip]
+mx-button, the anchor replaced by its clone: "" [Tip]
+mx-button, a clone of the anchor outside: "" []
+mx-button, the clone given the page id before its insertion: "p" [Page]
+mx-button, the clone given the page element before its insertion: "" [Page]
+mx-button, with the page id, cloned: "p" [Page] -> "p" [Page]
+mx-button, with an empty attribute of the page, cloned: "" [] -> "" []
+mx-button, with an empty list of the page, cloned: "" [] -> "" []
+mx-button, with an element of the page, cloned: "" [Page] -> "" []
+split, the tooltip cloned: "" [Tip] -> "" [Tip]
+split, then the page removes the attribute: "" [Tip]
+split, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+split, the clone cloned: "" [Tip]
+split, the body replaced by its clone: "" [Tip]
+split, the same markup through innerHTML: "" [Tip]
+split, the anchor replaced by its clone: "" [Tip]
+split, a clone of the anchor outside: "" []
+split, the clone given the page id before its insertion: "p" [Page]
+split, the clone given the page element before its insertion: "" [Page]
+split, with the page id, cloned: "p" [Page] -> "p" [Page]
+split, with an empty attribute of the page, cloned: "" [] -> "" []
+split, with an empty list of the page, cloned: "" [] -> "" []
+split, with an element of the page, cloned: "" [Page] -> "" []
+mx-text-field, the tooltip cloned: host none, input "" [Tip]
+connected group, tabindex of the second button null, of its clone outside null, tabIndex of its native button 0
+
+#### form: webkit
+native, the tooltip cloned: "" [Tip] -> "" [Tip]
+native, then the page removes the attribute: "" [Tip]
+native, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+native, the clone cloned: "" [Tip]
+native, the body replaced by its clone: "" [Tip]
+native, the same markup through innerHTML: "" [Tip]
+native, the anchor replaced by its clone: "" [Tip]
+native, a clone of the anchor outside: "" []
+native, the clone given the page id before its insertion: "p" [Page]
+native, the clone given the page element before its insertion: "" [Page]
+native, with the page id, cloned: "p" [Page] -> "p" [Page]
+native, with an empty attribute of the page, cloned: "" [] -> "" []
+native, with an empty list of the page, cloned: "" [] -> "" []
+native, with an element of the page, cloned: "" [Page] -> "" []
+mx-button, the tooltip cloned: "" [Tip] -> "" [Tip]
+mx-button, then the page removes the attribute: "" [Tip]
+mx-button, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+mx-button, the clone cloned: "" [Tip]
+mx-button, the body replaced by its clone: "" [Tip]
+mx-button, the same markup through innerHTML: "" [Tip]
+mx-button, the anchor replaced by its clone: "" [Tip]
+mx-button, a clone of the anchor outside: "" []
+mx-button, the clone given the page id before its insertion: "p" [Page]
+mx-button, the clone given the page element before its insertion: "" [Page]
+mx-button, with the page id, cloned: "p" [Page] -> "p" [Page]
+mx-button, with an empty attribute of the page, cloned: "" [] -> "" []
+mx-button, with an empty list of the page, cloned: "" [] -> "" []
+mx-button, with an element of the page, cloned: "" [Page] -> "" []
+split, the tooltip cloned: "" [Tip] -> "" [Tip]
+split, then the page removes the attribute: "" [Tip]
+split, the rich tooltip cloned: "" [Head + Tip] -> "" [Head + Tip]
+split, the clone cloned: "" [Tip]
+split, the body replaced by its clone: "" [Tip]
+split, the same markup through innerHTML: "" [Tip]
+split, the anchor replaced by its clone: "" [Tip]
+split, a clone of the anchor outside: "" []
+split, the clone given the page id before its insertion: "p" [Page]
+split, the clone given the page element before its insertion: "" [Page]
+split, with the page id, cloned: "p" [Page] -> "p" [Page]
+split, with an empty attribute of the page, cloned: "" [] -> "" []
+split, with an empty list of the page, cloned: "" [] -> "" []
+split, with an element of the page, cloned: "" [Page] -> "" []
+mx-text-field, the tooltip cloned: host none, input "" [Tip]
+connected group, tabindex of the second button null, of its clone outside null, tabIndex of its native button 0
+
+#### The witnesses, clone-rows.browser.test.ts, and three mutations of the form
+
+## head: chromium
+FAIL |browser (chromium)| tests/tooltip/zz-clone-rows.browser.test.ts:13 > 1 the tooltip is cloned
+FAIL |browser (chromium)| tests/tooltip/zz-clone-rows.browser.test.ts:14 > 2 the button is cloned into a second tooltip
+FAIL |browser (chromium)| tests/tooltip/zz-clone-rows.browser.test.ts:17 > 5 the button leaves the tooltip
+Tests  3 failed | 2 passed (5)
+
+## head: firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/zz-clone-rows.browser.test.ts:13 > 1 the tooltip is cloned
+FAIL |browser/firefox (firefox)| tests/tooltip/zz-clone-rows.browser.test.ts:14 > 2 the button is cloned into a second tooltip
+FAIL |browser/firefox (firefox)| tests/tooltip/zz-clone-rows.browser.test.ts:17 > 5 the button leaves the tooltip
+Tests  3 failed | 2 passed (5)
+
+## head: webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/zz-clone-rows.browser.test.ts:13 > 1 the tooltip is cloned
+FAIL |browser/webkit (webkit)| tests/tooltip/zz-clone-rows.browser.test.ts:14 > 2 the button is cloned into a second tooltip
+FAIL |browser/webkit (webkit)| tests/tooltip/zz-clone-rows.browser.test.ts:17 > 5 the button leaves the tooltip
+Tests  3 failed | 2 passed (5)
+
+## form: chromium
+Tests  5 passed (5)
+
+## form: firefox
+Tests  5 passed (5)
+
+## form: webkit
+Tests  5 passed (5)
+
+## the mark alone decides: chromium
+FAIL |browser (chromium)| tests/tooltip/zz-clone-rows.browser.test.ts:16 > 4 the page gives the clone an id before it inserts it
+Tests  1 failed | 4 passed (5)
+
+## the mark stays after the page changes the list: chromium
+FAIL |browser (chromium)| tests/tooltip/zz-clone-rows.browser.test.ts:15 > 3 the page gave an empty list, and the tooltip is cloned later
+Tests  1 failed | 4 passed (5)
+
+## the mark stays on a button that leaves: chromium
+FAIL |browser (chromium)| tests/tooltip/zz-clone-rows.browser.test.ts:17 > 5 the button leaves the tooltip
+Tests  1 failed | 4 passed (5)
+
+#### The package's rows with the form: rich-tooltip.browser.test.ts and tooltip-description.browser.test.ts
+chromium: 132 passed
+firefox: 96 passed, 36 skipped
+webkit: 96 passed, 36 skipped
+
+#### The form
+diff --git a/packages/material-x/src/tooltip/useTooltipBehavior.ts b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+index fde3d9d59..68be61146 100644
+--- a/packages/material-x/src/tooltip/useTooltipBehavior.ts
++++ b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+@@ -9,6 +9,12 @@ export type TooltipControl = Readonly<{
+   close: () => void;
+ }>;
+ 
++/**
++ * Marks an anchor whose empty `aria-describedby` is a tooltip's. A clone of the
++ * anchor copies both attributes and not the list, so its tooltip knows that the
++ * empty attribute isn't the page's.
++ */
++const MARK = 'data-mx-tooltip-described';
+ /** The time a mouse or a pen stays over the anchor before the tooltip shows. */
+ const HOVER_DELAY = 250;
+ /** The time a touch is held on the anchor before the tooltip shows. */
+@@ -69,8 +75,9 @@ export function useTooltipBehavior(
+   // The anchor, unless it takes the text as a value: the element on which the
+   // tooltip writes its list.
+   let described: HTMLElement | undefined;
+-  // Whether the list of `described` is the tooltip's.
+-  let owned = false;
++  // The list that the tooltip wrote on `described`, unless the page has
++  // changed it since.
++  let written: readonly Element[] | undefined;
+   let showTimer: ReturnType<typeof setTimeout> | undefined;
+   let hideTimer: ReturnType<typeof setTimeout> | undefined;
+   // The input that keeps an open transient tooltip open.
+@@ -132,6 +139,20 @@ export function useTooltipBehavior(
+     }
+   };
+ 
++  // A write that leaves the list as it was, such as an empty attribute in
++  // WebKit, doesn't make it the page's.
++  const readWrite = () => {
++    const list = described?.ariaDescribedByElements;
++
++    if (
++      list?.length !== written?.length ||
++      !list?.every((item, index) => item === written?.[index])
++    ) {
++      written = undefined;
++      described?.removeAttribute(MARK);
++    }
++  };
++
+   // The anchor is the default slot's first element. One that takes the text as
+   // a value can be defined after the tooltip wrote the list on its host, and
+   // the list is then removed.
+@@ -140,19 +161,19 @@ export function useTooltipBehavior(
+     anchor = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+     const next = anchor && descriptionContext.has(anchor) ? undefined : anchor;
+ 
+-    // A write since the tooltip's own is the page's.
+     if (anchorObserver.takeRecords().length) {
+-      owned = false;
++      readWrite();
+     }
+ 
+     if (described !== next) {
+       anchorObserver.disconnect();
+ 
+-      if (described && owned) {
++      if (described && written) {
+         described.ariaDescribedByElements = null;
++        described.removeAttribute(MARK);
+       }
+ 
+-      owned = false;
++      written = undefined;
+       described = next;
+ 
+       if (described) {
+@@ -162,9 +183,17 @@ export function useTooltipBehavior(
+       }
+     }
+ 
+-    if (described && (owned || !described.hasAttribute('aria-describedby'))) {
+-      owned = text.length > 0;
+-      described.ariaDescribedByElements = owned ? text : null;
++    if (
++      described &&
++      (written ||
++        !described.hasAttribute('aria-describedby') ||
++        (described.hasAttribute(MARK) &&
++          !described.getAttribute('aria-describedby') &&
++          !described.ariaDescribedByElements?.length))
++    ) {
++      written = text.length ? text : undefined;
++      described.ariaDescribedByElements = written ?? null;
++      described.toggleAttribute(MARK, !!written);
+       anchorObserver.takeRecords();
+     }
+ 
+@@ -178,7 +207,7 @@ export function useTooltipBehavior(
+   // `repo:RD-155` property 14). `describe` takes the records of the tooltip's
+   // own writes, so each record that arrives here is of a write of the page's.
+   const anchorObserver = new MutationObserver(() => {
+-    owned = false;
++    readWrite();
+     describe();
+   });

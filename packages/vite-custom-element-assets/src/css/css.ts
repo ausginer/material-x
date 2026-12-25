@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { RolldownMagicString, type SourceMapInput } from 'rolldown';
 import { escapeTemplateLiteral, loadPropList } from '../utils.ts';
 import format from './format.ts';
@@ -17,12 +16,15 @@ export type CompileCSSOptions = Readonly<{
   isProd?: boolean;
 }>;
 
+/**
+ * Compiles the CSS `code` of the module at `path` to a module whose default
+ * export is a `CSSStyleSheet`. An error names the module by `path`.
+ */
 export async function compileCSS(
-  url: URL,
+  path: string,
   code: string,
   options?: CompileCSSOptions,
 ): Promise<CSSCompilationResult> {
-  const path = fileURLToPath(url);
   const cssPath = path.replace(/\.ts$/u, '');
 
   const propList = options?.isProd ? await loadPropList() : undefined;

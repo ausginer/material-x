@@ -1,0 +1,29 @@
+# probes/unread-forms.ts.txt at 3157b554c, a rolldown build, with rolldown 1.3.2 and tsc 7.0.2. The architect, 2026-12-23.
+# "array/call": the .d.ts declares an array and the .js has a call's result. "tuple/array": it declares a tuple, and the .js has an array.
+# ".d.ts beside": the package also has dist/index.d.ts, with the same type. "tsc" is the file that TypeScript reads.
+# versionedThenPlain has a plain "types" after the versioned one, which names old/index.d.ts.
+# In the lines where a tuple builds, the static's merged value isn't shown: the bundle has the base's own first.
+first                array/call                | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+first                array/call   .d.ts beside | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+first                tuple/array               | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:2:3
+first                tuple/array  .d.ts beside | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:2:3
+typesAfterImport     array/call                | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+typesAfterImport     array/call   .d.ts beside | tsc /dist/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+typesAfterImport     tuple/array               | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:2:3
+typesAfterImport     tuple/array  .d.ts beside | tsc /dist/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/dist/index.d.ts:2:3
+typesAfterDefault    array/call                | tsc /types/index.d.ts | FAILS (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+typesAfterDefault    array/call   .d.ts beside | tsc /dist/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+typesAfterDefault    tuple/array               | tsc /types/index.d.ts | builds names = ["base"];
+typesAfterDefault    tuple/array  .d.ts beside | tsc /dist/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/dist/index.d.ts:2:3
+versioned            array/call                | tsc /types/index.d.ts | FAILS (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+versioned            array/call   .d.ts beside | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+versioned            tuple/array               | tsc /types/index.d.ts | builds names = ["base"];
+versioned            tuple/array  .d.ts beside | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/dist/index.d.ts:2:3
+versionedThenPlain   array/call                | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+versionedThenPlain   array/call   .d.ts beside | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+versionedThenPlain   tuple/array               | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/old/index.d.ts:2:3
+versionedThenPlain   tuple/array  .d.ts beside | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/old/index.d.ts:2:3
+versionedNested      array/call                | tsc /types/index.d.ts | FAILS (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+versionedNested      array/call   .d.ts beside | tsc /types/index.d.ts | builds names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba];
+versionedNested      tuple/array               | tsc /types/index.d.ts | builds names = ["base"];
+versionedNested      tuple/array  .d.ts beside | tsc /types/index.d.ts | FAILS (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/dist/index.d.ts:2:3

@@ -28,16 +28,23 @@ docs-dev:
     node .scripts/docs/docs-api.ts --out node_modules/.cache/docs/api
     MATERIAL_X_API_STATIC_DIR=$PWD/node_modules/.cache/docs/api nx run @ydinjs/material-x:docs:dev --skipNxCache --tui=false
 
-# Build the full docs site (Storybook + API). Storybook collects every package's
-# stories, and the packages they import resolve to their builds: `_package-builds`
-# builds them first, as it does for the tests.
+# Build what GitHub Pages serves into an empty `.docs`: the site at its root,
+# Storybook in `storybook/` and the API reference in `api/` (`repo:RD-235`).
+# The site's build indexes its own pages before the other two join it, and it
+# reads material-x's build, which Nx builds first. Storybook collects every
+# package's stories, and the packages they import resolve to their builds:
+# `_package-builds` builds them first, as it does for the tests.
 docs-build: _package-builds
+    rm -rf .docs
+    nx run @ydinjs/site:build --skipNxCache --tui=false
+    cp -R packages/site/dist .docs
     nx run @ydinjs/material-x:docs:build --skipNxCache --tui=false
     nx run-many -t docs:api:build --projects=core,box-quad --skipNxCache --tui=false
     node .scripts/docs/docs-api.ts --out .docs/api
 
-# Load the built docs site in Chromium: every Storybook entry, the manager, the
-# API index and every section it links. Fails on any page error (`repo:RD-14`).
+# Load the built docs in Chromium: every page of the site, every Storybook entry,
+# the manager, the API index and every section it links. Fails on any page error
+# and on any link between them that leads nowhere (`repo:RD-235`).
 # Reads `.docs` and builds nothing: run `docs-build` first.
 docs-smoke:
     node .scripts/docs/docs-smoke.ts
@@ -90,6 +97,16 @@ test-safari *ARGS: _test-builds
         [ "$status" -eq 0 ] || failed=1
     done <<< "$projects"
     exit "$failed"
+
+# Run the tests of the packages whose plugins an author's build runs, which
+# have to work on Windows too (`repo:RD-231`): the traits plugin, the assets
+# plugin and the macros. It builds only what their tests import, and each
+# package has its own Vitest configuration, because the root's reads
+# material-x's stylesheets and needs more builds. A failing package doesn't
+# stop the next one, and the recipe then fails.
+test-build-plugins:
+    nx run-many -t build --projects=core,vite-custom-element-assets,vite-traits-plugin,macros --skipNxCache
+    failed=0; for name in vite-traits-plugin vite-custom-element-assets macros; do (cd "packages/$name" && just test) || failed=1; done; exit "$failed"
 
 # The packages that tests, stories and the Vite configuration import by name
 # resolve to their builds, as a consumer's do: material-x's sortable list imports

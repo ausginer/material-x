@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   build,
   createServer,
+  normalizePath,
   type InlineConfig,
   type Logger,
   type ViteDevServer,
@@ -71,6 +72,9 @@ const CACHES: ReadonlyArray<readonly [string, string]> = [
   ['the default cacheDir', 'node_modules/.vite'],
   ['cacheDir outside node_modules', '.cache/vite'],
 ];
+
+/** Joins a path as Vite writes it, with `/` on every system. */
+const viteJoin = (...parts: string[]): string => normalizePath(join(...parts));
 
 const dirs: string[] = [];
 
@@ -141,7 +145,7 @@ async function project(
     Object.entries(links).map(async ([name, target]) => {
       const path = join(dir, name);
       await mkdir(dirname(path), { recursive: true });
-      await symlink(target, path);
+      await symlink(target, path, 'dir');
     }),
   );
 
@@ -361,7 +365,7 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
 
     expect(statuses).toEqual([200, 200, 500]);
     expect(errors).toContain(
-      `(static-kind): Base.names is declared as a tuple, which doesn't merge, at ${dir}/node_modules/pkg/index.d.ts:2:3`,
+      `(static-kind): Base.names is declared as a tuple, which doesn't merge, at ${normalizePath(dir)}/node_modules/pkg/index.d.ts:2:3`,
     );
   });
 
@@ -388,7 +392,9 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
     const { statuses, errors } = await serve(dir, PAGE, cached(dir));
 
     expect(statuses).toEqual([200, 200, 500]);
-    expect(errors).toContain(`, at ${dir}/node_modules/pkg/index.js:2:3`);
+    expect(errors).toContain(
+      `, at ${normalizePath(dir)}/node_modules/pkg/index.js:2:3`,
+    );
     expect(errors).not.toContain('/deps/');
   });
 
@@ -432,8 +438,9 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
     );
     const { statuses, code, entries } = await serve(dir, PAGE, cached(dir));
     const copyOf = (name: string): string =>
-      entries.find(({ src }) => src === join(dir, 'node_modules/pkg', name))!
-        .file;
+      entries.find(
+        ({ src }) => src === viteJoin(dir, 'node_modules/pkg', name),
+      )!.file;
     const [trait, pkg] = (await Promise.all(
       [copyOf('named.js'), copyOf('index.js')].map(
         async (path) => await import(pathToFileURL(path).href),
@@ -544,8 +551,8 @@ describe("a trait that a pre-bundled package's tuple alias lists", () => {
           '',
           true,
           new Set([
-            join(dir, 'node_modules/pkg/index.js'),
-            join(dir, `node_modules/pkg/${name}.js`),
+            viteJoin(dir, 'node_modules/pkg/index.js'),
+            viteJoin(dir, `node_modules/pkg/${name}.js`),
           ]),
         ]),
       );
@@ -634,7 +641,7 @@ describe("a trait that a pre-bundled package's tuple alias lists", () => {
     expect([
       /return ["'](v\d)/u.exec(code)?.[1],
       linked.map(({ src }) => src),
-    ]).toEqual(['v2', [join(dir, nested, 'named.js')]]);
+    ]).toEqual(['v2', [viteJoin(dir, nested, 'named.js')]]);
   });
 
   it('should be served from its own file when the optimizer takes no new entry', async () => {
@@ -713,18 +720,83 @@ describe('a linked package that the optimizer includes', () => {
   });
 });
 
+describe('a linked package whose links the host keeps in its ids', () => {
+  it('should have its own declarations', async () => {
+    const dir = await project(
+      OVER_PACKAGE_BASE,
+      Object.fromEntries(
+        Object.entries({
+          'package.json':
+            '{"name":"pkg","version":"1.0.0","type":"module","main":"./index.js","types":"./types/index.d.ts"}',
+          'index.js': base("(() => ['base'])()"),
+          'types/index.d.ts': baseTypes('readonly string[]'),
+        }).map(([name, text]) => [`linked/pkg/${name}`, text]),
+      ),
+      { 'node_modules/pkg': '../linked/pkg' },
+    );
+    const { statuses, code } = await serve(dir, PAGE, {
+      resolve: { preserveSymlinks: true },
+    });
+
+    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
+  });
+});
+
+describe('an import that an alias takes to another package', () => {
+  const aliased = async (
+    own: string,
+    type: string,
+  ): Promise<Awaited<ReturnType<typeof serve>>> =>
+    await serve(
+      await project(OVER_PACKAGE_BASE, {
+        ...installed({
+          'index.js': base("['pkg']"),
+          'index.d.ts': baseTypes(own),
+        }),
+        ...packageAt('node_modules/other', {
+          'index.js': base("['other']"),
+          'index.d.ts': baseTypes(type),
+        }),
+      }),
+      PAGE,
+      { resolve: { alias: { pkg: 'other' } } },
+    );
+
+  it('should have the declarations of the package that the server takes', async () => {
+    const { statuses, code } = await aliased(
+      'readonly [string]',
+      'readonly string[]',
+    );
+
+    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
+  });
+
+  it('should refuse a static that they declare as a tuple', async () => {
+    const { statuses, errors } = await aliased(
+      'readonly string[]',
+      'readonly [string]',
+    );
+
+    expect(statuses).toEqual([200, 200, 500]);
+    expect(errors).toMatch(
+      /\(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*\/node_modules\/other\/index\.d\.ts:2:3/u,
+    );
+  });
+});
+
 describe("a null target in a package's exports", () => {
   const nullFirst = async (): Promise<string> =>
     await project(
       OVER_PACKAGE_BASE,
       installed(
         {
-          'index.js': base("['base']"),
-          'index.d.ts': baseTypes('readonly string[]'),
+          // Only the declarations give the kind, and only `exports` gives them.
+          'index.js': base("(() => ['base'])()"),
+          'types/index.d.ts': baseTypes('readonly string[]'),
         },
         {
           './internal/*': null,
-          '.': { types: './index.d.ts', default: './index.js' },
+          '.': { default: './index.js', types: './types/index.d.ts' },
         },
       ),
     );

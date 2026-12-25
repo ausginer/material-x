@@ -1,4 +1,4 @@
-import { basename, extname } from 'node:path';
+import { basename, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root: URL = new URL('../../', import.meta.url);
@@ -26,7 +26,7 @@ let propList: Promise<PropList> | undefined;
 export function loadPropList(): Promise<PropList> {
   const url = new URL('css-private-props.json', cssCache);
 
-  propList ??= import(fileURLToPath(url), {
+  propList ??= import(url.href, {
     with: { type: 'json' },
   }).then(
     ({ default: list }: JSONModule<PropList>) => list,
@@ -39,6 +39,15 @@ export function loadPropList(): Promise<PropList> {
   );
 
   return propList;
+}
+
+/**
+ * `path`, which Node gives, with the separators of `id`, an absolute path that
+ * the host gives. Vite writes `/` on Windows too, and rolldown writes the
+ * system's separator, as Node does.
+ */
+export function asHost(path: string, id: string): string {
+  return id.includes(sep) ? path : path.replaceAll(sep, '/');
 }
 
 export function createSourcePath(previousURL: URL, ext: string): URL {

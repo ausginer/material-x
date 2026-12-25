@@ -175,8 +175,7 @@ export function roundedOutline(
   vertices: readonly Vertex[],
   arcSteps: number,
 ): Point[] {
-  const n = vertices.length;
-  const at = (i: number): Vertex => vertices[(i + n) % n]!;
+  const at = (i: number): Vertex => vertices.at(i % vertices.length)!;
 
   const corners = vertices.map((p, i) => {
     const a = at(i - 1);
@@ -197,7 +196,7 @@ export function roundedOutline(
   // The share of each cut that fits on the edge after its vertex.
   const fits = vertices.map((p, i) => {
     const q = at(i + 1);
-    const sum = corners[i]!.cut + corners[(i + 1) % n]!.cut;
+    const sum = corners[i]!.cut + corners[(i + 1) % vertices.length]!.cut;
     const length = Math.hypot(q.x - p.x, q.y - p.y);
 
     return sum > length ? length / sum : 1;
@@ -207,7 +206,7 @@ export function roundedOutline(
 
   vertices.forEach((p, i) => {
     const { u1, u2, theta, cut: wanted } = corners[i]!;
-    const cut = wanted * Math.min(fits[i]!, fits[(i - 1 + n) % n]!);
+    const cut = wanted * Math.min(fits[i]!, fits.at(i - 1)!);
 
     if (cut === 0) {
       out.push(p);

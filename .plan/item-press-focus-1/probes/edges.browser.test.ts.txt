@@ -1,0 +1,79 @@
+// Probe for RD-234 (#989): elements and pages at the edge of the rule. Run once with the source as it is and once with the form of checks/form.txt.
+// Readings: ../checks/form.txt. Run: copy to packages/material-x/tests/zz-edges.browser.test.ts, then, in packages/material-x,
+// one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-edges.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/sortable-list.ts';
+import '../src/tooltip/tooltip.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+if (!customElements.get('x-closed')) {
+  customElements.define('x-closed', class extends HTMLElement {
+    constructor() { super(); this.attachShadow({ mode: 'closed' }).innerHTML = '<input id="inner" value="abc" style="width:60px">'; }
+  });
+}
+if (!customElements.get('x-closed-off')) {
+  customElements.define('x-closed-off', class extends HTMLElement {
+    constructor() { super(); this.attachShadow({ mode: 'closed' }).innerHTML = '<button disabled>x</button>'; }
+  });
+}
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const out: string[] = [];
+const say = (...a: unknown[]) => out.push(a.join(' | '));
+async function mount(html: string, isSink: boolean) {
+  document.body.innerHTML = html;
+  await nextPaint();
+  for (const item of document.querySelectorAll('mx-list-button-item, mx-list-link-item')) {
+    const slot = item.shadowRoot!.querySelector<HTMLSlotElement>('.actions')!;
+    if (isSink) {
+      if (!item.hasAttribute('disabled')) { slot.tabIndex = -1; }
+      slot.addEventListener('focus', () => slot.blur());
+    }
+  }
+}
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const press = async (p: readonly [number, number], button: 'left' | 'right' = 'left') => { await commands.pointerPress(...(p as [number, number]), ...(button === 'left' ? [] : [button] as never[])); await commands.pointerRelease(); await nextPaint(); };
+const BASIC = (tag: string, inner: string, attrs = 'href="#went"') => '<input id="field"><mx-list id="list" style="width: 600px"><' + tag + ' id="item" ' + attrs + '>Item' + inner + '</' + tag + '></mx-list><button id="after">after</button>';
+
+
+it('probe', async () => {
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+    const at = async (label: string, inner: string, before: (() => void) | undefined = undefined, button: 'left' | 'right' = 'left', wrap = (h: string) => h) => {
+      await mount(wrap(BASIC(tag, inner)), false); $('#field').focus(); before?.();
+      await press(centreOf($('#a')) as never, button); say(tag, label, deep());
+    };
+    await at('item had focus, press text', '<span slot="actions" id="a">text</span>', () => $('#item').focus());
+    await at('text whose listeners stop the events', '<span slot="actions" id="a">text</span>', () => { for (const t of ['pointerdown', 'mousedown']) $('#a').addEventListener(t, (e) => e.stopPropagation()); });
+    await at('disabled button in a span that stops the events', '<span slot="actions" id="w"><button id="a" disabled>x</button></span>', () => { for (const t of ['pointerdown', 'mousedown']) $('#w').addEventListener(t, (e) => e.stopPropagation()); });
+    await at('link in a disabled fieldset', '<fieldset slot="actions" disabled><a href="#q" id="a">link</a></fieldset>');
+    await at('contenteditable', '<span slot="actions" id="a" contenteditable="true">edit</span>');
+    await at('tabindex=-1', '<span slot="actions" id="a" tabindex="-1">edit</span>');
+    await at('disabled inside a closed root', '<x-closed-off slot="actions" id="a"></x-closed-off>');
+    await at('label of a checkbox', '<span slot="actions"><input type="checkbox" id="c"><label for="c" id="a">label</label></span>');
+    await at('disabled in a tooltip', '<mx-tooltip slot="actions"><button id="a" disabled>x</button><span slot="tooltip">t</span></mx-tooltip>');
+    await at('text, focusable container', '<span slot="actions" id="a">text</span>', undefined, 'left', (h) => '<div id="box" tabindex="-1">' + h + '</div>');
+    // drag of a sortable item without a handle, from a disabled action and from a text
+    for (const [label, inner] of [['disabled', '<button slot="actions" id="a" disabled>xxx</button>'], ['text', '<span slot="actions" id="a">text</span>']]) {
+      document.body.innerHTML = '<mx-sortable-list id="list" style="width:400px"><' + tag + ' id="i1" href="#1">One' + inner + '</' + tag + '><' + tag + ' id="i2" href="#2">Two</' + tag + '><' + tag + ' id="i3" href="#3">Three</' + tag + '></mx-sortable-list>';
+      await nextPaint(); const moves: string[] = []; $('#list').addEventListener('reorder', () => moves.push('reorder'));
+      const [x, y] = centreOf($('#a')) as [number, number]; const r = $('#i3').getBoundingClientRect();
+      await commands.pointerPress(x, y); await commands.pointerMove(x, r.bottom - 5, 12); await new Promise((q) => setTimeout(q, 100)); await commands.pointerRelease(); await new Promise((q) => setTimeout(q, 500));
+      say(tag, 'sortable drag from ' + label, moves.join(',') || 'none', deep());
+    }
+  }
+  for (const [label, html] of Object.entries({ 'text, focusable container': '<div id="box" tabindex="-1"><span id="a">text</span></div>' })) {
+    document.body.innerHTML = '<input id="field">' + html; await nextPaint(); $('#field').focus(); await press(centreOf($('#a')) as never); say('outside', label, deep());
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.map((l) => 'E ' + l).join('\n'));
+}, 240000);

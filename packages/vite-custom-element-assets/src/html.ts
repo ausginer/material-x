@@ -10,7 +10,7 @@ import minifier from '@minify-html/node';
 import { type SourceMapInput, RolldownMagicString } from 'rolldown';
 // eslint-disable-next-line import-x/no-unresolved
 import * as sorcery from 'sorcery';
-import { createSourcePath } from './utils.ts';
+import { asHost, createSourcePath } from './utils.ts';
 
 export type HTMLCompilationResult = Readonly<{
   code: string;
@@ -56,7 +56,7 @@ export async function includeHTML(
         );
       }
 
-      const target = resolve(dirname(file), path);
+      const target = asHost(resolve(dirname(file), path), file);
 
       if (chain.includes(target)) {
         throw new Error(`${file}: the include of "${path}" is a cycle`);

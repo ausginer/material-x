@@ -1,0 +1,41 @@
+// #671. Runs the page of ../webkit-report.md, as it is there, with 1800 MB held and with nothing held, and changes one
+// setting 40 s after the page loaded. For the colour scheme and the width it adds a media rule to the page first. Copy to <name>.mjs and run it from the repository's root:
+//   node <name>.mjs
+// The readings are in ../checks/report-page.txt.
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const { webkit } = createRequire(process.cwd() + '/package.json')('playwright');
+const report = readFileSync('.plan/stale-style-row-1/webkit-report.md', 'utf8');
+const directory = mkdtempSync(join(tmpdir(), 'report-page-'));
+const path = join(directory, 'page.html');
+writeFileSync(path, report.match(/```html\n([\s\S]*?)```/)[1]);
+const browser = await webkit.launch();
+console.log('webkit', browser.version());
+for (const [hash, change] of [['', 'motion'], ['#0', 'motion'], ['', 'scheme'], ['#0', 'scheme'], ['', 'width'], ['#0', 'width']]) {
+  const context = await browser.newContext({ viewport: { width: 800, height: 600 }, colorScheme: 'light', reducedMotion: 'no-preference' });
+  const page = await context.newPage();
+  await page.goto(pathToFileURL(path).href + hash);
+  if (change !== 'motion') await page.addStyleTag({ content: `
+    @media (prefers-color-scheme: dark) { :root { outline-color: red; } }
+    @media (max-width: 500px) { :root { border-color: red; } }` });
+  await new Promise((resolve) => setTimeout(resolve, 40_000));
+  if (change === 'motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+  if (change === 'scheme') await page.emulateMedia({ colorScheme: 'dark' });
+  if (change === 'width') await page.setViewportSize({ width: 400, height: 600 });
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  console.log(hash || 'held', change, JSON.stringify(await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    return {
+      log: document.getElementById('log').textContent,
+      background: style.backgroundColor,
+      dark: matchMedia('(prefers-color-scheme: dark)').matches, outline: style.outlineColor,
+      narrow: matchMedia('(max-width: 500px)').matches, border: style.borderTopColor,
+    };
+  })));
+  await context.close();
+}
+await browser.close();
+rmSync(directory, { recursive: true });

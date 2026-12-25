@@ -14,6 +14,7 @@ import {
   type ImportRemovals,
   type ModuleLoader,
 } from '../src/syntax.ts';
+import { typesResolver } from '../src/types-resolver.ts';
 
 /** The fixtures' directory. */
 export const FIXTURES: URL = new URL('./fixtures/', import.meta.url);
@@ -61,7 +62,10 @@ export function loader(
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     loadDeclared: async (id) =>
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
+    resolveTypes: typesResolver(),
     bundledSpecifier: () => null,
+    isExternal: () => false,
+    externalSpecifier: () => Promise.resolve(null),
   };
 }
 

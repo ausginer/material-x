@@ -1,14 +1,13 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
-  internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
 import template from './circular-progress-indicator.tpl.html' with { type: 'html' };
 import './circular-progress-indicator.runtime.ts';
+import { useArcShape } from './hooks/useArcShape.ts';
 import type {
   ProgressIndicatorLike,
   ProgressIndicatorLikeProps,
@@ -97,67 +96,12 @@ export default class CircularProgressIndicator extends CircularProgressIndicator
       root.querySelector<HTMLElement>('.indicator')!,
     );
 
-    const { states } = internals(this);
-    const arc = root.querySelector('.arc')!;
-    const [grow, shrink] = arc.querySelectorAll('animate');
-    const duration = grow!.getAttribute('dur')!;
-    let wave: boolean | undefined;
-    let connected = false;
-
-    /*
-     * The arc's path is the wave while the indicator is wavy and its wave isn't
-     * flat. A change of the shape begins the `<animate>` toward it, which
-     * starts from the current shape. Until the connection's callback, the path
-     * itself takes the shape, so the first drawing shows it. An element
-     * upgraded in the document is already connected while its constructor and
-     * its attributes' callbacks run, so `isConnected` can't tell that time. On
-     * a connection, and under reduced motion, the change takes 1ms: SMIL
-     * doesn't read the media query.
-     */
-    const update = (immediate: boolean) => {
-      const next = states.has('wavy') && !states.has('flat-wave');
-
-      if (next === wave && !immediate) {
-        return;
-      }
-
-      wave = next;
-      const animate = next ? grow! : shrink!;
-
-      if (!connected) {
-        arc.setAttribute('d', animate.getAttribute('to')!);
-        return;
-      }
-
-      animate.setAttribute(
-        'dur',
-        immediate || matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? '1ms'
-          : duration,
-      );
-      // Of two that begin at the same time, the later in the document wins, and
-      // the SVG's clock can stand still between two changes.
-      // oxlint-disable-next-line ydin/no-added-nodes -- It reorders the template's own two elements in their parent, and adds none.
-      arc.append(animate);
-      animate.beginElement();
-    };
-
-    update(false);
+    const update = useArcShape(this, root.querySelector('.arc')!);
 
     useAttributes(this, {
       value: () => update(false),
       max: () => update(false),
       wavy: () => update(true),
-    });
-
-    use(this, {
-      connected: () => {
-        connected = true;
-        update(true);
-      },
-      disconnected: () => {
-        connected = false;
-      },
     });
   }
 }

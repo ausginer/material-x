@@ -276,6 +276,21 @@ describe('repo:RD-156 property 3: a touch', () => {
     expect(targetOf(host)).toBe(0);
   });
 
+  it('should stay pressed at the release of another pointer', async () => {
+    const host = await mountButton();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    touch(implementationOf(host), 'pointerdown');
+    vi.advanceTimersByTime(150);
+
+    document.dispatchEvent(
+      new PointerEvent('pointerup', { pointerId: 8, pointerType: 'touch' }),
+    );
+    const afterOther = targetOf(host);
+    touch(document, 'pointerup');
+
+    expect([afterOther, targetOf(host)]).toEqual([1, 0]);
+  });
+
   it('should show no change of shape for a touch released before the delay', async () => {
     const host = await mountButton();
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
