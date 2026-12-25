@@ -26,9 +26,9 @@ The stories are under **Time picker (prototype P1)**.
 
 The phone needs Safari 27.3 or Chrome 144.
 
-**The owner's Android phone** opens `http://localhost:6006`, as he did for the scroll field on 2026-12-23. So this branch's Storybook needs port 6006 itself. With another worktree's Storybook there, the phone shows that one's stories.
+**The owner's Android phone** opened `http://localhost:16006` in his screenshots of 2026-12-25, and `http://localhost:6006` for the scroll field on 2026-12-23. How the ports are forwarded isn't recorded. This branch's Storybook ran on port 6006. With another worktree's Storybook there, the phone shows that one's stories.
 
-**A story without Storybook's interface** has an address of its own, `/iframe.html?viewMode=story&id=time-picker-prototype-p1--orientation` for _Orientation_. A phone on its side needs it ([why](#horizontal-on-the-phone)).
+**A story without Storybook's interface** has an address of its own, `/iframe.html?viewMode=story&id=time-picker-prototype-p1--orientation` for _Orientation_. A phone on its side needs it, because Storybook's interface covers the story there ([output](checks/orientation-phone.txt)).
 
 ## The owner's evaluation
 
@@ -38,23 +38,23 @@ Written by the architect on 2026-12-25, as the coordinator relayed it. The owner
 | --- | --- |
 | **The Hand Between Numbers** | The copy of the ring, clipped to the hand. He sent a screenshot of 07:07, where one digit of 05 is dark on the hand and the other light beside it, and wrote that the numbers are easy to see and that the change from black to white is good. He didn't name the variant. The coordinator read it as the first one and told him so |
 | **Change Of Mode** | Animated |
-| **Orientation** | On the desktop both dialogs opened. On the phone _Vertical_ opened and _Horizontal_ didn't, and Storybook's interface was in the way. He read no window size out |
+| **Orientation** | On the desktop both dialogs opened. On the phone he reported that _Vertical_ opened and _Horizontal_ didn't. It did open, [with scroll fields and no dial](#horizontal-on-the-phone) |
 
 `RD-219` has the two choices, in properties 5 and 9.
 
 ### Horizontal on the phone
 
-**The cause is Storybook's interface around the story, and neither the picker nor the story.** [`probes/orientation-phone.ts`](probes/orientation-phone.ts) presses the three buttons by touch in windows of a phone's size, in Playwright's Chromium 158 and Firefox 159, which read the same ([output](checks/orientation-phone.txt)):
+**The dialog opens, with the scroll fields in place of the dial, and that is the rule of `RD-219` property 12.** The owner expected a dial and called that _not opened_. He sent three screenshots on 2026-12-25, of the story by its own address after a press on _Horizontal_. The story's line at the top reads:
 
-| Window | In Storybook | The story alone |
+| Browser on his Android phone | Window | Dialog |
 | --- | --- | --- |
-| Upright, 412×780 and 412×560 | All three open: _Unset_ and _Vertical_ with the vertical dial, _Horizontal_ with the scroll fields | The same |
-| On its side, 915×412 | Storybook's list and panel leave the story 72px of height, and no button is in sight. After scrolling to a button, the dialog opens cut to those 72px | All three open: _Unset_ and _Horizontal_ with the horizontal dial, _Vertical_ with the scroll fields |
-| On its side, 850×340 | The story gets 40px behind the panel. No button is in sight, and **no dialog opens** | All three open with the scroll fields |
+| Firefox, upright | 414×782 | Scroll fields. The dialog with a horizontal dial is 572px wide |
+| Firefox on its side, its toolbar hidden | 871×361 | Scroll fields. That dialog is 376px high |
+| Brave on its side, its toolbar shown | 865×303 | Scroll fields, for the same reason |
 
-- **The rule of `RD-219` property 12 is at work beside it:** _Horizontal_ on an upright phone shows the scroll fields, because the dialog with a horizontal dial is 572px wide. That dialog does open.
-- **Not established:** whether he held the phone upright or on its side, and which size its window has. No phone was read. If a press on _Horizontal_ opened nothing on the upright phone, this reading doesn't explain it.
-- **The story isn't repaired,** because it isn't at fault. Its own address avoids the interface.
+So neither the picker nor the story has a defect here. Whether a phone on its side should get the dial is the owner's question [Q7](time-pickers-plan.md#q7--does-a-phone-on-its-side-get-the-dial).
+
+**This section first named another cause, and it was wrong.** At `a3bff3bf3` it said that Storybook's interface around the story kept the dialog closed. The reading behind it stands: in a window of 850×340 that interface leaves the story 40px and hides the buttons, and in the story alone all three dialogs open ([probe](probes/orientation-phone.ts), [output](checks/orientation-phone.txt)). But the owner had the same result in the story alone, so that wasn't what he saw.
 
 ## What to look at first
 
