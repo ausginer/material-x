@@ -264,7 +264,7 @@ These runs are the first in Firefox and WebKit after the forced-colors change to
 | the site's whole suite | its own | 910 pass, 3 fail |
 
 - **The row that timed out** is _should pack every shape file_, whose `npm pack` took more than 5 s. Its file then passed alone, 99 rows.
-- **The site's three failures** are CG2's search for _morph_, and FN3 on `/get-started/` and on the spec page of the navigation rail, first drawn after 1004 and 1032 ms with a limit of 1000. In a second run of the two groups, these three passed and FN3 failed on `/components/`. The machine's load average was 42 to 49 in all of these runs. That the load is the cause isn't proven here: `verify` reads these rows on CI's runner.
+- **The site's three failures** are CG2's search for _morph_, and FN3 on `/get-started/` and on the spec page of the navigation rail, first drawn after 1004 and 1032 ms with a limit of 1000. In a second run of the two groups, these three passed and FN3 failed on `/components/`. In a third run, of FN3 alone, it failed on `/components/` and on the spec page of the navigation rail. The machine's load average was 42 to 49 in the first two runs and up to 70 in the third. **Open:** `/components/` failed in two of the three runs, and it is a page that the unit changes, by the sheet's tile. That the load is the cause isn't proven here, and `main` wasn't read beside it: `verify` reads these rows on CI's runner.
 
 The root typecheck passes, and so do format and lint on the unit's files in `material-x` and the site.
 
