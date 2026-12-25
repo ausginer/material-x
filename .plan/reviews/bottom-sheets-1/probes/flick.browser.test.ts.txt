@@ -1,0 +1,43 @@
+// #682's feature proof: a release's speed, with an exact time for each pointer
+// event, and a slotted file input's `cancel` in mx-dialog and in a native dialog.
+// Copy it to packages/material-x/tests/bottom-sheet/ and run it as edges.
+import { afterEach, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import { nextFrame } from '../browser.ts';
+import { boxOf, createSheet, finish, open, WINDOW, type Sheet } from './bottom-sheet.fixtures.ts';
+const X = WINDOW.width / 2;
+const say = (name: string, value: unknown) => console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+const pressAt = async (s: Sheet) => { const { top, height } = s.handle.getBoundingClientRect(); const y = top + height / 2; await commands.pointerPress(X, y); return y; };
+
+// Each pointer event has an exact time: move k is at k * 16 ms, and the release 8 ms after the last.
+it.each([-1, 1].flatMap((dir) => [0.6, 0.8, 0.9, 1.2, 1.5].flatMap((v) => [2, 3, 4, 5, 8].map((n) => [dir, v, n] as const))))('fling dir %d at %d px/ms, %d moves', async (dir, v, n) => {
+  const s = await createSheet();
+  await open(s, true);
+  const d = Object.getOwnPropertyDescriptor(Event.prototype, 'timeStamp')!;
+  let now = 1000;
+  Object.defineProperty(Event.prototype, 'timeStamp', { ...d, get() { return now; } });
+  try {
+    const y = await pressAt(s);
+    for (let i = 1; i <= n; i++) { now = 1000 + i * 16; await commands.pointerMove(X, y + dir * i * 16 * v, 1); }
+    now += 8;
+    await commands.pointerRelease();
+  } finally { Object.defineProperty(Event.prototype, 'timeStamp', d); }
+  const h = boxOf(s).height;
+  await finish(s); await nextFrame();
+  say('exact', { dir: dir < 0 ? 'up' : 'down', v, moves: n, travel: Math.round(n * 16 * v), result: !s.host.open ? 'closed' : s.host.expanded ? 'expanded' : 'collapsed' });
+});
+
+it('mx-dialog file input cancel', async () => {
+  const dialog = document.createElement('mx-dialog');
+  const input = document.createElement('input'); input.type = 'file'; dialog.append(input); document.body.append(dialog);
+  const seen: unknown[] = [];
+  dialog.addEventListener('cancel', (e) => { seen.push(e.target === dialog ? 'host' : 'input'); });
+  dialog.showModal();
+  input.dispatchEvent(new Event('cancel', { bubbles: true }));
+  say('mx-dialog: cancel of a slotted file input', seen);
+  const native = document.createElement('dialog'); const i2 = document.createElement('input'); i2.type = 'file'; native.append(i2); document.body.append(native);
+  const seen2: unknown[] = []; native.addEventListener('cancel', (e) => { seen2.push(e.target === native ? 'dialog' : 'input'); }); native.showModal(); i2.dispatchEvent(new Event('cancel', { bubbles: true }));
+  say('native dialog: the same', seen2);
+});
