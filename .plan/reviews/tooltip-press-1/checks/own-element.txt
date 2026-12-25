@@ -1,0 +1,21 @@
+The row "mx-tooltip around a page's own element with the state open > should stay closed on a hover" at e0ddfcc2a, unmutated, 2026-12-25.
+
+1. Which runs it fails in. Each failure is "expected true to be false", for host.open.
+   Its describe block alone, -t "own element with the state open":  fails in Chromium, Firefox and WebKit
+   Its file alone:         Chromium and Firefox pass; WebKit fails, 6 runs of 6, one of them by "aube exec just test <file>"
+   tests/tooltip/tooltip*: WebKit fails, 3 of 3
+   with rich-tooltip.browser:  WebKit fails, 2 of 2
+   with select.browser:        WebKit fails, 1 of 1
+   the 23 affected files:      passes in the three engines, 1 run each
+   verify, run 51802251816:    passes in the three engines
+
+2. What the row finds before it sets the state (probes/autofocus.browser.test.ts.txt), in a fresh document:
+                                 focused  :focus-visible  tooltip open
+   without autofocus, 3 engines  false    false           false
+   with autofocus, 3 engines     true     true            true
+
+3. In the row itself, in WebKit, with its file alone: the anchor matches :state(open) before the hover, after it and after the
+   delay, and the tooltip is open. A focusin of test-surface comes during createTooltip().
+
+4. Without autofocus in SURFACE, WebKit, its file alone: the row passes. The row of the focus that a popover gives fails then,
+   because it needs the attribute.
