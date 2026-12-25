@@ -1,0 +1,39 @@
+import { readFileSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const W='/workspaces/worktrees/d/packages/site', S='/tmp/claude-1000/s/283494456242/scratchpad';
+const C='src/styles/components.styles.css', T='src/styles/tile.styles.css', K='src/components/content/';
+const cut=(file,from,to='')=>({file,from,to});
+const M={
+ 'no-min-block-size':[cut(C,'  min-block-size: 56px;\n')],
+ 'no-snackbar-rule':[cut(T,/\.tile-preview > mx-snackbar \{[\s\S]*?\n\}\n/)],
+ 'snackbar-host-only':[cut(T,/\n  &::part\(impl\) \{[\s\S]*?\n  \}\n/)],
+ 'snackbar-no-opacity':[cut(T,'    opacity: 1;\n')],
+ 'snackbar-impl-fixed':[cut(T,'    position: static;\n')],
+ 'snackbar-host-fixed':[cut(T,'  position: static;\n  inline-size: auto;\n  block-size: auto;\n')],
+ 'no-card-reset':[cut(T,/  --md-card-container-color: initial;\n  --md-card-padding-block: initial;\n  --md-card-padding-inline: initial;\n/)],
+ 'no-card-color-reset':[cut(T,'  --md-card-container-color: initial;\n')],
+ 'no-card-padding-reset':[cut(T,'  --md-card-padding-block: initial;\n  --md-card-padding-inline: initial;\n')],
+ 'auto-fit-columns':[cut(C,'repeat(2, minmax(0, 1fr))','repeat(auto-fit, minmax(200px, 1fr))')],
+ 'no-small-title':[cut(C,/@media \(width < 600px\) \{\n  \.neighbour-title \{[\s\S]*?\n  \}\n\}\n/)],
+ 'unequal-columns':[cut(C,'repeat(2, minmax(0, 1fr))','repeat(2, auto)')],
+ 'entries-as-before':['menus','snackbar','switch','radio-button','sliders','dialogs'].map(n=>({file:K+n+'.ts',git:true})),
+ 'error-omitted-no-note':['switch','radio-button','sliders'].map(n=>cut(K+n+'.ts',/    \{\n      icon: 'flag',[\s\S]*?\n    \},\n/)),
+};
+const only=process.argv.slice(2);
+for (const [name,edits] of Object.entries(M)) {
+  if (only.length && !only.includes(name)) continue;
+  const kept=new Map();
+  try {
+    for (const e of edits) {
+      const p=W+'/'+e.file, before=readFileSync(p,'utf8'); if(!kept.has(p)) kept.set(p,before);
+      const after=e.git?execSync('git show 156c5c149:packages/site/'+e.file,{cwd:W,encoding:'utf8'}):before.replace(e.from,e.to);
+      if (after===before) throw new Error(name+': no change in '+e.file);
+      writeFileSync(p,after);
+    }
+    const t=Date.now();
+    try { execSync('aube exec -- astro build',{cwd:W,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',MX_STAR_COUNT:''},stdio:'pipe',maxBuffer:1e9}); }
+    catch(x){ console.log(name+': BUILD FAILED '+String(x.stdout).slice(-600)); continue; }
+    rmSync(S+'/dists/'+name,{recursive:true,force:true}); cpSync(W+'/dist',S+'/dists/'+name,{recursive:true});
+    console.log(name+': built in '+(Date.now()-t)+' ms');
+  } finally { for (const [p,b] of kept) writeFileSync(p,b); }
+}
