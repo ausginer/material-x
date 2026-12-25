@@ -1,6 +1,6 @@
 # The site's spelling and its plain English
 
-**Status: planned, with one question open** ([`repo:RD-243`](../decisions/RD-243.md) Q1), which only the table below waits for. Written by the architect on 2026-12-24 for [#1082](https://github.com/ausginer/material-x/issues/1082), on `repo/site-spelling-1`, from `main` at `d1589f5ee`. The decision has the properties, and the issue has their witnesses.
+**Status: planned, with no question open.** The owner accepted the whole table below on 2026-12-25 ([`repo:RD-243`](../decisions/RD-243.md) Q1 (a)). The unit starts when the units in [_Order_](#order-and-other-units) have merged. Written by the architect on 2026-12-24 for [#1082](https://github.com/ausginer/material-x/issues/1082), on `repo/site-spelling-1`, from `main` at `d1589f5ee`. The decision has the properties, and the issue has their witnesses.
 
 ## What was read
 
@@ -17,6 +17,8 @@ Not read: Storybook's rendered pages, and the texts of units that haven't merged
 ## The sentences
 
 In place of each text on the left, the one on the right. Texts whose only fault is the spelling aren't listed.
+
+Each of the 25 texts is still on `main` at `8bbc48fc7`, and on the branches of the six open pull requests that _Order_ names, read on 2026-12-25. The owner accepted these sentences and no others. When a unit that merges first has changed a text on the left, the implementer leaves that row out and reports it, and the architect rules on it. Another sentence that breaks the guide, in a page that came later, is reported too and not changed.
 
 | Where | Now | Proposed | Why |
 | --- | --- | --- | --- |
@@ -54,20 +56,21 @@ In place of each text on the left, the one on the right. Texts whose only fault 
 
 ## Order and other units
 
-1. **The documentation pull request goes first,** and now, so that the open units write American words.
-2. **This unit goes last of the site's units:** after #1066, #1073, #1071, #1061 and #1078 to #1081.
+1. **The documentation pull request went first,** as #1085, merged 2026-12-24 as `ec274d1a6`, so the open units write American words.
+2. **This unit goes last of the site's open units:** after the pull requests #1084, #1089, #1090, #1091, #1092 and #1093, and after the issues #1071 and #1061, which had no pull request on 2026-12-25. #1066 has merged. The table names issues, but for #1066, which is a pull request.
 
 | Unit | Where they meet |
 | --- | --- |
 | #1066 | Its descriptions are the components' summaries, so they change with them, by the spelling and the loading indicator's row. The owner accepted those texts on 2026-12-24. The picture has none of the changed words |
-| #1071, #1078 | The picker's styles and controls, and the two names |
-| #1073 | Home's styles, where `.recolour` is renamed |
-| #1079 | The component and spec pages, their styles and the tokens' note |
-| #1080 | Its new page is new text, which this unit reads. Core's and box-quad's JSDoc meets it only by being shown |
-| #1081 | `CodeCard.astro` and the code examples, by a few words |
+| #1071, #1078 (#1091) | The picker's styles and controls, and the two names |
+| #1073 (#1084) | Home's styles, where `.recolour` is renamed |
+| #1079 (#1090) | The component and spec pages, their styles and the tokens' note |
+| #1080 (#1089) | Its new page is new text, which this unit reads. Core's and box-quad's JSDoc meets it only by being shown |
+| #1081 (#1092) | `CodeCard.astro` and the code examples, by a few words |
+| #1086, #1088 (#1093) | The component pages' texts and styles. The rows for menus and the radio button are in two files that it changes |
 | #1061 | `roadmap.json`, by two entries' texts |
 
-A unit that merges after this one fails `lint` on a British word in those files, so its author corrects it there. #1009 changes many of material-x's sources, where this unit changes only MDX pages, stories and descriptions. Whichever merges second resolves those lines.
+A unit that merges after this one fails `lint` on a British word in those files, so its author corrects it there. #1009, which moved many of material-x's sources, merged as `047b046a7`, so this unit starts from its files. This unit changes only MDX pages, stories and descriptions there.
 
 ## Cost
 
