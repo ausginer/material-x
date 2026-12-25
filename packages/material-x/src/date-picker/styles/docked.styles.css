@@ -54,7 +54,9 @@
   position-try-fallbacks:
     var(--_anchored) flip-block,
     flip-inline,
-    flip-block flip-inline;
+    flip-block flip-inline,
+    --beside-end,
+    --beside-start;
   inset: auto;
   box-sizing: border-box;
   margin: 0;
@@ -81,6 +83,15 @@
   position-area: bottom span-left;
 }
 
+/* Where neither below nor above has room. */
+@position-try --beside-end {
+  position-area: inline-end span-all;
+}
+
+@position-try --beside-start {
+  position-area: inline-start span-all;
+}
+
 .popup:popover-open {
   --_anchored: ;
 
@@ -88,11 +99,6 @@
   animation:
     popup-fade var(--_effects-duration) var(--_effects-easing),
     popup-grow var(--_spatial-duration) var(--_spatial-easing);
-}
-
-/* The prototype's second entry, the search view's: a fade alone. */
-:host([data-motion='search']) .popup:popover-open {
-  animation: popup-fade var(--_effects-duration) var(--_effects-easing);
 }
 
 @keyframes popup-fade {
@@ -284,6 +290,7 @@
  * always declare. */
 @layer {
   :host {
+    --_day-size: initial;
     --_day-state-opacity: initial;
     --_option-state-layer: initial;
     --_shadow-color: initial;

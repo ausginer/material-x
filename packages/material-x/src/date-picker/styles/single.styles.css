@@ -1,0 +1,102 @@
+/*
+ * The dialog of one date. Its days are lower where the window is, so the whole
+ * month and the actions are in view. The months and the years take the height
+ * of the weekdays and six weeks. In a low window that is wide enough, the
+ * header stands beside them.
+ */
+:host {
+  --_day-size: clamp(32px, (100dvh - 228px) / 7, 48px);
+  --_month-size: calc(7 * var(--_day-size));
+  /* The height in the calendar's view: with the header, the toolbar and the
+   * actions, which are 228px high. */
+  --_dialog-size: calc(var(--_month-size) + 228px);
+}
+
+.host {
+  grid-template:
+    'label label' 36px
+    'headline switch' calc(var(--_header-container-height) - 36px)
+    'toolbar toolbar' auto
+    'view view' minmax(0, 1fr)
+    'actions actions' auto / minmax(0, 1fr) auto;
+
+  /* The top of the calendar's view, so the header stays in its place, and the
+   * field is above an on-screen keyboard. */
+  &.input {
+    margin-block-start: max(0px, (100dvh - var(--_dialog-size)) / 2);
+  }
+}
+
+.months:not(.vertical),
+.years {
+  box-sizing: border-box;
+  block-size: var(--_month-size);
+}
+
+/* Two long texts stand one above the other. */
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 8px;
+  padding: 8px 12px 12px;
+}
+
+.cancel::part(impl),
+.confirm::part(impl) {
+  margin: 0;
+}
+
+@media (min-width: 560px) and (height < 564px) {
+  :host {
+    --_day-size: clamp(32px, (100dvh - 56px) / 7, 48px);
+    --_dialog-size: calc(var(--_month-size) + 48px);
+  }
+
+  .host {
+    grid-template:
+      'label toolbar' 48px
+      'headline view' minmax(0, auto)
+      'switch view' auto
+      '. view' minmax(0, 1fr)
+      'actions view' auto / minmax(0, 1fr) 336px;
+
+    &,
+    &.input {
+      inline-size: 560px;
+    }
+
+    &::before {
+      grid-area: 1 / 1 / -1 / 2;
+      place-self: stretch end;
+      block-size: auto;
+      inline-size: 1px;
+    }
+  }
+
+  .headline {
+    align-self: start;
+    padding-block: 0 4px;
+    white-space: normal;
+  }
+
+  .switch::part(impl) {
+    place-self: start;
+    margin: 0;
+    margin-inline-start: 12px;
+  }
+
+  .toolbar {
+    padding-inline: 0;
+  }
+
+  .months:not(.vertical) .month {
+    padding-inline: 0;
+  }
+
+  /* The field has the toolbar's place too. */
+  .inputs {
+    grid-row: 1 / -1;
+  }
+}

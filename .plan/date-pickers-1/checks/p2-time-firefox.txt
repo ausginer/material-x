@@ -1,0 +1,8 @@
+# firefox 159.0
+first opening, docked, script/first frame in ms: 17/20, 17/20, 25/30
+first opening, modal, script/first frame in ms: 59/68, 52/67, 53/65
+time to make and connect 20, in ms, three runs: {
+  'mx-text-field': '9, 4, 4',
+  'mx-date-picker': '308, 199, 218',
+  'mx-modal-date-picker': '95, 58, 53'
+}

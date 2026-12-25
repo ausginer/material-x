@@ -1,4 +1,4 @@
-import { Bool, Str } from '@ydinjs/core/attribute.js';
+import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   AnyElement,
   attribute,
@@ -24,9 +24,16 @@ export class SingleDateLike extends AnyElement {
   @attribute(ISODate) accessor value!: Temporal.PlainDate | null;
 }
 
+export type DatePickerLayout = 'auto' | 'docked' | 'modal';
+
+/** The date field. */
 @trait
-export class DockedDateLike extends AnyElement {
+export class DateFieldLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DatePickerLayout>)
+  accessor layout!: DatePickerLayout | null;
   @attribute(Bool) accessor readonly!: boolean;
+  @attribute(Str) accessor inputlabel!: string | null;
 }
 
 /** The properties of each picker that no attribute has. */
@@ -34,4 +41,4 @@ export type DateRuleProps = Readonly<{ isDateDisabled?: DateRule | null }>;
 
 export type DatePickerLikeProps = Props<typeof DatePickerLike> & DateRuleProps;
 export type SingleDateLikeProps = Props<typeof SingleDateLike>;
-export type DockedDateLikeProps = Props<typeof DockedDateLike>;
+export type DateFieldLikeProps = Props<typeof DateFieldLike>;

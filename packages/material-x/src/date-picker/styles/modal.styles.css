@@ -300,6 +300,7 @@
  * doesn't always declare. */
 @layer {
   :host {
+    --_day-size: initial;
     --_day-state-opacity: initial;
     --_option-state-layer: initial;
     --_shadow-color: initial;

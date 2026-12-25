@@ -19,7 +19,7 @@
     "chip/filter-chip",
     "chip/input-chip",
     "chip/suggestion-chip",
-    "date-picker/docked-date-picker",
+    "date-picker/date-picker",
     "date-picker/modal-date-picker",
     "date-picker/modal-date-range-picker",
     "dialog/dialog",

@@ -28,6 +28,7 @@ import { useDateDialog, type DateDialog } from './hooks/useDateDialog.ts';
 import { $month } from './hooks/useMonthGrid.ts';
 import template from './modal-date-picker.tpl.html' with { type: 'html' };
 import styles from './styles/modal.css.ts' with { type: 'css' };
+import singleStyles from './styles/single.css.ts' with { type: 'css' };
 
 export type { DatePickerMode } from './date-dialog-like.ts';
 export type { DateRule } from './date-picker-like.ts';
@@ -99,7 +100,7 @@ export default class ModalDatePicker extends ModalDatePickerConstructor {
 
   constructor() {
     super();
-    const root = useCore(this, [template], {}, [styles]);
+    const root = useCore(this, [template], {}, [styles, singleStyles]);
     const date = useDate(this, 'value');
 
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));

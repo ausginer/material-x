@@ -75,8 +75,12 @@
       ></span>
     </mx-text-field>
   </div>
-  <mx-button class="cancel" color="text"><slot name="cancel"></slot></mx-button>
-  <mx-button class="confirm" color="text"
-    ><slot name="confirm"></slot
-  ></mx-button>
+  <div class="actions">
+    <mx-button class="cancel" color="text"
+      ><slot name="cancel"></slot
+    ></mx-button>
+    <mx-button class="confirm" color="text"
+      ><slot name="confirm"></slot
+    ></mx-button>
+  </div>
 </dialog>

@@ -1,0 +1,8 @@
+# chromium 158.0.8127.18
+first opening, docked, script/first frame in ms: 18/23, 19/22, 20/26
+first opening, modal, script/first frame in ms: 54/63, 40/44, 39/44
+time to make and connect 20, in ms, three runs: {
+  'mx-text-field': '4, 4, 4',
+  'mx-date-picker': '58, 41, 30',
+  'mx-modal-date-picker': '8, 8, 9'
+}

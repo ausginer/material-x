@@ -14,23 +14,28 @@
   font-family: var(--_weekdays-label-text-font);
   font-size: var(--_weekdays-label-text-size);
   font-weight: var(--_weekdays-label-text-weight);
-  line-height: 48px;
+  line-height: var(--_day-size, 48px);
   letter-spacing: var(--_weekdays-label-text-tracking);
   text-align: center;
 }
 
 .day {
   --_day-state-color: var(--_date-unselected-hover-state-layer-color);
+  --_day-color: var(--_date-unselected-label-text-color);
+  --_day-circle-size: min(
+    var(--_date-state-layer-height),
+    var(--_day-size, 48px)
+  );
 
   position: relative;
   isolation: isolate;
-  block-size: 48px;
+  block-size: var(--_day-size, 48px);
   outline: none;
-  color: var(--_date-unselected-label-text-color);
+  color: var(--_day-color);
   font-family: var(--_date-label-text-font);
   font-size: var(--_date-label-text-size);
   font-weight: var(--_date-label-text-weight);
-  line-height: 48px;
+  line-height: var(--_day-size, 48px);
   letter-spacing: var(--_date-label-text-tracking);
   text-align: center;
   cursor: pointer;
@@ -46,8 +51,8 @@
     content: '';
     position: absolute;
     z-index: -1;
-    inset-block: calc((100% - var(--_date-state-layer-height)) / 2);
-    inset-inline: calc((100% - var(--_date-state-layer-height)) / 2);
+    inset-block: calc((100% - var(--_day-circle-size)) / 2);
+    inset-inline: calc((100% - var(--_day-circle-size)) / 2);
     border-radius: 50%;
     box-sizing: border-box;
     background-image: linear-gradient(
@@ -59,7 +64,7 @@
   &[aria-current] {
     --_day-state-color: var(--_date-today-hover-state-layer-color);
 
-    color: var(--_date-today-label-text-color);
+    --_day-color: var(--_date-today-label-text-color);
 
     &::after {
       border: var(--_date-today-container-outline-width) solid
@@ -72,7 +77,7 @@
       --_range-selection-date-in-range-hover-state-layer-color
     );
 
-    color: var(--_range-selection-date-in-range-label-text-color);
+    --_day-color: var(--_range-selection-date-in-range-label-text-color);
 
     &::before {
       content: '';
@@ -99,7 +104,7 @@
   &.selected {
     --_day-state-color: var(--_date-selected-hover-state-layer-color);
 
-    color: var(--_date-selected-label-text-color);
+    --_day-color: var(--_date-selected-label-text-color);
 
     &::after {
       background-color: var(--_date-selected-container-color);
@@ -109,7 +114,7 @@
   /* Material gives no disabled date, so it has the opacity of its other
    * disabled content. */
   &[aria-disabled] {
-    color: color-mix(in srgb, currentColor 38%, transparent);
+    color: color-mix(in srgb, var(--_day-color) 38%, transparent);
     cursor: default;
   }
 
@@ -138,7 +143,11 @@
   &:focus-visible::after {
     outline: var(--_focus-indicator-thickness) solid
       var(--_focus-indicator-color);
-    outline-offset: 1px;
+    /* Inside the cell, because the scroll container clips. */
+    outline-offset: calc(
+      (var(--_day-size, 48px) - var(--_day-circle-size)) / 2 -
+        var(--_focus-indicator-thickness)
+    );
   }
 }
 

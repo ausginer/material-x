@@ -1,0 +1,3 @@
+# webkit 27.2
+a right-to-left field in a page that is ltr: calendar 524-884, field 564-884
+a right-to-left field in a page that is rtl: calendar 524-884, field 564-884

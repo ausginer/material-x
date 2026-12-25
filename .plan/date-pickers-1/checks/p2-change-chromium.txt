@@ -1,0 +1,58 @@
+# chromium 158.0.8127.18
+to 412x780, a selected day two months on: DOCKED, February 2027, selected 9, inputmode null, value null, text ""; focus div.day.selected.range-start[Tuesday, February 9, 2027]
+  changed: MODAL, February 2027, selected 9, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Tuesday, February 9, 2027]; events none
+  back at 900x700: MODAL, February 2027, selected 9, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Tuesday, February 9, 2027]
+  OK: closed, inputmode null, value 2027-02-09, text "02/09/2027"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  the next opening: DOCKED, February 2027, selected 9, inputmode null, value 2027-02-09, text "02/09/2027"; focus div.day.selected.range-start[Tuesday, February 9, 2027]
+to 412x780, a half-typed text: DOCKED, December 2026, inputmode null, value null, text "12/3"; focus input.input.txt
+  changed: MODAL, December 2026, inputmode none, value null, text "12/3"; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]; events change
+  back at 900x700: MODAL, December 2026, inputmode none, value null, text "12/3"; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode null, value null, text "12/3"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  the next opening: DOCKED, December 2026, inputmode null, value null, text "12/3"; focus div.day[Friday, December 25, 2026]
+to 412x780, a typed date: DOCKED, December 2026, inputmode null, value null, text "1/20/2027"; focus input.input.txt
+  changed: MODAL, January 2027, selected 20, inputmode none, value 2027-01-20, text "01/20/2027"; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Wednesday, January 20, 2027]; events change
+  back at 900x700: MODAL, January 2027, selected 20, inputmode none, value 2027-01-20, text "01/20/2027"; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Wednesday, January 20, 2027]
+  Escape: closed, inputmode null, value 2027-01-20, text "01/20/2027"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  the next opening: DOCKED, January 2027, selected 20, inputmode null, value 2027-01-20, text "01/20/2027"; focus div.day.selected.range-start[Wednesday, January 20, 2027]
+to 412x780, the months open: DOCKED, January 2027, inputmode null, value null, text ""; focus div.option
+  changed: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]; events none
+  back at 900x700: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]
+  Escape: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events none
+  the next opening: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+to 412x780, the years open: DOCKED, January 2027, inputmode null, value null, text ""; focus div.option
+  changed: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]; events none
+  back at 900x700: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]
+  Escape: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events none
+  the next opening: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+to 871x361, a selected day two months on: DOCKED, February 2027, selected 9, inputmode null, value null, text ""; focus div.day.selected.range-start[Tuesday, February 9, 2027]
+  changed: MODAL, February 2027, selected 9, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Tuesday, February 9, 2027]; events none
+  back at 900x700: MODAL, February 2027, selected 9, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Tuesday, February 9, 2027]
+  OK: closed, inputmode null, value 2027-02-09, text "02/09/2027"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  the next opening: DOCKED, February 2027, selected 9, inputmode null, value 2027-02-09, text "02/09/2027"; focus div.day.selected.range-start[Tuesday, February 9, 2027]
+to 871x361, a half-typed text: DOCKED, December 2026, inputmode null, value null, text "12/3"; focus input.input.txt
+  changed: MODAL, December 2026, inputmode none, value null, text "12/3"; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]; events change
+  back at 900x700: MODAL, December 2026, inputmode none, value null, text "12/3"; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode null, value null, text "12/3"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  the next opening: DOCKED, December 2026, inputmode null, value null, text "12/3"; focus div.day[Friday, December 25, 2026]
+to 871x361, a typed date: DOCKED, December 2026, inputmode null, value null, text "1/20/2027"; focus input.input.txt
+  changed: MODAL, January 2027, selected 20, inputmode none, value 2027-01-20, text "01/20/2027"; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Wednesday, January 20, 2027]; events change
+  back at 900x700: MODAL, January 2027, selected 20, inputmode none, value 2027-01-20, text "01/20/2027"; focus mx-modal-date-picker.dialog > div.day.selected.range-start[Wednesday, January 20, 2027]
+  Escape: closed, inputmode null, value 2027-01-20, text "01/20/2027"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  the next opening: DOCKED, January 2027, selected 20, inputmode null, value 2027-01-20, text "01/20/2027"; focus div.day.selected.range-start[Wednesday, January 20, 2027]
+to 871x361, the months open: DOCKED, January 2027, inputmode null, value null, text ""; focus div.option
+  changed: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]; events none
+  back at 900x700: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]
+  Escape: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events none
+  the next opening: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+to 871x361, the years open: DOCKED, January 2027, inputmode null, value null, text ""; focus div.option
+  changed: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]; events none
+  back at 900x700: MODAL, January 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Monday, January 25, 2027]
+  Escape: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events none
+  the next opening: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+auto: 1200x800 docked, 600x480 docked, 599x800 modal, 600x479 modal, 360x480 modal, 359x800 modal, 360x479 modal
+docked: 1200x800 docked, 600x480 docked, 599x800 docked, 600x479 modal, 360x480 docked, 359x800 modal, 360x479 modal
+modal: 1200x800 modal, 600x480 modal, 599x800 modal, 600x479 modal, 360x480 modal, 359x800 modal, 360x479 modal
+layout written as modal, open: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  then lang=de: MODAL, Dezember 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Freitag, 25. Dezember 2026]
+turned 412x780 to 871x361: MODAL, March 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > mx-icon-button.next[April 2027] > button.host[April 2027] -> MODAL, March 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > mx-icon-button.next[April 2027] > button.host[April 2027]; drawn March 2027 at 0.0
+turned 871x361 to 412x780: MODAL, March 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > mx-icon-button.next[April 2027] > button.host[April 2027] -> MODAL, March 2027, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > mx-icon-button.next[April 2027] > button.host[April 2027]; drawn March 2027 at 0.0

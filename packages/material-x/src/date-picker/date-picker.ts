@@ -7,13 +7,13 @@ import {
   useAttributes,
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
+  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { withParts } from '@ydinjs/core/parts.js';
@@ -57,46 +57,49 @@ import type {
   DatePickerLike,
   DatePickerLikeProps,
   DateRule,
-  DockedDateLike,
-  DockedDateLikeProps,
+  DateFieldLike,
+  DateFieldLikeProps,
   SingleDateLike,
   SingleDateLikeProps,
 } from './date-picker-like.ts';
-import template from './docked-date-picker.tpl.html' with { type: 'html' };
+import template from './date-picker.tpl.html' with { type: 'html' };
 import { getDateLocale, getLanguage } from './getDateLocale.ts';
 import { useDate } from './hooks/useDate.ts';
+import { dateDialogs } from './hooks/useDateDialog.ts';
 import { $month, useMonthGrid } from './hooks/useMonthGrid.ts';
 import { useOptionList } from './hooks/useOptionList.ts';
 import { useYearList } from './hooks/useYearList.ts';
+import type ModalDatePicker from './modal-date-picker.ts';
+import './modal-date-picker.ts';
 import styles from './styles/docked.css.ts' with { type: 'css' };
 
-export type { DateRule } from './date-picker-like.ts';
+export type { DatePickerLayout, DateRule } from './date-picker-like.ts';
 
-export type DockedDatePickerProperties = DatePickerLikeProps &
+export type DatePickerProperties = DatePickerLikeProps &
   SingleDateLikeProps &
-  DockedDateLikeProps &
+  DateFieldLikeProps &
   DisableableProps &
   NameableProps &
   ValidatableProps;
-export type DockedDatePickerEvents = Readonly<{
+export type DatePickerEvents = Readonly<{
   change: Event;
   input: InputEvent;
   invalid: Event;
 }>;
-export type DockedDatePickerCSSProperties = EmptyObject;
+export type DatePickerCSSProperties = EmptyObject;
 
-type DockedDatePickerTraits = readonly [
+type DatePickerTraits = readonly [
   typeof DatePickerLike,
   typeof SingleDateLike,
-  typeof DockedDateLike,
+  typeof DateFieldLike,
   typeof Disableable,
   typeof Nameable,
   typeof Validatable,
 ];
 
-const DockedDatePickerConstructor: Composed<
+const DatePickerConstructor: Composed<
   ControlledElementConstructor,
-  DockedDatePickerTraits
+  DatePickerTraits
 > = compose(ControlledElement);
 
 type View = 'days' | 'months' | 'years';
@@ -104,11 +107,21 @@ type View = 'days' | 'months' | 'years';
 /** The rows of the lists (`md.comp.date-picker.docked`, `menu.list-item`). */
 const LIST = { columns: 1, rowSize: 48 } as const;
 
+/** The windows in which each `layout` draws the docked calendar. */
+const DOCKED_WINDOWS = {
+  auto: matchMedia('(min-width: 600px) and (min-height: 480px)'),
+  docked: matchMedia('(min-width: 360px) and (min-height: 480px)'),
+} as const;
+
 /**
  * **The date is the user's.** `value` is the date that the user typed or
  * chose, as a `Temporal.PlainDate`, also when it is outside the bounds, and
  * `null` when the field's text isn't a date. `text` is what the field shows.
  * Compare the two to tell an empty field from a wrong one, and set `error`.
+ *
+ * **The calendar** opens at the field, or in a modal dialog where the window
+ * has no room for that. The texts of the slots `empty` and `error` and the
+ * attribute `inputlabel` show in the dialog alone.
  *
  * **Language.** The formats and the calendar are those of the nearest `lang`
  * attribute: the element's own, else the closest ancestor's, else the
@@ -117,10 +130,9 @@ const LIST = { columns: 1, rowSize: 48 } as const;
  * **Browsers.** The element needs `Temporal`: Chrome 144, Edge 144,
  * Firefox 139 and Safari 27.3.
  *
- * @tag mx-docked-date-picker
+ * @tag mx-date-picker
  *
- * @summary Docked date pickers let users type a date or choose it in a
- * calendar below the field.
+ * @summary Date pickers let users type a date or choose it in a calendar.
  *
  * @attr {string} value - The initial date, in the ISO 8601 form.
  * @attr {string} min - The first date that the user can choose, in the ISO
@@ -133,10 +145,19 @@ const LIST = { columns: 1, rowSize: 48 } as const;
  * @attr {boolean} readonly - Makes the date read-only.
  * @attr {boolean} required - Announces the control as required.
  * @attr {boolean} error - Shows the error display. Set by the consumer only.
+ * @attr {"auto"|"docked"|"modal"} layout - Where the calendar opens. `docked`
+ *   is at the field in a window of at least 360 by 480 pixels, and `auto` in
+ *   one of at least 600 by 480. In a smaller window, and with `modal`, it is in
+ *   a dialog. Without the attribute, `auto`.
  * @attr {string} pickerlabel - Names the calendar button and the calendar.
+ * @attr {string} inputlabel - Names the dialog's button that shows its text
+ *   field.
  *
  * @slot label - Label content.
  * @slot support - Supporting text. Without it, the format of the date.
+ * @slot empty - The dialog's headline while no date is selected.
+ * @slot error - The supporting text of the dialog's text field while its text
+ *   gives no date that can be selected.
  * @slot confirm - The text of the action that takes the selected date.
  * @slot cancel - The text of the action that closes the calendar.
  * @slot clear - The text of the action that empties the field. Without it,
@@ -153,7 +174,7 @@ const LIST = { columns: 1, rowSize: 48 } as const;
  * @event invalid - Fired at the host when a validity check finds it invalid.
  */
 @withParts($notchedOutline, $month)
-export default class DockedDatePicker extends DockedDatePickerConstructor {
+export default class DatePicker extends DatePickerConstructor {
   static override formAssociated = true;
 
   readonly #field: HTMLInputElement;
@@ -194,10 +215,24 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
     );
     const month = root.querySelector<HTMLElement>('.month')!;
     const confirmButton = root.querySelector<Button>('.confirm')!;
+    const dialog = root.querySelector<ModalDatePicker>('.dialog')!;
+    const dialogLabel = root.querySelector<HTMLElement>('.dialog-label')!;
+    const actionSlots = ['confirm', 'cancel'].map(
+      (name) =>
+        [
+          name,
+          popup.querySelector<HTMLSlotElement>(`slot[name=${name}]`)!,
+          dialog.querySelector<HTMLSlotElement>(`slot[slot=${name}]`)!,
+        ] as const,
+    );
 
     let locale = getDateLocale(getLanguage(this));
     let state: CalendarState;
     let view: View = 'days';
+    /** Whether the next opening is in the dialog. */
+    let isModal = false;
+    /** The pointer of the press on the field that has no `click` yet. */
+    let pointer = '';
     /** The field's text when it was last read or written. */
     let text = '';
     // Light dismiss closes the calendar before the press's `click`.
@@ -396,7 +431,26 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
       }
     };
 
+    /** Gives the dialog what bounds its dates. */
+    const bindDialog = () => {
+      dialog.min = this.min;
+      dialog.max = this.max;
+      dialog.isDateDisabled = this.#isDateDisabled;
+    };
+
+    /** Gives the page's texts to the calendar that opens. A slot has one place. */
+    const placeTexts = () => {
+      for (const [name, dockedSlot, modalSlot] of actionSlots) {
+        dockedSlot.name = isModal ? `docked-${name}` : name;
+        modalSlot.name = isModal ? name : `modal-${name}`;
+      }
+    };
+
     const update = () => {
+      if (dialog.open) {
+        bindDialog();
+      }
+
       if (isOpen()) {
         const { start, cursor } = state;
         state = createCalendarState(this, start, null);
@@ -411,9 +465,46 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
       }
     };
 
-    const open = (takesFocus: boolean) => {
+    /** Opens the dialog, which goes on from an open docked calendar. */
+    const openDialog = () => {
+      const goesOn = isOpen();
+      // The dialog returns the focus to the element that has it now.
+      toggle.focus();
       read();
       localize();
+      hide();
+      placeTexts();
+      bindDialog();
+      dialog.value = date.get();
+      dateDialogs.get(dialog)!.showModal(goesOn ? state : undefined);
+    };
+
+    const updateLayout = () => {
+      const { layout } = this;
+      isModal = layout === 'modal' || !DOCKED_WINDOWS[layout ?? 'auto'].matches;
+
+      // An open dialog stays one until it closes.
+      if (dialog.open) {
+        return;
+      }
+
+      // No on-screen keyboard over the dialog. A hardware one still types.
+      setAttribute(field, 'inputmode', isModal ? 'none' : null);
+
+      if (isModal && isOpen()) {
+        openDialog();
+      }
+    };
+
+    const open = (takesFocus: boolean) => {
+      if (isModal) {
+        openDialog();
+        return;
+      }
+
+      read();
+      localize();
+      placeTexts();
       state = createCalendarState(this, date.get(), null);
       view = 'days';
       popup.showPopover();
@@ -424,10 +515,33 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
       }
     };
 
+    const takePointer = ({ pointerType }: PointerEvent) => {
+      pointer = pointerType;
+    };
+
+    // The `click` that a label passes to the field has no pointer, and a tap's
+    // has the wrong one in WebKit.
+    field.addEventListener('pointerdown', takePointer);
+    root
+      .querySelector<HTMLElement>('.label')!
+      .addEventListener('pointerdown', takePointer);
+
     // A press on the field or its label. Tab and a script's focus don't open.
     field.addEventListener('click', () => {
-      if (canChange() && !isOpen()) {
-        open(false);
+      const isMouse = pointer === 'mouse';
+      pointer = '';
+
+      if (!canChange()) {
+        return;
+      }
+
+      if (isModal || isMouse) {
+        if (!isOpen()) {
+          open(false);
+        }
+      } else {
+        // An on-screen keyboard and the calendar are never open together.
+        hide();
       }
     });
     toggle.addEventListener('pointerdown', () => {
@@ -484,6 +598,14 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
       hide();
     });
 
+    dialog.addEventListener('change', () => {
+      edit(() => {
+        date.set(dialog.value);
+        show();
+      });
+    });
+    dialog.addEventListener('close', updateLayout);
+
     field.addEventListener('input', () => {
       toggleState(innards, 'populated', !!field.value);
     });
@@ -506,6 +628,7 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
 
       if (toggle.disabled) {
         hide();
+        dialog.close();
       }
     };
 
@@ -523,15 +646,36 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
       pickerlabel: (_, value) => {
         setAttribute(toggle, 'aria-label', value);
         setAttribute(popup, 'aria-label', value);
+        setAttribute(dialog, 'pickerlabel', value);
+        dialogLabel.textContent = value;
       },
+      inputlabel: transfer(dialog, 'inputlabel'),
+      layout: updateLayout,
     });
     useAttributes(this, { readonly: updateToggle });
-    useConnected(this, localize);
+
+    let connection: AbortController;
+    use(this, {
+      connected() {
+        connection = new AbortController();
+        localize();
+        updateLayout();
+
+        for (const query of Object.values(DOCKED_WINDOWS)) {
+          query.addEventListener('change', updateLayout, connection);
+        }
+      },
+      disconnected() {
+        connection.abort();
+      },
+    });
     useMutationObserver(
       this,
       () => {
         localize();
         update();
+        // An open dialog follows the change of its own attribute.
+        setAttribute(dialog, 'lang', this.getAttribute('lang'));
       },
       { attributeFilter: ['lang'] },
     );
@@ -573,10 +717,10 @@ export default class DockedDatePicker extends DockedDatePickerConstructor {
   }
 }
 
-customElements.define('mx-docked-date-picker', DockedDatePicker);
+customElements.define('mx-date-picker', DatePicker);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'mx-docked-date-picker': DockedDatePicker;
+    'mx-date-picker': DatePicker;
   }
 }

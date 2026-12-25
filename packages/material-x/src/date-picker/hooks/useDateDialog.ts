@@ -34,13 +34,23 @@ export type DateDialogOptions = Readonly<{
   write(selection: DateSelection): void;
 }>;
 
+/** The selection and the day with the tab stop of a calendar of one date. */
+export type DateProgress = Pick<CalendarState, 'start' | 'cursor'>;
+
 export type DateDialog = Readonly<{
   readonly isOpen: boolean;
-  showModal(): void;
+  /** Opens the dialog, with a selection in progress if there is one. */
+  showModal(progress?: DateProgress): void;
   close(): void;
   /** Draws an open dialog again, after the page changed what it reads. */
   update(): void;
 }>;
+
+/** The dialog of each picker, for an element that has the picker in its tree. */
+export const dateDialogs: WeakMap<Element, DateDialog> = new WeakMap<
+  Element,
+  DateDialog
+>();
 
 type View = 'calendar' | 'years' | 'input';
 
@@ -448,16 +458,22 @@ export function useDateDialog(
   });
   useMutationObserver(host, update, { attributeFilter: ['lang'] });
 
-  return {
+  const result: DateDialog = {
     get isOpen() {
       return dialog.open;
     },
-    showModal() {
+    showModal(progress) {
       if (dialog.open) {
         return;
       }
 
-      state = createCalendarState(host, ...read());
+      const [start, end] = read();
+      state = createCalendarState(host, progress ? progress.start : start, end);
+
+      if (progress) {
+        state.cursor = clampDate(progress.cursor, state);
+      }
+
       dialog.showModal();
       showView(host.mode === 'input' ? 'input' : 'calendar');
 
@@ -470,4 +486,7 @@ export function useDateDialog(
     close: () => dialog.close(),
     update,
   };
+  dateDialogs.set(host, result);
+
+  return result;
 }
