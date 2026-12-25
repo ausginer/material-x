@@ -381,8 +381,9 @@ describe("FN1: every font is the site's", () => {
 
 describe('FN2: no font moves the page', () => {
   for (const [path, width] of [
-    // At these widths the letters of the display font alone move / and
-    // /get-started/ in every engine when they replace the fallback's.
+    // At these widths, / and /get-started/ move in every engine when the three
+    // text fonts replace their fallbacks late together. Roboto Flex moves
+    // nothing here when it alone is late.
     ['', 1000],
     ['get-started/', 700],
     ['roadmap/', 1280],
@@ -896,7 +897,7 @@ describe("FN11: the display text's letters", () => {
     ['the step numbers', '.steps > li', '::before', ['get-started/']],
   ] as const) {
     for (const width of [360, 1280]) {
-      it(`should give ${place} weight 680 and a tracking of -0.02em at ${width}px`, async () => {
+      it(`should give ${place} Roboto Flex at weight 680 with a tracking of -0.02em at ${width}px`, async () => {
         for (const path of paths) {
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
           await withPage(path, { width }, async (page) => {
@@ -909,9 +910,11 @@ describe("FN11: the display text's letters", () => {
             const letters = await page.locator(selector).evaluateAll(
               (elements, part) =>
                 elements.map((element) => {
-                  const { fontSize, fontWeight, letterSpacing } =
+                  const { fontFamily, fontSize, fontWeight, letterSpacing } =
                     getComputedStyle(element, part);
                   return {
+                    // Some engines write the name in quotes.
+                    family: fontFamily.split(',')[0]!.replaceAll(/["']/gu, ''),
                     weight: fontWeight,
                     tracking: parseFloat(letterSpacing) / parseFloat(fontSize),
                   };
@@ -921,7 +924,8 @@ describe("FN11: the display text's letters", () => {
 
             expect(letters.length, `/${path}`).toBeGreaterThan(0);
 
-            for (const { weight, tracking } of letters) {
+            for (const { family, weight, tracking } of letters) {
+              expect(family, `/${path}`).toBe('Roboto Flex');
               expect(weight, `/${path}`).toBe('680');
               expect(tracking, `/${path}`).toBeCloseTo(-0.02, 3);
             }

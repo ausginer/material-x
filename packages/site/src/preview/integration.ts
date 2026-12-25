@@ -23,8 +23,12 @@ import { PICTURE } from './picture.ts';
 const { light } = theme.schemes;
 const { faces } = manifestFile as FontManifest;
 
-/** The heading's font, as the pages' `<h1>` has it. */
-const FONT = '1000 84px "Roboto Flex"';
+/**
+ * The heading's font and tracking. The weight and the tracking repeat those of
+ * the pages' `<h1>` in `chrome.styles.css`, which the picture doesn't load.
+ */
+const FONT = '680 84px "Roboto Flex"';
+const TRACKING = '-0.02em';
 /** The height of the name's line box, in px. */
 const NAME_HEIGHT = 52;
 
@@ -66,6 +70,7 @@ async function renderPicture(): Promise<string> {
     margin: 48px 0 0;
     font: ${FONT};
     line-height: 1.06;
+    letter-spacing: ${TRACKING};
   }
   h1 span {
     display: block;

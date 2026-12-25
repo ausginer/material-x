@@ -12,6 +12,8 @@
    * The display text's letters, which are the logo's (`repo:RD-139` property
    * 7). Roboto Flex's files hold this weight alone, so another one needs a run
    * of the `fonts` recipe. Each place that sets the font sets all three.
+   * The link preview's picture can't read them, so `preview/integration.ts`
+   * repeats the weight and the tracking.
    */
   --site-display-font: 'Roboto Flex', 'Roboto', Arial, Helvetica, sans-serif;
   --site-display-weight: 680;
