@@ -1,8 +1,8 @@
 # `mx-time-picker` and `mx-modal-time-picker` — plan
 
-**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. The owner accepted P1 on 2026-12-25 ([his evaluation](prototype-p1.md#the-owners-evaluation)), and the rows below are fixed, except the windows of T12 and T16, which wait for [Q7](#q7--does-a-phone-on-its-side-get-the-dial). It is the one open question.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. The owner accepted P1 on 2026-12-25 ([his evaluation](prototype-p1.md#the-owners-evaluation)), he answered [Q7](#q7--does-a-phone-on-its-side-get-the-dial) the same day, and the rows below are fixed. No question is open.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the owner said on 2026-12-22, after he looked at P1, that Material's scroll field has to be a component of its own and that the time pickers are built on it. So the scroll field (#956, [`repo:RD-225`](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/decisions/RD-225.md), [plan](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md)) comes first, with a prototype of its own, and `RD-219`'s second amendment says what changes here. The owner accepted that prototype and this one on 2026-12-25, and `RD-219` and this plan are amended with his answers. The next step is the owner's answer to Q7, and then the implementer's: the production elements. **Production starts after** the scroll field, which itself waits for units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1's fields aren't repaired: their hooks move to the scroll field's prototype.
+**What comes next:** the owner said on 2026-12-22, after he looked at P1, that Material's scroll field has to be a component of its own and that the time pickers are built on it. So the scroll field (#956, [`repo:RD-225`](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/decisions/RD-225.md), [plan](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md)) comes first, with a prototype of its own, and `RD-219`'s second amendment says what changes here. The owner accepted that prototype and this one on 2026-12-25, and `RD-219` and this plan are amended with his answers. The next step is the implementer's: the production elements. **Production starts after** the scroll field, which itself waits for units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1's fields aren't repaired: their hooks move to the scroll field's prototype.
 
 ## Readings
 
@@ -134,11 +134,33 @@ start.addEventListener('close', () => {
 
 **The owner's phone is read** (2026-12-25): on its side its window is 871×361 in Firefox with the toolbar hidden, and 865×303 in Brave with the toolbar shown. Both show the scroll fields ([report](prototype-p1.md#horizontal-on-the-phone)).
 
-**T12 reads the edges of the rule and not one phone.** The rule compares the window with the dialog, so T12 takes the two heights where the answer changes: 376px for the horizontal dial and 472px for the vertical one, each against one pixel less. One phone's height would show only one side of the rule, and would change with the phone and its browser's bars. P1 reads the four windows as the rule says, in Chromium and Firefox ([output](checks/orientation-phone.txt)).
+**T12 reads the edges of the rule and not one phone.** The rule compares the window with the dialog, so T12 takes the heights where the answer changes: 376px for Material's horizontal dialog, 280px for the lower one and 472px for the vertical one, each against one pixel less. One phone's height would show only one side of the rule, and would change with the phone and its browser's bars. P1, which has no lower dialog, reads 376 and 472px and one pixel less of each as the rule says, in Chromium and Firefox ([output](checks/orientation-phone.txt)).
 
-T16 turns the window to 915×340, which is between the two readings of the phone.
+T16 turns the window to 915×340, which is between the two readings of the phone and keeps a dial, and to 915×279, which has none.
 
-**Another answer than (a) to [Q7](#q7--does-a-phone-on-its-side-get-the-dial) changes these windows,** and the question says how.
+### The long texts and the measured width
+
+**The owner's condition on Q7 is read** (2026-12-25), over the prototype and in the three engines ([probe](probes/long-texts.ts), [output](checks/long-texts.txt), [picture of the Russian texts at 865×303](checks/long-texts-865x303-russian.png)). The dial is 256px in every reading that has one, and the widths are the same with 12 and 24 hours.
+
+| Texts | The lower dialog needs | At 640×293 |
+| --- | --- | --- |
+| _Cancel_, _OK_ | 572px | Dial |
+| _Отмена_, _Подтвердить_ | 615 to 620px | Dial |
+| _Отменить_, _Подтвердить_ | 631 to 635px | Dial |
+| _Abbrechen_, _Bestätigen_ | 613 to 617px | Dial |
+| _Abbrechen_, _Übernehmen_ | 626 to 629px | Dial |
+| _Abbrechen_, _Подтвердить_, the longest pair of single words | 633 to 637px | Dial |
+| _Отменить изменения_, _Подтвердить выбор_ | 754 to 760px | Scroll fields |
+
+All of them have the dial in the windows of the owner's phone, 865×303 and 871×361. Material's own two dialogs keep their widths with single words, but for one pixel of the longest pair in the vertical one.
+
+**How the picker learns that the dialog doesn't fit:**
+
+1. When it opens, and before anything is drawn, it lays its dialog out with the dial and without a limit on the width, and reads that width from its own shadow tree.
+2. It compares the width with the window in a media query, `min-width` with the measured number, beside the query for the height. The query also tells it when the window crosses that width, in both directions.
+3. An observer of the box around the two buttons starts the reading again when a text or its font changes under an open dialog. The buttons' own hosts have no box, so the template puts one around the two.
+
+The probe does this. At one pixel less than the needed width the dialog has the scroll fields, and at that width the dial comes back. A text that gets shorter in an open dialog brings the dial back, and a longer one takes it away. The width is read only at those moments, and nothing listens to the window. **The implementer may choose another way that keeps T19** and `RD-125` property 1. A reading that comes during property 5's movement has to read the layout and not the moving size.
 
 ## Required properties and their witnesses
 
@@ -146,7 +168,7 @@ T16 turns the window to 915×340, which is between the two readings of the phone
 
 | # | Property (`RD-219`) | Witness |
 | --- | --- | --- |
-| T1 | **The value** (3, 4). The attributes `07:30` and `07:30:59`, and a written `PlainTime` of 07:30:59, give a `PlainTime` that equals 07:30. Without the attribute, with `7:30`, `24:00` and an empty one, and after `null` is written, it equals 00:00. The attribute is followed until a user's change or a write, and again after a form reset. The form submits `HH:mm` in both clocks, and `00:00` for an untouched picker | A browser row per case. It fails if the seconds are kept or rounded, and if the form gets `String(value)` |
+| T1 | **The value** (3, 4). The attributes `07:30` and `07:30:59`, a written `PlainTime` of 07:30:59 and the written text `07:30` (`RD-217` 10), give a `PlainTime` that equals 07:30. Without the attribute, with `7:30`, `24:00` and an empty one, and after `null` is written, it equals 00:00. The attribute is followed until a user's change or a write, and again after a form reset. The form submits `HH:mm` in both clocks, and `00:00` for an untouched picker. A write that equals the current time leaves a half-typed digit, the caret and the focus, and fires nothing, and one that differs from the user's time replaces it (`RD-217` 9) | A browser row per case. It fails if the seconds are kept or rounded, and if the form gets `String(value)` |
 | T2 | **The events** (14). A real wheel, a press on the next value, a key, a chosen period and typed digits fire `input` with the new value and then `change`. The page's write, the first drawing, and a picker that is hidden and shown fire neither. Each change fires one event at the picker, and none of the fields' own reaches the page | Browser rows with real input. It fails if a field's event leaves the picker |
 | T4 | **From one end to the other** (7). From 59, the next minute is 00, and the hour stays. From 11 in the morning, the next hour is 12, and the period stays. In 24 hours, 23 is followed by 00. A change of the clock keeps the time | A browser row with real keys |
 | T5 | **Typing** (8). In `input`, two digits in the hour focus the minute, also when they are the hour that it had. Typed digits change the hour of the shown period | Browser rows with real keys |
@@ -156,17 +178,18 @@ T16 turns the window to 915×340, which is between the two readings of the phone
 | T9 | **The dial** (9). A real press at each number chooses it, in both rings, and goes to the minutes. A real drag chooses 07 minutes. A press at the centre chooses nothing. Escape during a drag returns to the time before it, and the dialog stays open. The hand crosses from 11 to 1 by the shorter arc. At 07 minutes, the part of 05 under the hand's handle is in the selected number's colour, and the part beside it in the dial's | Browser rows with real input |
 | T10 | **OK, _Cancel_ and dismissal** (10, 11). OK sets `value`, fires `change` and then `close`, and `returnValue` is `"confirm"`. An OK on an unchanged time fires `close` alone, with the same `returnValue`. _Cancel_, Escape and the scrim fire `cancel` and close with `""`, and `value` stays. A prevented `cancel` keeps the dialog and its time. The next opening starts from `value` | Browser rows with real input |
 | T11 | **The first focus** (10) is the hour, in each mode | A browser row |
-| T12 | **The orientation and the room** (12). `auto` is vertical at 412×915 and 599×800, and horizontal at 600×800 and 1200×800. The dial is horizontal at 800×376 and vertical at 412×472, and at 800×375 and 412×471 the dialog shows the scroll fields. `vertical` at 1200×400 and `horizontal` at 412×915 show them too, and each keyword holds at 1200×800. In every window, nothing of the dialog is outside it and nothing in it scrolls but the fields | A spec row per window. It fails if `auto` goes by the height, if a dial scrolls, or if a set `orientation` keeps a dial that doesn't fit |
+| T12 | **The orientation and the room** (12). `auto` is vertical at 412×915 and 599×800, and horizontal at 600×800 and 1200×800. The dial is horizontal at 800×376 and vertical at 412×472, and the lower horizontal dialog stands at 800×375 and 800×280 with a dial of 256px and its buttons beside it. At 800×279 and 412×471 the dialog shows the scroll fields. `vertical` at 1200×400 and `horizontal` at 412×915 show them too, and each keyword holds at 1200×800. In every window, nothing of the dialog is outside it and nothing in it scrolls but the fields | A spec row per window. It fails if `auto` goes by the height, if a dial scrolls, or if a set `orientation` keeps a dial that doesn't fit |
 | T13 | **Sizes and colours.** Each token of the set, the names and the literals above, in both clocks and orientations. The fields have the picker's width, height and distance between values, and share a wider container evenly. AM, PM and the toggle take presses in 48px (`repo:RD-95`) | Spec rows |
 | T14 | **`error`, `support` and `disabled`** (15). Both fields get `error` and are described by the slot's text. Disabled, no input changes the value | A spec row and a browser row |
 | T15 | **Reduced motion and forced colors.** The hand, the periods' corners, the dialog's change of size and the field's own scrolling take no time. The fields, the dial and the dialog have an edge, and the hand and the chosen period are in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
-| T16 | **The window changes under an open dialog** (12). From 412×915 to 915×340 and back, with the minute pressed and another time in progress: the scroll fields and then the dial show that time, the minute has the focus, `mode` stays, and no event fires. The dialog has its new size at once. OK then gives that time | A browser row. It fails if the mode is chosen at the opening alone |
+| T16 | **The window changes under an open dialog** (12). From 412×915 to 915×279 and back, with the minute pressed and another time in progress: the scroll fields and then the dial show that time, the minute has the focus, `mode` stays, and no event fires. The dialog has its new size at once. OK then gives that time. In a second row the window turns to 915×340, and the dial, the time and the focus stay | A browser row. It fails if the mode is chosen at the opening alone |
 | T17 | **No `Temporal` at import** (`RD-217` 5). Each entry imports in Node with `globalThis.Temporal` deleted | A Node row |
 | T18 | **The change of mode moves the dialog's size** (5). After the toggle, from the dial to `input` and back, in both orientations, the dialog's size at a sampled time lies between the two layouts', and it ends at the new one's. A second press during the movement starts from the size at that moment. The focus and the time don't wait for the end | A browser row with the motion paused at a sampled time. It fails if the size changes at once, or if a second press jumps |
+| T19 | **Long texts of the two buttons** (12). With _Отмена_ and _Подтвердить_, and with _Отменить изменения_ and _Подтвердить выбор_, in both clocks: in a low window as wide as the dialog needs, the dialog is whole, the dial has 256px, and the hour with the minute, and AM with PM, share the left side evenly. In a window one pixel narrower it shows the scroll fields, and at the first width the dial is back. In an open dialog in a window 640px wide, a page that changes the long texts to short ones gets the dial, and the scroll fields again with the long ones | A spec row and a browser row. The row reads the needed width from the dialog, because it differs by engine and font. It fails if the picker assumes 572px, or if it measures only at the opening |
 
-**Mutations for the implementer's report:** the fields' events let out of the picker (T2), `lang` ignored (T7), the drag treated as a release on Escape (T9), `value` written before OK (T10), the room read once at the opening (T16), the size changed at once by the toggle (T18), and the hand turned by the plain difference of the angles (T9).
+**Mutations for the implementer's report:** the fields' events let out of the picker (T2), `lang` ignored (T7), the drag treated as a release on Escape (T9), `value` written before OK (T10), the room read once at the opening (T16), the size changed at once by the toggle (T18), the width taken as 572px (T19), the width measured at the opening alone (T19), and the hand turned by the plain difference of the angles (T9).
 
-**Visual rows,** drafted: the scroll and the input picker in 12 and 24 hours; the dialog with a vertical and a horizontal dial in 12 and 24 hours, and in `input`; an error; keyboard focus on the hour and on the dial; and forced colors. The pull request opens with `record-baselines`.
+**Visual rows,** drafted: the scroll and the input picker in 12 and 24 hours; the dialog with a vertical, a horizontal and a low horizontal dial in 12 and 24 hours, the low one also with _Отмена_ and _Подтвердить_, and in `input`; an error; keyboard focus on the hour and on the dial; and forced colors. The pull request opens with `record-baselines`.
 
 ## Work
 
@@ -205,7 +228,7 @@ The owner's answers to Q3 and Q5 here, and to Q4 and Q2 there, are for both fami
 
 ## The owner's questions
 
-**Answered on 2026-12-22,** with Mx Architect Explainer, and relayed by the coordinator. `RD-219` writes the answers. The options stand here as they were asked. **Q7 came later and is open.**
+**Answered on 2026-12-22,** with Mx Architect Explainer, and relayed by the coordinator. `RD-219` writes the answers. The options stand here as they were asked. **Q7 came later.**
 
 ### Q1 — Is the modal time picker an element of its own?
 
@@ -253,7 +276,7 @@ It is the date pickers' Q2, and one answer is for both.
 
 ### Q7 — Does a phone on its side get the dial?
 
-**Open since 2026-12-25.** The number follows Q6, which is in the scroll field's plan. You pressed _Horizontal_ on your phone and expected a dial. You got the scroll fields, because the dialog with a horizontal dial is 376px high and your window is 361px in Firefox and 303px in Brave.
+**Asked and answered on 2026-12-25.** The options stand here as they were asked. The number follows Q6, which is in the scroll field's plan. You pressed _Horizontal_ on your phone and expected a dial. You got the scroll fields, because the dialog with a horizontal dial is 376px high and your window is 361px in Firefox and 303px in Brave.
 
 **The 376px are right for the dialog that Material draws:** 24 above, 256 for the dial, 24, 48 for the buttons and 24 below, as in its redline. They aren't a choice of ours. But the answer to Q4 was given on three of Material's sentences, and a fourth stands between them: _"When vertical space is reduced, like rotating a phone, swap to the landscape dial picker to avoid scrolling or cutting off the dial"_. The next one is _"When vertical space is very limited, or the interface is zoomed in, swap from dial to a scroll or input time picker"_. Material gives no height for either, and doesn't say how its own dialog fits a phone on its side.
 
@@ -268,7 +291,7 @@ It is the date pickers' Q2, and one answer is for both.
 |  | Lowest window with a dial | Your phone: Firefox, 361px | Your phone: Brave, 303px | Phones of the table |
 | --- | --- | --- | --- | --- |
 | (a) As now | 376px | Scroll fields | Scroll fields | 14 |
-| (b) The buttons under the fields | 280px | Dial | Dial | 49 |
+| (b) The buttons under the fields | 280px | Dial | Dial | 48 |
 | (c) Less space above and below, as Android's | 352px | Dial | Scroll fields | 33 |
 
 - **(a) Leave it.** Material allows it: _"swap to horizontal orientation, or to another time picker"_. It costs nothing. Most phones on their side never show the dial, which you like most.
@@ -278,3 +301,7 @@ It is the date pickers' Q2, and one answer is for both.
 **Not offered:** a smaller dial, because at Android's 200dp the twelve numbers stand 41px apart, and Material asks for 48px for each; and a dialog that scrolls, which Material forbids.
 
 **What the answer changes.** With (b), `RD-219` property 12 gets the lower layout and its 280px. T12 reads the horizontal dial at 800×376, the lower one at 800×375 and 800×280, and the scroll fields at 800×279. T16 turns to 915×279, and has a second row that turns to 915×340 and keeps the dial. A visual row draws the lower dialog. With (c), 352px stands in place of 376px in the property, T12 reads 800×352 and 800×351, and the horizontal dial's padding above and below is 12px where the token says 24. With (a) nothing changes.
+
+**Answer: (b),** with a condition of his for long texts of the two buttons: the left side grows and the dial doesn't shrink, and when the dialog no longer fits the window's width it shows the scroll fields. [The readings](#the-long-texts-and-the-measured-width) are in, and `RD-219` property 12 has the answer.
+
+**Corrected the same day:** the table first said 49 phones for (b). That count took the heights alone. The first iPhone SE is 568px wide in landscape, and the dialog needs 572.
