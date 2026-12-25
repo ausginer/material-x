@@ -90,7 +90,7 @@ export function useFABBehavior(
         'extended',
         newValue === 'open' || newValue === 'closed',
       );
-      toggleState(innards, 'open', newValue === 'open');
+      toggleState(innards, 'expanded', newValue === 'open');
     },
     color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     size: (oldValue, newValue) => switchState(innards, oldValue, newValue),

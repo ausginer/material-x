@@ -24,6 +24,8 @@ import {
   createMenuAnchor,
   createRichTooltip,
   createTooltip,
+  dispatchTouch,
+  dispatchTouchEnd,
   focusedHost,
   frameAndTask,
   HIDE_DELAY,
@@ -58,33 +60,6 @@ function createText(): HTMLElement {
 /** Fakes the timers that the tooltip waits on. */
 function fakeTimers(): void {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-}
-
-/** A `pointerType: 'touch'` pointer event of `type` at `target`. */
-function dispatchTouch(target: Element, type: 'pointerdown' | 'pointerup') {
-  target.dispatchEvent(
-    new PointerEvent(type, {
-      pointerType: 'touch',
-      bubbles: true,
-      composed: true,
-    }),
-  );
-}
-
-/**
- * A cancelable `touchend` at `target`, as a touch's release dispatches it.
- * A plain `Event`, because Firefox and WebKit on the desktop have no
- * `TouchEvent` constructor. Returns whether its default was prevented.
- */
-function dispatchTouchEnd(target: Element): boolean {
-  const event = new Event('touchend', {
-    bubbles: true,
-    cancelable: true,
-    composed: true,
-  });
-  target.dispatchEvent(event);
-
-  return event.defaultPrevented;
 }
 
 /** Counts the `click` events that reach `element`. */

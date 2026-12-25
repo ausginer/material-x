@@ -1,0 +1,51 @@
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync, rmSync, existsSync } from 'node:fs';
+const W='/workspaces/worktrees/q', P=W+'/packages/material-x', S='/tmp/claude-1000/s/446441351988/scratchpad';
+const HOOK=P+'/src/tooltip/hooks/useTooltipBehavior.ts';
+const HEAD=readFileSync(HOOK,'utf8');
+const base=execFileSync('git',['show','8bbc48fc7:packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts'],{cwd:W,encoding:'utf8'});
+const rep=(a,b)=>{ if(HEAD.split(a).length!==2) throw new Error('not once: '+a); return HEAD.replace(a,()=>b); };
+const HELD="held = !hasOpenSurface();\n\n        if (held) {\n          show();\n        }";
+const M={
+ 'M1 the press leaves the hover time running': rep("before the pointer has left.\n    clearTimeout(showTimer);","before the pointer has left."),
+ 'M2 the hover does not read the state': rep("setTimeout(showOnInput, HOVER_DELAY)","setTimeout(show, HOVER_DELAY)"),
+ 'M3 the focus does not read the state': rep("try {\n        showOnInput();","try {\n        show();"),
+ 'M4 the focus that waits for a task does not': rep("if (focused) {\n            showOnInput();","if (focused) {\n            show();"),
+ 'M5 the long press does not read the state': rep(HELD,"held = true;\n        show();"),
+ 'M6 the touchend is cancelled over an open surface': rep(HELD,"held = true;\n\n        if (!hasOpenSurface()) {\n          show();\n        }"),
+ 'R1 the long press reads the state at the pointerdown': rep("showTimer = setTimeout(() => {\n        // A touch","const openAtDown = hasOpenSurface();\n      showTimer = setTimeout(() => {\n        // A touch").replace("held = !hasOpenSurface();","held = !openAtDown;"),
+ 'R2 the press forgets the hover': rep("held = false;\n    // The press ends","held = false;\n    hovering = false;\n    // The press ends"),
+ 'BASE the hook at 8bbc48fc7': base,
+};
+const OA='tests/tooltip/tooltip-open-anchor.browser.test.ts', PR='tests/tooltip/tooltip-press.browser.test.ts';
+const OWN="own element with the state open";
+const ROWS=['should stay closed on a hover$','should stay closed on a visible focus$','should stay closed on a long touch when it opens','should stay closed when it opens between the focus'].map(r=>OWN+'.*'+r);
+const out=S+'/readings.txt';
+const log=s=>appendFileSync(out,s+'\n');
+function run(engine,label,files,t,src){
+  const js=S+'/out.json'; rmSync(js,{force:true});
+  if(src) writeFileSync(HOOK,src);
+  let r;
+  try { r=spawnSync('aube',['exec','vitest','run','-c','vitest.config.ts','--project','browser*','--project','spec*',...files,'--maxWorkers=1','--reporter=json','--outputFile='+js,...(t?['-t',t]:[])],{cwd:P,encoding:'utf8',env:{...process.env,MX_TEST_ENGINES:engine},timeout:900000}); }
+  finally { if(src) writeFileSync(HOOK,HEAD); }
+  if(!existsSync(js)){ log(label+'  NO READING exit '+r.status+'\n'+(r.stdout+r.stderr).slice(-1500)); return; }
+  const j=JSON.parse(readFileSync(js,'utf8'));
+  const a=j.testResults.flatMap(f=>f.assertionResults.map(x=>({...x,file:f.name.split('/').pop()})));
+  const n=s=>a.filter(x=>x.status===s).length;
+  const bad=j.testResults.filter(f=>f.status==='failed'&&!f.assertionResults.some(x=>x.status==='failed'));
+  log(label+'  '+n('failed')+' fail, '+n('passed')+' pass, '+(a.length-n('failed')-n('passed'))+' skipped, '+j.testResults.length+' files');
+  for(const f of bad) log('      FILE '+f.name.split('/').pop()+': '+(f.message||'').slice(0,300));
+  for(const x of a.filter(x=>x.status==='failed')) log('      '+x.file.replace('.browser.test.ts','')+' > '+x.fullName+(src?'':'  :: '+(x.failureMessages?.[0]||'').slice(0,300)));
+}
+for(const e of process.argv.slice(2)){
+  log('== '+e+' '+new Date().toISOString());
+  for(let i=1;i<=4;i++){ run(e,'unmutated open-anchor alone, run '+i,[OA]); run(e,'unmutated press alone, run '+i,[PR]); }
+  run(e,'unmutated own-element block alone',[OA],OWN);
+  for(const r of ROWS) run(e,'unmutated row alone: '+r,[OA],r);
+  run(e,'unmutated tests/tooltip without visual',['tests/tooltip']);
+  for(const [k,src] of Object.entries(M)) run(e,k,[OA,PR],undefined,src);
+  for(const r of ROWS) run(e,'BASE, row alone: '+r,[OA],r,M['BASE the hook at 8bbc48fc7']);
+  run(e,'M2, row alone: '+ROWS[0],[OA],ROWS[0],M['M2 the hover does not read the state']);
+}
+log('DONE');
