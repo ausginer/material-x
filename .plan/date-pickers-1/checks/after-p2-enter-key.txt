@@ -1,0 +1,7 @@
+# firefox 159.0
+two native inputs in a form: "maybenext"
+the same with a submit button: "maybenext"
+two native inputs with no form: ""
+two form-associated elements with an input in the shadow root, in a form: ""
+the same with enterkeyhint="next" on the inputs: "next"
+the story's mx-text-field before the dates: ""; focus in mx-text-field

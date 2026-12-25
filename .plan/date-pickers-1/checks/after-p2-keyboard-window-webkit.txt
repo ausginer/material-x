@@ -1,0 +1,6 @@
+# webkit 27.2
+1024x800, touch on the field: closed, inputmode null, value null, text ""; focus input.input.txt
+1024x440, as with a keyboard: closed, inputmode none, value null, text ""; focus input.input.txt
+  a second touch, to move the caret: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+871x361, input view with a wrong date: small text 32-52, headline 52-96, edit icon 96-136, the text field 44-68, the field with its texts 28-104, the error 89-103, OK 144-184
+865x303, input view with a wrong date: small text 32-52, headline 52-96, edit icon 96-136, the text field 44-68, the field with its texts 28-104, the error 89-103, OK 144-184

@@ -1,0 +1,12 @@
+# chromium 158.0.8127.18
+871x361 en: P2: cancel 305-345, confirm 305-345, inside true; reversed: cancel 305-345, confirm 305-345, inside true
+871x361 de: P2: cancel 265-305, confirm 305-345, inside true; reversed: cancel 305-345, confirm 265-305, inside true
+871x361 ru: P2: cancel 265-305, confirm 305-345, inside true; reversed: cancel 305-345, confirm 265-305, inside true
+560x280 en: P2: cancel 224-264, confirm 224-264, inside true; reversed: cancel 224-264, confirm 224-264, inside true
+560x280 de: P2: cancel 184-224, confirm 224-264, inside true; reversed: cancel 224-264, confirm 184-224, inside true
+560x280 ru: P2: cancel 184-224, confirm 224-264, inside true; reversed: cancel 224-264, confirm 184-224, inside true
+docked en: the three texts need 211 of 336px
+docked de: the three texts need 320 of 336px
+docked ru: the three texts need 311 of 336px
+range, basic, 412x780: calendar dialog 104-676, OK ends at 664; input dialog 238-542, OK ends at 530
+range, basic, 900x700: calendar dialog 64-636, OK ends at 624; input dialog 198-502, OK ends at 490

@@ -2,6 +2,40 @@
 
 **Built 2026-12-25 by the implementer, on `proto/date-pickers-1`,** for #936, from `b60068eba`. The task is the plan's [Prototype P2](date-pickers-plan.md#prototype-p2), under [`repo:RD-218`](../decisions/RD-218.md) as amended on 2026-12-25. It is provisional code for the owner's evaluation, and not a production unit. It changes [P1](prototype-p1.md).
 
+## The owner's evaluation
+
+Written by the architect on 2026-12-25. The owner tried P2 on his Android phone, in Firefox and in Brave, by the steps that he was given, and the coordinator relayed his answer. **He accepts P2 as a whole** and asks for no change.
+
+| Step | His answer |
+| --- | --- |
+| 1. Upright, a tap on the field | The dialog opens and no keyboard rises. Good |
+| 2. The edit icon | The text field and _OK_ are in view above the keyboard. Good |
+| 3. On its side, days of 44px in Firefox and 35px in Brave | It looks and works beautifully |
+| 4. On its side, the text field with the keyboard open | It can be seen, but only just. The part in view is lower than the field in Firefox, and exactly as high as the field in Brave. He thinks that nothing more can be done |
+| 5. The phone is turned with the dialog open | The month stays. Good |
+| Three dates between two text fields | In Firefox, Enter on the phone's keyboard in the text field before the dates does nothing. In Brave the focus goes to the next field. He supposes that it is the browser's own behavior, and doesn't ask for a change |
+
+Not answered, because he didn't report on them: a tablet or a desktop with a touch screen, and the calendar beside the field on a desktop.
+
+[`RD-218`](../decisions/RD-218.md)'s second amendment of 2026-12-25 has the decisions. The plan is [ready for production](date-pickers-plan.md#work).
+
+### Enter in Firefox for Android
+
+**It is Firefox's rule, and where our `<input>` is makes it apply.** It isn't the date picker's: each `mx-text-field` has it.
+
+- **Firefox goes to the next field only from an `<input>` that has a form owner.** It then gives the keyboard the hint `maybenext` ([`GetActionHint`](https://github.com/mozilla-firefox/firefox/blob/release/dom/events/IMEStateManager.cpp)), and turns the keyboard's Enter into Tab ([`translateKey`](https://github.com/mozilla-firefox/firefox/blob/release/mobile/android/geckoview/src/main/java/org/mozilla/geckoview/GeckoInputConnection.java)). An `<input>` in a shadow root has no form owner.
+- **Read in desktop Firefox 159,** which makes the hint by the same code ([probe](probes/after-p2/enter-key.ts), [output](checks/after-p2-enter-key.txt)): two native inputs in a form have `maybenext`. **The same two without a `<form>` have no hint, and neither has the story's `mx-text-field`.** So a plain page does the same only where its inputs are outside a form.
+- **Chromium compares the two fields' form owners,** and two fields without one belong together (`NextFocusableElementForIme` in `focus_controller.cc`, read and not run). That is why Brave goes on.
+- **No attribute repairs it.** With `enterkeyhint="next"` Firefox draws the key as _next_ and still sends Enter.
+- **Decision: no change.** The date picker can't repair it for the field before it, and a field that moves the focus at Enter would take the key from the page.
+- **The same cause has a second effect, on every platform:** Enter in `mx-text-field` doesn't submit its form, and in a native `<input>` it does, in the three engines ([probe](probes/after-p2/enter-submit.ts), [output](checks/after-p2-enter-submit-chromium.txt)). Its page doesn't say so. That is the text field's question and not this unit's.
+
+### The text field on a phone on its side
+
+**He is right.** By his reading, the browser and the keyboard leave at most about 56px, which is the text field's own height, so whatever stands above or below it is out of view. Beside the text field, which is at 28 to 84px of the window, the dialog already shows the small text and most of the headline with the date (32 to 96px). The error's text is at 89 to 103 and _OK_ at 144 to 184 ([probe](probes/after-p2/keyboard-window.ts), [output](checks/after-p2-keyboard-window-chromium.txt)). `RD-218` rejects a lower field and _OK_ in the field's row, with the reasons. Enter confirms.
+
+**One cheap thing is left,** the plan's [Q5](date-pickers-plan.md#q5--does-the-keyboards-enter-key-say-done-in-a-date-dialog): the keyboard's Enter key can say _done_, because _OK_ is out of view.
+
 ## Run it
 
 ```sh
@@ -63,6 +97,15 @@ First opening, script / first frame in ms, three runs, and the time to make 20 e
 | 20 text fields | 4, 4, 4 | 9, 4, 4 | 6, 5, 5 |
 
 ## For the architect
+
+**Answered 2026-12-25,** by `RD-218`'s second amendment of that day, each with its reason there:
+
+- **The place of the input view** stays as built, and the range picker's `basic` layout gets it too (property 9).
+- **Two long actions** stay one above the other, with the confirm action above. P2 has it below (property 9).
+- **A page with `interactive-widget=resizes-content`:** the supposed defect is real in the three engines, for a window that the probe makes lower itself ([output](checks/after-p2-keyboard-window-chromium.txt)). A docked field stays docked while the user types in it (property 16).
+- **The calendar's growth from its top edge** stays, as the select's menu has it.
+
+What the report said:
 
 - **The place of the input view** is the implementer's. Its top is where the calendar's top is, so the header doesn't jump at the switch, and more of the view is above a keyboard than in the middle. At 412 by 780, _OK_ ends at 392 of 780. At 871 by 361, the text field ends at 68, and _OK_ at 184. So on its side a keyboard may cover _OK_. Enter on the keyboard confirms too.
 - **Two long actions** stand one above the other, which property 17 doesn't mention. The template of the one-date dialog has one element more for it.
