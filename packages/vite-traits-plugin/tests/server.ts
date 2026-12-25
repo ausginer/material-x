@@ -143,3 +143,25 @@ export async function serve(
     await server.close();
   }
 }
+
+/** What module `url` exports in the module runner of a dev server on `dir`. */
+export async function loadOnServer(
+  dir: string,
+  url: string,
+  config: InlineConfig = {},
+): Promise<Readonly<Record<string, unknown>>> {
+  const server = await createServer({
+    root: dir,
+    configFile: false,
+    logLevel: 'silent',
+    plugins: [viteTraitsPlugin()],
+    appType: 'custom',
+    server: { middlewareMode: true, ws: false },
+    ...config,
+  });
+  try {
+    return await server.ssrLoadModule(url);
+  } finally {
+    await server.close();
+  }
+}

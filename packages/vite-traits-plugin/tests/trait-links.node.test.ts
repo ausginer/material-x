@@ -3,6 +3,7 @@ import {
   mkdir,
   mkdtemp,
   readFile,
+  rename,
   rm,
   symlink,
   writeFile,
@@ -13,7 +14,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { rolldown } from 'rolldown';
 import { build as tsdown } from 'tsdown';
-import { build as vite, normalizePath, type InlineConfig } from 'vite';
+import {
+  build as vite,
+  normalizePath,
+  type InlineConfig,
+  type Plugin,
+} from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { viteTraitsPlugin } from '../src/plugin.ts';
 import { FIXTURES, transform } from './helpers.ts';
@@ -23,7 +29,7 @@ import {
   flattened,
   HOSTS as COMPONENT_HOSTS,
 } from './hosts.ts';
-import { importsOf, PAGE, serve, type Served } from './server.ts';
+import { importsOf, loadOnServer, PAGE, serve, type Served } from './server.ts';
 
 /**
  * A component that composes a trait through the package `pkg`, whose trait or
@@ -41,6 +47,11 @@ const entry = (name: string): Readonly<Record<string, string>> => ({
   types: `./${name}.d.ts`,
   default: `./${name}.js`,
 });
+
+/** The one module of a package that only a browser gets. */
+const BROWSER_ONLY = {
+  '.': { types: './index.d.ts', browser: './index.js' },
+};
 
 const HELPER = { './helper.js': './helper.js' };
 
@@ -69,17 +80,21 @@ async function builtTrait(id: string, files: Files): Promise<string> {
   return stripTypeScriptTypes((await transform(id, { files })).code);
 }
 
-/** The source of the trait `Named`, whose method calls `help`. */
-const named = (specifier: string, value: string): string =>
+/** The source of the trait `Named`, whose method gives what it imports. */
+const reading = (imports: string, result: string, value = 'own'): string =>
   `import { trait } from '${COMPOSITION}';
-import { help } from '${specifier}';
+${imports}
 
 @trait
 export class Named {
   static names = ['${value}'];
-  hi() { return help(); }
+  hi() { return ${result}; }
 }
 `;
+
+/** The source of the trait `Named`, whose method calls `help`. */
+const named = (specifier: string, value: string): string =>
+  reading(`import { help } from '${specifier}';`, 'help()', value);
 
 const NAMED_TYPES = `export declare class Named {
   static readonly names: readonly string[];
@@ -103,7 +118,9 @@ export { Named } from './named.js';
 export declare const help: () => string;
 export type DepList = readonly [typeof Named];
 `,
-      'helper.js': `export const help = () => '${version}';\n`,
+      'helper.js': `globalThis.evaluations = (globalThis.evaluations ?? 0) + 1;
+export const help = () => '${version}';
+`,
       'named.js': await builtTrait('/named.js', {
         '/named.js': named('./helper.js', version),
       }),
@@ -156,6 +173,15 @@ const OWN: Row = {
   names: ['own'],
   written: ['dep', 'pkg/index.js'],
 };
+
+/** {@link OWN}, with `source` as the source of `pkg`'s trait. */
+const owning = (source: string): Row => ({
+  ...OWN,
+  files: async () => ({
+    'index.js': await builtTrait('/index.js', { '/index.js': source }),
+    'index.d.ts': NAMED_TYPES,
+  }),
+});
 
 const SPREAD: Row = {
   files: () => ({
@@ -226,13 +252,26 @@ const Composition: Composed<typeof Base, ${list}> = compose(Base);
 export class C extends Composition {${members}}
 `;
 
+/** A page that prints the component, with `imports` for the trait's class. */
+const printing = (imports: string): string =>
+  `${imports}
+import { C } from './component.ts';
+const c = new C();
+console.log(JSON.stringify([c.hi(), C.names, c instanceof Named]));
+`;
+
 /** A project with the component of `row`, and a page that prints it. */
 async function project(
   row: Row,
   layout: Layout,
-  options: Readonly<{ exportsHelper?: boolean; members?: string }> = {},
+  options: Readonly<{
+    exportsHelper?: boolean;
+    members?: string;
+    /** Further files, or others in place of the project's. */
+    files?: Files;
+  }> = {},
 ): Promise<string> {
-  const { exportsHelper = true, members } = options;
+  const { exportsHelper = true, members, files: others } = options;
   const dir = await mkdtemp(join(root, 'case-'));
   const store = 'node_modules/.store';
   const isStrict = layout === 'no dep';
@@ -254,14 +293,11 @@ async function project(
   const files: Files = {
     'package.json': '{ "name": "project", "type": "module" }',
     'index.html': '<script type="module" src="/main.ts"></script>',
-    'main.ts': `import { Named } from 'pkg';
-import { C } from './component.ts';
-const c = new C();
-console.log(JSON.stringify([c.hi(), C.names, c instanceof Named]));
-`,
+    'main.ts': printing("import { Named } from 'pkg';"),
     'component.ts': componentOf(row, members),
     ...packageAt(pkg, await row.files()),
     ...Object.assign({}, ...versions),
+    ...others,
   };
   await Promise.all(
     Object.entries(files).map(async ([name, text]) => {
@@ -293,7 +329,11 @@ async function printed(module: string): Promise<unknown> {
 }
 
 /** Builds `main.ts` of a project into `out/main.js`. */
-type Host = (dir: string, external?: readonly RegExp[]) => Promise<unknown>;
+type Host = (
+  dir: string,
+  external?: readonly RegExp[],
+  plugins?: readonly Plugin[],
+) => Promise<unknown>;
 
 const LIBRARY_HOSTS: Readonly<Record<string, Host>> = {
   rolldown: async (dir, external = []) => {
@@ -342,12 +382,12 @@ const LIBRARY_HOSTS: Readonly<Record<string, Host>> = {
 
 const HOSTS: Readonly<Record<string, Host>> = {
   ...LIBRARY_HOSTS,
-  "Vite's application build": async (dir) =>
+  "Vite's application build": async (dir, _external, plugins = []) =>
     await vite({
       root: dir,
       configFile: false,
       logLevel: 'silent',
-      plugins: viteTraitsPlugin(),
+      plugins: [...plugins, viteTraitsPlugin()],
       build: {
         outDir: join(dir, 'out'),
         minify: false,
@@ -365,8 +405,9 @@ async function builtPage(
   host: Host,
   dir: string,
   external?: readonly RegExp[],
+  plugins?: readonly Plugin[],
 ): Promise<unknown> {
-  await host(dir, external);
+  await host(dir, external, plugins);
 
   return await printed(join(dir, 'out/main.js'));
 }
@@ -475,7 +516,7 @@ describe.each(ROWS)('%s (#1003)', (_, row) => {
 
       expect(page).toEqual(['v2', row.names, true]);
       expect(text).toMatch(/from ["']dep[/"']/u);
-      expect(text).not.toContain('v2');
+      expect(text).not.toMatch(/["']v2["']/u);
     },
   );
 });
@@ -576,6 +617,36 @@ describe('a module that a trait of a package reads (#1003)', () => {
   });
 });
 
+describe('a linked package whose module a trait of pkg reads (#1003)', () => {
+  /** A project whose `dep` is linked from outside `node_modules`. */
+  const linked = async (row: Row, exportsHelper: boolean): Promise<string> => {
+    const dir = await project(row, "pkg's version", { exportsHelper });
+    await rename(join(dir, 'node_modules/dep'), join(dir, 'dep'));
+    await symlink('../dep', join(dir, 'node_modules/dep'), 'dir');
+
+    return dir;
+  };
+
+  it('should be served from the copy that pkg gets', async () => {
+    const dir = await linked(ALIASED, true);
+
+    expect(await servedPage(dir, await serve(dir, PAGE))).toEqual([
+      'v2',
+      ['v2'],
+      true,
+    ]);
+  });
+
+  it('should be served from its file when its exports does not name it and the optimizer excludes pkg', async () => {
+    const { statuses, code } = await serve(await linked(SPREAD, false), PAGE, {
+      optimizeDeps: { exclude: ['pkg'] },
+    });
+
+    expect(statuses).toEqual([200, 200, 200]);
+    expect(importsOf(code)).toContain('/dep/helper.js');
+  });
+});
+
 describe('a specifier that pkg writes (#1003)', () => {
   it.each(
     Object.entries(COMPONENT_HOSTS).filter(
@@ -606,6 +677,44 @@ describe('a specifier that pkg writes (#1003)', () => {
     );
   });
 
+  it('should reach a trait that the list also names by a path, where only a pattern of exports gives it', async () => {
+    const dir = await project(
+      {
+        ...ALIASED,
+        files: () => ({
+          'index.js': REEXPORT,
+          'index.d.ts': `import type { DepList } from 'dep';
+import type { Named } from 'dep/named';
+${REEXPORT}export type List = readonly [...DepList, typeof Named];
+`,
+        }),
+      },
+      "pkg's version",
+      {
+        files: packageAt(
+          'node_modules/dep',
+          {
+            'index.js': "export { Named } from './src/named.js';\n",
+            'index.d.ts': `import type { Named } from './src/named.js';
+export { Named } from './src/named.js';
+export type DepList = readonly [typeof Named];
+`,
+            'src/named.js': await builtTrait('/named.js', {
+              '/named.js': reading('', "'v2'", 'v2'),
+            }),
+            'src/named.d.ts': NAMED_TYPES,
+          },
+          { './*': { types: './src/*.d.ts', default: './src/*.js' } },
+        ),
+      },
+    );
+
+    // The library has its own copy of dep, as it asks for.
+    expect(
+      await builtPage(LIBRARY_HOSTS['rolldown']!, dir, [/^pkg$/u]),
+    ).toEqual(['v2', ['v2'], false]);
+  });
+
   it.each(['[typeof Named, ...List]', '[...List, typeof Named]'])(
     'should not keep the component from a module of a trait that it also names itself, in the list %s',
     async (list) => {
@@ -628,40 +737,39 @@ describe('a specifier that pkg writes (#1003)', () => {
   );
 });
 
-describe('an import with a query in a trait of pkg (#1003)', () => {
-  /** A project whose pkg reads version 2's text, and which has version 1's. */
-  const reading = async (): Promise<string> => {
-    const source = named('dep/text.txt?raw', 'own')
-      .replace('{ help }', 'text')
-      .replace('help()', 'text');
-    const dir = await project(
-      {
-        ...OWN,
-        files: async () => ({
-          'index.js': await builtTrait('/index.js', { '/index.js': source }),
-          'index.d.ts': NAMED_TYPES,
-        }),
-      },
-      'its own version',
-    );
-    await Promise.all([
-      writeFile(join(dir, 'node_modules/dep/text.txt'), 'v1'),
-      writeFile(join(dir, 'node_modules/pkg/node_modules/dep/text.txt'), 'v2'),
-      ...['node_modules/dep', 'node_modules/pkg/node_modules/dep'].map(
-        async (path) => {
-          await writeFile(
-            join(dir, path, 'package.json'),
-            '{ "name": "dep", "version": "1.0.0", "type": "module" }',
-          );
-        },
-      ),
-    ]);
+/** A component whose trait is in another directory of its own package. */
+const IN_PROJECT: Row = {
+  ...OWN,
+  imports: "import type { Named } from './sub/named.ts';",
+};
 
-    return dir;
+/** The trait of {@link IN_PROJECT}, and the page that prints its component. */
+const inProject = (source: string): Files => ({
+  'sub/named.ts': source,
+  'main.ts': printing("import { Named } from './sub/named.ts';"),
+});
+
+describe('an import with a query (#1003)', () => {
+  /** A project whose pkg reads version 2's text, and which has version 1's. */
+  const withTexts = async (): Promise<string> => {
+    const manifest = '{ "name": "dep", "version": "1.0.0", "type": "module" }';
+
+    return await project(
+      owning(reading("import text from 'dep/text.txt?raw';", 'text')),
+      'its own version',
+      {
+        files: {
+          'node_modules/dep/text.txt': 'v1',
+          'node_modules/dep/package.json': manifest,
+          'node_modules/pkg/node_modules/dep/text.txt': 'v2',
+          'node_modules/pkg/node_modules/dep/package.json': manifest,
+        },
+      },
+    );
   };
 
   it("should give the component the text that pkg gets in Vite's application build", async () => {
-    const dir = await reading();
+    const dir = await withTexts();
 
     expect(await builtPage(HOSTS["Vite's application build"]!, dir)).toEqual([
       'v2',
@@ -671,7 +779,7 @@ describe('an import with a query in a trait of pkg (#1003)', () => {
   });
 
   it('should be served from the file that pkg gets', async () => {
-    const { statuses, code } = await serve(await reading(), PAGE);
+    const { statuses, code } = await serve(await withTexts(), PAGE);
 
     expect(statuses).toEqual([200, 200, 200]);
     expect(importsOf(code)).toContainEqual(
@@ -679,5 +787,337 @@ describe('an import with a query in a trait of pkg (#1003)', () => {
         /^\/node_modules\/pkg\/node_modules\/dep\/text\.txt\?.*\braw\b/u,
       ),
     );
+  });
+
+  it("should be kept by a component of the trait's own package", async () => {
+    const dir = await project(IN_PROJECT, "pkg's version", {
+      files: {
+        ...inProject(reading("import text from './text.txt?raw';", 'text')),
+        'sub/text.txt': 'text',
+      },
+    });
+
+    expect(await builtPage(HOSTS["Vite's application build"]!, dir)).toEqual([
+      'text',
+      ['own'],
+      true,
+    ]);
+  });
+});
+
+/** The manifest of `pkg` with `fields`. */
+const manifestOf = (fields: Readonly<Record<string, unknown>>): Files => ({
+  'node_modules/pkg/package.json': JSON.stringify({
+    name: 'pkg',
+    version: '1.0.0',
+    type: 'module',
+    exports: { '.': entry('index') },
+    ...fields,
+  }),
+});
+
+describe('an import that gives a trait no file (#1003)', () => {
+  const { rolldown: library } = LIBRARY_HOSTS;
+  const app = HOSTS["Vite's application build"]!;
+  const PATH = /^(?:node:)?path$/u;
+  const PKG = /^pkg$/u;
+  const BUILT_IN = owning(
+    reading("import { basename } from 'path';", "basename('/a/built-in')"),
+  );
+  const RENAMED = owning(
+    reading("import { basename } from '#n';", "basename('/a/built-in')"),
+  );
+
+  it.each([
+    ['bundles', [PATH]],
+    ['leaves external', [PATH, PKG]],
+  ])(
+    'should give the component the built-in that a trait of a package that the library %s reads',
+    async (_name, external) => {
+      const dir = await project(BUILT_IN, 'no dep');
+
+      expect(await builtPage(library!, dir, external)).toEqual([
+        'built-in',
+        ['own'],
+        true,
+      ]);
+    },
+  );
+
+  it('should give the component the built-in when the project and pkg have two copies of a package of its name', async () => {
+    const dir = await project(BUILT_IN, 'no dep', {
+      files: {
+        ...packageAt('node_modules/path', { 'index.js': '' }),
+        ...packageAt('node_modules/.store/pkg@1/node_modules/path', {
+          'index.js': '',
+        }),
+      },
+    });
+
+    expect(await builtPage(library!, dir, [PATH])).toEqual([
+      'built-in',
+      ['own'],
+      true,
+    ]);
+  });
+
+  it('should give the component the virtual module that the trait reads', async () => {
+    const dir = await project(
+      owning(reading("import { text } from 'virtual:text';", 'text')),
+      'no dep',
+    );
+    const virtual: Plugin = {
+      name: 'virtual',
+      resolveId: (id) => (id === 'virtual:text' ? '\0text' : null),
+      load: (id) => (id === '\0text' ? "export const text = 'virtual';" : null),
+    };
+
+    expect(await builtPage(app, dir, [], [virtual])).toEqual([
+      'virtual',
+      ['own'],
+      true,
+    ]);
+  });
+
+  const OWN_NAME: Files = {
+    'package.json':
+      '{ "name": "project", "type": "module", "imports": { "#n": "./own.js" } }',
+    'own.js': "export const basename = () => 'the project';\n",
+  };
+
+  it.each([
+    ['bundles, and the project has the name too', [PATH], OWN_NAME],
+    [
+      'leaves external, and the project has the name too',
+      [PATH, PKG],
+      OWN_NAME,
+    ],
+    ['bundles', [PATH], {}],
+    ['leaves external', [PATH, PKG], {}],
+  ])(
+    'should fail with trait-unresolved for a name of the imports of a package that the library %s',
+    async (_name, external, files) => {
+      const dir = await project(RENAMED, "pkg's version", {
+        files: { ...manifestOf({ imports: { '#n': 'path' } }), ...files },
+      });
+
+      await expect(library!(dir, external)).rejects.toThrow(
+        /\(trait-unresolved\): .*Named.*, imported from #n,/u,
+      );
+    },
+  );
+
+  it("should fail with trait-unresolved on the dev server for a name of the package's imports", async () => {
+    const dir = await project(RENAMED, "pkg's version", {
+      files: { ...manifestOf({ imports: { '#n': 'path' } }), ...OWN_NAME },
+    });
+    const { statuses, errors } = await serve(dir, PAGE);
+
+    expect(statuses).toEqual([200, 200, 500]);
+    expect(errors).toMatch(/\(trait-unresolved\): .*imported from #n,/u);
+  });
+
+  it("should be kept by a component of the trait's own package for a name of its imports", async () => {
+    const dir = await project(IN_PROJECT, "pkg's version", {
+      files: {
+        ...inProject(
+          reading("import { basename } from '#n';", "basename('/a/built-in')"),
+        ),
+        'package.json':
+          '{ "name": "project", "type": "module", "imports": { "#n": "path" } }',
+      },
+    });
+
+    expect(await builtPage(library!, dir, [PATH])).toEqual([
+      'built-in',
+      ['own'],
+      true,
+    ]);
+  });
+
+  /** A project with `dep`, whose `pkg` gets an empty module in its place. */
+  const withoutDep = async (): Promise<string> =>
+    await project(
+      owning(reading("import dep from 'dep';", 'String(dep)')),
+      "pkg's version",
+      {
+        files: {
+          ...manifestOf({ browser: { dep: false } }),
+          'node_modules/dep/index.js': "export default 'the project';\n",
+        },
+      },
+    );
+
+  it("should not be the project's package where the browser field of the trait's package leaves it out", async () => {
+    await expect(app(await withoutDep())).rejects.toThrow(
+      /\(trait-unresolved\): .*Named.*, imported from dep,/u,
+    );
+  });
+
+  it("should not be served as the project's package, nor registered, where the browser field leaves it out", async () => {
+    const dir = await withoutDep();
+    const served = await serve(dir, PAGE);
+
+    expect(served.statuses).toEqual([200, 200, 500]);
+    expect(served.errors).toMatch(
+      /\(trait-unresolved\): .*imported from dep,/u,
+    );
+    expect(entryPaths(dir, served)).toEqual(
+      new Set(['node_modules/pkg/index.js']),
+    );
+  });
+});
+
+describe('a package that stays external and exports its module only for a browser (#1003)', () => {
+  const browserOnly = (dir: string): Files => ({
+    [`${dir}/package.json`]: JSON.stringify({
+      name: 'dep',
+      version: '1.0.0',
+      type: 'module',
+      exports: BROWSER_ONLY,
+    }),
+  });
+  const { rolldown: library } = LIBRARY_HOSTS;
+
+  it('should fail with trait-unresolved when the project has another version', async () => {
+    const dir = await project(OWN, 'its own version', {
+      files: {
+        ...browserOnly('node_modules/dep'),
+        ...browserOnly('node_modules/pkg/node_modules/dep'),
+      },
+    });
+
+    await expect(library!(dir, [/^dep$/u])).rejects.toThrow(
+      /\(trait-unresolved\): .*Named.*, imported from dep,/u,
+    );
+  });
+
+  it('should be imported by its name when the project has the same version', async () => {
+    const dir = await project(OWN, "pkg's version", {
+      files: browserOnly('node_modules/dep'),
+    });
+    await library!(dir, [/^dep$/u]);
+
+    expect(await readFile(join(dir, 'out/main.js'), 'utf8')).toMatch(
+      /from ["']dep["']/u,
+    );
+  });
+});
+
+describe('traits of two packages with one relative specifier (#1003)', () => {
+  it('should each call the function of their own package', async () => {
+    const other = named('./helper.js', 'other')
+      .replace('Named', 'Other')
+      .replace('hi()', 'ho()');
+    const dir = await project(
+      {
+        ...owning(named('./helper.js', 'own')),
+        imports: `${OWN.imports}\nimport type { Other } from 'other';`,
+        list: '[typeof Named, typeof Other]',
+      },
+      "pkg's version",
+      {
+        files: {
+          'node_modules/pkg/helper.js': "export const help = () => 'pkg';\n",
+          ...packageAt('node_modules/other', {
+            'index.js': await builtTrait('/index.js', { '/index.js': other }),
+            'index.d.ts': NAMED_TYPES.replace('Named', 'Other').replace(
+              'hi()',
+              'ho()',
+            ),
+            'helper.js': "export const help = () => 'other';\n",
+          }),
+          'main.ts': `import { C } from './component.ts';
+const c = new C();
+console.log(JSON.stringify([c.hi(), c.ho()]));
+`,
+        },
+      },
+    );
+
+    expect(await builtPage(LIBRARY_HOSTS['rolldown']!, dir)).toEqual([
+      'pkg',
+      'other',
+    ]);
+  });
+});
+
+describe("a component in Vite's module runner (#1003)", () => {
+  /** What the page's entry gives, and how often it evaluated `dep`'s function. */
+  const loaded = async (
+    dir: string,
+    config?: InlineConfig,
+  ): Promise<readonly [result: unknown, evaluations: number]> => {
+    const counter = globalThis as { evaluations?: number };
+    counter.evaluations = 0;
+    const { result } = await loadOnServer(dir, '/entry.ts', config);
+
+    return [result, counter.evaluations];
+  };
+  const ENTRY: Files = {
+    'entry.ts': `import { Named } from 'pkg';
+import { C } from './component.ts';
+const c = new C();
+export const result = [c.hi(), C.names, c instanceof Named];
+`,
+  };
+
+  it.each(ROWS)(
+    'should share the one instance of the modules of pkg, for %s',
+    async (_name, row) => {
+      const dir = await project(row, "pkg's version", { files: ENTRY });
+
+      expect(await loaded(dir)).toEqual([['v2', row.names, true], 1]);
+    },
+  );
+
+  it.each<readonly [string, InlineConfig['ssr']]>([
+    ['optimizeDeps.include', { optimizeDeps: { include: ['pkg'] } }],
+    ['discovery', { optimizeDeps: { noDiscovery: false } }],
+    ['noExternal for pkg alone', { noExternal: ['pkg'] }],
+  ])(
+    'should share the one instance of the modules of pkg with %s',
+    async (_name, ssr) => {
+      const dir = await project(ALIASED, "pkg's version", { files: ENTRY });
+
+      expect(await loaded(dir, { ssr })).toEqual([['v2', ['v2'], true], 1]);
+    },
+  );
+
+  it.each(
+    ROWS.flatMap(([name, row]) =>
+      DIFFERENT.map((layout) => [name, layout, row] as const),
+    ),
+  )(
+    'should get the version that pkg gets, for %s, when the project has %s',
+    async (_name, layout, row) => {
+      const dir = await project(row, layout, { files: ENTRY });
+
+      expect(await loaded(dir)).toEqual([
+        ['v2', row.names, expect.any(Boolean)],
+        2,
+      ]);
+    },
+  );
+
+  it('should share the one instance of another version than the project has with noExternal for both', async () => {
+    const dir = await project(ALIASED, 'its own version', { files: ENTRY });
+
+    expect(await loaded(dir, { ssr: { noExternal: ['pkg', 'dep'] } })).toEqual([
+      ['v2', ['v2'], true],
+      1,
+    ]);
+  });
+
+  it('should share the one instance of another version from the second start with noExternal and discovery', async () => {
+    const dir = await project(ALIASED, 'its own version', { files: ENTRY });
+    const ssr = {
+      noExternal: true,
+      optimizeDeps: { noDiscovery: false },
+    } as const;
+    // The optimizer finds the module late, and Vite asks for a reload.
+    await expect(loaded(dir, { ssr })).rejects.toThrow('page reload');
+
+    expect(await loaded(dir, { ssr })).toEqual([['v2', ['v2'], true], 1]);
   });
 });

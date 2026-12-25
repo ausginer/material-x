@@ -1,18 +1,113 @@
-# One mutation of packages/vite-traits-plugin/src at a time, and the plugin's whole suite, which had 1029 rows then.
+# One mutation of packages/vite-traits-plugin/src at a time, on the repaired source and all of the plugin's 1089 rows, 2026-12-25.
+# The first six rows that fail are named. The first run of "a package replaces a built-in of its name" failed no row.
+# Its row then got a second copy of the package, and the reading is of that row.
 
-- links followed for every trait member: Tests  2 failed | 1027 passed (1029) | × should be no entry of the optimizer when the component has its own member in place of the one that reads it ; × should fail no library build when the component has its own member in place of the one that reads it
-- dev server asks the host: Tests  2 failed | 1027 passed (1029) | × should compose core's Nameable, whose module reads another of core's ; × should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
-- no outside tracking: Tests  12 failed | 1017 passed (1029) | × should fail with trait-unresolved with rolldown when the library leaves pkg external and has another version of dep ; × should fail with trait-unresolved with tsdown when the library leaves pkg external and has another version of dep
-- an importer in the build does not count: Tests  2 failed | 1027 passed (1029) | × should not keep the component from a module of a trait that it also names itself, in the list [typeof Named, ...List] ; × should not keep the component from a module of a trait that it also names itself, in the list [...List, typeof Named]
-- external by another specifier counts as bundled: Tests  1029 passed (1029) | Tests  1029 passed (1029)
-- external module bundled by the specifier: Tests  1 failed | 1028 passed (1029) | × should fail with trait-unresolved for a listed trait whose module the build doesn't leave out ; Tests  1 failed | 1028 passed (1029)
-- candidate not compared: Tests  71 failed | 958 passed (1029) | × should be imported by its name for a listed trait that its own import map names ; × should be imported by its name for a listed trait that its own import map names
-- candidate never used: Tests  4 failed | 992 passed | 33 skipped (1029) | × should compose core's Nameable, whose module reads another of core's ; × should be written as it is with rolldown when it gives the component the same module
-- path in place of an external specifier: Tests  66 failed | 963 passed (1029) | × should be imported by its name for a trait of a list in the trait's module ; × should be imported by its name for a trait of a list in another module
-- a listed specifier kept whoever writes it: Tests  37 failed | 992 passed (1029) | × should be imported by its name for a listed trait that its own import map names ; × should be imported by its name for a listed trait that its own import map names
-- no entry for a linked module: Tests  22 failed | 1007 passed (1029) | × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has ; × should link a trait that the module of the package's tuple alias declares to the copy
-- an entry for a query: Tests  1 failed | 1028 passed (1029) | × should be served from the file that pkg gets ; Tests  1 failed | 1028 passed (1029)
-- no query on a path: Tests  2 failed | 1027 passed (1029) | × should give the component the text that pkg gets in Vite's application build ; × should be served from the file that pkg gets
+the component of a server gets no specifier (reviewer-1): 7 failed, 1082 passed
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep that pkg's list names
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for pkg's trait that calls a function of dep
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep's list, which pkg's list spreads
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep that pkg's trait composes
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with optimizeDeps.include
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with discovery
+only an environment without an optimizer counts as a server: 2 failed, 1087 passed
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with optimizeDeps.include
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with discovery
+no other specifier of the package for a server: 1 failed, 1088 passed
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep's list, which pkg's list spreads
+a path in place of the entry on a server: 1 failed, 1088 passed
+    a component in Vite's module runner (#1003) should share the one instance of another version from the second start with noExternal and discovery
+a name of a package's imports is kept (reviewer-2): 5 failed, 1084 passed
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library bundles, and the project has the name too
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library leaves external, and the project has the name too
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library bundles
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library leaves external
+    an import that gives a trait no file (#1003) should fail with trait-unresolved on the dev server for a name of the package's imports
+a name of the component's own package's imports is refused: 6 failed, 1083 passed
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library bundles, and the project has the name too
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library leaves external, and the project has the name too
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library bundles
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library leaves external
+    an import that gives a trait no file (#1003) should fail with trait-unresolved on the dev server for a name of the package's imports
+    an import that gives a trait no file (#1003) should be kept by a component of the trait's own package for a name of its imports
+a specifier with no file is kept though it gives the component one: 2 failed, 1087 passed
+    an import that gives a trait no file (#1003) should not be the project's package where the browser field of the trait's package leaves it out
+    an import that gives a trait no file (#1003) should not be served as the project's package, nor registered, where the browser field leaves it out
+the component's file is found through the host on the dev server: 1 failed, 1088 passed
+    an import that gives a trait no file (#1003) should not be served as the project's package, nor registered, where the browser field leaves it out
+no file for a package that exports only for a browser: 1 failed, 1088 passed
+    a package that stays external and exports its module only for a browser (#1003) should fail with trait-unresolved when the project has another version
+a package replaces a built-in of its name: 0 failed, 1089 passed
 
-# The one that no row caught removed the condition "the host bundles what the candidate gives" for a module that the build bundles.
-# It is redundant: the id of what the host leaves external isn't the file's path in these builds. The condition is removed.
+an error of the resolver is not caught: 11 failed, 1078 passed
+    an installed package that a build with Vite leaves external (#995) should be imported by the subpath that exports gives a listed trait's module
+    an installed package that a build with Vite leaves external (#995) should fail with trait-unresolved for a listed trait of another installed copy
+    an installed package that a build with Vite leaves external (#995) should fail with trait-unresolved for a listed trait whose module exports doesn't name
+    an installed package that a build with Vite leaves external (#995) should not be said to give a listed trait's module by no specifier when a pattern of exports does
+    pkg's trait that calls a function of dep (#1003) should fail with trait-unresolved with Vite's library build when the library leaves pkg external and has its own version
+    a trait's module that the exports of its package doesn't name (#1003) should be bundled with Vite's library build when the project has its own version
+the copy of a linked package is not seen: 1 failed, 1088 passed
+    a linked package whose module a trait of pkg reads (#1003) should be served from the copy that pkg gets
+external by another specifier counts: 2 failed, 1087 passed
+    a package that a build leaves external in part (#995) should fail with trait-unresolved for a listed trait whose module the build doesn't leave out
+    a specifier that pkg writes (#1003) should not take the component out of the build for a module that the build bundles
+the links are remembered by the specifier alone (reviewer-4): 2 failed, 1087 passed
+    a trait of dep that pkg's list names (#1003) should be imported from dep, with no copy of its modules, with rolldown when the library leaves dep external and has pkg's version
+    traits of two packages with one relative specifier (#1003) should each call the function of their own package
+an import with no file fails (reviewer-4): 5 failed, 1084 passed
+    an import that gives a trait no file (#1003) should give the component the built-in that a trait of a package that the library bundles reads
+    an import that gives a trait no file (#1003) should give the component the built-in that a trait of a package that the library leaves external reads
+    an import that gives a trait no file (#1003) should give the component the built-in when the project has a package of its name
+    an import that gives a trait no file (#1003) should give the component the virtual module that the trait reads
+    an import that gives a trait no file (#1003) should be kept by a component of the trait's own package for a name of its imports
+no query in the own package (reviewer-4): 1 failed, 1088 passed
+    an import with a query (#1003) should be kept by a component of the trait's own package
+no specifier of a module that the build bundles (reviewer-4): 1 failed, 1088 passed
+    a specifier that pkg writes (#1003) should reach a trait that the list also names by a path, where only a pattern of exports gives it
+links followed for every member: 2 failed, 1087 passed
+    a module that a trait of a package reads (#1003) should be no entry of the optimizer when the component has its own member in place of the one that reads it
+    a module that a trait of a package reads (#1003) should fail no library build when the component has its own member in place of the one that reads it
+an importer in the build does not count: 2 failed, 1087 passed
+    a specifier that pkg writes (#1003) should not keep the component from a module of a trait that it also names itself, in the list [typeof Named, ...List]
+    a specifier that pkg writes (#1003) should not keep the component from a module of a trait that it also names itself, in the list [...List, typeof Named]
+no outside tracking: 24 failed, 1065 passed
+    a trait of dep that pkg's list names (#1003) should fail with trait-unresolved with rolldown when the library leaves pkg external and has its own version
+    a trait of dep that pkg's list names (#1003) should fail with trait-unresolved with rolldown when the library leaves pkg external and has no dep
+    a trait of dep that pkg's list names (#1003) should fail with trait-unresolved with tsdown when the library leaves pkg external and has its own version
+    a trait of dep that pkg's list names (#1003) should fail with trait-unresolved with tsdown when the library leaves pkg external and has no dep
+    a trait of dep that pkg's list names (#1003) should fail with trait-unresolved with Vite's library build when the library leaves pkg external and has its own version
+    a trait of dep that pkg's list names (#1003) should fail with trait-unresolved with Vite's library build when the library leaves pkg external and has no dep
+an entry for a query: 1 failed, 1088 passed
+    an import with a query (#1003) should be served from the file that pkg gets
+no query on a path: 2 failed, 1087 passed
+    an import with a query (#1003) should give the component the text that pkg gets in Vite's application build
+    an import with a query (#1003) should be served from the file that pkg gets
+a package replaces a built-in of its name: 1 failed, 1088 passed
+    an import that gives a trait no file (#1003) should give the component the built-in when the project and pkg have two copies of a package of its name
+the browser's file is found for the package and not for the component: 2 failed, 1087 passed
+    pkg's trait that calls a function of dep (#1003) should be imported from dep, with no copy of its modules, with Vite's library build when the library leaves dep external and has pkg's version
+    a package that stays external and exports its module only for a browser (#1003) should be imported by its name when the project has the same version
+
+# Two readings name a row "should be imported from dep, with no copy of its modules" that their mutation doesn't change: the links remembered by the
+# specifier alone, and the browser's file. The row failed when the random name of its directory had "v2" in it. It is repaired: with "v2" put in
+# the directory's name, 8 rows failed before and none after, and all 12 fail when the plugin always links by the path.
+
+# The 36 rows of the revision with the source of b2b2df714: 17 fail.
+    a linked package whose module a trait of pkg reads (#1003) should be served from its file when its exports does not name it and the optimizer excludes pkg
+    an import that gives a trait no file (#1003) should give the component the built-in when the project and pkg have two copies of a package of its name
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library bundles, and the project has the name too
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library leaves external, and the project has the name too
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library bundles
+    an import that gives a trait no file (#1003) should fail with trait-unresolved for a name of the imports of a package that the library leaves external
+    an import that gives a trait no file (#1003) should fail with trait-unresolved on the dev server for a name of the package's imports
+    an import that gives a trait no file (#1003) should not be the project's package where the browser field of the trait's package leaves it out
+    an import that gives a trait no file (#1003) should not be served as the project's package, nor registered, where the browser field leaves it out
+    a package that stays external and exports its module only for a browser (#1003) should fail with trait-unresolved when the project has another version
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep that pkg's list names
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for pkg's trait that calls a function of dep
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep's list, which pkg's list spreads
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg, for a trait of dep that pkg's trait composes
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with optimizeDeps.include
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with discovery
+    a component in Vite's module runner (#1003) should share the one instance of the modules of pkg with noExternal for pkg alone
+
+# All rows with the source of c491047ec: 134 fail, 955 pass.

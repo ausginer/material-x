@@ -594,10 +594,16 @@ export interface ModuleLoader {
    */
   bundledSpecifier(id: string): string | null;
   /**
+   * The file that `specifier` gives in module `importer`, and `null` for a
+   * module that isn't a file, such as a built-in or a virtual one, and for none.
+   * Unlike {@link resolve}, it never makes a dev server bundle the module.
+   */
+  fileOf(specifier: string, importer: string): Promise<string | null>;
+  /**
    * Whether `specifier` in module `importer` gives module `id` as the build has
    * it: from outside the build when the build leaves `id` external, and
-   * otherwise bundled. On a dev server, `false` for a module that the host can
-   * bundle, because the host would bundle what the specifier gives.
+   * otherwise bundled. On a dev server's page, `false` for a module that the
+   * host can bundle, because the host would bundle what the specifier gives.
    */
   gives(specifier: string, id: string, importer: string): Promise<boolean>;
   /**
@@ -607,8 +613,16 @@ export interface ModuleLoader {
    */
   isExternal(id: string): boolean;
   /**
-   * A specifier that {@link gives} module `id`, for which {@link isExternal}
-   * holds, in module `importer`. `null` when no specifier of its package does.
+   * Whether module `id` is of an installed package and a server runs the
+   * modules of the dev server. Vite's module runner leaves to the server's own
+   * loader only what an import names by its package, so the path of such a
+   * module can give a second instance of it.
    */
-  externalSpecifier(id: string, importer: string): Promise<string | null>;
+  isServerLoaded(id: string): boolean;
+  /**
+   * A specifier of module `id`'s package that {@link gives} it in module
+   * `importer`, or another one that the loader resolved to it. `null` when none
+   * does.
+   */
+  packageSpecifier(id: string, importer: string): Promise<string | null>;
 }

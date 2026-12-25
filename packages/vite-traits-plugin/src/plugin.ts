@@ -68,6 +68,9 @@ import {
 } from './syntax.ts';
 import { typesResolver } from './types-resolver.ts';
 
+/** A module of an installed package. */
+const IN_NODE_MODULES = /[\\/]node_modules[\\/]/u;
+
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
 
@@ -427,7 +430,9 @@ function hostLoader(
   // The specifiers, other than paths, that the loader resolved to each module
   // outside the build.
   const specifiers = new Map<string, Set<string>>();
-  let resolver: ResolverFactory | undefined;
+  let resolvers: readonly ResolverFactory[] | undefined;
+  const isOnServer =
+    isServed(context) && context.environment.config.consumer === 'server';
   const resolveTypes = typesResolver();
 
   // Vite writes its ids with `/` on Windows too, and rolldown writes the
@@ -436,12 +441,25 @@ function hostLoader(
     isVite(context) ? path.replaceAll(sep, '/') : path;
 
   // The file that Node gives an import, for a package that the build leaves
-  // external.
+  // external, or else the one for a browser, which Node has no condition for. A
+  // package with the name of a built-in never replaces it.
   const installed = (specifier: string, importer: string): string | null => {
-    resolver ??= new ResolverFactory({ conditionNames: ['node', 'import'] });
-    const { path } = resolver.sync(resolve(dirname(importer)), specifier);
+    resolvers ??= ['node', 'browser'].map(
+      (platform) =>
+        new ResolverFactory({
+          conditionNames: [platform, 'import'],
+          builtinModules: true,
+        }),
+    );
+    const dir = resolve(dirname(importer));
+    for (const resolver of resolvers) {
+      const { path } = resolver.sync(dir, specifier);
+      if (path) {
+        return asHost(path);
+      }
+    }
 
-    return path ? asHost(path) : null;
+    return null;
   };
 
   // The file that the optimizer bundles for an import, found without the host.
@@ -463,35 +481,51 @@ function hostLoader(
     }
   };
 
+  // The module that an import gives, and whether the build leaves it out. A dev
+  // server's host registers a package's module that it resolves with the
+  // optimizer, so it isn't asked.
+  const find = async (
+    specifier: string,
+    importer: string,
+  ): Promise<Readonly<{ file?: string | null; isOut?: boolean }>> => {
+    try {
+      if (isServed(context)) {
+        return { file: await bundledFile(specifier, importer) };
+      }
+      const resolved = await context.resolve(specifier, importer, {
+        skipSelf: true,
+      });
+
+      return resolved?.external
+        ? { file: installed(specifier, importer), isOut: true }
+        : { file: resolved?.id.split('?', 1)[0] };
+    } catch {
+      // Vite throws for a subpath that `exports` doesn't name.
+      return {};
+    }
+  };
+
+  const isServerLoaded = (id: string): boolean =>
+    isOnServer && IN_NODE_MODULES.test(id);
+
   const gives = async (
     specifier: string,
     id: string,
     importer: string,
   ): Promise<boolean> => {
-    if (isServed(context)) {
-      // The host registers a package's module that it resolves with the
-      // optimizer, so it isn't asked. It serves a module outside `node_modules`
-      // from its own file by every specifier.
-      return (
-        !/[\\/]node_modules[\\/]/u.test(id) &&
-        (await bundledFile(specifier, importer)) === id
-      );
-    }
-    if (external.has(id) && installed(specifier, importer) !== id) {
+    // The host of a page serves a module outside `node_modules` that has no copy
+    // from its own file by every specifier.
+    if (
+      isServed(context) &&
+      !isServerLoaded(id) &&
+      (bundled.has(id) || IN_NODE_MODULES.test(id))
+    ) {
       return false;
     }
-    let resolved: Awaited<ReturnType<PluginContext['resolve']>>;
-    try {
-      resolved = await context.resolve(specifier, importer, { skipSelf: true });
-    } catch {
-      // Vite throws for a subpath that `exports` doesn't name.
-      return false;
-    }
+    const { file, isOut = false } = await find(specifier, importer);
 
     // The host can bundle a module by one specifier and leave it out by another.
-    return external.has(id)
-      ? Boolean(resolved?.external)
-      : resolved?.id.split('?', 1)[0] === id;
+    return file === id && isOut === external.has(id);
   };
 
   const loadDeclared = async (id: string): Promise<string> =>
@@ -581,11 +615,17 @@ function hostLoader(
 
       return path && asHost(path);
     },
+    fileOf: async (specifier, importer) => {
+      const { file } = await find(specifier, importer);
+
+      return file && isAbsolute(file) ? file : null;
+    },
     gives,
     isExternal,
+    isServerLoaded,
     // A specifier that the loader resolved can be one that only the module that
     // has it can use, so each candidate is resolved from the importer.
-    externalSpecifier: async (id, importer) => {
+    packageSpecifier: async (id, importer) => {
       const candidates = [...(specifiers.get(id) ?? [])];
       const found = await packageOf({ loadDeclared }, id);
       if (found) {

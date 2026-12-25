@@ -64,10 +64,13 @@ export function loader(
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     resolveTypes: typesResolver(),
     bundledSpecifier: () => null,
+    fileOf: async (specifier, importer) =>
+      await host.resolve(specifier, importer),
     gives: async (specifier, id, importer) =>
       (await host.resolve(specifier, importer)) === id,
     isExternal: () => false,
-    externalSpecifier: () => Promise.resolve(null),
+    isServerLoaded: () => false,
+    packageSpecifier: () => Promise.resolve(null),
   };
 
   return host;

@@ -160,10 +160,11 @@ function pathSpecifier(r: Resolver, id: string): string {
 
 /**
  * The specifier that gives the consumer module `id` itself, and not another
- * version of it: the name of the host's bundled copy when it serves the module
- * from one, `candidate` when it gives the module, the package's own specifier
- * for a module that the build doesn't bundle, and otherwise its path. `null`
- * when no specifier gives a module that the build doesn't bundle.
+ * version of it: `candidate` when it gives the module, the package's own
+ * specifier for a module that the build doesn't bundle or that a server loads,
+ * the name of the host's bundled copy when it serves the module from one, and
+ * otherwise its path. `null` when no specifier gives a module that the build
+ * doesn't bundle.
  *
  * @param query - The query that the import has. The host makes a module of its
  *   own for one, from the package's file.
@@ -174,17 +175,46 @@ async function moduleSpecifier(
   candidate: string | null,
   query = '',
 ): Promise<string | null> {
-  const bundled = query ? null : r.loader.bundledSpecifier(id);
-  if (bundled) {
-    return bundled;
-  }
-  if (candidate && (await r.loader.gives(candidate, id, r.consumerId))) {
+  const { loader, consumerId } = r;
+  if (candidate && (await loader.gives(candidate, id, consumerId))) {
     return candidate;
   }
+  const isExternal = loader.isExternal(id);
+  if (!query && (isExternal || loader.isServerLoaded(id))) {
+    const found = await loader.packageSpecifier(id, consumerId);
+    if (found) {
+      return found;
+    }
+  }
+  if (isExternal) {
+    return null;
+  }
 
-  return r.loader.isExternal(id)
-    ? await r.loader.externalSpecifier(id, r.consumerId)
-    : pathSpecifier(r, id) + query;
+  return (
+    (query ? null : loader.bundledSpecifier(id)) ?? pathSpecifier(r, id) + query
+  );
+}
+
+/**
+ * Whether `specifier`, which gives module `writer` no file, names the same
+ * module in the consumer, as the name of a built-in or of a virtual module does.
+ * A name of a package's own `imports` means nothing in another package, and a
+ * specifier that gives the consumer a file names another module there.
+ */
+async function isSharedName(
+  r: Resolver,
+  specifier: string,
+  writer: string,
+): Promise<boolean> {
+  if (specifier.startsWith('#')) {
+    const [own, other] = await Promise.all(
+      [r.consumerId, writer].map(async (id) => await packageOf(r.loader, id)),
+    );
+
+    return own?.dir === other?.dir;
+  }
+
+  return (await r.loader.fileOf(specifier, r.consumerId)) === null;
 }
 
 /**
@@ -243,9 +273,9 @@ async function findImport(
   const query = queryOf(specifier);
   const id = await r.loader.resolve(specifier, writer);
   if (!id) {
-    // A module that isn't a file, such as a built-in or a virtual one, has one
-    // name in every module.
-    return isRelative ? null : specifier;
+    return !isRelative && (await isSharedName(r, specifier, writer))
+      ? specifier
+      : null;
   }
   if (!isRelative) {
     return await moduleSpecifier(r, id, specifier, query);
