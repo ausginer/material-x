@@ -4,12 +4,12 @@ import { draggable, type Drag } from '@ydinjs/drag/draggable.js';
 
 /**
  * The speed, in CSS pixels per millisecond, above which a release is a fling:
- * it expands or collapses the sheet whatever height it is at, and a downward
- * fling below the collapsed height requests the modal sheet's close.
+ * upward, it expands the sheet from any height; downward, it collapses the
+ * sheet, or requests the modal sheet's close below the collapsed height.
  */
 const FLING_SPEED = 0.5;
 
-/** The time, in milliseconds, over which the pointer's speed is a mean. */
+/** The time, in milliseconds, whose last moves give a release its speed. */
 const SPEED_WINDOW = 50;
 
 /** The time, in milliseconds, that a pointer rests before it has no speed. */
@@ -54,10 +54,8 @@ export function useHeights(
       expand(wasExpanded);
       dialog.classList.replace('measuring', 'dragging');
 
-      // The last move, and the speed at it.
-      let lastY = drag.y;
-      let lastTime = drag.timeStamp;
-      let speed = 0;
+      // The moves of the last `SPEED_WINDOW`, up to the latest one.
+      const moves: Array<Readonly<{ y: number; time: number }>> = [];
 
       drag.use(() => {
         dialog.classList.remove('dragging');
@@ -65,6 +63,12 @@ export function useHeights(
       });
 
       const follow = () => {
+        moves.push({ y: drag.y, time: drag.timeStamp });
+
+        while (drag.timeStamp - moves[0]!.time > SPEED_WINDOW) {
+          moves.shift();
+        }
+
         dialog.style.setProperty(
           '--_drag-height',
           `${Math.max(0, startHeight + drag.originY - drag.y)}px`,
@@ -74,48 +78,40 @@ export function useHeights(
       return {
         // The sample that activates reaches `start` and not `move`.
         start: follow,
-        move() {
-          const elapsed = drag.timeStamp - lastTime;
-
-          // Moves of one time have no speed between them.
-          if (elapsed > 0) {
-            speed +=
-              ((drag.y - lastY) / elapsed - speed) *
-              Math.min(1, elapsed / SPEED_WINDOW);
-            lastY = drag.y;
-            lastTime = drag.timeStamp;
-          }
-
-          follow();
-        },
-        drop() {
-          if (drag.timeStamp - lastTime > REST) {
-            speed = 0;
-          }
-
-          return null;
-        },
-        // Runs before the drag's height is removed.
+        move: follow,
+        // Runs before the drag's height is removed. With no `drop`, a release is
+        // the outcome `skipped`.
         settle(outcome) {
           const isReleased = outcome.type === 'skipped';
 
           // Escape returns the sheet to the height that it had, and a closing
-          // has collapsed it.
+          // has collapsed it. The user of a sheet that isn't drawn, as with
+          // `hidden` on the host, chose no height.
           if (
-            !isReleased &&
-            !(outcome.type === 'canceled' && outcome.origin === 'interrupted')
+            (!isReleased &&
+              !(
+                outcome.type === 'canceled' && outcome.origin === 'interrupted'
+              )) ||
+            !dialog.checkVisibility()
           ) {
             return;
           }
 
           const current = height();
-          const fling = isReleased ? speed : 0;
+          const last = moves.at(-1)!;
+          const elapsed = last.time - moves[0]!.time;
+          // One move, or moves of one time, have no speed.
+          const speed =
+            isReleased && elapsed > 0 && drag.timeStamp - last.time <= REST
+              ? (last.y - moves[0]!.y) / elapsed
+              : 0;
 
           if (
             isReleased &&
+            speed >= -FLING_SPEED &&
             dialog.matches(':modal') &&
             current < collapsedHeight &&
-            (current < collapsedHeight / 2 || fling > FLING_SPEED)
+            (current < collapsedHeight / 2 || speed > FLING_SPEED)
           ) {
             dialog.requestClose();
           }
@@ -124,8 +120,8 @@ export function useHeights(
           // which a drag doesn't change. Under a pixel is rounding.
           if (dialog.open && expandedHeight - collapsedHeight >= 1) {
             change(
-              fling < -FLING_SPEED ||
-                (fling <= FLING_SPEED &&
+              speed < -FLING_SPEED ||
+                (speed <= FLING_SPEED &&
                   expandedHeight - current < current - collapsedHeight),
             );
           }

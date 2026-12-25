@@ -193,7 +193,7 @@ With `handle`, the sheet draws a handle above its content. Give it a name in `ha
 
 - A press on the handle, Enter or Space expands the sheet or collapses it.
 - A drag of the handle changes the height. On release, the sheet settles at the nearer height, or at the one that a fast release points to. Escape during the drag returns it to the height that it had.
-- On a modal sheet, a release far below the collapsed height, or a fast one downward from below it, requests the close. If the page prevents `cancel`, the sheet settles collapsed.
+- On a modal sheet, a release far below the collapsed height, or a fast one downward from below it, requests the close. If the page prevents `cancel`, the sheet settles collapsed. A fast release upward doesn't request it: it expands the sheet from any height.
 - A drag of the content scrolls the content and doesn't move the sheet.
 
 ### `expanded`
@@ -226,6 +226,7 @@ The sheet is as wide as the window, up to 640px, and centered. In a wider window
 <Source code={focusSnippet} language="js" />
 
 - A close request fires `cancel`, which the page may prevent to keep the sheet open, and then closes the sheet. `requestClose(value)` is one, on either variant. `close(value)` closes the sheet at once, without `cancel`.
+- A file input in the sheet fires a `cancel` of its own when the user dismisses its picker. It bubbles to the sheet and closes nothing, so check that the event's `target` is the sheet.
 - Each time the sheet closes, focus returns to the element that had it when the sheet opened, and the sheet fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` otherwise.
 - The closed sheet then slides out. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
 - `open` reads whether the sheet is open. `hidden` hides an open sheet, and doesn't close it.

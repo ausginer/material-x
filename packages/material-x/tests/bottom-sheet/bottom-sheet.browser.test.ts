@@ -437,6 +437,24 @@ describe('mx-bottom-sheet modal sheet (B8)', () => {
     expect([sheet.host.open, sheet.events]).toEqual([true, ['cancel']]);
   });
 
+  it.each(['cancel', 'close'])(
+    'should fire no %s of its own for one that bubbles from a slotted element, and stay open',
+    async (type) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      const sheet = await createSheet({ content: [input] });
+      const targets: unknown[] = [];
+      sheet.host.addEventListener(type, ({ target }) => {
+        targets.push(target);
+      });
+      await open(sheet, true);
+      // A file input fires such a `cancel` when the user dismisses its picker.
+      input.dispatchEvent(new Event(type, { bubbles: true }));
+
+      expect([sheet.host.open, targets]).toEqual([true, [input]]);
+    },
+  );
+
   it('should stay open on a click on its own box', async () => {
     const sheet = await createSheet();
     await open(sheet, true);

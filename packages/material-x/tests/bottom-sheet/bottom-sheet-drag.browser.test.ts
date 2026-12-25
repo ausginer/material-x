@@ -3,7 +3,7 @@
  * `.plan/bottom-sheets-1/bottom-sheets-plan.md`. The window is 412px by 800px,
  * where a long sheet is 400px tall collapsed and 728px expanded.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import {
@@ -20,6 +20,9 @@ import {
 
 const X = WINDOW.width / 2;
 
+/** The time between two moves, in milliseconds. */
+const MOVE_TIME = 16;
+
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
   scrollTo(0, 0);
@@ -34,16 +37,46 @@ async function press({ handle }: Sheet): Promise<number> {
   return y;
 }
 
-/** Moves the held pointer from `from` by `distance`, 4px in each frame. */
-async function moveSlowly(from: number, distance: number): Promise<void> {
-  const steps = Math.abs(distance) / 4;
+/** `count` moves that travel `distance` together. */
+function moves(count: number, distance: number): readonly number[] {
+  return Array.from({ length: count }, () => distance / count);
+}
 
-  for (let step = 1; step <= steps; step += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- one move in each frame
-    await commands.pointerMove(X, from + (distance * step) / steps, 1);
-    // oxlint-disable-next-line no-await-in-loop -- one move in each frame
-    await nextFrame();
+/** The distance of a move at `speed`, in px/ms, in the time of one move. */
+function at(speed: number): number {
+  return speed * MOVE_TIME;
+}
+
+/**
+ * Moves the held pointer from `from` by each of `distances`, and releases it.
+ * The events' own times are fixed, because the driver's vary with the machine's
+ * load: the first move comes after a rest, the others `MOVE_TIME` apart, and
+ * the release right after the last.
+ */
+async function moveAndRelease(
+  from: number,
+  distances: readonly number[],
+): Promise<void> {
+  const timeStamp = vi.spyOn(Event.prototype, 'timeStamp', 'get');
+  let time = performance.now() + 200;
+  let y = from;
+
+  try {
+    for (const distance of distances) {
+      time += MOVE_TIME;
+      y += distance;
+      timeStamp.mockReturnValue(time);
+      // oxlint-disable-next-line no-await-in-loop -- one move at a time
+      await commands.pointerMove(X, y, 1);
+    }
+
+    timeStamp.mockReturnValue(time + MOVE_TIME / 2);
+    await commands.pointerRelease();
+  } finally {
+    timeStamp.mockRestore();
   }
+
+  await nextFrame();
 }
 
 /** Drags the handle by `distance`, slowly or in two moves, and releases it. */
@@ -52,16 +85,33 @@ async function drag(
   distance: number,
   speed: 'slow' | 'fast',
 ): Promise<void> {
-  const y = await press(sheet);
+  await moveAndRelease(
+    await press(sheet),
+    moves(speed === 'slow' ? Math.ceil(Math.abs(distance) / 4) : 2, distance),
+  );
+}
 
-  if (speed === 'slow') {
-    await moveSlowly(y, distance);
-  } else {
-    await commands.pointerMove(X, y + distance, 2);
-  }
+/**
+ * Follows the next press on the handle, and gives what interrupts it as the
+ * platform does. No driver interrupts a mouse.
+ */
+function interruption({ handle }: Sheet): () => void {
+  let press: PointerEvent;
+  handle.addEventListener('pointerdown', (event) => {
+    press = event;
+  });
 
-  await commands.pointerRelease();
-  await nextFrame();
+  return () => {
+    handle.dispatchEvent(
+      new PointerEvent('pointercancel', {
+        bubbles: true,
+        composed: true,
+        pointerId: press.pointerId,
+        pointerType: press.pointerType,
+        isPrimary: true,
+      }),
+    );
+  };
 }
 
 /** What the sheet is once a release has settled. */
@@ -170,6 +220,122 @@ describe('mx-bottom-sheet drag (B12)', () => {
       expect(await settled(sheet)).toEqual(expected);
     },
   );
+
+  describe('on a flick', () => {
+    const SLOW_DRAG = moves(20, 20 * at(0.1));
+
+    it.each<
+      readonly [flick: string, distances: readonly number[], expected: unknown]
+    >([
+      [
+        'two moves up at 0.8px/ms',
+        moves(2, -2 * at(0.8)),
+        [EXPANDED, true, ['change']],
+      ],
+      ['two moves down at 0.8px/ms', moves(2, 2 * at(0.8)), CLOSED],
+      [
+        'four moves up at 0.6px/ms after a slow drag',
+        [...SLOW_DRAG, ...moves(4, -4 * at(0.6))],
+        [EXPANDED, true, ['change']],
+      ],
+      [
+        'four moves down at 0.6px/ms after a slow drag',
+        [...SLOW_DRAG, ...moves(4, 4 * at(0.6))],
+        CLOSED,
+      ],
+      [
+        'eight moves up at 0.4px/ms',
+        moves(8, -8 * at(0.4)),
+        [COLLAPSED, false, []],
+      ],
+      [
+        'eight moves down at 0.4px/ms',
+        moves(8, 8 * at(0.4)),
+        [COLLAPSED, false, []],
+      ],
+    ])(
+      'should settle a collapsed modal sheet by the speed of %s',
+      async (_flick, distances, expected) => {
+        const sheet = await createSheet();
+        await open(sheet, true);
+        await moveAndRelease(await press(sheet), distances);
+
+        expect(await settled(sheet)).toEqual(expected);
+      },
+    );
+  });
+
+  it('should give a drag of one move no speed', async () => {
+    const sheet = await createSheet();
+    await open(sheet, true, true);
+    await moveAndRelease(await press(sheet), [100]);
+
+    expect(await settled(sheet)).toEqual([EXPANDED, true, []]);
+  });
+
+  it('should expand a modal sheet thrown back up from below half its collapsed height, with no cancel', async () => {
+    const sheet = await createSheet();
+    await open(sheet, true);
+    const y = await press(sheet);
+    await commands.pointerMove(X, y + 300, 4);
+    await moveAndRelease(y + 300, moves(2, -80));
+
+    expect(await settled(sheet)).toEqual([EXPANDED, true, ['change']]);
+  });
+
+  it('should keep a modal sheet of one height open when it is thrown back up from below half of it', async () => {
+    const sheet = await createSheet({ blockSize: 100 });
+    await open(sheet, true);
+    const { height } = boxOf(sheet);
+    const y = await press(sheet);
+    await commands.pointerMove(X, y + 140, 4);
+    await moveAndRelease(y + 140, moves(2, -40));
+
+    expect(await settled(sheet)).toEqual([height, false, []]);
+  });
+
+  it.each([
+    ['up by 200px', -200, [EXPANDED, true, ['change']]],
+    ['down by 300px', 300, [COLLAPSED, false, []]],
+  ])(
+    'should settle a collapsed modal sheet at the nearer height when its drag %s is interrupted',
+    async (_drag, distance, expected) => {
+      const sheet = await createSheet();
+      await open(sheet, true);
+      const interrupt = interruption(sheet);
+      const y = await press(sheet);
+      await commands.pointerMove(X, y + distance, 4);
+      interrupt();
+
+      expect(await settled(sheet)).toEqual(expected);
+    },
+  );
+
+  it('should change nothing at the release of a sheet hidden during the drag', async () => {
+    const sheet = await createSheet();
+    await open(sheet, true);
+    const y = await press(sheet);
+    await commands.pointerMove(X, y - 200, 4);
+    sheet.host.hidden = true;
+    await commands.pointerRelease();
+    await nextFrame();
+    sheet.host.hidden = false;
+
+    expect(await settled(sheet)).toEqual([COLLAPSED, false, []]);
+  });
+
+  it('should change nothing at the interruption of a hidden sheet’s drag', async () => {
+    const sheet = await createSheet();
+    await open(sheet, true, true);
+    const interrupt = interruption(sheet);
+    const y = await press(sheet);
+    await commands.pointerMove(X, y + 300, 4);
+    sheet.host.hidden = true;
+    interrupt();
+    sheet.host.hidden = false;
+
+    expect(await settled(sheet)).toEqual([EXPANDED, true, []]);
+  });
 
   it('should have no speed when the pointer rests before its release', async () => {
     const sheet = await createSheet();
