@@ -22,6 +22,8 @@ In each of Chromium, Firefox and WebKit, the behavior and the visual-contract ro
 3. **The site's snapshot will refuse a page with a described anchor.** `findChanges` passes the empty ARIA attribute that a reference leaves (`RD-181` property 1), and not `data-mx-described`. By its source, a page of the site with such a tooltip fails the build. No page has one now, because the playground was the only tooltip.
 4. **A button copied alone, and an empty list in the same task:** a page that inserts the copy in a tooltip and sets the empty list at once still gets the text, because the tooltip reads its slot just after the task's code. Property 12 names the write before the insertion alone. The pages say that the page sets the list in a later task. A copy of the whole tooltip keeps the list in both cases (read in Chromium).
 
+**Ruled 2026-12-25 by the architect:** 1 and 4 by the seventeenth amendment of [`repo:RD-155`](../decisions/RD-155.md), with the code and the pages as they are; 2 by CC15's amendment and a dated note in [`repo:RD-181`](../decisions/RD-181.md), and #1028 has a new property for the page's text on accessibility; 3 by [`repo:RD-249`](../decisions/RD-249.md), which this unit implements.
+
 ## Size
 
 `mx-tooltip` grows by 64 B of Brotli and `mx-rich-tooltip` by 51 B. `complete` goes from 57,434 B to 57,608 B ([readings](checks/size.txt)).
