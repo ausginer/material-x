@@ -1,8 +1,8 @@
 # `mx-time-picker` and `mx-modal-time-picker` — plan
 
-**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. The owner accepted P1 on 2026-12-25 ([his evaluation](prototype-p1.md#the-owners-evaluation)), and the rows below are fixed. No question is open.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. The owner accepted P1 on 2026-12-25 ([his evaluation](prototype-p1.md#the-owners-evaluation)), and the rows below are fixed, except the windows of T12 and T16, which wait for [Q7](#q7--does-a-phone-on-its-side-get-the-dial). It is the one open question.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the owner said on 2026-12-22, after he looked at P1, that Material's scroll field has to be a component of its own and that the time pickers are built on it. So the scroll field (#956, [`repo:RD-225`](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/decisions/RD-225.md), [plan](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md)) comes first, with a prototype of its own, and `RD-219`'s second amendment says what changes here. The owner accepted that prototype and this one on 2026-12-25, and `RD-219` and this plan are amended with his answers. The next step is the implementer's: the production elements. **Production starts after** the scroll field, which itself waits for units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1's fields aren't repaired: their hooks move to the scroll field's prototype.
+**What comes next:** the owner said on 2026-12-22, after he looked at P1, that Material's scroll field has to be a component of its own and that the time pickers are built on it. So the scroll field (#956, [`repo:RD-225`](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/decisions/RD-225.md), [plan](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md)) comes first, with a prototype of its own, and `RD-219`'s second amendment says what changes here. The owner accepted that prototype and this one on 2026-12-25, and `RD-219` and this plan are amended with his answers. The next step is the owner's answer to Q7, and then the implementer's: the production elements. **Production starts after** the scroll field, which itself waits for units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1's fields aren't repaired: their hooks move to the scroll field's prototype.
 
 ## Readings
 
@@ -132,11 +132,13 @@ start.addEventListener('close', () => {
 
 ### The window of T12
 
-**The reading isn't in, and T12 doesn't need it** (2026-12-25). The owner read no size out, and Storybook's interface covered the story on a phone on its side ([report](prototype-p1.md#horizontal-on-the-phone)). The rule compares the window with the dialog and not with a phone, so T12 reads the two heights where the answer changes: 376px for the horizontal dial and 472px for the vertical one, each against one pixel less. One phone's height would show only one side of the rule, and would change with the phone and its browser's bars. P1 reads the four windows as the rule says, in Chromium and Firefox ([output](checks/orientation-phone.txt)).
+**The owner's phone is read** (2026-12-25): on its side its window is 871×361 in Firefox with the toolbar hidden, and 865×303 in Brave with the toolbar shown. Both show the scroll fields ([report](prototype-p1.md#horizontal-on-the-phone)).
 
-T16 turns the window to 915×340. 340px is an example of a phone on its side, from the 293 to 411px of [Playwright's table](checks/landscape.txt).
+**T12 reads the edges of the rule and not one phone.** The rule compares the window with the dialog, so T12 takes the two heights where the answer changes: 376px for the horizontal dial and 472px for the vertical one, each against one pixel less. One phone's height would show only one side of the rule, and would change with the phone and its browser's bars. P1 reads the four windows as the rule says, in Chromium and Firefox ([output](checks/orientation-phone.txt)).
 
-**What the owner evaluates:** the two elements and their attributes, the feel of the scroll fields on a phone and with a wheel, ArrowUp as _previous_, a scroll field that takes the page's wheel, the dial's press and drag, the hand, and the size. The implementer stops at P1.
+T16 turns the window to 915×340, which is between the two readings of the phone.
+
+**Another answer than (a) to [Q7](#q7--does-a-phone-on-its-side-get-the-dial) changes these windows,** and the question says how.
 
 ## Required properties and their witnesses
 
@@ -203,7 +205,7 @@ The owner's answers to Q3 and Q5 here, and to Q4 and Q2 there, are for both fami
 
 ## The owner's questions
 
-**Answered on 2026-12-22,** with Mx Architect Explainer, and relayed by the coordinator. `RD-219` writes the answers. The options stand here as they were asked.
+**Answered on 2026-12-22,** with Mx Architect Explainer, and relayed by the coordinator. `RD-219` writes the answers. The options stand here as they were asked. **Q7 came later and is open.**
 
 ### Q1 — Is the modal time picker an element of its own?
 
@@ -248,3 +250,31 @@ It is the date pickers' Q2, and one answer is for both.
 - **(b) Its own `lang`, else the browser's.** It keeps the rule. A page that forgets the attribute shows AM and PM in a German page to a user with an American browser, and its developer doesn't see it.
 
 **Answer: (a),** for both families.
+
+### Q7 — Does a phone on its side get the dial?
+
+**Open since 2026-12-25.** The number follows Q6, which is in the scroll field's plan. You pressed _Horizontal_ on your phone and expected a dial. You got the scroll fields, because the dialog with a horizontal dial is 376px high and your window is 361px in Firefox and 303px in Brave.
+
+**The 376px are right for the dialog that Material draws:** 24 above, 256 for the dial, 24, 48 for the buttons and 24 below, as in its redline. They aren't a choice of ours. But the answer to Q4 was given on three of Material's sentences, and a fourth stands between them: _"When vertical space is reduced, like rotating a phone, swap to the landscape dial picker to avoid scrolling or cutting off the dial"_. The next one is _"When vertical space is very limited, or the interface is zoomed in, swap from dial to a scroll or input time picker"_. Material gives no height for either, and doesn't say how its own dialog fits a phone on its side.
+
+**What Android's library does,** read in Compose's code of 2026-12-24 and not run:
+
+- It shows the dial in a window that is higher than 300dp ([`MinHeightForTimePicker`](https://github.com/androidx/androidx/blob/81a15b38f0c76e5c8f3c242ba72e4bcda1daaa32/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePickerDialog.kt), as its samples use it), and the input fields below that.
+- Its expressive dialog keeps the dial at 256dp and has 12dp above and below in place of 24. That makes 352dp, so by the code it doesn't fit a window of 300 to 351dp.
+- Its older dialog makes the dial smaller, 238dp and then 200dp ([`ClockFaceSizeModifier`](https://github.com/androidx/androidx/blob/81a15b38f0c76e5c8f3c242ba72e4bcda1daaa32/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt)).
+
+**Three answers,** measured over the prototype in Chromium and Firefox, with 12 and 24 hours ([probe](probes/low-dial.ts), [output](checks/low-dial.txt)). The last column counts the 49 phones of [Playwright's table](checks/landscape.txt), which isn't a reading of phones.
+
+|  | Lowest window with a dial | Your phone: Firefox, 361px | Your phone: Brave, 303px | Phones of the table |
+| --- | --- | --- | --- | --- |
+| (a) As now | 376px | Scroll fields | Scroll fields | 14 |
+| (b) The buttons under the fields | 280px | Dial | Dial | 49 |
+| (c) Less space above and below, as Android's | 352px | Dial | Scroll fields | 33 |
+
+- **(a) Leave it.** Material allows it: _"swap to horizontal orientation, or to another time picker"_. It costs nothing. Most phones on their side never show the dial, which you like most.
+- **(b) Recommended: a low window gets a lower dialog.** From 376px the dialog is Material's. From 280 to 375px the keyboard icon, _Cancel_ and _OK_ stand under the hour and the minute, beside the dial, with 12px above and below ([picture at 865×303](checks/low-dial-865x303-under-the-fields.png)). The dial keeps its size, and nothing is smaller to press. **The price:** Material draws no such layout, so it is ours. It takes one more media query, a few style rules and the rows below. Long texts of the two buttons make the left side wider, which isn't measured.
+- **(c) As Android's expressive dialog** ([picture at 871×361](checks/low-dial-871x361-android.png)). It is the smallest change, but the browser's toolbar decides whether your phone gets the dial.
+
+**Not offered:** a smaller dial, because at Android's 200dp the twelve numbers stand 41px apart, and Material asks for 48px for each; and a dialog that scrolls, which Material forbids.
+
+**What the answer changes.** With (b), `RD-219` property 12 gets the lower layout and its 280px. T12 reads the horizontal dial at 800×376, the lower one at 800×375 and 800×280, and the scroll fields at 800×279. T16 turns to 915×279, and has a second row that turns to 915×340 and keeps the dial. A visual row draws the lower dialog. With (c), 352px stands in place of 376px in the property, T12 reads 800×352 and 800×351, and the horizontal dial's padding above and below is 12px where the token says 24. With (a) nothing changes.

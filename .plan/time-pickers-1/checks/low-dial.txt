@@ -1,0 +1,38 @@
+chromium 158.0.8127.18
+871x361, h12, as Material draws it: dialog 572x361, needs 376px, dial 256x256, actions 524x48, CUT OFF
+871x361, h23, as Material draws it: dialog 572x361, needs 376px, dial 256x256, actions 524x48, CUT OFF
+865x303, h12, as Material draws it: dialog 572x303, needs 376px, dial 256x256, actions 524x48, CUT OFF
+865x303, h23, as Material draws it: dialog 572x303, needs 376px, dial 256x256, actions 524x48, CUT OFF
+640x293, h12, as Material draws it: dialog 572x293, needs 376px, dial 256x256, actions 524x48, CUT OFF
+640x293, h23, as Material draws it: dialog 572x293, needs 376px, dial 256x256, actions 524x48, CUT OFF
+871x361, h12, Android's 12px above and below: dialog 572x352, needs 352px, dial 256x256, actions 524x48, fits
+871x361, h23, Android's 12px above and below: dialog 572x352, needs 352px, dial 256x256, actions 524x48, fits
+865x303, h12, Android's 12px above and below: dialog 572x303, needs 352px, dial 256x256, actions 524x48, CUT OFF
+865x303, h23, Android's 12px above and below: dialog 572x303, needs 352px, dial 256x256, actions 524x48, CUT OFF
+640x293, h12, Android's 12px above and below: dialog 572x293, needs 352px, dial 256x256, actions 524x48, CUT OFF
+640x293, h23, Android's 12px above and below: dialog 572x293, needs 352px, dial 256x256, actions 524x48, CUT OFF
+871x361, h12, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+871x361, h23, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+865x303, h12, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+865x303, h23, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+640x293, h12, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+640x293, h23, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+firefox 159.0
+871x361, h12, as Material draws it: dialog 572x361, needs 376px, dial 256x256, actions 524x48, CUT OFF
+871x361, h23, as Material draws it: dialog 572x361, needs 376px, dial 256x256, actions 524x48, CUT OFF
+865x303, h12, as Material draws it: dialog 572x303, needs 376px, dial 256x256, actions 524x48, CUT OFF
+865x303, h23, as Material draws it: dialog 572x303, needs 376px, dial 256x256, actions 524x48, CUT OFF
+640x293, h12, as Material draws it: dialog 572x293, needs 376px, dial 256x256, actions 524x48, CUT OFF
+640x293, h23, as Material draws it: dialog 572x293, needs 376px, dial 256x256, actions 524x48, CUT OFF
+871x361, h12, Android's 12px above and below: dialog 572x352, needs 352px, dial 256x256, actions 524x48, fits
+871x361, h23, Android's 12px above and below: dialog 572x352, needs 352px, dial 256x256, actions 524x48, fits
+865x303, h12, Android's 12px above and below: dialog 572x303, needs 352px, dial 256x256, actions 524x48, CUT OFF
+865x303, h23, Android's 12px above and below: dialog 572x303, needs 352px, dial 256x256, actions 524x48, CUT OFF
+640x293, h12, Android's 12px above and below: dialog 572x293, needs 352px, dial 256x256, actions 524x48, CUT OFF
+640x293, h23, Android's 12px above and below: dialog 572x293, needs 352px, dial 256x256, actions 524x48, CUT OFF
+871x361, h12, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+871x361, h23, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+865x303, h12, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+865x303, h23, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+640x293, h12, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
+640x293, h23, the actions under the fields: dialog 572x280, needs 280px, dial 256x256, actions 216x48, fits
