@@ -1,0 +1,59 @@
+// Reads the built site in one engine at many widths: the four tiles on the
+// Components page, and previous and next on each of the 28 component pages.
+// Run from packages/site after a build: node sweep.ts <engine> <step in px>
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/d/packages/site/tests/support/serve.ts';
+const playwright: any = createRequire('/workspaces/worktrees/d/packages/site/package.json')('playwright');
+const engine = process.argv[2]!, step = Number(process.argv[3] ?? 8);
+const site = await serveSite(process.argv[4] ?? '/tmp/claude-1000/s/283494456242/scratchpad/dists/head');
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const page = await (await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 360, height: 900 } })).newPage();
+const widths = [...new Set([...Array.from({ length: Math.floor((1600 - 360) / step) + 1 }, (_, i) => 360 + i * step), 360, 361, 411, 412, 413, 599, 600, 601, 839, 840, 841, 1199, 1200, 1280, 1599, 1600])].sort((a, b) => a - b);
+const settle = () => page.evaluate(async () => { await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
+await page.goto(site.url + 'components/'); await page.waitForTimeout(1000); await settle();
+const wrong: string[] = []; const forms = new Map<string, number[]>();
+for (const width of widths) {
+  await page.setViewportSize({ width, height: 900 }); await settle();
+  const read = await page.evaluate(() => ['menus', 'snackbar', 'dialogs', 'cards'].map((name) => {
+    const area = document.querySelector('.tile[href$="/components/' + name + '/"] .tile-preview')!;
+    const example = area.firstElementChild!;
+    const drawn = example.shadowRoot?.querySelector('[part="impl"]') ?? example;
+    const a = area.getBoundingClientRect(), b = drawn.getBoundingClientRect();
+    const out = { name, tag: example.localName, w: Math.round(b.width), h: Math.round(b.height), whole: b.width > 0 && b.left >= a.left && b.right <= a.right && b.top >= a.top && b.bottom <= a.bottom, start: 0, off: 0, action: true, overflow: '' };
+    // each piece of text and each child element inside the drawn box
+    const range = document.createRange(); range.selectNodeContents(example); const t = range.getBoundingClientRect();
+    if (t.left < b.left - 0.5 || t.right > b.right + 0.5 || t.top < b.top - 0.5 || t.bottom > b.bottom + 0.5) out.overflow = [t.left - b.left, t.top - b.top, b.right - t.right, b.bottom - t.bottom].map(Math.round).join('/');
+    if (name === 'snackbar') {
+      const text = [...example.childNodes].find((n) => n.textContent!.trim())!; range.selectNodeContents(text); const r = range.getBoundingClientRect();
+      out.start = Math.round(r.left - b.left); out.off = Math.round(r.top + r.height / 2 - b.top - b.height / 2);
+      const act = example.shadowRoot!.querySelector('.action')!.getBoundingClientRect(); // mx-button's host has no box
+      out.action = act.width > 0 && act.right <= b.right && act.left >= r.right;
+    }
+    return out;
+  }));
+  for (const r of read) {
+    const form = r.name + ' <' + r.tag + '> ' + r.w + 'x' + r.h; forms.set(form, [...(forms.get(form) ?? []), width]);
+    if (!r.whole || r.overflow || (r.name === 'snackbar' && (r.start !== 16 || r.off !== 0 || !r.action))) wrong.push(width + ': ' + JSON.stringify(r));
+  }
+}
+console.log(engine + ', tiles at ' + widths.length + ' widths: ' + (wrong.join('; ') || 'none wrong'));
+const heightsOf = new Map<string, Set<string>>(); for (const form of forms.keys()) { const [n, , s] = form.split(' '); const k = n + ' height ' + s!.split('x')[1]; heightsOf.set(k, (heightsOf.get(k) ?? new Set()).add(s!.split('x')[0]!)); }
+for (const [k, v] of heightsOf) console.log('  ' + k + ', widths ' + Math.min(...[...v].map(Number)) + ' to ' + Math.max(...[...v].map(Number)));
+const paths: string[] = await page.evaluate(() => [...new Set([...document.querySelectorAll('.tile')].map((t) => t.getAttribute('href')!).filter((h) => !h.includes('/spec/')))]);
+const bad: string[] = []; let least = Infinity, most = 0, reads = 0;
+for (const path of paths) {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(new URL(path, site.url).href); await settle();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)));
+    const r = await page.evaluate(() => {
+      const nav = document.querySelector('.neighbours')!;
+      const cards = [...nav.querySelectorAll('mx-link-card')].map((c) => { const a = c.shadowRoot!.querySelector('a')!; const b = a.getBoundingClientRect(), s = getComputedStyle(a); const g = document.createRange(); g.selectNodeContents(c.querySelector('.neighbour-title')!); const t = g.getBoundingClientRect(); return { top: b.top, left: b.left, right: b.right, w: b.width, in: t.left >= b.left + parseFloat(s.paddingLeft) - 0.5 && t.right <= b.right - parseFloat(s.paddingRight) + 0.5 && t.top >= b.top && t.bottom <= b.bottom }; });
+      return { ok: cards.length === 2 && cards[0]!.top === cards[1]!.top && cards[0]!.right < cards[1]!.left && Math.abs(cards[0]!.w - cards[1]!.w) <= 0.5 && cards.every((c) => c.in), h: nav.getBoundingClientRect().height, iw: innerWidth, cards };
+    });
+    reads++; least = Math.min(least, r.h); most = Math.max(most, r.h);
+    if (!r.ok) bad.push(path + ' ' + width + ' (' + r.iw + ') ' + JSON.stringify(r.cards));
+  }
+}
+console.log(engine + ', previous and next: ' + paths.length + ' pages, ' + reads + ' readings, height ' + least + ' to ' + most + ', wrong ' + bad.length + ': ' + bad.slice(0, 5).join(' | '));
+await browser.close(); await site.close();

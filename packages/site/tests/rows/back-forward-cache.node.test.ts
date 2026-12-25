@@ -20,6 +20,7 @@ import {
   CHOOSES_LIGHT,
   DIST,
   ENGINE,
+  openPicker,
   pressSchemeButton,
   readBuiltFile,
   readSchemeButton,
@@ -128,13 +129,6 @@ async function mountPicker(page: Page): Promise<void> {
   await page.keyboard.press('Escape');
   await page.waitForFunction(
     () => !document.querySelector('#picker')!.matches(':popover-open'),
-  );
-}
-
-async function openPicker(page: Page): Promise<void> {
-  await page.locator('mx-icon-button.palette').click();
-  await page.waitForFunction(() =>
-    document.querySelector('#picker')!.matches(':popover-open'),
   );
 }
 

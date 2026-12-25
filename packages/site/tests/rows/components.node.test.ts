@@ -38,6 +38,7 @@ import {
 } from '../../src/roadmap/roadmap.ts';
 import { findChanges } from '../../src/snapshot/page.ts';
 import { readCopy } from '../../src/spec/copy.ts';
+import { SEEDS } from '../../src/theme/seeds.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -45,6 +46,7 @@ import {
   ENGINE,
   launchBrowser,
   openPage,
+  openPicker,
   waitForFonts,
 } from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
@@ -606,6 +608,164 @@ describe('CP6: whole previews', () => {
       }
     });
   }
+});
+
+describe('#1086: the examples in the tiles', () => {
+  const previewOf = (name: string) =>
+    `.tile[href="${BASE}components/${name}/"] .tile-preview`;
+
+  it('should draw the label of the select in the tile of Menus', async () => {
+    const page = await openComponents(1280);
+
+    try {
+      const label = await page.evaluate((selector) => {
+        const preview = document.querySelector(selector)!;
+        const slotted = preview.querySelector('mx-select > [slot="label"]');
+
+        if (!slotted) {
+          return null;
+        }
+
+        const area = preview.getBoundingClientRect();
+        const box = slotted.getBoundingClientRect();
+
+        return {
+          text: slotted.textContent,
+          isDrawn:
+            slotted.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }) &&
+            box.width > 0 &&
+            box.height > 0,
+          isInside:
+            box.left >= area.left &&
+            box.right <= area.right &&
+            box.top >= area.top &&
+            box.bottom <= area.bottom,
+        };
+      }, previewOf('menus'));
+
+      expect(label).toEqual({ text: 'Fruit', isDrawn: true, isInside: true });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const width of [360, 1280]) {
+    it(`should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        const read = await page.evaluate(async (selector) => {
+          const preview = document.querySelector(selector)!;
+          const example =
+            preview.querySelector<HTMLElementTagNameMap['mx-snackbar']>(
+              'mx-snackbar',
+            );
+
+          if (!example) {
+            return null;
+          }
+
+          const readLook = (snackbar: Element) => {
+            const container =
+              snackbar.shadowRoot!.querySelector('[part="impl"]')!;
+            const { backgroundColor, borderRadius, boxShadow, color, opacity } =
+              getComputedStyle(container);
+            const box = container.getBoundingClientRect();
+            const message = document.createRange();
+            message.selectNodeContents(
+              [...snackbar.childNodes].find((node) =>
+                node.textContent!.trim(),
+              )!,
+            );
+            const text = message.getBoundingClientRect();
+
+            return {
+              backgroundColor,
+              borderRadius,
+              boxShadow,
+              color,
+              opacity,
+              textStart: Math.round(text.left - box.left),
+              textOffCenter: Math.round(
+                text.top + text.height / 2 - (box.top + box.height / 2),
+              ),
+            };
+          };
+          const area = preview.getBoundingClientRect();
+          const container = example.shadowRoot!.querySelector('[part="impl"]')!;
+          const box = container.getBoundingClientRect();
+          const inTile = {
+            isVisible: container.checkVisibility(),
+            isWhole:
+              box.width > 0 &&
+              box.left >= area.left &&
+              box.right <= area.right &&
+              box.top >= area.top &&
+              box.bottom <= area.bottom,
+            isSilent:
+              example.closest('[inert]')?.getAttribute('aria-hidden') ===
+              'true',
+            look: readLook(example),
+          };
+
+          const open = example.cloneNode(true) as typeof example;
+          document.body.append(open);
+          open.show();
+          await Promise.all(
+            open.shadowRoot!.getAnimations().map(({ finished }) => finished),
+          );
+
+          return { inTile, open: readLook(open) };
+        }, previewOf('snackbar'));
+
+        expect(read?.inTile).toEqual({
+          isVisible: true,
+          isWhole: true,
+          isSilent: true,
+          look: read?.open,
+        });
+        expect(read?.open).toMatchObject({
+          opacity: '1',
+          textStart: 16,
+          textOffCenter: 0,
+        });
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile', async () => {
+    const page = await openComponents(1280);
+
+    try {
+      const looks = await page.evaluate(
+        (selectors) =>
+          selectors.map((selector) => {
+            const card = document.querySelector(`${selector} > mx-card`)!;
+            const outside = card.cloneNode(true) as Element;
+            document.querySelector('main')!.append(outside);
+
+            const [inTile, expected] = [card, outside].map((each) => {
+              const { backgroundColor, padding } = getComputedStyle(each);
+              return { backgroundColor, padding };
+            });
+
+            return { inTile, expected };
+          }),
+        ['cards', 'dialogs'].map(previewOf),
+      );
+
+      expect(looks.map(({ inTile }) => inTile)).toEqual(
+        looks.map(({ expected }) => expected),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
 });
 
 describe("CP5: the sources' line", () => {
@@ -1834,6 +1994,53 @@ describe('CC5: controls from the manifest', () => {
       'fixture',
     ]);
   });
+
+  it('should have a control for error only where error draws something, and a note about it on the other pages (#1086)', () => {
+    const read = (name: string) => {
+      const document = pages.get(`components/${name}`)!;
+
+      return {
+        name,
+        hasControl: readControlsOf(document).some(
+          ([controlled]) => controlled === 'error',
+        ),
+        notes: findAll(
+          byClass(document, 'notes')[0]!,
+          ({ tagName }) => tagName === 'p',
+        )
+          .map(text)
+          .filter((note) => note.startsWith('error ')),
+      };
+    };
+
+    expect(
+      [
+        'switch',
+        'radio-button',
+        'sliders',
+        'checkbox',
+        'text-fields',
+        'menus',
+      ].map(read),
+    ).toEqual([
+      ...[
+        ['switch', 'switch'],
+        ['radio-button', 'radio button'],
+        ['sliders', 'slider'],
+      ].map(([name, element]) => ({
+        name,
+        hasControl: false,
+        notes: [
+          `error marks the ${element} as invalid for assistive technology, and draws nothing.`,
+        ],
+      })),
+      ...['checkbox', 'text-fields', 'menus'].map((name) => ({
+        name,
+        hasControl: true,
+        notes: [],
+      })),
+    ]);
+  });
 });
 
 describe('CC6: a control changes the subject', () => {
@@ -2108,11 +2315,11 @@ describe('CC8: tokens', () => {
           find(table, ({ tagName }) => tagName === 'tbody')!,
           ({ tagName }) => tagName === 'tr',
         ).map((row) => {
-          const [swatch] = byClass(row, 'swatch');
+          const [sample] = byClass(row, 'color-sample');
 
           return [
             ...findAll(row, ({ tagName }) => tagName === 'td').map(text),
-            swatch ? attribute(swatch, 'style') : null,
+            sample ? attribute(sample, 'style') : null,
           ];
         }),
       }));
@@ -2130,7 +2337,7 @@ describe('CC8: tokens', () => {
               store.isTokenDeprecated(token) ? `deprecated, ${value}` : value,
               resolved,
               resolved.startsWith('md.sys.color.')
-                ? `--swatch: var(--${resolved.replaceAll('.', '-')})`
+                ? `--sample-color: var(--${resolved.replaceAll('.', '-')})`
                 : null,
             ].map((cell) => cell?.replaceAll(/\s+/gu, ' ').trim() ?? null);
           }),
@@ -2156,8 +2363,8 @@ describe('CC8: tokens', () => {
     expect(sets).not.toContain('md.comp.fab.small');
   });
 
-  it("should draw a colour's swatch in its role's colour, in the light and the dark scheme", async () => {
-    async function readSwatches(scheme: 'light' | 'dark') {
+  it("should draw a color's sample in its role's color, in the light and the dark scheme", async () => {
+    async function readSamples(scheme: 'light' | 'dark') {
       const page = await openPage(browser, {
         viewport: { width: 1280, height: 900 },
         colorScheme: scheme,
@@ -2165,35 +2372,35 @@ describe('CC8: tokens', () => {
 
       try {
         await page.goto(`${server.url}${BUTTONS}/`);
-        const swatches = await page.evaluate(() =>
-          [...document.querySelectorAll<HTMLElement>('.swatch')].map(
-            (swatch) => {
-              const role = swatch.nextElementSibling!.textContent.trim();
+        const samples = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.color-sample')].map(
+            (sample) => {
+              const role = sample.nextElementSibling!.textContent.trim();
               const probe = document.createElement('span');
               probe.style.color = `var(--${role.replaceAll('.', '-')})`;
               document.body.append(probe);
               const expected = getComputedStyle(probe).color;
               probe.remove();
 
-              return [getComputedStyle(swatch).backgroundColor, expected];
+              return [getComputedStyle(sample).backgroundColor, expected];
             },
           ),
         );
 
-        return swatches;
+        return samples;
       } finally {
         await page.context().close();
       }
     }
 
-    for (const swatches of await Promise.all([
-      readSwatches('light'),
-      readSwatches('dark'),
+    for (const samples of await Promise.all([
+      readSamples('light'),
+      readSamples('dark'),
     ])) {
-      expect(swatches.length).toBeGreaterThan(0);
-      expect(
-        swatches.filter(([drawn, expected]) => drawn !== expected),
-      ).toEqual([]);
+      expect(samples.length).toBeGreaterThan(0);
+      expect(samples.filter(([drawn, expected]) => drawn !== expected)).toEqual(
+        [],
+      );
     }
   });
 
@@ -2246,6 +2453,58 @@ describe('CC9: previous and next', () => {
 
     expect(read).toEqual(withPage.map((_, at) => [path(at - 1), path(at + 1)]));
   });
+
+  for (const width of [360, 599]) {
+    it(`should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at ${width}px (#1086)`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        for (const { address } of withPage) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, `${address}/`);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          const links = await page.evaluate(() => {
+            const cards = ['previous', 'next'].map((name) => {
+              const link = document.querySelector(`.${name}`)!;
+              const card = link.shadowRoot!.querySelector('a')!;
+              const { paddingLeft, paddingRight } = getComputedStyle(card);
+              const box = card.getBoundingClientRect();
+              const title = document.createRange();
+              title.selectNodeContents(link.querySelector('.neighbour-title')!);
+              const text = title.getBoundingClientRect();
+
+              return {
+                box,
+                isTitleInside:
+                  text.left >=
+                    box.left + Number.parseFloat(paddingLeft) - 0.5 &&
+                  text.right <=
+                    box.right - Number.parseFloat(paddingRight) + 0.5 &&
+                  text.top >= box.top &&
+                  text.bottom <= box.bottom,
+              };
+            });
+            const [previous, next] = cards.map(({ box }) => box);
+
+            return {
+              isOneRow:
+                previous!.top === next!.top && previous!.right < next!.left,
+              isEquallyWide: Math.abs(previous!.width - next!.width) <= 0.5,
+              areTitlesInside: cards.map(({ isTitleInside }) => isTitleInside),
+            };
+          });
+
+          expect(links, address).toEqual({
+            isOneRow: true,
+            isEquallyWide: true,
+            areTitlesInside: [true, true],
+          });
+        }
+      } finally {
+        await page.context().close();
+      }
+    }, 180_000);
+  }
 });
 
 describe('CC10: the tree', () => {
@@ -4220,6 +4479,88 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       await page.context().close();
     }
   }, 120_000);
+
+  it('should draw each FAB whole in its instance, and give it the pointer at its center, when the page is laid out before the content of the vertical one arrives (#1088)', async () => {
+    const rest = Promise.withResolvers<null>();
+    const parts = await serveSite(DIST, undefined, {
+      splitPage: (html) =>
+        [...html.matchAll(/<[^<>]*writing-mode: vertical-rl[^<>]*>/gu)].map(
+          ({ index, 0: tag }) => index + tag.length,
+        ),
+      pause: async (part) => {
+        if (part === 0) {
+          await rest.promise;
+        }
+      },
+    });
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+
+    try {
+      await page.goto(`${parts.url}components/extended-fab/#variants`, {
+        waitUntil: 'commit',
+      });
+      await page.waitForSelector('[style*="vertical-rl"]', {
+        state: 'attached',
+      });
+
+      // Reading the box makes the engine lay the page out.
+      const early = await page.evaluate(() => {
+        const context = document.querySelector('[style*="vertical-rl"]')!;
+        const { height } = context.parentElement!.getBoundingClientRect();
+
+        return { isDrawn: height > 0, fabs: context.children.length };
+      });
+
+      expect(early).toEqual({ isDrawn: true, fabs: 0 });
+
+      rest.resolve(null);
+      await page.waitForFunction(() => customElements.get('mx-fab'));
+      await waitForFonts(page);
+      await page.locator('.entry-row').scrollIntoViewIfNeeded();
+
+      const fabs = await page.evaluate(
+        (selector) =>
+          [...document.querySelectorAll(selector)].map((fab) => {
+            const box = fab
+              .shadowRoot!.querySelector('[part="impl"]')!
+              .getBoundingClientRect();
+            const area = fab
+              .closest('.variant-instance')!
+              .getBoundingClientRect();
+
+            return {
+              width: box.width,
+              isWhole:
+                box.left >= area.left &&
+                box.right <= area.right &&
+                box.top >= area.top &&
+                box.bottom <= area.bottom,
+              takesPointer:
+                document
+                  .elementFromPoint(
+                    box.left + box.width / 2,
+                    box.top + box.height / 2,
+                  )
+                  ?.closest('mx-fab') === fab,
+            };
+          }),
+        ENTRY_FABS,
+      );
+
+      expect(fabs).toEqual(
+        ['right', 'left', 'down'].map(() => ({
+          width: 56,
+          isWhole: true,
+          takesPointer: true,
+        })),
+      );
+    } finally {
+      rest.resolve(null);
+      await Promise.all([page.context().close(), parts.close()]);
+    }
+  });
 });
 
 describe("#851: a component page's tables fit from 600px", () => {
@@ -4479,5 +4820,113 @@ describe("#851: a component page's tables fit from 600px", () => {
       );
       expect(names.filter(({ broken }) => broken).length).toBeGreaterThan(0);
     }, 120_000);
+  }
+});
+
+describe("#1079: the token tables' color samples", () => {
+  const PATHS = [
+    'components/loading-indicator/',
+    'components/progress-indicators/',
+  ];
+
+  /** `path`'s page at `width`, which shows its token tables. */
+  const openTokens = (path: string, width: number): Promise<Page> =>
+    openComponents(width, { path: `${path}#tokens` });
+
+  /** The spec page that has the same path. */
+  const openSpec = async (path: string): Promise<Page> => {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+    await page.goto(`${server.url}spec/${path}`);
+
+    return page;
+  };
+
+  /** The box and the corners of each sample of the token tables. */
+  const readSamples = (page: Page): Promise<string[]> =>
+    page.locator('.token-table .color-sample').evaluateAll((samples) =>
+      samples.map((sample) => {
+        const { width, height } = sample.getBoundingClientRect();
+
+        return `${width}x${height}, ${getComputedStyle(sample).borderRadius}`;
+      }),
+    );
+
+  /** The box of each row of the token tables, from its table's corner. */
+  const readRows = (page: Page): Promise<number[][]> =>
+    page.locator('.token-table tr').evaluateAll((rows) =>
+      rows.map((row) => {
+        const { x, y, width, height } = row.getBoundingClientRect();
+        const table = row.closest('table')!.getBoundingClientRect();
+
+        return [x - table.x, y - table.y, width, height];
+      }),
+    );
+
+  /** What a component page's styles could give the popup's seeds. */
+  const readSeeds = (page: Page): Promise<string[]> =>
+    page.locator('#picker .swatch').evaluateAll((seeds) =>
+      seeds.map((seed) => {
+        const { border, backgroundColor } = getComputedStyle(seed);
+
+        return `${border}, ${backgroundColor}`;
+      }),
+    );
+
+  for (const path of PATHS) {
+    for (const width of [360, 1280]) {
+      it(`should draw each sample of /${path} as a rounded square of 20px at ${width}px, before the color popup opens and after`, async () => {
+        const page = await openTokens(path, width);
+
+        try {
+          const before = await readSamples(page);
+          await openPicker(page);
+          const after = await readSamples(page);
+
+          expect(before.length).toBeGreaterThan(0);
+          expect({
+            before: new Set(before),
+            after: new Set(after),
+          }).toEqual({
+            before: new Set(['20x20, 6px']),
+            after: new Set(['20x20, 6px']),
+          });
+        } finally {
+          await page.context().close();
+        }
+      });
+
+      it(`should keep the box of each row of /${path}'s token tables at ${width}px when the color popup opens`, async () => {
+        const page = await openTokens(path, width);
+
+        try {
+          const before = await readRows(page);
+          await openPicker(page);
+
+          expect(before.length).toBeGreaterThan(0);
+          await expect(readRows(page)).resolves.toEqual(before);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+
+    it(`should draw the popup's seeds on /${path} with the border and the background that they have on its spec page`, async () => {
+      const [page, specPage] = await Promise.all([
+        openTokens(path, 1280),
+        openSpec(path),
+      ]);
+
+      try {
+        await Promise.all([openPicker(page), openPicker(specPage)]);
+        const seeds = await readSeeds(page);
+
+        expect(seeds).toHaveLength(SEEDS.length);
+        expect(seeds).toEqual(await readSeeds(specPage));
+      } finally {
+        await Promise.all([page.context().close(), specPage.context().close()]);
+      }
+    });
   }
 });

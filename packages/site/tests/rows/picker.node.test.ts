@@ -23,6 +23,7 @@ import {
   THEME_KEY,
   VARIANTS,
 } from '../../src/theme/seeds.ts';
+import { contrast } from '../support/contrast.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   CHOOSES_DARK,
@@ -31,6 +32,7 @@ import {
   ENGINE,
   launchBrowser,
   openPage,
+  openPicker,
   pressSchemeButton,
   readBuiltFile,
   readSchemeButton,
@@ -202,13 +204,6 @@ function isOpen(page: Page): Promise<boolean> {
   return page
     .locator('#picker')
     .evaluate((popover) => popover.matches(':popover-open'));
-}
-
-async function openPicker(page: Page): Promise<void> {
-  await page.locator('mx-icon-button.palette').click();
-  await page.waitForFunction(() =>
-    document.querySelector('#picker')!.matches(':popover-open'),
-  );
 }
 
 /** Waits until no animation of the popover runs, so its box is at rest. */
@@ -1919,25 +1914,6 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
     );
   });
 });
-
-/** The relative luminance of an `rgb()` colour, as WCAG defines it. */
-function luminance(color: string): number {
-  const [red, green, blue] = color.match(/\d+/gu)!.map((channel) => {
-    const value = Number(channel) / 255;
-
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
-
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-}
-
-function contrast(first: string, second: string): number {
-  const [dark, light] = [luminance(first), luminance(second)].sort(
-    (a, b) => a - b,
-  ) as [number, number];
-
-  return (light + 0.05) / (dark + 0.05);
-}
 
 // Playwright emulates forced colours in Chromium and Firefox, not WebKit.
 describe.skipIf(ENGINE === 'webkit')(

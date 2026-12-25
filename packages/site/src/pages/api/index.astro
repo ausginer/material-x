@@ -1,0 +1,61 @@
+---
+/**
+ * `/api/` (`repo:RD-242`): the packages that have a reference, and material-x,
+ * whose elements have their own pages. Typedoc writes each package's pages
+ * beside this one when `just docs-build` composes the docs, and `docs-smoke`
+ * loads each one that this page links.
+ */
+import Page from '../../layouts/Page.astro';
+import LinkCards from '../../cards/LinkCards.astro';
+import { readPackages } from '../../packages/packages.ts';
+import '../../styles/api.styles.css';
+
+const SUBJECT =
+  'The TypeScript reference of the ydinjs packages, generated from their source.';
+
+const packages = await readPackages();
+const entries = [
+  {
+    directory: 'material-x',
+    icon: 'widgets',
+    path: 'components/',
+    note: ' Each component has its own page.',
+  },
+  { directory: 'core', icon: 'extension', path: 'api/core/', note: '' },
+  {
+    directory: 'box-quad',
+    icon: 'crop_square',
+    path: 'api/box-quad/',
+    note: '',
+  },
+];
+const cards = entries.map(({ directory, icon, path, note }) => {
+  const { name, summary } = packages.find(
+    (state) => state.directory === directory,
+  )!;
+
+  return { icon, title: name, text: `${summary}${note}`, path };
+});
+// Pagefind indexes `@ydinjs/box-quad` as one word, which a search for
+// `box-quad` doesn't find, so the index also gets the names without the scope.
+const searchNames = entries.map(({ directory }) => directory).join(', ');
+---
+
+<Page
+  title="API reference"
+  description={SUBJECT}
+  section="api"
+  mainClass="api-reference"
+>
+  <p
+    class="api-intro"
+    data-pagefind-index-attrs="data-search-names"
+    data-search-names={searchNames}
+  >
+    {SUBJECT} Material X's elements are documented on their component pages.
+  </p>
+  <LinkCards cards={cards} heading="h2" />
+</Page>
+<script>
+  import '../../api/api-entry.ts';
+</script>

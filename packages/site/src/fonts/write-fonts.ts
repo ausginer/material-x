@@ -1,7 +1,8 @@
 /**
  * The `fonts` recipe: asks Google Fonts for the site's text fonts and for an
- * icon font with the icons that the pages of the last build name, and writes
- * the font files and `fonts.json` into `packages/site/fonts` (`repo:RD-183`
+ * icon font with the icons that the pages of the last build name, pins the
+ * display font's files to the one instance that the site draws, and writes the
+ * font files and `fonts.json` into `packages/site/fonts` (`repo:RD-183`
  * property 3). It is their only writer. No build and no row runs it, because a
  * build reads no font from the network.
  *
@@ -12,6 +13,7 @@
  */
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import subsetFont from 'subset-font';
 import { findIconFaults } from './icon-check.ts';
 import type { IconReading } from './icons.ts';
 import {
@@ -22,8 +24,12 @@ import {
 } from './manifest.ts';
 
 const API = 'https://fonts.googleapis.com/css2';
-const TEXT_FONTS =
-  'family=Roboto+Flex:opsz,wght@8..144,1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap';
+/**
+ * The instance of Roboto Flex that the display text is set in, which has the
+ * letters of the logo's name (`repo:RD-139` property 7).
+ */
+const DISPLAY_AXES = { opsz: 72, wdth: 112, wght: 680 };
+const TEXT_FONTS = `family=Roboto+Flex:${Object.keys(DISPLAY_AXES).join(',')}@${Object.values(DISPLAY_AXES).join(',')}&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap`;
 const ICON_FONT =
   'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block';
 
@@ -83,6 +89,21 @@ async function readFaces(query: string): Promise<readonly FontFace[]> {
   );
 }
 
+/** The bytes that the site serves as `file`, from Google's file at `url`. */
+async function readBody(file: string, url: string): Promise<Buffer> {
+  const body = Buffer.from(await (await get(url)).arrayBuffer());
+
+  // Google sends Roboto Flex with every axis at its whole range, also for one
+  // instance. An axis that the file doesn't have fails the recipe.
+  return file.startsWith('roboto-flex-')
+    ? await subsetFont(body, undefined, {
+        targetFormat: 'woff2',
+        keepAllGlyphs: true,
+        variationAxes: DISPLAY_AXES,
+      })
+    : body;
+}
+
 const reading = JSON.parse(
   await readFile(resolve(process.cwd(), process.argv[2]!), 'utf8'),
 ) as IconReading;
@@ -104,8 +125,7 @@ const faces = (
 ).flat();
 const bodies = await Promise.all(
   [...files].map(
-    async ([file, url]) =>
-      [file, new Uint8Array(await (await get(url)).arrayBuffer())] as const,
+    async ([file, url]) => [file, await readBody(file, url)] as const,
   ),
 );
 const dir = resolve(process.cwd(), FONTS_DIR);

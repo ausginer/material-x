@@ -1,5 +1,6 @@
 ---
 /** Get started (`repo:RD-173` property 10). */
+import LinkCards from '../../cards/LinkCards.astro';
 import CodeCard from '../../code/CodeCard.astro';
 import {
   FRAMEWORK_SNIPPETS,
@@ -11,7 +12,7 @@ import {
 } from '../../code/snippets.ts';
 import Page from '../../layouts/Page.astro';
 import { readPreReleaseCopy } from '../../packages/pre-release.ts';
-import { GET_STARTED, REPOSITORY_URL, url } from '../../site.ts';
+import { GET_STARTED, REPOSITORY_URL } from '../../site.ts';
 import '../../styles/get-started.styles.css';
 
 const { banner, install } = await readPreReleaseCopy();
@@ -114,17 +115,7 @@ const NEXT = [
   </ol>
   <section aria-labelledby="next">
     <h2 id="next">Next</h2>
-    <ul class="next-cards">
-      {NEXT.map(({ icon, title, text, path }) => (
-        <li>
-          <mx-link-card href={url(path)}>
-            <mx-icon>{icon}</mx-icon>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </mx-link-card>
-        </li>
-      ))}
-    </ul>
+    <LinkCards cards={NEXT} heading="h3" />
   </section>
 </Page>
 <script>

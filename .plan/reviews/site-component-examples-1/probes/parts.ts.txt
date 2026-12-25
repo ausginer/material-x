@@ -1,0 +1,33 @@
+// The Extended FABs page at #variants, its HTML held at each boundary of a tag in the
+// row Directions, and laid out while it is held; then the rest, and the three FABs' boxes.
+// node parts.ts <engine> <dist> [every nth boundary]
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/d/packages/site/tests/support/serve.ts';
+const playwright: any = createRequire('/workspaces/worktrees/d/packages/site/package.json')('playwright');
+const [, , engine, dist, nth = '1'] = process.argv as string[];
+const browser = await playwright[engine!].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const boundaries = (html: string) => { const start = html.search(/<div[^<>]*class="variant entry-row/u); const from = start < 0 ? html.indexOf('entry-row') : start; const last = html.indexOf('</ul>', html.indexOf('vertical-rl', from)); return [...html.slice(from, last).matchAll(/<[^<>]*>/gu)].map((m) => from + m.index + m[0].length); };
+let cuts: number[] = [], gate: any = null; let which: number | 'all' = 0;
+const site = await serveSite(dist!, undefined, {
+  splitPage: (html) => { cuts = boundaries(html).filter((_, i) => i % Number(nth) === 0); return which === 'all' ? cuts : [cuts[which]!]; },
+  pause: async (part) => { if (which === 'all' ? part < cuts.length : part === 0) { gate.reached(part); await gate.waits[part].promise; } },
+});
+const newGate = (n: number) => { const waits = Array.from({ length: n }, () => Promise.withResolvers<void>()); const seen = Array.from({ length: n }, () => Promise.withResolvers<void>()); return { waits, seen, reached: (p: number) => seen[p]!.resolve() }; };
+const layout = (page: any) => page.evaluate(() => { let sum = 0; for (const e of document.querySelectorAll('.variant-instance, .entry-row *')) sum += e.getBoundingClientRect().width; return sum; });
+const readFabs = (page: any) => page.evaluate(() => [...document.querySelectorAll('.entry-row mx-fab')].map((fab) => { const b = fab.shadowRoot!.querySelector('[part="impl"]')!.getBoundingClientRect(), a = fab.closest('.variant-instance')!.getBoundingClientRect(); const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest('mx-fab') === fab; return { w: b.width, a: [a.width, a.height], ok: b.width === 56 && b.height === 56 && hit && b.left >= a.left && b.right <= a.right && b.top >= a.top && b.bottom <= a.bottom }; }));
+const visit = async (at: number | 'all') => {
+  which = at; gate = newGate(at === 'all' ? cuts.length : 1);
+  const page = await (await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } })).newPage();
+  try {
+    await page.goto(site.url + 'components/extended-fab/#variants', { waitUntil: 'commit' });
+    for (let p = 0; p < gate.waits.length; p++) { await gate.seen[p].promise; await page.waitForSelector('.entry-row', { state: 'attached' }); await page.waitForTimeout(at === 'all' ? 5 : 40); await layout(page); gate.waits[p].resolve(); }
+    await page.waitForLoadState('load'); await page.waitForFunction(() => customElements.get('mx-fab') && !document.documentElement.hasAttribute('data-fonts')); await page.evaluate(() => document.fonts.ready);
+    await page.locator('.entry-row').scrollIntoViewIfNeeded();
+    return await readFabs(page);
+  } finally { for (const w of gate.waits) w.resolve(); await page.context().close(); }
+};
+await visit(0); const n = cuts.length; const wrong: string[] = []; const areas = new Set<string>();
+for (let at = 0; at < n; at++) { const r = await visit(at); areas.add(JSON.stringify(r.map((f: any) => f.a))); if (r.length !== 3 || !r.every((f: any) => f.ok)) wrong.push(at + ':' + r.map((f: any) => f.a[0]).join('/')); }
+const all = await visit('all');
+console.log(engine + ', ' + dist!.split('/').at(-1) + ': held at each of ' + n + ' boundaries, wrong ' + wrong.length + (wrong.length ? ' (' + wrong.join(' ') + ')' : '') + '; laid out at all of them in one load: ' + (all.length === 3 && all.every((f: any) => f.ok) ? 'right' : 'wrong') + '; instance boxes ' + [...areas].join(' '));
+await browser.close(); await site.close();

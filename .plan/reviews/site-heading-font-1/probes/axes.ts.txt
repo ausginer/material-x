@@ -1,0 +1,7 @@
+import { readFile } from 'node:fs/promises'; import { createRequire } from 'node:module';
+const [,, repo, S] = process.argv; const pw = createRequire(repo + '/packages/site/package.json')('playwright');
+for (const engine of ['chromium', 'firefox', 'webkit']) { const b = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {}); const p = await b.newPage(); const out: any = {};
+ for (const [n, f] of [['committed', repo + '/packages/site/fonts/roboto-flex-latin.woff2'], ['opsz 14', S + '/pins/opsz14.woff2'], ['wdth 100', S + '/pins/wdth100.woff2'], ['wght 700', S + '/pins/wght700.woff2'], ['google', S + '/google/latin.woff2']]) {
+  await p.setContent('<style>@font-face{font-family:x;font-weight:680;font-stretch:112%;src:url(data:font/woff2;base64,' + (await readFile(f)).toString('base64') + ')}</style><span style="white-space:nowrap;font:680 100px x">Material 3 Expressive, components</span>');
+  out[n] = await p.evaluate(async () => { await document.fonts.load('680 100px x'); return document.querySelector('span')!.getBoundingClientRect().width; }); }
+ console.log(engine, JSON.stringify(out)); await b.close(); }

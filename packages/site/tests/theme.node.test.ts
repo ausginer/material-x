@@ -3,7 +3,7 @@
  * in the built theme (#847). The theme's properties are those whose names start
  * with `--md-sys-`, and the styles are the style sheets and the pages of
  * `src`. A page whose `var()` composes the name at build time, such as a
- * token table's swatch, names no property here.
+ * token table's color sample, names no property here.
  */
 import { glob, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';

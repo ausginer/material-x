@@ -303,10 +303,10 @@ const valueOf = (attribute: string) =>
                       </td>
                       <td>
                         {'role' in resolved ? (
-                          <span class="swatch-cell">
+                          <span class="color-sample-cell">
                             <span
-                              class="swatch"
-                              style={`--swatch: var(${resolved.property})`}
+                              class="color-sample"
+                              style={`--sample-color: var(${resolved.property})`}
                             />
                             <BreakableCode text={resolved.role} />
                           </span>

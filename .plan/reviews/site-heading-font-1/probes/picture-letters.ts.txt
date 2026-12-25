@@ -1,0 +1,36 @@
+/**
+ * The link preview's heading against the pages' own: Home of the build, with its style sheets and fonts, whose <main> holds
+ * only an h1 with the heading's two parts at 84px, in the picture's colors. The h1 takes family, weight, stretch and tracking
+ * from the site's own rule. Both are aligned by the heading's first pixel. Usage: node picture-letters.ts <repo>
+ */
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , repo] = process.argv; const site = repo + '/packages/site';
+const req = createRequire(site + '/package.json'); const pw = req('playwright'); const { PNG } = req('pngjs');
+const { light } = JSON.parse(await readFile(site + '/material-theme.json', 'utf8')).schemes;
+const { HEADING } = await import(site + '/src/home/heading.ts');
+const types: any = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml', json: 'application/json' };
+const picture = PNG.sync.read(await readFile(site + '/dist/link-preview.png'));
+console.log('the picture', picture.width + 'x' + picture.height, (await readFile(site + '/dist/link-preview.png')).length + ' bytes');
+const browser = await pw.chromium.launch(); const context = await browser.newContext({ viewport: { width: 1200, height: 630 } });
+await context.route('**/*', async (route: any) => { const url = new URL(route.request().url()); if (url.host !== '127.0.0.1') return route.abort();
+  let file = url.pathname.replace('/material-x/', ''); if (file === '' || file.endsWith('/')) file += 'index.html';
+  try { await route.fulfill({ body: await readFile(site + '/dist/' + file), contentType: types[file.split('.').at(-1)!] ?? 'application/octet-stream' }); } catch { await route.fulfill({ status: 404, body: '' }); } });
+const ink = (img: any, limit: number) => { let l = 1e9, r = -1, t = 1e9, b = -1; const bg = img.data.subarray(0, 3);
+  for (let y = 150; y < img.height; y++) for (let x = 0; x < limit; x++) { const i = (y * img.width + x) * 4; if (Math.max(...[0, 1, 2].map((c) => Math.abs(img.data[i + c] - bg[c]))) > 40) { l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y); } } return { l, r, t, b }; };
+const a = ink(picture, 700);
+for (const [name, extra] of [['the pages\' letters', ''], ['control: no tracking', 'letter-spacing:0!important'], ['control: Roboto', 'font-family:Roboto!important'], ['control: -0.015em', 'letter-spacing:-0.015em!important']] as const) {
+  const page = await context.newPage(); await page.goto('http://127.0.0.1/material-x/');
+  await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts'));
+  const style = await page.evaluate(async ([parts, ink, accent, surface, extra]: any) => {
+    const main = document.querySelector('main')!; main.innerHTML = '<h1>' + parts.map((p: string) => '<span style="display:block">' + p + '</span>').join('') + '</h1>';
+    main.style.cssText = 'position:fixed;inset:0;z-index:2147483647;margin:0;padding:0;max-width:none;max-height:none;width:1200px;height:630px;display:block;background:' + surface;
+    const h1 = main.querySelector('h1')!; h1.style.cssText = 'position:absolute;left:72px;top:190px;width:616px;margin:0;font-size:84px;line-height:1.06;color:' + ink + ';' + extra; (h1.lastChild as any).style.color = accent;
+    document.body.append(main); await document.fonts.ready; await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)));
+    const s = getComputedStyle(h1); return [s.fontFamily.split(',')[0], s.fontWeight, s.letterSpacing, s.fontSize].join(' ');
+  }, [HEADING, light.onSurface, light.primary, light.surface, extra]);
+  const img = PNG.sync.read(await page.screenshot()); const b = ink(img, 700); let differ = 0, most = 0;
+  for (let y = 0; y <= a.b - a.t; y++) for (let x = a.l; x <= a.r; x++) { const i = ((a.t + y) * 1200 + x) * 4, j = ((b.t + y) * 1200 + x - a.l + b.l) * 4; let d = 0; for (const c of [0, 1, 2]) d = Math.max(d, Math.abs(picture.data[i + c] - img.data[j + c])); if (d) differ++; most = Math.max(most, d); }
+  console.log(name, '|', style, '| picture', JSON.stringify(a), '| page', JSON.stringify(b), '|', differ, 'px differ, most', most); await page.close();
+}
+await browser.close();
