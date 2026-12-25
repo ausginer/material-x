@@ -7,7 +7,7 @@ import { computed, effect, signal, type Signal } from '@preact/signals-core';
 import '@ydinjs/material-x/button-group/connected-button-group.js';
 import '@ydinjs/material-x/button/switch-button.js';
 import '@ydinjs/material-x/switch/switch.js';
-import { bindSchemeControl } from '../theme/scheme-switch.ts';
+import { bindSchemeSwitch } from '../theme/scheme-switch.ts';
 import {
   SEEDS,
   STARTING_SEED,
@@ -134,5 +134,5 @@ export function bindControls(root: HTMLElement): void {
     selection.value = { seed: selection.value.seed, variant: member.value! };
   });
 
-  bindSchemeControl(root.querySelector('mx-switch')!);
+  bindSchemeSwitch(root.querySelector('mx-switch')!);
 }

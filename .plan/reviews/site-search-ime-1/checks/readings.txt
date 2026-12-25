@@ -1,0 +1,213 @@
+Readings of the feature proof of #1101 at c14454d34, 2026-12-25, in the
+development container, in Playwright's engines, one at a time.
+
+The rows ran in a scratch worktree of the head, on a copy of the author's build,
+with a scratch configuration that doesn't build the site again. The chunk with
+the listener, search-results.B2ny_ih1.js, is byte for byte what a build of the
+head's source in that worktree wrote. Each mutation changes the listener in that
+chunk. "PROBE" is probes/enter-forms.ts.txt.
+
+== The whole file, unmutated
+
+chromium
+ ✓ |rows| tests/rows/search.node.test.ts:98 > G2: Pagefind's files > should not be requested before search first opens 609ms
+ ✓ |rows| tests/rows/search.node.test.ts:123 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K 384ms
+ ✓ |rows| tests/rows/search.node.test.ts:142 > G8: open by shortcut > should open the view on ⌘K and not on Ctrl+K on Apple platforms 440ms
+ ✓ |rows| tests/rows/search.node.test.ts:159 > G8: open by shortcut > should declare Control+K on the bar and the compact button on Linux x86_64 390ms
+ ✓ |rows| tests/rows/search.node.test.ts:159 > G8: open by shortcut > should declare Meta+K on the bar and the compact button on MacIntel 429ms
+ ✓ |rows| tests/rows/search.node.test.ts:178 > G8: open by shortcut > should close on Escape and return focus to the bar 435ms
+ ✓ |rows| tests/rows/search.node.test.ts:193 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 1160ms
+ ✓ |rows| tests/rows/search.node.test.ts:218 > G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 779ms
+ ✓ |rows| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 878ms
+ ✓ |rows| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band 849ms
+ ✓ |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 1276ms
+ ✓ |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 1162ms
+ ✓ |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1141ms
+ ✓ |rows| tests/rows/search.node.test.ts:374 > G11: docked and full-screen > should dock the view on the bar at 1280px 327ms
+ ✓ |rows| tests/rows/search.node.test.ts:407 > G11: docked and full-screen > should fill the window at 599px 342ms
+ ✓ |rows| tests/rows/search.node.test.ts:428 > G12: excerpt as text > should show markup in the content as text, with no element for it 758ms
+      Tests  16 passed (16)
+
+firefox
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:98 > G2: Pagefind's files > should not be requested before search first opens 2670ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:123 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K 1252ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:142 > G8: open by shortcut > should open the view on ⌘K and not on Ctrl+K on Apple platforms 1323ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:159 > G8: open by shortcut > should declare Control+K on the bar and the compact button on Linux x86_64 746ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:159 > G8: open by shortcut > should declare Meta+K on the bar and the compact button on MacIntel 569ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:178 > G8: open by shortcut > should close on Escape and return focus to the bar 746ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:193 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 1834ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:218 > G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 1652ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 1037ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band 1899ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 1690ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1253ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:374 > G11: docked and full-screen > should dock the view on the bar at 1280px 766ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:407 > G11: docked and full-screen > should fill the window at 599px 905ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:428 > G12: excerpt as text > should show markup in the content as text, with no element for it 1128ms
+      Tests  15 passed | 1 skipped (16)
+
+webkit
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:98 > G2: Pagefind's files > should not be requested before search first opens 717ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:123 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K 778ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:142 > G8: open by shortcut > should open the view on ⌘K and not on Ctrl+K on Apple platforms 998ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:159 > G8: open by shortcut > should declare Control+K on the bar and the compact button on Linux x86_64 703ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:159 > G8: open by shortcut > should declare Meta+K on the bar and the compact button on MacIntel 604ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:178 > G8: open by shortcut > should close on Escape and return focus to the bar 735ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:193 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 2147ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:218 > G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 1029ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 960ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band 1006ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 2343ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2272ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:374 > G11: docked and full-screen > should dock the view on the bar at 1280px 823ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:407 > G11: docked and full-screen > should fill the window at 599px 848ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:428 > G12: excerpt as text > should show markup in the content as text, with no element for it 1251ms
+      Tests  15 passed | 1 skipped (16)
+
+== G10 and the probe, as repaired and mutated
+
+chromium | M0 as repaired
+PROBE 158.0.8127.18 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ ✓ |rows| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 2257ms
+ ✓ |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 2315ms
+ ✓ |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 1401ms
+ ✓ |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1813ms
+      Tests  4 passed | 13 skipped (17)
+
+chromium | M1 no check (the listener of main)
+PROBE 158.0.8127.18 [{"isComposing":true,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":true,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 2849ms
+   → expected [ 1, 1, 1, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 2572ms
+ × |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 2035ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+ × |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2061ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+      Tests  3 failed | 1 passed | 13 skipped (17)
+
+chromium | M2 isComposing alone
+PROBE 158.0.8127.18 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 2936ms
+   → expected [ +0, +0, 1, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 3041ms
+ ✓ |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 1466ms
+ × |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1750ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+      Tests  2 failed | 2 passed | 13 skipped (17)
+
+chromium | M3 keyCode 229 alone
+PROBE 158.0.8127.18 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 2349ms
+   → expected [ +0, 1, +0, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 2189ms
+ × |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 1608ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+ ✓ |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1452ms
+      Tests  2 failed | 2 passed | 13 skipped (17)
+
+chromium | M4 no Enter opens the result
+PROBE 158.0.8127.18 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":[]}] real Enter: []
+ × |rows| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 2295ms
+   → expected [ +0, +0, +0, +0 ] to deeply equal [ +0, +0, +0, 1 ]
+ × |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 30009ms
+   → Test timed out in 30000ms.
+ × |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 1337ms
+   → expected [] to deeply equal [ '/material-x/roadmap/' ]
+ ✓ |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1228ms
+      Tests  3 failed | 1 passed | 13 skipped (17)
+
+firefox | M0 as repaired
+PROBE 159.0 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ ✓ |rows/firefox| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 7158ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 5586ms
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1974ms
+      Tests  3 passed | 14 skipped (17)
+
+firefox | M1 no check (the listener of main)
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 4957ms
+PROBE 159.0 [{"isComposing":true,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":true,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows/firefox| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 7219ms
+   → expected [ 1, 1, 1, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ × |rows/firefox| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2276ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+      Tests  2 failed | 1 passed | 14 skipped (17)
+
+firefox | M2 isComposing alone
+PROBE 159.0 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows/firefox| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 6735ms
+   → expected [ +0, +0, 1, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 5343ms
+ × |rows/firefox| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1853ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+      Tests  2 failed | 1 passed | 14 skipped (17)
+
+firefox | M3 keyCode 229 alone
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 5257ms
+PROBE 159.0 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows/firefox| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 7440ms
+   → expected [ +0, 1, +0, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2046ms
+      Tests  1 failed | 2 passed | 14 skipped (17)
+
+firefox | M4 no Enter opens the result
+PROBE 159.0 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":[]}] real Enter: []
+ × |rows/firefox| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 6771ms
+   → expected [ +0, +0, +0, +0 ] to deeply equal [ +0, +0, +0, 1 ]
+ × |rows/firefox| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 30008ms
+   → Test timed out in 30000ms.
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2534ms
+      Tests  2 failed | 1 passed | 14 skipped (17)
+
+webkit | M0 as repaired
+PROBE 27.2 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ ✓ |rows/webkit| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 3606ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 3957ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2800ms
+      Tests  3 passed | 14 skipped (17)
+
+webkit | M1 no check (the listener of main)
+PROBE 27.2 [{"isComposing":true,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":true,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows/webkit| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 3423ms
+   → expected [ 1, 1, 1, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 3822ms
+ × |rows/webkit| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2985ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+      Tests  2 failed | 1 passed | 14 skipped (17)
+
+webkit | M2 isComposing alone
+PROBE 27.2 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows/webkit| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 3905ms
+   → expected [ +0, +0, 1, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 4318ms
+ × |rows/webkit| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2720ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+      Tests  2 failed | 1 passed | 14 skipped (17)
+
+webkit | M3 keyCode 229 alone
+PROBE 27.2 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":["/material-x/roadmap/"]}] real Enter: ["/material-x/roadmap/"]
+ × |rows/webkit| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 3186ms
+   → expected [ +0, 1, +0, 1 ] to deeply equal [ +0, +0, +0, 1 ]
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 3521ms
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2668ms
+      Tests  1 failed | 2 passed | 14 skipped (17)
+
+webkit | M4 no Enter opens the result
+PROBE 27.2 [{"isComposing":true,"keyCode":229,"prevented":false,"went":[]},{"isComposing":true,"keyCode":13,"prevented":false,"went":[]},{"isComposing":false,"keyCode":229,"prevented":false,"went":[]},{"isComposing":false,"keyCode":13,"prevented":false,"went":[]}] real Enter: []
+ × |rows/webkit| tests/rows/ime-probe.node.test.ts:6 > PROBE each form of Enter 3079ms
+   → expected [ +0, +0, +0, +0 ] to deeply equal [ +0, +0, +0, 1 ]
+ × |rows/webkit| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 30004ms
+   → Test timed out in 30000ms.
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 3348ms
+      Tests  2 failed | 1 passed | 14 skipped (17)
+
+chromium | M5 no Enter opens the result once a composition has ended
+ ✓ |rows| tests/rows/search.node.test.ts:286 > G10: Enter follows the first result > should load the first result on Enter in the field 1335ms
+ × |rows| tests/rows/search.node.test.ts:302 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 1238ms
+   → expected [] to deeply equal [ '/material-x/roadmap/' ]
+ ✓ |rows| tests/rows/search.node.test.ts:335 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 1289ms
+      Tests  1 failed | 2 passed | 13 skipped (16)
+
+M5 with "compositionstart" in place of "compositionend" passes, and is no
+survivor: the row starts the composition before Pagefind has loaded, so the
+mutation's listener isn't attached yet and the mutation does nothing. A log in
+the page showed the order.

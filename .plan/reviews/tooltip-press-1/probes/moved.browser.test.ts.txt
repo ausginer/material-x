@@ -1,0 +1,35 @@
+/** Probe of the review of #1103: a select moved with its list open (#1017), and a page's menu around a split button. */
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+import { anchorOf, click, createTooltip, hover, HOVER_DELAY, hoverAway } from './tooltip.fixtures.ts';
+
+beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }); });
+afterEach(async () => {
+  vi.useRealTimers();
+  await commands.pointerRelease().catch(() => {});
+  await hoverAway();
+});
+
+it('P11 a select moved while its list is open, then a new hover', async () => {
+  const host = await createTooltip('<mx-select aria-label="Size"><mx-option value="1">One</mx-option></mx-select>');
+  await click(anchorOf(host));
+  const opened = anchorOf(host).matches(':state(open)');
+  await hoverAway();
+  document.body.append(host);
+  await nextFrame();
+  const state = anchorOf(host).matches(':state(open)');
+  const shown = anchorOf(host).shadowRoot!.querySelector('[popover]')!.matches(':popover-open');
+  await hover(anchorOf(host));
+  vi.advanceTimersByTime(HOVER_DELAY);
+  const tooltip = host.open;
+  await click(anchorOf(host));
+  await click(anchorOf(host));
+  await hoverAway();
+  vi.advanceTimersByTime(2000);
+  await hover(anchorOf(host));
+  vi.advanceTimersByTime(HOVER_DELAY);
+  expect({ opened, state, shown, tooltip, afterReopen: host.open }).toEqual({});
+});

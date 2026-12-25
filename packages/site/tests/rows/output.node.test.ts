@@ -15,6 +15,7 @@ describe('G2: no client runtime', () => {
 
     expect(pages).toEqual([
       '404.html',
+      'api/index.html',
       'components/index.html',
       'get-started/index.html',
       'index.html',
@@ -45,10 +46,14 @@ describe('G2: no client runtime', () => {
       // (`repo:RD-170` property 9).
       const isHome = path === 'index.html';
       const isGetStarted = path === 'get-started/index.html';
+      // The API reference's list loads the element of its cards
+      // (`repo:RD-242`).
+      const isAPI = path === 'api/index.html';
       // A component's page shows its sections with an inline script
       // (`repo:RD-190`).
       const isComponentPage = /^components\/.+\//u.test(path);
-      const hasEntry = isSpec || isComponents || isHome || isGetStarted;
+      const hasEntry =
+        isSpec || isComponents || isHome || isGetStarted || isAPI;
 
       expect(html).not.toContain('astro-island');
       expect(scripts.map(([, attributes]) => attributes)).toEqual([

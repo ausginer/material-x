@@ -66,6 +66,7 @@ export class ActiveDescendant<T extends HTMLElement> {
    * @param item - The item to make active, or `null` for none.
    */
   set(item: T | null): void {
+    // oxlint-disable-next-line ydin/no-alias -- the field is written before `onChange` takes the item that was active
     const previous = this.#active;
 
     if (item !== previous) {

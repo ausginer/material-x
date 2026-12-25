@@ -5,11 +5,17 @@
  */
 import { access } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import type { Browser } from 'playwright';
+import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
+import { contrast } from '../support/contrast.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, launchBrowser, openPage } from '../support/site.ts';
+import {
+  DIST,
+  launchBrowser,
+  openPage,
+  waitForFonts,
+} from '../support/site.ts';
 import {
   articleOf,
   attribute,
@@ -464,6 +470,7 @@ describe('SP6: images', () => {
                       Number(image.getAttribute('height')),
                 ) < 0.02,
             surface: getComputedStyle(image).backgroundColor,
+            text: getComputedStyle(image).color,
           };
         });
       });
@@ -486,5 +493,111 @@ describe('SP6: images', () => {
         new Set(['rgb(255, 255, 255)']),
       );
     });
+
+    for (const scheme of ['light', 'dark'] as const) {
+      it(`should draw each image's alt text at 4.5:1 or more with its surface in the ${scheme} scheme (#1079)`, async () => {
+        const images = await readImages(scheme);
+
+        expect(images.length).toBeGreaterThan(0);
+        expect(
+          images
+            .map(({ text, surface }) => ({
+              text,
+              surface,
+              ratio: contrast(text, surface),
+            }))
+            .filter(({ ratio }) => ratio < 4.5),
+        ).toEqual([]);
+      });
+    }
   });
+});
+
+describe("#1079: a table's first column", () => {
+  let browser: Browser;
+  let server: SiteServer;
+
+  beforeAll(async () => {
+    [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+  });
+
+  afterAll(async () => {
+    await Promise.all([browser.close(), server.close()]);
+  });
+
+  /** The spec page of `address` at `width`, with its fonts loaded. */
+  async function openSpec(address: string, width: number): Promise<Page> {
+    const page = await openPage(browser, { viewport: { width, height: 900 } });
+    await page.goto(`${server.url}spec/${address}/`);
+    await waitForFonts(page);
+
+    return page;
+  }
+
+  for (const address of [
+    'components/all-buttons',
+    'foundations/content-design/style-guide',
+  ]) {
+    it(`should keep the first table of ${address} inside its area at 1280px, with a first column that isn't the widest`, async () => {
+      const page = await openSpec(address, 1280);
+
+      try {
+        const { overflow, columns } = await page.evaluate(() => {
+          const area = document.querySelector('.spec-article .table-scroll')!;
+
+          return {
+            overflow: area.scrollWidth - area.clientWidth,
+            columns: Array.from(
+              area.querySelectorAll('tbody tr:first-child > *'),
+              (cell) => cell.getBoundingClientRect().width,
+            ),
+          };
+        });
+
+        expect(overflow).toBe(0);
+        expect(columns[0]).toBeLessThan(Math.max(...columns));
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  for (const width of [360, 1280]) {
+    it(`should keep each token's name on one line with its copy button at ${width}px`, async () => {
+      const page = await openSpec('components/buttons', width);
+
+      try {
+        const { count, broken } = await page.evaluate(() => {
+          const range = document.createRange();
+          const buttons = [
+            ...document.querySelectorAll<HTMLElement>(
+              '.spec-article td > .copy-token',
+            ),
+          ];
+
+          return {
+            count: buttons.length,
+            // A line of the name that the button's middle isn't on.
+            broken: buttons
+              .filter((button) => {
+                const { top, bottom } = button.getBoundingClientRect();
+                const middle = (top + bottom) / 2;
+                range.selectNodeContents(button.parentElement!);
+                range.setEndBefore(button);
+
+                return [...range.getClientRects()].some(
+                  (line) => line.top > middle || line.bottom < middle,
+                );
+              })
+              .map(({ dataset }) => dataset['token']),
+          };
+        });
+
+        expect(count).toBeGreaterThan(0);
+        expect(broken).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 });

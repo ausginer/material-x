@@ -1,0 +1,115 @@
+Read on 2026-12-25 by the architect at 8bbc48fc7, by ../probes/motion.browser.test.ts.txt, in Playwright's
+Chromium 158, Firefox 159 and WebKit 27.2. The probe adds the candidate's sheet to the shadow root of the view that main has.
+
+- A box is "left top width height" in pixels. "running" lists each animation's element, its property or its
+  @keyframes after "@", and its time in milliseconds. WebKit gives the scrim's animation without "::backdrop".
+- The engines ran one after another, and the times of a wait are the machine's. In WebKit the scrim's fade was still
+  listed 500 ms after the docked opening. It has the same time there as in the other engines, 212 ms.
+- "close events" is read two frames after close(). The event is a task of its own in each engine, so 0 or 1 is
+  that task's order and not a delay by the motion: Firefox and WebKit run no exit.
+- The frames of the chosen form are in the pictures beside this file, each held at its time.
+
+# Chrome/158.0.0.0 Safari/537.36
+## docked, bar 250 48 500 56
+as showModal() returns: view 238 48 524 364; header 250 48 500 56; field focused true; page scroll 0
+  running: header @header-grow 348, host::backdrop opacity 212, results has-slotted @results-fade 212, results has-slotted @results-grow 348
+after the motion: view 238 48 524 364; header 238 48 524 56; running: none
+as close() returns: drawn true; view 238 48 524 364; focus on mx-search-bar
+  running: header margin-left 348, header margin-right 348, host display 138, host overlay 138, host::backdrop opacity 138, results has-slotted clip-path 348, results has-slotted opacity 138
+  held at 40 ms: opacity 0.294685; view 238 48 524 364; header 242.6 48 514.7 56
+  close events 1; elementFromPoint page
+  a click on the page under the closing view: 1
+opened again: running header @header-grow 348, header margin-left 348, header margin-right 348, host::backdrop opacity 149.52685567146048, results has-slotted @results-fade 212, results has-slotted @results-grow 348, results has-slotted clip-path 348, results has-slotted opacity 138; opacity 1
+after the exit: drawn false
+closed in the task that opened it: drawn true
+the window resizes during the exit: 238 48 524 364 -> 476 480 524 240
+closed 50 ms into the entry: opacity 0.59, header 243.7 48 512.7 56, clip inset(0px 0px 47.2837% round 12px) -> opacity 0.00, header 250 48 500 56, clip inset(0px 0px 100% round 12px)
+## full-screen, bar 24 48 352 56
+as showModal() returns: view 0 0 400 720; header 24 8 352 56; field focused true; page scroll 0
+  running: header @header-grow 348, host opacity 212, host::backdrop opacity 212
+after the motion: view 0 0 400 720; header 12 8 376 56; running: none
+as close() returns: drawn true; view 0 0 400 720; focus on mx-search-bar
+  running: header margin-left 348, header margin-right 348, host display 138, host opacity 138, host overlay 138, host::backdrop opacity 138
+  held at 40 ms: opacity 0.294685; view 0 0 400 720; header 16.6 8 366.7 56
+  close events 1; elementFromPoint page
+  a click on the page under the closing view: 1
+opened again: running header @header-grow 348, header margin-left 348, header margin-right 348, host opacity 149.52685567146048, host::backdrop opacity 149.52685567146048; opacity 0.294685
+after the exit: drawn false
+closed in the task that opened it: drawn true
+closed 50 ms into the entry: opacity 0.59, header 17.7 8 364.7 56, clip none -> opacity 0.59, header 24 8 352 56, clip none
+bar 400 48 200 56: header 332 48 336 56 -> 320 48 360 56
+bar 150 48 700 56: header 150 48 700 56 -> 140 48 720 56
+bar 140 48 720 56: header 140 48 720 56 -> 140 48 720 56
+
+# Firefox/159.0
+## docked, bar 250 48 500 56
+as showModal() returns: view 238 48 524 364; header 250 48 500 56; field focused true; page scroll 0
+  running: header @header-grow 348, host::backdrop opacity 212, results has-slotted @results-fade 212, results has-slotted @results-grow 348
+after the motion: view 238 48 524 364; header 238 48 524 56; running: none
+as close() returns: drawn false; view 0 0 0 0; focus on mx-search-bar
+  running: none
+  held at 40 ms: opacity 0; view 0 0 0 0; header 0 0 0 0
+  close events 0; elementFromPoint page
+  a click on the page under the closing view: 1
+opened again: running header @header-grow 348, host::backdrop opacity 212, results has-slotted @results-fade 212, results has-slotted @results-grow 348; opacity 1
+after the exit: drawn false
+closed in the task that opened it: drawn false
+the window resizes during the exit: 238 48 524 364 -> 0 0 0 0
+closed 50 ms into the entry: opacity 0.59, header 243.7 48 512.7 56, clip inset(0px 0px 47.2837% round 12px) -> opacity 0.00, header 0 0 0 0, clip inset(0px 0px 100% round 12px)
+## full-screen, bar 24 48 352 56
+as showModal() returns: view 0 0 400 720; header 24 8 352 56; field focused true; page scroll 0
+  running: header @header-grow 348, host opacity 212, host::backdrop opacity 212
+after the motion: view 0 0 400 720; header 12 8 376 56; running: none
+as close() returns: drawn false; view 0 0 0 0; focus on mx-search-bar
+  running: none
+  held at 40 ms: opacity 0; view 0 0 0 0; header 0 0 0 0
+  close events 1; elementFromPoint page
+  a click on the page under the closing view: 1
+opened again: running header @header-grow 348, host opacity 212, host::backdrop opacity 212; opacity 0
+after the exit: drawn false
+closed in the task that opened it: drawn false
+closed 50 ms into the entry: opacity 0.59, header 17.7 8 364.7 56, clip none -> opacity 0.00, header 0 0 0 0, clip none
+bar 400 48 200 56: header 332 48 336 56 -> 320 48 360 56
+bar 150 48 700 56: header 150 48 700 56 -> 140 48 720 56
+bar 140 48 720 56: header 140 48 720 56 -> 140 48 720 56
+
+# Version/27.2 Safari/605.1.15
+## docked, bar 250 48 500 56
+as showModal() returns: view 238 48 524 364; header 250 48 500 56; field focused true; page scroll 0
+  running: header @header-grow 348, host opacity 212, results has-slotted @results-fade 212, results has-slotted @results-grow 348
+after the motion: view 238 48 524 364; header 238 48 524 56; running: host opacity 212
+as close() returns: drawn false; view 0 0 0 0; focus on mx-search-bar
+  running: none
+  held at 40 ms: opacity 0; view 0 0 0 0; header 0 0 0 0
+  close events 1; elementFromPoint page
+  a click on the page under the closing view: 1
+opened again: running header @header-grow 348, host opacity 212, results has-slotted @results-fade 212, results has-slotted @results-grow 348; opacity 1
+after the exit: drawn false
+closed in the task that opened it: drawn false
+the window resizes during the exit: 238 48 524 364 -> 0 0 0 0
+closed 50 ms into the entry: opacity 0.59, header 243.7 48 512.7 56, clip inset(0px 0px 47.283733% round 12px) -> opacity 0.00, header 0 0 0 0, clip inset(0px 0px 100% round 12px)
+## full-screen, bar 24 48 352 56
+as showModal() returns: view 0 0 400 720; header 24 8 352 56; field focused true; page scroll 0
+  running: header @header-grow 348, host opacity 212, host opacity 212
+after the motion: view 0 0 400 720; header 12 8 376 56; running: none
+as close() returns: drawn false; view 0 0 0 0; focus on mx-search-bar
+  running: none
+  held at 40 ms: opacity 0; view 0 0 0 0; header 0 0 0 0
+  close events 1; elementFromPoint page
+  a click on the page under the closing view: 1
+opened again: running header @header-grow 348, host opacity 212, host opacity 212; opacity 0
+after the exit: drawn false
+closed in the task that opened it: drawn false
+closed 50 ms into the entry: opacity 0.59, header 17.7 8 364.7 56, clip none -> opacity 0.00, header 0 0 0 0, clip none
+bar 400 48 200 56: header 332 48 336 56 -> 320 48 360 56
+bar 150 48 700 56: header 150 48 700 56 -> 140 48 720 56
+bar 140 48 720 56: header 140 48 720 56 -> 140 48 720 56
+
+## An earlier candidate in Chromium: the entry of the header and the results as transitions from @starting-style
+
+docked: as showModal() returns: view 238 48 524 364; header 238 48 524 56
+  running: host opacity 212, host::backdrop opacity 212
+full-screen: as showModal() returns: view 0 0 400 720; header 24 8 352 56
+  running: header margin-left 348, header margin-right 348, host opacity 212, host::backdrop opacity 212
+
+In the docked layout the starting style of the elements inside the dialog had no effect. The dialog's own had.

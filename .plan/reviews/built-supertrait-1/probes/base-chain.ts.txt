@@ -1,0 +1,28 @@
+// Copy to packages/vite-traits-plugin/tests/gen-chain.ts and run it with node.
+// A base that already composes a trait with private members, which the list of a built trait has too.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const H = "import { bound, compose, trait, type Bound, type Composed } from '" + C + "';\n";
+for (const mode of ['source', 'bundled', 'external']) for (const [how, base] of [['the base composes Described', 'typeof Described'], ['the base composes Over', 'typeof Over']]) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-chain-')); const pkg = join(dir, 'node_modules/published');
+  try {
+    await mkdir(pkg, { recursive: true });
+    await writeFile(join(dir, 'package.json'), '{"name":"own","version":"1.0.0","type":"module"}');
+    await writeFile(join(dir, 'traits.ts'), H + "const TBase: Bound<object> = bound();\n@trait\nexport class Described extends TBase { #n = 1; describe(): number { return this.#n; } }\n");
+    await writeFile(join(dir, 'composed.ts'), H + "import type { Described } from './traits.ts';\nconst TBase: Bound<object> = bound();\nconst TOver: Composed<typeof TBase, [typeof Described]> = compose(TBase);\n@trait\nexport class Over extends TOver { over(): string { return 'over'; } }\n");
+    await writeFile(join(pkg, 'package.json'), JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', exports: Object.fromEntries(['traits', 'composed'].map(n => ['./' + n + '.js', { types: './' + n + '.d.ts', default: './' + n + '.js' }])) }));
+    await tsdown({ config: false, cwd: dir, entry: ['traits', 'composed'].map(n => join(dir, n + '.ts')), outDir: pkg, clean: false, format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: true, deps: { neverBundle: [/^@ydinjs\//u] }, plugins: viteTraitsPlugin(), logLevel: 'silent' } as any);
+    const at = (n: string) => mode === 'source' ? './' + n + '.ts' : 'published/' + n + '.js';
+    await writeFile(join(dir, 'component.ts'), "import { compose, type Composed } from '" + C + "';\nimport { Over } from '" + at('composed') + "';\nimport { Described } from '" + at('traits') + "';\nclass Root {}\nconst A: Composed<typeof Root, [" + base + "]> = compose(Root);\nclass Base extends A {}\nconst K: Composed<typeof Base, [typeof Over]> = compose(Base);\nexport class Component extends K {}\n");
+    let line = 'builds';
+    try { const b = await rolldown({ input: join(dir, 'component.ts'), external: [/^@ydinjs\//u, ...(mode === 'external' ? [/^published\//u] : [])], plugins: viteTraitsPlugin(), logLevel: 'silent' }); await b.generate({ format: 'es' }); await b.close(); }
+    catch (e: any) { line = 'FAILS ' + (/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0, 300)).replaceAll(dir, '<dir>'); }
+    console.log(how + ' | ' + mode + ' | ' + line);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}

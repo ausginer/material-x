@@ -94,9 +94,10 @@ The anchor is the first element in the default slot, one element, and the text i
 
 ## Showing and hiding
 
-- **Hover:** a mouse or a pen that stays over the anchor for 250 ms shows the tooltip. A pointer that crosses the anchor on its way elsewhere shows nothing.
+- **Hover:** a mouse or a pen that stays over the anchor for 250 ms shows the tooltip. A pointer that crosses the anchor on its way elsewhere shows nothing. A press on the anchor before the 250 ms shows nothing until the pointer has left and come back.
 - **Focus:** focus on the anchor from the keyboard shows it at once. A click that focuses the anchor doesn't.
 - **Long press:** a touch held on the anchor for 500 ms shows it. That touch doesn't click the anchor, and the tooltip stays after the finger lifts. A shorter touch clicks the anchor as usual and shows nothing.
+- **An open anchor:** hover, focus and a long press don't show the tooltip while the anchor has the custom state `open`, as an `mx-select` has while its list is open, and an `mx-split-button` while its attribute `open` is set. The same holds for a page's own element with that state. Once the state is gone, the next hover, focus or long press shows the tooltip. `show()` opens it in either case.
 - **Hiding:** the tooltip hides 1500 ms after the pointer has left the anchor and the tooltip, focus has left the anchor, and the touch has ended. A pointer moved from the anchor onto the tooltip keeps it open.
 - Escape and a press outside close it, and one tooltip is open at a time: opening one closes the other. An open menu stays open.
 - `show()` opens it, without moving focus, and `close()` closes it. `open` reads whether it is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that shows again before the `close` has fired, in the same task or in a later one.

@@ -6,7 +6,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cdp, commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
 import '../../src/button/split-button.ts';
+import '../../src/button-group/button-group.ts';
 import '../../src/chip/input-chip.ts';
 // An undefined mx-icon shows its name as text, which takes `actions` to its
 // cap and leaves `trail`'s width to the flex row rather than to its own rule.
@@ -15,6 +17,7 @@ import '../../src/list/list.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-link-item.ts';
+import '../../src/text-field/text-field.ts';
 import { nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
@@ -94,6 +97,14 @@ function centerOf(element: Element): readonly [number, number] {
   const { left, top, width, height } = element.getBoundingClientRect();
 
   return [left + width / 2, top + height / 2];
+}
+
+/** A point on the item's label. */
+function labelPointOf(item: HTMLElement): readonly [number, number] {
+  return [
+    controlOf(item).getBoundingClientRect().left + 30,
+    centerOf(controlOf(item))[1],
+  ];
 }
 
 /** The targets of the `click` events that reach the item's host. */
@@ -271,6 +282,15 @@ describe.each(INTERACTIVE)('%s with an action', (tag) => {
   });
 });
 
+/** A text field with focus, outside the list. */
+function focusField(): HTMLElement {
+  const field = document.createElement('input');
+  document.body.append(field);
+  field.focus();
+
+  return field;
+}
+
 /** Two native buttons for `actions`, with a gap between them. */
 function buttonsWithGap(): readonly [HTMLElement, HTMLElement] {
   const create = (text: string): HTMLElement => {
@@ -359,15 +379,6 @@ describe.each(INTERACTIVE)('%s with actions and the pointer', (tag) => {
             2,
           y,
         ];
-  };
-
-  /** A text field with focus, outside the list. */
-  const focusField = (): HTMLElement => {
-    const field = document.createElement('input');
-    document.body.append(field);
-    field.focus();
-
-    return field;
   };
 
   it.each(['the item', 'an ancestor'])(
@@ -616,6 +627,27 @@ const TWO_BUTTONS = {
 
 type TwoButtonTag = keyof typeof TWO_BUTTONS;
 
+function createTwoButtons(component: TwoButtonTag): HTMLElement {
+  const element = document.createElement(component);
+  element.textContent = 'Go';
+  element.setAttribute(TWO_BUTTONS[component].label, 'More');
+
+  return element;
+}
+
+/** The box of one button of the component in the item. */
+function buttonBox(
+  item: HTMLElement,
+  component: TwoButtonTag,
+  button: 'first' | 'second',
+): HTMLElement {
+  const root = item.querySelector(component)!.shadowRoot!;
+
+  return boxOf(
+    root.querySelector<HTMLElement>(TWO_BUTTONS[component][button])!,
+  );
+}
+
 describe.each(INTERACTIVE)(
   '%s with a press across the two buttons of a component in actions',
   (tag) => {
@@ -630,10 +662,8 @@ describe.each(INTERACTIVE)(
       component: TwoButtonTag,
       attributes: Readonly<Record<string, string>> = {},
     ): Promise<HTMLElement> {
-      const action = document.createElement(component);
+      const action = createTwoButtons(component);
       action.slot = 'actions';
-      action.textContent = 'Go';
-      action.setAttribute(TWO_BUTTONS[component].label, 'More');
 
       return await createItem(tag, [action], { width: '600px', attributes });
     }
@@ -643,10 +673,7 @@ describe.each(INTERACTIVE)(
       component: TwoButtonTag,
       button: 'first' | 'second',
     ): Point {
-      const selector = TWO_BUTTONS[component][button];
-      const root = item.querySelector(component)!.shadowRoot!;
-
-      return centerOf(boxOf(root.querySelector<HTMLElement>(selector)!));
+      return centerOf(buttonBox(item, component, button));
     }
 
     /** Presses one button of the item's component and releases on the other. */
@@ -672,6 +699,22 @@ describe.each(INTERACTIVE)(
         expect(log).toEqual({ host: [], above: [item.parentElement] });
       },
     );
+
+    it('should leave the click of such a press to the element in actions around the component', async () => {
+      const wrapper = document.createElement('span');
+      wrapper.slot = 'actions';
+      wrapper.append(createTwoButtons('mx-split-button'));
+      const item = await createItem(tag, [wrapper], { width: '600px' });
+      const { above } = recordPresses(item, ['click']);
+      const targets = recordClicks(item);
+
+      await slide(item, 'mx-split-button', 'first');
+
+      expect({ targets, above }).toEqual({
+        targets: [wrapper],
+        above: [wrapper],
+      });
+    });
 
     it('should give the list the click of such a press while it is disabled', async () => {
       const item = await createWith('mx-split-button', { disabled: '' });
@@ -731,6 +774,364 @@ describe.each(INTERACTIVE)(
     );
   },
 );
+
+describe.each(INTERACTIVE)(
+  '%s and the focus after a press on an element in actions',
+  (tag) => {
+    async function createWithSplit(): Promise<
+      Readonly<{ item: HTMLElement; split: HTMLElement; gap: Point }>
+    > {
+      const split = createTwoButtons('mx-split-button');
+      split.slot = 'actions';
+      const item = await createItem(tag, [split], { width: '600px' });
+      const { right } = buttonBox(
+        item,
+        'mx-split-button',
+        'first',
+      ).getBoundingClientRect();
+      const second = buttonBox(item, 'mx-split-button', 'second');
+      const { left } = second.getBoundingClientRect();
+
+      return { item, split, gap: [(right + left) / 2, centerOf(second)[1]] };
+    }
+
+    it('should not have the focus after a press in the gap of a split button', async () => {
+      const { item, gap } = await createWithSplit();
+      focusField();
+
+      await pressAt(...gap);
+
+      expect(document.activeElement).not.toBe(item);
+    });
+
+    it('should take the focus from focus() after a press in the gap of a split button', async () => {
+      const { item, gap } = await createWithSplit();
+      focusField();
+      await pressAt(...gap);
+
+      item.focus();
+
+      expect(document.activeElement).toBe(item);
+    });
+
+    it.each(['first', 'second'] as const)(
+      'should leave the focus to a split button on a press on its %s button',
+      async (button) => {
+        const { item, split } = await createWithSplit();
+        focusField();
+
+        await pressAt(...centerOf(buttonBox(item, 'mx-split-button', button)));
+
+        expect(document.activeElement).toBe(split);
+      },
+    );
+
+    it.each([
+      ['native button', () => buttonsWithGap()[0]],
+      ['mx-icon-button', iconButton],
+    ] as const)(
+      'should move no focus on a press on a disabled %s',
+      async (_, createAction) => {
+        const action = createAction();
+        action.setAttribute('disabled', '');
+        await createItem(tag, [action]);
+        const field = focusField();
+
+        await pressAt(...centerOf(boxOf(action)));
+
+        expect(document.activeElement).toBe(field);
+      },
+    );
+
+    it('should have the focus after a press on its label', async () => {
+      const item = await createItem(tag, [iconButton()]);
+      recordClicks(item);
+      focusField();
+
+      await pressAt(...labelPointOf(item));
+
+      expect(document.activeElement).toBe(item);
+    });
+  },
+);
+
+describe('mx-list-button-item and the focus after a press on something disabled', () => {
+  /** A page's own form-associated element. */
+  const FORM_ELEMENT = 'test-form-element';
+
+  customElements.define(
+    FORM_ELEMENT,
+    class extends HTMLElement {
+      static readonly formAssociated = true;
+    },
+  );
+
+  const inDisabledElement = (html: string): string =>
+    `<${FORM_ELEMENT} disabled>${html}</${FORM_ELEMENT}>`;
+
+  /** An item with `html` in an element in `actions`. */
+  async function createWith(html: string): Promise<HTMLElement> {
+    const wrapper = document.createElement('span');
+    wrapper.slot = 'actions';
+    wrapper.innerHTML = html;
+
+    return await createItem('mx-list-button-item', [wrapper], {
+      width: '600px',
+    });
+  }
+
+  it.each([
+    [
+      'a button in trail of a disabled mx-text-field',
+      '<mx-text-field disabled style="width: 200px">Name<button slot="trail" class="focused">Go</button></mx-text-field>',
+    ],
+    [
+      'a link in a disabled form-associated element',
+      inDisabledElement('<a href="#other" class="focused">Link</a>'),
+    ],
+    [
+      'a checkbox in a disabled form-associated element',
+      inDisabledElement('<input type="checkbox" class="focused">'),
+    ],
+    [
+      'a read-only textarea in a disabled form-associated element',
+      inDisabledElement('<textarea readonly class="focused"></textarea>'),
+    ],
+    [
+      'a summary in a disabled form-associated element',
+      inDisabledElement(
+        '<details><summary class="focused">Summary</summary></details>',
+      ),
+    ],
+    [
+      'an element with tabindex="-1" in a disabled form-associated element',
+      inDisabledElement('<b tabindex="-1" class="focused">Text</b>'),
+    ],
+    [
+      'an editable element in a disabled form-associated element',
+      inDisabledElement('<b contenteditable class="focused">Text</b>'),
+    ],
+  ])('should leave the focus to %s', async (_, html) => {
+    const item = await createWith(html);
+    const element = item.querySelector('.focused')!;
+    focusField();
+
+    await pressAt(...centerOf(element));
+
+    expect(document.activeElement).toBe(element);
+  });
+
+  it.each([
+    [
+      'a focusable span around a disabled button',
+      '<span tabindex="0" class="focused"><button disabled class="pressed">Go</button></span>',
+    ],
+    [
+      'an mx-text-field with a disabled button in trail',
+      '<mx-text-field class="focused" style="width: 200px">Name<button slot="trail" disabled class="pressed">Go</button></mx-text-field>',
+    ],
+    [
+      // The middle of the select is the middle of its second option.
+      'a select drawn as a list, on its disabled option',
+      '<select size="3" class="focused pressed"><option>One<option disabled>Two<option>Three</select>',
+    ],
+    [
+      'a link with a disabled attribute around a disabled button',
+      '<a href="#other" disabled class="focused"><button disabled class="pressed">Go</button></a>',
+    ],
+    [
+      'a link with aria-disabled and an href, on a text in it',
+      '<a href="#other" aria-disabled="true" class="focused"><b class="pressed">Text</b></a>',
+    ],
+  ])('should leave the focus to %s', async (_, html) => {
+    const item = await createWith(html);
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('.pressed')!));
+
+    expect(document.activeElement).toBe(item.querySelector('.focused'));
+  });
+
+  it('should leave the focus to an input that a root around a disabled button delegates to through another root', async () => {
+    const inner = 'test-inner-delegate';
+    const outer = 'test-outer-delegate';
+
+    for (const [name, content] of [
+      [inner, '<input>'],
+      [outer, `<slot></slot><${inner}></${inner}>`],
+    ] as const) {
+      customElements.define(
+        name,
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({
+              mode: 'open',
+              delegatesFocus: true,
+            }).innerHTML = content;
+          }
+        },
+      );
+    }
+
+    const item = await createWith(
+      `<${outer}><button disabled>Go</button></${outer}>`,
+    );
+    const nested = item
+      .querySelector(outer)!
+      .shadowRoot!.querySelector(inner)!.shadowRoot!;
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('button')!));
+
+    expect(nested.activeElement).toBe(nested.querySelector('input'));
+  });
+
+  it('should take the focus from the text field and not have it after a press on a disabled button in a disabled fieldset with a tabindex', async () => {
+    const item = await createWith(
+      '<fieldset disabled tabindex="0"><button disabled>Go</button></fieldset>',
+    );
+    const field = focusField();
+
+    await pressAt(...centerOf(item.querySelector('button')!));
+
+    // Firefox gives the focus of such a press to nothing, also outside a list.
+    expect([field, item]).not.toContain(document.activeElement);
+  });
+
+  it('should not have the focus after a press on a disabled button in a span whose tabindex is empty', async () => {
+    const item = await createWith(
+      '<span tabindex=""><button disabled>Go</button></span>',
+    );
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('button')!));
+
+    expect(document.activeElement).not.toBe(item);
+  });
+
+  it('should move no focus on a press on a disabled mx-input-chip', async () => {
+    const item = await createWith(
+      '<mx-input-chip disabled removelabel="Remove">Chip</mx-input-chip>',
+    );
+    const field = focusField();
+
+    await pressAt(...centerOf(item.querySelector('mx-input-chip')!));
+
+    expect(document.activeElement).toBe(field);
+  });
+
+  it.each([
+    [
+      'an mx-icon-button in a disabled mx-button-group',
+      '<mx-button-group disabled><mx-icon-button aria-label="More" class="pressed">x</mx-icon-button></mx-button-group>',
+    ],
+    [
+      'a disabled mx-link-button',
+      '<mx-link-button href="#other" disabled class="pressed">Go</mx-link-button>',
+    ],
+  ])('should move no focus on a press on %s', async (_, html) => {
+    const item = await createWith(html);
+    const field = focusField();
+
+    await pressAt(
+      ...centerOf(boxOf(item.querySelector<HTMLElement>('.pressed')!)),
+    );
+
+    expect(document.activeElement).toBe(field);
+  });
+
+  it('should move no focus on a press on the first button of a disabled mx-split-button', async () => {
+    const split = createTwoButtons('mx-split-button');
+    split.slot = 'actions';
+    split.setAttribute('disabled', '');
+    const item = await createItem('mx-list-button-item', [split], {
+      width: '600px',
+    });
+    const field = focusField();
+
+    await pressAt(...centerOf(buttonBox(item, 'mx-split-button', 'first')));
+
+    expect(document.activeElement).toBe(field);
+  });
+
+  it('should leave the focus to nothing on a press on a text in a disabled fieldset', async () => {
+    const item = await createWith('<fieldset disabled><b>Text</b></fieldset>');
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('b')!));
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('should leave the focus to nothing on a press on a text in a toolbar with aria-disabled', async () => {
+    const item = await createWith(
+      '<div role="toolbar" aria-disabled="true"><b>Text</b></div>',
+    );
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('b')!));
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('should leave the focus to nothing on a press on its label while it is disabled', async () => {
+    const item = await createItem('mx-list-button-item', [iconButton()], {
+      attributes: { disabled: '' },
+    });
+    focusField();
+
+    await pressAt(...labelPointOf(item));
+
+    expect(document.activeElement).toBe(document.body);
+  });
+});
+
+describe("an interactive item and the focus after a press in a page's own element in actions", () => {
+  it.each([
+    ['a text', 'span'],
+    ['a disabled button', 'button'],
+  ] as const)(
+    'should not have the focus after a press on %s in an element that stops the events of the press',
+    async (_, name) => {
+      const content = document.createElement(name);
+      content.textContent = 'Text';
+      content.toggleAttribute('disabled', name === 'button');
+      const wrapper = document.createElement('span');
+      wrapper.slot = 'actions';
+      wrapper.append(content);
+
+      for (const type of ['pointerdown', 'mousedown']) {
+        wrapper.addEventListener(type, (event) => {
+          event.stopPropagation();
+        });
+      }
+
+      const item = await createItem('mx-list-link-item', [wrapper]);
+      focusField();
+
+      await pressAt(...centerOf(content));
+
+      expect(document.activeElement).not.toBe(item);
+    },
+  );
+
+  it('should leave the focus to a link in a disabled fieldset', async () => {
+    const link = document.createElement('a');
+    link.href = '#other';
+    link.textContent = 'Link';
+    const fieldset = document.createElement('fieldset');
+    fieldset.slot = 'actions';
+    fieldset.disabled = true;
+    fieldset.append(link);
+    await createItem('mx-list-button-item', [fieldset]);
+    focusField();
+
+    await pressAt(...centerOf(link));
+
+    expect(document.activeElement).toBe(link);
+  });
+});
 
 describe.each(ITEMS)('%s actions layout', (tag) => {
   /** The primary area: the native element, or the static item's wrapper. */

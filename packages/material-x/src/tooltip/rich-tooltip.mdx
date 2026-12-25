@@ -88,9 +88,10 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Transient and persistent
 
-- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
+- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. A press on the anchor before the 250 ms shows nothing until the pointer has left and come back. Hover, focus and a long press don't show it while the anchor has the custom state `open`, as an `mx-select` has while its list is open. The same holds for a page's own element with that state. `show()` opens it in either case. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
 - **`persistent`:** a click on the anchor shows it, and a second click closes it. Hover, focus and a touch don't. It stays open until a press outside it, Escape or `close()`. A change of `persistent` takes effect the next time it opens.
 - Don't make a tooltip on an icon button persistent: its click is the button's action.
+- Don't make a tooltip persistent on an anchor whose press opens a list of its own, such as an `mx-select`: one press would ask for both.
 - A page that introduces a new feature opens a persistent tooltip with `show()` when it loads, and closes it from its action:
 
 <Source code={newFeatureSnippet} language="js" />

@@ -109,9 +109,11 @@ The listeners open the menu with the split button as its source, and close it on
 
 <Source code={menuSnippet} language="js" />
 
-The menu's `toggle` event sets `open`, so that the trailing button is expanded while the menu is open, and collapsed once it closes, whatever closes it:
+The menu's `toggle` event sets `open`, so that the trailing button is expanded while the menu is open, and collapsed once a press, a key or a script closes it:
 
 <Source code={openSnippet} language="js" />
+
+**A menu that is removed from the document while it is open,** alone or with an element around it, closes and fires no `toggle`. A move is such a removal, except one by `moveBefore()`. After either, set the split button's `open` to `false` yourself.
 
 The menu then opens at the split button's lower edge, at its inline start. Each split button with a menu has its own anchor name, or the page puts `anchor-scope` on an element that contains the split button and its menu, so that each menu takes its own split button.
 

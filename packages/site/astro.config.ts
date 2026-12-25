@@ -3,6 +3,8 @@ import type { AstroUserConfig } from 'astro';
 import { defineConfig } from 'astro/config';
 import { iconCheckIntegration } from './src/fonts/icon-check.ts';
 import { fontLicencesIntegration } from './src/fonts/licences.ts';
+import { renderPickerMotion } from './src/picker/motion.ts';
+import { previewIntegration } from './src/preview/integration.ts';
 import { sitemapIntegration } from './src/sitemap.ts';
 import { snapshotIntegration } from './src/snapshot/integration.ts';
 import { specHastPlugins, specMdastPlugins } from './src/spec/markdown.ts';
@@ -24,6 +26,7 @@ const config: AstroUserConfig = defineConfig({
   integrations: [
     iconCheckIntegration(),
     fontLicencesIntegration(),
+    previewIntegration(),
     sitemapIntegration(),
     snapshotIntegration(),
   ],
@@ -37,6 +40,8 @@ const config: AstroUserConfig = defineConfig({
     }),
   },
   vite: {
+    // The one text of tproc's springs that a page's script holds.
+    define: { PICKER_MOTION_CSS: JSON.stringify(renderPickerMotion()) },
     // tproc's store reads its files beside its own module, so the build
     // imports it from the package rather than bundling it. The colour library
     // imports a module without its extension, which Node refuses, so the

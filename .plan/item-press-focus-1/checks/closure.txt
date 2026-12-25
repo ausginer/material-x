@@ -1,0 +1,14 @@
+# The architect's readings for the closure of #989 and #1004, 2026-12-24. Bytes of Brotli.
+# CI: the size comment of #1055, whose earlier text GitHub keeps in the comment's edits. The base is main's reading at the merge base 362169430.
+# Slot n: the reviewer's readings, in ../../reviews/item-press-focus-1/checks/recheck-2.txt, not measured again here.
+# Between the merge base and 190586723, the only source under packages/ that changes is ListInteractiveItemCore.ts ("git diff --stat"). 6cf5f6d39 has the sources of 92c68a249.
+
+row                    | where  | merge base | 6cf5f6d39 | 190586723 | the second amendment | the whole unit
+list/list-button-item  | slot n | 7773       | 7902      | 7933      | +31                  | +160
+list/list-button-item  | CI     | 7773       | 7902      | 7933      | +31                  | +160
+list/list-link-item    | slot n | 7978       | 8102      | 8177      | +75                  | +199
+list/list-link-item    | CI     | 7978       | 8102      | 8177      | +75                  | +199
+complete               | slot n | 56769      | 56897     | 56942     | +45                  | +173
+complete               | CI     | 56813      | 56889     | 56883     | -6                   | +70
+
+# The two items agree to the byte. "complete" doesn't, also for the same sources. Why wasn't looked for.

@@ -343,11 +343,13 @@ export class Spring {
     }
 
     const style = getComputedStyle(this.#element);
-    // A spring that waits for the end of `startTogether` is at its own start,
-    // and its animation is still the replaced one.
+    // Read once, so that the checks and the motion have one time. A spring that
+    // waits for the end of `startTogether` is at its own start, and its
+    // animation is still the replaced one.
     const time = waiting?.has(this)
       ? 0
       : (this.#animation?.currentTime as number | undefined);
+    // Where the value is now, which a motion in progress moves off its target.
     let position = this.#target;
     let current = 0;
 
@@ -402,27 +404,27 @@ export class Spring {
 
   /** Replaces the animation with one of the latest call's target and motion. */
   #start(): void {
-    const target = this.#target;
-    const motion = this.#motion;
-    const duration = motion?.duration ?? 0;
+    const duration = this.#motion?.duration ?? 0;
     // The held value is both ends: a lone keyframe is the end, and the element's
     // own value is then the start, which shows before the animation starts.
     let keyframes: Keyframe[] | PropertyIndexedKeyframes = {
-      [this.#keyframeProperty]: [target, target],
+      [this.#keyframeProperty]: [this.#target, this.#target],
     };
 
-    if (motion && duration) {
+    if (this.#motion && duration) {
       const seconds = duration / 1000;
-      const displacement = (offset: number) => motion.at(offset * seconds)[0];
+      const displacement = (offset: number) =>
+        this.#motion!.at(offset * seconds)[0];
 
       const [offsets, values] = sample(
         displacement,
-        TOLERANCE * motion.amplitude,
+        TOLERANCE * this.#motion.amplitude,
       );
 
       keyframes = offsets.map((offset, i) => ({
         offset,
-        [this.#keyframeProperty]: offset === 1 ? target : target + values[i]!,
+        [this.#keyframeProperty]:
+          offset === 1 ? this.#target : this.#target + values[i]!,
       }));
     }
 

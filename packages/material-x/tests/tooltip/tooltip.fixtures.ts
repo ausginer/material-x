@@ -139,6 +139,36 @@ export async function click(element: Element): Promise<void> {
   await nextFrame();
 }
 
+/** A `pointerType: 'touch'` pointer event of `type` at `target`. */
+export function dispatchTouch(
+  target: Element,
+  type: 'pointerdown' | 'pointerup',
+): void {
+  target.dispatchEvent(
+    new PointerEvent(type, {
+      pointerType: 'touch',
+      bubbles: true,
+      composed: true,
+    }),
+  );
+}
+
+/**
+ * A cancelable `touchend` at `target`, as a touch's release dispatches it.
+ * A plain `Event`, because Firefox and WebKit on the desktop have no
+ * `TouchEvent` constructor. Returns whether its default was prevented.
+ */
+export function dispatchTouchEnd(target: Element): boolean {
+  const event = new Event('touchend', {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+  });
+  target.dispatchEvent(event);
+
+  return event.defaultPrevented;
+}
+
 /** A page button before `element`, focused, then a real Tab. */
 export async function tabOnto(element: Element): Promise<HTMLButtonElement> {
   const before = document.createElement('button');

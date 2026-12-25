@@ -55,6 +55,7 @@ function expectedFiles(addresses: readonly string[]): string[] {
     'manifest.json',
     ...addresses.flatMap((address) => [
       `${address}.md`,
+      `${address}.highlighted.txt`,
       `${address}/index.html`,
     ]),
   ].sort();
@@ -69,7 +70,7 @@ function builtPath(address: string): string {
 }
 
 describe('SP1: routes', () => {
-  it('should write a rendered page and a Markdown file for each page, /spec/, its manifest, and nothing else under /spec/', async () => {
+  it('should write a rendered page, a Markdown file and its highlighted copy for each page, /spec/, its manifest, and nothing else under /spec/', async () => {
     await expect(specFiles(DIST)).resolves.toEqual(
       expectedFiles(PAGES.map(({ address }) => address)),
     );

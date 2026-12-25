@@ -1,0 +1,24 @@
+chromium mx-text-field filled, no label: 56px high, value's line from 24px to 48px
+chromium mx-text-field filled, with a label: 56px high, value's line from 24px to 48px
+chromium mx-text-field outlined, no label: 56px high, value's line from 16px to 40px
+chromium mx-text-field outlined, with a label: 56px high, value's line from 16px to 40px
+chromium mx-select filled, no label: 56px high, value's line from 24px to 48px
+chromium mx-select filled, with a label: 56px high, value's line from 24px to 48px
+chromium mx-select outlined, no label: 56px high, value's line from 16px to 40px
+chromium mx-select outlined, with a label: 56px high, value's line from 16px to 40px
+firefox mx-text-field filled, no label: 56px high, value's line from 24px to 48px
+firefox mx-text-field filled, with a label: 56px high, value's line from 24px to 48px
+firefox mx-text-field outlined, no label: 56px high, value's line from 16px to 40px
+firefox mx-text-field outlined, with a label: 56px high, value's line from 16px to 40px
+firefox mx-select filled, no label: 56px high, value's line from 24px to 48px
+firefox mx-select filled, with a label: 56px high, value's line from 24px to 48px
+firefox mx-select outlined, no label: 56px high, value's line from 16px to 40px
+firefox mx-select outlined, with a label: 56px high, value's line from 16px to 40px
+webkit mx-text-field filled, no label: 56px high, value's line from 24px to 48px
+webkit mx-text-field filled, with a label: 56px high, value's line from 24px to 48px
+webkit mx-text-field outlined, no label: 56px high, value's line from 16px to 40px
+webkit mx-text-field outlined, with a label: 56px high, value's line from 16px to 40px
+webkit mx-select filled, no label: 56px high, value's line from 24px to 48px
+webkit mx-select filled, with a label: 56px high, value's line from 24px to 48px
+webkit mx-select outlined, no label: 56px high, value's line from 16px to 40px
+webkit mx-select outlined, with a label: 56px high, value's line from 16px to 40px

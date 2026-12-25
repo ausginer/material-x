@@ -1,0 +1,75 @@
+Readings behind the feature proof of #1102 at 74a9e7ac1, by the reviewer on 2026-12-25, in Playwright's Chromium, Firefox and WebKit.
+"base" is packages/material-x/src/search at 8bbc48fc7, with the head's tests.
+
+# The visual rows, in Chromium with subpixel text (.plan/search-view-window-1/probes/docked-visual-scroll.fonts.conf.txt)
+The three rows of the bar fail with this font setting on the base too, so they say nothing here.
+head, three runs                      search-view-docked: 116 pixels differ, each run; docked forced colors and full-screen: pass
+base, two runs                        the three rows of the view pass
+head without the results' clip-path at rest, two runs    the three rows of the view pass
+The head's actual image has the md5 cc5202bbac26eebe6ded83f2c0a21146, and so has CI's in run 51802398665.
+CI's actual image against the committed one: 131 pixels differ at all, by at most 60 levels. The 116 are the Clear icon, x 998..1013, y 24..39.
+It is gray in the committed image and has colored edges in the actual one.
+Without subpixel text, base against head: 5 pixels by 1 level in the docked image, none in the others. The six rows pass.
+With the clip at the edge (inset 0px) and no subpixel text, two rows fail.
+
+# search-view-window.browser.test.ts in Firefox
+head     5 of 60 fail in the first run (beside search-view.browser.test.ts), 5 in the second, 7 in the third, and not the same rows
+base     all pass
+head without the header's entry animation, two runs    60 of 60 pass
+Each failure is the header's center at 599.99998, 600.00002, 499.99998 or 500.00002 in place of 600 or 500.
+
+# The focus ring of the docked results in Firefox: pixels from the results' left edge, -1 is the first outside (zz-ring)
+head  {"f":"results has-slotted","fv":true,"px":["-5:173/173/173","-4:173/173/173","-3:173/173/173","-2:173/173/173","-1:0/96/223","0:232/233/222","1:232/233/222","2:232/233/222"]}
+base  {"f":"results has-slotted","fv":true,"px":["-5:173/173/173","-4:173/173/173","-3:255/255/255","-2:0/96/223","-1:0/96/223","0:232/233/222","1:232/233/222","2:232/233/222"]}
+
+# The probe (zz-probe), the head. A box is [left, top, width, height]. "opacity" frames are [ms, dialog, scrim, results].
+# Its "ring" lines captured the dialog alone, so they show nothing outside it. zz-ring replaces them.
+PROBE chromium opacity-docked {"seen":["opacity:::backdrop","header-widen:header","results-unfold:results has-slotted","fade-in:results has-slotted"],"frames":[[5,1,0,0],[18,1,0,0],[24,1,0.14,0.14],[29,1,0.39,0.38],[46,1,0.59,0.59],[63,1,0.75,0.74],[79,1,0.84,0.84],[96,1,0.91,0.91],[129,1,0.97,0.97],[178,1,0.99,0.99],[228,1,1,1],[279,1,1,1],[328,1,1,1],[376,1,1,1],[426,1,1,1],[476,1,1,1],[526,1,1,1],[576,1,1,1],[626,1,1,1],[676,1,1,1],[726,1,1,1],[776,1,1,1],[826,1,1,1],[876,1,1,1],[926,1,1,1],[978,1,1,1]]}
+PROBE chromium reopen-docked {"rest":{"d":[378,64,524,240],"h":[378,64,524,56]},"drawn":true,"tabbed":["BUTTONx","BUTTONsearch-opener"],"f":{"d":[378,64,524,240],"h":[390,64,500,56],"focus":true,"modal":true},"end":{"d":[378,64,524,240],"h":[378,64,524,56],"o":"1","clip":"inset(-1px round 12px)"},"burst":{"d":[378,64,524,240],"h":[378,64,524,56]},"closes":6,"gone":true}
+PROBE chromium escape-docked {"o":"378,64,524,240","seen":["true,378,64,524,240","false,0,0,0,0"],"focus":true}
+PROBE chromium clear-docked {"o":"378,64,524,240","seen":["378,64,524,240|block"]}
+PROBE chromium added-docked {"a":[378,64,524,240],"h":[383.67,64,512.66,56],"running":["opacity","header-widen","results-unfold","fade-in"],"end":[378,64,524,288],"hEnd":[378,64,524,56],"clip":"inset(-1px round 12px)","op":"1"}
+PROBE chromium ring-docked {"focused":null,"fv":false,"outline":"rgb(26, 28, 22) none 3px","off":"0px","px":["255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255"]}
+PROBE chromium opacity-full {"seen":["opacity:host","header-widen:header"],"frames":[[0,0,1,1],[13,0.14,1,1],[32,0.38,1,1],[51,0.59,1,1],[65,0.75,1,1],[79,0.84,1,1],[96,0.91,1,1],[112,0.95,1,1],[147,0.98,1,1],[196,1,1,1],[246,1,1,1],[297,1,1,1],[345,1,1,1],[395,1,1,1],[445,1,1,1],[495,1,1,1],[545,1,1,1],[595,1,1,1],[645,1,1,1],[695,1,1,1],[745,1,1,1],[795,1,1,1],[845,1,1,1],[895,1,1,1],[945,1,1,1],[995,1,1,1]]}
+PROBE chromium reopen-full {"rest":{"d":[0,0,1280,720],"h":[12,8,1256,56]},"drawn":true,"tabbed":["BUTTONx","BUTTONsearch-opener"],"f":{"d":[0,0,1280,720],"h":[24,8,1232,56],"focus":true,"modal":true},"end":{"d":[0,0,1280,720],"h":[12,8,1256,56],"o":"1","clip":"none"},"burst":{"d":[0,0,1280,720],"h":[12,8,1256,56]},"closes":6,"gone":true}
+PROBE chromium escape-full {"o":"0,0,1280,720","seen":["true,0,0,1280,720","false,0,0,0,0"],"focus":true}
+PROBE chromium clear-full {"o":"0,0,1280,720","seen":["0,0,1280,720|block"]}
+PROBE chromium added-full {"a":[0,0,1280,720],"h":[17.66,8,1244.69,56],"running":["opacity","header-widen"],"end":[0,0,1280,720],"hEnd":[12,8,1256,56],"clip":"none","op":"1"}
+PROBE chromium ring-full {"focused":null,"fv":false,"outline":"rgb(26, 28, 22) none 3px","off":"0px","px":["255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255"]}
+PROBE chromium widths [{"w":1280,"a":340,"bar":[470,64,340,56],"header":[470,64,340,56],"view":[458,64,364,240]},{"w":1280,"a":696,"bar":[292,64,696,56],"header":[292,64,696,56],"view":[280,64,720,240]},{"w":1280,"a":708,"bar":[286,64,708,56],"header":[286,64,708,56],"view":[280,64,720,240]},{"w":1280,"a":900,"bar":[190,64,900,56],"header":[280,64,720,56],"view":[280,64,720,240]},{"w":700,"a":690,"bar":[24,64,690,56],"header":[12,64,690,56],"view":[0,64,714,240]},{"w":650,"a":600,"bar":[25,64,600,56],"header":[25,64,600,56],"view":[13,64,624,240]},{"w":380,"a":340,"bar":[24,64,340,56],"header":[24,64,340,56],"view":[12,64,364,240]}]
+PROBE chromium hidden720 {"h":[292,64,696,56],"d":[280,64,720,240]}
+PROBE chromium remove {"re":{"open":true,"vis":true,"d":[378,64,524,240]},"c":false,"after":false}
+PROBE firefox opacity-docked {"seen":["fade-in:::backdrop","header-widen:header","results-unfold:results has-slotted","fade-in:results has-slotted"],"frames":[[4,1,0,0],[16,1,0.38,0.38],[46,1,0.74,0.74],[75,1,0.91,0.91],[92,1,0.95,0.95],[108,1,0.97,0.97],[122,1,0.98,0.98],[138,1,0.99,0.99],[170,1,1,1],[220,1,1,1],[271,1,1,1],[320,1,1,1],[370,1,1,1],[419,1,1,1],[469,1,1,1],[520,1,1,1],[570,1,1,1],[621,1,1,1],[671,1,1,1],[721,1,1,1],[770,1,1,1],[820,1,1,1],[870,1,1,1],[919,1,1,1],[970,1,1,1]]}
+PROBE firefox reopen-docked {"rest":{"d":[378,64,524,240],"h":[378,64,524,56]},"drawn":false,"tabbed":["BUTTONx","BUTTONsearch-opener"],"f":{"d":[378,64,524,240],"h":[390,64,500,56],"focus":true,"modal":true},"end":{"d":[378,64,524,240],"h":[378,64,524,56],"o":"1","clip":"inset(-1px round 12px)"},"burst":{"d":[378,64,524,240],"h":[378,64,524,56]},"closes":6,"gone":true}
+PROBE firefox escape-docked {"o":"378,64,524,240","seen":["false,0,0,0,0"],"focus":true}
+PROBE firefox clear-docked {"o":"378,64,524,240","seen":[]}
+PROBE firefox added-docked {"a":[378,64,524,240],"h":[381.47,64,517.07,56],"running":["fade-in","header-widen","results-unfold","fade-in"],"end":[378,64,524,288],"hEnd":[378,64,524,56],"clip":"inset(-1px round 12px)","op":"1"}
+PROBE firefox ring-docked {"focused":"results has-slotted","fv":true,"outline":"rgb(26, 28, 22) auto 1px","off":"0px","px":["255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255"]}
+PROBE firefox opacity-full {"seen":["opacity:host","header-widen:header"],"frames":[[0,0,1,1],[2,0.08,1,1],[43,0.54,1,1],[49,0.71,1,1],[68,0.82,1,1],[83,0.89,1,1],[99,0.94,1,1],[115,0.96,1,1],[149,0.99,1,1],[199,1,1,1],[250,1,1,1],[300,1,1,1],[351,1,1,1],[399,1,1,1],[447,1,1,1],[498,1,1,1],[547,1,1,1],[598,1,1,1],[647,1,1,1],[699,1,1,1],[747,1,1,1],[798,1,1,1],[848,1,1,1],[898,1,1,1],[951,1,1,1],[999,1,1,1]]}
+PROBE firefox reopen-full {"rest":{"d":[0,0,1280,720],"h":[12,8,1256,56]},"drawn":false,"tabbed":["BUTTONx","BUTTONsearch-opener"],"f":{"d":[0,0,1280,720],"h":[24,8,1232,56],"focus":true,"modal":true},"end":{"d":[0,0,1280,720],"h":[12,8,1256,56],"o":"1","clip":"none"},"burst":{"d":[0,0,1280,720],"h":[12,8,1256,56]},"closes":6,"gone":true}
+PROBE firefox escape-full {"o":"0,0,1280,720","seen":["false,0,0,0,0"],"focus":true}
+PROBE firefox clear-full {"o":"0,0,1280,720","seen":[]}
+PROBE firefox added-full {"a":[0,0,1280,720],"h":[17.82,8,1244.37,56],"running":["opacity","header-widen"],"end":[0,0,1280,720],"hEnd":[12,8,1256,56],"clip":"none","op":"1"}
+PROBE firefox ring-full {"focused":"results has-slotted","fv":true,"outline":"rgb(26, 28, 22) auto 1px","off":"0px","px":["255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255"]}
+PROBE firefox widths [{"w":1280,"a":340,"bar":[470,64,340,56],"header":[470,64,340,56],"view":[458,64,364,240]},{"w":1280,"a":696,"bar":[292,64,696,56],"header":[292,64,696,56],"view":[280,64,720,240]},{"w":1280,"a":708,"bar":[286,64,708,56],"header":[286,64,708,56],"view":[280,64,720,240]},{"w":1280,"a":900,"bar":[190,64,900,56],"header":[280,64,720,56],"view":[280,64,720,240]},{"w":700,"a":690,"bar":[24,64,690,56],"header":[12,64,690,56],"view":[0,64,714,240]},{"w":650,"a":600,"bar":[25,64,600,56],"header":[25,64,600,56],"view":[13,64,624,240]},{"w":380,"a":340,"bar":[24,64,340,56],"header":[24,64,340,56],"view":[12,64,364,240]}]
+PROBE firefox hidden720 {"h":[292,64,696,56],"d":[280,64,720,240]}
+PROBE firefox remove {"re":{"open":true,"vis":true,"d":[378,64,524,240]},"c":false,"after":false}
+PROBE webkit opacity-docked {"seen":["fade-in:","header-widen:header","results-unfold:results has-slotted","fade-in:results has-slotted"],"frames":[[3,1,0,0],[59,1,0.72,0.72],[151,1,0.99,0.99],[176,1,0.99,0.99],[183,1,1,1],[201,1,1,1],[219,1,1,1],[256,1,1,1],[287,1,1,1],[329,1,1,1],[376,1,1,1],[425,1,1,1],[472,1,1,1],[521,1,1,1],[571,1,1,1],[619,1,1,1],[668,1,1,1],[716,1,1,1],[764,1,1,1],[812,1,1,1],[861,1,1,1],[909,1,1,1],[958,1,1,1]]}
+PROBE webkit reopen-docked {"rest":{"d":[378,64,524,240],"h":[378,64,524,56]},"drawn":false,"tabbed":["BUTTONx","BUTTONsearch-opener"],"f":{"d":[378,64,524,240],"h":[390,64,500,56],"focus":true,"modal":true},"end":{"d":[378,64,524,240],"h":[378,64,524,56],"o":"1","clip":"inset(-1px round 12px)"},"burst":{"d":[378,64,524,240],"h":[378,64,524,56]},"closes":6,"gone":true}
+PROBE webkit escape-docked {"o":"378,64,524,240","seen":["false,0,0,0,0"],"focus":true}
+PROBE webkit clear-docked {"o":"378,64,524,240","seen":[]}
+PROBE webkit added-docked {"a":[378,64,524,240],"h":[383.34,64,513.31,56],"running":["fade-in","header-widen","results-unfold","fade-in"],"end":[378,64,524,288],"hEnd":[378,64,524,56],"clip":"inset(-1px round 12px)","op":"1"}
+PROBE webkit ring-docked {"focused":null,"fv":false,"outline":"3px none rgb(26, 28, 22)","off":"0px","px":["255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255"]}
+PROBE webkit opacity-full {"seen":["opacity:host","header-widen:header"],"frames":[[3,0,1,1],[17,0.18,1,1],[31,0.38,1,1],[57,0.68,1,1],[67,0.76,1,1],[84,0.86,1,1],[96,0.9,1,1],[112,0.94,1,1],[145,0.98,1,1],[192,1,1,1],[240,1,1,1],[289,1,1,1],[337,1,1,1],[385,1,1,1],[433,1,1,1],[481,1,1,1],[529,1,1,1],[578,1,1,1],[626,1,1,1],[674,1,1,1],[723,1,1,1],[773,1,1,1],[821,1,1,1],[869,1,1,1],[918,1,1,1],[967,1,1,1]]}
+PROBE webkit reopen-full {"rest":{"d":[0,0,1280,720],"h":[12,8,1256,56]},"drawn":false,"tabbed":["BUTTONx","BUTTONsearch-opener"],"f":{"d":[0,0,1280,720],"h":[24,8,1232,56],"focus":true,"modal":true},"end":{"d":[0,0,1280,720],"h":[12,8,1256,56],"o":"1","clip":"none"},"burst":{"d":[0,0,1280,720],"h":[12,8,1256,56]},"closes":6,"gone":true}
+PROBE webkit escape-full {"o":"0,0,1280,720","seen":["false,0,0,0,0"],"focus":true}
+PROBE webkit clear-full {"o":"0,0,1280,720","seen":[]}
+PROBE webkit added-full {"a":[0,0,1280,720],"h":[17.67,8,1244.66,56],"running":["opacity","header-widen"],"end":[0,0,1280,720],"hEnd":[12,8,1256,56],"clip":"none","op":"1"}
+PROBE webkit ring-full {"focused":null,"fv":false,"outline":"3px none rgb(26, 28, 22)","off":"0px","px":["255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255","255/255/255"]}
+PROBE webkit widths [{"w":1280,"a":340,"bar":[470,64,340,56],"header":[470,64,340,56],"view":[458,64,364,240]},{"w":1280,"a":696,"bar":[292,64,696,56],"header":[292,64,696,56],"view":[280,64,720,240]},{"w":1280,"a":708,"bar":[286,64,708,56],"header":[286,64,708,56],"view":[280,64,720,240]},{"w":1280,"a":900,"bar":[190,64,900,56],"header":[280,64,720,56],"view":[280,64,720,240]},{"w":700,"a":690,"bar":[24,64,690,56],"header":[12,64,690,56],"view":[0,64,714,240]},{"w":650,"a":600,"bar":[25,64,600,56],"header":[25,64,600,56],"view":[13,64,624,240]},{"w":380,"a":340,"bar":[24,64,340,56],"header":[24,64,340,56],"view":[12,64,364,240]}]
+PROBE webkit hidden720 {"h":[292,64,696,56],"d":[280,64,720,240]}
+PROBE webkit remove {"re":{"open":true,"vis":true,"d":[378,64,524,240]},"c":false,"after":false}
+
+# The probe in WebKit with the scrim's entry as a transition in every engine
+PROBE webkit opacity-docked {"seen":["opacity:","header-widen:header","results-unfold:results has-slotted","fade-in:results has-slotted","opacity:"],"frames":[[4,1,0,0],[60,1,0.72,0.72],[159,1,0.99,0.99],[217,1,0,1],[254,1,0.5,1],[284,1,0.79,1],[309,1,0.9,1],[324,1,0.94,1],[363,1,0.98,1],[424,1,1,1],[489,1,1,1],[537,1,1,1],[586,1,1,1],[634,1,1,1],[683,1,1,1],[732,1,1,1],[781,1,1,1],[829,1,1,1],[877,1,1,1],[927,1,1,1],[975,1,1,1]]}
+PROBE webkit opacity-full {"seen":["opacity:host","header-widen:header"],"frames":[[4,0,1,1],[17,0.18,1,1],[35,0.43,1,1],[59,0.7,1,1],[80,0.84,1,1],[94,0.9,1,1],[113,0.94,1,1],[126,0.96,1,1],[163,0.99,1,1],[227,1,1,1],[291,1,1,1],[359,1,1,1],[412,1,1,1],[463,1,1,1],[511,1,1,1],[562,1,1,1],[616,1,1,1],[669,1,1,1],[720,1,1,1],[773,1,1,1],[821,1,1,1],[870,1,1,1],[924,1,1,1],[971,1,1,1]]}

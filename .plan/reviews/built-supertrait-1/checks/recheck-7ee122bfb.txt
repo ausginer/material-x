@@ -1,0 +1,36 @@
+# On Linux, 2026-12-23, at 7ee122bfb, in Node.
+
+## The plugin's rows
+unmutated | 554 of 554 pass
+
+## Mutations of src/composition/annotation.ts, each alone, on the 554 rows
+a trait's list is expanded without the trait's name | 6 rows fail
+every trait class counts as a built one | 2 rows fail
+the module isn't named | 6 rows fail
+a cycle doesn't name the trait | 1 row fails
+
+## probes/list-alias.ts.txt, core bundled into the package (CORE_IN=1)
+alias, declarations in a chunk | source | a=a b=b names=["a","b"] brands=A,B
+alias, declarations in a chunk | bundled | FAILS trait-flattener (trait-list): in the list of B, from <dir>/node_modules/published/b.js: List isn't a tuple alias that can be read
+alias, declarations in a chunk | external | FAILS trait-flattener (trait-list): in the list of B, from <dir>/node_modules/published/b.js: List isn't a tuple alias that can be read
+spread alias, declarations in a chunk | source | a=a c=c names=["a","c"] brands=A,C
+spread alias, declarations in a chunk | bundled | FAILS trait-flattener (trait-list): in the list of C, from <dir>/node_modules/published/c.js: List isn't a tuple alias that can be read
+spread alias, declarations in a chunk | external | FAILS trait-flattener (trait-list): in the list of C, from <dir>/node_modules/published/c.js: List isn't a tuple alias that can be read
+alias in index and composed entries | source | a=a b=b names=["a","b"] brands=A,B
+alias in index and composed entries | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+alias in index and composed entries | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+
+## probes/trait-shape.ts.txt
+no annotation | trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+exported constant | trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+
+## probes/base-chain.ts.txt
+the base composes Described | source | FAILS trait-flattener (trait-list): Described has a constructor or private members, and the base's chain already composes it
+the base composes Over | source | FAILS trait-flattener (trait-list): Described has a constructor or private members, and the base's chain already composes it
+the base composes Described | bundled | FAILS trait-flattener (trait-list): Described has a constructor or private members, and the base's chain already composes it
+the base composes Over | bundled | FAILS trait-flattener (trait-list): Described has a constructor or private members, and the base's chain already composes it
+the base composes Described | external | FAILS trait-flattener (trait-list): Described has a constructor or private members, and the base's chain already composes it
+the base composes Over | external | FAILS trait-flattener (trait-list): Described has a constructor or private members, and the base's chain already composes it
+
+## probes/package-forms.ts.txt and probes/same-name.ts.txt
+the same lines as at 7a015c8f4: true

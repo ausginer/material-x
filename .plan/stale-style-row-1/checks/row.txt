@@ -1,0 +1,76 @@
+## __MODE__ = light, exit 0
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:12:43
+   Duration  68.07s (tests 99%, worker 1%)
+
+## __MODE__ = held, exit 1
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts (4 tests | 2 failed) 68001ms
+   ❯ #671 an element connected at a change of reduced motion (2)
+     ❯ mx-circular-progress-indicator (2)
+       × should follow reduce for a new element in a microtask that the p… 33220ms
+       × should follow no preference for a new element in a microtask that the p… 33226ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts:295 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}: expected 'spins' to be 'none' // Object.is equality
+
+Expected: "none"
+Received: "spins"
+
+ ❯ tests/zz-671-pressure.browser.test.ts:303:34
+    301|         );
+    302|
+    303|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    304|       });
+    305|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      45ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts:307 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow no preference for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'none' to be 'spins' // Object.is equality
+
+Expected: "spins"
+Received: "none"
+
+ ❯ tests/zz-671-pressure.browser.test.ts:316:36
+    314|           );
+    315|
+    316|           expect(reading, message).toBe(kind.plain);
+       |                                    ^
+    317|         },
+    318|       );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +5ms      63ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  16:13:53
+   Duration  68.74s (tests 99%, worker 1%)
+
+## __MODE__ = resolved, exit 0
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:15:06
+   Duration  72.79s (tests 98%, worker 2%)

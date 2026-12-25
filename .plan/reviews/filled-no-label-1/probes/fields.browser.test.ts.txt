@@ -1,0 +1,95 @@
+
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import { settleAnimations, nextFrame } from '../browser.ts';
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'];
+const r = (n) => Math.round(n * 10) / 10;
+function make(tag, { outlined, label, value, icons, support, props = {}, attrs = [] }) {
+  const f = document.createElement(tag);
+  if (outlined) f.setAttribute('outlined', '');
+  for (const a of attrs) f.setAttribute(a, '');
+  f.style.inlineSize = '260px';
+  for (const [k, v] of Object.entries(props)) f.style.setProperty(k, v);
+  let html = '';
+  if (label) html += '<span slot="label">Email</span>';
+  if (icons) { html += '<i slot="lead" style="display:inline-block;inline-size:1em;block-size:1em"></i>';
+    if (tag !== 'mx-select') html += '<i slot="trail" style="display:inline-block;inline-size:1em;block-size:1em"></i><span slot="prefix">USD</span><span slot="suffix">kg</span>'; }
+  if (support) html += '<span slot="support">Help</span>';
+  if (tag === 'mx-select') html += '<mx-option>Ann</mx-option><mx-option>Bob</mx-option>';
+  f.innerHTML = html;
+  if (value != null) f.value = value;
+  return f;
+}
+function rects(f) {
+  const h = f.getBoundingClientRect(); const out = { host: [r(h.width), r(h.height)] };
+  for (const s of ['.input', '.prefix', '.suffix', '.lead', '.trail', '.label', '.notched-outline', '.support']) {
+    const e = f.shadowRoot.querySelector(s); if (!e) continue; const b = e.getBoundingClientRect();
+    out[s] = [r(b.left - h.left), r(b.top - h.top), r(b.right - h.left), r(b.bottom - h.top)];
+  }
+  const l = f.querySelector('[slot=label]'); if (l) { const b = l.getBoundingClientRect(); out.labelText = [r(b.left - h.left), r(b.top - h.top), r(b.right - h.left), r(b.bottom - h.top)]; }
+  return out;
+}
+const inner = (f) => f.shadowRoot.querySelector('.input');
+const line = (f) => { const t = f.getBoundingClientRect().top; const b = inner(f).getBoundingClientRect(); return r(b.top - t) + '-' + r(b.bottom - t); };
+it('matrix', async () => {
+  const H = '--md-text-field-container-height';
+  const PROPS = { d56: {}, h20: { [H]: '20px' }, h40: { [H]: '40px' }, h72: { [H]: '72px' }, h120: { [H]: '120px' }, lh30: { '--md-text-field-input-line-height': '30px' } };
+  const STATES = { rest: {}, value: { value: 'Ann' }, focus: { focus: true }, focusValue: { focus: true, value: 'Ann' }, errorValue: { value: 'Ann', attrs: ['error'] }, disabledValue: { value: 'Ann', attrs: ['disabled'] } };
+  const out = {};
+  for (const tag of TAGS) for (const outlined of [false, true]) for (const label of [false, true]) for (const icons of [false, true])
+    for (const [pn, props] of Object.entries(PROPS)) for (const [sn, st] of Object.entries(STATES)) {
+      const f = make(tag, { ...st, outlined, label, icons, support: icons, props });
+      document.body.append(f); if (st.focus) f.focus(); await nextFrame(); await settleAnimations(f);
+      out[[tag, outlined ? 'outlined' : 'filled', label ? 'label' : 'nolabel', icons ? 'icons' : 'plain', pn, sn].join(' ')] = rects(f); f.remove();
+    }
+  for (const outlined of [false, true]) for (const label of [false, true]) for (const pn of ['d56', 'h120']) {
+    const f = make('mx-multiline-text-field', { outlined, label, value: 'a\nb\nc\nd\ne\nf', props: PROPS[pn] });
+    document.body.append(f); await nextFrame(); await settleAnimations(f);
+    out['multiline-6-lines ' + [outlined ? 'outlined' : 'filled', label ? 'label' : 'nolabel', pn].join(' ')] = rects(f); f.remove();
+  }
+  await commands.writeFile('./zz-out/matrix-NAME.json', JSON.stringify(out, null, 1));
+}, 300000);
+it('dynamic', async () => {
+  const out = [];
+  const span = (t = 'Email') => { const s = document.createElement('span'); s.slot = 'label'; s.textContent = t; return s; };
+  for (const tag of TAGS) for (const outlined of [false, true]) for (const [sn, st] of [['value', { value: 'Ann' }], ['empty', {}], ['focus', { focus: true }]]) {
+    const f = make(tag, { ...st, outlined }); document.body.append(f); if (st.focus) f.focus(); await nextFrame();
+    const seq = []; 
+    const step = async (name, fn) => { fn(); await Promise.resolve(); await Promise.resolve(); const micro = line(f);
+      const frame = await new Promise((res) => requestAnimationFrame(() => res(line(f)))); await nextFrame(); await settleAnimations(f);
+      seq.push(name + ':' + (micro === frame && frame === line(f) ? frame : 'micro ' + micro + ' frame ' + frame + ' settled ' + line(f))); };
+    const a = span(), b = span('Name');
+    await step('start none', () => {});
+    await step('append', () => f.append(a));
+    await step('second', () => f.append(b));
+    await step('remove one', () => a.remove());
+    await step('remove last', () => b.remove());
+    const c = document.createElement('span'); c.textContent = 'X';
+    if (tag !== 'mx-select') { await step('child, no slot', () => f.append(c)); await step('slot attribute set', () => { c.slot = 'label'; }); await step('slot attribute off', () => c.removeAttribute('slot')); c.remove(); }
+    await step('append', () => f.append(a));
+    await step('replace', () => a.replaceWith(b));
+    await step('text emptied', () => { b.textContent = ''; });
+    await step('hidden', () => { b.textContent = 'x'; b.hidden = true; });
+    await step('removed while detached', () => { f.remove(); b.hidden = false; b.remove(); document.body.append(f); });
+    await step('added while detached', () => { f.remove(); f.append(b); document.body.append(f); });
+    await step('add and remove in a task', () => { b.remove(); f.append(b); b.remove(); });
+    await step('attribute outlined toggled', () => { f.toggleAttribute('outlined'); });
+    f.toggleAttribute('outlined');
+    out.push([tag, outlined ? 'outlined' : 'filled', sn, seq.join(' | ')].join(' '));
+    f.remove();
+  }
+  // First frame of a labelled field, inserted by script and by upgrade of parsed markup
+  for (const tag of TAGS) { const f = make(tag, { label: true, value: 'Ann' }); document.body.append(f); const sync = line(f);
+    const frames = []; for (let i = 0; i < 3; i++) frames.push(await new Promise((res) => requestAnimationFrame(() => res(line(f)))));
+    out.push(['first frames, labelled', tag, 'sync ' + sync, frames.join(',')].join(' ')); f.remove(); }
+  // A wrapper that forwards its label
+  for (const tag of TAGS) { const w = document.createElement('div'); w.attachShadow({ mode: 'open' });
+    w.shadowRoot.innerHTML = '<' + tag + '><slot name="label" slot="label"></slot></' + tag + '>'; document.body.append(w); const f = w.shadowRoot.firstElementChild; f.value = 'Ann';
+    await nextFrame(); await nextFrame(); const none = line(f); w.append(span()); await nextFrame(); await nextFrame(); const some = line(f); w.replaceChildren(); await nextFrame(); await nextFrame();
+    out.push(['forwarded slot', tag, 'empty ' + none, 'with a label ' + some, 'emptied ' + line(f)].join(' ')); w.remove(); }
+  await commands.writeFile('./zz-out/dynamic-NAME.txt', out.join('\n') + '\n');
+}, 300000);
