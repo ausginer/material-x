@@ -158,7 +158,9 @@ export default class Slider extends SliderConstructor {
   constructor() {
     super();
 
-    const edit = readEdit(this);
+    const edit = readEdit(
+      this.shadowRoot?.querySelector<HTMLInputElement>('.input'),
+    );
     const root = useCore(
       this,
       [sliderTemplate],
@@ -234,6 +236,7 @@ export default class Slider extends SliderConstructor {
       this,
       this.#input,
       root.querySelector<HTMLElement>('.label')!,
+      root.querySelector<HTMLSlotElement>('.label slot')!,
     );
 
     useSliderPress(
