@@ -27,6 +27,7 @@ The stories are under **Scroll field (prototype P1)**. The command was run on 20
 | **End And Loop, Weight,** on the phone | Fine in general. At the end of the list he would like a small spring, as a page has that is scrolled to its end. In Brave on the same phone the field has it, from the browser, and in Firefox, where he looked first, it has none. That settles it for him ([#1129](https://github.com/ausginer/material-x/issues/1129)) |
 | **Weight,** in Firefox on the phone, inside Storybook's interface | As the field reaches 30.0 it sometimes jumps to 41.0. A bug, whose [cause](scroll-field-plan.md#the-jump-back-in-firefox) is known. Production must not have it |
 | **The mouse and the keyboard** | Fine. One doubt, and no request for a change: the wheel seems to have a little less inertia than he expects |
+| **Wheel,** both fields | He chose (b), which goes on to the next number: it is closer to how scrolling with a finger feels. The plan says [what production changes in it](scroll-field-plan.md#what-b-is-in-production) |
 
 The relayed evaluation names no browser, mouse or trackpad, and doesn't go through points 5 to 7 below one by one. The doubt about the wheel is read in the plan's [last step after a wheel](scroll-field-plan.md#the-last-step-after-a-wheel).
 

@@ -1,8 +1,8 @@
 # `mx-scroll-field` — plan
 
-**Status: decided as [`repo:RD-225`](../decisions/RD-225.md), and complete for production since 2026-12-25, when the owner accepted the prototype as a whole. He has answered Q1 to Q6 of the [questions](#the-owners-questions), each with (a). Q7 is open and doesn't hold the production element.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-225`](../decisions/RD-225.md), and complete for production since 2026-12-25, when the owner accepted the prototype as a whole. He has answered all seven [questions](#the-owners-questions): Q1 to Q6 with (a), and Q7, on the wheel, with (b). None is open.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next, since 2026-12-25:** the owner accepted P1 ([his evaluation](prototype-p1.md#the-owners-evaluation)), and `RD-225` has what it settled. The prototype has [the wheel's two variants](prototype-p1.md#the-story-wheel) since `584f50f03`, for the owner's answer to Q7. An implementer then does [the work](#work). **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it. **The spring at the end of a list (#1129) is the browser's,** and no unit builds one.
+**What comes next, since 2026-12-25:** the owner accepted P1 ([his evaluation](prototype-p1.md#the-owners-evaluation)), and `RD-225` has what it settled. He then chose the wheel's second variant in the story _Wheel_, and [What (b) is in production](#what-b-is-in-production) says where production differs from it. An implementer does [the work](#work). **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it. **The spring at the end of a list (#1129) is the browser's,** and no unit builds one.
 
 ## Readings
 
@@ -215,13 +215,38 @@ In Firefox, P1 can lose the second of two notches about 440 to 450ms apart: the 
 
 ### The decision
 
-**P1's last step stays for production, unless he chooses the other one after he has felt it.** The probe says what differs, and not which is better: going on costs precision, because one notch then goes 3 numbers in Chromium and Firefox, where it goes 2 today, and 2 in WebKit, where it goes 1. That is a matter of feel, so it is his, as [Q7](#the-owners-questions).
+**The owner chose (b) on 2026-12-25,** after he tried both. Before that, P1's last step was to stay unless he chose the other one, for this reason: the probe says what differs, and not which is better: going on costs precision, because one notch then goes 3 numbers in Chromium and Firefox, where it goes 2 today, and 2 in WebKit, where it goes 1. That is a matter of feel, so it was his, as [Q7](#the-owners-questions).
+
+### What (b) is in production
+
+`RD-225` property 6 has the rules, and row S17 their witnesses. The story's (b) is the start. It was inexact in three points, which [`probes/going-on.ts`](probes/going-on.ts) read again with changes to P1's script ([output](checks/going-on.txt)). _Glide_ is a real X server's wheel. _Jump_ is a wheel that the browser doesn't scroll smoothly, which Playwright's headless wheel gives in Chromium and Firefox.
+
+|  | P1's (b) | With the changes |
+| --- | --- | --- |
+| Firefox, glide, 8 quick notches, 8 times: the longest pause | 83 to 100ms in 4 of 8 | 51ms at most |
+| Chromium and Firefox, jump, 40 notches 65ms apart, 92.3 rows asked | 120 | 93 |
+| The same, 20 notches 165ms apart, 46.2 asked | 60 | 47 |
+| Chromium, glide, 20 notches 165ms apart: the way back | 25px in one run | none in 3 |
+| One notch, and two 250 to 440ms apart, glide: Chromium and Firefox | 3 and 6 | 3 and 6 |
+
+1. **The pause in Firefox goes.** P1 waits for the glide to slow down, and else for 50ms without a scroll. Firefox can end a glide without a slow step, and then the 50ms could be seen. Production takes the end of the scroll as a sign too, where the notch had a glide.
+2. **Quick notches are rounded once.** Without a glide, P1 went on after each notch at once and rounded each up. Production goes on at once only after a glide, and else stands still for 200ms, in which the notches add up. That is one time in place of P1's two, so the 50ms go.
+3. **The `change` events stay.** 12 notches 500ms apart gave 2 to 12 in Chromium from run to run, with and without the changes, because the field rests about 270ms after a notch and the 200ms then end just before the next one. Each has the right number. A longer time would delay every `change`, and the 200ms are also the time of the other rules.
+
+**Two traps that the readings showed,** which the implementer can solve in another way:
+
+- The field's own way also ends slowly. When a notch comes during it, that end must not be taken for the end of the notch's glide. Without that distinction, one run of 20 notches in Chromium went 82px back and 50 numbers.
+- [A notch during the last step](#a-notch-during-the-last-step) is lost in Firefox if the field scrolls to stop its own way.
+
+**In WebKit the glide is about 65ms,** so notches that are farther apart than the glide and the last step are rounded each: 20 at 165ms apart went 40 for 23.8. That is what slow notches do in each engine, and he chose it with them.
+
+**Not read:** a real mouse, a real trackpad, macOS and Windows.
 
 ### The task, a later step in the prototype
 
 **Done at `584f50f03`** ([the story and its readings](prototype-p1.md#the-story-wheel)).
 
-**For an implementer, on `proto/scroll-field-1`,** before production starts. It holds nothing, and production doesn't wait for it: without an answer to Q7, P1's step is built.
+**For an implementer, on `proto/scroll-field-1`,** before production starts. It held nothing. Its properties of (b) are the prototype's, and production's are in `RD-225`.
 
 1. **A story _Wheel_ with two fields side by side,** (a) as it is and (b) below, with the same list and the lines that **How Far A Fling Goes** prints. Whatever chooses the variant is the prototype's alone, and no attribute.
 2. **(b) has these properties:**
@@ -265,7 +290,7 @@ With the second, the slow notches, the finger that rests, the growth of a number
 
 ## Required properties and their witnesses
 
-**Fixed on 2026-12-25,** after P1. Rows name no engine. If Q7 is (b), the architect changes S15 with the amendment.
+**Fixed on 2026-12-25,** after P1. Rows name no engine. S15 and S17 have the owner's answer to Q7.
 
 | # | Property (`RD-225`) | Witness |
 | --- | --- | --- |
@@ -284,9 +309,10 @@ With the second, the slow notches, the finger that rests, the growth of a number
 | S13 | **Reduced motion and forced colors.** The field's own scrolling and the growth of the value take no time. The field has an edge, and the typed one in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
 | S14 | **A number is drawn by one element** (6). The size and the place of the number in the middle on each frame, from the input until a second after the rest, by a wheel, a key and a press, and after a page's write | Browser rows with real input. It fails if the rows are written again around the value |
 | S15 | **The way of a movement** (6, 11). A fling goes within one row of a scroll container without snapping, past the rows that are drawn at its start. Small steps of a wheel add up, a single small one goes one number, and each movement ends with a number in the middle and one `change` | Browser rows with real input, the fling with dispatched touches. It fails with `scroll-snap-type`, and if the field goes to its number at each `scrollend` |
-| S16 | **The user's scrolling wins** (6). While the field is on its way to a number, its scroll container scrolls on to the end of the list with no event of a finger or a wheel, once smoothly and once at once. The field rests on the end's value, with one `change`, and doesn't return. After a scroll that stops between two numbers in one leap, the field's step begins 200ms later and not at once, and after a fling that runs out it begins at once. A notch of a wheel that comes just after the last step began goes its whole way | Browser rows, where a script scrolls the container. The first fails at `d94d466f1` with 41.0 in place of 30.0. The report also has `probes/firefox-finger.ts`, because no suite can give Firefox a finger: two and three flicks end where the scrolling ends. It has `probes/second-notch.ts` too, because a suite's wheel has no glide in Firefox: no run at 440 and 450ms rests at 3 numbers |
+| S16 | **The user's scrolling wins** (6). While the field is on its way to a number, its scroll container scrolls on to the end of the list with no event of a finger or a wheel, once smoothly and once at once. The field rests on the end's value, with one `change`, and doesn't return. After a scroll that stops between two numbers in one leap, the field's step begins 200ms later and not at once, and after a fling that runs out it begins at once. A notch of a wheel that comes just after the last step began goes its whole way | Browser rows, where a script scrolls the container. The first fails at `d94d466f1` with 41.0 in place of 30.0. The report also has `probes/firefox-finger.ts`, because no suite can give Firefox a finger: two and three flicks end where the scrolling ends. It has `probes/second-notch.ts` too, because a suite's wheel has no glide in Firefox: with the last step of Q7, no run of two notches 350 to 460ms apart rests on fewer numbers than two single notches go |
+| S17 | **The last step after a notch** (6). A notch of more than a row, up and down, ends on the first number that isn't before the place that it asked for, and no frame goes against the wheel. 40 such notches at most 65ms apart end on the first number that isn't before their sum, with one `change`. A small step after a notch ends the movement as in S15. A finger, a key and a press after a notch do what they do without it. At the last value of a list, a notch ends on that value | Browser rows with real input. It fails if each notch is rounded, as in P1's (b): 120 numbers in place of 93. The report also has `probes/going-on.ts`, because a suite's wheel can have no glide. With a real wheel, 8 runs of 8 quick notches have no pause above 60ms after the last notch, and 20 notches 165ms apart go no way back |
 
-**Mutations for the implementer's report:** the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), and each of the two rules of S16.
+**Mutations for the implementer's report:** the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), the refusal by the range of numbers alone (S6), each of the two rules of S16, and the wait without a glide (S17).
 
 **Visual rows,** drafted: the three sizes; the first value of a list; the typed field; a disabled field in both modes; an error; keyboard focus in both modes; a high field; forced colors. The pull request opens with `record-baselines`.
 
@@ -294,7 +320,7 @@ With the second, the slow notches, the finger that rests, the growth of a number
 
 On `material-x/scroll-field-1`, which first merges `proto/scroll-field-1` with P1's code and records, and then `main` with the units that production waits for. P1's code is the start and owes what its report lists as [missing](prototype-p1.md#missing). Then:
 
-1. `src/scroll-field/`: the element, its template and styles, and its hooks in `hooks/`. **The rows are `<div>` elements,** at the owner's wish. A row is a box and a drawing, hidden from assistive technology. `<i>` means text in another voice, and needs a style that takes its slant away. P1 has `<i>`, and no reading depends on it. The scrolling hook moves to a shared place when the second element (#957) uses it, and not before.
+1. `src/scroll-field/`: the element, its template and styles, and its hooks in `hooks/`. **The rows are `<div>` elements,** at the owner's wish. A row is a box and a drawing, hidden from assistive technology. `<i>` means text in another voice, and needs a style that takes its slant away. P1 has `<i>`, and no reading depends on it. **The last step after a wheel is [(b) of Q7](#what-b-is-in-production) in every field.** The prototype's switch between (a) and (b) goes, and so does the story that compares them. The probes of the wheel then read a story of the element. The scrolling hook moves to a shared place when the second element (#957) uses it, and not before.
 2. `files.json`, `react.ts` and the exports through the usual build.
 3. The rows, the visual rows, and the suites that list elements.
 4. **`scroll-field.mdx`:** when to use a slider, a text field or a time picker instead; the page's button and its two lines of code; several fields with labels; the unit in the name or in `aria-valuetext`; `error` with the page's message; long lists and `step`; the width and the height; and the known limits.
@@ -399,3 +425,5 @@ You felt a little less inertia than you expect. The field goes as far as a page 
 
 - **(a) Recommended until you have felt (b): to the nearest number, after a short stop,** as in the prototype that you accepted. One notch goes 2 numbers in Chromium and Firefox, and 1 in WebKit, so a single number is easier to reach.
 - **(b) On to the next number, without a stop and never back,** as Chromium's own snapping does. It should feel as if the wheel carries on. One notch then goes 3 numbers in Chromium and Firefox, and 2 in WebKit, whose notch is about half as long. It rests sooner, so slow notches give a page more `change` events: 12 notches 500ms apart gave 9 in Chromium, and 1 in (a). Each has the right number.
+
+**Answer, 2026-12-25: (b),** after he tried the story _Wheel_. His reason is that it is closer to how scrolling with a finger feels. [What (b) is in production](#what-b-is-in-production) settles what the prototype left inexact.
