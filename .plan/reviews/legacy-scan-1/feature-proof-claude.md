@@ -33,3 +33,15 @@
 - **Read from the author's record:** the planted patterns in each kind of file, and the scan of all of `packages/`.
 - **No browser runs, mutations in the engines or baselines are owed.** The unit changes no code that a browser loads, and no visual row.
 - **Not covered:** a later version of the package. The opt-out is that version's own code, and the scan at a version change doesn't check it again.
+
+## Recheck at `aadf42c95`
+
+**Verdict: `reviewer-1` is repaired, and there is no new finding.** The recheck read the diff from `791830f2e` to `aadf42c95`, the head of PR #1100. No `npx` command was run.
+
+- **The ban covers every place.** The step now says never to run an `npx` command that the package prints, in its output or in a guide. That includes the last line of the scan's output, the 234 commands in the guides, and the command in a request to opt in.
+- **The step says how to read a guide that another guide names:** with the same `aube exec` command. I repeated the author's probe with no network and got the same result. The guides name 121 others, and all 234 commands have the one form. The step's command prints 114 of those guides, asks to opt in for 7, and fails for none.
+- **The added sentence on the opt-in is true and clear.** For `summarizer`, the package prints the request in place of the guide and exits with 1. The request tells the agent to ask the user to run an `npx` command, so without the sentence the agent would have two instructions that disagree. RD-247's reason also holds: the package itself describes these features as shipped in only one engine.
+- **One case has no words of its own, and needs none.** Four guides ask for another opt-in, for origin trials: `webmcp`, `agentic-forms`, `agentic-javascript-tools` and `verify-email-ownership`. No `npx` command in a guide names them, and the scan's code doesn't either, so the step doesn't lead there. The ban on `npx` covers that request too.
+- **The records agree with the step.** RD-247 property 7 states the property that the finding asked for, and quotes the text that it replaces. The plan's numbers are the probe's.
+
+**Scope:** `oxfmt --check` on the three changed Markdown documents and `git diff --check` pass. The change is only text and records, so nothing else of the first pass was repeated. `verify` on this head, run `51804614154`, wasn't read, and its pass is still owed before the merge.
