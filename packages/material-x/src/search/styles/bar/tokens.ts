@@ -11,8 +11,8 @@ const SET_NAME = 'md.comp.search-bar';
 
 /*
  * The bar has no actions of its own, so the contained style's spaces are its
- * `no-actions` ones. It draws no shadow, and has no field, avatar or motion of
- * its own yet.
+ * `no-actions` ones. It draws no shadow, and has no field or avatar yet. The
+ * search view runs the contained style's motion, in which the bar grows.
  */
 const BAR_TOKENS: ReadonlySet<string> = new Set([
   'container.color',
