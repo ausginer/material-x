@@ -8,6 +8,8 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import { useCloseOnItemClick } from '../core/utils/useCloseOnItemClick.ts';
+import { useCloseOnTab } from '../core/utils/useCloseOnTab.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
 import { useMenuKeyboard } from './hooks/useMenuKeyboard.ts';
@@ -163,41 +165,20 @@ export default class Menu extends MenuConstructor {
         .assignedElements({ flatten: true })
         .filter((element): element is MenuItem => element instanceof MenuItem);
 
-    const onClick = (event: MouseEvent) => {
-      const items = getItems();
-
-      if (
-        !event.composedPath().some((node) => items.includes(node as MenuItem))
-      ) {
-        return;
-      }
-
-      // An item's `click` that reaches the host closes the menu once the
-      // dispatch has ended, unless a listener cancelled it (RD-147). The
-      // menu's listener runs before the page's on the host, and a microtask
-      // would run after it, during a dispatch by the user agent, so the
-      // decision is a task later. A `click` that a listener stopped before it
-      // reached the host closes nothing.
-      setTimeout(() => {
-        if (!event.defaultPrevented && this.matches(':popover-open')) {
-          this.hidePopover();
-        }
-      });
-    };
-
     useDefaultAttributes(this, { popover: 'auto' });
 
     useAttributes(this, {
       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     });
 
-    this.addEventListener('click', onClick);
     this.addEventListener('toggle', ({ newState }) => {
       if (newState === 'open') {
         getItems()[0]?.focus();
       }
     });
 
+    useCloseOnItemClick(this, this, getItems);
+    useCloseOnTab(this, this);
     useMenuKeyboard(this, slot, getItems);
   }
 }
