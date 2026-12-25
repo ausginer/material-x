@@ -26,6 +26,9 @@ export const usageSnippet = `<mx-button id="actions">File actions</mx-button>
     <mx-list-button-item data-value="delete">Delete</mx-list-button-item>
   </mx-list>
 </mx-bottom-sheet>`;
+export const listSnippet = `#sheet mx-list-button-item:not([selected]) {
+  --md-list-item-container-color: transparent;
+}`;
 export const openSnippet = `const sheet = document.getElementById('sheet');
 document.getElementById('actions').addEventListener('click', () => {
   sheet.showModal();
@@ -126,6 +129,10 @@ The sheet needs `@ydinjs/drag`, a peer dependency of `@ydinjs/material-x`.
 ### Basic usage
 
 <Source code={usageSnippet} language="html" />
+
+A list item paints its own container color, which differs from the sheet's. Give the items of a list in the sheet a transparent one, and the list lies on the sheet's color. The rule leaves a selected item its fill:
+
+<Source code={listSnippet} language="css" />
 
 The page opens the sheet, and each action closes it with its own value, which the page reads at `close`:
 

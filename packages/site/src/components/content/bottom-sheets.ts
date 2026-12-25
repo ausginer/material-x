@@ -10,7 +10,7 @@ const entry: ContentEntry = {
   playground: {
     subject: 'mx-bottom-sheet',
     markup: `<mx-bottom-sheet handle handlelabel="Resize" aria-label="File actions">
-  <mx-list>
+  <mx-list style="--md-list-item-container-color: transparent">
     <mx-list-button-item>Copy link</mx-list-button-item>
     <mx-list-button-item>Send by email</mx-list-button-item>
     <mx-list-button-item>Add to favorites</mx-list-button-item>

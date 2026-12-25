@@ -36,10 +36,19 @@ const ARTICLES = Array.from(
   (_, index) => `Article ${index + 1}`,
 );
 
+/*
+ * The page's rule that puts a list in the sheet on the sheet's color. The
+ * page's own list, behind the sheet, keeps its items' color.
+ */
+const SHEET_LIST_STYLE = `
+  mx-bottom-sheet :is(mx-list-item, mx-list-button-item):not([selected]) { --md-list-item-container-color: transparent; }
+`;
+
 /** The page behind the sheet: its controls, and a list that scrolls. */
 function Page({ children }: Readonly<{ children: ReactNode }>): JSX.Element {
   return (
     <div style={{ inlineSize: '100%', padding: '16px' }}>
+      <style>{SHEET_LIST_STYLE}</style>
       <div
         style={{
           display: 'flex',
