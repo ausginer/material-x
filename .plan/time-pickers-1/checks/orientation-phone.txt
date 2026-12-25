@@ -1,0 +1,98 @@
+chromium 158.0.8127.18
+412x780 storybook, story window 412x699, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,114, scrolls false
+412x780 storybook, story window 412x699, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,114, scrolls false
+412x780 storybook, story window 412x699, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,250, scrolls false
+412x780 alone, story window 412x780, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,154, scrolls false
+412x780 alone, story window 412x780, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,154, scrolls false
+412x780 alone, story window 412x780, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,290, scrolls false
+412x560 storybook, story window 412x479, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,4, scrolls false
+412x560 storybook, story window 412x479, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,4, scrolls false
+412x560 storybook, story window 412x479, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,140, scrolls false
+412x560 alone, story window 412x560, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,44, scrolls false
+412x560 alone, story window 412x560, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,44, scrolls false
+412x560 alone, story window 412x560, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,180, scrolls false
+915x412 storybook, story window 615x72, Unset: button's bottom 112, in the story nothing, on the screen div#react-aria5128637537-:rl:-tab-addon-controls, COVERED, so scrolled to -> scroll fields 304x72 at 156,0, scrolls true
+915x412 storybook, story window 615x72, Vertical: button's bottom 120, in the story nothing, on the screen div#react-aria5128637537-:rl:-tab-addon-controls, COVERED, so scrolled to -> scroll fields 304x72 at 156,0, scrolls true
+915x412 storybook, story window 615x72, Horizontal: button's bottom 120, in the story nothing, on the screen div#react-aria5128637537-:rl:-tab-storybook/actions/panel, COVERED, so scrolled to -> scroll fields 304x72 at 156,0, scrolls true
+915x412 alone, story window 915x412, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 172,18, scrolls false
+915x412 alone, story window 915x412, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 306,106, scrolls false
+915x412 alone, story window 915x412, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 172,18, scrolls false
+850x340 storybook, story window 550x40, Unset: button's bottom 112, in the story nothing, on the screen div, COVERED, so scrolled to -> NOT OPEN
+850x340 storybook, story window 550x40, Vertical: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> NOT OPEN
+850x340 storybook, story window 550x40, Horizontal: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> NOT OPEN
+850x340 alone, story window 850x340, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 273,70, scrolls false
+850x340 alone, story window 850x340, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 273,70, scrolls false
+850x340 alone, story window 850x340, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 273,70, scrolls false
+800x376 storybook, story window 500x40, Unset: button's bottom 112, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x376 storybook, story window 500x40, Vertical: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x376 storybook, story window 500x40, Horizontal: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x376 alone, story window 800x376, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 114,0, scrolls false
+800x376 alone, story window 800x376, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+800x376 alone, story window 800x376, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 114,0, scrolls false
+800x375 storybook, story window 500x40, Unset: button's bottom 112, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x375 storybook, story window 500x40, Vertical: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x375 storybook, story window 500x40, Horizontal: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x375 alone, story window 800x375, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+800x375 alone, story window 800x375, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+800x375 alone, story window 800x375, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+412x472 storybook, story window 412x391, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,96, scrolls false
+412x472 storybook, story window 412x391, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,96, scrolls false
+412x472 storybook, story window 412x391, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,96, scrolls false
+412x472 alone, story window 412x472, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,0, scrolls false
+412x472 alone, story window 412x472, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,0, scrolls false
+412x472 alone, story window 412x472, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+412x471 storybook, story window 412x390, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,95, scrolls false
+412x471 storybook, story window 412x390, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,95, scrolls false
+412x471 storybook, story window 412x390, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,95, scrolls false
+412x471 alone, story window 412x471, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+412x471 alone, story window 412x471, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+412x471 alone, story window 412x471, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+firefox 159.0
+412x780 storybook, story window 412x699, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,114, scrolls false
+412x780 storybook, story window 412x699, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,114, scrolls false
+412x780 storybook, story window 412x699, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,250, scrolls false
+412x780 alone, story window 412x780, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,154, scrolls false
+412x780 alone, story window 412x780, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,154, scrolls false
+412x780 alone, story window 412x780, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,290, scrolls false
+412x560 storybook, story window 412x479, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,4, scrolls false
+412x560 storybook, story window 412x479, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> vertical dial 304x472 at 54,4, scrolls false
+412x560 storybook, story window 412x479, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,140, scrolls false
+412x560 alone, story window 412x560, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,44, scrolls false
+412x560 alone, story window 412x560, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,44, scrolls false
+412x560 alone, story window 412x560, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,180, scrolls false
+915x412 storybook, story window 615x72, Unset: button's bottom 112, in the story nothing, on the screen div#react-aria5281860997-:rl:-tab-addon-controls, COVERED, so scrolled to -> scroll fields 304x72 at 156,0, scrolls true
+915x412 storybook, story window 615x72, Vertical: button's bottom 120, in the story nothing, on the screen div#react-aria5281860997-:rl:-tab-addon-controls, COVERED, so scrolled to -> scroll fields 304x72 at 156,0, scrolls true
+915x412 storybook, story window 615x72, Horizontal: button's bottom 120, in the story nothing, on the screen div#react-aria5281860997-:rl:-tab-storybook/actions/panel, COVERED, so scrolled to -> scroll fields 304x72 at 156,0, scrolls true
+915x412 alone, story window 915x412, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 172,18, scrolls false
+915x412 alone, story window 915x412, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 306,106, scrolls false
+915x412 alone, story window 915x412, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 172,18, scrolls false
+850x340 storybook, story window 550x40, Unset: button's bottom 112, in the story nothing, on the screen div, COVERED, so scrolled to -> NOT OPEN
+850x340 storybook, story window 550x40, Vertical: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> NOT OPEN
+850x340 storybook, story window 550x40, Horizontal: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> NOT OPEN
+850x340 alone, story window 850x340, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 273,70, scrolls false
+850x340 alone, story window 850x340, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 273,70, scrolls false
+850x340 alone, story window 850x340, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 273,70, scrolls false
+800x376 storybook, story window 500x40, Unset: button's bottom 112, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x376 storybook, story window 500x40, Vertical: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x376 storybook, story window 500x40, Horizontal: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x376 alone, story window 800x376, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 114,0, scrolls false
+800x376 alone, story window 800x376, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+800x376 alone, story window 800x376, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> horizontal dial 572x376 at 114,0, scrolls false
+800x375 storybook, story window 500x40, Unset: button's bottom 112, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x375 storybook, story window 500x40, Vertical: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x375 storybook, story window 500x40, Horizontal: button's bottom 104, in the story nothing, on the screen div, COVERED, so scrolled to -> scroll fields 304x40 at 98,0, scrolls true
+800x375 alone, story window 800x375, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+800x375 alone, story window 800x375, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+800x375 alone, story window 800x375, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 248,88, scrolls false
+412x472 storybook, story window 412x391, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,96, scrolls false
+412x472 storybook, story window 412x391, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,96, scrolls false
+412x472 storybook, story window 412x391, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,96, scrolls false
+412x472 alone, story window 412x472, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,0, scrolls false
+412x472 alone, story window 412x472, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> vertical dial 304x472 at 54,0, scrolls false
+412x472 alone, story window 412x472, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+412x471 storybook, story window 412x390, Unset: button's bottom 112, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,95, scrolls false
+412x471 storybook, story window 412x390, Vertical: button's bottom 176, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,95, scrolls false
+412x471 storybook, story window 412x390, Horizontal: button's bottom 240, in the story mx-button, on the screen iframe#storybook-preview-iframe -> scroll fields 304x200 at 54,95, scrolls false
+412x471 alone, story window 412x471, Unset: button's bottom 112, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+412x471 alone, story window 412x471, Vertical: button's bottom 176, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
+412x471 alone, story window 412x471, Horizontal: button's bottom 240, in the story mx-button, on the screen mx-button -> scroll fields 304x200 at 54,136, scrolls false
