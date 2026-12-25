@@ -1,0 +1,42 @@
+# Chromium, local, with the recipe's own builds, 2026-12-25
+vitest run -c vitest.config.ts tests/rows/code-card.node.test.ts tests/rows/components.node.test.ts tests/rows/home.node.test.ts tests/rows/highlight.node.test.ts tests/rows/search.node.test.ts tests/rows/output.node.test.ts tests/rows/snapshot.node.test.ts tests/rows/snapshot-rest.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/o/packages/site
+
+
+ Test Files  8 passed (8)
+      Tests  505 passed (505)
+   Start at  21:20:59
+   Duration  519.15s (tests 98%, import 1%)
+
+# CI: https://github.com/ausginer/material-x/actions/runs/51849496498, head e8be27d7829f69691eb006eec83a5cb8c3e199b9, conclusion success
+ ✓  rows/site  tests/rows/home.node.test.ts (109 tests) 44456ms
+ ✓  rows/site  tests/rows/components.node.test.ts (218 tests) 327495ms
+ ✓  rows/site  tests/rows/highlight.node.test.ts (58 tests) 49367ms
+ ✓  rows/site  tests/rows/snapshot.node.test.ts (68 tests) 76520ms
+ ✓  rows/site  tests/rows/code-card.node.test.ts (24 tests) 9742ms
+   ✓ #1131: the preview (10)
+ ✓  rows/site  tests/rows/search.node.test.ts (16 tests) 11753ms
+ ✓  rows/site  tests/rows/snapshot-rest.node.test.ts (10 tests) 6139ms
+ ✓  rows/site  tests/rows/output.node.test.ts (2 tests) 124ms
+ Test Files  422 passed (422)
+ ✓  rows/site/firefox  tests/rows/home.node.test.ts (109 tests) 75393ms
+ ✓  rows/site/firefox  tests/rows/highlight.node.test.ts (58 tests) 58806ms
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (218 tests | 2 skipped) 543302ms
+ ✓  rows/site/firefox  tests/rows/code-card.node.test.ts (24 tests) 21315ms
+   ✓ #1131: the preview (10)
+ ✓  rows/site/firefox  tests/rows/search.node.test.ts (16 tests | 1 skipped) 20163ms
+ ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (68 tests) 106427ms
+ ✓  rows/site/firefox  tests/rows/snapshot-rest.node.test.ts (10 tests) 11848ms
+ ✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests) 209ms
+ Test Files  295 passed | 4 skipped (299)
+ ✓  rows/site/webkit  tests/rows/home.node.test.ts (109 tests | 2 skipped) 55779ms
+ ✓  rows/site/webkit  tests/rows/highlight.node.test.ts (58 tests) 44212ms
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (218 tests | 2 skipped) 473268ms
+ ✓  rows/site/webkit  tests/rows/code-card.node.test.ts (24 tests) 15590ms
+   ✓ #1131: the preview (10)
+ ✓  rows/site/webkit  tests/rows/search.node.test.ts (16 tests | 1 skipped) 18696ms
+ ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (68 tests) 98895ms
+ ✓  rows/site/webkit  tests/rows/snapshot-rest.node.test.ts (10 tests) 7499ms
+ ✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests) 181ms
+ Test Files  294 passed | 5 skipped (299)
