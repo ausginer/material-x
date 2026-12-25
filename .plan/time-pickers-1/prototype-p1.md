@@ -1,6 +1,6 @@
 # Prototype P1 of the time pickers — report
 
-**Status: built, and waits for the owner's evaluation.** It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 for #939, against [`repo:RD-219`](../decisions/RD-219.md) and [the plan](time-pickers-plan.md#prototype-p1), on `proto/time-pickers-1` from `2969ae172`. The code is commit `44f931770`.
+**Status: built, and accepted by the owner on 2026-12-25** ([his evaluation](#the-owners-evaluation)). Its code is a prototype's and isn't accepted for production. Written by the implementer on 2026-12-22 for #939, against [`repo:RD-219`](../decisions/RD-219.md) and [the plan](time-pickers-plan.md#prototype-p1), on `proto/time-pickers-1` from `2969ae172`. The code is commit `44f931770`.
 
 ## Try it
 
@@ -26,9 +26,39 @@ The stories are under **Time picker (prototype P1)**.
 
 The phone needs Safari 27.3 or Chrome 144.
 
+**The owner's Android phone** opens `http://localhost:6006`, as he did for the scroll field on 2026-12-23. So this branch's Storybook needs port 6006 itself. With another worktree's Storybook there, the phone shows that one's stories.
+
+**A story without Storybook's interface** has an address of its own, `/iframe.html?viewMode=story&id=time-picker-prototype-p1--orientation` for _Orientation_. A phone on its side needs it ([why](#horizontal-on-the-phone)).
+
+## The owner's evaluation
+
+Written by the architect on 2026-12-25, as the coordinator relayed it. The owner tried the prototype on his Android phone, whose browser was Firefox by the last report, and on a desktop. **He likes all of it, and the dial most of all.**
+
+| Scenario | His answer |
+| --- | --- |
+| **The Hand Between Numbers** | The copy of the ring, clipped to the hand. He sent a screenshot of 07:07, where one digit of 05 is dark on the hand and the other light beside it, and wrote that the numbers are easy to see and that the change from black to white is good. He didn't name the variant. The coordinator read it as the first one and told him so |
+| **Change Of Mode** | Animated |
+| **Orientation** | On the desktop both dialogs opened. On the phone _Vertical_ opened and _Horizontal_ didn't, and Storybook's interface was in the way. He read no window size out |
+
+`RD-219` has the two choices, in properties 5 and 9.
+
+### Horizontal on the phone
+
+**The cause is Storybook's interface around the story, and neither the picker nor the story.** [`probes/orientation-phone.ts`](probes/orientation-phone.ts) presses the three buttons by touch in windows of a phone's size, in Playwright's Chromium 158 and Firefox 159, which read the same ([output](checks/orientation-phone.txt)):
+
+| Window | In Storybook | The story alone |
+| --- | --- | --- |
+| Upright, 412×780 and 412×560 | All three open: _Unset_ and _Vertical_ with the vertical dial, _Horizontal_ with the scroll fields | The same |
+| On its side, 915×412 | Storybook's list and panel leave the story 72px of height, and no button is in sight. After scrolling to a button, the dialog opens cut to those 72px | All three open: _Unset_ and _Horizontal_ with the horizontal dial, _Vertical_ with the scroll fields |
+| On its side, 850×340 | The story gets 40px behind the panel. No button is in sight, and **no dialog opens** | All three open with the scroll fields |
+
+- **The rule of `RD-219` property 12 is at work beside it:** _Horizontal_ on an upright phone shows the scroll fields, because the dialog with a horizontal dial is 572px wide. That dialog does open.
+- **Not established:** whether he held the phone upright or on its side, and which size its window has. No phone was read. If a press on _Horizontal_ opened nothing on the upright phone, this reading doesn't explain it.
+- **The story isn't repaired,** because it isn't at fault. Its own address avoids the interface.
+
 ## What to look at first
 
-1. **Orientation**, on the phone in landscape: the line at the top prints the window's size with the browser's bars, and what the dialog draws. T12 takes its window from this reading.
+1. **Orientation**, on the phone in landscape: the line at the top prints the window's size with the browser's bars, and what the dialog draws. T12 was to take its window from this reading, and doesn't need it since 2026-12-25 ([plan](time-pickers-plan.md#the-window-of-t12)).
 2. **How Far A Fling Goes**, on the phone: a hard fling of the minutes with 30, 60 and 120 rows around the value. Each prints how far it went.
 3. **In Long Page**: whether a scroll field that takes the page's wheel or swipe is a nuisance.
 4. **In Dialog 12 Hours** and **24 Hours**: the press, the drag and the hand. The arrow keys in a scroll field, where ArrowUp is the previous value.
@@ -52,7 +82,7 @@ The phone needs Safari 27.3 or Chrome 144.
 - **A key or a press sets the value at once, and the scroll only shows it.** So keys that come faster than the scroll aren't lost.
 - **`matchMedia` tells the dialog that the dial has no room,** with the sizes 304×472 and 572×376. The listeners exist only while the dialog is open.
 - **The hand: a copy of the ring, clipped to the handle.** With covered numbers in `on-primary`, the part of a digit outside the handle is white on white and disappears. Material's own image of the 24-hour dial hides the covered number under the handle, a third way that no story shows.
-- **The dialog changes its height at once.** The animated variant is in the story, for the owner to choose.
+- **The dialog changes its height at once.** The animated variant is in the story, for the owner to choose. He chose the animated one on 2026-12-25.
 
 ## Readings
 
