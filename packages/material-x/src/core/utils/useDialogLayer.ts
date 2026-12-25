@@ -52,6 +52,7 @@ export function useDialogLayer(
 
   // Every way of closing removes `open`, and the callback runs before the next
   // frame and the next input. The dialog's own events come in a later task.
+  // oxlint-disable-next-line ydin/no-mutation-observer -- it observes the component's own shadow tree
   new MutationObserver(() => {
     if (dialog.open || !isShown()) {
       return;
