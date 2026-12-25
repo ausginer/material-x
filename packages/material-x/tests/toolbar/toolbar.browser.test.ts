@@ -133,6 +133,17 @@ describe.each(TOOLBARS)('%s', (tag: ToolbarTag) => {
       expect(focused()).toBe(all[3]);
     });
 
+    it('should focus nothing on focus() of a disabled link button', async () => {
+      const toolbar = await renderToolbar(
+        tag,
+        '<mx-link-button href="#a">A</mx-link-button><mx-link-button href="#b" disabled>B</mx-link-button>',
+      );
+
+      (toolbar.lastElementChild as HTMLElement).focus();
+
+      expect(focused()).toBe(document.body);
+    });
+
     it('should leave on Tab from any button, and enter again at the button that had focus last', async () => {
       const toolbar = await renderToolbar(tag, FIVE);
       const after = document.createElement('button');

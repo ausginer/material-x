@@ -190,7 +190,7 @@ The pattern is the ARIA Authoring Practices' select-only combobox: focus stays o
 - **Typeahead:** the characters typed with less than 500 ms between them form a string, matched case-insensitively at the start of each enabled option's label, from the option after the active one, wrapping. A string of one repeated character moves through the options that start with it. `Space` is part of a string while one is being typed.
 - **The active option is scrolled into the menu's view,** and nothing outside the menu scrolls: no page or ancestor scroll, so `scrollIntoView` isn't the mechanism.
 - **Pointer:** a press on the field opens the menu, and a press on it while open closes it (`SE-D5`). A press on an enabled option chooses it and closes. A press on a disabled option does nothing, and the menu stays open. Hover draws the state layer and doesn't move the active option.
-- **A label's activation focuses the select and doesn't open it,** as with a native select. The `click` it fires at the host has the host as the first node of its composed path, where a press has a shadow node.
+- **A label's activation focuses the select and doesn't open it,** as with a native select. The `click` it fires at the host has the host as the first node of its composed path. _(Corrected 2026-12-23: this went on "where a press has a shadow node", which is false of a press on the arrow, the padding and the room around the text. [`RD-72`](../decisions/RD-72.md) property 11 has what a press there does.)_
 - **Focus leaving the select by other means than Tab,** such as a press elsewhere (light dismiss) or a script's `focus()`, closes the menu and chooses nothing.
 
 ## SE-D8 — Forms and validation

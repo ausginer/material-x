@@ -5,8 +5,8 @@ import { Spring } from '@ydinjs/core/utils/spring.js';
 import {
   type ChildContext,
   useChildContext,
-} from '../core/utils/useChildContext.ts';
-import type { ButtonCore } from './ButtonCore.ts';
+} from '../../core/utils/useChildContext.ts';
+import type { ButtonCore } from '../ButtonCore.ts';
 
 /** The attributes whose values draw a button. */
 type LookAttribute = 'color' | 'size' | 'shape';

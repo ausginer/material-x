@@ -1,8 +1,5 @@
-import {
-  type ControlledElement,
-  internals,
-  use,
-} from '@ydinjs/core/element.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { type ControlledElement, internals } from '@ydinjs/core/element.js';
 import type { Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
@@ -103,10 +100,8 @@ export function useListItemBehavior(
     { handle: () => item?.handle() ?? null },
   );
 
-  use(host, {
-    connected() {
-      queueMicrotask(sort);
-    },
+  useConnected(host, () => {
+    queueMicrotask(sort);
   });
 
   lead.addEventListener('slotchange', () => {

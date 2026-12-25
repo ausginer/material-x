@@ -17,6 +17,8 @@ import '../../styles/spec.styles.css';
 
 const { notice, pages } = await readSpecCopy();
 const paragraphs = notice.trim().split(/\n\s*\n/u);
+const SUBJECT =
+  "Material Design 3's guidance pages, as a copy: each one rendered here and as Markdown at a stable address, for people and agents.";
 const groups = GROUPS.map((group) => ({
   group,
   title: GROUP_TITLES[group],
@@ -24,12 +26,10 @@ const groups = GROUPS.map((group) => ({
 }));
 ---
 
-<Page title="Spec" section="spec" mainClass="spec-index">
+<Page title="Spec" description={SUBJECT} section="spec" mainClass="spec-index">
   <div class="spec-index-intro">
     <p class="spec-purpose">
-      Material Design 3's guidance pages, as a copy: each one rendered here and
-      as Markdown at a stable address, for people and agents. The official page
-      wins wherever the copy differs.
+      {SUBJECT} The official page wins wherever the copy differs.
     </p>
     <details class="spec-notice">
       <summary>The copy's notice</summary>

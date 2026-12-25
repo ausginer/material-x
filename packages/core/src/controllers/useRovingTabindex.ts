@@ -125,8 +125,13 @@ function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
 }
 
 // Don't hijack modified key combos; let the browser handle them.
-function hasKeyModifier(event: KeyboardEvent): boolean {
-  return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+function hasKeyModifier({
+  altKey,
+  ctrlKey,
+  metaKey,
+  shiftKey,
+}: KeyboardEvent): boolean {
+  return altKey || ctrlKey || metaKey || shiftKey;
 }
 
 /**
@@ -153,7 +158,7 @@ class RovingItems<T extends HTMLElement> {
     this.#items = value;
 
     // An item that is focused in the task that adds it has no `focusin` as an
-    // item.
+    // item. Read once, because the getter asks each item.
     const { focused } = this;
     this.#chosen =
       (focused && canTakeFocus(focused, this.#host) ? focused : undefined) ??
@@ -211,6 +216,7 @@ class RovingItems<T extends HTMLElement> {
     focused: T | undefined,
     getCurrent?: (items: readonly T[]) => T | null | undefined,
   ): T | undefined {
+    // Read once, because the getter reads the style of each item.
     const { eligible } = this;
     const current = getCurrent?.(this.#items);
 
@@ -407,6 +413,7 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
         !node.matches(':defined') &&
         !awaited.has(node.localName)
       ) {
+        // The wait holds the name, so that it doesn't hold the element.
         const name = node.localName;
         awaited.add(name);
         void customElements.whenDefined(name).then(() => {
@@ -445,12 +452,14 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
   });
 
   host.addEventListener('keydown', (event) => {
-    const { key } = event;
-    const isEdge = key === 'Home' || key === 'End';
-    const isVertical = key === 'ArrowUp' || key === 'ArrowDown';
+    const isEdge = event.key === 'Home' || event.key === 'End';
+    const isVertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
 
     if (
-      (!isEdge && !isVertical && key !== 'ArrowLeft' && key !== 'ArrowRight') ||
+      (!isEdge &&
+        !isVertical &&
+        event.key !== 'ArrowLeft' &&
+        event.key !== 'ArrowRight') ||
       event.defaultPrevented ||
       hasKeyModifier(event)
     ) {
@@ -467,7 +476,7 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     let target: T | undefined;
 
     if (isEdge) {
-      target = items.eligible.at(key === 'Home' ? 0 : -1);
+      target = items.eligible.at(event.key === 'Home' ? 0 : -1);
     } else {
       const axis = getAxis?.() ?? 'both';
 
@@ -475,7 +484,7 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
         return;
       }
 
-      const isBackward = key === 'ArrowLeft' || key === 'ArrowUp';
+      const isBackward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
       // Only the horizontal arrows follow the inline direction.
       const isMirrored =
         !isVertical && getComputedStyle(host).direction === 'rtl';
@@ -499,19 +508,19 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     target.focus();
     onKeyFocus?.(target);
   });
-  host.addEventListener('focusin', (event) => {
+  host.addEventListener('focusin', ({ target }) => {
     // Clicking an item should update the tab stop immediately.
-    const item = items.holding(event.target);
+    const item = items.holding(target);
 
     if (item && !item.hasAttribute('disabled')) {
       items.choose(item);
     }
   });
-  host.addEventListener('focusout', (event) => {
+  host.addEventListener('focusout', ({ relatedTarget }) => {
     // Focus moving into another item gives it the tab stop at its `focusin`.
     // The related target is retargeted to the host's tree, and is `null`
     // when focus leaves the document.
-    if (!items.holding(event.relatedTarget)) {
+    if (!items.holding(relatedTarget)) {
       chooseTabStop(undefined);
     }
   });
