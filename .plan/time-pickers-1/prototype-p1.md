@@ -52,7 +52,7 @@ Written by the architect on 2026-12-25, as the coordinator relayed it. The owner
 | Firefox on its side, its toolbar hidden | 871×361 | Scroll fields. That dialog is 376px high |
 | Brave on its side, its toolbar shown | 865×303 | Scroll fields, for the same reason |
 
-So neither the picker nor the story has a defect here. Whether a phone on its side should get the dial is the owner's question [Q7](time-pickers-plan.md#q7--does-a-phone-on-its-side-get-the-dial).
+So neither the picker nor the story has a defect here. Whether a phone on its side should get the dial was the owner's question [Q7](time-pickers-plan.md#q7--does-a-phone-on-its-side-get-the-dial), and he answered that it should. The prototype doesn't have the lower dialog that this takes.
 
 **This section first named another cause, and it was wrong.** At `a3bff3bf3` it said that Storybook's interface around the story kept the dialog closed. The reading behind it stands: in a window of 850×340 that interface leaves the story 40px and hides the buttons, and in the story alone all three dialogs open ([probe](probes/orientation-phone.ts), [output](checks/orientation-phone.txt)). But the owner had the same result in the story alone, so that wasn't what he saw.
 

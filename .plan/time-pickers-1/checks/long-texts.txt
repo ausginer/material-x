@@ -1,0 +1,266 @@
+chromium 158.0.8127.18
+English, h12, 865x303: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 871x361: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 640x293: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 568x320: needs 572px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+English, h23, 865x303: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 871x361: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 640x293: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 568x320: needs 572px, scroll fields, dialog 240x200, dial 0x0, actions 216x48, whole
+Russian, h12, 865x303: needs 619.7px, low dial, dialog 619.7x280, dial 256x256, actions 263.7x48, whole
+Russian, h12, 871x361: needs 619.7px, low dial, dialog 619.7x280, dial 256x256, actions 263.7x48, whole
+Russian, h12, 640x293: needs 619.7px, low dial, dialog 619.7x280, dial 256x256, actions 263.7x48, whole
+Russian, h12, 568x320: needs 619.7px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Russian, h23, 865x303: needs 619.7px, low dial, dialog 619.7x280, dial 256x256, actions 263.7x48, whole
+Russian, h23, 871x361: needs 619.7px, low dial, dialog 619.7x280, dial 256x256, actions 263.7x48, whole
+Russian, h23, 640x293: needs 619.7px, low dial, dialog 619.7x280, dial 256x256, actions 263.7x48, whole
+Russian, h23, 568x320: needs 619.7px, scroll fields, dialog 287.7x200, dial 0x0, actions 263.7x48, whole
+Russian, both long, h12, 865x303: needs 634.9px, low dial, dialog 634.9x280, dial 256x256, actions 278.9x48, whole
+Russian, both long, h12, 871x361: needs 634.9px, low dial, dialog 634.9x280, dial 256x256, actions 278.9x48, whole
+Russian, both long, h12, 640x293: needs 634.9px, low dial, dialog 634.9x280, dial 256x256, actions 278.9x48, whole
+Russian, both long, h12, 568x320: needs 634.9px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Russian, both long, h23, 865x303: needs 634.9px, low dial, dialog 634.9x280, dial 256x256, actions 278.9x48, whole
+Russian, both long, h23, 871x361: needs 634.9px, low dial, dialog 634.9x280, dial 256x256, actions 278.9x48, whole
+Russian, both long, h23, 640x293: needs 634.9px, low dial, dialog 634.9x280, dial 256x256, actions 278.9x48, whole
+Russian, both long, h23, 568x320: needs 634.9px, scroll fields, dialog 302.9x200, dial 0x0, actions 278.9x48, whole
+German, h12, 865x303: needs 616.9px, low dial, dialog 616.9x280, dial 256x256, actions 260.9x48, whole
+German, h12, 871x361: needs 616.9px, low dial, dialog 616.9x280, dial 256x256, actions 260.9x48, whole
+German, h12, 640x293: needs 616.9px, low dial, dialog 616.9x280, dial 256x256, actions 260.9x48, whole
+German, h12, 568x320: needs 616.9px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+German, h23, 865x303: needs 616.9px, low dial, dialog 616.9x280, dial 256x256, actions 260.9x48, whole
+German, h23, 871x361: needs 616.9px, low dial, dialog 616.9x280, dial 256x256, actions 260.9x48, whole
+German, h23, 640x293: needs 616.9px, low dial, dialog 616.9x280, dial 256x256, actions 260.9x48, whole
+German, h23, 568x320: needs 616.9px, scroll fields, dialog 284.9x200, dial 0x0, actions 260.9x48, whole
+German, both long, h12, 865x303: needs 628.9px, low dial, dialog 628.9x280, dial 256x256, actions 272.9x48, whole
+German, both long, h12, 871x361: needs 628.9px, low dial, dialog 628.9x280, dial 256x256, actions 272.9x48, whole
+German, both long, h12, 640x293: needs 628.9px, low dial, dialog 628.9x280, dial 256x256, actions 272.9x48, whole
+German, both long, h12, 568x320: needs 628.9px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+German, both long, h23, 865x303: needs 628.9px, low dial, dialog 628.9x280, dial 256x256, actions 272.9x48, whole
+German, both long, h23, 871x361: needs 628.9px, low dial, dialog 628.9x280, dial 256x256, actions 272.9x48, whole
+German, both long, h23, 640x293: needs 628.9px, low dial, dialog 628.9x280, dial 256x256, actions 272.9x48, whole
+German, both long, h23, 568x320: needs 628.9px, scroll fields, dialog 296.9x200, dial 0x0, actions 272.9x48, whole
+Mixed, both long, h12, 865x303: needs 637px, low dial, dialog 637x280, dial 256x256, actions 281x48, whole
+Mixed, both long, h12, 871x361: needs 637px, low dial, dialog 637x280, dial 256x256, actions 281x48, whole
+Mixed, both long, h12, 640x293: needs 637px, low dial, dialog 637x280, dial 256x256, actions 281x48, whole
+Mixed, both long, h12, 568x320: needs 637px, scroll fields, dialog 305x200, dial 0x0, actions 281x48, whole
+Mixed, both long, h23, 865x303: needs 637px, low dial, dialog 637x280, dial 256x256, actions 281x48, whole
+Mixed, both long, h23, 871x361: needs 637px, low dial, dialog 637x280, dial 256x256, actions 281x48, whole
+Mixed, both long, h23, 640x293: needs 637px, low dial, dialog 637x280, dial 256x256, actions 281x48, whole
+Mixed, both long, h23, 568x320: needs 637px, scroll fields, dialog 305x200, dial 0x0, actions 281x48, whole
+Two words each, h12, 865x303: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+Two words each, h12, 871x361: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+Two words each, h12, 640x293: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+Two words each, h12, 568x320: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+Two words each, h23, 865x303: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+Two words each, h23, 871x361: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+Two words each, h23, 640x293: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+Two words each, h23, 568x320: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+English, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+English, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+English, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Russian, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Russian, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+German, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+German, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Mixed, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Mixed, both long, vertical, 412x780: needs 305px, dial, dialog 305x472, dial 256x256, actions 281x48, whole
+Mixed, both long, vertical, 360x640: needs 305px, dial, dialog 305x472, dial 256x256, actions 281x48, whole
+Two words each, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Two words each, vertical, 412x780: needs 427.5px, scroll fields, dialog 412x200, dial 0x0, actions 403.5x48, NOT WHOLE
+Two words each, vertical, 360x640: needs 427.5px, scroll fields, dialog 360x200, dial 0x0, actions 403.5x48, NOT WHOLE
+open at 865: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+turned to 760: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+turned to 759: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+turned to 600: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+turned to 759: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+turned to 760: needs 759.5px, low dial, dialog 759.5x280, dial 256x256, actions 403.5x48, whole
+turned to 640: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+short texts at 640: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+long texts again at 640: needs 759.5px, scroll fields, dialog 427.5x200, dial 0x0, actions 403.5x48, whole
+measured 5 times
+
+firefox 159.0
+English, h12, 865x303: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 871x361: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 640x293: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 568x320: needs 572px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+English, h23, 865x303: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 871x361: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 640x293: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 568x320: needs 572px, scroll fields, dialog 240x200, dial 0x0, actions 216x48, whole
+Russian, h12, 865x303: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h12, 871x361: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h12, 640x293: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h12, 568x320: needs 615.2px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Russian, h23, 865x303: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h23, 871x361: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h23, 640x293: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h23, 568x320: needs 615.2px, scroll fields, dialog 283.2x200, dial 0x0, actions 259.2x48, whole
+Russian, both long, h12, 865x303: needs 630.6px, low dial, dialog 630.6x280, dial 256x256, actions 274.6x48, whole
+Russian, both long, h12, 871x361: needs 630.6px, low dial, dialog 630.6x280, dial 256x256, actions 274.6x48, whole
+Russian, both long, h12, 640x293: needs 630.6px, low dial, dialog 630.6x280, dial 256x256, actions 274.6x48, whole
+Russian, both long, h12, 568x320: needs 630.6px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Russian, both long, h23, 865x303: needs 630.6px, low dial, dialog 630.6x280, dial 256x256, actions 274.6x48, whole
+Russian, both long, h23, 871x361: needs 630.6px, low dial, dialog 630.6x280, dial 256x256, actions 274.6x48, whole
+Russian, both long, h23, 640x293: needs 630.6px, low dial, dialog 630.6x280, dial 256x256, actions 274.6x48, whole
+Russian, both long, h23, 568x320: needs 630.6px, scroll fields, dialog 298.6x200, dial 0x0, actions 274.6x48, whole
+German, h12, 865x303: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h12, 871x361: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h12, 640x293: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h12, 568x320: needs 612.8px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+German, h23, 865x303: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h23, 871x361: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h23, 640x293: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h23, 568x320: needs 612.8px, scroll fields, dialog 280.8x200, dial 0x0, actions 256.8x48, whole
+German, both long, h12, 865x303: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h12, 871x361: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h12, 640x293: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h12, 568x320: needs 625.7px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+German, both long, h23, 865x303: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h23, 871x361: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h23, 640x293: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h23, 568x320: needs 625.7px, scroll fields, dialog 293.7x200, dial 0x0, actions 269.7x48, whole
+Mixed, both long, h12, 865x303: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h12, 871x361: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h12, 640x293: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h12, 568x320: needs 633.1px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Mixed, both long, h23, 865x303: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h23, 871x361: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h23, 640x293: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h23, 568x320: needs 633.1px, scroll fields, dialog 301.1x200, dial 0x0, actions 277.1x48, whole
+Two words each, h12, 865x303: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+Two words each, h12, 871x361: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+Two words each, h12, 640x293: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+Two words each, h12, 568x320: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+Two words each, h23, 865x303: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+Two words each, h23, 871x361: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+Two words each, h23, 640x293: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+Two words each, h23, 568x320: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+English, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+English, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+English, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Russian, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Russian, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+German, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+German, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Mixed, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Mixed, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Mixed, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Two words each, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Two words each, vertical, 412x780: needs 422.5px, scroll fields, dialog 412x200, dial 0x0, actions 398.5x48, NOT WHOLE
+Two words each, vertical, 360x640: needs 422.5px, scroll fields, dialog 360x200, dial 0x0, actions 398.5x48, NOT WHOLE
+open at 865: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+turned to 755: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+turned to 754: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+turned to 600: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+turned to 754: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+turned to 755: needs 754.5px, low dial, dialog 754.5x280, dial 256x256, actions 398.5x48, whole
+turned to 640: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+short texts at 640: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+long texts again at 640: needs 754.5px, scroll fields, dialog 422.5x200, dial 0x0, actions 398.5x48, whole
+measured 5 times
+
+webkit 27.2
+English, h12, 865x303: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 871x361: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 640x293: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h12, 568x320: needs 572px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+English, h23, 865x303: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 871x361: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 640x293: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+English, h23, 568x320: needs 572px, scroll fields, dialog 240x200, dial 0x0, actions 216x48, whole
+Russian, h12, 865x303: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h12, 871x361: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h12, 640x293: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h12, 568x320: needs 615.2px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Russian, h23, 865x303: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h23, 871x361: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h23, 640x293: needs 615.2px, low dial, dialog 615.2x280, dial 256x256, actions 259.2x48, whole
+Russian, h23, 568x320: needs 615.2px, scroll fields, dialog 283.2x200, dial 0x0, actions 259.2x48, whole
+Russian, both long, h12, 865x303: needs 630.5px, low dial, dialog 630.5x280, dial 256x256, actions 274.5x48, whole
+Russian, both long, h12, 871x361: needs 630.5px, low dial, dialog 630.5x280, dial 256x256, actions 274.5x48, whole
+Russian, both long, h12, 640x293: needs 630.5px, low dial, dialog 630.5x280, dial 256x256, actions 274.5x48, whole
+Russian, both long, h12, 568x320: needs 630.5px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Russian, both long, h23, 865x303: needs 630.5px, low dial, dialog 630.5x280, dial 256x256, actions 274.5x48, whole
+Russian, both long, h23, 871x361: needs 630.5px, low dial, dialog 630.5x280, dial 256x256, actions 274.5x48, whole
+Russian, both long, h23, 640x293: needs 630.5px, low dial, dialog 630.5x280, dial 256x256, actions 274.5x48, whole
+Russian, both long, h23, 568x320: needs 630.5px, scroll fields, dialog 298.5x200, dial 0x0, actions 274.5x48, whole
+German, h12, 865x303: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h12, 871x361: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h12, 640x293: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h12, 568x320: needs 612.8px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+German, h23, 865x303: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h23, 871x361: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h23, 640x293: needs 612.8px, low dial, dialog 612.8x280, dial 256x256, actions 256.8x48, whole
+German, h23, 568x320: needs 612.8px, scroll fields, dialog 280.8x200, dial 0x0, actions 256.8x48, whole
+German, both long, h12, 865x303: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h12, 871x361: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h12, 640x293: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h12, 568x320: needs 625.7px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+German, both long, h23, 865x303: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h23, 871x361: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h23, 640x293: needs 625.7px, low dial, dialog 625.7x280, dial 256x256, actions 269.7x48, whole
+German, both long, h23, 568x320: needs 625.7px, scroll fields, dialog 293.7x200, dial 0x0, actions 269.7x48, whole
+Mixed, both long, h12, 865x303: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h12, 871x361: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h12, 640x293: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h12, 568x320: needs 633.1px, scroll fields, dialog 304x200, dial 0x0, actions 280x48, whole
+Mixed, both long, h23, 865x303: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h23, 871x361: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h23, 640x293: needs 633.1px, low dial, dialog 633.1x280, dial 256x256, actions 277.1x48, whole
+Mixed, both long, h23, 568x320: needs 633.1px, scroll fields, dialog 301.1x200, dial 0x0, actions 277.1x48, whole
+Two words each, h12, 865x303: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+Two words each, h12, 871x361: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+Two words each, h12, 640x293: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+Two words each, h12, 568x320: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+Two words each, h23, 865x303: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+Two words each, h23, 871x361: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+Two words each, h23, 640x293: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+Two words each, h23, 568x320: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+English, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+English, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+English, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Russian, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Russian, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Russian, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+German, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+German, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+German, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Mixed, both long, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Mixed, both long, vertical, 412x780: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Mixed, both long, vertical, 360x640: needs 304px, dial, dialog 304x472, dial 256x256, actions 280x48, whole
+Two words each, horizontal, 1200x800: needs 572px, dial, dialog 572x376, dial 256x256, actions 524x48, whole
+Two words each, vertical, 412x780: needs 422.4px, scroll fields, dialog 412x200, dial 0x0, actions 398.4x48, NOT WHOLE
+Two words each, vertical, 360x640: needs 422.4px, scroll fields, dialog 360x200, dial 0x0, actions 398.4x48, NOT WHOLE
+open at 865: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+turned to 755: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+turned to 754: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+turned to 600: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+turned to 754: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+turned to 755: needs 754.4px, low dial, dialog 754.4x280, dial 256x256, actions 398.4x48, whole
+turned to 640: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+short texts at 640: needs 572px, low dial, dialog 572x280, dial 256x256, actions 216x48, whole
+long texts again at 640: needs 754.4px, scroll fields, dialog 422.4x200, dial 0x0, actions 398.4x48, whole
+measured 5 times
