@@ -1,5 +1,5 @@
 /**
- * `repo:RD-197`: `mx-bottom-sheet`'s behaviour, B2's wheel, B3, B5 to B11,
+ * `repo:RD-197`: `mx-bottom-sheet`'s behavior, B2's wheel, B3, B5 to B11,
  * B13 and B19 of `.plan/bottom-sheets-1/bottom-sheets-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';

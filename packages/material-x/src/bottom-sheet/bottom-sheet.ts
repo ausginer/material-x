@@ -103,7 +103,7 @@ const BottomSheetConstructor: Composed<
  * `toggle` listener, and not from its `beforetoggle`.
  *
  * `--md-sys-color-scrim` on the sheet, or on an ancestor, changes the scrim's
- * colour. `::part(impl)::backdrop` doesn't reach the scrim.
+ * color. `::part(impl)::backdrop` doesn't reach the scrim.
  *
  * Name the sheet with `aria-label`, or with `aria-labelledby` on a slotted
  * heading.

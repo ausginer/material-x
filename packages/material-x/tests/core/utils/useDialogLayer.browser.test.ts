@@ -157,7 +157,7 @@ function finish(): void {
   }
 }
 
-/** The colour drawn at the centre of `cover`'s place. */
+/** The color drawn at the center of `cover`'s place. */
 async function drawn(): Promise<string> {
   const { data, width, height } = await capture(cover);
   const [red, green, blue] = data.subarray(
@@ -689,7 +689,7 @@ describe('useDialogLayer: the opening', () => {
     );
   });
 
-  it('should draw the scrim in the colour that the host gives the token', async () => {
+  it('should draw the scrim in the color that the host gives the token', async () => {
     host.style.setProperty('--md-sys-color-scrim', 'rgb(10 20 30)');
     await open(true);
 

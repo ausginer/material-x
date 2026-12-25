@@ -25,7 +25,7 @@ afterEach(async () => {
   scrollTo(0, 0);
 });
 
-/** Presses the handle's centre, and gives the press's y. */
+/** Presses the handle's center, and gives the press's y. */
 async function press({ handle }: Sheet): Promise<number> {
   const { top, height } = handle.getBoundingClientRect();
   const y = top + height / 2;

@@ -109,7 +109,7 @@ afterEach(async () => {
 describe.each(VARIANTS)(
   'mx-bottom-sheet container, %s (B1)',
   (variant, modal) => {
-    it('should render the container colour, and its shape on the top corners', async () => {
+    it('should render the container color, and its shape on the top corners', async () => {
       const values = await resolve([
         'container.color',
         'container.shape.top-left',
@@ -149,7 +149,7 @@ describe.each(VARIANTS)(
       [700, 700 - 2 * LITERALS.wideMargin.value],
       [800, LITERALS.width.value],
     ])(
-      'should be centred at the bottom of a %dpx window, %dpx wide',
+      'should be centered at the bottom of a %dpx window, %dpx wide',
       async (width, expected) => {
         const box = boxOf(await openSheet(modal, { width }));
 
@@ -278,7 +278,7 @@ describe('mx-bottom-sheet handle (B4)', () => {
   });
 
   it.each(['ltr', 'rtl'] as const)(
-    'should draw its visible part centred in a target across the sheet, %s',
+    'should draw its visible part centered in a target across the sheet, %s',
     async (dir) => {
       const values = await resolve([
         'drag-handle.width',
@@ -340,7 +340,7 @@ describe('mx-bottom-sheet handle (B4)', () => {
 describe('mx-bottom-sheet scrim (B8)', () => {
   const scrim = ({ layer }: Sheet) => getComputedStyle(layer, '::backdrop');
 
-  it('should draw the scrim’s colour at its opacity', async () => {
+  it('should draw the scrim’s color at its opacity', async () => {
     const { values } = await commands.resolveMaterialTokens({
       tokens: ['md.sys.color.scrim'],
     });

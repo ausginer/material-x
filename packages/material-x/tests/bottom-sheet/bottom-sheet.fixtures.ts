@@ -174,7 +174,7 @@ export function hasBox({ dialog }: Sheet): boolean {
   return dialog.getClientRects().length > 0;
 }
 
-/** The colour drawn at the centre of `element`'s place, whatever covers it. */
+/** The color drawn at the center of `element`'s place, whatever covers it. */
 export async function drawnAt(
   element: HTMLElement,
 ): Promise<readonly number[]> {
@@ -184,7 +184,7 @@ export async function drawnAt(
   return [...data.subarray(start, start + 3)];
 }
 
-/** An element's fill, as {@link drawnAt} gives a colour. */
+/** An element's fill, as {@link drawnAt} gives a color. */
 export function fillOf(element: Element): readonly number[] {
   return srgb(getComputedStyle(element).backgroundColor).slice(0, 3);
 }

@@ -59,7 +59,7 @@ export function useDialogLayer(
 
     dialog.inert = true;
 
-    // A transition that is cancelled, as by `hidden` on the host, rejects.
+    // A transition that is canceled, as by `hidden` on the host, rejects.
     const closing = Promise.allSettled(
       animations().map(async ({ finished }) => await finished),
     );

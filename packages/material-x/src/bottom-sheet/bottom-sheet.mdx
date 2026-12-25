@@ -214,7 +214,7 @@ This sheet has such a button and a close button in a header of the page's own. M
 
 <Source code={heightSnippet} language="css" />
 
-The sheet is as wide as the window, up to 640px, and centred. In a wider window, at least 56px stay free on each side. The `impl` part changes its greatest width:
+The sheet is as wide as the window, up to 640px, and centered. In a wider window, at least 56px stay free on each side. The `impl` part changes its greatest width:
 
 <Source code={widthSnippet} language="css" />
 
@@ -233,7 +233,7 @@ The sheet is as wide as the window, up to 640px, and centred. In a wider window,
 ### Limits
 
 - `show()` and `showModal()` throw an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call them from that popover's `toggle` listener instead.
-- **The scrim's colour** is `--md-sys-color-scrim`. On the sheet, it changes the sheet's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
+- **The scrim's color** is `--md-sys-color-scrim`. On the sheet, it changes the sheet's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
 
 <Source code={scrimSnippet} language="css" />
 

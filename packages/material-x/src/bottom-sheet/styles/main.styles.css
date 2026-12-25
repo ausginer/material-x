@@ -1,7 +1,7 @@
 /*
  * The dialog is the element's box: a column of the drag handle and the
  * content, fixed at the window's bottom edge, as wide as the window up to its
- * maximum width and centred. It is as tall as its content, at most the
+ * maximum width and centered. It is as tall as its content, at most the
  * collapsed limit, or the window less the top margin while expanded, and the
  * content scrolls inside it. It is in the layer of `core/styles/dialog-layer`,
  * which keeps it above the page until its closing has been drawn, draws the
@@ -71,7 +71,7 @@
     translate var(--_spatial-duration) var(--_spatial-easing),
     max-block-size var(--_spatial-duration) step-end;
 
-  /* The container's colour continues below the window's edge, where the
+  /* The container's color continues below the window's edge, where the
    * spring's overshoot lifts the sheet. */
   &::after {
     content: '';
@@ -114,7 +114,7 @@
   max-block-size: var(--_expanded-max-height);
 }
 
-/* The handle: a button as wide as the sheet, whose visible part is centred
+/* The handle: a button as wide as the sheet, whose visible part is centered
  * with the set's padding above and below it. Without `handle`, it isn't
  * drawn and takes no focus. */
 .handle {
@@ -192,7 +192,7 @@
 }
 
 /* The private custom properties that the sheet sets only on its dialog or
- * only during a drag, and the shadow colour that the elevation's layers read,
+ * only during a drag, and the shadow color that the elevation's layers read,
  * which the host doesn't always declare, unset so that no ancestor's value
  * reaches them. Every other declaration of the element stands above the
  * layer (#217). */
