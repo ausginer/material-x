@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+import { serveSite } from '$SITE/tests/support/serve.ts';
+import { loadavg } from 'node:os';
+const N = Number(process.argv[2]);
+const servers = {};
+const isFont = (p: string) => p.endsWith('.woff2');
+for (const n of ['base', 'head']) servers[n] = await serveSite('$SCRATCH/dists/' + n, '/material-x/', { hold: (p) => isFont(p) ? new Promise(() => {}) : undefined });
+const browser = await chromium.launch({ channel: 'chromium' });
+const out: Record<string, number[]> = {};
+for (let i = 0; i < N; i++) for (const path of ['', 'components/', 'spec/']) for (const n of i % 2 ? ['base', 'head'] : ['head', 'base']) {
+  const context = await browser.newContext({ deviceScaleFactor: 1, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(servers[n].url + path, { waitUntil: 'commit' });
+  let at = Infinity; const until = Date.now() + 8000;
+  while (at === Infinity && Date.now() < until) { at = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null) ?? Infinity; await new Promise((r) => setTimeout(r, 25)); }
+  (out[n + ' /' + path] ??= []).push(at);
+  await context.close();
+}
+for (const [k, v] of Object.entries(out)) { v.sort((a, b) => a - b); console.log(k, 'n', v.length, 'min', v[0], 'median', v[v.length >> 1], 'p90', v[Math.floor(v.length * .9)], 'max', v.at(-1), 'over 1000:', v.filter((x) => x >= 1000).length); }
+console.log('load', loadavg());
+await browser.close(); for (const s of Object.values(servers)) await (s as any).close();
