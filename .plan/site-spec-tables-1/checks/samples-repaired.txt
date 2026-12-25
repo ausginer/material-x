@@ -1,0 +1,340 @@
+{"path":"/material-x/components/button-groups/","width":360,"now":{"sizes":[],"overflow":[39,53,18]}}
+{"path":"/material-x/components/button-groups/","width":600,"now":{"sizes":[],"overflow":[0,0,0]}}
+{"path":"/material-x/components/button-groups/","width":840,"now":{"sizes":[],"overflow":[0,0,0]}}
+{"path":"/material-x/components/button-groups/","width":1280,"now":{"sizes":[],"overflow":[0,0,0]}}
+{"path":"/material-x/components/button-groups/","width":1920,"now":{"sizes":[],"overflow":[0,0,0]}}
+{"path":"/material-x/components/button-groups/","width":360,"then":{"sizes":[],"overflow":[39,53,18]},"clashes":[]}
+{"path":"/material-x/components/button-groups/","width":600,"then":{"sizes":[],"overflow":[0,0,0]},"clashes":[]}
+{"path":"/material-x/components/button-groups/","width":840,"then":{"sizes":[],"overflow":[0,0,0]},"clashes":[]}
+{"path":"/material-x/components/button-groups/","width":1280,"then":{"sizes":[],"overflow":[0,0,0]},"clashes":[]}
+{"path":"/material-x/components/button-groups/","width":1920,"then":{"sizes":[],"overflow":[0,0,0]},"clashes":[]}
+{"path":"/material-x/components/buttons/","width":360,"now":{"sizes":["10x20 radius 6px","8x20 radius 6px","11x20 radius 6px"],"overflow":[22,82,63]}}
+{"path":"/material-x/components/buttons/","width":600,"now":{"sizes":["11x20 radius 6px","9x20 radius 6px","12x20 radius 6px","13x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/buttons/","width":840,"now":{"sizes":["10x20 radius 6px","8x20 radius 6px","12x20 radius 6px","9x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/buttons/","width":1280,"now":{"sizes":["18x20 radius 6px","14x20 radius 6px","20x20 radius 6px","15x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/buttons/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/buttons/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[22,82,63]},"clashes":["swatch"]}
+{"path":"/material-x/components/buttons/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/buttons/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/buttons/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/buttons/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/extended-fab/","width":360,"now":{"sizes":[],"overflow":[0,36]}}
+{"path":"/material-x/components/extended-fab/","width":600,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/extended-fab/","width":840,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/extended-fab/","width":1280,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/extended-fab/","width":1920,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/extended-fab/","width":360,"then":{"sizes":[],"overflow":[0,36]},"clashes":[]}
+{"path":"/material-x/components/extended-fab/","width":600,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/extended-fab/","width":840,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/extended-fab/","width":1280,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/extended-fab/","width":1920,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/spec/components/fab-menu/","width":360,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/fab-menu/","width":600,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/fab-menu/","width":840,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/fab-menu/","width":1280,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/fab-menu/","width":1920,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/fab-menu/","width":360,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/fab-menu/","width":600,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/fab-menu/","width":840,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/fab-menu/","width":1280,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/fab-menu/","width":1920,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/components/floating-action-button/","width":360,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/floating-action-button/","width":600,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/floating-action-button/","width":840,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/floating-action-button/","width":1280,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/floating-action-button/","width":1920,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/floating-action-button/","width":360,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/floating-action-button/","width":600,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/floating-action-button/","width":840,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/floating-action-button/","width":1280,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/floating-action-button/","width":1920,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/icon-buttons/","width":360,"now":{"sizes":["11x20 radius 6px","8x20 radius 6px","10x20 radius 6px"],"overflow":[22,47,44]}}
+{"path":"/material-x/components/icon-buttons/","width":600,"now":{"sizes":["13x20 radius 6px","9x20 radius 6px","12x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/icon-buttons/","width":840,"now":{"sizes":["12x20 radius 6px","9x20 radius 6px","11x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/icon-buttons/","width":1280,"now":{"sizes":["20x20 radius 6px","15x20 radius 6px","18x20 radius 6px","14x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/icon-buttons/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]}}
+{"path":"/material-x/components/icon-buttons/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[22,47,44]},"clashes":["swatch"]}
+{"path":"/material-x/components/icon-buttons/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/icon-buttons/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/icon-buttons/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/icon-buttons/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/split-button/","width":360,"now":{"sizes":[],"overflow":[23,18]}}
+{"path":"/material-x/components/split-button/","width":600,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/split-button/","width":840,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/split-button/","width":1280,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/split-button/","width":1920,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/split-button/","width":360,"then":{"sizes":[],"overflow":[23,18]},"clashes":[]}
+{"path":"/material-x/components/split-button/","width":600,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/split-button/","width":840,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/split-button/","width":1280,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/split-button/","width":1920,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/spec/components/date-pickers/","width":360,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/date-pickers/","width":600,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/date-pickers/","width":840,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/date-pickers/","width":1280,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/date-pickers/","width":1920,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/date-pickers/","width":360,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/date-pickers/","width":600,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/date-pickers/","width":840,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/date-pickers/","width":1280,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/date-pickers/","width":1920,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/time-pickers/","width":360,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/time-pickers/","width":600,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/time-pickers/","width":840,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/time-pickers/","width":1280,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/time-pickers/","width":1920,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/time-pickers/","width":360,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/time-pickers/","width":600,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/time-pickers/","width":840,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/time-pickers/","width":1280,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/time-pickers/","width":1920,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/components/loading-indicator/","width":360,"now":{"sizes":["12x20 radius 6px","9x20 radius 6px","8x20 radius 6px"],"overflow":[66,64]}}
+{"path":"/material-x/components/loading-indicator/","width":600,"now":{"sizes":["13x20 radius 6px","10x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/loading-indicator/","width":840,"now":{"sizes":["13x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/loading-indicator/","width":1280,"now":{"sizes":["20x20 radius 6px","15x20 radius 6px","14x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/loading-indicator/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/loading-indicator/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[66,64]},"clashes":["swatch"]}
+{"path":"/material-x/components/loading-indicator/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/loading-indicator/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/loading-indicator/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/loading-indicator/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/progress-indicators/","width":360,"now":{"sizes":["12x20 radius 6px","8x20 radius 6px"],"overflow":[66,91]}}
+{"path":"/material-x/components/progress-indicators/","width":600,"now":{"sizes":["13x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/progress-indicators/","width":840,"now":{"sizes":["12x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/progress-indicators/","width":1280,"now":{"sizes":["20x20 radius 6px","15x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/progress-indicators/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/progress-indicators/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[66,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/progress-indicators/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/progress-indicators/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/progress-indicators/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/progress-indicators/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-bar/","width":360,"now":{"sizes":["11x20 radius 6px","10x20 radius 6px","9x20 radius 6px","13x20 radius 6px","12x20 radius 6px","8x20 radius 6px"],"overflow":[57,91]}}
+{"path":"/material-x/components/navigation-bar/","width":600,"now":{"sizes":["12x20 radius 6px","11x20 radius 6px","10x20 radius 6px","15x20 radius 6px","14x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-bar/","width":840,"now":{"sizes":["12x20 radius 6px","11x20 radius 6px","9x20 radius 6px","13x20 radius 6px","8x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-bar/","width":1280,"now":{"sizes":["20x20 radius 6px","18x20 radius 6px","16x20 radius 6px","17x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-bar/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-bar/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[57,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-bar/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-bar/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-bar/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-bar/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-rail/","width":360,"now":{"sizes":["9x20 radius 6px"],"overflow":[57,73]}}
+{"path":"/material-x/components/navigation-rail/","width":600,"now":{"sizes":["13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-rail/","width":840,"now":{"sizes":["11x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-rail/","width":1280,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-rail/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/navigation-rail/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[57,73]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-rail/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-rail/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-rail/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/navigation-rail/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/spec/components/bottom-sheets/","width":360,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/bottom-sheets/","width":600,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/bottom-sheets/","width":840,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/bottom-sheets/","width":1280,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/bottom-sheets/","width":1920,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/bottom-sheets/","width":360,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/bottom-sheets/","width":600,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/bottom-sheets/","width":840,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/bottom-sheets/","width":1280,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/bottom-sheets/","width":1920,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/side-sheets/","width":360,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/side-sheets/","width":600,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/side-sheets/","width":840,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/side-sheets/","width":1280,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/side-sheets/","width":1920,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/side-sheets/","width":360,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/side-sheets/","width":600,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/side-sheets/","width":840,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/side-sheets/","width":1280,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/side-sheets/","width":1920,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/components/app-bars/","width":360,"now":{"sizes":[],"overflow":[0,27]}}
+{"path":"/material-x/components/app-bars/","width":600,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/app-bars/","width":840,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/app-bars/","width":1280,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/app-bars/","width":1920,"now":{"sizes":[],"overflow":[0,0]}}
+{"path":"/material-x/components/app-bars/","width":360,"then":{"sizes":[],"overflow":[0,27]},"clashes":[]}
+{"path":"/material-x/components/app-bars/","width":600,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/app-bars/","width":840,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/app-bars/","width":1280,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/app-bars/","width":1920,"then":{"sizes":[],"overflow":[0,0]},"clashes":[]}
+{"path":"/material-x/components/badges/","width":360,"now":{"sizes":["8x20 radius 6px","9x20 radius 6px"],"overflow":[5,38]}}
+{"path":"/material-x/components/badges/","width":600,"now":{"sizes":["12x20 radius 6px","13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/badges/","width":840,"now":{"sizes":["11x20 radius 6px","12x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/badges/","width":1280,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/badges/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/badges/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[5,38]},"clashes":["swatch"]}
+{"path":"/material-x/components/badges/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/badges/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/badges/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/badges/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/cards/","width":360,"now":{"sizes":["10x20 radius 6px","9x20 radius 6px","11x20 radius 6px"],"overflow":[4,82]}}
+{"path":"/material-x/components/cards/","width":600,"now":{"sizes":["11x20 radius 6px","10x20 radius 6px","12x20 radius 6px","9x20 radius 6px","13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/cards/","width":840,"now":{"sizes":["11x20 radius 6px","10x20 radius 6px","12x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/cards/","width":1280,"now":{"sizes":["18x20 radius 6px","16x20 radius 6px","20x20 radius 6px","15x20 radius 6px","17x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/cards/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/cards/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[4,82]},"clashes":["swatch"]}
+{"path":"/material-x/components/cards/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/cards/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/cards/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/cards/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/spec/components/carousel/","width":360,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/carousel/","width":600,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/carousel/","width":840,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/carousel/","width":1280,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/carousel/","width":1920,"now":{"sizes":[],"overflow":[]}}
+{"path":"/material-x/spec/components/carousel/","width":360,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/carousel/","width":600,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/carousel/","width":840,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/carousel/","width":1280,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/spec/components/carousel/","width":1920,"then":{"sizes":[],"overflow":[]},"clashes":[]}
+{"path":"/material-x/components/checkbox/","width":360,"now":{"sizes":["12x20 radius 6px","10x20 radius 6px","8x20 radius 6px","11x20 radius 6px"],"overflow":[48,82]}}
+{"path":"/material-x/components/checkbox/","width":600,"now":{"sizes":["13x20 radius 6px","11x20 radius 6px","9x20 radius 6px","12x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/checkbox/","width":840,"now":{"sizes":["13x20 radius 6px","11x20 radius 6px","8x20 radius 6px","12x20 radius 6px","10x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/checkbox/","width":1280,"now":{"sizes":["20x20 radius 6px","19x20 radius 6px","14x20 radius 6px","18x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/checkbox/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/checkbox/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[48,82]},"clashes":["swatch"]}
+{"path":"/material-x/components/checkbox/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/checkbox/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/checkbox/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/checkbox/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/chips/","width":360,"now":{"sizes":["11x20 radius 6px","12x20 radius 6px","8x20 radius 6px","10x20 radius 6px","9x20 radius 6px"],"overflow":[57,91]}}
+{"path":"/material-x/components/chips/","width":600,"now":{"sizes":["12x20 radius 6px","14x20 radius 6px","9x20 radius 6px","11x20 radius 6px","10x20 radius 6px","13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/chips/","width":840,"now":{"sizes":["11x20 radius 6px","13x20 radius 6px","8x20 radius 6px","10x20 radius 6px","12x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/chips/","width":1280,"now":{"sizes":["20x20 radius 6px","17x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/chips/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/chips/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[57,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/chips/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/chips/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/chips/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/chips/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/dialogs/","width":360,"now":{"sizes":["10x20 radius 6px","12x20 radius 6px","11x20 radius 6px","9x20 radius 6px","8x20 radius 6px"],"overflow":[14,91]}}
+{"path":"/material-x/components/dialogs/","width":600,"now":{"sizes":["11x20 radius 6px","13x20 radius 6px","12x20 radius 6px","10x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/dialogs/","width":840,"now":{"sizes":["11x20 radius 6px","12x20 radius 6px","9x20 radius 6px","8x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/dialogs/","width":1280,"now":{"sizes":["20x20 radius 6px","18x20 radius 6px","16x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/dialogs/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/dialogs/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[14,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/dialogs/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/dialogs/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/dialogs/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/dialogs/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/divider/","width":360,"now":{"sizes":["8x20 radius 6px"],"overflow":[31,47]}}
+{"path":"/material-x/components/divider/","width":600,"now":{"sizes":["10x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/divider/","width":840,"now":{"sizes":["10x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/divider/","width":1280,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/divider/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/divider/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[31,47]},"clashes":["swatch"]}
+{"path":"/material-x/components/divider/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/divider/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/divider/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/divider/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/lists/","width":360,"now":{"sizes":["11x20 radius 6px","9x20 radius 6px","8x20 radius 6px","12x20 radius 6px"],"overflow":[31,100]}}
+{"path":"/material-x/components/lists/","width":600,"now":{"sizes":["12x20 radius 6px","9x20 radius 6px","13x20 radius 6px","10x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/lists/","width":840,"now":{"sizes":["11x20 radius 6px","9x20 radius 6px","8x20 radius 6px","12x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/lists/","width":1280,"now":{"sizes":["20x20 radius 6px","16x20 radius 6px","15x20 radius 6px","17x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/lists/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/lists/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[31,100]},"clashes":["swatch"]}
+{"path":"/material-x/components/lists/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/lists/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/lists/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/lists/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/menus/","width":360,"now":{"sizes":["8x20 radius 6px","9x20 radius 6px","11x20 radius 6px","12x20 radius 6px"],"overflow":[14,64]}}
+{"path":"/material-x/components/menus/","width":600,"now":{"sizes":["9x20 radius 6px","12x20 radius 6px","14x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/menus/","width":840,"now":{"sizes":["9x20 radius 6px","11x20 radius 6px","13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/menus/","width":1280,"now":{"sizes":["13x20 radius 6px","14x20 radius 6px","18x20 radius 6px","20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/menus/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/menus/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[14,64]},"clashes":["swatch"]}
+{"path":"/material-x/components/menus/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/menus/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/menus/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/menus/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/radio-button/","width":360,"now":{"sizes":["9x20 radius 6px","10x20 radius 6px","7x20 radius 6px"],"overflow":[5,29]}}
+{"path":"/material-x/components/radio-button/","width":600,"now":{"sizes":["11x20 radius 6px","12x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/radio-button/","width":840,"now":{"sizes":["11x20 radius 6px","12x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/radio-button/","width":1280,"now":{"sizes":["18x20 radius 6px","20x20 radius 6px","14x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/radio-button/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/radio-button/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[5,29]},"clashes":["swatch"]}
+{"path":"/material-x/components/radio-button/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/radio-button/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/radio-button/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/radio-button/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/search/","width":360,"now":{"sizes":["10x20 radius 6px","11x20 radius 6px","9x20 radius 6px","8x20 radius 6px"],"overflow":[4,100]}}
+{"path":"/material-x/components/search/","width":600,"now":{"sizes":["11x20 radius 6px","12x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/search/","width":840,"now":{"sizes":["10x20 radius 6px","11x20 radius 6px","9x20 radius 6px","8x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/search/","width":1280,"now":{"sizes":["20x20 radius 6px","17x20 radius 6px","16x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/search/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/search/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[4,100]},"clashes":["swatch"]}
+{"path":"/material-x/components/search/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/search/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/search/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/search/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/sliders/","width":360,"now":{"sizes":["12x20 radius 6px","11x20 radius 6px","9x20 radius 6px","8x20 radius 6px"],"overflow":[14,100]}}
+{"path":"/material-x/components/sliders/","width":600,"now":{"sizes":["13x20 radius 6px","12x20 radius 6px","9x20 radius 6px","10x20 radius 6px","14x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/sliders/","width":840,"now":{"sizes":["12x20 radius 6px","11x20 radius 6px","9x20 radius 6px","8x20 radius 6px","13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/sliders/","width":1280,"now":{"sizes":["20x20 radius 6px","17x20 radius 6px","16x20 radius 6px","19x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/sliders/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/sliders/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[14,100]},"clashes":["swatch"]}
+{"path":"/material-x/components/sliders/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/sliders/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/sliders/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/sliders/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/snackbar/","width":360,"now":{"sizes":["7x20 radius 6px","8x20 radius 6px","11x20 radius 6px"],"overflow":[48,73]}}
+{"path":"/material-x/components/snackbar/","width":600,"now":{"sizes":["9x20 radius 6px","10x20 radius 6px","13x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/snackbar/","width":840,"now":{"sizes":["8x20 radius 6px","9x20 radius 6px","12x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/snackbar/","width":1280,"now":{"sizes":["17x20 radius 6px","19x20 radius 6px","20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/snackbar/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/snackbar/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[48,73]},"clashes":["swatch"]}
+{"path":"/material-x/components/snackbar/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/snackbar/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/snackbar/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/snackbar/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/switch/","width":360,"now":{"sizes":["12x20 radius 6px","11x20 radius 6px","7x20 radius 6px","9x20 radius 6px"],"overflow":[14,91]}}
+{"path":"/material-x/components/switch/","width":600,"now":{"sizes":["13x20 radius 6px","12x20 radius 6px","8x20 radius 6px","14x20 radius 6px","9x20 radius 6px","10x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/switch/","width":840,"now":{"sizes":["12x20 radius 6px","11x20 radius 6px","8x20 radius 6px","13x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/switch/","width":1280,"now":{"sizes":["20x20 radius 6px","14x20 radius 6px","16x20 radius 6px","17x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/switch/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/switch/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[14,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/switch/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/switch/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/switch/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/switch/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tabs/","width":360,"now":{"sizes":["10x20 radius 6px","9x20 radius 6px","8x20 radius 6px","11x20 radius 6px"],"overflow":[5,82]}}
+{"path":"/material-x/components/tabs/","width":600,"now":{"sizes":["12x20 radius 6px","10x20 radius 6px","9x20 radius 6px","11x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tabs/","width":840,"now":{"sizes":["11x20 radius 6px","9x20 radius 6px","8x20 radius 6px","12x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tabs/","width":1280,"now":{"sizes":["20x20 radius 6px","16x20 radius 6px","15x20 radius 6px","19x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tabs/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tabs/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[5,82]},"clashes":["swatch"]}
+{"path":"/material-x/components/tabs/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tabs/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tabs/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tabs/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/text-fields/","width":360,"now":{"sizes":["9x20 radius 6px","11x20 radius 6px","13x20 radius 6px","12x20 radius 6px","7x20 radius 6px"],"overflow":[48,91]}}
+{"path":"/material-x/components/text-fields/","width":600,"now":{"sizes":["10x20 radius 6px","12x20 radius 6px","14x20 radius 6px","13x20 radius 6px","8x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/text-fields/","width":840,"now":{"sizes":["9x20 radius 6px","11x20 radius 6px","13x20 radius 6px","12x20 radius 6px","8x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/text-fields/","width":1280,"now":{"sizes":["17x20 radius 6px","20x20 radius 6px","14x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/text-fields/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/text-fields/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[48,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/text-fields/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/text-fields/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/text-fields/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/text-fields/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/toolbars/","width":360,"now":{"sizes":["8x20 radius 6px","9x20 radius 6px","11x20 radius 6px","10x20 radius 6px"],"overflow":[48,64,47,73,91]}}
+{"path":"/material-x/components/toolbars/","width":600,"now":{"sizes":["9x20 radius 6px","10x20 radius 6px","12x20 radius 6px","11x20 radius 6px","8x20 radius 6px"],"overflow":[0,0,0,0,0]}}
+{"path":"/material-x/components/toolbars/","width":840,"now":{"sizes":["9x20 radius 6px","8x20 radius 6px","12x20 radius 6px","11x20 radius 6px","10x20 radius 6px"],"overflow":[0,0,0,0,0]}}
+{"path":"/material-x/components/toolbars/","width":1280,"now":{"sizes":["15x20 radius 6px","14x20 radius 6px","16x20 radius 6px","20x20 radius 6px","19x20 radius 6px","18x20 radius 6px","13x20 radius 6px"],"overflow":[0,0,0,0,0]}}
+{"path":"/material-x/components/toolbars/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0,0,0]}}
+{"path":"/material-x/components/toolbars/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[48,64,47,73,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/toolbars/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/toolbars/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/toolbars/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/toolbars/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0,0,0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tooltips/","width":360,"now":{"sizes":["7x20 radius 6px","8x20 radius 6px"],"overflow":[31,91]}}
+{"path":"/material-x/components/tooltips/","width":600,"now":{"sizes":["10x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tooltips/","width":840,"now":{"sizes":["8x20 radius 6px","9x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tooltips/","width":1280,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tooltips/","width":1920,"now":{"sizes":["20x20 radius 6px"],"overflow":[0,0]}}
+{"path":"/material-x/components/tooltips/","width":360,"then":{"sizes":["20x20 radius 6px"],"overflow":[31,91]},"clashes":["swatch"]}
+{"path":"/material-x/components/tooltips/","width":600,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tooltips/","width":840,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tooltips/","width":1280,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}
+{"path":"/material-x/components/tooltips/","width":1920,"then":{"sizes":["20x20 radius 6px"],"overflow":[0,0]},"clashes":["swatch"]}

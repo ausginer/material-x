@@ -34,6 +34,7 @@ export function useFormActivation(
   target.command = '--activate';
 
   target.addEventListener('command', () => {
+    // Read once, so that the listener and the request are on one form.
     const { form } = innards;
     if (!form || !host.isConnected) {
       return;

@@ -1,0 +1,81 @@
+// Reads, on the published site, each spec image's alt text against its surface
+// in both schemes, and each colour sample of a component page's token tables
+// before and after a press of the palette icon opens the picker.
+// To run it, copy it to images-and-samples.ts beside this file. Then, from the repository's
+// root: node .plan/site-spec-tables-1/probes/images-and-samples.ts [base]
+import { chromium, type Page } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+const { origin } = new URL(BASE);
+const manifest = (await (await fetch(`${BASE}spec/manifest.json`)).json()) as {
+  pages: Array<{ address: string }>;
+};
+const browser = await chromium.launch({ channel: 'chromium' });
+
+async function open(colorScheme: 'light' | 'dark', width = 1280): Promise<Page> {
+  const context = await browser.newContext({ colorScheme, viewport: { width, height: 900 } });
+  await context.route('**/*', (route) =>
+    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+  );
+  return await context.newPage();
+}
+
+for (const scheme of ['light', 'dark'] as const) {
+  const page = await open(scheme);
+  const seen = new Map<string, number>();
+  for (const { address } of manifest.pages) {
+    await page.goto(`${BASE}spec/${address}/`, { waitUntil: 'domcontentloaded' });
+    for (const key of await page.evaluate(() =>
+      [...document.querySelectorAll('.spec-article img')].map((image) => {
+        const { color, backgroundColor } = getComputedStyle(image);
+        return `text ${color} on ${backgroundColor}, alt ${image.getAttribute('alt') ? 'yes' : 'no'}, sized ${image.hasAttribute('width')}`;
+      }),
+    )) {
+      seen.set(key, (seen.get(key) ?? 0) + 1);
+    }
+  }
+  console.log(`images, ${scheme}`, JSON.stringify([...seen]));
+  await page.context().close();
+}
+
+const components = await open('light');
+await components.goto(`${BASE}components/`);
+const paths = await components.evaluate(() => [
+  ...new Set(
+    [...document.querySelectorAll<HTMLElement>('main [href]')]
+      .map((link) => link.getAttribute('href')!)
+      .filter((href) => /\/components\/[\w-]+\/$/u.test(href)),
+  ),
+]);
+await components.context().close();
+
+const samples = (page: Page) =>
+  page.evaluate(() => {
+    const shapes = new Map<string, number>();
+    for (const sample of document.querySelectorAll('.token-table .swatch')) {
+      const { width, height } = sample.getBoundingClientRect();
+      const key = `${Math.round(width)}x${Math.round(height)} radius ${getComputedStyle(sample).borderRadius}`;
+      shapes.set(key, (shapes.get(key) ?? 0) + 1);
+    }
+    return Object.fromEntries(shapes);
+  });
+
+for (const path of paths) {
+  for (const width of [360, 600, 840, 1280, 1920]) {
+    const page = await open('dark', width);
+    await page.goto(`${new URL(path, BASE).href}#tokens`);
+    await page.evaluate(() => document.fonts.ready);
+    const before = await samples(page);
+    await page.locator('mx-icon-button.palette').click();
+    await page.locator('#picker .swatch').first().waitFor();
+    const after = await samples(page);
+    const picker = await page.locator('#picker .swatch').first().evaluate((swatch) => {
+      const { borderTopWidth, borderTopColor } = getComputedStyle(swatch);
+      return `border ${borderTopWidth} ${borderTopColor}`;
+    });
+    console.log(JSON.stringify({ path, width, before, after, picker }));
+    await page.context().close();
+  }
+}
+
+await browser.close();

@@ -32,7 +32,8 @@
     "playwright": "1.65.0",
     "pngjs": "7.0.0",
     "satteri": "0.11.7",
-    "shiki": "4.6.0"
+    "shiki": "4.6.0",
+    "subset-font": "2.10.0"
   },
   "engines": {
     "node": ">=24"

@@ -356,6 +356,19 @@ describe('mx-select accessibility through the platform', () => {
     expect(internals(select).ariaActiveDescendantElement).toBeNull();
   });
 
+  it('should be named by the element that replaces the label slot’s after it is rendered', async () => {
+    const { select } = createFixture();
+    await nextFrame();
+    const label = document.createElement('span');
+    label.slot = 'label';
+    label.textContent = 'Berry';
+
+    select.querySelector('[slot=label]')!.replaceWith(label);
+    await nextFrame();
+
+    expect(internals(select).ariaLabelledByElements).toEqual([label]);
+  });
+
   it('should leave the host’s aria-invalid and aria-required to the consumer', () => {
     const { select } = createFixture();
 

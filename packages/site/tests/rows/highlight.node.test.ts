@@ -193,7 +193,12 @@ describe('SH1: every code block is highlighted by the build', () => {
     expect({ plain, styled, without: without.sort() }).toEqual({
       plain: [],
       styled: [],
-      without: ['404.html', 'components/index.html', 'roadmap/index.html'],
+      without: [
+        '404.html',
+        'api/index.html',
+        'components/index.html',
+        'roadmap/index.html',
+      ],
     });
   });
 

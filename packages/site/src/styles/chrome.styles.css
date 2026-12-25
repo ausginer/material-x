@@ -8,7 +8,16 @@
 :root {
   --md-ref-typeface-brand: 'Roboto', Arial, Helvetica, sans-serif;
   --md-ref-typeface-plain: 'Roboto', Arial, Helvetica, sans-serif;
+  /*
+   * The display text's letters, which are the logo's (`repo:RD-139` property
+   * 7). Roboto Flex's files hold this weight alone, so another one needs a run
+   * of the `fonts` recipe. Each place that sets the font sets all three.
+   * The link preview's picture can't read them, so `preview/integration.ts`
+   * repeats the weight and the tracking.
+   */
   --site-display-font: 'Roboto Flex', 'Roboto', Arial, Helvetica, sans-serif;
+  --site-display-weight: 680;
+  --site-display-tracking: -0.02em;
   --site-code-font: 'Roboto Mono', monospace;
   --site-top-bar-height: 64px;
   --site-navigation-bar-height: 64px;
@@ -169,9 +178,9 @@ main h1 {
   margin-block: 24px;
   font-family: var(--site-display-font);
   font-size: var(--md-sys-typescale-display-large-size);
-  font-weight: 1000;
+  font-weight: var(--site-display-weight);
   line-height: var(--md-sys-typescale-display-large-line-height);
-  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  letter-spacing: var(--site-display-tracking);
 }
 
 footer {

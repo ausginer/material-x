@@ -191,6 +191,42 @@ describe('mx-chip-set keyboard', () => {
     },
   );
 
+  // The set reads the direction of an arrow before the roving controller moves
+  // focus, so the first arrow of a new direction already lands by it.
+  it('should enter an input chip at its remove button by the first ArrowLeft after an ArrowRight', async () => {
+    const { remove, suggestion } = await createKeyboardSet();
+
+    remove.focus();
+
+    expect(await focusAfter(['{ArrowRight}', '{ArrowLeft}'])).toEqual([
+      suggestion,
+      remove,
+    ]);
+  });
+
+  it('should enter an input chip at its primary button by the first ArrowRight after an ArrowLeft', async () => {
+    const { filter, primary } = await createKeyboardSet();
+
+    primary.focus();
+
+    expect(await focusAfter(['{ArrowLeft}', '{ArrowRight}'])).toEqual([
+      filter,
+      primary,
+    ]);
+  });
+
+  it('should be entered at the remove button of a remove-only chip that is its tab stop', async () => {
+    const set = await createSet(
+      '<mx-input-chip removeonly removelabel="Remove A">A</mx-input-chip>',
+    );
+
+    pageButton('before').focus();
+
+    expect(await focusAfter([TAB])).toEqual([
+      removeButtonOf(set.firstElementChild!),
+    ]);
+  });
+
   it('should move to the last and the first chip with End and Home', async () => {
     const { filter, primary, suggestion } = await createKeyboardSet();
 
@@ -390,6 +426,20 @@ describe('mx-chip-set focus after a removal', () => {
     await nextFrame();
 
     expect(focused()).toBe(buttonOf(c!));
+  });
+
+  it("should focus the next chip's first action after a removal in the chip's own remove listener", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b, c] = [...set.children];
+    b!.addEventListener('remove', () => b!.remove(), {
+      signal: listeners.signal,
+    });
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([b!.isConnected, focused()]).toEqual([false, buttonOf(c!)]);
   });
 
   it("should focus the next chip's first action after Delete on the remove button", async () => {

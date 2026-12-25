@@ -24,6 +24,7 @@ import {
   releaseDay,
   type SpecPage,
 } from '../../spec/copy.ts';
+import { describePage } from '../../spec/description.ts';
 import SpecTree from '../../spec/SpecTree.astro';
 import '../../styles/code.styles.css';
 import '../../styles/spec.styles.css';
@@ -54,7 +55,14 @@ const component = (await readComponentStates()).find(
 );
 ---
 
-<Page title={page.title} section="spec" indexMain={false} mainClass="spec-page">
+<Page
+  title={page.title}
+  description={describePage(page)}
+  isSectionInTitle
+  section="spec"
+  indexMain={false}
+  mainClass="spec-page"
+>
   <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
   <SpecTree slot="lead" current={page.address} />
   <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">

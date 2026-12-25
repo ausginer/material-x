@@ -96,23 +96,20 @@ export default class Snackbar extends SnackbarConstructor {
     super();
     const root = useCore(this, [template], { role: 'status' }, [styles]);
 
-    const popover = root.querySelector<HTMLElement>('.host')!;
-    this.#popover = popover;
+    this.#popover = root.querySelector<HTMLElement>('.host')!;
 
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
     // Focus that moves inside the snackbar keeps the element that it
     // came from (`repo:RD-152` property 14).
-    popover.addEventListener('focusin', (event) => {
-      const from = event.relatedTarget;
-
-      if (!(from instanceof Node && this.contains(from))) {
+    this.#popover.addEventListener('focusin', ({ relatedTarget }) => {
+      if (!(relatedTarget instanceof Node && this.contains(relatedTarget))) {
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        this.#returnTo = from as HTMLElement | null;
+        this.#returnTo = relatedTarget as HTMLElement | null;
       }
     });
     // A modal dialog that holds the snackbar stays open.
-    popover.addEventListener('keydown', (event) => {
+    this.#popover.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
         this.close();
@@ -140,6 +137,7 @@ export default class Snackbar extends SnackbarConstructor {
 
     clearTimeout(this.#timer);
 
+    // Read once, because each read parses the attribute.
     const { timeout } = this;
 
     if (timeout != null) {
@@ -151,14 +149,13 @@ export default class Snackbar extends SnackbarConstructor {
 
   /** Closes the snackbar. Does nothing on a closed snackbar. */
   close(): void {
-    const popover = this.#popover;
-
-    if (!popover.matches(':popover-open')) {
+    if (!this.open) {
       return;
     }
 
     // The timer isn't stopped: its `close()` on a closed snackbar does
     // nothing, and `show()` starts it again.
+    // oxlint-disable-next-line ydin/no-alias -- the field is cleared before the element takes focus
     const returnTo = this.#returnTo;
     this.#returnTo = null;
 
@@ -172,7 +169,7 @@ export default class Snackbar extends SnackbarConstructor {
       returnTo.focus();
     }
 
-    popover.hidePopover();
+    this.#popover.hidePopover();
     this.dispatchEvent(new Event('close'));
   }
 }

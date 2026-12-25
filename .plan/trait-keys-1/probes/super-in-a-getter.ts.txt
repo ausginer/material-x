@@ -1,0 +1,33 @@
+// The error for a component's static getter that reads super, over a trait's array static (#993, fp-3 of #1024's proof).
+// The architect, 2026-12-23. Run as types-after-default.ts.txt, with the copy's directory name as the argument.
+import { mkdir, mkdtemp, writeFile, symlink } from 'node:fs/promises';
+import { join } from 'node:path';
+import { rolldown } from 'rolldown';
+const ROOT = import.meta.dirname;
+const { viteTraitsPlugin } = await import(join(ROOT, 'packages', process.argv[2]!, 'src/plugin.ts'));
+const H = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nconst B = bound<object>();\n";
+const A = "@trait\nclass A extends B { static readonly names: readonly string[] = ['a']; run(): number { return 1; } }\n";
+const comp = (body: string, traits = 'typeof A', more = '') => H + A + more + 'class Base {}\nconst X: Composed<typeof Base, [' + traits + ']> = compose(Base);\nexport class C extends X {\n  ' + body + '\n}\n';
+const Z = (body: string) => '@trait\nclass Z extends B { ' + body + ' }\n';
+const cases: Array<[string, string]> = [
+  ['getter, super.names', comp("static get names(): readonly string[] { return [...super.names, 'c']; }")],
+  ["getter, super['names']", comp("static get names(): readonly string[] { return [...super['names'], 'c']; }")],
+  ['getter, no super', comp("static get names(): readonly string[] { return ['c']; }")],
+  ['method, super.names', comp("static names() { return super.names; }")],
+  ['accessor field, super.names', comp("static accessor names = [...super.names, 'c'];")],
+  ['static field, super.names', comp("static names: readonly string[] = [...super.names, 'c'];")],
+  ['static field', comp("static names: readonly string[] = ['c'];")],
+  ['another static getter, super.names', comp("static get all(): readonly string[] { return super.names; }")],
+  ['getter without super, and a method with super.run', comp("static get names(): readonly string[] { return ['c']; }\n  run() { return super.run(); }")],
+  ['a later trait: getter, super.names', comp('', 'typeof A, typeof Z', Z("static get names(): readonly string[] { return [...super.names, 'z']; }"))],
+  ['an earlier trait: getter, super.names', comp('', 'typeof Z, typeof A', Z("static get names(): readonly string[] { return [...super.names, 'z']; }"))],
+];
+for (const [n, code] of cases) {
+  await mkdir(join(ROOT, 'runs'), { recursive: true });
+  const dir = await mkdtemp(join(ROOT, 'runs', 'q-'));
+  await writeFile(join(dir, 'package.json'), '{"type":"module"}'); await writeFile(join(dir, 'c.ts'), code);
+  await mkdir(join(dir, 'node_modules/@ydinjs'), { recursive: true }); await symlink(join(ROOT, 'packages/core'), join(dir, 'node_modules/@ydinjs/core'));
+  let r; try { const b = await rolldown({ input: join(dir, 'c.ts'), plugins: [viteTraitsPlugin()], logLevel: 'silent' }); await b.write({ file: join(dir, 'o.mjs') }); r = 'builds ' + JSON.stringify((await import(join(dir, 'o.mjs'))).C.names); }
+  catch (x: any) { r = 'FAILS ' + (/\([a-z-]+\): [^\n]*/.exec(x.message)?.[0].replaceAll(dir, '') ?? x.message.slice(0, 200)); }
+  console.log(n + ' | ' + r);
+}

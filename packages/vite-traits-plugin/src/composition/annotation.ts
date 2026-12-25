@@ -30,6 +30,7 @@ import {
   resolveAlias,
   staticField,
   type DeclarationScope,
+  type ImportOrigin,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -265,10 +266,12 @@ async function addTrait(
   let ctx: ModuleCtx;
   let className = name;
   let rawSpecifier = '';
+  let origin: ImportOrigin | undefined;
   // The module of a tuple alias is read for its code only when it declares
   // the trait's class, whose members are copied.
   if (await declaresClass(x.r, scope.moduleId, name)) {
     ctx = await loadCtx(x.r, scope.moduleId);
+    ({ origin } = scope);
   } else {
     const imported = scope.imports.get(name);
     const id = imported
@@ -285,6 +288,7 @@ async function addTrait(
           )?.[0] ?? name)
         : imported.imported;
     rawSpecifier = imported.specifier;
+    origin = { specifier: rawSpecifier, importer: scope.file };
   }
   const found = findTrait(ctx, className);
   if (!found) {
@@ -314,7 +318,12 @@ async function addTrait(
       init?.type === 'CallExpression' &&
       annotation.typeArguments?.params[1]
     ) {
-      const scopeOfTrait = await declarationsOf(x.r.loader, ctx.id, ctx.code);
+      const scopeOfTrait = await declarationsOf(
+        x.r.loader,
+        ctx.id,
+        ctx.code,
+        origin,
+      );
       if (scopeOfTrait) {
         x.path.add(key);
         await expandList(x, scopeOfTrait, annotation.typeArguments.params[1]);
@@ -327,6 +336,7 @@ async function addTrait(
     name: className,
     ctx,
     rawSpecifier,
+    origin,
     install: found.install,
     cls: found.cls,
   });
@@ -338,7 +348,7 @@ export async function listTraits(
   ctx: ModuleCtx,
   site: Site,
 ): Promise<readonly ListedTrait[]> {
-  const scope = await declarationsOf(r.loader, ctx.id, ctx.code);
+  const scope = await declarationsOf(r.loader, ctx.id, ctx.code, undefined);
   const x: Expansion = {
     r,
     out: [],
@@ -375,13 +385,23 @@ export async function reachTraits(
   );
 }
 
-/** The class `name` names in module `ctx`, followed through one import. */
+/**
+ * The class `name` names in module `ctx`, followed through one import, whose
+ * specifier is given.
+ */
 async function heritageClass(
   r: Resolver,
   ctx: ModuleCtx,
   name: string,
 ): Promise<
-  Readonly<{ ctx: ModuleCtx; name: string; cls: TopClass }> | 'global' | null
+  | Readonly<{
+      ctx: ModuleCtx;
+      name: string;
+      cls: TopClass;
+      specifier?: string;
+    }>
+  | 'global'
+  | null
 > {
   const local = ctx.classes.get(name);
   if (local) {
@@ -406,7 +426,7 @@ async function heritageClass(
     className === undefined ? undefined : origin.classes.get(className);
 
   return cls && className !== undefined
-    ? { ctx: origin, name: className, cls }
+    ? { ctx: origin, name: className, cls, specifier: imported.specifier }
     : null;
 }
 
@@ -434,6 +454,8 @@ export async function baseStaticKind(
       site.declarator.start,
     );
   let module = ctx;
+  let importer = ctx.id;
+  let origin: ImportOrigin | undefined;
   let heritage = unwrapTS(base as Expression);
   for (;;) {
     if (heritage.type !== 'Identifier') {
@@ -447,8 +469,16 @@ export async function baseStaticKind(
     if (!found) {
       return refuse();
     }
+    if (found.specifier !== undefined) {
+      origin = { specifier: found.specifier, importer };
+    }
     // oxlint-disable-next-line no-await-in-loop
-    const scope = await declarationsOf(r.loader, found.ctx.id, found.ctx.code);
+    const scope = await declarationsOf(
+      r.loader,
+      found.ctx.id,
+      found.ctx.code,
+      origin,
+    );
     const declared = scope
       ? staticField(declaredClass(scope, found.name), key)
       : undefined;
@@ -477,6 +507,7 @@ export async function baseStaticKind(
       return null;
     }
     module = found.ctx;
+    importer = scope?.file ?? found.ctx.id;
     heritage = unwrapTS(found.cls.node.superClass);
   }
 }
@@ -590,7 +621,12 @@ export async function chainTraits(
     ) {
       // A composition in the chain's source: its list, then its base.
       // oxlint-disable-next-line no-await-in-loop
-      const scope = await declarationsOf(r.loader, module.id, module.code);
+      const scope = await declarationsOf(
+        r.loader,
+        module.id,
+        module.code,
+        undefined,
+      );
       if (!scope) {
         return refuse();
       }

@@ -3,7 +3,7 @@ import { withDocsBase } from '../../../../.storybook/docs/paths.ts';
 
 export const coreApiHref = withDocsBase('api/core/index.html');
 export const boxQuadApiHref = withDocsBase('api/box-quad/index.html');
-export const materialXApiHref = withDocsBase('api/material-x/index.html');
+export const componentsHref = withDocsBase('components/');
 
 <Meta title="Reference/API" />
 
@@ -19,12 +19,12 @@ This docs site separates component guides from package-level API reference.
 - <a href={boxQuadApiHref} target="_top">
     `@ydinjs/box-quad` Typedoc
   </a>
-- <a href={materialXApiHref} target="_top">
-    `material-x` API section
+- <a href={componentsHref} target="_top">
+    `@ydinjs/material-x` component pages
   </a>
 
 ## How to use this section
 
-- Use Storybook pages for component behavior, examples, accessibility notes, and CEM-backed tables.
+- Use the component pages for a live playground of each component of `@ydinjs/material-x`, and for its variants, tokens and accessibility notes.
+- Use Storybook pages for component behavior, examples, accessibility notes, and the tables of each element's attributes, slots, CSS parts, CSS custom properties and events.
 - Use package API docs when you want the exported TypeScript surface and symbol-level reference.
-- `material-x` keeps its package API section reserved for future expansion; for now, Storybook remains the canonical component reference.

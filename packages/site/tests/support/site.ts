@@ -39,7 +39,7 @@ export type SectionPage = Readonly<{
   section: Section;
 }>;
 
-/** The page of each destination, and the rail's FAB's. */
+/** The page of each destination, the rail's FAB's, and `/api/`. */
 export const SECTION_PAGES: readonly SectionPage[] = [
   {
     path: '',
@@ -51,6 +51,7 @@ export const SECTION_PAGES: readonly SectionPage[] = [
   { path: 'spec/', title: 'Spec', section: 'spec' },
   { path: 'roadmap/', title: 'Roadmap', section: 'roadmap' },
   { path: 'get-started/', title: 'Get started', section: 'get-started' },
+  { path: 'api/', title: 'API reference', section: 'api' },
 ];
 
 /**
@@ -162,6 +163,14 @@ export async function waitForFonts(page: Page): Promise<void> {
     await setTimeout(50);
     await waitForFonts(page);
   }
+}
+
+/** Opens the color popup with the palette icon, and waits until it shows. */
+export async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
 }
 
 /** Every page that the build writes, by its path under the output. */

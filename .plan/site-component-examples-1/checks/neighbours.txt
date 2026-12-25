@@ -1,0 +1,42 @@
+chromium now 320: 0 of 28 in one row, height 180-208, titles past the padding: none, pages that scroll sideways: 3
+chromium now 360: 0 of 28 in one row, height 180-208, titles past the padding: none, pages that scroll sideways: 0
+chromium now 412: 0 of 28 in one row, height 180-180, titles past the padding: none, pages that scroll sideways: 0
+chromium now 480: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium now 600: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium now 840: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium now 1280: 28 of 28 in one row, height 84-84, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns 320: 28 of 28 in one row, height 84-168, titles past the padding: All components, Progress indicators, Navigation bar, Navigation rail, Checkbox, pages that scroll sideways: 4
+chromium two columns 360: 28 of 28 in one row, height 84-168, titles past the padding: All components, pages that scroll sideways: 0
+chromium two columns 412: 28 of 28 in one row, height 84-168, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns 480: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns 600: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns 840: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns 1280: 28 of 28 in one row, height 84-84, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns, smaller title under 600 320: 28 of 28 in one row, height 80-152, titles past the padding: none, pages that scroll sideways: 3
+chromium two columns, smaller title under 600 360: 28 of 28 in one row, height 80-104, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns, smaller title under 600 412: 28 of 28 in one row, height 80-104, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns, smaller title under 600 480: 28 of 28 in one row, height 80-104, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns, smaller title under 600 600: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns, smaller title under 600 840: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+chromium two columns, smaller title under 600 1280: 28 of 28 in one row, height 84-84, titles past the padding: none, pages that scroll sideways: 0
+firefox now 320: 0 of 28 in one row, height 180-208, titles past the padding: none, pages that scroll sideways: 3
+firefox now 360: 0 of 28 in one row, height 180-208, titles past the padding: none, pages that scroll sideways: 0
+firefox now 412: 0 of 28 in one row, height 180-180, titles past the padding: none, pages that scroll sideways: 0
+firefox now 480: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox now 600: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox now 840: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox now 1280: 28 of 28 in one row, height 84-84, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns 320: 28 of 28 in one row, height 84-168, titles past the padding: All components, Progress indicators, Navigation bar, Navigation rail, Checkbox, pages that scroll sideways: 4
+firefox two columns 360: 28 of 28 in one row, height 84-168, titles past the padding: All components, pages that scroll sideways: 0
+firefox two columns 412: 28 of 28 in one row, height 84-168, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns 480: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns 600: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns 840: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns 1280: 28 of 28 in one row, height 84-84, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns, smaller title under 600 320: 28 of 28 in one row, height 80-152, titles past the padding: none, pages that scroll sideways: 3
+firefox two columns, smaller title under 600 360: 28 of 28 in one row, height 80-104, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns, smaller title under 600 412: 28 of 28 in one row, height 80-104, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns, smaller title under 600 480: 28 of 28 in one row, height 80-104, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns, smaller title under 600 600: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns, smaller title under 600 840: 28 of 28 in one row, height 84-112, titles past the padding: none, pages that scroll sideways: 0
+firefox two columns, smaller title under 600 1280: 28 of 28 in one row, height 84-84, titles past the padding: none, pages that scroll sideways: 0

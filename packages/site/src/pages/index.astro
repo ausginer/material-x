@@ -3,6 +3,8 @@
  * Home (`repo:RD-173` properties 1 to 9). The build reads each figure, and no
  * figure is written here.
  */
+// The layout comes first, so that its styles come before the page's own.
+import Page from '../layouts/Page.astro';
 import CodeCard from '../code/CodeCard.astro';
 import { highlight } from '../code/highlight.ts';
 import { HERO_SNIPPETS } from '../code/snippets.ts';
@@ -10,9 +12,9 @@ import ComponentTile from '../components/ComponentTile.astro';
 import { formatSize } from '../components/sizes.ts';
 import { readThirdPartyImports } from '../home/dependencies.ts';
 import { readExcerpt } from '../home/excerpt.ts';
+import { HEADING } from '../home/heading.ts';
 import { readHomeSizes } from '../home/sizes.ts';
 import { readHomeTiles } from '../home/tiles.ts';
-import Page from '../layouts/Page.astro';
 import { readMaterialX, readPackages } from '../packages/packages.ts';
 import { readPreReleaseCopy } from '../packages/pre-release.ts';
 import { showPageSelection } from '../picker/show-page-selection.ts';
@@ -62,6 +64,7 @@ const reach =
   thirdParty.size === 0
     ? 'Works in any framework, with no third-party runtime dependencies.'
     : 'Works in any framework.';
+const lead = `Generated from Material's own token database, so it keeps up with the spec. ${reach}`;
 const largest = Math.max(...sizes.elements.map(({ size }) => size));
 const selectionScript = `(${showPageSelection.toString()})(${[
   MARKER,
@@ -125,7 +128,12 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
 ];
 ---
 
-<Page title="Material X" section="home" mainClass="home">
+<Page
+  title="Material X"
+  description={[...HEADING, lead].join(' ')}
+  section="home"
+  mainClass="home"
+>
   <p slot="lead" class="home-eyebrow">
     <span>
       <strong>Material X</strong> · by ydinjs
@@ -135,14 +143,10 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
     </a>
   </p>
   <h1 slot="heading" data-pagefind-meta="title:Material X">
-    <span>Material 3 Expressive,</span>{' '}
-    <span class="home-accent">as web components.</span>
+    <span>{HEADING[0]}</span> <span class="home-accent">{HEADING[1]}</span>
   </h1>
   <div class="home-hero">
-    <p class="home-lead">
-      Generated from Material's own token database, so it keeps up with the
-      spec. {reach}
-    </p>
+    <p class="home-lead">{lead}</p>
     <div class="home-buttons">
       <mx-link-button size="medium" href={url(GET_STARTED.path)}>
         Get started

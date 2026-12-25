@@ -10,6 +10,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { readOpening, readParagraph } from './sentence.ts';
 
 /** The copy's directory, relative to the site's root. */
 export const COPY_DIR: string =
@@ -49,6 +50,12 @@ export type SpecPage = Readonly<{
    * _Navigation_, or `null`.
    */
   componentGroup: string | null;
+  /**
+   * What the page is about, as plain text (`repo:RD-240` property 2): the text
+   * that it opens with, else the _Components_ page's sentence of the component,
+   * else its title.
+   */
+  sentence: string;
 }>;
 
 /** A component that the copy's _Components_ page lists. */
@@ -62,6 +69,8 @@ export type CopyComponent = Readonly<{
    * from Material's address of the page.
    */
   address: string;
+  /** The page's sentence of the component, as plain text, or `null`. */
+  sentence: string | null;
   /** Whether the copy holds its page. */
   held: boolean;
   /**
@@ -128,17 +137,22 @@ const COMPONENT_LINK =
  */
 export function readComponents(text: string): CopyComponent[] {
   const components: CopyComponent[] = [];
+  const lines = text.split('\n');
   let heading: string | null = null;
 
-  for (const line of text.split('\n')) {
+  for (const [index, line] of lines.entries()) {
     heading = /^### (?<name>.+)$/u.exec(line)?.groups?.['name'] ?? heading;
     const link = COMPONENT_LINK.exec(line)?.groups;
 
     if (heading && link) {
+      const next = lines.slice(index + 1).find((each) => each !== '');
+
       components.push({
         group: heading,
         title: link['title']!,
         address: (link['held'] ?? link['official'])!,
+        sentence:
+          next && !COMPONENT_LINK.test(next) ? readParagraph(next) : null,
         held: link['held'] !== undefined,
         instead: null,
       });
@@ -174,8 +188,8 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
         : [],
     ),
   );
-  const componentGroups = new Map(
-    components.map(({ address, group }) => [address, group]),
+  const listed = new Map(
+    components.map((component) => [component.address, component]),
   );
 
   return {
@@ -189,7 +203,9 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
       tabs,
       file: resolve(root, 'pages', `${address}.md`),
       tokenTables: texts[index]!.match(TOKEN_TABLE)?.length ?? 0,
-      componentGroup: componentGroups.get(address) ?? null,
+      componentGroup: listed.get(address)?.group ?? null,
+      sentence:
+        readOpening(texts[index]!) ?? listed.get(address)?.sentence ?? title,
     })),
     components: components.map((component) => ({
       ...component,

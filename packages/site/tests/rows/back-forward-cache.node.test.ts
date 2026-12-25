@@ -15,7 +15,13 @@ import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { Schemes } from '../../src/theme/schemes.ts';
 import { schemeKey, THEME_KEY } from '../../src/theme/seeds.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, readBuiltFile, waitForChrome } from '../support/site.ts';
+import {
+  DIST,
+  ENGINE,
+  openPicker,
+  readBuiltFile,
+  waitForChrome,
+} from '../support/site.ts';
 import { refuseOtherOrigins } from '../support/snapshot.ts';
 
 declare global {
@@ -118,13 +124,6 @@ async function mountPicker(page: Page): Promise<void> {
   await page.keyboard.press('Escape');
   await page.waitForFunction(
     () => !document.querySelector('#picker')!.matches(':popover-open'),
-  );
-}
-
-async function openPicker(page: Page): Promise<void> {
-  await page.locator('mx-icon-button.palette').click();
-  await page.waitForFunction(() =>
-    document.querySelector('#picker')!.matches(':popover-open'),
   );
 }
 

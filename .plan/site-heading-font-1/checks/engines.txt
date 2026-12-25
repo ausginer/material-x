@@ -1,0 +1,79 @@
+$ node engines.ts <google> <out> <repo>
+chromium latin 100px variable at opsz 72: 2302 pinned: 2302 variable, automatic opsz: 2298 pixels that differ (first two): 3922 most 74
+chromium latin 57px variable at opsz 72: 1309 pinned: 1309 variable, automatic opsz: 1313 pixels that differ (first two): 2292 most 61
+chromium latin 32px variable at opsz 72: 731 pinned: 731 variable, automatic opsz: 742 pixels that differ (first two): 13 most 5
+chromium latin-ext 100px variable at opsz 72: 840.81 pinned: 840.81 variable, automatic opsz: 839.81 pixels that differ (first two): 938 most 66
+chromium latin-ext 57px variable at opsz 72: 479.95 pinned: 479.95 variable, automatic opsz: 481.95 pixels that differ (first two): 416 most 52
+chromium latin-ext 32px variable at opsz 72: 268.5 pinned: 268.5 variable, automatic opsz: 272.5 pixels that differ (first two): 3 most 4
+chromium cyrillic 100px variable at opsz 72: 967 pinned: 967 variable, automatic opsz: 960 pixels that differ (first two): 1850 most 68
+chromium cyrillic 57px variable at opsz 72: 551.5 pinned: 551.5 variable, automatic opsz: 554.5 pixels that differ (first two): 848 most 62
+chromium cyrillic 32px variable at opsz 72: 310 pinned: 310 variable, automatic opsz: 314 pixels that differ (first two): 1 most 1
+chromium cyrillic-ext 100px variable at opsz 72: 367.44 pinned: 367.44 variable, automatic opsz: 367.44 pixels that differ (first two): 0 most 0
+chromium cyrillic-ext 57px variable at opsz 72: 208.94 pinned: 208.94 variable, automatic opsz: 208.94 pixels that differ (first two): 0 most 0
+chromium cyrillic-ext 32px variable at opsz 72: 117.58 pinned: 117.58 variable, automatic opsz: 117.58 pixels that differ (first two): 0 most 0
+chromium greek 100px variable at opsz 72: 708 pinned: 708 variable, automatic opsz: 707 pixels that differ (first two): 1614 most 57
+chromium greek 57px variable at opsz 72: 402 pinned: 402 variable, automatic opsz: 404 pixels that differ (first two): 654 most 62
+chromium greek 32px variable at opsz 72: 226 pinned: 226 variable, automatic opsz: 230 pixels that differ (first two): 6 most 8
+chromium vietnamese 100px variable at opsz 72: 668 pinned: 668 variable, automatic opsz: 665 pixels that differ (first two): 957 most 60
+chromium vietnamese 57px variable at opsz 72: 380.5 pinned: 380.5 variable, automatic opsz: 380.5 pixels that differ (first two): 375 most 61
+chromium vietnamese 32px variable at opsz 72: 214 pinned: 214 variable, automatic opsz: 215 pixels that differ (first two): 0 most 0
+chromium {
+  '680 16px "p-latin"': 1,
+  '1000 84px "p-latin"': 1,
+  'width at 680': 1037,
+  'width at 1000': 1037
+}
+firefox latin 100px variable at opsz 72: 2302.47 pinned: 2302.53 variable, automatic opsz: 2300.63 pixels that differ (first two): 1169 most 65
+firefox latin 57px variable at opsz 72: 1312.27 pinned: 1312.32 variable, automatic opsz: 1313.83 pixels that differ (first two): 328 most 64
+firefox latin 32px variable at opsz 72: 736.73 pinned: 736.77 variable, automatic opsz: 739.15 pixels that differ (first two): 281 most 95
+firefox latin-ext 100px variable at opsz 72: 860.25 pinned: 860.25 variable, automatic opsz: 858.08 pixels that differ (first two): 0 most 0
+firefox latin-ext 57px variable at opsz 72: 490.32 pinned: 490.32 variable, automatic opsz: 491.72 pixels that differ (first two): 0 most 0
+firefox latin-ext 32px variable at opsz 72: 275.13 pinned: 275.13 variable, automatic opsz: 277.52 pixels that differ (first two): 0 most 0
+firefox cyrillic 100px variable at opsz 72: 969.8 pinned: 969.8 variable, automatic opsz: 964.5 pixels that differ (first two): 34 most 12
+firefox cyrillic 57px variable at opsz 72: 552.72 pinned: 552.72 variable, automatic opsz: 556.03 pixels that differ (first two): 19 most 8
+firefox cyrillic 32px variable at opsz 72: 310.37 pinned: 310.37 variable, automatic opsz: 315.88 pixels that differ (first two): 11 most 4
+firefox cyrillic-ext 100px variable at opsz 72: 348 pinned: 352.28 variable, automatic opsz: 352.48 pixels that differ (first two): 0 most 0
+firefox cyrillic-ext 57px variable at opsz 72: 200.78 pinned: 200.78 variable, automatic opsz: 200.68 pixels that differ (first two): 0 most 0
+firefox cyrillic-ext 32px variable at opsz 72: 112.72 pinned: 112.72 variable, automatic opsz: 112.52 pixels that differ (first two): 0 most 0
+firefox greek 100px variable at opsz 72: 709.23 pinned: 709.23 variable, automatic opsz: 707.2 pixels that differ (first two): 0 most 0
+firefox greek 57px variable at opsz 72: 404.23 pinned: 404.23 variable, automatic opsz: 405.48 pixels that differ (first two): 0 most 0
+firefox greek 32px variable at opsz 72: 226.95 pinned: 226.95 variable, automatic opsz: 229.12 pixels that differ (first two): 0 most 0
+firefox vietnamese 100px variable at opsz 72: 682.62 pinned: 682.62 variable, automatic opsz: 681.2 pixels that differ (first two): 0 most 0
+firefox vietnamese 57px variable at opsz 72: 389.03 pinned: 389.03 variable, automatic opsz: 390 pixels that differ (first two): 0 most 0
+firefox vietnamese 32px variable at opsz 72: 218.35 pinned: 218.35 variable, automatic opsz: 219.88 pixels that differ (first two): 0 most 0
+firefox {
+  '680 16px "p-latin"': 1,
+  '1000 84px "p-latin"': 1,
+  'width at 680': 1038.36669921875,
+  'width at 1000': 1038.36669921875
+}
+webkit latin 100px variable at opsz 72: 2302.39 pinned: 2302.45 variable, automatic opsz: 2316.78 pixels that differ (first two): 848 most 65
+webkit latin 57px variable at opsz 72: 1312.38 pinned: 1312.41 variable, automatic opsz: 1320.58 pixels that differ (first two): 535 most 64
+webkit latin 32px variable at opsz 72: 736.77 pinned: 736.78 variable, automatic opsz: 741.38 pixels that differ (first two): 452 most 95
+webkit latin-ext 100px variable at opsz 72: 841.52 pinned: 841.52 variable, automatic opsz: 855.86 pixels that differ (first two): 0 most 0
+webkit latin-ext 57px variable at opsz 72: 479.67 pinned: 479.67 variable, automatic opsz: 487.84 pixels that differ (first two): 0 most 0
+webkit latin-ext 32px variable at opsz 72: 269.28 pinned: 269.28 variable, automatic opsz: 273.88 pixels that differ (first two): 0 most 0
+webkit cyrillic 100px variable at opsz 72: 967.73 pinned: 967.73 variable, automatic opsz: 1001.56 pixels that differ (first two): 34 most 12
+webkit cyrillic 57px variable at opsz 72: 551.61 pinned: 551.61 variable, automatic opsz: 570.89 pixels that differ (first two): 19 most 8
+webkit cyrillic 32px variable at opsz 72: 309.67 pinned: 309.67 variable, automatic opsz: 320.5 pixels that differ (first two): 11 most 4
+webkit cyrillic-ext 100px variable at opsz 72: 374.7 pinned: 374.7 variable, automatic opsz: 373.53 pixels that differ (first two): 0 most 0
+webkit cyrillic-ext 57px variable at opsz 72: 213.58 pinned: 213.58 variable, automatic opsz: 212.92 pixels that differ (first two): 0 most 0
+webkit cyrillic-ext 32px variable at opsz 72: 119.91 pinned: 119.91 variable, automatic opsz: 119.53 pixels that differ (first two): 0 most 0
+webkit greek 100px variable at opsz 72: 709.23 pinned: 709.23 variable, automatic opsz: 722.13 pixels that differ (first two): 0 most 0
+webkit greek 57px variable at opsz 72: 404.27 pinned: 404.27 variable, automatic opsz: 411.61 pixels that differ (first two): 0 most 0
+webkit greek 32px variable at opsz 72: 226.95 pinned: 226.95 variable, automatic opsz: 231.08 pixels that differ (first two): 0 most 0
+webkit vietnamese 100px variable at opsz 72: 668.03 pinned: 668.03 variable, automatic opsz: 677.45 pixels that differ (first two): 0 most 0
+webkit vietnamese 57px variable at opsz 72: 380.78 pinned: 380.78 variable, automatic opsz: 386.16 pixels that differ (first two): 0 most 0
+webkit vietnamese 32px variable at opsz 72: 213.77 pinned: 213.77 variable, automatic opsz: 216.78 pixels that differ (first two): 0 most 0
+webkit {
+  '680 16px "p-latin"': 1,
+  '1000 84px "p-latin"': 1,
+  'width at 680': 1038.34375,
+  'width at 1000': 1038.34375
+}
+
+The same probe in Firefox alone, for cyrillic-ext at 100, 100, 57 and 100px:
+firefox cyrillic-ext 100px variable at opsz 72: 348 pinned: 348 variable, automatic opsz: 352.48 pixels that differ (first two): 0 most 0
+firefox cyrillic-ext 100px variable at opsz 72: 352.28 pinned: 352.28 variable, automatic opsz: 352.48 pixels that differ (first two): 0 most 0
+firefox cyrillic-ext 57px variable at opsz 72: 200.78 pinned: 200.78 variable, automatic opsz: 200.68 pixels that differ (first two): 0 most 0
+firefox cyrillic-ext 100px variable at opsz 72: 352.28 pinned: 352.28 variable, automatic opsz: 352.48 pixels that differ (first two): 0 most 0
