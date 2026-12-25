@@ -245,6 +245,26 @@ describe('mx-bottom-sheet drag (B12)', () => {
         CLOSED,
       ],
       [
+        'four moves of 16px up and a last one of 2px',
+        [...moves(4, -64), -2],
+        [EXPANDED, true, ['change']],
+      ],
+      [
+        'four moves of 16px down and a last one of 2px',
+        [...moves(4, 64), 2],
+        CLOSED,
+      ],
+      [
+        'ten moves of 3.2px up and a last one of 12px',
+        [...moves(10, -32), -12],
+        [COLLAPSED, false, []],
+      ],
+      [
+        'ten moves of 3.2px down and a last one of 12px',
+        [...moves(10, 32), 12],
+        [COLLAPSED, false, []],
+      ],
+      [
         'eight moves up at 0.4px/ms',
         moves(8, -8 * at(0.4)),
         [COLLAPSED, false, []],
