@@ -69,6 +69,15 @@ The reviewer's probes `list-alias.ts.txt`, with `CORE_IN=1`, and `trait-shape.ts
 
 **Answered 2026-12-23 by the architect: the error is enough for #1029, and the form goes to #1033.** #1029 r1 has the rule in its properties 1 and 2, and #1033 r1 has the search in its property 3. No code or test of this unit changes. The form isn't only of a package that bundles core: a package that leaves core external, with the entries `index` and `composed`, has it too ([probe](probes/trait-module-reach.ts.txt), [readings](checks/trait-module-reach.txt)). The two repairs that the finding didn't have are in #1029 r1, and need no finding of their own.
 
+## The merge of `main`, 2026-12-25
+
+`a92f95e2a` merges `main` at `8bbc48fc7`, which has the Windows unit (#1053) and #1024 as one commit each. Outside this unit's own files, the merged tree is `main`'s.
+
+- **`declarations.ts`, `plugin.ts`, `syntax.ts`, `tests/helpers.ts`, `RD-231.md` and `windows-runs.md` are `main`'s.** This unit doesn't change them. The conflicts came from the Windows unit's commits, which `main` has as a squash.
+- **`trait-class.ts` is `main`'s too.** Git reported no conflict there, and kept a second `packageOf`, which #1024 moved to `declarations.ts`.
+- **`annotation.ts` has both.** A trait's list is read as this unit reads it, from the declarations that #1024 finds for the import that reaches the trait. The start of a list's errors is `errorPrefix`, because `origin` is now the name of that import.
+- **One new row guards the two together,** in `tests/built-supertrait.node.test.ts`: a package whose declarations only the manifest's `types` field gives, bundled and external. Without the import, both of its cases fail with `trait-list`, and no other row does.
+
 ## Limits
 
 - **A minified package** is `trait-unresolved`, _"Over isn't a class decorated @trait"_, as before.

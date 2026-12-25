@@ -1,4 +1,11 @@
-import { mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rolldown } from 'rolldown';
@@ -137,6 +144,33 @@ async function moveDeclarations(dir: string): Promise<void> {
   );
 }
 
+/**
+ * Moves the declarations of the package to `types/`, which only the manifest's
+ * `types` field names, for the module `composed` as the package's main one.
+ */
+async function separateDeclarations(dir: string): Promise<void> {
+  const installed = join(dir, 'node_modules', PACKAGE);
+  await mkdir(join(installed, 'types'));
+  await Promise.all(
+    MODULES.map(async (name) => {
+      await rename(
+        join(installed, `${name}.d.ts`),
+        join(installed, `types/${name}.d.ts`),
+      );
+    }),
+  );
+  await writeFile(
+    join(installed, 'package.json'),
+    JSON.stringify({
+      name: PACKAGE,
+      version: '1.0.0',
+      type: 'module',
+      main: './composed.js',
+      types: './types/composed.d.ts',
+    }),
+  );
+}
+
 /** Builds the component of `dir` with rolldown, and loads it. */
 async function build(
   dir: string,
@@ -207,7 +241,7 @@ const EXPECTED = {
 
 describe.each<readonly [string, ReadonlyArray<RegExp | string>]>([
   ['bundles', EXTERNAL],
-  ['leaves external', [...EXTERNAL, new RegExp(`^${PACKAGE}/`, 'u')]],
+  ['leaves external', [...EXTERNAL, new RegExp(`^${PACKAGE}(?:/|$)`, 'u')]],
 ])(
   'a trait that composes another one, of a built package that the build %s (#1029)',
   (_, external) => {
@@ -228,6 +262,17 @@ describe.each<readonly [string, ReadonlyArray<RegExp | string>]>([
         expect(fromPackage).toEqual(EXPECTED);
       },
     );
+
+    it("should give a component both traits when only the manifest's types field gives the declarations", async () => {
+      const dir = await library(
+        overFrom((name) =>
+          name === 'composed' ? PACKAGE : `${PACKAGE}/${name}.js`,
+        ),
+      );
+      await separateDeclarations(dir);
+
+      expect(surface(await build(dir, external))).toEqual(EXPECTED);
+    });
 
     it("should fail with trait-list and the trait's name when the package has no declarations", async () => {
       const dir = await library(FROM_PACKAGE, undefined, false);
