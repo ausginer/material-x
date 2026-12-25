@@ -318,8 +318,33 @@ After these runs, the drag of one move got its own row, which starts from the ex
 
 **Not run:** the visual rows, whose baselines are in #1098. The repair changes no style and no template, and no visual row drags. `docs-build`, `docs-smoke`, the site's suite and a screen reader didn't run either.
 
+## The repair after the recheck
+
+**Status: implemented,** on `226b4f4be`, by the [recheck](../reviews/bottom-sheets-1/feature-proof-recheck-claude.md)'s `reviewer-7` and the [ruling](../reviews/bottom-sheets-1/feature-proof-recheck-ruling-claude.md) on `reviewer-8`. `main` at `a0ddea9b5` is merged first, without a conflict.
+
+**What changed:**
+
+- **`reviewer-7`, the site's tile.** The card's two lines are one paragraph with a line break, so the 16px between two paragraphs are gone. The card is 116px tall in place of 132px, and its preview has room for 120px. It is drawn whole, 10px from the area's top and bottom, read in Chromium at 1280px in the light scheme and at 360px in the dark one.
+- **`reviewer-8`, the speed.** `useHeights` keeps at least the last two moves, however far apart they are. The comments say so.
+- **B12's new row** has four moves of 40px and four of 24px, 60 ms apart, up and down, on a collapsed modal sheet. Each release is at a place whose nearer height is the collapsed one, so only the speed expands or closes the sheet.
+
+**Witness,** made alone and restored, in Chromium: a mean of the last 50 ms alone, as at `02ee2a5e5`, fails the two cases of 40px and no other row of the drag's file.
+
+**What ran,** one engine at a time:
+
+| Rows | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| the sheet's behavior and drag files | 117 pass | 112 pass, 5 skipped | 112 pass, 5 skipped |
+| the site's `tests/rows/components.node.test.ts`, with CP6 at its four widths | 224 pass | 222 pass, 2 skipped | 222 pass, 2 skipped |
+
+The site's run in Chromium has the tile's repair and not yet the speed's, which no page of the site reads. Format, lint and typecheck pass on the changed files.
+
+**Size,** Brotli bytes: `bottom-sheet/bottom-sheet` 6324, of 6400, and `complete` 58897.
+
+**Not run:** the visual rows, whose baselines are in #1098, the site's other rows, `docs-build`, `docs-smoke` and a screen reader.
+
 ## What is left
 
 - **The baselines** of the visual rows, which #1098 proposes.
-- **The recheck** of the repair.
+- **The recheck** of the repair after the recheck.
 - **The owner's answer to Q5.**
