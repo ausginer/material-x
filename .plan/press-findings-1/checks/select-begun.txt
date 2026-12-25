@@ -1,0 +1,148 @@
+A press that goes down on the text of a label around an mx-select and comes up on its field, 2026-12-23,
+on material-x/select-press-1 at 9e5b6637d, whose source is 67ae62595's. One engine at a time, one worker,
+beside other sessions. The probe is the second recheck's, .plan/reviews/select-press-1/probes/begun.browser.test.ts.txt
+on that branch, and it ran as packages/material-x/tests/select/zz-begun.browser.test.ts, with select.browser.test.ts:
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/select/zz-begun.browser.test.ts tests/select/select.browser.test.ts --maxWorkers=1
+In Chromium it ran from the repository's root, with --browser chromium in place of the variable.
+
+head         the source at 67ae62595. Firefox and WebKit are in the recheck's own readings, section 4.
+timer        the timer after the select's pointerup also clears where the press began
+next-press   the next pointerdown in the document clears it: select-begun.patch.txt
+
+The counts are of both files together, the probe's one test included.
+
+################ head ################
+### chromium
+ Test Files  2 passed (2)
+      Tests  251 passed | 3 skipped (254)
+===== chromium =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can not be selected, a touch that scrolls | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+################ timer ################
+--- a/useListbox.ts
++++ b/useListbox.ts
+@@ -91,6 +91,7 @@
+     // The `click` of such a press comes in the same task. A press may have
+     // none, as on a disabled select, and a later `click` isn't its own.
+     setTimeout(() => {
++      hasBegun = false;
+       hasEnded = false;
+     });
+   });
+
+### chromium
+ Test Files  2 passed (2)
+      Tests  251 passed | 3 skipped (254)
+===== chromium =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## label text that can not be selected, a touch that scrolls | then from the label text to the field: OPEN ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+################ next-press ################
+### chromium
+ Test Files  2 passed (2)
+      Tests  251 passed | 3 skipped (254)
+===== chromium =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+### firefox
+ Test Files  2 passed (2)
+      Tests  247 passed | 7 skipped (254)
+===== firefox =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+### webkit
+ Test Files  2 passed (2)
+      Tests  247 passed | 7 skipped (254)
+===== webkit =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed

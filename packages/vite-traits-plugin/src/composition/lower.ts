@@ -5,11 +5,14 @@
  *
  * - each merged static: an array concatenates the base's value, each trait's
  *   and the component's own, in that order; an object spreads them; any other
- *   kind takes the last trait's value unless the component declares the key;
+ *   kind takes the last trait's value unless the component defines the key;
  * - each trait's private fields and the members it wins, in list order, with
  *   each private name the trait declares renamed `#<name>_<hash>`;
  * - `static { impl(this, …brands); }`, when the list has a trait. An empty
  *   list brands nothing, so it gets neither the block nor the import.
+ *
+ * The component's elements that exist only in the types go when a trait
+ * supplies their key.
  *
  * Each trait's constructor body, without its `super();`, becomes a block right
  * after the component's `super(…)` statement, in list order, so it runs after
@@ -35,7 +38,7 @@ import {
   type ImportRemovals,
   type Span,
 } from '../syntax.ts';
-import { isCompositionModule } from './trait-module.ts';
+import { isCompositionModule, isStaticValue } from './trait-module.ts';
 
 /** The local name the flattened module binds `impl` to. */
 const IMPL_LOCAL = '__mxflat_impl';
@@ -60,6 +63,8 @@ export type AnalyzedComposition = Readonly<{
   declarationSpan: Span;
   /** The class's superclass reference, which becomes the base. */
   superClassSpan: Span;
+  /** The component's elements over a trait's key that exist only in the types. */
+  typesOnly: readonly Span[];
   consumer: Class;
 }>;
 
@@ -150,20 +155,12 @@ function ownStatics(
 ): Map<string, Readonly<{ span: Span; value: Span }>> {
   const statics = new Map<string, Readonly<{ span: Span; value: Span }>>();
   for (const element of consumer.body.body) {
-    if (
-      (element.type === 'PropertyDefinition' ||
-        element.type === 'MethodDefinition' ||
-        element.type === 'AccessorProperty') &&
-      element.static &&
-      element.key.type !== 'PrivateIdentifier'
-    ) {
+    if (isStaticValue(element) && element.key.type !== 'PrivateIdentifier') {
       const key = staticKeyName(element.key, element.computed);
       if (key !== undefined) {
-        const value =
-          element.type === 'PropertyDefinition' ? element.value : null;
         statics.set(key, {
           span: [element.start, element.end],
-          value: value ? [value.start, value.end] : [0, 0],
+          value: [element.value.start, element.value.end],
         });
       }
     }
@@ -187,14 +184,13 @@ function mergedStatics(
         .filter((value) => value.key === key)
         .map((value) => linkLocal(value.value)),
     );
-    const mine = own.get(key);
     const property = /^[A-Za-z_$][\w$]*$/u.test(key)
       ? key
       : JSON.stringify(key);
     if (kind === 'simple') {
-      // No value is left when a later trait's static method or accessor wins.
+      // No value is left when the component's or a later trait's member wins.
       const [value] = values;
-      if (!mine && value) {
+      if (value) {
         fields.push(`  static ${property} = ${value};`);
       }
       continue;
@@ -204,7 +200,8 @@ function mergedStatics(
       `(${analyzed.baseSource}${read} ?? ${kind === 'array' ? '[]' : '{}'})`,
       ...values,
     ];
-    if (mine && mine.value[1] > mine.value[0]) {
+    const mine = own.get(key);
+    if (mine) {
       parts.push(`(${code.slice(...mine.value)})`);
       folded.push(mine.span);
     }
@@ -312,6 +309,10 @@ export function lowerCompositions(
     magic.overwrite(...analyzed.superClassSpan, analyzed.baseSource);
     for (const span of folded) {
       magic.remove(...span);
+    }
+    for (const span of analyzed.typesOnly) {
+      // A field before it with no semicolon still ends here.
+      magic.overwrite(...span, ';');
     }
     magic.appendRight(
       analyzed.consumer.body.start + 1,

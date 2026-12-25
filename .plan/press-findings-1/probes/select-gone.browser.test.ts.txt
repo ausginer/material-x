@@ -1,0 +1,53 @@
+// reviewer-6 of #1020: a select that the page moves, or takes out and puts back, with and without a press or a move after it.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/gone-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerenter', 'pointerleave', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+
+
+const LABEL = '<label id="l"><span id="t" style="user-select:none;-webkit-user-select:none">Fruit</span>' + S() + '</label>';
+const label = (): P => mid(q('#t'));
+/** Presses at the first point, moves through the others with the button held, and releases at the last. */
+const via = async (...points: P[]) => { const [from, ...rest] = points; await commands.pointerPress(...from!); for (const p of rest) await commands.pointerMove(...p, 2); await commands.pointerRelease(); await wait(20); };
+const close = () => { if (isOpen()) part('.menu').hidePopover(); };
+const fresh = async () => { await put(LABEL); q('#t').addEventListener('mousedown', (e) => e.preventDefault()); await via(text(), text()); close(); await wait(300); };
+const drag = async (title: string) => { close(); const before = seen.splice(0); await via(label(), text()); log('## ' + title + ' | before:', before, '| the label text to the text:', state(), seen.splice(0)); close(); await save(); };
+const MOVES: Array<[string, () => Promise<void> | void]> = [
+  ['moved in one task', () => { const s = sel(); s.remove(); q('#l').append(s); }],
+  ['moved by one append()', () => { q('#l').append(sel()); }],
+  ['taken out and put back 50 ms later', async () => { const s = sel(); s.remove(); await wait(50); q('#l').append(s); }],
+  ['taken out, the pointer moves away, put back', async () => { const s = sel(); s.remove(); await wait(50); await commands.pointerMove(...OUT, 2); q('#l').append(s); }],
+  ['moved by moveBefore()', () => { const l = q('#l') as any; l.moveBefore?.(sel(), null); }],
+];
+it('gone', { timeout: 200000 }, async () => {
+  for (const [name, move] of MOVES) {
+    await fresh(); await move(); await wait(60); await drag(name);
+    await fresh(); await move(); await wait(60); { const a = seen.splice(0); await commands.pointerPress(...text()); await commands.pointerRelease(); await wait(20); log('## ' + name + ', then a press where the pointer rests:', state(), a, seen.splice(0)); } close(); await wait(300); await drag('  and then');
+    await fresh(); await move(); await wait(60); await via(text(), arrow()); log('## ' + name + ', then a press on two parts:', state(), seen.splice(0)); close(); await wait(300); await drag('  and then');
+    await fresh(); await commands.pointerPress(...text()); await move(); await wait(60); await commands.pointerMove(...arrow(), 2); await commands.pointerRelease(); await wait(20); log('## ' + name + ' while a press on two parts is held:', state(), seen.splice(0)); close(); await wait(300); await drag('  and then');
+    await fresh(); await commands.pointerPress(...text()); await move(); await wait(60); await commands.pointerRelease(); await wait(20); log('## ' + name + ' while a press on one part is held:', state(), seen.splice(0)); close(); await wait(300); await drag('  and then');
+  }
+  await fresh(); await via(label(), label()); log('## a press on the label text itself:', state());
+  await save();
+});

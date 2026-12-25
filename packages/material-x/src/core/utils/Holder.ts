@@ -13,6 +13,7 @@ export class Holder {
    * holder finds nothing to run.
    */
   hold(release: () => void): void {
+    // oxlint-disable-next-line ydin/no-alias -- the field is cleared before the release runs
     const held = this.#release;
     this.#release = undefined;
     held?.();

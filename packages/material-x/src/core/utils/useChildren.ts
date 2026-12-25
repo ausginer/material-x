@@ -134,44 +134,47 @@ export function useChildren<
     update?.(children);
   };
 
-  // The event doesn't bubble, so only the capture phase reaches the slot. Its
-  // target is the announcing element, which an element nested in an assigned
-  // one can also be.
+  // Joins the element that announced its connection, which an element nested
+  // in an assigned one can also be.
+  const join = (child: C): void => {
+    const link = context.get(child);
+
+    if (!link || held.has(child) || child.assignedSlot !== slot) {
+      return;
+    }
+
+    const last = children.at(-1);
+
+    // A sibling that precedes the last child, or a last child that left the
+    // tree, doesn't give the exact `FOLLOWING`.
+    if (
+      last &&
+      last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING
+    ) {
+      read();
+      return;
+    }
+
+    hold(child, link);
+    children.push(child);
+    held.add(child);
+    append?.(child);
+
+    if (!queued) {
+      queued = true;
+      queueMicrotask(() => {
+        if (queued) {
+          read();
+        }
+      });
+    }
+  };
+
+  // The event doesn't bubble, so only the capture phase reaches the slot.
   slot.addEventListener(
     CHILD_CONNECTED,
-    (event) => {
-      const child = event.target as C;
-      const link = context.get(child);
-
-      if (!link || held.has(child) || child.assignedSlot !== slot) {
-        return;
-      }
-
-      const last = children.at(-1);
-
-      // A sibling that precedes the last child, or a last child that left
-      // the tree, doesn't give the exact `FOLLOWING`.
-      if (
-        last &&
-        last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING
-      ) {
-        read();
-        return;
-      }
-
-      hold(child, link);
-      children.push(child);
-      held.add(child);
-      append?.(child);
-
-      if (!queued) {
-        queued = true;
-        queueMicrotask(() => {
-          if (queued) {
-            read();
-          }
-        });
-      }
+    ({ target }) => {
+      join(target as C);
     },
     { capture: true },
   );

@@ -577,6 +577,17 @@ export interface ModuleLoader {
    */
   loadDeclared(id: string): Promise<string>;
   /**
+   * The file that TypeScript reads the types of `specifier` from, imported in
+   * the file `importer`, which the build takes to module `id`. `null` when it
+   * finds JavaScript alone, or nothing, and when `id` is in another package than
+   * the one that `specifier` names, as by an alias.
+   */
+  resolveTypes(
+    specifier: string,
+    importer: string,
+    id: string,
+  ): Promise<string | null>;
+  /**
    * The specifier that reaches module `id` in the host's bundled copy of its
    * package, where the module's path would give a second instance. `null` for a
    * module that the host serves from its own file.

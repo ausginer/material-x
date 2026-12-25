@@ -26,6 +26,7 @@ import {
   type Site,
 } from './composition/annotation.ts';
 import { linkConverters, mayReadConverters } from './composition/converters.ts';
+import { packageOf } from './composition/declarations.ts';
 import {
   lowerCompositions,
   type AnalyzedComposition,
@@ -35,6 +36,7 @@ import {
   checkLanguages,
   checkLayers,
   checkMemberScope,
+  checkMergedStatics,
   checkPrivateNames,
   constructorSite,
   copiesInstanceState,
@@ -43,7 +45,6 @@ import {
 import {
   moduleCtx,
   normalizeTraitClass,
-  packageOf,
   type ModuleCtx,
   type Resolver,
 } from './composition/trait-class.ts';
@@ -64,6 +65,7 @@ import {
   type ImportRemovals,
   type ModuleLoader,
 } from './syntax.ts';
+import { typesResolver } from './types-resolver.ts';
 
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
@@ -413,6 +415,7 @@ function hostLoader(
   // and the specifiers, other than paths, that it resolved to each.
   const external = new Map<string, Set<string>>();
   let resolver: ResolverFactory | undefined;
+  const resolveTypes = typesResolver();
 
   // Vite writes its ids with `/` on Windows too, and rolldown writes the
   // system's separator, as Node does.
@@ -514,6 +517,11 @@ function hostLoader(
       return loweredForReader(id, expansion?.code ?? code, expansion);
     },
     loadDeclared,
+    resolveTypes: async (specifier, importer, id) => {
+      const path = await resolveTypes(specifier, importer, id);
+
+      return path && asHost(path);
+    },
     isExternal: (id) => external.has(id),
     // A specifier that the loader resolved can be one that only the module that
     // has it can use, so each candidate is resolved from the importer.
@@ -625,6 +633,9 @@ async function analyzeSite(
     }
   }
   checkLanguages(refs, traits, ctx.id, pos);
+  // Before the check of `super`, which a getter that extends the merged value
+  // reads: only this error says what to write in its place.
+  checkMergedStatics(site.consumer, traits, pos);
   const layers = checkLayers(site.consumer, traits, pos);
   warnings.push(...layers.warnings);
   checkMemberScope(ctx, site.consumer, traits, pos);
@@ -648,6 +659,7 @@ async function analyzeSite(
     baseSource,
     declarationSpan: [site.statement.start, site.statement.end],
     superClassSpan: [superClass.start, superClass.end],
+    typesOnly: layers.typesOnly,
     consumer: site.consumer,
   };
 }
