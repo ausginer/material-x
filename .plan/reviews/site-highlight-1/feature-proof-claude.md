@@ -76,3 +76,21 @@ The bold name was made twice. Written before the color, it also failed SH7, beca
 - **Required property:** a row fails when a part of the code has another weight or slant than its block, or the plan says that no row reads this sentence.
 
 The [readings](checks/readings.txt) and the [probes](probes/) are beside this report.
+
+## Recheck after the merge of `main`, 2026-12-25
+
+**Files were read at:** `db20b05a0`, the merge of `main` at `3b120e9da` into `b0f282ab5`. **Scope:** the merge alone.
+
+**Verdict: the merge is accepted at `db20b05a0`, with no finding.** The verdict for Firefox and WebKit waits for `verify`, which hasn't run on this head.
+
+- **The conflict:** `packages/site/package.json` and the lockfile keep both sides, `shiki` 4.6.0 and `subset-font` 2.10.0. A frozen install in a new worktree accepts the lockfile and installs both.
+- **`main` otherwise unchanged:** in the packages and the lockfile, the unit's patch over `3b120e9da` has the same lines as its patch over `3ba4feb34`, apart from the conflict's lines and SH1's list. By hand, the merge edits only those three files.
+- **SH1's list:** `/api/` has no code block, and its built HTML is the same bytes as `main`'s.
+- **The built site against `main`'s own build:** the head adds the 79 highlighted files. Outside the assets, only HTML pages change. The content of all 113 indexed pages is the same.
+- **The pages in Chromium:** 40 pages were compared with `main`'s build, at 1280px in light and at 400px in dark: Home, `/api/`, Get started, `/components/`, every component page, the roadmap, the 404 page, `/spec/` and five spec pages. No element outside the colored parts has another computed style, and no page has a script error. The only boxes that differ are those of the playgrounds' code and its tags, by at most 0.1px in width. The wrapping probe of the first proof finds no difference in 84 blocks. Pictures of Home, `/api/`, Get started, Menus and Snackbar were read, and the code on them is colored.
+- **The rows in Chromium:** `highlight`, `spec-files`, `spec-page`, `spec-rendering`, `code-card`, `components`, `home`, `output`, `search`, `api`, `descriptions` and `fonts`, on a fresh build: 592 of 594 pass. The two that failed are FN3's, on Home and `/components/`, which allow 1 s for the first paint, at a load average between 24 and 31 when the run ended. FN3 then passed, 12 of 12, twice on this head's build and once on `main`'s.
+- **Mutations:** none repeated. The merge changes no mechanism of the unit.
+- **`feature-1`:** closed by `b0f282ab5`. The plan now says that no row reads the weight and the slant, and why, which is one of the two properties that the finding accepts.
+- **Not covered:** the site's other rows, the pages in Firefox and WebKit, and the commits of `main` after `3b120e9da`. At `3b12349b3` they merge without a conflict, and on the site they change only the search.
+
+The [readings](checks/recheck-merge.txt) and the [probe](probes/same.ts.txt) are beside this report.
