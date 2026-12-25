@@ -50,12 +50,13 @@ function at(speed: number): number {
 /**
  * Moves the held pointer from `from` by each of `distances`, and releases it.
  * The events' own times are fixed, because the driver's vary with the machine's
- * load: the first move comes after a rest, the others `MOVE_TIME` apart, and
- * the release right after the last.
+ * load: the first move comes after a rest, the others `moveTime` apart, and the
+ * release right after the last.
  */
 async function moveAndRelease(
   from: number,
   distances: readonly number[],
+  moveTime = MOVE_TIME,
 ): Promise<void> {
   const timeStamp = vi.spyOn(Event.prototype, 'timeStamp', 'get');
   let time = performance.now() + 200;
@@ -63,14 +64,14 @@ async function moveAndRelease(
 
   try {
     for (const distance of distances) {
-      time += MOVE_TIME;
+      time += moveTime;
       y += distance;
       timeStamp.mockReturnValue(time);
       // oxlint-disable-next-line no-await-in-loop -- one move at a time
       await commands.pointerMove(X, y, 1);
     }
 
-    timeStamp.mockReturnValue(time + MOVE_TIME / 2);
+    timeStamp.mockReturnValue(time + moveTime / 2);
     await commands.pointerRelease();
   } finally {
     timeStamp.mockRestore();
@@ -259,6 +260,25 @@ describe('mx-bottom-sheet drag (B12)', () => {
         const sheet = await createSheet();
         await open(sheet, true);
         await moveAndRelease(await press(sheet), distances);
+
+        expect(await settled(sheet)).toEqual(expected);
+      },
+    );
+
+    // The place of each release is nearest to the collapsed height.
+    it.each<
+      readonly [flick: string, distances: readonly number[], expected: unknown]
+    >([
+      ['40px up', moves(4, -160), [EXPANDED, true, ['change']]],
+      ['40px down', moves(4, 160), CLOSED],
+      ['24px up', moves(4, -96), [COLLAPSED, false, []]],
+      ['24px down', moves(4, 96), [COLLAPSED, false, []]],
+    ])(
+      'should settle a collapsed modal sheet by the speed of four moves of %s, 60ms apart',
+      async (_flick, distances, expected) => {
+        const sheet = await createSheet();
+        await open(sheet, true);
+        await moveAndRelease(await press(sheet), distances, 60);
 
         expect(await settled(sheet)).toEqual(expected);
       },

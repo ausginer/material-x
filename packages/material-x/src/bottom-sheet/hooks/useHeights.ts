@@ -9,7 +9,10 @@ import { draggable, type Drag } from '@ydinjs/drag/draggable.js';
  */
 const FLING_SPEED = 0.5;
 
-/** The time, in milliseconds, whose last moves give a release its speed. */
+/**
+ * The time, in milliseconds, whose last moves give a release its speed. The last
+ * two moves give it when they are further apart, as on a page that draws slowly.
+ */
 const SPEED_WINDOW = 50;
 
 /** The time, in milliseconds, that a pointer rests before it has no speed. */
@@ -54,7 +57,7 @@ export function useHeights(
       expand(wasExpanded);
       dialog.classList.replace('measuring', 'dragging');
 
-      // The moves of the last `SPEED_WINDOW`, up to the latest one.
+      // The moves of the last `SPEED_WINDOW`, and at least the last two.
       const moves: Array<Readonly<{ y: number; time: number }>> = [];
 
       drag.use(() => {
@@ -65,7 +68,10 @@ export function useHeights(
       const follow = () => {
         moves.push({ y: drag.y, time: drag.timeStamp });
 
-        while (drag.timeStamp - moves[0]!.time > SPEED_WINDOW) {
+        while (
+          moves.length > 2 &&
+          drag.timeStamp - moves[0]!.time > SPEED_WINDOW
+        ) {
           moves.shift();
         }
 
