@@ -1,6 +1,6 @@
 # Prototype P1 of the scroll field — report
 
-**Status: repaired, and it waits for the owner.** On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) is built, and the readings below are of the repaired code, commit `da900fc35`. It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 and 2026-12-23 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1`. It builds (a) of Q1 to Q5. The owner has answered Q1, and Q2 to Q5 are the recommended answers.
+**Status: repaired. The owner has tried it on his phone, and the mouse and the keyboard wait for him** ([his evaluation](#the-owners-evaluation)). On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) is built, and the readings below are of the repaired code, commit `da900fc35`. It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 and 2026-12-23 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1`. It builds (a) of Q1 to Q5. The owner has answered Q1, and Q2 to Q5 are the recommended answers.
 
 **No reading contradicts `RD-225`,** and none of the plan's stopping conditions was met. One reading beyond the field's standing time changed, and [Known defects](#known-defects) has it.
 
@@ -16,6 +16,29 @@ aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6006 --ci
 The stories are under **Scroll field (prototype P1)**. The command was run on 2026-12-23. When another Storybook has port 6006, this one takes the next free port and prints it: that day the worktree `f` had 6006, and this one got 6007.
 
 **On a phone,** open `http://localhost:6006`. The owner reached the Storybook that way on his Android phone, in Brave, on 2026-12-23. So **this Storybook needs port 6006 itself:** stop the one of the other worktree first, or the phone shows that one's stories. How his phone's port is forwarded isn't recorded, and the implementer didn't try it. For another port or another phone, the [time pickers' report](https://github.com/ausginer/material-x/blob/a8af367c1/.plan/time-pickers-1/prototype-p1.md#try-it) describes two ways, which nobody tried.
+
+## The owner's evaluation
+
+Written by the architect on 2026-12-25, as the coordinator relayed it. The owner tried the repaired prototype, at `d94d466f1`, with a finger on his Android phone. This is what he accepted there, and not an acceptance of the prototype as a whole.
+
+| Scenario | On the phone |
+| --- | --- |
+| **How Far A Fling Goes** | A fling goes 81 to 97 numbers in about 2800ms, by the lines that the story prints. **It feels right to him, without a reservation.** So the finger's part of `RD-225` property 6 is confirmed on a phone |
+| **End And Loop, Weight** | Fine in general. At the end of the list he would like a small spring, as a page has that is scrolled to its end. It is a task of its own, [#1129](https://github.com/ausginer/material-x/issues/1129), and doesn't hold the element |
+
+**Not judged yet:**
+
+- **The mouse and the keyboard,** points 2 to 4 below: slow notches, ArrowUp as the previous number, Enter, Space and Escape.
+- **Points 5 to 7 below:** a field that takes the page's wheel or swipe, the attributes and the page's button, and the sizes. The relayed evaluation doesn't name them.
+- **Q2 to Q6** of the plan.
+
+**The points that this report left to the architect** are answered in `RD-225`, in its amendment of 2026-12-25 and property 11:
+
+| Point | Answer |
+| --- | --- |
+| Slow notches that give a `change` each | They stay. A movement ends after 200ms without a scroll. What he finds with a mouse can change the time |
+| 12 notches at 315ms apart that go 24 numbers of 27.7 | No repair. In Chromium each goes 2 whole numbers for the 2.3 that it asks, and it is the same at 500ms apart |
+| `change` at once after a key or a press | It stays. They choose their number at once, and the scrolling only shows it |
 
 ## What to try and decide
 
@@ -141,7 +164,7 @@ So it adds 3,573 bytes to the whole library. The repair is 247 of the entry's by
 
 ## Not read, or not known
 
-- **No phone, no iPhone, no real Safari, no real trackpad and no screen reader.** The flings are dispatched touches in Chromium on a desktop. How the last step feels, and whether a slow phone draws every number, is for the owner's phone.
+- **By the implementer: no phone, no iPhone, no real Safari, no real trackpad and no screen reader.** The flings are dispatched touches in Chromium on a desktop. How the last step feels, and whether a slow phone draws every number, is for the owner's phone, and [his evaluation](#the-owners-evaluation) has the fling. Whether every number was drawn there isn't recorded.
 - A finger in Firefox and WebKit, because Playwright can't dispatch one there.
 - A movement of more than 5,000 rows by a user's input.
 - The X server's wheel gave 6 lines a notch. Whether a real mouse in Firefox gives 6 or 3 isn't known.
@@ -156,8 +179,8 @@ So it adds 3,573 bytes to the whole library. The repair is 247 of the entry's by
 
 ## Known defects
 
-- **A notch that comes while the field goes to its number can lose a part of its way:** 12 notches at 315ms apart went 24 numbers of 27.7 in Chromium.
-- **Slow notches are movements of their own:** a stand of more than 200ms between two can give a `change` each. In Chromium, 40 notches about 220ms apart gave 4, where they gave 1 before the repair. Up to 183ms apart, one movement gives one `change` in the three engines.
+- **A notch that comes while the field goes to its number can lose a part of its way:** 12 notches at 315ms apart went 24 numbers of 27.7 in Chromium. Accepted on 2026-12-25 ([why](#the-owners-evaluation)).
+- **Slow notches are movements of their own:** a stand of more than 200ms between two can give a `change` each. In Chromium, 40 notches about 220ms apart gave 4, where they gave 1 before the repair. Up to 183ms apart, one movement gives one `change` in the three engines. Accepted on 2026-12-25 ([why](#the-owners-evaluation)).
 - A page's listener in the capture phase above the field also gets the text field's and the range's own `input`, before the value changes and also for a refused character.
 - A press on the text field selects the whole number, so the mouse can't place the caret. The arrow keys can.
 - A host `aria-valuetext` doesn't pass to the text field, where that attribute has no meaning. `RD-225` property 9 says that it passes to the control.
