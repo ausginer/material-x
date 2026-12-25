@@ -2,6 +2,22 @@
 
 **Built 2026-12-22 by the implementer, on `proto/date-pickers-1`,** for #936, from `material-x/date-pickers-1` at `eaf14b93c`. The task is the plan's [Prototype P1](date-pickers-plan.md#prototype-p1), under [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). It is provisional code for the owner's evaluation, and not a production unit.
 
+## The owner's evaluation
+
+Written by the architect on 2026-12-25. The owner tried P1 on his Android phone. Mx Architect Explainer worked his answer out with him, he approved it, and the coordinator relayed it. **He likes the prototype in general, and wants one change: the docked calendar on a phone.** A tap on the field raises the keyboard, and the calendar is then partly out of sight, with no way to reach the rest. That is A5 below, now seen on a real phone.
+
+| Point | His answer |
+| --- | --- |
+| 1. The docked field on a phone | One field, whose calendar opens by the window's size. Under 600px it opens in the modal dialog, on a press on the field or its icon, and no keyboard rises. From 600px with a mouse it is as in P1. From 600px by touch, a tap on the field is for typing alone, and the icon opens the calendar. The choice is automatic, and the page can set it. The field's name is `mx-date-picker` |
+| 2 to 5. A press on a day, the disabled _OK_, the names of the previous and next buttons, the range without a second pair of actions | No separate answer. He looked at them and likes the rest in general, which Explainer reads as P1's behavior staying |
+| 6. The docked calendar's entry | He chose neither. The architect takes the menu's |
+
+**Explainer's readings,** in Playwright's Chromium and Firefox, a window of 412 by 780 and no keyboard: December's calendar, with five weeks, is 412px high and ends 5px above the window's edge below the story's field. The modal dialog is 360 by 564 and fits whole. In a window of 780 by 360, its 504px of content scroll inside 360.
+
+**A defect that Explainer read:** a disabled day is nearly invisible where the system's scheme is dark and the page's theme light, because `styles/month.styles.css` mixes its color from `currentColor`. The three pickers share the declaration. The architect read the same in the three engines ([output](checks/after-p1-docked-room.txt)).
+
+`RD-218`'s amendment of 2026-12-25 has the decisions, and the plan's [P2](date-pickers-plan.md#prototype-p2) is the next step.
+
 ## Run it
 
 ```sh

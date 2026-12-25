@@ -1,0 +1,102 @@
+chromium 158.0.8127.18
+mouse input [
+  'pointerdown on input PointerEvent pointerType="mouse" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on input PointerEvent pointerType="mouse" detail=1'
+]
+mouse label [
+  'pointerdown on label PointerEvent pointerType="mouse" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on label PointerEvent pointerType="mouse" detail=1',
+  'click on input PointerEvent pointerType="mouse" detail=1'
+]
+mouse button [
+  'pointerdown on button PointerEvent pointerType="mouse" detail=0',
+  'focus on button FocusEvent pointerType=undefined detail=0',
+  'click on button PointerEvent pointerType="mouse" detail=1'
+]
+touch input [
+  'pointerdown on input PointerEvent pointerType="touch" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on input PointerEvent pointerType="touch" detail=1'
+]
+touch label [
+  'pointerdown on label PointerEvent pointerType="touch" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on label PointerEvent pointerType="touch" detail=1',
+  'click on input PointerEvent pointerType="touch" detail=1'
+]
+touch button [
+  'pointerdown on button PointerEvent pointerType="touch" detail=0',
+  'focus on button FocusEvent pointerType=undefined detail=0',
+  'click on button PointerEvent pointerType="touch" detail=1'
+]
+inputmode=none, typed by a hardware keyboard: 8/17/2026
+firefox 159.0
+mouse input [
+  'pointerdown on input PointerEvent pointerType="mouse" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on input PointerEvent pointerType="mouse" detail=1'
+]
+mouse label [
+  'pointerdown on label PointerEvent pointerType="mouse" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on label PointerEvent pointerType="mouse" detail=1',
+  'click on input PointerEvent pointerType="mouse" detail=1'
+]
+mouse button [
+  'pointerdown on button PointerEvent pointerType="mouse" detail=0',
+  'focus on button FocusEvent pointerType=undefined detail=0',
+  'click on button PointerEvent pointerType="mouse" detail=1'
+]
+touch input [
+  'pointerdown on input PointerEvent pointerType="touch" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on input PointerEvent pointerType="touch" detail=1'
+]
+touch label [
+  'pointerdown on label PointerEvent pointerType="touch" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on label PointerEvent pointerType="touch" detail=1',
+  'click on input PointerEvent pointerType="touch" detail=1'
+]
+touch button [
+  'pointerdown on button PointerEvent pointerType="touch" detail=0',
+  'focus on button FocusEvent pointerType=undefined detail=0',
+  'click on button PointerEvent pointerType="touch" detail=1'
+]
+inputmode=none, typed by a hardware keyboard: 8/17/2026
+webkit 27.2
+mouse input [
+  'pointerdown on input PointerEvent pointerType="mouse" detail=1',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on input PointerEvent pointerType="mouse" detail=1'
+]
+mouse label [
+  'pointerdown on label PointerEvent pointerType="mouse" detail=1',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on label PointerEvent pointerType="mouse" detail=1',
+  'click on input PointerEvent pointerType="" detail=0'
+]
+mouse button [
+  'pointerdown on button PointerEvent pointerType="mouse" detail=1',
+  'focus on button FocusEvent pointerType=undefined detail=0',
+  'click on button PointerEvent pointerType="mouse" detail=1'
+]
+touch input [
+  'pointerdown on input PointerEvent pointerType="touch" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on input PointerEvent pointerType="mouse" detail=1'
+]
+touch label [
+  'pointerdown on label PointerEvent pointerType="touch" detail=0',
+  'focus on input FocusEvent pointerType=undefined detail=0',
+  'click on label PointerEvent pointerType="mouse" detail=1',
+  'click on input PointerEvent pointerType="" detail=0'
+]
+touch button [
+  'pointerdown on button PointerEvent pointerType="touch" detail=0',
+  'focus on button FocusEvent pointerType=undefined detail=0',
+  'click on button PointerEvent pointerType="mouse" detail=1'
+]
+inputmode=none, typed by a hardware keyboard: 8/17/2026

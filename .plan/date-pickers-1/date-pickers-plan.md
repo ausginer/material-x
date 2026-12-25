@@ -2,9 +2,15 @@
 
 **Planned 2026-12-22 by the architect, on `material-x/date-pickers-1`,** for #936, a member of epic #420, on the coordinator's task. Read at `main` `a016182f9`. The decisions are [`repo:RD-217`](../decisions/RD-217.md), a date is a `Temporal` value, and [`repo:RD-218`](../decisions/RD-218.md), the elements. This plan restates none of their properties. The labels `DP-…` are local to this plan. **The owner answered the four questions on 2026-12-22** ([_The owner's answers_](#the-owners-answers)), and a prototype comes before production.
 
+**Amended 2026-12-25 by the architect,** on the owner's evaluation of P1 ([record](prototype-p1.md#the-owners-evaluation)) and `RD-218`'s amendment of that day. The field is now `mx-date-picker`, whose calendar opens in the modal dialog in small windows. [P2](#prototype-p2) is the next task, the rows DP-18 and DP-19 change, DP-27 to DP-33 are new, and the one-date dialog is now the first unit.
+
 ## What a page and its users see
 
-- **A date field,** `mx-docked-date-picker`. The user types a date, or presses the field or its calendar icon and picks a day in a calendar below it. It works in a form as a text field does.
+- **A date field,** `mx-date-picker`. It works in a form as a text field does.
+  - **On a phone,** a press on the field or its icon opens the calendar in a dialog, and no keyboard rises. The dialog's edit icon leads to typing. On a phone on its side the header stands beside the calendar, and the whole month is in view.
+  - **In a larger window with a mouse,** a press opens the calendar below the field, and the user can type at the same time.
+  - **In a larger window by touch,** a press on the field is for typing, and the icon opens the calendar.
+  - The page can choose with `layout="docked"` or `layout="modal"`.
 - **A date dialog,** `mx-modal-date-picker`, which the page opens. The user swipes through months, picks a year from a grid, or presses the edit icon and types the date.
 - **A range dialog,** `mx-modal-date-range-picker`. The user presses the first and the last day in months that scroll, over the whole window on a phone, or types both dates.
 - **Dates are `Temporal.PlainDate`,** and a `Date` isn't accepted. The day that the user presses is the day that the page and the server get, in every time zone.
@@ -12,15 +18,18 @@
 - **The browser floor is Safari 27.3,** Chrome 144 and Firefox 139. In an earlier browser the pickers don't work, and the rest of the package does.
 
 ```html
-<mx-docked-date-picker
+<mx-date-picker
   name="departure"
   min="2026-01-01"
   pickerlabel="Choose a date"
+  inputlabel="Type the date"
 >
   <span slot="label">Departure</span>
+  <span slot="empty">No date</span>
+  <span slot="error">Enter a date that you can choose</span>
   <span slot="cancel">Cancel</span>
   <span slot="confirm">OK</span>
-</mx-docked-date-picker>
+</mx-date-picker>
 ```
 
 ```js
@@ -47,7 +56,13 @@ picker.addEventListener('change', () => {
    - **Five quick smooth steps of the horizontal container end two or three months on, and not five,** because it snaps only to a month that has an element. The vertical container, without snapping, ends five on. DP-14 is the row for it.
 7. **The docked calendar as a popover** ([probe](probes/popover.ts), [output](checks/popover.txt)): a press on the field opens it with focus in the field, typing keeps it open, and Escape and a press outside close it, in the three engines. After a press on a day closed it, focus was on the calendar icon in Firefox and WebKit, and still in the closed calendar in Chromium. So the element moves focus itself.
 8. **TypeScript.** The repository's compilers have `lib.esnext.temporal.d.ts`, and `Intl.DateTimeFormat` takes a `PlainDate` by it.
-9. **The page's own differences.** The redline draws the docked container 460 high and the token says 456: the token applies (`RD-90` property 1). The range figure draws _Save_ at the top and _OK_ at the bottom, which do the same: `RD-218` property 13 draws the first. The guidelines open the docked calendar on a press of the field, and the accessibility tab makes the icon its only entry point: `RD-218` property 9 takes the press for the pointer and the icon for the keyboard.
+9. **The page's own differences.** The redline draws the docked container 460 high and the token says 456: the token applies (`RD-90` property 1). The range figure draws _Save_ at the top and _OK_ at the bottom, which do the same: `RD-218` property 13 draws the first. The guidelines open the docked calendar on a press of the field, and the accessibility tab makes the icon its only entry point: `RD-218` property 9 takes the press for the mouse, and the icon for touch and the keyboard.
+10. **The pointer of a press** ([probe](probes/after-p1/press.ts), [output](checks/after-p1-press.txt)): `pointerdown` says `touch` for a tap in the three engines. **In WebKit the `click` of the same tap says `mouse`,** and the click that a label passes to its input says nothing. So the pointer is read from `pointerdown`. A field with `inputmode="none"` takes the text of a hardware keyboard in the three.
+11. **The room for the docked calendar** ([probe](probes/after-p1/docked-room.ts), [output](checks/after-p1-docked-room.txt)): it is 460px high with six weeks. With no room below or above, P1's calendar moves over the field, so the user doesn't see what they type: a field in the middle of a window 700px high is wholly covered. With a position beside the field it is uncovered, in the three engines.
+12. **The dialog in a low window** ([probe](probes/after-p1/low-window.ts), [output](checks/after-p1-low-window.txt)): `RD-218` property 17's layout, as styles over P1's dialog, fits from 293px of height with the header beside and from 452px with it above, in the three engines, in English, German and Persian. The years and the input view weren't read in it.
+13. **The dialog inside the field** ([probe](probes/after-p1/nested.ts), [output](checks/after-p1-nested.txt)): the page's texts, the value, the bounds, the rule for disabled days, the language and the return of focus work, and no event of the dialog reaches the host. The texts reach the open calendar because the slots of the other one get another name. Twenty fields with their dialogs take 159 to 220ms to make in Chromium, 416 to 601 in Firefox and 83 to 139 in WebKit, against 120 to 136, 279 to 393 and 39 to 45 without them. The modules weren't minified and the machine was shared, so these numbers only compare.
+14. **The size** ([probe](probes/after-p1/size.ts), [output](checks/after-p1-size.txt)): the field is 17.86 kB in Brotli as P1 built it and 21.62 kB with the dialog. A page that uses both elements loads the dialog once.
+15. **A disabled day's color** (the probe of reading 11): with a dark system scheme and a light theme it is white at 38% on `rgb(232, 233, 222)`, in the three engines, because `currentColor` in `color` is the inherited color.
 
 ## Tokens and literals
 
@@ -64,13 +79,13 @@ picker.addEventListener('change', () => {
 | Input view | 24 at the sides; one field, or two side by side for a range |
 | Scrim | `mx-dialog`'s |
 
-A day's press target is 48 (`RD-95`) where the drawn state layer is 40. The dialogs' fade is `mx-dialog`'s and the popover's entry is the search view's or the menu's, which P1 compares. Under `prefers-reduced-motion: reduce`, a step between months takes no time (`RD-148`). In forced colours, the container, the selected day, today and the range each keep an edge or a system colour that tells them apart.
+A day takes presses in its whole cell, 48 by 48 where the drawn state layer is 40, and lower in a low window (`RD-218` property 17). The dialogs' fade is `mx-dialog`'s and the docked calendar's entry is the menu's (`RD-218` property 9). Under `prefers-reduced-motion: reduce`, a step between months takes no time (`RD-148`). In forced colours, the container, the selected day, today and the range each keep an edge or a system colour that tells them apart.
 
 ## Design
 
 ### Files
 
-- `src/date-picker/` has `docked-date-picker.ts`, `modal-date-picker.ts` and `modal-date-range-picker.ts`, each an entry in `files.json`, `react.ts` and `package.json`, with a trait module, a template and styles.
+- `src/date-picker/` has `date-picker.ts`, `modal-date-picker.ts` and `modal-date-range-picker.ts`, each an entry in `files.json`, `react.ts` and `package.json`, with a trait module, a template and styles.
 - **Shared, and not public:** the month's template part, included with `<!--#include "path"-->` (`RD-208`), and hooks in `src/date-picker/hooks/` (`RD-205`): the month grid with its keys and focus, the elements that move in a scroll container, the locale's formats, and the reading of a typed date. The names are the implementer's.
 - **`Temporal`'s converter** for the attributes is material-x's, and core's types widen for it (`RD-217` property 6).
 - `useRovingTabindex` isn't used: its items are on one axis, and the grid's next day may be in a month that has no element yet.
@@ -114,6 +129,37 @@ The launch command is the package's Storybook recipe. The code may leave out the
 
 **Stop there.** The architect amends `RD-218` and this plan after the owner's evaluation.
 
+**Evaluated on 2026-12-25** ([record](prototype-p1.md#the-owners-evaluation)).
+
+## Prototype P2
+
+**A second step comes before production,** because the owner's one change is about a phone, and no emulator has its keyboard. It is a prototype as P1 is, **for an implementer,** on `proto/date-pickers-1` in the worktree that has P1. It changes P1's code and nothing else on the branch.
+
+**Build,** by `RD-218` as amended on 2026-12-25:
+
+1. the field as `mx-date-picker`, with `mx-modal-date-picker` in its template, `layout`, and the presses of property 9;
+2. the change of an open docked calendar into the dialog (property 16);
+3. the low dialog (property 17), with the years and the input view in it;
+4. the docked calendar's places, with the menu's entry alone, and the disabled day's color (properties 9 and 3).
+
+**Stories:** the form of P1 with a control for `layout`, three such fields in one form with a text field before and after them, and the one-date dialog. Each prints the window's size, the pointer of the last press and whether the calendar is docked or modal, because the owner reads them out from his phone. The return gives each story's own address, without Storybook's interface, which leaves a phone on its side no room.
+
+**Read** in Chromium, Firefox and WebKit, one engine at a time, and report as P1 did:
+
+- **B1, the presses** of property 9, by a real mouse and by touch, on the field, its label and the icon, in windows of 412 by 780, 900 by 700 and 871 by 361, and where focus is after each close.
+- **B2, the change** from docked to modal with a selection in progress, with a half-typed text, and with the lists of months and of years open.
+- **B3, the low dialog** in the windows of reading 12, in its three views, with long texts for the actions, such as German ones, and in a language that is written from right to left.
+- **B4, size and time** as A6, for the field with its dialog.
+
+**The owner tries on his phone,** and an emulator can't answer:
+
+- **Upright:** a tap on the field opens the dialog and no keyboard rises, also when _next_ on the keyboard leads to the field. After the edit icon, the text field and _OK_ are in view above the keyboard.
+- **On its side:** days that are 44px high in Firefox and 35px in Brave are easy enough to hit. The input view can be used with the keyboard open.
+- **On a tablet or a desktop with a touch screen, if he has one:** a tap on the field types, and the icon puts the keyboard away and opens the calendar.
+- **On the desktop:** the calendar beside the field, where neither below nor above has room.
+
+**Leave out** tests, visual rows, documentation and what `RD-217` properties 9 and 10 add. **Stop there.** The architect amends the records after the owner's answer.
+
 ## Required properties and their rows
 
 Behaviour rows, unless the last column names another layer. Each row fails under its witness. A date row sets the element's `lang` and doesn't depend on the machine's language, time zone or day. A row about today replaces `Temporal.Now.plainDateISO`.
@@ -137,8 +183,8 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-15 | `RD-218` 10 | A scroll by the wheel changes the month, its name and the day that has the tab stop. The other elements aren't in the accessibility tree | Leave them exposed |
 | DP-16 | `RD-218` 11 | Each key of its list, from the last day of a month, in left-to-right and right-to-left. PageDown from 31 January ends on 28 February | Remove a key's case, or ignore the direction |
 | DP-17 | `RD-218` 11 | The grid's roles, names, `aria-selected` and `aria-current`, and no axe finding | Remove each |
-| DP-18 | `RD-218` 9 | A press on the field opens and keeps focus. Tab to it doesn't open. The icon moves focus into the calendar | Open on focus |
-| DP-19 | `RD-218` 9 | After each close from inside the docked calendar, focus is on the calendar icon. After focus left the element, it stays where it went | Leave the return to the browser |
+| DP-18 | `RD-218` 9 | In a window of 900 by 700: a mouse press on the field and on its label opens the docked calendar and keeps focus in the field. A touch on either opens nothing, and closes a calendar that the icon opened. The icon opens it by both, with focus in the calendar. Tab to the field doesn't open | Open on focus, or read the pointer from `click` |
+| DP-19 | `RD-218` 9 | After each close from inside the docked calendar and from the field's dialog, focus is on the calendar icon. After focus left the element, it stays where it went | Leave the return to the browser |
 | DP-20 | `RD-218` 9 | The dialogs' `cancel`, `change` and `close`, their order, and a prevented `cancel` | Close without `cancel`, or fire `change` after `close` |
 | DP-21 | `RD-218` 9 | Confirm in the input view with a wrong date stays open, focuses the field, and announces the `error` text. A correct date then closes | Close, or keep the error |
 | DP-22 | `RD-218` 9 | The switch keeps the selection both ways, and the next opening starts from `mode` | Clear the selection |
@@ -146,20 +192,27 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-24 | `RD-218` 13 | The range's indicator joins the days between the ends, and is cut at the row's edges, in both directions (visual contract) | Remove the cut |
 | DP-25 | `RD-218` 14 | Today follows the day on which the picker opens | Read it once, at the upgrade |
 | DP-26 | `RD-218` 12 | The lists' roles, names, keys and the marked current month and year. The calendar returns with the chosen one | Remove the mark |
+| DP-27 | `RD-218` 9 | In a window of 412 by 780: a mouse press and a touch on the field, and the icon, open the dialog with focus on a day. The field has `inputmode="none"` before any press, and doesn't have it at 900 by 700. A date typed by the keyboard after Tab is the value | Set it at the press, or make the field read-only |
+| DP-28 | `RD-218` 16 | `auto` is docked at 600 by 480, and modal at 599 by 800 and 600 by 479. `docked` is docked at 360 by 480, and modal at 359 by 800 and 360 by 479. `modal` is modal at 1200 by 800 | Ignore the height, or let `docked` force it |
+| DP-29 | `RD-218` 16 | From 900 by 700 to 412 by 780 with a day selected and not confirmed: the dialog shows that month and that day, focus is on it, and no event fires. Back at 900 by 700 it is still the dialog. _OK_ gives the day, and the next opening is docked. A half-typed text is read, with one `change` | Close the calendar at the change, or follow the window in both directions |
+| DP-30 | `RD-218` 9 | A docked calendar of six weeks is wholly inside the window with the field near its top, near its bottom and in its middle. It covers the field's box only in a window with no room at its sides | Remove the places beside the field |
+| DP-31 | `RD-218` 17 | In `mx-modal-date-picker`, with a month of six weeks, at 871 by 361, 865 by 303, 640 by 293, 568 by 320 and 375 by 553: every day and both actions are inside the window, and the dialog doesn't scroll. At 900 by 700 a day is 48 by 48 and the header is above (spec row) | Give the days one height, or keep the header above |
+| DP-32 | `RD-218` 3 | A disabled day's color is 38% of the enabled day's, for an ordinary day and for today, in an element whose inherited color is another (spec row) | Mix from `currentColor` |
+| DP-33 | `RD-218` 8, 9 | The docked calendar and then the dialog show the page's `confirm` and `cancel`, and so does the docked calendar after it. The dialog's name is `pickerlabel`. _OK_ in it fires the field's `change` once, and no `cancel` or `close` reaches the page. A dismissal leaves a text that isn't a date | Leave the slots with one calendar, or write the value at each close |
 
-**Visual contracts and visual rows:** each part's tokens against the three sets, in light and dark; the states of the page's figure, for an unselected, today's, selected and in-range day and for a year; the docked calendar with a month of four, five and six weeks; its lists; both dialogs in both modes; the range in both layouts; right-to-left; and forced colours.
+**Visual contracts and visual rows:** each part's tokens against the three sets, in light and dark; the states of the page's figure, for an unselected, today's, selected and in-range day and for a year; the docked calendar with a month of four, five and six weeks; its lists; both dialogs in both modes; the one-date dialog with its header beside the calendar; the range in both layouts; right-to-left; and forced colours.
 
 **The skills** `test-component` and `test-visual-contract` govern the files.
 
 ## Work
 
-After #900's units 1 to 7, #682 and #883, as the coordinator ordered, and after P1's evaluation. Each unit has its own branch, pull request and feature proof, because focus, popovers, scrolling and forms differ between engines.
+After #900's units 1 to 7, #682 and #883, as the coordinator ordered, and after P2's evaluation. Each unit has its own branch, pull request and feature proof, because focus, popovers, scrolling and forms differ between engines.
 
-1. **The docked picker,** with `RD-217` properties 1 to 6, core's wider types, the shared month grid, the locale's formats and the typed date.
-2. **The one-date dialog,** with the scroll container of months, the grid of years and the input view.
+1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view and the low window. **It comes first because the field is built from it.**
+2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`.
 3. **The range dialog,** with the vertical months and the two fields.
 
-Each unit adds its MDX page, which states the floor and the `tsconfig` library, shows the conversion from a `Date` with its time zone, and lists the texts that the page gives. The docked picker's page also says that a change of the picker's own `lang` shows at once, and that after a change of an ancestor's the field keeps the old format until its calendar opens. Each updates `architecture.md`'s list of categories. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5.
+Each unit adds its MDX page, which states the floor and the `tsconfig` library, shows the conversion from a `Date` with its time zone, and lists the texts that the page gives. The field's page also lists the texts that show in small windows only, and says that a change of the picker's own `lang` shows at once, and that after a change of an ancestor's the field keeps the old format until its calendar opens. Each updates `architecture.md`'s list of categories. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5.
 
 **Size:** the unit reports each entry's Brotli size. The architect sets the ceilings from P1's reading. No estimate is given, because nothing comparable is in the package.
 
@@ -171,7 +224,7 @@ Each unit adds its MDX page, which states the floor and the `tsconfig` library, 
 
 ## Stopping boundary
 
-This plan ends with the owner's answers and P1's task. No production unit starts from it before the amendment that follows P1. An implementer stops and reports if an engine can't meet a property of `RD-218`, if a part needs a node added from script, or if a change to the text field's core changes `mx-text-field`.
+This plan ends with the owner's answers and P2's task. No production unit starts from it before the owner's evaluation of P2 and the architect's record of it. An implementer stops and reports if an engine can't meet a property of `RD-218`, if a part needs a node added from script, or if a change to the text field's core changes `mx-text-field`.
 
 ## The owner's questions
 
@@ -206,10 +259,10 @@ On 2026-12-22, given with Mx Architect Explainer and relayed by the coordinator.
 - **Q4 (a):** the picker makes the chosen date its value, for the date and the time pickers.
 - **Beside the questions:** the two date dialogs have the same exception to `RD-90` property 3 as the time dialog, so each has its own `<dialog>`. The time pickers' value is a `Temporal.PlainTime`, and `RD-217` now covers it.
 
-No question is open. P1's own points are the owner's to judge when he tries it.
+No question is open. P2's points are the owner's to judge when he tries it. Since 2026-12-25 the docked field of Q1 is `mx-date-picker`, and its calendar can open in the one-date dialog. There are still three elements.
 
 ## Not read
 
-- No real Safari, phone or screen reader: the probes ran in Playwright's three engines and Node.
+- No real Safari, screen reader or on-screen keyboard: the probes ran in Playwright's three engines and Node. The owner tried P1 on his Android phone.
 - No page was tried in React.
 - The probes read mechanisms on plain elements, and not a picker.

@@ -1,0 +1,48 @@
+chromium 158.0.8127.18
+open: {
+  open: true,
+  headline: 'Mi., 13. Jan.',
+  month: 'Januar 2027',
+  confirm: 'OK',
+  cancel: 'Cancel',
+  disabledDays: 21
+}
+focus: mx-docked-date-picker > mx-modal-date-picker.dialog > div.day.selected.range-start[Mittwoch, 13. Januar 2027]
+after OK: { value: '2027-01-14', text: '14.01.2027', events: [] } mx-docked-date-picker > mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+time to make and connect 20, in ms, three runs: {
+  'text field': '22, 14, 18',
+  field: '131, 136, 120',
+  'field and dialog': '168, 159, 220'
+}
+firefox 159.0
+open: {
+  open: true,
+  headline: 'Mi., 13. Jan.',
+  month: 'Januar 2027',
+  confirm: 'OK',
+  cancel: 'Cancel',
+  disabledDays: 21
+}
+focus: mx-docked-date-picker > mx-modal-date-picker.dialog > div.day.selected.range-start[Mittwoch, 13. Januar 2027]
+after OK: { value: '2027-01-14', text: '14.01.2027', events: [] } mx-docked-date-picker > mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+time to make and connect 20, in ms, three runs: {
+  'text field': '14, 12, 16',
+  field: '284, 279, 393',
+  'field and dialog': '572, 601, 416'
+}
+webkit 27.2
+open: {
+  open: true,
+  headline: 'Mi., 13. Jan.',
+  month: 'Januar 2027',
+  confirm: 'OK',
+  cancel: 'Cancel',
+  disabledDays: 21
+}
+focus: mx-docked-date-picker > mx-modal-date-picker.dialog > div.day.selected.range-start[Mittwoch, 13. Januar 2027]
+after OK: { value: '2027-01-14', text: '14.01.2027', events: [] } mx-docked-date-picker > mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+time to make and connect 20, in ms, three runs: {
+  'text field': '18, 10, 8',
+  field: '45, 39, 45',
+  'field and dialog': '83, 132, 139'
+}
