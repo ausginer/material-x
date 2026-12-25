@@ -11,7 +11,10 @@
   margin: 0;
 }
 
-/* At the display size, the title's longer word is wider than a 320px window. */
+/*
+ * In a 320px window, the title's longer word at the display size is wider than
+ * the heading's box in Chromium and Firefox.
+ */
 @media (width < 600px) {
   .api-reference > h1 {
     font-size: var(--md-sys-typescale-display-medium-size);

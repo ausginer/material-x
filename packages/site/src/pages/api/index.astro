@@ -41,7 +41,12 @@ const cards = entries.map(({ directory, icon, path, note }) => {
 const searchNames = entries.map(({ directory }) => directory).join(', ');
 ---
 
-<Page title="API reference" section="api" mainClass="api-reference">
+<Page
+  title="API reference"
+  description={SUBJECT}
+  section="api"
+  mainClass="api-reference"
+>
   <p
     class="api-intro"
     data-pagefind-index-attrs="data-search-names"

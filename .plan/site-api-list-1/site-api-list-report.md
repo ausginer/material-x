@@ -39,6 +39,15 @@ The directory was removed from the output in place of taking box-quad out of the
 
 ## Owed and not read
 
-- **The page's description.** #1066 makes `description` a required property of the layout. The merge of `main` after it adds `description={SUBJECT}`, the page's first sentence. Until then, whichever of the two merges second fails its type check.
 - Firefox and WebKit, which CI runs.
 - Typedoc's narrow layouts. The plan's [readings](checks/typedoc-links.txt) have them.
+
+## After the feature proof
+
+Written on 2026-12-25, for the [feature proof](../reviews/site-api-list-1/feature-proof-claude.md) of `1a0582f72`, with `main` at `6933cd4c3` merged. Both findings are repaired.
+
+- **`reviewer-1`:** `api.mdx` sends a reader to the component pages for a playground, the variants, the tokens and the accessibility notes, and to Storybook's pages for the tables of each element's attributes, slots, CSS parts, CSS custom properties and events. Each of the 57 elements is named in a Storybook page, and each component's page there has the tables.
+- **`reviewer-2`:** the comment in `api.styles.css` says that the word is wider than the heading's box, in Chromium and Firefox. In Chromium at 320px, _reference_ is 283px wide at the display size and 220px with the rule, and the box is 272px. Firefox's figure is the reviewer's. No row reads the rule, which is the architect's choice.
+- **The description** that #1066 requires is the page's first sentence, `description={SUBJECT}`.
+
+**Run on the merged source, in Chromium:** `docs-build`, `docs-smoke` with 409 of 409 pages, and the site's `api`, `descriptions`, `output`, `chrome` and `search`, 123 of 123 tests.
