@@ -9,8 +9,8 @@ export type Snippet = Readonly<{
   label: string;
   code?: readonly SnippetFile[];
   /**
-   * The elements that the snippet shows after its code. The card's _Renders_
-   * well renders this same text.
+   * The elements that the snippet shows after its code. The card's preview
+   * renders this same text.
    */
   markup?: string;
 }>;

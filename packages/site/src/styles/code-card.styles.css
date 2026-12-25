@@ -1,7 +1,7 @@
 /*
  * The code card (`repo:RD-173` property 4): the tabs or the label and the copy
- * button in its top row, the shown snippet, and the _Renders_ well. A long
- * line wraps inside the card.
+ * button in its top row, the shown snippet, and the preview (`repo:RD-250`).
+ * A long line wraps inside the card.
  */
 
 .code-card {
@@ -48,7 +48,7 @@
   }
 
   /* The snippet is the card's last part, so it has the card's corners. */
-  &:not(:has(.code-renders)) pre {
+  &:not(:has(.code-preview)) pre {
     border-end-start-radius: 28px;
     border-end-end-radius: 28px;
   }
@@ -93,21 +93,32 @@
   }
 }
 
-.code-renders {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
+/* The grid reaches the card's lower corners, which the card doesn't clip. */
+.code-preview {
+  display: grid;
   gap: 16px;
-  padding: 20px 24px;
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: var(--md-sys-typescale-label-large-size);
-  font-weight: var(--md-sys-typescale-label-large-weight);
+  padding: 12px 24px 36px;
+  border-end-start-radius: 28px;
+  border-end-end-radius: 28px;
+
+  /* The label's own line, so that it can't cover the example. The card's color
+   * keeps the grid's dots from the text. */
+  > span {
+    justify-self: start;
+    margin-inline-start: -6px;
+    padding-inline: 6px;
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-medium-size);
+    font-weight: var(--md-sys-typescale-label-medium-weight);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+  }
 }
 
 .code-well {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 16px;
 }
