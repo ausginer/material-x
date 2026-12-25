@@ -1,0 +1,40 @@
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome, waitForFonts } from './tests/support/site.ts';
+
+// Run in packages/site, with SITE_ENGINE. Playwright's WebKit doesn't emulate forced colors.
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+const SPEC = 'spec/components/navigation-rail/';
+
+for (const mode of ['forced', 'noscript', 'markdown-dark'] as const) {
+  for (const path of ['', 'get-started/', 'components/buttons/', 'spec/', SPEC]) {
+    if ((mode === 'forced' && ENGINE === 'webkit') || (mode === 'markdown-dark' && path !== SPEC)) {
+      continue;
+    }
+
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+      ...(mode === 'forced' ? { forcedColors: 'active' as const } : {}),
+      ...(mode === 'noscript' ? { javaScriptEnabled: false } : {}),
+      ...(mode === 'markdown-dark' ? { colorScheme: 'dark' as const } : {}),
+    });
+    await page.goto(server.url + path);
+    await (mode === 'noscript' ? waitForFonts(page) : waitForChrome(page));
+
+    if (mode !== 'noscript' && path === SPEC) {
+      await page.locator('mx-switch-button[value="markdown"]').click();
+      await page.waitForFunction(() => document.querySelector('.spec-markdown code')!.textContent !== '');
+    }
+
+    console.log(ENGINE, mode, path || '/', JSON.stringify(await page.evaluate(() => {
+      const o: Record<string, string[]> = {};
+      for (const part of document.querySelectorAll('main pre code span[class^=syntax-]')) {
+        const { color } = getComputedStyle(part);
+        const colors = (o[part.className] ??= []);
+        if (!colors.includes(color)) colors.push(color);
+      }
+      return { block: [...new Set(Array.from(document.querySelectorAll('main pre code'), (code) => getComputedStyle(code).color))], o };
+    })));
+    await page.context().close();
+  }
+}
+await Promise.all([browser.close(), server.close()]);

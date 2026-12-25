@@ -1,0 +1,8 @@
+
+import {readdirSync,readFileSync,statSync} from 'node:fs';import {gzipSync} from 'node:zlib';
+const [A,B]=process.argv.slice(2);const g=f=>gzipSync(readFileSync(f)).length;const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+const ls=d=>readdirSync(d,{recursive:true}).filter(f=>!f.startsWith('pagefind')&&statSync(d+'/'+f).isFile());
+for(const f of ['index.html','get-started/index.html','spec/index.html'])console.log(f,g(B+'/'+f)-g(A+'/'+f));
+for(const r of [/^components\/.+\/index.html$/,/^spec\/.+\/index.html$/])console.log(String(r),med(ls(B).filter(f=>r.test(f)).map(f=>g(B+'/'+f)-g(A+'/'+f))));
+const h=ls(B).filter(f=>f.endsWith('.highlighted.txt'));console.log('highlighted',h.length,med(h.map(f=>g(B+'/'+f)-g(B+'/'+f.replace('.highlighted.txt','.md')))),Math.max(...h.map(f=>g(B+'/'+f)-g(B+'/'+f.replace('.highlighted.txt','.md')))),h.reduce((s,f)=>s+statSync(B+'/'+f).size,0));
+const js=d=>Object.fromEntries(ls(d).filter(f=>/_astro\/(components|spec)-entry/.test(f)).map(f=>[f.replace(/\..*/,''),[statSync(d+'/'+f).size,g(d+'/'+f)]]));console.log(js(A),js(B));

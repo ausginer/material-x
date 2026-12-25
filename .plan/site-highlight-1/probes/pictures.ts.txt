@@ -1,0 +1,24 @@
+
+import {chromium} from 'playwright'; import {serveSite} from './support/serve.ts';
+const out='/tmp/claude-1000/s/224780850483/scratchpad/shots/'; const s=await serveSite('/tmp/claude-1000/s/224780850483/scratchpad/dist-new'); const b=await chromium.launch({channel:'chromium'});
+const errs:string[]=[]; const press=async(l:any)=>{await l.evaluate((e:Element)=>(e.shadowRoot?.querySelector('button')??e).scrollIntoView({block:'center',inline:'center',behavior:'instant'})); await l.click({scroll:'none'});};
+const ready=(p:any)=>p.waitForFunction(()=>!document.documentElement.hasAttribute('data-fonts')&&!document.querySelector('main :not(:defined)'));
+for(const scheme of ['light','dark','forced'] as const) for(const width of [1280,400]){
+ if(scheme==='forced'&&width===400) continue;
+ const c=await b.newContext({viewport:{width,height:900},colorScheme:scheme==='forced'?'light':scheme,forcedColors:scheme==='forced'?'active':'none',deviceScaleFactor:1});
+ const p=await c.newPage(); p.on('pageerror',e=>errs.push(String(e)));
+ const go=async(x:string)=>{await p.goto(s.url+x); await ready(p);};
+ const shot=async(sel:string,n:string,i=0)=>p.locator(sel).nth(i).screenshot({path:out+n+'-'+scheme+'-'+width+'.png'});
+ await go(''); await shot('.code-card','home'); await shot('.spec-excerpt','excerpt');
+ await go('get-started/'); await shot('.code-card','install',0); await shot('.code-card','css',3);
+ for(const [i,n] of [[0,'react'],[1,'vue'],[2,'angular']] as const){ await press(p.locator('.code-card').nth(4).locator('mx-tab').nth(i)); await p.mouse.move(0,0); await p.waitForTimeout(400); await shot('.code-card',n,4);}
+ await go('components/buttons/'); await press(p.locator('.control [data-attribute="color"] mx-switch-button').nth(2)); await p.waitForTimeout(400); await shot('.playground','playground');
+ await go('spec/components/navigation-rail/'); await shot('.agents-card','agents'); await press(p.locator('mx-switch-button[value="markdown"]')); await p.waitForFunction(()=>document.querySelector('.spec-markdown code')!.childElementCount>0); await p.locator('.spec-markdown').evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'})); await p.waitForTimeout(400); await p.screenshot({path:out+'markdown-'+scheme+'-'+width+'.png'});
+ if(scheme==='forced') console.log('forced colors of the parts', await p.evaluate(()=>[...new Set([...document.querySelectorAll('.spec-markdown code, .spec-markdown span')].map(e=>getComputedStyle(e).color))]));
+ await c.close(); }
+console.log('errors',errs);
+const c=await b.newContext({viewport:{width:1280,height:900}}); const p=await c.newPage();
+for(let i=0;i<5;i++){ await p.goto(s.url+'spec/styles/typography/'); await ready(p); await p.waitForTimeout(500);
+ console.log(JSON.stringify(await p.evaluate(async()=>{const code=document.querySelector('.spec-markdown code')!; const pre=document.querySelector('.spec-markdown') as HTMLElement; const url=pre.dataset.highlighted!; const html=await (await fetch(url)).text(); const md=await (await fetch(url.replace('.highlighted.txt','.md'))).text(); (document.querySelector('.spec-article') as HTMLElement).hidden=true; pre.hidden=false; const time=(f:()=>void)=>{code.textContent='';void pre.offsetHeight; const t=performance.now(); f(); const a=performance.now(); void pre.offsetHeight; return [a-t,performance.now()-a].map(x=>+x.toFixed(1))}; const plain=time(()=>{code.textContent=md}); const highlighted=time(()=>{code.innerHTML=html}); return {writeAndLayoutPlain:plain,writeAndLayoutHighlighted:highlighted,spans:code.childElementCount}})));
+}
+await b.close(); await s.close();

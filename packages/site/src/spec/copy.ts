@@ -242,3 +242,8 @@ export function pagePath(address: string): string {
 export function markdownPath(address: string): string {
   return `spec/${address}.md`;
 }
+
+/** The path of a page's Markdown as highlighted HTML under the site's base. */
+export function highlightedPath(address: string): string {
+  return `spec/${address}.highlighted.txt`;
+}
