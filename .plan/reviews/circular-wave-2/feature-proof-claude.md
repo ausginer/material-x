@@ -76,3 +76,28 @@ CI's size report on the pull request has the same Brotli numbers. In a bundle of
 - **Why it is a problem:** it reports a growth of the whole package that the change doesn't cause.
 - **Evidence:** the built `packages/core/utils/spring.js` in the implementer's worktree isn't the one that this branch's source builds. It has a getter and a method that the branch doesn't have, and the worktree was on `core/springs-together-1` before. A bundle over that build, without the repair, is 56799 B.
 - **Required property:** the size that the description gives for `complete` is one that the branch's own source gives. The entry's numbers are right.
+
+## Recheck after the merge of `main`, 2026-12-25
+
+**Files were read at:** `182957953`, the merge of `8bbc48fc7` into `5c982c3b3`. **Scope:** the merge alone, against the four conditions of the [acceptance](https://github.com/ausginer/material-x/issues/1058#issuecomment-8038296791).
+
+**Verdict: the merge is accepted at `182957953`.** The four conditions hold, and the recheck has no new finding.
+
+| Condition | Reading |
+| --- | --- |
+| 1, the move | Holds. [`useArcShape`](../../../packages/material-x/src/progress-indicator/hooks/useArcShape.ts) appends the `<animate>` that it begins just before `beginElement()`, with the comment and the one-line disable unchanged |
+| 2, the documentation | Holds. The function has this branch's text on the time before the connection, and #1009's sentence is gone |
+| 3, the witness | Holds. Without the move, the three rows of property 1 fail in Chromium, and the other 52 rows of the file pass |
+| 4, `verify` | Holds. [Run 51791655074](https://github.com/ausginer/material-x/actions/runs/51791655074) passes on `182957953`, with its `chromium`, `firefox` and `webkit` jobs. This recheck's commit after it changes only records |
+
+**What the merge changed by hand,** read by making the merge again and comparing: the conflict in `circular-progress-indicator.ts`, which takes `main`'s side whole, the hook, and the unit's record. In `src/` of the whole package, the branch differs from `main` only in the hook. Its tests are the ones accepted at `75d4b9114`.
+
+**Ran locally, one engine at a time** ([readings](checks/recheck-merge.txt)):
+
+- The affected files, unmutated, in Chromium: 10 files, 414 rows, all pass. Firefox and WebKit are read from the run above, where the affected files pass. `axe.browser.test.ts` is skipped in both.
+- M1 and M2 on the merged code, in the three engines. They fail the same rows as before the merge: M1 fails 3, 3 and 0, and M2 fails 1, 1 and 1, in Chromium, Firefox and WebKit.
+- This review's probe in the three engines, with and without reduced motion: no wrong shape in 160 and 100 rounds. Without the move, 26 of the 160 are wrong in Chromium.
+
+**Not repeated:** M3 and M4, because the merge changes neither line, and the 300 rounds of property 4 in Firefox. No mutation is read from the implementer's record. The merge adds no baselines proposal, so no inspection is owed.
+
+**`proof-1` is closed:** the description has had the review's numbers since the acceptance. They are the sizes before the merge. On the merged base, CI reads 3773 B to 3772 B for the entry and 57488 B to 57396 B for `complete`.
