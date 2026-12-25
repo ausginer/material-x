@@ -410,6 +410,17 @@ describe('mx-search-view arrow keys (S12)', () => {
     expect(focusedHost()).toBe(items[1]);
   });
 
+  it('should keep focus in the field on an ArrowDown that the page cancels', async () => {
+    const { view } = await openWithTwoLists();
+    view.view.addEventListener('keydown', (event) => event.preventDefault(), {
+      capture: true,
+    });
+
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(deepActiveElement()).toBe(view.field);
+  });
+
   it('should keep one tab stop in the results, the item that focus was in last', async () => {
     const { view, items } = await openWithTwoLists();
     await userEvent.keyboard('{ArrowDown}');

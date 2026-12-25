@@ -1,0 +1,189 @@
+
+import { describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { clickCentre, nextFrame, slotChanged } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+import { createIndicator as createCircle, read } from './progress-indicator/circle.ts';
+import { createView, open } from './search/search.fixtures.ts';
+
+function focused(): Element | null {
+  let active = document.activeElement;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active;
+}
+async function mount(html: string): Promise<HTMLElement> {
+  const f = document.createElement('div');
+  f.innerHTML = html;
+  document.body.append(f);
+  await slotChanged();
+  await nextFrame();
+  return f;
+}
+const q = (e: Element, s: string) => e.shadowRoot!.querySelector<HTMLElement>(s)!;
+
+describe('probe', () => {
+  it('m6: focus follows a chip that its own remove listener removes', async () => {
+    const f = await mount('<mx-chip-set aria-label="C"><mx-input-chip removelabel="Remove A">A</mx-input-chip><mx-input-chip removelabel="Remove B">B</mx-input-chip></mx-chip-set>');
+    const [a, b] = f.querySelectorAll('mx-input-chip');
+    a!.addEventListener('remove', () => a!.remove());
+    q(a!, '[part="impl"]').focus();
+    await userEvent.keyboard('{Delete}');
+    await slotChanged();
+    await nextFrame();
+    expect(a!.isConnected).toBe(false);
+    expect(focused()).toBe(q(b!, '[part="impl"]'));
+  });
+
+  it('m8: Tab reaches a remove-only chip that is its set tab stop', async () => {
+    const f = await mount('<button id="before">x</button><mx-chip-set aria-label="C"><mx-input-chip removeonly removelabel="Remove A">A</mx-input-chip></mx-chip-set><button id="after">y</button>');
+    f.querySelector<HTMLElement>('#before')!.focus();
+    await userEvent.keyboard(TAB);
+    expect(focused()).toBe(q(f.querySelector('mx-input-chip')!, '[part="remove"]'));
+  });
+
+  it('m8b: Tab reaches a chip that becomes remove-only in its set', async () => {
+    const f = await mount('<button id="before">x</button><mx-chip-set aria-label="C"><mx-input-chip removelabel="Remove A">A</mx-input-chip></mx-chip-set><button id="after">y</button>');
+    f.querySelector('mx-input-chip')!.toggleAttribute('removeonly', true);
+    await nextFrame();
+    f.querySelector<HTMLElement>('#before')!.focus();
+    await userEvent.keyboard(TAB);
+    expect(focused()).toBe(q(f.querySelector('mx-input-chip')!, '[part="remove"]'));
+  });
+
+  it('m11: a disabled link of a toolbar takes no focus and no tabindex', async () => {
+    const f = await mount('<mx-docked-toolbar aria-label="T"><mx-link-button href="#a">A</mx-link-button><mx-link-button href="#b" disabled>B</mx-link-button></mx-docked-toolbar>');
+    const link = f.querySelectorAll('mx-link-button')[1]!;
+    const anchor = q(link, '.host');
+    anchor.focus();
+    expect([anchor.getAttribute('tabindex'), focused() === anchor]).toEqual([null, false]);
+  });
+
+  it('m11b: a real press on the disabled link focuses nothing', async () => {
+    const f = await mount('<mx-docked-toolbar aria-label="T"><mx-link-button href="#a">A</mx-link-button><mx-link-button href="#b" disabled>B</mx-link-button></mx-docked-toolbar>');
+    const link = f.querySelectorAll('mx-link-button')[1]!;
+    await clickCentre(link);
+    expect(focused() === q(link, '.host')).toBe(false);
+  });
+
+  const stops = (g: Element) => [...g.children].map((m) => q(m, '.host').getAttribute('tabindex'));
+  it('m12: one tab stop in a connected group in each way that a member joins', async () => {
+    const out: Record<string, unknown> = {};
+    const mk = (v: string) => { const b = document.createElement('mx-switch-button'); b.setAttribute('value', v); b.textContent = v; return b; };
+    const f = await mount('<mx-connected-button-group value="b"><mx-switch-button value="a">a</mx-switch-button><mx-switch-button value="b">b</mx-switch-button></mx-connected-button-group>');
+    const g = f.querySelector('mx-connected-button-group')!;
+    out['initial'] = stops(g);
+    const c = mk('c'); g.append(c);
+    out['append sync'] = stops(g);
+    await Promise.resolve(); await Promise.resolve();
+    out['append microtask'] = stops(g);
+    await nextFrame();
+    out['append frame'] = stops(g);
+    g.prepend(mk('z')); await nextFrame();
+    out['prepend frame'] = stops(g);
+    const d = mk('d'); const wrap = document.createElement('div'); document.body.append(wrap);
+    wrap.append(g); await nextFrame(); out['moved group'] = stops(g);
+    const g2 = document.createElement('mx-connected-button-group'); document.body.append(g2);
+    g2.append(...g.children); await nextFrame(); out['moved members'] = stops(g2);
+    const g3 = document.createElement('mx-connected-button-group'); g3.append(d, mk('e')); document.body.append(g3);
+    out['built sync'] = stops(g3); await nextFrame(); out['built'] = stops(g3);
+    expect(out).toMatchInlineSnapshot(`
+      {
+        "append frame": [
+          "-1",
+          null,
+          "-1",
+        ],
+        "append microtask": [
+          "-1",
+          null,
+          "-1",
+        ],
+        "append sync": [
+          "-1",
+          null,
+          null,
+        ],
+        "built": [
+          null,
+          "-1",
+        ],
+        "built sync": [
+          null,
+          null,
+        ],
+        "initial": [
+          "-1",
+          null,
+        ],
+        "moved group": [
+          "-1",
+          "-1",
+          null,
+          "-1",
+        ],
+        "moved members": [
+          null,
+          "-1",
+          "-1",
+          "-1",
+        ],
+        "prepend frame": [
+          "-1",
+          "-1",
+          null,
+          "-1",
+        ],
+      }
+    `);
+  });
+
+  it('m13: the group follows its control after a click and a letter', async () => {
+    const f = await mount('<mx-connected-button-group><mx-button value="a">a</mx-button><mx-button value="b">b</mx-button></mx-connected-button-group>');
+    const g = f.firstElementChild!; const m = g.firstElementChild!;
+    await clickCentre(m);
+    const before = m.matches(':state(focus-visible)');
+    await userEvent.keyboard('a');
+    const control = m.matches(':state(focus-visible)');
+    console.log('m13', server.browser, JSON.stringify({ before, control, focused: focused() === q(m, '.host') }));
+    expect(g.matches(':state(focus-visible)')).toBe(control);
+  });
+
+  it('m15: a circle whose wave changes while it is out draws the new shape at its return', async () => {
+    const i = createCircle({ value: '0.5', wavy: '' });
+    const parent = i.parentElement!;
+    await nextFrame(); await nextFrame();
+    i.remove();
+    await nextFrame();
+    i.setAttribute('value', '1');
+    const arc = q(i, '.arc') as unknown as SVGPathElement;
+    const d = arc.getAttribute('d');
+    const [grow, shrink] = arc.querySelectorAll('animate');
+    const out: Record<string, unknown> = { path: d === shrink!.getAttribute('to') ? 'ring' : d === grow!.getAttribute('to') ? 'wave' : 'other' };
+    parent.append(i);
+    const len = () => Math.round(arc.getTotalLength() * 100) / 100;
+    out['sync'] = len();
+    await new Promise((r) => requestAnimationFrame(r));
+    out['raf1'] = len();
+    await new Promise((r) => requestAnimationFrame(r));
+    out['raf2'] = len();
+    await nextFrame();
+    out['later'] = len();
+    console.log('m15', server.browser, JSON.stringify(out));
+    expect(out['path']).toBe('ring');
+  });
+
+  it('m17: a cancelled ArrowDown leaves focus in the field', async () => {
+    const view = await createView({ results: 3 });
+    view.view.addEventListener('keydown', (e) => e.preventDefault(), { capture: true });
+    await open(view);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(focused()).toBe(view.field);
+  });
+});

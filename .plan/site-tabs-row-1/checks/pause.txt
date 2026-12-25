@@ -1,0 +1,289 @@
+Whether the rows that stall inside the section bar's script still read the stall on a loaded or slow machine, with the pause of 1 s that the reviewed rows have, and with a pause that ends when the page has recorded the stall.
+Read by the architect on 2026-12-24 in the development container (12 cores, shared with other sessions), on the test file, the server and the site's build of afd7d93ce.
+
+The probe is ../probes/pause.ts.txt, a copy of the reviewer's load.ts, with ../probes/pause-serve.diff.txt applied to its copy of tests/support/serve.ts. It was run by the reviewer's under.sh (.plan/reviews/site-tabs-row-1/probes/under.sh.txt). It copies the rows' server, recorder and conditions, and doesn't run the rows themselves. The row in print isn't copied.
+
+The line after "##" has the settings and the arguments of under.sh: cores, busy processes, engine, loads, loads at once, and "none" for a page without the cut.
+PAUSE=frame   the rest of the page follows once a frame has a part of the script's text, before the script's run and after the page's wait for its fonts (repo:RD-183). Without it, the rest follows after 1 s.
+RULE=off      the rule that holds the tabs is taken out of the page, so the rows have to fail.
+SCRIPT=held   the module scripts are held and not refused.
+BUSY=2000     the page's thread is busy for 2 s before the parser starts.
+FONTS=2000    each font file comes 2 s late.
+
+Fields: "head" counts the loads that the reviewed rows' conditions refuse, and why. "headPasses" counts the others. "onlyWaiting" counts the loads whose only stalled frames are drawn while the page is hidden for its fonts. "seen", in a load's line, counts the stalled frames after that wait. The other fields are the reviewer's.
+
+======================================================================
+Part 1. Under load, then part 2, the two faults made without load
+======================================================================
+## the reviewed pause | 0-3 8 firefox 40 4
+== cores 0-3, 8 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[12,36],"errors":0,"main":{"bar":1},"head":{"no partial":30},"headPasses":10,"onlyWaiting":4,"msMax":24425,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":30}
+  {"hash":"","ms":6354,"nav":1012,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":5780,"nav":897,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":5393,"nav":1147,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":2,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":5483,"nav":517,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":3686,"nav":112,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":4855,"nav":102,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":2,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":6176,"nav":199,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":2,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":4510,"nav":215,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":10512,"nav":239,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":5735,"nav":534,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+## RULE=off | 0-3 8 firefox 40 4
+== cores 0-3, 8 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[36,25],"errors":0,"main":{"bar":26},"head":{"no partial":12,"bar":26},"headPasses":2,"onlyWaiting":2,"msMax":6635,"partialMin":0,"partialP5":0,"partialMedian":10,"loadsWithWhole":12}
+  {"hash":"","ms":6050,"nav":1292,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":5543,"nav":1049,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":2829,"nav":469,"partial":10,"seen":7,"whole":0,"from":1173,"to":1489,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":4160,"nav":165,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3870,"nav":349,"partial":55,"seen":52,"whole":0,"from":948,"to":2047,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3506,"nav":274,"partial":51,"seen":49,"whole":0,"from":859,"to":1963,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":4628,"nav":88,"partial":45,"seen":43,"whole":0,"from":748,"to":1720,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3732,"nav":61,"partial":65,"seen":63,"whole":0,"from":313,"to":1527,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":2605,"nav":60,"partial":4,"seen":2,"whole":0,"from":982,"to":1140,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":6327,"nav":400,"partial":4,"seen":2,"whole":0,"from":1023,"to":1276,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## PAUSE=frame | 0-3 8 firefox 40 4
+== cores 0-3, 8 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[24,22],"errors":0,"main":{},"head":{},"headPasses":40,"onlyWaiting":0,"msMax":6923,"partialMin":3,"partialP5":3,"partialMedian":5,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":2908,"nav":139,"partial":3,"seen":2,"whole":0,"from":1208,"to":1436,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2873,"nav":216,"partial":3,"seen":1,"whole":0,"from":1398,"to":1565,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2374,"nav":136,"partial":3,"seen":1,"whole":0,"from":1039,"to":1150,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## PAUSE=frame RULE=off | 0-3 8 firefox 40 4
+== cores 0-3, 8 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[21,17],"errors":0,"main":{"bar":40},"head":{"bar":40},"headPasses":0,"onlyWaiting":0,"msMax":8162,"partialMin":2,"partialP5":3,"partialMedian":7,"loadsWithWhole":0}
+  {"hash":"","ms":5329,"nav":417,"partial":16,"seen":15,"whole":0,"from":2930,"to":3326,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":4419,"nav":1200,"partial":12,"seen":9,"whole":0,"from":2422,"to":2704,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":4501,"nav":1152,"partial":19,"seen":18,"whole":0,"from":2336,"to":2713,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3204,"nav":593,"partial":5,"seen":2,"whole":0,"from":1679,"to":1868,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":4239,"nav":52,"partial":7,"seen":6,"whole":0,"from":2502,"to":2687,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":2901,"nav":186,"partial":5,"seen":3,"whole":0,"from":1079,"to":1294,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":2914,"nav":195,"partial":3,"seen":1,"whole":0,"from":1133,"to":1246,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":2935,"nav":172,"partial":4,"seen":2,"whole":0,"from":1074,"to":1237,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3103,"nav":211,"partial":8,"seen":6,"whole":0,"from":1339,"to":1552,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":2683,"nav":158,"partial":3,"seen":1,"whole":0,"from":1212,"to":1372,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## PAUSE=frame | 0-3 8 firefox 12 4 none
+== cores 0-3, 8 busy processes: firefox 12 4 none
+{"engine":"firefox","version":"159.0","mode":"none","loads":12,"parallel":"4","load1":[17,18],"errors":0,"main":{},"head":{"no partial":12},"headPasses":0,"onlyWaiting":0,"msMax":4779,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":12}
+  {"hash":"#tokens","ms":3809,"nav":614,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":4779,"nav":920,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":2,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":2863,"nav":813,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3759,"nav":234,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":2504,"nav":77,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":2943,"nav":86,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":2,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":2976,"nav":85,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":2005,"nav":205,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":3066,"nav":72,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":3230,"nav":141,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+## PAUSE=frame SCRIPT=held | 0-3 8 firefox 20 4
+== cores 0-3, 8 busy processes: firefox 20 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":20,"parallel":"4","load1":[17,17],"errors":0,"main":{},"head":{},"headPasses":20,"onlyWaiting":0,"msMax":5288,"partialMin":2,"partialP5":2,"partialMedian":5,"loadsWithWhole":0}
+  {"hash":"","ms":4469,"nav":709,"partial":2,"seen":1,"whole":0,"from":2705,"to":2811,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2911,"nav":286,"partial":2,"seen":1,"whole":0,"from":1335,"to":1484,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":3478,"nav":1027,"partial":3,"seen":1,"whole":0,"from":1909,"to":2067,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## PAUSE=frame | 0-3 4 chromium 20 4
+== cores 0-3, 4 busy processes: chromium 20 4
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":20,"parallel":"4","load1":[17,15],"errors":0,"main":{},"head":{},"headPasses":20,"onlyWaiting":0,"msMax":1980,"partialMin":1,"partialP5":1,"partialMedian":3,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":1877,"nav":96,"partial":1,"seen":1,"whole":0,"from":599,"to":599,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":1687,"nav":129,"partial":1,"seen":1,"whole":0,"from":576,"to":576,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":1827,"nav":141,"partial":2,"seen":2,"whole":0,"from":625,"to":640,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## PAUSE=frame RULE=off | 0-3 4 chromium 20 4
+== cores 0-3, 4 busy processes: chromium 20 4
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":20,"parallel":"4","load1":[15,16],"errors":0,"main":{"bar":20},"head":{"bar":20},"headPasses":0,"onlyWaiting":0,"msMax":2178,"partialMin":1,"partialP5":1,"partialMedian":3,"loadsWithWhole":0}
+  {"hash":"","ms":1641,"nav":95,"partial":1,"seen":1,"whole":0,"from":502,"to":502,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1832,"nav":98,"partial":1,"seen":1,"whole":0,"from":508,"to":508,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1855,"nav":103,"partial":1,"seen":1,"whole":0,"from":520,"to":520,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1891,"nav":104,"partial":2,"seen":2,"whole":0,"from":507,"to":602,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1779,"nav":185,"partial":4,"seen":4,"whole":0,"from":645,"to":681,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1745,"nav":117,"partial":2,"seen":2,"whole":0,"from":520,"to":544,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1768,"nav":225,"partial":3,"seen":3,"whole":0,"from":544,"to":577,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1793,"nav":112,"partial":3,"seen":3,"whole":0,"from":518,"to":546,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":2178,"nav":264,"partial":3,"seen":3,"whole":0,"from":801,"to":826,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1762,"nav":135,"partial":2,"seen":2,"whole":0,"from":515,"to":559,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## PAUSE=frame SCRIPT=held | 0-3 4 chromium 12 4
+== cores 0-3, 4 busy processes: chromium 12 4
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":12,"parallel":"4","load1":[16,17],"errors":0,"main":{},"head":{},"headPasses":12,"onlyWaiting":0,"msMax":2027,"partialMin":1,"partialP5":1,"partialMedian":2,"loadsWithWhole":0}
+  {"hash":"","ms":1680,"nav":130,"partial":1,"seen":1,"whole":0,"from":637,"to":637,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":1745,"nav":124,"partial":1,"seen":1,"whole":0,"from":538,"to":538,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":1708,"nav":130,"partial":2,"seen":2,"whole":0,"from":610,"to":622,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## PAUSE=frame | 0-3 4 chromium 8 4 none
+== cores 0-3, 4 busy processes: chromium 8 4 none
+{"engine":"chromium","version":"158.0.8127.18","mode":"none","loads":8,"parallel":"4","load1":[17,18],"errors":0,"main":{"no inside":1,"bar":7},"head":{"no partial":8},"headPasses":0,"onlyWaiting":0,"msMax":1965,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":2}
+  {"hash":"","ms":1753,"nav":164,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"#tokens","ms":1780,"nav":170,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"#tokens","ms":1944,"nav":153,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"","ms":1965,"nav":165,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"","ms":1644,"nav":85,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"#tokens","ms":1714,"nav":87,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"","ms":1712,"nav":201,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"#tokens","ms":1783,"nav":161,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+## PAUSE=frame | 0-3 4 webkit 20 4
+== cores 0-3, 4 busy processes: webkit 20 4
+{"engine":"webkit","version":"27.2","mode":"own","loads":20,"parallel":"4","load1":[17,17],"errors":0,"main":{},"head":{},"headPasses":20,"onlyWaiting":0,"msMax":2113,"partialMin":1,"partialP5":1,"partialMedian":1,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":1864,"nav":64,"partial":1,"seen":1,"whole":0,"from":528,"to":528,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":1874,"nav":117,"partial":1,"seen":1,"whole":0,"from":557,"to":557,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":1769,"nav":129,"partial":1,"seen":1,"whole":0,"from":480,"to":480,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## PAUSE=frame RULE=off | 0-3 4 webkit 20 4
+== cores 0-3, 4 busy processes: webkit 20 4
+{"engine":"webkit","version":"27.2","mode":"own","loads":20,"parallel":"4","load1":[17,19],"errors":0,"main":{"bar":20},"head":{"bar":20},"headPasses":0,"onlyWaiting":0,"msMax":2020,"partialMin":1,"partialP5":1,"partialMedian":1,"loadsWithWhole":0}
+  {"hash":"","ms":1775,"nav":110,"partial":1,"seen":1,"whole":0,"from":496,"to":496,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1986,"nav":119,"partial":1,"seen":1,"whole":0,"from":577,"to":577,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1746,"nav":90,"partial":1,"seen":1,"whole":0,"from":525,"to":525,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":2020,"nav":167,"partial":1,"seen":1,"whole":0,"from":636,"to":636,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1687,"nav":17,"partial":1,"seen":1,"whole":0,"from":441,"to":441,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1932,"nav":55,"partial":1,"seen":1,"whole":0,"from":541,"to":541,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1778,"nav":81,"partial":1,"seen":1,"whole":0,"from":462,"to":462,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":1951,"nav":44,"partial":1,"seen":1,"whole":0,"from":576,"to":576,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1711,"nav":32,"partial":1,"seen":1,"whole":0,"from":500,"to":500,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":1709,"nav":10,"partial":1,"seen":1,"whole":0,"from":504,"to":504,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## PAUSE=frame SCRIPT=held | 0-3 4 webkit 12 4
+== cores 0-3, 4 busy processes: webkit 12 4
+{"engine":"webkit","version":"27.2","mode":"own","loads":12,"parallel":"4","load1":[19,18],"errors":0,"main":{},"head":{},"headPasses":12,"onlyWaiting":0,"msMax":2024,"partialMin":1,"partialP5":1,"partialMedian":1,"loadsWithWhole":0}
+  {"hash":"","ms":1769,"nav":75,"partial":1,"seen":1,"whole":0,"from":518,"to":518,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":1851,"nav":104,"partial":1,"seen":1,"whole":0,"from":552,"to":552,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":1745,"nav":19,"partial":1,"seen":1,"whole":0,"from":448,"to":448,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## PAUSE=frame | 0-3 4 webkit 8 4 none
+== cores 0-3, 4 busy processes: webkit 8 4 none
+{"engine":"webkit","version":"27.2","mode":"none","loads":8,"parallel":"4","load1":[18,18],"errors":0,"main":{"no inside":3},"head":{"no partial":8},"headPasses":0,"onlyWaiting":0,"msMax":1937,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":5}
+  {"hash":"#tokens","ms":1687,"nav":87,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":1795,"nav":70,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"","ms":1911,"nav":97,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":1937,"nav":79,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":1669,"nav":6,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"","ms":1820,"nav":31,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"#tokens","ms":1818,"nav":25,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":1727,"nav":23,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+
+## BUSY=2000 | 0-3 0 firefox 6 2
+== cores 0-3, 0 busy processes: firefox 6 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":6,"parallel":"2","load1":[15,14],"errors":0,"main":{},"head":{"no partial":6},"headPasses":0,"onlyWaiting":0,"msMax":3355,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":5}
+  {"hash":"","ms":3327,"nav":163,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3355,"nav":167,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":3206,"nav":232,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3050,"nav":17,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":3170,"nav":32,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3036,"nav":21,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+## BUSY=2000 PAUSE=frame | 0-3 0 firefox 6 2
+== cores 0-3, 0 busy processes: firefox 6 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":6,"parallel":"2","load1":[14,13],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":0,"msMax":3422,"partialMin":2,"partialP5":2,"partialMedian":6,"loadsWithWhole":0}
+  {"hash":"","ms":3220,"nav":60,"partial":2,"seen":1,"whole":0,"from":2180,"to":2212,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3124,"nav":9,"partial":3,"seen":2,"whole":0,"from":2140,"to":2205,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3422,"nav":193,"partial":4,"seen":3,"whole":0,"from":2316,"to":2423,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## BUSY=2000 PAUSE=frame RULE=off | 0-3 0 firefox 6 2
+== cores 0-3, 0 busy processes: firefox 6 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":6,"parallel":"2","load1":[12,11],"errors":0,"main":{"bar":6},"head":{"bar":6},"headPasses":0,"onlyWaiting":0,"msMax":3358,"partialMin":2,"partialP5":2,"partialMedian":4,"loadsWithWhole":0}
+  {"hash":"","ms":3319,"nav":100,"partial":6,"seen":5,"whole":0,"from":2301,"to":2417,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3358,"nav":198,"partial":4,"seen":3,"whole":0,"from":2278,"to":2396,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3227,"nav":72,"partial":5,"seen":4,"whole":0,"from":2153,"to":2249,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3066,"nav":7,"partial":2,"seen":1,"whole":0,"from":2108,"to":2168,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3058,"nav":30,"partial":2,"seen":1,"whole":0,"from":2128,"to":2158,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3051,"nav":9,"partial":4,"seen":3,"whole":0,"from":2093,"to":2174,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## FONTS=2000 RULE=off | 0-3 0 firefox 6 2
+== cores 0-3, 0 busy processes: firefox 6 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":6,"parallel":"2","load1":[11,10],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":6,"msMax":3219,"partialMin":44,"partialP5":44,"partialMedian":56,"loadsWithWhole":0}
+  {"hash":"","ms":3199,"nav":79,"partial":44,"seen":0,"whole":0,"from":333,"to":1082,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2087,"nav":155,"partial":53,"seen":0,"whole":0,"from":275,"to":1140,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3219,"nav":6,"partial":56,"seen":0,"whole":0,"from":78,"to":992,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## FONTS=2000 PAUSE=frame RULE=off | 0-3 0 firefox 6 2
+== cores 0-3, 0 busy processes: firefox 6 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":6,"parallel":"2","load1":[10,9],"errors":0,"main":{"bar":6},"head":{"bar":6},"headPasses":0,"onlyWaiting":0,"msMax":4334,"partialMin":174,"partialP5":174,"partialMedian":176,"loadsWithWhole":0}
+  {"hash":"","ms":4334,"nav":90,"partial":174,"seen":1,"whole":0,"from":372,"to":3267,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":4255,"nav":169,"partial":176,"seen":1,"whole":0,"from":292,"to":3220,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":4322,"nav":13,"partial":175,"seen":1,"whole":0,"from":140,"to":3046,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":4331,"nav":16,"partial":176,"seen":1,"whole":0,"from":151,"to":3079,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":4272,"nav":15,"partial":176,"seen":1,"whole":0,"from":125,"to":3054,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":4297,"nav":20,"partial":177,"seen":1,"whole":0,"from":129,"to":3071,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## FONTS=2000 PAUSE=frame | 0-3 0 firefox 6 2
+== cores 0-3, 0 busy processes: firefox 6 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":6,"parallel":"2","load1":[14,13],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":0,"msMax":4500,"partialMin":168,"partialP5":168,"partialMedian":177,"loadsWithWhole":0}
+  {"hash":"","ms":4443,"nav":107,"partial":168,"seen":1,"whole":0,"from":502,"to":3299,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":4341,"nav":184,"partial":168,"seen":1,"whole":0,"from":522,"to":3312,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":4500,"nav":75,"partial":176,"seen":1,"whole":0,"from":204,"to":3144,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## BUSY=2000 | 0-3 0 chromium 6 2
+== cores 0-3, 0 busy processes: chromium 6 2
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":6,"parallel":"2","load1":[13,12],"errors":0,"main":{"bar":4,"no inside":1},"head":{"no partial":6},"headPasses":0,"onlyWaiting":0,"msMax":3155,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":5}
+  {"hash":"","ms":3074,"nav":48,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"#tokens","ms":3107,"nav":61,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"","ms":3081,"nav":37,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"#tokens","ms":3155,"nav":26,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"bar","headFails":"no partial"}
+  {"hash":"","ms":3125,"nav":37,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3115,"nav":28,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+## BUSY=2000 PAUSE=frame | 0-3 0 chromium 6 2
+== cores 0-3, 0 busy processes: chromium 6 2
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":6,"parallel":"2","load1":[12,12],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":0,"msMax":3230,"partialMin":3,"partialP5":3,"partialMedian":4,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":3182,"nav":69,"partial":3,"seen":3,"whole":0,"from":2212,"to":2221,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":3230,"nav":71,"partial":3,"seen":3,"whole":0,"from":2223,"to":2265,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":3153,"nav":19,"partial":3,"seen":3,"whole":0,"from":2173,"to":2198,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## BUSY=2000 PAUSE=frame RULE=off | 0-3 0 chromium 6 2
+== cores 0-3, 0 busy processes: chromium 6 2
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":6,"parallel":"2","load1":[12,13],"errors":0,"main":{"bar":6},"head":{"bar":6},"headPasses":0,"onlyWaiting":0,"msMax":3219,"partialMin":2,"partialP5":2,"partialMedian":4,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":3186,"nav":34,"partial":3,"seen":3,"whole":0,"from":2156,"to":2206,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3219,"nav":55,"partial":2,"seen":2,"whole":0,"from":2243,"to":2255,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3116,"nav":46,"partial":3,"seen":2,"whole":0,"from":2175,"to":2227,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3202,"nav":47,"partial":4,"seen":3,"whole":0,"from":2179,"to":2230,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3125,"nav":26,"partial":4,"seen":3,"whole":0,"from":2133,"to":2194,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3135,"nav":30,"partial":4,"seen":3,"whole":0,"from":2143,"to":2211,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## FONTS=2000 RULE=off | 0-3 0 chromium 6 2
+== cores 0-3, 0 busy processes: chromium 6 2
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":6,"parallel":"2","load1":[13,12],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":6,"msMax":2321,"partialMin":46,"partialP5":46,"partialMedian":48,"loadsWithWhole":0}
+  {"hash":"","ms":2291,"nav":40,"partial":46,"seen":0,"whole":0,"from":258,"to":1027,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2321,"nav":43,"partial":47,"seen":0,"whole":0,"from":256,"to":1037,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2261,"nav":37,"partial":47,"seen":0,"whole":0,"from":253,"to":1026,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## FONTS=2000 PAUSE=frame RULE=off | 0-3 0 chromium 6 2
+== cores 0-3, 0 busy processes: chromium 6 2
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":6,"parallel":"2","load1":[12,12],"errors":0,"main":{"bar":6},"head":{"bar":6},"headPasses":0,"onlyWaiting":0,"msMax":3367,"partialMin":114,"partialP5":114,"partialMedian":116,"loadsWithWhole":0}
+  {"hash":"","ms":3359,"nav":59,"partial":115,"seen":1,"whole":0,"from":276,"to":2194,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3364,"nav":57,"partial":116,"seen":2,"whole":0,"from":266,"to":2201,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3277,"nav":29,"partial":115,"seen":1,"whole":0,"from":256,"to":2170,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3367,"nav":25,"partial":116,"seen":1,"whole":0,"from":251,"to":2165,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3293,"nav":31,"partial":114,"seen":2,"whole":0,"from":244,"to":2146,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3296,"nav":58,"partial":117,"seen":2,"whole":0,"from":214,"to":2156,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## FONTS=2000 PAUSE=frame | 0-3 0 chromium 6 2
+== cores 0-3, 0 busy processes: chromium 6 2
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":6,"parallel":"2","load1":[12,13],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":0,"msMax":3371,"partialMin":113,"partialP5":113,"partialMedian":115,"loadsWithWhole":0}
+  {"hash":"","ms":3354,"nav":59,"partial":113,"seen":1,"whole":0,"from":271,"to":2170,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3280,"nav":42,"partial":113,"seen":1,"whole":0,"from":278,"to":2183,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3314,"nav":46,"partial":114,"seen":1,"whole":0,"from":250,"to":2160,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## BUSY=2000 | 0-3 0 webkit 6 2
+== cores 0-3, 0 busy processes: webkit 6 2
+{"engine":"webkit","version":"27.2","mode":"own","loads":6,"parallel":"2","load1":[13,13],"errors":0,"main":{"no inside":4},"head":{"no partial":6},"headPasses":0,"onlyWaiting":0,"msMax":3214,"partialMin":0,"partialP5":0,"partialMedian":0,"loadsWithWhole":2}
+  {"hash":"","ms":3141,"nav":20,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"#tokens","ms":3214,"nav":7,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":3152,"nav":9,"partial":0,"seen":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","ms":3164,"nav":8,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"","ms":3103,"nav":8,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+  {"hash":"#tokens","ms":3119,"nav":10,"partial":0,"seen":0,"whole":0,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"no inside","headFails":"no partial"}
+## BUSY=2000 PAUSE=frame | 0-3 0 webkit 6 2
+== cores 0-3, 0 busy processes: webkit 6 2
+{"engine":"webkit","version":"27.2","mode":"own","loads":6,"parallel":"2","load1":[13,11],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":0,"msMax":3074,"partialMin":1,"partialP5":1,"partialMedian":1,"loadsWithWhole":0}
+  {"hash":"","ms":3037,"nav":14,"partial":1,"seen":1,"whole":0,"from":2098,"to":2098,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3038,"nav":7,"partial":1,"seen":1,"whole":0,"from":2107,"to":2107,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":3056,"nav":5,"partial":1,"seen":1,"whole":0,"from":2115,"to":2115,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## BUSY=2000 PAUSE=frame RULE=off | 0-3 0 webkit 6 2
+== cores 0-3, 0 busy processes: webkit 6 2
+{"engine":"webkit","version":"27.2","mode":"own","loads":6,"parallel":"2","load1":[11,11],"errors":0,"main":{"bar":6},"head":{"bar":6},"headPasses":0,"onlyWaiting":0,"msMax":3097,"partialMin":1,"partialP5":1,"partialMedian":1,"loadsWithWhole":0}
+  {"hash":"","ms":3095,"nav":14,"partial":1,"seen":1,"whole":0,"from":2155,"to":2155,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3097,"nav":7,"partial":1,"seen":1,"whole":0,"from":2141,"to":2141,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3070,"nav":6,"partial":1,"seen":1,"whole":0,"from":2129,"to":2129,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3072,"nav":6,"partial":1,"seen":1,"whole":0,"from":2133,"to":2133,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3018,"nav":7,"partial":1,"seen":1,"whole":0,"from":2097,"to":2097,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3025,"nav":6,"partial":1,"seen":1,"whole":0,"from":2109,"to":2109,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## FONTS=2000 RULE=off | 0-3 0 webkit 6 2
+== cores 0-3, 0 busy processes: webkit 6 2
+{"engine":"webkit","version":"27.2","mode":"own","loads":6,"parallel":"2","load1":[11,10],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":6,"msMax":2273,"partialMin":52,"partialP5":52,"partialMedian":54,"loadsWithWhole":0}
+  {"hash":"","ms":2235,"nav":7,"partial":52,"seen":0,"whole":0,"from":139,"to":996,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2273,"nav":6,"partial":53,"seen":0,"whole":0,"from":146,"to":994,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2273,"nav":16,"partial":54,"seen":0,"whole":0,"from":145,"to":1009,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+## FONTS=2000 PAUSE=frame RULE=off | 0-3 0 webkit 6 2
+== cores 0-3, 0 busy processes: webkit 6 2
+{"engine":"webkit","version":"27.2","mode":"own","loads":6,"parallel":"2","load1":[10,10],"errors":0,"main":{"bar":6},"head":{"bar":6},"headPasses":0,"onlyWaiting":0,"msMax":3299,"partialMin":119,"partialP5":119,"partialMedian":120,"loadsWithWhole":0}
+  {"hash":"","ms":3299,"nav":31,"partial":119,"seen":1,"whole":0,"from":189,"to":2146,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3279,"nav":18,"partial":119,"seen":1,"whole":0,"from":157,"to":2107,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3248,"nav":7,"partial":120,"seen":1,"whole":0,"from":157,"to":2128,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3263,"nav":18,"partial":120,"seen":1,"whole":0,"from":164,"to":2119,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"#tokens","ms":3239,"nav":6,"partial":120,"seen":1,"whole":0,"from":146,"to":2101,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+  {"hash":"","ms":3264,"nav":18,"partial":120,"seen":1,"whole":0,"from":169,"to":2140,"ranBeforeFirst":0,"mainFails":"bar","headFails":"bar"}
+## FONTS=2000 PAUSE=frame | 0-3 0 webkit 6 2
+== cores 0-3, 0 busy processes: webkit 6 2
+{"engine":"webkit","version":"27.2","mode":"own","loads":6,"parallel":"2","load1":[9,8],"errors":0,"main":{},"head":{},"headPasses":6,"onlyWaiting":0,"msMax":3260,"partialMin":120,"partialP5":120,"partialMedian":122,"loadsWithWhole":0}
+  {"hash":"","ms":3260,"nav":20,"partial":120,"seen":1,"whole":0,"from":157,"to":2141,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3226,"nav":9,"partial":120,"seen":1,"whole":0,"from":129,"to":2096,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":3210,"nav":4,"partial":122,"seen":1,"whole":0,"from":116,"to":2080,"ranBeforeFirst":0,"mainFails":"","headFails":""}

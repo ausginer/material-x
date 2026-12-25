@@ -1,0 +1,117 @@
+// Probe for RD-234 (#989): what else a way changes: Tab, focus(), a dialog, a selection, the events. "sink" is the focusable slot. With the form of
+// checks/form.txt in the source, "base" reads the form.
+// Readings: ../checks/ways.txt and ../checks/form.txt. Run: copy to packages/material-x/tests/zz-effects.browser.test.ts, then, in packages/material-x,
+// one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-effects.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+if (!customElements.get('x-closed')) {
+  customElements.define('x-closed', class extends HTMLElement {
+    constructor() { super(); this.attachShadow({ mode: 'closed' }).innerHTML = '<input id="inner" value="abc" style="width:60px">'; }
+  });
+}
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const out: string[] = [];
+const say = (...a: unknown[]) => out.push(a.join(' | '));
+async function mount(html: string, isSink: boolean) {
+  document.body.innerHTML = html;
+  await nextPaint();
+  for (const item of document.querySelectorAll('mx-list-button-item, mx-list-link-item')) {
+    const slot = item.shadowRoot!.querySelector<HTMLSlotElement>('.actions')!;
+    if (isSink) {
+      if (!item.hasAttribute('disabled')) { slot.tabIndex = -1; }
+      slot.addEventListener('focus', () => slot.blur());
+    }
+  }
+}
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const press = async (p: readonly [number, number], button: 'left' | 'right' = 'left') => { await commands.pointerPress(...(p as [number, number]), ...(button === 'left' ? [] : [button] as never[])); await commands.pointerRelease(); await nextPaint(); };
+const BASIC = (tag: string, inner: string, attrs = 'href="#went"') => '<input id="field"><mx-list id="list" style="width: 600px"><' + tag + ' id="item" ' + attrs + '>Item' + inner + '</' + tag + '></mx-list><button id="after">after</button>';
+
+it('probe', async () => {
+  // outside an item: what the same press does
+  for (const [label, html] of Object.entries({
+    'native disabled': '<button id="a" disabled>x</button>', 'icon disabled': '<mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button>', 'text': '<span id="a">text</span>',
+  })) {
+    document.body.innerHTML = '<input id="field"><div style="padding:20px">' + html + '</div>';
+    await nextPaint(); $('#field').focus();
+    await press(centreOf(($('#a').shadowRoot?.querySelector('.host') ?? $('#a')) as HTMLElement) as never);
+    say('outside', label, 'active=' + deep());
+  }
+  for (const isSink of [false, true]) {
+    const w = isSink ? 'sink' : 'base';
+    for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+      // Tab order both ways
+      await mount(BASIC(tag, '<button slot="actions" id="a1">x</button><mx-icon-button slot="actions" id="a2" aria-label="y">y</mx-icon-button>'), isSink);
+      $('#field').focus();
+      const order: string[] = [];
+      for (let i = 0; i < 4; i++) { await userEvent.keyboard(TAB); order.push(deep()); }
+      const back: string[] = [];
+      for (let i = 0; i < 4; i++) { await userEvent.keyboard(SHIFT_TAB); back.push(deep()); }
+      say(w, tag, 'tab', order.join(' '), 'back', back.join(' '));
+      // the next Tab after a press on a disabled action
+      await mount(BASIC(tag, '<button slot="actions" id="a0" disabled>x</button><button slot="actions" id="a1">x</button>'), isSink);
+      $('#field').focus(); await press(centreOf($('#a0')) as never); const at = deep(); await userEvent.keyboard(TAB); const t1 = deep();
+      $('#field').focus(); await press(centreOf($('#a0')) as never); await userEvent.keyboard(SHIFT_TAB);
+      say(w, tag, 'after press on disabled', at, 'Tab', t1, 'Shift+Tab', deep());
+      // the item has the focus, press on disabled
+      $('#item').focus(); await press(centreOf($('#a0')) as never); say(w, tag, 'item had focus, press disabled', deep());
+      // Space
+      await mount(BASIC(tag, '<button slot="actions" id="a0" disabled>x</button>'), isSink);
+      const clicks: string[] = []; $('#item').addEventListener('click', (e) => { e.preventDefault(); clicks.push(name(e.target)); });
+      $('#field').focus(); await press(centreOf($('#a0')) as never); await userEvent.keyboard(' '); say(w, tag, 'Space after press', clicks.join(',') || 'nothing');
+      // item.focus()
+      for (const attrs of ['href="#x"', 'href="#x" disabled', '']) {
+        await mount(BASIC(tag, '<button slot="actions" id="a1">x</button>', attrs), isSink);
+        $('#field').focus(); $('#item').focus(); say(w, tag, '[' + attrs + '] focus()', deep());
+      }
+      // dialog initial focus
+      for (const attrs of ['href="#x"', 'href="#x" disabled']) {
+        await mount('<dialog id="dlg"><mx-list><' + tag + ' id="item" ' + attrs + '>Item<button slot="actions" id="a1">x</button></' + tag + '></mx-list><button id="after">after</button></dialog>', isSink);
+        ($('#dlg') as HTMLDialogElement).showModal(); await nextPaint(); say(w, tag, 'dialog [' + attrs + ']', deep()); ($('#dlg') as HTMLDialogElement).close();
+      }
+      // autofocus of the item in a dialog
+      await mount('<dialog id="dlg"><button id="first">f</button><mx-list><' + tag + ' id="item" href="#x" autofocus>Item<button slot="actions" id="a1">x</button></' + tag + '></mx-list></dialog>', isSink);
+      ($('#dlg') as HTMLDialogElement).showModal(); await nextPaint(); say(w, tag, 'dialog autofocus', deep()); ($('#dlg') as HTMLDialogElement).close();
+      // selection of a text in actions
+      await mount(BASIC(tag, '<span slot="actions" id="a">selectable text</span>'), isSink);
+      const r = $('#a').getBoundingClientRect(); const y = (r.top + r.bottom) / 2;
+      await commands.pointerPress(r.left + 2, y); await commands.pointerMove(r.right - 2, y, 4); await commands.pointerRelease(); await nextPaint();
+      say(w, tag, 'selection', JSON.stringify(String(getSelection())), deep());
+      // closed shadow root
+      await mount(BASIC(tag, '<x-closed slot="actions" id="a"></x-closed>'), isSink);
+      $('#field').focus(); await press(centreOf($('#a')) as never); await userEvent.keyboard('z'); say(w, tag, 'closed root', deep());
+      // press across: starts in the gap, ends on the trailing button; starts on a disabled one, ends on the enabled
+      await mount(BASIC(tag, '<button slot="actions" id="a0" disabled>x</button><button slot="actions" id="a1">x</button>'), isSink);
+      const across: string[] = []; for (const t of ['pointerdown','mousedown','mouseup','click']) { window.addEventListener(t, (e) => { if ($('#a0')) across.push(t + '@' + name(e.target)); }, { capture: true }); }
+      $('#field').focus(); await commands.pointerPress(...(centreOf($('#a0')) as [number, number])); const [mx2, my2] = centreOf($('#a1')) as [number, number]; await commands.pointerMove(mx2, my2, 4); await commands.pointerRelease(); await nextPaint();
+      say(w, tag, 'disabled to enabled', deep(), across.join(' ')); say(w, tag, 'inert left', String($('#item').shadowRoot!.querySelector<HTMLElement>('.host')!.inert));
+      // disabled item with a disabled action
+      await mount(BASIC(tag, '<button slot="actions" id="a0" disabled>x</button>', 'href="#x" disabled'), isSink);
+      $('#field').focus(); await press(centreOf($('#a0')) as never); say(w, tag, 'disabled item, disabled action', deep());
+      // the states and events that a page hears on the item
+      await mount(BASIC(tag, '<button slot="actions" id="a0" disabled>x</button>'), isSink);
+      const ev: string[] = []; for (const t of ['focus', 'focusin', 'blur', 'focusout']) { $('#item').addEventListener(t, (e) => ev.push(t + '(related ' + name((e as FocusEvent).relatedTarget) + ')')); }
+      $('#field').addEventListener('blur', (e) => ev.push('field blur(related ' + name(e.relatedTarget) + ')'));
+      $('#field').focus(); await press(centreOf($('#a0')) as never); say(w, tag, 'events', ev.join(' '), 'focus-visible=' + $('#item').matches(':state(focus-visible)'));
+    }
+    if (server.browser === 'chromium') {
+      await mount(BASIC('mx-list-button-item', '<button slot="actions" id="a0">act</button>'), isSink);
+      const tree = (await cdp().send('Accessibility.getFullAXTree' as never)) as unknown as { nodes: Array<{ ignored: boolean; role?: { value: string }; name?: { value: string }; properties?: Array<{ name: string; value: { value: unknown } }> }> };
+      say(w, 'ax', tree.nodes.filter((n) => !n.ignored).map((n) => n.role?.value + ':' + (n.name?.value ?? '') + ((n.properties ?? []).some((p) => p.name === 'focusable') ? '*' : '')).join(' / ').slice(-600));
+    }
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n'));
+}, 240000);

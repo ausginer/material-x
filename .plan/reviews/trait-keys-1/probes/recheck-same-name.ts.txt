@@ -1,0 +1,30 @@
+// Traits of one class name in one chunk, a trait with statics of several kinds in a shared chunk, and an entry that is itself the shared module.
+import { files, run, load, err, say, ROOT, join, side, readdir, readFile, type Host } from './harness.ts'; // SIDE=prev reads the plugin of 3157b554c in ../src-prev; TSC is the path of tsc
+const CORE = '@ydinjs/core/traits/composition.js';
+const H = "import { bound, compose, trait, type Composed } from '" + CORE + "';\n";
+const tr = (body: string) => "import { bound, trait } from '" + CORE + "';\nconst Bound = bound<object>();\nconst step = 1;\n@trait\nexport class Made extends Bound {\n " + body + "\n hit(): number { return step; }\n}\n";
+const cmp = (from: string, cls: string) => H + "import type { Made } from '" + from + "';\nclass Base {}\nconst X: Composed<typeof Base, [typeof Made]> = compose(Base);\nexport class " + cls + " extends X {}\n";
+const V: Record<string, [string, string]> = { str: ["static make: string = 'a';", "static make: string = 'b';"], arr: ["static make: readonly string[] = ['a'];", "static make: readonly string[] = ['b'];"], mixed: ["static make: string = 'a';\n static n: number = 1;\n static list: readonly string[] = ['a'];\n static o: Record<string, string> = { a: 'a' };", "static make: string = 'b';\n static n: number = 2;\n static list: readonly string[] = ['b'];\n static o: Record<string, string> = { b: 'b' };"] };
+for (const host of ['rolldown', 'tsdown', 'vite'] as Host[]) for (const [vn, [a, b]] of Object.entries(V)) {
+  const d = join(ROOT, host + vn);
+  await files(d, { 'package.json': '{"type":"module"}', 's/a.ts': tr(a), 's/b.ts': tr(b), 's/one.ts': cmp('./a.ts', 'One'), 's/two.ts': cmp('./b.ts', 'Two'),
+    's/both.ts': "export { One } from './one.ts';\nexport { Two } from './two.ts';\nexport * from './b.ts';\nexport { Made as Other } from './a.ts';\n",
+    's/guard.ts': "import { Made } from './b.ts';\nimport { Made as A } from './a.ts';\nexport const isB = (x: unknown) => x instanceof Made;\nexport const isA = (x: unknown) => x instanceof A;\n",
+    's/user.ts': "export { One } from './one.ts';\nexport { Two } from './two.ts';\n" });
+  const layouts: Record<string, Record<string, string>> = { 'one entry': { both: join(d, 's/both.ts') }, 'shared chunk': { both: join(d, 's/both.ts'), guard: join(d, 's/guard.ts'), user: join(d, 's/user.ts') }, 'the trait is an entry': { b: join(d, 's/b.ts'), two: join(d, 's/two.ts'), guard: join(d, 's/guard.ts') } };
+  for (const [ln, input] of Object.entries(layouts)) {
+    const p = 'pkg-' + ln.replaceAll(' ', '-'), pkg = join(d, 'node_modules', p);
+    await run(host, input, pkg);
+    const ext = (await readdir(pkg)).some((x) => x.endsWith('.mjs')) ? 'mjs' : 'js';
+    await files(d, { ['node_modules/' + p + '/package.json']: JSON.stringify({ name: p, version: '1.0.0', type: 'module', exports: { './*': './*.' + ext } }) });
+    const uses: Record<string, string> = ln === 'the trait is an entry'
+      ? { compose: "// @ts-nocheck\n" + cmp(p + '/b', 'Foo'), component: "// @ts-nocheck\nexport { Two as Foo } from '" + p + "/two';\n" }
+      : { compose: "// @ts-nocheck\n" + cmp(p + '/both', 'Foo'), component: "// @ts-nocheck\nimport { One, Two } from '" + p + "/both';\nexport const Foo = [One, Two];\n" };
+    for (const [un, src] of Object.entries(uses)) for (const h2 of ['rolldown', 'vite'] as Host[]) {
+      const dir = join(d, p + un); await files(dir, { 'foo.ts': src });
+      const show = (F: any) => ({ make: F.make, n: F.n, list: F.list, o: F.o, hit: [new F().hit(), new F().hit()] });
+      try { await run(h2, join(dir, 'foo.ts'), join(dir, h2)); const m = await load(join(dir, h2)); say(side, host, vn, '|', ln, '|', un, 'in', h2, '| OK', Array.isArray(m.Foo) ? m.Foo.map(show) : show(m.Foo)); }
+      catch (e) { say(side, host, vn, '|', ln, '|', un, 'in', h2, '| ERR', err(e).split('\n')[0]!); }
+    }
+  }
+}
