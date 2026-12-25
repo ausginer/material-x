@@ -1,8 +1,60 @@
 # Feature proof of a built package's trait that composes another trait (#1029)
 
-**Verdict at `7ee122bfb`: accepted on Linux.** `reviewer-1` and `reviewer-2` are repaired, no finding is open, and #1029 r1's properties 1 to 3 are proved. Nothing is proposed for merging before `verify` passes, and it hasn't run on this head.
+**Verdict at `6a3f7d294`, after the merge of `main`: the merge is accepted.** #1029 r2's properties 1 to 3 hold there. One finding of tier C is open, `reviewer-3`: the code is right, and a part that the merge joins has no row. Nothing is proposed for merging before `verify` passes on this head. Its Windows job has passed, and its browser jobs still ran when this was written.
+
+## Recheck of the merge at `6a3f7d294`
+
+**Scope:** `a92f95e2a`, which merges `main` at `8bbc48fc7`, and the row of `6a3f7d294`. The contract is #1029 r2, which differs from r1 only in its links. The [readings](checks/merge-6a3f7d294.txt) have every case.
+
+### What the merge kept
+
+| Subject | Reading |
+| --- | --- |
+| Files outside this unit | **`main`'s, byte for byte.** The merged tree differs from `main` in the unit's 19 files alone, the same ones as before the merge. `declarations.ts`, `trait-class.ts`, `plugin.ts`, `syntax.ts`, `tests/helpers.ts` and `RD-231.md` aren't among them. |
+| `annotation.ts` | **Both sides.** Against `main`, it has the unit's change as accepted, with two differences: `errorPrefix` is the new name of `origin`, and a trait's list is read with the import that reaches the trait. |
+| `optimizer.node.test.ts` | **Both sides.** It is `main`'s file with the unit's one row and its import, unchanged. |
+| `trait-class.ts` | **`main`'s.** The second `packageOf` that git kept is gone. |
+| The other rows of the unit | `diagnostics.node.test.ts` has the same change as before, and `built-supertrait.node.test.ts` has one row more. |
+
+### What holds in the merged tree
+
+- **The plugin's 926 rows pass** on Linux, and on Windows in `verify`'s job `windows`. Format, lint and typecheck of the unit's changed files pass.
+- **Every earlier probe gives what it gave,** the dev server in Chromium included.
+- **The two sides work together** in a chain of three traits, by a new [probe](probes/manifest-chain.ts.txt). It has nine places for a package's declarations, with a tuple and with a list alias, bundled and external. The component gets all three traits, in order, except in two places when the package is external. There `exports` names the modules by a pattern alone, and the build fails with `trait-unresolved`. That is the rule of the Windows unit, which this branch had before the merge. Without declarations, the build fails with `trait-list` and names the trait.
+- **The built packages don't change:** 906 files of `core`, `drag`, `tproc` and `material-x` are the same with `main`'s `annotation.ts` and with the merged one.
+
+### Finding
+
+#### reviewer-3 (C): no row fails when a listed trait's import names the module in place of the declarations file
+
+- **Current behavior.** The code is right. In `addTrait`, the import of a listed trait starts at the file that has the list, such as `types/composed.d.ts`. When it starts at the module instead, all 926 rows pass.
+- **Why it is a problem.** The line is `main`'s, and no row of `main` guards it either. The merge gives it a second use: the list of a composed trait is now found through it. With the change, a package whose declarations only the manifest's `types` field gives, and whose `C` composes `B`, which composes `A`, fails with `trait-list` at `B`. It fails with a message, so no trait is lost silently.
+- **Evidence.** Mutation `A3`, and the probe with it. The new row doesn't reach this, because its `Described` composes no trait. It guards the import that the component itself has (`A1`, 2 rows), so the report's _"One new row guards the two together"_ is true for that import alone.
+- **Required property.** A row fails when the list of a trait that another trait's list names isn't found from the file that has that list.
+
+### `main`'s checks in `declarations.ts` that no row guards
+
+**Both are in the merged file, and both hold for a composed trait.** Without either, all 926 rows pass and a composed trait's list isn't found, which is a `trait-list` error.
+
+- **Which conditions of `exports` count.** #1032 has it.
+- **A subpath that `exports` names in full counts before a pattern that also matches it.** #1032's property doesn't name this one, and I know no finding that has it. It is `main`'s and not this unit's, so it is for the architect.
+
+Five smaller changes of that file also leave every row passing (`D4`, `D11`, `D12`, `D13` and `D16` in the readings). The probe was run with three of them, `D4`, `D11` and `D12`, and doesn't change.
+
+### For other findings
+
+- **#1023 has a second row now.** This unit's row in `optimizer.node.test.ts` ends with the same two imports at one time. With #1023's slowed copy, it failed in 1 of 8 runs, as `main`'s row did, with the same message. #1023's properties cover each row that is in the file when it is repaired. Until then, `verify` can fail on either row.
+- **#1033 has one more ordinary package:** three entries, core external, and a chain of three traits. `tsdown` moves the first trait's declaration to a file that has no module, and the build fails with `trait-unresolved`.
+
+### Verification
+
+- **Mutations:** 30, each alone, on all the plugin's rows, in Node. 12 are of `annotation.ts`, 17 of `declarations.ts` and one of `trait-class.ts`. The implementer's one mutation of the merge is among them and agrees. None is read from the record alone, and none has a run in the three engines, because no affected row runs in a browser.
+- **Baselines:** the unit changes no visual row and has no proposal.
+- **Not covered:** `verify`'s jobs `chromium`, `firefox` and `webkit` on this head, and the unit's code outside what the merge touches, which the readings below accepted.
 
 ## Recheck of `reviewer-1` and `reviewer-2` at `7ee122bfb`
+
+**Verdict at `7ee122bfb`: accepted on Linux.** `reviewer-1` and `reviewer-2` are repaired, no finding is open, and #1029 r1's properties 1 to 3 are proved. Nothing is proposed for merging before `verify` passes, and it hasn't run on this head.
 
 **Scope:** the two findings, the case that the implementer left as it is, and the changed sentences of the [text for `trait-flattener-plugin.md`](../../built-supertrait-1/trait-flattener-plugin-text.md). The [readings](checks/recheck-7ee122bfb.txt) have every case.
 
