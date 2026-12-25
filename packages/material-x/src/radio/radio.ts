@@ -3,7 +3,6 @@ import {
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import type { EmptyObject } from 'type-fest';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
@@ -22,7 +21,10 @@ export type RadioEvents = {
   input: Event;
   invalid: Event;
 };
-export type RadioCSSProperties = EmptyObject;
+export type RadioCSSProperties = Readonly<{
+  '--md-radio-check-duration'?: string;
+  '--md-radio-check-easing'?: string;
+}>;
 
 const RadioConstructor: Composed<
   ControlledElementConstructor,
