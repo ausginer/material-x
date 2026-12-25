@@ -1,0 +1,41 @@
+// Copy to packages/vite-traits-plugin/tests/gen-rev-dev.ts and run it with node.
+// The component on the dev server of Vite, read in Chromium.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build as tsdown } from 'tsdown';
+import { createServer } from 'vite';
+import { chromium } from 'playwright';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const T = "import { bound, trait, type Bound } from '" + C + "';\nconst TBase: Bound<object> = bound();\n@trait\nexport class Described extends TBase {\n static readonly names: readonly string[] = ['described'];\n #count = 1;\n constructor() { super(); this.#count += 1; }\n get count(): number { return this.#count; }\n describe(): string { return 'described'; }\n}\nexport type List = readonly [typeof Described];\n";
+const O = (l: string) => "import { compose, bound, trait, type Bound, type Composed } from '" + C + "';\nimport type { Described, List } from './traits.ts';\nconst TBase: Bound<object> = bound();\nconst TOver: Composed<typeof TBase, " + l + "> = compose(TBase);\n@trait\nexport class Over extends TOver { static readonly names: readonly string[] = ['over']; over(): string { return 'over'; } }\n";
+const browser = await chromium.launch();
+for (const list of ['[typeof Described]', 'List']) for (const mode of ['source', 'package, pre-bundled', 'package, excluded from the optimizer']) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-dev-'));
+  const pkg = join(dir, 'node_modules/published');
+  let server: any;
+  try {
+    await mkdir(pkg, { recursive: true });
+    const out = (p: string, t: string) => writeFile(join(dir, p), t);
+    await out('package.json', '{"name":"own","version":"1.0.0","type":"module"}');
+    await out('traits.ts', T); await out('composed.ts', O(list));
+    await writeFile(join(pkg, 'package.json'), JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', exports: Object.fromEntries(['traits','composed'].map(n => ['./'+n+'.js', { types: './'+n+'.d.ts', default: './'+n+'.js' }])) }));
+    await tsdown({ config: false, cwd: dir, entry: ['traits','composed'].map(n => join(dir, n+'.ts')), outDir: pkg, clean: false, format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: true, deps: { neverBundle: [/^@ydinjs\//u] }, plugins: viteTraitsPlugin(), logLevel: 'silent' } as any);
+    const at = (n: string) => mode === 'source' ? './'+n+'.ts' : 'published/'+n+'.js';
+    await out('component.ts', "import { compose, type Composed } from '" + C + "';\nimport { Over } from '" + at('composed') + "';\nimport { Described } from '" + at('traits') + "';\nclass Base extends HTMLElement { static readonly names: readonly string[] = ['base']; }\nconst K: Composed<typeof Base, [typeof Over]> = compose(Base);\nexport class Component extends K {}\ncustomElements.define('x-c', Component);\nconst i: any = document.createElement('x-c');\n(globalThis as any).result = { over: i.over?.(), describe: i.describe?.(), count: i.count, names: (Component as any).names, instanceof: [i instanceof Over, i instanceof Described] };\n");
+    await out('index.html', '<!doctype html><script type="module" src="/component.ts"></script>');
+    server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: [viteTraitsPlugin()], server: { host: '127.0.0.1', port: 0 }, optimizeDeps: mode.includes('excluded') ? { exclude: ['published'] } : {} } as any);
+    await server.listen();
+    for (const visit of ['first', 'second']) {
+      const page = await browser.newPage(); const errs: string[] = []; page.on('pageerror', (e: any) => errs.push(e.message));
+      await page.goto(server.resolvedUrls.local[0]);
+      let r; try { await page.waitForFunction('globalThis.result', undefined, { timeout: 15000 }); await page.waitForTimeout(500); r = await page.evaluate('globalThis.result'); } catch (e: any) { r = 'NO RESULT ' + e.message.slice(0, 120); }
+      console.log(list + ' | ' + mode + ' | ' + visit + ' visit | ' + JSON.stringify(r) + ' | errors ' + JSON.stringify(errs));
+      await page.close();
+    }
+  } catch (e: any) { console.log(list + ' | ' + mode + ' | THROWS ' + e.message.slice(0, 400)); }
+  finally { await server?.close(); await rm(dir, { recursive: true, force: true }); }
+}
+await browser.close();

@@ -49,6 +49,15 @@ export function useListbox(
 
   const isOpen = () => menu.matches(':popover-open');
 
+  const reflectOpen = (isMenuOpen: boolean) => {
+    toggleState(innards, 'open', isMenuOpen);
+    innards.ariaExpanded = String(isMenuOpen);
+
+    if (!isMenuOpen) {
+      active.set(null);
+    }
+  };
+
   const open = (option?: Option) => {
     menu.showPopover();
 
@@ -78,14 +87,7 @@ export function useListbox(
   });
 
   menu.addEventListener('beforetoggle', ({ newState }) => {
-    const willOpen = newState === 'open';
-
-    toggleState(innards, 'open', willOpen);
-    innards.ariaExpanded = String(willOpen);
-
-    if (!willOpen) {
-      active.set(null);
-    }
+    reflectOpen(newState === 'open');
   });
 
   host.addEventListener('pointerdown', (event) => {
@@ -96,9 +98,16 @@ export function useListbox(
   // `pointerdown` of one that begins there. So it can't tell a press that left
   // and comes back from one that began outside, and forgets both.
   host.addEventListener('pointerleave', forgetPress);
-  // A select that leaves the document gets no `pointerleave` there, and in
-  // WebKit one that is moved in one task gets none either.
-  use(host, { disconnected: forgetPress });
+  use(host, {
+    disconnected() {
+      // A select that leaves the document gets no `pointerleave` there, and in
+      // WebKit one that is moved in one task gets none either.
+      forgetPress();
+      // The browser closes a menu that leaves the document and fires no
+      // `beforetoggle`. `moveBefore()` may leave the menu open.
+      reflectOpen(isOpen());
+    },
+  });
   host.addEventListener('pointerup', (event) => {
     hasEnded = hasBegun && event.composedPath()[0] !== host;
     // The `click` of such a press comes in the same task. A press may have

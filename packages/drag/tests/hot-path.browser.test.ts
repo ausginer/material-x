@@ -192,16 +192,20 @@ describe('drag:DRI-17 hot path', () => {
     },
   );
 
-  it('drag:DRD-47 should read as many rects at a pointer drop with a warm cache for 20 items as for 400', async () => {
+  it('drag:DRD-47 should read one rect at a pointer drop with a warm cache, for 20 items and for 400', async () => {
     const readsAtDrop = async (count: number): Promise<number> => {
       const list = makeList(count);
       const controller = basicSortable(list);
       const start = await press('#r0');
 
-      // Past the threshold, then across one row, so the drop follows a committed
-      // move and a frame that resolved against a warm cache.
+      // Past the threshold, then into the next row, which relocates the
+      // placeholder and leaves its cached rect stale until a later frame resolves.
       await commands.pointerMove(start.x, start.y + 20, 2);
       await frames();
+      await moveHeld(start.x, start.y + 30);
+      // Only a move schedules a resolution. This one, in a later frame and inside
+      // the same row, relocates nothing and reads the placeholder again, so
+      // nothing is stale at the drop (#1114).
       await moveHeld(start.x, start.y + 50);
 
       const census = countLayoutReads();
@@ -222,7 +226,8 @@ describe('drag:DRI-17 hot path', () => {
     const many = await readsAtDrop(400);
 
     expect(log.filter((entry) => entry === 'end:accepted')).toHaveLength(2);
-    expect(many).toBe(few);
+    // The one rect is the confirmation's.
+    expect({ few, many }).toEqual({ few: 1, many: 1 });
   });
 
   it('drag:DRD-49 should read as many rects from the activation through its first frame for 20 items as for 400', async () => {

@@ -1,4 +1,7 @@
-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
+import {
+  type RovingTabStopUpdate,
+  useRovingTabindex,
+} from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -16,10 +19,6 @@ import setStyles from './styles/set/main.css.ts' with { type: 'css' };
 export type ChipSetProperties = EmptyObject;
 export type ChipSetEvents = EmptyObject;
 export type ChipSetCSSProperties = EmptyObject;
-
-function isChip(element: Element): element is ControlledElement {
-  return chipContext.has(element);
-}
 
 const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
   compose(ControlledElement);
@@ -55,31 +54,30 @@ export default class ChipSet extends ChipSetConstructor {
 
     const isBackward = useBackwardKey(this);
 
-    const updateTabStop = useRovingTabindex(this, {
-      isItem: isChip,
-      getAxis: () => 'horizontal',
-      onKeyFocus(chip) {
-        if (isBackward()) {
-          chips.actionsOf(chip).focusLast();
-        }
+    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
+      this,
+      () => chips.get(),
+      {
+        getAxis: () => 'horizontal',
+        onKeyFocus(chip) {
+          if (isBackward()) {
+            chips.actionsOf(chip).focusLast();
+          }
+        },
+        applyTabStop(chip, tabStop) {
+          chips.giveTo(chip, { tabStop });
+        },
       },
-      // The controller reads the slot apart from the set, so an item may not
-      // be a chip of this set yet, or be held by another set since. `giveTo`
-      // then gives nothing.
-      applyTabStop(chip, tabStop) {
-        chips.giveTo(chip, { tabStop });
-      },
-    });
+    );
 
     const restoreFocus = useRemovedFocus(this, () => chips.get());
 
     const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
       update(current) {
-        // The tab stop follows the chips at once: a chip that joins after the
-        // controller's read of the same change gets its own.
         updateTabStop();
         restoreFocus(current);
       },
+      change: updateTabStop,
     });
   }
 }

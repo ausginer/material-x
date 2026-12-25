@@ -939,6 +939,10 @@ describe('mx-list-button-item and the focus after a press on something disabled'
       'a link with a disabled attribute around a disabled button',
       '<a href="#other" disabled class="focused"><button disabled class="pressed">Go</button></a>',
     ],
+    [
+      'a link with aria-disabled and an href, on a text in it',
+      '<a href="#other" aria-disabled="true" class="focused"><b class="pressed">Text</b></a>',
+    ],
   ])('should leave the focus to %s', async (_, html) => {
     const item = await createWith(html);
     focusField();
@@ -1053,6 +1057,17 @@ describe('mx-list-button-item and the focus after a press on something disabled'
 
   it('should leave the focus to nothing on a press on a text in a disabled fieldset', async () => {
     const item = await createWith('<fieldset disabled><b>Text</b></fieldset>');
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('b')!));
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('should leave the focus to nothing on a press on a text in a toolbar with aria-disabled', async () => {
+    const item = await createWith(
+      '<div role="toolbar" aria-disabled="true"><b>Text</b></div>',
+    );
     focusField();
 
     await pressAt(...centerOf(item.querySelector('b')!));

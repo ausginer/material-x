@@ -99,6 +99,7 @@ export default class Option extends OptionConstructor {
     // `<option>`'s is, so the option observes each assigned text node, and the
     // text and children of each assigned element at any depth (`repo:RD-126`
     // property 9, an exception to `repo:RD-125` property 2).
+    // oxlint-disable-next-line ydin/no-mutation-observer -- a text that changes in place dispatches no `slotchange`
     const text = new MutationObserver(notify);
 
     this.#slot.addEventListener('slotchange', () => {

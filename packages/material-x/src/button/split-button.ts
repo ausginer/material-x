@@ -90,6 +90,8 @@ const SplitButtonConstructor: Composed<
  *
  * @cssstate focus-visible - One of the two buttons has a visible focus. The
  * element itself never matches `:focus-visible`.
+ * @cssstate open - `open` is set. A tooltip around the split button doesn't
+ * show on hover, focus or a long press then.
  *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.

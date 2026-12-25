@@ -1,5 +1,9 @@
-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
+import {
+  type RovingTabStopUpdate,
+  useRovingTabindex,
+} from '@ydinjs/core/controllers/useRovingTabindex.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
+import { trackSlottedItems } from '@ydinjs/core/utils/slottedItems.js';
 import { revealItem } from '../../core/utils/revealItem.ts';
 
 /** The results' interactive list items, in any slotted `mx-list`. */
@@ -28,10 +32,12 @@ export function useResultsKeyboard(
   field: HTMLInputElement,
   results: HTMLSlotElement,
 ): void {
-  useRovingTabindex(host, {
-    slot: '.results',
+  const getItems = trackSlottedItems(results, () => updateTabStop(), {
     isItem: isResultItem,
     nested: true,
+  });
+
+  const updateTabStop: RovingTabStopUpdate = useRovingTabindex(host, getItems, {
     getAxis: () => 'vertical',
     stopAtEnds: true,
     onKeyFocus: (item) => revealItem(results, item),
@@ -57,13 +63,7 @@ export function useResultsKeyboard(
       return;
     }
 
-    const first = results
-      .assignedElements()
-      .flatMap((element) => [element, ...element.querySelectorAll('*')])
-      .find(
-        (element): element is HTMLElement =>
-          isResultItem(element) && canTakeFocus(element),
-      );
+    const first = getItems().find(canTakeFocus);
 
     if (first) {
       event.preventDefault();

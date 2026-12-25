@@ -180,6 +180,8 @@ export function useGroupMember(
     { isPressed: () => isPressed },
   );
 
+  useAttributes(host, { disabled: notify, hidden: notify });
+
   return (pressed) => {
     isPressed = pressed;
     notify();

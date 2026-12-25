@@ -64,6 +64,16 @@ describe('build errors', () => {
       'const FooBase: Composed<typeof Base, [typeof Checkable]> = compose(Base);\nexport class Foo extends FooBase {}\nexport class Bar extends FooBase {}\n',
     ],
     [
+      "a trait's own composition without its annotation",
+      CODE.COMPOSITION_SHAPE,
+      'const TBase: Bound<object> = bound();\nconst TOver = compose(TBase);\n@trait\nexport class Over extends TOver {}\n',
+    ],
+    [
+      "a trait's own composition that is exported",
+      CODE.COMPOSITION_SHAPE,
+      'const TBase: Bound<object> = bound();\nexport const TOver: Composed<typeof TBase, [typeof Checkable]> = compose(TBase);\n@trait\nexport class Over extends TOver {}\n',
+    ],
+    [
       'a list element that is not typeof T',
       CODE.TRAIT_LIST,
       component('typeof Checkable, string'),
@@ -696,6 +706,40 @@ describe("a trait's constructor", () => {
   });
 
   describe('trait-list', () => {
+    /** A trait `name` that composes `list`. */
+    const composing = (name: string, list: string): string =>
+      `const T${name}: Composed<typeof TBase, [${list}]> = compose(TBase);\n@trait\nexport class ${name} extends T${name} {}\n`;
+
+    it.each([
+      [
+        "names the trait whose list it is, and not the one that composes that trait, for an element that isn't typeof T",
+        `${composing('Inner', 'string')}${composing('Outer', 'typeof Inner')}`,
+        'typeof Outer',
+        /^in the list of Inner, from .*virtual\.ts: a list element is/u,
+      ],
+      [
+        'names the last trait of a cycle for a trait that composes itself through another',
+        `${composing('First', 'typeof Second')}${composing('Second', 'typeof First')}`,
+        'typeof First',
+        /^in the list of Second, from .*virtual\.ts: First composes itself/u,
+      ],
+      [
+        "names no trait for the component's own list",
+        composing('Outer', 'typeof Checkable'),
+        'typeof Outer, string',
+        /^a list element is/u,
+      ],
+    ])('should give an error that %s', async (_, traits, list, message) => {
+      await expect(
+        run(
+          `const TBase: Bound<object> = bound();\n${traits}${component(list)}`,
+        ),
+      ).rejects.toMatchObject({
+        code: CODE.TRAIT_LIST,
+        message: expect.stringMatching(message) as string,
+      });
+    });
+
     it('should fail the build for a trait with a constructor that a source base already composes', async () => {
       await expect(
         run(

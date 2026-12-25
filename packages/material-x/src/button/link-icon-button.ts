@@ -89,6 +89,8 @@ const LinkIconButtonConstructor: Composed<
  * @event click - Fired when the link is activated.
  */
 export default class LinkIconButton extends LinkIconButtonConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useButtonCore(this, linkIconButtonTemplate, [

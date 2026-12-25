@@ -17,6 +17,7 @@ import { url } from '../../site.ts';
 import AgentsCard from '../../spec/AgentsCard.astro';
 import {
   GROUP_TITLES,
+  highlightedPath,
   markdownPath,
   pagePath,
   readSpecCopy,
@@ -25,6 +26,7 @@ import {
 } from '../../spec/copy.ts';
 import { describePage } from '../../spec/description.ts';
 import SpecTree from '../../spec/SpecTree.astro';
+import '../../styles/code.styles.css';
 import '../../styles/spec.styles.css';
 
 export const getStaticPaths: GetStaticPaths = async () =>
@@ -127,7 +129,11 @@ const component = (await readComponentStates()).find(
     <article class="spec-article">
       <Content />
     </article>
-    <pre class="spec-markdown" hidden><code /></pre>
+    <pre
+      class="spec-markdown"
+      data-highlighted={url(highlightedPath(page.address))}
+      hidden
+    ><code /></pre>
   </div>
   <aside class="spec-side" aria-label="About this page">
     <AgentsCard />

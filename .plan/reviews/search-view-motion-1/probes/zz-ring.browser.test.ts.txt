@@ -1,0 +1,6 @@
+
+import { it } from 'vitest'; import { commands, server, userEvent } from 'vitest/browser';
+import { capture, nextPaint, settleAnimations } from '../browser.ts'; import { createView } from './search.fixtures.ts';
+it('ring', async()=>{ const v=await createView({layout:'docked'}); document.body.style.cssText+=';min-height:600px;background:white'; const t=document.createElement('div'); t.style.cssText='height:900px'; t.textContent='No results'; v.view.append(t); v.opener.focus(); v.view.showModal(); await nextPaint(); await settleAnimations(v.view); await userEvent.keyboard('{Tab}'); await nextPaint(); await nextPaint();
+ const img=await capture(document.body); const o=document.body.getBoundingClientRect(), q=v.results.getBoundingClientRect(); const y=Math.round(q.top-o.top+q.height/2); const px=[] as string[]; for(let x=-5;x<3;x++){const i=(y*img.width+Math.round(q.left-o.left)+x)*4;px.push(x+':'+[...img.data.slice(i,i+3)].join('/'));}
+ await commands.writeFile('zz-ring-'+server.browser+'-'+import.meta.env.VITE_TAG+'.txt',JSON.stringify({f:v.view.shadowRoot!.activeElement?.className??null,fv:v.results.matches(':focus-visible'),px})); });

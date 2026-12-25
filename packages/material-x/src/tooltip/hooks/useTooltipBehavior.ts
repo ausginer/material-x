@@ -26,9 +26,12 @@ const HIDE_DELAY = 1500;
  * at once when the anchor takes a visible focus, or in a task after another
  * popover's opening or closing gave the anchor that focus, and 500 ms into a
  * touch held on the anchor. That touch's `touchend` is cancelled, so its
- * release neither clicks the anchor nor closes the tooltip. It hides 1500 ms
- * after the pointer has left the anchor and the tooltip, focus has left them,
- * and the touch has ended.
+ * release neither clicks the anchor nor closes the tooltip. A press on the
+ * anchor ends the hover, and the pointer shows the tooltip again only once it
+ * has left and come back. While the anchor has the custom state `open`, which
+ * it has while a surface of its own is open, none of these inputs shows the
+ * tooltip, and `show()` does. It hides 1500 ms after the pointer has left the
+ * anchor and the tooltip, focus has left them, and the touch has ended.
  * Escape, a press outside and another transient tooltip that opens close it,
  * because its popover is a `hint` popover.
  *
@@ -121,6 +124,16 @@ export function useTooltipBehavior(
     popover.showPopover();
   };
 
+  const hasOpenSurface = () => !!anchor?.matches(':state(open)');
+
+  // The hover's timer and focus call it when the tooltip would show, so that a
+  // surface that has opened since the input began counts.
+  const showOnInput = () => {
+    if (!hasOpenSurface()) {
+      show();
+    }
+  };
+
   const close = () => {
     if (isOpen()) {
       popover.hidePopover();
@@ -200,6 +213,7 @@ export function useTooltipBehavior(
   // `repo:RD-155` property 14). `describe` takes the records of the tooltip's
   // own writes, so each record that arrives here is of a write of the page's,
   // and a write of the tooltip's doesn't run `describe` again.
+  // oxlint-disable-next-line ydin/no-mutation-observer -- nothing else reports the page's writes on the anchor
   const anchorObserver = new MutationObserver(() => {
     readPageWrite();
     describe();
@@ -247,7 +261,7 @@ export function useTooltipBehavior(
     update();
 
     if (!isOpen()) {
-      showTimer = setTimeout(show, HOVER_DELAY);
+      showTimer = setTimeout(showOnInput, HOVER_DELAY);
     }
   });
   // A pointer that moves to an element of the anchor or the tooltip, which
@@ -277,11 +291,11 @@ export function useTooltipBehavior(
       // The platform refuses to show a popover while another popover's opening
       // or closing moves focus here, and the tooltip then shows in a task.
       try {
-        show();
+        showOnInput();
       } catch {
         setTimeout(() => {
           if (focused) {
-            show();
+            showOnInput();
           }
         });
       }
@@ -301,13 +315,21 @@ export function useTooltipBehavior(
 
     openAtPress = isOpen();
     held = false;
+    // The press ends the hover. `hovering` stays, so no `pointerover` starts
+    // the time again before the pointer has left.
+    clearTimeout(showTimer);
 
     if (pointerType === 'touch' && isTransient()) {
       touching = true;
       update();
       showTimer = setTimeout(() => {
-        held = true;
-        show();
+        // A touch on an open surface, such as on an option of a select's list,
+        // keeps its click.
+        held = !hasOpenSurface();
+
+        if (held) {
+          show();
+        }
       }, LONG_PRESS);
     }
   });

@@ -13,6 +13,7 @@ import '@ydinjs/material-x/button-group/connected-button-group.js';
 import '@ydinjs/material-x/button/button.js';
 import '@ydinjs/material-x/button/split-button.js';
 import '@ydinjs/material-x/button/switch-button.js';
+import '@ydinjs/material-x/button/switch-icon-button.js';
 import '@ydinjs/material-x/card/link-card.js';
 import '@ydinjs/material-x/checkbox/checkbox.js';
 import '@ydinjs/material-x/chip/assist-chip.js';

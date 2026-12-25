@@ -1,0 +1,14 @@
+// Copy to packages/vite-traits-plugin/tests/gen-shape.ts and run it with node.
+// The own build of a trait whose compose(TBase) has no annotation, or whose constant is exported.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { rolldown } from 'rolldown';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-shape-'));
+try {
+  for (const [n, d] of [['no annotation','const TOver = compose(TBase) as any;'],['exported constant','export const TOver: Composed<typeof TBase, []> = compose(TBase);']]) {
+    await writeFile(join(dir,'over.ts'), "import { bound, compose, trait, type Bound, type Composed } from '"+C+"';\nconst TBase: Bound<object> = bound();\n"+d+"\n@trait\nexport class Over extends TOver { over() { return 'over'; } }\n");
+    try { const b = await rolldown({ input: join(dir,'over.ts'), external:[/^@ydinjs\//u], plugins: viteTraitsPlugin(), logLevel:'silent' }); await b.generate({format:'es'}); await b.close(); console.log(n+' | the trait builds'); } catch (e: any) { console.log(n+' | '+(/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0,300))); }
+  }
+} finally { await rm(dir,{recursive:true,force:true}); }

@@ -7,6 +7,7 @@
  * _Show_ button that opens it, and the buttons of its markup close it.
  */
 import type Snackbar from '@ydinjs/material-x/snackbar/snackbar.js';
+import { syntaxClass } from '../code/syntax.ts';
 import {
   announce,
   announceFailure,
@@ -19,7 +20,7 @@ import {
   type WriteAttribute,
 } from './instance-state.ts';
 import { ABSENT } from './playground-values.ts';
-import { writeStartTag } from './start-tag.ts';
+import { startTagParts } from './start-tag.ts';
 
 type Control = HTMLElement & { value: string | null; checked: boolean };
 
@@ -62,9 +63,20 @@ export function setUpPlayground(document: Document): void {
 
     writeAttribute(element, name, value);
     writeAttribute(shown, name, value);
-    startTags[index]!.textContent = writeStartTag(
-      shown.localName,
-      Array.from(shown.attributes, (each) => [each.name, each.value]),
+    startTags[index]!.replaceChildren(
+      ...startTagParts(
+        shown.localName,
+        Array.from(shown.attributes, (each) => [each.name, each.value]),
+      ).map(([text, kind]) => {
+        if (!kind) {
+          return text;
+        }
+
+        const part = document.createElement('span');
+        part.className = syntaxClass(kind);
+        part.append(text);
+        return part;
+      }),
     );
 
     if (element === subject) {

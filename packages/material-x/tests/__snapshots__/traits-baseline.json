@@ -4,7 +4,8 @@
     "className": "AssistChip",
     "observedAttributes": [
       "elevated",
-      "disabled"
+      "disabled",
+      "hidden"
     ],
     "reflection": [
       {
@@ -25,6 +26,22 @@
       },
       {
         "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -393,7 +410,8 @@
       "shape",
       "disabled",
       "name",
-      "type"
+      "type",
+      "hidden"
     ],
     "reflection": [
       {
@@ -490,6 +508,22 @@
           "\"\"": "",
           "\"x\"": "x",
           "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
         }
       }
     ],
@@ -2348,7 +2382,8 @@
     "observedAttributes": [
       "elevated",
       "disabled",
-      "selected"
+      "selected",
+      "hidden"
     ],
     "reflection": [
       {
@@ -2385,6 +2420,22 @@
       },
       {
         "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -2711,7 +2762,8 @@
       "shape",
       "disabled",
       "width",
-      "type"
+      "type",
+      "hidden"
     ],
     "reflection": [
       {
@@ -2808,6 +2860,22 @@
           "\"\"": "",
           "\"x\"": "x",
           "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
         }
       }
     ],
@@ -2944,7 +3012,8 @@
     "observedAttributes": [
       "removelabel",
       "removeonly",
-      "disabled"
+      "disabled",
+      "hidden"
     ],
     "reflection": [
       {
@@ -2981,6 +3050,22 @@
       },
       {
         "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -3244,7 +3329,8 @@
       "shape",
       "disabled",
       "href",
-      "target"
+      "target",
+      "hidden"
     ],
     "reflection": [
       {
@@ -3341,6 +3427,22 @@
           "\"\"": "",
           "\"x\"": "x",
           "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
         }
       }
     ],
@@ -3841,7 +3943,8 @@
       "width",
       "href",
       "target",
-      "download"
+      "download",
+      "hidden"
     ],
     "reflection": [
       {
@@ -3970,6 +4073,22 @@
           "\"\"": "",
           "\"x\"": "x",
           "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
         }
       }
     ],
@@ -4117,7 +4236,8 @@
     "observedAttributes": [
       "href",
       "target",
-      "selected"
+      "selected",
+      "hidden"
     ],
     "reflection": [
       {
@@ -4154,6 +4274,22 @@
       },
       {
         "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -7661,7 +7797,8 @@
     "className": "SuggestionChip",
     "observedAttributes": [
       "elevated",
-      "disabled"
+      "disabled",
+      "hidden"
     ],
     "reflection": [
       {
@@ -7682,6 +7819,22 @@
       },
       {
         "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -8072,7 +8225,8 @@
       "checked",
       "value",
       "error",
-      "required"
+      "required",
+      "hidden"
     ],
     "reflection": [
       {
@@ -8189,6 +8343,22 @@
       },
       {
         "name": "required",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -8398,7 +8568,8 @@
       "value",
       "error",
       "required",
-      "width"
+      "width",
+      "hidden"
     ],
     "reflection": [
       {
@@ -8543,6 +8714,22 @@
           "\"\"": "",
           "\"x\"": "x",
           "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
         }
       }
     ],
@@ -8742,11 +8929,28 @@
     "tag": "mx-tab",
     "className": "Tab",
     "observedAttributes": [
-      "selected"
+      "selected",
+      "hidden"
     ],
     "reflection": [
       {
         "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",

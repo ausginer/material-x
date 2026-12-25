@@ -166,8 +166,10 @@ const SelectConstructor: Composed<
  * below the space available. A length, not a percentage: the menu is never
  * higher than it. Defaults to none.
  *
+ * @cssstate open - The menu is open. A tooltip around the select doesn't show
+ * on hover, focus or a long press then.
+ *
  * @state populated - An option is selected.
- * @state open - The menu is open.
  * @state outlined - The select is outlined.
  * @state error - The error display is shown.
  *

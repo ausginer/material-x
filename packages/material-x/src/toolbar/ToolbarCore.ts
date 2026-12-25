@@ -1,16 +1,12 @@
 import {
   type RovingAxis,
+  type RovingTabStopUpdate,
   useRovingTabindex,
 } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import { ControlledElement } from '@ydinjs/core/element.js';
 import { groupContext } from '../button/hooks/useGroupMember.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
-
-/** Accepts an element of the button family, which a toolbar roves over. */
-function isButton(element: Element): element is ControlledElement {
-  return groupContext.has(element);
-}
 
 /**
  * A toolbar: a host box with the role `toolbar`, and one tab stop over the
@@ -31,31 +27,23 @@ export class ToolbarCore extends ControlledElement {
     super();
 
     const root = useCore(this, [template], { role: 'toolbar' }, styles);
-    const slot = 'slot:not([name])';
 
-    const updateTabStop = useRovingTabindex(this, {
-      slot,
-      isItem: isButton,
-      getAxis: () => getAxis(this),
-      // The controller reads the slot apart from the toolbar, so an item may
-      // not be held by this toolbar yet, or be held by another parent since.
-      // `giveTo` then gives nothing.
-      applyTabStop(button, tabStop) {
-        buttons.giveTo(button, { tabStop });
+    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
+      this,
+      () => buttons.get(),
+      {
+        getAxis: () => getAxis(this),
+        applyTabStop(button, tabStop) {
+          buttons.giveTo(button, { tabStop });
+        },
       },
-    });
+    );
 
     const buttons = useChildren(
       this,
-      root.querySelector<HTMLSlotElement>(slot)!,
+      root.querySelector<HTMLSlotElement>('slot:not([name])')!,
       groupContext,
-      {
-        update() {
-          // The tab stop follows the buttons at once: a button that joins after
-          // the controller's read of the same change gets its own.
-          updateTabStop();
-        },
-      },
+      { update: updateTabStop, change: updateTabStop },
     );
   }
 }

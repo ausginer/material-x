@@ -93,7 +93,6 @@ const SortableListConstructor: Composed<
  *   a framework render. After 500 ms the item lands where the DOM has it.
  *   `preventDefault()` rejects the move, and the item lands home.
  *
- * @cssprop --md-list-container-color - Overrides the list container color.
  * @cssprop --md-list-container-shape - Overrides the list container shape.
  */
 export default class SortableList extends SortableListConstructor {

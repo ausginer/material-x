@@ -1,0 +1,399 @@
+tests/rows/highlight.node.test.ts on 140e1cf30 with each build's mutations, 2026-12-25, one engine at a time. probes/mutate.mjs.txt has A to D.
+A: the plain card, the highlighter in playground.ts, the file loaded with the page, the start tag as text, the lighter string color
+B: Vue as one text, Angular as ts, the lost line break, the keyword as primary, the comment in the band's color
+C: the text not escaped, no check of the language
+D: a value without its quotes, a request at each choice, the plain For agents card, a bold name before its color
+E: a bold name and an italic comment, after their colors
+
+== A, chromium:      Tests  32 failed | 26 passed (58)
+SH1 should give each code block of the pages parts of the six kinds and no inline style
+SH2 should write no script that holds Shiki or a grammar
+SH3 should highlight the CSS example as its language
+SH3 should highlight the HTML example as its language
+SH3 should highlight the JavaScript example as its language
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/text-fields/
+SH6 should have the build's colors on /components/toolbars/
+SH7 should draw each kind on / in its color in the light scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the light scheme, and in the same one after another seed is picked
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== A, firefox:      Tests  32 failed | 26 passed (58)
+SH1 should give each code block of the pages parts of the six kinds and no inline style
+SH2 should write no script that holds Shiki or a grammar
+SH3 should highlight the CSS example as its language
+SH3 should highlight the HTML example as its language
+SH3 should highlight the JavaScript example as its language
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/text-fields/
+SH6 should have the build's colors on /components/toolbars/
+SH7 should draw each kind on / in its color in the light scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the light scheme, and in the same one after another seed is picked
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== A, webkit:      Tests  32 failed | 26 passed (58)
+SH1 should give each code block of the pages parts of the six kinds and no inline style
+SH2 should write no script that holds Shiki or a grammar
+SH3 should highlight the CSS example as its language
+SH3 should highlight the HTML example as its language
+SH3 should highlight the JavaScript example as its language
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/text-fields/
+SH6 should have the build's colors on /components/toolbars/
+SH7 should draw each kind on / in its color in the light scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the light scheme, and in the same one after another seed is picked
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== B, chromium:      Tests  24 failed | 34 passed (58)
+SH3 should highlight each of the Vue example's two files as its language
+SH3 should highlight the Angular example as its language
+SH4 should show each playground's markup, with each start tag in an element of its own
+SH4 should show each snippet's text on Home and Get started
+SH4 should show the whole lines of the spec excerpt and the start of llms.txt
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH5 should show the raw HTML of a page as text
+SH5 should write each page's Markdown as its file's text
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/lists/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/search/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH7 should draw each kind on / in its color in the dark scheme, and in the same one after another seed is picked
+SH7 should draw each kind on / in its color in the light scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the dark scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the light scheme, and in the same one after another seed is picked
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== B, firefox:      Tests  24 failed | 34 passed (58)
+SH3 should highlight each of the Vue example's two files as its language
+SH3 should highlight the Angular example as its language
+SH4 should show each playground's markup, with each start tag in an element of its own
+SH4 should show each snippet's text on Home and Get started
+SH4 should show the whole lines of the spec excerpt and the start of llms.txt
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH5 should show the raw HTML of a page as text
+SH5 should write each page's Markdown as its file's text
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/lists/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/search/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH7 should draw each kind on / in its color in the dark scheme, and in the same one after another seed is picked
+SH7 should draw each kind on / in its color in the light scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the dark scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the light scheme, and in the same one after another seed is picked
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== B, webkit:      Tests  24 failed | 34 passed (58)
+SH3 should highlight each of the Vue example's two files as its language
+SH3 should highlight the Angular example as its language
+SH4 should show each playground's markup, with each start tag in an element of its own
+SH4 should show each snippet's text on Home and Get started
+SH4 should show the whole lines of the spec excerpt and the start of llms.txt
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH5 should show the raw HTML of a page as text
+SH5 should write each page's Markdown as its file's text
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/lists/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/search/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH7 should draw each kind on / in its color in the dark scheme, and in the same one after another seed is picked
+SH7 should draw each kind on / in its color in the light scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the dark scheme, and in the same one after another seed is picked
+SH7 should draw each kind on /get-started/ in its color in the light scheme, and in the same one after another seed is picked
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== C, chromium:      Tests  40 failed | 18 passed (58)
+SH3 should highlight each of the Vue example's two files as its language
+SH3 should refuse an example with the language no-such-language, naming it
+SH3 should refuse an example with the language text, naming it
+SH3 should refuse an example with the language undefined, naming it
+SH4 should let search find a word of the code and show its line unbroken
+SH4 should show each playground's markup, with each start tag in an element of its own
+SH4 should show each snippet's text on Home and Get started
+SH4 should show the whole lines of the spec excerpt and the start of llms.txt
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH5 should show the raw HTML of a page as text
+SH5 should write each page's Markdown as its file's text
+SH6 should give each value of an attribute the kinds that the build gives it
+SH6 should have the build's colors on /components/app-bars/
+SH6 should have the build's colors on /components/badges/
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/lists/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/search/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/text-fields/
+SH6 should have the build's colors on /components/toolbars/
+SH6 should have the build's colors on /components/tooltips/
+
+== C, firefox:      Tests  40 failed | 18 passed (58)
+SH3 should highlight each of the Vue example's two files as its language
+SH3 should refuse an example with the language no-such-language, naming it
+SH3 should refuse an example with the language text, naming it
+SH3 should refuse an example with the language undefined, naming it
+SH4 should let search find a word of the code and show its line unbroken
+SH4 should show each playground's markup, with each start tag in an element of its own
+SH4 should show each snippet's text on Home and Get started
+SH4 should show the whole lines of the spec excerpt and the start of llms.txt
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH5 should show the raw HTML of a page as text
+SH5 should write each page's Markdown as its file's text
+SH6 should give each value of an attribute the kinds that the build gives it
+SH6 should have the build's colors on /components/app-bars/
+SH6 should have the build's colors on /components/badges/
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/lists/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/search/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/text-fields/
+SH6 should have the build's colors on /components/toolbars/
+SH6 should have the build's colors on /components/tooltips/
+
+== C, webkit:      Tests  40 failed | 18 passed (58)
+SH3 should highlight each of the Vue example's two files as its language
+SH3 should refuse an example with the language no-such-language, naming it
+SH3 should refuse an example with the language text, naming it
+SH3 should refuse an example with the language undefined, naming it
+SH4 should let search find a word of the code and show its line unbroken
+SH4 should show each playground's markup, with each start tag in an element of its own
+SH4 should show each snippet's text on Home and Get started
+SH4 should show the whole lines of the spec excerpt and the start of llms.txt
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH5 should show the raw HTML of a page as text
+SH5 should write each page's Markdown as its file's text
+SH6 should give each value of an attribute the kinds that the build gives it
+SH6 should have the build's colors on /components/app-bars/
+SH6 should have the build's colors on /components/badges/
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/chips/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/lists/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/search/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/text-fields/
+SH6 should have the build's colors on /components/toolbars/
+SH6 should have the build's colors on /components/tooltips/
+
+== D, chromium:      Tests  25 failed | 33 passed (58)
+SH1 should give each code block of the pages parts of the six kinds and no inline style
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH6 should give each value of an attribute the kinds that the build gives it
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/toolbars/
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== D, firefox:      Tests  25 failed | 33 passed (58)
+SH1 should give each code block of the pages parts of the six kinds and no inline style
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH6 should give each value of an attribute the kinds that the build gives it
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/toolbars/
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== D, webkit:      Tests  25 failed | 33 passed (58)
+SH1 should give each code block of the pages parts of the six kinds and no inline style
+SH5 should request the highlighted file when Markdown is first chosen, once, and the .md file never
+SH6 should give each value of an attribute the kinds that the build gives it
+SH6 should have the build's colors on /components/button-groups/
+SH6 should have the build's colors on /components/buttons/
+SH6 should have the build's colors on /components/cards/
+SH6 should have the build's colors on /components/checkbox/
+SH6 should have the build's colors on /components/dialogs/
+SH6 should have the build's colors on /components/divider/
+SH6 should have the build's colors on /components/extended-fab/
+SH6 should have the build's colors on /components/floating-action-button/
+SH6 should have the build's colors on /components/icon-buttons/
+SH6 should have the build's colors on /components/loading-indicator/
+SH6 should have the build's colors on /components/menus/
+SH6 should have the build's colors on /components/navigation-bar/
+SH6 should have the build's colors on /components/navigation-rail/
+SH6 should have the build's colors on /components/progress-indicators/
+SH6 should have the build's colors on /components/radio-button/
+SH6 should have the build's colors on /components/sliders/
+SH6 should have the build's colors on /components/snackbar/
+SH6 should have the build's colors on /components/split-button/
+SH6 should have the build's colors on /components/switch/
+SH6 should have the build's colors on /components/tabs/
+SH6 should have the build's colors on /components/toolbars/
+SH7 should give each kind 4.5:1 with each surface of the code in the twelve themes, light and dark
+
+== E, chromium:      Tests  58 passed (58)
+
+== E, firefox:      Tests  58 passed (58)
+
+== E, webkit:      Tests  58 passed (58)

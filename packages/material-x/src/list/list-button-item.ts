@@ -67,7 +67,7 @@ export default class ListButtonItem extends ListButtonItemConstructor {
     const root = useInteractiveListItemCore(this, template);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
     const actions = root.querySelector<HTMLSlotElement>('.actions')!;
-    useListItemBehavior(
+    const updateSortable = useListItemBehavior(
       this,
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
@@ -81,6 +81,7 @@ export default class ListButtonItem extends ListButtonItemConstructor {
       root.querySelector<HTMLElement>('.ripple')!,
       actions,
       'true',
+      updateSortable,
     );
   }
 }
