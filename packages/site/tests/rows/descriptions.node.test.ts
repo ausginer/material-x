@@ -246,8 +246,8 @@ describe('SD4: the picture', () => {
     expect(countInside(light.primary), "mark's dot").toBeGreaterThan(0);
   });
 
-  // Without the tracking, the heading's second line is 510px wide. Another
-  // heading has another width.
+  // The heading's lines in `primary` are 510px wide without the tracking.
+  // Another heading has another width.
   it("should draw the heading with the letters of the pages' display text", () => {
     const [plateLeft] = sortColumns(findPixels(light.primaryContainer));
     const xs = sortColumns(findPixels(light.primary)).filter(
