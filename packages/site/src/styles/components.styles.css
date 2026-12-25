@@ -424,21 +424,25 @@
   font-size: var(--md-sys-typescale-body-medium-size);
 }
 
-.swatch-cell {
+.color-sample-cell {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-/* A colour role's swatch, which its custom property colours. */
-.swatch {
-  display: inline-block;
+/*
+ * A sample of a color role, in the color of its custom property. It keeps its
+ * size beside a long name of a role. The picker's seeds are `.swatch`, whose
+ * styles reach every page once the popup opens.
+ */
+.color-sample {
+  flex: none;
   inline-size: 20px;
   block-size: 20px;
   box-sizing: border-box;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 6px;
-  background-color: var(--swatch);
+  background-color: var(--sample-color);
 }
 
 .notes {

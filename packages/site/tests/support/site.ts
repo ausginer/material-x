@@ -165,6 +165,14 @@ export async function waitForFonts(page: Page): Promise<void> {
   }
 }
 
+/** Opens the color popup with the palette icon, and waits until it shows. */
+export async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
+}
+
 /** Every page that the build writes, by its path under the output. */
 export async function listPages(): Promise<string[]> {
   const entries = await readdir(DIST, { recursive: true });
