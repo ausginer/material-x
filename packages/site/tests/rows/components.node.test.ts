@@ -3242,41 +3242,37 @@ describe("CC14: the instance's state", () => {
 describe("CC15: the tooltip's description", () => {
   const TOOLTIPS = 'components/tooltips';
 
-  it("should describe the playground's anchor with the tooltip's text", async () => {
+  it("should not describe the playground's anchor with the tooltip's text, which is its name (#1028)", async () => {
     const page = await openComponents(1280, { path: `${TOOLTIPS}/` });
 
     try {
       await expect(
-        page.evaluate(() =>
-          document
-            .querySelector('.playground-instance mx-icon-button')!
-            .ariaDescribedByElements?.map(({ textContent, shadowRoot }) => {
-              const slots = [...(shadowRoot?.querySelectorAll('slot') ?? [])];
-              return (
-                textContent.trim() ||
-                slots
-                  .flatMap((slot) => slot.assignedElements())
-                  .map((each) => each.textContent)
-                  .join('')
-              );
-            }),
-        ),
-      ).resolves.toEqual(['Settings']);
+        page.evaluate(() => {
+          const anchor = document.querySelector(
+            '.playground-instance mx-icon-button',
+          )!;
+
+          return [
+            anchor.matches('mx-tooltip:defined > *'),
+            anchor.ariaDescribedByElements?.length ?? 0,
+          ];
+        }),
+      ).resolves.toEqual([true, 0]);
     } finally {
       await page.context().close();
     }
   });
 
-  it('should have no aria-describedby on the anchor, in the HTML and in the code', () => {
+  it('should have an empty aria-describedby on the anchor, in the HTML and in the code (#1028)', () => {
     const document = pages.get(TOOLTIPS)!;
     const anchor = find(
       byClass(document, 'playground-instance')[0]!,
       ({ tagName }) => tagName === 'mx-icon-button',
     )!;
 
-    expect(attribute(anchor, 'aria-describedby')).toBeUndefined();
-    expect(textOf(byClass(document, 'code-block')[0]!)).not.toContain(
-      'aria-describedby',
+    expect(attribute(anchor, 'aria-describedby')).toBe('');
+    expect(textOf(byClass(document, 'code-block')[0]!)).toContain(
+      'aria-describedby=""',
     );
   });
 });

@@ -9,6 +9,13 @@ export type TooltipControl = Readonly<{
   close: () => void;
 }>;
 
+/**
+ * The attribute of an anchor whose list is a tooltip's. The list leaves an
+ * empty `aria-describedby` on the anchor. A copy of the anchor has both
+ * attributes and not the list, so the tooltip around the copy knows that the
+ * empty attribute isn't the page's.
+ */
+const MARK = 'data-mx-described';
 /** The time a mouse or a pen stays over the anchor before the tooltip shows. */
 const HOVER_DELAY = 250;
 /** The time a touch is held on the anchor before the tooltip shows. */
@@ -55,9 +62,15 @@ const HIDE_DELAY = 1500;
  * tooltip compares the list only after a write, because the browser also leaves
  * out each element that isn't in the anchor's tree. An anchor that loses the
  * attribute, whether the list was the page's or the tooltip's, has the elements
- * again in a microtask. An anchor with a description of its own, which
- * `descriptionContext` holds, takes the elements as a value instead, and the
- * tooltip writes nothing on it.
+ * again in a microtask.
+ *
+ * The anchor has the attribute `data-mx-described` exactly while the list is the
+ * tooltip's. An anchor that comes with that attribute, an empty
+ * `aria-describedby` and no element in its list is a copy of a described
+ * anchor, and the tooltip describes it.
+ *
+ * An anchor with a description of its own, which `descriptionContext` holds,
+ * takes the elements as a value instead, and the tooltip writes nothing on it.
  *
  * The listeners are on the host, which the anchor's and the popover's events
  * reach, and on the popover.
@@ -164,8 +177,19 @@ export function useTooltipBehavior(
       list?.some((element, index) => element !== written?.[index])
     ) {
       written = undefined;
+      described?.removeAttribute(MARK);
     }
   };
+
+  // A copy of an anchor that a tooltip describes has the mark and an empty
+  // attribute, and neither is of the page's.
+  const hasPageDescription = (element: HTMLElement) =>
+    element.hasAttribute('aria-describedby') &&
+    !(
+      element.hasAttribute(MARK) &&
+      !element.getAttribute('aria-describedby') &&
+      !element.ariaDescribedByElements?.length
+    );
 
   // The anchor is the default slot's first element. One that takes the text as
   // a value can be defined after the tooltip wrote the list on its host, and
@@ -185,6 +209,7 @@ export function useTooltipBehavior(
 
       if (described && written) {
         described.ariaDescribedByElements = null;
+        described.removeAttribute(MARK);
       }
 
       written = undefined;
@@ -192,14 +217,18 @@ export function useTooltipBehavior(
 
       if (described) {
         anchorObserver.observe(described, {
-          attributeFilter: ['aria-describedby'],
+          attributeFilter: ['aria-describedby', MARK],
         });
       }
     }
 
-    if (described && (written || !described.hasAttribute('aria-describedby'))) {
-      written = text.length ? text : undefined;
-      described.ariaDescribedByElements = written ?? null;
+    if (described) {
+      if (written || !hasPageDescription(described)) {
+        written = text.length ? text : undefined;
+        described.ariaDescribedByElements = written ?? null;
+      }
+
+      described.toggleAttribute(MARK, !!written);
       anchorObserver.takeRecords();
     }
 
@@ -212,7 +241,10 @@ export function useTooltipBehavior(
   // has written or removed the anchor's description (`repo:RD-207` property 5,
   // `repo:RD-155` property 14). `describe` takes the records of the tooltip's
   // own writes, so each record that arrives here is of a write of the page's,
-  // and a write of the tooltip's doesn't run `describe` again.
+  // and a write of the tooltip's doesn't run `describe` again. The one other
+  // writer is a tooltip that the anchor has just left: when this tooltip has
+  // described the anchor first, that one takes the list for the page's and
+  // removes the mark, and `describe` sets it again.
   const anchorObserver = new MutationObserver(() => {
     readPageWrite();
     describe();

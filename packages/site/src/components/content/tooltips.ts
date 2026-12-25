@@ -8,7 +8,7 @@ const entry: ContentEntry = {
   playground: {
     subject: 'mx-tooltip',
     markup: `<mx-tooltip>
-  <mx-icon-button aria-label="Settings">
+  <mx-icon-button aria-label="Settings" aria-describedby="">
     <mx-icon>settings</mx-icon>
   </mx-icon-button>
   <span slot="supporting-text">Settings</span>
