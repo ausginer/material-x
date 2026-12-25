@@ -1,0 +1,19 @@
+<mx-fab class="fab" part="fab" aria-expanded="false">
+  <slot name="icon" slot="icon"></slot>
+</mx-fab>
+<div class="layer" popover="manual">
+  <div class="popover" popover="auto">
+    <button class="close" type="button" aria-expanded="true">
+      <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">
+        <path
+          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+        />
+      </svg>
+      <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+    </button>
+    <!--
+      Firefox makes a scroll container a tab stop, which tabindex="-1" prevents.
+    -->
+    <div class="items" tabindex="-1"><slot></slot></div>
+  </div>
+</div>

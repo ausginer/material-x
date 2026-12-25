@@ -23,6 +23,7 @@
     "custom-elements.json",
     "divider",
     "fab",
+    "fab-menu",
     "icon",
     "list",
     "loading-indicator",
@@ -137,6 +138,14 @@
     "./fab/link-fab.js": {
       "types": "./fab/link-fab.d.ts",
       "default": "./fab/link-fab.js"
+    },
+    "./fab-menu/fab-menu.js": {
+      "types": "./fab-menu/fab-menu.d.ts",
+      "default": "./fab-menu/fab-menu.js"
+    },
+    "./fab-menu/fab-menu-item.js": {
+      "types": "./fab-menu/fab-menu-item.d.ts",
+      "default": "./fab-menu/fab-menu-item.js"
     },
     "./icon/icon.js": {
       "types": "./icon/icon.d.ts",

@@ -1,0 +1,108 @@
+/*
+ * The native button is the item's box. The values are the FAB menu's, which the
+ * item inherits through the flat tree: its tokens, which the FAB menu changes
+ * with the item's state, and `--_fab-menu-item-shown` and
+ * `--_fab-menu-item-order`, from which the item draws the opening and the
+ * closing.
+ */
+:host {
+  display: contents;
+}
+
+.host {
+  all: unset;
+  --_level: var(--_fab-menu-item-container-elevation);
+  --_shadow-color: var(--_fab-menu-item-container-shadow-color);
+  --_ripple-color: var(--_fab-menu-item-state-layer-color);
+  --_ripple-opacity: var(--_fab-menu-item-state-layer-opacity);
+
+  box-sizing: border-box;
+  position: relative; /* For ripple */
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--_fab-menu-item-icon-label-space);
+  max-inline-size: 100%;
+  block-size: var(--_fab-menu-item-container-height);
+  padding-inline: var(--_fab-menu-item-leading-space)
+    var(--_fab-menu-item-trailing-space);
+  border-radius: var(--_fab-menu-item-container-shape);
+  background-color: var(--_fab-menu-item-container-color);
+  color: var(--_fab-menu-item-label-text-color);
+  font-family: var(--_fab-menu-item-label-text-font-name);
+  font-size: var(--_fab-menu-item-label-text-font-size);
+  font-weight: var(--_fab-menu-item-label-text-font-weight);
+  letter-spacing: var(--_fab-menu-item-label-text-font-tracking);
+  line-height: var(--_fab-menu-item-label-text-line-height);
+  white-space: nowrap;
+  /* `all: unset` resets the elevation stylesheet's penumbra. */
+  box-shadow: var(--_elevation-penumbra);
+  opacity: var(--_fab-menu-item-shown);
+  scale: calc(0.6 + 0.4 * var(--_fab-menu-item-shown));
+  translate: 0 calc(16px * (1 - var(--_fab-menu-item-shown)));
+  transform-origin: bottom right;
+  transition:
+    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
+      calc(var(--_fab-menu-item-order) * 30ms),
+    scale var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
+      calc(var(--_fab-menu-item-order) * 30ms),
+    translate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
+      calc(var(--_fab-menu-item-order) * 30ms),
+    --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+
+  &::before,
+  &::after {
+    content: '';
+  }
+
+  &:dir(rtl) {
+    transform-origin: bottom left;
+  }
+}
+
+@starting-style {
+  .host {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 16px;
+  }
+}
+
+.icon::slotted(*) {
+  flex: none;
+  color: var(--_fab-menu-item-icon-color);
+  font-size: var(--_fab-menu-item-icon-size);
+}
+
+.label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:host .host:focus-visible > .ripple::before {
+  opacity: var(--_fab-menu-item-state-layer-opacity);
+}
+
+/* The press wave, at the pressed state's opacity, hovered or not. */
+:host .ripple::after {
+  opacity: var(--_fab-menu-item-press-layer-opacity);
+}
+
+/* Forced colors replace the container's fill and its elevation, so it keeps an
+ * edge. The focus indicator replaces it while it shows. */
+@media (forced-colors: active) {
+  .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* An unset value falls back, and an ancestor's doesn't reach it. */
+@layer {
+  :host {
+    --_ripple-color: initial;
+    --_ripple-opacity: initial;
+    --_shadow-color: initial;
+  }
+}

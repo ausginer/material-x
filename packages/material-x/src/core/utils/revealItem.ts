@@ -1,7 +1,7 @@
 /**
  * Scrolls `list` by the least amount that brings the whole `item` within its
- * view, in the block axis, and scrolls nothing else: no ancestor of `list` and
- * no page.
+ * view, less its scroll padding, in the block axis, and scrolls nothing else:
+ * no ancestor of `list` and no page.
  *
  * `focus()` alone leaves the scroll to the browser, and Firefox doesn't scroll
  * to an element of which enough is in view, nor does
@@ -27,8 +27,12 @@ export function revealItem(list: HTMLElement, item: Element): void {
   }
 
   const { top, bottom } = item.getBoundingClientRect();
-  const start = box.top + list.clientTop * scale;
-  const end = start + list.clientHeight * scale;
+  const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(list);
+  const view = box.top + list.clientTop * scale;
+  // The initial value, `auto`, is no padding.
+  const start = view + (parseFloat(scrollPaddingTop) || 0) * scale;
+  const end =
+    view + (list.clientHeight - (parseFloat(scrollPaddingBottom) || 0)) * scale;
 
   if (top < start) {
     list.scrollTop -= Math.ceil((start - top) / scale);

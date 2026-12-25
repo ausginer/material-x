@@ -120,6 +120,18 @@ import type {
   LinkFABEvents,
   LinkFABProperties,
 } from './fab/link-fab.ts';
+import type FABMenuItem from './fab-menu/fab-menu-item.ts';
+import type {
+  FABMenuItemCSSProperties,
+  FABMenuItemEvents,
+  FABMenuItemProperties,
+} from './fab-menu/fab-menu-item.ts';
+import type FABMenu from './fab-menu/fab-menu.ts';
+import type {
+  FABMenuCSSProperties,
+  FABMenuEvents,
+  FABMenuProperties,
+} from './fab-menu/fab-menu.ts';
 import type Icon from './icon/icon.ts';
 import type {
   IconCSSProperties,
@@ -391,6 +403,13 @@ type SuggestionChipJSX = JSXWrapper<
 type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
 type LinkFABJSX = JSXWrapper<LinkFAB, LinkFABProperties, LinkFABEvents>;
 
+type FABMenuJSX = JSXWrapper<FABMenu, FABMenuProperties, FABMenuEvents>;
+type FABMenuItemJSX = JSXWrapper<
+  FABMenuItem,
+  FABMenuItemProperties,
+  FABMenuItemEvents
+>;
+
 type IconJSX = JSXWrapper<Icon, IconProperties, IconEvents>;
 
 type LoadingIndicatorJSX = JSXWrapper<
@@ -552,6 +571,8 @@ declare module 'react' {
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
       'mx-link-fab': LinkFABJSX;
+      'mx-fab-menu': FABMenuJSX;
+      'mx-fab-menu-item': FABMenuItemJSX;
       'mx-list': ListJSX;
       'mx-list-item': ListItemJSX;
       'mx-list-button-item': ListButtonItemJSX;
@@ -607,6 +628,8 @@ declare module 'react' {
       DividerCSSProperties,
       FABCSSProperties,
       LinkFABCSSProperties,
+      FABMenuCSSProperties,
+      FABMenuItemCSSProperties,
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,

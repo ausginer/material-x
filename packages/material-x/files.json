@@ -23,6 +23,8 @@
     "divider/divider",
     "fab/fab",
     "fab/link-fab",
+    "fab-menu/fab-menu",
+    "fab-menu/fab-menu-item",
     "icon/icon",
     "loading-indicator/loading-indicator",
     "menu/menu",
