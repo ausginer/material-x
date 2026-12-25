@@ -9,6 +9,9 @@ import { chipContext } from '../ChipCore.ts';
  * the chip and the chip is the set's tab stop, and neither while it isn't. The
  * tab stop is the button that had focus last, so that Shift+Tab from the
  * remove button leaves the set. Outside a set, each button is a tab stop.
+ *
+ * The chip reports its `disabled` and `hidden` to the set, which moves its tab
+ * stop.
  */
 export function useTabStops(
   host: ControlledElement,
@@ -37,7 +40,7 @@ export function useTabStops(
     }),
   });
 
-  useChildContext(
+  const notify = useChildContext(
     host,
     chipContext,
     {
@@ -52,6 +55,8 @@ export function useTabStops(
       },
     },
   );
+
+  useAttributes(host, { disabled: notify, hidden: notify });
 
   // Focus that moves between the two buttons fires no `focusin` at the
   // host, so each button reports its own focus.

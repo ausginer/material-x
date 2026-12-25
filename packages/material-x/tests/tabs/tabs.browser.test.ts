@@ -243,6 +243,51 @@ describe('mx-tabs selection', () => {
   });
 });
 
+describe.each(['tabs', 'link-tabs'] as const)(
+  'the scroll position of a scrollable mx-%s',
+  (kind) => {
+    const createBar = async (selected: number) => {
+      const { tabs, items } = await createTabs({
+        kind,
+        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
+        layout: 'scrollable',
+        width: 400,
+        selected,
+      });
+
+      return { bar: barOf(tabs), items };
+    };
+
+    it('should stay where the user scrolled the bar when the page hides and shows the selected tab', async () => {
+      const { bar, items } = await createBar(0);
+      select(items, items[15]!);
+      await nextFrame();
+      const revealed = bar.scrollLeft;
+      bar.scrollLeft = 0;
+
+      items[15]!.hidden = true;
+      await nextFrame();
+      const hidden = bar.scrollLeft;
+      items[15]!.hidden = false;
+      await nextFrame();
+
+      expect([revealed > 0, hidden, bar.scrollLeft]).toEqual([true, 0, 0]);
+    });
+
+    it('should bring a tab into view that the page selects again', async () => {
+      const { bar, items } = await createBar(0);
+      select(items, items[15]!);
+      bar.scrollLeft = 0;
+
+      items[15]!.toggleAttribute('selected', false);
+      items[15]!.toggleAttribute('selected', true);
+      await nextFrame();
+
+      expect(bar.scrollLeft).toBeGreaterThan(0);
+    });
+  },
+);
+
 describe('mx-tabs panels', () => {
   it("should render only the selected tab's panel", async () => {
     const { panels } = await createTabs({

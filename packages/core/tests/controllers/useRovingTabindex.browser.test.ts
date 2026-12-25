@@ -20,6 +20,10 @@ import { Checkable } from '../../src/traits/checkable.ts';
 import { compose, type Composed } from '../../src/traits/composition.ts';
 import { Disableable } from '../../src/traits/disableable.ts';
 import { Valuable } from '../../src/traits/valuable.ts';
+import {
+  type SlottedItemsOptions,
+  trackSlottedItems,
+} from '../../src/utils/slottedItems.ts';
 import { cleanupDOM, defineCE, host, nameCE, nextFrame } from '../browser.ts';
 
 const HostComposition: Composed<typeof ControlledElement, [typeof Valuable]> =
@@ -85,15 +89,20 @@ type TestHost = InstanceType<typeof HostBase> &
     update: RovingTabStopUpdate;
   }>;
 
+/** What a host of {@link createHost} gives the two functions. */
+type SlottedRoving = RovingTabindexOptions<HTMLElement> &
+  SlottedItemsOptions<HTMLElement>;
+
 /**
- * A host that gives `roving`, or else a radio-like group's guard and its
+ * A host that finds its items with `trackSlottedItems` in its slot
+ * `slotSelector`, by default its first. It gives `roving`, or else a radio-like group's guard and its
  * current item, the item of the host's `value`, which it signals on `value`.
  */
 function createHost(options?: {
   readonly dir?: 'ltr' | 'rtl';
   readonly slotName?: string;
   readonly slotSelector?: string;
-  readonly roving?: RovingTabindexOptions<HTMLElement>;
+  readonly roving?: SlottedRoving;
 }): TestHost {
   let slotElement!: HTMLSlotElement;
   let shadowControl!: HTMLButtonElement;
@@ -117,14 +126,24 @@ function createHost(options?: {
       h.dir = options.dir;
     }
 
+    const {
+      isItem: guard,
+      nested,
+      ...roving
+    }: SlottedRoving = options?.roving ?? {
+      isItem,
+      getCurrent: (items) =>
+        items.find((item) => isItem(item) && item.value === h.value),
+    };
+
     update = useRovingTabindex(
       h,
-      options?.roving ?? {
-        slot: options?.slotSelector,
-        isItem,
-        getCurrent: (items) =>
-          items.find((item) => isItem(item) && item.value === h.value),
-      },
+      trackSlottedItems(
+        root.querySelector<HTMLSlotElement>(options?.slotSelector ?? 'slot')!,
+        () => update(),
+        { isItem: guard, nested },
+      ),
+      roving,
     );
     useAttributes(h, { value: update });
   }, HostBase);
@@ -226,6 +245,11 @@ function expectTabStop(
   }
 }
 
+/** Resolves once the choice that a component asked for before it is made. */
+async function tabStopChosen(): Promise<void> {
+  await Promise.resolve();
+}
+
 function createButtons(count: number): HTMLButtonElement[] {
   return Array.from({ length: count }, (_, index) => {
     const button = document.createElement('button');
@@ -302,6 +326,7 @@ describe('useRovingTabindex', () => {
 
       second.focus();
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second], second);
     });
@@ -317,6 +342,7 @@ describe('useRovingTabindex', () => {
       second.focus();
       second.disabled = true;
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second, third], first);
     });
@@ -401,6 +427,7 @@ describe('useRovingTabindex', () => {
       host.value = 'second';
       await mountHost(host, first, second);
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second], first);
     });
@@ -415,7 +442,9 @@ describe('useRovingTabindex', () => {
       second.focus();
       second.blur();
       host.value = 'third';
+      await tabStopChosen();
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second, third], second);
     });
@@ -1442,6 +1471,7 @@ describe('useRovingTabindex', () => {
       await mountHost(host, ...items);
       items[1]!.focus();
       host.value = 'third';
+      await tabStopChosen();
 
       expect(document.activeElement).toBe(items[1]);
       expectTabStop(items, items[1]);
@@ -1497,7 +1527,7 @@ describe('useRovingTabindex', () => {
   });
 
   describe("the component's signal", () => {
-    it('should move the tab stop to the new current item at once', async () => {
+    it('should move the tab stop to the new current item in a microtask', async () => {
       let current: HTMLElement | undefined;
       const host = createHost({ roving: { getCurrent: () => current } });
       const items = createButtons(3);
@@ -1505,6 +1535,7 @@ describe('useRovingTabindex', () => {
       await mountHost(host, ...items);
       current = items.at(-1);
       host.update();
+      await tabStopChosen();
 
       expectTabStop(items, items[2]);
     });
@@ -1771,6 +1802,160 @@ describe('useRovingTabindex', () => {
         );
 
         expect(names.filter((name) => name !== 'slot')).toEqual([]);
+      },
+    );
+  });
+
+  describe("a component's own items", () => {
+    /**
+     * A host whose items are three buttons of its own shadow tree. `setItems`
+     * replaces what the host's function returns, and tells the controller
+     * nothing.
+     */
+    async function mountOwn(
+      applyTabStop?: (item: HTMLElement, isTabStop: boolean) => void,
+    ) {
+      const items = createButtons(3);
+      let current: readonly HTMLElement[] = items;
+      let update!: RovingTabStopUpdate;
+
+      const el = host((h) => {
+        h.attachShadow({ mode: 'open' }).append(...items);
+        update = useRovingTabindex(h, () => current, { applyTabStop });
+      }, ControlledElement);
+
+      document.body.append(el);
+      await nextFrame();
+
+      return {
+        items,
+        root: el.shadowRoot!,
+        setItems: (next: readonly HTMLElement[]) => {
+          current = next;
+        },
+        update,
+      };
+    }
+
+    it('should have one tab stop', async () => {
+      const { items } = await mountOwn();
+
+      expectTabStop(items, items[0]);
+    });
+
+    it('should move focus and the tab stop with an arrow key', async () => {
+      const { items, root } = await mountOwn();
+
+      items[0]!.focus();
+      await browserUserEvent.keyboard('{ArrowRight}');
+
+      expect(root.activeElement).toBe(items[1]);
+      expectTabStop(items, items[1]);
+    });
+
+    it('should give the tab stop to an item that a script focuses from another item', async () => {
+      const { items } = await mountOwn();
+
+      items[0]!.focus();
+      items[2]!.focus();
+
+      expectTabStop(items, items[2]);
+    });
+
+    it.each(['hidden', 'disabled'])(
+      'should keep the tab stop on an item that gets %s until the component asks for a choice',
+      async (attribute) => {
+        const { items, update } = await mountOwn();
+
+        items[0]!.toggleAttribute(attribute, true);
+        await nextFrame();
+        const before = items.map(({ tabIndex }) => tabIndex);
+        update();
+        await tabStopChosen();
+
+        expect([before, items.map(({ tabIndex }) => tabIndex)]).toEqual([
+          [0, -1, -1],
+          [-1, 0, -1],
+        ]);
+      },
+    );
+
+    it('should make one choice for the calls of one task, after the task', async () => {
+      const applyTabStop: Mock<
+        (item: HTMLElement, isTabStop: boolean) => void
+      > = vi.fn();
+      const { items, update } = await mountOwn(applyTabStop);
+      const readStyle = vi.spyOn(globalThis, 'getComputedStyle');
+      onTestFinished(() => {
+        readStyle.mockRestore();
+      });
+      applyTabStop.mockClear();
+
+      update();
+      update();
+      update();
+      const inTask = [
+        applyTabStop.mock.calls.length,
+        readStyle.mock.calls.length,
+      ];
+      await tabStopChosen();
+
+      expect([inTask, applyTabStop.mock.calls]).toEqual([
+        [0, 0],
+        items.map((item, index) => [item, index === 0]),
+      ]);
+    });
+
+    it('should not call the function for an element that left when focus leaves in the same task', async () => {
+      const applyTabStop: Mock<
+        (item: HTMLElement, isTabStop: boolean) => void
+      > = vi.fn();
+      const { items, setItems } = await mountOwn(applyTabStop);
+
+      items[1]!.focus();
+      applyTabStop.mockClear();
+      setItems([items[1]!, items[2]!]);
+      items[1]!.blur();
+
+      expect(applyTabStop.mock.calls).toEqual([
+        [items[1], true],
+        [items[2], false],
+      ]);
+    });
+
+    it('should give the tab stop to an item when the element that focus leaves is no longer one', async () => {
+      const { items, setItems } = await mountOwn();
+
+      items[1]!.focus();
+      setItems([items[0]!, items[2]!]);
+      items[1]!.blur();
+
+      expectTabStop([items[0]!, items[2]!], items[0]);
+    });
+
+    it.each([
+      { own: '2', tabindex: 'its own tabindex' },
+      { own: null, tabindex: 'no tabindex' },
+    ])(
+      'should give an element that had $tabindex that attribute back when the component no longer returns it',
+      async ({ own }) => {
+        const { items, setItems, update } = await mountOwn();
+        const [added] = createButtons(1);
+
+        if (own !== null) {
+          added!.setAttribute('tabindex', own);
+        }
+
+        items[2]!.after(added!);
+        setItems([...items, added!]);
+        update();
+        await tabStopChosen();
+        const during = added!.getAttribute('tabindex');
+        setItems(items);
+        update();
+        await tabStopChosen();
+
+        expect([during, added!.getAttribute('tabindex')]).toEqual(['-1', own]);
       },
     );
   });

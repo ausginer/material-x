@@ -61,6 +61,7 @@ const IconButtonConstructor: Composed<
  */
 export default class IconButton extends IconButtonConstructor {
   static override formAssociated = true;
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
 
   constructor() {
     super();

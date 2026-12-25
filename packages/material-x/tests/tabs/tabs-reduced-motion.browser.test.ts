@@ -162,6 +162,38 @@ describe('mx-tabs indicator motion', () => {
     );
   });
 
+  it('should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it', async () => {
+    const { items } = await createTabs({ selected: 0, width: 800 });
+    items[2]!.toggleAttribute('selected', true);
+    items[0]!.hidden = true;
+    items[0]!.toggleAttribute('selected', false);
+    await nextFrame();
+    await settleAnimations(items[2]!);
+    const from = indicatorOf(items[2]!).getBoundingClientRect().left;
+
+    select(items, items[3]!);
+    holdMotion(items[3]!, 0);
+
+    expect(indicatorOf(items[3]!).getBoundingClientRect().left).toBeCloseTo(
+      from,
+      0,
+    );
+  });
+
+  it('should start no motion when the page hides and shows the selected tab', async () => {
+    const { items } = await createTabs({ selected: 0, width: 800 });
+    select(items, items[2]!);
+    await nextFrame();
+    await settleAnimations(items[2]!);
+
+    items[2]!.hidden = true;
+    await nextFrame();
+    items[2]!.hidden = false;
+    await nextFrame();
+
+    expect(animationsOf(items[2]!)).toEqual([]);
+  });
+
   it('should draw the indicator in place when its container is shown again after the motion', async () => {
     const { tabs, items } = await createTabs({ selected: 0, width: 800 });
     select(items, items[2]!);

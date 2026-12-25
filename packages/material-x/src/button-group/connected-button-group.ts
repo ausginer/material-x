@@ -1,5 +1,8 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
+import {
+  type RovingTabStopUpdate,
+  useRovingTabindex,
+} from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -78,31 +81,29 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       [connectedStyles],
     );
 
-    const updateTabStop = useRovingTabindex(this, {
-      isItem: canTakeTabStop,
-      getCurrent: (items) => items.find((item) => item.value === this.value),
-      // Selection follows focus, as in a native radio group. The group is
-      // controlled: it dispatches the events and leaves `value` to the page.
-      onKeyFocus(member) {
-        if (!member.checked) {
-          member.dispatchEvent(
-            new Event('input', { bubbles: true, composed: true }),
-          );
-          member.dispatchEvent(new Event('change', { bubbles: true }));
-        }
+    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
+      this,
+      () => members.get().filter(canTakeTabStop),
+      {
+        getCurrent: (items) => items.find((item) => item.value === this.value),
+        // Selection follows focus, as in a native radio group. The group is
+        // controlled: it dispatches the events and leaves `value` to the page.
+        onKeyFocus(member) {
+          if (!member.checked) {
+            member.dispatchEvent(
+              new Event('input', { bubbles: true, composed: true }),
+            );
+            member.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        },
+        applyTabStop(member, tabStop) {
+          members.giveTo(member, { tabStop });
+        },
       },
-      // The controller reads the slot apart from the group, so an item may not
-      // be a member yet, or be held by another group since. `giveTo` then
-      // gives nothing.
-      applyTabStop(member, tabStop) {
-        members.giveTo(member, { tabStop });
-      },
-    });
+    );
 
     useAttributes(this, { value: updateTabStop });
 
-    // The tab stop follows the members at once: a member that joins after the
-    // controller's read of the same change gets its own.
     const members = useConnectedMembers(
       this,
       root.querySelector('slot')!,

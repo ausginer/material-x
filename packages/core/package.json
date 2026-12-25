@@ -131,6 +131,10 @@
       "types": "./utils/runtime.d.ts",
       "default": "./utils/runtime.js"
     },
+    "./utils/slottedItems.js": {
+      "types": "./utils/slottedItems.d.ts",
+      "default": "./utils/slottedItems.js"
+    },
     "./utils/spring.js": {
       "types": "./utils/spring.d.ts",
       "default": "./utils/spring.js"
