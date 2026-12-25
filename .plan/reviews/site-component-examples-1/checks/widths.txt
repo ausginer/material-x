@@ -1,0 +1,22 @@
+The four tiles, and previous and next on the 28 component pages, at 2d4de74a2 (probes/sweep.ts.txt), 2026-12-25.
+chromium, tiles at 91 widths: none wrong
+  menus height 56, widths 111 to 111
+  snackbar height 48, widths 200 to 200
+  dialogs height 112, widths 161 to 161
+  cards height 112, widths 149 to 149
+  snackbar height 68, widths 168 to 199
+chromium, previous and next: 28 pages, 2548 readings, height 80 to 112, wrong 0: 
+firefox, tiles at 42 widths: none wrong
+  menus height 56, widths 111 to 111
+  snackbar height 48, widths 200 to 200
+  dialogs height 112, widths 161 to 161
+  cards height 112, widths 149 to 149
+  snackbar height 68, widths 169 to 198
+firefox, previous and next: 28 pages, 1176 readings, height 80 to 112, wrong 0: 
+webkit, tiles at 42 widths: none wrong
+  menus height 56, widths 111 to 111
+  snackbar height 48, widths 200 to 200
+  dialogs height 112, widths 161 to 161
+  cards height 112, widths 149 to 149
+  snackbar height 68, widths 169 to 198
+webkit, previous and next: 28 pages, 1176 readings, height 80 to 112, wrong 0: 
