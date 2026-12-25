@@ -1,0 +1,18 @@
+
+import { launch, open, serveSite } from './lib.mts';
+import { createHash } from 'node:crypto';
+const [e] = process.argv.slice(2) as [string];
+const b = await launch(e), s1 = await serveSite('$S/base-dist'), s2 = await serveSite('$S/unit-dist');
+for (const c of ['buttons', 'cards', 'text-fields', 'chips']) for (const colorScheme of ['light', 'dark']) for (const width of [320, 840, 1280]) {
+  const h: any[] = [];
+  for (const s of [s1, s2]) { const p = await open(b, s, 'components/' + c + '/', { viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce' }); 
+    const l = p.locator('.playground-instance'); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+    const st = await l.evaluate((x: Element) => { const g = getComputedStyle(x), r = x.getBoundingClientRect(); return [g.backgroundImage, g.backgroundSize, g.backgroundPosition, g.backgroundRepeat, r.width, r.height].join('|'); });
+    h.push([createHash('sha1').update(await l.screenshot()).digest('hex').slice(0, 10), st]); await p.context().close(); }
+  console.log(e, c, colorScheme, width, h[0][0] === h[1][0] ? 'same pixels' : 'DIFF pixels', h[0][1] === h[1][1] ? 'same styles' : 'DIFF ' + h[0][1] + ' / ' + h[1][1]);
+}
+const c = await b.newContext({ viewport: { width: 1700, height: 600 } }); const p = await c.newPage(); const { readFile } = await import('node:fs/promises');
+for (const eng of ['chromium', 'firefox', 'webkit']) { let html = '<body style="margin:0;padding:12px;background:#777;color:#fff;font:600 13px sans-serif;display:grid;grid-template-columns:repeat(6,auto);gap:12px;align-items:start">';
+  for (const k of ['light', 'dark', 'forced-light', 'forced-dark', 'text200']) { if (eng === 'webkit' && k.startsWith('forced')) continue; for (const n of ['home', 'start']) for (const w of [320, 840, 1280]) { const d = await readFile('$S/shots/' + [eng, n, w, k].join('-') + '.png', 'base64').catch(() => ''); html += '<div>' + n + ' ' + w + ' ' + k + '<br><img style="width:260px" src="data:image/png;base64,' + d + '"></div>'; } }
+  await p.setContent(html); await p.waitForTimeout(300); await p.screenshot({ path: '$S/sheet-' + eng + '.png', fullPage: true }); }
+await b.close(); await s1.close(); await s2.close(); process.exit(0);
