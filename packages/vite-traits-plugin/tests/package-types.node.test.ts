@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'rolldown';
@@ -52,6 +52,14 @@ const manifest = (fields: object, name = 'pkg'): Files => ({
 
 /** A manifest with a name of its own, for a directory of the package. */
 const INNER = '{"name":"pkg-esm","type":"module"}';
+
+/** A pattern that also gives the subpath that the next key names in full. */
+const PATTERN_FIRST = {
+  exports: {
+    './*': { default: './dist/*.js', types: './types/wide/*.d.ts' },
+    './index': { default: CODE, types: TYPES },
+  },
+};
 
 /** What the package's manifest gives, its other files, and the import. */
 const FORMS: ReadonlyArray<
@@ -108,6 +116,38 @@ const FORMS: ReadonlyArray<
     },
     { 'types/other.d.ts': base('readonly [string]') },
     'pkg/base',
+  ],
+  [
+    'types after default, and other types for require first (#1032)',
+    {
+      exports: {
+        '.': {
+          require: { default: './dist/i.cjs', types: './types/bad.d.ts' },
+          default: CODE,
+          types: TYPES,
+        },
+      },
+    },
+    { 'types/bad.d.ts': base('readonly [string]') },
+  ],
+  [
+    'types after default, and other types for node first (#1032)',
+    {
+      exports: {
+        '.': {
+          node: { types: './types/node.d.ts', default: CODE },
+          default: CODE,
+          types: TYPES,
+        },
+      },
+    },
+    { 'types/node.d.ts': base('readonly [string]') },
+  ],
+  [
+    'types after default, for a subpath that a pattern before it gives too (#1032)',
+    PATTERN_FIRST,
+    { 'types/wide/index.d.ts': base('readonly [string]') },
+    'pkg/index',
   ],
   [
     'types after default for a superclass that a relative import reaches',
@@ -315,6 +355,22 @@ afterAll(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
+/** The directory of the row `name`. */
+const workOf = (name: string): string =>
+  join(dir, name.replaceAll(/\W+/gu, '-'));
+
+/**
+ * Makes `node_modules/pkg` of the row `name` a link to the directory `lib`,
+ * which is outside `node_modules`, as a workspace does. The files of `pkg` that
+ * the row then writes are in `lib`.
+ */
+async function linkPackage(name: string): Promise<void> {
+  const work = workOf(name);
+  await mkdir(join(work, 'lib'), { recursive: true });
+  await mkdir(join(work, 'node_modules'));
+  await symlink('../lib', join(work, 'node_modules/pkg'));
+}
+
 /**
  * Builds `source` beside the installed package `pkg`, and gives the static.
  *
@@ -328,7 +384,7 @@ async function names(
   files: Files,
   target?: string,
 ): Promise<readonly string[]> {
-  const work = join(dir, name.replaceAll(/\W+/gu, '-'));
+  const work = workOf(name);
   await writeFiles(work, {
     'package.json': '{"type":"module"}',
     'foo.ts': source,
@@ -423,30 +479,79 @@ describe.each(Object.entries(BUILDS))(
       },
     );
 
-    it.each<readonly [name: string, entry: object, files: Files]>([
-      ['types and import', { types: TYPES, import: CODE }, {}],
-      ['types after default', { default: CODE, types: TYPES }, {}],
+    it.each<
+      readonly [name: string, fields: object, files: Files, specifier: string]
+    >([
+      [
+        'types and import',
+        { exports: { '.': { types: TYPES, import: CODE } } },
+        {},
+        'pkg',
+      ],
+      [
+        'types after default',
+        { exports: { '.': { default: CODE, types: TYPES } } },
+        {},
+        'pkg',
+      ],
       [
         'types and default, with a manifest with a name in dist,',
-        { types: TYPES, default: CODE },
+        SPLIT,
         { 'dist/package.json': INNER },
+        'pkg',
+      ],
+      [
+        'types after default, for a subpath that a pattern before it gives too (#1032),',
+        PATTERN_FIRST,
+        { 'types/wide/index.d.ts': base('readonly string[]') },
+        'pkg/index',
       ],
     ])(
       "should refuse a base's static that the declarations of %s declare as a tuple",
-      async (name, entry, files) => {
+      async (name, fields, files, specifier) => {
         await expect(
-          names(build, `${host}-tuple-${name}`, overBase('pkg'), {
+          names(build, `${host}-tuple-${name}`, overBase(specifier), {
             'dist/index.js':
               "export class Base {\n  static names = ['base'];\n}\n",
             'types/index.d.ts': base('readonly [string]'),
             ...files,
-            ...manifest({ exports: { '.': entry } }),
+            ...manifest(fields),
           }),
         ).rejects.toThrow(
           /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]pkg[\\/]types[\\/]index\.d\.ts:2:3/u,
         );
       },
     );
+
+    it("should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)", async () => {
+      const name = `${host}-linked`;
+      await linkPackage(name);
+
+      await expect(
+        names(build, name, overBase('pkg'), {
+          ...PACKAGE,
+          'dist/package.json': '{"type":"module"}',
+          ...manifest(SPLIT),
+        }),
+      ).resolves.toEqual(['base', 'named']);
+    });
+
+    it("should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)", async () => {
+      const name = `${host}-linked-tuple`;
+      await linkPackage(name);
+
+      await expect(
+        names(build, name, overBase('pkg'), {
+          'dist/index.js':
+            "export class Base {\n  static names = ['base'];\n}\n",
+          'types/index.d.ts': base('readonly [string]'),
+          'dist/package.json': '{"type":"module"}',
+          ...manifest(SPLIT),
+        }),
+      ).rejects.toThrow(
+        /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]types[\\/]index\.d\.ts:2:3/u,
+      );
+    });
 
     // tsdown reads no `module` here, so the import's module is outside `sub` and
     // the build's module is in it.

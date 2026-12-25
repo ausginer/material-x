@@ -51,6 +51,19 @@ export class Over extends TOver {
 }
 `;
 
+/** A trait that composes `Over`, which composes another trait itself. */
+const CHAINED = `import { bound, compose, trait, type Bound, type Composed } from '${COMPOSITION}';
+import type { Over } from './composed.ts';
+const TBase: Bound<object> = bound();
+const TChained: Composed<typeof TBase, [typeof Over]> = compose(TBase);
+
+@trait
+export class Chained extends TChained {
+  static readonly names: readonly string[] = ['chained'];
+  chained(): string { return 'chained'; }
+}
+`;
+
 /** A trait whose bound names statics, as a second type argument. */
 const REQUIRING = `import { bound, trait, type Bound } from '${COMPOSITION}';
 const TBase: Bound<object, Readonly<{ kind: string }>> = bound();
@@ -61,7 +74,7 @@ export class Requiring extends TBase {
 }
 `;
 
-const MODULES = ['traits', 'composed', 'requiring'];
+const MODULES = ['traits', 'composed', 'chained', 'requiring'];
 
 /** What a row reads of the built component. */
 type Built = Readonly<{
@@ -94,6 +107,7 @@ async function library(
     'component.ts': `import { compose, type Composed } from '${COMPOSITION}';\n${component}`,
     'traits.ts': TRAITS,
     'composed.ts': composed(list),
+    'chained.ts': CHAINED,
     'requiring.ts': REQUIRING,
     [`node_modules/${PACKAGE}/package.json`]: JSON.stringify({
       name: PACKAGE,
@@ -114,6 +128,9 @@ async function library(
     outDir: join(dir, 'node_modules', PACKAGE),
     clean: false,
     format: 'esm',
+    // Each module keeps declarations of its own. Bundled, those that two
+    // modules use go to a file that no JavaScript module is beside.
+    unbundle: true,
     fixedExtension: false,
     platform: 'neutral',
     tsconfig: TSCONFIG,
@@ -146,9 +163,12 @@ async function moveDeclarations(dir: string): Promise<void> {
 
 /**
  * Moves the declarations of the package to `types/`, which only the manifest's
- * `types` field names, for the module `composed` as the package's main one.
+ * `types` field names, for the module `main` as the package's main one.
  */
-async function separateDeclarations(dir: string): Promise<void> {
+async function separateDeclarations(
+  dir: string,
+  main = 'composed',
+): Promise<void> {
   const installed = join(dir, 'node_modules', PACKAGE);
   await mkdir(join(installed, 'types'));
   await Promise.all(
@@ -165,8 +185,8 @@ async function separateDeclarations(dir: string): Promise<void> {
       name: PACKAGE,
       version: '1.0.0',
       type: 'module',
-      main: './composed.js',
-      types: './types/composed.d.ts',
+      main: `./${main}.js`,
+      types: `./types/${main}.d.ts`,
     }),
   );
 }
@@ -202,6 +222,11 @@ class Base {
 const B: Composed<typeof Base, [typeof Over]> = compose(Base);
 export class Component extends B {}
 `;
+
+/** A component that composes `Over` from the package's main module. */
+const FROM_MAIN = overFrom((name) =>
+  name === 'composed' ? PACKAGE : `${PACKAGE}/${name}.js`,
+);
 
 const FROM_SOURCE = overFrom((name) => `./${name}.ts`);
 const FROM_PACKAGE = overFrom((name) => `${PACKAGE}/${name}.js`);
@@ -264,14 +289,52 @@ describe.each<readonly [string, ReadonlyArray<RegExp | string>]>([
     );
 
     it("should give a component both traits when only the manifest's types field gives the declarations", async () => {
-      const dir = await library(
-        overFrom((name) =>
-          name === 'composed' ? PACKAGE : `${PACKAGE}/${name}.js`,
-        ),
-      );
+      const dir = await library(FROM_MAIN);
       await separateDeclarations(dir);
 
       expect(surface(await build(dir, external))).toEqual(EXPECTED);
+    });
+
+    // The import of a listed trait leads to its declarations only from the file
+    // that lists it, in `types/`: the manifest names the main module's alone, and
+    // none are beside the JavaScript.
+    it("should give a component every trait of a chain of three when only the manifest's types field gives the declarations (#1107)", async () => {
+      const dir = await library(
+        `import { Chained } from '${PACKAGE}';
+import { Over } from '${PACKAGE}/composed.js';
+import { Described } from '${PACKAGE}/traits.js';
+export { Described, Over };
+class Base {
+  static readonly names: readonly string[] = ['base'];
+}
+const B: Composed<typeof Base, [typeof Chained]> = compose(Base);
+export class Component extends B {}
+`,
+      );
+      await separateDeclarations(dir, 'chained');
+
+      expect(surface(await build(dir, external))).toEqual({
+        ...EXPECTED,
+        names: [...EXPECTED.names, 'chained'],
+        members: [...EXPECTED.members, ['chained', 'chained']],
+      });
+    });
+
+    it("should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)", async () => {
+      const dir = await library(FROM_MAIN);
+      await separateDeclarations(dir);
+      const types = join(dir, 'node_modules', PACKAGE, 'types/traits.d.ts');
+      await writeFile(
+        types,
+        (await readFile(types, 'utf8')).replace(
+          'names: readonly string[]',
+          'names: readonly [string]',
+        ),
+      );
+
+      await expect(build(dir, external)).rejects.toThrow(
+        /\(static-kind\): Described\.names is declared as a tuple/u,
+      );
     });
 
     it("should fail with trait-list and the trait's name when the package has no declarations", async () => {
