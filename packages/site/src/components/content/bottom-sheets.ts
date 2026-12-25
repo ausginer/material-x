@@ -5,8 +5,7 @@ const entry: ContentEntry = {
     'Bottom sheets show secondary content anchored to the bottom of the window, beside the page or in front of it.',
   preview: `<mx-card variant="elevated">
   <mx-divider style="inline-size: 32px; margin-inline: auto; --md-divider-thickness: 4px"></mx-divider>
-  <p>Copy link</p>
-  <p>Send by email</p>
+  <p>Copy link<br>Send by email</p>
 </mx-card>`,
   playground: {
     subject: 'mx-bottom-sheet',
