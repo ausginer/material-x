@@ -1,5 +1,6 @@
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { hasSlottedContent } from '../utils/hasSlottedContent.ts';
 
 const DEFAULT_SLOT_STATE_NAME = 'default';
 
@@ -27,13 +28,13 @@ export function useHasSlottedPolyfill(
 
   for (const slot of slots) {
     slot.addEventListener('slotchange', () => {
-      const hasNodes = slot.assignedNodes().length > 0;
+      const hasContent = hasSlottedContent(slot);
 
-      slot.classList.toggle('has-slotted', hasNodes);
+      slot.classList.toggle('has-slotted', hasContent);
       toggleState(
         innards,
         `has-${slot.name || DEFAULT_SLOT_STATE_NAME}`,
-        hasNodes,
+        hasContent,
       );
     });
   }

@@ -4,6 +4,7 @@ import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import { descriptionContext } from '../../core/utils/descriptionContext.ts';
+import { hasSlottedContent } from '../../core/utils/hasSlottedContent.ts';
 import { useChildContext } from '../../core/utils/useChildContext.ts';
 
 /**
@@ -12,7 +13,7 @@ import { useChildContext } from '../../core/utils/useChildContext.ts';
  *
  * Describes it by the host's `ariaDescribedByElements` while the host has an
  * `aria-describedby`, which the page alone sets. Without one, it is described
- * by the containers of `supportingSlots` that have an element, in order, and
+ * by the containers of `supportingSlots` that have content, in order, and
  * then by the text of the tooltip that the host is the anchor of.
  */
 export function useTextFieldARIA(
@@ -23,12 +24,11 @@ export function useTextFieldARIA(
 ): void {
   let tooltipText: readonly Element[] = [];
 
-  const getLabel = () =>
-    labelSlot.assignedElements().length > 0 ? 'label' : null;
+  const getLabel = () => (hasSlottedContent(labelSlot) ? 'label' : null);
 
   const describe = () => {
     const own = supportingSlots
-      .filter((slot) => slot.assignedElements().length > 0)
+      .filter(hasSlottedContent)
       .map((slot) => slot.parentElement!);
 
     if (host.hasAttribute('aria-describedby')) {
