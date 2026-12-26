@@ -1,0 +1,44 @@
+
+import { internals } from '@ydinjs/core/element.js';
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/badge/badge.ts';
+import '../src/chip/assist-chip.ts'; import '../src/chip/filter-chip.ts'; import '../src/chip/input-chip.ts'; import '../src/chip/suggestion-chip.ts';
+import '../src/dialog/dialog.ts'; import '../src/list/list-button-item.ts'; import '../src/list/list-item.ts'; import '../src/list/list-link-item.ts';
+import '../src/menu/menu-item.ts'; import '../src/navigation/navigation-rail.ts'; import '../src/search/search-bar.ts'; import '../src/search/search-view.ts';
+import '../src/select/option.ts'; import '../src/select/select.ts'; import '../src/snackbar/snackbar.ts'; import '../src/switch/switch.ts';
+import '../src/tabs/link-tab.ts'; import '../src/tabs/tab.ts'; import '../src/text-field/multiline-text-field.ts'; import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts'; import '../src/top-app-bar/top-app-bar.ts';
+const B = server.browser;
+const out: string[] = [];
+const say = (...a: unknown[]) => { out.push(a.join(' ')); };
+const wait = async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(0)))); };
+const TAGS = ['mx-assist-chip','mx-dialog','mx-filter-chip','mx-input-chip','mx-link-tab','mx-list-button-item','mx-list-item','mx-list-link-item','mx-menu-item','mx-multiline-text-field','mx-navigation-rail','mx-option','mx-rich-tooltip','mx-search-bar','mx-search-view','mx-select','mx-snackbar','mx-suggestion-chip','mx-switch','mx-tab','mx-text-field','mx-top-app-bar'];
+const flush = async (name: string) => { await commands.writeFile('zz-out/' + name + '-NAME.txt', out.join('\n') + '\n'); out.length = 0; };
+const line = (f: HTMLElement) => { if (!f.shadowRoot) return 'NOT UPGRADED'; const h = f.getBoundingClientRect(), i = f.shadowRoot!.querySelector('.input')!.getBoundingClientRect(); return (i.top - h.top).toFixed(1) + '/' + (i.left - h.left).toFixed(1) + '/h' + h.height.toFixed(1); };
+const refs = (f: any) => !f.shadowRoot ? '' : f.localName === 'mx-select'
+  ? 'name=' + (internals(f).ariaLabelledByElements?.map((e: Element) => e.localName).join() ?? null) + ' desc=' + (internals(f).ariaDescribedByElements?.map((e: Element) => e.localName).join() ?? null)
+  : 'name=' + f.shadowRoot.querySelector('.input').getAttribute('aria-labelledby') + ' desc=' + f.shadowRoot.querySelector('.input').getAttribute('aria-describedby');
+const st = (f: Element) => ['label','lead','support','trail','actions','default'].filter((s) => f.matches(':state(has-' + s + ')')).join('+') || '-';
+const mk = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]!); e.append(...kids); return e; };
+const wrap = (el: Node, mode: ShadowRootMode = 'open', slotAssignment: SlotAssignmentMode = 'named') => { const w = document.createElement('div'); w.style.inlineSize = '300px'; const r = w.attachShadow({ mode, slotAssignment }); r.append(el); return [w, r] as const; };
+/* the flattened content, computed without assignedNodes({flatten}) */
+const reach = (slot: HTMLSlotElement): Node[] => { const a = slot.assignedNodes(); return (a.length ? a : slot.getRootNode() instanceof ShadowRoot ? [...slot.childNodes].filter((n) => n.nodeType === 1 || n.nodeType === 3) : []).flatMap((n) => n instanceof HTMLSlotElement && n.getRootNode() instanceof ShadowRoot ? reach(n) : [n]); };
+
+
+
+const task = () => new Promise((r) => setTimeout(r, 0));
+const fwd = (n: string, name = n) => mk('slot', { name, slot: n });
+const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]!; };
+it('cost', async () => {
+  const N = 1000; const cases: [string, () => { run: () => void; end: () => void }][] = [];
+  for (const tag of ['mx-list-item', 'mx-text-field', 'mx-select', 'mx-tab']) cases.push([tag + ' x' + N + ' in one insertion', () => { const box = mk('div'); for (let i = 0; i < N; i++) box.append(mk(tag, {}, 'Label', mk('b', { slot: 'support' }, 'S'), mk('b', { slot: 'label' }, 'L'))); return { run: () => document.body.append(box), end: () => box.remove() }; }]);
+  for (const n of [250, 500, 1000]) cases.push(['mx-text-field x' + n + ' one by one into one wrapper, a forwarded label each', () => { const fs: HTMLElement[] = []; const w = mk('div'), r = w.attachShadow({ mode: 'open' }); for (let i = 0; i < n; i++) { fs.push(mk('mx-text-field', {}, fwd('label', 'l' + i))); w.append(mk('b', { slot: 'l' + i }, 'L')); } document.body.append(w); return { run: () => { for (const f of fs) r.append(f); }, end: () => w.remove() }; }]);
+  cases.push(['mx-text-field x1000 each in a wrapper of its own, one by one', () => { const ws: HTMLElement[] = []; for (let i = 0; i < 1000; i++) { const w = mk('div', {}, mk('b', { slot: 'label' }, 'L')); w.attachShadow({ mode: 'open' }).append(mk('mx-text-field', {}, fwd('label'))); ws.push(w); } return { run: () => { for (const w of ws) document.body.append(w); }, end: () => { for (const w of ws) w.remove(); } }; }]);
+  for (const [name, make] of cases) {
+    const t: Record<string, number[]> = { old: [], new: [], oldL: [], newL: [] };
+    for (let k = 0; k < 22; k++) { const mode = k % 4 === 0 || k % 4 === 3 ? 'old' : 'new'; (globalThis as any).__old = mode === 'old'; const c = make(); await task(); await wait(); const a = performance.now(); c.run(); const b = performance.now(); await Promise.resolve(); await Promise.resolve(); document.body.offsetHeight; const e = performance.now(); if (k > 1) { t[mode]!.push(b - a); t[mode + 'L']!.push(e - a); } c.end(); await task(); }
+    say(name, '| insertion ms old', med(t.old!).toFixed(1), 'new', med(t.new!).toFixed(1), '| with the layout after it old', med(t.oldL!).toFixed(1), 'new', med(t.newL!).toFixed(1), '| runs', t.old!.length, t.new!.length);
+  }
+  await flush('cost');
+}, 560000);
