@@ -116,6 +116,11 @@ For a runnable prototype in an assigned isolated worktree, follow [Architecture 
 
 **A pull request whose unit changes what a visual row draws opens with the `record-baselines` label,** unless its branch changes `.github/`, as [test-architecture.md](test-architecture.md#what-screenshots-prove--and-dont) says.
 
-**A pull request names its issue in its description:** `Closes #N` when it completes the work item, `Refs #N` when it only advances it. Never put a closing keyword in a commit message: a squash merge's message is made of the commit messages, so the keyword closes the issue when the commit reaches `main`. A role writes to the queue only this way, and [work-queue.md](work-queue.md) owns the rest.
+**The title of a pull request that changes only records and documents ends with `[noci]`:** files in `.plan/`, Markdown in `.agents/`, in `.claude/` or in the repository's root, and a package's own `README.md`. `main`'s commit takes the title, so the merge queue's run and `main`'s are then reduced too, to the job `records` (`repo:RD-15`). The marker in a commit message of the branch reduces only the pull request's own run.
+
+- **These Markdown files keep the marker out of the title,** and out of a commit message, until #1152 is repaired: a role definition in `.claude/agents/`, a page of `m3-spec/`, a package's `CHANGELOG.md`, and a fixture in `packages/site/tests/fixture/`. The checks that a reduced run skips read them, and `verify` takes them for documents, so a mistake in one would reach `main` untested.
+- **When the pull request also changes a file that is neither Markdown nor in `.plan/`, the marker saves nothing:** `verify` reads the changed paths and doesn't reduce the run.
+
+**A pull request names its issue in its description:** `Closes #N` when it completes the work item, `Refs #N` when it only advances it. Never put a closing keyword in the title or in a commit message. `main`'s commit takes the pull request's title as its message, and adds only the `Co-authored-by` lines, so a keyword in the title closes the issue when the pull request merges, whatever the description says. A role writes to the queue only this way, and [work-queue.md](work-queue.md) owns the rest.
 
 [`AGENTS.md`](../../AGENTS.md#before-you-change-anything-tracked) owns the restrictions on other refs, history rewrites and branch protection, and what to do when an operation is rejected. A push can be rejected for a protected branch, a non-fast-forward update or a missing upstream.

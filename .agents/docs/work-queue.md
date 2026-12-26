@@ -79,7 +79,7 @@ The description is a summary of the record entry for reading the queue. It isn't
 ## Closing
 
 - **An issue closes as completed when the pull request whose description says `Closes #N` merges into `main`.** GitHub fires closing keywords only for a merge into the default branch. So a stacked pull request closes its issues after it is retargeted to `main` and merged ([Stacks](agent-workflow.md#stacks)). The same pull request carries the record changes that the completion requires, so the issue and the entry change at the same merge.
-- **Closing keywords go in the pull request description, never in a commit message.** A squash merge's message is made of the branch's commit messages, so a keyword in a commit closes the issue when the commit reaches `main`, whatever the description says.
+- **Closing keywords go in the pull request description, never in its title or in a commit message.** `main`'s commit takes the title as its message, so a keyword there closes the issue whatever the description says. A keyword in a commit message of the branch doesn't reach `main`, and closes nothing.
 - **The coordinator closes an issue that no pull request completes:**
   - as _completed_, when the result is committed in the record, with a comment that names the commit and the branch;
   - as _not planned_, when the owner drops the item.
