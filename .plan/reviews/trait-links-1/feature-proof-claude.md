@@ -1,8 +1,100 @@
 # Feature proof of a component's modules from a trait's own package (#1003)
 
-**Verdict at `7be53503c`: not accepted, for `reviewer-5`.** `reviewer-1` to `reviewer-4` are repaired. On Vite's dev server, a component whose trait reads some forms of a virtual module is no longer served, and `main` serves it. `reviewer-6` is a silent mix of two versions that `main` has too, and it goes to the architect. `verify` ran on this head when this was written: `static`, `windows`, `docs` and `measurements` had passed, and the three browser jobs were pending.
+**Verdict at `d0cd3b817`: every witness of #1003 r4 that I read holds, and `reviewer-5` and `reviewer-6` are repaired. Acceptance waits for the architect's ruling on `reviewer-7` and `reviewer-8`.** Each is a case that works on `main` and that this unit turns into a clear error. The implementer names both, and the contract allows neither. If the contract allows them, no code is left to change. No new silent fault comes from this unit, except in `reviewer-10`, for which I know of no real plugin. `verify` was running on this head when this was written: `static`, `windows` and `measurements` had passed, and `docs` and the three browser jobs were running.
+
+## Recheck at `d0cd3b817`
+
+**Contract:** #1003 r4 and the [rulings on the recheck](../../trait-links-1/rulings.md#rulings-on-the-recheck). **Scope:** what changed since `7be53503c`: a plugin's modules, property 8, the pattern of `exports` in the module runner, the 55 new rows, and the text for `trait-flattener-plugin.md`. **Readings:** [a new probe](checks/recheck-r4-probe.txt) and [the same forms in a page in Chromium](checks/recheck-r4-page.txt), each with this plugin and with `main`'s, and [the mutations](checks/recheck-r4-mutations.txt). `main`'s plugin has the source of `c491047ec`.
+
+| Finding | At `d0cd3b817` |
+| --- | --- |
+| `reviewer-5` (A), a plugin's module on the dev server | **Repaired.** Each form of the ruling's table gives the component what the trait's own class has, or `trait-unresolved` where the two get different modules, in a page in Chromium on both starts, in the module runner and in the application build |
+| `reviewer-6` (A), a package with a built-in's name | **Repaired** as property 8 says, in `rolldown` and also in Vite's library build, which has no row |
+| The pattern of `exports` in the module runner | **Holds.** One instance in both witnesses, and a build still refuses a pattern |
+
+### The four cases that the implementer names
+
+| Case | Against `main` | Whose |
+| --- | --- | --- |
+| The runner, with `ssr.noExternal: true` and `pkg` in `optimizeDeps.include` | **The same.** The component runs the built-in and the trait's own class runs the package, with one version of the package too, and also with `noExternal: ['pkg']` | `main` has it too |
+| The runner, a plugin's module in place of `dep`, and two versions | **Worse when `noExternal` covers `pkg` and `dep`:** `reviewer-7`. **Better otherwise:** `main` runs another module than the trait's class with no message | This unit |
+| A library, and only the project has a package with the built-in's name | **Worse:** `reviewer-8` | This unit |
+| A relative import that a plugin answers by its path | **Better.** `main` refuses it in the project's own package, and this head builds and serves it. For a package that is external or that a server can load, both refuse it | Neither |
+
+### reviewer-7 (A, this unit): the module runner refuses a plugin's module that both modules get
+
+- **Contract.** Property 1: an import keeps its specifier when it gives the component the same module, also when a package of that name is installed. It holds through `ssrLoadModule`. _What stays allowed_ doesn't name this case.
+- **Current behavior.** A plugin gives `dep` the module `\0t`, and `ssr.noExternal` is `true` or names `pkg` and `dep`.
+
+  | `dep` on the disk     | `main`                      | `d0cd3b817`        |
+  | --------------------- | --------------------------- | ------------------ |
+  | One version           | the plugin's module in both | the same           |
+  | Two versions          | the plugin's module in both | `trait-unresolved` |
+  | Only `pkg` reaches it | the plugin's module in both | `trait-unresolved` |
+
+- **The report describes it too narrowly.** It names two versions. The third row needs only one, and a strict `node_modules` layout has that form in each project that doesn't depend on `dep` itself. The trait can also be the project's own, when the component's directory has another copy of `dep`.
+- **Why it is a problem.** Vite's build for a server builds the same project, and the dev server doesn't serve it. The error names the import and not the cause. It needs three things at once, so I expect it to be rare.
+- **What works:** `resolve.alias` to a file in place of the plugin.
+- **Evidence.** Sections N2, N7 and S1 of the probe. The unit's row reads the default configuration alone, where the error is right.
+- **Required property.** The component is served when both modules get the plugin's module, or the contract allows the error and the documentation says so.
+
+### reviewer-8 (A, this unit, and the contract): an error where only the project has a package with a built-in's name
+
+- **Contract.** Property 8: the name is the built-in when no package is installed for the trait's module. _What stays allowed_ has an error for two copies, and here there is one. _Not read_ names this case, so the contract doesn't settle it.
+- **Current behavior.** `pkg` reads Node's `path`. The library has a package `path` that `pkg` can't reach. The library doesn't have to import it.
+
+  |  | `main` | `d0cd3b817` |
+  | --- | --- | --- |
+  | A library of `rolldown`, `tsdown` or Vite, run by Node | built, and the built-in runs in both | `trait-unresolved` |
+  | That library with `pkg` bundled, in an application for a browser | the project's package runs in both | not built |
+  | Vite's application build, and a page | the component gets the project's package | `trait-unresolved` |
+  | Vite's build for a server, and the module runner | the built-in | the built-in |
+
+- **It is wider than the report says.** The report names a library alone, and a `pkg` that is linked from outside the project. A package of a pnpm workspace that has the dependency in its own `node_modules` is such a project, and so is one that uses another package of its workspace.
+- **Why it is a problem.** A library for Node that is right on `main` stops building, and one copy is installed, so no two versions are mixed. In the third line of the table the error fits property 1, because `pkg` itself gets an empty module there.
+- **Evidence.** Sections N3 and S3 of the probe. Without the project's package, the library builds. The unit has a row that states the error.
+- **Required property.** The contract says what this case gives. If the error stays, _What stays allowed_, the pull request's description and the text for `trait-flattener-plugin.md` name it. The text now says that the name _"is the built-in ... in every build when ... no such package is installed"_, and the description lists only two copies.
+
+### reviewer-9 (A, `main` has it too): in the module runner, `resolve.alias` and `resolve.dedupe` give the component other code than the trait's class
+
+- **Contract.** Property 1, which property 7 applies to the module runner.
+- **Current behavior.** With the default configuration, Node loads `pkg` and its own `dep`, and Vite's `alias` and `dedupe` don't reach them. The component gets the alias's module, or with `dedupe` the project's version 1, and the trait's class runs `pkg`'s `dep`. There is no message.
+- **Whose it is.** `main` gives the same results, so this unit makes nothing worse. In a page, and in the module runner with `noExternal: true`, both get the same module.
+- **Evidence.** Section N7 of the probe, and section B3 in a page.
+- **Required property.** The contract says whether property 1 covers this, because the ruling on `reviewer-5` speaks only of a plugin's module.
+
+### reviewer-10 (A by its consequence, this unit): a plugin that doesn't answer Vite's scan is read as if it weren't there
+
+- **Contract.** Property 1.
+- **Current behavior.** The plugin asks Vite with `scan`. When a project's plugin returns nothing for a scan, gives `dep` the installed file's path with a query of its own, and makes the text for that id, a page gives the component the file and the trait's class the plugin's text. There is no message, and `main` gives both the plugin's text.
+- **How likely it is.** Very unlikely. No package that this repository installs, except Vite, reads `scan`, and I know of no plugin with this form. The other five forms of such a plugin that I read give what `main` gives, or an error in its place.
+- **Evidence.** Section N5 of the probe, and section B1 in a page.
+- **Required property.** The component never gets the file in place of the plugin's module, or the contract accepts this.
+
+### reviewer-11 (C, this unit): three faults in the code fail no row
+
+The code is right in each. All 1143 rows pass with each of these changes, and the probe shows what each one breaks:
+
+- **`installed_compared_everywhere`:** what is installed is compared in a build too. An application and a library then fail when a plugin's module stands in place of a `dep` in two versions.
+- **`copy_asked_again`:** the host is asked also about a file that the optimizer's copy has. In a page, the component then links the plugin's module, and `pkg`'s copy has the installed `dep`.
+- **`browser_first`,** which the last recheck named without a case: a library that leaves `dep` external then copies the method from the file for browsers, and Node runs the other one (section M1).
+
+A fourth, `builtin_strings_only`, also fails no row, and I found no case that it changes.
+
+### Verification
+
+- **Rows:** 1143 pass on Linux. On a merge with `main` at `4e6a142e8`, which has no conflict, 1176 pass on Linux. **Windows is read now:** the same 1176 pass in the job `windows` of run 51966126800.
+- **The earlier probes again:** the first proof's forms, with their 32 readings of a page in Chromium, the recheck's sections P to V without S, the architect's X1 to X3 and P, and the implementer's page forms. They give what the implementer's [readings](../../trait-links-1/checks/repair-r4.txt) and the rulings say.
+- **Mutations:** 38, each alone, on all the rows. The implementer's 24 for r4 each fail a row. Of my 14, 10 fail one, and the other four are in `reviewer-11`. No mutation has a run in three engines, because every row runs in Node. His 23 of the first repair weren't made again.
+- **Property 5:** `core` (99 files) and `material-x` (709) are the same by SHA-256 with the plugin of `c491047ec` and of this head. I built both sides again.
+- **Checks:** format, lint and typecheck of the changed files pass.
+- **The text for `trait-flattener-plugin.md`:** each sentence that it replaces or follows is in the document on `main`. Its content agrees with my readings, except for what `reviewer-7` and `reviewer-8` say. It also doesn't say that the first of the four cases gives the component and the trait's class two modules, which the report and the pull request do.
+- **Baselines:** the unit changes no visual row and has no proposal.
+- **Not covered:** `verify`'s `docs` and browser jobs; the suites of `core` and `material-x` in a browser; a page in Firefox and WebKit; the probes on Windows; Vitest's browser mode as a case of its own; section S of the last recheck, which is Vitest's environments; and a server framework.
 
 ## Recheck at `7be53503c`
+
+**Verdict at `7be53503c`: not accepted, for `reviewer-5`.** `reviewer-1` to `reviewer-4` are repaired. On Vite's dev server, a component whose trait reads some forms of a virtual module is no longer served, and `main` serves it. `reviewer-6` is a silent mix of two versions that `main` has too, and it goes to the architect. `verify` ran on this head when this was written: `static`, `windows`, `docs` and `measurements` had passed, and the three browser jobs were pending.
 
 **Contract:** #1003 r3 and the [rulings](../../trait-links-1/rulings.md) at `9fd938bfe`. **Scope:** what changed since `b2b2df714`: the module runner, the imports that give no file, the 36 new rows, and three points of the implementer. The readings are [a new probe](checks/recheck-probe.txt) with the plugin of `c491047ec`, `b2b2df714` and `7be53503c`, [the first probe again](checks/recheck-forms.txt), and [the mutations](checks/recheck-mutations.txt).
 
