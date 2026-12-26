@@ -1,8 +1,7 @@
 import type { ContentEntry } from '../content.ts';
 
 const entry: ContentEntry = {
-  summary:
-    'Date pickers let people choose a date from a calendar, or type it.',
+  summary: 'Date pickers let people choose a date from a calendar, or type it.',
   preview: `<mx-card variant="elevated">
   <p>Select date</p>
   <strong>Sun, Aug 17</strong>

@@ -3044,7 +3044,9 @@ describe('CC13: opening and closing', () => {
       });
 
       try {
-        const subject = page.locator('.playground-instance mx-modal-date-picker');
+        const subject = page.locator(
+          '.playground-instance mx-modal-date-picker',
+        );
         const show = page.locator('.playground-show button');
         const read = () =>
           subject.evaluate((element) => {
