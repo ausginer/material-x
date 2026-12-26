@@ -15,3 +15,5 @@
 
 1. **A disposer takes no argument.** The released operation's outcome is a field of its `Drag`. `drag:DRD-79`.
 2. **The disposer lists are a `DisposableDragStack`:** the part of `DisposableStack` that drag uses, native where the engine has it, and otherwise a polyfill in its own module that is marked for removal. `drag:DRD-80`.
+
+**Dated 2026-12-19 by the architect: the second direction's polyfill and interface are retired by `drag:DRD-82`.** The direction made the polyfill temporary, until Safari ships `DisposableStack`, and Safari 27.3 does. The owner approved the removal on 2026-12-16, with Mx Architect Explainer, and left to the architect whether `DisposableDragStack` stays ([input](../native-disposable-stack-1/sources.md#the-input)). It goes with the polyfill, and the disposer lists are the engine's `DisposableStack`. The directions above are unchanged.

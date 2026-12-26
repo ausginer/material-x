@@ -58,3 +58,7 @@
 
 - **Property 1:** `Drag.use`'s `dispose` receives nothing, as the controller's does. The released outcome is `drag.outcome` (`DRD-79`).
 - **Property 5:** the two disposer lists are a `DisposableDragStack` each, not arrays (`DRD-80`). `Gesture`'s steps stay an array. Property 4's order and totality hold.
+
+**Amended 2026-12-19 by `drag:DRD-82`,** which supersedes `DRD-80`. The text above and the note of 2026-12-09 are unchanged.
+
+- **Property 5:** each of the two disposer lists is the engine's `DisposableStack`, and no longer a `DisposableDragStack`. Property 4's order and totality hold.
