@@ -1,20 +1,23 @@
 /**
- * The icons that the built pages name, which the icon font must hold
- * (`repo:RD-183` property 3). The build's check and the `fonts` recipe read
- * them with this code from the same build, so the two can't disagree.
+ * The icons that the built pages and the roadmap's entries name, which the
+ * icon font must hold (`repo:RD-183` property 3). The build's check and the
+ * `fonts` recipe read them with this code from the same build, so the two
+ * can't disagree.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { readEntries, ROADMAP_DIR } from '../roadmap/roadmap.ts';
 
 type Node5 = DefaultTreeAdapterMap['node'];
 
 /**
- * The icons that no built page names: those that material-x's elements draw in
- * their own roots, in states that a built page may not have, such as a checked
- * checkbox's, and the close button of a failed copy's message, which
- * `src/spec/status.ts` adds. The pages name every other icon themselves, so
- * this is the one list kept by hand.
+ * The icons that no built page names and no entry of the roadmap has: those
+ * that material-x's elements draw in their own roots, in states that a built
+ * page may not have, such as a checked checkbox's, and the close button of a
+ * failed copy's message, which `src/spec/status.ts` adds. The pages and the
+ * entries name every other icon themselves, so this is the one list kept by
+ * hand.
  */
 const UNNAMED_ICONS = [
   'check_indeterminate_small',
@@ -25,7 +28,7 @@ const UNNAMED_ICONS = [
   'radio_button_unchecked',
 ];
 
-/** What a build names in the icon font. */
+/** What the built pages and the roadmap's entries name in the icon font. */
 export type IconReading = Readonly<{
   /** The icons, sorted. */
   names: readonly string[];
@@ -132,6 +135,11 @@ function readIconContents(sheet: string): string[] {
  * - a string in the `content` of a style rule whose own declarations name the
  *   icon font's family, in `font-family` or in the `font` shorthand.
  *
+ * It also reads the icon of each entry of the build's `roadmap.json`, shown or
+ * not. The reading of the board decides which entries the pages show, and it
+ * changes without a commit (`repo:RD-236`), so a check of the pages alone could
+ * start to fail when an issue moves on the board.
+ *
  * A rule in the icon font whose `content` is neither of the last two is in
  * `unread`, so a new way in a style sheet fails the check until this reads it.
  * A new way in the HTML, a rule that takes the family from a custom property
@@ -144,8 +152,14 @@ export async function readIconNames(
   dir: string,
   scriptSheets: readonly string[],
 ): Promise<IconReading> {
-  const files = await readdir(dir, { recursive: true });
-  const names = new Set(UNNAMED_ICONS);
+  const [files, entries] = await Promise.all([
+    readdir(dir, { recursive: true }),
+    readEntries(ROADMAP_DIR),
+  ]);
+  const names = new Set([
+    ...UNNAMED_ICONS,
+    ...entries.flatMap(({ icon }) => icon ?? []),
+  ]);
   const sheets: string[] = [];
   const walk = (node: Node5) => {
     if ('attrs' in node) {

@@ -1,0 +1,83 @@
+diff --git a/packages/vite-traits-plugin/src/composition/annotation.ts b/packages/vite-traits-plugin/src/composition/annotation.ts
+index aa07e66dc..945798bd8 100644
+--- a/packages/vite-traits-plugin/src/composition/annotation.ts
++++ b/packages/vite-traits-plugin/src/composition/annotation.ts
+@@ -29,6 +29,7 @@ import {
+ import {
+   declarationsOf,
+   declaredClass,
++  declaringScope,
+   resolveAlias,
+   staticField,
+   type DeclarationScope,
+@@ -532,15 +533,15 @@ export async function baseStaticKind(
+       origin = { specifier: found.specifier, importer };
+     }
+     // oxlint-disable-next-line no-await-in-loop
+-    const scope = await declarationsOf(
++    const first = await declarationsOf(
+       r.loader,
+       found.ctx.id,
+       found.ctx.code,
+       origin,
+     );
+-    const declared = scope
+-      ? staticField(declaredClass(scope, found.name), key)
+-      : undefined;
++    const declaring = first && await declaringScope(r.loader, first, found.name, (s, n) => declaredClass(s, n));
++    const scope = declaring ? declaring.scope : first;
++    const declared = declaring ? staticField(declaring.found, key) : undefined;
+     const field = staticField(found.cls.node, key);
+     const refuseAt =
+       (file: string, { start }: PropertyDefinition) =>
+@@ -556,7 +557,7 @@ export async function baseStaticKind(
+         refuseAt(scope.file, declared),
+       );
+     }
+-    if (field?.value && (!scope || declared)) {
++    if (field?.value) {
+       return kindOfValue(field.value, refuseAt(found.ctx.id, field));
+     }
+     if (declared) {
+diff --git a/packages/vite-traits-plugin/src/composition/declarations.ts b/packages/vite-traits-plugin/src/composition/declarations.ts
+index 68842c4dd..e846e9b23 100644
+--- a/packages/vite-traits-plugin/src/composition/declarations.ts
++++ b/packages/vite-traits-plugin/src/composition/declarations.ts
+@@ -290,6 +290,37 @@ export function staticField(
+   );
+ }
+ 
++/** Prototype of #1033: the scope that declares `name`. */
++export async function declaringScope<T>(
++  loader: ModuleLoader, scope: DeclarationScope, name: string,
++  read: (scope: DeclarationScope, name: string) => T | null, seen = new Set<string>(),
++): Promise<Readonly<{ scope: DeclarationScope; name: string; found: T }> | null> {
++  const found = read(scope, name);
++  if (found) return { scope, name, found };
++  if (seen.has(scope.file + name)) return null;
++  seen.add(scope.file + name);
++  const next: Array<readonly [string, string]> = [];
++  for (const node of scope.program.body) {
++    if (node.type === 'ExportNamedDeclaration' && node.source) {
++      for (const s of node.specifiers) {
++        const exported = 'name' in s.exported ? s.exported.name : s.exported.value;
++        if (exported === name) next.push([node.source.value, 'name' in s.local ? s.local.name : s.local.value]);
++      }
++    }
++    if (node.type === 'ExportAllDeclaration' && !node.exported) next.push([node.source.value, name]);
++  }
++  const imported = scope.imports.get(name);
++  if (imported) next.push([imported.specifier, imported.imported]);
++  for (const [specifier, inner] of next) {
++    const file = await loader.resolveTypes(specifier, scope.file, scope.moduleId);
++    if (!file) continue;
++    const program = parseModule(file, await loader.loadDeclared(file));
++    const result = await declaringScope(loader, { ...scope, file, program, imports: collectImports(program) }, inner, read, seen);
++    if (result) return result;
++  }
++  return null;
++}
++
+ /**
+  * The type alias `name` names in `scope`: declared there, or imported, followed
+  * to the declarations of the module it is imported from.

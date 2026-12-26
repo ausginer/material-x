@@ -113,7 +113,7 @@ The menu's `toggle` event sets `open`, so that the trailing button is expanded w
 
 <Source code={openSnippet} language="js" />
 
-**A menu that is removed from the document while it is open,** alone or with an element around it, closes and fires no `toggle`. A move is such a removal, except one by `moveBefore()`. After either, set the split button's `open` to `false` yourself.
+**A menu that is removed from the document while it is open,** alone or with an element around it, closes and fires no `toggle`. A move is such a removal. A move by `moveBefore()` can close the menu in that way too, or leave it open. After a removal or a move of any kind, `moveBefore()` included, set the split button's `open` yourself to whether the menu is open, which `menu.matches(':popover-open')` tells you.
 
 The menu then opens at the split button's lower edge, at its inline start. Each split button with a menu has its own anchor name, or the page puts `anchor-scope` on an element that contains the split button and its menu, so that each menu takes its own split button.
 
