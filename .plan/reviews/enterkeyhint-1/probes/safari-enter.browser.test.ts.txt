@@ -1,0 +1,43 @@
+import { expect, it } from 'vitest';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+
+const confirm = (field: Element) => {
+  const event = new KeyboardEvent('keydown', {
+    key: 'Enter', code: 'Enter', keyCode: 229, which: 229, isComposing: false,
+    bubbles: true, cancelable: true, composed: true,
+  } as KeyboardEventInit);
+  field.shadowRoot!.querySelector('.input')!.dispatchEvent(event);
+  return event;
+};
+
+// The listeners are copied from the two pages.
+it('multiline page: the Enter that Safari fires after a composition', () => {
+  document.body.innerHTML = '<mx-multiline-text-field enterkeyhint="send"></mx-multiline-text-field>';
+  const field = document.querySelector('mx-multiline-text-field')!;
+  const sent: unknown[] = [];
+  const send = (value: unknown) => sent.push(value);
+  field.value = 'にほ';
+  field.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      send(field.value);
+    }
+  });
+  const event = confirm(field);
+  expect({ keyCode: event.keyCode, sent }).toEqual({ keyCode: 229, sent: [] });
+});
+
+it('text field page: the Enter that Safari fires after a composition', () => {
+  document.body.innerHTML = '<mx-text-field enterkeyhint="next"></mx-text-field><mx-text-field></mx-text-field>';
+  const [field, nextField] = document.querySelectorAll('mx-text-field');
+  field!.focus();
+  field!.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      nextField!.focus();
+    }
+  });
+  confirm(field!);
+  expect(document.activeElement === field).toBe(true);
+});

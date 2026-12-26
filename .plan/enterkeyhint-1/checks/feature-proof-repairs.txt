@@ -1,0 +1,49 @@
+# Readings after the feature proof of #1155, 2026-12-26
+
+## The pages' listeners, as the pages print them (probes/enterkeyhint-pages.browser.test.ts.txt)
+### Before the repair, Chromium
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > a plain Enter > multiline page 79ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > a plain Enter > text field page 69ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > the Enter of an open composition > multiline page 62ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > the Enter of an open composition > text field page 67ms
+ × |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > the Enter that Safari sends after a composition > multiline page 128ms
+   → expected { sent: [ 'text' ], prevented: true } to deeply equal { sent: [], prevented: false }
+ × |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > the Enter that Safari sends after a composition > text field page 59ms
+   → expected { moved: true, prevented: true } to deeply equal { moved: false, prevented: false }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+### After the repair, Chromium
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > a plain Enter > multiline page 147ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > a plain Enter > text field page 70ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > the Enter of an open composition > multiline page 57ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > the Enter of an open composition > text field page 56ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > the Enter that Safari sends after a composition > multiline page 60ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > the Enter that Safari sends after a composition > text field page 56ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+### After the repair, WebKit
+ ✓ |browser/webkit (webkit)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > a plain Enter > multiline page 133ms
+ ✓ |browser/webkit (webkit)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > a plain Enter > text field page 67ms
+ ✓ |browser/webkit (webkit)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > the Enter of an open composition > multiline page 55ms
+ ✓ |browser/webkit (webkit)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > the Enter of an open composition > text field page 50ms
+ ✓ |browser/webkit (webkit)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:33 > the Enter that Safari sends after a composition > multiline page 63ms
+ ✓ |browser/webkit (webkit)| tests/text-field/enterkeyhint-pages-probe.browser.test.ts:43 > the Enter that Safari sends after a composition > text field page 65ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## text-field.browser.test.ts, whole file; the lines of the enterkeyhint rows
+### Chromium
+ ✓ |browser (chromium)| tests/text-field/text-field.browser.test.ts:654 > mx-text-field enterkeyhint (#1148) > should give the native field the host's enterkeyhint, follow its change and remove it with the host's 53ms
+ ✓ |browser (chromium)| tests/text-field/text-field.browser.test.ts:670 > mx-text-field enterkeyhint (#1148) > should give the native field the hint that a script sets on the host's enterKeyHint 50ms
+ ✓ |browser (chromium)| tests/text-field/text-field.browser.test.ts:654 > mx-multiline-text-field enterkeyhint (#1148) > should give the native field the host's enterkeyhint, follow its change and remove it with the host's 49ms
+ ✓ |browser (chromium)| tests/text-field/text-field.browser.test.ts:670 > mx-multiline-text-field enterkeyhint (#1148) > should give the native field the hint that a script sets on the host's enterKeyHint 52ms
+ Test Files  1 passed (1)
+      Tests  290 passed | 2 skipped (292)
+### WebKit, Linux build
+ ✓ |browser/webkit (webkit)| tests/text-field/text-field.browser.test.ts:654 > mx-text-field enterkeyhint (#1148) > should give the native field the host's enterkeyhint, follow its change and remove it with the host's 51ms
+ ↓ |browser/webkit (webkit)| tests/text-field/text-field.browser.test.ts:670 > mx-text-field enterkeyhint (#1148) > should give the native field the hint that a script sets on the host's enterKeyHint
+ ✓ |browser/webkit (webkit)| tests/text-field/text-field.browser.test.ts:654 > mx-multiline-text-field enterkeyhint (#1148) > should give the native field the host's enterkeyhint, follow its change and remove it with the host's 48ms
+ ↓ |browser/webkit (webkit)| tests/text-field/text-field.browser.test.ts:670 > mx-multiline-text-field enterkeyhint (#1148) > should give the native field the hint that a script sets on the host's enterKeyHint
+ Test Files  1 passed (1)
+      Tests  288 passed | 4 skipped (292)

@@ -1,0 +1,16 @@
+# Readings of the recheck of #1155, at 9d5474607, 2026-12-26
+# E1 and E2 are the rows of "enterkeyhint (#1148)" in text-field.browser.test.ts, for the two elements.
+# The probe is .plan/enterkeyhint-1/probes/enterkeyhint-pages.browser.test.ts.txt, 6 cases.
+
+                                             Chromium            Firefox             WebKit, Linux build
+Unmutated, text-field.browser.test.ts        290 pass, 2 skipped 290 pass, 2 skipped 288 pass, 4 skipped
+  E1                                         2 pass              2 pass              2 pass
+  E2                                         2 pass              2 pass              2 skipped
+Unmutated, the probe                         6 pass              6 pass              6 pass
+
+No transfer                                  E1 and E2 fail      E1 and E2 fail      E1 fails, E2 skipped
+Not in observedAttributes                    E1 and E2 fail      E1 and E2 fail      E1 fails, E2 skipped
+No check of keyCode 229 in the two pages     2 of 6 fail         2 of 6 fail         2 of 6 fail
+  The two cases are "the Enter that Safari sends after a composition", one for each page.
+
+just typecheck in packages/material-x: no error.

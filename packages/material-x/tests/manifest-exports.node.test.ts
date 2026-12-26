@@ -96,6 +96,31 @@ describe('custom-elements.json', () => {
     },
   );
 
+  it.each([
+    [
+      'mx-text-field',
+      "What the Enter key of an on-screen keyboard shows. It doesn't change what Enter does, so `next` doesn't move the focus.",
+    ],
+    [
+      'mx-multiline-text-field',
+      "What the Enter key of an on-screen keyboard shows. It doesn't change what Enter does, so `send` still adds a line.",
+    ],
+  ])(
+    'should list the enterkeyhint attribute of %s by name, with its keywords and description (#1148)',
+    (tag, expected) => {
+      expect(
+        (elements.get(tag)?.attributes ?? [])
+          .filter(({ name }) => name === 'enterkeyhint')
+          .map(({ type, description }) => ({ type: type?.text, description })),
+      ).toEqual([
+        {
+          type: '"enter"|"done"|"go"|"next"|"previous"|"search"|"send"',
+          description: expected,
+        },
+      ]);
+    },
+  );
+
   it('should name every attribute of every declaration (#747)', () => {
     expect(
       manifest.modules

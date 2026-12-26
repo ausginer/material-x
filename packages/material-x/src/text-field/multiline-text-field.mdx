@@ -23,6 +23,9 @@ export const importSnippet =
 export const usageSnippet = `<mx-multiline-text-field>
   <div slot="label">Message</div>
 </mx-multiline-text-field>`;
+export const enterKeySnippet = `<mx-multiline-text-field enterkeyhint="send">
+  <span slot="label">Message</span>
+</mx-multiline-text-field>`;
 export const describedSnippet = `<mx-multiline-text-field aria-describedby="note-limit note-reader">
   <span slot="label">Delivery note</span>
   <span slot="support" id="note-limit">At most 200 characters</span>
@@ -86,6 +89,30 @@ Use the live example below to inspect interaction states:
 When the user comes back to the page with the browser's Back button, and the browser doesn't serve the page from its back/forward cache, the field has back the text that the user typed, as a native field has. The restore fires no event.
 
 The text isn't restored when the browser hands the field another element's saved state. Firefox does so when the elements are defined after the page is parsed, depending on the order in which they are defined. The field then keeps the value that its `value` attribute gives.
+
+## The Enter key of an on-screen keyboard
+
+`enterkeyhint` says what the Enter key of an on-screen keyboard shows, as on a native field: `enter`, `done`, `go`, `next`, `previous`, `search` or `send`. Each keyboard draws them in its own way, as a word or as an icon.
+
+<Source code={enterKeySnippet} language="html" />
+
+- **It changes how the key looks and not what it does.** Enter still adds a line, with every hint.
+- **To send at Enter, handle the key.** Prevent its default, so that it adds no line. Here Enter with Shift still adds one:
+
+```js
+field.addEventListener('keydown', (event) => {
+  // An input method, such as a Japanese one, takes Enter to confirm a word.
+  // In Safari on macOS, only the key code 229 says so.
+  const confirmsWord = event.isComposing || event.keyCode === 229;
+
+  if (event.key === 'Enter' && !event.shiftKey && !confirmsWord) {
+    event.preventDefault();
+    send(field.value);
+  }
+});
+```
+
+- **`next` moves no focus either.** Move it in the same way.
 
 ## Validation
 
