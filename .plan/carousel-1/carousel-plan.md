@@ -319,9 +319,9 @@ So it is rare. The repair is small, and without it a visitor on a slow connectio
 
 **Other elements that scroll.** These are on `main` and not this unit's. The architect proposes them as findings:
 
-- **`mx-link-tabs` and `mx-tabs` with `layout="scrollable"` lose their position in every engine,** because the node that scrolls is in the root that the upgrade replaces. On the site it is the section bar of every component page, in a window less than about 430px wide. At 320px, a visitor who scrolls it and presses _Accessibility_ before the upgrade has 107 of that tab's 113px out of view after it.
+- **`mx-link-tabs` with `layout="scrollable"` loses its position in every engine,** because the node that scrolls is in the root that the upgrade replaces. `mx-tabs` scrolls the same node of its own root, so it should lose it too, which wasn't read. On the site it is the section bar of every component page, in a window less than about 430px wide. At 320px, a visitor who scrolls it and presses _Accessibility_ before the upgrade has 107 of that tab's 113px out of view after it.
 - **`mx-navigation-rail` moves by 40px in Chromium,** by its scroll anchoring: with `overflow-anchor: none` it stays. The site's rail scrolls only in a window less than about 470px high. Firefox and WebKit keep the position.
-- **Beside them, and not from the upgrade:** a scrollable tab bar whose selected tab is out of view when the page loads doesn't bring it into view. At 320px, the address `#accessibility` shows that section with 107 of its tab's 113px cut off.
+- **Beside them, and not from the upgrade:** a scrollable tab bar whose selected tab is out of view when the page loads doesn't bring it into view. At 320px, the address `#accessibility` shows that section with 107 of its tab's 113px cut off, before the upgrade and after it. A page without the declarative roots wasn't read.
 
 The page's other scrolling areas are plain elements, which nothing replaces.
 
