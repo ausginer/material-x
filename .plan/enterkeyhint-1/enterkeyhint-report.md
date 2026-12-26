@@ -4,7 +4,7 @@
 
 ## Rows and mutations
 
-Chromium only. CI runs the other engines.
+Chromium only. The merge queue runs Firefox and WebKit too.
 
 - **The rows** E1 and E2 are in `text-field.browser.test.ts` and E3 is in `manifest-exports.node.test.ts`. The suites of the text field, the manifest, the elements' shapes and axe pass: 1123 rows, and 2 skipped.
 - **The site's component pages** pass, 224 rows, on a build with this unit.
@@ -42,5 +42,5 @@ The built `TextFieldCore.js` differs by the two new entries alone. The signs dif
 ## Not checked
 
 - **A phone,** in any browser. How the key looks, and that Chrome for Android moves to the next field only without a hint, are read from the browsers' sources.
-- Firefox and WebKit, which CI runs.
+- Firefox and WebKit, which the merge queue runs.
 - The two MDX pages by eye. Storybook builds with them.
