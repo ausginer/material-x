@@ -107,6 +107,16 @@ function createContent(slot: string): HTMLElement {
   return content;
 }
 
+/** A wrapper's slot that is assigned to the component's `slot`. */
+function createForwardedSlot(name: string, fallback = ''): HTMLSlotElement {
+  const slot = document.createElement('slot');
+  slot.name = name === DEFAULT ? '' : name;
+  setSlot(slot, name);
+  slot.textContent = fallback;
+
+  return slot;
+}
+
 /**
  * An element of `tag` inside `depth` wrappers, each of which forwards
  * `slots` to the next one. The outermost wrapper's slots have `fallback` as
@@ -126,21 +136,48 @@ function createWrapped(
   let wrapper: HTMLElement = element;
 
   for (let level = 1; level <= depth; level += 1) {
-    const forwarded = slots.map((name) => {
-      const slot = document.createElement('slot');
-      slot.name = name === DEFAULT ? '' : name;
-      setSlot(slot, name);
-      slot.textContent = level === depth ? fallback : '';
-
-      return slot;
-    });
-    wrapper.append(...forwarded);
+    wrapper.append(
+      ...slots.map((name) =>
+        createForwardedSlot(name, level === depth ? fallback : ''),
+      ),
+    );
     const outer = document.createElement('div');
     outer.attachShadow({ mode: 'open' }).append(wrapper);
     wrapper = outer;
   }
 
   return { wrapper, element };
+}
+
+/**
+ * Builds an element of `tag` with empty forwarded `slots`, and inserts it into
+ * the shadow tree of a wrapper with `contents` in a later task. Until then it
+ * is outside the document, or in the document outside a shadow tree.
+ */
+async function insertBuiltBefore(
+  tag: Tag,
+  slots: readonly string[],
+  {
+    contents = [],
+    inDocument = false,
+  }: Readonly<{ contents?: readonly Node[]; inDocument?: boolean }> = {},
+): Promise<HTMLElement> {
+  const element = document.createElement(tag);
+  element.append(...slots.map((name) => createForwardedSlot(name)));
+
+  if (inDocument) {
+    document.body.append(element);
+  }
+
+  await nextFrame();
+
+  const wrapper = document.createElement('div');
+  wrapper.append(...contents);
+  document.body.append(wrapper);
+  wrapper.attachShadow({ mode: 'open' }).append(element);
+  await nextFrame();
+
+  return element;
 }
 
 /** The slots of `slots` that `element` has marked as having content. */
@@ -185,8 +222,74 @@ describe.each(MARKED)(
 
       expect(markedOf(element, slots)).toEqual(slots);
     });
+
+    it('should mark no slot when it was built in an earlier task than its insertion', async () => {
+      const element = await insertBuiltBefore(tag, slots);
+
+      expect(markedOf(element, slots)).toEqual([]);
+    });
   },
 );
+
+describe('mx-text-field with white space in a wrapper', () => {
+  it('should mark the label slot while the forwarded slot has white space alone', async () => {
+    const { wrapper, element } = createWrapped('mx-text-field', ['label'], {
+      fallback: ' ',
+    });
+    document.body.append(wrapper);
+    await nextFrame();
+
+    expect(markedOf(element, ['label'])).toEqual(['label']);
+  });
+});
+
+const PLACES = [
+  ['outside the document', false],
+  ['in the document', true],
+] as const;
+
+describe.each(FIELD_TAGS)('%s that is built before its insertion', (tag) => {
+  it.each(PLACES)(
+    'should have the line of a field without a label after it was built %s',
+    async (_, inDocument) => {
+      const element = await insertBuiltBefore(tag, ['label'], { inDocument });
+
+      expect(readLayout(element).line).toEqual([16, 40]);
+    },
+  );
+});
+
+describe.each(['mx-text-field', 'mx-multiline-text-field'] as const)(
+  '%s ARIA when it is built before its insertion',
+  (tag) => {
+    it.each(PLACES)(
+      'should give the input no reference to an empty label after it was built %s',
+      async (_, inDocument) => {
+        const element = await insertBuiltBefore(tag, ['label'], { inDocument });
+
+        expect(inputOf(element).hasAttribute('aria-labelledby')).toBe(false);
+      },
+    );
+  },
+);
+
+describe('mx-text-field that is built before its insertion into a wrapper with a label', () => {
+  it('should have the line below the label', async () => {
+    const element = await insertBuiltBefore('mx-text-field', ['label'], {
+      contents: [createContent('label')],
+    });
+
+    expect(readLayout(element).line).toEqual([24, 48]);
+  });
+
+  it('should give the input a reference to the label', async () => {
+    const element = await insertBuiltBefore('mx-text-field', ['label'], {
+      contents: [createContent('label')],
+    });
+
+    expect(inputOf(element).getAttribute('aria-labelledby')).toBe('label');
+  });
+});
 
 describe.each(FIELD_TAGS)('%s in a wrapper', (tag) => {
   describe.each([

@@ -56,18 +56,23 @@ export function useTextFieldARIA(
     return name === 'aria-labelledby' ? (value ?? getLabel()) : value;
   });
 
-  labelSlot.addEventListener('slotchange', () => {
+  const name = () => {
     if (!host.hasAttribute('aria-labelledby')) {
       setAttribute(input, 'aria-labelledby', getLabel());
     }
-  });
+  };
+
+  labelSlot.addEventListener('slotchange', name);
 
   for (const slot of supportingSlots) {
     slot.addEventListener('slotchange', describe);
   }
 
-  // Both run after `useARIA`'s, which clear the description.
-  useConnected(host, describe);
+  // This and the observer run after `useARIA`'s, which clear the description.
+  useConnected(host, () => {
+    name();
+    describe();
+  });
   // oxlint-disable-next-line ydin/no-mutation-observer -- a second write of `ariaDescribedByElements` leaves the attribute as it was, which runs no attribute callback
   useMutationObserver(host, describe, {
     attributeFilter: ['aria-describedby'],
