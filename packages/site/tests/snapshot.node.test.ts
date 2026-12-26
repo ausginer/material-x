@@ -576,6 +576,19 @@ describe('PL-7: the serialization', () => {
     expect(attributeOf(odd!, 'aria-describedby')).toBeUndefined();
   });
 
+  it('should serialize a page with a tooltip that describes its button, without the attributes that the tooltip leaves', async () => {
+    const html = await readFile(join(PASS, 'tooltip/index.html'), 'utf8');
+    const [tooltip] = elementsOf(parse(html)).filter(
+      ({ tagName }) => tagName === 'mx-tooltip',
+    );
+    const button = elementsOf(tooltip!).find(
+      ({ tagName }) => tagName === 'button',
+    )!;
+
+    expect(elementsOf(tooltip!).some(isDeclarativeRoot)).toBe(true);
+    expect(button.attrs.map(({ name }) => name)).toEqual(['type']);
+  });
+
   it("should keep a declaration that Chromium doesn't parse", async () => {
     await expect(
       readFile(join(PASS, 'edge/index.html'), 'utf8'),
@@ -594,6 +607,7 @@ describe('PL-7: the serialization', () => {
       'never/index.html: x-never is still undefined',
       'writes/index.html: html > body > x-odd: added data-late=""',
       'empty-aria/index.html: html > body > x-odd: added aria-describedby=""',
+      'mark/index.html: html > body > x-odd: added data-mx-described=""',
     ]) {
       it(`should name ${failure.slice(0, failure.indexOf(':'))}`, () => {
         expect(output).toContain(failure);

@@ -1,0 +1,19 @@
+---
+// Fails: a script writes a tooltip's mark with no element reference.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>mark</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+
+      document.querySelector('x-odd')!.setAttribute('data-mx-described', '');
+    </script>
+  </body>
+</html>
