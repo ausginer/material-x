@@ -1,0 +1,66 @@
+===== webkit =====
+## input, a button
+Enter: keydown@1 keypress@0 change@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1
+Shift+Enter: keydown@1 [task] keydown@1 keypress@0 change@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1 keyup@1
+Control+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Alt+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Meta+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+held Enter: keydown@1 keypress@0 change@0 click@0 submit(<button>Go</button>)@0 [task] keydown(repeat)@1 keypress@0 click@0 submit(<button>Go</button>)@0 [task] keydown(repeat)@1 keypress@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1
+keydown prevented at window: keydown@1 [task] keyup@1
+keypress prevented at window: keydown@1 keypress@0 [task] keyup@1
+beforeinput prevented at window: keydown@1 keypress@0 change@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1
+keydown and keypress stopped at the form: keydown@1 keypress@0 change@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1
+dispatched keydown: keydown@1 keypress@0 beforeinput(insertText)@0 input@0 [task] keyup@1
+## bare, a button
+Enter: keydown@1 keypress@0 change@0 [task] keyup@1
+Shift+Enter: keydown@1 [task] keydown@1 keypress@0 change@0 [task] keyup@1 keyup@1
+Control+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Alt+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Meta+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+held Enter: keydown@1 keypress@0 change@0 [task] keydown(repeat)@1 keypress@0 [task] keydown(repeat)@1 keypress@0 [task] keyup@1
+keydown prevented at window: keydown@1 [task] keyup@1
+keypress prevented at window: keydown@1 keypress@0 [task] keyup@1
+beforeinput prevented at window: keydown@1 keypress@0 change@0 [task] keyup@1
+keydown and keypress stopped at the form: keydown@1 keypress@0 change@0 [task] keyup@1
+dispatched keydown: keydown@1 keypress@0 beforeinput(insertText)@0 input@0 [task] keyup@1
+## inner, a button
+Enter: keydown@1 keypress@0 change@0 [task] keyup@1
+Shift+Enter: keydown@1 [task] keydown@1 keypress@0 change@0 [task] keyup@1 keyup@1
+Control+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Alt+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Meta+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+held Enter: keydown@1 keypress@0 change@0 [task] keydown(repeat)@1 keypress@0 [task] keydown(repeat)@1 keypress@0 [task] keyup@1
+keydown prevented at window: keydown@1 [task] keyup@1
+keypress prevented at window: keydown@1 keypress@0 [task] keyup@1
+beforeinput prevented at window: keydown@1 keypress@0 change@0 [task] keyup@1
+keydown and keypress stopped at the form: keydown@1 keypress@0 change@0 [task] keyup@1
+dispatched keydown: keydown@1 keypress@0 beforeinput(insertText)@0 input@0 [task] keyup@1
+## wrapped, a button
+Enter: keydown@1 keypress@0 change@0 [task] keyup@1
+Shift+Enter: keydown@1 [task] keydown@1 keypress@0 change@0 [task] keyup@1 keyup@1
+Control+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Alt+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+Meta+Enter: keydown@1 [task] keydown@1 [task] keyup@1 keyup@1
+held Enter: keydown@1 keypress@0 change@0 [task] keydown(repeat)@1 keypress@0 [task] keydown(repeat)@1 keypress@0 [task] keyup@1
+keydown prevented at window: keydown@1 [task] keyup@1
+keypress prevented at window: keydown@1 keypress@0 [task] keyup@1
+beforeinput prevented at window: keydown@1 keypress@0 change@0 [task] keyup@1
+keydown and keypress stopped at the form: keydown@1 keypress@0 change@0 [task] keyup@1
+dispatched keydown: keydown@1 keypress@0 beforeinput(insertText)@0 input@0 [task] keyup@1
+## which button is the first
+an image, then a button: keydown@1 keypress@0 change@0 click@0 submit(<input type="image" alt="i">)@0 [task] keyup@1
+a hidden button: keydown@1 keypress@0 change@0 click@0 submit(<button hidden="">H</button>)@0 [task] keyup@1
+a disabled button, then a button: keydown@1 keypress@0 change@0 [task] keyup@1
+a button in a disabled fieldset, then a button: keydown@1 keypress@0 change@0 [task] keyup@1
+a button of the type button, then a submit one: keydown@1 keypress@0 change@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1
+a reset, then nothing: keydown@1 keypress@0 change@0 submit(no submitter)@0 [task] keyup@1
+a readonly field: keydown@1 keypress@0 click@0 submit(<button>Go</button>)@0 [task] keyup@1
+an invalid field with a disabled other text field, no button: keydown@1 keypress@0 change@0 [task] keyup@1
+a date field beside, no button: keydown@1 keypress@0 change@0 submit(no submitter)@0 [task] keyup@1
+a checkbox beside, no button: keydown@1 keypress@0 change@0 submit(no submitter)@0 [task] keyup@1
+a required empty field beside, a button: keydown@1 keypress@0 change@0 click@0 [task]
+## Enter closes a dialog at keydown, and the focus returns to a field of a form
+back to a text field, the key left alone: keypress at input, click at <button>Go</button>, submit
+back to a text field, the key prevented: nothing
+back to a button, the key left alone: keypress at button, click at <button type="button">B</button>
+back to a button, the key prevented: nothing

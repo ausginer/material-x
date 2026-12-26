@@ -1,0 +1,7 @@
+<!doctype html><title>k</title><body><form><input id="native"><button>Go</button></form><script>
+window.log=[];const f=document.forms[0],i=document.getElementById('native');
+i.addEventListener('keypress',e=>log.push('keypress(key='+JSON.stringify(e.key)+' keyCode='+e.keyCode+' charCode='+e.charCode+') key==="Enter":'+(e.key==='Enter')+' charCode===13:'+(e.charCode===13)));
+f.addEventListener('submit',e=>{e.preventDefault();log.push('NATIVE SUBMITS')});
+window.fake=c=>i.dispatchEvent(new KeyboardEvent('keypress',{key:'Enter',charCode:c,keyCode:c,ctrlKey:c===10,bubbles:true,composed:true,cancelable:true}));
+window.ready=true;
+</script>

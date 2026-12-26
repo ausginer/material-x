@@ -1,0 +1,14 @@
+// Compares a native field with mx-text-field for each key of an X server's test keyboard, in a headed browser under Xvfb.
+// Build core and material-x first, start `Xvfb :97`, put page.html, keys.py and this file as run.cjs in one directory, and run
+// `DISPLAY=:97 node run.cjs firefox <the worktree>`. keys.py is the first proof's, with 'm':0x6d and 'j':0x6a added to its map S.
+const {createRequire}=require('module');const W=process.argv[3];let pw;try{pw=createRequire(W+'/packages/material-x/package.json')('playwright')}catch{pw=createRequire(W+'/package.json')('playwright')}
+const http=require('http'),fs=require('fs'),{execFileSync}=require('child_process');
+const srv=http.createServer((q,s)=>{const u=q.url.split('?')[0];const p=u==='/'?__dirname+'/page.html':W+'/packages'+u;try{const b=fs.readFileSync(p);s.setHeader('content-type',p.endsWith('.js')?'text/javascript':'text/html');s.end(b)}catch{s.statusCode=404;s.end();if(!u.includes('favicon'))console.log('404',u)}}).listen(0,async()=>{
+ const e=process.argv[2],D=process.env.DISPLAY;const b=await pw[e].launch({headless:false,...(e==='chromium'?{args:['--no-sandbox']}:{})});
+ try{const g=await b.newPage();g.on('pageerror',x=>console.log('pageerror',x.message));await g.goto('http://localhost:'+srv.address().port+'/');await g.waitForFunction('window.ready');console.log(e,b.version());
+ let first=true;
+ for(const k of ['Enter','Shift+Enter','Control+Enter','Control+Shift+Enter','Meta+Enter','Alt+Enter','KPEnter','Control+KPEnter','Control+m','Control+j']){const r=[];
+  for(const id of ['native','field','field-mx']){await g.bringToFront();await g.click('#'+id);await g.evaluate('log.length=0');
+   execFileSync('python3',[__dirname+'/keys.py',D,k,...(first?['focus']:[])]);first=false;await g.waitForTimeout(300);r.push(id+': '+((await g.evaluate('log')).join(', ')||'nothing'));}
+  console.log(k.padEnd(20),r.join(' | '));}
+ }finally{await b.close();srv.close();}});

@@ -1,0 +1,128 @@
+The mutations of the recheck, at 1809b750c on 2026-12-26. core: useImplicitSubmission and useFormActivation (31 rows). mx: text-field-enter (29 rows).
+M15: the key alone. M16: any control of a text type counts. M17: another charCode, 10.
+
+===== M15 chromium build 0
+ core Tests  31 passed (31)
+ mx Tests  1 failed | 28 passed (29)
+   mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+
+===== M16 chromium build 0
+ core Tests  1 failed | 30 passed (31)
+   useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+ mx Tests  29 passed (29)
+
+===== M17 chromium build 0
+ core Tests  12 failed | 19 passed (31)
+   useImplicitSubmission > should submit through a host of useFormActivation without a type at Enter
+   useImplicitSubmission > should press the first submit button in the order of the document, past the buttons of the other types
+   useImplicitSubmission > should submit at Enter with Shift
+   useImplicitSubmission > should submit when a listener stops the propagation of the keys
+   useImplicitSubmission > should submit without a submitter when the host is the one text field of a form without a submit button
+   useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+   useImplicitSubmission > should submit without a submit button beside a native input of the type checkbox
+   useImplicitSubmission > should submit without a submit button beside a native input of the type date
+   useImplicitSubmission > should submit without a submit button beside a native input of the type time
+   useImplicitSubmission > should submit without a submit button beside a native input of the type color
+   useImplicitSubmission > should submit without a submit button beside a native input of the type range
+   useImplicitSubmission > should submit without a submit button beside a native input of the type hidden
+ mx Tests  16 failed | 13 passed (29)
+   mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with no type beside two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with the type submit beside two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with a type that names none beside two fields
+   mx-text-field's Enter in a form > should submit through the first of two submit buttons
+   mx-text-field's Enter in a form > should submit nothing when a listener of the page cancels the button's click
+   mx-text-field's Enter in a form > should submit at Enter with Shift
+   mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+   mx-text-field's Enter in a form > should submit at a keypress of Enter whose charCode is 13
+   mx-text-field's Enter in a form > should submit without a submit button when the form has no other text field
+   mx-text-field's Enter in a form > should submit without a submit button beside a checkbox and a native date input
+
+===== M15 firefox build 0
+ core Tests  31 passed (31)
+ mx Tests  1 failed | 28 passed (29)
+   mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+
+===== M16 firefox build 0
+ core Tests  1 failed | 30 passed (31)
+   useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+ mx Tests  29 passed (29)
+
+===== M17 firefox build 0
+ core Tests  12 failed | 19 passed (31)
+   useImplicitSubmission > should submit through a host of useFormActivation without a type at Enter
+   useImplicitSubmission > should press the first submit button in the order of the document, past the buttons of the other types
+   useImplicitSubmission > should submit at Enter with Shift
+   useImplicitSubmission > should submit when a listener stops the propagation of the keys
+   useImplicitSubmission > should submit without a submitter when the host is the one text field of a form without a submit button
+   useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+   useImplicitSubmission > should submit without a submit button beside a native input of the type checkbox
+   useImplicitSubmission > should submit without a submit button beside a native input of the type date
+   useImplicitSubmission > should submit without a submit button beside a native input of the type time
+   useImplicitSubmission > should submit without a submit button beside a native input of the type color
+   useImplicitSubmission > should submit without a submit button beside a native input of the type range
+   useImplicitSubmission > should submit without a submit button beside a native input of the type hidden
+ mx Tests  16 failed | 13 passed (29)
+   mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with no type beside two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with the type submit beside two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with a type that names none beside two fields
+   mx-text-field's Enter in a form > should submit through the first of two submit buttons
+   mx-text-field's Enter in a form > should submit nothing when a listener of the page cancels the button's click
+   mx-text-field's Enter in a form > should submit at Enter with Shift
+   mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+   mx-text-field's Enter in a form > should submit at a keypress of Enter whose charCode is 13
+   mx-text-field's Enter in a form > should submit without a submit button when the form has no other text field
+   mx-text-field's Enter in a form > should submit without a submit button beside a checkbox and a native date input
+
+===== M15 webkit build 0
+ core Tests  31 passed (31)
+ mx Tests  1 failed | 28 passed (29)
+   mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+
+===== M16 webkit build 0
+ core Tests  1 failed | 30 passed (31)
+   useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+ mx Tests  29 passed (29)
+
+===== M17 webkit build 0
+ core Tests  12 failed | 19 passed (31)
+   useImplicitSubmission > should submit through a host of useFormActivation without a type at Enter
+   useImplicitSubmission > should press the first submit button in the order of the document, past the buttons of the other types
+   useImplicitSubmission > should submit at Enter with Shift
+   useImplicitSubmission > should submit when a listener stops the propagation of the keys
+   useImplicitSubmission > should submit without a submitter when the host is the one text field of a form without a submit button
+   useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+   useImplicitSubmission > should submit without a submit button beside a native input of the type checkbox
+   useImplicitSubmission > should submit without a submit button beside a native input of the type date
+   useImplicitSubmission > should submit without a submit button beside a native input of the type time
+   useImplicitSubmission > should submit without a submit button beside a native input of the type color
+   useImplicitSubmission > should submit without a submit button beside a native input of the type range
+   useImplicitSubmission > should submit without a submit button beside a native input of the type hidden
+ mx Tests  16 failed | 13 passed (29)
+   mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with one field
+   mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with no type beside two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with the type submit beside two fields
+   mx-text-field's Enter in a form > should submit through an mx-button with a type that names none beside two fields
+   mx-text-field's Enter in a form > should submit through the first of two submit buttons
+   mx-text-field's Enter in a form > should submit nothing when a listener of the page cancels the button's click
+   mx-text-field's Enter in a form > should submit at Enter with Shift
+   mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+   mx-text-field's Enter in a form > should submit at a keypress of Enter whose charCode is 13
+   mx-text-field's Enter in a form > should submit without a submit button when the form has no other text field
+   mx-text-field's Enter in a form > should submit without a submit button beside a checkbox and a native date input

@@ -1,6 +1,22 @@
 import { internals, type ControlledElement } from '../element.ts';
 import type { Typeable } from '../traits/typeable.ts';
 
+/** The hosts of `useFormActivation`. */
+const buttons = new WeakSet<Element>();
+
+/**
+ * Tells whether `control` is a submit button of its form. A host of
+ * `useFormActivation` is one unless its `type` is `"button"` or `"reset"`, and
+ * any other control only when its `type` is `"submit"`.
+ *
+ * @internal
+ */
+export function isSubmitButton(control: Element & Partial<Typeable>): boolean {
+  return buttons.has(control)
+    ? control.type !== 'button' && control.type !== 'reset'
+    : control.type === 'submit';
+}
+
 /**
  * Wires outer-form participation for a form-associated button host.
  *
@@ -20,6 +36,11 @@ import type { Typeable } from '../traits/typeable.ts';
  * resets nothing. The form's listener that names the host as the submitter
  * lives only while the submission is requested.
  *
+ * A host whose activation submits the form is also a submit button for
+ * `useImplicitSubmission`, by which Enter in a text field of the form clicks
+ * the first one. The browser's own implicit submission, from a native
+ * `<input>`, looks for native buttons alone and doesn't find the host.
+ *
  * @param host - Form-associated custom-element host. Its optional `type` field
  *   selects the behavior and defaults to `"submit"`.
  * @param target - The host's native button, in its shadow tree.
@@ -30,6 +51,7 @@ export function useFormActivation(
 ): void {
   const innards = internals(host);
 
+  buttons.add(host);
   target.commandForElement = target;
   target.command = '--activate';
 
@@ -40,13 +62,12 @@ export function useFormActivation(
       return;
     }
 
-    const type = host.type ?? 'submit';
-    if (type === 'button') {
+    if (host.type === 'reset') {
+      form.reset();
       return;
     }
 
-    if (type === 'reset') {
-      form.reset();
+    if (!isSubmitButton(host)) {
       return;
     }
 

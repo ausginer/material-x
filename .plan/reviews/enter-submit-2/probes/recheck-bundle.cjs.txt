@@ -1,0 +1,10 @@
+// Bundles two entries as size-limit-preset-rolldown does and compresses them several ways: node bundle.cjs <the worktree> <a label>.
+// It writes the bundles to <this directory>. Build core and material-x first.
+const {createRequire}=require('module');const W=process.argv[2],tag=process.argv[3];const z=require('zlib'),fs=require('fs');
+const r=createRequire(W+'/packages/size-limit-preset-rolldown/package.json');
+(async()=>{const {rolldown}=await import(r.resolve('rolldown'));
+for(const n of ['text-field/text-field','button/button']){const b=await rolldown({input:[W+'/packages/material-x/'+n+'.js'],platform:'neutral'});const o={};
+ for(const minify of [true,false]){const {output}=await b.generate({format:'es',minify});o[minify]=output.map(c=>c.code??'').join('');}
+ const t=o.true;fs.writeFileSync('<this directory>/'+tag+'-'+n.replace('/','_')+'.js',t);fs.writeFileSync('<this directory>/'+tag+'-'+n.replace('/','_')+'.plain.js',o.false);
+ const C=z.constants,br=(q,w=22,m=0)=>z.brotliCompressSync(t,{params:{[C.BROTLI_PARAM_QUALITY]:q,[C.BROTLI_PARAM_LGWIN]:w,[C.BROTLI_PARAM_MODE]:m}}).length;
+ console.log(tag.padEnd(12),n.padEnd(22),'min',Buffer.byteLength(t),'gzip9',z.gzipSync(t,{level:9}).length,'br11',br(11),'br11text',br(11,22,1),'br10',br(10),'br9',br(9),'br6',br(6),'zstd19',z.zstdCompressSync?z.zstdCompressSync(t,{params:{[C.ZSTD_c_compressionLevel]:19}}).length:'-');await b.close();}})();

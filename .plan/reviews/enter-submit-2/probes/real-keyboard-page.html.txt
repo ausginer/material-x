@@ -1,0 +1,11 @@
+<!doctype html><title>k</title><body><script type="module">
+import {ControlledElement} from '/element.js';import {useImplicitSubmission} from '/controllers/useImplicitSubmission.js';
+class F extends ControlledElement{static formAssociated=true;constructor(){super();const i=document.createElement('input');this.attachShadow({mode:'open',delegatesFocus:true}).append(i);useImplicitSubmission(this,i);}}
+customElements.define('x-field',F);
+window.log=[];
+for(const [n,h] of [['native','<input id="native">'],['hook','<x-field id="hook"></x-field>']]){const f=document.createElement('form');f.innerHTML=h+'<button>Go</button>';document.body.append(f);
+ for(const t of ['keydown','keypress'])f.addEventListener(t,e=>{log.push(t+'('+e.key+' keyCode='+e.keyCode+' charCode='+e.charCode+(e.isTrusted?'':' untrusted')+')');if(t==='keypress')queueMicrotask(()=>log.push('microtask'))});
+ f.addEventListener('keypress',()=>log.push('listener 2'));
+ f.addEventListener('click',e=>log.push('click '+e.target.localName));f.addEventListener('submit',e=>{e.preventDefault();log.push('submit by '+(e.submitter?.localName??'nothing'))});}
+window.ready=true;
+</script>

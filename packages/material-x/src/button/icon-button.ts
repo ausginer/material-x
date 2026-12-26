@@ -58,6 +58,7 @@ const IconButtonConstructor: Composed<
  *   element itself, a `<label>`'s or the page's `click()`, is replaced unless a
  *   listener has canceled it, so a capture listener above the element sees it
  *   and then its replacement.
+ *   Enter in an `mx-text-field` of its form aims such a `click` at it too.
  */
 export default class IconButton extends IconButtonConstructor {
   static override formAssociated = true;
