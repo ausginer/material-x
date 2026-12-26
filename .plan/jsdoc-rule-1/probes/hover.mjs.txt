@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+const ts = createRequire(process.argv[2] + '/package.json')('typescript');
+import { readFileSync } from 'node:fs';
+const files = process.argv.slice(3);
+const host = { getScriptFileNames: () => files, getScriptVersion: () => '1', getScriptSnapshot: f => { try { return ts.ScriptSnapshot.fromString(readFileSync(f,'utf8')) } catch { return undefined } },
+ getCurrentDirectory: () => process.cwd(), getCompilationSettings: () => ({ target: 99, module: 99, moduleResolution: 100, allowImportingTsExtensions: true, noEmit: true }), getDefaultLibFileName: o => ts.getDefaultLibFilePath(o), fileExists: ts.sys.fileExists, readFile: ts.sys.readFile };
+const ls = ts.createLanguageService(host);
+console.log('typescript', ts.version);
+const f = files.at(-1); const text = readFileSync(f,'utf8');
+for (const m of text.matchAll(/^new (\w+)\(/gm)) { const q = ls.getQuickInfoAtPosition(f, m.index + 5);
+ console.log('--- hover on new ' + m[1]); console.log(ts.displayPartsToString(q.displayParts)); console.log('DOC:', JSON.stringify(ts.displayPartsToString(q.documentation))); console.log('TAGS:', JSON.stringify((q.tags??[]).map(t => [t.name, ts.displayPartsToString(t.text)]))); }

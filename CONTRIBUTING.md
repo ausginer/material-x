@@ -220,6 +220,7 @@ Governed by [`documentation.md`](.agents/docs/documentation.md) §5. Comments de
 - Check factual claims against the code. When rewriting a comment, follow the [technical English guide](.agents/docs/technical-english.md#keep-the-comments-a-reader-needs).
 - No planning or review bookkeeping — no `D-*`, `F-*`, `I-*`, phase numbers, review names, commit hashes or `.plan` sections. An internal comment may carry one bare decision pointer as an index entry; published JSDoc may not.
 - Do not narrate history: no "used to", "was changed", "replaces", "previously", "this was added because". If a past decision holds reasoning still needed to understand the code, restate **the reason**, not its provenance. If removing the historical reference leaves nothing useful, remove the comment.
+- A JSDoc has an order, and each fact in it has a place: [`documentation.md` §5.4](.agents/docs/documentation.md#54-how-a-jsdoc-is-built) says which.
 - A JSDoc block reaching a published `.d.ts` is consumer documentation: it carries only what a reader outside this repository can act on, and **preconditions the compiler cannot state are load-bearing there** — §1.1 deletes runtime guards on the strength of those sentences existing.
 
 In short: **argue for what is, never about what was.**
@@ -577,3 +578,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-12-22 | Part I, Shadow tree structure | **Added:** a template includes a shared part with an include comment. No document stated how a template takes a part. Record: `repo:RD-208` |
 | 2026-12-22 | Reading one entry of a record | **Changed:** a finding is read with `.scripts/finding.sh`, which starts the same code. The section named `node .scripts/finding.ts`, and that file moved to `.scripts/records/`. Record: `repo:RD-224` |
 | 2026-12-25 | Part I, Shape | **Changed:** at the owner's direction, a second name for a value is also allowed for a read taken out of a hot loop, with a comment that names the loop. **From the decision:** the variables of `@ydinjs/drag` from before the rule no longer stay. The section had two cases, a call's or a getter's result and the state of something that is written later, and its example of a variable that stays was a read that `@ydinjs/drag` takes out of a loop. Record: `repo:RD-206` Q1 |
+| 2026-12-26 | Part I, Comments and JSDoc | **Added:** a pointer to the rule for how a JSDoc is built, which `documentation.md` §5.4 owns. No document stated the rule before. Record: `repo:RD-260` |

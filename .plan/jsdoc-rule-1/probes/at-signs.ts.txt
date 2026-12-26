@@ -1,0 +1,25 @@
+/**
+ * D: indented.
+ *
+ * ```ts
+ * class A {
+ *   @bind
+ *   b() {}
+ * }
+ * ```
+ *
+ * - After.
+ */
+export class Indented { constructor(el: string) {} }
+/**
+ * E: inside a line.
+ *
+ * ```ts
+ * class A { @bind b() {} }
+ * ```
+ *
+ * - After.
+ */
+export class Inline { constructor(el: string) {} }
+new Indented('');
+new Inline('');
