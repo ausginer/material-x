@@ -190,7 +190,7 @@ Scheduled or manual jobs may add the full visual state matrix, dark/contrast the
 | A push to `main` | No, when the queue has run them on the same commit. Otherwise yes |
 | Started by hand, with `gh workflow run verify.yml --ref <branch>` | Yes |
 
-Every other job of the gate runs in each of them. A run with the two engines is a **full run**. A run that `[noci]` reduces to the checks of records and Markdown (`repo:RD-15`) has no tests in a browser.
+Each of these runs also has every other job of the gate except `records`. A run with the two engines is a **full run**. A run that `[noci]` reduces (`repo:RD-15`) isn't in the table: `records` is the only job of the gate that it has, so it has no tests in a browser.
 
 ## Engines in development and in review
 
