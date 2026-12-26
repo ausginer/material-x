@@ -85,9 +85,29 @@ function readDate(
   }
 }
 
+/**
+ * The language, with the tabular Islamic calendar in place of one that `Intl`
+ * has and `Temporal` refuses, such as Chrome's `islamic`.
+ */
+function toSupportedLanguage(language?: string): string {
+  const { calendar, locale } = new Intl.DateTimeFormat(
+    language,
+  ).resolvedOptions();
+  const tag = language ?? locale;
+
+  try {
+    Temporal.Now.plainDateISO().withCalendar(calendar);
+
+    return tag;
+  } catch {
+    return new Intl.Locale(tag, { calendar: 'islamic-tbla' }).toString();
+  }
+}
+
 function createDateLocale(language?: string): DateLocale {
+  const supported = toSupportedLanguage(language);
   const create = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(language, options);
+    new Intl.DateTimeFormat(supported, options);
   const field = create({ year: 'numeric', month: '2-digit', day: '2-digit' });
   const { locale, calendar, numberingSystem } = field.resolvedOptions();
   const full = create({ dateStyle: 'full' });

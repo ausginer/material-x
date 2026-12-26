@@ -37,6 +37,8 @@ Each change below was made alone and restored, and the row that it names failed.
 
 **The Enter key** (DP-47): without the hint in the template, the row fails in Chromium.
 
+**A calendar that `Temporal` refuses** (DP-56): without the other calendar, the picker throws a `RangeError`. With it in the grid alone, the headline says 24 and the grid 23. Both fail in Chromium.
+
 ## The floor in Firefox
 
 **It is 153 and not 139, as `RD-217` property 8 says since its amendment of 2026-12-26.** The calendar reads the first day of the week from `Intl.Locale`'s `getWeekInfo()`, which MDN's browser-compat-data gives to Firefox from 153, and `Temporal` from 139. This unit found it, and the architect ruled that the picker gets no fallback. No Firefox before 153 was tried. Firefox 159 and WebKit 27.2 have the method.

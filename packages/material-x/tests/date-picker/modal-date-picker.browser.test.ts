@@ -304,6 +304,30 @@ describe('mx-modal-date-picker calendars', () => {
     ]).toEqual([name.split(' ').toSorted(), days]);
   });
 
+  it.each(['islamic', 'islamic-rgsa'])(
+    'should count the days alike in each part with the calendar %s (DP-56)',
+    async (calendar) => {
+      const picker = await openPicker({
+        attributes: { ...VALUE, lang: `ar-SA-u-ca-${calendar}-nu-latn` },
+      });
+      const marked =
+        shownDays(picker).findIndex(
+          (day) => day.getAttribute('aria-selected') === 'true',
+        ) + 1;
+
+      expect(/\d+/u.exec(headline(picker))?.[0]).toBe(String(marked));
+
+      if (calendar === 'islamic') {
+        expect(marked).toBe(23);
+      }
+
+      await press(picker, marked + 1);
+      await pressConfirm(picker);
+
+      expect(valueOf(picker)).toBe('2025-08-18');
+    },
+  );
+
   it('should draw the 13 months of a Hebrew leap year (DP-10)', async () => {
     const picker = await openPicker({
       attributes: {
