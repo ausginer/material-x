@@ -1,0 +1,85 @@
+// Copy to packages/material-x/tests/list/review-1122-list.browser.test.ts, and run in packages/material-x:
+//   aube exec just test tests/list/review-1122-list.browser.test.ts
+// What each --md-list-item-* property changes on each of the three list items. It asserts nothing, and writes
+// packages/material-x/zz-review-1122-list-<engine>.txt.
+import { internals } from '@ydinjs/core/element.js';
+import { afterAll, afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-link-item.ts';
+import type ListItem from '../../src/list/list-item.ts';
+
+const lines: string[] = [];
+const settle = async () => {
+  const frame = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 10)); });
+  await frame();
+  for (const item of document.querySelectorAll('mx-list > *')) {
+    for (const a of [...item.getAnimations(), ...internals(item as ListItem).shadowRoot!.getAnimations()]) { a.finish(); }
+  }
+  await frame();
+};
+afterEach(() => { document.body.replaceChildren(); });
+afterAll(async () => { await commands.writeFile('./zz-review-1122-list-' + server.browser + '.txt', lines.join('\n') + '\n'); });
+const SET: Readonly<Record<string, string>> = {
+  '--md-list-item-container-color': 'rgb(1, 2, 3)',
+  '--md-list-item-container-height': '150px',
+  '--md-list-item-container-shape': '7px',
+  '--md-list-item-leading-space': '41px',
+  '--md-list-item-trailing-space': '43px',
+  '--md-list-item-leading-icon-size': '31px',
+  '--md-list-item-trailing-icon-size': '33px',
+};
+const read = (item: HTMLElement) => {
+  const root = internals(item as ListItem).shadowRoot!;
+  const inner = root.querySelector<HTMLElement>('.host');
+  const box = inner && !item.querySelector('[slot=actions]') ? inner : item;
+  const s = getComputedStyle(box);
+  const b = box.getBoundingClientRect();
+  const lead = item.querySelector('[slot=lead]')!;
+  const last = item.querySelector('[slot=actions]') ?? item.querySelector('[slot=trail]')!;
+  const trail = item.querySelector('[slot=trail]')!;
+  return { color: s.backgroundColor, height: b.height, shape: s.borderRadius, leading: lead.getBoundingClientRect().left - b.left, trailing: b.right - last.getBoundingClientRect().right, leadIcon: getComputedStyle(lead).fontSize, trailIcon: getComputedStyle(trail).fontSize } as Record<string, string | number>;
+};
+const LINES = { one: '', two: '<span slot="support">S</span>', three: '<span slot="support">S</span><span slot="overline">O</span>' };
+for (const tag of ['mx-list-item', 'mx-list-button-item', 'mx-list-link-item'])
+  for (const [n, extra] of Object.entries(LINES))
+    for (const actions of ['', '<button slot="actions">A</button>'])
+      for (const attr of tag === 'mx-list-item' ? [''] : ['', 'selected', 'disabled'])
+        for (const icon of ['mx-icon', 'span data-icon']) {
+          it([tag, n, actions, attr, icon].join(), async () => {
+            const end = icon.split(' ')[0];
+            document.body.innerHTML = '<mx-list><' + tag + ' ' + attr + (tag === 'mx-list-link-item' ? ' href="#a"' : '') + '><' + icon + ' slot="lead">x</' + end + '>Label' + extra + '<' + icon + ' slot="trail">x</' + end + '>' + actions + '</' + tag + '></mx-list>';
+            const item = document.querySelector<HTMLElement>(tag)!;
+            await settle();
+            const base = read(item);
+            const out: string[] = [];
+            for (const [name, value] of Object.entries(SET)) {
+              item.style.setProperty(name, value);
+              await settle();
+              const now = read(item);
+              out.push(name.slice(15) + ': ' + (Object.keys(now).filter((k) => now[k] !== base[k]).map((k) => k + ' ' + String(base[k]) + ' -> ' + String(now[k])).join(', ') || 'NOTHING'));
+              item.style.removeProperty(name);
+              await settle();
+            }
+            lines.push([server.browser, tag, n + ' line', actions ? 'actions' : 'no actions', attr || '-', icon].join(' | ') + '\n    ' + out.join('\n    '));
+          });
+        }
+for (const tag of ['mx-list-item', 'mx-list-button-item', 'mx-list-link-item'])
+  it(tag + ' corners', async () => {
+    document.body.innerHTML = '<mx-list><' + tag + (tag === 'mx-list-link-item' ? ' href="#a"' : '') + '>Label</' + tag + '></mx-list>';
+    const item = document.querySelector<HTMLElement>(tag)!;
+    const box = () => getComputedStyle(internals(item as ListItem).shadowRoot!.querySelector('.host') ?? item).borderRadius;
+    for (const v of ['7px', '7px 9px', '0', '50%']) {
+      item.style.setProperty('--md-list-item-container-shape', v);
+      await settle();
+      const rest = box();
+      await userEvent.hover(item);
+      await settle();
+      const hovered = box();
+      lines.push([server.browser, tag, 'shape ' + v, 'at rest ' + rest, 'hovered ' + hovered].join(' | '));
+      await userEvent.unhover(item);
+    }
+  });

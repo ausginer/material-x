@@ -1,0 +1,16 @@
+# The implementer, 2026-12-25, on Linux, at 3b12349b3, which is main, with probes/unnamed-manifest.ts.txt.
+# "Without the test of the name" is packageIn in packages/vite-traits-plugin/src/composition/declarations.ts with
+# `return { dir, name: name ?? '', exports };` in place of `return name ? { dir, name, exports } : null;`.
+# "array" is `readonly string[]` in the .d.ts and a call in the .js. It has to build, with the statics merged.
+# "tuple" is `readonly [string]` in the .d.ts and an array in the .js. It has to fail with static-kind, at the .d.ts.
+# Each is read in rolldown, tsdown and Vite's build, with types before default in exports and after it.
+
+### main
+12 rows pass, of 12.
+
+### Without the test of the name
+12 rows fail, of 12.
+array, in the three builds and in both orders
+  trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/lib/dist/index.js:2:21
+tuple, in the three builds and in both orders
+  builds, with no message: ["base","named"]

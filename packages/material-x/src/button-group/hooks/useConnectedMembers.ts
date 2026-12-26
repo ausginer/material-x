@@ -14,7 +14,8 @@ import {
  * one without `hidden` that they are its ends. The ends read no style, so a
  * member that a page's style alone hides or shows doesn't move them.
  *
- * @param onUpdate - Runs after each read of the slot, once the ends are given.
+ * @param onUpdate - Runs after each read of the slot and each change that a
+ * member reports, once the ends are given.
  */
 export function useConnectedMembers(
   host: ButtonGroupCore,
@@ -35,24 +36,17 @@ export function useConnectedMembers(
     }
   };
 
-  // It observes the members alone, for the group's whole life, so a
-  // member's `hidden` that changes while the group is out is heard.
-  const observer = new MutationObserver(markEnds);
+  const settle = () => {
+    markEnds();
+    onUpdate();
+  };
 
   const members = useButtonGroupMembers(host, slot, {
-    update(current) {
-      observer.disconnect();
-
-      for (const member of current) {
-        observer.observe(member, { attributeFilter: ['hidden'] });
-      }
-
-      markEnds();
-      onUpdate();
-    },
+    update: settle,
+    change: settle,
     // A member that joins after the last one gets its end in the task that
     // inserts it, so its first frame has its final corners. The read that
-    // the join queues observes it and moves the tab stop.
+    // the join queues moves the tab stop.
     append(member) {
       if (!member.hidden) {
         if (last) {

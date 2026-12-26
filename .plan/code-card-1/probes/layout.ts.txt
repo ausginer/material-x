@@ -1,0 +1,67 @@
+/**
+ * The layouts of the code card's preview, on the built site: the label laid over
+ * the well, as in the pictures that the owner chose from, and the label in the
+ * flow above the well. Reads the boxes and the background in one engine.
+ * node layout.mts <engine> <output directory>
+ */
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, join } from 'node:path';
+import * as pw from '/workspaces/worktrees/o/node_modules/playwright/index.mjs';
+const [engine, out] = process.argv.slice(2) as [string, string];
+const root = '/workspaces/worktrees/o/packages/site/dist';
+const types: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
+const base = /href="(\/[^"]*?)_astro/.exec(await readFile(root + '/index.html', 'utf8'))?.[1] ?? '/';
+const server = createServer(async (q, r) => {
+  let u = decodeURIComponent(q.url!.split('?')[0]!);
+  if (u.startsWith(base)) u = '/' + u.slice(base.length);
+  if (u.endsWith('/')) u += 'index.html';
+  try { const d = await readFile(join(root, u)); r.writeHead(200, { 'content-type': types[extname(u)] ?? 'application/octet-stream' }); r.end(d); }
+  catch { r.writeHead(404); r.end(); }
+}).listen(0);
+await new Promise((r) => server.once('listening', r));
+const port = (server.address() as { port: number }).port;
+const dots = 'background-image:radial-gradient(var(--md-sys-color-outline-variant) 1px,transparent 1px);background-size:16px 16px;border-radius:0 0 28px 28px;';
+const CSS: Record<string, string> = {
+  now: 'x{}',
+  over: '.code-renders{' + dots + 'justify-content:center;min-block-size:120px;padding:40px 24px 32px;box-sizing:border-box;position:relative}.code-well{justify-content:center}.code-renders>span{position:absolute;inset-block-start:10px;inset-inline-start:24px;font-size:12px;padding:0 6px;margin-inline-start:-6px;background:var(--md-sys-color-surface-container)}',
+  flow: '.code-renders{' + dots + 'display:grid;grid-template-columns:minmax(0,1fr);justify-content:normal;gap:16px;padding:12px 24px 36px}.code-well{justify-content:center}.code-renders>span{justify-self:start;font-size:var(--md-sys-typescale-label-medium-size);line-height:var(--md-sys-typescale-label-medium-line-height);padding-inline:6px;margin-inline-start:-6px;background:var(--md-sys-color-surface-container)}',
+};
+const browser = await (pw as any)[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const read = async (name: string, path: string, width: number, css: string, context: object, rootSize = '') => {
+  const c = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 1.5, colorScheme: 'light', ...context });
+  await c.route((u: URL) => u.hostname !== '127.0.0.1', (r: any) => r.abort());
+  const p = await c.newPage();
+  await p.goto('http://127.0.0.1:' + port + base + path);
+  await p.waitForFunction(() => customElements.get('mx-button') && customElements.get('mx-tabs') && !document.documentElement.hasAttribute('data-fonts') && document.fonts.status === 'loaded');
+  await p.addStyleTag({ content: CSS[css]! + (rootSize && '.code-renders>span,.code-well{font-size:' + rootSize + '!important;line-height:1.5!important}') });
+  if (css !== 'now') await p.evaluate(() => { document.querySelector('.code-renders>span')!.textContent = 'Preview'; });
+  await p.waitForTimeout(500);
+  const r = await p.evaluate(() => {
+    const area = document.querySelector('.code-renders')!, a = area.getBoundingClientRect();
+    const range = document.createRange(); range.selectNodeContents(area.querySelector('span')!);
+    const l = range.getBoundingClientRect();
+    const items = [...area.querySelectorAll('.code-well > *')].map((e) => (e.shadowRoot?.querySelector('[part~=impl],.host') ?? e).getBoundingClientRect());
+    const round = Math.round;
+    const bar = document.querySelector('.recolour')?.getBoundingClientRect();
+    return {
+      card: round(area.parentElement!.getBoundingClientRect().height), area: [round(a.width), round(a.height)],
+      label: [round(l.left - a.left), round(l.top - a.top), round(l.bottom - a.top)],
+      covers: items.some((i) => i.top < l.bottom && i.bottom > l.top && i.left < l.right && i.right > l.left),
+      rows: [...new Set(items.map((i) => round(i.top - a.top)))],
+      offCenter: round((Math.min(...items.map((i) => i.left)) + Math.max(...items.map((i) => i.right))) / 2 - (a.left + a.right) / 2),
+      below: round(a.bottom - Math.max(...items.map((i) => i.bottom))),
+      image: getComputedStyle(area).backgroundImage.slice(0, 48), scrolls: document.documentElement.scrollWidth > innerWidth,
+      bar: bar ? round(bar.bottom + scrollY) : undefined,
+      forced: matchMedia('(forced-colors: active)').matches,
+    };
+  });
+  console.log(engine, name, css, JSON.stringify(r));
+  if (out) await p.locator('.code-card:has(.code-renders)').screenshot({ path: out + '/' + engine + '-' + name + '-' + css + '.png' });
+  await c.close();
+};
+for (const css of Object.keys(CSS)) for (const [path, page] of [['', 'home'], ['get-started/', 'start']] as const)
+  for (const width of [320, 840, 1280]) await read(page + width, path, width, css, {});
+for (const css of ['over', 'flow']) await read('start320-text200', 'get-started/', 320, css, {}, '24px');
+for (const colorScheme of ['light', 'dark']) await read('start320-forced-' + colorScheme, 'get-started/', 320, 'flow', { forcedColors: 'active', colorScheme });
+await browser.close(); server.close();

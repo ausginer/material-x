@@ -1,0 +1,18 @@
+
+import { launch, open, serveSite } from './lib.mts';
+const [e] = process.argv.slice(2) as [string]; const b = await launch(e), s = await serveSite('$S/unit-dist');
+for (const [n, path] of [['home', ''], ['start', 'get-started/']] as const) for (const width of [320, 840, 1280]) {
+  const p = await open(b, s, path, { viewport: { width, height: 900 }, deviceScaleFactor: 2 });
+  const r = await p.evaluate(async () => {
+    const span = document.querySelector<HTMLElement>('.code-preview > span')!; const g = getComputedStyle(span); span.style.cssText = 'font-size:' + 2 * parseFloat(g.fontSize) + 'px;line-height:' + 2 * parseFloat(g.lineHeight) + 'px';
+    const items = [...document.querySelectorAll('.code-well > *')].map((x) => x.shadowRoot!.querySelector<HTMLElement>('[part="impl"]')!);
+    const before = items.map((i) => getComputedStyle(i).fontSize);
+    for (const i of items) { const c = getComputedStyle(i); i.style.setProperty('font-size', 2 * parseFloat(c.fontSize) + 'px', 'important'); i.style.setProperty('line-height', 2 * parseFloat(c.lineHeight) + 'px', 'important'); }
+    await new Promise((q) => setTimeout(q, 600));
+    const a = document.querySelector('.code-preview')!.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(span); const l = rg.getBoundingClientRect();
+    const bx = items.map((i) => i.getBoundingClientRect()); const lines = Map.groupBy(bx, (q) => Math.round(q.top + q.height / 2));
+    return JSON.stringify({ font: [before, items.map((i) => getComputedStyle(i).fontSize)], label: [l.top - a.top, l.bottom - a.top], tops: bx.map((q) => +(q.top - a.top).toFixed(1)), heights: bx.map((q) => q.height), widths: bx.map((q) => Math.round(q.width)), off: [...lines.values()].map((q) => +((Math.min(...q.map((x) => x.left)) + Math.max(...q.map((x) => x.right)) - a.left - a.right) / 2).toFixed(2)), inside: bx.every((q) => q.left >= a.left && q.right <= a.right && q.bottom <= a.bottom && q.top > l.bottom), scrolls: document.documentElement.scrollWidth > innerWidth }); });
+  console.log(e, n, width, r);
+  if (width === 320) await p.locator('.code-card:has(.code-preview)').screenshot({ path: '$S/shots/t200-' + e + '-' + n + '.png' });
+  await p.context().close(); }
+await b.close(); await s.close(); process.exit(0);

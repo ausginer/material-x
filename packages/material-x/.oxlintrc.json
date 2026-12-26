@@ -12,7 +12,7 @@
       "rules": {
         "ydin/host-first": "error",
         "ydin/no-alias": "error",
-        "ydin/no-mutation-observer": "off",
+        "ydin/no-mutation-observer": "error",
         "ydin/no-use-this": "error"
       }
     },

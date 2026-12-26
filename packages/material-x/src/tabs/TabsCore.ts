@@ -26,7 +26,10 @@ export function useTabsCore(
 
 /** What a container does when its items or their selection change. */
 export type TabsCallbacks = Readonly<{
-  /** Runs after each read of the items, and each change of a selection. */
+  /**
+   * Runs after each read of the items, and each time an item reports a change
+   * of its `selected` or its `hidden`.
+   */
   update?: (items: readonly TabItem[]) => void;
 }>;
 
@@ -51,19 +54,29 @@ export function useTabsBehavior(
   // The item whose indicator was drawn last, while it is an item: the place
   // that the next selected item's indicator moves from.
   let shown: TabItem | undefined;
+  // The items that were selected when the container last looked at them. An item
+  // reports its `hidden` too, and only this tells that from a new selection.
+  const selected = new WeakSet<TabItem>();
 
-  const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(host, {
-    slot: '.bar > slot',
-    isItem: (element): element is TabItem => context.has(element),
-    getCurrent: (current) => current.find((item) => item.selected),
-    getAxis: () => 'horizontal',
-    // The controller reads the slot apart from the container, so an item may
-    // not be joined yet, or be held by another container since. `giveTo` then
-    // gives nothing.
-    applyTabStop(item, tabStop) {
-      items.giveTo(item, { tabStop });
+  const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(
+    host,
+    () => items.get(),
+    {
+      getCurrent: (current) => current.find((item) => item.selected),
+      getAxis: () => 'horizontal',
+      applyTabStop(item, tabStop) {
+        items.giveTo(item, { tabStop });
+      },
     },
-  });
+  );
+
+  const look = (item: TabItem) => {
+    if (item.selected) {
+      selected.add(item);
+    } else {
+      selected.delete(item);
+    }
+  };
 
   // Scrolls the bar along its inline axis, and nothing else, until the item
   // is wholly in view. Chromium and WebKit round a scroll position to whole
@@ -87,7 +100,7 @@ export function useTabsBehavior(
   };
 
   const change = (item: TabItem) => {
-    if (item.selected) {
+    if (item.selected && !selected.has(item)) {
       if (shown && shown !== item) {
         items
           .actionsOf(item)
@@ -98,6 +111,7 @@ export function useTabsBehavior(
       reveal(item);
     }
 
+    look(item);
     updateTabStop();
     update?.(items.get());
   };
@@ -108,7 +122,10 @@ export function useTabsBehavior(
     context,
     {
       change,
+      append: look,
       update(current) {
+        current.forEach(look);
+
         if (!shown || !current.includes(shown)) {
           shown = current.find((item) => item.selected);
         }

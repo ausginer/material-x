@@ -16,10 +16,15 @@ import type { Schemes } from '../../src/theme/schemes.ts';
 import { schemeKey, THEME_KEY } from '../../src/theme/seeds.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
+  CHOOSES_DARK,
+  CHOOSES_LIGHT,
   DIST,
   ENGINE,
   openPicker,
+  pressSchemeButton,
   readBuiltFile,
+  readSchemeButton,
+  type SchemeButton,
   waitForChrome,
 } from '../support/site.ts';
 import { refuseOtherOrigins } from '../support/snapshot.ts';
@@ -171,11 +176,11 @@ type Restored = Readonly<{
   scheme: string;
   /** How many `--md-sys-color-` properties the root's style sets. */
   inlineRoles: number;
-  topSwitch: boolean;
+  button: SchemeButton;
 }>;
 
-function readRestored(page: Page): Promise<Restored> {
-  return page.evaluate(() => {
+async function readRestored(page: Page): Promise<Restored> {
+  const restored = await page.evaluate(() => {
     const root = document.documentElement;
 
     return {
@@ -185,11 +190,10 @@ function readRestored(page: Page): Promise<Restored> {
       inlineRoles: [...root.style].filter((name) =>
         name.startsWith('--md-sys-color-'),
       ).length,
-      topSwitch: document.querySelector<
-        HTMLElementTagNameMap['mx-switch-icon-button']
-      >('mx-switch-icon-button.scheme')!.checked,
     };
   });
+
+  return { ...restored, button: await readSchemeButton(page) };
 }
 
 type Controls = Readonly<{
@@ -291,7 +295,7 @@ describe.runIf(ENGINE === 'chromium')(
             surface: pickedSurface('coral', 'vibrant', true),
             scheme: 'dark',
             inlineRoles: data.roles.length,
-            topSwitch: true,
+            button: CHOOSES_LIGHT,
           });
           await expect(readAllControls(page, controls)).resolves.toEqual(
             controls.map(() => CORAL_DARK),
@@ -318,7 +322,7 @@ describe.runIf(ENGINE === 'chromium')(
             surface: toRGB(theme.schemes.light.surface),
             scheme: 'light dark',
             inlineRoles: 0,
-            topSwitch: false,
+            button: CHOOSES_DARK,
           });
           await expect(readAllControls(page, controls)).resolves.toEqual(
             controls.map(() => STARTING),
@@ -350,7 +354,7 @@ describe.runIf(ENGINE === 'chromium')(
             surface: pickedSurface('coral', 'vibrant', true),
             scheme: 'dark',
             inlineRoles: data.roles.length,
-            topSwitch: true,
+            button: CHOOSES_LIGHT,
           });
           await expect(readPageRequests(page, requests)).resolves.toEqual([]);
         } finally {
@@ -368,7 +372,7 @@ describe.runIf(ENGINE === 'chromium')(
         await page.locator('#picker input[value="coral"]').click();
         await page.locator('#picker mx-switch-button[value="vibrant"]').click();
         await page.keyboard.press('Escape');
-        await page.locator('mx-switch-icon-button.scheme').click();
+        await pressSchemeButton(page);
         await leaveAndReturn(page, '', (second) => {
           // From the step back on, each request of the context counts, apart
           // from the browser's request for the page's icon (`readPageRequests`).
@@ -383,7 +387,7 @@ describe.runIf(ENGINE === 'chromium')(
           surface: pickedSurface('coral', 'vibrant', true),
           scheme: 'dark',
           inlineRoles: data.roles.length,
-          topSwitch: true,
+          button: CHOOSES_LIGHT,
         });
         await expect(
           readAllControls(page, ['#picker', '.recolour']),
@@ -417,7 +421,7 @@ describe.runIf(ENGINE === 'chromium')(
           surface: toRGB(theme.schemes.light.surface),
           scheme: 'light dark',
           inlineRoles: 0,
-          topSwitch: false,
+          button: CHOOSES_DARK,
         });
         await expect(
           readAllControls(page, ['#picker', '.recolour']),

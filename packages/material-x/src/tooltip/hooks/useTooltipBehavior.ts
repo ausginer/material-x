@@ -245,6 +245,7 @@ export function useTooltipBehavior(
   // writer is a tooltip that the anchor has just left: when this tooltip has
   // described the anchor first, that one takes the list for the page's and
   // removes the mark, and `describe` sets it again.
+  // oxlint-disable-next-line ydin/no-mutation-observer -- nothing else reports the page's writes on the anchor
   const anchorObserver = new MutationObserver(() => {
     readPageWrite();
     describe();

@@ -1,0 +1,40 @@
+// Copy to packages/material-x/tests/progress-indicator/zz-interleaved.browser.test.ts, with a hooks/useArcShape.ts that calls the version that
+// globalThis.__shape names. It ends in an error, whose message is the reading: ms of one task that changes 100 wavy indicators,
+// in rounds that take each version in turn, on indicators of its own, in the same page.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator } from './circle.ts';
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+const VERSIONS = ['base', 'head', 'arch'];
+const ROUNDS = 6;
+it('interleaved cost', { timeout: 560000 }, async () => {
+  const out: unknown[] = [];
+  for (let round = 0; round < ROUNDS; round++)
+    for (let v = 0; v < VERSIONS.length; v++) {
+      const version = VERSIONS[(v + round) % VERSIONS.length]!;
+      (globalThis as any).__shape = version;
+      const all = Array.from({ length: 100 }, () => createIndicator({ value: '0.5', wavy: '' }, 48));
+      await wait(300);
+      for (const [gap, count] of [[700, 8], [50, 16]] as const) {
+        const times: number[] = []; let last = 0; let widest = 0;
+        for (let i = 0; i < count + 2; i++) {
+          await wait(gap); await nextFrame();
+          const start = performance.now();
+          if (i) widest = Math.max(widest, start - last);
+          for (const x of all) x.setAttribute('value', i % 2 ? '0.5' : '0.97');
+          const end = performance.now(); last = start;
+          if (i > 1) times.push(end - start);
+        }
+        out.push([round, version, gap === 700 ? 'rest' : 'turn', widest, times]);
+      }
+      for (const x of all) x.parentElement!.remove();
+      await wait(200);
+    }
+  throw new Error('COST' + JSON.stringify(out) + 'END');
+});
+
+// The hooks/useArcShape.ts that it needs, beside the versions as v-head.ts, v-base.ts, v-arch.ts and v-first.ts. v-first.ts has BOX, RADIUS and AMPLITUDE inlined.
+// The chromium and webkit readings have ROUNDS = 3.
+// import * as head from './v-head.ts'; import * as base from './v-base.ts'; import * as arch from './v-arch.ts'; import * as first from './v-first.ts';
+// const all: any = { head, base, arch, first };
+// export const useArcShape = (h: any, a: any) => all[(globalThis as any).__shape ?? 'head'].useArcShape(h, a);

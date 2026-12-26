@@ -36,6 +36,7 @@ import '../src/navigation/navigation-rail.ts';
 import '../src/progress-indicator/circular-progress-indicator.ts';
 import '../src/progress-indicator/linear-progress-indicator.ts';
 import '../src/radio/radio.ts';
+import '../src/search/search-view.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
 import '../src/slider/slider.ts';
@@ -64,7 +65,7 @@ const KEEPS_TIME = new Set([
 ]);
 
 /** The package's `@keyframes` that set only properties that keep their time. */
-const KEEPING_KEYFRAMES = new Set(['menu-fade']);
+const KEEPING_KEYFRAMES = new Set(['menu-fade', 'fade-in']);
 
 /** Whether a reading's key, `<node> <property>` or `<node> @<keyframes>`, is motion. */
 function isMotion(key: string): boolean {
@@ -189,6 +190,12 @@ async function openSnackbar(element: HTMLElement): Promise<void> {
 /** Opens a dialog, which starts its fade. */
 async function openDialog(element: HTMLElement): Promise<void> {
   (element as HTMLElementTagNameMap['mx-dialog']).showModal();
+  await nextFrame();
+}
+
+/** Opens a search view, which starts its motion. */
+async function openSearchView(element: HTMLElement): Promise<void> {
+  (element as HTMLElementTagNameMap['mx-search-view']).showModal();
   await nextFrame();
 }
 
@@ -355,6 +362,21 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-menu><mx-menu-item>A</mx-menu-item></mx-menu>'),
     expects: 'scale',
   },
+  // An open view has the animations of its entry, and a closed one those of
+  // its exit.
+  ...['', ' layout="docked"'].flatMap((layout): Case[] => [
+    {
+      name: `mx-search-view${layout}, open`,
+      mount: () => mount(`<mx-search-view${layout}></mx-search-view>`),
+      act: openSearchView,
+      expects: '@header-widen',
+    },
+    {
+      name: `mx-search-view${layout}, closed`,
+      mount: () => mount(`<mx-search-view${layout}></mx-search-view>`),
+      expects: '@header-narrow',
+    },
+  ]),
   {
     name: 'mx-navigation-item, selected',
     mount: () =>

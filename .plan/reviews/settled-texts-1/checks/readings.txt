@@ -1,0 +1,17 @@
+# The reviewer, 2026-12-25, on Linux, in Node, in a scratch worktree at 0d4d20fcb with core and the plugins built there.
+
+### just test-build-plugins
+vite-traits-plugin          21 files, 926 rows pass, of 926
+vite-custom-element-assets   4 files,  75 rows pass, of 75
+macros                       5 files, 304 rows pass, of 304
+
+### .plan/trait-keys-1/probes/unnamed-manifest.ts.txt, in rolldown, tsdown and Vite's build
+As the source is                                          12 rows pass, of 12
+packageIn without the test of the name                    12 rows fail, of 12
+  array: static-kind, Base.names has a value whose kind can't be read, at .../lib/dist/index.js:2:21
+  tuple: builds, ['base', 'named']
+The source as it is, and lib/dist/package.json has a name 12 rows fail, of 12, in the same two ways
+
+### probes/left-out-member.ts.txt, in rolldown, tsdown and Vite's build
+The component defines the trait's only member, and its module binds the name that the member reads:
+trait-binding-shadowed in the three builds (3 rows pass, of 3)

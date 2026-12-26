@@ -130,13 +130,6 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
     }
   };
 
-  const state = new MutationObserver(update);
-
-  // A static item has no disabled state.
-  if (control !== host) {
-    state.observe(host, { attributeFilter: ['disabled'] });
-  }
-
   // The anchor is in the item's shadow tree, so no one else writes it.
   const link = control instanceof HTMLAnchorElement;
 
@@ -157,7 +150,6 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
         control.removeAttribute('draggable');
       }
 
-      state.disconnect();
       handle = null;
     },
     handle: () => handle,

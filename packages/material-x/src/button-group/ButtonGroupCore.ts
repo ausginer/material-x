@@ -78,7 +78,7 @@ export function useButtonGroupCore(
  * Finds the group's members among the elements assigned to `slot`, and gives
  * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
  * joins and on each change. `callbacks` are those of `useChildren`: a member
- * reports the changes of its press.
+ * reports the changes of its press, its `hidden` and its `disabled`.
  */
 export function useButtonGroupMembers(
   host: ButtonGroupCore,

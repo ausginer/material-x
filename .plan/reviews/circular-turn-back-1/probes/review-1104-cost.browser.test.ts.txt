@@ -1,0 +1,29 @@
+// Copy to packages/material-x/tests/progress-indicator/review-1104-cost.browser.test.ts. It ends in an error, whose message is the reading:
+// the median and the range, in ms, of one task that changes the shape of 1, 10 or 100 wavy indicators, by the state before it and by its direction.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator } from './circle.ts';
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+it('cost of a change', { timeout: 200000 }, async () => {
+  const out: string[] = [];
+  for (const count of [1, 10, 100]) {
+    const all = Array.from({ length: count }, () => createIndicator({ value: '0.5', wavy: '' }, 48));
+    await wait(300);
+    for (const gap of [700, 50]) {
+      const times: Record<string, number[]> = { 'to the ring': [], 'to the wave': [] };
+      for (let i = 0; i < 24; i++) {
+        await wait(gap); await nextFrame();
+        const start = performance.now();
+        for (const x of all) x.setAttribute('value', i % 2 ? '0.5' : '0.97');
+        const t = performance.now() - start;
+        if (i > 1) times[i % 2 ? 'to the wave' : 'to the ring']!.push(t);
+      }
+      for (const [way, list] of Object.entries(times)) {
+        const s = list.toSorted((a, b) => a - b);
+        out.push(count + ' indicators, ' + (gap === 700 ? 'from rest' : 'during a change') + ', ' + way + ': median ' + s[Math.floor(s.length / 2)]!.toFixed(1) + ', ' + s[0]!.toFixed(1) + ' to ' + s.at(-1)!.toFixed(1));
+      }
+    }
+    for (const x of all) x.parentElement!.remove();
+  }
+  throw new Error('COST\n' + out.join('\n') + '\nEND');
+});

@@ -23,6 +23,9 @@ import {
 } from './controls.ts';
 import pickerCSS from './picker.styles.css?inline';
 
+/** The CSS that `motion.ts` renders, which `astro.config.ts` puts here. */
+declare const PICKER_MOTION_CSS: string;
+
 type StoredTheme = Selection &
   Readonly<{ version: string; colors: Readonly<Record<string, ColorPair>> }>;
 
@@ -78,7 +81,7 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
   // The styles come with this module, so a page that isn't recoloured has
   // none of them (`repo:RD-170` property 4).
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync(shapeCSS + controlsCSS + pickerCSS);
+  sheet.replaceSync(shapeCSS + controlsCSS + PICKER_MOTION_CSS + pickerCSS);
   document.adoptedStyleSheets.push(sheet);
 
   const { dataset, style } = document.documentElement;
