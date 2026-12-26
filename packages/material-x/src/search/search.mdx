@@ -163,6 +163,8 @@ The `lead` and `trail` slots take the header's actions: a search icon, or a back
 
 <Source code={closeSnippet} language="js" />
 
+- A view that the page moves or removes while it is open, alone or with an element around it, closes at once and fires `close`. The text stays. Focus may then not return to the element that had it, so a page that needs it back calls `close()` first. A view that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does.
+
 ## Accessibility
 
 - **The bar** is a button with `aria-haspopup="dialog"`, named by its hinted text, or by its own `aria-label` or `aria-labelledby`. Give each keyboard shortcut that the page's handler takes as `aria-keyshortcuts` on the bar, and hide its hint in `trail` with `aria-hidden`.

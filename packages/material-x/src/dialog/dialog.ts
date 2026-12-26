@@ -29,6 +29,7 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { focusDialog } from '../core/utils/focusDialog.ts';
+import { useCloseOnRemoval } from '../core/utils/useCloseOnRemoval.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
@@ -79,6 +80,12 @@ const DialogConstructor: Composed<
  * `requestClose()` was given, and `""` after a close request or a `close()`
  * without one. A `<form method="dialog">` in the dialog doesn't close it: its
  * buttons call `close(value)`.
+ *
+ * A dialog that the page moves or removes while it is open, alone or with an
+ * element around it, closes and fires `close`. Focus may then not return to
+ * the element that had it, so a page that needs it back calls `close()` first.
+ * A dialog that `moveBefore()` moves stays open where the browser keeps it
+ * modal, as Chrome does.
  *
  * In Safari before 27.3, Escape in an open menu or an open select in the
  * dialog closes the dialog too.
@@ -170,6 +177,7 @@ export default class Dialog extends DialogConstructor {
     });
 
     useDialogEvents(this, this.#dialog);
+    useCloseOnRemoval(this, this.#dialog);
 
     // The full-screen header takes its on-scroll colour while the content is
     // scrolled from its start. Each opening reads the position again, because
