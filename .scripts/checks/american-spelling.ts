@@ -44,6 +44,7 @@ const MANIFEST = 'packages/material-x/custom-elements.json';
  * matches anywhere in a word, as in _recoloured_ and _unlabelled_.
  */
 const SPELLINGS: ReadonlyArray<readonly [british: RegExp, american: string]> = [
+  // Before the rule for _-ise_, which then makes _colorize_ of _colourise_.
   [/(behavi|col|fav|flav|hon|neighb)our/u, '$1or'],
   [/centred/u, 'centered'],
   [/centring/u, 'centering'],
@@ -54,13 +55,14 @@ const SPELLINGS: ReadonlyArray<readonly [british: RegExp, american: string]> = [
     '$1',
   ],
   [
-    /(custom|emphas|final|general|initial|local|material|maxim|minim|normal|optim|organ|priorit|recogn|serial|special|stabil|standard|summar|synchron|util|visual)is(?=able|ation|e|ing)/u,
+    /(color|custom|emphas|final|general|initial|local|material|maxim|minim|normal|optim|organ|priorit|recogn|serial|special|stabil|standard|summar|synchron|util|visual)is(?=able|ation|e|ing)/u,
     '$1iz',
   ],
   // The plural of _analysis_ is _analyses_ in both.
   [/analys(?=ed|e$|ing)/u, 'analyz'],
   [/artefact/u, 'artifact'],
-  [/catalogue/u, 'catalog'],
+  // Keeps the ending of _catalogued_.
+  [/catalogu(?:e(?!d))?/u, 'catalog'],
   [/defence/u, 'defense'],
   [/fulfil(?!l)/u, 'fulfill'],
   [/grey/u, 'gray'],
@@ -72,19 +74,23 @@ const SPELLINGS: ReadonlyArray<readonly [british: RegExp, american: string]> = [
 /**
  * What isn't a word of ours: an escape sequence, whose letter would join the
  * word after it; `aria-labelledby` and the DOM's names that are made from it;
- * and Material's token `md.ref.palette.grey-variant0`.
+ * and the names with _grey_ of Material's token store, such as
+ * `md.ref.palette.grey50` and `md.ref.palette.grey-variant0`.
  */
-const IGNORED = /\\.|labelledby|grey-variant/giu;
+const IGNORED = /\\.|labelledby|md\.ref\.palette\.grey(?:-variant)?\d+/giu;
 
 /** A word of a text or of an identifier, such as _seed_ and _Color_ of `seedColor`. */
 const WORD = /[A-Z]+(?![a-z])|[A-Z]?[a-z]+/gu;
 
-/** The tracked files of the sources, relative to the root. */
-async function listSources(root: string): Promise<readonly string[]> {
+/** The tracked files of the sources that `option` selects, relative to the root. */
+async function listFiles(
+  root: string,
+  option: '--cached' | '--deleted',
+): Promise<readonly string[]> {
   const output = await new Promise<string>((resolve, reject) => {
     execFile(
       'git',
-      ['ls-files', '-z', '--', ...SOURCES],
+      ['ls-files', '-z', option, '--', ...SOURCES],
       { cwd: root },
       (error, stdout) => {
         if (error) {
@@ -97,6 +103,19 @@ async function listSources(root: string): Promise<readonly string[]> {
   });
 
   return output.split('\0').filter((path) => path !== '');
+}
+
+/**
+ * The tracked files of the sources that exist. Git also lists a deleted file
+ * until its deletion is staged.
+ */
+async function listSources(root: string): Promise<readonly string[]> {
+  const [tracked, deleted] = await Promise.all([
+    listFiles(root, '--cached'),
+    listFiles(root, '--deleted'),
+  ]);
+
+  return tracked.filter((path) => !deleted.includes(path));
 }
 
 /** Each British word of `text`, with its American form in lower case. */

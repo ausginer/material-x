@@ -110,9 +110,12 @@ describe('checkAmericanSpelling', () => {
     ['behaviour', 'behavior'],
     ['cancelling', 'canceling'],
     ['catalogue', 'catalog'],
+    ['catalogued', 'cataloged'],
+    ['cataloguing', 'cataloging'],
     ['centred', 'centered'],
     ['centres', 'centers'],
     ['centring', 'centering'],
+    ['colourise', 'colorize'],
     ['defence', 'defense'],
     ['favourite', 'favorite'],
     ['fulfil', 'fulfill'],
@@ -144,13 +147,31 @@ describe('checkAmericanSpelling', () => {
     expect(await checkAmericanSpelling(root)).toEqual([]);
   });
 
-  it("should pass aria-labelledby, the DOM's names that are made from it and Material's grey-variant tokens", async () => {
+  it("should pass aria-labelledby and the DOM's names that are made from it", async () => {
     await trackFiles({
-      'packages/site/src/site.ts':
-        'aria-labelledby ariaLabelledByElements md.ref.palette.grey-variant0',
+      'packages/site/src/site.ts': 'aria-labelledby ariaLabelledByElements',
     });
 
     expect(await checkAmericanSpelling(root)).toEqual([]);
+  });
+
+  it("should pass the names of Material's grey tokens", async () => {
+    await trackFiles({
+      'packages/site/src/site.ts':
+        'md.ref.palette.grey0 md.ref.palette.grey50 md.ref.palette.grey-variant100',
+    });
+
+    expect(await checkAmericanSpelling(root)).toEqual([]);
+  });
+
+  it('should refuse grey in a name that is not a token of Material', async () => {
+    const path = 'packages/site/src/styles/tile.styles.css';
+    await trackFiles({ [path]: '.grey-variant0 {}\n.grey50 {}\n' });
+
+    expect(await checkAmericanSpelling(root)).toEqual([
+      { path, line: 1, word: 'grey', american: 'gray' },
+      { path, line: 2, word: 'grey', american: 'gray' },
+    ]);
   });
 
   it("should pass a font's license text", async () => {
@@ -167,6 +188,17 @@ describe('checkAmericanSpelling', () => {
     });
 
     expect(await checkAmericanSpelling(root)).toEqual([]);
+  });
+
+  it('should read the other files when a tracked file is deleted and the deletion is not staged', async () => {
+    const path = 'packages/site/src/site.ts';
+    const deleted = 'packages/site/src/fonts/licences.ts';
+    await trackFiles({ [path]: 'The colour', [deleted]: 'The colour' });
+    await rm(join(root, deleted));
+
+    expect(await checkAmericanSpelling(root)).toEqual([
+      { path, line: 1, word: 'colour', american: 'color' },
+    ]);
   });
 
   it("should pass a file that Git doesn't track", async () => {
