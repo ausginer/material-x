@@ -4,7 +4,7 @@ rows that then failed are below it.
 C1 to C25 and C31: node .plan/carousel-1/probes/witnesses.mjs, in a copy of the branch without git.
 C2, C18 to C25 and C31 ran on 769f78f4a, the others on the same source before the repair of C31.
 C26 to C30: the site's rows, with a new build of the site, and of material-x where it changed.
-C26a and C26b need no build. C28 and C29 ran in the copy.
+C26a and C26b need no build. C27a, C27c, C28 and C29 ran in the copy.
 
 C1 chromium: the end keeps the first arrangement
   16 of 92 rows of tests/carousel/carousel-layout fail
@@ -381,3 +381,20 @@ C28: the carousel of the tile keeps its width in the narrowest tile
 ✗ CP6: whole previews should draw each tile in its column and each preview whole at 1280px
    AssertionError: expected [ 'Carousel: mx-carousel is outside' ] to deeply equal []
 
+C27a: an item has no place without its animation
+  chromium tests/rows/components.node.test.ts -t "should draw /components/carousel": 0 passed, 4 failed of 228
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, held, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, held, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+C27c: the build opens the page on screen
+  chromium tests/rows/components.node.test.ts -t "should draw /components/carousel": 2 passed, 2 failed of 228
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }

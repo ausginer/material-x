@@ -1,0 +1,78 @@
+# `mx-carousel`: the production unit's report
+
+By the implementer, on the coordinator's task for #938, by the [plan](carousel-plan.md#production). It implements `repo:RD-222` with its amendments, `repo:RD-256` and `repo:RD-257`. The look and the motion are the accepted prototype's.
+
+## What there is
+
+- **`mx-carousel`, `mx-carousel-item`, `mx-carousel-button-item` and `mx-carousel-link-item`** in `packages/material-x/src/carousel/`, with their lines in `files.json`, `react.ts` and the lists that name every element, their stories and their page of documentation.
+- **The site's page** `/components/carousel/`, its tile, and the roadmap without the carousel.
+- **The site's build** opens each page in print media (`repo:RD-257`), and its rest check leaves out an animation on a scroll timeline (`repo:RD-256`).
+
+## The repair for WebKit
+
+In WebKit the items stood still while they moved to new places, and then jumped. Now `.place` has the keyframes of the places alone, and the numbers of a motion have an animation of the same scroll timeline on the visible box inside it. Row C31 fails in WebKit without this, 4 of its 4 rows, and passes in the three engines with it.
+
+## Rows and witnesses
+
+**Every mutation that the plan names for C1 to C31 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit.
+
+Three rows didn't fail at first, and I changed the rows:
+
+- **C5** changed the width by so little that the old position in pixels still snapped to the same item. It now also has `hero`.
+- **C12:** `focus()` from a script gives visible focus, so the carousel itself brought the item into view. The row now presses an item first, and the browser's own scroll is read.
+- **C20,** _the tab stop is chosen twice_: a count of the style updates over a later task also takes in the browser's own, and it wasn't stable. Two rows now count the reads of an item's computed style. One choice makes one, and a change of the layout makes none.
+
+## Frames
+
+[`p3.mjs`](probes/p3.mjs) on the final source, with a load of 2 to 7 ([output](checks/production-frames.txt)):
+
+| Engine | Read | A gap off 8 by more than 1px |
+| --- | --- | --- |
+| Chromium | presented frames and boxes, each case once | none |
+| Firefox | presented frames and boxes, each case once | none |
+| WebKit | boxes, each case once | none |
+| WebKit, a smooth scroll during a change of layout or width, 90 runs, the pointer over the carousel | boxes | 3 runs, by 5.5, 8.1 and 41.6px |
+| The same with the pointer outside | boxes | none of 90 |
+
+The three are inside the accepted cost. `p3.mjs` prints only the greatest gap of a run. In [`layout-frozen.mjs`](probes/layout-frozen.mjs), which counts the frames, 2 of 20 runs had a gap, each in one frame, and none of 12 with the pointer outside. The item stands off its keyframes' place for the first frame after a change, with every gap right, as in the architect's own reading of the repair.
+
+## Sizes
+
+Brotli bytes, with the package's size rows. No row has a ceiling for them, and none fails.
+
+| Element                   |   P3 |  Now |
+| ------------------------- | ---: | ---: |
+| `mx-carousel`             | 6881 | 7102 |
+| `mx-carousel-item`        | 3186 | 3459 |
+| `mx-carousel-button-item` | 5950 | 6211 |
+| `mx-carousel-link-item`   | 6176 | 6450 |
+
+I didn't attribute the growth to its causes.
+
+## What the plan didn't foresee
+
+- **Chromium drew one frame at the old scroll position** when a change of the width kept the numbers of the items. The carousel now reads the position at every arrangement.
+- **Under reduced motion,** an item's own place in its style, without the animation, was another than the animation's.
+- **A key in the frame after `focusin`** moved the focus before the carousel had scrolled to the first item, so the wrong one was brought into view.
+- **Lint wants the host first in a hook,** so `usePressedNeighbors` and `useRearrangement` are `createPressedNeighbors` and `createRearrangement`.
+- **The `fieldset` suite doesn't apply:** a button item isn't form-associated.
+- **The site's tile** is about half a device pixel off its places in the three engines, by the rounding of its border under `zoom`.
+- **Row RM5 needs three components without a page.** When the FAB menu and the side sheets have theirs, only the date and the time pickers are left, so those units meet it.
+- **The story's title** is `Containment/Carousel`, as #1163 asks, before that merges.
+
+## Checks
+
+On the branch with `main` at `58ebc6642` merged:
+
+- **material-x,** every project in Chromium: 11769 rows pass, 26 are skipped. `tests/carousel/` also passes in Firefox and WebKit, where 17 of its 191 rows are for Chromium alone. Those two ran before the merge.
+- **The site,** every file in Chromium. A first run had a configuration of mine without the global setup, and its 24 failures were rows on the output of that setup. The six files with them pass with the site's own configuration, 553 rows.
+- Format, lint and typecheck of both packages, and the root `fmt-check`.
+- The scan for legacy patterns has one suggestion, `Promise.withResolvers()` in `tests/support/style-trace.ts`. I left it: lint refuses its `void` type argument.
+
+## What I didn't check
+
+- The visual rows, whose images CI records, and the suites in Firefox and WebKit but `tests/carousel/` and row C30.
+- A real device, real Safari, a screen reader and touch.
+- A change of `largemaxwidth` or of the items during a smooth scroll in WebKit, more than once.
+
+**The unit asks for a feature proof** in the three engines, as the plan's paragraph on the engines says.
