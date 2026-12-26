@@ -1,0 +1,88 @@
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+
+const inner = (field: Element) =>
+  field.shadowRoot!.querySelector<HTMLInputElement>('.input')!;
+const hintOf = (field: Element) => inner(field).getAttribute('enterkeyhint');
+const KEYWORDS = ['enter', 'done', 'go', 'next', 'previous', 'search', 'send'];
+
+describe.each(['mx-text-field', 'mx-multiline-text-field'])('%s', (tag) => {
+  it('markup, clone, disconnected change, unknown value, each keyword', () => {
+    document.body.innerHTML = `<${tag} enterkeyhint="go"></${tag}>`;
+    const field = document.body.firstElementChild as HTMLElement;
+    const markup = hintOf(field);
+    const clone = field.cloneNode(true) as HTMLElement;
+    const cloned = hintOf(clone);
+    field.remove();
+    field.setAttribute('enterkeyhint', 'done');
+    const off = hintOf(field);
+    field.setAttribute('enterkeyhint', 'bogus');
+    const bogus = hintOf(field);
+    const each = KEYWORDS.map((word) => {
+      field.setAttribute('enterkeyhint', word);
+      return hintOf(field);
+    });
+    expect({ markup, cloned, off, bogus, each }).toEqual({
+      markup: 'go', cloned: 'go', off: 'done', bogus: 'bogus', each: KEYWORDS,
+    });
+  });
+
+  it('an element made before its definition', () => {
+    const name = tag;
+    const parsed = new DOMParser().parseFromString(`<${name} enterkeyhint="search"></${name}>`, 'text/html');
+    const field = document.adoptNode(parsed.body.firstElementChild!) as HTMLElement;
+    document.body.replaceChildren(field);
+    expect(hintOf(field)).toBe('search');
+  });
+});
+
+it('react', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const out: unknown[] = [];
+  for (const hint of ['done', 'send', undefined]) {
+    root.render(createElement('mx-text-field', { enterKeyHint: hint }));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    out.push([hint, inner(host.firstElementChild!).getAttribute('enterkeyhint')]);
+  }
+  root.unmount();
+  expect(out).toEqual([['done', 'done'], ['send', 'send'], [undefined, server.browser === 'webkit' ? null : 'undefined']]);
+});
+
+it('the multiline page example', async () => {
+  document.body.innerHTML = '<mx-multiline-text-field enterkeyhint="send"></mx-multiline-text-field>';
+  const field = document.body.firstElementChild as HTMLElementTagNameMap['mx-multiline-text-field'];
+  field.focus();
+  await userEvent.keyboard('a{Enter}b');
+  const plain = field.value;
+  const sent: unknown[] = [];
+  field.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      sent.push(field.value);
+    }
+  });
+  await userEvent.keyboard('{Enter}{Shift>}{Enter}{/Shift}c');
+  expect({ plain, sent, after: field.value }).toEqual({ plain: 'a\nb', sent: ['a\nb'], after: 'a\nb\nc' });
+});
+
+it('the next example', async () => {
+  document.body.innerHTML = '<mx-text-field enterkeyhint="next"></mx-text-field><mx-text-field></mx-text-field>';
+  const [field, nextField] = document.querySelectorAll('mx-text-field');
+  field!.focus();
+  await userEvent.keyboard('a{Enter}');
+  const stays = document.activeElement === field;
+  field!.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      nextField!.focus();
+    }
+  });
+  await userEvent.keyboard('{Enter}b');
+  expect({ stays, first: field!.value, second: nextField!.value }).toEqual({ stays: true, first: 'a', second: 'b' });
+});
