@@ -14,6 +14,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   'components/buttons': ['mx-button', 'mx-link-button', 'mx-switch-button'],
   // The FAB's `extended` attribute makes it an extended FAB.
   'components/extended-fab': ['mx-fab', 'mx-link-fab'],
+  'components/fab-menu': ['mx-fab-menu', 'mx-fab-menu-item'],
   'components/floating-action-button': ['mx-fab', 'mx-link-fab'],
   'components/icon-buttons': [
     'mx-icon-button',
