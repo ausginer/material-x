@@ -90,3 +90,45 @@ M1 fails one row more than in the implementer's record, which read it before the
 **Repeated in Chromium, where their rows run:** the two witnesses of PL-7.
 
 **Read from the implementer's record alone:** none.
+
+## Recheck of the merge of `main` at `b1a97d318`
+
+**Accepted 2026-12-26, with one finding of Tier C.** `merge-1` is one sentence of `accessibility.md`, and the same words in `RD-155`. The code, the tests and the two tooltip pages are right. `verify`'s `chromium`, `firefox` and `webkit` jobs were still running at 14:57 UTC ([run 51962055739](https://github.com/ausginer/material-x/actions/runs/51962055739)), and nothing merges before they pass.
+
+- **Read:** the merge commit `b1a97d318`, of `2ecec9d96` and `9c69b0142`, by `git show --remerge-diff`, and what each side changed since `a33cc48d2`.
+- **Not covered:** `main`'s own changes for their own sake, a screen reader, and the accessibility trees of Firefox and WebKit.
+- **Other sessions ran tests in the container at the same time.**
+
+### The conflicts
+
+- **`useTooltipBehavior.ts`:** right. The comment keeps the unit's text, and `main`'s suppression of `ydin/no-mutation-observer` is on the line above the observer. The suppression is the only change to the file since `2ecec9d96`. `main` turned that rule on for the package, and `lint` passes on the file.
+- **`accessibility.md`, the first conflict:** right but for `merge-1`. `main`'s bullet replaces the unit's older one, and the unit's bullet on a copy follows it. That text now reaches every focusable element, the chips included, is true: Chromium's tree has it on each of them.
+- **`accessibility.md`, the second conflict:** right. The bullet on #950 is gone, because `main` repaired it, and the unit's bullet on a text that is the anchor's name stays.
+
+### What merged by itself
+
+Both sides changed only the two files with conflicts. No code of `main` changes the unit's behavior:
+
+- **The chips** now give their button the host's description, so the unit's copies work for them too. Before the merge, the text of a tooltip didn't reach a chip's button.
+- **The site's code card and playground** write their code in another way now. CC15 still reads the empty `aria-describedby` in the page and in the code shown.
+- **`main` adds no tooltip** to a page, a story or the site, so no new example owes the empty attribute.
+
+### merge-1: an empty description that the page writes early on a copied text field or select does stand
+
+**Tier C.** The sentence is the implementer's. The same words in `RD-155` property 12 are the architect's.
+
+- **Current text.** _"An empty description that the page writes on a copy before the tooltip describes the copy doesn't stand (`repo:RD-155` properties 7 and 12 …)."_ The bullet before it is about every focusable element, and names the text field and the select.
+- **Evidence.** For `mx-text-field`, `mx-multiline-text-field` and `mx-select`, an empty `aria-describedby` or an empty list that the page writes on the copy before its insertion, or in the same task, keeps the tooltip's text off. It does so in both tooltips. The two text fields were read in the three engines, and the select in Chromium's tree. For the other 27 anchors of the probe the sentence is true ([readings](checks/merge-copies.txt), [probe](probes/merge-copies.browser.test.ts.txt)).
+- **Why.** The tooltip gives these three its text as a value and writes nothing on the host (`repo:RD-223` property 3). Their copy has neither the mark nor an empty attribute, so an empty one is the page's. Property 12 gives as its reason that _"the copy already has the empty attribute and the mark"_, which is false for them.
+- **Why it is a problem.** The record states a limit for three components that don't have it. The behavior is the better one, and the tooltip pages are right: they speak of a copy of a button, and their advice, an empty list in a later task, works for all.
+- **Required property.** The sentence and property 12 say for which anchors an early empty description doesn't stand.
+
+The rest of the bullet is true for every anchor of the probe: the tooltip around a copy describes it, whether the page copies the tooltip, its markup or the anchor alone. A page that removes the mark from the copy first keeps its empty description, as property 12 says.
+
+### Runs
+
+- **In Chromium, at `b1a97d318`:** 1232 rows pass and 2 are skipped in `tests/tooltip`, `tests/chip`, `useARIAReferences`, `parent-child`, `roving-children` and `axe`. On the site, 466 pass in `snapshot.node.test.ts`, `rows/snapshot*`, `rows/components`, `rows/highlight` and `rows/code-card`. `typecheck` passes in material-x.
+- **The probe,** in the three engines, one at a time.
+- **From CI:** `static`, `windows`, `docs` and `measurements` pass. Firefox's and WebKit's pass of the rows is pending.
+- **Mutations:** none is owed, because the merge changes no code of the unit. Those [above](#the-mutations) stand.
+- **Baselines:** the unit has no proposal, and the merge adds none of its own.
