@@ -8,6 +8,8 @@
 
 **Amended a third time 2026-12-25 by the architect,** on the owner's three rules for Enter in a form ([`repo:RD-251`](https://github.com/ausginer/material-x/blob/material-x/enter-submit-2/.plan/decisions/RD-251.md)) and `RD-218`'s third amendment of that day. The rows DP-43 to DP-46 are new, DP-41 changes, and unit 2 uses the hook of #1135's unit.
 
+**Amended a fourth time 2026-12-26 by the architect,** on the owner's answer to Q5: (a), with two limits of his ([_The owner's answers_](#the-owners-answers)). #1148's unit gives the text fields the attribute ([`repo:RD-253`](https://github.com/ausginer/material-x/blob/a5f720f9d74c219f47830e94a36ea6d0332c62d6/.plan/decisions/RD-253.md)), and `RD-218`'s amendment of that day has the property. The row DP-47 is new, and unit 1 waits for #1148. No question is open.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -223,6 +225,7 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-44 | `RD-218` 9 | In the same form, with the docked calendar opened by a mouse press on the field: the first Enter fires `change`, closes the calendar, leaves the focus in the field and submits nothing. The second submits once. The same with a text that isn't a date | Leave the first key's default |
 | DP-45 | `RD-218` 9 | Enter on a day of the docked calendar, on a day of the field's dialog and in its text field makes the date the field's and submits nothing, and the calendar stays closed | Leave the key's default, which presses the calendar icon |
 | DP-46 | `RD-218` 9 | `mx-modal-date-picker` inside a form and outside it, opened by a script while a native text field of that form has the focus: Enter in the dialog's text field is _OK_, the focus returns to the form's text field, and the form isn't submitted | Leave the key's default |
+| DP-47 | `RD-218` 9 | In the input view of the one-date dialog, and in both text fields of the range dialog, the native field has `enterkeyhint="done"`. The native field of `mx-date-picker` has none | Leave the hint out of a dialog, or set it on the field |
 
 **Visual contracts and visual rows:** each part's tokens against the three sets, in light and dark; the states of the page's figure, for an unselected, today's, selected and in-range day and for a year; the docked calendar with a month of four, five and six weeks; its lists; both dialogs in both modes; the one-date dialog with its header beside the calendar; the range in both layouts; right-to-left; and forced colours.
 
@@ -232,11 +235,17 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 
 **Production starts when #682 and #883 are on `main`,** as the coordinator ordered. #900 is there. Each unit has its own branch, pull request and feature proof, because focus, popovers, scrolling and forms differ between engines. The units go one after the other, in this order:
 
-1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view and the low window. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41 and DP-46.
+1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view and the low window. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41, DP-46 and DP-47. **It starts after #1148's unit is on `main`,** which passes `enterkeyhint` to the text field's native field.
 2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34 and DP-42 to DP-45. **It starts after #1135's unit is on `main`,** which gives core the hook for Enter.
 3. **The range dialog,** with the vertical months and the two fields. Its rows: DP-23 and DP-24.
 
-**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, and DP-20 to DP-22, DP-35, DP-36 and DP-46 for the range.
+**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, DP-47 for both, and DP-20 to DP-22, DP-35, DP-36 and DP-46 for the range.
+
+**The owner looks at the keyboard's Enter key on his Android phone,** in Firefox and in Brave, when unit 1's dialog can be tried. Nobody has seen the key yet, and an emulator has no such keyboard. The coordinator's entry for his check of unit 1 has these steps:
+
+- **In the dialog,** press the edit icon. The key shows a tick or the word _Done_, and a press on it is _OK_.
+- **The same with the phone on its side,** where the keyboard covers _OK_.
+- **In a field in the page,** the key looks as in any other text field.
 
 **The branch.** Unit 1 continues on `material-x/date-pickers-1`, which has this plan's first version. It merges `main` and takes `.plan/` from `proto/date-pickers-1`: this directory, `RD-217` and `RD-218`. The prototype's code isn't merged. It is a source to take from, and `proto/date-pickers-1` stays.
 
@@ -293,7 +302,7 @@ The plan is ready for production, and no unit starts before #682 and #883 are on
 
 ### Q5 — Does the keyboard's Enter key say _done_ in a date dialog?
 
-**Open since 2026-12-25. Production doesn't wait for it.** On a phone on its side, the keyboard covers _OK_, and Enter confirms the date. Today the key looks as in any other text field, so nothing says that it confirms.
+**Asked on 2026-12-25 and answered on 2026-12-26: (a).** The options stand here as they were asked. On a phone on its side, the keyboard covers _OK_, and Enter confirms the date. Today the key looks as in any other text field, so nothing says that it confirms.
 
 - **(a) Yes. Recommended.** `mx-text-field` and `mx-multiline-text-field` get the attribute `enterkeyhint`, which reaches the native field as `inputmode` does, and the dialogs' text fields set `done`. The key then has a tick or the word _Done_, as the keyboard draws it. **The cost:** one more public attribute on two elements, a few lines, a row and a line of documentation, in a small unit of its own before unit 1. Any page can then name its key, such as _search_, which it can't today. By the browsers' sources, Firefox and Chromium still send Enter with it. It wasn't tried on a phone.
 - **(b) No.** Enter confirms all the same, and the user finds it out.
@@ -308,7 +317,13 @@ On 2026-12-22, given with Mx Architect Explainer and relayed by the coordinator.
 - **Q4 (a):** the picker makes the chosen date its value, for the date and the time pickers.
 - **Beside the questions:** the two date dialogs have the same exception to `RD-90` property 3 as the time dialog, so each has its own `<dialog>`. The time pickers' value is a `Temporal.PlainTime`, and `RD-217` now covers it.
 
-Q5 is open. He accepted P2 on 2026-12-25, with no change. Since 2026-12-25 the docked field of Q1 is `mx-date-picker`, and its calendar can open in the one-date dialog. There are still three elements.
+**On 2026-12-26,** given with Mx Architect Explainer and relayed by the coordinator:
+
+- **Q5 (a):** `enterkeyhint` on both text fields reaches the native field, in a unit of its own before the pickers (#1148), and the pickers' dialogs set `done` on their text fields. He approved two limits:
+  - The multiline field gets the attribute too, and its page says that Enter still adds a line unless the page handles the key.
+  - The pickers set `done` only in their dialogs, where Enter is _OK_. The date and time fields in a page set no hint of their own, because Enter there submits the form.
+
+He accepted P2 on 2026-12-25, with no change. Since 2026-12-25 the docked field of Q1 is `mx-date-picker`, and its calendar can open in the one-date dialog. There are still three elements.
 
 ## Not read
 
