@@ -1,0 +1,98 @@
+## show(), open
+# engine chromium
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"ignored":false,"role":"dialog","name":"Filters"}
+## show(), open
+# engine chromium
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"ignored":false,"role":"dialog","name":"Options"}
+## show(), closing
+# engine chromium
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"ignored":true,"role":"none"}
+## show(), closing
+# engine chromium
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"ignored":true,"role":"none"}
+## showModal(), open
+# engine chromium
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"ignored":false,"role":"dialog","name":"Filters"}
+## showModal(), open
+# engine chromium
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"ignored":false,"role":"dialog","name":"Options"}
+## showModal(), closing
+# engine chromium
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"ignored":true,"role":"none"}
+## showModal(), closing
+# engine chromium
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"ignored":true,"role":"none"}
+
+## show(), open
+# engine firefox
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"description":"","accessibilityId":"ca254274-f887-4f56-be90-d2724125b8b4","label":"Filters","role":"dialog","parent":"d8e4817a-853d-44cb-8a67-67554d7ff555","children":["af412789-b124-47cc-a3fc-223d17d2a2a8","8be646c2-3b36-4f8f-a7f1-f74c2a985197"],"required":"false"}
+## show(), open
+# engine firefox
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"description":"","accessibilityId":"9250e491-7eef-433b-80a8-93635e729bdb","label":"Options","role":"dialog","parent":"41981fbd-730b-4d1d-8b8b-2b70fd770f07","children":["cc41ca07-34d3-409b-bcbc-f3f3d46c1207","a3676819-d335-4e2e-9fdf-46bc6c8d5274"],"required":"false"}
+## show(), closing
+# engine firefox
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  null
+## show(), closing
+# engine firefox
+#l dialog — expected dialog named "Options", and nothing while it closes
+  null
+## showModal(), open
+# engine firefox
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"description":"","accessibilityId":"45c62979-acd3-42a8-aa47-d45fccdc84b3","label":"Filters","role":"dialog","parent":"358033a3-4c85-4134-a453-01121d336f8f","children":["6fce3b07-279c-4109-b9a2-ee2db93b35e6","cfbd422a-d75b-4ece-85f3-fafae33b0581"],"required":"false"}
+## showModal(), open
+# engine firefox
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"description":"","accessibilityId":"8497e888-770e-4f4b-ad2b-7445a99888c9","label":"Options","role":"dialog","parent":"7aa48e15-0413-44db-8967-364274131061","children":["32e6755c-b1a9-4ab3-b881-3054b572b5f8","1e2c0a89-d823-43c1-87d6-7a479fe5193e"],"required":"false"}
+## showModal(), closing
+# engine firefox
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  null
+## showModal(), closing
+# engine firefox
+#l dialog — expected dialog named "Options", and nothing while it closes
+  null
+
+## show(), open
+# engine webkit
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"exists":true,"role":"dialog","label":"Filters"}
+## show(), open
+# engine webkit
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"exists":true,"role":"dialog","label":"Options"}
+## show(), closing
+# engine webkit
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"exists":false,"role":"","label":""}
+## show(), closing
+# engine webkit
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"exists":false,"role":"","label":""}
+## showModal(), open
+# engine webkit
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"exists":true,"role":"dialog","label":"Filters"}
+## showModal(), open
+# engine webkit
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"exists":true,"role":"dialog","label":"Options"}
+## showModal(), closing
+# engine webkit
+#h dialog — expected dialog named "Filters", and nothing while it closes
+  {"exists":false,"role":"","label":""}
+## showModal(), closing
+# engine webkit
+#l dialog — expected dialog named "Options", and nothing while it closes
+  {"exists":true,"ignored":true,"role":"dialog","label":"Options"}
