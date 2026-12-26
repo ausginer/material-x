@@ -35,3 +35,16 @@ Three mutations passed every row, before the row and the code changed:
 - the ">" left inline: its rule had no effect, so the rule and the ">"'s own element are gone;
 - a ">" that always has its own line: the row took any second row of a line as a wrap. A line that fits must now be one row;
 - the wrapping of long words removed: no word of today's entries needs it in Chromium. NC1 has a test with a word that does.
+
+## After the text's element and rule were removed
+
+On the merge with main at 58ebc6642, in Chromium. Each mutation changed the
+built stylesheet in dist, and then ran narrow-code.node.test.ts without a new
+build. The stylesheet was restored after each.
+
+control: no mutation
+  63 passed
+NC1, the wrapping of long words removed
+  failed: NC1's long word alone
+NC1, the end tag drawn inline, so that it stands beside a text
+  failed: NC1 on 12 of 29 pages, NC5

@@ -345,8 +345,9 @@
 /*
  * In a narrow window each attribute, text and end tag of the code is on a line
  * of its own (`repo:RD-255`). The white space between the pieces collapses, and
- * each level is indented by the padding of the element that holds it. The `>`
- * after a tag's attributes needs no rule: text after a block has its own line.
+ * each level is indented by the padding of the element that holds it. A text and
+ * the `>` after a tag's attributes need no rule: what stands beside a block has
+ * its own line.
  */
 @media (width < 600px) {
   .code-block {
@@ -356,7 +357,6 @@
   .playground-tag,
   .playground-attribute,
   .playground-content,
-  .playground-text,
   .playground-end-tag {
     display: block;
   }

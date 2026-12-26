@@ -8,9 +8,11 @@ On a component's page in a window narrower than 600px, each attribute, text and 
 
 ## Approach
 
-**The markup stays one, and only styles change the layout.** The build puts each piece of the code in an element, and below 600px the styles draw these elements as blocks and collapse the whitespace between them. From 600px up the same elements are inline and change nothing.
+**The markup stays one, and only styles change the layout.** The build puts the pieces of the code in elements, and below 600px the styles draw these elements as blocks and collapse the whitespace between them. From 600px up the same elements are inline and change nothing.
 
-The pieces are an element's start tag, each attribute in it with the space before it, its `>`, each text, each closing tag, and **what an element holds, as one nested element**. Each nested one is indented by one level, so the depth comes from the nesting.
+The pieces are an element's start tag, each attribute in it with the space before it, each closing tag, and **what an element holds, as one nested element**. Each nested one is indented by one level, so the depth comes from the nesting.
+
+**A text and a start tag's `>` have no element and no rule.** What stands beside a text is always a block, and so is an attribute before the `>`, so each has a line of its own without them. Without attributes, the `>` stays beside the name. _(Corrected 2026-12-26: the plan listed both as pieces. The implementer found that the `>`'s element changes nothing, and the [feature proof](../reviews/site-narrow-code-1/feature-proof-claude.md) found the same of the text's rule.)_
 
 **Why nested, and not a depth on each piece,** as the coordinator's prototype had it: the prototype's depth was an inline style, which row SH1 of `RD-245` refuses in a code block. A class for each depth would need a rule for each, and an entry deeper than the last rule would lose its indentation without a failure.
 
@@ -18,7 +20,7 @@ The pieces are an element's start tag, each attribute in it with the space befor
 
 ## Readings
 
-[`layout.ts`](probes/layout.ts) gives the 29 published component pages this branch's entries in this structure, and reads each drawn row of characters with its column ([output](checks/layout.txt)). In Chromium, Firefox and WebKit:
+[`layout.ts`](probes/layout.ts) gives the 29 published component pages this branch's entries in this structure, with an element for each text and each `>` too, which draw the same lines, and reads each drawn row of characters with its column ([output](checks/layout.txt)). In Chromium, Firefox and WebKit:
 
 - **At 360, 412 and 599px** every row is the one that property 1 gives, no row reaches past the edge, and the text is the entry's markup.
 - **At 600 and 1280px** every row and every height is today's, and a selection copies the markup.
@@ -39,7 +41,7 @@ The pieces are an element's start tag, each attribute in it with the space befor
 - **`.content` is a class of the site's page layout,** in `chrome.styles.css`, with a padding of its own. A piece's class needs a name that no other sheet has.
 - **The script finds a start tag by its order among the `.playground-tag` elements.** The nesting keeps that order. SH4 reads that each of them holds one start tag and nothing else.
 - **HTML is highlighted whole and then cut,** as today, because a piece alone has lost its context. The cut now has more places.
-- **A text needs no trimming:** the whitespace at its ends collapses where it is a block.
+- **A text needs no trimming:** the whitespace at its ends collapses beside a block.
 - **#1146 changes `[name].astro` and several entries.** Merge `main` before you start, if it has merged by then.
 
 ## Rows
@@ -56,7 +58,7 @@ The pieces are an element's start tag, each attribute in it with the space befor
 
 **Witnesses,** each a mutation that fails its row:
 
-- **NC1:** an attribute's indentation removed; the `>` left inline; the letter spacing left out of the indentation, which needs a page with elements three levels deep to pass a quarter of a character; the wrapping of long words removed.
+- **NC1:** an attribute's indentation removed; the `>` joined to the last attribute; the letter spacing left out of the indentation, which needs a page with elements three levels deep to pass a quarter of a character; the wrapping of long words removed, which needs a word without a hyphen that is longer than a line. No entry has one, so NC1 has a test that puts it in the Cards page's code at 360px.
 - **NC2:** the styles applied at every width.
 - **NC3:** the script's start tag without the pieces, which SH6 fails too; a `>` that always has its own line.
 - **NC4:** the button copying the selection's text.

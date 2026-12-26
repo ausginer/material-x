@@ -258,8 +258,8 @@ describe('NC1: a word without a break', () => {
 
     try {
       await page
-        .locator('.code-block .playground-text')
-        .first()
+        .locator('.code-block')
+        .getByText('Heading', { exact: true })
         .evaluate((text, value) => {
           text.textContent = value;
         }, word);

@@ -76,21 +76,17 @@ function cutAttributes({
 }
 
 /**
- * The pieces of what `node` holds, in order. White space alone between two
- * elements is in no piece. The start tags are in the document order of their
- * elements, which the playground's script finds them by.
+ * The pieces of what `node` holds, in order. A text is in no piece of its own:
+ * it stands between blocks, so it has its own line. The start tags are in the
+ * document order of their elements, which the playground's script finds them by.
  */
 function cutContent(node: ParentNode): MarkupPiece[] {
   return node.childNodes.flatMap((child): MarkupPiece[] => {
-    const { startOffset, endOffset } = child.sourceCodeLocation!;
-
     if (!('tagName' in child)) {
-      return 'value' in child && child.value.trim() === ''
-        ? []
-        : [{ kind: 'text', start: startOffset, end: endOffset, pieces: [] }];
+      return [];
     }
 
-    const { startTag, endTag } = child.sourceCodeLocation!;
+    const { startTag, endTag, endOffset } = child.sourceCodeLocation!;
     const pieces: MarkupPiece[] = [
       {
         kind: 'tag',
