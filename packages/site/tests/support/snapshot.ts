@@ -98,7 +98,7 @@ export async function settle(page: Page): Promise<void> {
   await waitForFonts(page);
   // `readAnimations` leaves out a sheet's infinite CSS animation, such as a
   // loading indicator's, which is the page's steady state (`repo:RD-175`
-  // property 1). The predicate polls on each frame.
+  // property 1), and one on a scroll timeline (`repo:RD-256`). The predicate polls on each frame.
   await page.waitForFunction(`(${readAnimations.toString()})().length === 0`);
   await page.evaluate(async () => {
     const frame = () =>
@@ -187,7 +187,8 @@ export async function openState(
 /**
  * Each animation that runs or is pending in `scope`, the document by default,
  * or in any shadow root below it, but a sheet's infinite CSS animation
- * (`repo:RD-175` property 1), as its host, its target and its property, such
+ * (`repo:RD-175` property 1) and one on a scroll timeline (`repo:RD-256`), as
+ * its host, its target and its property, such
  * as `mx-link-fab > a: box-shadow`. `getAnimations()` alone lists none of a
  * root's.
  */
@@ -207,6 +208,7 @@ export function readAnimations(scope: Document | Element = document): string[] {
     .filter(
       (animation) =>
         (animation.playState === 'running' || animation.pending) &&
+        !(animation.timeline instanceof ScrollTimeline) &&
         !(
           animation instanceof CSSAnimation &&
           animation.effect?.getComputedTiming().iterations === Infinity

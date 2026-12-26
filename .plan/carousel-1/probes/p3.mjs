@@ -1,5 +1,5 @@
-// A rearrangement and a press of prototype P3, in each frame:
-// node p3.mjs <chromium|firefox|webkit> [origin]. It needs P3's Storybook on port 6012.
+// A rearrangement and a press of the carousel, in each frame:
+// node p3.mjs <chromium|firefox|webkit> [origin]. It needs Storybook on port 6012.
 // In Chromium and Firefox it reads what a window presents, from Xvfb's framebuffer:
 // one row of pixels, in which each item has its own hue. In each engine it also reads
 // the boxes in each animation frame. WebKit is headless, and only its boxes are read.
@@ -101,7 +101,7 @@ if (!isMainThread) {
     page.on('pageerror', (error) => console.log('PAGE ERROR', error.message));
     await page.goto(
       origin +
-        '/iframe.html?id=carousel-prototype-p3--playground&viewMode=story&args=' +
+        '/iframe.html?id=carousel--playground&viewMode=story&args=' +
         args,
     );
     await page.waitForSelector('mx-carousel');
@@ -110,6 +110,9 @@ if (!isMainThread) {
       const c = (window.c = document.querySelector('mx-carousel'));
       c.parentElement.style.maxInlineSize = 'none';
       c.parentElement.style.overflow = 'clip';
+      // The sun of a wide picture reaches the row that is read, and splits it.
+      for (const image of c.querySelectorAll('img'))
+        image.src = image.src.replace(/%3Ccircle.*?%2F%3E/u, '');
       window.hueOf = (item) =>
         +/hsl\((\d+)/u.exec(
           decodeURIComponent(item.querySelector('img').src),

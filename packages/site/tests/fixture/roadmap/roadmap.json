@@ -1,9 +1,9 @@
 [
   {
     "issue": 2,
-    "title": "Carousel",
+    "title": "Side sheets",
     "summary": "A fixture entry in progress for a component without elements.",
-    "page": "components/carousel"
+    "page": "components/side-sheets"
   },
   {
     "issue": 1,

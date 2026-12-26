@@ -1,0 +1,552 @@
+/**
+ * The witnesses of rows C1 to C25 of the carousel's plan: each mutation of the
+ * production source, applied alone, and the rows that then fail.
+ *
+ * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>]
+ *
+ * It writes on the source of the tree that it is in, which must be committed,
+ * and restores each file. A mutation runs in Chromium, but the two that only
+ * Firefox shows.
+ */
+import { spawnSync } from 'node:child_process';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const PACKAGE = resolve(import.meta.dirname, '../../../packages/material-x');
+const REPORT = join(tmpdir(), 'carousel-witness-' + process.pid + '.json');
+const SRC = 'src/carousel/';
+const LAYOUT = 'tests/carousel/carousel-layout';
+const FOCUS = 'tests/carousel/carousel-focus';
+const PRESS = 'tests/carousel/carousel-press';
+const MOTION = 'tests/carousel/carousel-rearrangement';
+const STYLES = 'tests/carousel/carousel-styles';
+const SPEC = 'tests/carousel/carousel.spec';
+
+const PLACEMENT = 'createPlacement.ts';
+const ARRANGE = 'hooks/useArrangement.ts';
+const FOCUSING = 'hooks/useItemFocus.ts';
+const ITEM_CSS = 'styles/item/main.styles.css';
+const HOST_CSS = 'styles/default/main.styles.css';
+
+/** [id, what fails, the row's name in a title, the suite, the edits, engine] */
+const MUTATIONS = [
+  [
+    'C1',
+    'the end keeps the first arrangement',
+    LAYOUT,
+    [
+      [
+        'Arrangement.ts',
+        'Math.max(0, Math.min(stop - leadingCount, count - shownCount))',
+        'Math.max(0, stop - leadingCount)',
+      ],
+    ],
+  ],
+  [
+    'C2',
+    'the width and the place use different timings',
+    LAYOUT,
+    [
+      [
+        PLACEMENT,
+        '      insetInlineStart: start,\n      inlineSize: size,\n    };\n  });',
+        "      insetInlineStart: start,\n    };\n  });\n  keyframes.push(...[...placeStops].filter(isStop).map((stop) => ({ offset: offsetOf(stop), inlineSize: createPlace(stop).size, easing: 'ease-in' })));\n  keyframes.sort((a, b) => a.offset! - b.offset!);",
+      ],
+    ],
+  ],
+  [
+    'C3',
+    'the arrangement counts places without items',
+    LAYOUT,
+    [['utils.ts', 'items.get().filter((item) => !item.hidden)', 'items.get()']],
+  ],
+  [
+    'C4',
+    'the cells have no size before the first arrangement',
+    LAYOUT,
+    [[HOST_CSS, 'var(--_cell-width, 100%)', 'var(--_cell-width, 0px)']],
+    'firefox',
+  ],
+  [
+    'C5',
+    'the scroll position is kept in pixels',
+    LAYOUT,
+    [
+      [
+        ARRANGE,
+        'if (from || position > 0) {\n      position = Math.abs(host.scrollLeft);',
+        'if (from || position > 0) {\n      host.scrollLeft = position;\n      position = Math.abs(host.scrollLeft);',
+      ],
+    ],
+  ],
+  [
+    'C6',
+    'focus() alone brings the item into view',
+    FOCUS,
+    [[FOCUSING, 'if (stop === null) {', 'if (stop !== -1) {']],
+  ],
+  [
+    'C7a',
+    'the host has -1 beside interactive items',
+    FOCUS,
+    [[FOCUSING, "? null\n        : '0'", "? '-1'\n        : '0'"]],
+  ],
+  [
+    'C7b',
+    'the host has 0 beside interactive items',
+    FOCUS,
+    [[FOCUSING, "? null\n        : '0'", "? '0'\n        : '0'"]],
+  ],
+  [
+    'C7c',
+    'the component knows its own value by comparing it',
+    FOCUS,
+    [
+      [
+        FOCUSING,
+        'claims.set({',
+        "((next: Readonly<{ tabindex: string | null }>) => {\n      if (host.getAttribute('tabindex') === (next.tabindex === null ? '0' : null)) {\n        if (next.tabindex === null) {\n          host.removeAttribute('tabindex');\n        } else {\n          host.setAttribute('tabindex', next.tabindex);\n        }\n      }\n    })({",
+      ],
+    ],
+  ],
+  [
+    'C8a',
+    'the animation ignores the preference',
+    LAYOUT,
+    [[PLACEMENT, '* var(${MOTION}, 1)', '* 1', true]],
+  ],
+  [
+    'C8b',
+    'the places leave out the end space',
+    LAYOUT,
+    [
+      [
+        PLACEMENT,
+        'offsetOf(stop) * arrangement.endSpace',
+        'offsetOf(stop) * 0',
+      ],
+    ],
+  ],
+  [
+    'C9',
+    'the label leaves the tree when it fades',
+    FOCUS,
+    [
+      [
+        ITEM_CSS,
+        '/* Forced colors replace',
+        '@container (inline-size < 70px) {\n  .label {\n    visibility: hidden;\n  }\n}\n\n/* Forced colors replace',
+      ],
+    ],
+  ],
+  [
+    'C10',
+    'the cut has no room for the indicator',
+    SPEC,
+    [
+      [
+        HOST_CSS,
+        '        16px - var(--_focus-indicator-thickness) -\n          var(--_focus-indicator-outline-offset)',
+        '        16px',
+      ],
+    ],
+  ],
+  [
+    'C11',
+    'the box is placed inside its cell',
+    LAYOUT,
+    [[ITEM_CSS, '  position: static;\n', '  position: relative;\n']],
+  ],
+  [
+    'C12',
+    "far items stand at the carousel's edge",
+    LAYOUT,
+    [
+      [
+        PLACEMENT,
+        /: \{\s*start: \(index - stop\) \* arrangement\.pitch,\s*width: arrangement\.largeWidth,?\s*\}/u,
+        ': arrangement.placeAt(index, stop)',
+      ],
+    ],
+  ],
+  [
+    'C13',
+    "the arrangement doesn't run at its change",
+    LAYOUT,
+    [
+      [
+        'carousel.ts',
+        '      largemaxwidth: () => {\n        arrangement.update();\n      },',
+        '      largemaxwidth: () => {},',
+      ],
+    ],
+  ],
+  [
+    'C14',
+    "the carousel reads a private property that its host doesn't declare",
+    'tests/private-properties',
+    [[HOST_CSS, '    --_cell-width: initial;\n', '']],
+  ],
+  [
+    'C15a',
+    'the keyframes read the press value',
+    PRESS,
+    [
+      [
+        PLACEMENT,
+        '      insetInlineStart: start,\n      inlineSize: size,\n    };\n  });',
+        '      insetInlineStart: `calc(${start} - var(--_grow-start))`,\n      inlineSize: `calc(${size} + var(--_grow-start) + var(--_grow-end))`,\n    };\n  });',
+      ],
+      [ITEM_CSS, ' - var(--_grow-start)\n', '\n'],
+      [ITEM_CSS, ' +\n        var(--_grow-start) + var(--_grow-end)\n', '\n'],
+    ],
+    'firefox',
+  ],
+  [
+    'C15b',
+    "items without keyframes don't widen",
+    PRESS,
+    [
+      [
+        'CarouselItemCore.ts',
+        'PINNED_STATE, !!placement)',
+        'PINNED_STATE, !!placement?.timeline)',
+      ],
+    ],
+  ],
+  [
+    'C16',
+    'the content keeps the large width',
+    PRESS,
+    [
+      [
+        ITEM_CSS,
+        'max(var(--_content-width, 100%), 100%)',
+        'var(--_content-width, 100%)',
+        true,
+      ],
+    ],
+  ],
+  [
+    'C17',
+    'the press value ignores the preference',
+    PRESS,
+    [
+      [
+        '../../../core/src/utils/spring.ts',
+        "'(prefers-reduced-motion: reduce)'",
+        "'(prefers-reduced-motion: none)'",
+      ],
+    ],
+  ],
+  [
+    'C18a',
+    'the motion starts at the new places',
+    MOTION,
+    [['createRearrangement.ts', 'distance.set(1);', 'distance.set(0);']],
+  ],
+  [
+    'C18b',
+    'a second motion starts from rest',
+    MOTION,
+    [
+      [
+        'createRearrangement.ts',
+        'startSpeed: shift.start * aSpeed + shift.startSpeed * bSpeed',
+        'startSpeed: 0',
+      ],
+      [
+        'createRearrangement.ts',
+        'widthSpeed: shift.width * aSpeed + shift.widthSpeed * bSpeed',
+        'widthSpeed: 0',
+      ],
+    ],
+  ],
+  [
+    'C18c',
+    'the cells move with the drawing',
+    MOTION,
+    [
+      [
+        HOST_CSS,
+        'slot {\n  --_rearrange: 0;',
+        'slot {\n  transition: grid-auto-columns 500ms;\n  --_rearrange: 0;',
+      ],
+    ],
+  ],
+  [
+    'C19a',
+    'every arrangement starts the springs',
+    MOTION,
+    [[ARRANGE, 'if (to.differsFrom(from)) {', 'if (to !== from) {']],
+  ],
+  [
+    'C19b',
+    'a change that replaces every item starts the springs',
+    MOTION,
+    [
+      [
+        'createRearrangement.ts',
+        'if (next.size === 0) {',
+        'if (next.size < 0) {',
+      ],
+    ],
+  ],
+  [
+    'C20a',
+    "a neighbor's spring starts apart from the rearrangement's",
+    STYLES,
+    [
+      [
+        ARRANGE,
+        'rearrangement.move(change, moveOthers);',
+        'moveOthers();\n        rearrangement.move(change, () => {});',
+      ],
+    ],
+  ],
+  [
+    'C20b',
+    'the springs start one after another',
+    STYLES,
+    [
+      [
+        'createPressedNeighbors.ts',
+        'startTogether(() => {\n      shown.forEach',
+        '(void startTogether, (run: () => void) => run())(() => {\n      shown.forEach',
+      ],
+    ],
+  ],
+  [
+    'C20c',
+    'getAnimations() is read',
+    STYLES,
+    [
+      [
+        ARRANGE,
+        'const shifts = rearrangement.getShifts();',
+        'slot.getAnimations();\n    const shifts = rearrangement.getShifts();',
+      ],
+    ],
+  ],
+  [
+    'C20d',
+    'the tab stop is chosen twice',
+    STYLES,
+    [
+      [
+        'carousel.ts',
+        '      updateFocus();\n    });',
+        '      updateFocus();\n      setTimeout(updateFocus);\n    });',
+      ],
+    ],
+  ],
+  [
+    'C20e',
+    'a change of the layout chooses the tab stop',
+    STYLES,
+    [
+      [
+        'carousel.ts',
+        "        items.give({ fullScreen: newValue === 'full-screen' });\n        arrangement.update();",
+        "        items.give({ fullScreen: newValue === 'full-screen' });\n        arrangement.update();\n        updateFocus();",
+      ],
+    ],
+  ],
+  [
+    'C21a',
+    'the host has no snapping',
+    LAYOUT,
+    [
+      [
+        HOST_CSS,
+        'scroll-snap-type: inline mandatory;',
+        'scroll-snap-type: none;',
+      ],
+    ],
+  ],
+  [
+    'C21b',
+    "the page's own doesn't replace it",
+    LAYOUT,
+    [
+      [
+        HOST_CSS,
+        'scroll-snap-type: none;',
+        'scroll-snap-type: none !important;',
+      ],
+    ],
+  ],
+  [
+    'C22a',
+    "the arrangement's cells stay in uncontained",
+    LAYOUT,
+    [[HOST_CSS, '    display: flex;\n', '']],
+  ],
+  [
+    'C22b',
+    "the arrangement's axis stays in full-screen",
+    FOCUS,
+    [
+      [
+        FOCUSING,
+        "host.layout === 'full-screen' ? 'vertical' : 'horizontal'",
+        "'horizontal'",
+      ],
+    ],
+  ],
+  [
+    'C23a',
+    "the label's widths don't follow the arrangement",
+    LAYOUT,
+    [
+      [
+        PLACEMENT,
+        /'--_label-hidden-width': .*\n/u,
+        "'--_label-hidden-width': '0px',\n",
+      ],
+    ],
+  ],
+  [
+    'C23b',
+    "the cut doesn't follow the arrangement",
+    LAYOUT,
+    [[HOST_CSS, '  border-inline-width: var(--_cut);\n', '']],
+  ],
+  [
+    'C24a',
+    'the place goes when the animation starts',
+    LAYOUT,
+    [
+      [
+        'CarouselItemCore.ts',
+        "      duration: placement.timeline ? 'auto' : 0,\n    });",
+        "      duration: placement.timeline ? 'auto' : 0,\n    });\n    box.removeAttribute('style');",
+      ],
+    ],
+  ],
+  [
+    'C24b',
+    'the place keeps the first arrangement',
+    LAYOUT,
+    [
+      [
+        'CarouselItemCore.ts',
+        "    box.removeAttribute('style');\n\n    if (!placement) {",
+        "    if (!placement) {\n      box.removeAttribute('style');",
+      ],
+      [
+        'CarouselItemCore.ts',
+        '      box.style.setProperty(name, value);',
+        '      if (!placed || !/^in/u.test(name)) {\n        box.style.setProperty(name, value);\n      }',
+      ],
+    ],
+  ],
+  [
+    'C25',
+    "the item doesn't connect the hook",
+    'tests/core/utils/useFocusVisible',
+    [
+      [
+        'CarouselInteractiveItemCore.ts',
+        'useCarouselItemCore(host, template, { delegatesFocus: true })',
+        'useCarouselItemCore(host, template)',
+      ],
+    ],
+  ],
+];
+
+const chosen = process.argv[2] ?? '';
+
+for (const [id, what, suite, edits, engine = 'chromium'] of MUTATIONS) {
+  if (!id.startsWith(chosen)) {
+    continue;
+  }
+
+  const saved = new Map();
+
+  try {
+    for (const [name, from, to, isEvery] of edits) {
+      const path = resolve(PACKAGE, SRC, name);
+      const text = readFileSync(path, 'utf8');
+
+      if (!saved.has(path)) {
+        saved.set(path, text);
+      }
+
+      const next = isEvery
+        ? text.replaceAll(from, () => to)
+        : text.replace(from, () => to);
+
+      if (next === text) {
+        throw new Error(id + ': ' + name + ' has no ' + from);
+      }
+
+      writeFileSync(path, next);
+    }
+
+    rmSync(REPORT, { force: true });
+    spawnSync(
+      'aube',
+      [
+        'exec',
+        'vitest',
+        'run',
+        '-c',
+        'vitest.config.ts',
+        '--project',
+        suite === SPEC ? 'spec*' : 'browser*',
+        '--reporter=json',
+        '--outputFile=' + REPORT,
+        suite,
+      ],
+      {
+        cwd: PACKAGE,
+        env: { ...process.env, MX_TEST_ENGINES: engine },
+        stdio: 'ignore',
+      },
+    );
+
+    const results = JSON.parse(
+      readFileSync(REPORT, 'utf8'),
+    ).testResults.flatMap(({ assertionResults }) => assertionResults);
+    const failed = results.filter(({ status }) => status === 'failed');
+    console.log(
+      id +
+        ' ' +
+        engine +
+        ': ' +
+        what +
+        '\n  ' +
+        failed.length +
+        ' of ' +
+        results.length +
+        ' rows of ' +
+        suite +
+        ' fail',
+    );
+
+    for (const { fullName, failureMessages } of failed.slice(0, 4)) {
+      console.log(
+        '  - ' +
+          fullName.slice(0, 150) +
+          '\n    ' +
+          failureMessages[0].split('\n')[0].slice(0, 160),
+      );
+    }
+  } catch (error) {
+    console.log(
+      id +
+        ' ' +
+        engine +
+        ': NOT RUN, ' +
+        String(error).split('\n')[0].slice(0, 300),
+    );
+  } finally {
+    for (const [path, text] of saved) {
+      writeFileSync(path, text);
+    }
+  }
+}
+
+rmSync(REPORT, { force: true });

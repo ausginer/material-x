@@ -797,7 +797,7 @@ describe('HM8: the tiles', () => {
 
   it("should fail the build of a component that isn't available, naming it", () => {
     expect(inject('tilesFailOutput')).toContain(
-      "Home shows components/carousel, which isn't available",
+      "Home shows components/time-pickers, which isn't available",
     );
   });
 });

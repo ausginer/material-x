@@ -104,7 +104,7 @@ export function record(name: string): void {
 /**
  * Waits, at most `bound` ms, for every element to be defined, the fonts to
  * load and the animations of the document and of every shadow root to end,
- * but a sheet's infinite ones, and reports what is still not at rest. It
+ * but a sheet's infinite ones and those on a scroll timeline, and reports what is still not at rest. It
  * presses, focuses, scrolls and opens nothing.
  */
 export async function checkRest(bound: number): Promise<Unrest> {
@@ -153,9 +153,12 @@ export async function checkRest(bound: number): Promise<Unrest> {
 
   // A CSS animation that a sheet declares and that never ends, such as a
   // loading indicator's, is the page's steady state (`repo:RD-175` property
-  // 1). A script's animation, an infinite one included, holds off rest.
+  // 1). A script's animation, an infinite one included, holds off rest. One on
+  // a scroll timeline never ends, and its progress is the scroll position,
+  // which rest fixes (`repo:RD-256`). A `ViewTimeline` is a `ScrollTimeline`.
   const isRunning = (animation: Animation) =>
     (animation.playState === 'running' || animation.pending) &&
+    !(animation.timeline instanceof ScrollTimeline) &&
     !(
       animation instanceof CSSAnimation &&
       animation.effect?.getComputedTiming().iterations === Infinity

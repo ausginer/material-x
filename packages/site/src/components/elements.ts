@@ -37,6 +37,12 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   'components/app-bars': ['mx-top-app-bar'],
   'components/badges': ['mx-badge'],
   'components/cards': ['mx-card', 'mx-link-card', 'mx-button-card'],
+  'components/carousel': [
+    'mx-carousel',
+    'mx-carousel-item',
+    'mx-carousel-button-item',
+    'mx-carousel-link-item',
+  ],
   'components/checkbox': ['mx-checkbox'],
   'components/chips': [
     'mx-assist-chip',

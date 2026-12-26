@@ -4,5 +4,5 @@
  */
 export const HOME_COMPONENTS: readonly string[] = [
   'components/buttons',
-  'components/carousel',
+  'components/time-pickers',
 ];

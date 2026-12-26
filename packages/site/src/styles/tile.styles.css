@@ -46,6 +46,16 @@
   zoom: 0.65;
 }
 
+/*
+ * A carousel needs a compact window's width to show its three sizes of items.
+ * The narrowest tile's area is 168px wide.
+ */
+.tile-preview > mx-carousel {
+  flex: none;
+  inline-size: 320px;
+  zoom: 0.5;
+}
+
 /* Elements that take their width from their container. */
 .tile-preview > :is(mx-linear-progress-indicator, mx-slider, mx-tabs) {
   inline-size: 100%;
