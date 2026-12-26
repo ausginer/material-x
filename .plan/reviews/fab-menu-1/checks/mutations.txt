@@ -1,0 +1,239 @@
+Mutations at 0c53fe688, 2026-12-26, in Chromium alone. Each was made alone and restored.
+The numbers are the rows that fail and the rows in the files that ran. At most 14 names are listed.
+The run was stopped here. Firefox and WebKit had none.
+
+chromium focus: 16/122 opening should open by a press on the FAB, with focus on the close button ¦ opening should open by Enter on the FAB, with focus on the close button ¦ opening should open by Space on the FAB, with focus on the close button ¦ order of focus should move from the close button through the items from the top by Tab ¦ order of focus should close by Shift+Tab from the close button ¦ closing should close by Escape, with focus on the FAB ¦ scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the close butt ¦ scrolling with size="regular" should have the first item whole in view after a Tab during the opening ¦ scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the close button ¦ scrolling with size="large" should have the first item whole in view after a Tab during the opening ¦ during closing should have focus on its FAB, which is collapsed ¦ during closing should have a close button and items that take no focus ¦ during closing should open again by a press on the FAB, and stay open after the motion ¦ state open should be on when the close button gets focus
+chromium scrollEnd: 6/122 scrolling with size="regular" should open at the end of the items, with the last one 8 above the close button ¦ scrolling with size="regular" should open at the end of the items again after a scroll to the top ¦ scrolling with size="regular" should show the first item by a scroll ¦ scrolling with size="large" should open at the end of the items, with the last one 8 above the close button ¦ scrolling with size="large" should open at the end of the items again after a scroll to the top ¦ scrolling with size="large" should show the first item by a scroll
+chromium endUnchecked: 1/122 during closing should open again by a press on the FAB, and stay open after the motion
+chromium removal: 2/122 removal should be closed when it is connected again after a removal while it is open, and open by a press ¦ state open should be off once the FAB menu is out of the document, and when it is connected again
+chromium noLayerHold: 19/122 layering should be drawn whole and above the page there while it closes ¦ layering should stay below a page's popover that opens before its closing ¦ layering should stay below a page's popover that opens during its closing ¦ closing animation by a press on the close button, with size="large" should move the close button to the FAB's  ¦ closing animation by a press on the close button, with size="large" should draw the FAB only once the close bu ¦ closing animation by Escape, with size="large" should move the close button to the FAB's size with its corner  ¦ closing animation by Escape, with size="large" should draw the FAB only once the close button has its size, sh ¦ closing animation by a press on an item, with size="large" should move the close button to the FAB's size with ¦ closing animation by a press on an item, with size="large" should draw the FAB only once the close button has  ¦ closing animation by a press outside, with size="large" should move the close button to the FAB's size with it ¦ closing animation by a press outside, with size="large" should draw the FAB only once the close button has its ¦ closing animation by Tab out of it, with size="large" should move the close button to the FAB's size with its  ¦ closing animation by Tab out of it, with size="large" should draw the FAB only once the close button has its s ¦ closing animation by a press on the close button, with tonal should move the close button to the FAB's size wi
+chromium layerReshown: 19/122 layering should be drawn whole and above the page there while it closes ¦ layering should stay below a page's popover that opens before its closing ¦ layering should stay below a page's popover that opens during its closing ¦ closing animation by a press on the close button, with size="large" should move the close button to the FAB's  ¦ closing animation by a press on the close button, with size="large" should draw the FAB only once the close bu ¦ closing animation by Escape, with size="large" should move the close button to the FAB's size with its corner  ¦ closing animation by Escape, with size="large" should draw the FAB only once the close button has its size, sh ¦ closing animation by a press on an item, with size="large" should move the close button to the FAB's size with ¦ closing animation by a press on an item, with size="large" should draw the FAB only once the close button has  ¦ closing animation by a press outside, with size="large" should move the close button to the FAB's size with it ¦ closing animation by a press outside, with size="large" should draw the FAB only once the close button has its ¦ closing animation by Tab out of it, with size="large" should move the close button to the FAB's size with its  ¦ closing animation by Tab out of it, with size="large" should draw the FAB only once the close button has its s ¦ closing animation by a press on the close button, with tonal should move the close button to the FAB's size wi
+chromium stateLate: 32/122 closing should close by a press on the close button, with focus on the FAB ¦ closing should close by Escape, with focus on the FAB ¦ closing should close by a press on an item, with focus on the FAB ¦ closing should stay closed after the release of the press on the close button ¦ layering should be drawn whole and above the page there while it closes ¦ closing animation by a press on the close button, with size="large" should move the close button to the FAB's  ¦ closing animation by a press on the close button, with size="large" should draw the FAB only once the close bu ¦ closing animation by a press on the close button, with size="large" should end with the FAB alone ¦ closing animation by Escape, with size="large" should move the close button to the FAB's size with its corner  ¦ closing animation by Escape, with size="large" should draw the FAB only once the close button has its size, sh ¦ closing animation by a press on an item, with size="large" should move the close button to the FAB's size with ¦ closing animation by a press on an item, with size="large" should draw the FAB only once the close button has  ¦ closing animation by a press outside, with size="large" should move the close button to the FAB's size with it ¦ closing animation by a press outside, with size="large" should draw the FAB only once the close button has its
+chromium noState: 4/122 state open should be off before the first opening and on while it is open ¦ state open should be on when the close button gets focus ¦ state open should be on again after a press on the FAB during closing ¦ in an mx-tooltip should have the tooltip closed while the pointer rests on an item, and close by one Escape
+chromium noInert: 6/131 accessibility tree should have the collapsed FAB alone while it closes and after ¦ accessibility of its elements should reach the collapsed FAB alone while it closes ¦ during closing should have a close button and items that take no press ¦ during closing should have a close button and items that take no focus ¦ during closing should open again by a press on the FAB, and stay open after the motion ¦ state open should be on again after a press on the FAB during closing
+chromium noFocusReturn: 9/122 closing should close by a press on the close button, with focus on the FAB ¦ closing should close by Escape, with focus on the FAB ¦ closing should close by a press on an item, with focus on the FAB ¦ during closing should have focus on its FAB, which is collapsed ¦ during closing should have a close button and items that take no focus ¦ state open should be off when the FAB gets focus after a press on the close button, and in every frame of the  ¦ state open should be off when the FAB gets focus after Escape, and in every frame of the closing ¦ state open should be off when the FAB gets focus after a press on an item, and in every frame of the closing ¦ in an mx-tooltip should have the tooltip closed while it is open, and shown when Escape returns focus to the F
+chromium noExpanded: 4/131 accessibility of its elements should reach a collapsed FAB while it is closed, and an expanded close button wh ¦ during closing should open again by a press on the FAB, and stay open after the motion ¦ removal should be closed when it is connected again after a removal while it is open, and open by a press ¦ removal should be closed when it is connected again after a removal while it is closing, and open by a press
+chromium closeLast: 10/122 opening should focus the close button by focus() while it is open ¦ order of focus should move from the close button through the items from the top by Tab ¦ order of focus should close and let focus go on by Tab from the last item ¦ order of focus should close by Shift+Tab from the close button ¦ scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the close butt ¦ scrolling with size="regular" should have the first item whole in view after a Tab during the opening ¦ scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the close button ¦ scrolling with size="large" should have the first item whole in view after a Tab during the opening ¦ closing animation by Tab out of it, with size="large" should move the close button to the FAB's size with its  ¦ in an mx-tooltip should have the tooltip closed while it is open, and shown when Escape returns focus to the F
+chromium manual: 20/122 opening should have a FAB that takes no press while it is open ¦ closing should close by Escape, with focus on the FAB ¦ closing should close by a press outside ¦ scrolling with size="regular" should open at the end of the items again after a scroll to the top ¦ scrolling with size="large" should open at the end of the items again after a scroll to the top ¦ layering should leave a page's popover around it open, when it opens and when Escape closes it ¦ layering should leave a modal dialog around it open, when it opens and when Escape closes it ¦ closing animation by Escape, with size="large" should move the close button to the FAB's size with its corner  ¦ closing animation by Escape, with size="large" should draw the FAB only once the close button has its size, sh ¦ closing animation by Escape, with size="large" should keep its close icon whole in every frame ¦ closing animation by Escape, with size="large" should fade the item furthest from the FAB first ¦ closing animation by Escape, with size="large" should end with the FAB alone ¦ closing animation by a press outside, with size="large" should move the close button to the FAB's size with it ¦ closing animation by a press outside, with size="large" should draw the FAB only once the close button has its
+chromium noColor: 3/122 attributes should give its size, color and tonal to its FAB ¦ attributes should draw the close button as the FAB of color="primary", and an item as its tonal FAB ¦ attributes should draw the close button as the FAB of color="secondary", and an item as its tonal FAB
+chromium noTabClose: 7/122 order of focus should close and let focus go on by Tab from the last item ¦ order of focus should close by Shift+Tab from the close button ¦ closing animation by Tab out of it, with size="large" should move the close button to the FAB's size with its  ¦ closing animation by Tab out of it, with size="large" should draw the FAB only once the close button has its s ¦ closing animation by Tab out of it, with size="large" should keep its close icon whole in every frame ¦ closing animation by Tab out of it, with size="large" should fade the item furthest from the FAB first ¦ closing animation by Tab out of it, with size="large" should end with the FAB alone
+chromium noItemClose: 7/122 closing should close by a press on an item, with focus on the FAB ¦ closing animation by a press on an item, with size="large" should move the close button to the FAB's size with ¦ closing animation by a press on an item, with size="large" should draw the FAB only once the close button has  ¦ closing animation by a press on an item, with size="large" should keep its close icon whole in every frame ¦ closing animation by a press on an item, with size="large" should fade the item furthest from the FAB first ¦ closing animation by a press on an item, with size="large" should end with the FAB alone ¦ state open should be off when the FAB gets focus after a press on an item, and in every frame of the closing
+chromium noReveal: 0/122 
+chromium noDesc: 3/9 accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-labelle ¦ accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label a ¦ accessibility of its elements should give both buttons the elements of the host's aria-labelledby and aria-des
+chromium noCloseName: 2/9 accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-labelle ¦ accessibility of its elements should give both buttons the elements of the host's aria-labelledby and aria-des
+chromium noAnchor: 13/122 placement in a ltr page and a ltr part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a ltr part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a ltr part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a ltr part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a ltr part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a ltr part should have the close button's top trailing corner at the FAB's with si ¦ placement should stay at the FAB's corner when the page scrolls
+chromium areaAtClose: 1/122 scrolling with size="large" should end the items' area at the FAB's bottom edge
+chromium areaMargin: 4/122 scrolling with size="regular" should end the items' area at the FAB's bottom edge ¦ scrolling with size="regular" should have the close button above an item that is behind it, and take its press ¦ scrolling with size="large" should end the items' area at the FAB's bottom edge ¦ scrolling with size="large" should have the close button above an item that is behind it, and take its press
+chromium padCloseHeight: 1/122 scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the close button
+chromium noPad: 2/122 scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the close butt ¦ scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the close button
+chromium fabAtOnce: 8/122 closing animation by a press on the close button, with size="large" should draw the FAB only once the close bu ¦ closing animation by Escape, with size="large" should draw the FAB only once the close button has its size, sh ¦ closing animation by a press on an item, with size="large" should draw the FAB only once the close button has  ¦ closing animation by a press outside, with size="large" should draw the FAB only once the close button has its ¦ closing animation by Tab out of it, with size="large" should draw the FAB only once the close button has its s ¦ closing animation by a press on the close button, with tonal should draw the FAB only once the close button ha ¦ closing animation by a press on the close button, with size="large" tonal should draw the FAB only once the cl ¦ closing animation should end by itself
+chromium iconFades: 8/235 #183 reduced motion should keep the close icon whole and the size of a closing mx-fab-menu’s button under redu ¦ closing animation by a press on the close button, with size="large" should keep its close icon whole in every  ¦ closing animation by Escape, with size="large" should keep its close icon whole in every frame ¦ closing animation by a press on an item, with size="large" should keep its close icon whole in every frame ¦ closing animation by a press outside, with size="large" should keep its close icon whole in every frame ¦ closing animation by Tab out of it, with size="large" should keep its close icon whole in every frame ¦ closing animation by a press on the close button, with tonal should keep its close icon whole in every frame ¦ closing animation by a press on the close button, with size="large" tonal should keep its close icon whole in 
+chromium noStart: 0/122 
+chromium noRTL: 6/122 placement in a rtl page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a rtl page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a rtl part should have the close button's top trailing corner at the FAB's with si ¦ placement in a ltr page and a rtl part should have the close button's top trailing corner at the FAB's with si
+chromium closeUnder: 2/122 scrolling with size="regular" should have the close button above an item that is behind it, and take its press ¦ scrolling with size="large" should have the close button above an item that is behind it, and take its press
+chromium layerTakes: 2/122 opening should have a FAB that takes no press while it is open ¦ placement should let a press beside an item reach the page
+chromium fabStays: 10/131 accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label ¦ accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-labelle ¦ accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label a ¦ accessibility of its elements should reach a collapsed FAB while it is closed, and an expanded close button wh ¦ opening should have a FAB that takes no press while it is open ¦ opening should focus the close button by focus() while it is open ¦ order of focus should close by Shift+Tab from the close button ¦ during closing should open again by a press on the FAB, and stay open after the motion ¦ removal should be closed when it is connected again after a removal while it is open, and open by a press ¦ removal should be closed when it is connected again after a removal while it is closing, and open by a press
+chromium hostHover: 3/59 close-button contract with color="tertiary" should draw the hovered state layer in its color and opacity ¦ close-button contract with color="primary" should draw the hovered state layer in its color and opacity ¦ close-button contract with color="secondary" should draw the hovered state layer in its color and opacity
+chromium drawnBox: 0/122 
+chromium itemsTogether: 1/122 layering should be drawn whole and above the page there while it closes
+chromium sharedTab: 19/503 order of focus should close and let focus go on by Tab from the last item ¦ order of focus should close by Shift+Tab from the close button ¦ closing animation by a press on an item, with size="large" should fade the item furthest from the FAB first ¦ closing animation by Tab out of it, with size="large" should move the close button to the FAB's size with its  ¦ closing animation by Tab out of it, with size="large" should draw the FAB only once the close button has its s ¦ closing animation by Tab out of it, with size="large" should keep its close icon whole in every frame ¦ closing animation by Tab out of it, with size="large" should fade the item furthest from the FAB first ¦ closing animation by Tab out of it, with size="large" should end with the FAB alone ¦ mx-menu activation and closing should close on Tab ¦ mx-menu and focus that leaves an item should close on Shift+Tab to its button, which keeps focus ¦ mx-menu and focus that leaves an item should close on Tab from slotted content to an element outside it ¦ mx-menu and focus that leaves an item should close on Tab from an item into a frame, which keeps focus ¦ mx-menu and focus that leaves an item should close on Tab from an item when nothing follows its button ¦ mx-menu and focus that leaves an item should open on a press on its button after Tab moved focus out, and clos
+chromium sharedClick: 11/503 closing should close by a press on an item, with focus on the FAB ¦ closing animation by a press on an item, with size="large" should move the close button to the FAB's size with ¦ closing animation by a press on an item, with size="large" should draw the FAB only once the close button has  ¦ closing animation by a press on an item, with size="large" should keep its close icon whole in every frame ¦ closing animation by a press on an item, with size="large" should fade the item furthest from the FAB first ¦ closing animation by a press on an item, with size="large" should end with the FAB alone ¦ state open should be off when the FAB gets focus after a press on an item, and in every frame of the closing ¦ mx-menu activation and closing should close and return focus to the button on {Enter} ¦ mx-menu activation and closing should close and return focus to the button on   ¦ mx-menu activation and closing should close on a press on an item ¦ mx-menu listeners outside its host should add none to the window or the document while it opens and an item is
+chromium microTab: 16/213 order of focus should close and let focus go on by Tab from the last item ¦ order of focus should close by Shift+Tab from the close button ¦ closing animation by Tab out of it, with size="large" should move the close button to the FAB's size with its  ¦ closing animation by Tab out of it, with size="large" should draw the FAB only once the close button has its s ¦ closing animation by Tab out of it, with size="large" should keep its close icon whole in every frame ¦ closing animation by Tab out of it, with size="large" should fade the item furthest from the FAB first ¦ closing animation by Tab out of it, with size="large" should end with the FAB alone ¦ mx-menu activation and closing should close on Tab ¦ mx-menu and focus that leaves an item should close on Shift+Tab to its button, which keeps focus ¦ mx-menu and focus that leaves an item should close on Tab from slotted content to an element outside it ¦ mx-menu and focus that leaves an item should close on Tab from an item into a frame, which keeps focus ¦ mx-menu and focus that leaves an item should close on Tab from an item when nothing follows its button ¦ mx-menu and focus that leaves an item should open on a press on its button after Tab moved focus out, and clos ¦ mx-menu and focus that leaves an item should close on Tab after a listener moves focus to the last button of i
+chromium microClick: 2/213 closing should stay open when a listener on the document cancels an item's click ¦ mx-menu activation and closing should stay open when a listener cancels the click
+chromium revealNoPad: 0/281 
+chromium noForcedEdge: 1/217 forced colors an open FAB menu should give mx-fab-menu's close button a 1px CanvasText edge inset by 1px
+
+What each mutation replaces:
+focus
+  src/fab-menu/hooks/useOpenPart.ts
+    -     close.focus();\n
+    + 
+scrollEnd
+  src/fab-menu/hooks/useOpenPart.ts
+    -     list.scrollTop = list.scrollHeight;\n
+    + 
+endUnchecked
+  src/fab-menu/hooks/useOpenPart.ts
+    - !innards.states.has('open') && isLayerShown()
+    + isLayerShown()
+removal
+  src/fab-menu/hooks/useOpenPart.ts
+    -       reflectOpen(popover.matches(':popover-open'));\n
+    + 
+noLayerHold
+  src/fab-menu/hooks/useOpenPart.ts
+    -     void hideLayerAfterMotion();
+    +     void hideLayerAfterMotion; layer.hidePopover();
+layerReshown
+  src/fab-menu/hooks/useOpenPart.ts
+    -     void hideLayerAfterMotion();
+    +     layer.hidePopover(); layer.showPopover(); void hideLayerAfterMotion();
+stateLate
+  src/fab-menu/hooks/useOpenPart.ts
+    -     toggleState(innards, 'open', isOpen);
+    +     if (isOpen) toggleState(innards, 'open', true); else setTimeout(() => { if (!popover.matches(':popover-open')) toggleState(innards, 'open', false); }, 0);
+noState
+  src/fab-menu/hooks/useOpenPart.ts
+    - 'open', isOpen
+    + 'opened', isOpen
+  src/fab-menu/hooks/useOpenPart.ts
+    - has('open')
+    + has('opened')
+  src/fab-menu/styles/default/main.styles.css
+    - :state(open)
+    + :state(opened)
+noInert
+  src/fab-menu/hooks/useOpenPart.ts
+    -     popover.inert = !isOpen;\n
+    + 
+noFocusReturn
+  src/fab-menu/hooks/useOpenPart.ts
+    -       fab.focus({ preventScroll: true });
+    + 
+noExpanded
+  src/fab-menu/hooks/useOpenPart.ts
+    -     fab.setAttribute('aria-expanded', String(isOpen));\n
+    + 
+closeLast
+  src/fab-menu/fab-menu.tpl.html
+    -     <button class="close" type="button" aria-expanded="true">\n      <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">\n        <path\n          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"\n        />\n      </svg>\n      <!--#include "../core/animations/ripple/ripple.tpl.html"-->\n    </button>\n
+    + 
+  src/fab-menu/fab-menu.tpl.html
+    -     <div class="items" tabindex="-1"><slot></slot></div>\n
+    +     <div class="items" tabindex="-1"><slot></slot></div>\n    <button class="close" type="button" aria-expanded="true">\n      <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">\n        <path\n          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"\n        />\n      </svg>\n      <!--#include "../core/animations/ripple/ripple.tpl.html"-->\n    </button>\n
+manual
+  src/fab-menu/fab-menu.tpl.html
+    - class="popover" popover="auto"
+    + class="popover" popover="manual"
+noColor
+  src/fab-menu/fab-menu.ts
+    -       color: transfer(fab, 'color'),\n
+    + 
+noTabClose
+  src/fab-menu/fab-menu.ts
+    -     useCloseOnTab(this, popover);\n
+    + 
+noItemClose
+  src/fab-menu/fab-menu.ts
+    - useCloseOnItemClick(this, popover, () =>
+    + ((..._: unknown[]) => {})((): unknown =>
+noReveal
+  src/fab-menu/fab-menu.ts
+    -     useRevealedFocus(this, list);\n
+    + 
+noDesc
+  src/fab-menu/fab-menu.ts
+    - useARIAReferences(this, [fab, close], [fab, close]);
+    + useARIAReferences(this, [fab, close], []);
+noCloseName
+  src/fab-menu/fab-menu.ts
+    - useARIAReferences(this, [fab, close], [fab, close]);
+    + useARIAReferences(this, [fab], [fab, close]);
+noAnchor
+  src/fab-menu/styles/default/main.styles.css
+    - right: anchor(right);
+    + right: 16px;
+  src/fab-menu/styles/default/main.styles.css
+    - left: anchor(left);
+    + left: 16px;
+  src/fab-menu/styles/default/main.styles.css
+    - bottom: anchor(bottom);
+    + bottom: 16px;
+areaAtClose
+  src/fab-menu/styles/default/main.styles.css
+    - bottom: anchor(bottom);
+    + bottom: calc(anchor(top) - var(--_close-button-container-height));
+  src/fab-menu/styles/default/main.styles.css
+    - calc(100% - var(--_fab-container-height))
+    + calc(100% - var(--_close-button-container-height))
+  src/fab-menu/styles/default/main.styles.css
+    - calc(var(--_fab-container-height) + var(--_close-button-between-space))
+    + calc(var(--_close-button-container-height) + var(--_close-button-between-space))
+  src/fab-menu/styles/default/main.styles.css
+    -     var(--_fab-container-height) + var(--_close-button-between-space)\n
+    +     var(--_close-button-container-height) + var(--_close-button-between-space)\n
+areaMargin
+  src/fab-menu/styles/default/main.styles.css
+    -   padding-block-end: calc(
+    +   padding-block-end: 0; margin-block-end: calc(
+  src/fab-menu/styles/default/main.styles.css
+    - scroll-padding-block: 16px\n    calc(var(--_fab-container-height) + var(--_close-button-between-space));
+    + 
+padCloseHeight
+  src/fab-menu/styles/default/main.styles.css
+    - calc(var(--_fab-container-height) + var(--_close-button-between-space))
+    + calc(var(--_close-button-container-height) + var(--_close-button-between-space))
+noPad
+  src/fab-menu/styles/default/main.styles.css
+    - scroll-padding-block: 16px\n    calc(var(--_fab-container-height) + var(--_close-button-between-space));
+    + 
+fabAtOnce
+  src/fab-menu/styles/default/main.styles.css
+    -   animation: fab-held var(--_takeover);\n
+    + 
+iconFades
+  src/fab-menu/styles/default/main.styles.css
+    -     box-shadow: none;\n    opacity: 0;\n
+    +     box-shadow: none;\n    opacity: 0;\n    & > .glyph { rotate: -90deg; opacity: 0; }\n
+noStart
+  src/fab-menu/styles/default/main.styles.css
+    - @starting-style {\n  .close {\n    inline-size: var(--_fab-container-width);\n    block-size: var(--_fab-container-height);\n    border-radius: var(--_fab-container-shape);\n    background-color: var(--_fab-container-color);\n    color: var(--_fab-icon-color);\n  }\n\n  .glyph {\n    rotate: -90deg;\n    opacity: 0;\n  }\n}\n
+    + 
+noRTL
+  src/fab-menu/styles/default/main.styles.css
+    -   &:dir(rtl) {\n    right: auto;\n    left: anchor(left);\n  }\n
+    + 
+closeUnder
+  src/fab-menu/styles/default/main.styles.css
+    -   z-index: 1;\n
+    +   z-index: -1;\n
+layerTakes
+  src/fab-menu/styles/default/main.styles.css
+    -   position: fixed;\n  pointer-events: none;\n
+    +   position: fixed;\n  pointer-events: auto;\n
+fabStays
+  src/fab-menu/styles/default/main.styles.css
+    - :host(:state(open)) .fab {\n  visibility: hidden;
+    + :host(.x) .fab {\n  visibility: hidden;
+hostHover
+  src/fab-menu/styles/default/main.styles.css
+    - :host .close:is(:hover, :focus-visible) > .ripple::before
+    + :host .close:focus-visible > .ripple::before
+  src/fab-menu/styles/default/main.styles.css
+    - :host .close:not(:hover, :focus-visible) > .ripple::before
+    + :host .close:not(:hover) > .ripple::before
+drawnBox
+  src/fab-menu/hooks/useRevealedFocus.ts
+    -     if (focused.offsetParent) {
+    +     if (focused) {
+itemsTogether
+  src/fab-menu/styles/item/main.styles.css
+    - calc(var(--_fab-menu-item-order) * 30ms)
+    + 0ms
+sharedTab
+  src/core/utils/useCloseOnTab.ts
+    -     if (event.key !== 'Tab') {
+    +     if (event.key !== 'TabX') {
+sharedClick
+  src/core/utils/useCloseOnItemClick.ts
+    -     if (!event.composedPath().some((node) => items.includes(node))) {
+    +     if (items.length >= 0) {
+microTab
+  src/core/utils/useCloseOnTab.ts
+    -     setTimeout(() => {
+    +     queueMicrotask(() => {
+microClick
+  src/core/utils/useCloseOnItemClick.ts
+    -     setTimeout(() => {
+    +     queueMicrotask(() => {
+revealNoPad
+  src/core/utils/revealItem.ts
+    - (parseFloat(scrollPaddingTop) || 0)
+    + 0
+  src/core/utils/revealItem.ts
+    - (parseFloat(scrollPaddingBottom) || 0)
+    + 0
+noForcedEdge
+  src/fab-menu/styles/default/main.styles.css
+    -     outline: 1px solid CanvasText;
+    +     outline: none;

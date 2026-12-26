@@ -1,0 +1,208 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/snackbar/snackbar.ts';
+import { centreOf, clickCentre, nextFrame } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, partsOf, readFrames, render, resume, settle, setWindow, SIX_LABELS, stopAt } from './fab-menu.fixtures.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const act = () => { const e = deepActiveElement() as HTMLElement | null; return e ? e.localName + '.' + e.className + '#' + e.id : null; };
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => Math.round(v * 10) / 10); };
+
+it('P1 a native modal dialog opened by an item', async () => {
+  const parts = await render(markup() + '<dialog id="d"><button id="ok">OK</button></dialog>');
+  const d = document.querySelector('dialog')!;
+  parts.items[0]!.addEventListener('click', () => d.showModal());
+  await open(parts);
+  await clickCentre(parts.buttons[0]!);
+  await frameAndTask();
+  const during = [d.open, isOpen(parts), act()];
+  await wait(700);
+  const later = [d.open, parts.layer.matches(':popover-open'), act()];
+  await userEvent.keyboard('{Escape}');
+  await frameAndTask();
+  out('P1', { during, later, after: [d.open, act()] });
+});
+it('P1b an mx-dialog opened by an item, by keyboard', async () => {
+  const parts = await render(markup() + '<mx-dialog id="d"><span slot="headline">H</span><button id="ok">OK</button></mx-dialog>');
+  const d = document.querySelector('mx-dialog')!;
+  parts.items[0]!.addEventListener('click', () => { d.showModal(); });
+  parts.fab.focus();
+  await userEvent.keyboard('{Enter}');
+  await nextFrame();
+  await userEvent.keyboard(TAB);
+  await userEvent.keyboard('{Enter}');
+  await frameAndTask();
+  const during = [isOpen(parts), act()];
+  await wait(700);
+  const later = [parts.layer.matches(':popover-open'), act()];
+  await userEvent.keyboard('{Escape}');
+  await wait(700);
+  out('P1b', { during, later, after: act() });
+});
+it('P2 long label', async () => {
+  await setWindow(360, 640);
+  const parts = await render(markup(undefined, ['A very long label that is longer than the window is wide, and goes on', 'Share']));
+  await open(parts);
+  out('P2', { buttons: parts.buttons.map(box), list: box(parts.list), popover: box(parts.popover), label: parts.buttons[0]!.querySelector('.label')!.scrollWidth, win: innerWidth });
+});
+it('P3 FAB at the leading edge', async () => {
+  for (const [dir, side] of [['ltr', 'left'], ['rtl', 'right']] as const) {
+    const parts = await render('<div dir="' + dir + '">' + markup('style="position: fixed; ' + side + ': 16px; bottom: 16px"') + '</div>');
+    await open(parts);
+    out('P3 ' + dir, { close: box(parts.close), buttons: parts.buttons.map(box), clip: parts.buttons.map((b) => { const l = b.querySelector('.label')!; return [l.clientWidth, l.scrollWidth]; }) });
+    document.body.replaceChildren();
+  }
+});
+it('P4 held Enter', async () => {
+  const parts = await render();
+  parts.fab.focus();
+  const states: boolean[] = [];
+  parts.popover.addEventListener('beforetoggle', (e) => { states.push((e as ToggleEvent).newState === 'open'); });
+  await userEvent.keyboard('{Enter>6/}');
+  await frameAndTask();
+  out('P4', { states, open: isOpen(parts) });
+});
+it('P4b held Enter on a button that opens an mx-menu', async () => {
+  document.body.innerHTML = '<button id="b">b</button><mx-menu><mx-menu-item>a</mx-menu-item></mx-menu>';
+  const b = document.querySelector<HTMLElement>('#b')!; const m = document.querySelector('mx-menu')!;
+  b.addEventListener('click', () => m.showPopover());
+  const states: boolean[] = [];
+  m.addEventListener('beforetoggle', (e) => { states.push((e as ToggleEvent).newState === 'open'); });
+  b.focus(); await userEvent.keyboard('{Enter>6/}'); await frameAndTask();
+  out('P4b', { states });
+});
+it('P5 focus-visible of the host while an item has it', async () => {
+  const parts = await render();
+  parts.fab.focus();
+  await userEvent.keyboard('{Enter}');
+  await nextFrame();
+  const read = () => [parts.menu.matches(':state(focus-visible)'), parts.items[0]!.matches(':state(focus-visible)'), act()];
+  const close = read();
+  await userEvent.keyboard(TAB);
+  const item = read();
+  await userEvent.keyboard(SHIFT_TAB);
+  const back = read();
+  out('P5', { close, item, back });
+});
+it('P6 motion values', async () => {
+  const parts = await render(markup(undefined, [...SIX_LABELS, 'Seven', 'Eight']));
+  parts.fab.click();
+  const read = () => parts.buttons.map((b) => { const s = getComputedStyle(b); return [s.opacity, s.scale, s.translate, s.transitionDelay, s.transformOrigin, b.offsetWidth, b.offsetHeight].join(' | '); });
+  readFrames(parts, () => 0);
+  const opening = read();
+  const glyph = getComputedStyle(parts.close.querySelector('.glyph')!);
+  const g = [glyph.rotate, glyph.opacity];
+  resume(parts); await settle(parts); await wait(600); await settle(parts);
+  parts.close.click();
+  await nextFrame();
+  const closing = read().map((v) => v.split(' | ')[3]);
+  const cs = getComputedStyle(parts.close);
+  out('P6', { opening, g, closing, td: cs.transitionDelay, tdur: cs.transitionDuration, held: getComputedStyle(parts.fab).animationDuration });
+});
+it('P7 hidden item, nested content and icons after', async () => {
+  const parts = await render(markup());
+  parts.items[2]!.hidden = true;
+  await open(parts);
+  out('P7', { b: parts.buttons.map(box), close: box(parts.close), delay: parts.buttons.map((b) => getComputedStyle(b).transitionDelay) });
+});
+it('P8 Space and Enter on the FAB during closing, and Escape', async () => {
+  for (const key of ['{Enter}', ' ']) {
+    const parts = await render();
+    await open(parts);
+    await userEvent.keyboard('{Escape}');
+    stopAt(parts, 100);
+    await userEvent.keyboard(key);
+    await nextFrame();
+    out('P8 ' + key, { open: isOpen(parts), act: act(), exp: parts.fab.getAttribute('aria-expanded') });
+    resume(parts); await settle(parts); await wait(600);
+    out('P8b ' + key, { open: isOpen(parts), layer: parts.layer.matches(':popover-open'), vis: getComputedStyle(parts.fab).visibility });
+  }
+});
+it('P9 hidden host while open, and while closing', async () => {
+  const parts = await render();
+  await open(parts);
+  parts.menu.hidden = true;
+  await nextFrame();
+  const a = [isOpen(parts), parts.popover.checkVisibility(), act()];
+  parts.menu.hidden = false;
+  await nextFrame();
+  const b = [isOpen(parts), parts.popover.checkVisibility(), getComputedStyle(parts.fab).visibility];
+  parts.close.click();
+  parts.menu.hidden = true;
+  await wait(600);
+  out('P9', { a, b, c: [isOpen(parts), parts.layer.matches(':popover-open')] });
+});
+it('P10 moveBefore', async () => {
+  const parts = await render('<div id="a">' + markup() + '</div><div id="b"></div>');
+  await open(parts);
+  const b = document.querySelector('#b')! as Element & { moveBefore?: (n: Node, c: Node | null) => void };
+  if (!b.moveBefore) { out('P10', 'none'); return; }
+  b.moveBefore(parts.menu, null);
+  await nextFrame();
+  out('P10', { open: isOpen(parts), layer: parts.layer.matches(':popover-open'), st: parts.menu.matches(':state(open)'), exp: parts.fab.getAttribute('aria-expanded'), inert: parts.popover.inert, drawn: getComputedStyle(parts.fab).visibility, pv: parts.popover.checkVisibility() });
+});
+it('P11 press outside keeps focus of what is pressed; press outside on nothing', async () => {
+  const parts = await render('<button id="o" style="position:fixed;top:0;left:0">o</button><input id="i" style="position:fixed;top:0;left:100px">' + markup());
+  await open(parts);
+  await clickCentre(document.querySelector('#i')!);
+  await frameAndTask();
+  const a = [isOpen(parts), act()];
+  await settle(parts);
+  await open(parts);
+  await commands.pointerPress(600, 300); await commands.pointerRelease();
+  await frameAndTask();
+  out('P11', { a, b: [isOpen(parts), act()] });
+});
+it('P12 size change while open; and the ripple and hover layer of the close button', async () => {
+  const parts = await render(markup('size="regular" style="' + CORNER + '"'));
+  await open(parts);
+  const hover = getComputedStyle(parts.close.querySelector('.ripple')!, '::before').opacity;
+  await commands.pointerMove(...centreOf(parts.buttons[1]!), 2);
+  await wait(60);
+  const onItem = [getComputedStyle(parts.close.querySelector('.ripple')!, '::before').opacity, getComputedStyle(parts.buttons[1]!.querySelector('.ripple')!, '::before').opacity, getComputedStyle(parts.buttons[0]!.querySelector('.ripple')!, '::before').opacity, parts.menu.matches(':hover'), parts.close.matches(':focus-visible')];
+  parts.menu.size = 'large';
+  await settle(parts);
+  out('P12', { hover, onItem, close: box(parts.close), fab: box(parts.fab), last: box(parts.buttons.at(-1)!) });
+});
+it('P13 a double click on the FAB', async () => {
+  const parts = await render();
+  const [x, y] = centreOf(parts.fab);
+  await commands.pointerPress(x, y); await commands.pointerRelease(); await commands.pointerPress(x, y); await commands.pointerRelease();
+  await wait(700);
+  out('P13', { open: isOpen(parts), layer: parts.layer.matches(':popover-open'), vis: getComputedStyle(parts.fab).visibility, act: act() });
+});
+it('P14 zoomed ancestor, Tab reveal and place', async () => {
+  await setWindow(1000, 380);
+  const parts = await render('<div style="zoom: 1.5">' + markup('style="' + CORNER + '"', SIX_LABELS) + '</div>');
+  await open(parts);
+  const gap = [box(parts.close), box(parts.fab)];
+  const res: unknown[] = [];
+  for (const b of parts.buttons) { await userEvent.keyboard(TAB); const r = b.getBoundingClientRect(); res.push([Math.round(r.top - parts.list.getBoundingClientRect().top), Math.round(parts.close.getBoundingClientRect().top - r.bottom)]); }
+  out('P14', { gap, res });
+});
+it('P15 Escape during closing inside a dialog, Escape twice', async () => {
+  const parts = await render('<dialog style="width:300px;height:300px">' + markup('style="position:absolute;right:8px;bottom:8px"') + '</dialog>');
+  const d = document.querySelector('dialog')!; d.showModal();
+  await open(parts);
+  await clickCentre(parts.buttons[0]!);
+  await frameAndTask();
+  out('P15', { dialog: d.open, open: isOpen(parts), act: act() });
+});
+it('P16 frames in real time of a closing: FAB drawn under a button of another size', async () => {
+  const parts = await render(markup('size="large" tonal style="' + CORNER + '"'));
+  await open(parts);
+  parts.close.click();
+  const bad: unknown[] = []; let n = 0; let first: number | null = null; const t0 = performance.now();
+  while (parts.layer.matches(':popover-open') && n < 200) {
+    await nextFrame(); n += 1;
+    const drawn = getComputedStyle(parts.fab).filter !== 'opacity(0)';
+    const c = parts.close.getBoundingClientRect(); const f = parts.fab.getBoundingClientRect();
+    if (drawn && first === null) first = performance.now() - t0;
+    if (drawn && parts.layer.matches(':popover-open') && (Math.abs(c.width - f.width) > 0.7 || Math.abs(c.right - f.right) > .7)) bad.push([Math.round(performance.now() - t0), c.width]);
+  }
+  out('P16', { n, first, total: Math.round(performance.now() - t0), bad });
+});
