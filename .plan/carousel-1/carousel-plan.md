@@ -18,6 +18,8 @@
 
 **Revised an eighth time 2026-12-26 by the architect,** on the coordinator's task to check the plan against `main` at `a07c4ddc2`, which is merged into this branch. What changed here is reading 36, the design's cells, tab stop and place, and in the [production unit](#production) its start, its branch, what differs from P3, rows C7, C20 and C24 to C28, the engines, the suites, [the site's page](#the-sites-page) and [what `main` changed](#what-main-changed-by-2026-12-26). [`repo:RD-256`](../decisions/RD-256.md) is new.
 
+**Revised a ninth time 2026-12-26 by the architect,** on two questions of the implementer, relayed by the coordinator. The site's build opens its pages in print media, by [`repo:RD-257`](../decisions/RD-257.md), which is new, and [PL-4 reads the frame after its resize observers](#the-ruling-on-pl-4). Row C27 gained a witness, and row C29 is new.
+
 **What comes next:** the [production unit](#production), which can start now. It waits for nothing, and no question of the owner's is open for it.
 
 ## Inputs
@@ -245,8 +247,9 @@ The names are examples of what to look for. `mx-list` and `mx-tabs` are the clos
 | C24 | An arranged item whose animation is cancelled has the same place and width as before, at the start and after an arrangement at another stop, also under reduced motion. An item that the carousel no longer places has none of it | the place goes when the animation starts, or keeps the first arrangement |
 | C25 | `:state(focus-visible)` of a button item and a link item, in the suite of `useFocusVisible` | the item doesn't connect the hook |
 | C26 | The site's rest check on a page with an animation on a scroll timeline, made by a script and by a sheet, reports rest before its bound. A transition beside it is still waited for | the check counts every running animation, or leaves out every animation of a script |
-| C27 | `/components/` and `/components/carousel/` draw the same with scripts off and before the upgrade as after it, at 599 and 1280, in the row that compares `/components/` and the Buttons page | an item has no place without its animation, or an instance's width follows the window |
+| C27 | `/components/` and `/components/carousel/` draw the same with scripts off and before the upgrade as after it, at 599 and 1280, in the row that compares `/components/` and the Buttons page | an item has no place without its animation, an instance's width follows the window, or the build opens the page on screen (`RD-257`) |
 | C28 | The tile's carousel is whole in its area at each width that the row reads | the instance is wider than the narrowest tile |
+| C29 | PL-4 of the site's snapshot on `/components/` at 800 and 1280: no item's cell and no box that an item draws differs from before the upgrade in the first frame, once its resize observers have run, with the carousel or its items defined first | the carousel arranges its items one frame after its observer's delivery |
 
 **Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only, because Chromium doesn't show them: C4's, and C15's by the keyframes. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21), the animation (C2, C11, C15, C18, C24), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
 
@@ -273,6 +276,7 @@ The site's build and its rows ask the unit that gives a component its first elem
 
 - **The entry:** `src/components/elements.ts` gives `components/carousel` its four elements, `components-entry.ts` imports them, and `content/carousel.ts` has the summary, the tile's preview, the playground with the subject `mx-carousel`, the default `multi-browse` of `layout`, the token set `md.comp.carousel-item`, and notes on the roles, the keyboard and the name. The icon and the roadmap's entry are there already. `largemaxwidth` gets no control, because only keywords and booleans have one.
 - **The snapshot:** `checkRest` in `src/snapshot/page.ts`, `readAnimations` in `tests/support/snapshot.ts` and any other reading of running animations in the site's tests follow [`repo:RD-256`](../decisions/RD-256.md) property 1. Without it the site's build fails, because it never sees rest.
+- **The build opens each page in print media,** by [`repo:RD-257`](../decisions/RD-257.md), set before the page loads. On screen, the carousels under _Variants_ have no width while the build reads the page, so nothing arranges them.
 - **The instances' items are button items,** so that the component writes no `tabindex` on the host. The build fails when a script leaves an attribute on an element of the page. An instance with plain items alone has `tabindex="0"` in its markup, which `RD-172` property 12 allows.
 - **Each instance has one inline size at every window's width,** from the site's sheet, as a slider has. The build arranges the items in a window of 800px, and an instance that follows the window would jump at the upgrade in any other. The playground and the variants scroll an instance that is wider than their area. The tile doesn't, so its carousel fits the narrowest tile, by a small size or by the `zoom` that the rail has there. If `zoom` misplaces an item in an engine, the size it is.
 - **The block size is in the copied markup,** because every page has to give one.
@@ -280,7 +284,21 @@ The site's build and its rows ask the unit that gives a component its first elem
 - **The tile's row, C28, takes a carousel by its host's box,** as it takes an icon. It refuses an element that cuts its content and one that is outside the area, and a carousel does both by design.
 - **Rows that name the carousel as a component without a page** take another one, of those that have none when the unit merges, such as the time pickers: the status with no link and the entry without a page in `tests/rows/components.node.test.ts`, with `tests/fixture/content-fail/carousel.ts`; Home's failing build, in `tests/fixture/home-components-fail.ts` and `tests/rows/home.node.test.ts`; and the statuses in `tests/rows/roadmap.node.test.ts`. The count of the components with a page, 29 on `main`, grows by one.
 
-**It returns to the architect** when C27 fails for a reason other than its two, such as a frame between the prerendered items and the arranged ones.
+**It returns to the architect** when C27 fails for a reason other than its three, such as a frame between the prerendered items and the arranged ones.
+
+#### The ruling on PL-4
+
+**Ruled 2026-12-26 by the architect,** on the implementer's question. PL-4 is the row on the upgrade in the [snapshot's plan](../prerender-links-1/prerender-links-plan.md), which has the new text. Its two reads change:
+
+- **The read of the frame comes after the frame's resize observers,** for every element. `repo:RD-143` property 4 is about what a frame draws, and a frame draws after its observers have run. The old read, in the animation callbacks, saw a layout that no frame shows.
+- **The read after the microtasks leaves out the carousel's items, by name, and nothing else.** It is there for a state written in a later task, which can come before or after the first frame ([ruling on P2](../prerender-links-1/p2-ruling.md)). A resize observer's first delivery has no such race: each frame makes it before it draws. Any other element that differs there still fails the row, so no exception is added for one without a ruling.
+- **For a carousel's item, the read of the frame also takes the box that it draws.** The host is a cell of the scroll (`RD-222` property 6), so a read of hosts alone doesn't say where the item is.
+
+**The reading** ([output](checks/site-upgrade.txt), [probe](probes/site-upgrade.mjs)): in Chromium, Firefox and WebKit, in both orders, every item that is displayed in an arranged layout differs after the microtasks and in the animation callbacks, and none does after the observers of the same frame, by its cell or by its drawn box. With the observers' callbacks put off by a frame, every one of them still differs there, so the new read finds a carousel that arranges too late.
+
+**Rejected: a carousel that arranges its items as it connects.** It would force a layout for each carousel on every page that uses one, in the middle of the upgrade, and no frame would look different. `RD-143` property 5 has the serialization cost the client modules nothing of that kind.
+
+**Read beside it, and not ruled:** when the visitor scrolls the carousel before it upgrades, it is back at its start after the upgrade in Firefox and WebKit, and keeps its scroll position in Chromium, in one run of each. The cause wasn't traced.
 
 ### What `main` changed by 2026-12-26
 

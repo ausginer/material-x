@@ -1,0 +1,90 @@
+Read 2026-12-26 on `material-x/carousel-1`, over the pages that Astro wrote from the change that
+d4622d7db commits, with the load at 20 to 28. Each page was serialized in Chromium 158 by
+src/snapshot/snapshot.ts: once as it is, on screen, and once with
+tab.emulateMedia({ media: 'print' }) before the page opens.
+
+THE BYTES, screen against print
+  the site's 116 pages: components/carousel/index.html differs, and no other
+  the fixture's 9 pages: none differs
+  components/carousel/index.html: 721290 bytes on screen, 725104 in print; gzip 47908 and 48283
+  the snapshot's time: 76.0 s on screen, 91.0 s in print, and 95.8 s for a third run that wrote
+  the bytes of the first, so the load hides any difference
+  the third run asked DevTools for the media feature scripting: none, and
+  matchMedia('(scripting: none)') stayed false
+
+THE UPGRADE, probes/site-upgrade.mjs, over the pages serialized in print
+== chromium 158.0.8127.18
+/components/ before the upgrade, widths drawn: 69 45 22 22 69
+/components/, containers first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, containers first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/, items first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, items first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/carousel/ before the upgrade, widths drawn: 186 122 56 56 186 186
+/components/carousel/, containers first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, containers first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/, items first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, items first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/#variants before the upgrade, widths drawn: 186 122 56 56 186 186 205 205 205 205 205 205 316 56 56 316 316 316 252 56 56 56 252 252 412 412 412 412 412 412
+/components/carousel/#variants, containers first: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, containers first, observers put off a frame: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+/components/carousel/#variants, items first: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, items first, observers put off a frame: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+scripts off at 599: 0 animations, 0 boxes and 0 images differ
+scripts off at 1280: 0 animations, 0 boxes and 0 images differ
+the visitor's scroll before the upgrade and after: 388, 388== firefox 159.0
+/components/ before the upgrade, widths drawn: 69 45 22 22 69
+/components/, containers first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, containers first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/, items first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, items first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/carousel/ before the upgrade, widths drawn: 186 122 56 56 186 186
+/components/carousel/, containers first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, containers first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/, items first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, items first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/#variants before the upgrade, widths drawn: 186 122 56 56 186 186 205 205 205 205 205 205 316 56 56 316 316 316 252 56 56 56 252 252 412 412 412 412 412 412
+/components/carousel/#variants, containers first: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, containers first, observers put off a frame: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+/components/carousel/#variants, items first: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, items first, observers put off a frame: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+scripts off at 599: 0 animations, 0 boxes and 0 images differ
+scripts off at 1280: 0 animations, 0 boxes and 0 images differ
+the visitor's scroll before the upgrade and after: 388, 0== webkit 27.2
+/components/ before the upgrade, widths drawn: 69 45 22 22 69
+/components/, containers first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, containers first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/, items first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, items first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/carousel/ before the upgrade, widths drawn: 186 122 56 56 186 186
+/components/carousel/, containers first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, containers first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/, items first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, items first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/#variants before the upgrade, widths drawn: 186 122 56 56 186 186 205 205 205 205 205 205 316 56 56 316 316 316 252 56 56 56 252 252 412 412 412 412 412 412
+/components/carousel/#variants, containers first: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, containers first, observers put off a frame: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+/components/carousel/#variants, items first: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, items first, observers put off a frame: microtasks 18 cells, 18 drawn; callbacks 18 cells, 18 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+scripts off at 599: 0 animations, 0 boxes and 0 images differ
+scripts off at 1280: 0 animations, 0 boxes and 0 images differ
+the visitor's scroll before the upgrade and after: 388, 0
+THE SAME PROBE, over the pages serialized on screen
+== chromium 158.0.8127.18
+/components/ before the upgrade, widths drawn: 69 45 22 22 69
+/components/, containers first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, containers first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/, items first: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/, items first, observers put off a frame: microtasks 5 cells, 5 drawn; callbacks 5 cells, 5 drawn; observers 5 cells, 5 drawn; next frame 5 cells, 5 drawn
+/components/carousel/ before the upgrade, widths drawn: 186 122 56 56 186 186
+/components/carousel/, containers first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, containers first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/, items first: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/, items first, observers put off a frame: microtasks 6 cells, 6 drawn; callbacks 6 cells, 6 drawn; observers 6 cells, 6 drawn; next frame 6 cells, 6 drawn
+/components/carousel/#variants before the upgrade, widths drawn: 40 40 40 40 40 40 205 205 205 205 205 205 40 40 40 40 40 40 40 40 40 40 40 40 412 412 412 412 412 412
+/components/carousel/#variants, containers first: microtasks 0 cells, 0 drawn; callbacks 0 cells, 0 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+/components/carousel/#variants, containers first, observers put off a frame: microtasks 0 cells, 0 drawn; callbacks 0 cells, 0 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+/components/carousel/#variants, items first: microtasks 0 cells, 0 drawn; callbacks 0 cells, 0 drawn; observers 18 cells, 18 drawn; next frame 18 cells, 18 drawn
+/components/carousel/#variants, items first, observers put off a frame: microtasks 0 cells, 0 drawn; callbacks 0 cells, 0 drawn; observers 0 cells, 0 drawn; next frame 0 cells, 0 drawn
+scripts off at 599: 0 animations, 18 boxes and 9 images differ
+scripts off at 1280: 0 animations, 18 boxes and 9 images differ
+the visitor's scroll before the upgrade and after: 388, 388
