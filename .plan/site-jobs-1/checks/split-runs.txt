@@ -1,0 +1,168 @@
+The full runs of `verify` with the site's tests in jobs of their own, for #1124. Read by the implementer on 2026-12-26.
+
+Two runs, each at its first attempt. The branch has b29dc48bf of `main` in it.
+
+51978889345  pull_request       0cdd35441, the head of #1154, tested as its merge with `main` at that time. `verify` passed.
+51978899668  workflow_dispatch  55743ac59, the same head and one commit on a temporary branch, deleted after the reading. The
+                                commit adds `expect(process.env['SITE_ENGINE']).not.toBe('webkit')` to an existing row of
+                                packages/site/tests/rows/publish.node.test.ts, so the number of tests is the same.
+
+THE LIMITS (#1124 property 2)
+
+A job's duration is completed_at - started_at, in seconds. The limit is twice the longest successful run of the two, rounded
+up to a whole minute. `site-webkit` has one successful run, because the other is the one that had to fail.
+
+job            51978889345  51978899668    longest  limit, minutes
+chromium       1237         1158           1237     42
+firefox        1697         1665           1697     57
+webkit         777          806            806      27
+site-chromium  769          697            769      26
+site-firefox   735          810            810      27
+site-webkit    909          758 failed     909      31
+
+The processors are in the output below. `firefox` and `webkit` don't print theirs. No job of the site had GitHub's slowest
+common one, the AMD EPYC 7763, on which the site's rows take about 40 % longer than on the fastest (#1124).
+
+From the start of `scope` to the end of `verify`: 32.8 minutes in 51978889345 and 35.8 in 51978899668. The jobs took 115 and
+111 runner minutes.
+
+A FAILING ROW OF THE SITE FAILS `verify` (#1124, the witnesses of the required property)
+
+51978899668, `site-webkit`: 1 failed, 979 passed, 34 skipped, of 1014. Its `verify` job reads:
+
+  scope: success, expected success
+  system-deps: success, expected success
+  static: success, expected success
+  windows: success, expected success
+  chromium: success, expected success
+  site-chromium: success, expected success
+  docs: success, expected success
+  firefox: success, expected success
+  webkit: success, expected success
+  site-firefox: success, expected success
+  site-webkit: failure, expected success
+  records: skipped, expected skipped
+  Process completed with exit code 1.
+
+THE SAME PROJECTS AND TESTS (#1124 property 1)
+
+51978899668 against the queue's run of b29dc48bf, 51970790134, in base-run.txt: each project has the same files, tests and
+skipped tests, except `repo`, with 783 tests against 762. The 21 are the rows that the three new jobs add to the tables of
+ci-scope.node.test.ts and verify-workflow.node.test.ts. 51978889345 also has tests that `main` had gained by then.
+
+`measurements` (repo:RD-254 property 2)
+
+In 51978889345, its measurement step names no file of the site's rows and no build of the site: 365 files, 2 of them run and
+12 tests passed, in 104 s. In `main`'s run 51970785405, before the change, it was 386 files, the same 2 and 12, in 208 s.
+
+COVERAGE (repo:RD-254 property 3)
+
+curl "https://api.codecov.io/api/v2/github/ausginer/repos/material-x/report/?sha=<commit>": files, lines and hit lines by
+package. The two commits have the same source in every package's src.
+
+package                       b29dc48bf          55743ac59
+box-quad                      2 324 194          2 324 194
+core                          33 592 548         33 592 548
+drag                          32 1292 1250       32 1292 1250
+macros                        4 650 594          4 650 594
+material-x                    414 5269 3378      414 5269 3378
+mutator                       6 405 35           6 405 35
+oxlint-plugin                 8 32 0             8 32 0
+site                          113 1867 380       none
+size-limit-preset-rolldown    1 20 0             1 20 0
+tproc                         16 450 369         16 450 369
+vite-custom-element-assets    12 596 405         12 596 405
+vite-traits-plugin            17 2081 1753       17 2081 1753
+
+THE OUTPUT OF probes/run-projects.ts
+
+node .plan/site-jobs-1/probes/run-projects.ts 51978899668 51978889345
+
+run 51978899668, workflow_dispatch, 55743ac593603a0c339b4aef7e1fef6f87e8ab4a
+  job chromium: success, 1158 s, Intel(R) Xeon(R) 6975P-C
+  job site-firefox: success, 810 s, Intel(R) Xeon(R) 6973P-C
+  job firefox: success, 1665 s, -
+  job site-chromium: success, 697 s, Intel(R) Xeon(R) 6975P-C
+  job site-webkit: failure, 758 s, Intel(R) Xeon(R) 6975P-C
+  job webkit: success, 806 s, -
+  project                          job               files    tests  skipped  files s  clock s
+  browser/box-quad                 chromium              7      242        0        0        1
+  browser/box-quad/firefox         firefox               7      242        0        0        1
+  browser/box-quad/webkit          webkit                7      242        0        0        0
+  browser/core                     chromium             28      543        0        8        5
+  browser/core/firefox             firefox              28      543        1        8        6
+  browser/core/webkit              webkit               28      543        1        8        5
+  browser/drag                     chromium             34      660        1      247      127
+  browser/drag/firefox             firefox              34      660       10      227      183
+  browser/drag/webkit              webkit               34      660       10      145       76
+  browser/material-x               chromium            126     6402       25      826      389
+  browser/material-x/firefox       firefox             126     6402      546      686      667
+  browser/material-x/webkit        webkit              126     6402      533      693      323
+  consumer/drag                    chromium             31      634        0      230      126
+  consumer/drag/firefox            firefox              31      634        9      211      166
+  consumer/drag/webkit             webkit               31      634        9      133       76
+  declaration/core                 chromium              5       60        0        0        0
+  declaration/drag                 chromium              4       28        0        0        0
+  node/drag                        chromium              5       51       10        5        3
+  node/macros                      chromium              5      304        0        3        1
+  node/material-x                  chromium             14      605        0        3        3
+  node/mutator                     chromium              1       37        0       50        0
+  node/oxlint-plugin               chromium              2       32        0        6        4
+  node/tproc                       chromium             15      379        0        2        5
+  node/vite-custom-element-assets  chromium              4       75        0        2        1
+  node/vite-traits-plugin          chromium             21      959        0       17       23
+  repo                             chromium             17      783        0      103       20
+  rows/site                        site-chromium        27     1056        0      985      379
+  rows/site/firefox                site-firefox         24     1018       18     1210      458
+  rows/site/webkit                 site-webkit          24     1014       34     1081      379
+  shipped/drag                     chromium              1        9        2        2        0
+  shipped/drag/firefox             firefox               1        9        2        2        0
+  shipped/drag/webkit              webkit                1        9        2        1        0
+  spec/material-x                  chromium             54     4233        1      438      207
+  spec/material-x/firefox          firefox              54     4233        0      404      394
+  spec/material-x/webkit           webkit               54     4233      254      384      197
+  visual/material-x                chromium             29      164        0       30       17
+run 51978889345, pull_request, 0cdd354413e7bfc0ecc29ae986621b926a7b49ff
+  job site-chromium: success, 769 s, AMD EPYC 9V74 80-Core Processor
+  job site-firefox: success, 735 s, Intel(R) Xeon(R) 6975P-C
+  job chromium: success, 1237 s, AMD EPYC 7763 64-Core Processor
+  job webkit: success, 777 s, -
+  job site-webkit: success, 909 s, AMD EPYC 9V74 80-Core Processor
+  job firefox: success, 1697 s, -
+  project                          job               files    tests  skipped  files s  clock s
+  browser/box-quad                 chromium              7      242        0        0        1
+  browser/box-quad/firefox         firefox               7      242        0        0        1
+  browser/box-quad/webkit          webkit                7      242        0        0        0
+  browser/core                     chromium             28      543        0        8        6
+  browser/core/firefox             firefox              28      543        1        8        6
+  browser/core/webkit              webkit               28      543        1        8        5
+  browser/drag                     chromium             34      660        1      249      128
+  browser/drag/firefox             firefox              34      660       10      227      184
+  browser/drag/webkit              webkit               34      660       10      145       76
+  browser/material-x               chromium            127     6412       25      843      403
+  browser/material-x/firefox       firefox             127     6412      546      707      693
+  browser/material-x/webkit        webkit              127     6412      533      668      309
+  consumer/drag                    chromium             31      634        0      232      127
+  consumer/drag/firefox            firefox              31      634        9      211      167
+  consumer/drag/webkit             webkit               31      634        9      132       76
+  declaration/core                 chromium              5       60        0        0        0
+  declaration/drag                 chromium              4       28        0        0        0
+  node/drag                        chromium              5       51       10        8        5
+  node/macros                      chromium              5      304        0        5        1
+  node/material-x                  chromium             14      605        0        5        4
+  node/mutator                     chromium              1       37        0       74        0
+  node/oxlint-plugin               chromium              2       32        0        9        5
+  node/tproc                       chromium             15      379        0        3        8
+  node/vite-custom-element-assets  chromium              4       75        0        2        2
+  node/vite-traits-plugin          chromium             21      959        0       26       33
+  repo                             chromium             17      783        0      157       33
+  rows/site                        site-chromium        27     1058        0     1131      436
+  rows/site/firefox                site-firefox         24     1018       18     1039      399
+  rows/site/webkit                 site-webkit          24     1014       34     1287      456
+  shipped/drag                     chromium              1        9        2        3        0
+  shipped/drag/firefox             firefox               1        9        2        2        0
+  shipped/drag/webkit              webkit                1        9        2        1        0
+  spec/material-x                  chromium             54     4233        1      440      211
+  spec/material-x/firefox          firefox              54     4233        0      409      401
+  spec/material-x/webkit           webkit               54     4233      254      377      193
+  visual/material-x                chromium             29      164        0       32       19
