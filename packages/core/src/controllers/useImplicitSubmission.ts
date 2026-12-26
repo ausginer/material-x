@@ -23,7 +23,9 @@ const TEXT_TYPES = /^(?:text|search|tel|url|email|password|number)$/u;
  *
  * The hook acts on the key's `keypress`, in a task after its dispatch, so the
  * field's `change` comes first. A page stops it with `preventDefault()` on the
- * `keydown` or the `keypress`, from any listener. An Enter for which the
+ * `keydown` or the `keypress`, from any listener. Only a `keypress` whose
+ * `charCode` is 13 counts, as in a native text field: Enter with Shift submits,
+ * and Enter with Control submits in Firefox alone. An Enter for which the
  * browser fires no `keypress`, such as one that confirms a word of an input
  * method, submits nothing. When the host is out of the document by the time of
  * that task, nothing is submitted.
@@ -41,7 +43,11 @@ export function useImplicitSubmission(
   fields.add(host);
 
   target.addEventListener('keypress', (event) => {
-    if (event.key !== 'Enter') {
+    // The `key` is `Enter` also for Control with Enter in Chromium, at which a
+    // native field doesn't submit. Only the `charCode` tells the two apart: it
+    // is 13 at each `keypress` at which a native field submits.
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- no other property tells them apart
+    if (event.charCode !== 13) {
       return;
     }
 

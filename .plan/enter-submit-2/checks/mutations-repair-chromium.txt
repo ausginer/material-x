@@ -1,0 +1,48 @@
+The failing rows of each mutation of the repair, in Chromium, on 2026-12-26. First useImplicitSubmission and useFormActivation (31 rows), then text-field-enter (29 rows).
+
+===== M15 the key alone =====
+      Tests  31 passed (31)
+      Tests  1 failed | 28 passed (29)
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:181 > mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+
+===== M16 any control of a text type counts =====
+      Tests  1 failed | 30 passed (31)
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:187 > useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+      Tests  29 passed (29)
+
+===== M10 no isConnected =====
+      Tests  1 failed | 30 passed (31)
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:152 > useImplicitSubmission > should click nothing when a listener of the key takes the form out of the document
+      Tests  29 passed (29)
+
+===== M17 no keypress counts by a charCode of 13 =====
+      Tests  12 failed | 19 passed (31)
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:114 > useImplicitSubmission > should submit at Enter with Shift
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:137 > useImplicitSubmission > should submit when a listener stops the propagation of the keys
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:169 > useImplicitSubmission > should submit without a submitter when the host is the one text field of a form without a submit button
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:187 > useImplicitSubmission > should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:211 > useImplicitSubmission > should submit without a submit button beside a native input of the type checkbox
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:211 > useImplicitSubmission > should submit without a submit button beside a native input of the type color
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:211 > useImplicitSubmission > should submit without a submit button beside a native input of the type date
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:211 > useImplicitSubmission > should submit without a submit button beside a native input of the type hidden
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:211 > useImplicitSubmission > should submit without a submit button beside a native input of the type range
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:211 > useImplicitSubmission > should submit without a submit button beside a native input of the type time
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:79 > useImplicitSubmission > should submit through a host of useFormActivation without a type at Enter
+ FAIL  |browser (chromium)| tests/controllers/useImplicitSubmission.browser.test.ts:89 > useImplicitSubmission > should press the first submit button in the order of the document, past the buttons of the other types
+      Tests  16 failed | 13 passed (29)
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:117 > mx-text-field's Enter in a form > should submit through the first of two submit buttons
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:147 > mx-text-field's Enter in a form > should submit nothing when a listener of the page cancels the button's click
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:160 > mx-text-field's Enter in a form > should submit at Enter with Shift
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:181 > mx-text-field's Enter in a form > should submit at a keypress of Enter whose charCode is 13
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:181 > mx-text-field's Enter in a form > should submit nothing at a keypress of Control with Enter whose charCode is 10
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:198 > mx-text-field's Enter in a form > should submit without a submit button when the form has no other text field
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:206 > mx-text-field's Enter in a form > should submit without a submit button beside a checkbox and a native date input
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:72 > mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with one field
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:72 > mx-text-field's Enter in a form > with a submit button button > should fire change, click the button and submit by it, with two fields
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:72 > mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with one field
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:72 > mx-text-field's Enter in a form > with a submit button mx-button > should fire change, click the button and submit by it, with two fields
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:72 > mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with one field
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:72 > mx-text-field's Enter in a form > with a submit button mx-icon-button > should fire change, click the button and submit by it, with two fields
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:92 > mx-text-field's Enter in a form > should submit through an mx-button with a type that names none beside two fields
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:92 > mx-text-field's Enter in a form > should submit through an mx-button with no type beside two fields
+ FAIL  |browser (chromium)| tests/text-field/text-field-enter.browser.test.ts:92 > mx-text-field's Enter in a form > should submit through an mx-button with the type submit beside two fields

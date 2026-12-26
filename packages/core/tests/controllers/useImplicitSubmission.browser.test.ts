@@ -184,6 +184,17 @@ describe('useImplicitSubmission', () => {
     expect(submitters).toStrictEqual([]);
   });
 
+  it('should submit without a submit button beside a form-associated element of the type text that is neither an input nor a host of the hook', async () => {
+    const field = createField();
+    const other = host<FormHost>(() => {}, FormHost);
+    other.type = 'text';
+    const { submitters } = createForm(field, other);
+
+    await press(field);
+
+    expect(submitters).toStrictEqual([null]);
+  });
+
   it.each(['text', 'search', 'tel', 'url', 'email', 'password', 'number'])(
     'should submit nothing without a submit button beside a native input of the type %s',
     async (type) => {

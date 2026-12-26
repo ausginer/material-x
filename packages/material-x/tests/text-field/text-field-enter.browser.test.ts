@@ -165,6 +165,36 @@ describe("mx-text-field's Enter in a form", () => {
     expect(events).toStrictEqual(['click mx-button', 'submit by mx-button']);
   });
 
+  // The two events are dispatched, because Playwright's key fires no
+  // `keypress` for Control with Enter in Chromium.
+  it.each([
+    [
+      'submit nothing at a keypress of Control with Enter whose charCode is 10',
+      { ctrlKey: true, charCode: 10 },
+      [],
+    ],
+    [
+      'submit at a keypress of Enter whose charCode is 13',
+      { charCode: 13 },
+      ['click mx-button', 'submit by mx-button'],
+    ],
+  ])('should %s', async (_, init, expected) => {
+    const { field, events } = createForm(`${FIELD}<mx-button>Go</mx-button>`);
+
+    field.shadowRoot!.querySelector('.input')!.dispatchEvent(
+      new KeyboardEvent('keypress', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+        ...init,
+      }),
+    );
+    await nextTask();
+
+    expect(events).toStrictEqual(expected);
+  });
+
   it('should submit without a submit button when the form has no other text field', async () => {
     const { field, events } = createForm(FIELD);
 

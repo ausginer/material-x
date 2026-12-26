@@ -47,4 +47,28 @@
 - A real input method, a phone and Safari itself, as in the plan.
 - Control with Enter in Chromium on a real keyboard. Playwright's key fires no `keypress` there. If a real one does, the hook submits, because it has no rule for modifier keys.
 
+**The repair after the feature proof,** added 2026-12-26 for #1135 r2, decisions at `ed17c5713`, with `main` at `4e6a142e8` merged in as `bec93d12a`. The hook now acts on a `keypress` whose `charCode` is 13, in place of one whose `key` is `Enter`, so Control with Enter submits nothing in Chromium. This replaces what _Not read_ says of that key. ESLint's `no-deprecated` is disabled for that one line.
+
+| Finding | Row | Fails on |
+| --- | --- | --- |
+| `reviewer-1` | `text-field-enter.browser.test.ts`: a dispatched `keypress` of Control with Enter whose `charCode` is 10 submits nothing | A hook that looks at the `key` alone (M15) |
+| `reviewer-1` | The same file: a dispatched `keypress` of Enter whose `charCode` is 13 submits | A hook that takes another `charCode` (M17) |
+| `reviewer-4` | `useImplicitSubmission.browser.test.ts`: a form-associated element of the type `text` that is neither an `<input>` nor a host of the hook doesn't count | A hook that counts any control of such a type (M16) |
+
+M15 and M16 fail these rows alone ([readings](checks/mutations-repair-chromium.txt)). The row for a form that leaves the document existed, and still fails without the check (M10).
+
+The size, in Brotli bytes on the merged tree:
+
+| Entry | `main` | Without the repair | With the repair | Unit against `main` |
+| --- | --- | --- | --- | --- |
+| `text-field/text-field` | 12290 | 12526 | 12540 | +250 |
+| `button/button` | 8086 | 8151 | 8151 | +65 |
+| `button/icon-button` | 8457 | 8432 | 8432 | −25 |
+| `text-field/multiline-text-field` | 5840 | 5840 | 5840 | 0 |
+| `complete` | 58081 | 58333 | 58244 | +163 |
+
+The repair costs the text field 14 bytes. Before the merge, the unit cost it 110. The same code costs 236 on the new `main`, whose own change of the text field took 49 bytes from the entry. How the bundle compresses is the likely cause, which wasn't examined.
+
+The repair wasn't run with a real keyboard. The rows dispatch the two events, with the `charCode` that the [architect's readings](checks/keypress-charcode.txt) give.
+
 **Owed by project documentation,** in a unit of its own: the _Text Field_ section of `.agents/docs/accessibility.md` says nothing of Enter in a form. It owes a line that Enter in `mx-text-field` presses the form's first submit button, native or the package's, through `useImplicitSubmission`, and that a prevented `keydown` or `keypress` stops it.
