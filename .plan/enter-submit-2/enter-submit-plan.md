@@ -12,13 +12,14 @@
 1. **The evidence of #1135,** by #1136: what Enter does today in the package's fields and in native ones.
 2. **What a native field does, event by event** ([probe](probes/implicit-submission.browser.test.ts.txt), readings in [Chromium](checks/implicit-submission-chromium.txt), [Firefox](checks/implicit-submission-firefox.txt) and [WebKit](checks/implicit-submission-webkit.txt)):
    - `keydown`, `keypress`, `change`, the button's `click` and `submit` come in this order, in one task. A task that a `keydown` listener sets runs after all of them.
-   - **With a modifier key:** Shift with Enter submits in the three engines. Control, Alt and Meta submit in Firefox alone.
+   - **With a modifier key, by Playwright's key:** Shift with Enter submits in the three engines. Control, Alt and Meta submit in Firefox alone. A real key differs, by reading 5.
    - A held Enter submits again at each repeat. A read-only field submits. A disabled text field counts among the text fields, and a date input doesn't.
    - The first submit button counts also when it is hidden, and when it is an image.
    - **A `<form>` in the shadow tree** around the `<input>` is submitted in Firefox alone.
    - **An Enter that closes a dialog at `keydown`** goes on as a `keypress` at the element that gets the focus back. There it submits that element's form, or presses the button, in the three engines, unless the `keydown` was prevented. The pickers' plans use this.
 3. **The approach in the package's own elements** ([rows](probes/approach.browser.test.ts.txt), readings in [Chromium](checks/approach-chromium.txt), [Firefox](checks/approach-firefox.txt) and [WebKit](checks/approach-webkit.txt)), with a scratch form of the two hooks that isn't kept: each case that the probe has does what the finding asks, in the three engines. It has no key of an input method. A click on an `mx-button` is listed twice there, because the probe listens in the capture phase above it.
 4. **The size** ([readings](checks/size.txt)): 111 bytes in the text field's entry and about 210 in `complete`.
+5. **A native field with a real keyboard,** added on 2026-12-26 after the feature proof ([probe](probes/keypress-charcode-run.cjs.txt) with its [page](probes/keypress-charcode-page.html.txt), [readings](checks/keypress-charcode.txt)): when a `keypress` fires, the field submits exactly when its `charCode` is 13, in the three engines on Linux.
 
 ## Approach
 
@@ -38,6 +39,16 @@
 
 **Not in this unit:** `.agents/docs/accessibility.md` has a section on the text field. A line there on Enter is project documentation and goes in a unit of its own.
 
+## The repair after the feature proof
+
+Added 2026-12-26, for the [feature proof](../reviews/enter-submit-2/feature-proof-claude.md) at `da0104ebd`. `RD-251`'s amendment of that day has the properties, and #1135 the witnesses.
+
+1. **`reviewer-1`:** the hook's condition on the key becomes the one of property 4, and its JSDoc says so. `charCode` is deprecated, so the linter reports it: the code is right there, as [`handoff.md`](../../.agents/docs/handoff.md#a-lint-error-that-the-autofix-leaves) has it.
+2. **The rows** of #1135's witnesses for properties 4 and 5 that don't exist yet. The second is `reviewer-4`'s.
+3. **The records:** the status sentence of the amendment, and the sizes in the pull request's description when they change.
+
+`reviewer-2` and `reviewer-3` are answered in `RD-251` and change no code. No page of the documentation changes, because none names a modifier key.
+
 ## Who waits for it
 
 - **The date and the time pickers** (#936, #939) use the hook in their fields. Their decisions and rows for Enter are on `proto/date-pickers-1` and `proto/time-pickers-1`.
@@ -50,5 +61,5 @@ The implementer returns to the architect when an engine doesn't fire `keypress` 
 ## Not read
 
 - A real input method, a phone, and Safari itself. That an input method's Enter fires no `keypress` is the reason to need no rule for it, and is taken from how the browsers submit their own fields at that event.
-- Control with Enter in Chromium with a real keyboard. Playwright's key fires no `keypress` there.
+- A real keyboard on Windows and macOS.
 - Password managers and autofill, on which nothing here acts.
