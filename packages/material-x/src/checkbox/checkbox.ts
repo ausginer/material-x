@@ -7,7 +7,6 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import type { EmptyObject } from 'type-fest';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
@@ -31,7 +30,10 @@ export type CheckboxEvents = Readonly<{
   invalid: Event;
 }>;
 
-export type CheckboxCSSProperties = EmptyObject;
+export type CheckboxCSSProperties = Readonly<{
+  '--md-checkbox-check-duration'?: string;
+  '--md-checkbox-check-easing'?: string;
+}>;
 
 const CheckboxConstructor: Composed<
   ControlledElementConstructor,

@@ -7,10 +7,10 @@
  * or the token tables, which the spec pages already index.
  */
 import type { GetStaticPaths } from 'astro';
+import { highlightPlayground } from '../../code/highlight.ts';
 import BreakableCode from '../../components/BreakableCode.astro';
 import ComponentTree from '../../components/ComponentTree.astro';
 import { groupId, STATUS_TITLES } from '../../components/labels.ts';
-import { cutAtStartTags } from '../../components/markup.ts';
 import {
   readComponentPages,
   type ComponentPage,
@@ -22,7 +22,9 @@ import Page from '../../layouts/Page.astro';
 import { url } from '../../site.ts';
 import { MARKER } from '../../snapshot/page.ts';
 import { markdownPath, pagePath, readSpecCopy } from '../../spec/copy.ts';
+import '../../styles/code.styles.css';
 import '../../styles/components.styles.css';
+import '../../styles/dot-grid.styles.css';
 import '../../styles/spec.styles.css';
 
 export const getStaticPaths: GetStaticPaths = async () =>
@@ -175,7 +177,10 @@ const valueOf = (attribute: string) =>
     >
       <h2 id="playground-title">Playground</h2>
       <div class="playground" data-subject={subject.tag} data-pagefind-ignore>
-        <div class="playground-instance" set:html={entry.playground.markup} />
+        <div
+          class="playground-instance dot-grid"
+          set:html={entry.playground.markup}
+        />
         {page.isOpenedByScript && (
           <div class="playground-opener">
             <mx-button class="playground-show" color="tonal">
@@ -184,7 +189,7 @@ const valueOf = (attribute: string) =>
           </div>
         )}
         <div class="playground-code">
-          <pre class="code-block"><code>{cutAtStartTags(entry.playground.markup).map(({ text, isStartTag }) => isStartTag ? <span class="playground-tag">{text}</span> : text)}</code></pre>
+          <pre class="code-block"><code set:html={await highlightPlayground(entry.playground.markup)} /></pre>
           <button
             type="button"
             class="copy-token copy-code"

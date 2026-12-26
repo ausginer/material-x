@@ -1,0 +1,36 @@
+/*
+ * The colors of the site's highlighted code (`repo:RD-245` property 7). They
+ * follow the light or dark scheme and not the theme's seed, because in some
+ * themes two of the readable roles are almost one color. A part without a class
+ * has its block's text color.
+ */
+
+:root {
+  /* The page's role. Home's spec band gives it another color for its buttons,
+   * and the excerpt in the band takes its colors from here. */
+  --syntax-comment-color: var(--md-sys-color-on-surface-variant);
+}
+
+.syntax-keyword {
+  color: light-dark(#724a9b, #d3b4f9);
+}
+
+.syntax-name {
+  color: light-dark(#2460a8, #9dc7fe);
+}
+
+.syntax-attribute {
+  color: light-dark(#8e4e00, #f4b581);
+}
+
+.syntax-string {
+  color: light-dark(#24732c, #9bd69c);
+}
+
+.syntax-constant {
+  color: light-dark(#9b3a4f, #fda9b5);
+}
+
+.syntax-comment {
+  color: var(--syntax-comment-color);
+}

@@ -1,0 +1,191 @@
+// Probe for #1083: candidates of the view's motion, as a sheet added to the element that main has. Readings: ../checks/motion.txt.
+// Copy it to packages/material-x/tests/search/motion-probe.browser.test.ts, and run it from packages/material-x, once per engine:
+//   MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project browser tests/search/motion-probe.browser.test.ts --silent=false
+import motion from '@ydinjs/tproc/default/motion-effects.js';
+import { it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame, nextPaint } from '../browser.ts';
+
+const on = (name: string) => {
+  const key = ('expressive.' + name) as keyof typeof motion;
+  return motion[(key + '.duration') as keyof typeof motion] + ' ' + motion[key];
+};
+const time = (name: string) => motion[('expressive.' + name + '.duration') as keyof typeof motion];
+const SPATIAL = on('fast-spatial');
+const IN = on('default-effects');
+const OUT = on('fast-effects');
+const HELD = time('fast-effects');
+
+/** What the results do besides the view's fade: [its rest, its start]. */
+const FORMS: Record<string, readonly [string, string, string]> = {
+  clip: ['clip-path', 'inset(0 0 0 0 round 12px)', 'inset(0 0 100% 0 round 12px)'],
+  scale: ['scale', '1', '1 0.8'],
+  slide: ['translate', '0', '0 -24px'],
+};
+
+const sheet = (form: string) => {
+  const [property, rest, start] = FORMS[form]!;
+  return `
+.host { flex-direction: column; opacity: 0; transition: opacity ${OUT}, display ${HELD} allow-discrete, overlay ${HELD} allow-discrete; }
+.host[open] { opacity: 1; transition: opacity ${IN}; }
+.host::backdrop { opacity: 0; transition: opacity ${OUT}; }
+.host[open]::backdrop { opacity: 1; transition: opacity ${IN}; }
+.header { transition: margin-inline ${SPATIAL}; }
+/* The entry inside the dialog is an animation: Chromium drops the starting style of what is inside an anchored dialog. */
+.host[open] .header { animation: header-grow ${SPATIAL}; }
+:host([layout='docked']) .host[open] .results { animation: results-grow ${SPATIAL}; }
+@keyframes header-grow { from { margin-inline: var(--start-margin); } }
+@keyframes results-grow { from { ${property}: ${start}; } }
+:host([layout='docked']) { --start-margin: 12px; }
+:host(:not([layout='docked'])) { --start-margin: 24px; }
+.results { transform-origin: top; transition: ${property} ${SPATIAL}; }
+:host([layout='docked']) .results { ${property}: ${rest}; }
+:host([layout='docked']) .host:not([open]) .results { ${property}: ${start}; }
+:host([layout='docked']) .host:not([open]) .header { margin-inline: var(--start-margin); }
+:host(:not([layout='docked'])) .host:not([open]) .header { margin-inline: 24px; }
+/* The docked header is opaque from the first frame, over the bar. What fades is the results and the scrim. */
+:host([layout='docked']) .host { opacity: 1; }
+:host([layout='docked']) .results { transition: ${property} ${SPATIAL}, opacity ${OUT}; }
+:host([layout='docked']) .host:not([open]) .results { opacity: 0; }
+:host([layout='docked']) .host[open] .results { animation: results-grow ${SPATIAL}, results-fade ${IN}; }
+@keyframes results-fade { from { opacity: 0; } }
+/* The closing view keeps its place by the lengths that the open one had. */
+:host([layout='docked']) .host:not([open]) {
+  inset: auto;
+  top: clamp(0px, var(--_anchor-top, 0px), 100% - 240px);
+  left: clamp(0px, var(--_anchor-center, 0px) - var(--probe-width, 0px) / 2, 100% - var(--probe-width, 0px));
+  inline-size: var(--probe-width);
+  min-block-size: 240px;
+  max-block-size: min(200% / 3, 100% - clamp(0px, var(--_anchor-top, 0px), 100% - 240px));
+}
+@starting-style {
+  :host(:not([layout='docked'])) .host[open], .host[open]::backdrop { opacity: 0; }
+}`;
+};
+
+const engine = /Firefox/.test(navigator.userAgent) ? 'firefox' : /Chrome/.test(navigator.userAgent) ? 'chromium' : 'webkit';
+const lines: string[] = ['# ' + navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1')];
+const box = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map((v) => Math.round(v * 10) / 10).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function mount(form: string, layout: string, width: number, items = 6) {
+  await page.viewport(layout ? 1000 : 400, 720);
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<style>html{background:#fef7ff} mx-search-bar { display: contents } mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; margin: 24px auto 0; } mx-search-view::part(impl) { position-anchor: --s; }</style><mx-search-bar>Search</mx-search-bar><button class="page" style="position:absolute;top:300px;left:' + (layout ? 420 : 100) + 'px;width:160px;height:40px">Page</button><p style="margin:400px 24px">Text of the page. '.concat('Words. '.repeat(200)) + '</p><mx-search-view placeholder="Search"' + (layout ? ' layout="docked"' : '') + '>' + Array.from({ length: items }, (_, i) => '<p style="margin:0;padding:16px">Result ' + (i + 1) + '</p>').join('') + '</mx-search-view>';
+  const view = document.querySelector('mx-search-view')!;
+  const root = view.shadowRoot!;
+  const added = new CSSStyleSheet();
+  added.replaceSync(sheet(form));
+  root.adoptedStyleSheets.push(added);
+  const bar = document.querySelector('mx-search-bar')!.shadowRoot!.querySelector<HTMLElement>('button')!;
+  const get = (s: string) => root.querySelector<HTMLElement>(s)!;
+  await nextPaint();
+  bar.focus();
+  return { view, root, bar, dialog: get('.host') as HTMLDialogElement, header: get('.header'), results: get('.results') };
+}
+/** Opens the view, and gives a docked header the start that its bar's width leaves it. */
+function open(m: { view: { showModal(): void }; dialog: HTMLElement; bar: HTMLElement }, layout: string): void {
+  m.view.showModal();
+  if (layout) m.dialog.style.setProperty('--start-margin', Math.min(12, Math.max(0, (m.dialog.offsetWidth - m.bar.offsetWidth) / 2)) + 'px');
+}
+const running = (root: ShadowRoot) => root.getAnimations().map((a) => {
+  const e = a.effect as KeyframeEffect;
+  return (e.target as HTMLElement).className + (e.pseudoElement ?? '') + ' ' + ((a as CSSTransition).transitionProperty ?? '@' + (a as CSSAnimation).animationName) + ' ' + e.getTiming().duration;
+}).sort().join(', ') || 'none';
+
+it('should read the mechanism', async () => {
+  for (const layout of ['docked', '']) {
+    const m = await mount('clip', layout, layout ? 500 : 352);
+    const name = layout || 'full-screen';
+    let closes = 0;
+    m.view.addEventListener('close', () => { closes += 1; });
+    lines.push('## ' + name + ', bar ' + box(m.bar));
+    open(m, layout);
+    lines.push('as showModal() returns: view ' + box(m.dialog) + '; header ' + box(m.header) + '; field focused ' + (m.root.activeElement?.className === 'field') + '; page scroll ' + scrollY);
+    lines.push('  running: ' + running(m.root));
+    await wait(500);
+    lines.push('after the motion: view ' + box(m.dialog) + '; header ' + box(m.header) + '; running: ' + running(m.root));
+    m.dialog.style.setProperty('--probe-width', m.dialog.offsetWidth + 'px');
+    let clicks = 0;
+    document.querySelector('.page')!.addEventListener('click', () => { clicks += 1; });
+    m.view.close();
+    lines.push('as close() returns: drawn ' + m.dialog.checkVisibility() + '; view ' + box(m.dialog) + '; focus on ' + document.activeElement?.localName);
+    lines.push('  running: ' + running(m.root));
+    for (const a of m.root.getAnimations()) { a.pause(); a.currentTime = 40; }
+    lines.push('  held at 40 ms: opacity ' + getComputedStyle(layout ? m.results : m.dialog).opacity + '; view ' + box(m.dialog) + '; header ' + box(m.header));
+    await nextPaint();
+    lines.push('  close events ' + closes + '; elementFromPoint ' + document.elementFromPoint(500 - (layout ? 0 : 320), 320)?.className);
+    await commands.pointerPress(layout ? 500 : 180, 320); await commands.pointerRelease(); await nextFrame();
+    lines.push('  a click on the page under the closing view: ' + clicks);
+    for (const a of m.root.getAnimations()) a.play();
+    open(m, layout);
+    lines.push('opened again: running ' + running(m.root) + '; opacity ' + getComputedStyle(m.dialog).opacity);
+    await wait(500);
+    m.view.close();
+    await wait(300);
+    lines.push('after the exit: drawn ' + m.dialog.checkVisibility());
+    open(m, layout);
+    m.view.close();
+    lines.push('closed in the task that opened it: drawn ' + m.dialog.checkVisibility());
+    await wait(300);
+    if (layout) {
+      open(m, layout); await wait(500);
+      const before = box(m.dialog);
+      m.view.close();
+      for (const a of m.root.getAnimations()) a.pause();
+      dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+      lines.push('the window resizes during the exit: ' + before + ' -> ' + box(m.dialog));
+      m.root.getAnimations().forEach((a) => a.play());
+      await wait(300);
+    }
+    open(m, layout); await nextFrame();
+    for (const a of m.root.getAnimations()) { a.pause(); a.currentTime = 50; }
+    const read = () => 'opacity ' + Number(getComputedStyle(layout ? m.results : m.dialog).opacity).toFixed(2) + ', header ' + box(m.header) + ', clip ' + getComputedStyle(m.results).clipPath;
+    const mid = read();
+    m.view.close();
+    lines.push('closed 50 ms into the entry: ' + mid + ' -> ' + read());
+    await wait(500);
+  }
+  for (const width of [200, 700, 720]) {
+    const m = await mount('clip', 'docked', width);
+    open(m, 'docked');
+    const start = box(m.header);
+    await nextFrame();
+    for (const a of m.root.getAnimations()) a.finish();
+    lines.push('bar ' + box(m.bar) + ': header ' + start + ' -> ' + box(m.header));
+    m.view.close();
+    for (const a of m.root.getAnimations()) a.finish();
+  }
+  console.log(lines.join('\n'));
+}, 60_000);
+
+it('should draw the forms', async () => {
+  for (const [form, layout, width] of [['clip', 'docked', 500], ['scale', 'docked', 500], ['slide', 'docked', 500], ['clip', 'docked', 720], ['clip', '', 352]] as const) {
+    const m = await mount(form, layout, width);
+    open(m, layout);
+    await nextFrame();
+    const all = m.root.getAnimations();
+    for (const a of all) a.pause();
+    for (const t of [0, 40, 80, 120, 200, 347]) {
+      for (const a of all) a.currentTime = Math.min(t, Number(a.effect!.getTiming().duration) - 0.1);
+      await nextPaint();
+      await page.screenshot({ path: '__probe__/' + engine + '-' + form + '-' + (layout || 'full') + '-' + width + '-' + String(t).padStart(3, '0') + '.png' });
+    }
+    for (const a of all) a.finish();
+    await nextPaint();
+    m.dialog.style.setProperty('--probe-width', m.dialog.offsetWidth + 'px');
+    m.view.close();
+    const exit = m.root.getAnimations();
+    for (const a of exit) a.pause();
+    for (const t of [0, 40, 80, 137]) {
+      if (exit.length === 0) break;
+      for (const a of exit) a.currentTime = t;
+      await nextPaint();
+      await page.screenshot({ path: '__probe__/' + engine + '-' + form + '-' + (layout || 'full') + '-' + width + '-exit-' + String(t).padStart(3, '0') + '.png' });
+    }
+    for (const a of exit) a.finish();
+  }
+}, 120_000);

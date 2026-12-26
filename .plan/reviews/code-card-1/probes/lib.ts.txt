@@ -1,0 +1,14 @@
+
+import { serveSite } from '/workspaces/worktrees/o/packages/site/tests/support/serve.ts';
+import * as pw from '/workspaces/worktrees/o/node_modules/playwright/index.mjs';
+export const launch = (e: string) => (pw as any)[e].launch(e === 'chromium' ? { channel: 'chromium' } : {});
+export { serveSite };
+export async function open(b: any, s: any, path: string, ctx: object) {
+  const c = await b.newContext({ deviceScaleFactor: 1, colorScheme: 'light', ...ctx });
+  await c.route((u: URL) => u.hostname !== '127.0.0.1', (r: any) => r.abort());
+  const p = await c.newPage();
+  await p.goto(s.url + path);
+  if ((ctx as any).javaScriptEnabled !== false) await p.waitForFunction(() => customElements.get('mx-button') && !document.documentElement.hasAttribute('data-fonts') && document.fonts.status === 'loaded');
+  await p.waitForTimeout(500);
+  return p;
+}

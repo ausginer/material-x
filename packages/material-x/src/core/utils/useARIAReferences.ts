@@ -61,6 +61,7 @@ export function useARIAReferences(
   };
 
   useConnected(host, resolve);
+  // oxlint-disable-next-line ydin/no-mutation-observer -- a second write of a reference leaves the attribute as it was, which runs no attribute callback
   useMutationObserver(host, resolve, {
     attributeFilter: [...REFERENCES, 'aria-label'],
   });

@@ -38,7 +38,7 @@ function setUpCodeCard(card: HTMLElement): void {
     );
   });
 
-  // A control of the well is controlled: its `change` asks for the other value.
+  // A control of the preview is controlled: its `change` asks for the other value.
   card.querySelector('.code-well')?.addEventListener('change', ({ target }) => {
     const control = target as HTMLElementTagNameMap['mx-switch-button'];
     control.checked = !control.checked;

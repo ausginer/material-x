@@ -163,6 +163,20 @@ export default class SearchView extends SearchViewConstructor {
       root.querySelector<HTMLSlotElement>('.results')!,
     );
 
+    // The sheet draws a closing dialog in the box that it had open, because the
+    // rules that gave it that box match an open dialog alone.
+    this.#dialog.addEventListener('beforetoggle', ({ newState }) => {
+      if (newState === 'closed') {
+        const { top, left, width, height } = getComputedStyle(this.#dialog);
+        this.#dialog.style.setProperty(
+          '--_closing-inset',
+          `${top} auto auto ${left}`,
+        );
+        this.#dialog.style.setProperty('--_closing-width', width);
+        this.#dialog.style.setProperty('--_closing-height', height);
+      }
+    });
+
     // A dialog's `close` isn't composed, so the host fires its own.
     this.#dialog.addEventListener('close', () => {
       this.dispatchEvent(new Event('close'));

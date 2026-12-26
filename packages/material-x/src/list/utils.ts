@@ -2,7 +2,10 @@ import type { ChildContext } from '../core/utils/useChildContext.ts';
 
 /** What a sortable list runs for one of its items. */
 export type SortableItem = Readonly<{
-  /** Writes the item's sortable semantics again, after a slot change. */
+  /**
+   * Writes the item's sortable semantics again, after a slot change or a change
+   * of the item's disabled state.
+   */
   update: () => void;
   /** Removes what the item wrote, when it leaves the list. */
   release: () => void;

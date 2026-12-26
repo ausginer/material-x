@@ -37,6 +37,7 @@
     "expand_more",
     "extension",
     "favorite",
+    "feedback",
     "filter_list",
     "flag",
     "group_work",
@@ -47,6 +48,7 @@
     "keyboard",
     "keyboard_arrow_down",
     "label",
+    "light_mode",
     "link",
     "list",
     "menu",
@@ -82,8 +84,10 @@
     "unfold_more",
     "verified",
     "view_carousel",
+    "view_sidebar",
     "visibility",
     "visibility_off",
+    "web_asset",
     "widgets"
   ],
   "faces": [

@@ -121,5 +121,6 @@ export function useTabBehavior(
       writeSelected(selected);
       notify();
     }),
+    hidden: notify,
   });
 }

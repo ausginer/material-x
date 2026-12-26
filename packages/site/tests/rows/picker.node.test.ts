@@ -1,11 +1,14 @@
 /*
  * The seed picker's rows, PK1 to PK12 (`repo:RD-170`,
  * `.plan/site-picker-1/site-picker-plan.md`), and HM9, Home's recolour bar
- * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`). PK1 reads the generated schemes
- * in Node, and the others drive the built site served at its base.
+ * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`), and SM3 to SM5, the
+ * popover's motion (`repo:RD-244`, `.plan/site-motion-1/site-motion-plan.md`).
+ * PK1 reads the generated schemes in Node, and the others drive the built site
+ * served at its base.
  */
 import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
+import motion from '@ydinjs/tproc/default/motion-effects.js';
 import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -23,12 +26,16 @@ import {
 import { contrast } from '../support/contrast.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
+  CHOOSES_DARK,
+  CHOOSES_LIGHT,
   DIST,
   ENGINE,
   launchBrowser,
   openPage,
   openPicker,
+  pressSchemeButton,
   readBuiltFile,
+  readSchemeButton,
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
@@ -197,6 +204,13 @@ function isOpen(page: Page): Promise<boolean> {
   return page
     .locator('#picker')
     .evaluate((popover) => popover.matches(':popover-open'));
+}
+
+/** Waits until no animation of the popover runs, so its box is at rest. */
+async function waitForMotion(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => document.querySelector('#picker')!.getAnimations().length === 0,
+  );
 }
 
 /** The focused element, by its local name and its `value` or class. */
@@ -486,6 +500,7 @@ describe('PK3: the popover', () => {
   it('should be below the top app bar at the inline end at 1280px', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
+      await waitForMotion(page);
 
       const box = await readPopoverBox(page);
 
@@ -502,6 +517,7 @@ describe('PK3: the popover', () => {
       await open({ context: { viewport: { width: 599, height: 800 } } }),
       async (page) => {
         await openPicker(page);
+        await waitForMotion(page);
 
         const box = await readPopoverBox(page);
 
@@ -509,6 +525,295 @@ describe('PK3: the popover', () => {
       },
     );
   });
+});
+
+declare global {
+  interface Window {
+    /** The popover's transitions as its opening started them, held. */
+    __opening?: readonly CSSTransition[];
+    /** The palette icon's `aria-expanded` at the opening's `toggle` event. */
+    __openingExpanded?: string | null;
+    /** What `holdClosing` read as the popover closed. */
+    __closing?: Closing;
+  }
+}
+
+type Closing = Readonly<{
+  expanded: string | null;
+  focus: string | null;
+  /** The properties that animate on the popover. */
+  moving: readonly string[];
+  /** Whether the popover is in the top layer, where the engine says so. */
+  overlay: string;
+}>;
+
+/**
+ * Holds the popover's transitions at the start of its next opening. The
+ * opening focuses a swatch in the call that shows the popover. The read of
+ * `aria-expanded` is in a `toggle` listener that runs after the palette
+ * icon's.
+ */
+async function holdOpening(page: Page): Promise<void> {
+  await page.locator('#picker').evaluate((popover) => {
+    popover.addEventListener(
+      'focusin',
+      () => {
+        window.__opening = popover.getAnimations() as CSSTransition[];
+
+        for (const transition of window.__opening) {
+          transition.pause();
+        }
+      },
+      { once: true },
+    );
+    popover.addEventListener(
+      'toggle',
+      () => {
+        window.__openingExpanded = document
+          .querySelector('.palette')!
+          .getAttribute('aria-expanded');
+      },
+      { once: true },
+    );
+  });
+}
+
+/**
+ * Closes the popover with Escape and holds its transitions early in the exit.
+ * The read is in a `toggle` listener that runs after the palette icon's.
+ */
+async function holdClosing(page: Page): Promise<Closing> {
+  await page.locator('#picker').evaluate((popover) => {
+    popover.addEventListener(
+      'toggle',
+      () => {
+        const transitions = popover.getAnimations() as CSSTransition[];
+
+        window.__closing = {
+          expanded: document
+            .querySelector('.palette')!
+            .getAttribute('aria-expanded'),
+          focus: document.activeElement!.getAttribute('class'),
+          moving: transitions
+            .map(({ transitionProperty }) => transitionProperty)
+            .sort(),
+          overlay: getComputedStyle(popover).getPropertyValue('overlay'),
+        };
+
+        for (const transition of transitions) {
+          transition.pause();
+          transition.currentTime = 20;
+        }
+      },
+      { once: true },
+    );
+  });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.__closing);
+
+  return await page.evaluate(() => window.__closing!);
+}
+
+type Shape = Readonly<{ opacity: string; top: number; height: number }>;
+
+/** The held opening: its transitions, and the popover through its course. */
+function readOpening(page: Page) {
+  return page.evaluate(() => {
+    const popover = document.querySelector('#picker')!;
+    const transitions = window.__opening!;
+    const read = (): Shape => {
+      const { top, height } = popover.getBoundingClientRect();
+
+      return { opacity: getComputedStyle(popover).opacity, top, height };
+    };
+    const readAt = (time: number): Shape => {
+      for (const transition of transitions) {
+        transition.currentTime = time;
+      }
+
+      return read();
+    };
+    const durations = Object.fromEntries(
+      transitions.map(({ transitionProperty, effect }) => [
+        transitionProperty,
+        effect!.getTiming().duration,
+      ]),
+    );
+    const easings = Object.fromEntries(
+      transitions.map(({ transitionProperty, effect }) => [
+        transitionProperty,
+        effect!.getTiming().easing,
+      ]),
+    );
+    const start = readAt(0);
+    const middle = readAt(50);
+
+    for (const transition of transitions) {
+      transition.finish();
+    }
+
+    return { durations, easings, start, middle, end: read() };
+  });
+}
+
+/**
+ * tproc's curves of the opening, by property, as the engine reports them. An
+ * engine can report a curve's numbers with fewer digits than tproc has.
+ */
+function readExpectedEasings(page: Page): Promise<Record<string, string>> {
+  return page.evaluate(
+    (easings) =>
+      Object.fromEntries(
+        Object.entries(easings).map(([property, easing]) => [
+          property,
+          new KeyframeEffect(null, null, { easing }).getTiming().easing!,
+        ]),
+      ),
+    {
+      opacity: motion['expressive.fast-effects'],
+      scale: motion['expressive.fast-spatial'],
+    },
+  );
+}
+
+const FADE = Number.parseFloat(motion['expressive.fast-effects.duration']);
+const GROWTH = Number.parseFloat(motion['expressive.fast-spatial.duration']);
+
+describe('SM3: the opening', () => {
+  for (const { width, left, right } of [
+    { width: 1280, left: null, right: 1264 },
+    { width: 400, left: 0, right: 400 },
+  ]) {
+    it(`should fade in and grow from its top edge, on tproc's springs, at ${width}px`, async () => {
+      await withPage(
+        await open({ context: { viewport: { width, height: 800 } } }),
+        async (page) => {
+          await holdOpening(page);
+          await openPicker(page);
+
+          const { durations, easings, start, middle, end } =
+            await readOpening(page);
+
+          expect(durations).toEqual({ opacity: FADE, scale: GROWTH });
+          expect(easings).toEqual(await readExpectedEasings(page));
+          expect(start.opacity).toBe('0');
+          expect(start.height / end.height).toBeCloseTo(0.8, 3);
+          expect(Number(middle.opacity)).toBeGreaterThan(0);
+          expect(middle.height).toBeGreaterThan(start.height);
+          expect(end.opacity).toBe('1');
+
+          for (const { top } of [start, middle, end]) {
+            expect(top).toBeCloseTo(64, 2);
+          }
+
+          const box = await readPopoverBox(page);
+
+          expect(box.right).toBeCloseTo(right, 1);
+
+          if (left !== null) {
+            expect(box.left).toBe(left);
+          }
+        },
+      );
+    });
+  }
+
+  it('should set aria-expanded without waiting for the motion', async () => {
+    await withPage(await open(), async (page) => {
+      await holdOpening(page);
+      await openPicker(page);
+      await page.waitForFunction(() => window.__openingExpanded !== undefined);
+
+      await expect(page.evaluate(() => window.__openingExpanded)).resolves.toBe(
+        'true',
+      );
+    });
+  });
+});
+
+describe('SM4: reduced motion', () => {
+  it('should animate the opacity alone when it opens and when it closes', async () => {
+    await withPage(
+      await open({ context: { reducedMotion: 'reduce' } }),
+      async (page) => {
+        await holdOpening(page);
+        await openPicker(page);
+
+        const { durations, start, end } = await readOpening(page);
+
+        expect(durations).toEqual({ opacity: FADE });
+        expect(start.height).toBe(end.height);
+
+        const { moving } = await holdClosing(page);
+
+        // Where the engine keeps a closing popover, these keep it drawn.
+        expect(
+          moving.filter((name) => name !== 'display' && name !== 'overlay'),
+        ).toEqual(ENGINE === 'chromium' ? ['opacity'] : []);
+      },
+    );
+  });
+});
+
+describe('SM5: the closing', () => {
+  it('should return the focus, set aria-expanded, take no press and open again without waiting for the motion', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await waitForMotion(page);
+
+      const { left, top, right, bottom } = await readPopoverBox(page);
+
+      await expect(holdClosing(page)).resolves.toMatchObject({
+        expanded: 'false',
+        focus: 'palette',
+      });
+      await expect(
+        page.evaluate(
+          ([x, y]) =>
+            document.elementFromPoint(x, y)!.closest('#picker') === null,
+          [(left + right) / 2, (top + bottom) / 2] as const,
+        ),
+      ).resolves.toBe(true);
+
+      await openPicker(page);
+
+      await expect
+        .poll(() =>
+          page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
+        )
+        .toBe('true');
+      await waitForMotion(page);
+      await expect(isOpen(page)).resolves.toBe(true);
+    });
+  });
+
+  it.runIf(ENGINE === 'chromium')(
+    'should be drawn in the top layer until its motion ends',
+    async () => {
+      await withPage(await open(), async (page) => {
+        const clip = { x: 700, y: 72, width: 560, height: 200 };
+        const closed = await page.screenshot({ clip });
+
+        await openPicker(page);
+        await waitForMotion(page);
+
+        const { moving, overlay } = await holdClosing(page);
+
+        expect(moving).toEqual(['display', 'opacity', 'overlay', 'scale']);
+        expect(overlay).toBe('auto');
+        expect(closed.equals(await page.screenshot({ clip }))).toBe(false);
+
+        await page.evaluate(() => {
+          for (const transition of document
+            .querySelector('#picker')!
+            .getAnimations()) {
+            transition.finish();
+          }
+        });
+        expect(closed.equals(await page.screenshot({ clip }))).toBe(true);
+      });
+    },
+  );
 });
 
 const STARTING_TEXT = '#63A002 · Tonal spot';
@@ -568,7 +873,7 @@ describe('PK5: recolour', () => {
       });
 
       await page.keyboard.press('Escape');
-      await page.locator('mx-switch-icon-button.scheme').click();
+      await pressSchemeButton(page);
 
       await expect(readColors(page)).resolves.toEqual(
         expectedColors(pairs, 'dark'),
@@ -753,19 +1058,14 @@ describe('PK8: the entry is checked', () => {
   });
 });
 
-function readSwitches(page: Page): Promise<readonly [boolean, boolean]> {
-  return page.evaluate(() => [
-    document.querySelector<HTMLElementTagNameMap['mx-switch-icon-button']>(
-      'mx-switch-icon-button.scheme',
-    )!.checked,
-    document.querySelector<HTMLElementTagNameMap['mx-switch']>(
-      '#picker mx-switch',
-    )!.checked,
-  ]);
+function readDarkSwitch(page: Page): Promise<boolean> {
+  return page
+    .locator('#picker mx-switch')
+    .evaluate((control: HTMLElementTagNameMap['mx-switch']) => control.checked);
 }
 
 describe('PK9: one scheme choice', () => {
-  it("should choose the other scheme with the popover's switch, and show it in both", async () => {
+  it("should choose the other scheme with the popover's switch, and show the choice in both controls", async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.locator('#picker mx-switch').click();
@@ -774,12 +1074,14 @@ describe('PK9: one scheme choice', () => {
         page.evaluate(() => document.documentElement.dataset['scheme']),
       ).resolves.toBe('dark');
       await expect(readColors(page)).resolves.toEqual(exportColors('dark'));
-      await expect(readSwitches(page)).resolves.toEqual([true, true]);
+      await expect(readDarkSwitch(page)).resolves.toBe(true);
+      await expect(readSchemeButton(page)).resolves.toEqual(CHOOSES_LIGHT);
 
       await page.keyboard.press('Escape');
-      await page.locator('mx-switch-icon-button.scheme').click();
+      await pressSchemeButton(page);
 
-      await expect(readSwitches(page)).resolves.toEqual([false, false]);
+      await expect(readDarkSwitch(page)).resolves.toBe(false);
+      await expect(readSchemeButton(page)).resolves.toEqual(CHOOSES_DARK);
       await expect(
         page.evaluate(() => document.documentElement.dataset['scheme']),
       ).resolves.toBeUndefined();
@@ -1855,6 +2157,7 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
           await withPage(await open({ path: '', context }), async (page) => {
             if (root === '#picker') {
               await openPicker(page);
+              await waitForMotion(page);
             }
 
             const faint: string[] = [];
@@ -1891,5 +2194,303 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
         }, 60_000);
       }
     }
+  }
+});
+
+type SwatchLine = Readonly<{
+  /** The colors drawn just outside the line, all around the shape. */
+  beside: readonly string[];
+  /** The colors drawn in the middle of the line, all around the shape. */
+  line: readonly string[];
+  /** The line's least and greatest width, in CSS pixels. */
+  widths: readonly [number, number];
+  /** The color drawn inside the line, beside the check. */
+  fill: string;
+}>;
+
+type LineColors = Readonly<{ container: string; outline: string }>;
+
+describe('#1071: the line around each swatch', () => {
+  /** Image pixels to a CSS pixel, so that the line covers whole pixels. */
+  const SCALE = 4;
+  /** The CSS pixels that a screenshot has around the swatch's box. */
+  const MARGIN = 4;
+  const PLACES = [
+    ["Home's bar", BAR],
+    ['the popover', '#picker'],
+  ] as const;
+
+  const lineColors = (
+    seed: string,
+    variant: string,
+    mode: Mode,
+  ): LineColors => {
+    const colors = expectedColors(schemeOf(seed, variant), mode);
+
+    return {
+      container: colors['surface-container-high']!,
+      outline: colors['outline']!,
+    };
+  };
+
+  const distance = (first: string, second: string): number => {
+    const [a, b] = [first, second].map((color) =>
+      color.match(/\d+/gu)!.map(Number),
+    ) as [number[], number[]];
+
+    return Math.hypot(...a.map((channel, index) => channel - b[index]!));
+  };
+
+  const swatchOf = (page: Page, root: string, id: string): Locator =>
+    page.locator(`${root} .swatch`, {
+      has: page.locator(`input[value="${id}"]`),
+    });
+
+  /**
+   * The line as `swatch` draws it, once nothing in `root` moves. From each
+   * degree around the shape, this goes inwards to the last pixel of the
+   * container, and from there to the nearest pixel of the seed's fill.
+   */
+  const readLine = async (
+    page: Page,
+    root: string,
+    swatch: Locator,
+    { container, outline }: LineColors,
+  ): Promise<SwatchLine> => {
+    await page.waitForFunction(
+      (selector) =>
+        document.querySelector(selector)!.getAnimations({ subtree: true })
+          .length === 0,
+      root,
+    );
+
+    const { x, y, width: box } = (await swatch.boundingBox())!;
+    // An engine rounds a clip that isn't at a whole pixel.
+    const clip = {
+      x: Math.floor(x) - MARGIN,
+      y: Math.floor(y) - MARGIN,
+      width: box + 2 * MARGIN + 1,
+      height: box + 2 * MARGIN + 1,
+    };
+    const { data: pixels, width } = PNG.sync.read(
+      await page.screenshot({ clip }),
+    );
+    const centerX = x - clip.x + box / 2;
+    const centerY = y - clip.y + box / 2;
+    const colorAt = (left: number, top: number): string => {
+      const start = (top * width + left) * 4;
+
+      return `rgb(${[...pixels.subarray(start, start + 3)].join(', ')})`;
+    };
+    // The corner of the check's box, which the check leaves empty.
+    const fill = colorAt(
+      Math.floor((centerX - 10) * SCALE),
+      Math.floor((centerY - 10) * SCALE),
+    );
+    // A pixel on an edge mixes two colors, and belongs to the nearer one.
+    const isNearest = (color: string, target: string): boolean =>
+      [container, outline, fill].every(
+        (other) => distance(color, target) <= distance(color, other),
+      );
+    const beside = new Set<string>();
+    const line = new Set<string>();
+    const widths: number[] = [];
+
+    for (let degree = 0; degree < 360; degree++) {
+      const angle = (degree * Math.PI) / 180;
+      const pointAt = (radius: number): readonly [number, number] => [
+        Math.floor(centerX * SCALE + radius * Math.cos(angle)),
+        Math.floor(centerY * SCALE + radius * Math.sin(angle)),
+      ];
+      // Between the line and the focus ring.
+      let radius = (box / 2 + 1) * SCALE;
+
+      while (
+        radius > 0 &&
+        isNearest(colorAt(...pointAt(radius - 1)), container)
+      ) {
+        radius -= 1;
+      }
+
+      const [left, top] = pointAt(radius);
+      const reach = 3 * SCALE;
+      let nearest = Infinity;
+      let middle = colorAt(left, top);
+
+      for (let down = -reach; down <= reach; down++) {
+        for (let right = -reach; right <= reach; right++) {
+          const length = Math.hypot(right, down);
+
+          if (
+            length < nearest &&
+            isNearest(colorAt(left + right, top + down), fill)
+          ) {
+            nearest = length;
+            middle = colorAt(
+              Math.round(left + right / 2),
+              Math.round(top + down / 2),
+            );
+          }
+        }
+      }
+
+      beside.add(colorAt(...pointAt(radius + 2)));
+      line.add(middle);
+      widths.push((nearest - 1) / SCALE);
+    }
+
+    return {
+      beside: [...beside],
+      line: [...line],
+      widths: [Math.min(...widths), Math.max(...widths)],
+      fill,
+    };
+  };
+
+  /** Reads the line of `swatch` at rest, under the pointer and when pressed. */
+  const readPointerStates = async (
+    page: Page,
+    swatch: Locator,
+    read: () => Promise<SwatchLine>,
+  ): Promise<Readonly<Record<Exclude<State, 'focus'>, SwatchLine>>> => {
+    await page.mouse.move(2, 2);
+    const rest = await read();
+
+    await swatch.hover();
+    const hover = await read();
+
+    await page.mouse.down();
+    const pressed = await read();
+
+    // This chooses the swatch.
+    await page.mouse.up();
+
+    return { rest, hover, pressed };
+  };
+
+  /** Focuses the chosen `radio` as the arrow keys do. */
+  const focusWithKeys = async (page: Page, radio: Locator): Promise<void> => {
+    // In WebKit the keys don't go from the last seed to the first or back.
+    const isFirst = (await radio.getAttribute('value')) === SEEDS[0]!.id;
+
+    await radio.focus();
+    await page.keyboard.press(isFirst ? 'ArrowRight' : 'ArrowLeft');
+    await page.keyboard.press(isFirst ? 'ArrowLeft' : 'ArrowRight');
+  };
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    for (const [name, root] of PLACES) {
+      it(`should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in ${name} in the ${colorScheme} scheme`, async () => {
+        const context = { colorScheme, deviceScaleFactor: SCALE };
+
+        await withPage(await open({ path: '', context }), async (page) => {
+          if (root === '#picker') {
+            await openPicker(page);
+          }
+
+          const wrong: string[] = [];
+
+          for (const [index, { id }] of SEEDS.entries()) {
+            const colors = lineColors(id, STARTING_VARIANT, colorScheme);
+            const other = SEEDS[(index + 1) % SEEDS.length]!.id;
+            const chosenSwatch = swatchOf(page, root, id);
+            const otherSwatch = swatchOf(page, root, other);
+            const radio = chosenSwatch.locator('input');
+            const readChosen = () => readLine(page, root, chosenSwatch, colors);
+
+            /* oxlint-disable no-await-in-loop -- one seed at a time */
+            await radio.click();
+            await radio.blur();
+            const pointerStates = await readPointerStates(
+              page,
+              chosenSwatch,
+              readChosen,
+            );
+
+            await focusWithKeys(page, radio);
+            const chosen = { ...pointerStates, focus: await readChosen() };
+
+            await radio.blur();
+            const unchosen = await readPointerStates(page, otherSwatch, () =>
+              readLine(page, root, otherSwatch, colors),
+            );
+            /* oxlint-enable no-await-in-loop */
+
+            for (const [swatch, states] of [
+              [`${id}, chosen`, chosen],
+              [`${other}, not chosen beside ${id}`, unchosen],
+            ] as const) {
+              for (const [state, reading] of Object.entries(states)) {
+                const { beside, line, widths, fill } = reading;
+
+                if (
+                  line.join() !== colors.outline ||
+                  beside.join() !== colors.container ||
+                  contrast(line[0]!, beside[0]!) < 3 ||
+                  widths[0] < 1 ||
+                  widths[1] > 2 ||
+                  // The state's layer shows that the swatch is in the state.
+                  (state !== 'rest' && fill === states.rest.fill)
+                ) {
+                  wrong.push(`${swatch}, ${state}: ${JSON.stringify(reading)}`);
+                }
+              }
+            }
+          }
+
+          expect(wrong).toEqual([]);
+        });
+        // 28 screenshots.
+      }, 120_000);
+    }
+
+    it(`should have an outline color at 3:1 or more with the bar and the popover in each theme in the ${colorScheme} scheme`, () => {
+      const ratios = SEEDS.flatMap((seed) =>
+        VARIANTS.map((variant) => {
+          const { container, outline } = lineColors(
+            seed.id,
+            variant.id,
+            colorScheme,
+          );
+
+          return contrast(outline, container);
+        }),
+      );
+
+      expect(Math.min(...ratios)).toBeGreaterThanOrEqual(3);
+    });
+  }
+
+  for (const [name, root] of PLACES) {
+    it(`should take no room from the swatches of ${name}`, async () => {
+      await withPage(await open({ path: '' }), async (page) => {
+        if (root === '#picker') {
+          await openPicker(page);
+        }
+
+        const boxes = await page
+          .locator(`${root} .swatch`)
+          .evaluateAll((swatches) =>
+            (swatches as HTMLElement[]).map((swatch) => {
+              const shape = swatch.querySelector<HTMLElement>('.shape')!;
+
+              return {
+                left:
+                  swatch.offsetLeft - (swatches[0] as HTMLElement).offsetLeft,
+                box: [swatch.offsetWidth, swatch.offsetHeight],
+                fill: [shape.offsetWidth, shape.offsetHeight],
+              };
+            }),
+          );
+
+        expect(boxes).toEqual(
+          SEEDS.map((_, index) => ({
+            left: index * 56,
+            box: [48, 48],
+            fill: [44, 44],
+          })),
+        );
+      });
+    });
   }
 });

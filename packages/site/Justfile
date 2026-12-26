@@ -30,7 +30,8 @@ roadmap:
 
 # Write `fonts/` from Google Fonts: the text fonts' files, with Roboto Flex
 # pinned to the display text's instance, an icon font with the icons that the
-# built pages name, and `fonts.json` (`repo:RD-183` property 3).
+# built pages and the entries of `roadmap.json` name, shown or not, and
+# `fonts.json` (`repo:RD-183` property 3).
 # Run it when a build names an icon that the font doesn't hold. Commit its diff.
 # It builds the site and takes the icons that the check of the icons read in
 # that build, which the check may fail, so it goes on after a failed build. It
