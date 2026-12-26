@@ -28,3 +28,21 @@ Scratch rows for M4 and M7, through the fixture. Unchanged, each gives pending:
 Unchanged, an ended run whose verify passed and that has a later copied job gives
 passed, and a run whose jobs so far have all passed and that has no verify gives
 pending.
+
+# The recheck at 3eb60b15c, run 2026-12-26. Unchanged: 236 of 236 rows of both
+# files pass. The mutations ran over the rows of status and wait.
+M1 the run's status isn't read: 4 fail, the same as above
+M2 the numbers aren't compared: 3 fail
+  status: should give pending while a failed run is run again
+  status: ... and its next job has no check yet
+  status: should give pending while a run that passed is run again and waits for a runner
+M3 only a run that has ended is finished: 1 fails, the same as above
+M4 verify's own status isn't read: 1 fails
+  status: should give pending while verify itself runs
+M5 the query doesn't ask for the suite's status: 0 fail, as above
+M6 finished when no job that verify reads still runs: 1 fails
+  status: should give pending while a failed run is run again and its next job has no check yet
+M7 each suite status but IN_PROGRESS counts as ended: 1 fails
+  status: should give pending while a run that passed is run again and waits for a runner
+M8 only skipped later jobs are left out, from the plan: 2 fail
+  status: ... whose jobs after verify were cancelled / passed in an earlier attempt

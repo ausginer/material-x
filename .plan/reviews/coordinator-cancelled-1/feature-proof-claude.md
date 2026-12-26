@@ -6,6 +6,8 @@
 
 **Lens:** feature proof.
 
+**Rechecked on 2026-12-26: #1160 is accepted at `3eb60b15c`, on the condition that `verify` passes on it, and both findings are closed,** as the [recheck](#recheck-at-3eb60b15c) says. The run that the verdict below waits for was cancelled by the next push. The rest of this report is as it was written at `281d7212f`.
+
 **Verdict: no blocking finding. #1160 is accepted at `281d7212f`, on the condition that `verify` run [51982478623](https://github.com/ausginer/material-x/actions/runs/51982478623) passes on it.** When this was written, its `chromium` job still ran and every other job had passed or was skipped. I found no wrong `passed`, and no run that still runs that is read as ended. Both findings are of tier C.
 
 ## Scope
@@ -69,3 +71,19 @@ I found no way in which it does:
 - **Repeated here, in Node.js:** the plan's _the run's status isn't read_, _the numbers aren't compared_ and _only a run that has ended is finished_. Each fails the rows that the [implementer's record](../../coordinator-cancelled-1/checks/mutations.txt) names.
 - **The review's own:** M4 to M7.
 - **Read from the record only:** _only skipped later jobs are left out_.
+
+## Recheck at `3eb60b15c`
+
+**Read at:** `3eb60b15c6d8245fe8199b502c4535f3b3b66298`, against `281d7212f`, with #1156 r2 and the amended plan.
+
+**Verdict: no blocking finding, and none is open. #1160 is accepted at `3eb60b15c`, on the condition that `verify` run [51985857424](https://github.com/ausginer/material-x/actions/runs/51985857424) passes on it.** When this was written, `static`, `chromium`, `docs` and `measurements` still ran, and no job had failed.
+
+- **The command's code didn't change.** In `.scripts/`, only `coordinator-fixture.ts` and `coordinator.node.test.ts` differ.
+- **feature-1 is closed.** A row has `verify` itself running, and another has a new attempt of a run that had passed, while the run is `QUEUED`. M4 fails the first and M7 the second, and at `281d7212f` both passed every row. The two rows for a failed run that is run again are still there, and M2 fails both.
+- **feature-2 is closed.** #1156 r2 and the plan name a job that fails by itself, with the two runs.
+- **#1156's property 4 holds:** while the job `verify` hasn't completed, the result is `pending`. `finished` needs the status `COMPLETED` of `verify`, and M4, which removes that condition, fails the property's row.
+- **Properties 1 to 3 hold as before.** The three commits that the issue names still give `failed`, read again from GitHub. So does `281d7212f`, whose own run the push cancelled: `failed`, with `chromium`.
+
+**Ran:** both test files, 236 of 236 rows, and the mutations at the end of [mutations.txt](checks/mutations.txt), all in Node.js. `oxfmt --check` and `git diff --check` are clean on the changed files. Lint and the type check are CI's `static`, which was pending.
+
+**Not run again:** the reading of all commits and the live runs, because the code is the same.
