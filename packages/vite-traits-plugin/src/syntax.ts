@@ -594,11 +594,23 @@ export interface ModuleLoader {
    */
   bundledSpecifier(id: string): string | null;
   /**
-   * The file that `specifier` gives in module `importer`, and `null` for a
-   * module that isn't a file, such as a built-in or a virtual one, and for none.
-   * Unlike {@link resolve}, it never makes a dev server bundle the module.
+   * The module that {@link resolve} gives, when it is a file as it is on disk.
+   * `null` for a built-in, for a module that a plugin of the project makes,
+   * whatever its id is, and for none.
    */
   fileOf(specifier: string, importer: string): Promise<string | null>;
+  /**
+   * Whether `candidate` gives module `consumer` the same module, from outside
+   * the build or bundled, as `specifier` gives module `writer`. It is for a
+   * module that {@link fileOf} gives no file for, and never makes a dev server
+   * bundle one.
+   */
+  givesSame(
+    candidate: string,
+    consumer: string,
+    specifier: string,
+    writer: string,
+  ): Promise<boolean>;
   /**
    * Whether `specifier` in module `importer` gives module `id` as the build has
    * it: from outside the build when the build leaves `id` external, and

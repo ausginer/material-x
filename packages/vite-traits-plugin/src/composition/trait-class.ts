@@ -6,7 +6,7 @@
  * recorded for renaming.
  */
 import { createHash } from 'node:crypto';
-import { dirname, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import type {
   Expression,
   MethodDefinition,
@@ -147,7 +147,7 @@ export async function declaresClass(
 }
 
 /** The query of a specifier, such as `?raw`, which its module's id doesn't have. */
-function queryOf(specifier: string): string {
+export function queryOf(specifier: string): string {
   return /\?.*$/u.exec(specifier)?.[0] ?? '';
 }
 
@@ -196,25 +196,43 @@ async function moduleSpecifier(
 }
 
 /**
- * Whether `specifier`, which gives module `writer` no file, names the same
- * module in the consumer, as the name of a built-in or of a virtual module does.
- * A name of a package's own `imports` means nothing in another package, and a
- * specifier that gives the consumer a file names another module there.
+ * The specifier of a module that isn't a file on disk, such as a built-in or a
+ * module that a plugin makes, which `specifier` gives in module `writer`: the
+ * same specifier, or a relative one as written from the consumer, when it gives
+ * the consumer the same module, and otherwise `null`.
  */
-async function isSharedName(
+async function sharedSpecifier(
   r: Resolver,
   specifier: string,
   writer: string,
-): Promise<boolean> {
-  if (specifier.startsWith('#')) {
-    const [own, other] = await Promise.all(
-      [r.consumerId, writer].map(async (id) => await packageOf(r.loader, id)),
-    );
-
-    return own?.dir === other?.dir;
+): Promise<string | null> {
+  const { loader, consumerId } = r;
+  const isRelative = specifier.startsWith('.');
+  if (
+    isRelative &&
+    (loader.isExternal(writer) || loader.isServerLoaded(writer))
+  ) {
+    // The package can run the file on disk, which no plugin of the project
+    // changes there.
+    return null;
   }
+  if (specifier.startsWith('#')) {
+    // A name of a package's own `imports` means nothing in another package,
+    // also when neither gets a module for it.
+    const [own, other] = await Promise.all(
+      [consumerId, writer].map(async (id) => await packageOf(loader, id)),
+    );
+    if (own?.dir !== other?.dir) {
+      return null;
+    }
+  }
+  const candidate = isRelative
+    ? pathSpecifier(r, join(dirname(writer), specifier))
+    : specifier;
 
-  return (await r.loader.fileOf(specifier, r.consumerId)) === null;
+  return (await loader.givesSame(candidate, consumerId, specifier, writer))
+    ? candidate
+    : null;
 }
 
 /**
@@ -261,23 +279,21 @@ export async function consumerSpecifier(
  * The specifier that gives the consumer the module that `specifier` gives in
  * module `writer`. A relative import of a module in the consumer's own package
  * becomes its path from the consumer, and one in another package
- * `<name>/<path from the package root>` when that gives the module. `null` when
- * no specifier gives it.
+ * `<name>/<path from the package root>` when that gives the module. A module
+ * that isn't a file on disk is reached as {@link sharedSpecifier} gives it.
+ * `null` when no specifier gives it.
  */
 async function findImport(
   r: Resolver,
   specifier: string,
   writer: string,
 ): Promise<string | null> {
-  const isRelative = specifier.startsWith('.');
   const query = queryOf(specifier);
-  const id = await r.loader.resolve(specifier, writer);
+  const id = await r.loader.fileOf(specifier, writer);
   if (!id) {
-    return !isRelative && (await isSharedName(r, specifier, writer))
-      ? specifier
-      : null;
+    return await sharedSpecifier(r, specifier, writer);
   }
-  if (!isRelative) {
+  if (!specifier.startsWith('.')) {
     return await moduleSpecifier(r, id, specifier, query);
   }
   const found = await packageOf(r.loader, id);

@@ -66,6 +66,9 @@ export function loader(
     bundledSpecifier: () => null,
     fileOf: async (specifier, importer) =>
       await host.resolve(specifier, importer),
+    givesSame: async (candidate, consumer, specifier, writer) =>
+      (await host.resolve(candidate, consumer)) ===
+      (await host.resolve(specifier, writer)),
     gives: async (specifier, id, importer) =>
       (await host.resolve(specifier, importer)) === id,
     isExternal: () => false,
