@@ -1,0 +1,17 @@
+
+import {readdir,readFile} from 'node:fs/promises'; import {gzipSync} from 'node:zlib';
+const load=async(d:string)=>{const m=new Map<string,[number,number]>(); for(const e of await readdir(d,{recursive:true,withFileTypes:true})) if(e.isFile()){const p=(e.parentPath+'/'+e.name); const b=await readFile(p); m.set(p.slice(d.length+1),[b.length,gzipSync(b).length])} return m};
+const [a,b]=await Promise.all([load('/tmp/claude-1000/s/224780850483/scratchpad/dist-base'),load('/tmp/claude-1000/s/224780850483/scratchpad/dist-new')]);
+const norm=(k:string)=>k.replace(/\.[\w-]{8}\.(js|css)$/,'.$1');
+const sum=(m:any,f:(k:string)=>boolean)=>[...m].filter(([k]:any)=>f(k)).reduce((s:any,[,v]:any)=>[s[0]+1,s[1]+v[0],s[2]+v[1]],[0,0,0]);
+const isPf=(k:string)=>k.startsWith('pagefind');
+console.log('all but pagefind',sum(a,k=>!isPf(k)),sum(b,k=>!isPf(k)),'highlighted',sum(b,k=>k.endsWith('.highlighted.txt')),'md',sum(b,k=>k.endsWith('.md')));
+const html=[...b.keys()].filter(k=>k.endsWith('.html')&&!isPf(k)).map(k=>[k,b.get(k)![0]-a.get(k)![0],b.get(k)![1]-a.get(k)![1]] as [string,number,number]).sort((x,y)=>y[2]-x[2]);
+console.log(html.slice(0,6),html.slice(-6)); const g=html.map(x=>x[2]);
+for (const [n,re] of [['component pages',/^components\/.+\//],['spec pages',/^spec\/.+\//]] as const){const s=html.filter(x=>re.test(x[0])).map(x=>x[2]).sort((p,q)=>p-q); console.log(n,s.length,'median',s[s.length>>1],'min',s[0],'max',s.at(-1));}
+for(const k of ['index.html','get-started/index.html','spec/index.html']) console.log(k,a.get(k),b.get(k));
+const na=[...a].filter(([k])=>/_astro.*\.(js|css)$/.test(k)).sort(), nb=[...b].filter(([k])=>/_astro.*\.(js|css)$/.test(k)).sort();
+const sa=new Set(na.map(([k,v])=>k+v)), sb=new Set(nb.map(([k,v])=>k+v));
+console.log('changed before',na.filter(([k,v])=>!sb.has(k+v))); console.log('changed after',nb.filter(([k,v])=>!sa.has(k+v)));
+for(const p of ['styles/typography','components/buttons']) console.log(p,b.get('spec/'+p+'.md'),b.get('spec/'+p+'.highlighted.txt'));
+const d=[...b].filter(([k])=>k.endsWith('.highlighted.txt')).map(([k,v])=>[v[1]-b.get(k.replace('.highlighted.txt','.md'))![1],k,v[1]] as any).sort((x:any,y:any)=>x[0]-y[0]); console.log('md growth median',d[d.length>>1],'max',d.at(-1),'largest', d.sort((x:any,y:any)=>y[2]-x[2])[0]);

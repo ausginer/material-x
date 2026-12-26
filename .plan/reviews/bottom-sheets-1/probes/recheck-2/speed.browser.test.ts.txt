@@ -1,0 +1,76 @@
+// #682's second recheck: a release's speed at 5dfc75383, with moves far apart.
+// Copy it to packages/material-x/tests/bottom-sheet/ and run it with
+// `--reporter=default --silent=false`: each case prints its reading.
+import { afterEach, expect, it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+import { boxOf, createSheet, finish, open, WINDOW, type Sheet } from './bottom-sheet.fixtures.ts';
+const X = WINDOW.width / 2;
+const say = (name: string, value: unknown) => console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); expect(1).toBe(1); });
+const pressAt = async (s: Sheet) => { const { top, height } = s.handle.getBoundingClientRect(); const y = top + height / 2; await commands.pointerPress(X, y); return y; };
+const result = async (s: Sheet) => { await finish(s); await nextFrame(); return { result: !s.host.open ? 'closed' : s.host.expanded ? 'expanded' : 'collapsed', events: s.events, cls: s.dialog.className }; };
+const drop = (s: Sheet) => { s.host.remove(); s.opener.remove(); };
+
+/** Moves with an exact time for each event: [distance, ms after the one before]. */
+async function timed(from: number, steps: readonly (readonly [number, number])[], rest = 8) {
+  const d = Object.getOwnPropertyDescriptor(Event.prototype, 'timeStamp')!;
+  let now = performance.now() + 1000; let y = from;
+  Object.defineProperty(Event.prototype, 'timeStamp', { ...d, get() { return now; } });
+  try {
+    for (const [dy, ms] of steps) { now += ms; y += dy; await commands.pointerMove(X, y, 1); }
+    now += rest; await commands.pointerRelease();
+  } finally { Object.defineProperty(Event.prototype, 'timeStamp', d); }
+}
+const repeat = (n: number, dy: number, ms: number) => Array.from({ length: n }, () => [dy, ms] as const);
+
+
+it('K moves further apart than 50 ms, exact times', async () => {
+  for (const [px, ms] of [[40, 50], [40, 51], [40, 60], [40, 79], [40, 81], [80, 101], [80, 150], [24, 60], [24, 47], [24, 49]] as const) for (const dir of [-1, 1]) {
+    const s = await createSheet(); await open(s, true);
+    await timed(await pressAt(s), repeat(4, dir * px, ms));
+    say('4 moves', { px: dir * px, every: ms, speed: +(px / ms).toFixed(3), ...await result(s) }); drop(s);
+  }
+}, 180_000);
+it('Q other gestures, exact times', async () => {
+  for (const [name, steps, rest] of [
+    ['2 moves 60 ms apart, 40px each', repeat(2, 40, 60), 8],
+    ['1 move of 80px', [[80, 60]], 8],
+    ['slow, then 2 moves of 40px 60 ms apart', [...repeat(10, 3, 16), ...repeat(2, 40, 60)], 8],
+    ['slow, then 1 move of 40px 60 ms later', [...repeat(10, 3, 16), [40, 60]], 8],
+    ['slow, a rest of 300 ms, 1 move of 60px (given up)', [...repeat(10, 3, 16), [60, 300]], 8],
+    ['fast 60 ms apart, then slow 60 ms apart', [...repeat(3, 40, 60), ...repeat(2, 10, 60)], 8],
+    ['fast 60 ms apart, released after 99 ms', repeat(4, 40, 60), 99],
+    ['fast 60 ms apart, released after 101 ms', repeat(4, 40, 60), 101],
+    ['two moves of one time, 60 ms after the others', [...repeat(3, 40, 60), [10, 0]], 8],
+  ] as [string, (readonly [number, number])[], number][]) for (const dir of [-1, 1]) {
+    const s = await createSheet(); await open(s, true);
+    await timed(await pressAt(s), steps.map(([d, t]) => [d * dir, t] as const), rest);
+    say(name, { dir: dir < 0 ? 'up' : 'down', ...await result(s) }); drop(s);
+  }
+}, 180_000);
+// One real touch drag, whose moves the browser makes in its own process, so a
+// busy page gets them as a user's: one for each frame.
+it.runIf(server.browser === 'chromium')('L a page whose every frame takes long, a real touch', async () => {
+  for (const busy of [0, 40, 55, 70, 90, 120]) for (const dir of [-1, 1]) for (let run = 0; run < 3; run += 1) {
+    const s = await createSheet(); await open(s, true);
+    const seen: [number, number][] = []; let up = 0; let ended = () => {};
+    const end = new Promise<void>((r) => { ended = r; });
+    const on = (e: PointerEvent) => { seen.push([e.timeStamp, e.clientY]); }; const onUp = (e: PointerEvent) => { up = e.timeStamp; ended(); };
+    addEventListener('pointermove', on, true); addEventListener('pointerup', onUp, true); addEventListener('pointercancel', onUp, true);
+    const { top } = s.handle.getBoundingClientRect(); const frame = window.frameElement!.getBoundingClientRect(); const scale = frame.width / innerWidth;
+    let live = true;
+    const block = () => { if (!live) return; const t = performance.now(); while (performance.now() - t < busy); requestAnimationFrame(block); };
+    if (busy) requestAnimationFrame(block);
+    await cdp().send('Input.synthesizeScrollGesture' as never, { x: frame.x + X * scale, y: frame.y + (top + 24) * scale, yDistance: dir * 180 * scale, speed: 1000 * scale, gestureSourceType: 'touch', preventFling: false } as never);
+    await end; live = false;
+    removeEventListener('pointermove', on, true); removeEventListener('pointerup', onUp, true); removeEventListener('pointercancel', onUp, true);
+    const drag = seen.slice(1); const gaps = seen.slice(1).map(([t], i) => Math.round(t - seen[i]![0]));
+    const whole = drag.length > 1 ? (drag.at(-1)![1] - drag[0]![1]) / (drag.at(-1)![0] - drag[0]![0]) : 0;
+    say('touch at 1px/ms', { busy, dir: dir < 0 ? 'up' : 'down', travel: Math.round(seen.at(-1)![1] - seen[0]![1]), gaps, whole: +whole.toFixed(2), rest: Math.round(up - seen.at(-1)![0]), ...await result(s) }); drop(s);
+  }
+}, 180_000);
+

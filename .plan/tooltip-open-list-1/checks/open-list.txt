@@ -1,0 +1,159 @@
+A tooltip around an anchor that has a surface of its own open, 2026-12-23, on main at
+be900149d, with probes/open-list.browser.test.ts.txt as
+packages/material-x/tests/tooltip/probe-open-list.browser.test.ts. One engine at a time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/tooltip/probe-open-list.browser.test.ts --maxWorkers=1
+
+"list" is the select's state open, "tip" the tooltip's :popover-open, "changes"
+the values of the options that fired change.
+
+1   a key opens the list, and the pointer enters an option
+2   a press on the field before the 250 ms of the hover have passed
+3   the tooltip shows on the hover, a press opens the list, and the pointer
+    leaves the select and comes back to an option
+4   the list has closed: the pointer unmoved, a new hover, a new focus
+5   a touch held on an option for 700 ms (Chromium alone holds a touch)
+6   the page's show() while the list is open
+7   a persistent mx-rich-tooltip around a select, and two presses on the field
+8   anchors with the state open and no list of their own
+9   a page's mx-menu that a press on a native button opens, before the 250 ms
+10  a press on parts of a select of 240px, with no tooltip
+
+################ main at be900149d ################
+===== chromium =====
+## 1 Tab: tip true
+Enter: list true tip false
+pointer on an option: list true tip true
+Escape 1: list true tip false
+Escape 2: list false tip false
+1.7 s later: tip false
+## 2 pressed at once: list true tip false
+500 ms later: list true tip true
+Escape 1: list true tip false
+## 3 hover: tip true
+press: list true tip false
+to an option: list true tip false
+away and back: list true tip true
+press on the option: list false tip false changes ["2"]
+600 ms later: tip false
+## 4 closed, the pointer unmoved: list false tip false
+new hover: tip true
+new focus: tip true
+## 5 list true tip false
+held 700 ms: list true tip true
+released: list true tip true changes []
+## 6 list true tip true
+## 7 press: list false tip true
+second press: list true tip false
+## 8 extended FAB, open state open true hover: tip true
+## 8 extended FAB, closed state open false hover: tip true
+## 8 split button, open state open true hover: tip true
+## 8 split button, closed state open false hover: tip true
+## 10 press on the field without a value list true innermost element span.input
+## 10 press on the arrow without a value list false innermost element mx-select.
+## 10 press on the start padding without a value list false innermost element mx-select.
+## 10 press on the field with a value list true innermost element span.input
+## 10 press on the arrow with a value list false innermost element mx-select.
+## 10 press on the start padding with a value list false innermost element mx-select.
+## 9 menu true tip true
+Escape 1: menu true tip false===== firefox =====
+## 1 Tab: tip true
+Enter: list true tip false
+pointer on an option: list true tip true
+Escape 1: list true tip false
+Escape 2: list false tip false
+1.7 s later: tip false
+## 2 pressed at once: list true tip false
+500 ms later: list true tip true
+Escape 1: list true tip false
+## 3 hover: tip true
+press: list true tip false
+to an option: list true tip false
+away and back: list true tip true
+press on the option: list false tip false changes ["2"]
+600 ms later: tip false
+## 4 closed, the pointer unmoved: list false tip false
+new hover: tip true
+new focus: tip true
+## 6 list true tip true
+## 7 press: list false tip true
+second press: list true tip false
+## 8 extended FAB, open state open true hover: tip true
+## 8 extended FAB, closed state open false hover: tip true
+## 8 split button, open state open true hover: tip true
+## 8 split button, closed state open false hover: tip true
+## 10 press on the field without a value list true innermost element span.input
+## 10 press on the arrow without a value list false innermost element mx-select.
+## 10 press on the start padding without a value list false innermost element mx-select.
+## 10 press on the field with a value list true innermost element span.input
+## 10 press on the arrow with a value list false innermost element mx-select.
+## 10 press on the start padding with a value list false innermost element mx-select.
+## 9 menu true tip true
+Escape 1: menu true tip false===== webkit =====
+## 1 Tab: tip true
+Enter: list true tip false
+pointer on an option: list true tip true
+Escape 1: list true tip false
+Escape 2: list false tip false
+1.7 s later: tip false
+## 2 pressed at once: list true tip false
+500 ms later: list true tip true
+Escape 1: list true tip false
+## 3 hover: tip true
+press: list true tip false
+to an option: list true tip false
+away and back: list true tip true
+press on the option: list false tip false changes ["2"]
+600 ms later: tip false
+## 4 closed, the pointer unmoved: list false tip false
+new hover: tip true
+new focus: tip true
+## 6 list true tip true
+## 7 press: list false tip true
+second press: list true tip false
+## 8 extended FAB, open state open true hover: tip true
+## 8 extended FAB, closed state open false hover: tip true
+## 8 split button, open state open true hover: tip true
+## 8 split button, closed state open false hover: tip true
+## 10 press on the field without a value list true innermost element span.input
+## 10 press on the arrow without a value list false innermost element mx-select.
+## 10 press on the start padding without a value list false innermost element mx-select.
+## 10 press on the field with a value list true innermost element span.input
+## 10 press on the arrow with a value list false innermost element mx-select.
+## 10 press on the start padding with a value list false innermost element mx-select.
+## 9 menu true tip true
+Escape 1: menu true tip false
+################ with probes/open-list.patch.txt, the lines that differ ################
+===== chromium =====
+4: pointer on an option: list true tip false
+5: Escape 1: list false tip false
+9: 500 ms later: list true tip false
+10: Escape 1: list false tip false
+14: away and back: list true tip false
+21: held 700 ms: list true tip false
+22: released: list false tip false changes ["2"]
+26: ## 8 extended FAB, open state open false hover: tip true
+28: ## 8 split button, open state open true hover: tip false
+===== firefox =====
+4: pointer on an option: list true tip false
+5: Escape 1: list false tip false
+9: 500 ms later: list true tip false
+10: Escape 1: list false tip false
+14: away and back: list true tip false
+23: ## 8 extended FAB, open state open false hover: tip true
+25: ## 8 split button, open state open true hover: tip false
+===== webkit =====
+4: pointer on an option: list true tip false
+5: Escape 1: list false tip false
+9: 500 ms later: list true tip false
+10: Escape 1: list false tip false
+14: away and back: list true tip false
+23: ## 8 extended FAB, open state open false hover: tip true
+25: ## 8 split button, open state open true hover: tip false
+
+################ the package's rows with the patch, in Chromium ################
+tests/tooltip/tooltip*, tests/tooltip/rich-tooltip*, tests/select, tests/fab,
+tests/button/split*, tests/navigation/navigation-rail*:
+749 passed, 5 skipped, 1 failed. The failed row is of link-fab.browser.test.ts,
+"should have the state that mx-fab has for { extended: 'open' }: open". It names
+the state that the patch renames.

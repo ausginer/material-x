@@ -1,0 +1,37 @@
+// Reads where a filled and an outlined field draw their value without a label
+// and with one, in elements added to a page of the published site.
+// To run it, copy it to unlabelled-field.ts beside this file. Then, from the
+// repository's root: node .plan/site-component-examples-1/probes/unlabelled-field.ts [base]
+import { chromium, firefox, webkit } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+
+for (const type of [chromium, firefox, webkit]) {
+  const browser = await type.launch(type === chromium ? { channel: 'chromium' } : {});
+  const page = await browser.newPage();
+  for (const [path, tag, content] of [
+    ['text-fields', 'mx-text-field', ''],
+    ['menus', 'mx-select', '<mx-option value="apple">Apple</mx-option>'],
+  ] as const) {
+    await page.goto(`${BASE}components/${path}/`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const outlined of ['', ' outlined']) {
+      for (const label of ['', '<span slot="label">Fruit</span>']) {
+        const text = await page.evaluate(
+          async ([tag, html]) => {
+            const area = document.querySelector('.playground-instance')!;
+            area.innerHTML = html!;
+            await new Promise((done) => setTimeout(done, 600));
+            const field = area.querySelector(tag!)!;
+            const box = field.getBoundingClientRect();
+            const input = field.shadowRoot!.querySelector('.input')!.getBoundingClientRect();
+            return `${box.height}px high, value's line from ${input.top - box.top}px to ${input.bottom - box.top}px`;
+          },
+          [tag, `<${tag} value="apple" aria-label="Fruit"${outlined}>${label}${content}</${tag}>`],
+        );
+        console.log(`${type.name()} ${tag}${outlined || ' filled'}, ${label ? 'with a label' : 'no label'}: ${text}`);
+      }
+    }
+  }
+  await browser.close();
+}

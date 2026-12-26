@@ -73,6 +73,24 @@ function countLayoutReads(): { reads(): number } {
   return { reads: () => count };
 }
 
+/** Rounds every event's `timeStamp` to a whole number until the test ends. */
+function readWholeTimes(): void {
+  const descriptor = Object.getOwnPropertyDescriptor(
+    Event.prototype,
+    'timeStamp',
+  )!;
+
+  Object.defineProperty(Event.prototype, 'timeStamp', {
+    ...descriptor,
+    get(this: Event) {
+      return Math.round(descriptor.get!.call(this) as number);
+    },
+  });
+  onCleanup(() => {
+    Object.defineProperty(Event.prototype, 'timeStamp', descriptor);
+  });
+}
+
 describe('drag:DRI-17 hot path', () => {
   it('should read no layout in a sample, and none in a frame with nothing stale', async () => {
     const list = makeList(20);
@@ -174,16 +192,20 @@ describe('drag:DRI-17 hot path', () => {
     },
   );
 
-  it('drag:DRD-47 should read as many rects at a pointer drop with a warm cache for 20 items as for 400', async () => {
+  it('drag:DRD-47 should read one rect at a pointer drop with a warm cache, for 20 items and for 400', async () => {
     const readsAtDrop = async (count: number): Promise<number> => {
       const list = makeList(count);
       const controller = basicSortable(list);
       const start = await press('#r0');
 
-      // Past the threshold, then across one row, so the drop follows a committed
-      // move and a frame that resolved against a warm cache.
+      // Past the threshold, then into the next row, which relocates the
+      // placeholder and leaves its cached rect stale until a later frame resolves.
       await commands.pointerMove(start.x, start.y + 20, 2);
       await frames();
+      await moveHeld(start.x, start.y + 30);
+      // Only a move schedules a resolution. This one, in a later frame and inside
+      // the same row, relocates nothing and reads the placeholder again, so
+      // nothing is stale at the drop (#1114).
       await moveHeld(start.x, start.y + 50);
 
       const census = countLayoutReads();
@@ -204,7 +226,8 @@ describe('drag:DRI-17 hot path', () => {
     const many = await readsAtDrop(400);
 
     expect(log.filter((entry) => entry === 'end:accepted')).toHaveLength(2);
-    expect(many).toBe(few);
+    // The one rect is the confirmation's.
+    expect({ few, many }).toEqual({ few: 1, many: 1 });
   });
 
   it('drag:DRD-49 should read as many rects from the activation through its first frame for 20 items as for 400', async () => {
@@ -262,6 +285,12 @@ describe('drag:DRI-17 hot path', () => {
     'should allocate per sample only the CSS string a lifted write needs',
     { tags: ['measurement'] },
     async () => {
+      // The browser takes memory for a number with a fraction, about 10 to 14 B,
+      // and none that this row resolves for a whole one. The numbers that the
+      // kernel reads from an event aren't what the row looks for, so the time is
+      // whole here, and the moves are on whole pixels.
+      readWholeTimes();
+
       const list = makeList(20);
 
       basicSortable(list);
@@ -317,8 +346,8 @@ describe('drag:DRI-17 hot path', () => {
       );
 
       // The kernel is every module under `src/kernel/` and `src/draggable.ts`.
-      // Over this window it reads about 5 to 10 B per move. With an allocation
-      // that escapes, such as one object per sample, it reads about 60.
+      // Over this window it reads 5 to 13 B per move. With one object per sample
+      // that escapes, even with a single property, it reads 27 B or more.
       expect(kernelPerMove, JSON.stringify(bytes)).toBeLessThan(16);
       expect(liftFunctions, JSON.stringify(bytes)).toEqual([
         'lift.ts:translate',

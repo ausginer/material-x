@@ -1,0 +1,161 @@
+The reviewer's runs of 2026-12-25 at 4975bc917, one engine at a time. Other sessions used the machine.
+The mutations and the merged tree ran without the setup's builds: one build of the site each, then the rows.
+
+=== picker, scheme, back-forward-cache, fonts, chrome and components, unmutated, in Chromium, with the setup's builds
+start  17:24:28 up 1 day,  3:55,  0 users,  load average: 10.79, 21.13, 27.86
+ Test Files  6 passed (6)
+      Tests  456 passed (456)
+exit 0; end  17:34:59 up 1 day,  4:05,  0 users,  load average: 12.74, 14.07, 20.92
+
+=== the three mutations of #1106: SM3, SM4, SM5 and PK3 of the picker file. "head" is the site unmutated
+packages/site/tests/support/build-site.node.ts | 1 +
+ packages/site/tests/support/site.ts            | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+--- a/packages/site/src/picker/motion.ts
++++ b/packages/site/src/picker/motion.ts
+-  --picker-fade-easing: ${motion['expressive.fast-effects']};
++  --picker-fade-easing: linear;
+-  --picker-growth-easing: ${motion['expressive.fast-spatial']};
++  --picker-growth-easing: linear;
+
+linear: built in 78653 ms
+--- a/packages/site/src/picker/motion.ts
++++ b/packages/site/src/picker/motion.ts
+-  --picker-fade-easing: ${motion['expressive.fast-effects']};
++  --picker-fade-easing: ${motion['expressive.fast-spatial']};
+-  --picker-growth-easing: ${motion['expressive.fast-spatial']};
++  --picker-growth-easing: ${motion['expressive.fast-effects']};
+
+exchanged: built in 75512 ms
+--- a/packages/site/src/picker/palette.ts
++++ b/packages/site/src/picker/palette.ts
+-  palette.setAttribute('aria-expanded', String(open));
++  if (open) {
++    void Promise.allSettled(popover.getAnimations().map(({ finished }) => finished)).then(() => {
++      palette.setAttribute('aria-expanded', 'true');
++    });
++  } else {
++    palette.setAttribute('aria-expanded', 'false');
++  }
+
+expanded: built in 78165 ms
+## chromium head, load 13.21
+      Tests  13 passed | 69 skipped (82)
+ Test Files  1 passed (1)
+## chromium linear, load 14.12
+      Tests  2 failed | 11 passed | 69 skipped (82)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 864ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 698ms
+ Test Files  1 failed (1)
+AssertionError: expected { opacity: 'linear', scale: 'linear' } to deeply equal { …(2) }
+## chromium exchanged, load 13.39
+      Tests  2 failed | 11 passed | 69 skipped (82)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 868ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 751ms
+ Test Files  1 failed (1)
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+## chromium expanded, load 14.10
+      Tests  2 failed | 11 passed | 69 skipped (82)
+     × should close on Escape and return focus to the palette icon 1910ms
+     × should set aria-expanded without waiting for the motion 931ms
+ Test Files  1 failed (1)
+AssertionError: expected 'false' to be 'true' // Object.is equality
+AssertionError: expected 'true' to be 'false' // Object.is equality
+## firefox head, load 18.21
+      Tests  12 passed | 70 skipped (82)
+ Test Files  1 passed (1)
+## firefox linear, load 17.00
+      Tests  2 failed | 10 passed | 70 skipped (82)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1123ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1027ms
+ Test Files  1 failed (1)
+AssertionError: expected { opacity: 'linear', scale: 'linear' } to deeply equal { …(2) }
+## firefox exchanged, load 14.76
+      Tests  2 failed | 10 passed | 70 skipped (82)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1156ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1089ms
+ Test Files  1 failed (1)
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+## firefox expanded, load 15.41
+      Tests  1 failed | 11 passed | 70 skipped (82)
+     × should set aria-expanded without waiting for the motion 2433ms
+ Test Files  1 failed (1)
+AssertionError: expected 'false' to be 'true' // Object.is equality
+## webkit head, load 14.03
+      Tests  12 passed | 66 skipped (78)
+ Test Files  1 passed (1)
+## webkit linear, load 17.98
+      Tests  2 failed | 10 passed | 66 skipped (78)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1962ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1636ms
+ Test Files  1 failed (1)
+AssertionError: expected { opacity: 'linear', scale: 'linear' } to deeply equal { …(2) }
+## webkit exchanged, load 16.37
+      Tests  2 failed | 10 passed | 66 skipped (78)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1798ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1536ms
+ Test Files  1 failed (1)
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+## webkit expanded, load 18.15
+      Tests  1 failed | 11 passed | 66 skipped (78)
+     × should set aria-expanded without waiting for the motion 2496ms
+ Test Files  1 failed (1)
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+=== the head merged with #1115 at d6b46553b, tree 3a4a88398: the whole picker file in each engine, then two mutations
+packages/site/src/picker/controls.styles.css   |  44 +++-
+ packages/site/tests/rows/picker.node.test.ts   | 298 +++++++++++++++++++++++++
+ packages/site/tests/support/build-site.node.ts |   1 +
+ packages/site/tests/support/site.ts            |   2 +-
+ 4 files changed, 336 insertions(+), 9 deletions(-)
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 12ms on 2 files using 12 threads.
+tsrs exit 0
+oxlint exit 0
+eslint exit 0
+
+merged: built in 86828 ms
+--- a/packages/site/src/picker/motion.ts
++++ b/packages/site/src/picker/motion.ts
+-  --picker-fade-easing: ${motion['expressive.fast-effects']};
++  --picker-fade-easing: linear;
+-  --picker-growth-easing: ${motion['expressive.fast-spatial']};
++  --picker-growth-easing: linear;
+
+merged-linear: built in 92096 ms
+--- a/packages/site/src/picker/controls.styles.css
++++ b/packages/site/src/picker/controls.styles.css
+-  background-color: var(--md-sys-color-outline);
++  
+
+merged-no-line: built in 87534 ms
+## chromium merged, load 14.54
+      Tests  90 passed (90)
+ Test Files  1 passed (1)
+## firefox merged, load 38.26
+      Tests  89 passed | 1 skipped (90)
+ Test Files  1 passed (1)
+## webkit merged, load 31.33
+      Tests  75 passed | 11 skipped (86)
+ Test Files  1 passed (1)
+## chromium merged-linear, load 42.60
+      Tests  2 failed | 12 passed | 76 skipped (90)
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1817ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1392ms
+ Test Files  1 failed (1)
+AssertionError: expected { opacity: 'linear', scale: 'linear' } to deeply equal { …(2) }
+## chromium merged-no-line, load 56.27
+      Tests  4 failed | 10 passed | 76 skipped (90)
+     × should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in Home's bar in the dark scheme 28153ms
+     × should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in Home's bar in the light scheme 29008ms
+     × should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in the popover in the dark scheme 28232ms
+     × should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in the popover in the light scheme 30447ms
+ Test Files  1 failed (1)
+AssertionError: expected [ …(28) ] to deeply equal []
+ALLDONE
+
+=== the icon font of the head in Chromium: the width of each name of fonts.json at 24px. "feedback" isn't in the font
+{ icons: 86, notOneGlyph: [], controlFeedback: 192 }
+This one probe ran while the picker file ran in WebKit.

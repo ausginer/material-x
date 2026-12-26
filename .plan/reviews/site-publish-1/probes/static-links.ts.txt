@@ -1,0 +1,38 @@
+
+// Every href and src of every HTML file, and every link of the site's Markdown files and llms.txt, resolved at the deployed address against the files.
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { join } from 'node:path';
+const dir = process.argv[2]!; const base = 'https://ausginer.github.io/material-x/';
+const index = JSON.parse(await readFile(join(dir,'storybook/index.json'),'utf8')).entries;
+const files = (await readdir(dir,{recursive:true}));
+const all = new Set(files);
+const kind = async (p:string) => { try { const s=await stat(join(dir,p)); return s.isDirectory()?'d':'f'; } catch { return null; } };
+let checked=0; const bad:Record<string,Set<string>>={}; const redirected:Record<string,number>={};
+async function look(link:string, from:string, page:string){
+  let u:URL; try{u=new URL(link.replaceAll('&amp;','&').replaceAll('&#38;','&'),from);}catch{return;}
+  if(!u.href.startsWith('https://ausginer.github.io')) return; checked++;
+  const fail=(w:string)=>{ (bad[w+' '+u.href]??=new Set()).add(page); };
+  if(!u.href.startsWith(base)) return fail('OUTSIDE BASE');
+  const p=decodeURIComponent(u.pathname.slice('/material-x/'.length)); const path=u.searchParams.get('path');
+  if((p===''||p==='index.html')&&path?.startsWith('/')) return fail('ONLY THE REDIRECT');
+  const k=p===''?'d':await kind(p.replace(/\/$/,''));
+  if(k==='d'){ if(!all.has(join(p,'index.html').replace(/^\//,''))) return fail('DIR WITHOUT INDEX'); if(p!==''&&!p.endsWith('/')) redirected[p]=(redirected[p]??0)+1; }
+  else if(k===null && !(await kind(p+'.html'))) return fail('NO FILE');
+  if(/^storybook\//.test(p)&&path){ const id=/^\/(?:docs|story)\/(.+)$/.exec(path)?.[1]; if(!id||!(id in index)) return fail('NO ENTRY'); }
+}
+for(const f of files){
+  if(f.endsWith('.html')&&!f.startsWith('pagefind')){
+    const t=(await readFile(join(dir,f),'utf8'));
+    const page=base+f.replace(/index\.html$/,'');
+    const b=/<base[^>]*href="([^"]*)"/.exec(t)?.[1]; const from=b?new URL(b,page).href:page;
+    const body=t.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,(m)=>/^<script[^>]*src=/.test(m)?m.slice(0,m.indexOf('>')+1):'').replace(/<(?:pre|code)\b[\s\S]*?<\/(?:pre|code)>/g,(m)=>m);
+    for(const m of body.matchAll(/\s(?:href|src)="([^"]*)"/g)) await look(m[1]!,from,f);
+  } else if(f.endsWith('.md')||f==='llms.txt'){
+    const t=await readFile(join(dir,f),'utf8');
+    for(const m of t.matchAll(/\]\(([^)\s]+)[^)]*\)/g)) await look(m[1]!.replace(/^<|>$/g,''),base+f,f);
+  }
+}
+console.log('links checked',checked,'files',files.length);
+console.log('through a directory 301:',JSON.stringify(redirected));
+for(const [k,v] of Object.entries(bad)) console.log(k,'<-',v.size,[...v].slice(0,3).join(', '));
+console.log('bad',Object.keys(bad).length);

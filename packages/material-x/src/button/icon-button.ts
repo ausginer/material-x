@@ -4,9 +4,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import { useButtonCore, useButtonBehavior } from './ButtonCore.ts';
 import iconButtonTemplate from './icon-button.tpl.html' with { type: 'html' };
 import {
@@ -44,6 +42,9 @@ const IconButtonConstructor: Composed<
  *
  * @csspart impl - Internal native button element.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.
@@ -58,9 +59,9 @@ const IconButtonConstructor: Composed<
  *   listener has cancelled it, so a capture listener above the element sees it
  *   and then its replacement.
  */
-@withParts($ripple)
 export default class IconButton extends IconButtonConstructor {
   static override formAssociated = true;
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
 
   constructor() {
     super();

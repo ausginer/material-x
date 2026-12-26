@@ -1,0 +1,23 @@
+// Probe for the recheck of #974's feature proof, at bade2cff2: where the focus goes on a press on a disabled element in a list item's actions.
+// Readings: ../checks/recheck.txt, the FOCUS lines.
+// Run: copy to packages/material-x/tests/zz-fp-focus.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-fp-focus.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import { centreOf, nextPaint } from './browser.ts';
+it('probe', async () => {
+  const out: string[] = [];
+  for (const [n, h] of [['native', '<button slot="actions" id="a" disabled>x</button>'], ['icon', '<mx-icon-button slot="actions" id="a" disabled aria-label="x">x</mx-icon-button>']] as const) {
+    document.body.innerHTML = '<mx-list><mx-list-button-item id="item">Item' + h + '</mx-list-button-item></mx-list>';
+    await nextPaint(); await nextPaint();
+    const a = document.querySelector('#a')!;
+    await commands.pointerPress(...centreOf(a.shadowRoot?.querySelector('.host') ?? a)); await commands.pointerRelease();
+    out.push('FOCUS ' + server.browser + ' press on a disabled ' + n + ': focus=' + (document.activeElement!.id || document.activeElement!.localName));
+  }
+  document.body.replaceChildren();
+  console.log(out.join('\n'));
+});

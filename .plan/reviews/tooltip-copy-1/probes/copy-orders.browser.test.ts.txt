@@ -1,0 +1,120 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { findChanges } from '../../../site/src/snapshot/page.ts';
+import '../../src/button/split-button.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { anchorOf, BUTTON, createRichTooltip, createTooltip, ICON_BUTTON, NATIVE_BUTTON } from './tooltip.fixtures.ts';
+
+const M = 'data-mx-described';
+const SPLIT = '<mx-split-button secondarylabel="More">Send</mx-split-button>';
+const texts = (e: any) => (e?.ariaDescribedByElements ?? []).map((x: any) => x.textContent);
+// The split button's description is on its leading mx-button.
+const inner = (a: any) => a.shadowRoot?.querySelector('mx-button') ?? a.shadowRoot?.querySelector('button');
+const st = (a: any) => JSON.stringify([a.getAttribute('aria-describedby'), texts(a), a.hasAttribute(M), a.shadowRoot ? texts(inner(a)) : '-']);
+const settle = async () => { await slotChanged(); await nextFrame(); await nextFrame(); };
+const anchors: Record<string, string> = { native: NATIVE_BUTTON, button: BUTTON, icon: ICON_BUTTON, split: SPLIT, link: '<a href="#x">Go</a>' };
+const make = (kind: string, anchor: string, text: string): Promise<any> => kind === 'plain' ? createTooltip(anchor, text) : createRichTooltip({ anchor, subhead: null, text, actions: [] });
+
+it('copies', async () => {
+  const out: string[] = [];
+  for (const kind of ['plain', 'rich']) for (const [name, markup] of Object.entries(anchors)) {
+    const run = async (label: string, body: () => Promise<any>) => { document.body.replaceChildren(); const a = await body(); await settle(); out.push([kind, name, label, st(a)].join(' | ')); };
+    await run('original', async () => anchorOf(await make(kind, markup, 'T')));
+    await run('clone', async () => { const c = (await make(kind, markup, 'T')).cloneNode(true); document.body.append(c); return anchorOf(c); });
+    await run('clone of a clone', async () => { const c = (await make(kind, markup, 'T')).cloneNode(true).cloneNode(true); document.body.append(c); return anchorOf(c); });
+    await run('markup', async () => { const h = await make(kind, markup, 'T'); document.body.innerHTML = h.outerHTML; return anchorOf(document.body.firstElementChild as any); });
+    await run('body cloned', async () => { await make(kind, markup, 'T'); const old = document.body; const next = old.cloneNode(true) as any; old.replaceWith(next); return anchorOf(next.querySelector('mx-tooltip, mx-rich-tooltip')); });
+    await run('alone, into another', async () => { const c = anchorOf(await make(kind, markup, 'T')).cloneNode(true) as any; const s = await make(kind, NATIVE_BUTTON, 'U'); anchorOf(s).replaceWith(c); return c; });
+    await run('alone, outside', async () => { const c = anchorOf(await make(kind, markup, 'T')).cloneNode(true) as any; document.body.append(c); return c; });
+    await run('alone, outside, then in a tooltip', async () => { const c = anchorOf(await make(kind, markup, 'T')).cloneNode(true) as any; document.body.append(c); await settle(); const s = await make(kind, NATIVE_BUTTON, 'U'); anchorOf(s).replaceWith(c); return c; });
+    await run('clone without text, text later', async () => { const c = (await make(kind, markup, 'T')).cloneNode(true) as any; c.querySelector('[slot]').remove(); document.body.append(c); await settle(); const t = document.createElement('span'); t.slot = 'supporting-text'; t.textContent = 'Later'; c.append(t); return anchorOf(c); });
+    await run('clone of a detached tooltip', async () => { const h = await make(kind, markup, 'T'); h.remove(); await settle(); const c = h.cloneNode(true); document.body.append(c); return anchorOf(c); });
+    await run('markup empty, then a clone', async () => { const h = await make(kind, markup.replace('>', ' aria-describedby="">'), 'T'); const c = h.cloneNode(true); document.body.append(c); return anchorOf(c); });
+    await run('markup empty, new text', async () => { const h = await make(kind, markup.replace('>', ' aria-describedby="">'), 'T'); const t = h.querySelector('[slot]'); t.replaceWith(Object.assign(t.cloneNode(), { textContent: 'New' })); return anchorOf(h); });
+    await run('clone, page removes its attribute', async () => { const c = (await make(kind, markup, 'T')).cloneNode(true) as any; document.body.append(c); await settle(); anchorOf(c).removeAttribute('aria-describedby'); return anchorOf(c); });
+    await run('clone, both removed before', async () => { const c = (await make(kind, markup, 'T')).cloneNode(true) as any; anchorOf(c).removeAttribute('aria-describedby'); anchorOf(c).removeAttribute(M); document.body.append(c); return anchorOf(c); });
+    await run('script marks a page description', async () => { document.body.innerHTML = '<p id="own">Own</p>'; const h = await make(kind, markup.replace('>', ' aria-describedby="own">'), 'T'); anchorOf(h).setAttribute(M, ''); return anchorOf(h); });
+  }
+  expect(server.browser + '\n' + out.join('\n')).toBe('');
+}, 120_000);
+
+// Random writes and moves, one or more in a task. After each task: a button has the mark exactly while its list is the text of the tooltip around it.
+it('fuzz', async () => {
+  let seed = 20261225;
+  const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+  const bad: string[] = [];
+  let states = 0; let marked = 0; let records = 0;
+  for (let round = 0; round < 150 && bad.length < 8; round += 1) {
+    document.body.innerHTML = '<p id="own">Own</p><div id="out"></div>';
+    const hosts: any[] = [];
+    for (const t of ['A', 'B', 'C']) hosts.push(await createTooltip(rnd(2) ? NATIVE_BUTTON : BUTTON, t));
+    const log: string[] = [];
+    const all = () => [...document.querySelectorAll('button, mx-button')] as any[];
+    const tips = () => [...document.querySelectorAll('mx-tooltip')] as any[];
+    const ops: Array<[string, () => void]> = [
+      ['move', () => { const a = all(); const t = tips(); if (a.length && t.length) t[rnd(t.length)].prepend(a[rnd(a.length)]); }],
+      ['out', () => { const a = all(); if (a.length) document.querySelector('#out')!.append(a[rnd(a.length)]); }],
+      ['clone tip', () => { const t = tips(); if (t.length && t.length < 8) document.body.append(t[rnd(t.length)].cloneNode(true)); }],
+      ['clone button', () => { const a = all(); const t = tips(); if (a.length && t.length && a.length < 12) t[rnd(t.length)].prepend(a[rnd(a.length)].cloneNode(true)); }],
+      ['remove tip', () => { const t = tips(); if (t.length > 2) t[rnd(t.length)].remove(); }],
+      ['text', () => { const t = tips(); if (!t.length) return; const h = t[rnd(t.length)]; h.querySelector('[slot]')?.remove(); if (rnd(3)) { const s = document.createElement('span'); s.slot = 'supporting-text'; s.textContent = 'N' + rnd(99); h.append(s); } }],
+      ['id', () => { const a = all(); if (a.length) a[rnd(a.length)].setAttribute('aria-describedby', 'own'); }],
+      ['empty list', () => { const a = all(); if (a.length) a[rnd(a.length)].ariaDescribedByElements = []; }],
+      ['element', () => { const a = all(); if (a.length) a[rnd(a.length)].ariaDescribedByElements = [document.querySelector('#own')!]; }],
+      ['null', () => { const a = all(); if (a.length) a[rnd(a.length)].ariaDescribedByElements = null; }],
+      ['remove attribute', () => { const a = all(); if (a.length) a[rnd(a.length)].removeAttribute('aria-describedby'); }],
+      ['remove mark', () => { const a = all(); if (a.length) a[rnd(a.length)].removeAttribute(M); }],
+    ];
+    for (let step = 0; step < 12; step += 1) {
+      const n = 1 + rnd(4); const names: string[] = [];
+      for (let i = 0; i < n; i += 1) { const [name, op] = ops[rnd(ops.length)]!; names.push(name); op(); }
+      log.push(names.join('+'));
+      await settle();
+      for (const h of tips()) {
+        const a = h.querySelector(':scope > :not([slot])') as any; if (!a) continue;
+        states += 1;
+        const text = [...h.querySelectorAll(':scope > [slot="supporting-text"]')];
+        const list = a.ariaDescribedByElements ?? [];
+        const isTips = text.length > 0 && list.length === text.length && list.every((e: any, i: number) => e === text[i]);
+        const mark = a.hasAttribute(M);
+        marked += Number(mark);
+        const none = !a.hasAttribute('aria-describedby');
+        if (mark !== isTips || (none && text.length > 0)) bad.push('round ' + round + ' step ' + step + ' ' + st(a) + ' text ' + text.map((e) => e.textContent) + ' :: ' + log.join(' ; '));
+      }
+      // At rest nothing writes any more.
+      const mo = new MutationObserver((r) => { records += r.length; });
+      mo.observe(document.body, { subtree: true, attributes: true }); await nextFrame(); mo.disconnect();
+      if (bad.length) break;
+    }
+  }
+  expect(server.browser + '\n' + JSON.stringify({ states, marked, records }) + '\n' + bad.join('\n')).toBe('');
+}, 240_000);
+
+it('findChanges', async () => {
+  const out: string[] = [];
+  const text = '<span slot="supporting-text">Text</span>';
+  const run = async (label: string, html: string, script: (b: any) => void, written = html) => {
+    document.body.innerHTML = html; await settle(); script(document.querySelector('#b')); await settle();
+    const page = '<!doctype html><html><body>' + written + '</body></html>';
+    // Only the body's changes: the runner's own document is around it.
+    const own = findChanges(document.documentElement.outerHTML.replace(document.body.outerHTML, '<body class="' + document.body.className + '">' + written + '</body>')).filter(({ path }) => /#b|mx-tooltip|x-|#p/u.test(path));
+    out.push(label + ' | ' + st(document.querySelector('#b')) + ' | ' + JSON.stringify(own.map((c) => c.change)) + (page ? '' : ''));
+  };
+  const tip = '<mx-tooltip><button id="b">Save</button>' + text + '</mx-tooltip>';
+  const none = () => {};
+  await run('described', tip, none);
+  await run('described, a script also sets title', tip, (b) => { b.title = 'x'; });
+  await run('described, a script also sets data-mx-other=""', tip, (b) => { b.setAttribute('data-mx-other', ''); });
+  await run('described, a script also sets hidden', tip, (b) => { b.hidden = true; });
+  await run('described, a script also sets aria-label=""', tip, (b) => { b.setAttribute('aria-label', ''); });
+  await run('mark="x" with a reference, no tooltip', '<p id="p">P</p><button id="b">B</button>', (b) => { b.ariaDescribedByElements = [document.querySelector('#p')]; b.setAttribute(M, 'x'); });
+  await run('mark, no reference', '<button id="b">B</button>', (b) => { b.setAttribute(M, ''); });
+  await run('mark, empty list', '<button id="b">B</button>', (b) => { b.ariaDescribedByElements = []; b.setAttribute(M, ''); });
+  await run('mark, another reference', '<p id="p">P</p><button id="b">B</button>', (b) => { b.ariaLabelledByElements = [document.querySelector('#p')]; b.setAttribute(M, ''); });
+  await run('mark, a reference of the page to an id', '<p id="p">P</p><button id="b" aria-describedby="p">B</button>', (b) => { b.setAttribute(M, ''); });
+  await run('mark, an id that names nothing', '<button id="b" aria-describedby="p">B</button>', (b) => { b.setAttribute(M, ''); });
+  await run('mark in the markup, removed', '<button id="b" data-mx-described="">B</button>', (b) => { b.removeAttribute(M); });
+  await run('mark in the markup of a tooltip', '<mx-tooltip><button id="b" aria-describedby="" data-mx-described="">B</button>' + text + '</mx-tooltip>', none);
+  await run('empty attribute in the markup, in a tooltip', '<mx-tooltip><button id="b" aria-describedby="">B</button>' + text + '</mx-tooltip>', none);
+  expect(server.browser + '\n' + out.join('\n')).toBe('');
+});

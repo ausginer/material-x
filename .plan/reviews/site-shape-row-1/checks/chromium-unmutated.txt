@@ -1,0 +1,11 @@
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts tests/theme.node.test.ts tests/gates.node.test.ts tests/rows/output.node.test.ts tests/rows/picker.node.test.ts
+
+ RUN  v5.1.0 <root>/packages/site
+
+
+ Test Files  5 passed (5)
+      Tests  175 passed (175)
+   Start at  16:21:17
+   Duration  524.79s (tests 98%, import 2%)
+
+exit 0

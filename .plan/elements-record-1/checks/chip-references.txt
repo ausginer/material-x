@@ -1,0 +1,139 @@
+# Probe: ../probes/chip-references.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22, at main's a6a375170, in a copy of its files.
+# The runs passed, which says only that the probe ran. Vitest's own lines are left out.
+# R: the host references a <p> with the text "Referenced text" by the attribute's id or by the property. For each button of the component's shadow
+# tree, by its class: the attribute that it has, and how many elements its property holds. tree: Chromium's own accessibility tree, each button's
+# name and description. Firefox's and WebKit's trees weren't read. L: the host has aria-label="Own name". T: the component is a tooltip's anchor, and
+# the tooltip's text is "Tip text". host elements: how many elements the component's own ariaDescribedByElements holds.
+# mx-button is the control. With removeonly, the input chip's primary button is inert and isn't in the tree.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+R mx-button, aria-labelledby by attribute: host attribute="" elements=1 | tree [{"name":"Referenced text","description":""}]
+R mx-button, aria-labelledby by property: host attribute="" elements=1 | tree [{"name":"Referenced text","description":""}]
+R mx-button, aria-describedby by attribute: host attribute="" elements=1 | tree [{"name":"Label","description":"Referenced text"}]
+R mx-button, aria-describedby by property: host attribute="" elements=1 | tree [{"name":"Label","description":"Referenced text"}]
+L mx-button, aria-label: host="Own name" | tree [{"name":"Own name","description":""}]
+R mx-assist-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree [{"name":"Label","description":""}]
+R mx-assist-chip, aria-labelledby by property: host attribute="" elements=0 | tree [{"name":"Label","description":""}]
+R mx-assist-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree [{"name":"Label","description":""}]
+R mx-assist-chip, aria-describedby by property: host attribute="" elements=0 | tree [{"name":"Label","description":""}]
+L mx-assist-chip, aria-label: host="Own name" | tree [{"name":"Own name","description":""}]
+R mx-suggestion-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree [{"name":"Label","description":""}]
+R mx-suggestion-chip, aria-labelledby by property: host attribute="" elements=0 | tree [{"name":"Label","description":""}]
+R mx-suggestion-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree [{"name":"Label","description":""}]
+R mx-suggestion-chip, aria-describedby by property: host attribute="" elements=0 | tree [{"name":"Label","description":""}]
+L mx-suggestion-chip, aria-label: host="Own name" | tree [{"name":"Own name","description":""}]
+R mx-filter-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree [{"name":"Label","description":""}]
+R mx-filter-chip, aria-labelledby by property: host attribute="" elements=0 | tree [{"name":"Label","description":""}]
+R mx-filter-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree [{"name":"Label","description":""}]
+R mx-filter-chip, aria-describedby by property: host attribute="" elements=0 | tree [{"name":"Label","description":""}]
+L mx-filter-chip, aria-label: host="Own name" | tree [{"name":"Own name","description":""}]
+R mx-input-chip, aria-labelledby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree [{"name":"Label","description":""},{"name":"Remove","description":""}]
+R mx-input-chip, aria-labelledby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree [{"name":"Label","description":""},{"name":"Remove","description":""}]
+R mx-input-chip, aria-describedby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree [{"name":"Label","description":""},{"name":"Remove","description":""}]
+R mx-input-chip, aria-describedby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree [{"name":"Label","description":""},{"name":"Remove","description":""}]
+L mx-input-chip, aria-label: primary="Own name"; remove="Remove" | tree [{"name":"Own name","description":""},{"name":"Remove","description":""}]
+R mx-input-chip removeonly, aria-labelledby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree [{"name":"Remove","description":""}]
+R mx-input-chip removeonly, aria-labelledby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree [{"name":"Remove","description":""}]
+R mx-input-chip removeonly, aria-describedby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree [{"name":"Remove","description":""}]
+R mx-input-chip removeonly, aria-describedby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree [{"name":"Remove","description":""}]
+L mx-input-chip removeonly, aria-label: primary="Own name"; remove="Remove" | tree [{"name":"Remove","description":""}]
+T mx-tooltip around mx-button: host elements=1; host elements=1 | tree [{"name":"Label","description":"Tip text"}]
+T mx-tooltip around mx-assist-chip: host elements=1; host elements=0 | tree [{"name":"Label","description":""}]
+T mx-tooltip around mx-suggestion-chip: host elements=1; host elements=0 | tree [{"name":"Label","description":""}]
+T mx-tooltip around mx-filter-chip: host elements=1; host elements=0 | tree [{"name":"Label","description":""}]
+T mx-tooltip around mx-input-chip: host elements=1; primary elements=0; remove elements=0 | tree [{"name":"Label","description":""},{"name":"Remove","description":""}]
+T mx-tooltip around mx-input-chip removeonly: host elements=1; primary elements=0; remove elements=0 | tree [{"name":"Remove","description":""}]
+T mx-rich-tooltip around mx-button: host elements=1; host elements=1 | tree [{"name":"Label","description":"Tip text"}]
+T mx-rich-tooltip around mx-assist-chip: host elements=1; host elements=0 | tree [{"name":"Label","description":""}]
+T mx-rich-tooltip around mx-suggestion-chip: host elements=1; host elements=0 | tree [{"name":"Label","description":""}]
+T mx-rich-tooltip around mx-filter-chip: host elements=1; host elements=0 | tree [{"name":"Label","description":""}]
+T mx-rich-tooltip around mx-input-chip: host elements=1; primary elements=0; remove elements=0 | tree [{"name":"Label","description":""},{"name":"Remove","description":""}]
+T mx-rich-tooltip around mx-input-chip removeonly: host elements=1; primary elements=0; remove elements=0 | tree [{"name":"Remove","description":""}]
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+R mx-button, aria-labelledby by attribute: host attribute="" elements=1 | tree not read
+R mx-button, aria-labelledby by property: host attribute="" elements=1 | tree not read
+R mx-button, aria-describedby by attribute: host attribute="" elements=1 | tree not read
+R mx-button, aria-describedby by property: host attribute="" elements=1 | tree not read
+L mx-button, aria-label: host="Own name" | tree not read
+R mx-assist-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree not read
+R mx-assist-chip, aria-labelledby by property: host attribute="" elements=0 | tree not read
+R mx-assist-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree not read
+R mx-assist-chip, aria-describedby by property: host attribute="" elements=0 | tree not read
+L mx-assist-chip, aria-label: host="Own name" | tree not read
+R mx-suggestion-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree not read
+R mx-suggestion-chip, aria-labelledby by property: host attribute="" elements=0 | tree not read
+R mx-suggestion-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree not read
+R mx-suggestion-chip, aria-describedby by property: host attribute="" elements=0 | tree not read
+L mx-suggestion-chip, aria-label: host="Own name" | tree not read
+R mx-filter-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree not read
+R mx-filter-chip, aria-labelledby by property: host attribute="" elements=0 | tree not read
+R mx-filter-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree not read
+R mx-filter-chip, aria-describedby by property: host attribute="" elements=0 | tree not read
+L mx-filter-chip, aria-label: host="Own name" | tree not read
+R mx-input-chip, aria-labelledby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip, aria-labelledby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip, aria-describedby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip, aria-describedby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+L mx-input-chip, aria-label: primary="Own name"; remove="Remove" | tree not read
+R mx-input-chip removeonly, aria-labelledby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip removeonly, aria-labelledby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip removeonly, aria-describedby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip removeonly, aria-describedby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+L mx-input-chip removeonly, aria-label: primary="Own name"; remove="Remove" | tree not read
+T mx-tooltip around mx-button: host elements=1; host elements=1 | tree not read
+T mx-tooltip around mx-assist-chip: host elements=1; host elements=0 | tree not read
+T mx-tooltip around mx-suggestion-chip: host elements=1; host elements=0 | tree not read
+T mx-tooltip around mx-filter-chip: host elements=1; host elements=0 | tree not read
+T mx-tooltip around mx-input-chip: host elements=1; primary elements=0; remove elements=0 | tree not read
+T mx-tooltip around mx-input-chip removeonly: host elements=1; primary elements=0; remove elements=0 | tree not read
+T mx-rich-tooltip around mx-button: host elements=1; host elements=1 | tree not read
+T mx-rich-tooltip around mx-assist-chip: host elements=1; host elements=0 | tree not read
+T mx-rich-tooltip around mx-suggestion-chip: host elements=1; host elements=0 | tree not read
+T mx-rich-tooltip around mx-filter-chip: host elements=1; host elements=0 | tree not read
+T mx-rich-tooltip around mx-input-chip: host elements=1; primary elements=0; remove elements=0 | tree not read
+T mx-rich-tooltip around mx-input-chip removeonly: host elements=1; primary elements=0; remove elements=0 | tree not read
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+R mx-button, aria-labelledby by attribute: host attribute="" elements=1 | tree not read
+R mx-button, aria-labelledby by property: host attribute="" elements=1 | tree not read
+R mx-button, aria-describedby by attribute: host attribute="" elements=1 | tree not read
+R mx-button, aria-describedby by property: host attribute="" elements=1 | tree not read
+L mx-button, aria-label: host="Own name" | tree not read
+R mx-assist-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree not read
+R mx-assist-chip, aria-labelledby by property: host attribute="" elements=0 | tree not read
+R mx-assist-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree not read
+R mx-assist-chip, aria-describedby by property: host attribute="" elements=0 | tree not read
+L mx-assist-chip, aria-label: host="Own name" | tree not read
+R mx-suggestion-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree not read
+R mx-suggestion-chip, aria-labelledby by property: host attribute="" elements=0 | tree not read
+R mx-suggestion-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree not read
+R mx-suggestion-chip, aria-describedby by property: host attribute="" elements=0 | tree not read
+L mx-suggestion-chip, aria-label: host="Own name" | tree not read
+R mx-filter-chip, aria-labelledby by attribute: host attribute="text" elements=0 | tree not read
+R mx-filter-chip, aria-labelledby by property: host attribute="" elements=0 | tree not read
+R mx-filter-chip, aria-describedby by attribute: host attribute="text" elements=0 | tree not read
+R mx-filter-chip, aria-describedby by property: host attribute="" elements=0 | tree not read
+L mx-filter-chip, aria-label: host="Own name" | tree not read
+R mx-input-chip, aria-labelledby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip, aria-labelledby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip, aria-describedby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip, aria-describedby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+L mx-input-chip, aria-label: primary="Own name"; remove="Remove" | tree not read
+R mx-input-chip removeonly, aria-labelledby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip removeonly, aria-labelledby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip removeonly, aria-describedby by attribute: primary attribute="text" elements=0; remove attribute=null elements=0 | tree not read
+R mx-input-chip removeonly, aria-describedby by property: primary attribute="" elements=0; remove attribute=null elements=0 | tree not read
+L mx-input-chip removeonly, aria-label: primary="Own name"; remove="Remove" | tree not read
+T mx-tooltip around mx-button: host elements=1; host elements=1 | tree not read
+T mx-tooltip around mx-assist-chip: host elements=1; host elements=0 | tree not read
+T mx-tooltip around mx-suggestion-chip: host elements=1; host elements=0 | tree not read
+T mx-tooltip around mx-filter-chip: host elements=1; host elements=0 | tree not read
+T mx-tooltip around mx-input-chip: host elements=1; primary elements=0; remove elements=0 | tree not read
+T mx-tooltip around mx-input-chip removeonly: host elements=1; primary elements=0; remove elements=0 | tree not read
+T mx-rich-tooltip around mx-button: host elements=1; host elements=1 | tree not read
+T mx-rich-tooltip around mx-assist-chip: host elements=1; host elements=0 | tree not read
+T mx-rich-tooltip around mx-suggestion-chip: host elements=1; host elements=0 | tree not read
+T mx-rich-tooltip around mx-filter-chip: host elements=1; host elements=0 | tree not read
+T mx-rich-tooltip around mx-input-chip: host elements=1; primary elements=0; remove elements=0 | tree not read
+T mx-rich-tooltip around mx-input-chip removeonly: host elements=1; primary elements=0; remove elements=0 | tree not read

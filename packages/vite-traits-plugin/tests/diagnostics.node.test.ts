@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -62,6 +62,16 @@ describe('build errors', () => {
       'a composition that two classes extend',
       CODE.COMPOSITION_SHAPE,
       'const FooBase: Composed<typeof Base, [typeof Checkable]> = compose(Base);\nexport class Foo extends FooBase {}\nexport class Bar extends FooBase {}\n',
+    ],
+    [
+      "a trait's own composition without its annotation",
+      CODE.COMPOSITION_SHAPE,
+      'const TBase: Bound<object> = bound();\nconst TOver = compose(TBase);\n@trait\nexport class Over extends TOver {}\n',
+    ],
+    [
+      "a trait's own composition that is exported",
+      CODE.COMPOSITION_SHAPE,
+      'const TBase: Bound<object> = bound();\nexport const TOver: Composed<typeof TBase, [typeof Checkable]> = compose(TBase);\n@trait\nexport class Over extends TOver {}\n',
     ],
     [
       'a list element that is not typeof T',
@@ -346,6 +356,7 @@ describe('build errors', () => {
         error: (error: Readonly<{ message: string }>): never => {
           throw new Error(error.message);
         },
+        getCombinedSourcemap: () => ({ version: 3, sources: [], mappings: '' }),
       };
 
       expect(() =>
@@ -695,6 +706,40 @@ describe("a trait's constructor", () => {
   });
 
   describe('trait-list', () => {
+    /** A trait `name` that composes `list`. */
+    const composing = (name: string, list: string): string =>
+      `const T${name}: Composed<typeof TBase, [${list}]> = compose(TBase);\n@trait\nexport class ${name} extends T${name} {}\n`;
+
+    it.each([
+      [
+        "names the trait whose list it is, and not the one that composes that trait, for an element that isn't typeof T",
+        `${composing('Inner', 'string')}${composing('Outer', 'typeof Inner')}`,
+        'typeof Outer',
+        /^in the list of Inner, from .*virtual\.ts: a list element is/u,
+      ],
+      [
+        'names the last trait of a cycle for a trait that composes itself through another',
+        `${composing('First', 'typeof Second')}${composing('Second', 'typeof First')}`,
+        'typeof First',
+        /^in the list of Second, from .*virtual\.ts: First composes itself/u,
+      ],
+      [
+        "names no trait for the component's own list",
+        composing('Outer', 'typeof Checkable'),
+        'typeof Outer, string',
+        /^a list element is/u,
+      ],
+    ])('should give an error that %s', async (_, traits, list, message) => {
+      await expect(
+        run(
+          `const TBase: Bound<object> = bound();\n${traits}${component(list)}`,
+        ),
+      ).rejects.toMatchObject({
+        code: CODE.TRAIT_LIST,
+        message: expect.stringMatching(message) as string,
+      });
+    });
+
     it('should fail the build for a trait with a constructor that a source base already composes', async () => {
       await expect(
         run(
@@ -817,6 +862,17 @@ describe("a component's field initializers", () => {
     ]);
   });
 
+  it('should place the error of a field with no value at the field', async () => {
+    const source = `${traitClass('Told', "  describe(): string { return 'told'; }")}${component('typeof Told', '  readonly own = 1;\n  describe!: () => string;')}`;
+
+    await expect(run(source)).rejects.toMatchObject({
+      code: CODE.COMPONENT_FIELD,
+      message:
+        "the component's field describe has no value, and trait Told supplies the key; write declare to change only its type, or give the field a value",
+      pos: `${HEADER}${source}`.indexOf('describe!'),
+    });
+  });
+
   it('should accept an initializer without this or super, and a static field that reads this', async () => {
     await expect(
       run(
@@ -860,15 +916,72 @@ describe('the conflict warning', () => {
     ]);
   });
 
-  it("should emit the later trait's method after the earlier one's", async () => {
+  it("should emit only the later trait's method", async () => {
     const { code } = await run(
       `${conflict}${component('typeof First, typeof Second')}`,
     );
     const body = code.slice(code.indexOf('export class Foo'));
 
-    expect(body.indexOf("return 'second'")).toBeGreaterThan(
-      body.indexOf("return 'first'"),
+    expect([
+      body.includes("return 'first'"),
+      body.includes("return 'second'"),
+    ]).toEqual([false, true]);
+  });
+
+  it("should emit no trait's method when the component defines the key", async () => {
+    const { code } = await run(
+      `${conflict}${component('typeof First, typeof Second', "  describe(): string { return 'own'; }")}`,
     );
+    const body = code.slice(code.indexOf('export class Foo'));
+
+    expect(body.match(/return '\w+'/gu)).toEqual(["return 'own'"]);
+  });
+
+  it("should keep the trait's method under a declare field of the component", async () => {
+    const { code } = await run(
+      `${conflict}${component('typeof First, typeof Second', '  declare describe: () => string;')}`,
+    );
+    const body = code.slice(code.indexOf('export class Foo'));
+
+    expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
+  });
+
+  it('should end a field with no semicolon before a removed declare field', async () => {
+    const { code } = await run(
+      `${conflict}${component('typeof First, typeof Second', "  one = 1\n  declare describe: () => string\n  ['two'] = 2")}`,
+    );
+
+    expect(code).toMatch(/one = 1\s+;\s+\['two'\] = 2/u);
+  });
+
+  it.each([
+    ['a method with no body', '  describe?(): string;'],
+    ['a declare field with a value', '  declare readonly describe = 1;'],
+  ])(
+    "should keep the trait's method under %s of the component",
+    async (_name, own) => {
+      const { code } = await run(
+        `${conflict}${component('typeof First, typeof Second', own)}`,
+      );
+      const body = code.slice(code.indexOf('export class Foo'));
+
+      expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
+    },
+  );
+
+  it('should not import what only a left out method reads', async () => {
+    const { code } = await run(
+      `import { First } from './first.ts';\nimport { Second } from './second.ts';\n${component('typeof First, typeof Second')}`,
+      {
+        'first.ts': `export const first = 'first';\n${traitClass('First', '  describe(): string { return first; }')}`,
+        'second.ts': `export const second = 'second';\n${traitClass('Second', '  describe(): string { return second; }')}`,
+      },
+    );
+
+    expect([
+      code.includes('import { first as'),
+      code.includes('import { second as'),
+    ]).toEqual([false, true]);
   });
 
   it("should take the later trait's simple static", async () => {
@@ -1110,7 +1223,7 @@ import { trait } from '@ydinjs/core/traits/composition.js';
       const bundle = await rolldown({
         input: join(dir, file),
         plugins,
-        external: (id) => !id.startsWith('/') && !id.startsWith('.'),
+        external: (id) => !isAbsolute(id) && !id.startsWith('.'),
         logLevel: 'silent',
       });
       await bundle.generate({});

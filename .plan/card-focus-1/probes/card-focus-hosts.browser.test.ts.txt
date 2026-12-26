@@ -1,0 +1,48 @@
+// Probe: focus() on the native element of an interactive card, which is what FocusForwarding did (trait), against the card's own focus() without the
+// trait (host), for what a page can set on the card or put in it. Readings: ../checks/card-focus-hosts.txt.
+// Run: copy to packages/material-x/tests/card-focus-hosts.browser.test.ts and, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/card-focus-hosts.browser.test.ts
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const HEADING = '<h3 id="in" tabindex="-1">Title</h3>';
+const SCROLLER = '<div id="in" style="block-size: 40px; overflow: auto"><div style="block-size: 300px">Long</div></div>';
+const CASES: ReadonlyArray<readonly [label: string, attributes: string, content: string, from: 'before' | 'in']> = [
+  ['tabindex=0 on the card', 'tabindex="0"', 'Label', 'before'],
+  ['tabindex=-1 on the card', 'tabindex="-1"', 'Label', 'before'],
+  ['visibility: hidden on the card', 'style="visibility: hidden"', 'Label', 'before'],
+  ['display: none on the card', 'style="display: none"', 'Label', 'before'],
+  ['inert on the card', 'inert', 'Label', 'before'],
+  ['display: grid on the card', 'style="display: grid"', 'Label', 'before'],
+  ['a slotted heading with tabindex=-1, focus outside', '', HEADING, 'before'],
+  ['a slotted heading with tabindex=-1 and autofocus, focus outside', '', HEADING.replace('id=', 'autofocus id='), 'before'],
+  ['a slotted scroll container, focus outside', '', SCROLLER, 'before'],
+  ['a slotted heading with tabindex=-1, focus on it', '', HEADING, 'in'],
+  ['a slotted scroll container, focus on it', '', SCROLLER, 'in'],
+];
+
+it('reads', async () => {
+  for (const [tag, own] of [['mx-button-card', ''], ['mx-link-card', 'href="#x"'], ['mx-link-card', '']]) {
+    for (const [label, attributes, content, from] of CASES) {
+      const read: string[] = [];
+      for (const way of ['trait', 'host']) {
+        document.body.innerHTML = '<button id="before">Before</button><' + tag + ' id="host" ' + own + ' ' + attributes + '>' + content + '</' + tag + '>';
+        await nextFrame(); await nextFrame();
+        const host = document.querySelector<HTMLElement>('#host')!;
+        const native = host.shadowRoot!.querySelector<HTMLElement>('.host')!;
+        const active = () => (host.shadowRoot!.activeElement === native ? 'native' : document.activeElement?.id || document.activeElement?.localName);
+        document.querySelector<HTMLElement>('#' + from)!.focus();
+        const start = active();
+        (way === 'trait' ? native : host).focus();
+        await nextFrame();
+        read.push(start + ' -> ' + active());
+      }
+      rows.push((read[0] === read[1] ? 'SAME ' : 'DIFF ') + tag + (own || tag === 'mx-button-card' ? '' : ' without href') + ', ' + label + ': ' + (read[0] === read[1] ? read[0] : 'trait ' + read[0] + ' | host ' + read[1]));
+    }
+  }
+}, 120_000);
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });

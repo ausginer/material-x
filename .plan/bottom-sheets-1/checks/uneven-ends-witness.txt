@@ -1,0 +1,11 @@
+B12's uneven ends, tests/bottom-sheet/bottom-sheet-drag.browser.test.ts, Chromium, 2026-12-25.
+
+## unmutated
+      Tests  52 passed (52)
+
+## useHeights with the speed of the last two moves alone, whatever their time
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+      Tests  4 failed | 48 passed (52)

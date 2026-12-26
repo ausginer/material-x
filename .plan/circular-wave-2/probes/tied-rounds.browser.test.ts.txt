@@ -1,0 +1,49 @@
+// Copy to packages/material-x/tests/progress-indicator/tied-rounds.browser.test.ts, and run from the root:
+//   MX_TEST_ENGINES=firefox aube exec -- vitest run --project 'browser/material-x*' tests/progress-indicator/tied-rounds.browser.test.ts
+// Both tests end in an error, whose message is the reading.
+import { describe, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { animatesOf, createIndicator, pauseAt, read, seekShape, svgOf, SIZE } from './circle.ts';
+import { cubicBezier } from './drawing.ts';
+const STANDARD = cubicBezier(0.2, 0, 0, 1);
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+type I = ReturnType<typeof createIndicator>;
+const troughs = async (i: I) => { const c = await read(i); return [20, 60].map((a) => (c.centre('active', a) ?? NaN) / (SIZE / 48)); };
+describe('probe', () => {
+  it('row', { timeout: 500000 }, async () => {
+    let bad = 0, tied = 0; const N = 300;
+    for (let n = 0; n < N; n++) {
+      await wait(300);
+      const i = createIndicator({ value: '0.05', wavy: '' });
+      await nextFrame(); await nextFrame();
+      i.setAttribute('value', '0.5');
+      const [grow, shrink] = animatesOf(i);
+      const start = (a: SVGAnimateElement) => { try { return a.getStartTime(); } catch { return null; } };
+      if (start(grow) === start(shrink)) tied++;
+      pauseAt(i, 2000);
+      seekShape(i, 250, grow);
+      const r = await troughs(i);
+      if (Math.abs((r[0]! + r[1]!) / 2 - (22 - 3.2 * STANDARD(0.5))) >= 0.1) bad++;
+      i.parentElement!.remove();
+    }
+    throw new Error('ROW ' + JSON.stringify({ N, bad, tied }));
+  });
+  it('later', { timeout: 100000 }, async () => {
+    const out: string[] = [];
+    for (const [first, second] of [['0.05', '0.5'], ['0.5', '0.05']] as const) {
+      const i = createIndicator({ value: first, wavy: '' });
+      await wait(200);
+      const svg = svgOf(i); svg.pauseAnimations();
+      const at = async (ms: number) => { svg.setCurrentTime(svg.getCurrentTime() + ms / 1000); await nextFrame(); pauseAt(i, 2000); return (await troughs(i)).map((x) => +x.toFixed(2)); };
+      const seq: unknown[] = [];
+      for (const [value, ms] of [[second, 250], [first, 100], [second, 1], [second, 100], [second, 600]] as const) {
+        i.setAttribute('value', value);
+        pauseAt(i, 2000);
+        seq.push([value, ms, await at(ms)]);
+      }
+      out.push(JSON.stringify(seq));
+      i.parentElement!.remove();
+    }
+    throw new Error('LATER ' + out.join(' || '));
+  });
+});

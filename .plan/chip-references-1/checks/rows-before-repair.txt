@@ -1,0 +1,67 @@
+# The rows of #950 at 46a493889, before the repair, the architect, 2026-12-23, in Playwright's Chromium 158.
+# In packages/material-x: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' tests/core/utils/useARIAReferences.browser.test.ts tests/chip/chip.browser.test.ts
+# 61 rows are new. The 42 below fail, and the other 19 pass.
+   ❯ mx-assist-chip relations (10)
+     ❯ aria-labelledby (5)
+       × should give the native element the host's ariaLabelledByElements
+       × should give the native element the elements that the host's aria-labelledby references
+       × should give the native element the host's ariaLabelledByElements when it is set again
+       × should give the native element the host's ariaLabelledByElements set before the host connects
+     ❯ aria-describedby (5)
+       × should give the native element the host's ariaDescribedByElements
+       × should give the native element the elements that the host's aria-describedby references
+       × should give the native element the host's ariaDescribedByElements when it is set again
+       × should give the native element the host's ariaDescribedByElements set before the host connects
+   ❯ mx-suggestion-chip relations (10)
+     ❯ aria-labelledby (5)
+       × should give the native element the host's ariaLabelledByElements
+       × should give the native element the elements that the host's aria-labelledby references
+       × should give the native element the host's ariaLabelledByElements when it is set again
+       × should give the native element the host's ariaLabelledByElements set before the host connects
+     ❯ aria-describedby (5)
+       × should give the native element the host's ariaDescribedByElements
+       × should give the native element the elements that the host's aria-describedby references
+       × should give the native element the host's ariaDescribedByElements when it is set again
+       × should give the native element the host's ariaDescribedByElements set before the host connects
+   ❯ mx-filter-chip relations (10)
+     ❯ aria-labelledby (5)
+       × should give the native element the host's ariaLabelledByElements
+       × should give the native element the elements that the host's aria-labelledby references
+       × should give the native element the host's ariaLabelledByElements when it is set again
+       × should give the native element the host's ariaLabelledByElements set before the host connects
+     ❯ aria-describedby (5)
+       × should give the native element the host's ariaDescribedByElements
+       × should give the native element the elements that the host's aria-describedby references
+       × should give the native element the host's ariaDescribedByElements when it is set again
+       × should give the native element the host's ariaDescribedByElements set before the host connects
+   ❯ mx-input-chip relations (10)
+     ❯ aria-labelledby (5)
+       × should give the native element the host's ariaLabelledByElements
+       × should give the native element the elements that the host's aria-labelledby references
+       × should give the native element the host's ariaLabelledByElements when it is set again
+       × should give the native element the host's ariaLabelledByElements set before the host connects
+     ❯ aria-describedby (5)
+       × should give the native element the host's ariaDescribedByElements
+       × should give the native element the elements that the host's aria-describedby references
+       × should give the native element the host's ariaDescribedByElements when it is set again
+       × should give the native element the host's ariaDescribedByElements set before the host connects
+   ❯ mx-input-chip references (11)
+     ❯ with removeonly (4)
+       × should describe the remove button alone by the elements that the host's aria-describedby names
+       × should describe the remove button alone by the host's ariaDescribedByElements
+     ❯ at a change of removeonly (3)
+       × should move the description to the remove button, and back
+       × should move the description while the chip is out of the document
+       × should give the button that takes focus a description that the page sets after it
+   ❯ chips in the accessibility tree (11)
+     × should describe the first button of mx-assist-chip by the text of a tooltip around it
+     × should describe the first button of mx-suggestion-chip by the text of a tooltip around it
+     × should describe the first button of mx-filter-chip by the text of a tooltip around it
+     × should describe the first button of mx-input-chip by the text of a tooltip around it
+     × should describe the first button of a remove-only mx-input-chip by the text of a tooltip around it
+⎯⎯⎯⎯⎯⎯ Failed Tests 42 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  42 failed | 305 passed (347)
+
+# With the repair, the same two files:
+ Test Files  3 passed (3)
+      Tests  376 passed (376)

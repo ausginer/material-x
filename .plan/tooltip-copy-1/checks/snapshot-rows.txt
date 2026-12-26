@@ -1,0 +1,13 @@
+The two rows of PL-7 for repo:RD-249, and the site's rows, 2026-12-25, over 7194b5771 with the change of findChanges.
+  cd packages/site
+
+Witnesses, in Chromium: MX_TEST_ENGINES=chromium aube exec just test tests/snapshot.node.test.ts
+  the new exemption removed                      the fixture's build fails, so no row of the file runs:
+                                                 tooltip/index.html: html > body > mx-tooltip > button: added data-mx-described=""
+  the mark exempted without a reference          1 of 34 rows fails: should name mark/index.html
+
+The rows, one engine at a time:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/snapshot.node.test.ts tests/rows/snapshot tests/rows/components.node.test.ts
+  chromium  384 passed
+  firefox   346 passed, 4 skipped
+  webkit    346 passed, 4 skipped

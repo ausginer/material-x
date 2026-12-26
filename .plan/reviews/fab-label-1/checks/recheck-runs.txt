@@ -1,0 +1,123 @@
+Runs of the recheck of #918 at 067819338, 2026-12-22, in slot e, one engine at a time.
+The script is probes/recheck-run.sh.txt, and probes/recheck-mutate.mjs.txt writes each mutation of
+packages/material-x/src/fab/styles/default/main.styles.css:
+
+  N1  the rule without `white-space: nowrap`, as at a66b797a4
+  M1  the rule removed
+  M2  the rule's declarations replaced by `display: none`
+  M3  the rule without `overflow: hidden`
+  M5  the rule's declarations replaced by `display: block; position: absolute; visibility: hidden`
+
+and of the tests:
+
+  K1  `toImpl`, the private member of Playwright's connection, renamed in the command, as if an update removed it
+  K2  `aria-hidden="true"` on the frame that `mount` of fab-label.browser.test.ts makes
+
+"base" is tests/fab/, behavior project (run with test-behavior in place of the script's test), in Chromium and fab-label.browser.test.ts in Firefox and WebKit.
+"content" is the proof's probes/label-content.browser.test.ts.txt. The other runs are fab-label.browser.test.ts.
+K2 counts the name rows only. Each line under a run counts the rows that didn't pass, by title.
+
+=== chromium base: 182 passed, 0 failed, 0 skipped
+
+=== chromium content: 70 passed, 0 failed, 0 skipped
+
+=== chromium N1: 140 passed, 0 failed, 0 skipped
+
+=== chromium M1: 68 passed, 72 failed, 0 skipped
+  should have the container that it has with an empty slot | failed: 36
+  should paint nothing of the label | failed: 36
+
+=== chromium M2: 122 passed, 18 failed, 0 skipped
+  should be its label, an element | failed: 6
+  should be its label, text and an element | failed: 6
+  should be its label, two elements | failed: 6
+
+=== chromium M3: 104 passed, 36 failed, 0 skipped
+  should paint nothing of the label | failed: 36
+
+=== chromium M5: 122 passed, 18 failed, 0 skipped
+  should be its label, an element | failed: 6
+  should be its label, text and an element | failed: 6
+  should be its label, two elements | failed: 6
+
+=== chromium K2: 0 passed, 32 failed, 0 skipped
+  should be its label, text | failed: 8
+  should be its label, an element | failed: 8
+  should be its label, text and an element | failed: 8
+  should be its label, two elements | failed: 8
+
+=== firefox base: 108 passed, 0 failed, 32 skipped
+  should be its label, text | skipped: 8
+  should be its label, an element | skipped: 8
+  should be its label, text and an element | skipped: 8
+  should be its label, two elements | skipped: 8
+
+=== firefox content: 70 passed, 0 failed, 0 skipped
+
+=== firefox N1: 108 passed, 0 failed, 32 skipped
+  should be its label, text | skipped: 8
+  should be its label, an element | skipped: 8
+  should be its label, text and an element | skipped: 8
+  should be its label, two elements | skipped: 8
+
+=== firefox M1: 36 passed, 72 failed, 32 skipped
+  should have the container that it has with an empty slot | failed: 36
+  should paint nothing of the label | failed: 36
+  should be its label, text | skipped: 8
+  should be its label, an element | skipped: 8
+  should be its label, text and an element | skipped: 8
+  should be its label, two elements | skipped: 8
+
+=== firefox M2: 108 passed, 0 failed, 32 skipped
+  should be its label, text | skipped: 8
+  should be its label, an element | skipped: 8
+  should be its label, text and an element | skipped: 8
+  should be its label, two elements | skipped: 8
+
+=== firefox M3: 72 passed, 36 failed, 32 skipped
+  should paint nothing of the label | failed: 36
+  should be its label, text | skipped: 8
+  should be its label, an element | skipped: 8
+  should be its label, text and an element | skipped: 8
+  should be its label, two elements | skipped: 8
+
+=== firefox M5: 108 passed, 0 failed, 32 skipped
+  should be its label, text | skipped: 8
+  should be its label, an element | skipped: 8
+  should be its label, text and an element | skipped: 8
+  should be its label, two elements | skipped: 8
+
+=== webkit base: 140 passed, 0 failed, 0 skipped
+
+=== webkit content: 70 passed, 0 failed, 0 skipped
+
+=== webkit N1: 128 passed, 12 failed, 0 skipped
+  should be its label, text and an element | failed: 6
+  should be its label, two elements | failed: 6
+
+=== webkit M1: 68 passed, 72 failed, 0 skipped
+  should have the container that it has with an empty slot | failed: 36
+  should paint nothing of the label | failed: 36
+
+=== webkit M2: 116 passed, 24 failed, 0 skipped
+  should be its label, text | failed: 6
+  should be its label, an element | failed: 6
+  should be its label, text and an element | failed: 6
+  should be its label, two elements | failed: 6
+
+=== webkit M3: 104 passed, 36 failed, 0 skipped
+  should paint nothing of the label | failed: 36
+
+=== webkit M5: 116 passed, 24 failed, 0 skipped
+  should be its label, text | failed: 6
+  should be its label, an element | failed: 6
+  should be its label, text and an element | failed: 6
+  should be its label, two elements | failed: 6
+
+=== webkit K1: 108 passed, 32 failed, 0 skipped
+  should be its label, text | failed: 8
+  should be its label, an element | failed: 8
+  should be its label, text and an element | failed: 8
+  should be its label, two elements | failed: 8
+
+=== webkit K2: 32 passed, 0 failed, 0 skipped

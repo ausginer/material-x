@@ -316,11 +316,6 @@
   min-block-size: 200px;
   padding: 32px;
   box-sizing: border-box;
-  background-image: radial-gradient(
-    var(--md-sys-color-outline-variant) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
 }
 
 .playground-opener {
@@ -410,6 +405,11 @@
  */
 .entry-row .variant-instance > * {
   inline-size: 160px;
+  /*
+   * A closed FAB's size. The block size of a vertical element is its width, and
+   * Chromium keeps the width that it computed before the FAB arrived (#1088).
+   */
+  min-block-size: 56px;
   text-align: start;
 }
 
@@ -424,21 +424,25 @@
   font-size: var(--md-sys-typescale-body-medium-size);
 }
 
-.swatch-cell {
+.color-sample-cell {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-/* A colour role's swatch, which its custom property colours. */
-.swatch {
-  display: inline-block;
+/*
+ * A sample of a color role, in the color of its custom property. It keeps its
+ * size beside a long name of a role. The picker's seeds are `.swatch`, whose
+ * styles reach every page once the popup opens.
+ */
+.color-sample {
+  flex: none;
   inline-size: 20px;
   block-size: 20px;
   box-sizing: border-box;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 6px;
-  background-color: var(--swatch);
+  background-color: var(--sample-color);
 }
 
 .notes {
@@ -479,7 +483,7 @@
 
 .neighbours {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-block-start: 24px;
 
@@ -507,4 +511,12 @@
 .neighbour-title {
   font-size: var(--md-sys-typescale-title-large-size);
   line-height: var(--md-sys-typescale-title-large-line-height);
+}
+
+/* At the large size, a word of a title is wider than its card's content at 360px. */
+@media (width < 600px) {
+  .neighbour-title {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+  }
 }

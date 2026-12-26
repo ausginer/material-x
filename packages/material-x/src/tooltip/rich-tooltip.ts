@@ -17,13 +17,13 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import template from './rich-tooltip.tpl.html' with { type: 'html' };
-import sharedStyles from './styles/main.css.ts' with { type: 'css' };
-import richStyles from './styles/rich/main.css.ts' with { type: 'css' };
 import {
   useTooltipBehavior,
   type TooltipControl,
-} from './useTooltipBehavior.ts';
+} from './hooks/useTooltipBehavior.ts';
+import template from './rich-tooltip.tpl.html' with { type: 'html' };
+import sharedStyles from './styles/main.css.ts' with { type: 'css' };
+import richStyles from './styles/rich/main.css.ts' with { type: 'css' };
 
 @trait
 export class RichTooltipLike extends AnyElement {
@@ -60,16 +60,21 @@ const RichTooltipConstructor: Composed<
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes focus from the keyboard, and when a touch has
- * held the anchor for 500 ms. It hides 1500 ms after the pointer and focus
- * have left the anchor and the tooltip and the touch has ended. Escape and a
- * press outside close it, and one tooltip is open at a time. An engine without
- * `popover="hint"`, such as Safari before 27.3, leaves the others open and
- * doesn't close one on Escape or a press outside.
+ * held the anchor for 500 ms. A press on the anchor before the 250 ms shows
+ * nothing until the pointer has left and come back. It hides 1500 ms after the
+ * pointer and focus have left the anchor and the tooltip and the touch has
+ * ended. Escape and a press outside close it, and one tooltip is open at a
+ * time. An engine without `popover="hint"`, such as Safari before 27.3, leaves
+ * the others open and doesn't close one on Escape or a press outside.
  *
- * An anchor shows the tooltip on focus when it takes focus itself, as a
- * `<button>` does, or is one of this package's buttons, FABs, navigation items
- * or search bars. Another anchor, such as `mx-split-button` or an element of
- * `display: contents`, shows it on hover and a long press only.
+ * Hover, focus and a long press don't show a transient tooltip while the anchor
+ * has the custom state `open`, as an `mx-select` has while its list is open.
+ * That holds for a page's own element with that state too. `show()` opens the
+ * tooltip in either case.
+ *
+ * Every focusable element of this package, and every other anchor that takes
+ * focus itself, as a `<button>` does, shows the tooltip on focus. A page's own
+ * element of `display: contents` shows it on hover and a long press only.
  *
  * The actions take focus after the anchor, and focus in them keeps the tooltip
  * open. When Escape or `close()` closes the tooltip with focus in it, the
@@ -78,12 +83,19 @@ const RichTooltipConstructor: Composed<
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
  * An anchor that has the page's `aria-describedby` or
- * `ariaDescribedByElements` keeps it, and the tooltip adds nothing.
+ * `ariaDescribedByElements` keeps it, and the tooltip adds nothing until the
+ * page removes it.
+ *
+ * A text field or a select has its own supporting text in its description, and
+ * the tooltip's text comes after it. Its host's `ariaDescribedByElements`
+ * doesn't have the text. In an `mx-split-button`, the text describes the
+ * leading button.
  *
  * @attr {boolean} persistent - A click on the anchor shows the tooltip, and
  * closes it. It stays open until a press outside it, Escape or `close()`.
  * Hover, focus and a touch don't show it. A change takes effect at the next
- * opening.
+ * opening. It isn't for an anchor whose press opens a list of its own, such as
+ * an `mx-select`.
  *
  * @slot - The anchor: one element, such as an `mx-button`.
  * @slot subhead - The subhead.

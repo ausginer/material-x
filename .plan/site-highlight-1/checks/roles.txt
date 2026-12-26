@@ -1,0 +1,52 @@
+
+## roles: primary, secondary, tertiary, on-surface-variant
+green/tonal-spot light: lowest contrast 5.81; closest pairs string/name 5.0, keyword/name 5.1, keyword/string 8.0
+green/tonal-spot dark: lowest contrast 10.11; closest pairs name/comment 2.4, string/comment 4.8, string/name 4.9
+green/vibrant light: lowest contrast 5.84; closest pairs string/name 2.7, keyword/string 7.1, keyword/name 7.5
+green/vibrant dark: lowest contrast 10.05; closest pairs string/name 2.7, name/comment 3.3, string/comment 5.6
+green/expressive light: lowest contrast 5.82; closest pairs string/name 3.6, name/comment 8.9, string/comment 9.5
+green/expressive dark: lowest contrast 10.06; closest pairs name/comment 3.2, string/name 3.5, string/comment 5.6
+blue/tonal-spot light: lowest contrast 5.83; closest pairs string/name 5.0, keyword/name 5.7, keyword/string 7.9
+blue/tonal-spot dark: lowest contrast 10.06; closest pairs name/comment 2.0, string/name 5.0, keyword/name 5.1
+blue/vibrant light: lowest contrast 5.85; closest pairs string/name 2.9, name/comment 9.5, string/comment 11.0
+blue/vibrant dark: lowest contrast 10.05; closest pairs string/name 2.9, name/comment 3.2, keyword/name 3.5
+blue/expressive light: lowest contrast 5.83; closest pairs string/name 3.6, name/comment 9.8, string/comment 10.6
+blue/expressive dark: lowest contrast 10.01; closest pairs string/name 3.5, name/comment 3.8, string/comment 5.5
+coral/tonal-spot light: lowest contrast 5.81; closest pairs keyword/name 5.1, string/name 5.8, keyword/string 8.1
+coral/tonal-spot dark: lowest contrast 10.08; closest pairs name/comment 2.4, keyword/name 4.1, keyword/comment 6.5
+coral/vibrant light: lowest contrast 5.83; closest pairs string/name 2.9, name/comment 9.8, string/comment 11.0
+coral/vibrant dark: lowest contrast 10.04; closest pairs keyword/name 2.9, string/name 3.7, name/comment 4.2
+coral/expressive light: lowest contrast 5.83; closest pairs string/name 3.4, name/comment 10.2, string/comment 11.8
+coral/expressive dark: lowest contrast 10.02; closest pairs string/name 3.6, name/comment 7.0, text/comment 8.6
+violet/tonal-spot light: lowest contrast 5.80; closest pairs string/name 5.4, keyword/name 5.7, keyword/string 8.5
+violet/tonal-spot dark: lowest contrast 10.01; closest pairs name/comment 2.0, keyword/name 5.6, string/name 5.7
+violet/vibrant light: lowest contrast 5.86; closest pairs string/name 2.9, name/comment 9.5, string/comment 11.0
+violet/vibrant dark: lowest contrast 10.04; closest pairs string/name 3.0, name/comment 3.4, keyword/name 3.9
+violet/expressive light: lowest contrast 5.82; closest pairs string/name 3.8, name/comment 10.0, string/comment 10.8
+violet/expressive dark: lowest contrast 10.01; closest pairs string/name 3.9, name/comment 4.1, string/comment 5.7
+
+## roles: primary, tertiary, error, on-surface-variant
+green/tonal-spot light: lowest contrast 5.82; closest pairs keyword/string 8.0, string/comment 9.5, keyword/comment 10.8
+green/tonal-spot dark: lowest contrast 10.11; closest pairs string/comment 4.8, keyword/comment 8.2, text/comment 8.6
+green/vibrant light: lowest contrast 5.84; closest pairs keyword/string 7.1, string/comment 9.7, keyword/comment 12.7
+green/vibrant dark: lowest contrast 10.05; closest pairs string/comment 5.6, text/comment 8.9, name/comment 9.8
+green/expressive light: lowest contrast 5.84; closest pairs string/comment 9.5, keyword/name 9.7, keyword/comment 15.8
+green/expressive dark: lowest contrast 10.07; closest pairs keyword/name 2.3, string/comment 5.6, text/comment 8.9
+blue/tonal-spot light: lowest contrast 5.85; closest pairs keyword/string 7.9, string/comment 10.6, keyword/comment 11.7
+blue/tonal-spot dark: lowest contrast 10.06; closest pairs string/comment 5.3, keyword/comment 7.1, string/name 7.3
+blue/vibrant light: lowest contrast 5.86; closest pairs string/comment 11.0, keyword/string 17.2, text/comment 17.2
+blue/vibrant dark: lowest contrast 10.05; closest pairs keyword/string 4.1, string/comment 5.9, keyword/comment 6.2
+blue/expressive light: lowest contrast 5.83; closest pairs string/comment 10.6, keyword/comment 14.2, keyword/string 16.9
+blue/expressive dark: lowest contrast 10.01; closest pairs string/comment 5.5, text/comment 8.8, name/comment 9.3
+coral/tonal-spot light: lowest contrast 5.81; closest pairs keyword/string 8.1, keyword/name 9.8, string/comment 10.3
+coral/tonal-spot dark: lowest contrast 10.08; closest pairs keyword/name 0.7, name/comment 6.4, keyword/comment 6.5
+coral/vibrant light: lowest contrast 5.83; closest pairs keyword/name 1.2, string/comment 11.0, string/name 13.4
+coral/vibrant dark: lowest contrast 10.04; closest pairs keyword/name 0.7, name/comment 5.1, keyword/comment 5.2
+coral/expressive light: lowest contrast 5.83; closest pairs string/comment 11.8, keyword/string 15.6, keyword/comment 15.7
+coral/expressive dark: lowest contrast 10.02; closest pairs name/comment 5.3, text/comment 8.6, string/comment 9.9
+violet/tonal-spot light: lowest contrast 5.80; closest pairs keyword/string 8.5, string/comment 10.8, keyword/comment 12.1
+violet/tonal-spot dark: lowest contrast 10.02; closest pairs string/name 4.0, string/comment 5.8, keyword/comment 7.6
+violet/vibrant light: lowest contrast 5.86; closest pairs string/comment 11.0, text/comment 17.3, string/name 17.5
+violet/vibrant dark: lowest contrast 10.04; closest pairs keyword/string 4.0, string/comment 6.1, keyword/comment 6.9
+violet/expressive light: lowest contrast 5.82; closest pairs string/comment 10.8, keyword/comment 13.1, keyword/string 15.8
+violet/expressive dark: lowest contrast 10.01; closest pairs string/comment 5.7, name/comment 8.2, text/comment 8.5

@@ -1,0 +1,14 @@
+// Vitest takes 300 ms to transform the optimizer's copy of the trait's module, so that two imports
+// that need it at the same time wait for it together.
+// Usage: save as packages/vite-traits-plugin/slow-copy.config.ts, and there run
+// aube exec vitest run -c slow-copy.config.ts tests/optimizer.node.test.ts -t 'to the instance that the package has'
+import base from './vitest.config.ts';
+import { setTimeout as wait } from 'node:timers/promises';
+export default async (env: any) => {
+  const c: any = await (base as any)(env);
+  const slow = { name: 'slow', enforce: 'pre', async transform(_: string, id: string) { if (/\/deps\/.*named/u.test(id)) { await wait(300); } } };
+  const add = (x: any) => { x.plugins = [slow, ...(x.plugins ?? [])]; };
+  add(c);
+  for (const p of c.test?.projects ?? []) if (typeof p === 'object') add(p);
+  return c;
+};

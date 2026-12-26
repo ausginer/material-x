@@ -1,0 +1,130 @@
+Mutations of unit 2, run on 2026-12-22, each alone, on the source of 0e7806eb7,
+with the traits plugin built again for each m. m1 to m6 ran
+vite-traits-plugin/tests/trait-place.node.test.ts, then
+macros/tests/builds.node.test.ts. i1 to i5 ran
+vite-custom-element-assets/tests/includes.node.test.ts. Failing rows are listed.
+i5 makes an endless include, and its run ended out of memory.
+
+m1: no mapping through the lowering
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member after a line with @attribute accessors 15ms
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member on the line of @attribute accessors 7ms
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member on the line of the import that loses attribute 5ms
+ × |node| tests/trait-place.node.test.ts:161 > a build's error about a trait of another module > should name the place of a converter that the component can't import, at its accessor 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 7 passed (11)
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on a line of its own 31ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 23ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 33ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on a line of its own 24ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 47ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 37ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on a line of its own 23ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 27ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 50ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on a line of its own 22ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 51ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 26ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 50 passed (62)
+m2: the lowering maps the line and not the column
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member on the line of @attribute accessors 7ms
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member on the line of the import that loses attribute 5ms
+ × |node| tests/trait-place.node.test.ts:161 > a build's error about a trait of another module > should name the place of a converter that the component can't import, at its accessor 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 8 passed (11)
+      Tests  62 passed (62)
+m3: no mapping through the expansion
+      Tests  11 passed (11)
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on a line of its own 41ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 30ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 28ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on a line of its own 25ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 25ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 30ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on a line of its own 19ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 29ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 30ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on a line of its own 21ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 52ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 32ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 50 passed (62)
+m4: a place in written text with no segment on its line stays
+      Tests  11 passed (11)
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 51ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 37ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 33ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 34ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 58 passed (62)
+m5: a member's refusal without the trait's module
+ × |node| tests/trait-place.node.test.ts:161 > a build's error about a trait of another module > should name the place of super in a member 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 10 passed (11)
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 36ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 63ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 31ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 37ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 58 passed (62)
+m6: a static block's error without the trait's module
+ × |node| tests/trait-place.node.test.ts:85 > a build's error about a trait of another module > should name the member's place, and have no position in the component's module 24ms
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member after a line with @attribute accessors 9ms
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member on the line of @attribute accessors 4ms
+ × |node| tests/trait-place.node.test.ts:108 > a build's error about a trait of another module > should name the place in the file as written of a member on the line of the import that loses attribute 3ms
+ × |node| tests/trait-place.node.test.ts:173 > the dev server's error about a trait of another module > should name the member's place, and show no line of the component's module 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 6 passed (11)
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on a line of its own 21ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 24ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on a line of its own 24ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 18ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on a line of its own 15ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 20ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on a line of its own 15ms
+ × |node| tests/builds.node.test.ts:901 > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 41ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed | 54 passed (62)
+i1: an include that is not watched
+ × |node| tests/includes.node.test.ts:284 > an include on the dev server > should be replaced again after an included file changes, directly and through another 5002ms
+ × |node| tests/includes.node.test.ts:299 > an include in watch mode > should be replaced again after an included file changes, directly and through another 5000ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 17 passed (19)
+exit 1
+i2: a malformed include that is left to the minifier
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for the comment <!--#inclued "./a.tpl.html"-->, and name the file and the path 7ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for the comment <!--#include "./a.tpl.html" -->, and name the file and the path 4ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for the comment <!--#include ./a.tpl.html-->, and name the file and the path 5ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for the comment <!--#include ""-->, and name the file and the path 4ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for the comment <!--#ripple-->, and name the file and the path 4ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a comment that never ends, and name the file and the path 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 13 passed (19)
+exit 1
+i3: a path relative to the working directory
+ × |node| tests/includes.node.test.ts:85 > an include in a template > should be replaced by the file's markup 22ms
+ × |node| tests/includes.node.test.ts:98 > an include in a template > should resolve a nested include against the file that holds it 4ms
+ × |node| tests/includes.node.test.ts:111 > an include in a template > should be replaced in each template that includes the file 3ms
+ × |node| tests/includes.node.test.ts:125 > an include in a template > should be replaced at each place that includes one file, directly and through another 3ms
+ × |node| tests/includes.node.test.ts:150 > an include in a template > should be replaced in Vite's application build 40ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a file that doesn't exist, in an included file, and name the file and the path 14ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a file that includes itself, and name the file and the path 8ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a file that includes itself through another, and name the file and the path 5ms
+ × |node| tests/includes.node.test.ts:280 > an include on the dev server > should be replaced by the file's markup 25ms
+ × |node| tests/includes.node.test.ts:284 > an include on the dev server > should be replaced again after an included file changes, directly and through another 1ms
+ × |node| tests/includes.node.test.ts:299 > an include in watch mode > should be replaced again after an included file changes, directly and through another 5001ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  11 failed | 8 passed (19)
+exit 1
+i4: the including file isn't named
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a file that doesn't exist, and name the file and the path 26ms
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a file that doesn't exist, in an included file, and name the file and the path 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 17 passed (19)
+exit 1
+i5: only a direct cycle fails
+ × |node| tests/includes.node.test.ts:231 > build errors of includes > should fail for a file that includes itself through another, and name the file and the path 5287ms
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 16 passed (19)
+exit 1

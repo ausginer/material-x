@@ -1,0 +1,67 @@
+// Copy to packages/material-x/tests/progress-indicator/review-1064.browser.test.ts, and run from the root:
+//   MX_TEST_ENGINES=firefox aube exec -- vitest run --project 'browser/material-x*' tests/progress-indicator/review-1064.browser.test.ts
+// Each test ends in an error, whose message is the reading.
+import { describe, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator, pauseAt, read, seekShape, SIZE } from './circle.ts';
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+type I = ReturnType<typeof createIndicator>;
+let seed = 1064;
+const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+const ops: Record<string, (i: I) => void> = {
+  'v.05': (i) => i.setAttribute('value', '0.05'),
+  'v.5': (i) => i.setAttribute('value', '0.5'),
+  'v.97': (i) => i.setAttribute('value', '0.97'),
+  'v-': (i) => i.removeAttribute('value'),
+  'w+': (i) => i.setAttribute('wavy', ''),
+  'w-': (i) => i.removeAttribute('wavy'),
+  'move': (i) => { const p = i.parentElement!; i.remove(); p.append(i); },
+  'out-v.5-in': (i) => { const p = i.parentElement!; i.remove(); i.setAttribute('value', '0.5'); p.append(i); },
+  'out-v.97-in': (i) => { const p = i.parentElement!; i.remove(); i.setAttribute('value', '0.97'); p.append(i); },
+};
+const names = Object.keys(ops);
+async function shape(i: I): Promise<string> {
+  pauseAt(i, i.hasAttribute('value') ? 2000 : 3000);
+  const c = await read(i);
+  const r = (a: number) => (c.centre('active', a) ?? NaN) / (SIZE / 48);
+  if (i.getAttribute('value') === '0.05') return Math.abs(r(9) - r(0)) < 0.15 ? 'ring' : 'other ' + r(0).toFixed(2) + '/' + r(9).toFixed(2);
+  const [a, b, d] = [r(20), r(60), r(40)] as const;
+  const s = [d - a, d - b];
+  return s.every((x) => Math.abs(x) < 0.1) ? 'ring' : s.every((x) => Math.abs(x - 3.2) < 0.15) ? 'wave' : 'other ' + [a, d, b].map((x) => x.toFixed(2)).join('/');
+}
+const due = (i: I) => i.hasAttribute('wavy') && !['0.05', '0.97'].includes(i.getAttribute('value') ?? '') ? 'wave' : 'ring';
+describe('probe', () => {
+  it('fuzz', { timeout: 500000 }, async () => {
+    const bad: string[] = []; let n = 0; const dueCount = { wave: 0, ring: 0 };
+    for (; n < 160; n++) {
+      const start: Record<string, string> = {};
+      const v = ['0.05', '0.5', '0.97', ''][rnd(4)]!; if (v) start['value'] = v;
+      if (rnd(3) > 0) start['wavy'] = '';
+      const i = createIndicator(start);
+      const lead = rnd(4);
+      if (lead === 1) await nextFrame();
+      if (lead === 2) { await nextFrame(); await nextFrame(); }
+      if (lead === 3) await wait(120);
+      const seq: string[] = [];
+      for (let k = 1 + rnd(5); k > 0; k--) { const o = names[rnd(names.length)]!; ops[o]!(i); seq.push(o); if (rnd(4) === 0) { await Promise.resolve(); seq.push('micro'); } }
+      seekShape(i, 600);
+      const got = await shape(i); const want = due(i); dueCount[want]++;
+      if (got !== want) bad.push(JSON.stringify(start) + ' lead' + lead + ' ' + seq.join(',') + ' => ' + got + ', due ' + want);
+      i.parentElement!.remove();
+    }
+    throw new Error('FUZZ ' + JSON.stringify({ n, dueCount, bad: bad.length }) + '\n' + bad.slice(0, 25).join('\n') + '\nEND');
+  });
+  it('reconnect on the running clock', { timeout: 100000 }, async () => {
+    const out: string[] = [];
+    for (const [first, second, back] of [['0.5', '0.97', '0.5'], ['0.97', '0.5', '0.97'], ['0.5', '0.97', '0.97']] as const) {
+      const i = createIndicator({ value: first, wavy: '' });
+      await wait(1000); i.setAttribute('value', second); await wait(800);
+      const p = i.parentElement!; i.remove(); await wait(100); i.setAttribute('value', back); p.append(i);
+      const s: string[] = [];
+      for (const t of [100, 700, 1500]) { await wait(t); s.push(await shape(i)); }
+      out.push([first, second, 'out', back].join(' ') + ' due ' + due(i) + ': ' + s.join(' | '));
+      p.remove();
+    }
+    throw new Error('RECONNECT\n' + out.join('\n') + '\nEND');
+  });
+});

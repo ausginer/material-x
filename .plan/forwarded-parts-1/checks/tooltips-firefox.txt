@@ -1,0 +1,98 @@
+Built packages of #1126 at 2ecec9d96.
+
+===== tooltip-input.ts
+# firefox 159.0
+
+## plain
+  hover                             direct     open, 0px from the centre, 4px above; 2.3 s after the pointer left: closed
+  hover                             forwarded  open, 0px from the centre, 4px above; 2.3 s after the pointer left: closed
+  Tab to the anchor, Escape         direct     open, 0px from the centre, 4px above, focus on b; after Escape: closed
+  Tab to the anchor, Escape         forwarded  open, 0px from the centre, 4px above, focus on b; after Escape: closed
+  quick mouse click                 direct     closed
+  quick mouse click                 forwarded  closed
+  mouse held for 600 ms             direct     closed; after the release: closed
+  mouse held for 600 ms             forwarded  open, 0px from the centre, 4px above; after the release: closed
+  two mouse clicks, 700 ms apart    direct     closed; closed
+  two mouse clicks, 700 ms apart    forwarded  closed; closed
+  tap                               direct     closed, clicks 1
+  tap                               forwarded  open, 0px from the centre, 4px above, clicks 1
+  touch held for 900 ms             direct     not read
+  touch held for 900 ms             forwarded  not read
+  show()                            direct     open, 0px from the centre, 4px above
+  show()                            forwarded  open, 0px from the centre, 4px above
+
+## rich
+  hover                             direct     open, 50px from the centre, 4px below; 2.3 s after the pointer left: closed
+  hover                             forwarded  open, 50px from the centre, 4px below; 2.3 s after the pointer left: closed
+  Tab to the anchor, Escape         direct     open, 50px from the centre, 4px below, focus on b; after Escape: closed
+  Tab to the anchor, Escape         forwarded  open, 50px from the centre, 4px below, focus on b; after Escape: closed
+  quick mouse click                 direct     closed
+  quick mouse click                 forwarded  closed
+  mouse held for 600 ms             direct     closed; after the release: closed
+  mouse held for 600 ms             forwarded  open, 50px from the centre, 4px below; after the release: closed
+  two mouse clicks, 700 ms apart    direct     closed; closed
+  two mouse clicks, 700 ms apart    forwarded  closed; closed
+  tap                               direct     closed, clicks 1
+  tap                               forwarded  open, 50px from the centre, 4px below, clicks 1
+  touch held for 900 ms             direct     not read
+  touch held for 900 ms             forwarded  not read
+  show()                            direct     open, 50px from the centre, 4px below
+  show()                            forwarded  open, 50px from the centre, 4px below
+  Escape with focus in the action   direct     focus on act; after Escape: closed, focus on b
+  Escape with focus in the action   forwarded  focus on act; after Escape: closed, focus on body
+  Escape with focus in the action   action     focus on act; after Escape: closed, focus on b
+
+## persistent
+  hover                             direct     closed; 2.3 s after the pointer left: closed
+  hover                             forwarded  closed; 2.3 s after the pointer left: closed
+  Tab to the anchor, Escape         direct     closed, focus on b; after Escape: closed
+  Tab to the anchor, Escape         forwarded  closed, focus on b; after Escape: closed
+  quick mouse click                 direct     open, 50px from the centre, 4px below
+  quick mouse click                 forwarded  closed
+  mouse held for 600 ms             direct     closed; after the release: open, 50px from the centre, 4px below
+  mouse held for 600 ms             forwarded  closed; after the release: closed
+  two mouse clicks, 700 ms apart    direct     open, 50px from the centre, 4px below; closed
+  two mouse clicks, 700 ms apart    forwarded  closed; closed
+  tap                               direct     open, 50px from the centre, 4px below, clicks 1
+  tap                               forwarded  closed, clicks 1
+  touch held for 900 ms             direct     not read
+  touch held for 900 ms             forwarded  not read
+  show()                            direct     open, 50px from the centre, 4px below
+  show()                            forwarded  open, 50px from the centre, 4px below
+  Escape with focus in the action   direct     focus on act; after Escape: closed, focus on b
+  Escape with focus in the action   forwarded  focus on act; after Escape: closed, focus on body
+  Escape with focus in the action   action     focus on act; after Escape: closed, focus on b
+
+## plain, around an mx-select
+  hover while the list is open      direct     list open, tooltip closed
+  hover while the list is open      forwarded  list open, tooltip open, 0px from the centre, 4px above
+
+===== tooltip-description.ts
+# firefox 159.0
+mx-tooltip, <button>: direct                                       {"name":"B","description":"Tip","describedBy":"span"}
+mx-tooltip, <button>: forwarded, the wrapper's text                {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-tooltip, <button>: forwarded, the page's text                   {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-tooltip, mx-icon-button: direct                                 {"name":"B","description":"Tip","describedBy":"span"}
+mx-tooltip, mx-icon-button: forwarded, the wrapper's text          {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-tooltip, mx-icon-button: forwarded, the page's text             {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-tooltip, mx-text-field: direct                                  {"name":"B","description":"Tip"}
+mx-tooltip, mx-text-field: forwarded, the wrapper's text           {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-tooltip, mx-text-field: forwarded, the page's text              {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-tooltip, mx-select: direct                                      {"name":"B","description":"Tip"}
+mx-tooltip, mx-select: forwarded, the wrapper's text               {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-tooltip, mx-select: forwarded, the page's text                  {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-rich-tooltip, <button>: direct                                  {"name":"B","description":"Tip","describedBy":"span"}
+mx-rich-tooltip, <button>: forwarded, the wrapper's text           {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-rich-tooltip, <button>: forwarded, the page's text              {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-rich-tooltip, mx-icon-button: direct                            {"name":"B","description":"Tip","describedBy":"span"}
+mx-rich-tooltip, mx-icon-button: forwarded, the wrapper's text     {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-rich-tooltip, mx-icon-button: forwarded, the page's text        {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-rich-tooltip, mx-text-field: direct                             {"name":"B","description":"Tip"}
+mx-rich-tooltip, mx-text-field: forwarded, the wrapper's text      {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-rich-tooltip, mx-text-field: forwarded, the page's text         {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+mx-rich-tooltip, mx-select: direct                                 {"name":"B","description":"Tip"}
+mx-rich-tooltip, mx-select: forwarded, the wrapper's text          {"name":"B","description":"","slotDescribedBy":"span","slotMark":true}
+mx-rich-tooltip, mx-select: forwarded, the page's text             {"name":"B","description":"","slotDescribedBy":"slot(1)","slotMark":true}
+by hand: an element of the wrapper's shadow tree                   {"name":"B","description":"","describedBy":"","slotMark":false}
+by hand: the wrapper's slot, with the page's text                  {"name":"B","description":"","describedBy":"","slotMark":false}
+by hand: the page's text itself                                    {"name":"B","description":"Tip","describedBy":"span","slotMark":false}

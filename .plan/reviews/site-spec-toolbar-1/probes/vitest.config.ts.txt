@@ -1,0 +1,5 @@
+import { createSiteTestConfig } from '/workspaces/worktrees/k/.scripts/vitest-config.ts';
+const config: any = createSiteTestConfig(new URL('file:///workspaces/worktrees/k/packages/site/'));
+for (const p of config.test.projects) p.test.globalSetup = ['/tmp/claude-1000/s/678763450161/scratchpad/mut/setup.ts'];
+config.root = '/workspaces/worktrees/k/packages/site';
+export default config;

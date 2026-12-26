@@ -1,0 +1,41 @@
+// Copy to packages/material-x/tests/progress-indicator/third-change.browser.test.ts, and run from the root:
+//   MX_TEST_ENGINES=firefox aube exec -- vitest run --project 'browser/material-x*' tests/progress-indicator/third-change.browser.test.ts
+// The test ends in an error, whose message is the reading: for each case, the
+// troughs in dp after each step, on a clock that the probe pauses and moves.
+import { describe, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator, pauseAt, read, svgOf, SIZE } from './circle.ts';
+
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+// The first value is the connection's. Each step is a value and the time after it.
+const cases: Record<string, readonly [string, ReadonlyArray<readonly [string, number]>]> = {
+  'connected flat; the wave whole; flattens 250 ms; back to the wave': ['0.05', [['0.5', 700], ['0.97', 250], ['0.5', 1], ['0.5', 100], ['0.5', 700]]],
+  'connected wavy; flat; grows 100 ms; back to flat': ['0.5', [['0.97', 700], ['0.5', 100], ['0.97', 1], ['0.97', 250], ['0.97', 700]]],
+  'connected flat; grows 250 ms; flattens 100 ms; back to the wave': ['0.05', [['0.5', 250], ['0.97', 100], ['0.5', 1], ['0.5', 100], ['0.5', 700]]],
+  'control: connected wavy; flattens 250 ms; back to the wave': ['0.5', [['0.97', 250], ['0.5', 1], ['0.5', 100], ['0.5', 700]]],
+  'control: connected flat; grows 100 ms; back to flat': ['0.05', [['0.5', 100], ['0.97', 1], ['0.97', 250], ['0.97', 700]]],
+};
+describe('probe', () => {
+  it('third change', { timeout: 200000 }, async () => {
+    const out: string[] = [];
+    for (const [name, [first, steps]] of Object.entries(cases)) {
+      const i = createIndicator({ value: first, wavy: '' });
+      await wait(300);
+      const svg = svgOf(i);
+      svg.pauseAnimations();
+      const seq: string[] = [];
+      for (const [value, ms] of steps) {
+        if (i.getAttribute('value') !== value) i.setAttribute('value', value);
+        svg.setCurrentTime(svg.getCurrentTime() + ms / 1000);
+        await nextFrame();
+        pauseAt(i, 2000);
+        const circle = await read(i);
+        const [a, b] = [20, 60].map((angle) => (circle.centre('active', angle) ?? NaN) / (SIZE / 48));
+        seq.push(value + ' +' + ms + ' ms: ' + ((a! + b!) / 2).toFixed(2));
+      }
+      out.push(name + ' | ' + seq.join(', '));
+      i.parentElement!.remove();
+    }
+    throw new Error('THIRD\n' + out.join('\n') + '\nEND');
+  });
+});

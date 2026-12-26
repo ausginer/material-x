@@ -10,12 +10,12 @@ export type FormResetCallback = () => void;
  *
  * @remarks The host's class sets the static `formAssociated` to `true`.
  *
- * @param element - Form-associated host element.
+ * @param host - Form-associated host element.
  * @param callback - Callback invoked each time the host's form is reset.
  */
 export function useFormReset(
-  element: ControlledElement,
+  host: ControlledElement,
   callback: FormResetCallback,
 ): void {
-  use(element, { formReset: callback });
+  use(host, { formReset: callback });
 }

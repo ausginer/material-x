@@ -1,0 +1,239 @@
+#### swatches-and-glyphs.ts on the head merged with repo/site-publish-1 (8a95e0281)
+
+== chromium 158.0.8127.18 v/s7
+
+-- light
+.recolour chosen 63A002 | [63A002] 63A002:1288 FFFFFF:914 89B740:5 FDFEFC:5 | [2F6BFF] 2F6BFF:1365 FFFFFF:904 96B4FF:4 C4D5FF:4 | [F0553C] F0553C:1365 FFFFFF:904 F7A99D:4 FBCFC8:4 | [8A4DFF] 8A4DFF:1365 FFFFFF:904 C4A5FF:6 DECCFF:4 | forced true
+.recolour chosen 2F6BFF | [63A002] 63A002:1365 FFFFFF:904 B0CF80:4 D3E4B7:4 | [2F6BFF] 2F6BFF:1288 FFFFFF:914 EEF3FF:6 628FFF:5 | [F0553C] F0553C:1365 FFFFFF:904 F7A99D:4 FBCFC8:4 | [8A4DFF] 8A4DFF:1365 FFFFFF:904 C4A5FF:6 DECCFF:4 | forced true
+.recolour chosen F0553C | [63A002] 63A002:1365 FFFFFF:904 B0CF80:4 D3E4B7:4 | [2F6BFF] 2F6BFF:1365 FFFFFF:904 96B4FF:4 C4D5FF:4 | [F0553C] F0553C:1288 FFFFFF:914 FEF1EF:6 F37F6C:5 | [8A4DFF] 8A4DFF:1365 FFFFFF:904 C4A5FF:6 DECCFF:4 | forced true
+.recolour chosen 8A4DFF | [63A002] 63A002:1365 FFFFFF:904 B0CF80:4 D3E4B7:4 | [2F6BFF] 2F6BFF:1365 FFFFFF:904 96B4FF:4 C4D5FF:4 | [F0553C] F0553C:1365 FFFFFF:904 F7A99D:4 FBCFC8:4 | [8A4DFF] 8A4DFF:1288 FFFFFF:914 A779FF:6 FBF9FF:6 | forced true
+#picker chosen 63A002 | [63A002] 63A002:1287 FFFFFF:865 FDFEFC:9 66A207:6 | [2F6BFF] 2F6BFF:1367 FFFFFF:856 628FFF:7 6D97FF:4 | [F0553C] F0553C:1367 FFFFFF:856 F37F6C:7 F15F48:3 | [8A4DFF] 8A4DFF:1367 FFFFFF:856 A779FF:7 AD82FF:4 | forced true
+#picker chosen 2F6BFF | [63A002] 63A002:1367 FFFFFF:856 89B740:7 6CA611:3 | [2F6BFF] 2F6BFF:1287 FFFFFF:865 FCFDFF:9 336EFF:6 | [F0553C] F0553C:1367 FFFFFF:856 F37F6C:7 F15F48:3 | [8A4DFF] 8A4DFF:1367 FFFFFF:856 A779FF:7 AD82FF:4 | forced true
+#picker chosen F0553C | [63A002] 63A002:1367 FFFFFF:856 89B740:7 6CA611:3 | [2F6BFF] 2F6BFF:1367 FFFFFF:856 628FFF:7 6D97FF:4 | [F0553C] F0553C:1287 FFFFFF:865 FFFDFC:9 F05940:6 | [8A4DFF] 8A4DFF:1367 FFFFFF:856 A779FF:7 AD82FF:4 | forced true
+#picker chosen 8A4DFF | [63A002] 63A002:1367 FFFFFF:856 89B740:7 6CA611:3 | [2F6BFF] 2F6BFF:1367 FFFFFF:856 628FFF:7 6D97FF:4 | [F0553C] F0553C:1367 FFFFFF:856 F37F6C:7 F15F48:3 | [8A4DFF] 8A4DFF:1287 FFFFFF:865 FEFDFF:9 A779FF:6 | forced true
+home as opened {"rootScheme":"light dark","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "planned | dashed | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 1,
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(29, 27, 32) | 20px": 30,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(29, 27, 32) | 20px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(29, 27, 32) | 20px": 5,
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 8
+}
+pairs available/in-progress 108 of 420, available/planned 234 of 420, available/not-started 284 of 420, in-progress/planned 165 of 420, in-progress/not-started 186 of 420, planned/not-started 121 of 420 forced true
+roadmap/ as opened {"rootScheme":"light dark","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "planned | dashed | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 1,
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(29, 27, 32) | 20px": 30,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(29, 27, 32) | 20px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(29, 27, 32) | 20px": 5
+}
+pairs available/in-progress 108 of 400, available/planned 234 of 400, available/not-started 284 of 400, in-progress/planned 165 of 400, in-progress/not-started 186 of 400, planned/not-started 121 of 400 forced true
+components/ as opened {"rootScheme":"light dark","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 30,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 16px": 5
+}
+pairs available/in-progress 60 of 256, available/planned 138 of 256, available/not-started 181 of 256, in-progress/planned 115 of 256, in-progress/not-started 126 of 256, planned/not-started 103 of 256 forced true
+
+-- dark
+.recolour chosen 63A002 | [63A002] 63A002:1288 000000:896 FFFFFF:18 4A7801:6 | [2F6BFF] 2F6BFF:1365 000000:904 173580:4 0D1E48:4 | [F0553C] F0553C:1365 000000:904 782A1E:6 441811:4 | [8A4DFF] 8A4DFF:1365 000000:904 452680:4 271548:4 | forced true
+.recolour chosen 2F6BFF | [63A002] 63A002:1365 000000:904 315001:6 1C2D00:4 | [2F6BFF] 2F6BFF:1288 000000:896 FFFFFF:18 2350C0:5 | [F0553C] F0553C:1365 000000:904 782A1E:6 441811:4 | [8A4DFF] 8A4DFF:1365 000000:904 452680:4 271548:4 | forced true
+.recolour chosen F0553C | [63A002] 63A002:1365 000000:904 315001:6 1C2D00:4 | [2F6BFF] 2F6BFF:1365 000000:904 173580:4 0D1E48:4 | [F0553C] F0553C:1288 000000:896 FFFFFF:18 B4402D:5 | [8A4DFF] 8A4DFF:1365 000000:904 452680:4 271548:4 | forced true
+.recolour chosen 8A4DFF | [63A002] 63A002:1365 000000:904 315001:6 1C2D00:4 | [2F6BFF] 2F6BFF:1365 000000:904 173580:4 0D1E48:4 | [F0553C] F0553C:1365 000000:904 782A1E:6 441811:4 | [8A4DFF] 8A4DFF:1288 000000:896 FFFFFF:18 683AC0:5 | forced true
+#picker chosen 63A002 | [63A002] 63A002:1287 000000:847 FFFFFF:18 4A7801:6 | [2F6BFF] 2F6BFF:1367 000000:856 2350C0:7 2C64EF:3 | [F0553C] F0553C:1367 000000:856 B4402D:7 E14F38:3 | [8A4DFF] 8A4DFF:1367 000000:856 683AC0:7 8148EF:3 | forced true
+#picker chosen 2F6BFF | [63A002] 63A002:1367 000000:856 4A7801:7 5C9601:3 | [2F6BFF] 2F6BFF:1287 000000:847 FFFFFF:18 336EFF:6 | [F0553C] F0553C:1367 000000:856 B4402D:7 E14F38:3 | [8A4DFF] 8A4DFF:1367 000000:856 683AC0:7 8148EF:3 | forced true
+#picker chosen F0553C | [63A002] 63A002:1367 000000:856 4A7801:7 5C9601:3 | [2F6BFF] 2F6BFF:1367 000000:856 2350C0:7 2C64EF:3 | [F0553C] F0553C:1287 000000:847 FFFFFF:18 F05940:6 | [8A4DFF] 8A4DFF:1367 000000:856 683AC0:7 8148EF:3 | forced true
+#picker chosen 8A4DFF | [63A002] 63A002:1367 000000:856 4A7801:7 5C9601:3 | [2F6BFF] 2F6BFF:1367 000000:856 2350C0:7 2C64EF:3 | [F0553C] F0553C:1367 000000:856 B4402D:7 E14F38:3 | [8A4DFF] 8A4DFF:1287 000000:847 FFFFFF:18 8C51FF:6 | forced true
+home as opened {"rootScheme":"light dark","body":"rgb(255, 255, 255)","bg":"rgb(0, 0, 0)","glyph":"rgb(255, 255, 255)"}
+{
+ "available | solid | border rgb(255, 255, 255) | bg rgb(255, 255, 255) | none | text beside rgb(255, 255, 255) | 20px": 1,
+ "in-progress | solid | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(255, 255, 255) | 20px": 1,
+ "planned | dashed | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(255, 255, 255) | 20px": 1,
+ "not-started | dotted | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | none | text beside rgb(255, 255, 255) | 20px": 1,
+ "available | solid | border rgb(255, 255, 255) | bg rgb(255, 255, 255) | none | text beside rgb(231, 224, 232) | 20px": 30,
+ "not-started | dotted | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | none | text beside rgb(231, 224, 232) | 20px": 1,
+ "in-progress | solid | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(231, 224, 232) | 20px": 5,
+ "available | solid | border rgb(255, 255, 255) | bg rgb(255, 255, 255) | none | text beside rgb(255, 255, 255) | 16px": 8
+}
+pairs available/in-progress 108 of 420, available/planned 234 of 420, available/not-started 284 of 420, in-progress/planned 165 of 420, in-progress/not-started 186 of 420, planned/not-started 121 of 420 forced true
+roadmap/ as opened {"rootScheme":"light dark","body":"rgb(255, 255, 255)","bg":"rgb(0, 0, 0)","glyph":"rgb(255, 255, 255)"}
+{
+ "available | solid | border rgb(255, 255, 255) | bg rgb(255, 255, 255) | none | text beside rgb(255, 255, 255) | 20px": 1,
+ "in-progress | solid | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(255, 255, 255) | 20px": 1,
+ "planned | dashed | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(255, 255, 255) | 20px": 1,
+ "not-started | dotted | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | none | text beside rgb(255, 255, 255) | 20px": 1,
+ "available | solid | border rgb(255, 255, 255) | bg rgb(255, 255, 255) | none | text beside rgb(231, 224, 232) | 20px": 30,
+ "not-started | dotted | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | none | text beside rgb(231, 224, 232) | 20px": 1,
+ "in-progress | solid | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(231, 224, 232) | 20px": 5
+}
+pairs available/in-progress 108 of 400, available/planned 234 of 400, available/not-started 284 of 400, in-progress/planned 165 of 400, in-progress/not-started 186 of 400, planned/not-started 121 of 400 forced true
+components/ as opened {"rootScheme":"light dark","body":"rgb(255, 255, 255)","bg":"rgb(0, 0, 0)","glyph":"rgb(255, 255, 255)"}
+{
+ "available | solid | border rgb(255, 255, 255) | bg rgb(255, 255, 255) | none | text beside rgb(255, 255, 255) | 16px": 30,
+ "not-started | dotted | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | none | text beside rgb(255, 255, 255) | 16px": 1,
+ "in-progress | solid | border rgb(255, 255, 255) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(255, 255, 255) | 16px": 5
+}
+pairs available/in-progress 60 of 256, available/planned 138 of 256, available/not-started 181 of 256, in-progress/planned 115 of 256, in-progress/not-started 126 of 256, planned/not-started 103 of 256 forced true
+
+#### schemes-focus-and-off.ts on the head, and on the head with main's two styles
+
+== chromium 158.0.8127.18
+system light site light {"body":"rgb(0, 0, 0)","legend":"rgb(0, 0, 0)","canvas":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)","fill":"rgb(0, 0, 0)"} drawn 000000:266 FFFFFF:62 171717:2 FDFDFD:2
+system light site dark {"body":"rgb(0, 0, 0)","legend":"rgb(0, 0, 0)","canvas":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)","fill":"rgb(0, 0, 0)"} drawn 000000:266 FFFFFF:62 171717:2 FDFDFD:2
+system dark site light {"body":"rgb(255, 255, 255)","legend":"rgb(255, 255, 255)","canvas":"rgb(0, 0, 0)","glyph":"rgb(255, 255, 255)","fill":"rgb(255, 255, 255)"} drawn FFFFFF:266 000000:62 E8E8E8:2 020202:2
+system dark site dark {"body":"rgb(255, 255, 255)","legend":"rgb(255, 255, 255)","canvas":"rgb(0, 0, 0)","glyph":"rgb(255, 255, 255)","fill":"rgb(255, 255, 255)"} drawn FFFFFF:266 000000:62 E8E8E8:2 020202:2
+light hover 2D64ED:1365 FFFFFF:904 91ADF6:5 C0D1FA:4
+light arrow key FFFFFF:1905 2D63E8:1288 000000:314 020202:8 outline rgb(0, 0, 0) solid 3px checked true
+dark hover 3D74FC:1365 000000:904 1F3B83:4 11224A:4
+dark arrow key 000000:1887 4177FD:1288 FFFFFF:332 FDFDFD:8 outline rgb(255, 255, 255) solid 3px checked true
+off light home .recolour 1120x73 differing channels 0
+off light home .coverage-groups 1072x137 differing channels 0
+off light roadmap/ .coverage-legend 1088x24 differing channels 0
+off light roadmap/ .coverage-groups 1088x128 differing channels 0
+off light components/ .tile-name 202x24 differing channels 0
+off dark home .recolour 1120x73 differing channels 0
+off dark home .coverage-groups 1072x137 differing channels 0
+off dark roadmap/ .coverage-legend 1088x24 differing channels 0
+off dark roadmap/ .coverage-groups 1088x128 differing channels 0
+off dark components/ .tile-name 202x24 differing channels 0
+
+#### contrast.ts on the head
+
+== chromium 158.0.8127.18
+forced active light chosen Green seed #63A002 | rest 63a002 3.201 | hover 5d9503 3.642 | pressed 5b9203 3.779 | arrow key 5b9203 3.779 | checked true true
+forced active light chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 2d64ee 5.037 | pressed 2d63e8 5.170 | arrow key 2d63e8 5.170 | checked true true
+forced active light chosen Coral seed #F0553C | rest f0553c 3.460 | hover e05039 3.906 | pressed db4f37 4.050 | arrow key db4f37 4.050 | checked true true
+forced active light chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 8148ee 5.128 | pressed 7e48e8 5.277 | arrow key 7e48e8 5.277 | checked true true
+forced active dark chosen Green seed #63A002 | rest 63a002 3.201 | hover 6da512 2.983 | pressed 6fa617 2.940 | arrow key 6fa617 2.940 | checked true true
+forced active dark chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 3d74fd 4.106 | pressed 4177fd 3.976 | arrow key 4177fd 3.976 | checked true true
+forced active dark chosen Coral seed #F0553C | rest f0553c 3.460 | hover f05f48 3.263 | pressed f0634b 3.186 | arrow key f0634b 3.186 | checked true true
+forced active dark chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 9158fd 4.185 | pressed 935cfd 4.046 | arrow key 935cfd 4.046 | checked true true
+forced none light chosen Green seed #63A002 | rest 63a002 3.201 | hover 5d9503 3.642 | pressed 5b9203 3.779 | arrow key 5b9203 3.779 | checked true false
+forced none light chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 2d64ee 5.037 | pressed 2d63e8 5.170 | arrow key 2d63e8 5.170 | checked true false
+forced none light chosen Coral seed #F0553C | rest f0553c 3.460 | hover e05039 3.906 | pressed db4f37 4.050 | arrow key db4f37 4.050 | checked true false
+forced none light chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 8148ee 5.128 | pressed 7e48e8 5.277 | arrow key 7e48e8 5.277 | checked true false
+forced none dark chosen Green seed #63A002 | rest 63a002 3.201 | hover 6da512 2.983 | pressed 6fa617 2.940 | arrow key 6fa617 2.940 | checked true false
+forced none dark chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 3d74fd 4.106 | pressed 4177fd 3.976 | arrow key 4177fd 3.976 | checked true false
+forced none dark chosen Coral seed #F0553C | rest f0553c 3.460 | hover f05f48 3.263 | pressed f0634b 3.186 | arrow key f0634b 3.186 | checked true false
+forced none dark chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 9158fd 4.185 | pressed 935cfd 4.046 | arrow key 935cfd 4.046 | checked true false
+
+#### swatches-and-glyphs.ts on the head merged with repo/site-publish-1 (8a95e0281)
+
+== firefox 159.0 v/s7
+
+-- light
+.recolour chosen 63A002 | [63A002] 63A002:1287 FFFFFF:914 89B740:10 6AA40D:9 | [2F6BFF] 2F6BFF:1365 FFFFFF:907 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:907 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:907 A779FF:7 CBB0FF:4 | forced true
+.recolour chosen 2F6BFF | [63A002] 63A002:1365 FFFFFF:907 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1287 FFFFFF:914 628FFF:10 3871FF:9 | [F0553C] F0553C:1365 FFFFFF:907 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:907 A779FF:7 CBB0FF:4 | forced true
+.recolour chosen F0553C | [63A002] 63A002:1365 FFFFFF:907 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:907 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1287 FFFFFF:914 F05D45:11 F37F6C:10 | [8A4DFF] 8A4DFF:1365 FFFFFF:907 A779FF:7 CBB0FF:4 | forced true
+.recolour chosen 8A4DFF | [63A002] 63A002:1365 FFFFFF:907 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:907 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:907 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1287 FFFFFF:914 A779FF:10 8F55FF:9 | forced true
+#picker chosen 63A002 | [63A002] 63A002:1286 FFFFFF:865 6AA40D:8 7AAE28:6 | [2F6BFF] 2F6BFF:1365 FFFFFF:858 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:858 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:858 A779FF:7 CBB0FF:4 | forced true
+#picker chosen 2F6BFF | [63A002] 63A002:1365 FFFFFF:858 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1286 FFFFFF:865 4E81FF:10 3871FF:8 | [F0553C] F0553C:1365 FFFFFF:858 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:858 A779FF:7 CBB0FF:4 | forced true
+#picker chosen F0553C | [63A002] 63A002:1365 FFFFFF:858 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:858 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1286 FFFFFF:865 F05D45:10 F26F59:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:858 A779FF:7 CBB0FF:4 | forced true
+#picker chosen 8A4DFF | [63A002] 63A002:1365 FFFFFF:858 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:858 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:858 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1286 FFFFFF:865 8F55FF:8 9B68FF:6 | forced true
+home as opened {"rootScheme":"normal","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 31,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 20px": 6,
+ "planned | dashed | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 2,
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 8
+}
+pairs available/in-progress 105 of 420, available/planned 245 of 420, available/not-started 297 of 420, in-progress/planned 181 of 420, in-progress/not-started 208 of 420, planned/not-started 131 of 420 forced true
+roadmap/ as opened {"rootScheme":"normal","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 31,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 20px": 6,
+ "planned | dashed | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 2
+}
+pairs available/in-progress 105 of 400, available/planned 245 of 400, available/not-started 297 of 400, in-progress/planned 181 of 400, in-progress/not-started 208 of 400, planned/not-started 131 of 400 forced true
+components/ as opened {"rootScheme":"normal","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 30,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 16px": 5
+}
+pairs available/in-progress 60 of 256, available/planned 144 of 256, available/not-started 178 of 256, in-progress/planned 126 of 256, in-progress/not-started 131 of 256, planned/not-started 108 of 256 forced true
+
+-- dark
+.recolour chosen 63A002 | [63A002] 63A002:1287 FFFFFF:914 89B740:10 6AA40D:9 | [2F6BFF] 2F6BFF:1365 FFFFFF:907 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:907 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:907 A779FF:7 CBB0FF:4 | forced true
+.recolour chosen 2F6BFF | [63A002] 63A002:1365 FFFFFF:907 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1287 FFFFFF:914 628FFF:10 3871FF:9 | [F0553C] F0553C:1365 FFFFFF:907 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:907 A779FF:7 CBB0FF:4 | forced true
+.recolour chosen F0553C | [63A002] 63A002:1365 FFFFFF:907 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:907 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1287 FFFFFF:914 F05D45:11 F37F6C:10 | [8A4DFF] 8A4DFF:1365 FFFFFF:907 A779FF:7 CBB0FF:4 | forced true
+.recolour chosen 8A4DFF | [63A002] 63A002:1365 FFFFFF:907 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:907 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:907 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1287 FFFFFF:914 A779FF:10 8F55FF:9 | forced true
+#picker chosen 63A002 | [63A002] 63A002:1286 FFFFFF:865 6AA40D:8 7AAE28:6 | [2F6BFF] 2F6BFF:1365 FFFFFF:858 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:858 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:858 A779FF:7 CBB0FF:4 | forced true
+#picker chosen 2F6BFF | [63A002] 63A002:1365 FFFFFF:858 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1286 FFFFFF:865 4E81FF:10 3871FF:8 | [F0553C] F0553C:1365 FFFFFF:858 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:858 A779FF:7 CBB0FF:4 | forced true
+#picker chosen F0553C | [63A002] 63A002:1365 FFFFFF:858 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:858 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1286 FFFFFF:865 F05D45:10 F26F59:6 | [8A4DFF] 8A4DFF:1365 FFFFFF:858 A779FF:7 CBB0FF:4 | forced true
+#picker chosen 8A4DFF | [63A002] 63A002:1365 FFFFFF:858 89B740:6 C4DB9F:3 | [2F6BFF] 2F6BFF:1365 FFFFFF:858 628FFF:6 B0C7FF:3 | [F0553C] F0553C:1365 FFFFFF:858 F37F6C:6 F05D45:6 | [8A4DFF] 8A4DFF:1286 FFFFFF:865 8F55FF:8 9B68FF:6 | forced true
+home as opened {"rootScheme":"normal","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 31,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 20px": 6,
+ "planned | dashed | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 2,
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 8
+}
+pairs available/in-progress 105 of 420, available/planned 245 of 420, available/not-started 297 of 420, in-progress/planned 181 of 420, in-progress/not-started 208 of 420, planned/not-started 131 of 420 forced true
+roadmap/ as opened {"rootScheme":"normal","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 31,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 20px": 6,
+ "planned | dashed | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | radial-gradient | text beside rgb(0, 0, 0) | 20px": 1,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 20px": 2
+}
+pairs available/in-progress 105 of 400, available/planned 245 of 400, available/not-started 297 of 400, in-progress/planned 181 of 400, in-progress/not-started 208 of 400, planned/not-started 131 of 400 forced true
+components/ as opened {"rootScheme":"normal","body":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)"}
+{
+ "available | solid | border rgb(0, 0, 0) | bg rgb(0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 30,
+ "not-started | dotted | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | none | text beside rgb(0, 0, 0) | 16px": 1,
+ "in-progress | solid | border rgb(0, 0, 0) | bg rgba(0, 0, 0, 0) | linear-gradient | text beside rgb(0, 0, 0) | 16px": 5
+}
+pairs available/in-progress 60 of 256, available/planned 144 of 256, available/not-started 178 of 256, in-progress/planned 126 of 256, in-progress/not-started 131 of 256, planned/not-started 108 of 256 forced true
+
+#### schemes-focus-and-off.ts on the head, and on the head with main's two styles
+
+== firefox 159.0
+system light site light {"body":"rgb(0, 0, 0)","legend":"rgb(0, 0, 0)","canvas":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)","fill":"rgb(0, 0, 0)"} drawn 000000:268 FFFFFF:60 010101:6 F8F8F8:2
+system light site dark {"body":"rgb(0, 0, 0)","legend":"rgb(0, 0, 0)","canvas":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)","fill":"rgb(0, 0, 0)"} drawn 000000:268 FFFFFF:60 010101:6 F8F8F8:2
+system dark site light {"body":"rgb(0, 0, 0)","legend":"rgb(0, 0, 0)","canvas":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)","fill":"rgb(0, 0, 0)"} drawn 000000:268 FFFFFF:60 010101:6 F8F8F8:2
+system dark site dark {"body":"rgb(0, 0, 0)","legend":"rgb(0, 0, 0)","canvas":"rgb(255, 255, 255)","glyph":"rgb(0, 0, 0)","fill":"rgb(0, 0, 0)"} drawn 000000:268 FFFFFF:60 010101:6 F8F8F8:2
+light hover 2D64EC:1365 FFFFFF:907 5D88F0:6 ABC2F8:3
+light arrow key FFFFFF:1915 2C62E8:1287 000000:342 090909:7 outline rgb(0, 0, 0) solid 3px checked true
+dark hover 2D64EC:1365 FFFFFF:907 5D88F0:6 ABC2F8:3
+dark arrow key FFFFFF:1915 2C62E8:1287 000000:342 090909:7 outline rgb(0, 0, 0) solid 3px checked true
+off light home .recolour 1120x73 differing channels 0
+off light home .coverage-groups 1072x137 differing channels 0
+off light roadmap/ .coverage-legend 1088x24 differing channels 0
+off light roadmap/ .coverage-groups 1088x128 differing channels 0
+off light components/ .tile-name 202x24 differing channels 0
+off dark home .recolour 1120x73 differing channels 0
+off dark home .coverage-groups 1072x137 differing channels 0
+off dark roadmap/ .coverage-legend 1088x24 differing channels 0
+off dark roadmap/ .coverage-groups 1088x128 differing channels 0
+off dark components/ .tile-name 202x24 differing channels 0
+
+#### contrast.ts on the head
+
+== firefox 159.0
+forced active light chosen Green seed #63A002 | rest 63a002 3.201 | hover 5d9503 3.642 | pressed 5b9204 3.778 | arrow key 5b9204 3.778 | checked true true
+forced active light chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 2d64ec 5.066 | pressed 2c62e7 5.239 | arrow key 2c62e7 5.239 | checked true true
+forced active light chosen Coral seed #F0553C | rest f0553c 3.460 | hover df5039 3.930 | pressed da4e38 4.095 | arrow key da4e38 4.095 | checked true true
+forced active light chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 8148ec 5.158 | pressed 7e47e7 5.327 | arrow key 7e47e7 5.327 | checked true true
+forced active dark chosen Green seed #63A002 | rest 63a002 3.201 | hover 5d9503 3.642 | pressed 5b9204 3.778 | arrow key 5b9204 3.778 | checked true true
+forced active dark chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 2d64ec 5.066 | pressed 2c62e7 5.239 | arrow key 2c62e7 5.239 | checked true true
+forced active dark chosen Coral seed #F0553C | rest f0553c 3.460 | hover df5039 3.930 | pressed da4e38 4.095 | arrow key da4e38 4.095 | checked true true
+forced active dark chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 8148ec 5.158 | pressed 7e47e7 5.327 | arrow key 7e47e7 5.327 | checked true true
+forced none light chosen Green seed #63A002 | rest 63a002 3.201 | hover 5d9503 3.642 | pressed 5b9204 3.778 | arrow key 5b9204 3.778 | checked true false
+forced none light chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 2d64ec 5.066 | pressed 2c62e7 5.239 | arrow key 2c62e7 5.239 | checked true false
+forced none light chosen Coral seed #F0553C | rest f0553c 3.460 | hover df5039 3.930 | pressed da4e38 4.095 | arrow key da4e38 4.095 | checked true false
+forced none light chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 8148ec 5.158 | pressed 7e47e7 5.327 | arrow key 7e47e7 5.327 | checked true false
+forced none dark chosen Green seed #63A002 | rest 63a002 3.201 | hover 6da513 2.982 | pressed 70a718 2.905 | arrow key 70a718 2.905 | checked true false
+forced none dark chosen Blue seed #2F6BFF | rest 2f6bff 4.499 | hover 3d74fd 4.106 | pressed 4177fc 3.985 | arrow key 4177fc 3.985 | checked true false
+forced none dark chosen Coral seed #F0553C | rest f0553c 3.460 | hover f06049 3.244 | pressed f0634c 3.185 | arrow key f0634c 3.185 | checked true false
+forced none dark chosen Violet seed #8A4DFF | rest 8a4dff 4.579 | hover 9159fd 4.157 | pressed 935cfc 4.056 | arrow key 935cfc 4.056 | checked true false

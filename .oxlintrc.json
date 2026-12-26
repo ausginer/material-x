@@ -2,6 +2,11 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": ["./.oxlintrc.migrated.json"],
   "plugins": ["typescript", "unicorn", "import"],
+  // The repository's own rules (`repo:RD-209`). A package's configuration
+  // extends this file and so loads them too. oxlint matches an override's
+  // `files` from the directory of the configuration that it runs with, so a
+  // rule for one package's folders is in that package's `.oxlintrc.json`.
+  "jsPlugins": ["./packages/oxlint-plugin/src/index.ts"],
   "categories": {
     "correctness": "off"
   },
@@ -90,7 +95,7 @@
   "overrides": [
     {
       // Custom rules. An `.astro` file's scripts are TypeScript, as
-      // `.scripts/oxlint-migrate.ts` says.
+      // `.scripts/dev/oxlint-migrate.ts` says.
       "files": ["**/*.{ts,tsx,mts,cts}", "**/*.astro"],
       "rules": {
         "max-params": "allow",
@@ -122,6 +127,14 @@
           "error",
           { "allowAsThisParameter": true }
         ]
+      }
+    },
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      // An ambient class's method has no implementation to decorate.
+      "excludeFiles": ["**/*.d.ts"],
+      "rules": {
+        "ydin/bind-overload": "error"
       }
     }
   ]

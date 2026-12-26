@@ -7,7 +7,6 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Selectable,
@@ -15,7 +14,6 @@ import type {
 } from '@ydinjs/core/traits/selectable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type ChipCoreProps,
   type ChipCoreTraits,
@@ -59,6 +57,9 @@ const FilterChipConstructor: Composed<
  * @csspart impl - The native toggle button: the chip's box and its focus
  * target.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the chip is activated. A disabled chip fires none.
  *   A `click` aimed at the element itself, such as the page's `click()`, is
  *   replaced unless a listener has cancelled it, so a capture listener above
@@ -68,13 +69,19 @@ const FilterChipConstructor: Composed<
  *   `selected`.
  * @event change - Fired after `input`.
  */
-@withParts($ripple)
 export default class FilterChip extends FilterChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useChipCore(this, filterChipTemplate, [filterStyles]);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useChipBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
+    useChipBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLSlotElement>('.icon')!,
+    );
 
     const innards = internals(this);
 

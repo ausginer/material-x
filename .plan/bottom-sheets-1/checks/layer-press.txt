@@ -1,0 +1,10 @@
+$ node .plan/bottom-sheets-1/probes/layer-press.ts
+chromium 158.0.8127.18
+  window: box 180 200 640 400; beside [click beside]; inside [click content]; none [click content]; scrim 173 173 173 [cancel, close]; closing [click behind]; overflow false
+  empty: box 180 200 640 400; beside [click beside]; inside [click content]; none [click behind]; scrim 173 173 173 [cancel, close]; closing [click behind, close]; overflow false
+firefox 159.0
+  window: box 180 200 640 400; beside [click beside]; inside [click content]; none [click content]; scrim 173 173 173 [cancel, click s, close]; closing [click behind]; overflow false
+  empty: box 180 200 640 400; beside [click beside]; inside [click content]; none [click behind]; scrim 173 173 173 [cancel, close]; closing [click behind]; overflow false
+webkit 27.2
+  window: box 180 200 640 400; beside [click beside]; inside [click content]; none [click content]; scrim 173 173 173 [cancel, click s, close]; closing [click behind]; overflow false
+  empty: box 180 200 640 400; beside [click beside]; inside [click content]; none [click behind]; scrim 173 173 173 [cancel, click s, close]; closing [click behind]; overflow false

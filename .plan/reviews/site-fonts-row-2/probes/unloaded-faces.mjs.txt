@@ -1,0 +1,19 @@
+// SITE=<packages/site, built> N=<loads> node unloaded-faces.mjs: WebKit, a fresh browser for each load, HTML cut after 16, 760 or 19200 bytes for 500 ms.
+// When the six faces are not loaded 0.5 s after waitForFonts, reads them 2 s later and again after a screenshot.
+const { SITE, N='150' } = process.env; process.env.SITE_ENGINE='webkit'; process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY='1';
+const { serveSite } = await import(SITE+'/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage, waitForFonts } = await import(SITE+'/tests/support/site.ts');
+const read=(p)=>p.evaluate(()=>[...document.fonts].filter(f=>f.status==='loaded').length+' of '+document.fonts.size);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms)); const start=Date.now(); let n=0, odd=0;
+for(; n<Number(N) && Date.now()-start<500000; n++){
+  const cut=[16,760,19200][n%3], b=await launchBrowser();
+  const s=await serveSite(DIST,undefined,{maxAge:600,splitPage:()=>[cut],pause:(p)=>p===0?wait(500):Promise.resolve()});
+  const p=await openPage(b,{viewport:{width:1280,height:900}});
+  await p.clock.install({time:0}); await p.clock.pauseAt(1000);
+  await p.goto(s.url,{waitUntil:'commit'}); await waitForFonts(p);
+  const a=[]; for(let i=0;i<4;i++){a.push(await read(p)); await wait(150);}
+  if(a.at(-1).split(' ')[0]!=='6'){ odd++; await wait(2000); const c=await read(p); await p.screenshot(); const d=[]; for(let i=0;i<5;i++){d.push(await read(p)); await wait(200);} console.log('ODD load',n,'cut',cut,'reads',a.join(', '),'| 2 s later',c,'| after a screenshot',d.join(', ')); }
+  else if(a[0]!==a.at(-1)) console.log('late load',n,'cut',cut,a.join(', '));
+  await b.close(); await s.close();
+}
+console.log('loads',n,'odd',odd);

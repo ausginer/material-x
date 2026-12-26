@@ -3,10 +3,13 @@
  * The site's code card (`repo:RD-173` property 4): one snippet, or a tab
  * for each, with one copy button. The first tab is selected in the HTML, so
  * its panel shows before any script. A snippet with markup is also rendered,
- * from the same text, in the card's _Renders_ well.
+ * from the same text, in the card's preview (`repo:RD-250`).
  */
 import '../styles/code-card.styles.css';
-import { snippetText, type Snippet } from './snippets.ts';
+import '../styles/code.styles.css';
+import '../styles/dot-grid.styles.css';
+import { highlightSnippet } from './highlight.ts';
+import type { Snippet } from './snippets.ts';
 
 type Props = {
   /** What the tabs choose, which names them. A card with one snippet has none. */
@@ -15,6 +18,7 @@ type Props = {
 };
 
 const { label, snippets } = Astro.props;
+const codes = await Promise.all(snippets.map(highlightSnippet));
 const rendered = snippets.find(({ markup }) => markup !== undefined);
 ---
 
@@ -30,10 +34,10 @@ const rendered = snippets.find(({ markup }) => markup !== undefined);
           </mx-tab>{' '}
         </>
       ))}
-      {snippets.map((snippet) => (
+      {codes.map((code) => (
         <>
           <mx-tab-panel slot="panel">
-            <pre tabindex="0"><code>{snippetText(snippet)}</code></pre>
+            <pre tabindex="0"><code set:html={code} /></pre>
           </mx-tab-panel>{' '}
         </>
       ))}
@@ -41,7 +45,7 @@ const rendered = snippets.find(({ markup }) => markup !== undefined);
   ) : (
     <>
       <p class="code-label">{snippets[0]!.label}</p>
-      <pre tabindex="0"><code>{snippetText(snippets[0]!)}</code></pre>
+      <pre tabindex="0"><code set:html={codes[0]} /></pre>
     </>
   )}
   <p class="code-status" role="status"></p>
@@ -51,8 +55,8 @@ const rendered = snippets.find(({ markup }) => markup !== undefined);
     </mx-icon-button>
   </div>
   {rendered && (
-    <div class="code-renders">
-      <span>Renders</span>
+    <div class="code-preview dot-grid">
+      <span>Preview</span>
       <div class="code-well">
         <Fragment set:html={rendered.markup} />
       </div>

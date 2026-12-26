@@ -109,6 +109,7 @@ One organization project, `Work queue`, owned by `ausginer` and linked to `mater
 - **No milestones.** `Status` and the rank within it are the queue's only ordering. A release is an issue, ranked like any other item.
 - **Everything else on a card is the issue's own field,** shown and not copied: the title, labels, linked pull requests and _blocked by_. The project has no custom field other than `Status`: none for package, tier, release or priority.
 - **_Done_ follows the issue.** The project's built-in workflows set _Done_ when an item is closed and when a pull request is merged, and set _Queued_ when an item is reopened. Nobody sets _Done_ by hand. To finish an item, close its issue ([Closing](#closing)). The workflow that closes an issue when its card reaches _Done_ is off.
+- **The coordinator sets a status with `.scripts/coordinator.sh board`,** by the status's name, and the command adds an item that the board doesn't have. A unit starts with `.scripts/coordinator.sh start`, which creates its branch, writes the comment on each issue and sets _In progress_ (`repo:RD-229`).
 - **Items are added by hand.** Auto-add is off. An issue from another account, a `safari` issue or a `tokens-release` issue reaches the board only when the coordinator adds it after triage.
 - **An open pull request is an item too.** A unit's pull request goes on the board in _In progress_ when it opens. Its issue is in _In progress_ from the unit's start, which for a planned unit is its plan, before any pull request exists. A comment on the issue names the slot, branch and base, and a new comment names the new slot when the implementer takes the branch. A unit starts from an issue.
 
@@ -117,9 +118,9 @@ One organization project, `Work queue`, owned by `ausginer` and linked to `mater
 | Label | Meaning |
 | --- | --- |
 | `unregistered` | The observation isn't registered yet, and the architect owes that |
-| `pkg:core`, `pkg:material-x`, `pkg:drag`, `pkg:box-quad`, `pkg:tproc` | The package whose code changes |
-| `pkg:build-tools` | `vite-traits-plugin`, `vite-custom-element-assets` or `size-limit-preset-rolldown` |
-| `repo` | Repository-level: CI, the harness, the record tooling |
+| `pkg:<name>` | The package whose code changes. `gh label list` shows the packages that have a label |
+| `pkg:build-tools` | A build plugin or a development tool that has no label of its own |
+| `repo` | Repository-level: CI, the harness, the record tooling, the site |
 | `tier:A`, `tier:B`, `tier:C` | The tier of a finding that [`findings.md`](findings.md) governs, which the architect sets |
 
 - **No label states a tier,** except on a finding that [`findings.md`](findings.md) governs, where the label is the only copy of the tier. Elsewhere the tier is the record's, and the record re-tiers entries. A tier that matters for the order reaches the queue as the owner's order.
@@ -143,8 +144,7 @@ After a restart, the coordinator rebuilds its working summary from the queue and
 gh project list --owner ausginer                     # the Work queue project's number
 gh project item-list <number> --owner ausginer --limit 1000 --format json
 gh issue list --state open --limit 1000 --json number,title,labels
-gh pr list --state open --json number,title,headRefName,baseRefName
-git worktree list                                     # each slot's branch
+.scripts/coordinator.sh status                        # the open pull requests, and each slot's branch
 ```
 
 For each slot, read its branch's latest handoff or plan under `.plan/` or `packages/*/.plan/`.

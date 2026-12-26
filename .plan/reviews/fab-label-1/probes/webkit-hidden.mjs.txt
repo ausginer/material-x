@@ -1,0 +1,18 @@
+// What WebKit's inspector gives for a button that an ancestor hides from an
+// assistive technology. Run it from packages/material-x: node <file>.
+import { webkit } from 'playwright';
+const b = await webkit.launch();
+console.log('# webkit ' + b.version());
+const p = await b.newPage();
+const FRAMES = { plain: '', 'aria-hidden': 'aria-hidden="true"', inert: 'inert', 'visibility: hidden': 'style="visibility: hidden"', 'display: none': 'style="display: none"' };
+const s = p._connection.toImpl(p).delegate._session;
+for (const [k, a] of Object.entries(FRAMES)) {
+  await p.setContent('<div ' + a + '><button>Create <b>file</b></button></div>');
+  await s.send('DOM.getDocument');
+  const { result } = await s.send('Runtime.evaluate', { expression: 'document.querySelector("button")' });
+  const { nodeId } = await s.send('DOM.requestNode', { objectId: result.objectId });
+  const { properties } = await s.send('DOM.getAccessibilityPropertiesForNode', { nodeId });
+  const { exists, ignored, ignoredByDefault, hidden, role, label } = properties;
+  console.log(k.padEnd(20), JSON.stringify({ exists, ignored, ignoredByDefault, hidden, role, label }));
+}
+await b.close();

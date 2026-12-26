@@ -1,0 +1,75 @@
+Unit 3's readings, on repo/oxlint-plugin-1 on 2026-12-22, with oxlint 1.93.0
+and ESLint 10.14.0.
+
+== The move: ESLint at cd8ac593c against the plugin
+
+probes/lint-move.ts.txt holds every method of RD-136 property 11, calls and
+reads that the rule accepts, and RD-150's cases S1 to S13. It was copied to ten
+paths, and each package's lint and the root's ran over the whole tree, once
+with ESLint's no-restricted-syntax and once with the plugin. The columns are
+the reports of the two rules and the files read. Every report has the same
+file, line, column and message start in both runs.
+
+                               reports        files
+                               ESLint plugin  ESLint plugin
+the root                       16     16      75     75
+box-quad                       0      0       14     14
+core                           8      8       75     75
+drag                           8      8       113    113
+macros                         0      0       28     28
+material-x                     76     76      597    597
+mutator                        0      0       18     18
+site                           8      8       144    144
+size-limit-preset-rolldown     0      0       3      3
+tproc                          0      0       43     43
+vite-custom-element-assets     0      0       18     18
+vite-traits-plugin             0      0       36     51
+
+The ten paths, with the lines that report in each:
+  material-x/src/button/zz-witness.ts                  nodes 3-19 and 22, overloads
+  material-x/src/button/styles/zz-witness/other.ts     nodes 3-19 and 22, overloads
+  material-x/src/button/styles/zz-witness/tokens.ts    overloads
+  material-x/src/button/zz-witness.stories.tsx         overloads
+  material-x/tests, core/src, drag/src, site/src,
+  .scripts (.ts and .mts)                              overloads
+  overloads: 40, 44, 49, 53, 58, 62, 70, 97 (S1 to S6, S8 and S13)
+
+The 15 more files of vite-traits-plugin are its tests/fixtures, which its
+ESLint configuration ignores and its oxlint configuration reads. None reports.
+
+RD-150's witness: with @bind removed from Gesture's raise, drag's just lint
+fails with ydin(bind-overload).
+
+== The plan's list
+
+eslint-plugin-oxlint: eslint.config.ts loads and lints. The plugin skips a rule
+  that isn't in its own list.
+oxlint-migrate: writes .oxlintrc.migrated.json without a change.
+An override of a JS plugin's rule, and the plugin's path, in a package: the
+  path resolves from the file that states it. An override's files are matched
+  from the directory of the configuration that oxlint runs with, so
+  "packages/material-x/src/**" in the root's file matches nothing in a run that
+  uses material-x's file, from the package or from the root.
+An editor: oxlint --lsp on the repository gives ydin(no-added-nodes) and
+  ydin(bind-overload) for an open file of material-x, and ydin(bind-overload)
+  for one of drag and one of .scripts.
+
+== The rules that are off, turned on for core/src and material-x/src
+
+host-first 21, no-use-this 7, no-mutation-observer 11, as checks/lint.txt.
+no-alias 24: the 23 places of checks/lint.txt, and
+  material-x/src/toolbar/styles/color/tokens.ts:57, in a styles folder, which
+  that reading left out.
+
+== Mutations of the unit, each run with the package's tests
+
+ydin/bind-overload off in the root's file                5 rows fail
+ydin/no-added-nodes off in material-x's file             1 row fails
+tokens.ts not excluded in material-x's file              1 row fails
+no-alias counts a let                                    1 row fails
+no-alias counts a module's constant                      1 row fails
+
+After the feature proof's reviewer-2, with the package's 30 rows:
+the overload rule's override loses .mts                  1 row fails
+the overload rule's override loses .cts                  1 row fails
+the overload rule's override reads .d.ts                 1 row fails

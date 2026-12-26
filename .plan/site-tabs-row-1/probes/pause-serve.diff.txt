@@ -1,0 +1,10 @@
+--- a/packages/site/tests/support/serve.ts
++++ b/serve.ts
+@@ -97,7 +97,7 @@
+ 
+         const text = body.toString('utf8');
+         const html = isWithoutExpect
+-          ? text.replace(/<link rel="expect"[^>]*>/u, '')
++          ? text.replace(/<link rel="expect"[^>]*>/u, '').replace(process.env.RULE === 'off' ? '@media screen and (scripting:enabled){.section-bar{opacity:0}}' : '\0', '')
+           : text;
+         let start = 0;

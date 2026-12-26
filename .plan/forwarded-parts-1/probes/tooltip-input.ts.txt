@@ -1,0 +1,301 @@
+// What a person meets at a tooltip whose anchor a page's own element forwards,
+// beside the same tooltip that has the anchor itself: whether it opens, where,
+// and whether it closes, by a mouse, the keyboard, a touch and show().
+//
+// node tooltip-input.ts <packages> <chromium|firefox|webkit>
+// Build the packages first. A held touch is Chromium's only, through its protocol.
+import { chromium, firefox, webkit, type Page } from 'playwright';
+import { buildPage, wrap } from './page.ts';
+
+const [PACKAGES, ENGINE] = process.argv.slice(2) as [
+  string,
+  'chromium' | 'firefox' | 'webkit',
+];
+const engine = { chromium, firefox, webkit }[ENGINE];
+
+const TEXT = '<span slot="supporting-text">Tip</span>';
+const ACTION = '<button slot="action" id="act">Act</button>';
+const BUTTON =
+  '<button id="b" onclick="window.clicks = (window.clicks ?? 0) + 1">Button</button>';
+const SELECT =
+  '<mx-select id="b" aria-label="S"><mx-option value="1" selected>One</mx-option><mx-option value="2">Two</mx-option></mx-select>';
+const KINDS: ReadonlyArray<readonly [string, string, string, string]> = [
+  ['plain', 'mx-tooltip', '', TEXT],
+  ['rich', 'mx-rich-tooltip', '', TEXT + ACTION],
+  ['persistent', 'mx-rich-tooltip', 'persistent', TEXT + ACTION],
+];
+const FRAME = 'display: block; padding: 150px 300px';
+
+const page = (
+  tag: string,
+  attrs: string,
+  parts: string,
+  forwarded: boolean,
+  anchor: string,
+) =>
+  '<style>#w, #f { ' +
+  FRAME +
+  ' }</style><button id="first">First</button>' +
+  (forwarded
+    ? wrap(
+        '<' + tag + ' ' + attrs + '><slot></slot>' + parts + '</' + tag + '>',
+        anchor,
+      )
+    : wrap(
+        '<' + tag + ' ' + attrs + '>' + anchor + parts + '</' + tag + '>',
+        '',
+      )) +
+  '<button id="last" style="position: fixed; inset: auto 0 0 auto">Last</button>';
+
+// The tooltip has its anchor itself, and the wrapper forwards the action.
+const wrapAction = (tag: string, attrs: string, anchor: string) =>
+  '<style>#w { ' +
+  FRAME +
+  ' }</style><button id="first">First</button>' +
+  wrap(
+    '<' +
+      tag +
+      ' ' +
+      attrs +
+      '>' +
+      anchor +
+      TEXT +
+      '<slot name="act" slot="action"></slot></' +
+      tag +
+      '>',
+    ACTION.replace('slot="action"', 'slot="act"'),
+  );
+
+const FIND =
+  "const W = document.getElementById('w'); const T = W.shadowRoot.querySelector('mx-tooltip, mx-rich-tooltip'); const B = document.getElementById('b') ?? W.shadowRoot.getElementById('b');";
+const read = async (p: Page) =>
+  p.evaluate(
+    '(() => {' +
+      FIND +
+      `
+      const P = T.shadowRoot.querySelector('[popover]');
+      const open = P.matches(':popover-open');
+      const a = B.getBoundingClientRect(), t = P.getBoundingClientRect();
+      // The popover's untransformed box: the opening scales it from its centre.
+      const x = t.x + t.width / 2 - (a.x + a.width / 2);
+      return open ? 'open, ' + Math.round(x) + 'px from the centre, ' + (t.y >= a.bottom ? Math.round(t.y - a.bottom) + 'px below' : Math.round(a.y - t.bottom) + 'px above') : 'closed';
+    })()`,
+  );
+const focus = (p: Page) =>
+  p.evaluate(
+    '(() => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a?.id || a?.localName; })()',
+  );
+
+type Step = (p: Page, at: readonly [number, number]) => Promise<string>;
+const STEPS: ReadonlyArray<readonly [string, Step]> = [
+  [
+    'hover',
+    async (p, at) => {
+      await p.mouse.move(...at);
+      await p.waitForTimeout(900);
+      const shown = await read(p);
+      await p.mouse.move(2, 400);
+      await p.waitForTimeout(2300);
+      return shown + '; 2.3 s after the pointer left: ' + (await read(p));
+    },
+  ],
+  [
+    'Tab to the anchor, Escape',
+    async (p) => {
+      await p.locator('#first').focus();
+      await p.keyboard.press(ENGINE === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await p.waitForTimeout(600);
+      const shown = await read(p);
+      const at = await focus(p);
+      await p.keyboard.press('Escape');
+      await p.waitForTimeout(100);
+      return shown + ', focus on ' + at + '; after Escape: ' + (await read(p));
+    },
+  ],
+  [
+    'quick mouse click',
+    async (p, at) => {
+      await p.mouse.move(...at);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.waitForTimeout(900);
+      return read(p);
+    },
+  ],
+  [
+    'mouse held for 600 ms',
+    async (p, at) => {
+      await p.mouse.move(...at);
+      await p.mouse.down();
+      await p.waitForTimeout(600);
+      const shown = await read(p);
+      await p.mouse.up();
+      await p.waitForTimeout(600);
+      return shown + '; after the release: ' + (await read(p));
+    },
+  ],
+  [
+    'two mouse clicks, 700 ms apart',
+    async (p, at) => {
+      await p.mouse.move(...at);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.waitForTimeout(700);
+      const first = await read(p);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.waitForTimeout(700);
+      return first + '; ' + (await read(p));
+    },
+  ],
+  [
+    'tap',
+    async (p, at) => {
+      await p.touchscreen.tap(...at);
+      await p.waitForTimeout(900);
+      return (
+        (await read(p)) + ', clicks ' + (await p.evaluate('window.clicks ?? 0'))
+      );
+    },
+  ],
+  [
+    'touch held for 900 ms',
+    async (p, [x, y]) => {
+      if (ENGINE !== 'chromium') return 'not read';
+      const s = await p.context().newCDPSession(p);
+      await s.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ x, y }],
+      });
+      await p.waitForTimeout(900);
+      const shown = await read(p);
+      await s.send('Input.dispatchTouchEvent', {
+        type: 'touchEnd',
+        touchPoints: [],
+      });
+      await p.waitForTimeout(400);
+      return (
+        shown +
+        '; after the release: ' +
+        (await read(p)) +
+        ', clicks ' +
+        (await p.evaluate('window.clicks ?? 0'))
+      );
+    },
+  ],
+  [
+    'show()',
+    async (p) => {
+      await p.evaluate('(() => {' + FIND + 'T.show(); })()');
+      await p.waitForTimeout(700);
+      return read(p);
+    },
+  ],
+];
+const CLOSE_IN_ACTION: Step = async (p) => {
+  await p.evaluate(
+    '(() => {' +
+      FIND +
+      "T.show(); (document.getElementById('act') ?? W.shadowRoot.getElementById('act')).focus(); })()",
+  );
+  await p.waitForTimeout(300);
+  const before = await focus(p);
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(500);
+  return (
+    'focus on ' +
+    before +
+    '; after Escape: ' +
+    (await read(p)) +
+    ', focus on ' +
+    (await focus(p))
+  );
+};
+const OPEN_LIST: Step = async (p, at) => {
+  await p.mouse.move(...at);
+  await p.mouse.down();
+  await p.mouse.up();
+  await p.waitForTimeout(900);
+  await p.mouse.move(2, 400);
+  await p.waitForTimeout(300);
+  await p.mouse.move(...at);
+  await p.waitForTimeout(700);
+  return (
+    'list ' +
+    (await p.evaluate(
+      '(() => {' +
+        FIND +
+        "return B.matches(':state(open)') ? 'open' : 'closed'; })()",
+    )) +
+    ', tooltip ' +
+    (await read(p))
+  );
+};
+
+const browser = await engine.launch();
+console.log('# ' + ENGINE + ' ' + browser.version());
+const run = async (
+  label: string,
+  step: Step,
+  args: readonly [string, string, string, string],
+  modes = ['direct', 'forwarded'],
+) => {
+  for (const mode of modes) {
+    const [tag, attrs, parts, anchor] = args;
+    const forwarded = mode === 'forwarded';
+    const { url, remove } = await buildPage(
+      PACKAGES,
+      [
+        'tooltip/tooltip',
+        'tooltip/rich-tooltip',
+        'select/select',
+        'select/option',
+      ],
+      mode === 'action'
+        ? wrapAction(tag, attrs, anchor)
+        : page(tag, attrs, parts, forwarded, anchor),
+    );
+    const context = await browser.newContext({
+      hasTouch: /tap|touch/.test(label),
+      viewport: { width: 900, height: 600 },
+    });
+    const p = await context.newPage();
+    p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+    await p.goto(url);
+    await p.waitForFunction('window.__done');
+    const at = (await p.evaluate(
+      '(() => {' +
+        FIND +
+        'const r = B.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()',
+    )) as [number, number];
+    let result: string;
+    try {
+      result = await step(p, at);
+    } catch (error) {
+      result = 'error: ' + String(error).split('\n')[0];
+    }
+    console.log('  ' + label.padEnd(34) + mode.padEnd(11) + result);
+    await context.close();
+    await remove();
+  }
+};
+for (const [kind, tag, attrs, parts] of KINDS) {
+  console.log('\n## ' + kind);
+  for (const [label, step] of STEPS)
+    await run(label, step, [tag, attrs, parts, BUTTON]);
+  if (kind !== 'plain')
+    await run(
+      'Escape with focus in the action',
+      CLOSE_IN_ACTION,
+      [tag, attrs, parts, BUTTON],
+      ['direct', 'forwarded', 'action'],
+    );
+}
+console.log('\n## plain, around an mx-select');
+await run('hover while the list is open', OPEN_LIST, [
+  'mx-tooltip',
+  '',
+  TEXT,
+  SELECT,
+]);
+await browser.close();

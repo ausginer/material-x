@@ -1,0 +1,16 @@
+// Loads of the Extended FABs page at #variants with nothing held, in Chromium, several at a time.
+// node loads.ts <dist> <loads> <at a time>
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/d/packages/site/tests/support/serve.ts';
+const playwright: any = createRequire('/workspaces/worktrees/d/packages/site/package.json')('playwright');
+const [, , dist, loads, width] = process.argv as string[];
+const site = await serveSite(dist!); const browser = await playwright.chromium.launch({ channel: 'chromium' });
+let next = 0, narrow = 0, wrong = 0;
+await Promise.all(Array.from({ length: Number(width) }, async () => { while (next++ < Number(loads)) {
+  const page = await (await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } })).newPage();
+  await page.goto(site.url + 'components/extended-fab/#variants'); await page.waitForFunction(() => customElements.get('mx-fab') && !document.documentElement.hasAttribute('data-fonts'));
+  const w = await page.evaluate(() => [...document.querySelectorAll('.entry-row .variant-instance')].map((e) => e.getBoundingClientRect().width));
+  if (w[2] < 56) narrow++; if (JSON.stringify(w) !== '[176,176,72]') wrong++;
+  await page.context().close(); } }));
+console.log('chromium, ' + dist!.split('/').at(-1) + ': ' + loads + ' loads, ' + width + ' at a time: narrow Down ' + narrow + ', any other box than 176, 176, 72 ' + wrong);
+await browser.close(); await site.close();

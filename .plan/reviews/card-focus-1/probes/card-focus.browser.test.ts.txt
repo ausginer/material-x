@@ -1,0 +1,58 @@
+// Probe of the feature proof of #972: what FocusForwarding did, focus() on the card's native element (trait), against the card's focus() at the head (host).
+// Run: copy to packages/material-x/tests/fp-card-focus.browser.test.ts and, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/fp-card-focus.browser.test.ts
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import { nextFrame } from './browser.ts';
+
+const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const rows: string[] = [];
+const native = (host: HTMLElement) => host.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const byId = (id: string) => document.querySelector<HTMLElement>('#' + id)!;
+const settle = async () => { await nextFrame(); await nextFrame(); };
+const active = (host: HTMLElement) => (host.shadowRoot!.activeElement === native(host) ? 'native' : document.activeElement?.id || document.activeElement?.localName);
+
+async function make(tag: string, content: string, style = ''): Promise<HTMLElement> {
+  document.body.innerHTML = '<button id="before">Before</button><' + tag + ' id="host" href="#x" style="' + style + '">' + content + '</' + tag + '><div style="block-size: 4000px"></div>';
+  scrollTo(0, 0);
+  await settle();
+  byId('host').addEventListener('click', (event) => event.preventDefault());
+  return byId('host');
+}
+
+async function compare(label: string, tag: string, content: string, style: string, prepare: (host: HTMLElement) => Promise<void> | void, options?: FocusOptions) {
+  const read: string[] = [];
+  for (const way of ['trait', 'host'] as const) {
+    const host = await make(tag, content, style);
+    await prepare(host);
+    await settle();
+    const from = active(host);
+    if (way === 'trait') native(host).focus(options);
+    else host.focus(options);
+    await settle();
+    read.push(from + ' -> ' + active(host) + ', visible ' + native(host).matches(':focus-visible') + ', scrollY ' + Math.round(scrollY));
+  }
+  rows.push((read[0] === read[1] ? 'SAME ' : 'DIFF ') + tag + ', ' + label + ', ' + JSON.stringify(options ?? null) + ': ' + (read[0] === read[1] ? read[0] : 'trait ' + read[0] + ' | host ' + read[1]));
+}
+
+it('reads', async () => {
+  for (const tag of ['mx-button-card', 'mx-link-card']) {
+    for (const options of [undefined, { preventScroll: true }, { focusVisible: true } as FocusOptions, { focusVisible: false } as FocusOptions]) {
+      await compare('focused, then scrolled away', tag, 'Label', '', async (host) => { native(host).focus({ preventScroll: true }); scrollTo(0, 2000); await settle(); }, options);
+      await compare('focused by a click', tag, 'Label', '', async (host) => { await userEvent.click(native(host)); }, options);
+    }
+    await compare('focus on a slotted tabindex=-1 heading', tag, '<h3 id="in" tabindex="-1">Title</h3>', '', () => byId('in').focus());
+    await compare('Tab twice, with a slotted scroll container', tag, '<div id="in" style="block-size: 40px; overflow: auto"><div style="block-size: 300px">Long</div></div>', '', async () => { byId('before').focus(); await userEvent.keyboard(TAB); await userEvent.keyboard(TAB); });
+    await compare('page display: contents', tag, 'Label', 'display: contents', () => byId('before').focus());
+    let host = await make(tag, 'Label', 'display: contents');
+    byId('before').focus();
+    await userEvent.keyboard(TAB);
+    const tab = active(host);
+    host = await make(tag, 'Label', 'display: contents');
+    await userEvent.click(native(host));
+    rows.push('READ ' + tag + ', page display: contents: Tab -> ' + tab + ', a press -> ' + active(host));
+  }
+}, 120_000);
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });

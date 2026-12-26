@@ -1,0 +1,115 @@
+/**
+ * The split button's presses, its focus() and the page's other ways to focus it.
+ * Run from packages/material-x/tests/.
+ */
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/split-button.ts';
+import '../src/list/list.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { nextFrame } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+
+const rows: string[] = [];
+const box = (h: Element, s: string) =>
+  h.shadowRoot!.querySelector(s)!.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+const press = async (x: number, y: number) => {
+  await commands.pointerPress(x, y);
+  await commands.pointerRelease();
+  await nextFrame();
+};
+const active = () => {
+  let a = document.activeElement!;
+  const names = [a.id || a.localName];
+  while (a.shadowRoot?.activeElement) {
+    a = a.shadowRoot.activeElement;
+    names.push(a.className || a.localName);
+  }
+  return names.join('>');
+};
+const SPLIT = (attrs = '') => '<mx-split-button secondarylabel="More" ' + attrs + '>Send</mx-split-button>';
+
+it('probe', { timeout: 120000 }, async () => {
+  for (const [name, outer, own] of [
+    ['none on the host', '', 'style="pointer-events:none"'],
+    ['none on an ancestor', 'pointer-events:none', ''],
+    ['none on an ancestor, auto on the host', 'pointer-events:none', 'style="pointer-events:auto"'],
+    ['no rule of the page', '', ''],
+  ] as const) {
+    document.body.innerHTML = '<button id="before">b</button><div style="' + outer + '">' + SPLIT(own) + '</div>';
+    await nextFrame();
+    const h = document.querySelector('mx-split-button')!;
+    let events: string[] = [];
+    for (const t of ['pointerdown', 'click', 'secondaryaction']) h.addEventListener(t, () => events.push(t));
+    const l = box(h, '.lead');
+    const t = box(h, '.tail');
+    const y = l.top + l.height / 2;
+    for (const [place, x] of [['leading', l.left + l.width / 2], ['trailing', t.left + t.width / 2], ['gap', (l.right + t.left) / 2], ['beside', t.right + 20]] as const) {
+      document.querySelector<HTMLElement>('#before')!.focus();
+      events = [];
+      await press(x, y);
+      rows.push('P ' + name + ', ' + place + ': events=[' + events + '] active=' + active());
+    }
+  }
+  {
+    document.body.innerHTML = '<mx-list><mx-list-button-item>Item' + SPLIT('slot="actions"') + '</mx-list-button-item></mx-list>';
+    await nextFrame();
+    const item = document.querySelector('mx-list-button-item')!;
+    const h = document.querySelector('mx-split-button')!;
+    const events: string[] = [];
+    item.addEventListener('click', (e) => events.push((e.target as Element).localName));
+    const l = box(h, '.lead');
+    const t = box(h, '.tail');
+    await press((l.right + t.left) / 2, l.top + l.height / 2);
+    rows.push('I gap in a list item: click targets=[' + events + '] active=' + active());
+  }
+  {
+    document.body.innerHTML = '<button id="before">b</button>' + SPLIT();
+    await nextFrame();
+    const h = document.querySelector('mx-split-button')!;
+    h.focus();
+    rows.push('F focus(): ' + active());
+    document.querySelector<HTMLElement>('#before')!.focus();
+    await userEvent.keyboard(TAB);
+    rows.push('F Tab: ' + active() + ' host :focus=' + h.matches(':focus') + ' :focus-within=' + h.matches(':focus-within') + ' state=' + h.matches(':state(focus-visible)'));
+  }
+  {
+    document.body.innerHTML = '<dialog>' + SPLIT() + '<button id="second">x</button></dialog>';
+    await nextFrame();
+    document.querySelector('dialog')!.showModal();
+    rows.push('M showModal(), split button first: ' + active());
+    document.querySelector('dialog')!.close();
+    document.body.innerHTML = '<dialog><button id="first">x</button>' + SPLIT('autofocus') + '</dialog>';
+    await nextFrame();
+    document.querySelector('dialog')!.showModal();
+    rows.push('M showModal(), autofocus on the split button: ' + active());
+    document.querySelector('dialog')!.close();
+    document.body.innerHTML = '<label for="s">Label</label>' + SPLIT('id="s"');
+    await nextFrame();
+    const r = document.querySelector('label')!.getBoundingClientRect();
+    await press(r.left + 5, r.top + r.height / 2);
+    rows.push('L press on its label: ' + active());
+  }
+  for (const item of ['mx-list-button-item', 'mx-list-link-item'])
+    for (const [name, outer, own] of [['none on the item', '', 'style="pointer-events:none"'], ['none on an ancestor', 'pointer-events:none', ''], ['no rule of the page', '', '']] as const)
+      for (const [content, child] of [['a native button', '<button slot="actions" id="act">Act</button>'], ['a span', '<span slot="actions" id="act">Text</span>'], ['a connected group, its gap', '<mx-connected-button-group slot="actions" id="act"><mx-button>A</mx-button><mx-button>B</mx-button></mx-connected-button-group>']] as const) {
+        document.body.innerHTML = '<div style="' + outer + '"><mx-list><' + item + ' ' + own + (item === 'mx-list-link-item' ? ' href="#"' : '') + '>Item' + child + '</' + item + '></mx-list></div>';
+        await nextFrame();
+        const h = document.querySelector(item)!;
+        const events: string[] = [];
+        h.addEventListener('click', (e) => { e.preventDefault(); events.push((e.target as Element).id || (e.target as Element).localName); });
+        const b = h.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+        await press(b.x + 20, b.y + b.height / 2);
+        events.push('/' + active() + '/');
+        const act = document.querySelector('#act')!;
+        const a = act.getBoundingClientRect();
+        const [g1, g2] = [...act.querySelectorAll('mx-button')].map((c) => c.shadowRoot!.querySelector('.host')!.getBoundingClientRect());
+        (document.activeElement as HTMLElement).blur();
+        await press(g1 ? (g1.right + g2!.left) / 2 : a.x + a.width / 2, a.y + a.height / 2);
+        rows.push('A ' + item + ', ' + name + ', ' + content + ': item, then action: [' + events + '] active=' + active());
+      }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

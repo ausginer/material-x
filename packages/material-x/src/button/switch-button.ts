@@ -2,9 +2,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type ButtonColor,
   type ButtonCoreProps,
@@ -75,6 +73,9 @@ const SwitchButtonConstructor: Composed<
  * @csspart impl - Internal native button with the switch role: the visual
  * container and the focus target.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.
@@ -94,9 +95,9 @@ const SwitchButtonConstructor: Composed<
  * is controlled: activation doesn't change `checked`.
  * @event change - Fired after `input` when the switch is activated.
  */
-@withParts($ripple)
 export default class SwitchButton extends SwitchButtonConstructor {
   static override formAssociated = true;
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
 
   constructor() {
     super();

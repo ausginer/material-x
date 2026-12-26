@@ -1,0 +1,51 @@
+import { mkdtemp, writeFile, mkdir, rm, readFile, symlink } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { rolldown, watch } from 'rolldown';
+import { createServer, build as vb } from 'vite';
+import { constructHTMLTemplate } from '../src/index.ts';
+const HOST = "import template from './host.tpl.html';\nexport { template };\n";
+const root = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const mk = async (files: Record<string,string>) => { const d = await mkdtemp(join(root,'c-')); for (const [f,t] of Object.entries({ 'host.ts': HOST, ...files })) { await mkdir(dirname(join(d,f)),{recursive:true}); await writeFile(join(d,f),t);} return d; };
+const mark = (c: string) => /innerHTML = (".*?");/.exec(c)?.[1] ?? c;
+const one = async (name: string, files: Record<string,string>) => { const d = await mk(files); try { const b = await rolldown({ input: join(d,'host.ts'), plugins: [constructHTMLTemplate()], logLevel: 'silent' }); const o = await b.generate({}); console.log(name, '=>', mark(o.output[0].code)); } catch (e: any) { console.log(name, '=> FAIL', String(e.errors?.[0]?.message ?? e.message).replaceAll(d,'<d>').split('\n')[0]); } };
+const A = { 'a.tpl.html': '<i></i>\n' };
+await one('no ./', { ...A, 'host.tpl.html': '<p><!--#include "a.tpl.html"--></p>' });
+await one('uppercase', { ...A, 'host.tpl.html': '<p><!--#INCLUDE "./a.tpl.html"--></p>' });
+await one('newline in the comment', { ...A, 'host.tpl.html': '<p><!--#include\n "./a.tpl.html"--></p>' });
+await one('newline before -->', { ...A, 'host.tpl.html': '<p><!--#include "./a.tpl.html"\n--></p>' });
+await one('two paths', { ...A, 'host.tpl.html': '<p><!--#include "./a.tpl.html" "./b"--></p>' });
+await one('single quotes', { ...A, 'host.tpl.html': "<p><!--#include './a.tpl.html'--></p>" });
+await one('bare <!--#-->', { ...A, 'host.tpl.html': '<p><!--#--></p>' });
+await one('<!--#> with > inside', { ...A, 'host.tpl.html': '<p><!--#include "./a > b" x--></p>' });
+await one('leading space <!-- #include', { ...A, 'host.tpl.html': '<p><!-- #include "./a.tpl.html"--></p>' });
+await one('$ in the markup', { 'a.tpl.html': "<i title=\"$& $1 $$\"></i>", 'host.tpl.html': '<p><!--#include "./a.tpl.html"--></p>' });
+await one('malformed in an included file', { 'a.tpl.html': '<i><!--#ripple--></i>', 'host.tpl.html': '<p><!--#include "./a.tpl.html"--></p>' });
+await one('empty file', { 'a.tpl.html': '', 'host.tpl.html': '<p><!--#include "./a.tpl.html"--></p>' });
+await one('directory', { 'a/b.html': '', 'host.tpl.html': '<p><!--#include "./a"--></p>' });
+await one('cycle of three', { 'a.tpl.html': '<!--#include "./b.tpl.html"-->', 'b.tpl.html': '<!--#include "./c.tpl.html"-->', 'c.tpl.html': '<!--#include "./b.tpl.html"-->', 'host.tpl.html': '<!--#include "./a.tpl.html"-->' });
+await one('diamond', { 'a.tpl.html': '<a><!--#include "./c.tpl.html"--></a>', 'b.tpl.html': '<b><!--#include "./c.tpl.html"--></b>', 'c.tpl.html': '<i></i>', 'host.tpl.html': '<!--#include "./a.tpl.html"--><!--#include "./b.tpl.html"-->' });
+await one('two bad comments', { ...A, 'host.tpl.html': '<p><!--#x--><!--#y--></p>' });
+// vite build, lib
+{ const d = await mk({ ...A, 'host.tpl.html': '<p><!--#include "./gone.tpl.html"--></p>' }); try { await vb({ configFile:false, root:d, logLevel:'silent', plugins:[constructHTMLTemplate()], build:{ write:false, lib:{ entry: join(d,'host.ts'), formats:['es'] } } }); console.log('vite lib missing: built'); } catch (e:any) { console.log('vite lib missing => FAIL', String(e.message).replaceAll(d,'<d>').split('\n').slice(0,4).join(' / ')); } }
+const until = async (f: () => Promise<string>, want: (s: string) => boolean, ms = 6000) => { const t = Date.now(); let v = ''; while (Date.now()-t < ms) { v = await f().catch((e) => 'ERR ' + String(e.message).split('\n')[0]); if (want(v)) return 'ok ' + v; await new Promise(r=>setTimeout(r,100)); } return 'TIMEOUT ' + v; };
+// dev, hmr on, errors and recovery
+{ const d = await mk({ 'lib/b.tpl.html': '<b></b>', 'lib/a.tpl.html': '<i><!--#include "./b.tpl.html"--></i>', 'host.tpl.html': '<p><!--#include "./lib/a.tpl.html"--></p>' });
+  const s = await createServer({ root:d, configFile:false, logLevel:'silent', plugins:[constructHTMLTemplate()], server:{ middlewareMode:true, ws:false as never } });
+  const served = async () => { const c = s.environments.client; const h = await c.transformRequest('/host.ts'); const u = /from "([^"]+tpl\.html[^"]*)"/.exec(h!.code)![1]!; return mark((await c.transformRequest(u))!.code).replaceAll(d,'<d>'); };
+  console.log('dev start', await until(served, (v)=>v.includes('<b>')));
+  await writeFile(join(d,'lib/b.tpl.html'),'<b class=n></b>'); console.log('dev hmr nested', await until(served, (v)=>v.includes('class=n')));
+  await writeFile(join(d,'lib/b.tpl.html'),'<b><!--#oops--></b>'); console.log('dev broken', (await until(served, (v)=>v.startsWith('ERR'))).replaceAll(d,'<d>'));
+  await writeFile(join(d,'lib/b.tpl.html'),'<b class=fixed></b>'); console.log('dev fixed', (await until(served, (v)=>v.includes('fixed'))).replaceAll(d,'<d>'));
+  await rm(join(d,'lib/b.tpl.html')); console.log('dev deleted', (await until(served, (v)=>v.startsWith('ERR'))).replaceAll(d,'<d>'));
+  await writeFile(join(d,'lib/b.tpl.html'),'<b class=back></b>'); console.log('dev back', (await until(served, (v)=>v.includes('back'))).replaceAll(d,'<d>'));
+  await s.close(); }
+// watch mode, errors and recovery
+{ const d = await mk({ 'a.tpl.html': '<i></i>', 'host.tpl.html': '<p><!--#include "./a.tpl.html"--></p>' });
+  const w = watch({ input: join(d,'host.ts'), cwd:d, plugins:[constructHTMLTemplate()], logLevel:'silent', output:{ dir: join(d,'out') } });
+  let last = ''; w.on('event', (e:any)=>{ if (e.code==='ERROR') last='ERR '+e.error.message.replaceAll(d,'<d>').split('\n').at(-1); if (e.code==='BUNDLE_END') last='built'; });
+  const built = async () => mark(await readFile(join(d,'out/host.js'),'utf8'));
+  console.log('watch start', await until(built,(v)=>v.includes('<i>')));
+  await writeFile(join(d,'a.tpl.html'),'<!--#bad-->'); console.log('watch broken', await until(async()=>last,(v)=>v.startsWith('ERR')));
+  await writeFile(join(d,'a.tpl.html'),'<u></u>'); console.log('watch fixed', await until(built,(v)=>v.includes('<u>')));
+  await w.close(); }
+await rm(root,{recursive:true,force:true}); process.exit(0);

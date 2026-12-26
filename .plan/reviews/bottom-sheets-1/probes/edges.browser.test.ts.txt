@@ -1,0 +1,157 @@
+// #682's feature proof: the sheet's edge cases. Copy it to
+// packages/material-x/tests/bottom-sheet/ and run it with
+// `--reporter=default --silent=false`: each case prints its reading.
+import { afterEach, expect, it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { animations, boxOf, createSheet, finish, hasBox, open, WINDOW, type Sheet } from './bottom-sheet.fixtures.ts';
+const X = WINDOW.width / 2;
+const say = (name: string, value: unknown) => console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+const pressAt = async (s: Sheet) => { const { top, height } = s.handle.getBoundingClientRect(); const y = top + height / 2; await commands.pointerPress(X, y); return y; };
+function fileInput() { const i = document.createElement('input'); i.type = 'file'; return i; }
+
+it('A file input cancel', async () => {
+  const input = fileInput();
+  const s = await createSheet({ content: [input] });
+  const seen: unknown[] = [];
+  s.host.addEventListener('cancel', (e) => { seen.push([e.target === s.host ? 'host' : (e.target as Element).localName, e.cancelable, e.bubbles]); });
+  await open(s, true);
+  input.dispatchEvent(new Event('cancel', { bubbles: true }));
+  say('synthetic bubbling cancel of a slotted input', { seen, open: s.host.open });
+  if (server.browser === 'chromium') {
+    seen.length = 0;
+    await cdp().send('Page.setInterceptFileChooserDialog' as never, { enabled: true, cancel: true } as never).catch((e) => say('cdp', String(e)));
+    await userEvent.click(input);
+    await wait(500);
+    say('real file chooser canceled', { seen, open: s.host.open });
+    await cdp().send('Page.setInterceptFileChooserDialog' as never, { enabled: false } as never).catch(() => {});
+  }
+  expect(1).toBe(1);
+});
+
+it.each([[4, 12, 12], [4, 10, 16], [3, 14, 16], [6, 10, 8], [6, 12, 16], [10, 12, 16]])('B fling of %d moves of %dpx each %dms', async (n, px, ms) => {
+  const s = await createSheet();
+  await open(s, true);
+  const moves: [number, number][] = [];
+  const on = (e: PointerEvent) => { for (const c of (e.getCoalescedEvents?.() ?? [e])) void c; moves.push([e.timeStamp, e.clientY]); };
+  window.addEventListener('pointermove', on, true);
+  let up = 0; const onUp = (e: PointerEvent) => { up = e.timeStamp; };
+  window.addEventListener('pointerup', onUp, true);
+  const y = await pressAt(s);
+  let next = performance.now();
+  for (let i = 1; i <= n; i++) { await commands.pointerMove(X, y - i * px, 1); next += ms; await wait(Math.max(0, next - performance.now())); }
+  await commands.pointerRelease();
+  window.removeEventListener('pointermove', on, true); window.removeEventListener('pointerup', onUp, true);
+  const last = moves.at(-1)!;
+  const win = moves.filter(([t]) => last[0] - t <= 50);
+  const mean = (last[1] - win[0]![1]) / (last[0] - win[0]![0]);
+  await finish(s);
+  say('fling', { n, px, ms, moves: moves.length, span: Math.round(last[0] - moves[0]![0]), meanLast50: +mean.toFixed(2), rest: Math.round(up - last[0]), expanded: s.host.expanded });
+});
+
+it('C pointercancel', async () => {
+  for (const [d, exp] of [[-200, false], [-60, false], [300, false], [250, true]] as const) {
+    const s = await createSheet();
+    await open(s, true, exp);
+    let id = 0; s.handle.addEventListener('pointerdown', (e) => { id = e.pointerId; });
+    const y = await pressAt(s);
+    await commands.pointerMove(X, y + d, 4);
+    s.handle.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, composed: true, pointerId: id, isPrimary: true, pointerType: 'mouse' }));
+    await finish(s); await nextFrame();
+    say('pointercancel', { from: exp ? 'expanded' : 'collapsed', d, open: s.host.open, expanded: s.host.expanded, h: boxOf(s).height, events: s.events, cls: s.dialog.className });
+    await commands.pointerRelease(); s.host.remove(); s.opener.remove();
+  }
+});
+
+it('D upward fling from below half', async () => {
+  const s = await createSheet();
+  await open(s, true);
+  const y = await pressAt(s);
+  await commands.pointerMove(X, y + 300, 4);
+  await wait(200);
+  await commands.pointerMove(X, y + 220, 2);
+  await commands.pointerRelease();
+  await finish(s);
+  say('up fast from 300 to 220 below', { open: s.host.open, events: s.events });
+});
+
+it('E popover opening', async () => {
+  for (const modal of [true, false]) {
+    const s = await createSheet();
+    const p = document.createElement('div'); p.popover = 'manual'; document.body.append(p);
+    const r: unknown[] = [];
+    p.addEventListener('beforetoggle', () => { try { modal ? s.host.showModal() : s.host.show(); r.push('opened'); } catch (e) { r.push((e as Error).name); } r.push(s.host.open, s.dialog.inert); });
+    p.showPopover();
+    say('in the beforetoggle of a popover that opens', { modal, r });
+    p.remove(); s.host.remove(); s.opener.remove();
+  }
+});
+
+it('F initial, then requestClose, Escape', async () => {
+  const s = await createSheet();
+  s.host.show({ initial: true });
+  await nextFrame();
+  await userEvent.keyboard('{Escape}');
+  const afterEsc = s.host.open;
+  s.host.requestClose('x');
+  await wait(100);
+  say('initial', { afterEsc, open: s.host.open, rv: s.host.returnValue, events: s.events });
+});
+
+it('G close partway through the opening', async () => {
+  for (const modal of [true, false]) {
+    const s = await createSheet();
+    s.host.style.setProperty('--_spatial-duration', '2000ms'); s.host.style.setProperty('--_spatial-easing', 'linear');
+    modal ? s.host.showModal() : s.host.show();
+    await wait(700);
+    const before = boxOf(s).top; s.host.close(); const after = boxOf(s).top;
+    await wait(200); const later = boxOf(s).top;
+    await wait(1500);
+    say('close partway', { modal, before: Math.round(before), after: Math.round(after), later: Math.round(later), shown: s.layer.matches(':popover-open'), box: hasBox(s) });
+    s.host.remove(); s.opener.remove();
+  }
+});
+
+it('H expanded set in the close event', async () => {
+  const s = await createSheet();
+  await open(s, true);
+  s.host.addEventListener('close', () => { s.host.expanded = true; });
+  s.host.style.setProperty('--_spatial-duration', '600ms');
+  s.host.close();
+  const h: number[] = []; const t0 = performance.now();
+  while (performance.now() - t0 < 900) { h.push(Math.round(boxOf(s).height)); await nextFrame(); }
+  say('heights drawn while closing', { distinct: [...new Set(h)], shown: s.layer.matches(':popover-open') });
+});
+
+it('I moveBefore during a drag', async () => {
+  if (!('moveBefore' in Element.prototype)) { say('moveBefore during a drag', 'none'); return; }
+  const s = await createSheet();
+  const place = document.createElement('div'); document.body.append(place); place.getBoundingClientRect();
+  await open(s, true);
+  const y = await pressAt(s);
+  await commands.pointerMove(X, y - 100, 4);
+  const h1 = boxOf(s).height;
+  (place as any).moveBefore(s.host, null);
+  await commands.pointerMove(X, y - 200, 4);
+  const h2 = boxOf(s).height;
+  await commands.pointerRelease(); await finish(s); await wait(50);
+  say('moveBefore during a drag', { h1, h2, end: s.host.open && boxOf(s).height, expanded: s.host.expanded, cls: s.dialog.className, events: s.events });
+});
+
+it('J handle removed during a drag; hidden during a drag', async () => {
+  for (const how of ['handle', 'hidden'] as const) {
+    const s = await createSheet();
+    await open(s, true);
+    const y = await pressAt(s);
+    await commands.pointerMove(X, y - 200, 4);
+    if (how === 'handle') s.host.handle = false; else s.host.hidden = true;
+    await nextFrame();
+    await commands.pointerMove(X, y - 210, 2);
+    await commands.pointerRelease(); await finish(s);
+    s.host.hidden = false; await finish(s);
+    say('during a drag: ' + how, { open: s.host.open, h: boxOf(s).height, expanded: s.host.expanded, cls: s.dialog.className, events: s.events });
+    s.host.remove(); s.opener.remove();
+  }
+});

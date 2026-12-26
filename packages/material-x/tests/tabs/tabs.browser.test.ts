@@ -243,6 +243,65 @@ describe('mx-tabs selection', () => {
   });
 });
 
+describe.each(['tabs', 'link-tabs'] as const)(
+  'the scroll position of a scrollable mx-%s',
+  (kind) => {
+    const createBar = async (selected: number) => {
+      const { tabs, items } = await createTabs({
+        kind,
+        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
+        layout: 'scrollable',
+        width: 400,
+        selected,
+      });
+
+      return { tabs, bar: barOf(tabs), items };
+    };
+
+    it('should stay where the user scrolled the bar when the page hides and shows the selected tab', async () => {
+      const { bar, items } = await createBar(0);
+      select(items, items[15]!);
+      await nextFrame();
+      const revealed = bar.scrollLeft;
+      bar.scrollLeft = 0;
+
+      items[15]!.hidden = true;
+      await nextFrame();
+      const hidden = bar.scrollLeft;
+      items[15]!.hidden = false;
+      await nextFrame();
+
+      expect([revealed > 0, hidden, bar.scrollLeft]).toEqual([true, 0, 0]);
+    });
+
+    it('should stay where it is when the page appends a selected hidden tab and shows it in the same task', async () => {
+      const { tabs, bar, items } = await createBar(0);
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+      added.hidden = true;
+
+      items[0]!.toggleAttribute('selected', false);
+      tabs.append(added);
+      added.hidden = false;
+      await nextFrame();
+
+      expect(bar.scrollLeft).toBe(0);
+    });
+
+    it('should bring a tab into view that the page selects again', async () => {
+      const { bar, items } = await createBar(0);
+      select(items, items[15]!);
+      bar.scrollLeft = 0;
+
+      items[15]!.toggleAttribute('selected', false);
+      items[15]!.toggleAttribute('selected', true);
+      await nextFrame();
+
+      expect(bar.scrollLeft).toBeGreaterThan(0);
+    });
+  },
+);
+
 describe('mx-tabs panels', () => {
   it("should render only the selected tab's panel", async () => {
     const { panels } = await createTabs({
@@ -349,6 +408,26 @@ describe.each(['tabs', 'link-tabs'] as const)('mx-%s keys', (kind) => {
     await userEvent.keyboard(TAB);
 
     expect([first, document.activeElement]).toEqual([items[2], after]);
+  });
+
+  // Shift+Tab from after the tabs reaches the last tab stop among them, and
+  // focus that enters a tab takes the tab stop from every other one.
+  it('should be one tab stop after a tab joins it by the removal of its slot attribute', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 0 });
+    const joining = createTab(kind, 'Late');
+    joining.slot = 'none';
+    tabs.append(joining);
+    await nextFrame();
+    joining.removeAttribute('slot');
+    await slotChanged();
+    await nextFrame();
+    const after = document.createElement('button');
+    document.body.append(after);
+
+    after.focus();
+    await userEvent.keyboard(`{Shift>}${TAB}{/Shift}`);
+
+    expect(document.activeElement).toBe(items[0]);
   });
 
   it('should move focus with ArrowRight and wrap, and change no selection', async () => {

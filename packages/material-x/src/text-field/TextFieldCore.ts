@@ -1,11 +1,5 @@
 // oxlint-disable import/no-mutable-exports
-import {
-  Bool,
-  setAttribute,
-  Str,
-  type ConverterOf,
-} from '@ydinjs/core/attribute.js';
-import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   transfer,
   useAttributes,
@@ -16,7 +10,6 @@ import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import {
   ControlledElement,
   internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import {
@@ -45,6 +38,8 @@ import notchedOutlineStyles from '../core/animations/notched-outline/notched-out
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { readEdit } from '../core/utils/readEdit.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useValueRestore } from '../core/utils/useValueRestore.ts';
+import { useTextFieldARIA } from './hooks/useTextFieldARIA.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
 import textFieldCoreTemplate from './text-field-core.tpl.html' with { type: 'html' };
@@ -120,59 +115,6 @@ const TextFieldCoreConstructor: Composed<
   TextFieldCoreTraits
 > = compose(ControlledElement);
 
-const ARIA_PARAMS = {
-  'aria-labelledby': ['label'],
-  'aria-describedby': ['support', 'counter'],
-} as const;
-
-/** The id of a slot's container, which names or describes the input. */
-type TextFieldARIASlot = (typeof ARIA_PARAMS)[keyof typeof ARIA_PARAMS][number];
-
-function getFallback(
-  slots: ReadonlyArray<Readonly<{ id: string; slot: HTMLSlotElement }>>,
-): string | null {
-  const ids = slots.flatMap(({ id, slot }) =>
-    slot.assignedElements().length > 0 ? [id] : [],
-  );
-
-  return ids.length > 0 ? ids.join(' ') : null;
-}
-
-/**
- * Names and describes `input` by the elements of the `label`, `support` and
- * `counter` slots, by the ids of the slots' containers, while the host has no
- * `aria-labelledby` or `aria-describedby` of its own.
- */
-function useTextFieldARIA(
-  host: ControlledElement,
-  input: InputElement,
-  slots: Readonly<Record<TextFieldARIASlot, HTMLSlotElement>>,
-): void {
-  const ariaParams = Object.fromEntries(
-    Object.entries(ARIA_PARAMS).map(([attr, ids]) => [
-      attr,
-      ids.map((id) => ({ id, slot: slots[id] })),
-    ]),
-  );
-
-  useARIA(host, input, (name, value) =>
-    name in ariaParams && value == null
-      ? // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        getFallback(ariaParams[name as keyof typeof ARIA_PARAMS])
-      : value,
-  );
-
-  for (const [attr, slots] of Object.entries(ariaParams)) {
-    for (const { slot } of slots) {
-      slot.addEventListener('slotchange', () => {
-        if (host.getAttribute(attr) == null) {
-          setAttribute(input, attr, getFallback(slots));
-        }
-      });
-    }
-  }
-}
-
 export let input: (element: TextFieldCore) => InputElement;
 
 export class TextFieldCore extends TextFieldCoreConstructor {
@@ -190,7 +132,9 @@ export class TextFieldCore extends TextFieldCoreConstructor {
   constructor(template: HTMLTemplateElement, ...styles: CSSStyleSheet[]) {
     super();
 
-    const edit = readEdit(this);
+    const edit = readEdit(
+      this.shadowRoot?.querySelector<InputElement>('.input'),
+    );
     const root = useCore(
       this,
       [template, textFieldCoreTemplate],
@@ -199,12 +143,9 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       { delegatesFocus: true },
     );
 
-    const field = root.querySelector<InputElement>('.input')!;
-    const label = root.querySelector<HTMLLabelElement>('.label')!;
-
     const innards = internals(this);
 
-    this.#input = field;
+    this.#input = root.querySelector<InputElement>('.input')!;
 
     // The user's edit in a prerendered field is a value that the user entered:
     // it is dirty, and kept without an event.
@@ -212,10 +153,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       // The type is still the template's, so the write puts the caret at the
       // end of the value, where an `email` or a `number`, which gives no
       // selection, keeps it.
-      field.value = edit.value;
+      this.#input.value = edit.value;
 
       if (edit.selectionStart != null) {
-        field.setSelectionRange(
+        this.#input.setSelectionRange(
           edit.selectionStart,
           edit.selectionEnd,
           edit.selectionDirection!,
@@ -227,19 +168,19 @@ export class TextFieldCore extends TextFieldCoreConstructor {
 
     this.#sync();
 
-    useNameable(this, field);
+    useNameable(this, this.#input);
     // Its own `disabled` and a disabled fieldset's both call back here.
     useFormDisabled(this, (disabled) => {
-      field.disabled = disabled;
+      this.#input.disabled = disabled;
     });
-    useValidatable(this, field);
+    useValidatable(this, this.#input);
 
     useAttributes(this, {
-      inputmode: transfer(field, 'inputmode'),
-      readonly: transfer(field, 'readonly'),
+      inputmode: transfer(this.#input, 'inputmode'),
+      readonly: transfer(this.#input, 'readonly'),
       value: (_, newValue) => {
         if (!this.#isDirty) {
-          field.value = newValue ?? '';
+          this.#input.value = newValue ?? '';
           this.#sync();
         }
 
@@ -247,7 +188,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
         // is written after the value: written first, it would give a clean
         // field the value with the caret at the start, and the value's write,
         // which would then change nothing, would leave the caret there.
-        field.defaultValue = newValue ?? '';
+        this.#input.defaultValue = newValue ?? '';
       },
       outlined: via(Bool, (_, newValue) => {
         toggleState(innards, 'outlined', newValue);
@@ -257,42 +198,43 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       }),
     });
 
-    // Firefox can hand an element that upgrades after parsing another
-    // element's state, and set the form value to it, so only a state that
-    // names the element is its own, and the form value is written again either
-    // way. A field that the user didn't edit gives no state to restore. The
-    // state is from an earlier visit, so it doesn't replace an edit from this
-    // one.
-    use(this, {
-      formStateRestore: (state) => {
-        const prefix = `${this.localName}:`;
-
-        if (!edit && typeof state === 'string' && state.startsWith(prefix)) {
-          field.value = state.slice(prefix.length);
-          this.#isDirty = true;
-        }
-
-        this.#sync();
+    useValueRestore(
+      this,
+      edit,
+      (value) => {
+        this.#input.value = value;
+        this.#isDirty = true;
       },
-    });
+      () => this.#sync(),
+    );
 
     useFormReset(this, () => {
-      field.value = this.getAttribute('value') ?? '';
+      this.#input.value = this.getAttribute('value') ?? '';
       this.#isDirty = false;
       this.#sync();
     });
 
-    useTextFieldARIA(this, field, {
-      label: label.querySelector('slot')!,
-      support: root.querySelector<HTMLSlotElement>('#support slot')!,
-      counter: root.querySelector<HTMLSlotElement>('#counter slot')!,
-    });
+    useTextFieldARIA(
+      this,
+      this.#input,
+      root.querySelector<HTMLSlotElement>('.label slot')!,
+      [
+        [
+          root.querySelector<HTMLElement>('#support')!,
+          root.querySelector<HTMLSlotElement>('#support slot')!,
+        ],
+        [
+          root.querySelector<HTMLElement>('#counter')!,
+          root.querySelector<HTMLSlotElement>('#counter slot')!,
+        ],
+      ],
+    );
 
-    field.addEventListener('input', () => {
+    this.#input.addEventListener('input', () => {
       this.#isDirty = true;
       this.#sync();
     });
-    field.addEventListener('change', () => {
+    this.#input.addEventListener('change', () => {
       // A native `change` isn't composed, so the host fires its own.
       this.dispatchEvent(new Event('change', { bubbles: true }));
     });
@@ -321,11 +263,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
    * restores, after the element's tag name.
    */
   #sync(): void {
-    const { value } = this.#input;
-    toggleState(internals(this), 'populated', !!value);
+    toggleState(internals(this), 'populated', !!this.#input.value);
     internals(this).setFormValue(
-      value,
-      this.#isDirty ? `${this.localName}:${value}` : null,
+      this.#input.value,
+      this.#isDirty ? `${this.localName}:${this.#input.value}` : null,
     );
   }
 }

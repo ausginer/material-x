@@ -1,0 +1,24 @@
+diff --git a/packages/material-x/src/select/hooks/useListbox.ts b/packages/material-x/src/select/hooks/useListbox.ts
+index 151e223b8..13f4fcdc7 100644
+--- a/packages/material-x/src/select/hooks/useListbox.ts
++++ b/packages/material-x/src/select/hooks/useListbox.ts
+@@ -1,5 +1,5 @@
+ import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
+-import { internals, type ControlledElement } from '@ydinjs/core/element.js';
++import { internals, use, type ControlledElement } from '@ydinjs/core/element.js';
+ import type { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import Option from '../option.ts';
+@@ -89,6 +89,12 @@ export function useListbox(
+   host.addEventListener('pointerleave', () => {
+     hasBegun = false;
+   });
++  // No engine sends the `pointerleave` to a select that is out of the document.
++  use(host, {
++    disconnected() {
++      hasBegun = false;
++    },
++  });
+   host.addEventListener('pointerup', (event) => {
+     hasEnded = hasBegun && event.composedPath()[0] !== host;
+     // The `click` of such a press comes in the same task. A press may have
