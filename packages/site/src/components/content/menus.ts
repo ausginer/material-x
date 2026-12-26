@@ -3,7 +3,8 @@ import type { ContentEntry } from '../content.ts';
 const entry: ContentEntry = {
   summary:
     'Menus show a list of choices on a temporary surface, and a select chooses one value from a menu.',
-  preview: `<mx-select tabindex="0" aria-label="Fruit" value="apple">
+  preview: `<mx-select tabindex="0" value="apple">
+  <span slot="label">Fruit</span>
   <mx-option value="apple">Apple</mx-option>
   <mx-option value="pear">Pear</mx-option>
 </mx-select>`,

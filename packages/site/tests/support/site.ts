@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import {
@@ -39,7 +39,7 @@ export type SectionPage = Readonly<{
   section: Section;
 }>;
 
-/** The page of each destination, and the rail's FAB's. */
+/** The page of each destination, the rail's FAB's, and `/api/`. */
 export const SECTION_PAGES: readonly SectionPage[] = [
   {
     path: '',
@@ -51,6 +51,7 @@ export const SECTION_PAGES: readonly SectionPage[] = [
   { path: 'spec/', title: 'Spec', section: 'spec' },
   { path: 'roadmap/', title: 'Roadmap', section: 'roadmap' },
   { path: 'get-started/', title: 'Get started', section: 'get-started' },
+  { path: 'api/', title: 'API reference', section: 'api' },
 ];
 
 /**
@@ -115,12 +116,12 @@ export async function openPage(
 }
 
 const CHROME_ELEMENTS = [
+  'mx-icon-button',
   'mx-navigation-bar',
   'mx-navigation-item',
   'mx-navigation-rail',
   'mx-search-bar',
   'mx-search-view',
-  'mx-switch-icon-button',
   'mx-top-app-bar',
 ];
 
@@ -137,15 +138,23 @@ export async function waitForChrome(page: Page): Promise<void> {
 }
 
 /**
- * Waits until the fonts have loaded and the page's wait for them has ended.
- * Playwright evaluates in a world of its
- * own, so this also runs in a page whose scripts are disabled. It polls the
- * status from Node, because Firefox never settles `document.fonts.ready` in
- * such a page.
+ * Waits until the page's load event has started, no font is loading and the
+ * page's wait for its fonts has ended. While the page is still being parsed,
+ * the last two are also true before the engine has read the fonts' rules and
+ * the script that starts the wait. A page whose load event a held request
+ * delays doesn't pass.
+ *
+ * The engine asks for the icon font only when it lays out an icon, which can be
+ * after this wait, so a row that needs that font waits for its face too.
+ *
+ * Playwright evaluates in a world of its own, so this also runs in a page whose
+ * scripts are disabled. It polls the status from Node, because Firefox never
+ * settles `document.fonts.ready` in such a page.
  */
 export async function waitForFonts(page: Page): Promise<void> {
   const isDone = await page.evaluate(
     () =>
+      document.readyState === 'complete' &&
       document.fonts.status === 'loaded' &&
       !document.documentElement.hasAttribute('data-fonts'),
   );
@@ -154,6 +163,55 @@ export async function waitForFonts(page: Page): Promise<void> {
     await setTimeout(50);
     await waitForFonts(page);
   }
+}
+
+/** What the top bar's scheme button shows. */
+export type SchemeButton = Readonly<{
+  /** The names of the icons that are displayed. */
+  icons: readonly string[];
+  name: string | null;
+}>;
+
+/** The button in the light scheme, where a press chooses the dark one. */
+export const CHOOSES_DARK: SchemeButton = {
+  icons: ['dark_mode'],
+  name: 'Switch to dark theme',
+};
+
+/** The button in the dark scheme, where a press chooses the light one. */
+export const CHOOSES_LIGHT: SchemeButton = {
+  icons: ['light_mode'],
+  name: 'Switch to light theme',
+};
+
+export function readSchemeButton(page: Page): Promise<SchemeButton> {
+  return page.locator('mx-icon-button.scheme').evaluate((button) => ({
+    icons: [...button.querySelectorAll('mx-icon')]
+      .filter((icon) => icon.checkVisibility())
+      .map(({ textContent }) => textContent),
+    name: button.getAttribute('aria-label'),
+  }));
+}
+
+export async function pressSchemeButton(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.scheme').click();
+}
+
+/** Opens the color popup with the palette icon, and waits until it shows. */
+export async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
+}
+
+/** Every page that the build writes, by its path under the output. */
+export async function listPages(): Promise<string[]> {
+  const entries = await readdir(DIST, { recursive: true });
+
+  return entries
+    .filter((entry) => entry.endsWith('.html') && !entry.startsWith('pagefind'))
+    .sort();
 }
 
 export function readBuiltFile(path: string): Promise<string> {

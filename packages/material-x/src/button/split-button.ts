@@ -14,13 +14,17 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
+import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
+import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
+import { usePressParts } from '../core/utils/usePressParts.ts';
 import '../icon/icon.ts';
 import './button.ts';
 import {
   ButtonLike,
-  type ButtonLikeTraits,
   type ButtonCoreProps,
+  type ButtonCoreTraits,
   type ButtonSharedCSSProperties,
 } from './ButtonCore.ts';
 import './icon-button.ts';
@@ -42,7 +46,7 @@ export type SplitButtonCSSProperties = ButtonSharedCSSProperties;
 
 const SplitButtonConstructor: Composed<
   ControlledElementConstructor,
-  [...ButtonLikeTraits, typeof SplitButtonLike]
+  [...ButtonCoreTraits, typeof SplitButtonLike]
 > = compose(ControlledElement);
 
 /**
@@ -50,6 +54,16 @@ const SplitButtonConstructor: Composed<
  *
  * @summary Split buttons combine a primary action with a secondary toggle
  * action.
+ *
+ * @description
+ * The leading button fires `click`, and the trailing button
+ * `secondaryaction`. A press that starts on one of the two buttons and ends on
+ * the other, or in the empty space between or beside them, activates neither,
+ * and the split button's parent gets a `click` for it.
+ *
+ * An `aria-describedby` or `ariaDescribedByElements` on the element, or the
+ * text of a tooltip around it, describes the leading button. The trailing
+ * button has no description.
  *
  * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Visual style
  * variant. Without the attribute, `filled`. In a toolbar, without the
@@ -74,6 +88,11 @@ const SplitButtonConstructor: Composed<
  * @csspart leading-impl - Re-exported leading internal control part.
  * @csspart trailing-impl - Re-exported trailing internal control part.
  *
+ * @cssstate focus-visible - One of the two buttons has a visible focus. The
+ * element itself never matches `:focus-visible`.
+ * @cssstate open - `open` is set. A tooltip around the split button doesn't
+ * show on hover, focus or a long press then.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.
@@ -89,9 +108,21 @@ export default class SplitButton extends SplitButtonConstructor {
 
   constructor() {
     super();
+    // The root doesn't delegate focus. If it did, a click beside the two buttons
+    // or between them would focus the leading one in Chromium and WebKit.
     const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
 
+    useFocusVisible(this, root);
+
+    const leading = root.querySelector('mx-button')!;
+
+    useFocusForwarding(this, leading);
+    // A description on the host is the leading button's.
+    useARIAReferences(this, [], [leading]);
+
     const trailing = root.querySelector('mx-icon-button')!;
+
+    usePressParts(this, [leading, trailing]);
 
     trailing.addEventListener('click', (event) => {
       event.stopPropagation();

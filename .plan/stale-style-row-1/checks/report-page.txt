@@ -1,0 +1,8 @@
+# ../probes/report-page.mjs.txt, on 2026-12-24, with one browser at a time.
+webkit 27.2
+held motion {"log":"at the change: matches: true, background: rgb(255, 255, 255)\ntwo frames later: matches: true, background: rgb(255, 255, 255)\n","background":"rgb(255, 255, 255)","dark":false,"outline":"rgb(0, 0, 0)","narrow":false,"border":"rgb(0, 0, 0)"}
+#0 motion {"log":"at the change: matches: true, background: rgb(255, 165, 0)\ntwo frames later: matches: true, background: rgb(255, 165, 0)\n","background":"rgb(255, 165, 0)","dark":false,"outline":"rgb(0, 0, 0)","narrow":false,"border":"rgb(0, 0, 0)"}
+held scheme {"log":"","background":"rgb(255, 255, 255)","dark":true,"outline":"rgb(255, 0, 0)","narrow":false,"border":"rgb(0, 0, 0)"}
+#0 scheme {"log":"","background":"rgb(255, 255, 255)","dark":true,"outline":"rgb(255, 0, 0)","narrow":false,"border":"rgb(0, 0, 0)"}
+held width {"log":"","background":"rgb(255, 255, 255)","dark":false,"outline":"rgb(0, 0, 0)","narrow":true,"border":"rgb(255, 0, 0)"}
+#0 width {"log":"","background":"rgb(255, 255, 255)","dark":false,"outline":"rgb(0, 0, 0)","narrow":true,"border":"rgb(255, 0, 0)"}

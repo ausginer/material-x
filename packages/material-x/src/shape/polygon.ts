@@ -97,14 +97,13 @@ function startOutline(outline: readonly Point[]): Point[] {
  * that turn, so a small rounded corner counts as one corner.
  */
 function findCorners(points: readonly Point[], turns: readonly number[]) {
-  const m = points.length;
   const along = [0];
 
-  for (let i = 1; i < m; i++) {
+  for (let i = 1; i < points.length; i++) {
     along.push(along[i - 1]! + distance(points[i - 1]!, points[i]!));
   }
 
-  const perimeter = along[m - 1]! + distance(points[m - 1]!, points[0]!);
+  const perimeter = along.at(-1)! + distance(points.at(-1)!, points[0]!);
   const near = (i: number, j: number): boolean => {
     const d = Math.abs(along[i]! - along[j]!);
 
@@ -117,14 +116,22 @@ function findCorners(points: readonly Point[], turns: readonly number[]) {
     }
 
     // Ties go to the first point of the turn.
-    for (let o = 1; o < m && near(i, (i + o) % m); o++) {
-      if (turns[(i + o) % m]! > turn) {
+    for (
+      let o = 1;
+      o < points.length && near(i, (i + o) % points.length);
+      o++
+    ) {
+      if (turns[(i + o) % points.length]! > turn) {
         return [];
       }
     }
 
-    for (let o = 1; o < m && near(i, (i - o + m) % m); o++) {
-      if (turns[(i - o + m) % m]! >= turn) {
+    for (
+      let o = 1;
+      o < points.length && near(i, (i - o + points.length) % points.length);
+      o++
+    ) {
+      if (turns[(i - o + points.length) % points.length]! >= turn) {
         return [];
       }
     }
@@ -135,12 +142,16 @@ function findCorners(points: readonly Point[], turns: readonly number[]) {
 
 /** How far the outline turns across `CORNER_SPAN` around each point. */
 function measureTurns(points: readonly Point[]): number[] {
-  const m = points.length;
-  const at = (i: number): Point => points[((i % m) + m) % m]!;
+  const at = (i: number): Point => points.at(i % points.length)!;
   const reach = (i: number, step: -1 | 1): Point => {
+    // The point that the walk has reached.
     let j = i;
 
-    for (let d = 0; d < CORNER_SPAN && Math.abs(j - i) < m; j += step) {
+    for (
+      let d = 0;
+      d < CORNER_SPAN && Math.abs(j - i) < points.length;
+      j += step
+    ) {
       d += distance(at(j), at(j + step));
     }
 
@@ -168,7 +179,6 @@ function measureTurns(points: readonly Point[]): number[] {
  */
 export function samplePoints(outline: readonly Point[]): Point[] {
   const points = startOutline(outline);
-  const m = points.length;
   const turns = measureTurns(points);
   const corners = findCorners(points, turns);
   const isCorner = new Set(corners);
@@ -193,12 +203,12 @@ export function samplePoints(outline: readonly Point[]): Point[] {
   // The weighted length from point 0 to each point, and to point 0 again.
   const weighted = [0];
 
-  for (let i = 1; i <= m; i++) {
+  for (let i = 1; i <= points.length; i++) {
     const p = points[i - 1]!;
-    const q = points[i % m]!;
-    const after = points[(i + 1) % m]!;
+    const q = points[i % points.length]!;
+    const after = points[(i + 1) % points.length]!;
     // The turn at the stretch's end, which a corner doesn't add.
-    const turn = isCorner.has(i % m)
+    const turn = isCorner.has(i % points.length)
       ? 0
       : angleBetween(
           Math.atan2(q.y - p.y, q.x - p.x),
@@ -224,9 +234,9 @@ export function samplePoints(outline: readonly Point[]): Point[] {
     );
   }
 
-  const total = weighted[m]!;
+  const total = weighted.at(-1)!;
   const spans = anchors.map((start, j) => {
-    const end = anchors[j + 1] ?? m;
+    const end = anchors[j + 1] ?? points.length;
 
     return { start, length: weighted[end]! - weighted[start]! };
   });
@@ -247,8 +257,9 @@ export function samplePoints(outline: readonly Point[]): Point[] {
     });
 
   const pointAt = (d: number): Point => {
+    // The search narrows the stretch between the two until it is one step.
     let lo = 0;
-    let hi = m;
+    let hi = points.length;
 
     while (hi - lo > 1) {
       const mid = Math.floor((lo + hi) / 2);
@@ -260,8 +271,8 @@ export function samplePoints(outline: readonly Point[]): Point[] {
       }
     }
 
-    const a = points[lo % m]!;
-    const b = points[(lo + 1) % m]!;
+    const a = points[lo % points.length]!;
+    const b = points[(lo + 1) % points.length]!;
     const segment = weighted[lo + 1]! - weighted[lo]!;
     const t = segment ? (d - weighted[lo]!) / segment : 0;
 

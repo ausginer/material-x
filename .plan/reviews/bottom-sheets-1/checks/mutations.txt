@@ -1,0 +1,597 @@
+# Each change made alone at bf2c0ec22 and restored. A reading without a count is a run
+# whose output was cut before its total: the rows listed are the ones that it showed.
+
+## layer hidden once the standard dialog is open (src/core/utils/useDialogLayer.ts)
+chromium: failed, total not kept
+  - bottom-sheet.browser.test.ts:64 > mx-bottom-sheet scrolling (B2) > should keep the page in place when the wheel scrolls the content past its end
+  - bottom-sheet.browser.test.ts:695 > mx-bottom-sheet hidden (B13) > should keep a standard sheet open while hidden, and show it again without it
+  - useDialogLayer.browser.test.ts:191 > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a standard dialog, and then nothing
+  - useDialogLayer.browser.test.ts:211 > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a standard dialog
+  - useDialogLayer.browser.test.ts:232 > useDialogLayer: a closing > should give a closing standard dialog no focus and no press, which the page gets
+firefox: failed, total not kept
+  - bottom-sheet.browser.test.ts:111 > mx-bottom-sheet expanded (B3) > should open a standard sheet expanded when it is set before the opening
+  - bottom-sheet.browser.test.ts:191 > mx-bottom-sheet handle (B5) > should be reached by Tab before the slotted button, after nothing but the dialog
+  - useDialogLayer.browser.test.ts:232 > useDialogLayer: a closing > should give a closing standard dialog no focus and no press, which the page gets
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  - useDialogLayer.browser.test.ts:307 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened while it closes
+webkit: failed, total not kept
+  - bottom-sheet.browser.test.ts:64 > mx-bottom-sheet scrolling (B2) > should keep the page in place when the wheel scrolls the content past its end
+  - bottom-sheet.browser.test.ts:111 > mx-bottom-sheet expanded (B3) > should open a standard sheet expanded when it is set before the opening
+  - useDialogLayer.browser.test.ts:211 > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a standard dialog
+  - useDialogLayer.browser.test.ts:232 > useDialogLayer: a closing > should give a closing standard dialog no focus and no press, which the page gets
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  - useDialogLayer.browser.test.ts:307 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened while it closes
+
+## no initial focus (src/bottom-sheet/bottom-sheet.ts)
+chromium: 5 failed | 62 passed (67)
+  - bottom-sheet.browser.test.ts:249 > mx-bottom-sheet long text (B19) > should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  - bottom-sheet.browser.test.ts:645 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the first slotted element that takes focus, and not the handle
+  - bottom-sheet.browser.test.ts:645 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the first slotted element that takes focus, and not the handle
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+firefox: 7 failed | 57 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:249 > mx-bottom-sheet long text (B19) > should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  - bottom-sheet.browser.test.ts:634 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus a slotted element with autofocus
+  - bottom-sheet.browser.test.ts:634 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus a slotted element with autofocus
+  - bottom-sheet.browser.test.ts:645 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the first slotted element that takes focus, and not the handle
+  - bottom-sheet.browser.test.ts:645 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the first slotted element that takes focus, and not the handle
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+webkit: 7 failed | 57 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:249 > mx-bottom-sheet long text (B19) > should focus a text with tabindex="0" at the opening, and scroll from the keyboard
+  - bottom-sheet.browser.test.ts:634 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus a slotted element with autofocus
+  - bottom-sheet.browser.test.ts:634 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus a slotted element with autofocus
+  - bottom-sheet.browser.test.ts:645 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the first slotted element that takes focus, and not the handle
+  - bottom-sheet.browser.test.ts:645 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the first slotted element that takes focus, and not the handle
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+
+## focusDialog without its last dialog.focus() (src/core/utils/focusDialog.ts)
+chromium: 2 failed | 120 passed (122)
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+firefox: 2 failed | 113 passed | 7 skipped (122)
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+webkit: 2 failed | 114 passed | 6 skipped (122)
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a modal sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+  - bottom-sheet.browser.test.ts:655 > mx-bottom-sheet initial focus (B11) > a standard sheet > should focus the dialog, and not the handle, when nothing slotted takes focus
+
+## initial ignored (src/bottom-sheet/bottom-sheet.ts)
+chromium: 1 failed | 66 passed (67)
+  - bottom-sheet.browser.test.ts:665 > mx-bottom-sheet initial focus (B11) > should leave focus where it is with initial, and run no animation
+firefox: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:665 > mx-bottom-sheet initial focus (B11) > should leave focus where it is with initial, and run no animation
+webkit: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:665 > mx-bottom-sheet initial focus (B11) > should leave focus where it is with initial, and run no animation
+
+## no close() on leaving the document (src/core/utils/useDialogLayer.ts)
+chromium: 9 failed | 111 passed (120)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a removal, with no change
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a modal sheet > should close, and fire close once with no cancel, when the page removes it
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a modal sheet > should close, and fire close once with no cancel, when the page appends it to another parent
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a standard sheet > should close, and fire close once with no cancel, when the page removes it
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a standard sheet > should close, and fire close once with no cancel, when the page appends it to another parent
+  - useDialogLayer.browser.test.ts:395 > useDialogLayer: leaving the document > should close an open modal dialog, with no box once connected again
+  - useDialogLayer.browser.test.ts:395 > useDialogLayer: leaving the document > should close an open standard dialog, with no box once connected again
+  - useDialogLayer.browser.test.ts:418 > useDialogLayer: leaving the document > should close an open modal dialog that is appended to another parent
+  - useDialogLayer.browser.test.ts:418 > useDialogLayer: leaving the document > should close an open standard dialog that is appended to another parent
+firefox: 11 failed | 106 passed | 3 skipped (120)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a removal, with no change
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a modal sheet > should close, and fire close once with no cancel, when the page removes it
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a modal sheet > should close, and fire close once with no cancel, when the page appends it to another parent
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a standard sheet > should close, and fire close once with no cancel, when the page removes it
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a standard sheet > should close, and fire close once with no cancel, when the page appends it to another parent
+  - useDialogLayer.browser.test.ts:395 > useDialogLayer: leaving the document > should close an open modal dialog, with no box once connected again
+  - useDialogLayer.browser.test.ts:395 > useDialogLayer: leaving the document > should close an open standard dialog, with no box once connected again
+  - useDialogLayer.browser.test.ts:418 > useDialogLayer: leaving the document > should close an open modal dialog that is appended to another parent
+  - useDialogLayer.browser.test.ts:418 > useDialogLayer: leaving the document > should close an open standard dialog that is appended to another parent
+  - useDialogLayer.browser.test.ts:505 > useDialogLayer: moveBefore() > should keep a modal dialog open where the browser keeps its layer, and close it otherwise
+  - useDialogLayer.browser.test.ts:505 > useDialogLayer: moveBefore() > should keep a standard dialog open where the browser keeps its layer, and close it otherwise
+webkit: 9 failed | 104 passed | 7 skipped (120)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a removal, with no change
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a modal sheet > should close, and fire close once with no cancel, when the page removes it
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a modal sheet > should close, and fire close once with no cancel, when the page appends it to another parent
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a standard sheet > should close, and fire close once with no cancel, when the page removes it
+  - bottom-sheet.browser.test.ts:572 > mx-bottom-sheet close reasons (B10) > a standard sheet > should close, and fire close once with no cancel, when the page appends it to another parent
+  - useDialogLayer.browser.test.ts:395 > useDialogLayer: leaving the document > should close an open modal dialog, with no box once connected again
+  - useDialogLayer.browser.test.ts:395 > useDialogLayer: leaving the document > should close an open standard dialog, with no box once connected again
+  - useDialogLayer.browser.test.ts:418 > useDialogLayer: leaving the document > should close an open modal dialog that is appended to another parent
+  - useDialogLayer.browser.test.ts:418 > useDialogLayer: leaving the document > should close an open standard dialog that is appended to another parent
+
+## close at every disconnection (src/core/utils/useDialogLayer.ts)
+chromium: 4 failed | 76 passed (80)
+  - bottom-sheet-motion.browser.test.ts:405 > mx-bottom-sheet moveBefore() (B18) > should keep a modal sheet as it is where the browser keeps its layer, and close it otherwise
+  - bottom-sheet-motion.browser.test.ts:405 > mx-bottom-sheet moveBefore() (B18) > should keep a standard sheet as it is where the browser keeps its layer, and close it otherwise
+  - useDialogLayer.browser.test.ts:505 > useDialogLayer: moveBefore() > should keep a modal dialog open where the browser keeps its layer, and close it otherwise
+  - useDialogLayer.browser.test.ts:505 > useDialogLayer: moveBefore() > should keep a standard dialog open where the browser keeps its layer, and close it otherwise
+firefox: 80 passed (80)
+
+## no reset of returnValue (src/bottom-sheet/bottom-sheet.ts)
+chromium: 3 failed | 64 passed (67)
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on a click on the scrim
+  - bottom-sheet.browser.test.ts:552 > mx-bottom-sheet close reasons (B10) > a modal sheet > should read returnValue as "" after an opening
+  - bottom-sheet.browser.test.ts:552 > mx-bottom-sheet close reasons (B10) > a standard sheet > should read returnValue as "" after an opening
+firefox: 4 failed | 60 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on Escape
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on a click on the scrim
+  - bottom-sheet.browser.test.ts:552 > mx-bottom-sheet close reasons (B10) > a modal sheet > should read returnValue as "" after an opening
+  - bottom-sheet.browser.test.ts:552 > mx-bottom-sheet close reasons (B10) > a standard sheet > should read returnValue as "" after an opening
+webkit: 4 failed | 60 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on Escape
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on a click on the scrim
+  - bottom-sheet.browser.test.ts:552 > mx-bottom-sheet close reasons (B10) > a modal sheet > should read returnValue as "" after an opening
+  - bottom-sheet.browser.test.ts:552 > mx-bottom-sheet close reasons (B10) > a standard sheet > should read returnValue as "" after an opening
+
+## the host's prevented cancel not forwarded (src/core/utils/useDialogEvents.ts)
+chromium: 8 failed | 145 passed (153)
+  - bottom-sheet-drag.browser.test.ts:188 > mx-bottom-sheet drag (B12) > should settle collapsed on a closing release when the page prevents cancel
+  - bottom-sheet.browser.test.ts:431 > mx-bottom-sheet modal sheet (B8) > should stay open on a click on the scrim when the page prevents cancel
+  - bottom-sheet.browser.test.ts:542 > mx-bottom-sheet close reasons (B10) > a modal sheet > should stay open on requestClose() when the page prevents cancel
+  - bottom-sheet.browser.test.ts:542 > mx-bottom-sheet close reasons (B10) > a standard sheet > should stay open on requestClose() when the page prevents cancel
+  - dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+  - dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented
+  - dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+  - dialog.browser.test.ts:322 > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+firefox: 8 failed | 136 passed | 9 skipped (153)
+  - bottom-sheet-drag.browser.test.ts:188 > mx-bottom-sheet drag (B12) > should settle collapsed on a closing release when the page prevents cancel
+  - bottom-sheet.browser.test.ts:431 > mx-bottom-sheet modal sheet (B8) > should stay open on a click on the scrim when the page prevents cancel
+  - bottom-sheet.browser.test.ts:542 > mx-bottom-sheet close reasons (B10) > a modal sheet > should stay open on requestClose() when the page prevents cancel
+  - bottom-sheet.browser.test.ts:542 > mx-bottom-sheet close reasons (B10) > a standard sheet > should stay open on requestClose() when the page prevents cancel
+  - dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+  - dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented
+  - dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+  - dialog.browser.test.ts:322 > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+webkit: 8 failed | 137 passed | 8 skipped (153)
+  - bottom-sheet-drag.browser.test.ts:188 > mx-bottom-sheet drag (B12) > should settle collapsed on a closing release when the page prevents cancel
+  - bottom-sheet.browser.test.ts:431 > mx-bottom-sheet modal sheet (B8) > should stay open on a click on the scrim when the page prevents cancel
+  - bottom-sheet.browser.test.ts:542 > mx-bottom-sheet close reasons (B10) > a modal sheet > should stay open on requestClose() when the page prevents cancel
+  - bottom-sheet.browser.test.ts:542 > mx-bottom-sheet close reasons (B10) > a standard sheet > should stay open on requestClose() when the page prevents cancel
+  - dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+  - dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented
+  - dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+  - dialog.browser.test.ts:322 > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+
+## closedby closerequest on the modal sheet (src/bottom-sheet/bottom-sheet.ts)
+chromium: 3 failed | 64 passed (67)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a click on the scrim, with no change
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on a click on the scrim
+  - bottom-sheet.browser.test.ts:431 > mx-bottom-sheet modal sheet (B8) > should stay open on a click on the scrim when the page prevents cancel
+firefox: 3 failed | 61 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a click on the scrim, with no change
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on a click on the scrim
+  - bottom-sheet.browser.test.ts:431 > mx-bottom-sheet modal sheet (B8) > should stay open on a click on the scrim when the page prevents cancel
+webkit: 3 failed | 61 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a click on the scrim, with no change
+  - bottom-sheet.browser.test.ts:412 > mx-bottom-sheet modal sheet (B8) > should fire cancel, then close, with "" and focus on the opener, on a click on the scrim
+  - bottom-sheet.browser.test.ts:431 > mx-bottom-sheet modal sheet (B8) > should stay open on a click on the scrim when the page prevents cancel
+
+## no reset of expanded (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 6 failed | 61 passed (67)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after close(), with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after requestClose(), with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after Escape, with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a click on the scrim, with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a removal, with no change
+  - bottom-sheet.browser.test.ts:139 > mx-bottom-sheet expanded (B3) > should be false right after close(), and keep what the page then sets for the next opening
+firefox: 6 failed | 58 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after close(), with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after requestClose(), with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after Escape, with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a click on the scrim, with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a removal, with no change
+  - bottom-sheet.browser.test.ts:139 > mx-bottom-sheet expanded (B3) > should be false right after close(), and keep what the page then sets for the next opening
+webkit: 6 failed | 58 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after close(), with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after requestClose(), with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after Escape, with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a click on the scrim, with no change
+  - bottom-sheet.browser.test.ts:129 > mx-bottom-sheet expanded (B3) > should be false after a removal, with no change
+  - bottom-sheet.browser.test.ts:139 > mx-bottom-sheet expanded (B3) > should be false right after close(), and keep what the page then sets for the next opening
+
+## no top margin (src/bottom-sheet/styles/main.styles.css)
+chromium: 8 failed | 23 passed (31)
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new modal sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new standard sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the modal sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the standard sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:208 > mx-bottom-sheet in the window’s present width (B20) > should be drawn in a 640px window 640px wide, with 72px above it
+  - bottom-sheet.spec.browser.test.ts:208 > mx-bottom-sheet in the window’s present width (B20) > should be drawn in a 641px window 529px wide, with 56px above it
+  - bottom-sheet.spec.browser.test.ts:231 > mx-bottom-sheet heights (B2) > should leave the top margin expanded, in a 412px window
+  - bottom-sheet.spec.browser.test.ts:231 > mx-bottom-sheet heights (B2) > should leave the top margin expanded, in a 800px window
+firefox: 8 failed | 23 passed (31)
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new modal sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new standard sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the modal sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the standard sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:208 > mx-bottom-sheet in the window’s present width (B20) > should be drawn in a 640px window 640px wide, with 72px above it
+  - bottom-sheet.spec.browser.test.ts:208 > mx-bottom-sheet in the window’s present width (B20) > should be drawn in a 641px window 529px wide, with 56px above it
+  - bottom-sheet.spec.browser.test.ts:231 > mx-bottom-sheet heights (B2) > should leave the top margin expanded, in a 412px window
+  - bottom-sheet.spec.browser.test.ts:231 > mx-bottom-sheet heights (B2) > should leave the top margin expanded, in a 800px window
+webkit: 8 failed | 21 passed | 2 skipped (31)
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new modal sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new standard sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the modal sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the standard sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:208 > mx-bottom-sheet in the window’s present width (B20) > should be drawn in a 640px window 640px wide, with 72px above it
+  - bottom-sheet.spec.browser.test.ts:208 > mx-bottom-sheet in the window’s present width (B20) > should be drawn in a 641px window 529px wide, with 56px above it
+  - bottom-sheet.spec.browser.test.ts:231 > mx-bottom-sheet heights (B2) > should leave the top margin expanded, in a 412px window
+  - bottom-sheet.spec.browser.test.ts:231 > mx-bottom-sheet heights (B2) > should leave the top margin expanded, in a 800px window
+
+## no overscroll-behavior (src/bottom-sheet/styles/main.styles.css)
+chromium: 2 failed | 65 passed (67)
+  - bottom-sheet.browser.test.ts:64 > mx-bottom-sheet scrolling (B2) > should keep the page in place when the wheel scrolls the content past its end
+  - bottom-sheet.browser.test.ts:84 > mx-bottom-sheet scrolling (B2) > should contain the content’s scrolling
+firefox: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:84 > mx-bottom-sheet scrolling (B2) > should contain the content’s scrolling
+webkit: 2 failed | 62 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:64 > mx-bottom-sheet scrolling (B2) > should keep the page in place when the wheel scrolls the content past its end
+  - bottom-sheet.browser.test.ts:84 > mx-bottom-sheet scrolling (B2) > should contain the content’s scrolling
+
+## no touch-action (src/bottom-sheet/styles/main.styles.css)
+chromium: 1 failed | 30 passed (31)
+  - bottom-sheet-drag.browser.test.ts:341 > mx-bottom-sheet drag by touch (B12) > should move the sheet and keep the page in place
+
+## the layer hidden at the close (src/core/utils/useDialogLayer.ts)
+chromium: 21 failed | 6 passed (27)
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a modal sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a standard sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on Escape, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a click on the scrim, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a dismissing drag, and then not at all
+  - bottom-sheet-motion.browser.test.ts:296 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should continue from its drawn place, over what was opened over it, when it opens again
+  - bottom-sheet-motion.browser.test.ts:296 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should continue from its drawn place, over what was opened over it, when it opens again
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:345 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  - bottom-sheet-motion.browser.test.ts:345 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+firefox: 21 failed | 6 passed (27)
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a modal sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a standard sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on Escape, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a click on the scrim, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a dismissing drag, and then not at all
+  - bottom-sheet-motion.browser.test.ts:296 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should continue from its drawn place, over what was opened over it, when it opens again
+  - bottom-sheet-motion.browser.test.ts:296 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should continue from its drawn place, over what was opened over it, when it opens again
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:345 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  - bottom-sheet-motion.browser.test.ts:345 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+webkit: 21 failed | 4 passed | 2 skipped (27)
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a modal sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a standard sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on Escape, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a click on the scrim, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a dismissing drag, and then not at all
+  - bottom-sheet-motion.browser.test.ts:296 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should continue from its drawn place, over what was opened over it, when it opens again
+  - bottom-sheet-motion.browser.test.ts:296 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should continue from its drawn place, over what was opened over it, when it opens again
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:345 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  - bottom-sheet-motion.browser.test.ts:345 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+
+## the layer shown again at the close (src/core/utils/useDialogLayer.ts)
+chromium: 6 failed | 21 passed (27)
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under a dialog that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under a popover that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under a dialog that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under a popover that was opened over it
+  - bottom-sheet-motion.browser.test.ts:256 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under an mx-snackbar that was opened over it
+  - bottom-sheet-motion.browser.test.ts:256 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under an mx-snackbar that was opened over it
+firefox: 6 failed | 21 passed (27)
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under a dialog that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under a popover that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under a dialog that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under a popover that was opened over it
+  - bottom-sheet-motion.browser.test.ts:256 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under an mx-snackbar that was opened over it
+  - bottom-sheet-motion.browser.test.ts:256 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under an mx-snackbar that was opened over it
+webkit: 6 failed | 19 passed | 2 skipped (27)
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under a dialog that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under a popover that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under a dialog that was opened over it
+  - bottom-sheet-motion.browser.test.ts:243 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under a popover that was opened over it
+  - bottom-sheet-motion.browser.test.ts:256 > mx-bottom-sheet order above the page (B17) > a modal sheet > should close under an mx-snackbar that was opened over it
+  - bottom-sheet-motion.browser.test.ts:256 > mx-bottom-sheet order above the page (B17) > a standard sheet > should close under an mx-snackbar that was opened over it
+
+## the dialog not inert at the close (src/core/utils/useDialogLayer.ts)
+chromium: failed, total not kept
+  - useDialogLayer.browser.test.ts:279 > useDialogLayer: a closing > should end with a host that is hidden while the dialog closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a auto opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  - useDialogLayer.browser.test.ts:307 > useDialogLayer:
+firefox: failed, total not kept
+  - useDialogLayer.browser.test.ts:253 > useDialogLayer: a closing > should fade the scrim out, and draw none for a standard dialog
+  - useDialogLayer.browser.test.ts:279 > useDialogLayer: a closing > should end with a host that is hidden while the dialog closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a auto opened over it while it closes
+webkit: failed, total not kept
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a modal dialog > should stay under a auto opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  - useDialogLayer.browser.test.ts:294 > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  - useDialogLayer.browser.test.ts:307 > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened while it closes
+  - useDialogLayer.browser.test.ts:307 > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened while it closes
+  - useDialogLayer.browser.test.ts:316 > useDialogLayer: the order above the page > a modal dialog > should cover what was opened over it once opened again while it closes
+  - 
+
+## the closing's height not held (src/bottom-sheet/styles/main.styles.css)
+chromium: 6 failed | 52 passed (58)
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a modal sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a standard sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on Escape, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a click on the scrim, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a dismissing drag, and then not at all
+firefox: 6 failed | 50 passed | 2 skipped (58)
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a modal sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a standard sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on Escape, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a click on the scrim, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a dismissing drag, and then not at all
+webkit: 6 failed | 48 passed | 4 skipped (58)
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a modal sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on close() of a standard sheet, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on Escape, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a click on the scrim, and then not at all
+  - bottom-sheet-motion.browser.test.ts:171 > mx-bottom-sheet closing (B16) > should be drawn between its places, at its height, above the page, on a dismissing drag, and then not at all
+
+## a literal scrim color (src/core/styles/dialog-layer/dialog-layer.styles.css)
+chromium: 1 failed | 30 passed (31)
+  - bottom-sheet.spec.browser.test.ts:355 > mx-bottom-sheet scrim (B8) > should draw the page’s --md-sys-color-scrim at its opacity
+firefox: 1 failed | 30 passed (31)
+  - bottom-sheet.spec.browser.test.ts:355 > mx-bottom-sheet scrim (B8) > should draw the page’s --md-sys-color-scrim at its opacity
+webkit: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet.spec.browser.test.ts:355 > mx-bottom-sheet scrim (B8) > should draw the page’s --md-sys-color-scrim at its opacity
+
+## pointer-events: auto on the dialog (src/bottom-sheet/styles/main.styles.css)
+chromium: 1 failed | 66 passed (67)
+  - bottom-sheet.browser.test.ts:379 > mx-bottom-sheet standard sheet (B7) > should give its place to the page under the page’s pointer-events: none
+firefox: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:379 > mx-bottom-sheet standard sheet (B7) > should give its place to the page under the page’s pointer-events: none
+webkit: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:379 > mx-bottom-sheet standard sheet (B7) > should give its place to the page under the page’s pointer-events: none
+
+## the content before the handle (src/bottom-sheet/bottom-sheet.tpl.html)
+chromium: 3 failed | 64 passed (67)
+  - bottom-sheet.browser.test.ts:191 > mx-bottom-sheet handle (B5) > should be reached by Tab before the slotted button, after nothing but the dialog
+  - bottom-sheet.browser.test.ts:234 > mx-bottom-sheet long text (B19) > should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller
+  - bottom-sheet.browser.test.ts:286 > mx-bottom-sheet names (B6) > in the tree > should expose a dialog and a button with their names
+firefox: 2 failed | 62 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:191 > mx-bottom-sheet handle (B5) > should be reached by Tab before the slotted button, after nothing but the dialog
+  - bottom-sheet.browser.test.ts:234 > mx-bottom-sheet long text (B19) > should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller
+webkit: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:191 > mx-bottom-sheet handle (B5) > should be reached by Tab before the slotted button, after nothing but the dialog
+
+## the slot as the scroller (src/bottom-sheet/bottom-sheet.tpl.html)
+chromium: 1 failed | 66 passed (67)
+  - bottom-sheet.browser.test.ts:234 > mx-bottom-sheet long text (B19) > should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller
+firefox: 64 passed | 3 skipped (67)
+
+## the margins in a media query (src/bottom-sheet/styles/main.styles.css)
+chromium: 31 passed (31)
+
+firefox: 2 failed | 29 passed (31)
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the modal sheet joined the page again
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the standard sheet joined the page again
+webkit: 3 failed | 26 passed | 2 skipped (31)
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new modal sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:175 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became narrower before a new standard sheet joined the page
+  - bottom-sheet.spec.browser.test.ts:189 > mx-bottom-sheet in the window’s present width (B20) > should fit a window that became wider before the standard sheet joined the page again
+
+## the forced-colors edge on the focused dialog (src/bottom-sheet/styles/main.styles.css)
+chromium: 1 failed | 30 passed (31)
+  - bottom-sheet.spec.browser.test.ts:392 > mx-bottom-sheet forced colors (B15) > should draw the browser’s ring, and not the edge, on the dialog that the keyboard opened and focused
+firefox: 1 failed | 30 passed (31)
+  - bottom-sheet.spec.browser.test.ts:392 > mx-bottom-sheet forced colors (B15) > should draw the browser’s ring, and not the edge, on the dialog that the keyboard opened and focused
+
+## Escape settled as a release (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 2 failed | 29 passed (31)
+  - bottom-sheet-drag.browser.test.ts:228 > mx-bottom-sheet drag (B12) > should return a modal sheet that is expanded to its height on Escape, and fire nothing
+  - bottom-sheet-drag.browser.test.ts:309 > mx-bottom-sheet closing during a drag (B12) > should fire nothing at the release after a removal of the sheet
+firefox: 2 failed | 27 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:228 > mx-bottom-sheet drag (B12) > should return a modal sheet that is expanded to its height on Escape, and fire nothing
+  - bottom-sheet-drag.browser.test.ts:309 > mx-bottom-sheet closing during a drag (B12) > should fire nothing at the release after a removal of the sheet
+webkit: 2 failed | 27 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:228 > mx-bottom-sheet drag (B12) > should return a modal sheet that is expanded to its height on Escape, and fire nothing
+  - bottom-sheet-drag.browser.test.ts:309 > mx-bottom-sheet closing during a drag (B12) > should fire nothing at the release after a removal of the sheet
+
+## an interrupted drag settles nothing (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 31 passed (31)
+
+firefox: 29 passed | 2 skipped (31)
+
+webkit: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+
+## the release's speed at 0 (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 4 failed | 27 passed (31)
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 150px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+firefox: 4 failed | 25 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 150px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+webkit: 4 failed | 25 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 150px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+
+## a speed that outlasts a rest (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 1 failed | 30 passed (31)
+  - bottom-sheet-drag.browser.test.ts:174 > mx-bottom-sheet drag (B12) > should have no speed when the pointer rests before its release
+firefox: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:174 > mx-bottom-sheet drag (B12) > should have no speed when the pointer rests before its release
+webkit: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:174 > mx-bottom-sheet drag (B12) > should have no speed when the pointer rests before its release
+
+## start draws nothing (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 2 failed | 29 passed (31)
+  - bottom-sheet-drag.browser.test.ts:101 > mx-bottom-sheet drag (B12) > should draw the move that starts the drag
+  - bottom-sheet-drag.browser.test.ts:130 > mx-bottom-sheet drag (B12) > should change nothing on a press of the collapsed sheet that travels 10px sideways
+firefox: 2 failed | 27 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:101 > mx-bottom-sheet drag (B12) > should draw the move that starts the drag
+  - bottom-sheet-drag.browser.test.ts:130 > mx-bottom-sheet drag (B12) > should change nothing on a press of the collapsed sheet that travels 10px sideways
+webkit: 2 failed | 27 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:101 > mx-bottom-sheet drag (B12) > should draw the move that starts the drag
+  - bottom-sheet-drag.browser.test.ts:130 > mx-bottom-sheet drag (B12) > should change nothing on a press of the collapsed sheet that travels 10px sideways
+
+## the drag goes on after a close (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 1 failed | 30 passed (31)
+  - bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet closing during a drag (B12) > should end the drag of a sheet that closes and opens in one task
+firefox: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet closing during a drag (B12) > should end the drag of a sheet that closes and opens in one task
+webkit: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet closing during a drag (B12) > should end the drag of a sheet that closes and opens in one task
+
+## one height settles as two (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 1 failed | 30 passed (31)
+  - bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should keep a sheet of one height as it was
+firefox: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should keep a sheet of one height as it was
+webkit: 1 failed | 28 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should keep a sheet of one height as it was
+
+## a closing dismisses the standard sheet too (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 2 failed | 29 passed (31)
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a slow closing release
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a fast closing release
+firefox: 2 failed | 27 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a slow closing release
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a fast closing release
+webkit: 2 failed | 27 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a slow closing release
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a fast closing release
+
+## a drag with transitions (src/bottom-sheet/styles/main.styles.css)
+chromium: 8 failed | 23 passed (31)
+  - bottom-sheet-drag.browser.test.ts:80 > mx-bottom-sheet drag (B12) > should move the sheet’s top edge with the pointer, with no transition, and keep the page in place
+  - bottom-sheet-drag.browser.test.ts:101 > mx-bottom-sheet drag (B12) > should draw the move that starts the drag
+  - bottom-sheet-drag.browser.test.ts:130 > mx-bottom-sheet drag (B12) > should change nothing on a press of the collapsed sheet that travels 10px sideways
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 220px, slow, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:188 > mx-bottom-sheet drag (B12) > should settle collapsed on a closing release when the page prevents cancel
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+firefox: 8 failed | 21 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:80 > mx-bottom-sheet drag (B12) > should move the sheet’s top edge with the pointer, with no transition, and keep the page in place
+  - bottom-sheet-drag.browser.test.ts:101 > mx-bottom-sheet drag (B12) > should draw the move that starts the drag
+  - bottom-sheet-drag.browser.test.ts:130 > mx-bottom-sheet drag (B12) > should change nothing on a press of the collapsed sheet that travels 10px sideways
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 220px, slow, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:188 > mx-bottom-sheet drag (B12) > should settle collapsed on a closing release when the page prevents cancel
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+webkit: 13 failed | 16 passed | 2 skipped (31)
+  - bottom-sheet-drag.browser.test.ts:80 > mx-bottom-sheet drag (B12) > should move the sheet’s top edge with the pointer, with no transition, and keep the page in place
+  - bottom-sheet-drag.browser.test.ts:101 > mx-bottom-sheet drag (B12) > should draw the move that starts the drag
+  - bottom-sheet-drag.browser.test.ts:130 > mx-bottom-sheet drag (B12) > should change nothing on a press of the collapsed sheet that travels 10px sideways
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 150px, slow, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 190px, slow, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -100px, slow, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 200px, slow, by the release
+  - bottom-sheet-drag.browser.test.ts:164 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+  - bottom-sheet-drag.browser.test.ts:188 > mx-bottom-sheet drag (B12) > should settle collapsed on a closing release when the page prevents cancel
+  - bottom-sheet-drag.browser.test.ts:205 > mx-bottom-sheet drag (B12) > should settle a standard sheet collapsed, and open, on a slow closing release
+  - bottom-sheet-drag.browser.test.ts:267 > mx-bottom-sheet closing during a drag (B12) > should keep the height that the drag drew, and end the drag, on close()
+
+## no trial before the layer is hidden (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 51 passed (53)
+  - useDialogLayer.browser.test.ts:598 > useDialogLayer: an opening while another popover opens or closes > a modal dialog > should throw, and go on closing, during its closing
+  - useDialogLayer.browser.test.ts:598 > useDialogLayer: an opening while another popover opens or closes > a standard dialog > should throw, and go on closing, during its closing
+firefox: 2 failed | 51 passed (53)
+  - useDialogLayer.browser.test.ts:598 > useDialogLayer: an opening while another popover opens or closes > a modal dialog > should throw, and go on closing, during its closing
+  - useDialogLayer.browser.test.ts:598 > useDialogLayer: an opening while another popover opens or closes > a standard dialog > should throw, and go on closing, during its closing
+webkit: 2 failed | 47 passed | 4 skipped (53)
+  - useDialogLayer.browser.test.ts:598 > useDialogLayer: an opening while another popover opens or closes > a modal dialog > should throw, and go on closing, during its closing
+  - useDialogLayer.browser.test.ts:598 > useDialogLayer: an opening while another popover opens or closes > a standard dialog > should throw, and go on closing, during its closing
+
+## the dialog not inert for the trial (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 51 passed (53)
+  - useDialogLayer.browser.test.ts:636 > useDialogLayer: the opening > should return focus from a modal dialog that closed and opened in one task
+  - useDialogLayer.browser.test.ts:636 > useDialogLayer: the opening > should return focus from a standard dialog that closed and opened in one task
+firefox: 2 failed | 51 passed (53)
+  - useDialogLayer.browser.test.ts:636 > useDialogLayer: the opening > should return focus from a modal dialog that closed and opened in one task
+  - useDialogLayer.browser.test.ts:636 > useDialogLayer: the opening > should return focus from a standard dialog that closed and opened in one task
+webkit: 2 failed | 47 passed | 4 skipped (53)
+  - useDialogLayer.browser.test.ts:636 > useDialogLayer: the opening > should return focus from a modal dialog that closed and opened in one task
+  - useDialogLayer.browser.test.ts:636 > useDialogLayer: the opening > should return focus from a standard dialog that closed and opened in one task
+
+## no write of currentTime (src/core/utils/useDialogLayer.ts)
+webkit: 1 failed | 73 passed | 6 skipped (80)
+  - useDialogLayer.browser.test.ts:332 > useDialogLayer: an opening during a closing > should continue a modal dialog from its drawn place, and stay open past the closing
+
+## no style read before the other variant (src/core/utils/useDialogLayer.ts)
+chromium: 4 failed | 76 passed (80)
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should open at once as the other variant
+  - useDialogLayer.browser.test.ts:358 > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  - useDialogLayer.browser.test.ts:358 > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+firefox: 4 failed | 76 passed (80)
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should open at once as the other variant
+  - useDialogLayer.browser.test.ts:358 > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  - useDialogLayer.browser.test.ts:358 > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+webkit: 4 failed | 70 passed | 6 skipped (80)
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a modal sheet > should open at once as the other variant
+  - bottom-sheet-motion.browser.test.ts:326 > mx-bottom-sheet interrupted closing (B18) > a standard sheet > should open at once as the other variant
+  - useDialogLayer.browser.test.ts:358 > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  - useDialogLayer.browser.test.ts:358 > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+
+## initial motion not finished (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 118 passed (120)
+  - bottom-sheet.browser.test.ts:665 > mx-bottom-sheet initial focus (B11) > should leave focus where it is with initial, and run no animation
+  - useDialogLayer.browser.test.ts:656 > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+firefox: 2 failed | 115 passed | 3 skipped (120)
+  - bottom-sheet.browser.test.ts:665 > mx-bottom-sheet initial focus (B11) > should leave focus where it is with initial, and run no animation
+  - useDialogLayer.browser.test.ts:656 > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+webkit: 2 failed | 111 passed | 7 skipped (120)
+  - bottom-sheet.browser.test.ts:665 > mx-bottom-sheet initial focus (B11) > should leave focus where it is with initial, and run no animation
+  - useDialogLayer.browser.test.ts:656 > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+
+## no name for the handle (src/bottom-sheet/bottom-sheet.ts)
+chromium: 2 failed | 65 passed (67)
+  - bottom-sheet.browser.test.ts:263 > mx-bottom-sheet names (B6) > should give the handle handlelabel and the dialog the host’s aria-label
+  - bottom-sheet.browser.test.ts:286 > mx-bottom-sheet names (B6) > in the tree > should expose a dialog and a button with their names
+firefox: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:263 > mx-bottom-sheet names (B6) > should give the handle handlelabel and the dialog the host’s aria-label
+webkit: 1 failed | 63 passed | 3 skipped (67)
+  - bottom-sheet.browser.test.ts:263 > mx-bottom-sheet names (B6) > should give the handle handlelabel and the dialog the host’s aria-label
+
+## the time read at the hook (src/bottom-sheet/hooks/useHeights.ts)
+chromium: 31 passed (31)
+
+## the reduced-motion multiplier off (src/core/styles/document/document.styles.css)
+chromium: 1 failed | 26 passed (27)
+  - bottom-sheet-motion.browser.test.ts:108 > mx-bottom-sheet motion (B14) > should take no time under reduced motion, but for the scrim’s fade
+firefox: 1 failed | 26 passed (27)
+  - bottom-sheet-motion.browser.test.ts:109 > mx-bottom-sheet motion (B14) > should take no time under reduced motion, but for the scrim’s fade
+webkit: 1 failed | 24 passed | 2 skipped (27)
+  - bottom-sheet-motion.browser.test.ts:109 > mx-bottom-sheet motion (B14) > should take no time under reduced motion, but for the scrim’s fade
+
+## drag, packages/drag/tests/authoring.browser.test.ts, 28 rows (each counted in the browser and the consumer project)
+performance.now() at each move and the release: 2 failed in each engine, the pointer drag's row
+no write after the press: 2 failed in each engine, the pointer drag's row
+0 for a command: 2 failed in each engine, the command's row
+unmutated: 28 passed in Firefox and in WebKit
+
+## Repeats in WebKit of 'should keep the height that the drag drew, and end the drag, on close()'
+the interrupted drag's change, the whole file: 3 of 3 pass
+unmutated, the whole file: 3 of 3 pass
+unmutated, its describe alone: 15 of 15 pass

@@ -1,0 +1,42 @@
+// Copy to packages/material-x/tests/progress-indicator/zz-cost.browser.test.ts, and run from the root:
+//   MX_TEST_ENGINES=chromium aube exec -- vitest run --project 'browser/material-x*' tests/progress-indicator/zz-cost.browser.test.ts
+// The test ends in an error, whose message is the reading: the time of one task
+// that changes the shape of 100 wavy indicators, in ms, sorted: from rest, and
+// during the change before it.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator } from './circle.ts';
+
+it('cost of a change', { timeout: 60000 }, async () => {
+  const indicators = Array.from({ length: 100 }, () =>
+    createIndicator({ value: '0.5', wavy: '' }, 48),
+  );
+  const readings: string[] = [];
+
+  for (const wait of [700, 50]) {
+    const times: number[] = [];
+
+    for (let i = 0; i < 20; i++) {
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, wait);
+      });
+      await nextFrame();
+      const start = performance.now();
+
+      for (const indicator of indicators) {
+        indicator.setAttribute('value', i % 2 ? '0.5' : '0.97');
+      }
+
+      times.push(performance.now() - start);
+    }
+
+    readings.push(
+      `${wait} ms after the change before: ${times
+        .toSorted((a, b) => a - b)
+        .map((t) => t.toFixed(1))
+        .join(' ')}`,
+    );
+  }
+
+  throw new Error(`COST ${readings.join(' | ')} END`);
+});

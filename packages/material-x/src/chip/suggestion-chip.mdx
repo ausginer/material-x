@@ -92,7 +92,8 @@ Use the live example below to inspect interaction states:
 ## Accessibility
 
 - **Semantics:** the chip is a native `<button>`. Activation is the button's: a press, `Enter` and `Space` fire one `click`, and the page answers it.
-- **Name:** the label in the default slot names the chip.
+- **Name:** the label in the default slot names the chip, unless the chip has an `aria-label` or an `aria-labelledby`.
+- **Description:** an `aria-describedby` or `ariaDescribedByElements` on the chip, or the text of a tooltip around it, describes the chip's button.
 - **Icon:** a leading icon is decoration. Give it `aria-hidden="true"`, so that it isn't read with the label.
 - **In a set:** the set is one tab stop, and the arrow keys move between its chips. `mx-chip-set`'s page describes the keyboard.
 - **Showing that chips act:** Material asks for a second sign that chips are interactive, for people with low vision or cognitive disabilities: a label before the set, page context, a label that names an action, or a leading icon.

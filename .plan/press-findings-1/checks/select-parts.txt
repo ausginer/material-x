@@ -1,0 +1,772 @@
+A page's pointer-events on an mx-select, and a mouse press that begins on one part of the field
+and ends on another, 2026-12-23, on material-x/select-press-1 at aa6c38a89, whose source is 6a9c36994's.
+One engine at a time, one worker, beside other sessions. The probes ran as
+packages/material-x/tests/select/probe-*.browser.test.ts.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/select/<probe> --maxWorkers=1
+
+Each reading has the list, then the focus where it is read, then the innermost target of each click at
+the select, where HOST is the mx-select. "again" is a second press at the same two places.
+
+################ 1. The forms of the style sheet and of the template: select-parts-forms ################
+head     the source at aa6c38a89
+inherit  the container's pointer-events are "inherit" in place of "auto"
+box      "inherit", with the field's parts in one element of the shadow tree, with display: contents
+
+### chromium, off
+===== chromium =====
+## none on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on the select | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select, outlined | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on the select, outlined | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select, outlined | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor, auto on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor, auto on the select | inherit {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor, auto on the select | box {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | inherit {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | box {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+
+### chromium, moves
+## moves filled | head | text to the room below, 3px | closed ["HOST"]
+## moves filled | head | the room below to text, 3px | closed ["HOST"]
+## moves filled | head | text to arrow | closed ["HOST"]
+## moves filled | head | arrow to text | closed ["HOST"]
+## moves filled | head | icon to text | closed ["HOST"]
+## moves filled | head | text to icon | closed ["HOST"]
+## moves filled | head | label to text | closed ["HOST"]
+## moves filled | head | text to label | closed ["HOST"]
+## moves filled | head | icon to arrow | closed ["HOST"]
+## moves filled | head | padding to icon | closed ["HOST"]
+## moves filled | head | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | head | text to supporting text | closed ["HOST"]
+## moves filled | head | supporting text to text | closed ["HOST"]
+## moves filled | head | outside to text | closed []
+## moves filled | head | text to outside | closed []
+## moves filled | inherit | text to the room below, 3px | closed ["HOST"]
+## moves filled | inherit | the room below to text, 3px | closed ["HOST"]
+## moves filled | inherit | text to arrow | closed ["HOST"]
+## moves filled | inherit | arrow to text | closed ["HOST"]
+## moves filled | inherit | icon to text | closed ["HOST"]
+## moves filled | inherit | text to icon | closed ["HOST"]
+## moves filled | inherit | label to text | closed ["HOST"]
+## moves filled | inherit | text to label | closed ["HOST"]
+## moves filled | inherit | icon to arrow | closed ["HOST"]
+## moves filled | inherit | padding to icon | closed ["HOST"]
+## moves filled | inherit | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | inherit | text to supporting text | closed ["HOST"]
+## moves filled | inherit | supporting text to text | closed ["HOST"]
+## moves filled | inherit | outside to text | closed []
+## moves filled | inherit | text to outside | closed []
+## moves filled | box | text to the room below, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | the room below to text, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | arrow to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | icon to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to icon | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | label to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to label | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | icon to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | padding to icon | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | box | text to supporting text | closed ["HOST"]
+## moves filled | box | supporting text to text | closed ["HOST"]
+## moves filled | box | outside to text | closed []
+## moves filled | box | text to outside | closed []
+## moves outlined | head | text to the room below, 3px | closed ["HOST"]
+## moves outlined | head | the room below to text, 3px | closed ["HOST"]
+## moves outlined | head | text to arrow | closed ["HOST"]
+## moves outlined | head | arrow to text | closed ["HOST"]
+## moves outlined | head | icon to text | closed ["HOST"]
+## moves outlined | head | text to icon | closed ["HOST"]
+## moves outlined | head | label to text | closed ["HOST"]
+## moves outlined | head | text to label | closed ["HOST"]
+## moves outlined | head | icon to arrow | closed ["HOST"]
+## moves outlined | head | padding to icon | closed ["HOST"]
+## moves outlined | head | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | head | text to supporting text | closed ["HOST"]
+## moves outlined | head | supporting text to text | closed ["HOST"]
+## moves outlined | head | outside to text | closed []
+## moves outlined | head | text to outside | closed []
+## moves outlined | inherit | text to the room below, 3px | closed ["HOST"]
+## moves outlined | inherit | the room below to text, 3px | closed ["HOST"]
+## moves outlined | inherit | text to arrow | closed ["HOST"]
+## moves outlined | inherit | arrow to text | closed ["HOST"]
+## moves outlined | inherit | icon to text | closed ["HOST"]
+## moves outlined | inherit | text to icon | closed ["HOST"]
+## moves outlined | inherit | label to text | closed ["HOST"]
+## moves outlined | inherit | text to label | closed ["HOST"]
+## moves outlined | inherit | icon to arrow | closed ["HOST"]
+## moves outlined | inherit | padding to icon | closed ["HOST"]
+## moves outlined | inherit | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | inherit | text to supporting text | closed ["HOST"]
+## moves outlined | inherit | supporting text to text | closed ["HOST"]
+## moves outlined | inherit | outside to text | closed []
+## moves outlined | inherit | text to outside | closed []
+## moves outlined | box | text to the room below, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | the room below to text, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | arrow to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | icon to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to icon | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | label to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to label | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | icon to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | padding to icon | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | box | text to supporting text | closed ["HOST"]
+## moves outlined | box | supporting text to text | closed ["HOST"]
+## moves outlined | box | outside to text | closed []
+## moves outlined | box | text to outside | closed []
+
+### chromium, labels
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | closed/focused ["HOST"]
+## label for | head | text to outside | closed/focused []
+## label for | head | then its text | closed/focused ["HOST"]
+## label for | head | arrow | OPEN/focused ["div.notched-outline"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | closed/focused ["HOST"]
+## label around | head | text to outside | closed/focused []
+## label around | head | then its text | closed/focused ["HOST"]
+## label around | head | arrow | OPEN/focused ["div.notched-outline"]
+## label for | inherit | its text | closed/focused ["HOST"]
+## label for | inherit | text to arrow | closed/focused ["HOST"]
+## label for | inherit | text to outside | closed/focused []
+## label for | inherit | then its text | closed/focused ["HOST"]
+## label for | inherit | arrow | OPEN/focused ["div.notched-outline"]
+## label around | inherit | its text | closed/focused ["HOST"]
+## label around | inherit | text to arrow | closed/focused ["HOST"]
+## label around | inherit | text to outside | closed/focused []
+## label around | inherit | then its text | closed/focused ["HOST"]
+## label around | inherit | arrow | OPEN/focused ["div.notched-outline"]
+## label for | box | its text | closed/focused ["HOST"]
+## label for | box | text to arrow | OPEN/focused ["div.box"]
+## label for | box | text to outside | closed/focused []
+## label for | box | then its text | closed/focused ["HOST"]
+## label for | box | arrow | OPEN/focused ["div.notched-outline"]
+## label around | box | its text | closed/focused ["HOST"]
+## label around | box | text to arrow | OPEN/focused ["div.box"]
+## label around | box | text to outside | closed/focused []
+## label around | box | then its text | closed/focused ["HOST"]
+## label around | box | arrow | OPEN/focused ["div.notched-outline"]
+
+### firefox, off
+===== firefox =====
+## none on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on the select | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select, outlined | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on the select, outlined | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select, outlined | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor, auto on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor, auto on the select | inherit {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor, auto on the select | box {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | inherit {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | box {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+
+### firefox, moves
+## moves filled | head | text to the room below, 3px | closed ["HOST"]
+## moves filled | head | the room below to text, 3px | closed ["HOST"]
+## moves filled | head | text to arrow | closed ["HOST"]
+## moves filled | head | arrow to text | closed ["HOST"]
+## moves filled | head | icon to text | closed ["HOST"]
+## moves filled | head | text to icon | closed ["HOST"]
+## moves filled | head | label to text | closed ["HOST"]
+## moves filled | head | text to label | closed ["HOST"]
+## moves filled | head | icon to arrow | closed ["HOST"]
+## moves filled | head | padding to icon | closed ["HOST"]
+## moves filled | head | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | head | text to supporting text | closed ["HOST"]
+## moves filled | head | supporting text to text | closed ["HOST"]
+## moves filled | head | outside to text | closed []
+## moves filled | head | text to outside | closed []
+## moves filled | inherit | text to the room below, 3px | closed ["HOST"]
+## moves filled | inherit | the room below to text, 3px | closed ["HOST"]
+## moves filled | inherit | text to arrow | closed ["HOST"]
+## moves filled | inherit | arrow to text | closed ["HOST"]
+## moves filled | inherit | icon to text | closed ["HOST"]
+## moves filled | inherit | text to icon | closed ["HOST"]
+## moves filled | inherit | label to text | closed ["HOST"]
+## moves filled | inherit | text to label | closed ["HOST"]
+## moves filled | inherit | icon to arrow | closed ["HOST"]
+## moves filled | inherit | padding to icon | closed ["HOST"]
+## moves filled | inherit | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | inherit | text to supporting text | closed ["HOST"]
+## moves filled | inherit | supporting text to text | closed ["HOST"]
+## moves filled | inherit | outside to text | closed []
+## moves filled | inherit | text to outside | closed []
+## moves filled | box | text to the room below, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | the room below to text, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | arrow to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | icon to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to icon | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | label to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to label | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | icon to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | padding to icon | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | box | text to supporting text | closed ["HOST"]
+## moves filled | box | supporting text to text | closed ["HOST"]
+## moves filled | box | outside to text | closed []
+## moves filled | box | text to outside | closed []
+## moves outlined | head | text to the room below, 3px | closed ["HOST"]
+## moves outlined | head | the room below to text, 3px | closed ["HOST"]
+## moves outlined | head | text to arrow | closed ["HOST"]
+## moves outlined | head | arrow to text | closed ["HOST"]
+## moves outlined | head | icon to text | closed ["HOST"]
+## moves outlined | head | text to icon | closed ["HOST"]
+## moves outlined | head | label to text | closed ["HOST"]
+## moves outlined | head | text to label | closed ["HOST"]
+## moves outlined | head | icon to arrow | closed ["HOST"]
+## moves outlined | head | padding to icon | closed ["HOST"]
+## moves outlined | head | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | head | text to supporting text | closed ["HOST"]
+## moves outlined | head | supporting text to text | closed ["HOST"]
+## moves outlined | head | outside to text | closed []
+## moves outlined | head | text to outside | closed []
+## moves outlined | inherit | text to the room below, 3px | closed ["HOST"]
+## moves outlined | inherit | the room below to text, 3px | closed ["HOST"]
+## moves outlined | inherit | text to arrow | closed ["HOST"]
+## moves outlined | inherit | arrow to text | closed ["HOST"]
+## moves outlined | inherit | icon to text | closed ["HOST"]
+## moves outlined | inherit | text to icon | closed ["HOST"]
+## moves outlined | inherit | label to text | closed ["HOST"]
+## moves outlined | inherit | text to label | closed ["HOST"]
+## moves outlined | inherit | icon to arrow | closed ["HOST"]
+## moves outlined | inherit | padding to icon | closed ["HOST"]
+## moves outlined | inherit | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | inherit | text to supporting text | closed ["HOST"]
+## moves outlined | inherit | supporting text to text | closed ["HOST"]
+## moves outlined | inherit | outside to text | closed []
+## moves outlined | inherit | text to outside | closed []
+## moves outlined | box | text to the room below, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | the room below to text, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | arrow to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | icon to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to icon | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | label to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to label | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | icon to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | padding to icon | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | box | text to supporting text | closed ["HOST"]
+## moves outlined | box | supporting text to text | closed ["HOST"]
+## moves outlined | box | outside to text | closed []
+## moves outlined | box | text to outside | closed []
+
+### firefox, labels
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | closed/focused ["HOST"]
+## label for | head | text to outside | closed/focused []
+## label for | head | then its text | closed/focused ["HOST"]
+## label for | head | arrow | OPEN/focused ["div.notched-outline"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | closed/focused ["HOST"]
+## label around | head | text to outside | closed/focused []
+## label around | head | then its text | closed/focused ["HOST"]
+## label around | head | arrow | OPEN/focused ["div.notched-outline","HOST"]
+## label for | inherit | its text | closed/focused ["HOST"]
+## label for | inherit | text to arrow | closed/focused ["HOST"]
+## label for | inherit | text to outside | closed/focused []
+## label for | inherit | then its text | closed/focused ["HOST"]
+## label for | inherit | arrow | OPEN/focused ["div.notched-outline"]
+## label around | inherit | its text | closed/focused ["HOST"]
+## label around | inherit | text to arrow | closed/focused ["HOST"]
+## label around | inherit | text to outside | closed/focused []
+## label around | inherit | then its text | closed/focused ["HOST"]
+## label around | inherit | arrow | OPEN/focused ["div.notched-outline","HOST"]
+## label for | box | its text | closed/focused ["HOST"]
+## label for | box | text to arrow | OPEN/focused ["div.box"]
+## label for | box | text to outside | closed/focused []
+## label for | box | then its text | closed/focused ["HOST"]
+## label for | box | arrow | OPEN/focused ["div.notched-outline"]
+## label around | box | its text | closed/focused ["HOST"]
+## label around | box | text to arrow | OPEN/focused ["div.box"]
+## label around | box | text to outside | closed/focused []
+## label around | box | then its text | closed/focused ["HOST"]
+## label around | box | arrow | OPEN/focused ["div.notched-outline","HOST"]
+
+### webkit, off
+===== webkit =====
+## none on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on the select | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select, outlined | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on the select, outlined | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on the select, outlined | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor | inherit {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor | box {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false
+## none on an ancestor, auto on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor, auto on the select | inherit {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## none on an ancestor, auto on the select | box {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | inherit {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+## nothing | box {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true
+
+### webkit, moves
+## moves filled | head | text to the room below, 3px | closed ["HOST"]
+## moves filled | head | the room below to text, 3px | closed ["HOST"]
+## moves filled | head | text to arrow | closed ["HOST"]
+## moves filled | head | arrow to text | closed ["HOST"]
+## moves filled | head | icon to text | closed ["HOST"]
+## moves filled | head | text to icon | closed ["HOST"]
+## moves filled | head | label to text | closed ["HOST"]
+## moves filled | head | text to label | closed ["HOST"]
+## moves filled | head | icon to arrow | closed ["HOST"]
+## moves filled | head | padding to icon | closed ["HOST"]
+## moves filled | head | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | head | text to supporting text | closed ["HOST"]
+## moves filled | head | supporting text to text | closed ["HOST"]
+## moves filled | head | outside to text | closed []
+## moves filled | head | text to outside | closed []
+## moves filled | inherit | text to the room below, 3px | closed ["HOST"]
+## moves filled | inherit | the room below to text, 3px | closed ["HOST"]
+## moves filled | inherit | text to arrow | closed ["HOST"]
+## moves filled | inherit | arrow to text | closed ["HOST"]
+## moves filled | inherit | icon to text | closed ["HOST"]
+## moves filled | inherit | text to icon | closed ["HOST"]
+## moves filled | inherit | label to text | closed ["HOST"]
+## moves filled | inherit | text to label | closed ["HOST"]
+## moves filled | inherit | icon to arrow | closed ["HOST"]
+## moves filled | inherit | padding to icon | closed ["HOST"]
+## moves filled | inherit | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | inherit | text to supporting text | closed ["HOST"]
+## moves filled | inherit | supporting text to text | closed ["HOST"]
+## moves filled | inherit | outside to text | closed []
+## moves filled | inherit | text to outside | closed []
+## moves filled | box | text to the room below, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | the room below to text, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | arrow to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | icon to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to icon | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | label to text | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | text to label | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | icon to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | padding to icon | OPEN, again: closed ["div.box","div.box"]
+## moves filled | box | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves filled | box | text to supporting text | closed ["HOST"]
+## moves filled | box | supporting text to text | closed ["HOST"]
+## moves filled | box | outside to text | closed []
+## moves filled | box | text to outside | closed []
+## moves outlined | head | text to the room below, 3px | closed ["HOST"]
+## moves outlined | head | the room below to text, 3px | closed ["HOST"]
+## moves outlined | head | text to arrow | closed ["HOST"]
+## moves outlined | head | arrow to text | closed ["HOST"]
+## moves outlined | head | icon to text | closed ["HOST"]
+## moves outlined | head | text to icon | closed ["HOST"]
+## moves outlined | head | label to text | closed ["HOST"]
+## moves outlined | head | text to label | closed ["HOST"]
+## moves outlined | head | icon to arrow | closed ["HOST"]
+## moves outlined | head | padding to icon | closed ["HOST"]
+## moves outlined | head | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | head | text to supporting text | closed ["HOST"]
+## moves outlined | head | supporting text to text | closed ["HOST"]
+## moves outlined | head | outside to text | closed []
+## moves outlined | head | text to outside | closed []
+## moves outlined | inherit | text to the room below, 3px | closed ["HOST"]
+## moves outlined | inherit | the room below to text, 3px | closed ["HOST"]
+## moves outlined | inherit | text to arrow | closed ["HOST"]
+## moves outlined | inherit | arrow to text | closed ["HOST"]
+## moves outlined | inherit | icon to text | closed ["HOST"]
+## moves outlined | inherit | text to icon | closed ["HOST"]
+## moves outlined | inherit | label to text | closed ["HOST"]
+## moves outlined | inherit | text to label | closed ["HOST"]
+## moves outlined | inherit | icon to arrow | closed ["HOST"]
+## moves outlined | inherit | padding to icon | closed ["HOST"]
+## moves outlined | inherit | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | inherit | text to supporting text | closed ["HOST"]
+## moves outlined | inherit | supporting text to text | closed ["HOST"]
+## moves outlined | inherit | outside to text | closed []
+## moves outlined | inherit | text to outside | closed []
+## moves outlined | box | text to the room below, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | the room below to text, 3px | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | arrow to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | icon to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to icon | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | label to text | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | text to label | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | icon to arrow | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | padding to icon | OPEN, again: closed ["div.box","div.box"]
+## moves outlined | box | within the text | OPEN, again: closed ["span.input","span.input"]
+## moves outlined | box | text to supporting text | closed ["HOST"]
+## moves outlined | box | supporting text to text | closed ["HOST"]
+## moves outlined | box | outside to text | closed []
+## moves outlined | box | text to outside | closed []
+
+### webkit, labels
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | closed/focused ["HOST"]
+## label for | head | text to outside | closed/focused []
+## label for | head | then its text | closed/focused ["HOST"]
+## label for | head | arrow | OPEN/focused ["div.notched-outline"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | closed/focused ["HOST"]
+## label around | head | text to outside | closed/focused []
+## label around | head | then its text | closed/focused ["HOST"]
+## label around | head | arrow | OPEN/focused ["div.notched-outline"]
+## label for | inherit | its text | closed/focused ["HOST"]
+## label for | inherit | text to arrow | closed/focused ["HOST"]
+## label for | inherit | text to outside | closed/focused []
+## label for | inherit | then its text | closed/focused ["HOST"]
+## label for | inherit | arrow | OPEN/focused ["div.notched-outline"]
+## label around | inherit | its text | closed/focused ["HOST"]
+## label around | inherit | text to arrow | closed/focused ["HOST"]
+## label around | inherit | text to outside | closed/focused []
+## label around | inherit | then its text | closed/focused ["HOST"]
+## label around | inherit | arrow | OPEN/focused ["div.notched-outline"]
+## label for | box | its text | closed/focused ["HOST"]
+## label for | box | text to arrow | OPEN/focused ["div.box"]
+## label for | box | text to outside | closed/focused []
+## label for | box | then its text | closed/focused ["HOST"]
+## label for | box | arrow | OPEN/focused ["div.notched-outline"]
+## label around | box | its text | closed/focused ["HOST"]
+## label around | box | text to arrow | OPEN/focused ["div.box"]
+## label around | box | text to outside | closed/focused []
+## label around | box | then its text | closed/focused ["HOST"]
+## label around | box | arrow | OPEN/focused ["div.notched-outline"]
+
+"box" isn't usable. In the source, in Chromium, 2 rows of select-a11y.browser.test.ts fail with it, with
+role="none" on the element and without: the combobox's value is "Fruit Banana" and not "Banana".
+
+################ 2. What a label's click and a press's click carry: select-events ################
+In Chromium and Firefox a label's click has the detail, the pointer's type and its id of the press on the
+label. So nothing in the click tells it from a press whose two ends are on different parts.
+
+===== chromium =====
+field [100,119,340,175]
+## for, a press on the label
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","105,105","trusted true"]
+## for, text to arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","136,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## for, arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## for, click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+## for, label.click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+field [100,119,340,175]
+## around, a press on the label
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","105,105","trusted true"]
+## around, text to arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","136,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## around, arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## around, click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+## around, label.click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+
+===== firefox =====
+field [100,119,340,175]
+## for, a press on the label
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","105,105","trusted true"]
+## for, text to arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","136,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## for, arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## for, click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+## for, label.click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+field [100,119,340,175]
+## around, a press on the label
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","105,105","trusted true"]
+## around, text to arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","136,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## around, arrow
+   ["pointerdown","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 0","type mouse","id 1","316,155","trusted true"]
+   ["click","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## around, click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+## around, label.click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+
+===== webkit =====
+field [100,119,340,175]
+## for, a press on the label
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","105,105","trusted true"]
+## for, text to arrow
+   ["pointerdown","inner","PointerEvent","detail 1","type mouse","id 1","136,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## for, arrow
+   ["pointerdown","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["click","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## for, click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+## for, label.click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+field [100,119,340,175]
+## around, a press on the label
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","105,105","trusted true"]
+## around, text to arrow
+   ["pointerdown","inner","PointerEvent","detail 1","type mouse","id 1","136,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["click","HOST","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## around, arrow
+   ["pointerdown","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["pointerup","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+   ["click","inner","PointerEvent","detail 1","type mouse","id 1","316,155","trusted true"]
+## around, click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+## around, label.click()
+   ["click","HOST","PointerEvent","detail 0","type ","id -1","0,0","trusted false"]
+
+################ 3. With select-parts.patch.txt: select-parts ################
+"inherit" in the style sheet, and a listener that takes a click at the host for a press when the press
+began in the select's shadow tree or on a slotted element, and ended in the select. In "moves", the menu
+covers the supporting text while it is open, so a second press there is on the menu.
+
+### chromium, off
+===== chromium =====
+## none on the select | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on the select, outlined | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on an ancestor | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on an ancestor, auto on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true events at the select 20
+## nothing | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true events at the select 20
+
+### chromium, moves
+## moves filled | head | text to the room below, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | the room below to text, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | arrow to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | icon to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | label to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to label | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | icon to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | padding to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | within the text | OPEN, again: closed ["pointerdown","mousedown","pointerup","span.input","pointerdown","mousedown","pointerup","span.input"]
+## moves filled | head | text to supporting text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | supporting text to text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | outside to text | closed ["pointerup"]
+## moves filled | head | text to outside | closed ["pointerdown","mousedown"]
+## moves outlined | head | text to the room below, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | the room below to text, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | arrow to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | icon to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | label to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to label | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | icon to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | padding to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | within the text | OPEN, again: closed ["pointerdown","mousedown","pointerup","span.input","pointerdown","mousedown","pointerup","span.input"]
+## moves outlined | head | text to supporting text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | supporting text to text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | outside to text | closed ["pointerup"]
+## moves outlined | head | text to outside | closed ["pointerdown","mousedown"]
+
+### chromium, labels
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label for | head | arrow | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | outside to text | closed/not focused ["pointerup"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label around | head | then its text | closed/focused ["HOST"]
+## label around | head | arrow | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | outside to text | closed/not focused ["pointerup"]
+## label around | head | then its text | closed/focused ["HOST"]
+
+### firefox, off
+===== firefox =====
+## none on the select | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on the select, outlined | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on an ancestor | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on an ancestor, auto on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true events at the select 20
+## nothing | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true events at the select 20
+
+### firefox, moves
+## moves filled | head | text to the room below, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | the room below to text, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | arrow to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | icon to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | label to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to label | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | icon to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | padding to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | within the text | OPEN, again: closed ["pointerdown","mousedown","pointerup","span.input","pointerdown","mousedown","pointerup","span.input"]
+## moves filled | head | text to supporting text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | supporting text to text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | outside to text | closed ["pointerup"]
+## moves filled | head | text to outside | closed ["pointerdown","mousedown"]
+## moves outlined | head | text to the room below, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | the room below to text, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | arrow to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | icon to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | label to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to label | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | icon to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | padding to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | within the text | OPEN, again: closed ["pointerdown","mousedown","pointerup","span.input","pointerdown","mousedown","pointerup","span.input"]
+## moves outlined | head | text to supporting text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | supporting text to text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | outside to text | closed ["pointerup"]
+## moves outlined | head | text to outside | closed ["pointerdown","mousedown"]
+
+### firefox, labels
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label for | head | arrow | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | outside to text | closed/not focused ["pointerup"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label around | head | then its text | closed/focused ["HOST"]
+## label around | head | arrow | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline","HOST"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline","HOST"]
+## label around | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline","HOST"]
+## label around | head | outside to text | closed/not focused ["pointerup"]
+## label around | head | then its text | closed/focused ["HOST"]
+
+### webkit, off
+===== webkit =====
+## none on the select | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on the select, outlined | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on an ancestor | head {"inline-start edge":"closed/not focused","icon":"closed/not focused","text":"closed/not focused","top":"closed/not focused","arrow":"closed/not focused"} hover false events at the select 0
+## none on an ancestor, auto on the select | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true events at the select 20
+## nothing | head {"inline-start edge":"OPEN/focused","icon":"OPEN/focused","text":"OPEN/focused","top":"OPEN/focused","arrow":"OPEN/focused"} hover true events at the select 20
+
+### webkit, moves
+## moves filled | head | text to the room below, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | the room below to text, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | arrow to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | icon to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | label to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | text to label | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | icon to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | padding to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | within the text | OPEN, again: closed ["pointerdown","mousedown","pointerup","span.input","pointerdown","mousedown","pointerup","span.input"]
+## moves filled | head | text to supporting text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | supporting text to text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves filled | head | outside to text | closed ["pointerup"]
+## moves filled | head | text to outside | closed ["pointerdown","mousedown"]
+## moves outlined | head | text to the room below, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | the room below to text, 3px | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | arrow to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | icon to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | label to text | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | text to label | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | icon to arrow | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | padding to icon | OPEN, again: closed ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | within the text | OPEN, again: closed ["pointerdown","mousedown","pointerup","span.input","pointerdown","mousedown","pointerup","span.input"]
+## moves outlined | head | text to supporting text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | supporting text to text | OPEN, again: OPEN ["pointerdown","mousedown","pointerup","HOST","pointerdown","mousedown","pointerup","HOST"]
+## moves outlined | head | outside to text | closed ["pointerup"]
+## moves outlined | head | text to outside | closed ["pointerdown","mousedown"]
+
+### webkit, labels
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label for | head | arrow | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | outside to text | closed/not focused ["pointerup"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label around | head | then its text | closed/focused ["HOST"]
+## label around | head | arrow | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | outside to text | closed/not focused ["pointerup"]
+## label around | head | then its text | closed/focused ["HOST"]
+
+### chromium, labels, with a listener that doesn't read where the press ended
+===== chromium =====
+## label for | head | its text | closed/focused ["HOST"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label for | head | then its text | OPEN/focused ["HOST"]
+## label for | head | arrow | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label for | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label for | head | outside to text | closed/not focused ["pointerup"]
+## label for | head | then its text | closed/focused ["HOST"]
+## label around | head | its text | closed/focused ["HOST"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to outside | closed/focused ["pointerdown","mousedown"]
+## label around | head | then its text | OPEN/focused ["HOST"]
+## label around | head | arrow | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | text to arrow | OPEN/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | text to arrow again | closed/focused ["pointerdown","mousedown","pointerup","HOST"]
+## label around | head | arrow, third | OPEN/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | arrow, fourth | closed/focused ["pointerdown","mousedown","pointerup","div.notched-outline"]
+## label around | head | outside to text | closed/not focused ["pointerup"]
+## label around | head | then its text | closed/focused ["HOST"]
+
+### the package's rows with the patch, Chromium
+tests/select tests/forced-colors tests/tooltip tests/text-field tests/press-target tests/parent-child tests/form-state-restore
+ Test Files  14 passed (14)
+      Tests  1178 passed | 18 skipped (1196)

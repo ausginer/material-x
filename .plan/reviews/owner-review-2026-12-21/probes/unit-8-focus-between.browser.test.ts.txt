@@ -1,0 +1,127 @@
+
+import { it } from 'vitest';
+import { userEvent, commands, server } from 'vitest/browser';
+import { useRovingTabindex } from '../src/controllers/useRovingTabindex.ts';
+import { ControlledElement } from '../src/element.ts';
+let n = 0;
+function def(init: (h: any) => void) {
+  const name = 'zz-host-' + n++;
+  customElements.define(name, class extends ControlledElement { constructor() { super(); init(this); } });
+  return document.createElement(name);
+}
+const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+const say = (k: string, v: unknown) => commands.writeFile('zz-out/' + server.browser + '-' + k + '.json', JSON.stringify(v));
+
+// own: the items are in the host's shadow tree. light: the items are the host's
+// children inside an outer shadow tree, whose slots show the page's buttons.
+async function mount(kind: 'own' | 'light', opts: any = {}, contentTab = -1) {
+  document.body.replaceChildren();
+  const calls: string[] = [];
+  const markup = ['a', 'b', 'c'].map((x) => '<div class=i id=' + x + ' tabindex=0>' + x + '<slot name=' + x + '></slot></div>').join('');
+  let items: HTMLElement[] = [];
+  let root!: ShadowRoot;
+  let update!: () => void;
+  const apply = opts.apply ? { applyTabStop: (i: HTMLElement, s: boolean) => { calls.push(i.id + (s ? '+' : '-')); i.tabIndex = s ? 0 : -1; } } : {};
+  const current = opts.current === null ? {} : { getCurrent: () => items[0] };
+  let page: HTMLElement;
+  let host: HTMLElement;
+  if (kind === 'own') {
+    page = host = def((h) => {
+      root = h.attachShadow({ mode: 'open' });
+      root.innerHTML = markup;
+      items = [...root.querySelectorAll('.i')] as HTMLElement[];
+      update = useRovingTabindex(h, () => items, { ...current, ...apply });
+    });
+  } else {
+    page = document.createElement('div');
+    const outer = page.attachShadow({ mode: 'open' });
+    host = def((h) => {
+      root = h.attachShadow({ mode: 'open' });
+      root.innerHTML = '<slot></slot>';
+      update = useRovingTabindex(h, () => items, { ...current, ...apply });
+    });
+    host.innerHTML = markup;
+    items = [...host.querySelectorAll('.i')] as HTMLElement[];
+    outer.append(host);
+  }
+  const contents = ['a', 'b', 'c'].map((x) => { const b = document.createElement('button'); b.slot = x; b.id = 'p' + x; b.textContent = 'content ' + x; b.tabIndex = contentTab; return b; });
+  page.append(...contents);
+  const before = document.createElement('button'); before.id = 'before'; before.textContent = 'before';
+  const after = document.createElement('button'); after.id = 'after'; after.textContent = 'after';
+  document.body.append(before, page, after);
+  await frame();
+  const t = () => items.map((i) => i.tabIndex).join();
+  const fw = () => items.find((i) => i.matches(':focus-within'))?.id ?? '-';
+  return { items, contents, before, after, root, host, page, t, fw, calls, update: () => update() };
+}
+type M = Awaited<ReturnType<typeof mount>>;
+function record(m: M) {
+  const log: string[] = [];
+  const at = (who: string) => (e: Event) => log.push(who + ' ' + e.type + ' ' + (e.target as HTMLElement).id + ' [' + m.t() + '] within ' + m.fw());
+  for (const c of [...m.contents, ...m.items]) for (const e of ['blur', 'focus']) c.addEventListener(e, at('target'));
+  for (const e of ['focusout', 'focusin']) { m.root.addEventListener(e, at('root')); }
+  const mo = new MutationObserver((rs) => log.push('observer x' + rs.length + ' [' + m.t() + ']'));
+  for (const i of m.items) mo.observe(i, { attributeFilter: ['tabindex'] });
+  return log;
+}
+for (const kind of ['own', 'light'] as const) {
+  it('between ' + kind, async () => {
+    const m = await mount(kind);
+    const log = record(m);
+    const mark = async (s: string) => { await frame(); log.push('== ' + s + ' ended [' + m.t() + ']'); };
+    m.before.focus(); await mark('script before');
+    m.contents[1]!.focus(); await mark('script: before to content b');
+    m.contents[2]!.focus(); await mark('script: content b to content c');
+    m.items[2]!.focus(); await mark('script: content c to its item c');
+    m.contents[2]!.focus(); await mark('script: item c to its content c');
+    await userEvent.click(m.contents[1]!); await mark('click: content c to content b');
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); await mark('Shift+Tab');
+    log.push('active ' + (document.activeElement?.id) + ' within ' + m.fw());
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); await mark('Shift+Tab');
+    log.push('active ' + (document.activeElement?.id) + ' within ' + m.fw());
+    await say('between-' + kind, log);
+  });
+  it('calls ' + kind, async () => {
+    const m = await mount(kind, { apply: true });
+    const out: unknown[] = [];
+    m.contents[1]!.focus(); m.calls.length = 0;
+    m.contents[2]!.focus(); out.push('content b to content c', m.calls.join(' ')); m.calls.length = 0;
+    m.items[2]!.focus(); out.push('content c to item c', m.calls.join(' ')); m.calls.length = 0;
+    m.items[1]!.focus(); out.push('item c to item b', m.calls.join(' ')); m.calls.length = 0;
+    await say('calls-' + kind, out);
+  });
+  it('tab order ' + kind, async () => {
+    // The content is in the Tab order too.
+    const m = await mount(kind, {}, 0);
+    const out: unknown[] = [];
+    m.before.focus();
+    for (const k of ['{Tab}', '{Tab}', '{Tab}', '{Tab}', '{Tab}']) { await userEvent.keyboard(k); out.push((document.activeElement?.id) + '/' + m.fw() + ' [' + m.t() + ']'); }
+    m.contents[2]!.focus();
+    for (const k of [1, 2, 3, 4]) { await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); out.push('S ' + (document.activeElement?.id) + '/' + m.fw() + ' [' + m.t() + ']'); }
+    await say('taborder-' + kind, out);
+  });
+  it('edge ' + kind, async () => {
+    const out: unknown[] = [];
+    // focus is moved on by a listener of the content
+    for (const [name, to] of [['back to item b', 1], ['out', -1], ['blur', -2]] as const) {
+      const m = await mount(kind);
+      m.items[1]!.focus();
+      m.contents[2]!.addEventListener('focus', () => { if (to === -2) m.contents[2]!.blur(); else (to === -1 ? m.after : m.items[to]!).focus(); }, { once: true });
+      m.contents[2]!.focus();
+      out.push('redirect ' + name, m.t(), m.fw(), document.activeElement?.id);
+    }
+    // same, plain: a focusable button inside the item
+    { const m = await mount(kind); const inner = document.createElement('button'); m.items[2]!.append(inner); m.items[1]!.focus();
+      inner.addEventListener('focus', () => m.items[1]!.focus(), { once: true }); inner.focus(); out.push('plain redirect back to item b', m.t(), m.fw()); }
+    { const m = await mount(kind); m.items[2]!.toggleAttribute('disabled', true); m.items[1]!.focus(); m.contents[2]!.focus(); out.push('content of a disabled item', m.t(), m.fw()); }
+    { const m = await mount(kind, { current: null }); m.contents[1]!.focus(); m.after.focus(); out.push('no current, focus out', m.t()); }
+    { const m = await mount(kind); m.contents[1]!.focus(); m.contents[1]!.remove(); await frame(); out.push('focused content removed', m.t(), m.fw()); }
+    { const m = await mount(kind); m.contents[1]!.focus(); m.contents[1]!.slot = 'c'; await frame(); out.push('focused content moved to c', m.t(), m.fw()); m.update(); await frame(); out.push('then update', m.t(), m.fw()); }
+    { const m = await mount(kind); m.contents[1]!.focus(); await userEvent.keyboard('{ArrowRight}'); out.push('ArrowRight from content b', m.t(), m.fw()); }
+    // content whose focusin a page's listener stops
+    { const m = await mount(kind); m.items[1]!.focus(); m.contents[2]!.addEventListener('focusin', (e) => e.stopPropagation()); m.contents[2]!.focus(); out.push('focusin stopped', m.t(), m.fw()); }
+    // content is a custom element with its own shadow button
+    { const m = await mount(kind); const w = document.createElement('div'); w.slot = 'b'; w.attachShadow({ mode: 'closed' }).innerHTML = '<button>x</button>'; m.page.append(w); const bb = document.createElement('span'); bb.slot='c'; bb.innerHTML = '<button>deep</button>'; m.page.append(bb); (bb.firstChild as HTMLElement).focus(); out.push('nested content of c', m.t()); }
+    await say('edge-' + kind, out);
+  });
+}

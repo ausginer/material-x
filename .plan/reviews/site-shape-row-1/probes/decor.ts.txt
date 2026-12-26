@@ -1,0 +1,32 @@
+/** The decoration's properties in one engine: no script, pointer, motion, accessibility tree, tab stops, picks. argv: directory for pictures. */
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome, waitForFonts } from '<root>/packages/site/tests/support/site.ts';
+import { serveSite } from '<root>/packages/site/tests/support/serve.ts';
+const [dir] = process.argv.slice(2);
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+const colors = (page: any) => page.locator('.home-shapes > *').evaluateAll((s: any[]) => s.map((e) => getComputedStyle(e).backgroundColor));
+{ const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+  await page.goto(server.url); await waitForFonts(page); console.log(ENGINE, 'no script', JSON.stringify(await colors(page))); await page.context().close(); }
+for (const [width, height, scheme, forced] of [[1440,1000,'light',false],[1440,1000,'dark',false],[320,900,'light',false],[412,915,'dark',false],[599,900,'light',false],[600,900,'light',false],[840,900,'dark',false],[1280,900,'light',true],[412,915,'dark',true]] as const) {
+  if (forced && ENGINE === 'webkit') continue;
+  const page = await openPage(browser, { viewport: { width, height }, colorScheme: scheme, ...(forced ? { forcedColors: 'active' as const } : {}) });
+  await page.goto(server.url); await waitForChrome(page);
+  await page.locator('.home-shapes').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(600);
+  const c = await colors(page);
+  await page.screenshot({ path: dir + '/' + ENGINE + '-' + width + '-' + scheme + (forced ? '-forced' : '') + '.png' });
+  const read = await page.evaluate(() => { const e = document.querySelector<HTMLElement>('.home-shapes')!; const kids = [...e.querySelectorAll<HTMLElement>('*')];
+    return { animations: document.getAnimations().filter((a) => e.contains((a.effect as KeyframeEffect).target)).length, transitions: kids.map((k) => getComputedStyle(k).transitionDuration), cursors: [e, ...kids].map((k) => getComputedStyle(k).cursor), tab: [e, ...kids].map((k) => k.tabIndex), forced: matchMedia('(forced-colors: active)').matches }; });
+  const box = (await page.locator('.home-shapes > *').first().boundingBox())!;
+  const url = page.url();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await page.waitForTimeout(100);
+  const pressed = await colors(page); await page.mouse.up(); await page.waitForTimeout(100);
+  const box2 = (await page.locator('.home-shapes > *').first().boundingBox())!;
+  console.log(ENGINE, width, scheme, 'forced', read.forced, 'colours', JSON.stringify(c), 'pressed same', JSON.stringify(pressed) === JSON.stringify(c), 'unmoved', JSON.stringify(box) === JSON.stringify(box2), 'url same', url === page.url(), JSON.stringify({ a: read.animations, t: [...new Set(read.transitions)], cur: [...new Set(read.cursors)], tab: [...new Set(read.tab)] }));
+  if (width === 1440 && scheme === 'light') {
+    console.log(ENGINE, 'aria', JSON.stringify(await page.locator('.home-shapes').ariaSnapshot()));
+    for (const variant of ['Vibrant', 'Expressive', 'Tonal spot']) { await page.locator('.recolour').getByText(variant, { exact: true }).click(); await page.waitForTimeout(400); console.log(ENGINE, variant, JSON.stringify(await colors(page))); }
+    await page.locator('.recolour input[value="blue"]').click(); await page.waitForTimeout(400); console.log(ENGINE, 'blue', JSON.stringify(await colors(page)));
+  }
+  await page.context().close();
+}
+await Promise.all([browser.close(), server.close()]);

@@ -1,0 +1,73 @@
+# probes/recheck-two-entries.ts.txt, with the plugin of 15eb3eb57 ("head"), of 3157b554c ("prev") and of ed73d0c24, main ("base"). Each row is the same in rolldown, tsdown and Vite's library build, or shows each. rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, tsc 7.0.2.
+base own name, two subpaths | types first | array | tsc types/b.d.ts | FAILS types/a.d.ts   <-- not as TypeScript
+base own name, two subpaths | types first | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+base another name, two subpaths | types first | array | tsc types/b.d.ts | FAILS types/a.d.ts   <-- not as TypeScript
+base another name, two subpaths | types first | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+base two patterns, narrow last | types first | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base two patterns, narrow last | types first | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+base two patterns, narrow first | types first | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base two patterns, narrow first | types first | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+base own name, two subpaths | import, types | array | tsc types/b.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base own name, two subpaths | import, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+base another name, two subpaths | import, types | array | tsc types/b.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base another name, two subpaths | import, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+base two patterns, narrow last | import, types | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base two patterns, narrow last | import, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+base two patterns, narrow first | import, types | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base two patterns, narrow first | import, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+base own name, two subpaths | default, types | array | tsc types/b.d.ts | FAILS types/a.d.ts   <-- not as TypeScript
+base own name, two subpaths | default, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+base another name, two subpaths | default, types | array | tsc types/b.d.ts | FAILS types/a.d.ts   <-- not as TypeScript
+base another name, two subpaths | default, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+base two patterns, narrow last | default, types | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base two patterns, narrow last | default, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+base two patterns, narrow first | default, types | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+base two patterns, narrow first | default, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+prev own name, two subpaths | types first | array | tsc types/b.d.ts | builds ["base","named"]
+prev own name, two subpaths | types first | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+prev another name, two subpaths | types first | array | tsc types/b.d.ts | builds ["base","named"]
+prev another name, two subpaths | types first | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+prev two patterns, narrow last | types first | array | tsc subtypes/x.d.ts | builds ["base","named"]
+prev two patterns, narrow last | types first | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+prev two patterns, narrow first | types first | array | tsc subtypes/x.d.ts | builds ["base","named"]
+prev two patterns, narrow first | types first | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+prev own name, two subpaths | import, types | array | tsc types/b.d.ts | builds ["base","named"]
+prev own name, two subpaths | import, types | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+prev another name, two subpaths | import, types | array | tsc types/b.d.ts | builds ["base","named"]
+prev another name, two subpaths | import, types | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+prev two patterns, narrow last | import, types | array | tsc subtypes/x.d.ts | builds ["base","named"]
+prev two patterns, narrow last | import, types | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+prev two patterns, narrow first | import, types | array | tsc subtypes/x.d.ts | builds ["base","named"]
+prev two patterns, narrow first | import, types | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+prev own name, two subpaths | default, types | array | tsc types/b.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+prev own name, two subpaths | default, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+prev another name, two subpaths | default, types | array | tsc types/b.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+prev another name, two subpaths | default, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+prev two patterns, narrow last | default, types | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+prev two patterns, narrow last | default, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+prev two patterns, narrow first | default, types | array | tsc subtypes/x.d.ts | FAILS trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/dist   <-- not as TypeScript
+prev two patterns, narrow first | default, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+head own name, two subpaths | types first | array | tsc types/b.d.ts | builds ["base","named"]
+head own name, two subpaths | types first | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+head another name, two subpaths | types first | array | tsc types/b.d.ts | builds ["base","named"]
+head another name, two subpaths | types first | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+head two patterns, narrow last | types first | array | tsc subtypes/x.d.ts | builds ["base","named"]
+head two patterns, narrow last | types first | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+head two patterns, narrow first | types first | array | tsc subtypes/x.d.ts | builds ["base","named"]
+head two patterns, narrow first | types first | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+head own name, two subpaths | import, types | array | tsc types/b.d.ts | builds ["base","named"]
+head own name, two subpaths | import, types | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+head another name, two subpaths | import, types | array | tsc types/b.d.ts | FAILS types/a.d.ts   <-- not as TypeScript
+head another name, two subpaths | import, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+head two patterns, narrow last | import, types | array | tsc subtypes/x.d.ts | FAILS types/sub/x.d.ts   <-- not as TypeScript
+head two patterns, narrow last | import, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+head two patterns, narrow first | import, types | array | tsc subtypes/x.d.ts | builds ["base","named"]
+head two patterns, narrow first | import, types | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts
+head own name, two subpaths | default, types | array | tsc types/b.d.ts | builds ["base","named"]
+head own name, two subpaths | default, types | tuple | tsc types/b.d.ts | FAILS types/b.d.ts
+head another name, two subpaths | default, types | array | tsc types/b.d.ts | FAILS types/a.d.ts   <-- not as TypeScript
+head another name, two subpaths | default, types | tuple | tsc types/b.d.ts | builds ["base","named"]   <-- not as TypeScript
+head two patterns, narrow last | default, types | array | tsc subtypes/x.d.ts | FAILS types/sub/x.d.ts   <-- not as TypeScript
+head two patterns, narrow last | default, types | tuple | tsc subtypes/x.d.ts | builds ["base","named"]   <-- not as TypeScript
+head two patterns, narrow first | default, types | array | tsc subtypes/x.d.ts | builds ["base","named"]
+head two patterns, narrow first | default, types | tuple | tsc subtypes/x.d.ts | FAILS subtypes/x.d.ts

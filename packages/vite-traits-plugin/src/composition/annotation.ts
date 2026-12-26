@@ -2,14 +2,16 @@
  * Finds a module's compositions, `const X: Composed<B, [...]> = compose(B)`
  * extended by one class, and resolves each one's trait list from the
  * annotation: `typeof T`, a tuple alias, local or imported, a spread of one,
- * and a supertrait's own list, expanded before the supertrait. The expanded
- * list keeps each trait's first occurrence, the only order that keeps every
- * supertrait ahead of each trait that extends it.
+ * and a supertrait's own list, expanded before the supertrait, from its source
+ * or the `.d.ts` of its built module. The expanded list keeps each trait's
+ * first occurrence, the only order that keeps every supertrait ahead of each
+ * trait that extends it.
  */
 import type {
   CallExpression,
   Class,
   Expression,
+  PropertyDefinition,
   Statement,
   TSType,
   TSTypeReference,
@@ -18,6 +20,7 @@ import type {
 import { CODE, fail } from '../diagnostics.ts';
 import type { StaticKind } from '../ir.ts';
 import {
+  collectTopBindings,
   forEachValueReference,
   unwrapTS,
   walk,
@@ -25,9 +28,11 @@ import {
 } from '../syntax.ts';
 import {
   declarationsOf,
+  declaredClass,
   resolveAlias,
-  staticTypes,
+  staticField,
   type DeclarationScope,
+  type ImportOrigin,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -94,9 +99,29 @@ function composedAnnotation(
 }
 
 /**
+ * The `compose(bound)` call that trait class `cls` of module `ctx` extends, or
+ * `null` for a trait that composes none, whose `bound()` has no argument. The
+ * call tells the two apart in built JavaScript too, which has no annotation,
+ * and where a bundler renamed `compose` or moved it to a module of its own.
+ */
+function supertraitCall(ctx: ModuleCtx, cls: Class): CallExpression | null {
+  const { superClass } = cls;
+  const bound =
+    superClass?.type === 'Identifier'
+      ? ctx.bindings.get(superClass.name)?.declarator.init
+      : superClass;
+  const call = bound ? unwrapTS(bound) : null;
+
+  return call?.type === 'CallExpression' && call.arguments.length > 0
+    ? call
+    : null;
+}
+
+/**
  * The module's compositions that a component extends. A composition that a
  * trait class extends, a supertrait's, stays at runtime, where it returns the
- * bound. Any other call of `compose` is a `composition-shape` error.
+ * bound, and in a built trait's module it has no annotation. Any other call of
+ * `compose` is a `composition-shape` error.
  */
 export function findSites(ctx: ModuleCtx): readonly Site[] {
   const locals = compositionLocals(ctx);
@@ -131,6 +156,15 @@ export function findSites(ctx: ModuleCtx): readonly Site[] {
     }
   }
 
+  const builtSupertraits = new Set(
+    [...ctx.classes.values()]
+      .filter(
+        ({ node }) =>
+          findTraitInstall(node, ctx.traitLocals, ctx.brands)?.kind ===
+          'method',
+      )
+      .map(({ node }) => supertraitCall(ctx, node)),
+  );
   const references = new Map<string, number>();
   const consumers = new Map<string, Class[]>();
   walk(ctx.program, (node) => {
@@ -138,7 +172,8 @@ export function findSites(ctx: ModuleCtx): readonly Site[] {
       node.type === 'CallExpression' &&
       node.callee.type === 'Identifier' &&
       locals.compose.has(node.callee.name) &&
-      !shaped.has(node)
+      !shaped.has(node) &&
+      !builtSupertraits.has(node)
     ) {
       fail(
         CODE.COMPOSITION_SHAPE,
@@ -180,14 +215,43 @@ export function findSites(ctx: ModuleCtx): readonly Site[] {
   return sites;
 }
 
+/** A trait as a list names it, and the specifier of the import that gives it. */
+export type ListedTrait = Omit<TraitRef, 'specifier'> &
+  Readonly<{
+    /** Empty for a trait that the module of the list declares. */
+    rawSpecifier: string;
+  }>;
+
 /** State of one list's expansion. */
 type Expansion = Readonly<{
   r: Resolver;
-  out: TraitRef[];
+  out: ListedTrait[];
   /** Aliases and supertraits being expanded, for cycles. */
   path: Set<string>;
   pos: number;
+  /**
+   * The start of the text of the list's errors: the trait that composes the
+   * list, and its module. Empty for the list of a component.
+   */
+  errorPrefix: string;
 }>;
+
+/**
+ * The list that trait class `name` composes, from the annotation of the
+ * constant that the class extends in `scope`, or `null` when `scope` has none.
+ */
+function supertraitList(scope: DeclarationScope, name: string): TSType | null {
+  const superClass = declaredClass(scope, name)?.superClass;
+  const annotation =
+    superClass?.type === 'Identifier'
+      ? collectTopBindings(scope.program).get(superClass.name)?.declarator.id
+          .typeAnnotation?.typeAnnotation
+      : null;
+
+  return annotation?.type === 'TSTypeReference'
+    ? (annotation.typeArguments?.params[1] ?? null)
+    : null;
+}
 
 /** Expands a list type into trait references, in order. */
 async function expandList(
@@ -196,7 +260,7 @@ async function expandList(
   type: TSType,
 ): Promise<void> {
   const refuse = (detail: string): never =>
-    fail(CODE.TRAIT_LIST, detail, x.pos);
+    fail(CODE.TRAIT_LIST, `${x.errorPrefix}${detail}`, x.pos);
 
   if (type.type === 'TSTypeOperator') {
     if (type.operator !== 'readonly') {
@@ -256,17 +320,25 @@ async function addTrait(
   let ctx: ModuleCtx;
   let className = name;
   let rawSpecifier = '';
+  let origin: ImportOrigin | undefined;
   // The module of a tuple alias is read for its code only when it declares
   // the trait's class, whose members are copied.
   if (await declaresClass(x.r, scope.moduleId, name)) {
     ctx = await loadCtx(x.r, scope.moduleId);
+    ({ origin } = scope);
   } else {
     const imported = scope.imports.get(name);
     const id = imported
       ? await x.r.loader.resolve(imported.specifier, scope.moduleId)
       : null;
     if (!imported || !id) {
-      fail(CODE.TRAIT_UNRESOLVED, `trait ${name} can't be resolved`, x.pos);
+      const from =
+        scope.moduleId === x.r.consumerId ? '' : ` from ${scope.moduleId}`;
+      fail(
+        CODE.TRAIT_UNRESOLVED,
+        `trait ${name} can't be resolved${from}`,
+        x.pos,
+      );
     }
     ctx = await loadCtx(x.r, id);
     className =
@@ -276,6 +348,7 @@ async function addTrait(
           )?.[0] ?? name)
         : imported.imported;
     rawSpecifier = imported.specifier;
+    origin = { specifier: rawSpecifier, importer: scope.file };
   }
   const found = findTrait(ctx, className);
   if (!found) {
@@ -288,66 +361,106 @@ async function addTrait(
 
   const key = `${ctx.id}\0${className}`;
   if (x.path.has(key)) {
-    fail(CODE.TRAIT_LIST, `${name} composes itself`, x.pos);
+    fail(CODE.TRAIT_LIST, `${x.errorPrefix}${name} composes itself`, x.pos);
   }
   if (x.out.some((ref) => ref.ctx.id === ctx.id && ref.name === className)) {
     return;
   }
-  const { superClass } = found.cls.node;
-  if (superClass?.type === 'Identifier') {
-    const binding = ctx.bindings.get(superClass.name);
-    const annotation = binding?.declarator.id.typeAnnotation?.typeAnnotation;
-    const init = binding?.declarator.init
-      ? unwrapTS(binding.declarator.init)
-      : null;
-    if (
-      annotation?.type === 'TSTypeReference' &&
-      init?.type === 'CallExpression' &&
-      annotation.typeArguments?.params[1]
-    ) {
-      const scopeOfTrait = await declarationsOf(x.r.loader, ctx.id, ctx.code);
-      if (scopeOfTrait) {
-        x.path.add(key);
-        await expandList(x, scopeOfTrait, annotation.typeArguments.params[1]);
-        x.path.delete(key);
-      }
+  if (supertraitCall(ctx, found.cls.node)) {
+    const scopeOfTrait = await declarationsOf(
+      x.r.loader,
+      ctx.id,
+      ctx.code,
+      origin,
+    );
+    const list = scopeOfTrait && supertraitList(scopeOfTrait, className);
+    if (!list) {
+      fail(
+        CODE.TRAIT_LIST,
+        `${name} composes other traits, and the declarations of ${ctx.id} don't give their list`,
+        x.pos,
+      );
     }
+    x.path.add(key);
+    await expandList(
+      { ...x, errorPrefix: `in the list of ${name}, from ${ctx.id}: ` },
+      scopeOfTrait,
+      list,
+    );
+    x.path.delete(key);
   }
 
   x.out.push({
     name: className,
     ctx,
-    specifier: consumerSpecifier(x.r, ctx.id, rawSpecifier),
+    rawSpecifier,
+    origin,
     install: found.install,
     cls: found.cls,
   });
 }
 
 /** The traits of a site, in order, supertraits expanded. */
-export async function resolveTraits(
+export async function listTraits(
   r: Resolver,
   ctx: ModuleCtx,
   site: Site,
-): Promise<readonly TraitRef[]> {
-  const scope = await declarationsOf(r.loader, ctx.id, ctx.code);
+): Promise<readonly ListedTrait[]> {
+  const scope = await declarationsOf(r.loader, ctx.id, ctx.code, undefined);
   const x: Expansion = {
     r,
     out: [],
     path: new Set(),
     pos: site.declarator.start,
+    errorPrefix: '',
   };
   await expandList(x, scope!, site.list);
 
   return x.out;
 }
 
-/** The class `name` names in module `ctx`, followed through one import. */
+/**
+ * The traits that {@link listTraits} gives for a site, each with the specifier
+ * that the consumer imports it through. The specifiers that the lists of the
+ * consumer are read through can reach a trait of another one, so every list is
+ * read before the first call.
+ */
+export async function reachTraits(
+  r: Resolver,
+  site: Site,
+  listed: readonly ListedTrait[],
+): Promise<readonly TraitRef[]> {
+  return await Promise.all(
+    listed.map(async ({ rawSpecifier, ...trait }) => ({
+      ...trait,
+      specifier: await consumerSpecifier(
+        r,
+        trait.ctx.id,
+        rawSpecifier,
+        trait.name,
+        site.declarator.start,
+      ),
+    })),
+  );
+}
+
+/**
+ * The class `name` names in module `ctx`, followed through one import, whose
+ * specifier is given.
+ */
 async function heritageClass(
   r: Resolver,
   ctx: ModuleCtx,
   name: string,
 ): Promise<
-  Readonly<{ ctx: ModuleCtx; name: string; cls: TopClass }> | 'global' | null
+  | Readonly<{
+      ctx: ModuleCtx;
+      name: string;
+      cls: TopClass;
+      specifier?: string;
+    }>
+  | 'global'
+  | null
 > {
   const local = ctx.classes.get(name);
   if (local) {
@@ -372,7 +485,7 @@ async function heritageClass(
     className === undefined ? undefined : origin.classes.get(className);
 
   return cls && className !== undefined
-    ? { ctx: origin, name: className, cls }
+    ? { ctx: origin, name: className, cls, specifier: imported.specifier }
     : null;
 }
 
@@ -381,7 +494,10 @@ async function heritageClass(
  * `static key` declaration in its class chain, from `compose`'s argument
  * through each `extends`. A chain that ends at a global, or at a class with no
  * superclass, declares nothing, and `null` is returned: an absent value is
- * empty. A heritage the walk can't read is a `static-kind` error.
+ * empty. A heritage the walk can't read is a `static-kind` error at the
+ * composition. A kind that doesn't merge is one at the static whose type or
+ * value is refused, in the file that has it: for a class in built JavaScript,
+ * its `.d.ts` has the type.
  */
 export async function baseStaticKind(
   r: Resolver,
@@ -390,14 +506,15 @@ export async function baseStaticKind(
   key: string,
 ): Promise<StaticKind | null> {
   const base = site.call.arguments[0]!;
-  const where = `${ctx.code.slice(base.start, base.end)}.${key}`;
   const refuse = (): never =>
     fail(
       CODE.STATIC_KIND,
-      `${where}: the base's class chain can't be read to find its kind`,
+      `${ctx.code.slice(base.start, base.end)}.${key}: the base's class chain can't be read to find its kind`,
       site.declarator.start,
     );
   let module = ctx;
+  let importer = ctx.id;
+  let origin: ImportOrigin | undefined;
   let heritage = unwrapTS(base as Expression);
   for (;;) {
     if (heritage.type !== 'Identifier') {
@@ -411,36 +528,45 @@ export async function baseStaticKind(
     if (!found) {
       return refuse();
     }
+    if (found.specifier !== undefined) {
+      origin = { specifier: found.specifier, importer };
+    }
     // oxlint-disable-next-line no-await-in-loop
-    const scope = await declarationsOf(r.loader, found.ctx.id, found.ctx.code);
-    const types = scope ? staticTypes(scope, found.name) : null;
-    const runtime = found.cls.node.body.body.find(
-      (element) =>
-        element.type === 'PropertyDefinition' &&
-        element.static &&
-        !element.computed &&
-        element.key.type === 'Identifier' &&
-        element.key.name === key,
+    const scope = await declarationsOf(
+      r.loader,
+      found.ctx.id,
+      found.ctx.code,
+      origin,
     );
-    const type = types?.get(key);
-    if (scope && type) {
+    const declared = scope
+      ? staticField(declaredClass(scope, found.name), key)
+      : undefined;
+    const field = staticField(found.cls.node, key);
+    const refuseAt =
+      (file: string, { start }: PropertyDefinition) =>
+      (detail: string): never =>
+        fail(CODE.STATIC_KIND, `${found.name}.${key} ${detail}`, start, file);
+    const type = declared?.typeAnnotation?.typeAnnotation;
+    if (scope && declared && type) {
       // oxlint-disable-next-line no-await-in-loop
-      return (await kindOfType(r.loader, scope, type, where)) ?? null;
+      return await kindOfType(
+        r.loader,
+        scope,
+        type,
+        refuseAt(scope.file, declared),
+      );
     }
-    if (
-      runtime?.type === 'PropertyDefinition' &&
-      runtime.value &&
-      (types === null || types.has(key))
-    ) {
-      return kindOfValue(runtime.value, where);
+    if (field?.value && (!scope || declared)) {
+      return kindOfValue(field.value, refuseAt(found.ctx.id, field));
     }
-    if (types?.has(key)) {
+    if (declared) {
       return null;
     }
     if (!found.cls.node.superClass) {
       return null;
     }
     module = found.ctx;
+    importer = scope?.file ?? found.ctx.id;
     heritage = unwrapTS(found.cls.node.superClass);
   }
 }
@@ -456,7 +582,9 @@ function brandIdentities(ctx: ModuleCtx, brand: string): string[] {
 }
 
 /** The identities of trait `ref`'s brand, as {@link brandIdentities}. */
-export function traitIdentities(ref: TraitRef): string[] {
+export function traitIdentities(
+  ref: Pick<TraitRef, 'name' | 'ctx' | 'install' | 'cls'>,
+): string[] {
   const brand =
     ref.install.kind === 'method'
       ? ref.install.brand
@@ -552,7 +680,12 @@ export async function chainTraits(
     ) {
       // A composition in the chain's source: its list, then its base.
       // oxlint-disable-next-line no-await-in-loop
-      const scope = await declarationsOf(r.loader, module.id, module.code);
+      const scope = await declarationsOf(
+        r.loader,
+        module.id,
+        module.code,
+        undefined,
+      );
       if (!scope) {
         return refuse();
       }
@@ -561,6 +694,7 @@ export async function chainTraits(
         out: [],
         path: new Set(),
         pos: site.declarator.start,
+        errorPrefix: '',
       };
       // oxlint-disable-next-line no-await-in-loop
       await expandList(x, scope, annotation.typeArguments.params[1]);

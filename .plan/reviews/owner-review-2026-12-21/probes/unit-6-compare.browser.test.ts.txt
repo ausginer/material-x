@@ -1,0 +1,170 @@
+
+import { internals } from '@ydinjs/core/element.js';
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/dialog/dialog.ts';
+
+// Runs seeded sequences of actions, and writes the state after each action.
+// The same file runs on main's source and on the unit's, and the two traces
+// are compared.
+const SEEDS = 400;
+const STEPS = 50;
+const LABELS = ['Apple', 'Apricot', 'Banana', 'Blue berry', 'Cherry', 'Date'];
+const KEYS = ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Enter',' ','Tab','Escape','a','b','c','d','A','é','😀','Shift','F4','Alt'];
+
+function random(seed: number) {
+  let a = seed + 0x6d2b79f5;
+  return (n: number) => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) % n;
+  };
+}
+const tick = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
+const texts = (e: readonly Element[] | null) => e?.map((x) => x.id) ?? null;
+
+afterEach(() => document.body.replaceChildren());
+
+async function trace(seed: number): Promise<string[]> {
+  const next = random(seed);
+  const lines: string[] = [];
+  document.body.innerHTML = '<form id="form"><fieldset id="set"><div id="wrap"></div></fieldset></form><button id="other">o</button><span id="ref">Ref</span>';
+  const wrap = document.querySelector('#wrap')!;
+  const form = document.querySelector('form')!;
+  const set = document.querySelector('fieldset')!;
+  const other = document.querySelector('button')!;
+  const select = document.createElement('mx-select');
+  select.setAttribute('name', 'f');
+  let n = 0;
+  const make = () => {
+    const o = document.createElement('mx-option');
+    o.id = 'o' + n++;
+    o.textContent = LABELS[next(LABELS.length)]!;
+    if (next(3) === 0) o.setAttribute('value', 'v' + next(3));
+    if (next(5) === 0) o.toggleAttribute('disabled');
+    return o;
+  };
+  const span = (slot: string) => {
+    const s = document.createElement('span');
+    s.slot = slot; s.id = 's' + n++; s.textContent = slot;
+    return s;
+  };
+  let events: string[] = [];
+  for (const type of ['input', 'change']) {
+    wrap.addEventListener(type, (e) => {
+      const target = e.target as HTMLElement;
+      events.push(type + ':' + target.id);
+      if (type === 'change' && next(2)) select.value = (target as unknown as { value: string }).value;
+    });
+  }
+  let time = 1000;
+  const root = (internals(select).shadowRoot ?? select.shadowRoot)!;
+  const menu = root.querySelector('.menu')!;
+  const field = root.querySelector('.input')!;
+  const options = () => [...select.querySelectorAll('mx-option')];
+  const any = <T,>(list: readonly T[]) => list[next(list.length)]!;
+  const actions: Array<() => string> = [
+    ...Array.from({ length: 8 }, () => () => {
+      if (!select.isConnected) return 'key-';
+      const init = { key: any(KEYS), altKey: next(5) === 0, ctrlKey: next(20) === 0, metaKey: next(20) === 0, shiftKey: next(5) === 0, bubbles: true, cancelable: true, composed: true };
+      const event = new KeyboardEvent('keydown', init);
+      time += next(4) ? 100 : 5000;
+      Object.defineProperty(event, 'timeStamp', { value: time });
+      select.dispatchEvent(event);
+      return 'key ' + JSON.stringify([init.key, init.altKey, init.ctrlKey, init.metaKey]) + event.defaultPrevented;
+    }),
+    () => { const o = make(); select.append(o); return 'append ' + o.id; },
+    () => { const o = make(); select.prepend(o); return 'prepend ' + o.id; },
+    () => { const o = any(options()); o?.remove(); return 'remove ' + o?.id; },
+    () => { const o = any(options()); if (o) select.append(o); return 'move ' + o?.id; },
+    () => { const o = any(options()); o?.toggleAttribute('disabled'); return 'disable ' + o?.id; },
+    () => { const o = any(options()); if (o) o.textContent = any(LABELS); return 'label ' + o?.id; },
+    () => { const o = any(options()); if (o) o.setAttribute('value', 'v' + next(3)); return 'ovalue ' + o?.id; },
+    () => { const v = any(['v0', 'v1', 'v2', ...LABELS, null]); if (v === null) select.removeAttribute('value'); else select.setAttribute('value', v); return 'value ' + v; },
+    () => { const s = any(['label', 'support']); const e = select.querySelector('[slot=' + s + ']'); if (e) e.remove(); else select.append(span(s)); return 'slot ' + s; },
+    () => { select.append(span(any(['label', 'support', 'lead']))); return 'slot+'; },
+    ...Array.from({ length: 3 }, () => () => {
+      const a = any(['aria-label', 'aria-labelledby', 'aria-describedby']);
+      if (select.hasAttribute(a)) select.removeAttribute(a); else select.setAttribute(a, 'ref');
+      return a;
+    }),
+    () => { select.ariaDescribedByElements = next(2) ? [other] : null; return 'describedByElements'; },
+    () => { if (select.isConnected) select.remove(); else wrap.append(select); return 'connect ' + select.isConnected; },
+    () => { if (!select.isConnected) wrap.append(select); return 'connect'; },
+    () => { if (!select.isConnected) wrap.append(select); select.focus(); return 'focus'; },
+    () => { other.focus(); return 'blur'; },
+    () => { select.toggleAttribute('disabled'); return 'disabled'; },
+    () => { if (next(3) === 0) set.disabled = !set.disabled; return 'fieldset'; },
+    () => { form.reset(); return 'reset'; },
+    () => { select.formStateRestoreCallback('x', 'restore'); return 'restore'; },
+    ...Array.from({ length: 4 }, () => () => {
+      if (!select.isConnected) return 'press-';
+      const target = any<Element>([field, menu, select, ...options()]);
+      const down = next(4) > 0;
+      if (down) target.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+      if (down && next(3) === 0 && menu.matches(':popover-open')) (menu as HTMLElement).hidePopover();
+      target.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+      return 'press ' + target.id + target.className + down;
+    }),
+    () => { const a = any(['tabindex', 'outlined', 'error', 'color']); if (select.hasAttribute(a)) select.removeAttribute(a); else select.setAttribute(a, a === 'color' ? 'vibrant' : '3'); return a; },
+  ];
+  for (let i = next(5); i >= 0; i--) select.append(make());
+  if (next(2)) select.append(span('label'));
+  if (next(2)) select.append(span('support'));
+  if (next(4)) wrap.append(select);
+  const i = internals(select);
+  for (let step = 0; step < STEPS; step++) {
+    events = [];
+    const name = any(actions)();
+    await tick();
+    lines.push(JSON.stringify([seed, step, select.isConnected, name, events, {
+      open: menu.matches(':popover-open'),
+      active: options().filter((o) => internals(o).states.has('active')).map((o) => o.id),
+      descendant: i.ariaActiveDescendantElement?.id ?? null,
+      selected: options().filter((o) => internals(o).ariaSelected === 'true').map((o) => o.id),
+      field: field.textContent, expanded: i.ariaExpanded, states: [...i.states].sort(),
+      form: select.isConnected ? new FormData(form).get('f') : null,
+      labels: texts(i.ariaLabelledByElements), descriptions: texts(i.ariaDescribedByElements),
+      tabindex: select.getAttribute('tabindex'), popover: menu.getAttribute('popover'), color: menu.getAttribute('color'),
+      focused: document.activeElement === select,
+    }]));
+  }
+  document.body.replaceChildren();
+  return lines;
+}
+
+it('traces the select', async () => {
+  const lines: string[] = [];
+  for (let seed = 0; seed < SEEDS; seed++) lines.push(...(await trace(seed)));
+  await commands.writeFile('./zz-trace-select.txt', lines.join('\n'));
+  expect(lines.length).toBe(SEEDS * STEPS);
+}, 300_000);
+
+it('traces the dialog', async () => {
+  const lines: string[] = [];
+  for (let seed = 0; seed < 100; seed++) {
+    const next = random(seed);
+    const dialog = document.createElement('mx-dialog');
+    const inner = internals(dialog).shadowRoot!.querySelector('dialog')!;
+    if (next(2)) dialog.setAttribute('aria-label', 'A');
+    for (let step = 0; step < 30; step++) {
+      const name = [
+        () => { dialog.toggleAttribute('aria-label'); return 'label'; },
+        () => { dialog.setAttribute('aria-label', 'L' + next(3)); return 'label='; },
+        () => { dialog.toggleAttribute('alert'); return 'alert'; },
+        () => { if (dialog.isConnected) dialog.remove(); else document.body.append(dialog); return 'connect'; },
+        () => { dialog.setAttribute('aria-labelledby', 'x'); return 'labelledby'; },
+        () => { dialog.removeAttribute('aria-labelledby'); return 'labelledby-'; },
+        () => { if (dialog.isConnected) dialog.showModal(); return 'show'; },
+        () => { dialog.close(); return 'close'; },
+      ][next(8)]!();
+      const now = ['aria-label', 'aria-labelledby'].map((a) => inner.getAttribute(a));
+      await tick();
+      lines.push(JSON.stringify([seed, step, dialog.isConnected, name, { label: inner.getAttribute('aria-label'), by: inner.getAttribute('aria-labelledby'), desc: inner.getAttribute('aria-describedby'), role: inner.getAttribute('role'), open: inner.open }, { now }]));
+    }
+    dialog.remove();
+  }
+  await commands.writeFile('./zz-trace-dialog.txt', lines.join('\n'));
+});

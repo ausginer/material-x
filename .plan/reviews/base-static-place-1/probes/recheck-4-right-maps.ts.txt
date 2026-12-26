@@ -1,0 +1,70 @@
+// The fourth recheck's probe for #942 r6. Part 1: right maps of one to three earlier plugins, by random. In a build, a
+// diagnostic has the place as written and a frame that marks it, or no position. Part 2: by the module's name in the map,
+// the hook and the number of sources, what rolldown makes of the map and whether there is a position.
+// Run from packages/vite-traits-plugin: node <this file> <the plugin> <builds> <seed>.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { basename, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { GenMapping, addMapping, setSourceContent, toEncodedMap } from '@jridgewell/gen-mapping';
+import { rolldown } from 'rolldown';
+import { build as viteBuild } from 'vite';
+const { viteTraitsPlugin } = await import(pathToFileURL(resolve(process.argv[2]!)).href);
+const HEAD = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\n";
+const LOW = "@trait\nexport class Open extends AnyElement { @attribute(Bool) accessor open!: boolean; }\n";
+const ERROR = "@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\nclass Base extends HTMLElement {\n  static readonly names: readonly ['a'] = ['a'];\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n";
+const WARNING = "@trait\nexport class First extends AnyElement { static readonly variant: string = 'a'; }\n@trait\nexport class Second extends AnyElement { static readonly variant: string = 'b'; }\nclass Base extends HTMLElement {}\nconst B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);\nexport class C extends B {}\n";
+let seed = Number(process.argv[4]);
+const rnd = (n: number) => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return (seed >>> 8) % n; };
+const pick = <T,>(a: readonly T[]) => a[rnd(a.length)]!;
+const dir = await mkdtemp(join(process.cwd(), 'gen-cor-'));
+const file = join(dir, 'consumer.ts'); const other = join(dir, 'other.tpl');
+const NAMES: Record<string, string> = { id: file, 'id with a query': file + '?x', relative: 'consumer.ts', './relative': './consumer.ts', 'file: URL': pathToFileURL(file).href, 'under a sourceRoot': basename(dir) + '/consumer.ts' };
+// One edit: lines put before the code and between its lines, with a map of each character.
+const edit = (code: string, o: { sources: 'one' | 'other first' | 'module first'; name: string; texts: 'all' | 'none' | 'module null'; add: number }) => {
+  const m = new GenMapping(); const own = NAMES[o.name]!; const out: string[] = [];
+  const put = (s: string) => setSourceContent(m, s, s === own ? (o.texts === 'all' ? code : null) : 'other\n');
+  if (o.sources === 'one') put(own); else if (o.sources === 'other first') { put(other); put(own); } else { put(own); put(other); }
+  const banner = () => { if (o.sources !== 'one') addMapping(m, { generated: { line: out.length + 1, column: 0 }, source: other, original: { line: 1, column: 0 } }); out.push('/* added */'); };
+  const keep = (l: string, i: number) => { for (let c = 0; c <= l.length; c++) addMapping(m, { generated: { line: out.length + 1, column: c }, source: own, original: { line: i + 1, column: c } }); out.push(l); };
+  const lines = code.split('\n');
+  if (o.sources !== 'module first') banner();
+  lines.forEach((l, i) => { keep(l, i); if (i < o.add) banner(); });
+  const map: any = { ...toEncodedMap(m) }; if (o.texts === 'none') delete map.sourcesContent; if (o.name === 'under a sourceRoot') { map.sourceRoot = '..'; map.sources = map.sources.map((s: string) => s === other ? basename(dir) + '/other.tpl' : s); }
+  return { code: out.join('\n'), map };
+};
+const run = async (text: string, steps: any[], host: string) => {
+  const plugins: any[] = steps.map(([hook, o], i) => hook === 'load' ? { name: 'l', load: (id: string) => id === file ? edit(text, o) : null } : { name: 't' + i, transform: (c: string, id: string) => id === file ? edit(c, o) : null });
+  let hostMap = ''; plugins.push({ name: 'read', transform(this: any, _: string, id: string) { if (id === file) { const m = this.getCombinedSourcemap(); hostMap = JSON.stringify([m.sources, m.sourcesContent?.map((t: any) => t === null ? null : t === text ? 'module' : t === 'other\n' ? 'other' : 'ANOTHER TEXT') ?? null]).replaceAll(dir, '<dir>'); } } });
+  plugins.push(viteTraitsPlugin());
+  const warned: any[] = []; let failed: any;
+  try {
+    if (host === 'vite') await viteBuild({ root: dir, configFile: false, logLevel: 'silent', plugins, build: { write: false, rolldownOptions: { input: file, external: [/^@ydinjs/], onwarn: (x: any) => { warned.push(x); } } } });
+    else { const b = await rolldown({ input: file, plugins, external: [/^@ydinjs/], onLog: (_: any, x: any) => { warned.push(x); } }); await b.generate({}); }
+  } catch (e: any) { failed = e.errors?.[0] ?? e; }
+  return { d: failed ?? warned.find((w) => /trait-member-conflict/.test(w.message)), failed, hostMap };
+};
+const judge = (text: string, mark: string, d: any) => {
+  if (!d || !/trait-flattener/.test(d.message)) return 'NO REPORT ' + String(d?.message).slice(0, 200);
+  if (d.loc === undefined && d.pos === undefined && d.frame === undefined) return 'no position';
+  const at = text.indexOf(mark); const before = text.slice(0, at).split('\n');
+  const f = String(d.frame).split('\n'); const i = f.findIndex((x) => /^\s*\|\s*\^$/.test(x));
+  return d.pos === at && d.loc?.file === file && d.loc.line === before.length && d.loc.column === before.at(-1)!.length && i > 0 && f[i - 1]!.slice(f[i]!.indexOf('^')).startsWith(mark) ? 'right' : 'WRONG ' + JSON.stringify([d.pos, d.loc, d.frame]);
+};
+const CASES = [[ERROR, "static readonly names: readonly ['a']", 'error'], [WARNING, 'B: Composed', 'warning']] as const;
+const count: Record<string, number> = {}; const bad: string[] = [];
+try {
+  for (let n = 0; n < Number(process.argv[3]); n++) {
+    const [body, mark, kind] = pick(CASES); const text = HEAD + (rnd(2) ? LOW : '') + body; await writeFile(file, text);
+    const steps = Array.from({ length: 1 + rnd(3) }, (_, i) => [i === 0 && rnd(2) ? 'load' : 'transform', { sources: pick(['one', 'one', 'other first', 'module first'] as const), name: pick([...Object.keys(NAMES), 'id', 'id']), texts: pick(['all', 'none', 'module null'] as const), add: rnd(6) }]);
+    const host = rnd(3) ? 'rolldown' : 'vite'; const { d, failed, hostMap } = await run(text, steps, host);
+    let v = judge(text, mark, d); if (kind === 'warning' && failed) v = 'THE BUILD FAILED ' + failed.message.slice(0, 200);
+    const k = kind + ', ' + host + ': ' + v.split(' ')[0]; count[k] = (count[k] ?? 0) + 1;
+    if (!/^(right|no position)$/.test(v) && bad.length < 6) bad.push(v + ' ' + JSON.stringify(steps) + ' ' + hostMap);
+  }
+  console.log(count); for (const b of bad) console.log(b);
+  console.log('## Part 2'); const text = HEAD + ERROR; await writeFile(file, text);
+  for (const hook of ['transform', 'load']) for (const sources of ['one', 'module first', 'other first'] as const) for (const name of Object.keys(NAMES)) for (const texts of ['all', 'none', 'module null'] as const) {
+    const { d, hostMap } = await run(text, [[hook, { sources, name, texts, add: 1 }]], 'rolldown'); console.log([hook, sources, name, 'texts ' + texts, judge(text, CASES[0][1], d).slice(0, 200), hostMap].join(' | '));
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

@@ -1,0 +1,202 @@
+// Copy to packages/material-x/tests/progress-indicator/review-1104.browser.test.ts, and run from packages/material-x:
+//   MX_TEST_ENGINES=firefox aube exec vitest run tests/progress-indicator/review-1104.browser.test.ts
+// Each test ends in an error, whose message is the reading. The troughs' radius is in dp: 18.8 is the wave, 22 the ring.
+import { describe, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { animatesOf, createIndicator, pauseAt, read, SIZE, svgOf } from './circle.ts';
+import { cubicBezier } from './drawing.ts';
+type I = ReturnType<typeof createIndicator>;
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+const EASE = { grow: cubicBezier(0.2, 0, 0, 1), shrink: cubicBezier(0.3, 0, 0.8, 0.15) } as const;
+const END = { grow: 18.8, shrink: 22 } as const;
+type Way = keyof typeof END;
+const VALUE = { grow: '0.5', shrink: '0.97' } as const;
+const other = (w: Way): Way => (w === 'grow' ? 'shrink' : 'grow');
+const mix = (from: number, w: Way, ms: number) => from + (END[w] - from) * EASE[w](Math.min(ms / 500, 1));
+async function troughs(i: I): Promise<number> {
+  pauseAt(i, 2000);
+  const c = await read(i);
+  return ((c.centre('active', 20) ?? NaN) + (c.centre('active', 60) ?? NaN)) / 2 / (SIZE / 48);
+}
+const seek = (i: I, ms: number) => { const s = svgOf(i); s.pauseAnimations(); s.setCurrentTime(s.getCurrentTime() + ms / 1000); };
+const PROTO = SVGGeometryElement.prototype;
+const originals = [PROTO.getPointAtLength, PROTO.getTotalLength] as const;
+let calls = 0;
+PROTO.getPointAtLength = function patched(...a) { calls++; return originals[0].apply(this, a); };
+PROTO.getTotalLength = function patched() { calls++; return originals[1].call(this); };
+
+describe('review-1104', () => {
+  // Turns at each of several times, one to four of them in one task, on a paused clock; reads 1, 100 and 250 ms after.
+  it('paths', { timeout: 500000 }, async () => {
+    const out: string[] = []; let n = 0;
+    for (const connection of ['grow', 'shrink'] as const)
+      for (const first of ['grow', 'shrink'] as const)
+        for (const at of [0, 30, 100, 250, 400, 700])
+          for (const turns of [1, 2, 3, 4]) {
+            const i = createIndicator({ value: VALUE[connection], wavy: '' });
+            await nextFrame(); await nextFrame();
+            let shape: number = END[connection];
+            if (first === connection) { i.setAttribute('value', VALUE[other(first)]); seek(i, 700); await nextFrame(); shape = END[other(first)]; }
+            // Setting a paused clock to its own time can move it back in Chromium, so at 0 it's left alone.
+            i.setAttribute('value', VALUE[first]); if (at) seek(i, at); await nextFrame();
+            shape = mix(shape, first, at);
+            let way: Way = first;
+            for (let k = 0; k < turns; k++) { way = other(way); i.setAttribute('value', VALUE[way]); }
+            const got: number[] = []; const due: number[] = []; let t = 0;
+            for (const ms of [1, 100, 250, 600]) { seek(i, ms - t); t = ms; await nextFrame(); got.push(await troughs(i)); due.push(mix(shape, way, ms)); }
+            n++;
+            if (got.some((g, k) => !(Math.abs(g - due[k]!) < 0.1))) out.push([connection, first, at, turns].join(' ') + ': ' + got.map((g, k) => g.toFixed(2) + '/' + due[k]!.toFixed(2)).join(' '));
+            i.parentElement!.remove();
+          }
+    throw new Error('PATHS ' + n + ' cases, wrong ' + out.length + ' (got/due at 1, 100, 250, 600 ms)\n' + out.join('\n') + '\nEND');
+  });
+  // The running clock: the change turns back in the first, second or third task, and the clock stops in the same task.
+  it('running clock', { timeout: 300000 }, async () => {
+    const out: string[] = []; let n = 0; let worst = 0;
+    for (const connection of ['grow', 'shrink'] as const)
+      for (const at of [40, 90, 170, 260, 380])
+        for (const turns of [1, 2, 3]) {
+          const i = createIndicator({ value: VALUE[connection], wavy: '' });
+          await wait(80);
+          const rest = other(connection);
+          i.setAttribute('value', VALUE[rest]); await wait(600);
+          i.setAttribute('value', VALUE[connection]);
+          const a = animatesOf(i)[connection === 'grow' ? 0 : 1];
+          await nextFrame(); await wait(at); await nextFrame();
+          const ms = (svgOf(i).getCurrentTime() - a.getStartTime()) * 1000;
+          const range = [ms - 40, ms + 10].map((x) => mix(END[rest], connection, Math.max(x, 0)));
+          let way: Way = connection;
+          for (let k = 0; k < turns; k++) { way = other(way); i.setAttribute('value', VALUE[way]); }
+          seek(i, 1);
+          const got = await troughs(i);
+          const [lo, hi] = [Math.min(...range), Math.max(...range)];
+          const off = Math.max(lo - got, got - hi, 0); worst = Math.max(worst, off); n++;
+          if (!(off < 0.1)) out.push([connection, at, turns].join(' ') + ': ' + got.toFixed(2) + ' due ' + lo.toFixed(2) + ' to ' + hi.toFixed(2));
+          i.parentElement!.remove();
+        }
+    throw new Error('RUNNING ' + n + ' cases, wrong ' + out.length + ', worst ' + worst.toFixed(3) + '\n' + out.join('\n') + '\nEND');
+  });
+  it('drift', { timeout: 100000 }, async () => {
+    const i = createIndicator({ value: '0.05', wavy: '' }); await nextFrame();
+    let way: Way = 'grow'; let shape = 22; let worst = 0;
+    i.setAttribute('value', VALUE[way]);
+    for (let k = 0; k < 30; k++) {
+      seek(i, 120); await nextFrame(); shape = mix(shape, way, 120);
+      worst = Math.max(worst, Math.abs((await troughs(i)) - shape));
+      way = other(way); i.setAttribute('value', VALUE[way]);
+    }
+    throw new Error('DRIFT 30 turns, worst ' + worst.toFixed(3) + ', last from ' + animatesOf(i)[1].getAttribute('from')!.length + ' characters END');
+  });
+  it('reads of the geometry', { timeout: 100000 }, async () => {
+    const out: string[] = [];
+    const count = (name: string, act: () => void) => { calls = 0; act(); out.push(name + ': ' + calls); };
+    let i!: I;
+    count('connection', () => { i = createIndicator({ value: '0.05', wavy: '' }); });
+    count('first change, in the task of the connection', () => i.setAttribute('value', '0.5'));
+    await wait(700);
+    count('from rest, running clock', () => i.setAttribute('value', '0.97'));
+    await wait(700);
+    count('from rest again', () => i.setAttribute('value', '0.5'));
+    await wait(100);
+    count('same shape during a change', () => i.setAttribute('value', '0.6'));
+    count('turn back at 100 ms', () => i.setAttribute('value', '0.97'));
+    count('turn back in the same task', () => i.setAttribute('value', '0.5'));
+    count('wavy removed during a change', () => i.removeAttribute('wavy'));
+    count('wavy set', () => i.setAttribute('wavy', ''));
+    count('change after wavy, same task', () => i.setAttribute('value', '0.97'));
+    await wait(700);
+    const p = i.parentElement!;
+    count('moved at rest', () => { i.remove(); p.append(i); });
+    count('change after the move', () => i.setAttribute('value', '0.5'));
+    await wait(100);
+    count('taken out, changed, put back during a change', () => { i.remove(); i.setAttribute('value', '0.97'); p.append(i); });
+    count('change after it', () => i.setAttribute('value', '0.5'));
+    await wait(100);
+    const m = window.matchMedia;
+    window.matchMedia = ((q: string) => (q.includes('reduce') ? { matches: true } : m.call(window, q))) as typeof m;
+    count('reduced, during a change', () => i.setAttribute('value', '0.97'));
+    count('reduced, again', () => i.setAttribute('value', '0.5'));
+    window.matchMedia = m;
+    count('from rest after reduced', () => i.setAttribute('value', '0.97'));
+    p.remove();
+    throw new Error('READS\n' + out.join('\n') + '\nEND');
+  });
+  // The indicator isn't drawn when the change turns back, and is shown again in the same task.
+  it('not drawn', { timeout: 200000 }, async () => {
+    const out: string[] = [];
+    const errors: string[] = [];
+    const onError = (e: ErrorEvent) => { errors.push(e.message); e.preventDefault(); };
+    window.addEventListener('error', onError);
+    const hides: Record<string, (i: I) => () => void> = {
+      'display none': (i) => { i.style.display = 'none'; return () => { i.style.display = ''; }; },
+      'parent display none': (i) => { const p = i.parentElement!; p.style.display = 'none'; return () => { p.style.display = 'inline-block'; }; },
+      'visibility hidden': (i) => { i.style.visibility = 'hidden'; return () => { i.style.visibility = ''; }; },
+      'content-visibility hidden': (i) => { const p = i.parentElement!; p.style.setProperty('content-visibility', 'hidden'); return () => { p.style.removeProperty('content-visibility'); }; },
+      'size 0': (i) => { const s = i.style.cssText; i.style.inlineSize = '0'; i.style.blockSize = '0'; return () => { i.style.cssText = s; }; },
+    };
+    for (const connection of ['grow', 'shrink'] as const)
+      for (const [name, hide] of Object.entries(hides)) {
+        const i = createIndicator({ value: VALUE[connection], wavy: '' });
+        await nextFrame();
+        const show = hide(i); await nextFrame(); await nextFrame();
+        i.setAttribute('value', VALUE[other(connection)]); seek(i, 700); await nextFrame();
+        i.setAttribute('value', VALUE[connection]); seek(i, 250); await nextFrame();
+        const mid = mix(END[other(connection)], connection, 250);
+        i.setAttribute('value', VALUE[other(connection)]);
+        show(); await nextFrame(); seek(i, 1); await nextFrame();
+        const at1 = await troughs(i); seek(i, 600); await nextFrame();
+        out.push(connection + ', ' + name + ': 1 ms ' + at1.toFixed(2) + ' due ' + mid.toFixed(2) + '; end ' + (await troughs(i)).toFixed(2) + ' due ' + END[other(connection)]);
+        i.parentElement!.remove();
+      }
+    window.removeEventListener('error', onError);
+    throw new Error('NOT DRAWN, errors ' + JSON.stringify(errors) + '\n' + out.join('\n') + '\nEND');
+  });
+  it('zoom and transforms', { timeout: 100000 }, async () => {
+    const out: string[] = [];
+    for (const css of ['zoom: 2', 'zoom: 0.5', 'transform: scale(0.5)', 'direction: rtl']) {
+      const i = createIndicator({ value: '0.05', wavy: '' }, 240);
+      const p = i.parentElement!; await nextFrame();
+      i.setAttribute('value', '0.5'); seek(i, 700); await nextFrame();
+      p.style.cssText += ';' + css; await nextFrame();
+      i.setAttribute('value', '0.97'); seek(i, 250); await nextFrame();
+      i.setAttribute('value', '0.5');
+      const from = animatesOf(i)[0].getAttribute('from')!;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', from);
+      const y = originals[0].call(path, originals[1].call(path) / 2).y;
+      out.push(css + ': the start is at ' + (y - 24).toFixed(2) + ', due ' + mix(18.8, 'shrink', 250).toFixed(2));
+      p.remove();
+    }
+    throw new Error('ZOOM\n' + out.join('\n') + '\nEND');
+  });
+  // An indicator inside an iframe that isn't rendered, with the module in the iframe's own page.
+  it('iframe', { timeout: 100000 }, async () => {
+    const out: string[] = [];
+    for (const hidden of [false, true]) {
+      const f = document.createElement('iframe');
+      f.style.cssText = 'width: 600px; height: 600px';
+      f.srcdoc = '<!doctype html><body><mx-circular-progress-indicator value="0.05" wavy></mx-circular-progress-indicator>';
+      document.body.append(f);
+      await new Promise((r) => { f.addEventListener('load', r, { once: true }); });
+      const w = f.contentWindow as unknown as Window & { errors?: string[] };
+      const errors: string[] = [];
+      w.addEventListener('error', (e) => { errors.push((e as ErrorEvent).message); });
+      const s = w.document.createElement('script'); s.type = 'module';
+      s.src = new URL('../../src/progress-indicator/circular-progress-indicator.ts', import.meta.url).href;
+      const loaded = new Promise((r, j) => { s.addEventListener('load', r); s.addEventListener('error', j); });
+      w.document.head.append(s); await loaded;
+      const i = w.document.querySelector('mx-circular-progress-indicator') as I;
+      await wait(100);
+      if (hidden) f.style.display = 'none';
+      await wait(100);
+      i.setAttribute('value', '0.5'); await wait(150); i.setAttribute('value', '0.97'); await wait(100); i.setAttribute('value', '0.5');
+      const from = animatesOf(i)[0].getAttribute('from');
+      f.style.display = ''; await wait(1200);
+      const arc = i.shadowRoot!.querySelector<SVGPathElement>('.arc')!;
+      const y = arc.getPointAtLength(arc.getTotalLength() / 2).y - 24;
+      out.push((hidden ? 'hidden' : 'shown') + ': from ' + from?.slice(0, 40) + '; end at ' + y.toFixed(2) + ' due 18.80; errors ' + JSON.stringify(errors));
+      f.remove();
+    }
+    throw new Error('IFRAME\n' + out.join('\n') + '\nEND');
+  });
+});

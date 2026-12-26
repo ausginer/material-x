@@ -1,0 +1,130 @@
+The rows of #935 r2 against the base, against the head before the repair and
+against mutations of the unit's source files. Run by the implementer on
+2026-12-22, in slot q, in Chromium: tests/list/list-item-actions.browser.test.ts
+and tests/list/sortable-list.browser.test.ts, with the describes that hold an
+item with actions, 57 rows. Unchanged, the files pass. Each entry changes the
+source files as its title says and lists the rows that then fail.
+
+base a016182f9: 43 passed, 14 failed
+  mx-list-button-item with actions and the pointer should take no press with pointer-events: none on the item
+  mx-list-button-item with actions and the pointer should take no press with pointer-events: none on an ancestor
+  mx-list-button-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-button-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-button-item with actions and the pointer should give the list a click with the values of the press
+  mx-list-link-item with actions and the pointer should take no press with pointer-events: none on the item
+  mx-list-link-item with actions and the pointer should take no press with pointer-events: none on an ancestor
+  mx-list-link-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-link-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-link-item with actions and the pointer should give the list a click with the values of the press
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its label and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its action and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-link-item on a press that starts on its action and ends on the other one
+  mx-sortable-list handle slot (#279) should lift an mx-list-button-item without a handle on a mouse drag from its trailing space
+
+c0c9118be, before the repair: 43 passed, 14 failed
+  mx-list-button-item with actions and the pointer should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-button-item with actions and the pointer should keep closed the details whose summary holds the list on a press in its trailing space when the list cancels the click
+  mx-list-button-item with actions and the pointer should end its ripple after a press from its label to the action
+  mx-list-button-item with actions and the pointer should end its ripple after a press from its label to the trailing space
+  mx-list-button-item with actions and the pointer should fire its click on its access key with an element in actions
+  mx-list-button-item with actions and the pointer should fire its click on its access key with no actions
+  mx-list-button-item with actions and the pointer should fire its click on a press on the page's padding without actions
+  mx-list-link-item with actions and the pointer should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-link-item with actions and the pointer should keep closed the details whose summary holds the list on a press in its trailing space when the list cancels the click
+  mx-list-link-item with actions and the pointer should end its ripple after a press from its label to the action
+  mx-list-link-item with actions and the pointer should end its ripple after a press from its label to the trailing space
+  mx-list-link-item with actions and the pointer should fire its click on its access key with an element in actions
+  mx-list-link-item with actions and the pointer should fire its click on its access key with no actions
+  mx-list-link-item with actions and the pointer should fire its click on a press on the page's padding without actions
+
+no end of the wave at the release: 53 passed, 4 failed
+  mx-list-button-item with actions and the pointer should end its ripple after a press from its label to the action
+  mx-list-button-item with actions and the pointer should end its ripple after a press from its label to the trailing space
+  mx-list-link-item with actions and the pointer should end its ripple after a press from its label to the action
+  mx-list-link-item with actions and the pointer should end its ripple after a press from its label to the trailing space
+
+no test of `detail`: 55 passed, 2 failed
+  mx-list-button-item with actions and the pointer should fire its click on its access key with an element in actions
+  mx-list-link-item with actions and the pointer should fire its click on its access key with an element in actions
+
+the browser's click not cancelled: 53 passed, 4 failed
+  mx-list-button-item with actions and the pointer should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-button-item with actions and the pointer should keep closed the details whose summary holds the list on a press in its trailing space when the list cancels the click
+  mx-list-link-item with actions and the pointer should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-link-item with actions and the pointer should keep closed the details whose summary holds the list on a press in its trailing space when the list cancels the click
+
+the space without the test for `actions`: 55 passed, 2 failed
+  mx-list-button-item with actions and the pointer should fire its click on a press on the page's padding without actions
+  mx-list-link-item with actions and the pointer should fire its click on a press on the page's padding without actions
+
+the sheet's rules back: 46 passed, 11 failed
+  mx-list-button-item with actions and the pointer should take no press with pointer-events: none on the item
+  mx-list-button-item with actions and the pointer should take no press with pointer-events: none on an ancestor
+  mx-list-button-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-button-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-button-item with actions and the pointer should give the list a click with the values of the press
+  mx-list-link-item with actions and the pointer should take no press with pointer-events: none on the item
+  mx-list-link-item with actions and the pointer should take no press with pointer-events: none on an ancestor
+  mx-list-link-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-link-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-link-item with actions and the pointer should give the list a click with the values of the press
+  mx-sortable-list handle slot (#279) should lift an mx-list-button-item without a handle on a mouse drag from its trailing space
+
+no cancelled mousedown: 53 passed, 4 failed
+  mx-list-button-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-button-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-link-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-link-item with actions and the pointer should move no focus on a press in its gap between the actions
+
+the click not stopped: 48 passed, 9 failed
+  mx-list-button-item with an action should fire no click on a press in its trailing space
+  mx-list-link-item with an action should fire no click on a press in its trailing space
+  mx-list-button-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-button-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its label and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its action and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-link-item on a press that starts on its action and ends on the other one
+
+no click for the parent: 49 passed, 8 failed
+  mx-list-button-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-button-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-button-item with actions and the pointer should give the list a click with the values of the press
+  mx-list-button-item with actions and the pointer should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-link-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer should give the list a click with the values of the press
+  mx-list-link-item with actions and the pointer should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+
+the space without the slot's box: 53 passed, 4 failed
+  mx-list-button-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-button-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-link-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer should move no focus on a press in its gap between the actions
+
+a script's click treated as a user's: 55 passed, 2 failed
+  mx-list-button-item with actions and the pointer should fire its click on a dispatched click with the detail of a press
+  mx-list-link-item with actions and the pointer should fire its click on a dispatched click with the detail of a press
+
+the click stopped, not at the item (stopPropagation): 50 passed, 7 failed
+  mx-list-button-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-button-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its label and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its action and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-link-item on a press that starts on its action and ends on the other one
+
+a click without the values: 55 passed, 2 failed
+  mx-list-button-item with actions and the pointer should give the list a click with the values of the press
+  mx-list-link-item with actions and the pointer should give the list a click with the values of the press
+
+the click listener not in the capture phase: 50 passed, 7 failed
+  mx-list-button-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-button-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its trailing space to the list
+  mx-list-link-item with actions and the pointer should give the click of a press in its gap between the actions to the list
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its label and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-button-item on a press that starts on its action and ends on the other one
+  a press that moves between an interactive item and its action should fire no click on an mx-list-link-item on a press that starts on its action and ends on the other one

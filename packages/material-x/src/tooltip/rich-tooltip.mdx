@@ -88,9 +88,10 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Transient and persistent
 
-- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
+- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. A press on the anchor before the 250 ms shows nothing until the pointer has left and come back. Hover, focus and a long press don't show it while the anchor has the custom state `open`, as an `mx-select` has while its list is open. The same holds for a page's own element with that state. `show()` opens it in either case. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
 - **`persistent`:** a click on the anchor shows it, and a second click closes it. Hover, focus and a touch don't. It stays open until a press outside it, Escape or `close()`. A change of `persistent` takes effect the next time it opens.
 - Don't make a tooltip on an icon button persistent: its click is the button's action.
+- Don't make a tooltip persistent on an anchor whose press opens a list of its own, such as an `mx-select`: one press would ask for both.
 - A page that introduces a new feature opens a persistent tooltip with `show()` when it loads, and closes it from its action:
 
 <Source code={newFeatureSnippet} language="js" />
@@ -107,7 +108,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Anchors and layout
 
-The rich tooltip takes the same anchors as the plain tooltip: one that takes focus itself, such as a `<button>`, and the package's buttons, FABs, navigation items and search bars show it on focus. A page's own element of `display: contents`, and `mx-split-button`, show it on hover, a long press or a click only.
+The rich tooltip takes the same anchors as the plain tooltip: every focusable element of the package, and every other anchor that takes focus itself, such as a `<button>`, shows it on focus. A page's own element of `display: contents` shows it on hover, a long press or a click only.
 
 The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order`, its margins, and `position` and its insets, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
 
@@ -124,6 +125,11 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 
 - **Role:** the tooltip's popover has the role `tooltip`, and its actions keep their own roles.
 - **Description:** the tooltip sets its anchor's `ariaDescribedByElements` to the slotted subhead, then the text, so a screen reader reads them with the anchor, while the tooltip is closed too. The actions aren't in it: they are reached by Tab. An anchor with a description of the page's, an `aria-describedby` attribute or `ariaDescribedByElements`, keeps it, and the tooltip adds nothing.
+- **When the page removes its own description,** by removing `aria-describedby` or by setting `ariaDescribedByElements` to null, the tooltip's text describes the anchor again. The tooltip's text also comes back when the page removes it in one of these ways.
+- **For an anchor without a description,** write an empty `aria-describedby` in its markup. An anchor that has it before the tooltip describes it gets no text from the tooltip, in every engine. On an anchor that the tooltip already describes, set `ariaDescribedByElements` to an empty list, `[]`. In WebKit, Safari's engine, an empty `aria-describedby` that the page writes over the tooltip's text changes nothing, and the anchor keeps the text.
+- **A copy of a button:** a button that the tooltip describes has the attribute `data-mx-described`. A copy of the button, from `cloneNode()` or from its markup, has that attribute too, and the tooltip around the copy describes it. A page that wants no description on a copy sets the empty list after it has inserted the copy, in a later task, because the tooltip describes the copy just after the insertion.
+- **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
+- **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows a transient tooltip, Tab reaches its actions, and Escape closes it.
 
 ## Anatomy

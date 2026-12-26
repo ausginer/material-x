@@ -1,0 +1,64 @@
+What a page's write does on a copy, and what the site's snapshot says of a described button.
+At 46b2046e1, 2026-12-25, by the architect, with probes/copy-writes.browser.test.ts.txt as a file of packages/material-x/tests/tooltip:
+  cd packages/material-x
+  MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test --project 'browser*' tests/tooltip/<the file>.browser.test.ts
+The probe's one row fails always, and prints the readings.
+
+tooltip: a deep clone of the tooltip is inserted. button: a clone of its button replaces the button of a second tooltip.
+before, same task, later task: when the page writes, against the insertion.
+Each reading: [aria-describedby, the texts of ariaDescribedByElements, whether the anchor has data-mx-described].
+
+Received
+chromium
+tooltip | none | ["",["First"],true]
+tooltip | empty list before | ["",["First"],true]
+tooltip | empty list same task | ["",[],false]
+tooltip | empty list later task | ["",[],false]
+tooltip | mark removed before | ["",[],false]
+tooltip | mark removed same task | ["",["First"],true]
+tooltip | mark removed later task | ["",["First"],true]
+button | none | ["",["Second"],true]
+button | empty list before | ["",["Second"],true]
+button | empty list same task | ["",["Second"],true]
+button | empty list later task | ["",[],false]
+button | mark removed before | ["",[],false]
+button | mark removed same task | ["",[],false]
+button | mark removed later task | ["",["Second"],true]
+snapshot, described | ["",["Text"],true]
+snapshot, changes | [{"path":"html > body.mx-test-body > mx-tooltip > button#described","change":"added data-mx-described=\"\""}]
+Received
+firefox
+tooltip | none | ["",["First"],true]
+tooltip | empty list before | ["",["First"],true]
+tooltip | empty list same task | ["",[],false]
+tooltip | empty list later task | ["",[],false]
+tooltip | mark removed before | ["",[],false]
+tooltip | mark removed same task | ["",["First"],true]
+tooltip | mark removed later task | ["",["First"],true]
+button | none | ["",["Second"],true]
+button | empty list before | ["",["Second"],true]
+button | empty list same task | ["",["Second"],true]
+button | empty list later task | ["",[],false]
+button | mark removed before | ["",[],false]
+button | mark removed same task | ["",[],false]
+button | mark removed later task | ["",["Second"],true]
+snapshot, described | ["",["Text"],true]
+snapshot, changes | [{"path":"html > body.mx-test-body > mx-tooltip > button#described","change":"added data-mx-described=\"\""}]
+Received
+webkit
+tooltip | none | ["",["First"],true]
+tooltip | empty list before | ["",["First"],true]
+tooltip | empty list same task | ["",[],false]
+tooltip | empty list later task | ["",[],false]
+tooltip | mark removed before | ["",[],false]
+tooltip | mark removed same task | ["",["First"],true]
+tooltip | mark removed later task | ["",["First"],true]
+button | none | ["",["Second"],true]
+button | empty list before | ["",["Second"],true]
+button | empty list same task | ["",["Second"],true]
+button | empty list later task | ["",[],false]
+button | mark removed before | ["",[],false]
+button | mark removed same task | ["",[],false]
+button | mark removed later task | ["",["Second"],true]
+snapshot, described | ["",["Text"],true]
+snapshot, changes | [{"path":"html > body.mx-test-body > mx-tooltip > button#described","change":"added data-mx-described=\"\""}]

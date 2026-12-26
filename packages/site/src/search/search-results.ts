@@ -135,9 +135,19 @@ export async function connectResults(view: SearchView): Promise<void> {
     void update();
   });
 
-  // Enter in the field, and not on a result, which is a link of its own.
+  // Enter in the field, and not on a result, which is a link of its own. An
+  // Enter that confirms a word of an input method leaves the visitor in the
+  // field (#1095).
   view.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && event.target === view && firstURL) {
+    if (
+      event.key === 'Enter' &&
+      !event.isComposing &&
+      // Safari on macOS ends the composition before this key.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- only the key code tells there that the key belongs to an input method
+      event.keyCode !== 229 &&
+      event.target === view &&
+      firstURL
+    ) {
       location.assign(firstURL);
     }
   });

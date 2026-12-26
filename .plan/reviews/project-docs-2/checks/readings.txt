@@ -1,0 +1,312 @@
+Readings of 2026-12-22 at 23d4f0884, whose packages are main's at a6a375170, before #925.
+The probes are in ../probes/, run as files of packages/material-x/tests/.
+
+# Categories: the documents' lists against the elements that the source defines
+architecture.md: 22 native containers, 4 native controls, 28 host boxes, 1 composite, 2 wrappers: 57 names, 57 different.
+Defined elements missing from the lists: none. Names in the lists that no source defines: none.
+Defined elements that accessibility.md doesn't name: none.
+
+# Links, anchors and cited paths, against this tree and f0b1ca4f9 (#925)
+53 relative links with their anchors, and 182 cited paths: none is broken.
+
+# Census of the elements (Chromium)
+57 tags
+mx-badge | display=inline-flex | pos=static | host= | impl= | deleg=false | role=null | tabindex=null | beside=span.label
+mx-button-group | display=flex | pos=static | host= | impl= | deleg=false | role=group | tabindex=null | beside=
+mx-connected-button-group | display=flex | pos=static | host= | impl= | deleg=false | role=group | tabindex=null | beside=
+mx-button | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-icon-button | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-link-button | display=contents | pos=static | host=a(first) | impl=a | deleg=true | role=null | tabindex=null | beside=
+mx-link-icon-button | display=contents | pos=static | host=a(first) | impl=a | deleg=true | role=null | tabindex=null | beside=
+mx-split-button | display=contents | pos=static | host=mx-connected-button-group(first) | impl=mx-connected-button-group | deleg=false | role=null | tabindex=null | beside=
+mx-switch-button | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-switch-icon-button | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-button-card | display=flow-root | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-card | display=flow-root | pos=relative | host= | impl= | deleg=false | role=null | tabindex=null | beside=
+mx-link-card | display=flow-root | pos=static | host=a(first) | impl=a | deleg=true | role=null | tabindex=null | beside=
+mx-checkbox | display=inline-grid | pos=relative | host= | impl= | deleg=false | role=checkbox | tabindex=0 | beside=
+mx-assist-chip | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-chip-set | display=flex | pos=static | host= | impl= | deleg=false | role=toolbar | tabindex=null | beside=
+mx-filter-chip | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-input-chip | display=inline-flex | pos=relative | host= | impl=button | deleg=true | role=null | tabindex=null | beside=button.remove
+mx-suggestion-chip | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-dialog | display=contents | pos=static | host=dialog(first) | impl=dialog | deleg=false | role=null | tabindex=null | beside=
+mx-divider | display=block | pos=static | host= | impl= | deleg=false | role=none | tabindex=null | beside=
+mx-fab | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-link-fab | display=contents | pos=static | host=a(first) | impl=a | deleg=true | role=null | tabindex=null | beside=
+mx-icon | display=inline-block | pos=static | host= | impl= | deleg=false | role=null | tabindex=null | beside=
+mx-list-button-item | display=block | pos=static | host=button(first) | impl=button | deleg=true | role=listitem | tabindex=null | beside=slot.actions
+mx-list-item | display=flex | pos=relative | host= | impl= | deleg=false | role=listitem | tabindex=null | beside=slot.actions
+mx-list-link-item | display=block | pos=static | host=a(first) | impl=a | deleg=true | role=listitem | tabindex=null | beside=slot.actions
+mx-list | display=flex | pos=static | host= | impl= | deleg=false | role=list | tabindex=null | beside=
+mx-sortable-list | display=flex | pos=static | host= | impl= | deleg=false | role=list | tabindex=null | beside=div.aria-notify
+mx-loading-indicator | display=inline-block | pos=static | host= | impl= | deleg=false | role=progressbar | tabindex=null | beside=
+mx-menu-item | display=grid | pos=relative | host= | impl= | deleg=false | role=menuitem | tabindex=-1 | beside=slot.label,slot.support,slot.trail
+mx-menu | display=none | pos=fixed | host= | impl= | deleg=false | role=menu | tabindex=null | beside=
+mx-navigation-bar | display=grid | pos=static | host= | impl= | deleg=false | role=navigation | tabindex=null | beside=
+mx-navigation-item | display=contents | pos=static | host=a(first) | impl=a | deleg=true | role=null | tabindex=null | beside=
+mx-navigation-rail | display=block | pos=static | host= | impl= | deleg=false | role=navigation | tabindex=null | beside=slot.fab,slot
+mx-linear-progress-indicator | display=block | pos=relative | host= | impl= | deleg=false | role=progressbar | tabindex=null | beside=
+mx-radio | display=inline-grid | pos=relative | host= | impl= | deleg=false | role=radio | tabindex=0 | beside=
+mx-search-bar | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-search-view | display=contents | pos=static | host=dialog(first) | impl=dialog | deleg=true | role=null | tabindex=null | beside=
+mx-option | display=grid | pos=relative | host= | impl= | deleg=false | role=option | tabindex=null | beside=slot.label,slot.trail
+mx-select | display=grid | pos=relative | host= | impl= | deleg=false | role=combobox | tabindex=0 | beside=slot.lead,span.label,span.input,div.texts support,mx-menu.menu
+mx-slider | display=block | pos=static | host= | impl=input | deleg=true | role=none | tabindex=null | beside=div.track
+mx-snackbar | display=block | pos=fixed | host=div(first) | impl=div | deleg=false | role=status | tabindex=null | beside=
+mx-switch | display=inline-block | pos=relative | host= | impl= | deleg=false | role=switch | tabindex=0 | beside=
+mx-link-tab | display=contents | pos=static | host=a(first) | impl=a | deleg=true | role=null | tabindex=null | beside=
+mx-link-tabs | display=block | pos=static | host= | impl= | deleg=false | role=navigation | tabindex=null | beside=
+mx-tab-panel | display=none | pos=static | host= | impl= | deleg=false | role=tabpanel | tabindex=null | beside=
+mx-tab | display=contents | pos=static | host=button(first) | impl=button | deleg=true | role=null | tabindex=null | beside=
+mx-tabs | display=block | pos=static | host= | impl= | deleg=false | role=null | tabindex=null | beside=slot
+mx-multiline-text-field | display=grid | pos=relative | host= | impl= | deleg=true | role=null | tabindex=null | beside=textarea.input txt,slot.lead,slot.prefix,label.label,slot.suffix,slot.trail,div.texts
+mx-text-field | display=grid | pos=relative | host= | impl= | deleg=true | role=null | tabindex=null | beside=input.input txt,slot.lead,slot.prefix,label.label,slot.suffix,slot.trail,div.texts
+mx-docked-toolbar | display=flex | pos=static | host= | impl= | deleg=false | role=toolbar | tabindex=null | beside=
+mx-floating-toolbar | display=inline-flex | pos=static | host=div(first) | impl= | deleg=false | role=toolbar | tabindex=null | beside=slot
+mx-rich-tooltip | display=inline-grid | pos=static | host= | impl=div | deleg=false | role=null | tabindex=null | beside=div
+mx-tooltip | display=inline-grid | pos=static | host= | impl=div | deleg=false | role=null | tabindex=null | beside=div
+mx-top-app-bar | display=flex | pos=sticky | host= | impl= | deleg=false | role=null | tabindex=null | beside=slot.headline,slot.trail,div.scroll-start
+mx-circular-progress-indicator | display=inline-block | pos=static | host= | impl= | deleg=false | role=progressbar | tabindex=null | beside=
+## tf alone
+group "" desc=""
+ generic "" desc=""
+  generic "" desc=""
+  generic "" desc=""
+  textbox "L" desc="SUP"
+   generic "" desc=""
+  LabelText "" desc=""
+   generic "" desc=""
+  generic "" desc=""
+## tf in tooltip
+group "" desc=""
+ generic "" desc=""
+  generic "" desc="TIP"
+   generic "" desc=""
+   generic "" desc=""
+   textbox "L" desc=""
+    generic "" desc=""
+   LabelText "" desc=""
+    generic "" desc=""
+   generic "" desc=""
+## search bar
+group "" desc=""
+ generic "" desc=""
+  button "Search Ctrl+K" desc=""
+   generic "" desc=""
+   generic "" desc=""
+## select
+group "" desc=""
+ combobox "Fruit" desc=""
+  generic "" desc=""
+  generic "" desc=""
+  listbox "" desc=""
+   option "Apple TR" desc=""
+    generic "" desc=""
+## badge
+group "" desc=""
+ generic "" desc=""
+  link "In 3 unread" desc=""
+   generic "" desc=""
+   generic "" desc=""
+   generic "" desc=""
+ generic "" desc=""
+## icon button in group
+group "" desc=""
+ generic "" desc=""
+ group "ZZ" desc=""
+  generic "" desc=""
+   button "A" desc=""
+    generic "" desc=""
+
+# Trees (Chromium)
+### tooltip button
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  generic "" desc="TIPTEXT" {"invalid":"false","describedby":""}
+   button "A" desc="TIPTEXT" {"invalid":"false","focusable":true,"describedby":""}
+    generic "" desc="" {}
+### tooltip assist chip
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  generic "" desc="TIPTEXT" {"describedby":""}
+   button "A" desc="" {"invalid":"false","focusable":true}
+    generic "" desc="" {}
+    generic "" desc="" {}
+### tooltip input chip
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  generic "" desc="TIPTEXT" {"describedby":""}
+   button "A" desc="" {"invalid":"false","focusable":true}
+    generic "" desc="" {}
+    generic "" desc="" {}
+   button "R" desc="" {"invalid":"false","focusable":true}
+### tooltip text field
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  generic "" desc="TIPTEXT" {"invalid":"false","describedby":""}
+   generic "" desc="" {}
+   generic "" desc="" {}
+   textbox "L" desc="" {"invalid":"false","focusable":true,"editable":"plaintext","settable":true,"multiline":false,"readonly":false,"required":false}
+    generic "" desc="" {"editable":"plaintext"}
+   LabelText "" desc="" {}
+    generic "" desc="" {}
+   generic "" desc="" {}
+### tooltip split
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  generic "" desc="TIPTEXT" {"invalid":"false","describedby":""}
+   group "" desc="" {}
+    generic "" desc="" {"invalid":"false"}
+     button "A" desc="" {"invalid":"false","focusable":true}
+      generic "" desc="" {}
+    generic "More" desc="" {"invalid":"false"}
+     button "More" desc="" {"invalid":"false","focusable":true,"expanded":false}
+      generic "" desc="" {}
+### tooltip slider
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  generic "" desc="TIPTEXT" {"invalid":"false","describedby":""}
+   LabelText "" desc="" {}
+   generic "" desc="" {}
+    slider "L" desc="TIPTEXT" {"invalid":"false","focusable":true,"settable":true,"orientation":"horizontal","valuemin":0,"valuemax":100,"valuetext":"50","describedby":""}
+### tooltip checkbox
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+  checkbox "C" desc="TIPTEXT" {"invalid":"false","focusable":true,"checked":"false","describedby":""}
+### menu item parts
+group "Wrap" desc="" {}
+ menu "M" desc="" {"orientation":"vertical"}
+  menuitem "Cut Supporting Ctrl+X" desc="" {"focusable":true,"focused":true}
+   generic "" desc="" {}
+   generic "" desc="" {}
+### chip refs
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+ generic "" desc="" {}
+ generic "Ref name" desc="Ref desc" {"describedby":"d"}
+  button "A" desc="" {"invalid":"false","focusable":true}
+   generic "" desc="" {}
+   generic "" desc="" {}
+ generic "Ref name" desc="" {}
+  button "B" desc="" {"invalid":"false","focusable":true}
+   generic "" desc="" {}
+   generic "" desc="" {}
+  button "R" desc="" {"invalid":"false","focusable":true}
+ generic "X" desc="" {}
+  button "X" desc="" {"invalid":"false","focusable":true}
+   generic "" desc="" {}
+   generic "" desc="" {}
+### text field refs
+group "Wrap" desc="" {}
+ LabelText "" desc="" {}
+ generic "Page label" desc="" {"invalid":"false"}
+  generic "" desc="" {}
+  generic "" desc="" {}
+  textbox "" desc="" {"invalid":"false","focusable":true,"editable":"plaintext","settable":true,"multiline":false,"readonly":false,"required":false}
+   generic "" desc="" {"editable":"plaintext"}
+  LabelText "" desc="" {}
+### text field labelledby
+group "Wrap" desc="" {}
+ generic "" desc="" {}
+ generic "Ref name" desc="Ref name" {"invalid":"false","describedby":"n"}
+  generic "" desc="" {}
+  generic "" desc="" {}
+  textbox "L" desc="" {"invalid":"false","focusable":true,"editable":"plaintext","settable":true,"multiline":false,"readonly":false,"required":false}
+   generic "" desc="" {"editable":"plaintext"}
+  LabelText "" desc="" {}
+   generic "" desc="" {}
+  generic "" desc="" {}
+### fab icon only
+group "Wrap" desc="" {}
+ generic "" desc="" {"invalid":"false"}
+  button "" desc="" {"invalid":"false","focusable":true}
+   generic "" desc="" {}
+   generic "" desc="" {}
+   generic "" desc="" {}
+   generic "" desc="" {}
+ generic "" desc="" {"invalid":"false"}
+  button "Compose" desc="" {"invalid":"false","focusable":true}
+   generic "" desc="" {}
+   image "Compose" desc="" {}
+   generic "" desc="" {}
+   generic "" desc="" {}
+ generic "" desc="" {"invalid":"false"}
+  button "Pic" desc="" {"invalid":"false","focusable":true}
+   generic "" desc="" {}
+   image "Pic" desc="" {"url":"data:image/gif;base64,R0lGODlhAQABAAAAACw="}
+   generic "" desc="" {}
+   generic "" desc="" {}
+### group label
+group "Wrap" desc="" {}
+ group "View" desc="" {}
+  generic "" desc="" {"invalid":"false"}
+   button "A" desc="" {"invalid":"false","focusable":true}
+    generic "" desc="" {}
+### tabs
+group "Wrap" desc="" {}
+ generic "S" desc="" {}
+  tablist "S" desc="" {"multiselectable":false,"orientation":"horizontal"}
+   generic "" desc="" {}
+    tab "A 3" desc="" {"invalid":"false","focusable":true,"selected":true,"controls":""}
+     generic "" desc="" {}
+     generic "" desc="" {}
+     generic "" desc="" {}
+      generic "" desc="" {}
+   generic "LBL" desc="" {}
+    tab "LBL" desc="" {"invalid":"false","focusable":true,"selected":false}
+     generic "" desc="" {}
+     generic "" desc="" {}
+      generic "" desc="" {}
+  tabpanel "A 3" desc="" {}
+### tabs2
+group "Wrap" desc="" {}
+ generic "S" desc="" {}
+  tablist "S" desc="" {"multiselectable":false,"orientation":"horizontal"}
+   generic "" desc="" {}
+    tab "A" desc="" {"invalid":"false","focusable":true,"selected":false}
+     generic "" desc="" {}
+     generic "" desc="" {}
+   generic "LBL" desc="" {}
+    tab "LBL" desc="" {"invalid":"false","focusable":true,"selected":true,"controls":""}
+     generic "" desc="" {}
+     generic "" desc="" {}
+      generic "" desc="" {}
+  tabpanel "LBL" desc="" {}
+### list item desc
+group "Wrap" desc="" {}
+ list "" desc="" {}
+  listitem "" desc="QQ" {"level":1,"describedby":"q"}
+   button "A" desc="QQ" {"invalid":"false","focusable":true,"describedby":""}
+    generic "" desc="" {}
+    generic "" desc="" {}
+ generic "" desc="" {}
+
+# focus(): "native" is HTMLElement.prototype.focus on the host, so delegatesFocus alone; "own" is the component's focus()
+## Chromium
+mx-button>A</mx-button> display=contents delegates=true ownFocus=true native->host own->host
+mx-assist-chip>A</mx-assist-chip> display=contents delegates=true ownFocus=true native->host own->host
+mx-button-card>A</mx-button-card> display=flow-root delegates=true ownFocus=true native->host own->host
+mx-link-card href="#x">A</mx-link display=flow-root delegates=true ownFocus=true native->host own->host
+mx-input-chip removelabel="R">A</ display=inline-flex delegates=true ownFocus=true native->primary own->primary
+mx-input-chip removeonly removela display=inline-flex delegates=true ownFocus=true native->remove own->remove
+mx-list-button-item>A</mx-list-bu display=block delegates=true ownFocus=false native->host own->host
+mx-split-button secondarylabel="M display=contents delegates=false ownFocus=false native->NOT FOCUSED own->NOT FOCUSED
+## Firefox
+mx-button>A</mx-button> display=contents delegates=true ownFocus=true native->NOT FOCUSED own->host
+mx-assist-chip>A</mx-assist-chip> display=contents delegates=true ownFocus=true native->NOT FOCUSED own->host
+mx-button-card>A</mx-button-card> display=flow-root delegates=true ownFocus=true native->host own->host
+mx-link-card href="#x">A</mx-link display=flow-root delegates=true ownFocus=true native->host own->host
+mx-input-chip removelabel="R">A</ display=inline-flex delegates=true ownFocus=true native->primary own->primary
+mx-input-chip removeonly removela display=inline-flex delegates=true ownFocus=true native->remove own->remove
+mx-list-button-item>A</mx-list-bu display=block delegates=true ownFocus=false native->host own->host
+mx-split-button secondarylabel="M display=contents delegates=false ownFocus=false native->NOT FOCUSED own->NOT FOCUSED
+## WebKit
+mx-button>A</mx-button> display=contents delegates=true ownFocus=true native->host own->host
+mx-assist-chip>A</mx-assist-chip> display=contents delegates=true ownFocus=true native->host own->host
+mx-button-card>A</mx-button-card> display=flow-root delegates=true ownFocus=true native->host own->host
+mx-link-card href="#x">A</mx-link display=flow-root delegates=true ownFocus=true native->host own->host
+mx-input-chip removelabel="R">A</ display=inline-flex delegates=true ownFocus=true native->primary own->primary
+mx-input-chip removeonly removela display=inline-flex delegates=true ownFocus=true native->remove own->remove
+mx-list-button-item>A</mx-list-bu display=block delegates=true ownFocus=false native->host own->host
+mx-split-button secondarylabel="M display=contents delegates=false ownFocus=false native->NOT FOCUSED own->NOT FOCUSED

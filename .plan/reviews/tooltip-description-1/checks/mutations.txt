@@ -1,0 +1,300 @@
+# The reviewer's mutations at be828b75c, 2026-12-22. Playwright's Chromium, Firefox and WebKit, one engine at a time.
+# Chromium ran: tests/tooltip/tooltip-description.browser.test.ts tests/button/split-button.browser.test.ts tests/text-field/text-field.browser.test.ts tests/tooltip/tooltip.browser.test.ts tests/tooltip/rich-tooltip.browser.test.ts tests/select/select-a11y.browser.test.ts
+# Firefox and WebKit ran: tests/tooltip/tooltip-description.browser.test.ts tests/button/split-button.browser.test.ts tests/text-field/text-field.browser.test.ts tests/tooltip/tooltip.browser.test.ts
+# Rows that read the accessibility tree run in Chromium alone.
+
+## P1 page as id
+src/text-field/TextFieldCore.ts: input.ariaDescribedByElements = host.ariaDescribedByElements; -> setAttribute(input, 'aria-describedby', host.getAttribute('aria-describedby'));
+chromium: 14 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements that the host's aria-describedby names
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements that the host's aria-describedby names
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text in place of the supporting text, until the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text in place of the supporting text, until the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text and the supporting text when the page names both
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text and the supporting text when the page names both
+firefox: 8 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements that the host's aria-describedby names
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements that the host's aria-describedby names
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements of the host's ariaDescribedByElements
+webkit: 8 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements that the host's aria-describedby names
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements that the host's aria-describedby names
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements of the host's ariaDescribedByElements
+
+## P1 no attr observer
+src/text-field/TextFieldCore.ts: /  useMutationObserver\(host, describe, \{[\s\S]*?\}\);\n/ -> (removed)
+chromium: 8 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby removal
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text in place of the supporting text, until the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text in place of the supporting text, until the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+firefox: 4 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby removal
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements of the host's ariaDescribedByElements
+webkit: 4 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby removal
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby removal
+  tooltip-description: the ariaDescribedByElements of mx-text-field should be the elements of the host's ariaDescribedByElements
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should be the elements of the host's ariaDescribedByElements
+
+## P2 tf tooltip replaces
+src/text-field/TextFieldCore.ts: [...own, ...tooltipText] -> [...tooltipText]
+chromium: 18 failed
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-text-field should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+firefox: 2 failed
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+webkit: 4 failed
+  split-button: mx-split-button disabled as a property should leave no tab stop
+  text-field: mx-multiline-text-field container height (#795) should make the outlined container 56px high with an input line height of 20px, in each state, with and without icons
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+
+## P2 tf order
+src/text-field/TextFieldCore.ts: [...own, ...tooltipText] -> [...tooltipText, ...own]
+chromium: 18 failed
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-text-field should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+firefox: 2 failed
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+webkit: 2 failed
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+
+## P2 select no text
+src/select/select.ts: [...supportSlot.assignedElements(), ...tooltipText] -> [...supportSlot.assignedElements()]
+chromium: 8 failed
+  tooltip-description: the control's description in Chromium's tree mx-select should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-select should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-select should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-select should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-select should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-select should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-select should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+firefox: 0 failed
+webkit: 0 failed
+
+## P3 tooltip writes on host
+src/tooltip/useTooltipBehavior.ts: descriptionContext.has(next) ? [] : text -> text
+chromium: 32 failed
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-text-field should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: the control's description in Chromium's tree mx-select should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-select should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-select should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-select should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-select should lose the tooltip's text out of the tooltip and have it again back in it
+  tooltip-description: the control's description in Chromium's tree mx-select should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+firefox: 14 failed
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+webkit: 14 failed
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-text-field in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-multiline-text-field in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby from mx-tooltip
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby from mx-rich-tooltip
+  tooltip-description: the host of mx-select in a tooltip's default slot should have no aria-describedby at any time while the tooltip's text arrives
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+
+## P4 no append
+src/tooltip/useTooltipBehavior.ts: append: describe, -> (removed)
+chromium: 0 failed
+firefox: 0 failed
+webkit: 0 failed
+
+## P4 second child has text
+src/tooltip/useTooltipBehavior.ts: child === next ? text : [] -> text
+chromium: 3 failed
+  tooltip-description: the control's description in Chromium's tree mx-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should have the tooltip's text only while it is the default slot's first element
+  tooltip-description: the control's description in Chromium's tree mx-select should have the tooltip's text only while it is the default slot's first element
+firefox: 0 failed
+webkit: 0 failed
+
+## P4 no connect describe
+src/text-field/TextFieldCore.ts: useConnected(host, describe); -> (removed)
+chromium: 2 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+firefox: 2 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+webkit: 2 failed
+  text-field: mx-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+  text-field: mx-multiline-text-field should restore support and counter fallback after aria-describedby is removed while disconnected
+
+## P4 text change ignored
+src/tooltip/useTooltipBehavior.ts: slot.assignedElements());
+    describe(); -> slot.assignedElements());
+chromium: 30 failed
+  split-button: mx-split-button description should give the text of an mx-tooltip to the leading native button's ariaDescribedByElements alone
+  split-button: mx-split-button description should describe the leading button alone by the text of an mx-tooltip in Chromium's tree
+  rich-tooltip: mx-tooltip describes its anchor (T19) should set a plain tooltip's anchor's ariaDescribedByElements to its text elements, while closed
+  rich-tooltip: mx-tooltip describes its anchor (T19) should set a rich tooltip's anchor's list to its subhead, then its text, with no action
+  rich-tooltip: mx-tooltip describes its anchor (T19) should change the list when the slotted text changes
+  rich-tooltip: mx-tooltip describes its anchor (T19) Chromium's accessibility tree should give the button node of a native <button> the text as its description, while closed and while open
+  rich-tooltip: mx-tooltip describes its anchor (T19) Chromium's accessibility tree should give the button node of an mx-icon-button the text as its description, while closed and while open
+  rich-tooltip: mx-tooltip describes its anchor (T19) Chromium's accessibility tree should give the button node of an mx-button the text as its description, while closed and while open
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the tooltip's text alone without supporting text
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the tooltip's text alone without supporting text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-multiline-text-field should follow a change of the support slot
+  tooltip-description: the control's description in Chromium's tree mx-select should be its own text, then the text of mx-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-select should be its own text, then the text of mx-rich-tooltip
+  tooltip-description: the control's description in Chromium's tree mx-select should be the page's text alone in a tooltip, and both others once the page removes it
+  tooltip-description: the control's description in Chromium's tree mx-select should follow a change of the tooltip's text
+  tooltip-description: the control's description in Chromium's tree mx-select should follow a change of the support slot
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+firefox: 6 failed
+  split-button: mx-split-button description should give the text of an mx-tooltip to the leading native button's ariaDescribedByElements alone
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+webkit: 6 failed
+  split-button: mx-split-button description should give the text of an mx-tooltip to the leading native button's ariaDescribedByElements alone
+  tooltip-description: the ariaDescribedByElements of mx-text-field should end with the tooltip's text
+  tooltip-description: the ariaDescribedByElements of mx-multiline-text-field should end with the tooltip's text
+  tooltip-description: mx-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-multiline-text-field defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+  tooltip-description: mx-select defined after its tooltip should have both texts, and no aria-describedby on its host, after the tooltip's text
+
+## P5 no references
+src/button/split-button.ts: useARIAReferences(this, [], [leading]); -> (removed)
+chromium: 4 failed
+  split-button: mx-split-button description should give the text of a page's aria-describedby to the leading native button's ariaDescribedByElements alone
+  split-button: mx-split-button description should give the text of an mx-tooltip to the leading native button's ariaDescribedByElements alone
+  split-button: mx-split-button description should describe the leading button alone by the text of a page's aria-describedby in Chromium's tree
+  split-button: mx-split-button description should describe the leading button alone by the text of an mx-tooltip in Chromium's tree
+firefox: 3 failed
+  split-button: mx-split-button description should give the text of a page's aria-describedby to the leading native button's ariaDescribedByElements alone
+  split-button: mx-split-button description should give the text of an mx-tooltip to the leading native button's ariaDescribedByElements alone
+  text-field: mx-text-field filled label room (#828) should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+webkit: 2 failed
+  split-button: mx-split-button description should give the text of a page's aria-describedby to the leading native button's ariaDescribedByElements alone
+  split-button: mx-split-button description should give the text of an mx-tooltip to the leading native button's ariaDescribedByElements alone
+
+# Not caused by the mutation: three rows that failed once each and pass unmutated, in the same engine, in a run after the mutations and in CI:
+# firefox, "filled label room (#828) ... longer than a field 200px wide"; webkit, "disabled as a property should leave no tab stop" and "container height (#795) ... 20px".
+
+# The reviewer's probe, probes/description-sequences.browser.test.ts.txt
+28 rows, unmutated: 28 passed in each of chromium, firefox and webkit. In Firefox and WebKit a select's rows read its host's attribute alone.
+4 rows added after that ("extra"), chromium alone: 32 of 32 passed unmutated.
+P4 no append, chromium: "sync join has the text before the insertion returns" fails for both text fields, 30 passed.
+P4 no connect describe, chromium: "changes the page attribute while disconnected" and "reconnect keeps the page description" fail for both text fields, 28 passed.

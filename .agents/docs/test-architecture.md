@@ -60,23 +60,37 @@ Expected values come from different authorities depending on the contract.
 
 | Contract | Primary oracle | Notes |
 | --- | --- | --- |
-| Tokenized Material value | tproc with the active tag profile | Do not duplicate the value in a fixture. |
-| Token selection and processing | tproc node tests | Covers tag selection, normalization, grouping, inheritance, and rendering. |
+| Tokenized Material value | tproc in its rendered context | Do not duplicate the value in a fixture. |
+| Token selection and processing | tproc node tests | Covers context selection, normalization, grouping, inheritance, and rendering. |
 | Browser behavior | HTML, DOM, ARIA, and form platform contracts | Prefer native behavior over reimplemented expectations. |
 | Material behavior not encoded as a token | Material documentation or an approved design reference | Record source and review date. |
 | Derived layout | Named formula over token inputs | Record the formula and why it is valid. |
 | Composed appearance | Reviewed screenshot baseline | A regression oracle, not a Material source. |
 | Accessibility support | Platform assertions plus targeted manual/browser-AT evidence | Automated rule engines are supplementary. |
 
-**tproc is the tokenized visual source of truth.** The pipeline reads tproc's token store of Material's tokens, selects contextual values, normalizes them for CSS, groups them into component states, applies component-specific filtering and inheritance, and renders the token packages used by production CSS. The active profile is **Material Expressive + Web** (`store.select()` defaults to the tags `expressive` and `web`). The exported `t` API does not accept a tag profile, so tests cannot claim coverage of alternative profiles until profile selection becomes an explicit, unit-covered tproc API. Tag selection currently uses intersection semantics with first-match-in-source-order fallback; tproc node tests pin this until it changes intentionally.
+**tproc is the tokenized visual source of truth.** The pipeline reads tproc's token store of Material's tokens, selects contextual values, normalizes them for CSS, groups them into component states, applies component-specific filtering and inheritance, and renders the token packages used by production CSS.
 
-**Upstream Material and Figma remain validation sources** — for importing/refreshing tokens, reviewing whether active tags select the intended variant, validating a non-token requirement, establishing a screenshot baseline, or investigating a suspected discrepancy. The token store can be inspected directly with the **use-tokens-db** skill (resolved values, reference trees, deprecation) — for validation and debugging only, never as a contract oracle, since tproc reads the same store. Any non-token literal in a fixture carries provenance, a review date where appropriate, and why it cannot come from tproc. A Material 3 guidance page is read from its copy in `m3-spec/` with the **use-m3-spec** skill. A literal that a page states cites the official page as its provenance, not the copy, and no test reads the copy (`repo:RD-94` property 11).
+**One complete context selects a token's value, and no order of tags or entries does** (`repo:RD-28` property 9). The rendered context, `RENDERED_CONTEXT` in `packages/tproc/src/store/Store.ts`, names one tag for every context tag group: Material Expressive for third-party products on the web, with static fonts, and upstream's default for every other group. `store.select()` takes the entry whose every tag that context has. It has no fallback: a token whose tree has no such entry selects nothing. A token with no tree selects its first value. The converter refuses a store in which a token with a tree has no entry or more than one for the rendered context.
+
+The `t` API takes no context, so a package reads its token sets in the rendered context, and a visual contract covers that context. Two kinds of value come from elsewhere:
+
+- **The system colors** come from tproc's default theme, in its light scheme, and not from the store.
+- **A value of another context** is read by naming the groups that differ, as in `store.select(token, { 'motion.scheme': 'standard' })`. tproc's `default/motion-effects` module reads the springs of both motion schemes so, and a package takes a standard one by its name.
+
+tproc's node tests pin the selection. They also compare the type styles and the system colors that the rendered context selects with the ones that material-web publishes.
+
+**Upstream Material and Figma remain validation sources** — for importing/refreshing tokens, reviewing whether the rendered context selects the intended variant, validating a non-token requirement, establishing a screenshot baseline, or investigating a suspected discrepancy. The token store can be inspected directly with the **use-tokens-db** skill (resolved values, reference trees, deprecation) — for validation and debugging only, never as a contract oracle, since tproc reads the same store. Any non-token literal in a fixture carries provenance, a review date where appropriate, and why it cannot come from tproc. A Material 3 guidance page is read from its copy in `m3-spec/` with the **use-m3-spec** skill. A literal that a page states cites the official page as its provenance, not the copy, and no test reads the copy (`repo:RD-94` property 11).
+
+**axe-core is a supplementary rule engine for the accessibility of material-x's elements** (`repo:RD-57`). `packages/material-x/tests/axe.browser.test.ts` runs it in the `browser` project, in Chromium only. It covers every element that a runtime entry of `files.json` defines, in the states that change the element's role, name or ARIA. It runs axe's default rules on each row's fixture alone, without `color-contrast`, because contrast belongs to the palette and the page's theme.
+
+- **The expected violations of a row are exact.** A known violation is listed in its row, by its rule, its target and the finding or decision that owns it. A violation that isn't listed fails the row, and so does a listed one that is gone.
+- **A pass doesn't prove that an element is accessible.** axe reports only what it has a rule for. It doesn't see a role that a host has through `ElementInternals`, and it names an `mx-icon` by its text, which the browsers leave out of a control's name. What it can't decide, its `incomplete` results, isn't asserted. So a component's accessibility contract stays in the rows that assert it, and no such row is removed because axe passes.
 
 ## Data flow and verification boundaries
 
 ```text
 tproc token store (packages/tproc/tokens), converted from Material's DSM tables
-  -> tproc store tag selection (expressive + web)
+  -> tproc store selection in the rendered context
   -> processToken / processTokenSet normalization
   -> TokenPackageProcessor grouping, filtering, adjustment, and inheritance
   -> TokenPackage rendering
@@ -97,7 +111,7 @@ Screenshots are valid only for a pinned environment: the Chromium build that the
 
 **The role that opens a pull request adds the `record-baselines` label** when its unit adds a visual row, changes what one draws, or changes a fixture or a style that a visual row reads. It adds the label with the pull request, as `gh pr create --label record-baselines`, or with `gh pr edit --add-label record-baselines` as soon as the need is known. The workflow removes the label after each run, so a later push that changes what a visual row draws, such as a review's remediation, is followed by the label again, added by the role that pushed. The coordinator may add it when it reads a visual failure that the unit explains and the label is missing. A unit that uses the label is armed only after its proposals have merged, as [`coordinator.md` §Arm a pull request](coordinator.md#arm-a-pull-request) says. A visual failure that the unit doesn't explain isn't recorded: it is a finding or an environment change, and goes to the owner (`repo:RD-13` property 9). **A branch that changes `.github/` is the exception,** because its labeled run uses the branch's own workflow files with a write token. Before each addition, every role that adds the label, the coordinator too, runs `git fetch origin <base> <head> && git diff --quiet origin/<base>...origin/<head> -- .github/` with the pull request's base and head branches, from whatever checkout it works in. When the command exits 0, the role adds the label. Otherwise it doesn't, and says so in its closing message, and the owner adds the label after reading those changes. The owner still reviews each proposal's images and merges it (`repo:RD-77`).
 
-**The comparator sees a state layer.** The visual project compares at one pixelmatch threshold, set in its browser configuration in `.scripts/vitest-config.ts`. It is chosen so that a state layer at the tokens' lowest opacity, the hover layer's 0.08, on the fixtures' white surface fails a comparison. No mismatched pixel is allowed, and no row overrides the value. So a row titled _hovered_ or _focused_ fails when its layer disappears, and any other change of that size is a baseline change for the owner's review. The tproc-backed spec rows still prove the layer's color and opacity against the tokens; a screenshot proves only that the approved rendering didn't change. Evidence: the [threshold reading](../../.plan/state-layer-visual-1/checks/threshold-reading.md), on the runner, chose 0.01; Vitest's default of 0.1 missed the focus and hover layers (`repo:RD-23`).
+**The comparator sees a state layer.** The visual project compares at one pixelmatch threshold, set in its browser configuration in `.scripts/vitest/vitest-config.ts`. It is chosen so that a state layer at the tokens' lowest opacity, the hover layer's 0.08, on the fixtures' white surface fails a comparison. No mismatched pixel is allowed, and no row overrides the value. So a row titled _hovered_ or _focused_ fails when its layer disappears, and any other change of that size is a baseline change for the owner's review. The tproc-backed spec rows still prove the layer's color and opacity against the tokens; a screenshot proves only that the approved rendering didn't change. Evidence: the [threshold reading](../../.plan/state-layer-visual-1/checks/threshold-reading.md), on the runner, chose 0.01; Vitest's default of 0.1 missed the focus and hover layers (`repo:RD-23`).
 
 **The comparator counts antialiased pixels.** So a row fails when the colour of a line one device pixel wide changes. The visual project draws at device scale 1, so every 1px border, outline, divider and ring in a visual row is such a line. That includes a line between a darker and a brighter area, such as a ring around a filled container, which the comparator classes as antialiased: with antialiased pixels excluded, its colour can change and the row passes. Evidence: the [reading](../../.plan/screenshot-aa-1/checks/aa-reading.md), on the runner, passed every row in every job with antialiased pixels counted, and the [switch-ring probe](../../.plan/screenshot-aa-1/checks/switch-ring.txt) counts a recoloured ring's pixels with them counted and none with them excluded (`repo:RD-89`).
 
@@ -110,14 +124,14 @@ A tproc-backed contract proves the component selected the intended production pa
 | Failing layer | Likely fault |
 | --- | --- |
 | Behavior only | Runtime controller, platform semantics, lifecycle, events, forms, or ARIA |
-| tproc node only | Source/tag selection, normalization, grouping, inheritance, adjustment, or rendering |
+| tproc node only | Source/context selection, normalization, grouping, inheritance, adjustment, or rendering |
 | Spec contract only | Package choice, runtime state, selector mapping, CSS consumption, or derived layout |
 | Screenshot only | Composition, clipping, raster detail, font/environment drift, or an uncovered visual property |
 | Spec contract and screenshot | Likely real visual conformance regression |
 | Behavior and screenshot | Interaction/state transition changed visible output |
 | All layers | Broad source, build, theme, or component regression |
 
-Before updating a screenshot, inspect: the active tproc profile; contract ID and effective state path; expected token name and resolved value; actual public inputs and custom states; actual computed property or geometry; environment and font versions.
+Before updating a screenshot, inspect: tproc's rendered context; contract ID and effective state path; expected token name and resolved value; actual public inputs and custom states; actual computed property or geometry; environment and font versions.
 
 ## Run lifecycle
 
@@ -153,32 +167,46 @@ A run whose filter matches nothing does not spend the process's execution: Vites
 
 tproc reads only its committed token store, `packages/tproc/tokens/`, and has no network path, so CI and test runs can't refresh the source of truth. A token-source update is an explicit maintenance operation, run with the `use-tokens-db` skill, that writes the store from one dated site release and arrives as a pull request with a report. Tests use tproc APIs and never read the store's files directly.
 
-When token sources intentionally change: review tag/profile selection and provenance; run all tproc node tests; inspect component spec-contract changes; review visual diffs; update baselines only after the new contract is approved; keep token-source and unrelated component changes separate where practical.
+When token sources intentionally change: review the values selected in the rendered context, and their provenance; run all tproc node tests; inspect component spec-contract changes; review visual diffs; update baselines only after the new contract is approved; keep token-source and unrelated component changes separate where practical.
 
 ## CI policy
 
-Every push to `main` and every pull request that is not a draft must be gated on: formatting, linting, typechecking; every package's node and declaration tests, tproc's included; behavior and accessibility browser tests and spec-contract browser tests, each in Chromium, Firefox and Playwright's WebKit, on Linux and headless; the curated Chromium visual suite; the docs site, built and loaded in Chromium. CI runs on plain GitHub-hosted runners. Chromium, Firefox and WebKit are the builds the locked `playwright` package pins. Real Safari runs outside the gate, in `.github/workflows/safari.yml`: weekly, and by hand on any branch, tag or commit. No rule requires it, and a failing scheduled run opens or comments on an issue labelled `safari`. Its Safari is the one a named macOS runner ships, and it isn't pinned (`repo:RD-12`). An implementer's local runs are Chromium only; a review's run the three engines ([below](#engines-in-development-and-in-review)). Visual results are read only in CI, and a change that only Safari can see starts the Safari workflow on its branch (`repo:RD-13` property 8). The gate uploads screenshot actual/diff artifacts on failure and never writes, updates or approves a baseline; a separate recording workflow proposes baselines in a pull request (`repo:RD-13`).
+Every change that reaches `main` must be gated on: formatting, linting, typechecking; every package's node and declaration tests, tproc's included; behavior and accessibility browser tests and spec-contract browser tests, each in Chromium, Firefox and Playwright's WebKit, on Linux and headless; the curated Chromium visual suite; the docs site, built and loaded in Chromium; and the build plugins' tests on Windows. [Which run has which engines](#which-run-tests-in-which-engines) is below. CI runs on plain GitHub-hosted runners. Every job runs on Linux but one: `windows` runs all the tests of `@ydinjs/vite-traits-plugin`, `@ydinjs/vite-custom-element-assets` and `@ydinjs/macros` on `windows-2025`, in every run that isn't reduced and with no path filter, because an author's build runs these packages there too (`repo:RD-231`). It runs one recipe of the root `Justfile`, `just test-build-plugins`, which gives the same rows on Linux. A build plugin that has to work on Windows joins that recipe. A test of these packages that compares a path expects the form in which the host writes it: Vite writes `/` on Windows too, and rolldown, tsdown and Node write `\`. Chromium, Firefox and WebKit are the builds the locked `playwright` package pins. Real Safari runs outside the gate, in `.github/workflows/safari.yml`: weekly, and by hand on any branch, tag or commit. No rule requires it, and a failing scheduled run opens or comments on an issue labelled `safari`. Its Safari is the one a named macOS runner ships, and it isn't pinned (`repo:RD-12`). An implementer's local runs are Chromium only; a review's run the three engines ([below](#engines-in-development-and-in-review)). Visual results are read only in CI, and a change that only Safari can see starts the Safari workflow on its branch (`repo:RD-13` property 8). The gate uploads screenshot actual/diff artifacts on failure and never writes, updates or approves a baseline; a separate recording workflow proposes baselines in a pull request (`repo:RD-13`).
 
 Size, allocation and speed checks are outside the gate: CI reports them, and a pull request gets a comment showing how sizes changed, but they never fail the build. Coverage from the Chromium run is uploaded to Codecov. Coverage reports are diagnostic; a global percentage is not a substitute for the contract categories above.
 
-**The gate is on.** `.github/workflows/verify.yml` runs on every push to `main` and every pull request that is not a draft, in the pinned visual environment, and the ruleset on `main` requires its `verify` check, so a pull request whose `verify` fails can't merge. The record: [`repo:RD-2`](../../.plan/decisions/RD-2.md); the design: `repo:RD-6` to `repo:RD-9`, `repo:RD-12`, `repo:RD-13` and `repo:RD-14`. The same workflow deploys the docs build it loaded to GitHub Pages, from `main` only.
+**The gate is on.** `.github/workflows/verify.yml` runs on every pull request that is not a draft, on every entry of the merge queue and on every push to `main`, in the pinned visual environment. The ruleset on `main` requires its `verify` check, on the pull request and in the queue, so a pull request whose `verify` fails in either can't merge. The record: [`repo:RD-2`](../../.plan/decisions/RD-2.md); the design: `repo:RD-6` to `repo:RD-9`, `repo:RD-12`, `repo:RD-13` and `repo:RD-14`. The same workflow deploys the docs build it loaded to GitHub Pages, from `main` only.
 
 Scheduled or manual jobs may add the full visual state matrix, dark/contrast theme expansion, RTL/zoom/forced-colors/reduced-motion resilience, and targeted accessibility-tree or manual AT validation.
 
+### Which run tests in which engines
+
+**A pull request's `verify` tests in Chromium, and the merge queue's in Chromium, Firefox and WebKit** (`repo:RD-248`). So nothing reaches `main` before the three engines have passed on the tree that it lands with, and an accepted pull request can still fail in the queue.
+
+| Run of `verify` | Firefox and WebKit |
+| --- | --- |
+| A pull request | No, unless it changes `.github/`, a `vitest.config.ts`, `.scripts/vitest/`, `package-lock.json` or `.scripts/checks/ci-scope.ts` |
+| An entry of the merge queue | Yes |
+| A push to `main` | No, when the queue has run them on the same commit. Otherwise yes |
+| Started by hand, with `gh workflow run verify.yml --ref <branch>` | Yes |
+
+Each of these runs also has every other job of the gate except `records`. A run with the two engines is a **full run**. A run that `[noci]` reduces (`repo:RD-15`) isn't in the table: `records` is the only job of the gate that it has, so it has no tests in a browser.
+
 ## Engines in development and in review
 
-Development runs in Chromium, a review runs in the three engines, and CI runs the whole suite in each (`repo:RD-62`).
+Development runs in Chromium, a review runs in the three engines, and the merge queue runs the whole suite in each (`repo:RD-62`, `repo:RD-248`).
 
-- **An implementer runs Chromium:** rows, suites, witnesses and probes. CI runs every row in Chromium, Firefox and WebKit.
+- **An implementer runs Chromium:** rows, suites, witnesses and probes. The pull request's `verify` runs every row in Chromium, and the merge queue's in Firefox and WebKit too.
 - **The exception is a row that can't show its property in Chromium,** because the defect or the code path exists only in another engine, or the row has an engine condition. That row and its witness run in the engines that show it, that file only. Reproducing a CI failure is the same.
-- **The implementer doesn't wait for CI.** The report names the head, and says that `verify` is pending or gives its result. A failure returns to the implementer. Nothing is accepted or proposed for merging until `verify` passes on its head, and a reduced run counts (`repo:RD-15`). A unit whose subject is CI, the harness or an engine's configuration reads CI before it reports.
-- **A feature proof reads the unmutated pass in Firefox and WebKit from CI, and runs the rest locally.** The affected files are the test files that the unit adds or changes and the files that test the source it changes.
-  - **From CI:** `verify`'s full run on the reviewed head, or on the last commit before it that changed more than records. The review names the run, and the affected files pass in its `firefox` and `webkit` jobs.
-  - **Locally,** one engine at a time with nothing else running: the affected files unmutated in Chromium, the mutations below in the three engines, and the reviewer's own probes in the engines that their question is about.
-  - **When the run is pending,** the review does the rest and reports it pending. Its verdict for Firefox and WebKit waits for that run, and the gate above reads it before anything is accepted.
+- **The implementer doesn't wait for CI.** The report names the head, and says that `verify` is pending or gives its result. A failure returns to the implementer. Nothing is accepted or proposed for merging until `verify` passes on its head, and a reduced run counts (`repo:RD-15`). A unit whose subject is CI, the harness or an engine's configuration reads a [full run](#which-run-tests-in-which-engines) before it reports, and starts one by hand when its pull request's isn't full.
+- **A feature proof runs the affected files, unmutated, in the three engines.** They are the test files that the unit adds or changes and the files that test the source it changes.
+  - **Locally,** one engine at a time with nothing else running, and so are the mutations below. The reviewer's own probes run in the engines that their question is about.
+  - **When `verify` has a full run** on the reviewed head, or on the last commit before it that changed more than records, the review reads Firefox and WebKit from that run instead. It names the run, and the affected files pass in its Firefox and WebKit jobs.
+  - **When the affected files are most of a package's browser tests,** the review starts a full run by hand on the reviewed head and reads the two engines from it.
+  - **When that run is pending,** the review does the rest and reports it pending. Its verdict for Firefox and WebKit waits for that run, and nothing is accepted before it.
   - **When it fails,** a failure of a row in the affected files is the review's finding, reproduced in its engine, that file only. Any other failure is named in the report, and the affected files' results are read from the job's log. A run that didn't reach them gives the review no pass in that engine until a run on its head does.
 
-  It doesn't repeat the whole suite. The local runs and the named run are the review's evidence. Visual stays CI's. This is a trial, from 2026-11-26.
+  It doesn't repeat the whole suite. The local runs and the named run are the review's evidence. Visual stays CI's.
 
 - **The mutations that a feature proof repeats in the three engines:**
   - for each required property, the one that removes its mechanism;
@@ -188,19 +216,16 @@ Development runs in Chromium, a review runs in the three engines, and CI runs th
   The others are read from the implementer's Chromium record, and the report lists both groups. A mutation that a row catches in one engine and not in another is a finding, unless the row or the contract says why.
 
 - **A recheck** does the same for what the remediation changed.
-- **A unit with no feature proof** has CI's three engines for its rows and Chromium for its witnesses, and its record says so. A contract that changes source, with a property whose mechanism engines implement differently, asks for a feature proof.
-- **A contract** says _Rows_ and _Witness_ with no engine, and names one only where one engine alone shows the property. In a contract that already says _in the three engines_, that is the review's for witnesses and affected files, and CI's for rows. A closing condition is met the same way. Runs already made stand.
+- **A unit with no feature proof** has Chromium for its rows and its witnesses, and its record says so. Its rows run in Firefox and WebKit first in the merge queue. A contract that changes source, with a property whose mechanism engines implement differently, asks for a feature proof.
+- **A contract** says _Rows_ and _Witness_ with no engine, and names one only where one engine alone shows the property. In a contract that already says _in the three engines_, that is the review's for witnesses and affected files, and the merge queue's for rows. A closing condition is met the same way. Runs already made stand.
 - **A reading whose question is about engines** runs in those engines, whoever makes it.
 
 To run one file in another engine: `MX_TEST_ENGINES=firefox aube exec just test <file>` in the package, or `webkit`. The devcontainer installs Playwright's Chromium, Firefox and WebKit when it is created and each time it starts.
 
 ## Implementation roadmap
 
-The architecture is being adopted incrementally. Status is tracked in the tests themselves and the Vitest config (`.scripts/vitest-config.ts`), not duplicated here. Remaining sequence:
+The architecture is being adopted incrementally. Status is tracked in the tests themselves and the Vitest config (`.scripts/vitest/vitest-config.ts`), not duplicated here. Remaining sequence:
 
-1. Finish moving `@ydinjs/material-x` tests from `src` into their mirrored `test` directories without behavior changes, then remove the old `src/**` includes.
-2. Grow the Node-side visual-contract registry and normalization adapters as components adopt the spec layer.
-3. Pilot findings from `button/spec-consistency.md` into executable tproc-backed assertions.
-4. Extend the curated visual matrix. The pull-request gate and its pinned environment are in place (`repo:RD-2`).
-5. Apply the shared convention to checkbox and radio, then migrate other components by family.
-6. Retire exploratory consistency documents once their evidence is captured by executable tests or retained as historical design context.
+1. Grow the Node-side visual-contract registry and normalization adapters as components adopt the spec layer.
+2. Extend the curated visual matrix. The pull-request gate and its pinned environment are in place (`repo:RD-2`).
+3. Retire exploratory consistency documents once their evidence is captured by executable tests or retained as historical design context.

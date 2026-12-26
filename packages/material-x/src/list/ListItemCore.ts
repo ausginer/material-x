@@ -1,19 +1,15 @@
-import {
-  type ControlledElement,
-  internals,
-  use,
-} from '@ydinjs/core/element.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { type ControlledElement, internals } from '@ydinjs/core/element.js';
 import type { Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
-import { Holder } from '../core/utils/Holder.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/item/main.css.ts' with { type: 'css' };
 import {
-  listItems,
+  listItemContext,
   type SortableItem,
   type SortableItemWriter,
 } from './utils.ts';
@@ -63,6 +59,10 @@ export function useListItemCore(
  * component finds and passes: `box`, the item's box, which is the host for a
  * static item, its `lead`, `trail` and `actions` slots, and every slot of its
  * tree.
+ *
+ * @returns The function that writes the item's sortable semantics again, if it
+ * has them. An item with a `disabled` state calls it after each change of the
+ * state.
  */
 export function useListItemBehavior(
   host: ListItemCore,
@@ -71,38 +71,45 @@ export function useListItemBehavior(
   trail: HTMLSlotElement,
   actions: HTMLSlotElement,
   slots: Iterable<HTMLSlotElement>,
-): void {
+): () => void {
   useHasSlottedPolyfill(host, slots);
 
   // While a sortable list is the item's parent, its writer applies the
   // list's semantics to the item's own elements, and returns the update that
-  // each slot change runs. A plain list's items carry none of that code.
+  // each slot change and each change of `disabled` run. A plain list's items carry none of that code.
   // A reconnection writes them again, as after a move inside the list, which
   // changes no child of it. It writes them after the connection's other
   // controllers, such as the one that forwards the host's `aria-*` to the
   // control.
-  let writer: SortableItemWriter | null = null;
+  let writer: SortableItemWriter | undefined;
   let item: SortableItem | undefined;
+
+  const updateSortable = () => {
+    item?.update();
+  };
 
   const sort = () => {
     item?.release();
     item = writer?.(host, box);
   };
 
-  useConnectionAnnouncement(host);
-  listItems.set(host, {
-    holder: new Holder(),
-    sort(next) {
-      writer = next;
-      sort();
+  useChildContext(
+    host,
+    listItemContext,
+    {
+      writer(value) {
+        writer = value;
+        sort();
+      },
+      dragged(value = false) {
+        toggleState(internals(host), 'drag', value);
+      },
     },
-    handle: () => item?.handle() ?? null,
-  });
+    { handle: () => item?.handle() ?? null },
+  );
 
-  use(host, {
-    connected() {
-      queueMicrotask(sort);
-    },
+  useConnected(host, () => {
+    queueMicrotask(sort);
   });
 
   lead.addEventListener('slotchange', () => {
@@ -113,9 +120,11 @@ export function useListItemBehavior(
         .assignedNodes()
         .some((n) => n instanceof HTMLElement && 'large' in n.dataset),
     );
-    item?.update();
+    updateSortable();
   });
 
-  trail.addEventListener('slotchange', () => item?.update());
-  actions.addEventListener('slotchange', () => item?.update());
+  trail.addEventListener('slotchange', updateSortable);
+  actions.addEventListener('slotchange', updateSortable);
+
+  return updateSortable;
 }

@@ -1,0 +1,117 @@
+// The reviewer's probe for the recheck of RD-234 (#989): a press on each disabled element of the package that the earlier probes don't have, on a button that
+// only its group disables, on elements that only seem to be disabled or to take focus, and the focus events when the item had the focus.
+// Readings: ../checks/recheck.txt. Run: copy to packages/material-x/tests/zz-recheck.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-recheck.browser.test.ts
+// Once with ListInteractiveItemCore.ts of 46a493889, once with that of 83cd254fd and once with the reviewed one. Remove the copy afterwards.
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/fab/fab.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/radio/radio.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const out: string[] = [];
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+type P = readonly [number, number];
+const centre = (e: Element): P => centreOf((e.getBoundingClientRect().width > 0 ? e : (e.shadowRoot?.querySelector('.host') ?? e)) as HTMLElement) as unknown as P;
+type Case = { html: string; direct?: true; keep?: 'item' };
+const ICON = '<mx-icon-button id="a" aria-label="x">x</mx-icon-button>';
+const CASES: Record<string, Case> = {
+  // Disabled by the group alone.
+  'mx-icon-button in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled>' + ICON + '<mx-icon-button aria-label="y">y</mx-icon-button></mx-button-group>' },
+  'the same, the group is the element in actions': { html: '<mx-button-group id="g" slot="actions" disabled>' + ICON + '</mx-button-group>', direct: true },
+  'mx-button in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled><mx-button id="a">Go</mx-button></mx-button-group>' },
+  'mx-switch-icon-button in a disabled mx-connected-button-group': { html: '<mx-connected-button-group id="g" disabled><mx-switch-icon-button id="a" value="1" aria-label="x">x</mx-switch-icon-button><mx-switch-icon-button value="2" aria-label="y">y</mx-switch-icon-button></mx-connected-button-group>' },
+  'mx-link-icon-button in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled><mx-link-icon-button id="a" href="#q" aria-label="x">x</mx-link-icon-button></mx-button-group>' },
+  'mx-icon-button, itself disabled, in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled><mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button></mx-button-group>' },
+  'mx-icon-button in an enabled mx-button-group': { html: '<mx-button-group id="g">' + ICON + '</mx-button-group>' },
+  // Disabled by a fieldset alone.
+  'mx-icon-button in a disabled fieldset': { html: '<fieldset disabled>' + ICON + '</fieldset>' },
+  'mx-fab in a disabled fieldset': { html: '<fieldset disabled><mx-fab id="a" aria-label="x">x</mx-fab></fieldset>' },
+  'mx-input-chip in a disabled fieldset': { html: '<fieldset disabled><mx-input-chip id="a" removelabel="r">Chip</mx-input-chip></fieldset>' },
+  // Each disabled element of the package without an earlier reading.
+  'disabled mx-link-button': { html: '<mx-link-button id="a" href="#q" disabled>Go</mx-link-button>' },
+  'disabled mx-link-icon-button': { html: '<mx-link-icon-button id="a" href="#q" disabled aria-label="x">x</mx-link-icon-button>' },
+  'disabled mx-switch-button': { html: '<mx-switch-button id="a" disabled>Go</mx-switch-button>' },
+  'disabled mx-assist-chip': { html: '<mx-assist-chip id="a" disabled>Chip</mx-assist-chip>' },
+  'disabled mx-filter-chip in an mx-chip-set': { html: '<mx-chip-set aria-label="c"><mx-filter-chip id="a" disabled>Chip</mx-filter-chip><mx-filter-chip>B</mx-filter-chip></mx-chip-set>' },
+  'disabled mx-fab': { html: '<mx-fab id="a" disabled aria-label="x">x</mx-fab>' },
+  'disabled mx-radio': { html: '<mx-radio id="a" disabled aria-label="x"></mx-radio>' },
+  'disabled mx-multiline-text-field': { html: '<mx-multiline-text-field id="a" disabled style="width:160px">L</mx-multiline-text-field>' },
+  // What only seems to be disabled, or to take focus.
+  'disabled button in a link with a disabled attribute': { html: '<a href="#q" id="w" disabled><button id="a" disabled>x</button></a>' },
+  'disabled button in a disabled fieldset with a tabindex': { html: '<fieldset disabled tabindex="0" id="w"><button id="a">x</button></fieldset>' },
+  'disabled button in a focusable span with tabindex=-1': { html: '<span id="w" tabindex="-1"><button id="a" disabled>x</button></span>' },
+  'disabled button in an enabled mx-tooltip in a focusable span': { html: '<span id="w" tabindex="0"><mx-tooltip><button id="a" disabled>x</button><span slot="tooltip">t</span></mx-tooltip></span>' },
+  // The item has the focus before the press.
+  'item has the focus, enabled button': { html: '<button id="a">x</button>', keep: 'item' },
+  'item has the focus, enabled mx-icon-button': { html: ICON, keep: 'item' },
+  'item has the focus, disabled button': { html: '<button id="a" disabled>x</button>', keep: 'item' },
+  'item has the focus, disabled button in a focusable span': { html: '<span id="w" tabindex="0"><button id="a" disabled>x</button></span>', keep: 'item' },
+};
+const tap = async (x: number, y: number) => {
+  const f = window.frameElement?.getBoundingClientRect();
+  const s = f ? f.width / window.innerWidth : 1;
+  const point = { x: (f?.left ?? 0) + x * s, y: (f?.top ?? 0) + y * s };
+  const c = cdp() as never as { send: (m: string, p: unknown) => Promise<unknown> };
+  await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+  await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await new Promise((r) => { setTimeout(r, 100); });
+};
+
+it('probe', async () => {
+  for (const pointer of server.browser === 'chromium' ? ['mouse', 'touch'] : ['mouse']) {
+    for (const tag of ['mx-list-button-item', 'mx-list-link-item', 'outside']) {
+      for (const [label, c] of Object.entries(CASES)) {
+        if (tag === 'outside' && c.keep) { continue; }
+        const inner = c.direct && tag !== 'outside' ? c.html : '<span slot="actions" style="display:inline-block">' + c.html + '</span>';
+        document.body.innerHTML = '<input id="field">' + (tag === 'outside' ? '<div style="padding:20px">' + inner + '</div>'
+          : '<mx-list style="width:600px"><' + tag + ' id="item" href="#went">Item' + inner + '</' + tag + '></mx-list>');
+        const seen = new AbortController();
+        const ev: string[] = [];
+        let next = '';
+        try {
+          await nextPaint(); await nextPaint();
+          $(c.keep ? '#item' : '#field').focus(); await nextPaint();
+          for (const t of ['focusout', 'focusin']) { window.addEventListener(t, (e) => { ev.push(t + '@' + name(e.target) + '(' + name((e as FocusEvent).relatedTarget) + ')'); }, { capture: true, signal: seen.signal }); }
+          const p = centre($('#a'));
+          if (pointer === 'touch') { await tap(p[0], p[1]); } else { await commands.pointerPress(p[0], p[1]); await commands.pointerRelease(); }
+          await nextPaint();
+          const at = deep();
+          seen.abort();
+          if (tag !== 'outside') {
+            // What the next Enter does.
+            const clicks: string[] = [];
+            $('#item').addEventListener('click', (e) => { e.preventDefault(); clicks.push(name(e.target)); });
+            await userEvent.keyboard('{Enter}');
+            next = 'Enter: ' + (clicks.join(',') || 'no click');
+          }
+          out.push([pointer, tag, label, at, next, c.keep ? ev.join(' ') : ''].join(' | '));
+        } catch (error) { out.push([pointer, tag, label, 'ERROR ' + String(error).slice(0, 120)].join(' | ')); }
+        seen.abort();
+      }
+    }
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.map((l) => 'R ' + l).join('\n'));
+}, 280000);

@@ -2,15 +2,13 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { $ariaNotify } from '../core/polyfills/aria-notify/aria-notify.ts';
+import { useSortable } from './hooks/useSortable.ts';
 import { type ListCoreCSSProperties, useListCore } from './ListCore.ts';
 import type { ReorderEvent } from './ReorderEvent.ts';
 import template from './sortable-list.tpl.html' with { type: 'html' };
 import sortableStyles from './styles/sortable/main.css.ts' with { type: 'css' };
-import { useSortable } from './useSortable.ts';
 
 export { ReorderEvent, type ReorderEventInit } from './ReorderEvent.ts';
 
@@ -25,8 +23,8 @@ const SortableListConstructor: Composed<
 
 /**
  * It renders and styles like `mx-list`, and takes the same item elements. It
- * needs `@ydinjs/drag`, an optional peer dependency of this package, which the
- * consumer installs.
+ * needs `@ydinjs/drag`, a peer dependency of this package, which the consumer
+ * installs.
  *
  * - **Handles.** An item with a `[data-handle]` child in its `actions` slot,
  *   or, for `mx-list-item`, also in its `lead` or `trail` slot, such as an
@@ -95,10 +93,8 @@ const SortableListConstructor: Composed<
  *   a framework render. After 500 ms the item lands where the DOM has it.
  *   `preventDefault()` rejects the move, and the item lands home.
  *
- * @cssprop --md-list-container-color - Overrides the list container color.
  * @cssprop --md-list-container-shape - Overrides the list container shape.
  */
-@withParts($ariaNotify)
 export default class SortableList extends SortableListConstructor {
   constructor() {
     super();

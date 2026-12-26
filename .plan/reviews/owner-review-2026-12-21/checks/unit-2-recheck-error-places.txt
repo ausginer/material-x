@@ -1,0 +1,237 @@
+The probe of the feature proof again at b9e0af6bd, with one more set of cases.
+Probe: ../probes/unit-2-error-places.ts.txt, and the last set in
+../probes/unit-2-recheck-cases.ts.txt. <t> is the fixture's directory.
+
+## control: static block
+build: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:3
+dev: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## attribute-accessor: accessor without @attribute
+build: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3
+dev: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## attribute-accessor: accessor with an initializer
+build: trait-flattener (attribute-accessor): an attribute is declared as accessor name!: T, with no initializer, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-accessor): an attribute is declared as accessor name!: T, with no initializer, at <t>/refused.ts:7:3
+dev: trait-flattener (attribute-accessor): an attribute is declared as accessor name!: T, with no initializer, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## attribute-decorator: converter is a call
+build: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14
+dev: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+
+## attribute-decorator: on a method
+build: trait-flattener (attribute-decorator): @attribute decorates an instance accessor, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): @attribute decorates an instance accessor, at <t>/refused.ts:7:3
+dev: trait-flattener (attribute-decorator): @attribute decorates an instance accessor, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## trait-decorator: @trait()
+build: trait-flattener (trait-unresolved): Refused isn't a class decorated @trait | id <t>/consumer.ts pos 143 loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-unresolved): Refused isn't a class decorated @trait
+dev: trait-flattener (trait-unresolved): Refused isn't a class decorated @trait | id <t>/consumer.ts pos 143 loc {"file":"<t>/consumer.ts","line":5,"column":6} 
+3  |  class Base {}
+4  |  
+5  |  const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+   |        ^
+6  |  export class C extends B {}
+7  |  
+
+## only accessor, no attribute import
+build: trait-flattener (trait-member): Refused: an accessor field; @attribute(Converter) declares it, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: an accessor field; @attribute(Converter) declares it, at <t>/refused.ts:7:3
+dev: trait-flattener (trait-member): Refused: an accessor field; @attribute(Converter) declares it, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## syntax error in the trait
+build: trait-flattener (trait-unresolved): Refused isn't a class decorated @trait | id <t>/consumer.ts pos 143 loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-unresolved): Refused isn't a class decorated @trait
+dev: trait-flattener (trait-unresolved): Refused isn't a class decorated @trait | id <t>/consumer.ts pos 143 loc {"file":"<t>/consumer.ts","line":5,"column":6} 
+3  |  class Base {}
+4  |  
+5  |  const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+   |        ^
+6  |  export class C extends B {}
+7  |  
+
+## base static, declared type, same module
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | id <t>/consumer.ts pos undefined loc undefined 
+
+## base static, value, same module
+build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | id <t>/consumer.ts pos undefined loc undefined 
+
+## base static, declared type, other module
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | id <t>/consumer.ts pos undefined loc undefined 
+
+## base static, value, other module
+build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | id <t>/consumer.ts pos undefined loc undefined 
+
+## base chain unreadable
+build: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | id <t>/consumer.ts pos 165 loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind
+dev: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | id <t>/consumer.ts pos 165 loc {"file":"<t>/consumer.ts","line":5,"column":6} 
+3  |  const Base = (globalThis as any).X;
+4  |  
+5  |  const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+   |        ^
+6  |  export class C extends B {}
+7  |  
+
+## after an astral character on the line
+build: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:58 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:58
+dev: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:58 | id <t>/consumer.ts pos undefined loc undefined 
+
+## CRLF
+build: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:8:3
+dev: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## trait and component in one module
+build: trait-flattener (trait-member): Refused: a trait has no static block | id <t>/consumer.ts pos 578 loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+dev: trait-flattener (trait-member): Refused: a trait has no static block | id <t>/consumer.ts pos 578 loc {"file":"<t>/consumer.ts","line":8,"column":44} 
+9  |    static observedAttributes = ["open"];
+10 |    get open() { return Bool.from(this.getAttribute("open")); }
+11 |    set open(value) { __mxflat_setAttribute(this, "open", Bool.to(value)); } static {}
+   |                                                                             ^
+12 |  }
+13 |  export const __mxflat_converters_Refused__3f393062 = { open: Bool };
+## LONG accessor without @attribute
+build: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3
+dev: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## LONG converter is a call
+build: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14
+dev: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+
+## LONG converters(Trait) reader
+build: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14
+dev: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+
+## LONG control static block
+build: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:3
+dev: trait-flattener (trait-member): Refused: a trait has no static block, at <t>/refused.ts:7:3 | id <t>/consumer.ts pos undefined loc undefined
+## a base class in another module, whose own file has a refused @attribute
+build: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/base.ts:6:14 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/base.ts:6:14
+dev: trait-flattener (attribute-decorator): the converter is an identifier or a member expression, at <t>/base.ts:6:14 | id <t>/consumer.ts pos undefined loc undefined
+## the static is declared by a superclass of the base, in a third module
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | id <t>/consumer.ts pos undefined loc undefined
+## tuple alias, the refused accessor in the alias module
+build: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3
+dev: trait-flattener (attribute-accessor): an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T, at <t>/refused.ts:8:3 | id <t>/consumer.ts pos undefined loc undefined 
+
+## astral characters and CRLF before a refused @attribute
+build: trait-flattener (attribute-accessor): an attribute is declared as accessor name!: T, with no initializer, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-accessor): an attribute is declared as accessor name!: T, with no initializer, at <t>/refused.ts:7:14
+dev: trait-flattener (attribute-accessor): an attribute is declared as accessor name!: T, with no initializer, at <t>/refused.ts:7:14 | id <t>/consumer.ts pos undefined loc undefined 
+
+## on a method, and on a private accessor of a second class
+build: trait-flattener (attribute-decorator): @attribute decorates an instance accessor, at <t>/refused.ts:10:39 | id <t>/consumer.ts pos undefined loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-flattener] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): @attribute decorates an instance accessor, at <t>/refused.ts:10:39
+dev: trait-flattener (attribute-decorator): @attribute decorates an instance accessor, at <t>/refused.ts:10:39 | id <t>/consumer.ts pos undefined loc undefined 
+
+## the trait module itself is the entry, position kept
+build: trait-flattener (attribute-decorator): the converter is an identifier or a member expression | id <t>/consumer.ts pos 259 loc undefined 
+printed: Build failed with 1 error:
+
+[plugin trait-attributes] <t>/consumer.ts
+RolldownError: trait-flattener (attribute-decorator): the converter is an identifier or a member expression
+dev: trait-flattener (attribute-decorator): the converter is an identifier or a member expression | id <t>/consumer.ts pos 259 loc {"file":"<t>/consumer.ts","line":7,"column":13} 
+5  |  @trait
+6  |  export class Refused extends AnyElement {
+7  |    @attribute(make()) accessor open!: boolean;
+   |               ^
+8  |  }
+9  |

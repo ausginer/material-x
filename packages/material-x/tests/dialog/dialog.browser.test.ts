@@ -243,6 +243,24 @@ describe('mx-dialog closing (D13)', () => {
     ]).toEqual([false, false, false, 1]);
   });
 
+  it.each(['cancel', 'close'])(
+    'should fire no %s of its own for one that bubbles from a slotted element, and stay open',
+    async (type) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      const dialog = await createDialog({ content: input });
+      const targets: unknown[] = [];
+      dialog.host.addEventListener(type, ({ target }) => {
+        targets.push(target);
+      });
+      await open(dialog);
+      // A file input fires such a `cancel` when the user dismisses its picker.
+      input.dispatchEvent(new Event(type, { bubbles: true }));
+
+      expect([dialog.host.open, targets]).toEqual([true, [input]]);
+    },
+  );
+
   it('should return focus to the element that had it when the dialog opened', async () => {
     const dialog = await createDialog();
     await open(dialog);
@@ -612,6 +630,41 @@ describe('mx-dialog role and name (D16)', () => {
       dialog.dialog.getAttribute('aria-label'),
       dialog.dialog.hasAttribute('aria-labelledby'),
     ]).toEqual(['Confirm', false]);
+  });
+
+  it('should name the dialog by the headline slot again without the host’s aria-label', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
+  it('should drop the headline’s name at once for an aria-label set while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.remove();
+
+    dialog.host.setAttribute('aria-label', 'Confirm');
+
+    expect(dialog.dialog.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('should give the dialog the headline’s name again at once for an aria-label removed while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    dialog.host.remove();
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
   });
 
   it('should give the dialog no role of its own, and alertdialog with alert', async () => {

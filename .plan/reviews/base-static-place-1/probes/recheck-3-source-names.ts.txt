@@ -1,0 +1,29 @@
+// The third recheck's probe for #942 r3: which name the host gives the source of a transform's map, by the
+// sources that the map lists and uses. Run from packages/vite-traits-plugin.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { rolldown } from 'rolldown';
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const file = join(dir, 'consumer.ts'); const other = join(dir, 'other.tpl');
+const CODE = 'export const a = 1;\n';
+const one = (sources: string[], use: number, texts?: any) => ({ version: 3, names: [], sources, sourcesContent: texts, mappings: 'A' + 'ACEGIK'[use] + 'AA' });
+const FORMS: Record<string, any[]> = {
+  'transform: only the other file': [['transform', one([other], 0)]],
+  'transform: the other file and the module, using the other file': [['transform', one([other, file], 0)]],
+  'transform: the module and the other file, using the other file': [['transform', one([file, other], 1)]],
+  'transform: the same, with both texts': [['transform', one([file, other], 1, ['m', 'o'])]],
+  'transform: only the other file, then a map of the module': [['transform', one([other], 0)], ['transform', one([file], 0)]],
+  'transform: a map of the module, then only the other file': [['transform', one([file], 0)], ['transform', one([other], 0)]],
+  'load: only the other file': [['load', one([other], 0)]],
+  'load: only the other file, then a map of the module': [['load', one([other], 0)], ['transform', one([file], 0)]],
+  'load: a map of the module, then only the other file': [['load', one([file], 0)], ['transform', one([other], 0)]],
+};
+try {
+  await writeFile(file, CODE);
+  for (const [name, steps] of Object.entries(FORMS)) {
+    let seen = ''; const plugins: any[] = steps.map(([hook, map], i) => ({ name: 'p' + i, [hook]: (...a: any[]) => a.at(hook === 'load' ? 0 : 1) === file ? { code: CODE, map: structuredClone(map) } : null }));
+    plugins.push({ name: 'read', transform(this: any) { const m = this.getCombinedSourcemap(); seen = JSON.stringify([m.sources, m.sourcesContent, m.mappings]).replaceAll(dir, '<dir>'); } });
+    try { const b = await rolldown({ input: file, plugins, logLevel: 'silent' }); await b.generate({}); } catch (e: any) { seen += ' ' + e.message.split('\n')[0]; }
+    console.log(name + ' | ' + seen);
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }

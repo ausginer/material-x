@@ -1,0 +1,117 @@
+# On Linux, 2026-12-23, at 7a015c8f4, whose source and tests are those of 88c0ae213.
+
+## The plugin's rows, in Node
+unmutated | 544 pass, and 1 timed out at 5 s under a machine load of 79 (declarations.node.test.ts:240). That file alone, again: 17 of 17 pass
+
+## Mutations of src/composition/annotation.ts, each alone, on the 545 rows, in Node
+the source of d378e07ef (all of annotation.ts) | 13 rows fail
+the list is not read from the .d.ts | 10 rows fail
+a list that is missing is no error | 2 rows fail
+a built trait's compose(TBase) is refused | 3 rows fail
+bound() counts as a composition | 114 rows fail, 31 skipped
+the module of the list is not named | 2 rows fail
+a trait from source counts as a built one in findSites | no row fails
+
+## probes/dev-server-chromium.ts.txt
+# the list of Over | where the traits come from | the visit | what the component gives | the page's errors
+[typeof Described] | source | first visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+[typeof Described] | source | second visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+[typeof Described] | package, pre-bundled | first visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+[typeof Described] | package, pre-bundled | second visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+[typeof Described] | package, excluded from the optimizer | first visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+[typeof Described] | package, excluded from the optimizer | second visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+List | source | first visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+List | source | second visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+List | package, pre-bundled | first visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+List | package, pre-bundled | second visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+List | package, excluded from the optimizer | first visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+List | package, excluded from the optimizer | second visit | {"over":"over","describe":"described","count":2,"names":["base","described","over"],"instanceof":[true,true]} | errors []
+
+## probes/package-forms.ts.txt
+# the form | where the traits come from | what the component gives
+three levels and a diamond | source | a=a c=c b=b d=d names=["a","c","b","d"] brands=A,C,B,D
+three levels and a diamond | bundled | FAILS trait-flattener (trait-unresolved): trait A can't be resolved from <dir>/node_modules/published/c.js
+three levels and a diamond | external | FAILS trait-flattener (trait-unresolved): trait A can't be resolved from <dir>/node_modules/published/c.js
+the same, one index module | source | FAILS trait-flattener (trait-unresolved): D isn't a class decorated @trait
+the same, one index module | bundled | a=a c=c b=b d=d names=["a","c","b","d"] brands=A,C,B,D
+the same, one index module | external | a=a c=c b=b d=d names=["a","c","b","d"] brands=A,C,B,D
+default exports | source | a=a b=b names=["a","b"] brands=A,B
+default exports | bundled | a=a b=b names=["a","b"] brands=A,B
+default exports | external | a=a b=b names=["a","b"] brands=A,B
+an import renamed in the list | source | a=a b=b names=["a","b"] brands=A,B
+an import renamed in the list | bundled | a=a b=b names=["a","b"] brands=A,B
+an import renamed in the list | external | a=a b=b names=["a","b"] brands=A,B
+the composed trait in the same source module | source | a=a b=b names=undefined brands=A,B
+the composed trait in the same source module | bundled | a=a b=b names=undefined brands=A,B
+the composed trait in the same source module | external | a=a b=b names=undefined brands=A,B
+the same, composed trait private | source | a=a b=b names=undefined brands=A,B
+the same, composed trait private | bundled | FAILS trait-flattener (trait-unresolved): trait A can't be resolved from <dir>/node_modules/published/b.js
+the same, composed trait private | external | FAILS trait-flattener (trait-unresolved): trait A can't be resolved from <dir>/node_modules/published/b.js
+the trait listed twice, by component and by trait | source | a=a b=b names=["a","b"] brands=A,B
+the trait listed twice, by component and by trait | bundled | a=a b=b names=["a","b"] brands=A,B
+the trait listed twice, by component and by trait | external | a=a b=b names=["a","b"] brands=A,B
+an empty list | source | b=b names=["b"] brands=B
+an empty list | bundled | b=b names=["b"] brands=B
+an empty list | external | b=b names=["b"] brands=B
+Vite library, bound with two arguments that composes | source | a=a b=b names=["a"] brands=A,B
+Vite library, bound with two arguments that composes | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+Vite library, bound with two arguments that composes | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+two traits of one name in one index, the composed one exported first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+two traits of one name in one index, the composed one exported first | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+two traits of one name in one index, the composed one exported first | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+two traits of one name in one index, the other exported first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+two traits of one name in one index, the other exported first | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+two traits of one name in one index, the other exported first | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+the same, B exported first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+the same, B exported first | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+the same, B exported first | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+the composed module also bundles a private trait of the same name | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+the composed module also bundles a private trait of the same name | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+the composed module also bundles a private trait of the same name | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+
+## probes/same-name.ts.txt
+same name, x first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+same name, x first | bundled | FAILS trait-flattener (trait-unresolved): trait Named$1 can't be resolved from <dir>/node_modules/published/index.js
+same name, x first | external | FAILS trait-flattener (trait-unresolved): trait Named$1 can't be resolved from <dir>/node_modules/published/index.js
+same name, b first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+same name, b first | bundled | FAILS trait-flattener (trait-unresolved): trait Named$1 can't be resolved from <dir>/node_modules/published/index.js
+same name, b first | external | FAILS trait-flattener (trait-unresolved): trait Named$1 can't be resolved from <dir>/node_modules/published/index.js
+other package, x first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+other package, x first | bundled | a=a b=b names=["a","b"] brands=Named,B
+other package, x first | external | a=a b=b names=["a","b"] brands=Named,B
+other package, b first | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+other package, b first | bundled | a=a b=b names=["a","b"] brands=Named,B
+other package, b first | external | a=a b=b names=["a","b"] brands=Named,B
+other package, no clash | source | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+other package, no clash | bundled | a=a b=b names=["a","b"] brands=Named,B
+other package, no clash | external | a=a b=b names=["a","b"] brands=Named,B
+
+## probes/list-alias.ts.txt, core external
+alias, declarations in a chunk | source | a=a b=b names=["a","b"] brands=A,B
+alias, declarations in a chunk | bundled | a=a b=b names=["a","b"] brands=A,B
+alias, declarations in a chunk | external | a=a b=b names=["a","b"] brands=A,B
+spread alias, declarations in a chunk | source | a=a c=c names=["a","c"] brands=A,C
+spread alias, declarations in a chunk | bundled | a=a c=c names=["a","c"] brands=A,C
+spread alias, declarations in a chunk | external | a=a c=c names=["a","c"] brands=A,C
+alias in index and composed entries | source | a=a b=b names=["a","b"] brands=A,B
+alias in index and composed entries | bundled | FAILS trait-flattener (trait-list): B composes other traits, and the declarations of <dir>/node_modules/published/b.js don't give their list
+alias in index and composed entries | external | FAILS trait-flattener (trait-list): B composes other traits, and the declarations of <dir>/node_modules/published/b.js don't give their list
+
+## probes/list-alias.ts.txt, core bundled into the package (CORE_IN=1)
+# The error is at the component's constant: <dir>/component.ts:4:6
+alias, declarations in a chunk | source | a=a b=b names=["a","b"] brands=A,B
+alias, declarations in a chunk | bundled | FAILS trait-flattener (trait-list): List isn't a tuple alias that can be read
+alias, declarations in a chunk | external | FAILS trait-flattener (trait-list): List isn't a tuple alias that can be read
+spread alias, declarations in a chunk | source | a=a c=c names=["a","c"] brands=A,C
+spread alias, declarations in a chunk | bundled | FAILS trait-flattener (trait-list): List isn't a tuple alias that can be read
+spread alias, declarations in a chunk | external | FAILS trait-flattener (trait-list): List isn't a tuple alias that can be read
+alias in index and composed entries | source | a=a b=b names=["a","b"] brands=A,B
+alias in index and composed entries | bundled | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+alias in index and composed entries | external | FAILS trait-flattener (trait-unresolved): B isn't a class decorated @trait
+
+## probes/trait-shape.ts.txt, unmutated
+no annotation | trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+exported constant | trait-flattener (composition-shape): compose() initializes a module-scope const X: Composed<B, [...]>, and nothing else
+## The same, where a trait from source counts as a built one
+no annotation | the trait builds
+exported constant | the trait builds

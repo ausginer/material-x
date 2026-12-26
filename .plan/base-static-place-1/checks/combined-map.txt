@@ -1,0 +1,38 @@
+# probes/combined-map.ts.txt at ea9cfa733, slot n, 2026-12-22, Node v26.13.1. mf lists
+# the macros' plugin before the flattener's, fm after it. A place is a line and a
+# column, each from 0.
+
+## plain
+rolldown mf changed false sources ["<r>/c-XSUAif/consumer.ts"] content written gen 1 14 -> 1 14 want 1 14
+vite build mf changed false sources ["<r>/c-XSUAif/consumer.ts"] content written gen 1 14 -> 1 14 want 1 14
+dev mf changed false sources ["<r>/c-XSUAif/consumer.ts"] content written gen 1 14 -> 1 14 want 1 14
+rolldown fm changed false sources ["<r>/c-XSUAif/consumer.ts"] content written gen 1 14 -> 1 14 want 1 14
+vite build fm changed false sources ["<r>/c-XSUAif/consumer.ts"] content written gen 1 14 -> 1 14 want 1 14
+dev fm changed false sources ["<r>/c-XSUAif/consumer.ts"] content written gen 1 14 -> 1 14 want 1 14
+## stage
+rolldown mf changed true sources ["<r>/c-EVVqfa/consumer.ts"] content written gen 12 26 -> 8 26 want 8 26
+vite build mf changed true sources ["<r>/c-EVVqfa/consumer.ts"] content written gen 12 26 -> 8 26 want 8 26
+dev mf changed true sources ["<r>/c-EVVqfa/consumer.ts"] content written gen 12 26 -> 8 26 want 8 26
+rolldown fm changed true sources ["<r>/c-EVVqfa/consumer.ts"] content written gen 12 26 -> 8 26 want 8 26
+vite build fm changed true sources ["<r>/c-EVVqfa/consumer.ts"] content written gen 12 26 -> 8 26 want 8 26
+dev fm changed true sources ["<r>/c-EVVqfa/consumer.ts"] content written gen 12 26 -> 8 26 want 8 26
+## accessor
+rolldown mf changed true sources ["<r>/c-EBHSoi/consumer.ts"] content written gen 14 90 -> 5 73 want 5 73
+vite build mf changed true sources ["<r>/c-EBHSoi/consumer.ts"] content written gen 14 90 -> 5 73 want 5 73
+dev mf changed true sources ["<r>/c-EBHSoi/consumer.ts"] content written gen 14 90 -> 5 73 want 5 73
+rolldown fm changed true sources ["<r>/c-EBHSoi/consumer.ts"] content written gen 14 90 -> 5 73 want 5 73
+vite build fm changed true sources ["<r>/c-EBHSoi/consumer.ts"] content written gen 14 90 -> 5 73 want 5 73
+dev fm changed true sources ["<r>/c-EBHSoi/consumer.ts"] content written gen 14 90 -> 5 73 want 5 73
+## stage+accessor+macro
+rolldown mf changed true sources ["<r>/c-dGnjwN/consumer.ts"] content written gen 19 90 -> 8 65 want 8 65
+vite build mf changed true sources ["<r>/c-dGnjwN/consumer.ts"] content written gen 19 90 -> 8 65 want 8 65
+dev mf changed true sources ["<r>/c-dGnjwN/consumer.ts"] content written gen 19 90 -> 8 65 want 8 65
+rolldown fm changed true sources ["<r>/c-dGnjwN/consumer.ts"] content written gen 19 90 -> 8 65 want 8 65
+vite build fm changed true sources ["<r>/c-dGnjwN/consumer.ts"] content written gen 19 90 -> 8 65 want 8 65
+dev fm changed true sources ["<r>/c-dGnjwN/consumer.ts"] content written gen 19 90 -> 8 65 want 8 65
+rolldown virtual changed true sources ["\u0000virtual.ts"] content written gen 14 90 -> 5 73 want 5 73
+
+# The same reading after another plugin that adds two lines and gives no usable map:
+# rolldown has no mapping (`mappings` is empty) for a result with no `map`, with
+# `mappings: ''` or that is a string. Vite's dev server gives the written text's own
+# identity map.

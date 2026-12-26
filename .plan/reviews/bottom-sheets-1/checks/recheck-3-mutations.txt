@@ -1,0 +1,89 @@
+The third recheck of #1097, at 48fee18c0, 2026-12-25. One engine at a time.
+The drag's file is tests/bottom-sheet/bottom-sheet-drag.browser.test.ts. Each change is made alone in useHeights.ts.
+
+## chromium suite
+Test Files  9 passed (9) | Tests  927 passed (927)
+
+## chromium: control
+Test Files  1 passed (1) | Tests  52 passed (52)
+
+## chromium: the last two moves alone, whatever their time
+Test Files  1 failed (1) | Tests  4 failed | 48 passed (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+
+## chromium: a window of 32 ms
+Test Files  1 passed (1) | Tests  52 passed (52)
+
+## chromium: a window of 31 ms
+Test Files  1 failed (1) | Tests  4 failed | 48 passed (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+
+## chromium: a window of 79 ms
+Test Files  1 passed (1) | Tests  52 passed (52)
+
+## chromium: a window of 100 ms
+Test Files  1 failed (1) | Tests  2 failed | 50 passed (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+
+## firefox: control
+Test Files  1 passed (1) | Tests  50 passed | 2 skipped (52)
+
+## firefox: the last two moves alone, whatever their time
+Test Files  1 failed (1) | Tests  4 failed | 46 passed | 2 skipped (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+
+## firefox: a window of 32 ms
+Test Files  1 passed (1) | Tests  50 passed | 2 skipped (52)
+
+## firefox: a window of 31 ms
+Test Files  1 failed (1) | Tests  4 failed | 46 passed | 2 skipped (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+
+## firefox: a window of 79 ms
+Test Files  1 passed (1) | Tests  50 passed | 2 skipped (52)
+
+## firefox: a window of 100 ms
+Test Files  1 failed (1) | Tests  2 failed | 48 passed | 2 skipped (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+
+## webkit: control
+Test Files  1 passed (1) | Tests  50 passed | 2 skipped (52)
+
+## webkit: the last two moves alone, whatever their time
+Test Files  1 failed (1) | Tests  4 failed | 46 passed | 2 skipped (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+
+## webkit: a window of 32 ms
+Test Files  1 passed (1) | Tests  50 passed | 2 skipped (52)
+
+## webkit: a window of 31 ms
+Test Files  1 failed (1) | Tests  4 failed | 46 passed | 2 skipped (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px up and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 16px down and a last one of 2px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px up and a last one of 12px
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of ten moves of 3.2px down and a last one of 12px
+
+## webkit: a window of 79 ms
+Test Files  1 passed (1) | Tests  50 passed | 2 skipped (52)
+
+## webkit: a window of 100 ms
+Test Files  1 failed (1) | Tests  2 failed | 48 passed | 2 skipped (52)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:278 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag

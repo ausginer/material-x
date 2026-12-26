@@ -1,0 +1,104 @@
+$ node .plan/bottom-sheets-1/probes/window-width.ts, one engine at a time, 2026-12-24
+chromium 158.0.8127.18
+  media new: right, 10 readings
+  media collected: right, 10 readings
+  media again: right, 10 readings
+  media never: right, 10 readings
+  media stays: right, 10 readings
+  units new: right, 10 readings
+  units collected: right, 10 readings
+  units again: right, 10 readings
+  units never: right, 10 readings
+  units stays: right, 10 readings
+  document new: right, 10 readings
+  document collected: right, 10 readings
+  document again: right, 10 readings
+  document never: right, 10 readings
+  document stays: right, 10 readings
+  container new: right, 10 readings
+  container collected: right, 10 readings
+  container again: right, 10 readings
+  container never: right, 10 readings
+  container stays: right, 10 readings
+firefox 159.0
+  media new: right, 10 readings
+  media collected: right, 10 readings
+  media again: 10 wrong of 10
+    standard 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    standard 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    standard 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    standard 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    standard 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+    modal 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    modal 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    modal 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    modal 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    modal 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+  media never: right, 10 readings
+  media stays: right, 10 readings
+  units new: right, 10 readings
+  units collected: right, 10 readings
+  units again: right, 10 readings
+  units never: right, 10 readings
+  units stays: right, 10 readings
+  document new: right, 10 readings
+  document collected: right, 10 readings
+  document again: right, 10 readings
+  document never: right, 10 readings
+  document stays: right, 10 readings
+  container new: right, 10 readings
+  container collected: right, 10 readings
+  container again: right, 10 readings
+  container never: right, 10 readings
+  container stays: right, 10 readings
+webkit 27.2
+  media new: 10 wrong of 10
+    standard 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    standard 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    standard 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    standard 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    standard 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+    modal 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    modal 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    modal 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    modal 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    modal 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+  media collected: 10 wrong of 10
+    standard 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    standard 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    standard 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    standard 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    standard 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+    modal 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    modal 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    modal 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    modal 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    modal 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+  media again: 10 wrong of 10
+    standard 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    standard 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    standard 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    standard 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    standard 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+    modal 412 to 800: 800 72, not 640 56; late, at 801: 640 56
+    modal 800 to 412: 300 56, not 412 72; late, at 411: 411 72
+    modal 640 to 641: 641 72, not 529 56; late, at 642: 530 56
+    modal 641 to 640: 528 56, not 640 72; late, at 639: 639 72
+    modal 412 to 700: 700 72, not 588 56; late, at 701: 589 56
+  media never: right, 10 readings
+  media stays: right, 10 readings
+  units new: right, 10 readings
+  units collected: right, 10 readings
+  units again: right, 10 readings
+  units never: right, 10 readings
+  units stays: right, 10 readings
+  document new: right, 10 readings
+  document collected: right, 10 readings
+  document again: right, 10 readings
+  document never: right, 10 readings
+  document stays: right, 10 readings
+  container new: right, 10 readings
+  container collected: right, 10 readings
+  container again: right, 10 readings
+  container never: right, 10 readings
+  container stays: right, 10 readings

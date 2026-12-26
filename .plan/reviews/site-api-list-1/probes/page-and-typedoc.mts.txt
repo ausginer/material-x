@@ -1,0 +1,40 @@
+// Run in packages/site/tests/, whose support files it imports.
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './support/serve.ts';
+const root = process.argv[2]!, out = process.argv[3]!, engine = process.argv[4] ?? 'chromium';
+const server = await serveSite(root);
+const browser = await ({ chromium, firefox, webkit } as any)[engine].launch(engine==='chromium'?{channel:'chromium'}:{});
+const ctx = async (o:any={}) => { const c = await browser.newContext(o); await c.route((u:URL)=>u.protocol.startsWith('http')&&u.hostname!=='127.0.0.1',(r:any)=>r.abort()); return c; };
+const settle = async (p:any) => { await p.waitForFunction(()=>document.readyState==='complete'&&!document.documentElement.hasAttribute('data-fonts')&&document.fonts.status==='loaded').catch(()=>{}); await p.waitForTimeout(700); };
+if (engine==='chromium') {
+  const c = await ctx({viewport:{width:1280,height:800}}); const p = await c.newPage();
+  await p.goto(server.url+'api/'); await settle(p);
+  const terms = ['box-quad','box quad','core','material-x','api','typescript','reference','@ydinjs/core','@ydinjs/box-quad','ydinjs','quads','controllers','drag','elements','generated','documented','component pages','own page'];
+  for (const t of terms) {
+    const r = await p.evaluate(async (t:string)=>{ const pf = await import('/material-x/pagefind/pagefind.js' as any); const s = await pf.search(t); const ds = await Promise.all(s.results.map((x:any)=>x.data())); const i = ds.findIndex((d:any)=>d.url.endsWith('/api/')); return {n:ds.length, rank:i+1, excerpt: ds[i]?.excerpt, first3: ds.slice(0,3).map((d:any)=>d.url), content: ds[i]?.content}; }, t);
+    console.log(JSON.stringify(t), r.n, 'rank', r.rank, '|', r.excerpt, '|', r.first3.join(' ')); if(t==='box-quad') console.log('CONTENT', r.content);
+  }
+  await p.keyboard.press('Control+K'); await p.keyboard.type('box-quad'); await p.waitForTimeout(1500);
+  await p.screenshot({path:out+'/search.png'});
+  await c.close();
+}
+for (const scheme of ['light','dark'] as const) for (const width of [1280,840,600,375,320]) {
+  if (scheme==='dark' && width!==1280 && width!==375) continue;
+  const c = await ctx({viewport:{width,height:800},colorScheme:scheme}); const p = await c.newPage();
+  await p.goto(server.url+'api/'); await settle(p);
+  console.log(engine, scheme, width, JSON.stringify(await p.evaluate(()=>({sw:document.documentElement.scrollWidth, h1:[...document.querySelectorAll('h1')].map(h=>{const s=getComputedStyle(h);return [s.fontSize,h.getBoundingClientRect().height, h.scrollWidth, h.clientWidth]}), cards:[...document.querySelectorAll('mx-link-card')].map(e=>{const b=(e.shadowRoot!.querySelector('a')??e).getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)}), overflow:[...document.querySelectorAll('mx-link-card h2')].map(h=>h.scrollWidth>h.clientWidth)}))));
+  await p.screenshot({path:`${out}/api-${engine}-${scheme}-${width}.png`, fullPage:true});
+  await c.close();
+}
+for (const sec of ['api/core/','api/box-quad/','api/box-quad/functions/ancestry.html']) for (const width of [1280,800,600,375]) {
+  const c = await ctx({viewport:{width,height:800}}); const p = await c.newPage();
+  const res = await p.goto(server.url+sec); await p.waitForTimeout(500);
+  const read = ()=>p.locator('a[href="/material-x/api/"]').evaluateAll((l:any[])=>l.map(a=>[(a.closest('[id]')?.id)||a.parentElement.className, a.textContent, a.checkVisibility({visibilityProperty:true}), a.getBoundingClientRect().height, Math.round(a.getBoundingClientRect().x)]));
+  let line:any = await read(); const menu = p.locator('#tsd-toolbar-menu-trigger');
+  if (await menu.isVisible()) { await menu.click(); await p.waitForTimeout(600); line = ['MENU', await read()]; }
+  const v = p.locator('a[href="/material-x/api/"]:visible').first();
+  await v.click().catch((e:any)=>console.log('CLICK FAIL',e.message)); await p.waitForTimeout(400);
+  console.log(engine, sec, width, res!.status(), JSON.stringify(line), '->', new URL(p.url()).pathname, await p.title());
+  await c.close();
+}
+await browser.close(); await server.close();

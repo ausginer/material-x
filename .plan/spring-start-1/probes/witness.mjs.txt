@@ -1,0 +1,34 @@
+// The witnesses of the finding, with Spring as it is and with `fill: 'both'` alone, in the three
+// engines: node witness.mjs [the repository's root]. Copy it out of the record as witness.mjs.
+// The animation's start is moved 1000ms after its timeline's time, so its current time is below
+// 0. `to` is the value after `to(0)` from rest at 1, `set` the one after `set(1)`, and `again` the
+// values in four frames after a `to(1)` that follows `to(0)`. Each has to be 1.
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const root = process.argv[2] ?? process.cwd();
+const playwright = createRequire(root + '/packages/material-x/package.json')('playwright');
+const source = stripTypeScriptTypes(readFileSync(root + '/packages/core/src/utils/spring.ts', 'utf8'));
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await playwright[engine].launch();
+  const page = await browser.newPage();
+  for (const [name, body] of [['as it is', source], ['fill both', source.replace("fill: 'forwards'", "fill: 'both'")]]) {
+    await page.unroute('http://probe.test/**').catch(() => {});
+    await page.route('http://probe.test/**', (r) => r.request().url().includes('spring.js') ? r.fulfill({ contentType: 'text/javascript', body }) : r.fulfill({ contentType: 'text/html', body: '<!doctype html><div id="a" style="--s:800;--d:.6">a</div>' }));
+    await page.goto('http://probe.test/');
+    console.log(engine, name, JSON.stringify(await page.evaluate(async () => {
+      const { Spring } = await import('/spring.js?' + Math.random());
+      CSS.registerProperty({ name: '--x', syntax: '<number>', inherits: true, initialValue: '0' });
+      const a = document.querySelector('#a');
+      const x = () => +getComputedStyle(a).getPropertyValue('--x');
+      const late = async () => { const [an] = a.getAnimations(); await an.ready; an.startTime = an.timeline.currentTime + 1000; };
+      const spring = new Spring(a, '--x', '--s', '--d');
+      const out = {};
+      spring.set(1); await a.getAnimations()[0].ready; spring.to(0); await late(); out.to = x();
+      spring.set(1); await late(); out.set = x();
+      spring.set(1); await a.getAnimations()[0].ready; spring.to(0); await late(); spring.to(1); out.again = [];
+      for (let i = 0; i < 4; i++) { await new Promise(requestAnimationFrame); out.again.push(x()); }
+      return out;
+    })));
+  }
+  await browser.close();
+}

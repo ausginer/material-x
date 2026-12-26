@@ -7,11 +7,10 @@ import {
   toEncodedMap,
 } from '@jridgewell/gen-mapping';
 import minifier from '@minify-html/node';
-import type { PartSource } from '@ydinjs/vite-traits-plugin/parts.js';
 import { type SourceMapInput, RolldownMagicString } from 'rolldown';
 // eslint-disable-next-line import-x/no-unresolved
 import * as sorcery from 'sorcery';
-import { createSourcePath } from './utils.ts';
+import { asHost, createSourcePath } from './utils.ts';
 
 export type HTMLCompilationResult = Readonly<{
   code: string;
@@ -25,50 +24,59 @@ const MINIFY_CONFIG = {
   allow_removing_spaces_between_attributes: true,
 } as const;
 
-/** A marker, `<!--#name-->`, and the name it captures. */
-const MARKER = /<!--#([a-z][a-z\d-]*)-->/gu;
+/**
+ * An include, `<!--#include "path"-->`, and the path that it captures, or any
+ * other comment that starts with `<!--#`, with no path.
+ */
+const INCLUDE = /<!--#(?:include "([^"]+)"-->|[^>]*>?)/gu;
 
 /**
- * `source` with each marker of `parts` replaced by the part's markup, whose own
- * markers its sub-parts fill first. One pass over each text replaces only the
- * markers of the parts that text lists, so a marker in a part's markup that
- * isn't one of its sub-parts stays, as does any marker of no listed part. The
- * minifier removes every marker left.
+ * `source` with each include replaced by the markup of the file at its path,
+ * which is relative to `file`. That file's own includes are replaced first.
  *
- * @param file - The composed template, whose directory the parts' paths are
- *   relative to.
+ * It fails for a file that can't be read, for a file that includes itself,
+ * directly or through others, and for a comment that starts with `<!--#` and
+ * isn't an include, which the minifier would remove.
+ *
  * @param read - Reads a file, which the host then watches.
+ * @param parents - The files whose includes lead to `file`, outermost first.
  */
-export async function composeParts(
+export async function includeHTML(
   source: string,
   file: string,
-  parts: readonly PartSource[],
   read: (file: string) => Promise<string>,
+  parents: readonly string[] = [],
 ): Promise<string> {
-  const dir = dirname(file);
-  const fill = async (
-    text: string,
-    listed: readonly PartSource[],
-  ): Promise<string> => {
-    const markup = new Map(
-      await Promise.all(
-        listed.map(
-          async (part) =>
-            [
-              part.name,
-              await fill(await read(resolve(dir, part.path)), part.parts),
-            ] as const,
-        ),
-      ),
-    );
+  const chain = [...parents, file];
+  const texts = await Promise.all(
+    source.matchAll(INCLUDE).map(async ([comment, path]) => {
+      if (!path) {
+        throw new Error(
+          `${file}: ${comment} isn't an include, <!--#include "path"-->`,
+        );
+      }
 
-    return text.replace(
-      MARKER,
-      (marker, name: string) => markup.get(name) ?? marker,
-    );
-  };
+      const target = asHost(resolve(dirname(file), path), file);
 
-  return await fill(source, parts);
+      if (chain.includes(target)) {
+        throw new Error(`${file}: the include of "${path}" is a cycle`);
+      }
+
+      let markup: string;
+
+      try {
+        markup = await read(target);
+      } catch (error) {
+        throw new Error(`${file}: the include of "${path}" can't be read`, {
+          cause: error,
+        });
+      }
+
+      return await includeHTML(markup, target, read, chain);
+    }),
+  );
+
+  return source.replace(INCLUDE, () => texts.shift()!);
 }
 
 function locAtEndOf(text: string): { line: number; column: number } {

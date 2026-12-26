@@ -1,0 +1,13 @@
+
+import { createServer } from 'node:http'; import { readFile, stat } from 'node:fs/promises'; import { extname, join } from 'node:path'; import { createRequire } from 'node:module';
+const { chromium, firefox, webkit } = createRequire('/workspaces/worktrees/r/packages/site/package.json')('playwright');
+const DIST='/workspaces/worktrees/r/packages/site/dist', BASE='/material-x/'; const T={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const srv=createServer(async(q,s)=>{let f=join(DIST,decodeURIComponent(new URL(q.url,'http://x').pathname).slice(BASE.length)); try{ if((await stat(f)).isDirectory())f=join(f,'index.html'); s.writeHead(200,{'content-type':T[extname(f)]??'application/octet-stream'}).end(await readFile(f))}catch{s.writeHead(404).end()}});
+await new Promise(r=>srv.listen(0,'127.0.0.1',r)); const O='http://127.0.0.1:'+srv.address().port+BASE;
+const b=await chromium.launch(); 
+for(const w of [412,600,840,1024,1280,1440,1920]){ const pg=await b.newPage({viewport:{width:w,height:900}}); await pg.goto(O); await pg.waitForTimeout(800);
+ const lab=await pg.evaluate(()=>{const out=[]; const it=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT); while(it.nextNode()){const n=it.currentNode; if(n.data.trim()==='checkbox'){const g=document.createRange(); g.selectNodeContents(n); out.push([n.parentElement.className||n.parentElement.localName,new Set([...g.getClientRects()].map(r=>Math.round(r.top))).size,Math.round(n.parentElement.getBoundingClientRect().width)])}} return out}); console.log('home',w,JSON.stringify(lab));
+ await pg.goto(O+'roadmap/'); await pg.waitForTimeout(500); console.log('roadmap',w,JSON.stringify(await pg.evaluate(()=>[...document.querySelectorAll('main a')].filter(a=>/^#\d+$/.test(a.textContent.trim())).map(a=>a.textContent.trim()+':'+Math.round(a.getBoundingClientRect().height))))); 
+ if(w===1280){ await pg.goto(O); await pg.waitForTimeout(800); const c=pg.getByText('56.5').first(); const bb=await c.boundingBox(); await pg.screenshot({path:'/tmp/claude-1000/s/028859200244/scratchpad/s7/chart.png',fullPage:true,clip:{x:150,y:bb.y-20+await pg.evaluate(()=>scrollY),width:560,height:480}}); }
+ await pg.close(); }
+await b.close(); srv.close();

@@ -3,14 +3,11 @@ import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
   internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import type { EmptyObject } from 'type-fest';
-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
   useCheckableBehavior,
@@ -22,14 +19,9 @@ import focusIndicatorStyles from '../core/elements/styles/main.css.ts' with { ty
 import '../icon/icon.ts';
 import type Icon from '../icon/icon.ts';
 import checkboxTemplate from './checkbox.tpl.html' with { type: 'html' };
+import { useMark } from './hooks/useMark.ts';
 import type { Indeterminable, IndeterminableProps } from './indeterminable.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
-
-const CHECKED_ICON = 'check_small';
-const INDETERMINATE_ICON = 'check_indeterminate_small';
-// The states that play the reveals, each named after its keyframes.
-const CHECK_REVEAL = 'check-reveal';
-const INDETERMINATE_REVEAL = 'indeterminate-reveal';
 
 export type CheckboxProperties = CheckableCoreProps & IndeterminableProps;
 export type CheckboxEvents = Readonly<{
@@ -38,7 +30,10 @@ export type CheckboxEvents = Readonly<{
   invalid: Event;
 }>;
 
-export type CheckboxCSSProperties = EmptyObject;
+export type CheckboxCSSProperties = Readonly<{
+  '--md-checkbox-check-duration'?: string;
+  '--md-checkbox-check-easing'?: string;
+}>;
 
 const CheckboxConstructor: Composed<
   ControlledElementConstructor,
@@ -111,7 +106,6 @@ const CheckboxConstructor: Composed<
  *   It doesn't bubble and is cancelable.
  * @event input - Fired after `click` when the user activates the checkbox.
  */
-@withParts($ripple)
 export default class Checkbox extends CheckboxConstructor {
   static override formAssociated = true;
 
@@ -124,7 +118,6 @@ export default class Checkbox extends CheckboxConstructor {
       { role: 'checkbox' },
       [focusIndicatorStyles, defaultStyles],
     );
-    const icon = root.querySelector<Icon>('.icon')!;
 
     useCheckableBehavior(
       this,
@@ -144,77 +137,7 @@ export default class Checkbox extends CheckboxConstructor {
       innards.ariaChecked = this.indeterminate ? 'mixed' : String(this.checked);
     };
 
-    // The mark plays its reveal only when it changes on a box that has been
-    // drawn. A box draws at rest the mark that it has when it connects,
-    // whether the mark comes from the page's markup, a script or a
-    // declarative root. The box counts as drawn from the first frame after
-    // each connection.
-    let isDrawn = false;
-    let frame = 0;
-
-    const showMark = () => {
-      const mark = this.indeterminate
-        ? INDETERMINATE_ICON
-        : this.checked
-          ? CHECKED_ICON
-          : '';
-
-      if (icon.textContent === mark) {
-        return;
-      }
-
-      icon.textContent = mark;
-
-      if (isDrawn) {
-        toggleState(innards, CHECK_REVEAL, mark === CHECKED_ICON);
-        toggleState(innards, INDETERMINATE_REVEAL, mark === INDETERMINATE_ICON);
-
-        if (mark) {
-          requestAnimationFrame(dropHiddenReveal);
-        }
-      }
-    };
-
-    const clearReveals = () => {
-      toggleState(innards, CHECK_REVEAL, false);
-      toggleState(innards, INDETERMINATE_REVEAL, false);
-    };
-
-    // A box under `display: none`, its own or an ancestor's, starts no
-    // animation, and would start the reveal whose state it still has when its
-    // box returns. The frame after a change drops the state from such a box,
-    // so that it draws the new mark at rest when it shows again. The check
-    // waits for the frame because a read in the change's task would style the
-    // box there, once for each box that a script changes in one task.
-    const dropHiddenReveal = () => {
-      if (!this.checkVisibility()) {
-        clearReveals();
-      }
-    };
-
-    // A reveal's state leaves when its animation ends or is cancelled. An
-    // element whose box returns after `display: none` starts its CSS
-    // animations again, so a state that stayed would play the reveal again.
-    const endReveal = ({ animationName }: AnimationEvent) => {
-      toggleState(innards, animationName, false);
-    };
-    icon.addEventListener('animationend', endReveal);
-    icon.addEventListener('animationcancel', endReveal);
-
-    use(this, {
-      connected() {
-        frame = requestAnimationFrame(() => {
-          isDrawn = true;
-        });
-      },
-      // A box taken out during a reveal doesn't play it again when it
-      // connects again.
-      disconnected() {
-        cancelAnimationFrame(frame);
-        isDrawn = false;
-        clearReveals();
-      },
-    });
+    const showMark = useMark(this, root.querySelector<Icon>('.icon')!);
 
     useAttributes(this, {
       checked: via(Bool, () => {

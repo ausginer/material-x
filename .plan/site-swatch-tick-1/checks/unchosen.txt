@@ -1,0 +1,52 @@
+probes/unchosen.ts.txt on a build of a32ea2d27, 2026-12-24.
+Each swatch that isn't chosen, at (14, 14) of its box, and its contrast with the container beside it. A range is over the three seeds that can be chosen instead.
+
+Chromium 158.0.8127.18
+.recolour light tonal-spot blue | rest 3.67 to 3.67 | hover 4.23 to 4.23
+.recolour light tonal-spot coral | rest 2.82 to 2.82 | hover 3.28 to 3.28
+.recolour light tonal-spot violet | rest 3.74 to 3.74 | hover 4.31 to 4.31
+.recolour light tonal-spot green | rest 2.61 to 2.61 | hover 3.05 to 3.05
+.recolour light vibrant blue | rest 3.66 to 3.68 | hover 4.22 to 4.24
+.recolour light vibrant coral | rest 2.81 to 2.82 | hover 3.27 to 3.29
+.recolour light vibrant violet | rest 3.72 to 3.74 | hover 4.29 to 4.32
+.recolour light vibrant green | rest 2.61 to 2.62 | hover 3.05 to 3.06
+.recolour light expressive blue | rest 3.67 to 3.68 | hover 4.23 to 4.24
+.recolour light expressive coral | rest 2.82 to 2.83 | hover 3.28 to 3.29
+.recolour light expressive violet | rest 3.73 to 3.74 | hover 4.30 to 4.32
+.recolour light expressive green | rest 2.61 to 2.62 | hover 3.04 to 3.06
+.recolour dark tonal-spot blue | rest 3.18 to 3.20 | hover 2.76 to 2.77
+.recolour dark tonal-spot coral | rest 4.14 to 4.15 | hover 3.56 to 3.57
+.recolour dark tonal-spot violet | rest 3.13 to 3.14 | hover 2.71 to 2.72
+.recolour dark tonal-spot green | rest 4.47 to 4.49 | hover 3.83 to 3.85
+.recolour dark vibrant blue | rest 3.18 to 3.20 | hover 2.76 to 2.78
+.recolour dark vibrant coral | rest 4.14 to 4.16 | hover 3.56 to 3.58
+.recolour dark vibrant violet | rest 3.13 to 3.13 | hover 2.71 to 2.72
+.recolour dark vibrant green | rest 4.47 to 4.50 | hover 3.83 to 3.85
+.recolour dark expressive blue | rest 3.19 to 3.20 | hover 2.77 to 2.78
+.recolour dark expressive coral | rest 4.14 to 4.16 | hover 3.56 to 3.57
+.recolour dark expressive violet | rest 3.13 to 3.15 | hover 2.72 to 2.73
+.recolour dark expressive green | rest 4.49 to 4.50 | hover 3.84 to 3.85
+#picker light tonal-spot blue | rest 3.67 to 3.67 | hover 4.23 to 4.23
+#picker light tonal-spot coral | rest 2.82 to 2.82 | hover 3.28 to 3.28
+#picker light tonal-spot violet | rest 3.74 to 3.74 | hover 4.31 to 4.31
+#picker light tonal-spot green | rest 2.61 to 2.61 | hover 3.05 to 3.05
+#picker light vibrant blue | rest 3.66 to 3.68 | hover 4.22 to 4.24
+#picker light vibrant coral | rest 2.81 to 2.82 | hover 3.27 to 3.29
+#picker light vibrant violet | rest 3.72 to 3.74 | hover 4.29 to 4.32
+#picker light vibrant green | rest 2.61 to 2.62 | hover 3.05 to 3.06
+#picker light expressive blue | rest 3.67 to 3.68 | hover 4.23 to 4.24
+#picker light expressive coral | rest 2.82 to 2.83 | hover 3.28 to 3.29
+#picker light expressive violet | rest 3.73 to 3.74 | hover 4.30 to 4.32
+#picker light expressive green | rest 2.61 to 2.62 | hover 3.04 to 3.06
+#picker dark tonal-spot blue | rest 3.18 to 3.20 | hover 2.76 to 2.77
+#picker dark tonal-spot coral | rest 4.14 to 4.15 | hover 3.56 to 3.57
+#picker dark tonal-spot violet | rest 3.13 to 3.14 | hover 2.71 to 2.72
+#picker dark tonal-spot green | rest 4.47 to 4.49 | hover 3.83 to 3.85
+#picker dark vibrant blue | rest 3.18 to 3.20 | hover 2.76 to 2.78
+#picker dark vibrant coral | rest 4.14 to 4.16 | hover 3.56 to 3.58
+#picker dark vibrant violet | rest 3.13 to 3.13 | hover 2.71 to 2.72
+#picker dark vibrant green | rest 4.47 to 4.50 | hover 3.83 to 3.85
+#picker dark expressive blue | rest 3.19 to 3.20 | hover 2.77 to 2.78
+#picker dark expressive coral | rest 4.14 to 4.16 | hover 3.56 to 3.57
+#picker dark expressive violet | rest 3.13 to 3.15 | hover 2.72 to 2.73
+#picker dark expressive green | rest 4.49 to 4.50 | hover 3.84 to 3.85

@@ -1,0 +1,8 @@
+// Review scratch: the site's rows project without its global build; the rows read the build at DIST_DIR, through redirect.mjs.
+import { createSiteTestConfig } from '/workspaces/worktrees/d/.scripts/vitest/vitest-config.ts';
+const config: any = createSiteTestConfig(new URL('file:///workspaces/worktrees/d/packages/site/'));
+for (const project of config.test.projects) {
+  project.test.globalSetup = ['/tmp/claude-1000/s/283494456242/scratchpad/nobuild-setup.ts'];
+  project.test.setupFiles = [];
+}
+export default config;

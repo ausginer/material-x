@@ -55,7 +55,8 @@
   /*
    * An image is no wider than the article and keeps its ratio. Material draws
    * its diagrams for a light page, so each lies on a light surface in either
-   * theme.
+   * theme. The alt text lies on that surface until the image loads, so its
+   * color is fixed too.
    */
   .spec-image img {
     display: block;
@@ -63,6 +64,7 @@
     block-size: auto;
     border-radius: 12px;
     background-color: #fff;
+    color: #1f1f1f;
     color-scheme: light;
   }
 
@@ -90,7 +92,8 @@
     font-weight: var(--md-sys-typescale-title-small-weight);
   }
 
-  td:first-child {
+  /* A token's name stays on one line with its copy button. */
+  td:has(> .copy-token) {
     white-space: nowrap;
   }
 }
@@ -223,7 +226,6 @@
   :is(.spec-page, .spec-index) > h1 {
     font-size: var(--md-sys-typescale-display-medium-size);
     line-height: var(--md-sys-typescale-display-medium-line-height);
-    letter-spacing: var(--md-sys-typescale-display-medium-tracking);
   }
 }
 
@@ -231,7 +233,6 @@
   :is(.spec-page, .spec-index) > h1 {
     font-size: var(--md-sys-typescale-headline-large-size);
     line-height: var(--md-sys-typescale-headline-large-line-height);
-    letter-spacing: var(--md-sys-typescale-headline-large-tracking);
   }
 }
 
@@ -360,19 +361,22 @@
   }
 }
 
+/*
+ * Material rounds a docked toolbar on a large screen. The article is narrower
+ * than the controls in one row in some windows, so they wrap there.
+ */
 .spec-toolbar {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  justify-content: start;
+  row-gap: 8px;
   margin-block-start: 16px;
-  padding: 8px;
-  border-radius: 28px;
-  background-color: var(--md-sys-color-surface-container);
+  padding-block: 12px;
+  border-radius: 32px;
 }
 
-.copy-markdown {
-  margin-inline-start: auto;
+/* The free space of the choice's row comes after it, before the actions. */
+.spec-view {
+  margin-inline-end: auto;
 }
 
 .stamps {

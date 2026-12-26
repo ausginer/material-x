@@ -1,0 +1,136 @@
+Read 2026-12-25 at 76ac6661a in slot l, with modern-web-guidance 1.0.5. Every run has no network.
+telemetry.sh is .plan/legacy-scan-1/probes/telemetry.sh. $S is a scratch directory.
+
+# 1. The step's commands, and the mutation in $S/mut, which has its own .git and no .mwgrc
+
+### recipe
+modern-web-guidance legacy-scan packages/site/src/search/search-results.ts packages/drag/src/kernel/gesture.ts
+Modern Web Guidance legacy-scan — packages/site/src/search/search-results.ts, packages/drag/src/kernel/gesture.ts
+Found 2 modernization opportunities across 2 guides (scanned 38 guides with deterministic rules; ~20% of the guidance corpus):
+Note: Static analysis results are provisional — verify against the Keep/Drop criteria below.
+
+* ime-safe-enter-submit (1 finding)
+  Flag keydown event listeners on inputs or textareas intercepting Enter (event.key or event.code "Enter") to submit forms, send messages, or trigger actions without checking event.isComposing or event.keyCode === 229, breaking IME input in CJK languages.
+  Keep when: Keydown event listeners on inputs or textareas checking event.key === "Enter" or event.code === "Enter" to tr…
+  Drop when: Keyup or keypress event listeners (composition has already ended by keyup); Handlers that check event.isCompo…
+  - packages/site/src/search/search-results.ts:140
+    if (event.key === 'Enter' && event.target === view && firstURL) {
+
+* js (1 finding)
+  Replace deferred new Promise() executors that assign resolve/reject externally with Promise.withResolvers().
+  Keep when: new Promise((resolve[, reject]) => { ... }) is used to expose resolve and/or reject outside the promise const…
+  Drop when: Visible project configuration in the snippet targets an environment before ES2024 (explicit engines.node < 22…
+  - packages/drag/src/kernel/gesture.ts:248
+    this.#destroyed = new Promise((resolve) => {
+
+Retrieve a guide: npx modern-web-guidance retrieve <guide-id>
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "just", "legacy-scan", "packages/site/src/search/search-"..., "packages/drag/src/kernel/gesture"...]
+execve("/workspaces/worktrees/l/node_modules/.bin/just", ["/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/site/src/search/search-"..., "packages/drag/src/kernel/gesture"...]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/site/src/search/search-"..., "packages/drag/src/kernel/gesture"...]
+execve("/workspaces/worktrees/l/node_modules/rust-just-linux-x64/bin/just", ["/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/site/src/search/search-"..., "packages/drag/src/kernel/gesture"...]
+execve("/usr/bin/bash", ["bash", "-euo", "pipefail", "-c", "modern-web-guidance legacy-scan "...]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["modern-web-guidance", "legacy-scan", "packages/site/src/search/search-"..., "packages/drag/src/kernel/gesture"...]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/site/src/search/search-"..., "packages/drag/src/kernel/gesture"...]
+--- internet sockets: 0
+[exit 0]
+
+### retrieve js
+Output (29.7 KB, 396 lines) saved to /tmp/mwg-guide-3705909-1798210541969.md to prevent CLI stdout truncation.
+Read /tmp/mwg-guide-3705909-1798210541969.md in full using your file-reading tool (396 lines total)—do not use cat or head.
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "retrieve", "js"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "retrieve", "js"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "js"]
+--- internet sockets: 0
+...
+[exit 0]
+
+### retrieve ime
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "retrieve", "ime-safe-enter-submit"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+--- internet sockets: 0
+[exit 0]
+
+### retrieve from package dir
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "retrieve", "ime-safe-enter-submit"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+--- internet sockets: 0
+[exit 0]
+
+### MUT recipe without .mwgrc
+modern-web-guidance legacy-scan src/a.ts
+Modern Web Guidance legacy-scan — src/a.ts
+Found 1 modernization opportunity across 1 guide (scanned 38 guides with deterministic rules; ~20% of the guidance corpus):
+Note: Static analysis results are provisional — verify against the Keep/Drop criteria below.
+
+* declarative-dialog-popover-control (1 finding)
+  Detect pure JS click event listeners that only call showModal(), close(), showPopover(), hidePopover(), or togglePopover().
+  Keep when: A click event listener is attached to a button solely to call 0-argument `.showModal()`, `.close()`, `.showPo…
+  Drop when: The click listener performs additional logic (validation, network requests, analytics, classList or state upd…
+  - src/a.ts:2
+    b.addEventListener("click", () => d.showModal());
+
+Retrieve a guide: npx modern-web-guidance retrieve <guide-id>
+--- exit code: 0
+--- started programs:
+execve("/workspaces/worktrees/l/node_modules/.bin/just", ["just", "-f", "/workspaces/worktrees/l/Justfile", "-d", "/tmp/claude-1000/s/911900389404/"..., "legacy-scan", "src/a.ts"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "-f", "/workspaces/worktrees/l/Justfile", "-d", "/tmp/claude-1000/s/911900389404/"..., "legacy-scan", "src/a.ts"]
+execve("/workspaces/worktrees/l/node_modules/rust-just-linux-x64/bin/just", ["/workspaces/worktrees/l/node_mod"..., "-f", "/workspaces/worktrees/l/Justfile", "-d", "/tmp/claude-1000/s/911900389404/"..., "legacy-scan", "src/a.ts"]
+execve("/usr/bin/bash", ["bash", "-euo", "pipefail", "-c", "modern-web-guidance legacy-scan "...]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["modern-web-guidance", "legacy-scan", "src/a.ts"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "legacy-scan", "src/a.ts"]
+execve("/usr/local/bin/node", ["/usr/local/bin/node", "/workspaces/worktrees/l/node_mod"...]
+--- internet sockets: 4
+[exit 0]
+
+### MUT retrieve without .mwgrc
+--- exit code: 0
+--- started programs:
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["modern-web-guidance", "retrieve", "js"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "js"]
+execve("/usr/local/bin/node", ["/usr/local/bin/node", "/workspaces/worktrees/l/node_mod"...]
+--- internet sockets: 4
+[exit 0]
+
+### no path
+error: recipe `legacy-scan` got 0 positional arguments but takes at least 1
+usage:
+    just legacy-scan PATHS...
+[exit 1]
+
+### from a package
+error: justfile does not contain recipe `legacy-scan`
+[exit 1]
+
+### missing
+modern-web-guidance legacy-scan packages/site/src/nope.ts packages/drag/src/kernel/gesture.ts
+Error: Target path not found: packages/site/src/nope.ts
+error: recipe `legacy-scan` failed on line 225 with exit code 1
+[exit 1]
+
+# 2. The npx commands in the text of the guides
+
+$ unshare -rn aube exec modern-web-guidance retrieve styling-web-components | grep -n npx
+89:A custom element can expose internal boolean states through `ElementInternals` via `this.#internals.states.add('busy')` and `.delete('busy')` (see `custom-elements` (via `npx -y modern-web-guidance@latest retrieve "custom-elements"`) for lifecycle usage), and those states become a styling channel across the boundary — like `::part` and custom properties, but for *state* rather than structure or values. Match them inside the shadow tree with `:host(:state(name))`, and from a consumer's stylesheet with `tag-name:state(name)`:
+In node_modules/modern-web-guidance:
+$ grep -n 'npx' skills/modern-web-guidance/guides/js/js.md | cut -c1-300
+30:| Calculating exact calendar durations (`years`, `months`, `days`) between dates or events | `calculate-event-differentials` (via `npx -y modern-web-guidance@latest retrieve "calculate-event-differentials"`) |
+31:| Representing calendar dates (`PlainDate`), wall-clock times (`PlainTime`), or recurring rules without time-zone shift bugs | `capture-location-agnostic-data` (via `npx -y modern-web-guidance@latest retrieve "capture-location-agnostic-data"`) |
+32:| Converting instants across IANA time zones (`ZonedDateTime`) with DST disambiguation | `coordinate-global-events` (via `npx -y modern-web-guidance@latest retrieve "coordinate-global-events"`) |
+33:| Sorting and comparing nanosecond-precision timestamps (`Temporal.Instant.compare`) | `sort-high-precision-timestamps` (via `npx -y modern-web-guidance@latest retrieve "sort-high-precision-timestamps"`) |
+34:| Projecting dates into non-Gregorian calendar systems (`hebrew`, `islamic-civil`, `japanese`, `chinese`) | `support-global-calendar-systems` (via `npx -y modern-web-guidance@latest retrieve "support-global-calendar-systems"`) |
+35:| Sanitizing untrusted HTML strings before DOM insertion | `sanitize-untrusted-html` (via `npx -y modern-web-guidance@latest retrieve "sanitize-untrusted-html"`) |
+345:- **DO NOT** replace `while (el.firstElementChild) el.removeChild(el.firstElementChild)` when inline `Text` or `Comment` nodes must remain intact (`replaceChildren()` removes all `childNodes`), do not replace chained assignments (`a.innerHTML = b.innerHTML = ''`, since `replaceChildren()` return
+$ the files under guides/ that name such a command, all files under guides/, and the commands
+78
+217
+    234 npx -y modern-web-guidance@latest retrieve

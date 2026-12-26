@@ -1,18 +1,24 @@
 # The repository's verification: formatting, lint and types, the test suite in
-# Chromium, Firefox and Playwright's WebKit, on Linux and headless, and the docs
-# site, built and loaded in Chromium. Real Safari runs outside the gate, in
-# `safari.yml`, weekly and on demand (`repo:RD-12`).
+# Chromium, Firefox and Playwright's WebKit, on Linux and headless, and what
+# GitHub Pages serves, built and loaded in Chromium. `scope` gives each run one
+# of three modes (`repo:RD-248`). A `full` run has every job but `records`: the
+# merge queue's, one started by hand, and a pull request's that changes how the
+# engines are installed, configured or chosen. A `chromium` run leaves out
+# `firefox` and `webkit`: every other pull request's, and the push run of a
+# commit that has passed a full run. A run whose head commit carries `[noci]`,
+# and whose changes since the last verified commit are records or Markdown, is
+# `reduced`: only `records` runs (`repo:RD-15`). Real Safari runs outside the
+# gate, in `safari.yml`, weekly and on demand (`repo:RD-12`).
 # `verify` is the one check the branch rule requires (`repo:RD-6`). `deploy`
 # publishes the docs build to GitHub Pages from `main` only (`repo:RD-14`).
 # `measurements` reports sizes and allocations and never fails the run
-# (`repo:RD-7`). `scope` makes a run whose head commit carries `[noci]`, and
-# whose changes since the last fully verified commit are records or Markdown,
-# a reduced one, in which only `records` runs (`repo:RD-15`). `system-deps`
-# fetches the engines' system packages before any test job starts, and each job
-# that launches a browser installs them offline from the cache (`repo:RD-21`).
+# (`repo:RD-7`). `system-deps` fetches the engines' system packages before any
+# test job starts, and each job that launches a browser installs them offline
+# from the cache (`repo:RD-21`).
 # A `merge_group` run is the merge queue's `verify` for an entry, on the merge
 # group's commit; it uploads no coverage and has no `measurements`
-# (`repo:RD-96`).
+# (`repo:RD-96`). `windows` runs the tests of the build plugins that have to
+# work on Windows (`repo:RD-231`).
 name: verify
 
 on:
@@ -43,18 +49,19 @@ env:
 
 # Each job's timeout-minutes is about twice its longest run observed on pull
 # request #27 (`.plan/ci-verification-1/ci-verification-report.md`), and
-# `docs`'s on its first runs (`.plan/docs-gate-1/docs-gate-report.md`).
+# `docs`'s on its first two with the site in it
+# (`.plan/site-publish-1/site-publish-report.md`).
 # `chromium`'s, `firefox`'s and `webkit`'s are twice their longest successful
-# runs in the 30 runs of `.plan/ci-timeouts-2/checks/test-job-reading.txt`,
-# rounded up to a whole minute.
+# runs in the 30 runs of `.plan/ci-timeouts-3/checks/test-job-reading.txt`,
+# rounded up to a whole minute. `windows`'s is about twice its longest run in
+# `.plan/windows-plugins-1/windows-runs.md`.
 jobs:
-  # Decides the run's mode (`repo:RD-15`). `reduced` only if the head commit
-  # carries `[noci]` and every change since the last fully verified commit is a
-  # record or Markdown; otherwise `full`. It installs nothing: the decision
-  # script uses Node's built-in modules, `git` and `gh`. It also fails when a
-  # record register claims one address twice, or a finding above the last number
-  # that its register's frozen paragraph names, because it is the job that every
-  # run of either mode requires (`.plan/duplicate-address-check-1`, `repo:RD-56`).
+  # Decides the run's mode, by the rules at the top of the script
+  # (`repo:RD-248`). It installs nothing: the script uses Node's built-in
+  # modules, `git` and `gh`. It also fails when a record register claims one
+  # address twice, or a finding above the last number that its register's frozen
+  # paragraph names, because it is the job that a run of every mode requires
+  # (`.plan/duplicate-address-check-1`, `repo:RD-56`).
   scope:
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
@@ -76,7 +83,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node .scripts/ci-scope.ts
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: node .scripts/checks/ci-scope.ts
       - run: .scripts/entry.sh --duplicates
       - run: .scripts/entry.sh --frozen
 
@@ -111,7 +119,7 @@ jobs:
       - run: aube exec just typecheck
       # Through the root `test` recipe, which builds what the Vitest config
       # loads, as in every other gate job.
-      - run: aube exec -- just test --project repo .scripts/entry.node.test.ts
+      - run: aube exec -- just test --project repo .scripts/records/entry.node.test.ts
 
   # Fetches each engine's system packages once per cache key, before any test
   # job starts, and installs nothing (`repo:RD-21` property 1). Playwright
@@ -123,10 +131,12 @@ jobs:
   # read it as a hit. The limit covers WebKit's 125 MB from a slow mirror. When
   # every test job's restore hits, it is the only place a slow mirror can fail
   # a run. A test job whose own restore misses falls back to the mirror, and on
-  # a slow one it can time out (`repo:RD-21` property 4).
+  # a slow one it can time out (`repo:RD-21` property 4). A `chromium` run
+  # fetches all three sets too: other branches restore what `main`'s runs saved,
+  # and those are `chromium` runs.
   system-deps:
     needs: scope
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -187,7 +197,7 @@ jobs:
 
   static:
     needs: scope
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -212,11 +222,43 @@ jobs:
       - run: aube exec just typecheck-declarations
       - run: aube exec just m3-spec-check
 
+  # The tests of the traits plugin, the assets plugin and the macros, which an
+  # author's build runs on Windows too (`repo:RD-231`). A build plugin that has
+  # to work there joins this job through its recipe. It launches no browser, so
+  # it doesn't wait for `system-deps`. Its steps run in Git's Bash, as the
+  # recipes do, and git converts no line ends, because the rows compare text.
+  windows:
+    needs: scope
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
+    runs-on: windows-2025
+    timeout-minutes: 6
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install aube
+        id: aube
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install -g "@endevco/aube@$AUBE_VERSION"
+          echo "store=$(aube store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.aube.outputs.store }}
+          key: aube-${{ runner.os }}-${{ env.AUBE_VERSION }}-${{ hashFiles('package-lock.json') }}
+      - run: aube ci
+      - run: aube exec just test-build-plugins
+
   chromium:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
-    timeout-minutes: 44
+    timeout-minutes: 72
     steps:
       # The record resolver's `repo` tests read retired scopes from history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -272,7 +314,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 56
+    timeout-minutes: 84
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -307,7 +349,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 31
+    timeout-minutes: 56
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -336,13 +378,14 @@ jobs:
         env:
           MX_TEST_ENGINES: webkit
 
-  # Builds the docs site and loads every page of it (`repo:RD-14`). On `main`,
-  # its artifact is what `deploy` publishes.
+  # Builds the site with Storybook and the API reference below it, and loads
+  # every page of the three (`repo:RD-14`, `repo:RD-235`). On `main`, its
+  # artifact is what `deploy` publishes.
   docs:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -362,19 +405,52 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: chromium
+      # The site's roadmap shows the board as this run reads it, and nothing is
+      # committed (`repo:RD-236`). A failed recipe writes nothing, so the build
+      # then reads the committed reading. A warning's line breaks are `%0A`.
+      - name: Read the roadmap's board
+        working-directory: packages/site
+        run: |
+          status=0
+          output="$(timeout 60 aube exec just roadmap 2>&1)" || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "$output"
+          else
+            message="The recipe exited with $status, so the site shows the reading of $(jq -r .date roadmap-reading.json)."$'\n'"$output"
+            message="${message//'%'/%25}"
+            message="${message//$'\r'/%0D}"
+            echo "::warning title=Roadmap::${message//$'\n'/%0A}"
+          fi
+      # The site's GitHub button has no count when this step can't read it.
+      - name: Read the star count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count="$(timeout 60 gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)" || count=
+          echo "MX_STAR_COUNT=$count" >> "$GITHUB_ENV"
       - run: aube exec just docs-build
       - run: aube exec just docs-smoke
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: .docs
 
-  # Succeeds only if `scope` succeeded, every job of its mode succeeded, and
-  # every job outside the mode was skipped (`repo:RD-15` property 5). A
-  # cancelled or failed job fails it in either mode.
+  # Succeeds only if `scope` succeeded and named a mode, every job of that mode
+  # succeeded, and every other job of the gate was skipped (`repo:RD-248`
+  # property 1). A cancelled or failed job fails it in every mode.
   verify:
     if: always() && github.event.pull_request.draft != true
     needs:
-      [scope, records, system-deps, static, chromium, firefox, webkit, docs]
+      [
+        scope,
+        records,
+        system-deps,
+        static,
+        windows,
+        chromium,
+        firefox,
+        webkit,
+        docs,
+      ]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -388,32 +464,40 @@ jobs:
             echo "$1: $result, expected $2"
             [ "$result" = "$2" ] || failed=1
           }
-          expect scope success
+          chromium='system-deps static windows chromium docs'
           case "$MODE" in
-            full)
-              for job in system-deps static chromium firefox webkit docs; do expect "$job" success; done
-              expect records skipped
-              ;;
-            reduced)
-              expect records success
-              for job in system-deps static chromium firefox webkit docs; do expect "$job" skipped; done
-              ;;
+            full) ran="$chromium firefox webkit" ;;
+            chromium) ran="$chromium" ;;
+            reduced) ran=records ;;
             *)
               echo "scope named no mode: '$MODE'"
+              ran=
               failed=1
               ;;
           esac
+          for job in scope $ran; do expect "$job" success; done
+          for job in $(jq -r 'keys[]' <<< "$NEEDS"); do
+            case " scope $ran " in
+              *" $job "*) ;;
+              *) expect "$job" skipped ;;
+            esac
+          done
           exit "$failed"
 
   # Holds the Pages token, and runs only for `main`. Outside the gate: it needs
   # only `docs`, so a failure elsewhere doesn't hold the docs back. Deployments
-  # run one at a time, and each waits rather than being cancelled.
+  # run one at a time, and each waits rather than being cancelled. A commit older
+  # than one that Pages has served isn't published: the job then succeeds and
+  # names the newer commit (#1060). The job reads what was served itself, so no
+  # other deployment comes between that reading and its own.
   deploy:
     needs: docs
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      contents: read
+      deployments: read
       pages: write
       id-token: write
     environment:
@@ -424,15 +508,29 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # Only for the script. It reads `main` from GitHub: `origin/main` is this
+      # run's own commit here, also when `main` has moved on.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - id: order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .scripts/checks/deploy-order.ts
+      - if: steps.order.outputs.publish == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - id: deployment
+        if: steps.order.outputs.publish == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # Outside the gate: `verify` doesn't need it, and nothing in it fails the run.
   # A `merge_group` run has none: it would neither store a reading nor comment.
   measurements:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && github.event_name != 'merge_group' && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && github.event_name != 'merge_group' && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true

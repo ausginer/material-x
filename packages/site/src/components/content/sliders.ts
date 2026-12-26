@@ -10,7 +10,7 @@ const entry: ContentEntry = {
   <span slot="label">Volume</span>
 </mx-slider>`,
   },
-  omitted: ['required'],
+  omitted: ['required', 'error'],
   defaults: { size: 'xsmall' },
   tokenSets: ['md.comp.slider'],
   accessibility: [
@@ -28,6 +28,11 @@ const entry: ContentEntry = {
       icon: 'touch_app',
       title: '48px target',
       text: 'At the default and small sizes, the slider takes presses 2px above and below its track, a target 48px high.',
+    },
+    {
+      icon: 'flag',
+      title: 'Invalid',
+      text: 'error marks the slider as invalid for assistive technology, and draws nothing.',
     },
   ],
 };

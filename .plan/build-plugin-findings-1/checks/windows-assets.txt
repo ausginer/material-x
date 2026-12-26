@@ -1,0 +1,39 @@
+probes/windows-assets.ts.txt at 55f1570bb (main), rolldown 1.3.2, Vite 8.4.0-beta.1, Node 26.13.1, Linux, 2026-12-22
+Not a run on Windows: the plugin gets Windows' forms of a path on Linux.
+
+--control, with Linux's paths. The list isn't there, because build-prepare didn't run.
+
+## paths as /x/y
+  x.tpl.html?raw               loads
+  x.ctr.css?raw                loads
+  x.css.ts                     loads
+## the private-property list of a production build
+  loadPropList()               FAILS: cause ERR_MODULE_NOT_FOUND Can't read the private-property list <checkout>/packages/node_modules/.cache/css/css-private-props.json. `just build-prepare` in packages/material-x writes it.
+
+----------------------------------------------------------------------
+--windows
+
+## paths as C:/x/y
+  x.tpl.html?raw               FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.ctr.css?raw                FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.css.ts                     FAILS: ERR_UNSUPPORTED_ESM_URL_SCHEME Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. Received protocol 'c:'
+## paths as C:\x\y
+  x.tpl.html?raw               FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.ctr.css?raw                FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.css.ts                     FAILS: ERR_UNSUPPORTED_ESM_URL_SCHEME Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. Received protocol 'c:'
+## the private-property list of a production build
+  loadPropList()               FAILS: cause ERR_UNSUPPORTED_ESM_URL_SCHEME Can't read the private-property list C:<checkout>\packages\node_modules\.cache\css\css-private-props.json. `just build-prepare` in packages/material-x writes it.
+
+----------------------------------------------------------------------
+--windows --preloads-repaired: the worker's preloads keep Linux's paths, so x.css.ts fails at the worker's import of the entry
+
+## paths as C:/x/y
+  x.tpl.html?raw               FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.ctr.css?raw                FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.css.ts                     FAILS:  Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. Received protocol 'c:'
+## paths as C:\x\y
+  x.tpl.html?raw               FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.ctr.css?raw                FAILS: ERR_INVALID_URL_SCHEME The URL must be of scheme file
+  x.css.ts                     FAILS:  Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. Received protocol 'c:'
+## the private-property list of a production build
+  loadPropList()               FAILS: cause ERR_UNSUPPORTED_ESM_URL_SCHEME Can't read the private-property list C:<checkout>\packages\node_modules\.cache\css\css-private-props.json. `just build-prepare` in packages/material-x writes it.

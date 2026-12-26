@@ -1,0 +1,89 @@
+// The steps of the row "should open each FAB to its side", with what the row
+// doesn't record: each pointer event, each change of the attribute, the scroll
+// position and the FAB's box, all on the page's clock.
+// node fab-row.ts <repo> <engine> <way> <runs>
+// The site must be built: packages/site/dist. STOP=<ms>, in Chromium, stops the
+// GPU process for that long after the third FAB opens. FULL=1 also prints every
+// event of the first run and of each run in which a FAB reads as closed.
+import { resolve } from 'node:path';
+const [repo, engine, way, runs] = process.argv.slice(2);
+process.env.SITE_ENGINE = engine;
+const site = resolve(repo, 'packages/site');
+const { serveSite } = await import(site + '/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage, waitForFonts } = await import(site + '/tests/support/site.ts');
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const { execFileSync } = await import('node:child_process');
+// The GPU process of this probe's own browser: a descendant of this process.
+const descendants = (pid) => { let kids = []; try { kids = execFileSync('ps', ['-o', 'pid=', '--ppid', String(pid)], { encoding: 'utf8' }).split('\n').map(Number).filter(Boolean); } catch {} return kids.flatMap((k) => [k, ...descendants(k)]); };
+const gpu = process.env.STOP ? descendants(process.pid).filter((p) => { try { return execFileSync('ps', ['-o', 'args=', '-p', String(p)], { encoding: 'utf8' }).includes('--type=gpu-process'); } catch { return false; } }) : [];
+const SEL = '.entry-row mx-fab';
+const sleep = (page, ms) => page.waitForTimeout(ms);
+const movePen = async (page, target, steps, note) => {
+  const session = await page.context().newCDPSession(page);
+  const { x, y, width, height } = await target.locator('[part="impl"]').boundingBox();
+  const c = { x: x + width / 2, y: y + height / 2 };
+  note.push(['center', c.x, c.y]);
+  const send = (type, at) => session.send('Input.dispatchMouseEvent', { type, ...at, pointerType: 'pen',
+    button: type === 'mouseMoved' ? 'none' : 'left', buttons: type === 'mousePressed' ? 1 : 0,
+    ...(type === 'mouseMoved' ? {} : { clickCount: 1 }), ...(type === 'mousePressed' ? { force: 0.5 } : {}) });
+  for (const s of steps) {
+    if (s === 'press') { await send('mousePressed', c); await send('mouseReleased', c); }
+    else await send('mouseMoved', s === 'over' ? c : { x: 0, y: 0 });
+  }
+  await session.detach();
+};
+let failed = 0;
+for (let run = 0; run < Number(runs); run++) {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, hasTouch: way === 'touch' });
+  // STOP=<ms>: Chromium's GPU process is stopped for that long after each opening.
+  const stopGpu = async () => { if (!process.env.STOP) return; for (const p of gpu) process.kill(p, 'SIGSTOP'); setTimeout(() => { for (const p of gpu) process.kill(p, 'SIGCONT'); }, Number(process.env.STOP)); };
+  await page.goto(server.url + 'components/extended-fab/#variants');
+  await page.waitForFunction(() => customElements.get('mx-link-card') && customElements.get('mx-connected-button-group') && customElements.get('mx-link-tabs'));
+  await waitForFonts(page);
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.entry-row').scrollIntoViewIfNeeded();
+  await page.evaluate((sel) => {
+    const log = (window.__log = []);
+    const t = () => Math.round(performance.now());
+    document.querySelectorAll(sel).forEach((fab, i) => {
+      for (const type of ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'pointercancel', 'click', 'focusin', 'focusout'])
+        fab.addEventListener(type, (e) => log.push([t(), i, type, e.buttons ?? null, e.pointerType ?? null, Math.round(e.clientX ?? -1), Math.round(e.clientY ?? -1)]), true);
+      new MutationObserver(() => log.push([t(), i, 'extended=' + fab.getAttribute('extended')])).observe(fab, { attributeFilter: ['extended'] });
+    });
+    window.__frames = []; let last = ''; const tick = () => { const row = [...document.querySelectorAll(sel)].map((f) => { const r = f.shadowRoot.querySelector('[part="impl"]').getBoundingClientRect(); return Math.round(Math.max(r.width, r.height)); }).join(','); window.__n = (window.__n || 0) + 1; if (row !== last) { window.__frames.push([t(), row, window.__n]); last = row; } requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    addEventListener('scroll', () => log.push([t(), 'scroll', scrollY]), { capture: true });
+  }, SEL);
+  const read = (i) => page.evaluate(([sel, i]) => {
+    const f = document.querySelectorAll(sel)[i]; const b = f.shadowRoot.querySelector('[part="impl"]'); const r = b.getBoundingClientRect(); const l = f.shadowRoot.querySelector('slot:not([name])').getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + 28, r.top + 28);
+    return { t: Math.round(performance.now()), attr: f.getAttribute('extended'), open: f.matches(':state(open)'), box: [r.left, r.top, r.width, r.height], label: [l.width, l.height], scrollY, hit: hit && hit.tagName + '.' + hit.className, anims: f.shadowRoot.getAnimations().map((a) => a.transitionProperty + '@' + a.currentTime + '/' + a.playState) };
+  }, [SEL, i]);
+  const out = []; let bad = false;
+  for (const i of [0, 1, 2]) {
+    const target = page.locator(SEL).nth(i); const note = [];
+    await sleep(page, 800);
+    const before = await read(i);
+    if (way === 'mouse') await target.hover(); else if (way === 'touch') await target.tap(); else await movePen(page, target, way === 'pen' ? ['press', 'away'] : ['over'], note);
+    if (i === 2) await stopGpu();
+    const acted = process.env.STOP ? null : await read(i);
+    await sleep(page, 800);
+    const opened = await read(i);
+    if (way === 'mouse') await page.mouse.move(0, 0); else if (way === 'touch') await target.tap(); else await movePen(page, target, way === 'pen' ? ['press', 'away'] : ['away'], note);
+    await sleep(page, 800);
+    const after = await read(i);
+    const grown = i === 2 ? opened.box[3] - before.box[3] : opened.box[2] - before.box[2];
+    if (!(grown >= 24)) bad = true;
+    out.push({ i, grown, note, before, acted, opened, after });
+  }
+  if (bad) failed++;
+  const log = await page.evaluate(() => window.__log);
+  const frames = await page.evaluate(() => window.__frames);
+  const late = [0, 1, 2].map((i) => { const at = log.find((e) => e[1] === i && e[2] === 'extended=open')?.[0]; const w = (f) => Number(f[1].split(',')[i]); const first = frames.find((f) => f[0] >= at && w(f) > 57)?.[0]; const full = frames.find((f) => f[0] >= at && w(f) >= 133)?.[0]; return [at, first - at, full - at]; });
+  console.log(JSON.stringify({ run, late, reads: out.map((o) => o.opened.t) }));
+  for (const o of out) console.log(JSON.stringify({ run, i: o.i, grown: o.grown, attr: o.opened.attr, open: o.opened.open, label: o.opened.label, anims: o.opened.anims.slice(0, 2), closesAgain: Math.abs(o.after.box[2] - o.before.box[2]) <= 0.5 && Math.abs(o.after.box[3] - o.before.box[3]) <= 0.5, afterAttr: o.after.attr }));
+  if (process.env.FULL && (bad || run === 0)) console.log(JSON.stringify({ run, bad, out, log }));
+  await page.context().close();
+}
+console.log(JSON.stringify({ engine, way, runs, failed }));
+await browser.close(); await server.close();

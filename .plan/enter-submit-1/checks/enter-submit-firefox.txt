@@ -1,0 +1,57 @@
+===== firefox =====
+## a native submit button
+<input>: change, click at button, submit by button
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## an mx-button
+<input>: change, submit by nothing
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## two fields and a native submit button
+<input>: change, click at button, submit by button
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## two fields and an mx-button
+<input>: change
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## one field, no button
+<input>: change, submit by nothing
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## two fields, no button
+<input>: change
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## a disabled native submit button
+<input>: change
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line
+## a disabled mx-button
+<input>: change, submit by nothing
+mx-text-field: change
+<input type=range>: nothing
+mx-slider: nothing
+<textarea>: nothing, a new line
+mx-multiline-text-field: nothing, a new line

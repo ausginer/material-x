@@ -1,0 +1,106 @@
+The architect's probe for the ruling on proof-2 of #1104, 2026-12-25. It applies to 62e3c9adf with `git apply`.
+It answers one question: can a change compute its start from the SVG's clock, in place of reading it from the drawing, in the three engines? It is no draft of the repair.
+The readings are in ../checks/computed-shape.txt.
+
+diff --git a/packages/material-x/src/progress-indicator/hooks/useArcShape.ts b/packages/material-x/src/progress-indicator/hooks/useArcShape.ts
+index 097a9bdaf..09330dde1 100644
+--- a/packages/material-x/src/progress-indicator/hooks/useArcShape.ts
++++ b/packages/material-x/src/progress-indicator/hooks/useArcShape.ts
+@@ -3,7 +3,6 @@ import {
+   use,
+   type ControlledElement,
+ } from '@ydinjs/core/element.js';
+-import { AMPLITUDE, BOX, RADIUS } from '../styles/circular/wave.ts';
+ 
+ /** A coordinate of a path's `d`. */
+ const COORDINATE = /-?[\d.]+/gu;
+@@ -35,25 +34,20 @@ export function useArcShape(
+   const duration = grow!.getAttribute('dur')!;
+   let wave: boolean | undefined;
+   let connected = false;
+-  // On the SVG's clock, in seconds.
+-  let settledAt = 0;
+-
+-  // The ring and the wave are the same lines, so a shape between them is each
+-  // coordinate's mix at one amplitude. The path's middle is the trough at 6
+-  // o'clock, where the amplitude moves the path straight up.
+-  const readShape = () => {
+-    const amplitude =
+-      (BOX / 2 + RADIUS - arc.getPointAtLength(arc.getTotalLength() / 2).y) /
+-      (2 * AMPLITUDE);
+-    const ends = grow!.getAttribute('to')!.match(COORDINATE)!;
+-
+-    return shrink!
+-      .getAttribute('to')!
+-      .replace(COORDINATE, (start) =>
+-        String(
+-          Number(start) + (Number(ends.shift()) - Number(start)) * amplitude,
+-        ),
+-      );
++  let amplitude = 0;
++  let begunAt = 0;
++  const effect = new KeyframeEffect(null, null, {
++    duration: Number.parseFloat(duration),
++    fill: 'both',
++  });
++  const curve = new Animation(effect);
++  const ring = shrink!.getAttribute('to')!;
++  const ends = grow!.getAttribute('to')!.match(COORDINATE)!;
++  const shapeAt = (a: number) => {
++    let i = 0;
++    return ring.replace(COORDINATE, (start) =>
++      String(Number(start) + (Number(ends[i++]) - Number(start)) * a),
++    );
+   };
+ 
+   const update = (immediate: boolean) => {
+@@ -63,33 +57,33 @@ export function useArcShape(
+       return;
+     }
+ 
+-    wave = next;
+-    const [animate, other] = next ? [grow!, shrink!] : [shrink!, grow!];
+-    const end = animate.getAttribute('to')!;
++    const animate = next ? grow! : shrink!;
+ 
+     if (!connected) {
+-      arc.setAttribute('d', end);
++      wave = next;
++      arc.setAttribute('d', animate.getAttribute('to')!);
+       return;
+     }
+ 
+     const instant =
+       immediate || matchMedia('(prefers-reduced-motion: reduce)').matches;
+-    let start = end;
++    const now = animate.getCurrentTime();
+ 
+-    if (!instant) {
+-      // Reading the shape forces a layout, so only a change during another one
+-      // reads it.
+-      start =
+-        animate.getCurrentTime() < settledAt
+-          ? readShape()
+-          : other.getAttribute('to')!;
++    if (instant) {
++      amplitude = Number(next);
++    } else {
++      curve.currentTime = (now - begunAt) * 1000;
++      amplitude +=
++        (Number(wave) - amplitude) * effect.getComputedTiming().progress!;
+     }
+ 
+-    animate.setAttribute('from', start);
++    wave = next;
++    begunAt = now;
++    effect.updateTiming({
++      easing: `cubic-bezier(${animate.getAttribute('keySplines')!.replaceAll(' ', ',')})`,
++    });
++    animate.setAttribute('from', shapeAt(amplitude));
+     animate.setAttribute('dur', instant ? '1ms' : duration);
+-    settledAt = instant
+-      ? 0
+-      : animate.getCurrentTime() + animate.getSimpleDuration();
+     // Of two that begin at the same time, the later in the document wins, and
+     // the SVG's clock can stand still between two changes.
+     // oxlint-disable-next-line ydin/no-added-nodes -- It reorders the template's own two elements in their parent, and adds none.

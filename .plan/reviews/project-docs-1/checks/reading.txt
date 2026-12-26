@@ -1,0 +1,38 @@
+Readings for the review of #930, at 04646e706, 2026-12-22.
+
+1. The repository-level files in each package's typecheck program.
+   In each package: tsrs -p tsconfig.json --noEmit --listFilesOnly
+   filtered to .scripts/, .storybook/, *.config.ts and types.d.ts at the root.
+
+   box-quad: .scripts/package-files.ts, .scripts/safari-window.ts, .scripts/tsdown-library.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts, types.d.ts
+   core: .scripts/package-files.ts, .scripts/safari-window.ts, .scripts/tsdown-library.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts, types.d.ts
+   drag: .scripts/package-files.ts, .scripts/safari-window.ts, .scripts/tsdown-library.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts, types.d.ts
+   macros: .scripts/safari-window.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts
+   material-x: .scripts/package-files.ts, .scripts/safari-window.ts, .scripts/tsdown-component.ts, .scripts/tsdown-library.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, cem.config.ts, eslint.base.config.ts, eslint.config.ts, types.d.ts
+   mutator: .scripts/safari-window.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts
+   site: .scripts/safari-window.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts
+   size-limit-preset-rolldown: eslint.base.config.ts, eslint.config.ts
+   tproc: .scripts/package-files.ts, .scripts/safari-window.ts, .scripts/tsdown-library.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts, types.d.ts
+   vite-custom-element-assets: .scripts/safari-window.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts, types.d.ts
+   vite-traits-plugin: .scripts/safari-window.ts, .scripts/vite-config.ts, .scripts/vite-plugins.ts, .scripts/vitest-config.ts, .scripts/vitest-one-shot.ts, eslint.base.config.ts, eslint.config.ts
+
+   No program has a file of .storybook/, or the root's vite.config.ts,
+   vitest.config.ts or mutator.config.ts.
+
+2. The slider's files in the scheduled Safari run 50800932436, on main at
+   2174350cd, 2026-12-21 (gh run view 50800932436 --log):
+
+   browser/material-x/safari  tests/slider/slider.browser.test.ts       300 tests, 63 skipped, none failed
+   spec/material-x/safari     tests/slider/slider.spec.browser.test.ts   85 tests, none failed
+
+   The run itself failed, in nine other files.
+
+3. packages/material-x/README.md's component list against files.json's "runtime":
+   57 names in each, none missing, none extra.
+
+4. The relative links of the six changed files, and the 37 source, test and record
+   paths that the added lines of accessibility.md cite, were resolved with a script.
+   Each exists. The script's one other match, "](o" in trait-flattener-plugin.md,
+   is code and not a link. Heading anchors were not resolved.
+
+5. oxfmt --check on the six files, and git diff --check a016182f9 04646e706: clean.

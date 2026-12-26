@@ -1,0 +1,45 @@
+diff --git a/.scripts/vitest-config.ts b/.scripts/vitest-config.ts
+index 7fb39488a..b6e5db745 100644
+--- a/.scripts/vitest-config.ts
++++ b/.scripts/vitest-config.ts
+@@ -255,7 +255,7 @@ function createChromiumProvider(
+   launchArgs: readonly string[] = [],
+ ): ReturnType<typeof playwright> {
+   return playwright({
+-    contextOptions: { deviceScaleFactor: 1 },
++    contextOptions: { deviceScaleFactor: 1, hasTouch: process.env['PROBE_TOUCH'] === '1' },
+     launchOptions: {
+       channel: 'chromium',
+       args: [
+@@ -292,7 +292,7 @@ function createEngineProvider(
+ 
+   if (engine === 'firefox') {
+     return playwright({
+-      contextOptions: { deviceScaleFactor: 1 },
++      contextOptions: { deviceScaleFactor: 1, hasTouch: process.env['PROBE_TOUCH'] === '1' },
+       launchOptions: {
+         // Vitest turns this preference on, and its page adds an import map each
+         // time it opens. Firefox before 162 then resets its preloaded modules,
+@@ -305,7 +305,7 @@ function createEngineProvider(
+     });
+   }
+ 
+-  return playwright({ contextOptions: { deviceScaleFactor: 1 } });
++  return playwright({ contextOptions: { deviceScaleFactor: 1, hasTouch: process.env['PROBE_TOUCH'] === '1' } });
+ }
+ 
+ /**
+diff --git a/packages/material-x/tests/support/input-commands.node.ts b/packages/material-x/tests/support/input-commands.node.ts
+index 7a7608009..dbb82c15a 100644
+--- a/packages/material-x/tests/support/input-commands.node.ts
++++ b/packages/material-x/tests/support/input-commands.node.ts
+@@ -91,6 +91,9 @@ function openSession(page: Page): Promise<CdpSession> {
+ export const inputBrowserCommands: Readonly<
+   Record<string, BrowserCommand<any[]>>
+ > = {
++  tap: defineBrowserCommand<[number, number]>(async (context, x, y): Promise<void> => {
++    await (context as any).page.touchscreen.tap(x, y);
++  }),
+   pointerPress: defineBrowserCommand<[number, number, Button?]>(
+     async (context, x, y, button = 'left'): Promise<void> => {
+       const { provider, page, browser } = context as unknown as Context;

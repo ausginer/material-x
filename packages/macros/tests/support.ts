@@ -1,11 +1,8 @@
 import { Buffer } from 'node:buffer';
-import { pathToFileURL } from 'node:url';
 import type { Macro } from '../src/types.ts';
 
 /** The trace helper's URL, which the test wrap macro imports. */
-export const TRACE_URL: string = pathToFileURL(
-  new URL('./trace.ts', import.meta.url).pathname,
-).href;
+export const TRACE_URL: string = new URL('./trace.ts', import.meta.url).href;
 
 /**
  * A test wrap macro, `@traced`: it wraps a method per instance with `trace`,

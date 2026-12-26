@@ -1,14 +1,8 @@
 import { batch, computed, effect, signal } from '@preact/signals-core';
-// Defines the switch before this module sets its property. The bundler can run
-// this module before the chrome's own imports.
-import '@ydinjs/material-x/button/switch-icon-button.js';
-import type SwitchIconButton from '@ydinjs/material-x/button/switch-icon-button.js';
+import type Switch from '@ydinjs/material-x/switch/switch.js';
 import { SCHEME_KEY } from './apply-stored-scheme.ts';
 
 type Scheme = 'light' | 'dark';
-
-/** A control of the scheme choice: the top bar's switch, or the picker's. */
-type SchemeControl = Pick<SwitchIconButton, 'checked' | 'addEventListener'>;
 
 const root = document.documentElement;
 const systemQuery = matchMedia('(prefers-color-scheme: dark)');
@@ -74,17 +68,22 @@ function chooseOther(): void {
 }
 
 /**
- * Makes `control` one more control of the one scheme choice (`repo:RD-109`
- * property 1): it shows the scheme in effect, and pressing it chooses the
- * other, as pressing any other control does.
+ * Makes `control`, a _Dark_ switch, one more control of the one scheme choice
+ * (`repo:RD-109` property 1): it shows the scheme in effect, and pressing it
+ * chooses the other, as pressing any other control does.
  */
-export function bindSchemeControl(control: SchemeControl): void {
+export function bindSchemeSwitch(control: Switch): void {
   effect(() => {
     control.checked = scheme.value === 'dark';
   });
   control.addEventListener('change', chooseOther);
 }
 
-bindSchemeControl(
-  document.querySelector<SwitchIconButton>('mx-switch-icon-button.scheme')!,
-);
+// The top bar's button is named after the scheme that a press chooses. The
+// chrome's styles choose its icon (`repo:RD-244` properties 2 and 3).
+const button = document.querySelector<HTMLElement>('mx-icon-button.scheme')!;
+
+effect(() => {
+  button.ariaLabel = `Switch to ${scheme.value === 'dark' ? 'light' : 'dark'} theme`;
+});
+button.addEventListener('click', chooseOther);
