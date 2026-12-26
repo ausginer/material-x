@@ -102,7 +102,11 @@ The text isn't restored when the browser hands the field another element's saved
 
 ```js
 field.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && !event.isComposing) {
+  // An input method, such as a Japanese one, takes Enter to confirm a word.
+  // In Safari on macOS, only the key code 229 says so.
+  const confirmsWord = event.isComposing || event.keyCode === 229;
+
+  if (event.key === 'Enter' && !confirmsWord) {
     event.preventDefault();
     nextField.focus();
   }

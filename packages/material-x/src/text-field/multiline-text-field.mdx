@@ -101,14 +101,18 @@ The text isn't restored when the browser hands the field another element's saved
 
 ```js
 field.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+  // An input method, such as a Japanese one, takes Enter to confirm a word.
+  // In Safari on macOS, only the key code 229 says so.
+  const confirmsWord = event.isComposing || event.keyCode === 229;
+
+  if (event.key === 'Enter' && !event.shiftKey && !confirmsWord) {
     event.preventDefault();
     send(field.value);
   }
 });
 ```
 
-- **`next` moves no focus either.** Move it in the same way. With any hint, Chrome for Android doesn't move to another field by itself.
+- **`next` moves no focus either.** Move it in the same way.
 
 ## Validation
 

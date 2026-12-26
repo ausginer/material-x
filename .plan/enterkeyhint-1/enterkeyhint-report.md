@@ -44,3 +44,16 @@ The built `TextFieldCore.js` differs by the two new entries alone. The signs dif
 - **A phone,** in any browser. How the key looks, and that Chrome for Android moves to the next field only without a hint, are read from the browsers' sources.
 - Firefox and WebKit, which the merge queue runs.
 - The two MDX pages by eye. Storybook builds with them.
+
+## After the feature proof
+
+**2026-12-26, by the same architect,** on the four findings of the [feature proof](../reviews/enterkeyhint-1/feature-proof-claude.md). All four are accepted. The decision and the plan are amended first, and the elements' code doesn't change. Run in Chromium and in WebKit, one at a time ([output](checks/feature-proof-repairs.txt)).
+
+| Finding | Answer | Now |
+| --- | --- | --- |
+| `reviewer-1` | `RD-253` property 2 and the plan's E2 name the engines without `enterKeyHint`, and the row is skipped where `HTMLElement` doesn't have it | `text-field.browser.test.ts`: 290 pass and 2 are skipped in Chromium, with E2 run. 288 pass and 4 are skipped in WebKit, and two of these are E2's |
+| `reviewer-2` | Both examples also check the key code 229, as the site's search does. `RD-253` property 4 asks for it | A [probe](probes/enterkeyhint-pages.browser.test.ts.txt) runs the listener out of each page's file. A plain Enter acts. The Enter of an open composition and the one that Safari sends after it do nothing. Before the repair, the last one acted on both pages |
+| `reviewer-3` | The multiline page has no sentence on Chrome for Android, and property 4 asks for none | Read in the page |
+| `reviewer-4` | The status leaves property 5 to the pickers' units | Read in the decision |
+
+**Not checked:** Safari itself and a real input method. The probe's events are synthetic, as the feature proof's are.

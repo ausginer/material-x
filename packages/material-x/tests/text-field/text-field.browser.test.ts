@@ -664,13 +664,18 @@ describe.each(FIELD_TAGS)('%s enterkeyhint (#1148)', (tag) => {
     expect([set, changed, read()]).toEqual(['search', 'done', null]);
   });
 
-  it("should give the native field the hint that a script sets on the host's enterKeyHint", () => {
-    const field = createField(tag);
+  // WebKit has the property on Apple's platforms only, so its Linux build has it
+  // on no element, a native field included.
+  it.skipIf(!('enterKeyHint' in HTMLElement.prototype))(
+    "should give the native field the hint that a script sets on the host's enterKeyHint",
+    () => {
+      const field = createField(tag);
 
-    field.enterKeyHint = 'send';
+      field.enterKeyHint = 'send';
 
-    expect(getInput(field).enterKeyHint).toBe('send');
-  });
+      expect(getInput(field).enterKeyHint).toBe('send');
+    },
+  );
 });
 
 describe.each(FIELD_TAGS)('%s default value in the root (#742)', (tag) => {
