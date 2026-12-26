@@ -1,0 +1,45 @@
+// Trial for one question: can a rule of the installed oxlint read the templates
+// and the imported modules, and what does it report? It isn't production code.
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+
+const read = (path) => readFileSync(path, 'utf8');
+const markup = (path) =>
+  read(path).replaceAll(/<!--#include "([^"]+)"-->/gu, (_, part) =>
+    markup(resolve(dirname(path), part)),
+  );
+const definedBy = (path) =>
+  Array.from(read(path).matchAll(/customElements\.define\(\s*'([^']+)'/gu), ([, tag]) => tag);
+
+export default {
+  meta: { name: 'trial' },
+  rules: {
+    'element-imports': {
+      meta: { type: 'problem' },
+      create: (context) => ({
+        Program(program) {
+          const from = (node) => resolve(dirname(context.filename), node.source.value);
+          const imports = program.body.filter(
+            (node) => node.type === 'ImportDeclaration' && node.importKind !== 'type' && node.source.value.startsWith('.'),
+          );
+          const templates = imports.filter((node) => node.source.value.endsWith('.html'));
+          const modules = imports.filter((node) => node.source.value.endsWith('.ts'));
+          const tags = new Map();
+          for (const node of templates)
+            for (const [, tag] of markup(from(node)).replaceAll(/<!--[\s\S]*?-->/gu, '').matchAll(/<(mx-[a-z0-9-]+)/gu))
+              tags.set(tag, node);
+          // Only a template or an import for its side effect needs a second file.
+          const sideEffects = modules.filter((node) => node.specifiers.length === 0);
+          const defined = new Set();
+          for (const node of tags.size > 0 ? modules : sideEffects) {
+            const own = definedBy(from(node));
+            own.forEach((tag) => defined.add(tag));
+            if (node.specifiers.length === 0 && own.length > 0 && !own.some((tag) => tags.has(tag)))
+              context.report({ node, message: 'UNUSED ' + own.join() });
+          }
+          for (const [tag, node] of tags) if (!defined.has(tag)) context.report({ node, message: 'MISSING ' + tag });
+        },
+      }),
+    },
+  },
+};

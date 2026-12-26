@@ -1,0 +1,49 @@
+Can a rule of oxlint find the elements that a component imports and doesn't use, or uses and doesn't import?
+Read 2026-12-26 by the architect, with the installed oxlint 1.93.0 and probes/trial.ts.txt.
+Each run is on packages/material-x/src without *.stories.*, with that rule alone.
+
+1. main at 7943425f5
+
+src/select/select.ts:33:1: error trial(element-imports): UNUSED mx-option
+src/text-field/text-field.ts:1:1: error trial(element-imports): UNUSED mx-icon-button
+src/text-field/text-field.ts:7:1: error trial(element-imports): UNUSED mx-icon
+
+2. A copy of that source
+
+Without the three imports: no report, exit 0.
+Then also without "import '../icon/icon.ts'" in checkbox.ts and "import '../menu/menu.ts'" in select.ts:
+
+src/select/select.ts:33:1: error trial(element-imports): MISSING mx-menu
+src/checkbox/checkbox.ts:20:1: error trial(element-imports): MISSING mx-icon
+exit 1
+
+3. Other worktrees, with their uncommitted files (UNUSED in each, and no MISSING in any)
+
+material-x/forwarded-parts-2  d0e348d57  no report, exit 0
+material-x/carousel-1         7892a566e  mx-option, mx-icon-button, mx-icon
+material-x/fab-menu-1         5c8b637e2  mx-option, mx-icon-button, mx-icon
+material-x/side-sheets-1      3da7ef3fb  mx-option, mx-icon-button, mx-icon
+material-x/date-pickers-1     c86ca3697  mx-option, mx-icon-button, mx-icon
+proto/date-pickers-1          0de3726af  mx-icon-button, mx-icon
+proto/time-pickers-1          271bc8f3d  mx-icon-button, mx-icon
+proto/scroll-field-1          20e2dc899  mx-icon-button, mx-icon
+
+4. Small files made for the trial
+
+An include, a define call over three lines, a module without an element: no report, exit 0.
+A tag that only an included file has, without its import: MISSING, exit 1.
+The same with "import type": MISSING, exit 1.
+A side-effect import in a file without a template: UNUSED, exit 1.
+The same below "// oxlint-disable-next-line trial/element-imports -- the reason": no report, exit 0.
+An include of a file that doesn't exist: "error: Error running JS plugin", with the linted file and the missing one, exit 1.
+An include of itself: "error: Error running JS plugin", with the linted file, "Maximum call stack size exceeded", exit 1.
+
+5. Time
+
+Inside the rule, summed over 319 files, three runs: 53.1 ms, 27.8 ms, 33.9 ms.
+The whole run's time says nothing here: the machine had a load of 52 on 12 threads, and a rule that does
+nothing took between 1.4 and 3.7 s.
+
+6. File names
+
+Of the 58 modules of the source with a customElements.define call, 58 define "mx-" and the file's name.
