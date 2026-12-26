@@ -10,11 +10,17 @@ One thing stays with the wrapper's author: a tooltip's text that is in the wrapp
 
 ## When it starts
 
-**After #1138 and #1126 are both on `main`,** with this branch then merged up to it.
+**Now.** #1138, #1126 and #1141 are on `main`, read at `8c5457c5d`. None of them changes a source file of the table below, except `useTooltipBehavior.ts` and the tooltips' pages, by #1126. #1146 changes only the spelling in some of the files, to American English, which `lint` now checks. The design stands.
 
-- **#1138** changes `ListInteractiveItemCore.ts`, `useHasSlottedPolyfill` and the slotted references of the select and the text fields. This unit's rows for elements that are built early rest on its read at the connection.
-- **#1126** changes `useTooltipBehavior.ts`, both tooltip pages and `RD-155`. Only it writes `data-mx-described`, which the finding names. Its seventeenth and eighteenth amendments come before this branch's nineteenth, so the merge of `RD-155.md` keeps all three, in order.
-- **#1141** changes `useResultsKeyboard.ts` beside this unit's place. Either order works.
+**The first step merges `main` into this branch.** At `8c5457c5d` it conflicts in `RD-155.md` alone, in two places, and both sides stay:
+
+- **Property 14** takes both amendments: _"It observes `aria-describedby` and `data-mx-described` on its anchor, and stops when the element is its anchor no more (amended a tenth time 2026-12-23, and a seventeenth time 2026-12-25 for the second attribute). It also reads in which tree the anchor and each element of the text are, and which trees are around the anchor's, and nothing else of those trees (amended a nineteenth time 2026-12-26)."_ The brackets are in italics in the file.
+- **The paragraphs _What the … amendment replaced_** go in order: the seventeenth, the eighteenth, the nineteenth.
+
+**What the merged units give this one:**
+
+- **#1138:** the read at the connection, on which the rows for elements that are built early rest.
+- **#1126:** the anchor has `data-mx-described` exactly while the tooltip's list is on it, and `describe` sets both from `written`. So `written` has to be the list without the elements that can't describe the anchor. When that leaves none, the tooltip writes neither attribute, and takes both off an anchor that has its own or that is a copy of a described one. A forwarded slot that an early tooltip took for its anchor loses both in the same way.
 
 ## Readings
 
@@ -45,6 +51,7 @@ The platform's `assignedElements({ flatten: true })` and `assignedNodes({ flatte
 | `tooltip/hooks/useTooltipBehavior.ts` | The anchor, the text and the actions, the elements that can describe the anchor, and whether the pointer or focus is still in the anchor |
 | `snackbar/snackbar.ts` | Whether focus is in the snackbar |
 | `tooltip.mdx`, `rich-tooltip.mdx`, `tabs.mdx` | The texts that the finding names |
+| `.agents/docs/accessibility.md` | The same two limits, under _Missing requirements_ of the tooltips and of the tabs, with `[Docs]`, as the other limits of the two are there |
 
 `useConnectedMembers`, the toolbars, the tabs, the chip set, the navigation and `useSelection` take their children from `useChildren`, and by the source need no change.
 
@@ -74,8 +81,7 @@ No visual row forwards an element, so no baseline is expected to change. **A fea
 
 ## One unit, and #1139 beside it
 
-- **#1142 isn't split.** Its parts share one read, one set of amendments and one proof. If #1126 is held up, the tooltip can become a second pull request: the finding's properties 3 and 4, the tooltip's rows of property 5, and the tooltips' texts of property 8. The rest then starts after #1138 alone, and the first pull request says `Refs #1142`.
-- **#1139 stays a unit of its own.** It changes `useSliderARIA.ts` and asks whether a slot has content, which is #1138's question and not this unit's. The two share no file and can run at the same time after #1138. Taken in here, the slider's name would wait for the larger review.
+- **#1142 isn't split.** Its parts share one read, one set of amendments and one proof.- **#1139 stays a unit of its own.** It changes `useSliderARIA.ts` and asks whether a slot has content, which is #1138's question and not this unit's. The two share no file and can run at the same time. Taken in here, the slider's name would wait for the larger review.
 
 ## Outside the unit
 
