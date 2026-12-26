@@ -4,10 +4,10 @@ The plan of the unit for #1127, by the architect on `repo/ci-engines-1`, read at
 
 **The rule texts are already on this branch,** in `test-architecture.md`, `coordinator.md`, `handoff.md` and the roles `reviewer` and `implementer`. They describe the workflow after the change, so they merge with it and not in a pull request of their own. Earlier or later, a review would read engines from a run that doesn't have them.
 
-## Before the unit starts
+## Merged from `main`
 
-- **#1125 is on `main`** and merged into this branch. It changes the time limits of the jobs that this unit touches.
-- **#1119 changes the first paragraph of `test-architecture.md` §CI policy too.** Whichever merges second keeps both texts. #1119's _"in every full run"_, of the `windows` job, becomes _"in every run that isn't reduced"_.
+- **#1125** changes the time limits of the jobs that this unit touches. Its limits stand.
+- **#1119 changes the first paragraph of `test-architecture.md` §CI policy too.** The paragraph keeps both texts. #1119's _"in every full run"_, of the `windows` job, is _"in every run that isn't reduced"_ there.
 
 ## Readings
 
