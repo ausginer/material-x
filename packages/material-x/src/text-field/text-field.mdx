@@ -94,6 +94,7 @@ The element has no native validators: its validity and its error display are bot
 - **Validity:** `setCustomValidity(message)` makes the element invalid with a non-empty message, and valid with `''`. An invalid element blocks form submission and fires `invalid` at the host, which doesn't bubble. `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()` behave as a native control's.
 - **Error display:** the `error` attribute. While it is set, the field draws Material's error appearance, matches `:state(error)` and its input is announced as invalid. No method, event, submission or reset sets or clears it.
 - **`required`:** announces the control as required and does nothing else. It doesn't block submission and doesn't make `:required` match: validate in your own code, and select `[required]` in styles.
+- **Enter submits an unfinished form.** Enter in the field submits the form, and `required` doesn't hold the submission back, where it does in a native field: only `setCustomValidity()` does. In Firefox for Android, Enter in the first of several fields submits the form, where a native field goes on to the next one. Check your fields with `setCustomValidity()`, so that Enter doesn't submit an unfinished form.
 - **`type` doesn't validate.** It sets the keyboard, autofill and the native sanitization of the text. `type="email"` accepts any text until your validator says otherwise.
 - **`readonly`** makes the field read-only and removes it from validation.
 - **Error text:** put the message in the `support` slot while `error` is set. It describes the field.
@@ -121,7 +122,7 @@ field.addEventListener('input', () => {
 
 <Source code={describedSnippet} language="html" />
 
-- **Keyboard:** Input remains focusable and editable with native text-field behavior.
+- **Keyboard:** Input remains focusable and editable with native text-field behavior. In a form, `Enter` presses the first submit button, a native one or the package's, such as `mx-button`. A page with a listener of its own for `Enter` prevents the key's default with `preventDefault()`, or the form is submitted twice.
 - **Disabled:** `disabled` prevents user editing and interaction.
 
 ## Content guidelines

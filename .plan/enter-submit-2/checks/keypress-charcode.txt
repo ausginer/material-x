@@ -1,0 +1,46 @@
+A native <input> in a form with a <button>, 2026-12-26, Linux: each keypress, two conditions on it, and whether the browser submits.
+The keys are an X server's test keyboard (XTEST) in a headed browser under Xvfb. "dispatched N" is an untrusted keypress with the key Enter
+and the charCode N, which Chromium and Firefox don't submit at all.
+
+chromium 158.0.8127.18
+Enter                keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Shift+Enter          keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+Enter        keypress(key="Enter" keyCode=10 charCode=10) key==="Enter":true charCode===13:false
+Control+Shift+Enter  keypress(key="Enter" keyCode=10 charCode=10) key==="Enter":true charCode===13:false
+Meta+Enter           keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Alt+Enter            no keypress, no submission
+KPEnter              keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+KPEnter      keypress(key="Enter" keyCode=10 charCode=10) key==="Enter":true charCode===13:false
+Control+m            no keypress, no submission
+Control+j            no keypress, no submission
+dispatched 13        keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true
+dispatched 10        keypress(key="Enter" keyCode=10 charCode=10) key==="Enter":true charCode===13:false
+dispatched 0         keypress(key="Enter" keyCode=0 charCode=0) key==="Enter":true charCode===13:false
+firefox 159.0
+Enter                keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Shift+Enter          keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+Enter        keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+Shift+Enter  NATIVE SUBMITS
+Meta+Enter           NATIVE SUBMITS
+Alt+Enter            NATIVE SUBMITS
+KPEnter              keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+KPEnter      keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+m            no keypress, no submission
+Control+j            no keypress, no submission
+dispatched 13        keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true
+dispatched 10        keypress(key="Enter" keyCode=10 charCode=10) key==="Enter":true charCode===13:false
+dispatched 0         keypress(key="Enter" keyCode=0 charCode=0) key==="Enter":true charCode===13:false
+webkit 27.2
+Enter                keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Shift+Enter          keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+Enter        no keypress, no submission
+Control+Shift+Enter  no keypress, no submission
+Meta+Enter           keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Alt+Enter            keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+KPEnter              keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+Control+KPEnter      no keypress, no submission
+Control+m            no keypress, no submission
+Control+j            no keypress, no submission
+dispatched 13        keypress(key="Enter" keyCode=13 charCode=13) key==="Enter":true charCode===13:true, NATIVE SUBMITS
+dispatched 10        keypress(key="Enter" keyCode=10 charCode=10) key==="Enter":true charCode===13:false
+dispatched 0         keypress(key="Enter" keyCode=0 charCode=0) key==="Enter":true charCode===13:false

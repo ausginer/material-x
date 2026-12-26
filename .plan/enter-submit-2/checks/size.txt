@@ -1,0 +1,9 @@
+Brotli bytes by `just size` in packages/material-x, on 2026-12-25 at 4e6cd36db.
+"approach" is a scratch form of the plan's two hooks, which isn't kept. "with images" also finds an <input type="image">.
+
+entry                              main   approach   with images
+button/button                      8086       8103          8103
+button/icon-button                 8457       8463          8463
+text-field/text-field             12339      12450         12533
+text-field/multiline-text-field    5832       5832          5832
+complete                          57957      58168         58257

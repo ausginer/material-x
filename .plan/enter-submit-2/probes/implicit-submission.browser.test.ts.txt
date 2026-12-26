@@ -1,0 +1,152 @@
+// What Enter does in a native text field, event by event, and what a field in a shadow tree can see of it. The last part reads
+// where the key goes when it closes a dialog.
+//
+// Copy to packages/material-x/tests/implicit-submission.browser.test.ts and run in packages/material-x, one engine at a time:
+//     MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox tests/implicit-submission.browser.test.ts
+// The project is `browser` for Chromium. It writes __probe__/implicit-submission-<engine>.txt.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+
+class Bare extends HTMLElement {
+  static formAssociated = true;
+  constructor() {
+    super();
+    this.attachInternals();
+    this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML =
+      '<input>';
+  }
+}
+class Inner extends HTMLElement {
+  static formAssociated = true;
+  constructor() {
+    super();
+    this.attachInternals();
+    this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML =
+      '<form id="f" novalidate hidden></form><input form="f">';
+  }
+}
+class Wrapped extends HTMLElement {
+  static formAssociated = true;
+  constructor() {
+    super();
+    this.attachInternals();
+    this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML =
+      '<form novalidate><input></form>';
+  }
+}
+customElements.define('p-wrapped', Wrapped);
+customElements.define('p-bare', Bare);
+customElements.define('p-inner', Inner);
+
+const out = [`===== ${server.browser} =====`];
+const TYPES = ['keydown', 'keypress', 'beforeinput', 'input', 'change', 'click', 'submit', 'keyup'];
+
+/** Presses `keys` in the first field of `html` and lists the events after the typed text. */
+async function read(
+  name: string,
+  html: string,
+  keys: string,
+  prepare?: (form: HTMLFormElement) => void,
+): Promise<void> {
+  document.body.innerHTML = `<form>${html}</form>`;
+  const form = document.querySelector('form')!;
+  const field = form.firstElementChild as HTMLElement;
+  const input = field.shadowRoot?.querySelector('input') ?? field;
+  const log: string[] = [];
+  let on = false;
+  let task = 0;
+  const inner = field.shadowRoot?.querySelector('form');
+  const push = (event: Event, where = '') => {
+    if (!on) return;
+    const e = event as InputEvent & KeyboardEvent & SubmitEvent;
+    const extra =
+      event.type === 'beforeinput' ? `(${e.inputType})`
+      : event.type === 'submit' ? `(${where}${e.submitter?.outerHTML ?? 'no submitter'})`
+      : event.type === 'keydown' && e.repeat ? '(repeat)' : '';
+    log.push(`${event.type}${extra}@${task}`);
+  };
+  for (const type of TYPES) {
+    if (type === 'click' || type === 'submit') form.addEventListener(type, (e) => push(e));
+    else input.addEventListener(type, (e) => push(e));
+  }
+  form.addEventListener('submit', (e) => e.preventDefault());
+  inner?.addEventListener('submit', (e) => { push(e, 'inner, '); e.preventDefault(); });
+  input.addEventListener('keydown', () => { task = 0; setTimeout(() => { task = 1; log.push('[task]'); }); });
+  prepare?.(form);
+  field.focus();
+  await userEvent.keyboard('a');
+  await new Promise((r) => setTimeout(r, 30));
+  log.length = 0;
+  on = true;
+  await userEvent.keyboard(keys);
+  await new Promise((r) => setTimeout(r, 50));
+  out.push(`${name}: ${log.join(' ')}`);
+}
+
+const B = '<button>Go</button>';
+const FIELDS = { input: '<input>', bare: '<p-bare></p-bare>', inner: '<p-inner></p-inner>', wrapped: '<p-wrapped></p-wrapped>' };
+
+it('should read Enter', async () => {
+  for (const [f, html] of Object.entries(FIELDS)) {
+    out.push(`## ${f}, a button`);
+    await read('Enter', html + B, '{Enter}');
+    for (const m of ['Shift', 'Control', 'Alt', 'Meta'])
+      await read(`${m}+Enter`, html + B, `{${m}>}{Enter}{/${m}}`);
+    await read('held Enter', html + B, '{Enter>3}{/Enter}');
+    for (const type of ['keydown', 'keypress', 'beforeinput']) {
+      await read(`${type} prevented at window`, html + B, '{Enter}', (form) => {
+        window.addEventListener(type, (e) => {
+          if (form.isConnected && ((e as KeyboardEvent).key === 'Enter' || (e as InputEvent).inputType === 'insertLineBreak')) e.preventDefault();
+        });
+      });
+    }
+    await read('keydown and keypress stopped at the form', html + B, '{Enter}', (form) => {
+      form.addEventListener('keydown', (e) => e.stopPropagation());
+      form.addEventListener('keypress', (e) => e.stopPropagation());
+    });
+    await read('dispatched keydown', html + B, 'b', (form) => {
+      const field = form.firstElementChild as HTMLElement;
+      const input = field.shadowRoot?.querySelector('input') ?? field;
+      setTimeout(() => input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true, composed: true, cancelable: true })), 20);
+    });
+  }
+  out.push('## which button is the first');
+  const I = '<input>';
+  for (const [name, html] of Object.entries({
+    'an image, then a button': I + '<input type="image" alt="i">' + B,
+    'a hidden button': I + '<button hidden>H</button>' + B,
+    'a disabled button, then a button': I + '<button disabled>D</button>' + B,
+    'a button in a disabled fieldset, then a button': I + '<fieldset disabled><button>D</button></fieldset>' + B,
+    'a button of the type button, then a submit one': I + '<button type="button">N</button>' + B,
+    'a reset, then nothing': I + '<button type="reset">R</button>',
+    'a readonly field': '<input readonly>' + B,
+    'an invalid field with a disabled other text field, no button': I + '<input disabled>',
+    'a date field beside, no button': I + '<input type="date">',
+    'a checkbox beside, no button': I + '<input type="checkbox">',
+    'a required empty field beside, a button': I + '<input required>' + B,
+  })) await read(name, html, '{Enter}');
+
+  out.push('## Enter closes a dialog at keydown, and the focus returns to a field of a form');
+  for (const [where, back] of Object.entries({ 'a text field': '<input>', 'a button': '<button type="button">B</button>' }))
+    for (const prevented of [false, true]) {
+      document.body.innerHTML = `<form>${back}<button>Go</button></form><dialog><input></dialog>`;
+      const log: string[] = [];
+      const form = document.querySelector('form')!;
+      const dialog = document.querySelector('dialog')!;
+      form.addEventListener('submit', (e) => { e.preventDefault(); log.push('submit'); });
+      form.addEventListener('keypress', (e) => log.push(`keypress at ${(e.target as Element).localName}`));
+      form.addEventListener('click', (e) => log.push(`click at ${(e.target as Element).outerHTML}`));
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        if (prevented) e.preventDefault();
+        dialog.close();
+      });
+      (form.firstElementChild as HTMLElement).focus();
+      dialog.showModal();
+      await userEvent.keyboard('{Enter}');
+      await new Promise((r) => setTimeout(r, 50));
+      out.push(`back to ${where}, the key ${prevented ? 'prevented' : 'left alone'}: ${log.join(', ') || 'nothing'}`);
+    }
+
+  await commands.writeFile(`__probe__/implicit-submission-${server.browser}.txt`, `${out.join('\n')}\n`);
+}, 120_000);
