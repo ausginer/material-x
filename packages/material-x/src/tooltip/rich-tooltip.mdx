@@ -119,7 +119,7 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 <Source code={placeSnippet} language="css" />
 
 - **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
-- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centred with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Centre the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
+- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centered with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Center the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
 
 ## Accessibility
 
@@ -142,7 +142,7 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 
 ## Theming
 
-Uses Material 3 rich tooltip tokens, and works with the global Storybook light/dark theme toggle. The slotted text buttons draw the set's action colours.
+Uses Material 3 rich tooltip tokens, and works with the global Storybook light/dark theme toggle. The slotted text buttons draw the set's action colors.
 
 <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 

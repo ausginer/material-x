@@ -10,12 +10,12 @@ type Square = Readonly<{
   /** The corners' radius. */
   radius: number;
   strokeWidth: number;
-  /** The turn about the box's centre, in degrees. */
+  /** The turn about the box's center, in degrees. */
   angle: number;
 }>;
 
 /**
- * The mark's five rounded squares, from the largest, centred in a box of 100
+ * The mark's five rounded squares, from the largest, centered in a box of 100
  * units, as the owner's `logo.min.svg` draws them.
  */
 export const MARK_SQUARES: readonly Square[] = [
@@ -26,7 +26,7 @@ export const MARK_SQUARES: readonly Square[] = [
   { inset: 35.9, side: 28.2, radius: 6.77, strokeWidth: 2.79, angle: 89 },
 ];
 
-/** The radius of the dot at the mark's centre. */
+/** The radius of the dot at the mark's center. */
 export const MARK_DOT_RADIUS = 7.61;
 
 /** The font size, in units, at which the name's outlines are drawn. */

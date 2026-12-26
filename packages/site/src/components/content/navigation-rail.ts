@@ -30,7 +30,7 @@ const entry: ContentEntry = {
     {
       icon: 'menu',
       title: 'Menu button',
-      text: `The page keeps the menu button's aria-expanded in step with the rail's expanded.`,
+      text: `The page sets the menu button's aria-expanded to match the rail's expanded.`,
     },
     {
       icon: 'keyboard',

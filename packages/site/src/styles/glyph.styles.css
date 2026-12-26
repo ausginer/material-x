@@ -5,7 +5,7 @@
 
 /*
  * A component's glyph. Each pair of statuses differs in its border's style
- * or its fill's image, so no status is told apart by colour alone: available
+ * or its fill's image, so no status is told apart by color alone: available
  * is solid and filled, in progress solid and half filled, planned dashed with
  * a dot, and not started dotted and empty.
  */
@@ -46,9 +46,9 @@
 }
 
 /*
- * Forced colours remove a fill and its gradient, without which available and
+ * Forced colors remove a fill and its gradient, without which available and
  * in progress are the same ring. The glyph keeps its own drawing, in the
- * visitor's text colour.
+ * visitor's text color.
  */
 @media (forced-colors: active) {
   .glyph {

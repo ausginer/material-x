@@ -1,7 +1,7 @@
 /**
  * The Astro integration that draws the picture of the pages' link previews at
  * the end of `astro build` (`repo:RD-240` properties 5 and 6), from the
- * default theme's light colours, the logo's outlines, Home's heading and the
+ * default theme's light colors, the logo's outlines, Home's heading and the
  * site's display font. `MX_SNAPSHOT=off` builds the pages without it.
  */
 import { readFile, writeFile } from 'node:fs/promises';

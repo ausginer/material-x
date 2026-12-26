@@ -1,5 +1,5 @@
 /**
- * Shows the page's selection and scheme in Home's recolour bar at its first
+ * Shows the page's selection and scheme in Home's recolor bar at its first
  * frame (`repo:RD-170` property 9). The head's script has left both on the
  * root, and storage can hold another tab's by now (`repo:RD-186`). Home inlines
  * this function's source after the bar, so it runs before the elements are
@@ -14,7 +14,7 @@ export function showPageSelection(
   hexes: Readonly<Record<string, string>>,
   labels: Readonly<Record<string, string>>,
 ): void {
-  const bar = document.querySelector('.recolour')!;
+  const bar = document.querySelector('.recolor')!;
   const check = (control: Element, isChecked: boolean) => {
     const states = new Set(control.getAttribute(marker)?.split(' '));
 
@@ -38,7 +38,7 @@ export function showPageSelection(
     check(bar.querySelector('mx-switch')!, true);
   }
 
-  // The head's script checks the theme's colours, and not its names.
+  // The head's script checks the theme's colors, and not its names.
   if (
     seed &&
     variant &&

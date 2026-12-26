@@ -26,7 +26,7 @@ const entry: ContentEntry = {
     {
       icon: 'list',
       title: 'Role',
-      text: 'The list is a list, and each item a list item.',
+      text: 'The list has the role list, and each item the role listitem.',
     },
     {
       icon: 'touch_app',
@@ -36,7 +36,7 @@ const entry: ContentEntry = {
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Each interactive item is a tab stop, activated as a native button or link.',
+      text: 'Each interactive item is a tab stop, and the keys of a native button or link activate it.',
     },
   ],
 };

@@ -1,7 +1,7 @@
 /*
  * The picker's twelve schemes, generated at build time (`repo:RD-170`
  * property 2). Only the prerender imports this module, so no page's script
- * contains the colour library. The library imports one of its modules without
+ * contains the color library. The library imports one of its modules without
  * an extension, which Node refuses, so `astro.config.ts` has Vite bundle it.
  */
 import { createHash } from 'node:crypto';
@@ -20,15 +20,15 @@ import { schemeKey, SEEDS, VARIANTS } from './seeds.ts';
 
 type Role = keyof typeof theme.schemes.light;
 
-/** A role's light and dark colours, each `#rrggbb`. */
+/** A role's light and dark colors, each `#rrggbb`. */
 export type ColorPair = readonly [light: string, dark: string];
 
 export type Schemes = Readonly<{
   /** Derived from the schemes, so it changes whenever they do. */
   version: string;
-  /** The colour roles, in kebab case, in the export's order. */
+  /** The color roles, in kebab case, in the export's order. */
   roles: readonly string[];
-  /** Each scheme's colours in the order of `roles`, by `schemeKey`. */
+  /** Each scheme's colors in the order of `roles`, by `schemeKey`. */
   schemes: Readonly<Record<string, readonly ColorPair[]>>;
 }>;
 
@@ -46,7 +46,7 @@ const SCHEMES: Readonly<Record<string, SchemeConstructor>> = {
 };
 
 /**
- * The colour specification that reproduces the export with the starting
+ * The color specification that reproduces the export with the starting
  * selection (`repo:RD-170` property 3). The other variants use it too.
  */
 const SPEC_VERSION = '2021';

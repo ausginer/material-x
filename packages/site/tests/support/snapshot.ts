@@ -372,7 +372,7 @@ export function compareBoxes(before: Boxes, after: Boxes): string[] {
  * The most that a pixel on an antialiased edge may differ, in levels of a
  * channel, and still count as unchanged. Chromium antialiases one edge in two
  * ways in two documents with the same boxes and styles: the switch's outline
- * by up to 16 levels (#863). A changed colour of an area or of an outline two
+ * by up to 16 levels (#863). A changed color of an area or of an outline two
  * pixels wide changes pixels that aren't on such an edge, which count at any
  * difference.
  */
@@ -501,7 +501,7 @@ export type Difference = Readonly<{
 
 /**
  * Makes `page` draw itself anew. Chromium now and then draws the edge of a
- * button that has just upgraded with colours that differ by up to 2 of 255
+ * button that has just upgraded with colors that differ by up to 2 of 255
  * from those of every later drawing, and the images are compared exactly.
  */
 function redraw(page: Page): Promise<void> {

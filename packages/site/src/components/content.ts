@@ -82,7 +82,7 @@ export type ContentEntry = Readonly<{
   accessibility: readonly AccessibilityNote[];
 }>;
 
-/** A row that an entry adds to _Variants_: its name and labelled instances. */
+/** A row that an entry adds to _Variants_: its name and labeled instances. */
 export type VariantRow = Readonly<{
   name: string;
   instances: ReadonlyArray<Readonly<{ label: string; markup: string }>>;
@@ -230,7 +230,7 @@ export function checkContent(
 
       if (repeated !== undefined) {
         throw new Error(
-          `${page.address}'s control of ${attribute} has two choices labelled ${repeated}: change packages/site/${file}`,
+          `${page.address}'s control of ${attribute} has two choices labeled ${repeated}: change packages/site/${file}`,
         );
       }
     }

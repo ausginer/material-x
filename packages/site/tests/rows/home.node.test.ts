@@ -128,7 +128,7 @@ describe("HM1: Home's sections", () => {
     'h1',
     'home-hero',
     'code-card',
-    'recolour',
+    'recolor',
     'home-shapes',
     'home-why',
     'home-coverage',
@@ -139,7 +139,7 @@ describe("HM1: Home's sections", () => {
   ];
 
   /** The sections before the shape row's room in the HTML, by selector. */
-  const FIRST_SCREEN = ['h1', '.home-hero', '.code-card', '.recolour'];
+  const FIRST_SCREEN = ['h1', '.home-hero', '.code-card', '.recolor'];
 
   /** Each section's box, by its class, in the order in which they're drawn. */
   function readSections(page: Page): Promise<Record<string, DOMRect>> {
@@ -170,10 +170,10 @@ describe("HM1: Home's sections", () => {
 
         expect(drawn).toEqual(drawn.toSorted((a, b) => a - b));
         // The shape row's room follows the heading in a compact window, and
-        // the recolour bar in a wider one.
+        // the recolor bar in a wider one.
         expect(sections['home-shapes']!.height).toBeGreaterThan(100);
         expect(sections['home-shapes']!.top).toBeGreaterThanOrEqual(
-          sections[width < 600 ? 'h1' : 'recolour']!.bottom,
+          sections[width < 600 ? 'h1' : 'recolor']!.bottom,
         );
         expect(sections['home-shapes']!.bottom).toBeLessThanOrEqual(
           sections[width < 600 ? 'home-hero' : 'home-why']!.top,
@@ -255,7 +255,7 @@ describe("HM1: Home's sections", () => {
     });
   }
 
-  it('should put the code card before the recolour bar at 599px', async () => {
+  it('should put the code card before the recolor bar at 599px', async () => {
     const page = await open('', 599);
 
     try {
@@ -265,7 +265,7 @@ describe("HM1: Home's sections", () => {
         sections['home-hero']!.bottom,
       );
       expect(sections['code-card']!.bottom).toBeLessThanOrEqual(
-        sections['recolour']!.top,
+        sections['recolor']!.top,
       );
     } finally {
       await page.context().close();
@@ -282,8 +282,8 @@ describe("HM1: Home's sections", () => {
     const page = await openPage(browser, { viewport: { width, height: 900 } });
     // The last section of each part, and the start of the next part.
     const parts = [
-      ['.code-card', '<section class="recolour"'],
-      ['.recolour', '<div class="home-shapes"'],
+      ['.code-card', '<section class="recolor"'],
+      ['.recolor', '<div class="home-shapes"'],
       ['.home-shapes', '<section class="home-band home-why"'],
     ] as const;
     // The page has no `<link rel="expect">`, with which an engine that
@@ -355,7 +355,7 @@ describe("HM1: Home's sections", () => {
       // The engine drew the first screen before the room arrived.
       expect(
         places.filter(
-          (place) => '.recolour' in place && !('.home-shapes' in place),
+          (place) => '.recolor' in place && !('.home-shapes' in place),
         ),
       ).not.toEqual([]);
 
@@ -811,7 +811,7 @@ describe('HM10: nothing overflows', () => {
         try {
           const { count, outside } = await page.evaluate(() => {
             const main = document.querySelector('main')!;
-            const bands = '.home-band, .get-started-banner, .recolour';
+            const bands = '.home-band, .get-started-banner, .recolor';
             const found: string[] = [];
             const elements: Element[] = [];
             const walk = (root: Element | ShadowRoot) => {
@@ -1155,14 +1155,14 @@ describe('HM12: the shape row fits', () => {
   });
 });
 
-describe("HM13: the shape row's colours", () => {
+describe("HM13: the shape row's colors", () => {
   let schemes: Schemes;
 
   beforeAll(async () => {
     schemes = JSON.parse(await readBuiltFile('schemes.json')) as Schemes;
   });
 
-  /** The six roles' colours in a scheme of the starting variant. */
+  /** The six roles' colors in a scheme of the starting variant. */
   const colorsOf = (seed: string, colorScheme: 'light' | 'dark') =>
     SHAPE_ROW.map(([, role]) => {
       const pair =
@@ -1184,7 +1184,7 @@ describe("HM13: the shape row's colours", () => {
 
   /**
    * The scheme that the engine draws the page in, by the page's background in
-   * the forced colours of Playwright's engines.
+   * the forced colors of Playwright's engines.
    */
   const FORCED_SCHEMES: Readonly<Record<string, 'light' | 'dark'>> = {
     'rgb(255, 255, 255)': 'light',
@@ -1192,7 +1192,7 @@ describe("HM13: the shape row's colours", () => {
   };
 
   for (const colorScheme of ['light', 'dark'] as const) {
-    it(`should give each shape its role's colour in the ${colorScheme} scheme`, async () => {
+    it(`should give each shape its role's color in the ${colorScheme} scheme`, async () => {
       const page = await open('', 1280, { colorScheme });
 
       try {
@@ -1204,11 +1204,11 @@ describe("HM13: the shape row's colours", () => {
       }
     });
 
-    it(`should give each shape the new scheme's colour after a pick of Blue in the bar in the ${colorScheme} scheme`, async () => {
+    it(`should give each shape the new scheme's color after a pick of Blue in the bar in the ${colorScheme} scheme`, async () => {
       const page = await open('', 1280, { colorScheme });
 
       try {
-        await page.locator('.recolour input[value="blue"]').click();
+        await page.locator('.recolor input[value="blue"]').click();
         await expect
           .poll(() => readColors(page))
           .toEqual(colorsOf('blue', colorScheme));
@@ -1217,11 +1217,11 @@ describe("HM13: the shape row's colours", () => {
       }
     });
 
-    // Playwright's WebKit has no forced colours. A full-page screenshot turns
+    // Playwright's WebKit has no forced colors. A full-page screenshot turns
     // the emulation off in Chromium, so the row takes none. Firefox draws the
     // page in the light scheme here, also when the dark one is emulated.
     it.skipIf(ENGINE === 'webkit')(
-      `should keep the colours of the page's scheme in forced colours with the ${colorScheme} scheme emulated`,
+      `should keep the colors of the page's scheme in forced colors with the ${colorScheme} scheme emulated`,
       async () => {
         const page = await open('', 1280, {
           colorScheme,

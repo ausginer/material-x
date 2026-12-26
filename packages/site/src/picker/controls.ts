@@ -1,7 +1,7 @@
 /*
  * The picker's controls (`repo:RD-170` property 8), which the popover and
- * Home's recolour bar hold with one state. This module shows and changes the
- * selection. `picker.ts`, which loads on demand, recolours the page with it.
+ * Home's recolor bar hold with one state. This module shows and changes the
+ * selection. `picker.ts`, which loads on demand, recolors the page with it.
  */
 import { computed, effect, signal, type Signal } from '@preact/signals-core';
 import '@ydinjs/material-x/button-group/connected-button-group.js';

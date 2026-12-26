@@ -75,7 +75,7 @@ const SwitchIconButtonConstructor: Composed<
  * @event click - Fired when the button is activated. A disabled button fires
  *   none, also when its button group disables it. A `click` aimed at the
  *   element itself, a `<label>`'s or the page's `click()`, is replaced unless a
- *   listener has cancelled it, so a capture listener above the element sees it
+ *   listener has canceled it, so a capture listener above the element sees it
  *   and then its replacement.
  * @event invalid - Fired at the host when a validity check finds it invalid.
  *   It doesn't bubble and is cancelable.
