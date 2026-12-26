@@ -23,8 +23,8 @@ const SortableListConstructor: Composed<
 
 /**
  * It renders and styles like `mx-list`, and takes the same item elements. It
- * needs `@ydinjs/drag`, an optional peer dependency of this package, which the
- * consumer installs.
+ * needs `@ydinjs/drag`, a peer dependency of this package, which the consumer
+ * installs.
  *
  * - **Handles.** An item with a `[data-handle]` child in its `actions` slot,
  *   or, for `mx-list-item`, also in its `lead` or `trail` slot, such as an

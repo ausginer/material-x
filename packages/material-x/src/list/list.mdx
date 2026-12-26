@@ -72,7 +72,7 @@ An interactive item is one button or one link: a press on its icon, its label or
 
 ### Sortable lists
 
-`mx-sortable-list` renders and styles like `mx-list`, takes the same items, and lets the user reorder them by pointer and keyboard. Import it from its own entry, `@ydinjs/material-x/list/sortable-list.js`, and install `@ydinjs/drag`, an optional peer dependency. A list that doesn't sort carries no drag code.
+`mx-sortable-list` renders and styles like `mx-list`, takes the same items, and lets the user reorder them by pointer and keyboard. Import it from its own entry, `@ydinjs/material-x/list/sortable-list.js`, and install `@ydinjs/drag`, a peer dependency. A list that doesn't sort carries no drag code.
 
 - An item with a `data-handle` child in its `actions` slot, or, for `mx-list-item`, also in its `lead` or `trail` slot, drags only by its handle, by pointer and keyboard. A `data-handle` child of a button or link item's `lead` or `trail` isn't a handle, because those slots are inside its button or link. The list makes the handle a focusable _Reorder_ button. Unless the page sets its `display`, a handle other than an `mx-icon` is an `inline-grid` box that centers its content.
 - A mouse drags an item without a handle by its whole surface, as does a pen that the browser doesn't scroll with. A finger on it scrolls instead, so give the items of a list that is used by touch a handle. A static `mx-list-item` without a handle becomes a tab stop in the sortable list only.

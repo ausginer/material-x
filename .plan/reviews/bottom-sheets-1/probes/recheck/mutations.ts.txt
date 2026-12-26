@@ -1,0 +1,48 @@
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync, copyFileSync, rmSync } from 'node:fs';
+const px = "<worktree>/packages/material-x", S = "<scratch>";
+const UH = px + '/src/bottom-sheet/hooks/useHeights.ts', DE = px + '/src/core/utils/useDialogEvents.ts';
+const uh = readFileSync(UH, 'utf8'), de = readFileSync(DE, 'utf8');
+const rep = (s: string, pairs: [string, string][]) => { for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error('no single match: ' + a); s = s.replace(a, () => b); } return s; };
+const drag = 'tests/bottom-sheet/bottom-sheet-drag.browser';
+const ev = ['tests/bottom-sheet/bottom-sheet.browser', 'tests/dialog/dialog.browser'];
+const M: [string, string, string, string[]][] = [
+  ['control', UH, uh, [drag, ...ev]],
+  ['a mean that starts at 0', UH, rep(uh, [
+    ['      const moves: Array<', '      let mean = 0;\n      const moves: Array<'],
+    ['        moves.push({', '        const p = moves.at(-1);\n        if (p && drag.timeStamp > p.time) { const e = drag.timeStamp - p.time; mean += ((drag.y - p.y) / e - mean) * Math.min(1, e / SPEED_WINDOW); }\n        moves.push({'],
+    ['? (last.y - moves[0]!.y) / elapsed', '? mean'], ['isReleased && elapsed > 0 && drag', 'isReleased && drag']]), [drag]],
+  ['a mean that keeps the moves before the last 50 ms', UH, rep(uh, [['while (drag.timeStamp - moves[0]!.time > SPEED_WINDOW)', 'while (drag.timeStamp - moves[0]!.time > Infinity)']]), [drag]],
+  ['the place of a release read before its direction', UH, rep(uh, [['            speed >= -FLING_SPEED &&\n', '']]), [drag]],
+  ['an interrupted drag settles nothing', UH, rep(uh, [["outcome.type === 'canceled' && outcome.origin === 'interrupted'", 'false']]), [drag]],
+  ['an interrupted drag requests the close', UH, rep(uh, [['            isReleased &&\n            speed >=', '            speed >=']]), [drag]],
+  ['a hidden sheet settled by its place', UH, rep(uh, [['!dialog.checkVisibility()', 'false']]), [drag]],
+  ['a hidden sheet settled by its place at an interruption alone', UH, rep(uh, [['!dialog.checkVisibility()', '(isReleased && !dialog.checkVisibility())']]), [drag]],
+  ['one move with no check', UH, rep(uh, [['isReleased && elapsed > 0 &&', 'isReleased &&']]), [drag]],
+  ['a speed that outlasts a rest', UH, rep(uh, [[' && drag.timeStamp - last.time <= REST', '']]), [drag]],
+  ['the speed at 0', UH, rep(uh, [['? (last.y - moves[0]!.y) / elapsed', '? 0']]), [drag]],
+  ['the host fires cancel for any cancel', DE, rep(de, [['      event.target === dialog &&\n', '']]), ev],
+  ['the host fires close for any close', DE, rep(de, [['if (target === dialog)', 'if (target)']]), ev],
+];
+const strip = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '');
+const run = (engine: string, files: string[], extra: string[]) => {
+  const project = engine === 'chromium' ? 'browser' : 'browser/' + engine;
+  const r = spawnSync('aube', ['exec', 'vitest', 'run', '-c', 'vitest.config.ts', ...files, '--project', project, ...extra], { cwd: px, env: { ...process.env, MX_TEST_ENGINES: engine }, encoding: 'utf8', maxBuffer: 1 << 28 });
+  return strip(r.stdout + r.stderr);
+};
+const out = S + '/mut.txt'; writeFileSync(out, '');
+rmSync(px + '/tests/bottom-sheet/edges.browser.test.ts', { force: true });
+for (const engine of ['firefox', 'webkit', 'chromium']) {
+  for (const f of ['recheck', 'edges', 'flick']) copyFileSync(S + '/' + f + '.browser.test.ts', px + '/tests/bottom-sheet/' + f + '.browser.test.ts');
+  if (engine !== 'chromium') writeFileSync(S + '/probes-' + engine + '.txt', run(engine, ['tests/bottom-sheet/recheck', 'tests/bottom-sheet/edges', 'tests/bottom-sheet/flick'], ['--reporter=default', '--silent=false']));
+  for (const f of ['recheck', 'edges', 'flick']) rmSync(px + '/tests/bottom-sheet/' + f + '.browser.test.ts');
+  for (const [name, path, text, files] of M) {
+    writeFileSync(path, text);
+    let t = ''; try { t = run(engine, files, []); } finally { writeFileSync(UH, uh); writeFileSync(DE, de); }
+    writeFileSync(S + '/mut-' + engine + '-' + name.replaceAll(' ', '-') + '.txt', t);
+    const fails = [...new Set(t.split('\n').filter((l) => / FAIL /.test(l)).map((l) => l.replace(/^.*?tests\//, '')))];
+    appendFileSync(out, '\n## ' + engine + ': ' + name + '\n' + (t.match(/^ +Tests .*$/m)?.[0].trim() ?? 'NO TOTAL') + '\n' + fails.map((l) => '  - ' + l + '\n').join(''));
+  }
+}
+appendFileSync(out, '\nDONE\n');

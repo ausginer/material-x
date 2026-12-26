@@ -1,0 +1,19 @@
+$ node .plan/bottom-sheets-1/probes/exit.ts
+chromium 158.0.8127.18
+  supports: overlay true, transition-behavior true
+  enter: 800, 788, 759, 722, 684, 648, 617, 590, 569, 552, 540, 531, 525, 521, 519, 518, 518, 518, 518, 519, 519, 520, 521, 521, 522, 522, 522, 522, 522, 522, 522, 522
+  modal sheet: display flex, transitions [display, overlay, translate], frames 522, 522, 534, 563, 600, 638, 674, 705, 732, 753, 770, 782, 791, 797, 800, 803, 804, 804, 804, 804, 803, 803, 802, 801, 801, 800, no box at 420ms
+  standard sheet: display flex, transitions [display, overlay, translate], frames 442, 458, 495, 542, 591, 637, 678, 712, 740, 761, 777, 788, 796, 801, 804, 805, 805, 805, 805, 804, 803, 803, 802, 801, 800, no box at 411ms
+  mx-dialog: display flex, transitions [display, opacity, overlay], frames 1.00, 0.72, 0.39, 0.19, 0.08, 0.04, 0.02, 0.01, 0.00, no box at 146ms
+firefox 159.0
+  supports: overlay false, transition-behavior true
+  enter: 800, 800, 784, 754, 718, 679, 644, 612, 588, 566, 550, 539, 530, 525, 521, 519, 518, 518, 518, 518, 519, 520, 520, 521, 521, 522, 522, 522, 522, 522, 522, 522, 522
+  modal sheet: display none, transitions [], frames no box at 0ms
+  standard sheet: display none, transitions [], frames no box at 0ms
+  mx-dialog: display none, transitions [], frames no box at 0ms
+webkit 27.2
+  supports: overlay false, transition-behavior true
+  enter: 800, 704, 645, 629, 602, 578, 560, 546, 536, 529, 524, 521, 519, 518, 518, 518, 518, 519, 519, 520, 521, 521, 522, 522, 522, 522, 522, 522, 522
+  modal sheet: display none, transitions [], frames no box at 11ms
+  standard sheet: display none, transitions [], frames no box at 15ms
+  mx-dialog: display none, transitions [], frames no box at 15ms
