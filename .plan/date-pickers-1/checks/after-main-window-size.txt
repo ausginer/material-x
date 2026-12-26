@@ -1,0 +1,28 @@
+$ node .plan/date-pickers-1/probes/after-main/window-size.ts, one engine at a time, 2026-12-26
+chromium 158.0.8127.18
+  media new: 412 to 871: beside; 871 to 412: above
+  media again: 412 to 871: beside; 871 to 412: above
+  media shut: 412 to 871: beside; 871 to 412: above
+  media open: 412 to 871: beside; 871 to 412: above
+  query new: 412 to 871: beside; 871 to 412: above
+  query again: 412 to 871: beside; 871 to 412: above
+  query shut: 412 to 871: beside; 871 to 412: above
+  query open: 412 to 871: beside; 871 to 412: above
+firefox 159.0
+  media new: 412 to 871: beside; 871 to 412: above
+  media again: 412 to 871: above WRONG, late: beside; 871 to 412: beside WRONG, late: above
+  media shut: 412 to 871: beside; 871 to 412: above
+  media open: 412 to 871: beside; 871 to 412: above
+  query new: 412 to 871: beside; 871 to 412: above
+  query again: 412 to 871: beside; 871 to 412: above
+  query shut: 412 to 871: beside; 871 to 412: above
+  query open: 412 to 871: beside; 871 to 412: above
+webkit 27.2
+  media new: 412 to 871: above WRONG, late: beside; 871 to 412: beside WRONG, late: above
+  media again: 412 to 871: above WRONG, late: beside; 871 to 412: beside WRONG, late: above
+  media shut: 412 to 871: beside; 871 to 412: above
+  media open: 412 to 871: beside; 871 to 412: above
+  query new: 412 to 871: beside; 871 to 412: above
+  query again: 412 to 871: beside; 871 to 412: above
+  query shut: 412 to 871: beside; 871 to 412: above
+  query open: 412 to 871: beside; 871 to 412: above

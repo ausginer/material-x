@@ -10,6 +10,8 @@
 
 **Amended a fourth time 2026-12-26 by the architect,** on the owner's answer to Q5: (a), with two limits of his ([_The owner's answers_](#the-owners-answers)). #1148's unit gives the text fields the attribute ([`repo:RD-253`](https://github.com/ausginer/material-x/blob/a5f720f9d74c219f47830e94a36ea6d0332c62d6/.plan/decisions/RD-253.md)), and `RD-218`'s amendment of that day has the property. The row DP-47 is new, and unit 1 waits for #1148. No question is open.
 
+**Amended a fifth time 2026-12-26 by the architect,** on the coordinator's task to bring the plan up to `main`, with `main` at `e07b9e516` merged into the branch. [_What `main` changed_](#what-main-changed-by-2026-12-26) lists it, with what the plan said before. The owner's choices stand. **Unit 1 waits for #1155 alone, and unit 2 for unit 1 and #1144.** The dialogs now fade out in every browser, the rows DP-48 to DP-55 are new, and each unit writes the site's page. No question is open.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -19,6 +21,7 @@
   - The page can choose with `layout="docked"` or `layout="modal"`.
 - **A date dialog,** `mx-modal-date-picker`, which the page opens. The user swipes through months, picks a year from a grid, or presses the edit icon and types the date.
 - **A range dialog,** `mx-modal-date-range-picker`. The user presses the first and the last day in months that scroll, over the whole window on a phone, or types both dates.
+- **A dialog fades out when it closes,** in every browser. In the prototypes it vanished at once in Firefox and Safari.
 - **Dates are `Temporal.PlainDate`,** and a `Date` isn't accepted. The day that the user presses is the day that the page and the server get, in every time zone.
 - **The calendar is the language's:** the names, the digits, the order of day and month, the first day of the week, and the Persian or Buddhist calendar where the language uses it.
 - **The browser floor is Safari 27.3,** Chrome 144 and Firefox 139. In an earlier browser the pickers don't work, and the rest of the package does.
@@ -74,6 +77,7 @@ picker.addEventListener('change', () => {
 18. **Long actions** ([probe](probes/after-p2/actions.ts), [output](checks/after-p2-actions-chromium.txt)): beside the calendar, German and Russian texts stand one above the other, and both are inside the dialog from 280px of height, with the confirm action above too. In the docked calendar, _Löschen_, _Abbrechen_ and _Übernehmen_ need 316 to 320 of its 336px, so longer texts don't fit in one row there.
 19. **The range picker's input view** (the same probe) is in the middle of the window in P2. At 412 by 780, _OK_ ends at 530.
 20. **The size with P2** ([record](prototype-p2.md#readings)): the field is 22.45 kB in Brotli, the one-date dialog 19.56 and the range dialog 19.68.
+21. **The low layout after a change of the window** ([probe](probes/after-main/window-size.ts), [output](checks/after-main-window-size.txt)), on 2026-12-26. P2 finds the low layout by an `@media` in the shadow tree's stylesheet. When no picker is in the page while the window changes, **WebKit draws a new picker, and one that is connected again, in the layout of the old window,** and Firefox the one that is connected again. The bottom sheet has the same reading for a width (`repo:RD-197` property 11). A class that the script sets from a `MediaQueryList`, read at each opening and followed while the element is connected, is right in every case in the three engines. So is a picker that is in the page when the window changes, with either form.
 
 ## Tokens and literals
 
@@ -90,7 +94,7 @@ picker.addEventListener('change', () => {
 | Input view | 24 at the sides; one field, or two side by side for a range |
 | Scrim | `mx-dialog`'s |
 
-A day takes presses in its whole cell, 48 by 48 where the drawn state layer is 40, and lower in a low window (`RD-218` property 17). The dialogs' fade is `mx-dialog`'s and the docked calendar's entry is the menu's (`RD-218` property 9). Under `prefers-reduced-motion: reduce`, a step between months takes no time (`RD-148`). In forced colours, the container, the selected day, today and the range each keep an edge or a system colour that tells them apart.
+A day takes presses in its whole cell, 48 by 48 where the drawn state layer is 40, and lower in a low window (`RD-218` property 17). The dialogs' fade is `mx-dialog`'s, in both directions, with the scrim's of `core/styles/dialog-layer`, and the docked calendar's entry is the menu's (`RD-218` property 9). Under `prefers-reduced-motion: reduce`, a step between months takes no time (`RD-148`). In forced colours, the container, the selected day, today and the range each keep an edge or a system colour that tells them apart.
 
 ## Design
 
@@ -100,18 +104,39 @@ A day takes presses in its whole cell, 48 by 48 where the drawn state layer is 4
 - **Shared, and not public:** the month's template part, included with `<!--#include "path"-->` (`RD-208`), and hooks in `src/date-picker/hooks/` (`RD-205`): the month grid with its keys and focus, the elements that move in a scroll container, the locale's formats, and the reading of a typed date. The names are the implementer's.
 - **`Temporal`'s converter** for the attributes is material-x's, and core's types widen for it (`RD-217` property 6).
 - `useRovingTabindex` isn't used: its items are on one axis, and the grid's next day may be in a month that has no element yet.
+- **From `main`, used as they are:** `useDialogLayer`, `useDialogEvents` and the layer's styles (`core/styles/dialog-layer`) for the two dialogs; `useImplicitSubmission` (#1144) for the field; and what the text field uses for its state after a page is restored, for a text typed before the upgrade, for its slots and for its description. `focusDialog` isn't used, because a picker focuses a day or its text field.
+
+### Traps in the shared parts
+
+- **The layer needs the `<dialog>` to have a `display` and a fixed position in every state,** because the closed dialog is still drawn during the fade. P2's styles give it a `display` only while it is open, and end it with a transition of `display` and `overlay`, which Firefox and WebKit don't run.
+- **The content stays as it was until the fade has ended.** Code that resets the view or the selection at `close` would show in it. The next opening draws them.
+- **`showModal()` throws while another popover opens or closes.** The field opens its dialog from its docked calendar, so it does that after `hidePopover()` has returned, and not in the calendar's `beforetoggle`.
+- **The browser returns the focus inside the close, before the dialog's `close` event.** So a field that ends its state `open` at that event ends it too late (`RD-218` property 9).
+- **A popover that leaves the document fires no `beforetoggle`.** `mx-select` reads its own at the disconnection for that reason.
+- **The low layout doesn't come from an `@media` in the shadow tree** (reading 21). The size of a day may still come from `100dvh`, which follows the window in every case.
+
+### The field gives its dialog a selection in progress
+
+`RD-218` property 16 needs it, and no public member has it. P2 used a map that `useDateDialog` exports. **Settled 2026-12-26:** it is a typed `ChildContext` of the dialog's, with one action that opens the dialog with a selection and a day (`repo:RD-204` properties 6, 7 and 10). The field knows its dialog from its template, so it asks the link directly, as `mx-sortable-list` asks an item for its handle, and needs no `useChildren`. The token is in a module that isn't an entry.
 
 ### What the owner's review changes here
 
-The production code starts after #900's units 1 to 7, so it is written to `RD-203` to `RD-209` from its first line: `useFocusVisible`, no `internals` of another element, hooks in files, no alias, `observedAttributes` with `useAttributes`, included parts and `just lint`.
+#900 is on `main`, so the code is written to `RD-203` to `RD-209` from its first line, and `just lint` checks most of it:
+
+- **`RD-203`:** the field's root delegates focus, so the field has the state `focus-visible` and documents it. The dialogs' roots don't.
+- **`RD-204`:** no `internals` of another element, and the link above.
+- **`RD-205`:** hooks in files, each with its state. P2's constructor of the field has about 600 lines, and becomes hooks for the text, the docked calendar, the dialog and the layout.
+- **`RD-206`:** an element of the template has one name, its private field.
+- **`RD-207`:** a change of the host's own `lang` comes through `observedAttributes` and `useAttributes`, and `lang` is documented with `@attr`. P2's two `MutationObserver`s go.
+- **`RD-208`:** `month.tpl.html` and the notched outline are included with `<!--#include "path"-->`.
 
 ### Shared with the time pickers (#939)
 
-**Updated 2026-12-22,** after the time pickers' plan followed this one. Read at `086df7ec3` on `material-x/time-pickers-1`, with its decision `repo:RD-219`. This section held the first draft of that plan, which differed in the language, the texts of the actions, the dialog's answer and `mode`.
+**Read again 2026-12-26,** at `271bc8f3d` on `proto/time-pickers-1`, with its decision `repo:RD-219`, whose production hasn't started.
 
 **The two families agree** on `Temporal` values (`RD-217`), the nearest `lang` and the changes of it that they follow, the slots `confirm` and `cancel`, the attributes `inputlabel` and `pickerlabel`, the value that OK changes with `change`, a `mode` that the user's switch doesn't write, a `<dialog>` of their own, and the name `mx-modal-…-picker`. **One thing differs:** the time dialog sets `returnValue` to `confirm` at OK, so that a page tells an OK on an unchanged time from a dismissal. In the date dialogs, the host's `cancel` event tells the two apart.
 
-What both could share in code is the dialog with its header, its switch and its actions. The family that is implemented second extracts it, when it has two users.
+What both could share in code is the dialog with its header, its switch and its actions. The family that is implemented second extracts it, when it has two users. The dialog's layer, its events and Enter's submission are shared already, on `main` or in #1144.
 
 ## Prototype P1
 
@@ -182,7 +207,7 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-1 | `RD-217` 1, 3 | A pressed day gives a `PlainDate` with the ISO calendar, also with `lang="fa"` and after a value in another calendar | Return the drawn calendar's date |
 | DP-2 | `RD-217` 1 | The declarations refuse a `Date` for each date property (declaration row) | Widen a property's type |
 | DP-3 | `RD-217` 2 | `value`, `min` and `max` attributes read ISO text, and `2025-02-30` reads as `null` | Read with the overflow constrained, or let it throw |
-| DP-4 | `RD-217` 5 | Each entry and `complete` import in Node with `globalThis.Temporal` deleted (Node row) | Read `Temporal` in a module's body |
+| DP-4 | `RD-217` 5 | In a page whose `globalThis.Temporal` is deleted before the import, each entry's module runs without an error and defines its element. The row is in a file of its own | Read `Temporal` in a module's body |
 | DP-5 | `RD-218` 2 | A pressed day followed by Escape, the cancel action or a press outside leaves the value and fires no `change` | Write the value on the press |
 | DP-6 | `RD-218` 2, 4 | The form submits the ISO date. A reset returns to the attribute. A restored form has the user's date | Submit the field's text |
 | DP-7 | `RD-218` 3 | A disabled day takes focus, is announced as disabled, and neither a press nor Enter selects it. A range may contain it | Skip the day in the keys, or select it |
@@ -191,14 +216,14 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-10 | `RD-218` 5 | `fa` draws the Persian month, `fa-u-ca-gregory` the Gregorian one, and the Hebrew calendar's year of 13 months lists 13 | Draw 12 months, or the ISO calendar |
 | DP-11 | `RD-218` 5 | The week starts on Sunday in `en-US`, on Monday in `de` and on Saturday in `fa` | Fix the first day |
 | DP-12 | `RD-218` 6 | Each form of its list gives the same date, in `en-US`, `en-GB` and `fa` | Read one order, one separator, or ASCII digits alone |
-| DP-13 | `RD-218` 7 | The hint is `MM/DD/YYYY` in `en-US` and `TT.MM.JJJJ` in `de`, and slotted text replaces it | Remove the hint |
+| DP-13 | `RD-218` 7 | The hint is `MM/DD/YYYY` in `en-US` and `TT.MM.JJJJ` in `de`, and slotted text replaces it. An empty slot that a wrapper forwards into `support` doesn't | Remove the hint, or leave it to the slot's own fallback |
 | DP-14 | `RD-218` 10 | Five presses on _next_ without a wait end five months on, in both directions | Compute the target from the scroll position |
 | DP-15 | `RD-218` 10 | A scroll by the wheel changes the month, its name and the day that has the tab stop. The other elements aren't in the accessibility tree | Leave them exposed |
 | DP-16 | `RD-218` 11 | Each key of its list, from the last day of a month, in left-to-right and right-to-left. PageDown from 31 January ends on 28 February | Remove a key's case, or ignore the direction |
 | DP-17 | `RD-218` 11 | The grid's roles, names, `aria-selected` and `aria-current`, and no axe finding | Remove each |
 | DP-18 | `RD-218` 9 | In a window of 900 by 700: a mouse press on the field and on its label opens the docked calendar and keeps focus in the field. A touch on either opens nothing, and closes a calendar that the icon opened. The icon opens it by both, with focus in the calendar. Tab to the field doesn't open | Open on focus, or read the pointer from `click` |
 | DP-19 | `RD-218` 9 | After each close from inside the docked calendar and from the field's dialog, focus is on the calendar icon. After focus left the element, it stays where it went | Leave the return to the browser |
-| DP-20 | `RD-218` 9 | The dialogs' `cancel`, `change` and `close`, their order, and a prevented `cancel` | Close without `cancel`, or fire `change` after `close` |
+| DP-20 | `RD-218` 9 | The dialogs' `cancel`, `change` and `close`, their order, and a prevented `cancel`, for Escape, the cancel action, a press on the scrim and `requestClose()`. `open` is `false` when `close` fires | Close without `cancel`, or fire `change` after `close` |
 | DP-21 | `RD-218` 9 | Confirm in the input view with a wrong date stays open, focuses the field, and announces the `error` text. A correct date then closes | Close, or keep the error |
 | DP-22 | `RD-218` 9 | The switch keeps the selection both ways, and the next opening starts from `mode` | Clear the selection |
 | DP-23 | `RD-218` 13 | The range's presses: forward, backward, the same day, and a third press | Swap the ends of a backward press |
@@ -219,13 +244,23 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-38 | `RD-217` 9 | A write of the date that the picker already has leaves alone a half-typed text, an unreadable text, a selection in progress, the caret and the focus, and no event fires. In the field and in both dialogs | The setter without the comparison |
 | DP-39 | `RD-217` 9 | A write of another date replaces the user's, also when the page wrote the same date before | Compare with the page's last write |
 | DP-40 | `RD-217` 10 | ISO text written to `value`, `min`, `max`, `start` and `end` gives the `PlainDate`, and a text that isn't a date gives `null` and doesn't throw. The declarations take a string and give `Temporal.PlainDate \| null` (declaration row) | Set the text as it is |
-| DP-41 | `RD-218` 4 | An Enter with `isComposing`, and one with `keyCode` 229, reads no text in the field, submits nothing, and confirms nothing in a dialog's text field | Read `key` alone |
+| DP-41 | `RD-218` 4 | An Enter that only ends a word of an input method, with `isComposing` or with `keyCode` 229 and no `keypress`, reads no text in the field, submits nothing, and confirms nothing in a dialog's text field | Act on the `keydown` and read `key` alone |
 | DP-42 | `RD-218` 4 | A date that the user typed in a prerendered field before the script ran is the field's text and value after the upgrade | Build the field from its attribute |
 | DP-43 | `RD-218` 4 | In a form with an `mx-button`, a typed date and Enter with no calendar open: `change`, and then one `submit` by the button, whose form data has the typed date in ISO. A second Enter submits again and fires no `change`. The same in a field that is modal, with the date typed by the keyboard | Leave the hook out, or read the text after the submission |
 | DP-44 | `RD-218` 9 | In the same form, with the docked calendar opened by a mouse press on the field: the first Enter fires `change`, closes the calendar, leaves the focus in the field and submits nothing. The second submits once. The same with a text that isn't a date | Leave the first key's default |
 | DP-45 | `RD-218` 9 | Enter on a day of the docked calendar, on a day of the field's dialog and in its text field makes the date the field's and submits nothing, and the calendar stays closed | Leave the key's default, which presses the calendar icon |
 | DP-46 | `RD-218` 9 | `mx-modal-date-picker` inside a form and outside it, opened by a script while a native text field of that form has the focus: Enter in the dialog's text field is _OK_, the focus returns to the form's text field, and the form isn't submitted | Leave the key's default |
 | DP-47 | `RD-218` 9 | In the input view of the one-date dialog, and in both text fields of the range dialog, the native field has `enterkeyhint="done"`. The native field of `mx-date-picker` has none | Leave the hint out of a dialog, or set it on the field |
+| DP-48 | `RD-218` 9 | After `close()`, Escape, the confirm action and a press on the scrim, the dialog and its scrim are drawn in frames with an opacity between 0 and 1. In those frames `open` is `false`, `close` has fired, a press reaches the page, and nothing in the dialog has the focus. After them the dialog has no box. An `mx-snackbar` that was opened over the dialog is drawn over it in those frames | End the dialog's drawing with a transition of `display` and `overlay` alone |
+| DP-49 | `RD-218` 9 | An open dialog with a day selected, or an element around it, is removed: `open` is `false`, the dialog has no box, and the host fires one `close` and no `cancel` or `change`. Connected again, it is closed, and it opens with the value's day. After a `moveBefore()` that keeps the dialog shown, it is open with its selection, and nothing fires | Leave out what the layer's hook does at a disconnection |
+| DP-50 | `RD-218` 9 | `showModal()` in the `beforetoggle` of another popover throws an `InvalidStateError` and the dialog is closed, and in its `toggle` it opens. `--md-sys-color-scrim` on the host colors the scrim | Draw the dialog's state before the layer shows, or give the scrim the `<dialog>`'s backdrop |
+| DP-51 | `RD-218` 17 | A dialog is opened at 412 by 780, closed and removed, and the window becomes 871 by 361: a new dialog, and the first one connected again, each open with the header beside the calendar. The same from 871 by 361 to 412 by 780, with the header above (spec row) | Find the low layout by an `@media` in the shadow tree |
+| DP-52 | `RD-218` 9 | The field has the state `open` while its docked calendar is open and while its dialog is, and not after each close. With an `mx-tooltip` around the field, no tooltip shows while either is open, and after Escape in each it shows as it does around `mx-select` | End the state at the dialog's `close` event, or start it after the focus has moved |
+| DP-53 | `RD-218` 4 | The native field's description is the hint, or the `support` slot's text, and then the text of an `mx-tooltip` around the field. The host's `aria-describedby` gives the page's text alone, and after its removal the others are back | Leave out the tooltip's value, or write the page's list beside the own one |
+| DP-54 | `RD-218` 9 | A field is removed with its docked calendar open and a day selected: no event fires. Connected again, the icon has `aria-expanded="false"`, the field has no state `open`, and one press on the icon opens the calendar with the value's day | Set them at the calendar's `beforetoggle` alone |
+| DP-55 | `RD-218` 8 | The `clear` action has no box without content in the slot, also when a wrapper forwards an empty slot into it, and has one with content | Count each assigned node |
+
+**Engines** (`repo:RD-248`). The rows name no engine but where one alone has what they need, as Chromium's `moveBefore()` in DP-49. The implementer runs the unit's rows and their witnesses in Chromium, and the pull request's `verify` does the same. The feature proof runs the unit's files in Chromium, Firefox and WebKit. **Three witnesses fail in another engine and not in Chromium,** so the implementer runs them there: DP-18's `click` in WebKit, DP-48 in Firefox and WebKit, and DP-51 in WebKit, and for a dialog that is connected again in Firefox too.
 
 **Visual contracts and visual rows:** each part's tokens against the three sets, in light and dark; the states of the page's figure, for an unselected, today's, selected and in-range day and for a year; the docked calendar with a month of four, five and six weeks; its lists; both dialogs in both modes; the one-date dialog with its header beside the calendar; the range in both layouts; right-to-left; and forced colours.
 
@@ -233,27 +268,48 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 
 ## Work
 
-**Production starts when #682 and #883 are on `main`,** as the coordinator ordered. #900 is there. Each unit has its own branch, pull request and feature proof, because focus, popovers, scrolling and forms differ between engines. The units go one after the other, in this order:
+**The production is three units,** each with its own branch, pull request and feature proof, because focus, popovers, scrolling and forms differ between engines. They go one after the other:
 
-1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view and the low window. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41, DP-46 and DP-47. **It starts after #1148's unit is on `main`,** which passes `enterkeyhint` to the text field's native field.
-2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34 and DP-42 to DP-45. **It starts after #1135's unit is on `main`,** which gives core the hook for Enter.
+| Unit | What a user of the package can do after it | Waits for |
+| --- | --- | --- |
+| 1. The one-date dialog | Open a dialog that asks for one date, from any page and in any window. A field that shows the date is still the page's own | #1155 |
+| 2. The field | Put a date field into a form, as a text field | Unit 1 and #1144 |
+| 3. The range dialog | Ask for a first and a last date | Unit 1. It can go before unit 2 if the owner wants it |
+
+1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view, the low window and the layer. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41 and DP-46 to DP-51. **It starts after #1155 is on `main`** (#1148's unit), which passes `enterkeyhint` to the text field's native field. It needs nothing of #1144, because a dialog submits no form.
+2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34, DP-42 to DP-45 and DP-52 to DP-55. **It starts after #1144 is on `main`** (#1135's unit), which gives core the hook for Enter. DP-13 and DP-55 need #1138's reading of a forwarded slot. If that isn't on `main` when the unit starts, the unit returns those two cases and doesn't write its own.
 3. **The range dialog,** with the vertical months and the two fields. Its rows: DP-23 and DP-24.
 
-**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, DP-47 for both, and DP-20 to DP-22, DP-35, DP-36 and DP-46 for the range.
+**A row of unit 1 whose property another element has too is owed again in that element's unit, for that element,** where the element has code of its own for it. DP-1 to DP-5, DP-7, DP-9, DP-16, DP-17, DP-25 and DP-38 to DP-41 are such rows for both later units, DP-32 for the field, DP-47 for both, and DP-20 to DP-22, DP-35, DP-36, DP-46 and DP-48 to DP-50 for the range. DP-51 is unit 1's alone, because the range has no low layout, and `layout` of the field reads its window by script.
 
 **The owner looks at the keyboard's Enter key on his Android phone,** in Firefox and in Brave, when unit 1's dialog can be tried. Nobody has seen the key yet, and an emulator has no such keyboard. The coordinator's entry for his check of unit 1 has these steps:
 
 - **In the dialog,** press the edit icon. The key shows a tick or the word _Done_, and a press on it is _OK_.
 - **The same with the phone on its side,** where the keyboard covers _OK_.
 - **In a field in the page,** the key looks as in any other text field.
+- **In Firefox,** close the dialog by _Cancel_ and by a press outside. It fades out, where P2's vanished.
 
-**The branch.** Unit 1 continues on `material-x/date-pickers-1`, which has this plan's first version. It merges `main` and takes `.plan/` from `proto/date-pickers-1`: this directory, `RD-217` and `RD-218`. The prototype's code isn't merged. It is a source to take from, and `proto/date-pickers-1` stays.
+**The branch.** Unit 1 goes on on `material-x/date-pickers-1`. On 2026-12-26 it took `proto/date-pickers-1` whole, with the prototype's code, and then `main`. **Its package doesn't build there until the unit's first step** ([below](#the-prototypes-code-on-main)). Unit 1's pull request has only `mx-modal-date-picker` and what it uses: the unit takes the field, the range dialog and their lines in the package's lists out again. The later units take them from `proto/date-pickers-1`, which stays as it is, and start their branches from `main`.
 
-**What the prototype's code doesn't meet,** besides the rows:
+### The prototype's code on `main`
 
-- **It is older than #900.** `main` includes a shared template by `<!--#include "path"-->` (`RD-208`) where P2 uses `definePart`, and has `RD-203` to `RD-209` in force. The repository's lint reports most of it.
-- **The field opens its dialog with a selection in progress** through a map that `useDateDialog` exports (P2's `dateDialogs`). The need stands, and it isn't public. The implementer finds the way that `RD-203` and `RD-204` allow, and returns to the architect if there is none.
-- **Left out of both prototypes:** visual rows, forced colors, the documentation, the date after a page is restored (DP-6), an edit before the upgrade (DP-42), and `RD-217` properties 9 and 10.
+**Sources that no longer build,** read on 2026-12-26 after the merge. They are named here and not repaired. `just build-lib` of `packages/material-x` stops at them, and `just typecheck` has the errors of the first two rows and no others:
+
+| Source | What `main` no longer has |
+| --- | --- |
+| `date-picker.ts`, `modal-date-picker.ts`, `modal-date-range-picker.ts`, `hooks/useMonthGrid.ts` | `@ydinjs/core/parts.js` with `withParts` and `definePart` |
+| `date-picker.ts` | `core/animations/notched-outline/notched-outline.ts`, which is a template now |
+| `date-picker.tpl.html`, `modal-date-picker.tpl.html`, `modal-date-range-picker.tpl.html` | The placeholders `<!--#month-->` and `<!--#notched-outline-->` |
+
+`oxlint` reports 22 more errors in `src/date-picker/`, by the rules that check `RD-204` to `RD-207`. The changes in `packages/core` and the lines in the package's lists build. In a worktree that built core before the merge, an old `packages/core/parts.js` hides the first errors until core is built again.
+
+**What else the prototype's code doesn't meet,** besides the rows:
+
+- **`RD-203` to `RD-209`** ([above](#what-the-owners-review-changes-here)), and the [link](#the-field-gives-its-dialog-a-selection-in-progress) to the dialog.
+- **The dialog's events.** P2 passes on each `cancel` and `close` that reaches the `<dialog>`, also one that bubbles from an element inside it. `useDialogEvents` passes on the dialog's own.
+- **Enter.** P2 acts on the `keydown` of each Enter, also an input method's, and leaves its default.
+- **Its closing, its low layout** and the missing state `open`, as [the traps](#traps-in-the-shared-parts) say.
+- **Left out of both prototypes:** visual rows, forced colors, the documentation, the date after a page is restored (DP-6), an edit before the upgrade (DP-42), and `RD-217` properties 9 and 10. The description, the site's page and `requestClose()` came after them.
 - **The range draws at most six months,** so a full-screen window higher than about 1650px has empty room at its end. The unit gives it months for a window of 2200px, or reports what they cost.
 
 Each unit adds its MDX page, which states the floor and the `tsconfig` library, shows the conversion from a `Date` with its time zone, and lists the texts that the page gives. Each page also has `RD-217` property 9's two React forms and its note on server rendering, and says that the texts of the actions are short, because longer ones stand one above the other. The field's page also:
@@ -263,19 +319,86 @@ Each unit adds its MDX page, which states the floor and the `tsconfig` library, 
 - says what empties a text that isn't a date: the form's reset and the `clear` action, and not `value = null`;
 - names `RD-218`'s known limits.
 
-Each updates `architecture.md`'s list of categories. The field's page says what Enter does in a form, with a calendar open and without one. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5.
+Each dialog's page also says the layer's two limits (DP-50), and that a page which needs the focus back closes the dialog before it removes it. `lang`, the states and `requestClose()` are in the JSDoc.
 
-**Size:** the unit reports each entry's Brotli size beside P2's (reading 20). There is no ceiling before the package's first publication (`repo:RD-24`).
+The field's page says what Enter does in a form, with a calendar open and without one.
+
+### The site's page
+
+The first unit writes the page of _Date pickers_, `components/date-pickers`, because a component with an element has a page (`repo:RD-172`). The plan had missed it.
+
+- **Unit 1,** in `packages/site`: the entry in `src/components/elements.ts` and the import in `components-entry.ts`; `mx-modal-date-picker` in `OPENED_BY_SCRIPT` of `pages.ts`; and `src/components/content/date-pickers.ts`, with the dialog as the subject, a `value`, the texts of the slots, the token sets `md.comp.date-picker.modal` and `md.comp.date-input.modal`, and the notes on accessibility. The page's icon is in `icons.ts` already. The playground needs no code for it: _Show_ calls `showModal()`, and the dialog's own two actions close it.
+- **Its rows,** in `tests/rows/components.node.test.ts`: one page more, the page among those without _Variants_ and among those with _Show_, and `CC13`'s opening and closing, by the cancel and the confirm action (`repo:RD-172` property 7 as amended 2026-12-26). In `tests/rows/roadmap.node.test.ts`, the fixture's row reads _Date pickers: planned_, and takes a component that has no element yet.
+- **Unit 2** makes the field the page's subject, because it is what most visitors look for and it is drawn without a script. The page then has _Variants_ and no _Show_, so the unit takes the dialog out of the rows for _Show_ again, and adds `md.comp.date-picker.docked` and the field's notes. **Unit 3** adds the range dialog to the page's elements and texts.
+- **Trap:** the site's build writes each element's root into the page. What the field draws there is in the page's language, from its `lang`, and never the date of the build.
+
+### The lists that take the elements
+
+- **The package:** `files.json`, `package.json`, `react.ts`, `preflight-restore.css` and the README's _Components_. P2 has the lines of the first four for all three elements.
+- **Suites, for each element:** `axe`, `traits-baseline` with its snapshot, `private-properties`, `default-keywords`, `reduced-motion`, `core/hidden`, `forwarded-slots` when #1138 is on `main`, and the token packages in `support/visual-contracts.node.ts` with their row. `support/fonts/README.md` when an icon is new.
+- **For the field also:** `focusable.fixtures.ts`, `core/traits/focus-forwarding`, `core/utils/useFocusVisible`, `core/utils/useARIAReferences`, `fieldset-disabled`, `form-state-restore`, `entered-value`, `validatable`, `aria-own-value`, `slotted-content`, `custom-states-collected`, `tooltip/tooltip-description`, `first-paint`, `press-target` and `forced-colors`.
+
+Each suite's own list says whether an element belongs there, so this list can be incomplete.
+
+### Texts for the project's documents
+
+They go to `main` in a documentation unit of its own after each merge, and not in the units' pull requests ([one pull request per unit](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit)). The plan had them in the units.
+
+- **`architecture.md` §Components:** the two dialogs in the list of native containers, with the selected day or the text field as what an opening focuses (`RD-218` property 9), and among the components with the layer; `mx-date-picker` in the list of native controls, with its dialog in its shadow tree; the date in point 1 of what the user makes, and the three elements in point 3; and _"date pickers"_ in the list of what the package contains.
+- **`accessibility.md`,** a section _Date pickers_. _Fulfilled:_ the grid's roles, names, keys and one tab stop; disabled days that are announced; the dialog's name, focus and its return; the field's description with its format; reduced motion and forced colors. _Missing, `[Docs]`:_ the page gives every text, and the error's.
+- **`RD-125`,** property 2: the nearest `lang` as an exception (`RD-218` property 5). **`RD-90`,** property 3: the two dialogs' own `<dialog>` and the field's lists (`RD-218` properties 1 and 12). The architect writes both.
+
+**Each pull request opens with the label `record-baselines`,** because each has visual rows.
+
+**Size:** the unit reports each entry's Brotli size beside P2's (reading 20). The layer adds to the dialogs, and it wasn't measured here. There is no ceiling before the package's first publication (`repo:RD-24`).
 
 ## Safari
 
+**Read again 2026-12-26, and it holds.**
+
+- **`Temporal` is in Safari 27.3,** on macOS and iOS, the current release since 2026-12-14, by MDN's browser-compat-data 8.1.14. So Safari's users have it on the versions that the package supports, and nobody needs a polyfill.
 - **The gate isn't affected.** `verify` runs Playwright's engines, which all have `Temporal` (reading 2).
-- **The scheduled run in Safari itself** will show these components' rows red until GitHub's `macos-26` image has Safari 27.3. #787 and #869 wait for the same image. When the first unit merges, the architect adds its files to the finding that explains that run's failures, so nobody triages them again.
-- **The release waits for one passing run,** by `RD-217` property 7.
+- **The scheduled run in Safari itself** will show these components' rows red until GitHub's `macos-26` image has Safari 27.3. The image of 2026-12-15, the newest on 2026-12-26, still has 27.2. #787 and #869 wait for the same image. When the first unit merges, the architect adds its files to the finding that explains that run's failures, so nobody triages them again.
+- **The release waits for one passing run,** by `RD-217` property 7. No merge waits for it.
 
 ## Stopping boundary
 
-The plan is ready for production, and no unit starts before #682 and #883 are on `main`. An implementer stops and reports if an engine can't meet a property of `RD-218`, if a part needs a node added from script, or if a change to the text field's core changes `mx-text-field`.
+The plan is ready for production, and each unit starts when what the table in [_Work_](#work) names is on `main`. An implementer stops and reports if an engine can't meet a property of `RD-218`, if a part needs a node added from script, if a change to the text field's core changes `mx-text-field`, or if `useDialogLayer` doesn't do what a picker needs. The side sheets' unit (#937) and #944 change that hook too.
+
+## What `main` changed by 2026-12-26
+
+By the architect, with `main` at `e07b9e516` merged into the branch. The merge had no conflict. Each property, trap, row and unit was read against what had merged. What isn't listed asks nothing of the pickers.
+
+| What merged | For the pickers |
+| --- | --- |
+| The bottom sheets (#1097), with `useDialogLayer`, `useDialogEvents` and the layer's styles; [`RD-159`](../decisions/RD-159.md) property 6; #944 property 4 | `RD-218` property 9: the dialogs fade out in every browser from the first unit. DP-48 to DP-50, [the traps](#traps-in-the-shared-parts) |
+| `RD-197` property 11 and its reading of the window's width | Reading 21, `RD-218` properties 16 and 17, DP-51 |
+| The owner's review (#900): `RD-203` to `RD-209`, [`RD-230`](../decisions/RD-230.md) | [What it changes here](#what-the-owners-review-changes-here). The plan had read the decisions on a branch, and their merged text asks nothing else. The link to the dialog is settled |
+| [`RD-226`](../decisions/RD-226.md) and [`RD-228`](../decisions/RD-228.md) | The categories don't change. The date is `RD-228` property 1's, so the exception that the plan wanted in `architecture.md` isn't one |
+| [`RD-155`](../decisions/RD-155.md) property 18 and [`RD-223`](../decisions/RD-223.md) | The field's state `open` and a tooltip's text: DP-52 and DP-53 |
+| [`RD-248`](../decisions/RD-248.md), the engines | The paragraph _Engines_ after the rows |
+| The site's component pages ([`RD-172`](../decisions/RD-172.md), `RD-195`) | **Work that the plan missed:** [the site's page](#the-sites-page) and `RD-172`'s amendment |
+| [One pull request per unit](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) | [The documents' texts](#texts-for-the-projects-documents) leave the units |
+| Material's page and the three token sets | Nothing: neither changed since the plan |
+
+### The open pull requests
+
+Read on 2026-12-26.
+
+| Pull request | For the pickers |
+| --- | --- |
+| #1155, `enterkeyhint` (`RD-253`), at `9d5474607` | **Unit 1 waits for it.** The text fields pass the attribute as `RD-218` property 9 needs. The field in a page offers no `enterkeyhint`, and can get one later without a break |
+| #1144, Enter in a form (`RD-251`), at `1c4f8190c` | **Unit 2 waits for it.** `useImplicitSubmission` acts on the `keypress` of Enter, after every listener, and leaves alone one whose default was prevented, which is what property 9 needs with a calendar open. Its amendment of 2026-12-26 says which key press counts, and `RD-218` property 4 follows it |
+| #1146, American spelling | No wait. Its check reads the site's files, each MDX page and story, core's sources and the elements' JSDoc, and `lint` then fails on a British word. P2's sources have none. New text of the units is American, as this plan's new text is |
+| #1138, a slot that is forwarded empty | No wait for unit 1. DP-13 and DP-55 of unit 2 use it |
+| #1150, an `mx-dialog` that is moved or removed | No wait, and no shared file. Its hook is for a dialog without a layer |
+| #1157, `mx-fab-menu` | No wait since 2026-12-26. The pickers use nothing of it |
+| #937, the side sheets, and #938, the carousel, without a pull request | No wait. #937 changes `useDialogLayer` for its standard form, and the pickers use what is there |
+| #944, `mx-dialog` in the layer, not started | No wait. After unit 1, its property 4 holds for the one-date dialog |
+
+**#1157, #937, #938 and the pickers add to the same lists** of the package, its suites and the site, above all `files.json`, `package.json`, `react.ts`, `preflight-restore.css`, the traits' snapshot and the number of the site's pages. Whichever merges second merges `main` and adds its lines. #937 also changes the same item of `RD-172`.
+
+**What the plan said before the fifth amendment:** production waited for #682 and #883, the prototype's code wasn't merged, and the implementer was to find the way for the selection in progress or return. DP-4 was a Node row for each entry and `complete`, which can't run, because Node doesn't evaluate a module that defines a custom element. DP-13, DP-20 and DP-41 were shorter. Each unit changed `architecture.md`, and the first added the date's exception to its paragraph on controlled components. Reading 21, the traps, the engines, the lists, the site's page and this section didn't exist.
 
 ## The owner's questions
 
