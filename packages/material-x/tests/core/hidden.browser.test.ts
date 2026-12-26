@@ -1,6 +1,7 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
 import files from '../../files.json' with { type: 'json' };
 import BottomSheet from '../../src/bottom-sheet/bottom-sheet.ts';
+import ModalDatePicker from '../../src/date-picker/modal-date-picker.ts';
 import Dialog from '../../src/dialog/dialog.ts';
 import SearchView from '../../src/search/search-view.ts';
 import Snackbar from '../../src/snackbar/snackbar.ts';
@@ -49,6 +50,7 @@ async function create(
   if (
     element instanceof SearchView ||
     element instanceof Dialog ||
+    element instanceof ModalDatePicker ||
     element instanceof BottomSheet
   ) {
     element.showModal();

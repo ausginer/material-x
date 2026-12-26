@@ -22,6 +22,7 @@ import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
 import '../src/chip/suggestion-chip.ts';
+import '../src/date-picker/modal-date-picker.ts';
 import '../src/dialog/dialog.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/fab/fab.ts';
@@ -191,6 +192,12 @@ async function openSnackbar(element: HTMLElement): Promise<void> {
 /** Opens a dialog, which starts its fade. */
 async function openDialog(element: HTMLElement): Promise<void> {
   (element as HTMLElementTagNameMap['mx-dialog']).showModal();
+  await nextFrame();
+}
+
+/** Opens a date dialog, which starts its fade. */
+async function openDatePicker(element: HTMLElement): Promise<void> {
+  (element as HTMLElementTagNameMap['mx-modal-date-picker']).showModal();
   await nextFrame();
 }
 
@@ -426,6 +433,13 @@ const CASES: readonly Case[] = [
     act: openDialog,
     expects: 'opacity',
   })),
+  {
+    // The dialog and its scrim fade, and keep their time (`repo:RD-218`).
+    name: 'mx-modal-date-picker, opening',
+    mount: () => mount('<mx-modal-date-picker></mx-modal-date-picker>'),
+    act: openDatePicker,
+    expects: 'opacity',
+  },
   {
     // The sheet slides, and its scrim fades (`repo:RD-197` property 12).
     name: 'mx-bottom-sheet, opening',

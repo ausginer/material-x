@@ -150,6 +150,10 @@
  * always declare, unset so that no ancestor's value reaches them. */
 @layer {
   :host {
+    --_day-circle-size: initial;
+    --_day-color: initial;
+    --_day-state-color: initial;
+    --_day-state-layer: initial;
     --_day-state-opacity: initial;
   }
 }

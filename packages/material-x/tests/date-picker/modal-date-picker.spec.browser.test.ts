@@ -1,0 +1,587 @@
+/**
+ * `repo:RD-218`: `mx-modal-date-picker`'s visual contract against
+ * `md.comp.date-picker.modal` and `md.comp.date-input.modal`, and its
+ * geometry, DP-31, DP-32, DP-35, DP-36, DP-50's scrim and DP-51 of
+ * `.plan/date-pickers-1/date-pickers-plan.md`.
+ */
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import {
+  clickCentre,
+  expectedColor,
+  nextFrame,
+  paintedColor,
+  pixels,
+  resolveComputed,
+  srgb,
+} from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import {
+  createPicker,
+  dayOf,
+  deepActiveElement,
+  LOW,
+  nativeButton,
+  nativeInput,
+  open,
+  openPicker,
+  part,
+  PHONE,
+  shownDays,
+  type Picker,
+} from './modal-date-picker.fixtures.ts';
+
+const PAGE = 'https://m3.material.io/components/date-pickers';
+const DESKTOP = [900, 700] as const;
+
+/** Values that no token gives, each with where it comes from. */
+const LITERALS = {
+  day: {
+    value: 48,
+    source: `${PAGE}/specs, the modal date picker's measurements: a cell of 48dp`,
+    reviewed: '2026-12-26',
+    reason: 'the token of the date’s container gives the circle of 40dp',
+  },
+  disabledOpacity: {
+    value: 0.38,
+    source: 'repo:RD-218 property 3: 38% of the enabled day’s color',
+    reviewed: '2026-12-26',
+    reason: 'no token of the date pickers gives a disabled date',
+  },
+  scrimOpacity: {
+    value: 0.32,
+    source: 'repo:RD-159 property 6: the scrim of the dialog layer',
+    reviewed: '2026-12-26',
+    reason:
+      'no page of the spec copy states the scrim’s opacity, and no set of the store has one',
+  },
+} as const;
+
+const VALUE = { value: '2025-08-17' };
+/** August 2026 has six weeks in `en-US`. */
+const SIX_WEEKS = { value: '2026-08-12' };
+
+type Values = Readonly<Record<string, string | number>>;
+
+async function resolve(
+  tokens: readonly string[],
+  contract = 'date-picker.modal',
+): Promise<Values> {
+  const { values } = await commands.resolveTokenContract({
+    contract,
+    state: 'default',
+    tokens,
+  });
+
+  return values;
+}
+
+/** The tokens of a text, and what an element draws for them. */
+const TYPE = [
+  ['font', 'font-family'],
+  ['size', 'font-size'],
+  ['weight', 'font-weight'],
+  ['tracking', 'letter-spacing'],
+] as const;
+
+async function expectType(element: Element, prefix: string): Promise<void> {
+  const values = await resolve(TYPE.map(([name]) => `${prefix}.${name}`));
+  const style = getComputedStyle(element);
+
+  expect(TYPE.map(([, property]) => style.getPropertyValue(property))).toEqual(
+    TYPE.map(([name, property]) =>
+      resolveComputed(property, String(values[`${prefix}.${name}`])),
+    ),
+  );
+}
+
+/** A state layer as a fill of one color. */
+function layerOf(color: string | number, opacity: string | number): string {
+  const mixed = `color-mix(in srgb, ${color} calc(${opacity} * 100%), transparent)`;
+
+  return resolveComputed(
+    'background-image',
+    `linear-gradient(${mixed}, ${mixed})`,
+  );
+}
+
+const circleOf = (day: Element) => getComputedStyle(day, '::after');
+const boxOf = (element: Element) => element.getBoundingClientRect();
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  await page.viewport(1280, 720);
+});
+
+describe('mx-modal-date-picker container', () => {
+  it('should render the container’s color, shape, shadow and width', async () => {
+    const values = await resolve([
+      'container.color',
+      'container.shape',
+      'container.elevation',
+      'container.width',
+    ]);
+    const { dialog } = await openPicker({ window: DESKTOP });
+    const style = getComputedStyle(dialog);
+    const [, penumbra] = [
+      ...style.boxShadow.matchAll(/\) (-?[\d.]+)px (-?[\d.]+)px/gu),
+    ];
+
+    expect([
+      style.backgroundColor,
+      style.borderRadius,
+      style.width,
+      Number(penumbra![2]),
+    ]).toEqual([
+      resolveComputed('background-color', String(values['container.color'])),
+      resolveComputed('border-radius', String(values['container.shape'])),
+      String(values['container.width']),
+      // The penumbra is offset by 0.75px for each level.
+      Number(values['container.elevation']) * 0.75,
+    ]);
+  });
+
+  it('should be as wide as the date input’s container in the input view', async () => {
+    const values = await resolve(
+      ['input.container.width'],
+      'date-picker.modal.input',
+    );
+    const { dialog } = await openPicker({
+      attributes: { mode: 'input' },
+      window: DESKTOP,
+    });
+
+    expect(getComputedStyle(dialog).width).toBe(
+      values['input.container.width'],
+    );
+  });
+
+  it('should draw the header’s texts, height and divider', async () => {
+    const values = await resolve([
+      'header.container.height',
+      'header.headline.color',
+      'header.supporting-text.color',
+      'divider.color',
+    ]);
+    const picker = await openPicker({ attributes: VALUE, window: DESKTOP });
+    const headline = part(picker, '.headline');
+    const label = part(picker, '.label');
+
+    expect([
+      boxOf(part(picker, '.toolbar')).top - boxOf(picker.dialog).top,
+      paintedColor(headline, 'color'),
+      paintedColor(label, 'color'),
+      srgb(getComputedStyle(picker.dialog, '::before').backgroundColor),
+    ]).toEqual([
+      pixels(values['header.container.height']!),
+      expectedColor(values['header.headline.color']!),
+      expectedColor(values['header.supporting-text.color']!),
+      expectedColor(values['divider.color']!),
+    ]);
+    await expectType(headline, 'header.headline');
+    await expectType(label, 'header.supporting-text');
+  });
+
+  it('should draw the scrim in the page’s --md-sys-color-scrim at its opacity (DP-50)', async () => {
+    const picker = await createPicker();
+    picker.host.style.setProperty('--md-sys-color-scrim', 'rgb(10 20 30)');
+    await open(picker);
+
+    expect(
+      srgb(getComputedStyle(picker.layer, '::backdrop').backgroundColor),
+    ).toEqual([10, 20, 30, expect.closeTo(LITERALS.scrimOpacity.value, 2)]);
+  });
+});
+
+describe('mx-modal-date-picker days', () => {
+  it('should draw a weekday and a day in their types and colors', async () => {
+    const values = await resolve([
+      'weekdays.label-text.color',
+      'date.unselected.label-text.color',
+    ]);
+    const picker = await openPicker({ attributes: VALUE });
+    const weekday = part(picker, '.month:not([inert]) .weekday');
+    const day = dayOf(picker, 5);
+
+    expect([
+      paintedColor(weekday, 'color'),
+      paintedColor(day, 'color'),
+    ]).toEqual([
+      expectedColor(values['weekdays.label-text.color']!),
+      expectedColor(values['date.unselected.label-text.color']!),
+    ]);
+    await expectType(weekday, 'weekdays.label-text');
+    await expectType(day, 'date.label-text');
+  });
+
+  it('should fill the selected day, and draw a line around today', async () => {
+    const values = await resolve([
+      'date.state-layer.height',
+      'date.selected.container.color',
+      'date.selected.label-text.color',
+      'date.today.container.outline.width',
+      'date.today.container.outline.color',
+      'date.today.label-text.color',
+    ]);
+    const picker = await openPicker({ attributes: VALUE });
+    const selected = circleOf(dayOf(picker, 17));
+    const today = circleOf(dayOf(picker, 20));
+
+    expect([
+      [selected.width, selected.height, selected.borderRadius],
+      srgb(selected.backgroundColor),
+      paintedColor(dayOf(picker, 17), 'color'),
+      today.borderTopWidth,
+      srgb(today.borderTopColor),
+      paintedColor(dayOf(picker, 20), 'color'),
+    ]).toEqual([
+      [
+        values['date.state-layer.height'],
+        values['date.state-layer.height'],
+        '50%',
+      ],
+      expectedColor(values['date.selected.container.color']!),
+      expectedColor(values['date.selected.label-text.color']!),
+      values['date.today.container.outline.width'],
+      expectedColor(values['date.today.container.outline.color']!),
+      expectedColor(values['date.today.label-text.color']!),
+    ]);
+  });
+
+  it.each([
+    ['unselected', 5],
+    ['today', 20],
+    ['selected', 17],
+  ] as const)(
+    'should draw the state layers of a day that is %s',
+    async (kind, number) => {
+      const color = `date.${kind}.hover.state-layer.color`;
+      const values = await resolve([
+        color,
+        'date.hover.state-layer.opacity',
+        'date.pressed.state-layer.opacity',
+      ]);
+      const picker = await openPicker({ attributes: VALUE });
+      // The focus is elsewhere, so that no focus layer is read.
+      part(picker, '.year-button').focus();
+      const day = dayOf(picker, number);
+      await userEvent.hover(day);
+      const hovered = circleOf(day).backgroundImage;
+      const { left, top } = boxOf(day);
+      await commands.pointerPress(left + 24, top + 24);
+      const pressed = circleOf(day).backgroundImage;
+
+      expect([hovered, pressed]).toEqual([
+        layerOf(values[color]!, values['date.hover.state-layer.opacity']!),
+        layerOf(values[color]!, values['date.pressed.state-layer.opacity']!),
+      ]);
+    },
+  );
+
+  it('should draw the focus indicator inside the cell, and the focus layer, under keyboard focus', async () => {
+    const values = await resolve([
+      'focus.indicator.thickness',
+      'focus.indicator.color',
+      'date.focus.state-layer.opacity',
+      'date.selected.hover.state-layer.color',
+    ]);
+    const picker = await openPicker({ attributes: VALUE });
+    await userEvent.keyboard('{ArrowRight}{ArrowLeft}');
+    const day = dayOf(picker, 17);
+    const circle = circleOf(day);
+    const width = pixels(circle.outlineWidth);
+
+    expect([
+      deepActiveElement(),
+      circle.outlineStyle,
+      circle.outlineWidth,
+      srgb(circle.outlineColor),
+      circle.backgroundImage,
+      // The ring's outer edge is the cell's.
+      pixels(circle.width) + 2 * (pixels(circle.outlineOffset) + width),
+    ]).toEqual([
+      day,
+      'solid',
+      values['focus.indicator.thickness'],
+      expectedColor(values['focus.indicator.color']!),
+      layerOf(
+        values['date.selected.hover.state-layer.color']!,
+        values['date.focus.state-layer.opacity']!,
+      ),
+      LITERALS.day.value,
+    ]);
+  });
+
+  it.each([
+    ['an ordinary day', 'unselected', 5],
+    ['today', 'today', 20],
+  ] as const)(
+    'should draw %s at 38% of its enabled color when it is disabled (DP-32)',
+    async (_name, kind, number) => {
+      const token = `date.${kind}.label-text.color`;
+      const values = await resolve([token]);
+      const picker = await createPicker({ attributes: VALUE });
+      picker.host.style.color = 'rgb(255 0 0)';
+      picker.host.isDateDisabled = ({ day }) => day === number;
+      await open(picker);
+      const day = dayOf(picker, number);
+
+      expect([day.ariaDisabled, paintedColor(day, 'color')]).toEqual([
+        'true',
+        expectedColor(values[token]!, LITERALS.disabledOpacity.value),
+      ]);
+    },
+  );
+});
+
+describe('mx-modal-date-picker years', () => {
+  it('should draw a year and the marked one, and their state layers', async () => {
+    const prefix = 'year-selection.year';
+    const names = [
+      'container.height',
+      'container.width',
+      'unselected.label-text.color',
+      'unselected.hover.state-layer.color',
+      'selected.label-text.color',
+      'selected.container.color',
+      'selected.hover.state-layer.color',
+      'hover.state-layer.opacity',
+    ].map((name) => `${prefix}.${name}`);
+    const values = await resolve(names);
+    const read = (name: string) => values[`${prefix}.${name}`]!;
+    const picker = await openPicker({ attributes: VALUE });
+    await clickCentre(part(picker, '.year-button'));
+    const marked = deepActiveElement()!;
+    const other = marked.nextElementSibling!;
+    await userEvent.hover(other);
+    const otherLayer = getComputedStyle(other).backgroundImage;
+    // The focus layer of the marked year is another one.
+    part(picker, '.year-button').focus();
+    await userEvent.hover(marked);
+
+    expect([
+      [boxOf(other).width, boxOf(other).height],
+      paintedColor(other, 'color'),
+      otherLayer,
+      paintedColor(marked, 'color'),
+      srgb(getComputedStyle(marked).backgroundColor),
+      getComputedStyle(marked).backgroundImage,
+    ]).toEqual([
+      [pixels(read('container.width')), pixels(read('container.height'))],
+      expectedColor(read('unselected.label-text.color')),
+      layerOf(
+        read('unselected.hover.state-layer.color'),
+        read('hover.state-layer.opacity'),
+      ),
+      expectedColor(read('selected.label-text.color')),
+      expectedColor(read('selected.container.color')),
+      layerOf(
+        read('selected.hover.state-layer.color'),
+        read('hover.state-layer.opacity'),
+      ),
+    ]);
+    await expectType(other, `${prefix}.label-text`);
+  });
+});
+
+/** Whether the header is at the calendar's side, and not above it. */
+const isBeside = (picker: Picker) =>
+  boxOf(part(picker, '.months')).left > boxOf(part(picker, '.headline')).left &&
+  boxOf(part(picker, '.toolbar')).top <= boxOf(part(picker, '.label')).top;
+
+describe('mx-modal-date-picker in its window (DP-31)', () => {
+  /** The elements that aren't wholly in the window, by their text. */
+  const outside = (elements: readonly Element[]) =>
+    elements
+      .filter((element) => {
+        const { top, right, bottom, left } = boxOf(element);
+
+        return (
+          left < 0 || top < 0 || right > innerWidth || bottom > innerHeight
+        );
+      })
+      .map(({ textContent }) => textContent.trim());
+  const scrolls = ({ dialog }: Picker) =>
+    dialog.scrollHeight > dialog.clientHeight;
+  const actions = (picker: Picker) => [
+    nativeButton(picker, '.cancel'),
+    nativeButton(picker, '.confirm'),
+  ];
+
+  it.each([
+    [871, 361, true],
+    [865, 303, true],
+    [640, 293, true],
+    [568, 320, true],
+    [560, 280, true],
+    [375, 553, false],
+    [360, 452, false],
+  ])(
+    'should fit a window of %d by %d in each view, with the header beside: %s',
+    async (width, height, beside) => {
+      const picker = await openPicker({
+        attributes: { ...SIX_WEEKS, max: '2026-08-31' },
+        window: [width, height],
+      });
+      const calendar = [
+        isBeside(picker),
+        shownDays(picker).length,
+        outside([...shownDays(picker), ...actions(picker)]),
+        scrolls(picker),
+      ];
+      await clickCentre(part(picker, '.year-button'));
+      const years = [
+        outside([part(picker, '.years'), ...actions(picker)]),
+        scrolls(picker),
+      ];
+      await clickCentre(nativeButton(picker, '.switch'));
+      await userEvent.fill(nativeInput(picker), '09/01/2026');
+      await userEvent.keyboard('{Enter}');
+      const error = part(picker, '.error');
+      const input = [
+        error.checkVisibility(),
+        outside([nativeInput(picker), error, ...actions(picker)]),
+        scrolls(picker),
+      ];
+
+      expect([calendar, years, input]).toEqual([
+        [beside, 31, [], false],
+        [[], false],
+        [true, [], false],
+      ]);
+    },
+  );
+
+  it('should draw a day of 48px and the header above in a window with room', async () => {
+    const picker = await openPicker({
+      attributes: SIX_WEEKS,
+      window: DESKTOP,
+    });
+    const { width, height } = boxOf(dayOf(picker, 12));
+
+    expect([width, height, isBeside(picker)]).toEqual([
+      LITERALS.day.value,
+      LITERALS.day.value,
+      false,
+    ]);
+  });
+});
+
+describe('mx-modal-date-picker in the window’s present size (DP-51)', () => {
+  it.each([
+    ['turns on its side', PHONE, LOW, true],
+    ['turns upright', LOW, PHONE, false],
+  ] as const)(
+    'should lay out a new dialog and one that joins again by a window that %s before',
+    async (_change, before, after, beside) => {
+      const first = await openPicker({ window: before });
+      const start = isBeside(first);
+      first.host.close();
+      first.host.remove();
+      const second = await openPicker({ window: after });
+      const joined = isBeside(second);
+      second.host.remove();
+      document.body.append(first.host);
+      await open(first);
+
+      expect([start, joined, isBeside(first)]).toEqual([
+        !beside,
+        beside,
+        beside,
+      ]);
+    },
+  );
+});
+
+describe('mx-modal-date-picker places', () => {
+  it.each([PHONE, DESKTOP])(
+    'should keep its top edge at the switch, in a window of %d by %d (DP-35)',
+    async (...window) => {
+      const picker = await openPicker({ window });
+      const { top } = boxOf(picker.dialog);
+      await clickCentre(nativeButton(picker, '.switch'));
+
+      expect([
+        boxOf(picker.dialog).top,
+        nativeInput(picker).checkVisibility(),
+      ]).toEqual([top, true]);
+    },
+  );
+
+  it.each([
+    ['side by side', {}, false],
+    [
+      'one above the other, the confirm action above',
+      { cancel: 'Leave without a date', confirm: 'Take the chosen date' },
+      true,
+    ],
+  ])(
+    'should put its actions %s, with Tab to the cancel action first (DP-36)',
+    async (_places, texts, stacked) => {
+      const picker = await openPicker({
+        attributes: VALUE,
+        texts,
+        window: LOW,
+      });
+      const cancel = nativeButton(picker, '.cancel');
+      const confirm = nativeButton(picker, '.confirm');
+      const dialog = boxOf(picker.dialog);
+      const [first, second] = [boxOf(cancel), boxOf(confirm)];
+      const stops: unknown[] = [];
+
+      for (let index = 0; index < 8 && stops.length < 2; index += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one key press at a time
+        await userEvent.keyboard(TAB);
+        const active = deepActiveElement();
+
+        if (active === cancel || active === confirm) {
+          stops.push(active);
+        }
+      }
+
+      expect([
+        [first, second].every(
+          ({ left, right, bottom }) =>
+            left >= dialog.left &&
+            right <= dialog.right &&
+            bottom <= dialog.bottom,
+        ),
+        stacked ? second.bottom <= first.top : second.left >= first.right,
+        stops,
+      ]).toEqual([true, true, [cancel, confirm]]);
+    },
+  );
+});
+
+// Playwright doesn't emulate forced colors in WebKit.
+describe.skipIf(server.browser === 'webkit')(
+  'mx-modal-date-picker forced colors',
+  { tags: ['playwright'] },
+  () => {
+    it('should draw its edge, the selected day and a disabled day in system colors', async () => {
+      await commands.emulateForcedColors(true);
+      const picker = await createPicker({ attributes: VALUE });
+      picker.host.isDateDisabled = ({ day }) => day === 5;
+      await open(picker);
+      await nextFrame();
+      const edge = getComputedStyle(picker.dialog);
+      const drawn = [
+        edge.outlineStyle,
+        edge.outlineColor,
+        circleOf(dayOf(picker, 17)).backgroundColor,
+        getComputedStyle(dayOf(picker, 17)).color,
+        getComputedStyle(dayOf(picker, 5)).color,
+      ];
+      const expected = [
+        'solid',
+        resolveComputed('color', 'CanvasText'),
+        resolveComputed('background-color', 'Highlight'),
+        resolveComputed('color', 'HighlightText'),
+        resolveComputed('color', 'GrayText'),
+      ];
+      await commands.emulateForcedColors(false);
+
+      expect(drawn).toEqual(expected);
+    });
+  },
+);

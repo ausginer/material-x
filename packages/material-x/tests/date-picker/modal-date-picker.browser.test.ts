@@ -1,0 +1,889 @@
+/**
+ * `repo:RD-217` and `repo:RD-218`: `mx-modal-date-picker`'s dates, language,
+ * selection and dialog, DP-1 to DP-3, DP-5, DP-7, DP-9 to DP-12, DP-20 to
+ * DP-22, DP-25, DP-37 to DP-41, DP-46, DP-49 and DP-50 of
+ * `.plan/date-pickers-1/date-pickers-plan.md`.
+ */
+import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
+import { commands, page, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import {
+  createPicker,
+  dayOf,
+  deepActiveElement,
+  finish,
+  hasBox,
+  LOW,
+  monthName,
+  nativeButton,
+  nativeInput,
+  open,
+  openPicker,
+  part,
+  PHONE,
+  selectedDays,
+  setToday,
+  shownDays,
+  shownMonth,
+  valueOf,
+  type Picker,
+  type PickerElement,
+} from './modal-date-picker.fixtures.ts';
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+});
+
+const VALUE = { value: '2025-08-17' };
+const INPUT = { ...VALUE, mode: 'input' };
+
+const press = async (picker: Picker, day: number) =>
+  await clickCentre(dayOf(picker, day));
+const pressConfirm = async (picker: Picker) =>
+  await clickCentre(nativeButton(picker, '.confirm'));
+const pressCancel = async (picker: Picker) =>
+  await clickCentre(nativeButton(picker, '.cancel'));
+const pressSwitch = async (picker: Picker) =>
+  await clickCentre(nativeButton(picker, '.switch'));
+
+/** A real click at the window's corner, on the scrim. */
+async function pressScrim(): Promise<void> {
+  await commands.pointerPress(5, 5);
+  await commands.pointerRelease();
+  await nextFrame();
+}
+
+/** Types `text` in place of what the text field has. */
+async function type(picker: Picker, text: string): Promise<void> {
+  await userEvent.fill(nativeInput(picker), text);
+}
+
+const headline = (picker: Picker) => part(picker, '.date').textContent;
+const isWrong = (picker: Picker) => !part(picker, '.error').hidden;
+
+/** Moves `element` as `moveBefore()` does, into a new element of the page. */
+function moveBefore(element: Element): void {
+  const place = document.createElement('div');
+  document.body.append(place);
+  // Chromium draws the opening again in a parent that it hasn't styled yet.
+  place.getBoundingClientRect();
+  (
+    place as unknown as { moveBefore: (node: Node, child: null) => void }
+  ).moveBefore(element, null);
+}
+
+describe('mx-modal-date-picker dates', () => {
+  it.each([
+    ['en-US', VALUE.value],
+    ['fa', VALUE.value],
+    ['en-US', '2025-08-17[u-ca=hebrew]'],
+  ])(
+    'should give a pressed day in the ISO calendar, in %s after %s (DP-1)',
+    async (lang, value) => {
+      const picker = await createPicker({ attributes: { lang } });
+      picker.host.value = Temporal.PlainDate.from(value);
+      const before = picker.host.value;
+      await open(picker);
+      const selected = shownDays(picker).findIndex(
+        (day) => day.getAttribute('aria-selected') === 'true',
+      );
+      await press(picker, selected + 2);
+      await pressConfirm(picker);
+
+      expect([
+        String(before),
+        String(picker.host.value),
+        picker.host.value instanceof Temporal.PlainDate,
+      ]).toEqual(['2025-08-17', '2025-08-18', true]);
+    },
+  );
+
+  it('should give and take the dates that the declarations state (DP-2, DP-40)', async () => {
+    const { host } = await createPicker();
+    const now = new Date(0);
+    const writes = () => {
+      // @ts-expect-error: TS2322, a `Date` is a moment and not a day
+      host.value = now;
+      // @ts-expect-error: TS2322, a `Date` is a moment and not a day
+      host.min = now;
+      // @ts-expect-error: TS2322, a `Date` is a moment and not a day
+      host.max = now;
+      host.value = '2025-08-17';
+      host.min = '2025-08-17';
+      host.max = '2025-08-17';
+    };
+
+    expectTypeOf(writes).toBeFunction();
+    expectTypeOf<
+      PickerElement['value' | 'min' | 'max']
+    >().toEqualTypeOf<Temporal.PlainDate | null>();
+  });
+
+  it.each(['value', 'min', 'max'] as const)(
+    'should read %s from ISO text, and a text that is no date as null (DP-3, DP-40)',
+    async (name) => {
+      const { host } = await createPicker();
+      const read = () => host[name] && String(host[name]);
+      host.setAttribute(name, '2025-08-17');
+      const fromAttribute = read();
+      host.setAttribute(name, '2025-02-30');
+      const fromWrongAttribute = read();
+      host[name] = '2025-09-01';
+      const fromText = read();
+      host[name] = '2025-02-30';
+      const fromWrongText = read();
+      host[name] = Temporal.PlainDate.from('2025-10-01');
+
+      expect([
+        fromAttribute,
+        fromWrongAttribute,
+        fromText,
+        fromWrongText,
+        read(),
+      ]).toEqual(['2025-08-17', null, '2025-09-01', null, '2025-10-01']);
+    },
+  );
+
+  it('should not follow the attribute after the user has chosen a date', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await press(picker, 5);
+    await pressConfirm(picker);
+    picker.host.setAttribute('value', '2025-08-28');
+
+    expect(valueOf(picker)).toBe('2025-08-05');
+  });
+
+  it('should draw the day on which it opens as today (DP-25)', async () => {
+    const picker = await openPicker({ today: '2025-08-20' });
+    const today = () =>
+      shownDays(picker)
+        .filter((day) => day.ariaCurrent === 'date')
+        .map((day) => day.textContent);
+    const first = today();
+    picker.host.close();
+    setToday('2025-08-21');
+    await open(picker);
+
+    expect([first, today(), deepActiveElement()]).toEqual([
+      ['20'],
+      ['21'],
+      dayOf(picker, 21),
+    ]);
+  });
+});
+
+describe('mx-modal-date-picker days that can’t be chosen (DP-7)', () => {
+  it.each<readonly [string, (host: PickerElement) => void]>([
+    [
+      'min',
+      (host) => {
+        host.min = '2025-08-17';
+      },
+    ],
+    [
+      'isDateDisabled',
+      (host) => {
+        host.isDateDisabled = ({ day }) => day === 16;
+      },
+    ],
+  ])(
+    'should let a day before the selected one take a press, by %s, and select nothing',
+    async (_name, bound) => {
+      const picker = await createPicker({ attributes: VALUE });
+      bound(picker.host);
+      await open(picker);
+      const day = dayOf(picker, 16);
+      await press(picker, 16);
+
+      expect([
+        day.ariaDisabled,
+        dayOf(picker, 17).ariaDisabled,
+        selectedDays(picker),
+      ]).toEqual(['true', null, ['Sunday, August 17, 2025']]);
+    },
+  );
+
+  it('should focus a disabled day by a key, and select nothing by Enter or Space', async () => {
+    const picker = await createPicker({ attributes: VALUE });
+    picker.host.isDateDisabled = ({ day }) => day === 18;
+    await open(picker);
+    await userEvent.keyboard('{ArrowRight}');
+    const focused = deepActiveElement();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+
+    expect([
+      focused,
+      dayOf(picker, 18).ariaDisabled,
+      selectedDays(picker),
+      picker.host.open,
+    ]).toEqual([dayOf(picker, 18), 'true', ['Sunday, August 17, 2025'], true]);
+  });
+
+  it('should draw the days of an open calendar again at a new rule', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    picker.host.isDateDisabled = ({ day }) => day === 18;
+    const byRule = dayOf(picker, 18).ariaDisabled;
+    picker.host.isDateDisabled = null;
+
+    expect([
+      byRule,
+      dayOf(picker, 18).ariaDisabled,
+      deepActiveElement(),
+    ]).toEqual(['true', null, dayOf(picker, 17)]);
+  });
+
+  it('should end the calendar at the months of min and max', async () => {
+    const picker = await openPicker({
+      attributes: { ...VALUE, min: '2025-08-10', max: '2025-08-20' },
+    });
+
+    expect([
+      nativeButton(picker, '.previous').disabled,
+      nativeButton(picker, '.next').disabled,
+    ]).toEqual([true, true]);
+  });
+});
+
+describe('mx-modal-date-picker language (DP-9)', () => {
+  const DECEMBER = { value: '2025-12-17' };
+
+  it('should take the language of an ancestor across a shadow root, and its own before it', async () => {
+    const ancestor = document.createElement('div');
+    ancestor.lang = 'de';
+    document.body.append(ancestor);
+    const picker = await createPicker({
+      attributes: DECEMBER,
+      parent: ancestor.attachShadow({ mode: 'open' }),
+    });
+    const { host } = picker;
+    host.removeAttribute('lang');
+    await open(picker);
+    const inherited = monthName(picker);
+    // Its own change shows at once, and an ancestor's at the next opening.
+    ancestor.lang = 'fr';
+    const afterAncestor = monthName(picker);
+    host.lang = 'es';
+    const own = monthName(picker);
+    host.removeAttribute('lang');
+    host.close();
+    ancestor.lang = 'it';
+    await open(picker);
+
+    expect([inherited, afterAncestor, own, monthName(picker)]).toEqual([
+      'Dezember 2025',
+      'Dezember 2025',
+      'diciembre de 2025',
+      'dicembre 2025',
+    ]);
+  });
+
+  it('should give a typed date the format of the element’s new language', async () => {
+    const picker = await openPicker({ attributes: INPUT });
+    const before = nativeInput(picker).value;
+    picker.host.lang = 'de';
+
+    expect([before, nativeInput(picker).value]).toEqual([
+      '08/17/2025',
+      '17.08.2025',
+    ]);
+  });
+});
+
+describe('mx-modal-date-picker calendars', () => {
+  it.each([
+    ['fa', '۱۴۰۴ مرداد', 31],
+    ['fa-u-ca-gregory', 'اوت ۲۰۲۵', 31],
+    ['en-US-u-ca-hebrew', 'Av 5785', 30],
+  ])('should draw the month of %s (DP-10)', async (lang, name, days) => {
+    const picker = await openPicker({ attributes: { ...VALUE, lang } });
+
+    expect([
+      monthName(picker).split(/\s+/u).toSorted(),
+      shownDays(picker).length,
+    ]).toEqual([name.split(' ').toSorted(), days]);
+  });
+
+  it('should draw the 13 months of a Hebrew leap year (DP-10)', async () => {
+    const picker = await openPicker({
+      attributes: {
+        lang: 'en-US-u-ca-hebrew',
+        value: '2023-09-16',
+        min: '2023-09-16',
+        max: '2024-10-02',
+      },
+    });
+    const months = [monthName(picker)];
+    const next = nativeButton(picker, '.next');
+
+    while (!next.disabled && months.length < 20) {
+      next.click();
+      months.push(monthName(picker));
+    }
+
+    expect([months.length, new Set(months).size, months.at(-1)]).toEqual([
+      13,
+      13,
+      'Elul 5784',
+    ]);
+  });
+
+  it.each([
+    ['en-US', 'Sunday', 6],
+    ['de', 'Montag', 5],
+    ['fa', 'شنبه', 7],
+  ])('should start the week of %s on %s (DP-11)', async (lang, name, place) => {
+    // 1 August 2025 is a Friday.
+    const picker = await openPicker({
+      attributes: {
+        ...VALUE,
+        lang: lang === 'fa' ? 'fa-u-ca-gregory' : lang,
+      },
+    });
+    const month = shownMonth(picker);
+
+    expect([
+      month.querySelector('.weekday')!.ariaLabel,
+      [...month.querySelectorAll('.day')].indexOf(dayOf(picker, 1)) + 1,
+    ]).toEqual([name, place]);
+  });
+});
+
+describe('mx-modal-date-picker typed dates (DP-12)', () => {
+  it.each([
+    ['en-US', '08/17/2025'],
+    ['en-US', '8/17/2025'],
+    ['en-US', '8.17.2025'],
+    ['en-US', '8 17 2025'],
+    ['en-US', '08172025'],
+    ['en-US', '2025-08-17'],
+    ['en-GB', '17/08/2025'],
+    ['en-GB', '17-8-2025'],
+    ['en-GB', '17082025'],
+    ['en-GB', '2025-08-17'],
+    ['fa', '۱۴۰۴/۰۵/۲۶'],
+    ['fa', '۱۴۰۴/۵/۲۶'],
+    ['fa', '1404/05/26'],
+    ['fa', '1404-5-26'],
+    ['fa', '۱۴۰۴۰۵۲۶'],
+    ['fa', '2025-08-17'],
+    ['en-US-u-ca-hebrew', '2025-08-17'],
+  ])('should read %s %s as 17 August 2025', async (lang, text) => {
+    const picker = await openPicker({ attributes: { lang, mode: 'input' } });
+    await type(picker, text);
+    await userEvent.keyboard('{Enter}');
+
+    expect([valueOf(picker), picker.host.open]).toEqual(['2025-08-17', false]);
+  });
+
+  it.each(['', 'soon', '08/17', '08/17/25', '02/30/2025', '17/08/2025'])(
+    'should read no date from "%s" in en-US',
+    async (text) => {
+      const picker = await openPicker({ attributes: { mode: 'input' } });
+      await type(picker, text);
+      await userEvent.keyboard('{Enter}');
+
+      expect([valueOf(picker), picker.host.open, isWrong(picker)]).toEqual([
+        null,
+        true,
+        true,
+      ]);
+    },
+  );
+});
+
+describe('mx-modal-date-picker selection', () => {
+  it.each<readonly [string, (picker: Picker) => Promise<void>]>([
+    ['Escape', async () => await userEvent.keyboard('{Escape}')],
+    ['the cancel action', pressCancel],
+    ['a press outside', pressScrim],
+  ])(
+    'should drop a pressed day on %s, and fire no change (DP-5)',
+    async (_way, dismiss) => {
+      const picker = await openPicker({ attributes: VALUE });
+      await press(picker, 5);
+      const selected = selectedDays(picker);
+      await dismiss(picker);
+      await expect.poll(() => picker.events).toEqual(['cancel', 'close']);
+
+      expect([selected, valueOf(picker), picker.host.open]).toEqual([
+        ['Tuesday, August 5, 2025'],
+        '2025-08-17',
+        false,
+      ]);
+    },
+  );
+
+  it('should enable the confirm action with the first pressed day', async () => {
+    const picker = await openPicker();
+    const confirm = nativeButton(picker, '.confirm');
+    const before = [confirm.disabled, part(picker, '.empty').hidden];
+    await press(picker, 5);
+
+    expect([
+      before,
+      confirm.disabled,
+      part(picker, '.empty').hidden,
+      headline(picker),
+    ]).toEqual([[true, false], false, true, 'Tue, Aug 5']);
+  });
+
+  it('should keep the selection at each switch, and open in the view of mode (DP-22)', async () => {
+    const picker = await openPicker();
+    await press(picker, 5);
+    await pressSwitch(picker);
+    const typed = nativeInput(picker).value;
+    await type(picker, '09/12/2025');
+    await pressSwitch(picker);
+    const drawn = [monthName(picker), selectedDays(picker)];
+    await pressSwitch(picker);
+    picker.host.close();
+    await open(picker);
+    const calendar = !part(picker, '.months').hidden;
+    picker.host.close();
+    picker.host.setAttribute('mode', 'input');
+    await open(picker);
+
+    expect([typed, drawn, calendar, deepActiveElement()]).toEqual([
+      '08/05/2025',
+      ['September 2025', ['Friday, September 12, 2025']],
+      true,
+      nativeInput(picker),
+    ]);
+  });
+
+  it('should name the switch by what it shows next', async () => {
+    const picker = await openPicker();
+    const { ariaLabel } = nativeButton(picker, '.switch');
+    await pressSwitch(picker);
+    const inInput = nativeButton(picker, '.switch').ariaLabel;
+    picker.host.setAttribute('pickerlabel', 'Calendar');
+    await nextFrame();
+
+    expect([
+      ariaLabel,
+      inInput,
+      nativeButton(picker, '.switch').ariaLabel,
+    ]).toEqual(['Type the date', 'Show the calendar', 'Calendar']);
+  });
+
+  it('should keep the view, the month and the selection of an open dialog as the window turns (DP-37)', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await press(picker, 5);
+    nativeButton(picker, '.next').click();
+    const states: unknown[] = [];
+
+    for (const [width, height] of [LOW, PHONE]) {
+      // oxlint-disable-next-line no-await-in-loop -- one window after another
+      await page.viewport(width, height);
+      // oxlint-disable-next-line no-await-in-loop -- the same
+      await nextFrame();
+      states.push([
+        part(picker, '.months').hidden,
+        monthName(picker),
+        headline(picker),
+      ]);
+    }
+
+    expect([states, picker.events]).toEqual([
+      Array.from({ length: 2 }, () => [false, 'September 2025', 'Tue, Aug 5']),
+      [],
+    ]);
+  });
+});
+
+describe('mx-modal-date-picker events (DP-20)', () => {
+  /** What `open` reads as `close` fires. */
+  function readOpen({ host }: Picker): boolean[] {
+    const states: boolean[] = [];
+    host.addEventListener('close', () => {
+      states.push(host.open);
+    });
+
+    return states;
+  }
+
+  it('should fire change with the new value, then close, on the confirm action', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    const states = readOpen(picker);
+    const values: unknown[] = [];
+    picker.host.addEventListener('change', ({ bubbles }) => {
+      values.push(valueOf(picker), bubbles);
+    });
+    await press(picker, 5);
+    await pressConfirm(picker);
+    await expect.poll(() => picker.events).toEqual(['change', 'close']);
+
+    expect([values, states, document.activeElement]).toEqual([
+      ['2025-08-05', true],
+      [false],
+      picker.opener,
+    ]);
+  });
+
+  it('should fire close alone when the confirm action gives the same day', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await pressConfirm(picker);
+    await expect.poll(() => picker.events).toEqual(['close']);
+  });
+
+  const REQUESTS: ReadonlyArray<
+    readonly [string, (picker: Picker) => Promise<void> | void]
+  > = [
+    ['Escape', async () => await userEvent.keyboard('{Escape}')],
+    ['the cancel action', pressCancel],
+    ['a press on the scrim', pressScrim],
+    ['requestClose()', ({ host }) => host.requestClose()],
+  ];
+
+  it.each(REQUESTS)(
+    'should fire cancel, then close, on %s, and return focus',
+    async (_way, request) => {
+      const picker = await openPicker();
+      const states = readOpen(picker);
+      await request(picker);
+      await expect.poll(() => picker.events).toEqual(['cancel', 'close']);
+
+      expect([states, document.activeElement]).toEqual([
+        [false],
+        picker.opener,
+      ]);
+    },
+  );
+
+  it.each(REQUESTS)(
+    'should stay open with its selection on %s when the page prevents cancel',
+    async (_way, request) => {
+      const picker = await openPicker();
+      picker.host.addEventListener('cancel', (event) => event.preventDefault());
+      await press(picker, 5);
+      await request(picker);
+      await nextFrame();
+
+      expect([picker.host.open, picker.events, headline(picker)]).toEqual([
+        true,
+        ['cancel'],
+        'Tue, Aug 5',
+      ]);
+    },
+  );
+
+  it('should fire close alone on close()', async () => {
+    const picker = await openPicker();
+    picker.host.close();
+    await expect.poll(() => picker.events).toEqual(['close']);
+  });
+
+  it('should fire no input or change while the user types', async () => {
+    const picker = await openPicker({ attributes: INPUT });
+    const events: string[] = [];
+
+    for (const name of ['input', 'change']) {
+      picker.host.addEventListener(name, () => {
+        events.push(name);
+      });
+    }
+
+    await type(picker, '08/05/2025');
+
+    expect(events).toEqual([]);
+  });
+});
+
+describe('mx-modal-date-picker input view', () => {
+  it('should stay open with the error and focus on a wrong date, and close on a right one (DP-21)', async () => {
+    const picker = await openPicker({
+      attributes: { mode: 'input', max: '2025-08-31' },
+    });
+    await type(picker, '09/01/2025');
+    await pressConfirm(picker);
+    const error = part(picker, '.error');
+    const wrong = [
+      picker.host.open,
+      deepActiveElement() === nativeInput(picker),
+      isWrong(picker),
+      error.role,
+      error.querySelector('slot')!.assignedNodes()[0]!.textContent,
+      part(picker, 'mx-text-field').hasAttribute('error'),
+    ];
+    await type(picker, '08/05/2025');
+    const corrected = isWrong(picker);
+    await pressConfirm(picker);
+    await expect.poll(() => picker.events).toEqual(['change', 'close']);
+
+    expect([wrong, corrected, valueOf(picker)]).toEqual([
+      [true, true, true, 'alert', 'Enter a date that you can choose', true],
+      false,
+      '2025-08-05',
+    ]);
+  });
+
+  it('should confirm nothing on an Enter that ends a word of an input method (DP-41)', async () => {
+    const picker = await openPicker({ attributes: { mode: 'input' } });
+    await type(picker, '08/05/2025');
+
+    for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+      // The browser gives no `keypress` after either.
+      nativeInput(picker).dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'Enter',
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+          ...init,
+        }),
+      );
+    }
+
+    expect([picker.host.open, valueOf(picker)]).toEqual([true, null]);
+  });
+
+  it.each(['inside', 'outside'])(
+    'should confirm by Enter %s a form, and submit nothing (DP-46)',
+    async (place) => {
+      const form = document.createElement('form');
+      const input = document.createElement('input');
+      const submit = document.createElement('button');
+      form.append(input, submit);
+      document.body.append(form);
+      let submits = 0;
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submits += 1;
+      });
+      const picker = await createPicker({
+        attributes: { mode: 'input' },
+        parent: place === 'inside' ? form : document.body,
+      });
+      input.focus();
+      await open(picker);
+      await type(picker, '08/05/2025');
+      await userEvent.keyboard('{Enter}');
+      await expect.poll(() => picker.events).toEqual(['change', 'close']);
+      await nextFrame();
+
+      expect([valueOf(picker), document.activeElement, submits]).toEqual([
+        '2025-08-05',
+        input,
+        0,
+      ]);
+    },
+  );
+});
+
+describe('mx-modal-date-picker writes of the page', () => {
+  it('should leave a selection in progress and the focus alone at the same date (DP-38)', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await press(picker, 5);
+    picker.host.value = '2025-08-17';
+    picker.host.value = Temporal.PlainDate.from('2025-08-17');
+
+    expect([selectedDays(picker), deepActiveElement(), picker.events]).toEqual([
+      ['Tuesday, August 5, 2025'],
+      dayOf(picker, 5),
+      [],
+    ]);
+  });
+
+  it.each(['08/1', 'soon'])(
+    'should leave the text "%s", its caret and the focus alone at the same date (DP-38)',
+    async (text) => {
+      const picker = await openPicker({ attributes: INPUT });
+      const input = nativeInput(picker);
+      await type(picker, text);
+      input.setSelectionRange(2, 2);
+      picker.host.value = '2025-08-17';
+      await nextFrame();
+
+      expect([
+        input.value,
+        input.selectionStart,
+        deepActiveElement(),
+        picker.events,
+      ]).toEqual([text, 2, input, []]);
+    },
+  );
+
+  it('should replace the user’s date, also by one that the page wrote before (DP-39)', async () => {
+    const picker = await createPicker();
+    picker.host.value = '2025-08-17';
+    await open(picker);
+    await press(picker, 5);
+    await pressConfirm(picker);
+    const chosen = valueOf(picker);
+    picker.host.value = '2025-08-17';
+    await open(picker);
+
+    expect([chosen, valueOf(picker), selectedDays(picker)]).toEqual([
+      '2025-08-05',
+      '2025-08-17',
+      ['Sunday, August 17, 2025'],
+    ]);
+  });
+
+  it('should show another date in an open dialog, in place of the user’s (DP-39)', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await press(picker, 5);
+    picker.host.value = '2025-09-12';
+    const drawn = [monthName(picker), selectedDays(picker), headline(picker)];
+    const focused = deepActiveElement() === dayOf(picker, 12);
+    await pressSwitch(picker);
+    await type(picker, 'soon');
+    picker.host.value = '2025-10-01';
+
+    expect([drawn, focused, nativeInput(picker).value]).toEqual([
+      ['September 2025', ['Friday, September 12, 2025'], 'Fri, Sep 12'],
+      true,
+      '10/01/2025',
+    ]);
+  });
+});
+
+describe('mx-modal-date-picker outside the page (DP-49)', () => {
+  it.each<readonly [string, (host: PickerElement, parent: Element) => Element]>(
+    [
+      ['it', (host) => host],
+      ['an element around it', (_host, parent) => parent],
+    ],
+  )(
+    'should close and drop the selection when the page removes %s, and open with the value',
+    async (_name, choose) => {
+      const parent = document.createElement('div');
+      document.body.append(parent);
+      const picker = await createPicker({ attributes: VALUE, parent });
+      await open(picker);
+      await press(picker, 5);
+      const removed = choose(picker.host, parent);
+      removed.remove();
+      const state = [picker.host.open];
+      await expect.poll(() => picker.events.length).toBeGreaterThan(0);
+      document.body.append(removed);
+      await nextFrame();
+      state.push(picker.host.open, hasBox(picker));
+      const events = [...picker.events];
+      await open(picker);
+
+      expect([
+        state,
+        events,
+        valueOf(picker),
+        selectedDays(picker),
+        deepActiveElement(),
+      ]).toEqual([
+        [false, false, false],
+        ['close'],
+        '2025-08-17',
+        ['Sunday, August 17, 2025'],
+        dayOf(picker, 17),
+      ]);
+    },
+  );
+
+  // Chromium alone keeps the layer shown.
+  it.skipIf(!('moveBefore' in Element.prototype))(
+    'should stay as it is through a moveBefore() that keeps it shown, and close otherwise',
+    async () => {
+      const plain = document.createElement('div');
+      plain.popover = 'manual';
+      document.body.append(plain);
+      plain.showPopover();
+      moveBefore(plain);
+      const kept = plain.matches(':popover-open');
+      const picker = await openPicker({ attributes: VALUE });
+      await press(picker, 5);
+      moveBefore(picker.host);
+      await nextFrame();
+      await nextFrame();
+
+      expect([picker.host.open, hasBox(picker), picker.events]).toEqual([
+        kept,
+        kept,
+        kept ? [] : ['close'],
+      ]);
+      expect(kept && selectedDays(picker)).toEqual(
+        kept && ['Tuesday, August 5, 2025'],
+      );
+    },
+  );
+});
+
+describe('mx-modal-date-picker opening', () => {
+  it('should throw in the beforetoggle of another popover, and open in its toggle (DP-50)', async () => {
+    const picker = await createPicker({ attributes: VALUE });
+    const popover = document.createElement('div');
+    popover.popover = 'manual';
+    document.body.append(popover);
+    popover.showPopover();
+    // The opening's own `toggle` comes first.
+    await new Promise((resolve) => {
+      popover.addEventListener('toggle', resolve, { once: true });
+    });
+    const during: unknown[] = [];
+    const attempt = () => {
+      try {
+        picker.host.showModal();
+        during.push(null);
+      } catch (error) {
+        during.push((error as DOMException).name);
+      }
+
+      during.push(picker.host.open);
+    };
+    popover.addEventListener('beforetoggle', attempt);
+    const toggled = new Promise<void>((resolve) => {
+      popover.addEventListener('toggle', () => {
+        attempt();
+        resolve();
+      });
+    });
+    popover.hidePopover();
+    await toggled;
+    await finish(picker);
+
+    expect([during, selectedDays(picker)]).toEqual([
+      ['InvalidStateError', false, null, true],
+      ['Sunday, August 17, 2025'],
+    ]);
+  });
+
+  it('should keep drawing what it showed when an opening throws during its closing (DP-50)', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await press(picker, 5);
+    const popover = document.createElement('div');
+    popover.popover = 'manual';
+    document.body.append(popover);
+    popover.showPopover();
+    picker.host.close();
+    popover.addEventListener('beforetoggle', () => {
+      expect(() => picker.host.showModal()).toThrow(DOMException);
+    });
+    popover.hidePopover();
+
+    expect([picker.host.open, selectedDays(picker)]).toEqual([
+      false,
+      ['Tuesday, August 5, 2025'],
+    ]);
+  });
+
+  it('should do nothing on an open dialog', async () => {
+    const picker = await openPicker({ attributes: VALUE });
+    await press(picker, 5);
+    picker.host.showModal();
+
+    expect([selectedDays(picker), picker.events]).toEqual([
+      ['Tuesday, August 5, 2025'],
+      [],
+    ]);
+  });
+
+  it.each([
+    ['today', {}, 20],
+    ['the last day of max', { max: '2025-08-12' }, 12],
+    ['the first day of min', { min: '2025-08-25' }, 25],
+    ['its value', VALUE, 17],
+  ])('should focus %s', async (_name, attributes, day) => {
+    const picker = await openPicker({ attributes });
+
+    expect(deepActiveElement()).toBe(dayOf(picker, day));
+  });
+});

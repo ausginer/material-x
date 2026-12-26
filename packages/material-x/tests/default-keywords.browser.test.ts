@@ -6,6 +6,7 @@ import '../src/button/switch-icon-button.ts';
 import '../src/card/button-card.ts';
 import '../src/card/card.ts';
 import '../src/card/link-card.ts';
+import '../src/date-picker/modal-date-picker.ts';
 import '../src/dialog/dialog.ts';
 import '../src/divider/divider.ts';
 import '../src/fab/fab.ts';
@@ -230,6 +231,20 @@ async function readDialog(element: HTMLElement): Promise<unknown> {
   return look;
 }
 
+/** Whether the open date dialog draws its calendar and its text field. */
+async function readDatePicker(element: HTMLElement): Promise<unknown> {
+  const host = element as HTMLElementTagNameMap['mx-modal-date-picker'];
+  host.showModal();
+  await nextFrame();
+  const look = ['.months', '.inputs'].map((view) =>
+    part(host, view).checkVisibility(),
+  );
+  host.close();
+  await nextFrame();
+
+  return look;
+}
+
 /** The open view's box in the window and its native dialog's `closedby`, closed again. */
 async function readSearchView(element: HTMLElement): Promise<unknown> {
   const view = element as HTMLElementTagNameMap['mx-search-view'];
@@ -438,6 +453,13 @@ const CASES: readonly Case[] = [
         readStyle(element, ['padding-inline-start', 'padding-inline-end']),
       );
     },
+  },
+  {
+    elements: ['mx-modal-date-picker'],
+    attr: 'mode',
+    keyword: 'calendar',
+    reads: 'whether the open dialog draws its calendar and its text field',
+    read: readDatePicker,
   },
   {
     elements: ['mx-dialog'],

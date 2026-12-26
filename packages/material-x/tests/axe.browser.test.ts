@@ -104,6 +104,14 @@ const DIALOG_CONTENT =
 const BOTTOM_SHEET_CONTENT =
   '<mx-list><mx-list-button-item>Copy link</mx-list-button-item><mx-list-button-item>Email</mx-list-button-item></mx-list>';
 
+/** A date dialog with its texts, and a date in it. */
+const DATE_PICKER = (attributes = '') =>
+  `<mx-modal-date-picker lang="en-US" value="2025-08-17" pickerlabel="Show the calendar" inputlabel="Type the date"${attributes}><span slot="label">Select date</span><span slot="empty">No date</span><span slot="error">Enter a date that you can choose</span><span slot="cancel">Cancel</span><span slot="confirm">OK</span></mx-modal-date-picker>`;
+
+function openDatePicker(fixture: HTMLElement): void {
+  fixture.querySelector('mx-modal-date-picker')!.showModal();
+}
+
 function openDialog(fixture: HTMLElement): void {
   fixture.querySelector('mx-dialog')!.showModal();
 }
@@ -652,6 +660,34 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'open, full-screen, with a close button',
       html: `<mx-dialog layout="full-screen"><mx-icon-button slot="close" aria-label="Close">${ICON}</mx-icon-button>${DIALOG_CONTENT}</mx-dialog>`,
       change: openDialog,
+    },
+  ],
+  'mx-modal-date-picker': [
+    {
+      state: 'open, with a calendar',
+      html: DATE_PICKER(),
+      change: openDatePicker,
+    },
+    {
+      state: 'open, with the years',
+      html: DATE_PICKER(),
+      change(fixture) {
+        openDatePicker(fixture);
+        fixture
+          .querySelector('mx-modal-date-picker')!
+          .shadowRoot!.querySelector<HTMLElement>('.year-button')!
+          .click();
+      },
+    },
+    {
+      state: 'open, with the text field',
+      html: DATE_PICKER(' mode="input"'),
+      change: openDatePicker,
+    },
+    {
+      state: 'open, with disabled days',
+      html: DATE_PICKER(' min="2025-08-10"'),
+      change: openDatePicker,
     },
   ],
   'mx-tooltip': [

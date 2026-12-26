@@ -405,8 +405,16 @@
  * declaration of the element stands above the layer (#217). */
 @layer {
   :host {
+    --_column: initial;
     --_day-size: initial;
+    --_dialog-size: initial;
+    --_month-size: initial;
+    --_row: initial;
+    --_row-size: initial;
+    --_rows: initial;
     --_shadow-color: initial;
+    --_year-state-color: initial;
+    --_year-state-layer: initial;
     --_year-state-opacity: initial;
   }
 }
