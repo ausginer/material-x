@@ -1,0 +1,21 @@
+chromium 158.0.8127.18
+  ar-SA: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic: islamic, throws RangeError: Temporal error: Invalid calendar string
+  ar-SA-u-ca-islamic-umalqura: islamic-umalqura, 2025-08-17[u-ca=islamic-umalqura]
+  ar-SA-u-ca-islamic-rgsa: islamic-rgsa, throws RangeError: Temporal error: Invalid calendar string
+  ar-SA-u-ca-islamic-civil: islamic-civil, 2025-08-17[u-ca=islamic-civil]
+  fa: persian, 2025-08-17[u-ca=persian]
+firefox 159.0
+  ar-SA: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic: islamic-tbla, 2025-08-17[u-ca=islamic-tbla]
+  ar-SA-u-ca-islamic-umalqura: islamic-umalqura, 2025-08-17[u-ca=islamic-umalqura]
+  ar-SA-u-ca-islamic-rgsa: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic-civil: islamic-civil, 2025-08-17[u-ca=islamic-civil]
+  fa: persian, 2025-08-17[u-ca=persian]
+webkit 27.2
+  ar-SA: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic: islamic-tbla, 2025-08-17[u-ca=islamic-tbla]
+  ar-SA-u-ca-islamic-umalqura: islamic-umalqura, 2025-08-17[u-ca=islamic-umalqura]
+  ar-SA-u-ca-islamic-rgsa: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic-civil: islamic-civil, 2025-08-17[u-ca=islamic-civil]
+  fa: persian, 2025-08-17[u-ca=persian]

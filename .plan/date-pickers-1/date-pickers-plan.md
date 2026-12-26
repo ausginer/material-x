@@ -24,7 +24,7 @@
 - **A dialog fades out when it closes,** in every browser. In the prototypes it vanished at once in Firefox and Safari.
 - **Dates are `Temporal.PlainDate`,** and a `Date` isn't accepted. The day that the user presses is the day that the page and the server get, in every time zone.
 - **The calendar is the language's:** the names, the digits, the order of day and month, the first day of the week, and the Persian or Buddhist calendar where the language uses it.
-- **The browser floor is Safari 27.3,** Chrome 144 and Firefox 139. In an earlier browser the pickers don't work, and the rest of the package does.
+- **The browser floor is Safari 27.3,** Chrome 144 and Firefox 153. In an earlier browser the pickers don't work, and the rest of the package does.
 
 ```html
 <mx-date-picker
@@ -78,6 +78,8 @@ picker.addEventListener('change', () => {
 19. **The range picker's input view** (the same probe) is in the middle of the window in P2. At 412 by 780, _OK_ ends at 530.
 20. **The size with P2** ([record](prototype-p2.md#readings)): the field is 22.45 kB in Brotli, the one-date dialog 19.56 and the range dialog 19.68.
 21. **The low layout after a change of the window** ([probe](probes/after-main/window-size.ts), [output](checks/after-main-window-size.txt)), on 2026-12-26. P2 finds the low layout by an `@media` in the shadow tree's stylesheet. When no picker is in the page while the window changes, **WebKit draws a new picker, and one that is connected again, in the layout of the old window,** and Firefox the one that is connected again. The bottom sheet has the same reading for a width (`repo:RD-197` property 11). A class that the script sets from a `MediaQueryList`, read at each opening and followed while the element is connected, is right in every case in the three engines. So is a picker that is in the page when the window changes, with either form.
+22. **The first day of the week in browsers,** on 2026-12-26, from a question of the implementer. MDN's browser-compat-data 8.1.14 gives `getWeekInfo()` of `Intl.Locale` to Chrome and Edge from 130, Safari from 17 and Firefox from 153, on desktop and mobile. So only in Firefox does it come later than `Temporal`, and the date pickers' floor there is 153 (`RD-217` property 8). The current Firefox is 162. From 139 to 152 the call would throw a `TypeError`, by the data and the code: nobody ran such a Firefox. The time pickers' prototype, at `271bc8f3d`, doesn't call it, and Firefox has what it calls from 139.
+23. **A language tag whose calendar `Temporal` doesn't have** ([probe](probes/after-main/calendar-tags.ts), [output](checks/after-main-calendar-tags.txt)), on 2026-12-26. In Chromium 158, `Intl.DateTimeFormat` keeps the calendars `islamic` and `islamic-rgsa` of a tag such as `ar-SA-u-ca-islamic`, and `withCalendar()` throws a `RangeError` for both. Firefox 159 and WebKit 27.2 resolve them to a calendar that `Temporal` has. `ar-SA` alone, `islamic-umalqura` and `islamic-civil` work in the three. The picker itself wasn't run with such a tag.
 
 ## Tokens and literals
 
