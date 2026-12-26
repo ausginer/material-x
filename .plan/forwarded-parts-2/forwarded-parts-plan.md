@@ -1,0 +1,82 @@
+# Components find what a page's own element passes on to them
+
+**Written 2026-12-26 by the architect,** for [#1142](https://github.com/ausginer/material-x/issues/1142), on `material-x/forwarded-parts-2`, from `origin/main` at `46b437bc2`. The finding has the properties, the witnesses and the owner's answer. The decisions are amended on this branch: [`repo:RD-126`](../decisions/RD-126.md) properties 2, 9 and 12, [`repo:RD-155`](../decisions/RD-155.md) properties 1, 7, 12 and 14, [`repo:RD-116`](../decisions/RD-116.md) property 1, and [`repo:RD-146`](../decisions/RD-146.md) property 7.
+
+## What a user of the package sees
+
+A team that puts `mx-select` or `mx-tabs` into an element of its own, and passes the options or the tabs through, gets a select that shows and chooses its option, and tabs that show their panels. Today both look broken, with no error. A button in a wrapped tooltip is described to a screen reader, and works with a held touch and a click. A page without such wrappers sees no change.
+
+One thing stays with the wrapper's author: a tooltip's text that is in the wrapper's own shadow tree describes nothing outside it, and the documentation says what to do.
+
+## When it starts
+
+**After #1138 and #1126 are both on `main`,** with this branch then merged up to it.
+
+- **#1138** changes `ListInteractiveItemCore.ts`, `useHasSlottedPolyfill` and the slotted references of the select and the text fields. This unit's rows for elements that are built early rest on its read at the connection.
+- **#1126** changes `useTooltipBehavior.ts`, both tooltip pages and `RD-155`. Only it writes `data-mx-described`, which the finding names. Its seventeenth and eighteenth amendments come before this branch's nineteenth, so the merge of `RD-155.md` keeps all three, in order.
+- **#1141** changes `useResultsKeyboard.ts` beside this unit's place. Either order works.
+
+## Readings
+
+[Readings](checks/platform.txt) and [probe](probes/platform.browser.test.ts.txt), in Chromium, Firefox and WebKit. The engines agree unless a line says otherwise.
+
+- **A child's announcement reaches the parent through forwarded slots.** The event that a child fires when it connects passes the component's slot, through one and two wrappers, open and closed. The repair needs no new event and no new listener.
+- **`assignedSlot` can't tell where a child ends up.** It is the wrapper's slot, and `null` when the wrapper's shadow root is closed. The event's path has every slot in both cases.
+- **The insertion of a component that was built earlier fires a `slotchange` when the wrapper has content, and none when it has none.** The [ruling](https://github.com/ausginer/material-x/blob/2048ec44018cd7b27e380936aab53da09f784d96/.plan/forwarded-slots-1/forwarded-slots-ruling.md) on #1108 read the empty case. So only a read whose answer changes for an empty forwarded slot has to run at the connection.
+- **A list with only an element of the wrapper's tree leaves the button an empty `aria-describedby`.** A mixed list keeps the page's element alone.
+- **`::slotted()` matches an element that the page passes on,** and doesn't match the fallback content of a forwarded slot.
+- **A tab in the wrapper names the page's panel in Chromium's tree.** WebKit drops the tab from the panel's list. Firefox keeps it in the list, and its tree wasn't read.
+- **A `slotchange` of a slot deep inside an assigned element reaches the component's slot.**
+- **The flattened read costs the same as the plain one:** 0.02 to 0.05 ms for 1000 children.
+- **Two faults that #1142 didn't have, read with the package:** a snackbar loses focus when it closes with focus in a forwarded action, and the search view doesn't find items that the wrapper passes into its own `mx-list`. Both have the same cause, and the finding has them now.
+
+## The work
+
+The platform's `assignedElements({ flatten: true })` and `assignedNodes({ flatten: true })` are the read. No slot of the package has fallback content of its own, so they return nothing else. They need no helper.
+
+| Where | What changes |
+| --- | --- |
+| `core/utils/useChildren.ts` | The read, and the join of a child that announces itself. Its documentation says what reaches the slot |
+| core, `utils/slottedItems.ts` | The read, and the slots among the descendants of nested items, which it also follows. Its documentation and its row in the README |
+| `list/hooks/useSortable.ts` | The list's own read of its items, and the handle, which it takes from the item's slots in place of `:scope >` |
+| `list/ListItemCore.ts` | The slots that the handle's read needs, and `data-large` |
+| `menu/utils.ts`, `select/option.ts` | The label's text, and what the option observes |
+| `badge/badge.ts` | The text that reaches its slot in place of its host's, and what it observes |
+| `tooltip/hooks/useTooltipBehavior.ts` | The anchor, the text and the actions, the elements that can describe the anchor, and whether the pointer or focus is still in the anchor |
+| `snackbar/snackbar.ts` | Whether focus is in the snackbar |
+| `tooltip.mdx`, `rich-tooltip.mdx`, `tabs.mdx` | The texts that the finding names |
+
+`useConnectedMembers`, the toolbars, the tabs, the chip set, the navigation and `useSelection` take their children from `useChildren`, and by the source need no change.
+
+## Traps
+
+- **An insertion in order keeps its constant number of reads.** `useChildren` joins an announced child alone when it follows the last one. A forwarded child fails today's test, `child.assignedSlot !== slot`. A read of the whole slot for each one instead would make a wrapped list of 1000 items read 1000 times.
+- **Document order isn't the slots' order.** With two forwarded slots, a child that comes later in the page can be shown first. Two children with the same parent and the same `slot` attribute have one order in both. The read after the task corrects any other.
+- **An event also passes a slot whose fallback content isn't shown,** so the path alone doesn't say that a child reaches the slot.
+- **Until it is in a shadow tree, a forwarded slot is an ordinary element.** A tooltip that is built early takes it for its anchor and writes on it. The read at the connection has to take that off again. The tooltip also has to read its text at the connection, before it describes: today it reads the text only at a `slotchange`, and an empty text slot fires none.
+- **The tooltip compares its list with the browser's.** The list that it remembers has to be the one without the elements that can't describe the anchor. Otherwise each comparison takes the list for the page's.
+- **`host.contains()` is false for everything that is passed on.** In the tooltip, a mouse that moves between two elements inside a forwarded button would count as having left it. That starts the 250 ms again, and shows the tooltip after a press. In the snackbar, the root's `activeElement` is also `null` while an element of the page has focus.
+- **The badge follows text in the page's tree.** Its observer is now on the nodes that reach its slot, as the option's is, and is set again at each `slotchange`. The exception of [`repo:RD-207`](../decisions/RD-207.md) property 5 for the text of a component's own slot covers it.
+
+## Rows
+
+The finding has the witnesses. Rows of one kind for many elements go in one file beside #1138's `forwarded-slots.browser.test.ts`, and the tooltip's in `tests/tooltip/`. Each row for a wrapper runs the same steps on the element with direct children.
+
+Mutations owed: the plain read in each place of the table; the join by a full read for each child; the list with the wrapper's text left in; `host.contains()` in the tooltip and in the snackbar; and the tooltip's read of its text at the connection.
+
+No visual row forwards an element, so no baseline is expected to change. **A feature proof is asked for.**
+
+## Cost
+
+- **Size:** not measured. The unit adds a few options, one comparison of trees and one walk through nested slots, and no new module. The report gives `just size` for the elements of the table and `complete`, before and after.
+- **Time:** the flattened read costs what the plain one does.
+- **A user of `@ydinjs/core`:** `trackSlottedItems` also returns items that a forwarded slot passes on. Its signature doesn't change.
+
+## One unit, and #1139 beside it
+
+- **#1142 isn't split.** Its parts share one read, one set of amendments and one proof. If #1126 is held up, the tooltip can become a second pull request: the finding's properties 3 and 4, the tooltip's rows of property 5, and the tooltips' texts of property 8. The rest then starts after #1138 alone, and the first pull request says `Refs #1142`.
+- **#1139 stays a unit of its own.** It changes `useSliderARIA.ts` and asks whether a slot has content, which is #1138's question and not this unit's. The two share no file and can run at the same time after #1138. Taken in here, the slider's name would wait for the larger review.
+
+## Outside the unit
+
+The limits of `RD-126` property 12 and `RD-155` property 12, and what the finding lists as not read. The squeeze of a standard button group's end member is one of them, by the source alone.
