@@ -52,3 +52,14 @@ On the coordinator's task, at `41c3f0b85`, after the [feature proof](../reviews/
 - **`reviewer-1` is confirmed, and its row is owed before #1118 closes.** #1118 property 1 always covered a closed view, because the view fires `close` _"at no other time"_. Its witness didn't, and that was the contract's gap and not the implementer's. The base fires the false `close` for a closed view too, so half of the fault had no row. A comparison with the dialog's `open` in place of the event's target is a likely rewrite, and it passes every row. Revision 1 of #1118 adds the witness.
 
 **Owed by an implementer, on this branch:** the second witness of #1118 property 1, revision 1, as one row in [`search-view.browser.test.ts`](../../packages/material-x/tests/search/search-view.browser.test.ts), with its two readings in this report. No source changes. A recheck limited to that row follows, and then the acceptance of #1118.
+
+## The row for a closed view, 2026-12-26
+
+The second witness of #1118 property 1, revision 1, is the row _should fire no close of its own, once closed, for a close that bubbles from a slotted element_, in the same file. It opens the view, closes it, waits for the view's own `close`, and then dispatches a `close` that bubbles from a slotted element. No source changed.
+
+The readings are in Chromium, on the file's 75 rows, which all pass with the unit's source.
+
+| Source | The new row | Rows that fail |
+| --- | --- | --- |
+| As at `4e6cd36db` | Fails: three events, where it expects two | 4: this row and the three in the table above |
+| The comparison of the target replaced by _the dialog isn't open_ | Fails: three events, where it expects two | 1: this row alone |

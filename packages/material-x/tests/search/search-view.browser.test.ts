@@ -187,6 +187,25 @@ describe('mx-search-view close and cancel events (#1118)', () => {
 
     expect([targets, view.dialog.open]).toEqual([[notice], true]);
   });
+
+  it('should fire no close of its own, once closed, for a close that bubbles from a slotted element', async () => {
+    const view = await createView();
+    const notice = createPageText('notice', 'Results may be out of date');
+    view.view.append(notice);
+    const targets: Array<EventTarget | null> = [];
+    view.view.addEventListener('close', ({ target }) => {
+      targets.push(target);
+    });
+    await open(view);
+    await new Promise((resolve) => {
+      view.view.addEventListener('close', resolve, { once: true });
+      view.view.close();
+    });
+
+    notice.dispatchEvent(new Event('close', { bubbles: true }));
+
+    expect([targets, view.dialog.open]).toEqual([[view.view, notice], false]);
+  });
 });
 
 describe('mx-search-view light dismiss', () => {
