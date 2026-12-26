@@ -807,7 +807,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(29);
+    expect(withPage).toHaveLength(30);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -2221,7 +2221,12 @@ describe('CC7: variants', () => {
   }, 180_000);
 
   it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
-    for (const name of ['bottom-sheets', 'dialogs', 'snackbar']) {
+    for (const name of [
+      'bottom-sheets',
+      'dialogs',
+      'side-sheets',
+      'snackbar',
+    ]) {
       expect(ids(`components/${name}`), name).toEqual([
         'playground',
         'tokens',
@@ -2956,6 +2961,7 @@ describe('CC13: opening and closing', () => {
       ['bottom-sheets', 'mx-bottom-sheet', null, 8],
       ['dialogs', 'mx-dialog', null, 2],
       ['dialogs', 'mx-dialog', 'full-screen', 2],
+      ['side-sheets', 'mx-side-sheet', null, 3],
       ['snackbar', 'mx-snackbar', null, 1],
     ] as const) {
       it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
@@ -3031,7 +3037,7 @@ describe('CC13: opening and closing', () => {
     });
   }
 
-  it('should draw Show on those three pages alone', () => {
+  it('should draw Show on those four pages alone', () => {
     expect(
       [...pages]
         .filter(
@@ -3042,6 +3048,7 @@ describe('CC13: opening and closing', () => {
     ).toEqual([
       'components/bottom-sheets',
       'components/dialogs',
+      'components/side-sheets',
       'components/snackbar',
     ]);
   });

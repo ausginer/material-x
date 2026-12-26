@@ -2,7 +2,8 @@
  * `useDialogLayer` and its sheet, `repo:RD-159` property 6 and `repo:RD-197`
  * property 12, on a test element whose dialog slides from below the window. The
  * closing dialog takes no press, so a row on what covers what during a closing
- * reads the drawn pixels.
+ * reads the drawn pixels. The rows at the end read the in-page form,
+ * `repo:RD-221` properties 4, 7 and 12, on an element of its own.
  */
 import { ControlledElement } from '@ydinjs/core/element.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -704,5 +705,302 @@ describe('useDialogLayer: the opening', () => {
     expect(
       srgb(getComputedStyle(host.dialog, '::backdrop').backgroundColor)[3],
     ).toBe(0);
+  });
+});
+
+/** The width of the open in-page dialog. */
+const WIDTH = 200;
+
+const inPageStyles = new CSSStyleSheet();
+inPageStyles.replaceSync(`
+  :host { display: contents; }
+  .layer:not(:popover-open) { display: contents; }
+  .layer:not(:popover-open, .in-page) .host { display: none; }
+  .host {
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    max-inline-size: none;
+    max-block-size: none;
+    display: block;
+    overflow: clip;
+    background: rgb(0 0 255);
+    transition: inline-size var(--slide, ${SLIDE}ms) linear, translate ${SLIDE}ms linear;
+  }
+  .in-page .host { position: relative; flex: none; inline-size: 0; block-size: 100%; }
+  .in-page .host[open] { inline-size: ${WIDTH}px; }
+  .layer:popover-open .host { position: fixed; inset: 0 0 0 auto; inline-size: ${WIDTH}px; block-size: 100%; translate: 100%; }
+  .layer:popover-open .host[open] { translate: 0; }
+  @starting-style {
+    .in-page .host[open] { inline-size: 0; }
+    .layer:popover-open .host[open] { translate: 100%; }
+  }
+`);
+
+class TestInPageLayer extends ControlledElement {
+  readonly layer: HTMLElement;
+  readonly dialog: HTMLDialogElement;
+  readonly open: OpenDialogLayer;
+
+  constructor() {
+    super();
+    const root = useCore(this, [template], {}, [inPageStyles, layerStyles]);
+
+    this.layer = root.querySelector<HTMLElement>('.layer')!;
+    this.dialog = root.querySelector('dialog')!;
+    useDialogEvents(this, this.dialog);
+    this.open = useDialogLayer(this, this.layer, this.dialog, true);
+  }
+}
+
+customElements.define('test-in-page-dialog-layer', TestInPageLayer);
+
+describe('useDialogLayer: an in-page dialog', () => {
+  let row: HTMLElement;
+  let body: HTMLElement;
+  const events: string[] = [];
+
+  beforeEach(() => {
+    host.remove();
+    body = document.createElement('main');
+    body.style.cssText = 'flex: 1; min-inline-size: 0;';
+    row = document.createElement('div');
+    row.style.cssText = 'display: flex; block-size: 300px;';
+    host = document.createElement('test-in-page-dialog-layer') as TestLayer;
+    host.append(inner);
+    row.append(body, host);
+    document.body.append(row);
+    events.length = 0;
+
+    for (const type of ['cancel', 'close']) {
+      host.addEventListener(type, () => {
+        events.push(type);
+      });
+    }
+  });
+
+  const width = () => host.dialog.getBoundingClientRect().width;
+  /** The room that the page's layout gives the dialog. */
+  const room = () =>
+    row.getBoundingClientRect().width - body.getBoundingClientRect().width;
+  /** How far outside the window the modal dialog is drawn, from 0 to 1. */
+  const outside = () =>
+    1 - (innerWidth - host.dialog.getBoundingClientRect().left) / WIDTH;
+
+  it('should be a box of the page with the layer hidden, and hold its closing there', async () => {
+    const closed = [hasBox(), room()];
+    await open(false);
+    const opened = [isShown(), room()];
+    host.dialog.close();
+    await closingAt(SLIDE / 4);
+    const closing = [host.dialog.open, isShown(), room()];
+    finish();
+    await expect.poll(hasBox).toBe(false);
+
+    expect([closed, opened, closing, room(), host.dialog.inert]).toEqual([
+      [false, 0],
+      [false, WIDTH],
+      [false, false, expect.closeTo(WIDTH * 0.75, 0)],
+      0,
+      false,
+    ]);
+  });
+
+  it('should have fired close and returned focus before the motion ends, and give the page the press', async () => {
+    await open(false);
+    inner.focus();
+    host.dialog.close();
+    const returned = document.activeElement;
+    await closingAt(SLIDE / 4);
+    await expect.poll(() => events).toEqual(['close']);
+    inner.focus();
+    const box = host.dialog.getBoundingClientRect();
+
+    expect([
+      returned,
+      document.activeElement,
+      document.elementFromPoint(box.left + 5, box.top + 5),
+    ]).toEqual([opener, opener, row]);
+  });
+
+  it('should continue from its drawn place when it opens again during its closing', async () => {
+    // Slow, so that a stalled frame changes little.
+    host.style.setProperty('--slide', `${SLIDE * 10}ms`);
+    await open(false);
+    host.dialog.close();
+    await expect.poll(width, { timeout: 5000 }).toBeLessThan(WIDTH * 0.8);
+    const drawn = width();
+    host.open(false);
+
+    expect(Math.abs(width() - drawn)).toBeLessThan(WIDTH * 0.15);
+    finish();
+    await nextFrame();
+    expect([host.dialog.open, host.dialog.inert, width()]).toEqual([
+      true,
+      false,
+      WIDTH,
+    ]);
+  });
+
+  it('should end the closing of the modal dialog, and open in the page from no width', async () => {
+    await open(true);
+    host.dialog.close();
+    await closingAt(SLIDE / 4);
+    host.open(false);
+
+    expect([
+      isShown(),
+      host.dialog.matches(':modal'),
+      width(),
+      animations().length,
+    ]).toEqual([false, false, 0, 1]);
+  });
+
+  it('should end its closing, and open the modal dialog from outside the window', async () => {
+    await open(false);
+    host.dialog.close();
+    await closingAt(SLIDE / 4);
+    host.open(true);
+
+    expect([
+      isShown(),
+      host.dialog.matches(':modal'),
+      room(),
+      outside(),
+    ]).toEqual([true, true, 0, 1]);
+  });
+
+  describe.each([
+    ['modal', true],
+    ['standard', false],
+  ] as const)('a change to the %s dialog', (_variant, modal) => {
+    it('should keep the focus and the caret, draw no motion and fire nothing', async () => {
+      inner.value = 'abcdef';
+      await open(!modal);
+      inner.focus();
+      inner.setSelectionRange(2, 2);
+      host.dialog.returnValue = 'kept';
+      host.open(modal);
+      const state = [
+        host.dialog.open,
+        host.dialog.matches(':modal'),
+        isShown(),
+        room(),
+        animations().length,
+        host.dialog.inert,
+      ];
+      await nextFrame();
+      await nextFrame();
+
+      expect(state).toEqual([true, modal, modal, modal ? 0 : WIDTH, 0, false]);
+      expect([
+        document.activeElement,
+        inner.selectionStart,
+        host.dialog.returnValue,
+        width(),
+        events,
+      ]).toEqual([inner, 2, 'kept', WIDTH, []]);
+    });
+
+    it('should return focus to the opener and fire one close at a later close, in the same task too', async () => {
+      await open(!modal);
+      inner.focus();
+      host.open(modal);
+      host.dialog.close();
+      const focused = document.activeElement;
+      await closingAt(SLIDE / 4);
+      const box = hasBox();
+      finish();
+      await expect.poll(hasBox).toBe(false);
+      await nextFrame();
+
+      expect([focused, box, events]).toEqual([opener, true, ['close']]);
+    });
+  });
+
+  it('should leave no element focused at a change to the standard dialog when none was', async () => {
+    await open(true);
+    inner.focus();
+    inner.blur();
+    host.open(false);
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('should leave an open dialog as it was when the change to the modal one is refused', async () => {
+    const other = document.createElement('div');
+    let result: unknown = 'opened';
+    other.popover = 'manual';
+    document.body.append(other);
+    await open(false);
+    inner.focus();
+    other.addEventListener(
+      'beforetoggle',
+      () => {
+        try {
+          host.open(true);
+        } catch (error) {
+          result = (error as DOMException).name;
+        }
+      },
+      { once: true },
+    );
+    other.showPopover();
+    await nextFrame();
+
+    expect([
+      result,
+      host.dialog.open,
+      isShown(),
+      width(),
+      document.activeElement,
+      events,
+    ]).toEqual(['InvalidStateError', true, false, WIDTH, inner, []]);
+  });
+
+  it.each(['append', 'remove'])(
+    'should stay open, with no motion, when the page moves it by %s',
+    async (way) => {
+      const place = document.createElement('div');
+      place.style.cssText = row.style.cssText;
+      document.body.append(place);
+      await open(false);
+
+      if (way === 'remove') {
+        host.remove();
+        await nextFrame();
+      }
+
+      place.append(host);
+      const state = [host.dialog.open, width(), animations().length];
+      await nextFrame();
+
+      expect([state, width(), events]).toEqual([[true, WIDTH, 0], WIDTH, []]);
+    },
+  );
+
+  it('should close the modal dialog when it leaves the document', async () => {
+    await open(true);
+    host.remove();
+    row.append(host);
+    const state = [host.dialog.open, hasBox()];
+    await expect.poll(() => events).toEqual(['close']);
+    await open(true);
+
+    expect([state, host.dialog.matches(':modal')]).toEqual([
+      [false, false],
+      true,
+    ]);
+  });
+
+  it('should end the closing of a dialog that leaves the document', async () => {
+    await open(false);
+    host.dialog.close();
+    await closingAt(SLIDE / 4);
+    host.remove();
+    row.append(host);
+
+    expect([hasBox(), host.dialog.inert]).toEqual([false, false]);
   });
 });

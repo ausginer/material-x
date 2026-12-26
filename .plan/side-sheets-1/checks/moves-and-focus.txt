@@ -1,0 +1,44 @@
+$ node .plan/side-sheets-1/probes/moves-and-focus.ts
+chromium 158.0.8127.18
+  move show, append: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 11px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move show, remove: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 21px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move show, moveBefore: at once open, layer hidden, 256px, 0 running, focus field; next open, layer hidden, 256px, 0 running, focus field; later open, layer hidden, 256px, 0 running, focus field; close(): [close], focus opener
+  move showModal, append: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 11px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move showModal, remove: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 21px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move showModal, moveBefore: at once open modal, layer shown, 256px, 0 running, focus field; next open modal, layer shown, 256px, 0 running, focus field; later open modal, layer shown, 256px, 0 running, focus field; close(): [close], focus opener
+  change to modal: modal true, focus field, caret 2, scroll 120, box 744+256 by 640, body 1000, 0 running
+  change to standard: modal false, focus field, caret 2, scroll 120, box 744+256 by 300, body 744, 0 running
+  tab slot, show: action 0, after 0, body 0
+  tab slot, showModal: action 0, body 0, close 0
+  tab around, show: scroller 1742, action 0, after 0
+  tab around, showModal: scroller 1402, action 0, body 0
+  ring dialog: without focus solid, focused solid, :focus-visible true
+  ring dialog:not(:focus-visible): without focus solid, focused auto, :focus-visible true
+firefox 159.0
+  move show, append: at once open, layer hidden, 256px, 1 running, focus body; next open, layer hidden, 9px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move show, remove: at once open, layer hidden, 256px, 1 running, focus body; next open, layer hidden, 21px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move show, moveBefore: at once open, layer hidden, 256px, 1 running, focus field; next open, layer hidden, 10px, 1 running, focus field; later open, layer hidden, 256px, 0 running, focus field; close(): [close], focus opener
+  move showModal, append: at once open, layer hidden, 256px, 1 running, focus body; next open, layer hidden, 9px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move showModal, remove: at once open, layer hidden, 256px, 1 running, focus body; next open, layer hidden, 21px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move showModal, moveBefore: at once open, layer hidden, 256px, 1 running, focus field; next open, layer hidden, 9px, 1 running, focus field; later open, layer hidden, 256px, 0 running, focus field; close(): [close], focus opener
+  change to modal: modal true, focus field, caret 2, scroll 120, box 744+256 by 640, body 1000, 0 running
+  change to standard: modal false, focus field, caret 2, scroll 120, box 744+256 by 300, body 744, 0 running
+  tab slot, show: scroller 1746, action 0, after 0
+  tab slot, showModal: scroller 1406, action 0, body 0
+  tab around, show: scroller 1746, action 0, after 0
+  tab around, showModal: scroller 1406, action 0, action 0
+  ring dialog: without focus solid, focused solid, :focus-visible true
+  ring dialog:not(:focus-visible): without focus solid, focused auto, :focus-visible true
+webkit 27.2
+  move show, append: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 13px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move show, remove: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 20px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move show, moveBefore: no moveBefore()
+  move showModal, append: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 19px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move showModal, remove: at once open, layer hidden, 0px, 1 running, focus body; next open, layer hidden, 72px, 1 running, focus body; later open, layer hidden, 256px, 0 running, focus body; close(): [close], focus opener
+  move showModal, moveBefore: no moveBefore()
+  change to modal: modal true, focus field, caret 2, scroll 120, box 744+256 by 640, body 1000, 0 running
+  change to standard: modal false, focus field, caret 2, scroll 120, box 744+256 by 300, body 744, 0 running
+  tab slot, show: action 0, after 0, body 0
+  tab slot, showModal: action 0, body 0, dialog 0
+  tab around, show: action 0, after 0, body 0
+  tab around, showModal: action 0, body 0, dialog 0

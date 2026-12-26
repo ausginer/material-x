@@ -104,6 +104,9 @@ const DIALOG_CONTENT =
 const BOTTOM_SHEET_CONTENT =
   '<mx-list><mx-list-button-item>Copy link</mx-list-button-item><mx-list-button-item>Email</mx-list-button-item></mx-list>';
 
+/** A side sheet's header, its text and its actions. */
+const SIDE_SHEET_CONTENT = `<mx-icon-button slot="back" color="standard" aria-label="Back">${ICON}</mx-icon-button><h2 slot="headline">Filters</h2><mx-icon-button slot="close" color="standard" aria-label="Close">${ICON}</mx-icon-button><p>Sort by date.</p><mx-button slot="actions">Save</mx-button><mx-button slot="actions" color="outlined">Cancel</mx-button>`;
+
 function openDialog(fixture: HTMLElement): void {
   fixture.querySelector('mx-dialog')!.showModal();
 }
@@ -624,6 +627,22 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-bottom-sheet aria-label="Share">${BOTTOM_SHEET_CONTENT}</mx-bottom-sheet>`,
       change(fixture) {
         fixture.querySelector('mx-bottom-sheet')!.show();
+      },
+    },
+  ],
+  'mx-side-sheet': [
+    {
+      state: 'open, modal, with a header and actions',
+      html: `<mx-side-sheet divider>${SIDE_SHEET_CONTENT}</mx-side-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-side-sheet')!.showModal();
+      },
+    },
+    {
+      state: 'open, standard, detached',
+      html: `<mx-side-sheet detached>${SIDE_SHEET_CONTENT}</mx-side-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-side-sheet')!.show();
       },
     },
   ],

@@ -1,0 +1,347 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './side-sheet.stories';
+
+export const TAG = 'mx-side-sheet';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/side-sheet/side-sheet.js';`;
+export const usageSnippet = `<div class="page">
+  <main>
+    <mx-button id="filters">Filters</mx-button>
+    <!-- the page's body -->
+  </main>
+  <mx-side-sheet id="sheet" divider>
+    <h2 slot="headline">Filters</h2>
+    <mx-icon-button id="close" slot="close" color="standard" aria-label="Close">
+      <mx-icon>close</mx-icon>
+    </mx-icon-button>
+    <!-- the filters -->
+  </mx-side-sheet>
+</div>`;
+export const layoutSnippet = `.page {
+  display: flex;
+  block-size: 100vh;
+}
+
+.page > main {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: auto;
+}`;
+export const openSnippet = `const sheet = document.getElementById('sheet');
+document.getElementById('filters').addEventListener('click', () => {
+  if (sheet.open) {
+    sheet.close();
+  } else {
+    sheet.show();
+  }
+});
+document.getElementById('close').addEventListener('click', () => {
+  sheet.requestClose();
+});`;
+export const responsiveSnippet = `const wide = matchMedia('(width >= 840px)');
+
+function openSheet() {
+  if (wide.matches) {
+    sheet.show();
+  } else {
+    sheet.showModal();
+  }
+}
+
+wide.addEventListener('change', () => {
+  if (sheet.open) {
+    openSheet();
+  }
+});`;
+export const gridSnippet = `.page {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+  block-size: 100vh;
+}`;
+export const stickySnippet = `<div class="page">
+  <main><!-- a long body --></main>
+  <div class="column">
+    <mx-side-sheet id="sheet"><!-- … --></mx-side-sheet>
+  </div>
+</div>`;
+export const stickyStyles = `.page {
+  display: flex;
+  align-items: flex-start;
+}
+
+.page > main {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.column {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  block-size: 100vh;
+}`;
+export const initialSnippet = `const details = document.getElementById('details');
+sheet.show({ initial: true });
+document.getElementById('close').addEventListener('click', () => {
+  sheet.close();
+  details.focus();
+});`;
+export const modalSnippet = `<mx-side-sheet id="topics" divider>
+  <mx-icon-button slot="back" color="standard" aria-label="Back">
+    <mx-icon>arrow_back</mx-icon>
+  </mx-icon-button>
+  <h2 slot="headline">Topics</h2>
+  <mx-icon-button slot="close" color="standard" aria-label="Close">
+    <mx-icon>close</mx-icon>
+  </mx-icon-button>
+  <!-- the topics -->
+  <mx-button slot="actions">Save</mx-button>
+  <mx-button slot="actions" color="outlined">Cancel</mx-button>
+</mx-side-sheet>`;
+export const listSnippet = `mx-side-sheet mx-list {
+  margin-inline: -24px;
+}
+
+mx-side-sheet :is(mx-list-item, mx-list-button-item):not([selected]) {
+  --md-list-item-container-color: transparent;
+}`;
+export const widthSnippet = `#sheet {
+  --md-side-sheet-container-width: 320px;
+}`;
+export const scrimSnippet = `#sheet {
+  --md-sys-color-scrim: #1a237e;
+}`;
+export const focusSnippet = `sheet.showModal();
+sheet.querySelector('mx-text-field').focus();`;
+export const labelSnippet = `<mx-side-sheet aria-label="Filters"><!-- … --></mx-side-sheet>`;
+export const longTextSnippet = `<mx-side-sheet>
+  <h2 slot="headline">Terms of use</h2>
+  <div tabindex="0"><!-- a long text --></div>
+</mx-side-sheet>`;
+export const unsavedSnippet = `let edited = false;
+field.addEventListener('input', () => {
+  edited = true;
+});
+sheet.addEventListener('cancel', (event) => {
+  // When cancel isn't cancelable, the sheet closes whatever the page does.
+  if (edited && event.cancelable) {
+    event.preventDefault();
+    confirm.showModal(); // a dialog over the sheet
+  }
+});
+sheet.addEventListener('close', () => {
+  if (edited && sheet.returnValue === '') {
+    // Closed without an answer: keep the edits, such as in a draft.
+  }
+});`;
+
+<Meta of={Stories} />
+
+# Side sheet
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-side-sheet` is both of Material's side sheets. The method that opens it chooses the variant: `show()` opens a standard sheet, beside the page's body, and `showModal()` a modal sheet, above the page and a scrim. The other method changes an open sheet to the other variant, such as when the window changes its width.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+Place the sheet after the page's body:
+
+<Source code={usageSnippet} language="html" />
+
+The page's layout gives the sheet its height, and the body the room that the sheet leaves:
+
+<Source code={layoutSnippet} language="css" />
+
+The page opens the sheet and closes it:
+
+<Source code={openSnippet} language="js" />
+
+## Examples
+
+### Filters beside a list
+
+A standard sheet leaves the page interactive. The list makes room for it.
+
+<Canvas of={Stories.Filters} />
+
+### One sheet for each width of the window
+
+Material uses a standard sheet in a wide window and a modal one in a narrow window. The page chooses the variant, and changes the open sheet when the window changes:
+
+<Source code={responsiveSnippet} language="js" />
+
+<Canvas of={Stories.Responsive} />
+
+### A modal sheet with actions
+
+<Source code={modalSnippet} language="html" />
+
+The keyboard reaches the actions in the order in which the page writes them, which is also the order in which the sheet draws them. Material's figure focuses _Cancel_ before _Save_, though it draws _Save_ first. Write them in the order in which the page wants the focus.
+
+<Canvas of={Stories.Modal} />
+
+### A detached sheet with a list
+
+With `detached`, the sheet is 16px from each edge of its place, and all its corners are rounded.
+
+<Canvas of={Stories.List} />
+
+## Playground
+
+<LinkTo kind="Containment/Side sheet" story="Playground">
+  Playground
+</LinkTo>
+
+## Modal and standard sheets
+
+- **`show()`** opens the standard sheet, with no scrim. The page stays interactive, and only the page closes the sheet: Escape and a click outside the sheet don't.
+- **`showModal()`** opens the modal sheet at the window's end, and makes the page outside it inert. Escape and a click on the scrim request its close.
+- **The other method on an open sheet** changes its variant at once. The sheet stays open, and fires nothing. Focus, the caret and the scroll position stay as they are. Focus that is on the page moves into the sheet when it becomes modal, because the page is inert then.
+- **The same method on an open sheet** does nothing.
+
+## The page's layout
+
+The standard sheet is a box of the page's layout, so the page's CSS decides how tall it is. Place the element after the body:
+
+- in a flex row with a definite height, as in [Basic usage](#basic-usage);
+- or in a grid with an `auto` column and a definite height, also of its row:
+
+<Source code={gridSnippet} language="css" />
+
+- or, where the document scrolls, in a sticky column of the page's own around the sheet:
+
+<Source code={stickySnippet} language="html" />
+
+<Source code={stickyStyles} language="css" />
+
+The closed sheet takes no room. While the sheet opens, its width grows and the body gives way.
+
+- **The host has no box.** A rule for `mx-side-sheet` such as `grid-area` or `order` does nothing. Place the sheet's box with `::part(impl)`, or with an element of the page's own around the sheet.
+- **A space between the body and the sheet:** use the body's padding. A `gap` of the layout appears at once when the sheet opens, and not with its motion. In a grid, it stays while the sheet is closed.
+
+### Open when the page loads
+
+`show({ initial: true })` opens a standard sheet as part of the page: focus doesn't move, and the opening has no motion. Nothing had focus before it opened, so when a press in the sheet closes it, the page moves focus itself:
+
+<Source code={initialSnippet} language="js" />
+
+<Canvas of={Stories.OpenOnLoad} />
+
+## Width and dividers
+
+The sheet is 256px wide. `--md-side-sheet-container-width` changes the width, to at most 400px. It takes a length, and no percentage:
+
+<Source code={widthSnippet} language="css" />
+
+Don't set a width on `::part(impl)`: the standard sheet's motion animates that width, and your rule would take the motion away.
+
+With `divider`, the sheet draws a line above its actions, when it has any, and a docked standard sheet also at its start edge.
+
+## Content
+
+- **The content scrolls** between the header and the actions, which stay in place.
+- **Content that reaches the sheet's edges,** such as a list, takes a negative inline margin of 24px. A list item also paints its own container color, which differs from the sheet's. Give the items a transparent one, and the list lies on the sheet's color. The rule leaves a selected item its fill:
+
+<Source code={listSnippet} language="css" />
+
+## Opening and closing
+
+- An opening focuses the first slotted element with `autofocus`, else the first slotted element that takes focus, in the order back, headline, close, content, actions, else the sheet.
+- An element inside a slotted one, such as a field in a form, isn't found. The page focuses it after it opens the sheet:
+
+<Source code={focusSnippet} language="js" />
+
+- A close request fires `cancel`, which the page may prevent to keep the sheet open, and then closes the sheet. `requestClose(value)` is one, on either variant. `close(value)` closes the sheet at once, without `cancel`.
+- A file input in the sheet fires a `cancel` of its own when the user dismisses its picker. It bubbles to the sheet and closes nothing, so check that the event's `target` is the sheet.
+- Each time the sheet closes, focus returns to the element that had it when the sheet opened, and the sheet fires `close`. Focus that is on the page, outside a standard sheet, stays there. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` otherwise.
+- The closed sheet then leaves with its motion. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
+- `open` reads whether the sheet is open. `hidden` hides an open sheet, and doesn't close it.
+
+### A move or a removal
+
+A standard sheet that the page moves or removes stays open, and is open where the page puts it. A modal sheet that the page moves or removes closes and fires `close`, and doesn't return focus, so call `close()` first. A modal sheet that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
+
+### Limits
+
+- `showModal()` throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call it from that popover's `toggle` listener instead.
+- **The scrim's color** is `--md-sys-color-scrim`. On the sheet, it changes the sheet's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
+
+<Source code={scrimSnippet} language="css" />
+
+- **Safari before 27.3:** a click on the modal sheet's scrim does nothing, and Escape in an open menu or an open select in the sheet closes the sheet too.
+
+### Unsaved input
+
+The page prevents `cancel` while its form has edits, and asks in a dialog over the sheet. The browser can close the modal sheet on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then `false`. So the page asks only when `cancel` is cancelable, and keeps the edits at `close`:
+
+<Source code={unsavedSnippet} language="js" />
+
+<Canvas of={Stories.UnsavedInput} />
+
+## Accessibility
+
+- **Role:** the sheet's role is `dialog` in both variants. The modal sheet makes the page outside it inert.
+- **Name:** the headline names the sheet. Give it a heading element of the page's level. Without a headline, name the sheet with `aria-label`:
+
+<Source code={labelSnippet} language="html" />
+
+- **Close button:** Material requires a way to close the sheet that is always in it. Slot a button into `close`, with a name in the page's language, and close the sheet when the user presses it.
+- **Keyboard:** Tab and Shift+Tab move through the back button, the close button, the content and the actions. The browser can also stop at the sheet itself, before the first of them, and at a content that scrolls.
+- **A long text in which nothing takes focus,** such as terms: give it `tabindex="0"`. The keyboard then scrolls it in every browser. Without it, the keyboard doesn't reach the text in Safari.
+
+<Source code={longTextSnippet} language="html" />
+
+<Canvas of={Stories.LongText} />
+
+- **Reduced motion:** the sheet opens and closes in no time, and the scrim still fades.
+
+## Anatomy
+
+- `back`: the back button.
+- `headline`: the headline.
+- `close`: the close button.
+- Default slot: the content, which scrolls.
+- `actions`: the buttons at the bottom.
+
+## Theming
+
+Uses Material 3 Expressive side sheet tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/side-sheets/overview](https://m3.material.io/components/side-sheets/overview)
+- Not built: Android's predictive back, resizing by a drag, and a sheet at the start edge.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}
