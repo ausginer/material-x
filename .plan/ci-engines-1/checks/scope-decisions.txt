@@ -1,0 +1,41 @@
+The implementer's reading of 2026-12-25: .scripts/checks/ci-scope.ts with the
+scheme of repo:RD-248, run locally on commits of this repository, against
+GitHub's API. No run of verify was made for it. The commit of the first push
+case, 5a8cbd95d, had its queue's run 51833086596 successful and its own push run
+51838812064 in progress, which is the state that a push run's scope meets.
+
+# push, origin/main
+H: 5a8cbd95d241cd2152c3a1bcb02543a3ddc8b788
+B: 5a8cbd95d241cd2152c3a1bcb02543a3ddc8b788 (https://github.com/ausginer/material-x/actions/runs/51833086596)
+mode: chromium, because 5a8cbd95d241cd2152c3a1bcb02543a3ddc8b788's message carries no [noci], and the commit has already passed a full run
+
+# push, origin/main~5
+H: 3b12349b38b85cbde95eb91eb283c61441082b80
+B: 3b12349b38b85cbde95eb91eb283c61441082b80 (https://github.com/ausginer/material-x/actions/runs/51824215264)
+mode: chromium, because 3b12349b38b85cbde95eb91eb283c61441082b80's message carries no [noci], and the commit has already passed a full run
+
+# push of a commit that no queue run has: this branch's head
+H: a2d483438
+B: a33cc48d2eb1176d41965e0be0bfa5017f9361c1 (https://github.com/ausginer/material-x/actions/runs/51830445941)
+mode: reduced, because [noci], and every path in the range is a record or Markdown
+
+# merge_group, origin/main
+H: 5a8cbd95d241cd2152c3a1bcb02543a3ddc8b788
+B: none
+mode: full, because 5a8cbd95d241cd2152c3a1bcb02543a3ddc8b788's message carries no [noci]
+
+# pull_request, #1122
+H: 4b9af89de8291d93b49f5125a63016b2eb1150b2
+B: 00b1c41408d06a51499f52a5d093c1194a3e998a (https://github.com/ausginer/material-x/actions/runs/51833780308)
+mode: reduced, because [noci], and every path in the range is a record or Markdown
+
+# pull_request, #1125, which changes .github/
+H: 5c4f68218a43b3c494b004866c87c40419b94032
+B: none
+mode: full, because 5c4f68218a43b3c494b004866c87c40419b94032's message carries no [noci], and the pull request changes how the engines are installed, configured or chosen
+not a smaller run because of: .github/workflows/verify.yml
+
+# pull_request, #1110, whose head has [noci]
+H: b35474d6b170e5d9b78992fccaa9b4e95ceaa1f2
+B: b35474d6b170e5d9b78992fccaa9b4e95ceaa1f2 (https://github.com/ausginer/material-x/actions/runs/51829154007)
+mode: reduced, because [noci], and every path in the range is a record or Markdown

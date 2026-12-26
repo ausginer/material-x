@@ -200,7 +200,7 @@ export async function createFixture(): Promise<Fixture> {
     mkdir(join(base, 'tmp')),
   ]);
   await Promise.all([
-    ...['coordinator.sh', 'coordinator', 'shared'].map(
+    ...['coordinator.sh', 'coordinator', 'shared', 'checks/ci-scope.ts'].map(
       async (name) =>
         await cp(
           join(REPOSITORY, '.scripts', name),
