@@ -269,7 +269,7 @@ describe('SP5: attribution', () => {
         wins: text.includes('The official page wins'),
         official: tabs.every(({ url }) => hrefs.includes(url)),
         google: text.includes('Google LLC'),
-        licence: hrefs.includes('https://creativecommons.org/licenses/by/4.0/'),
+        license: hrefs.includes('https://creativecommons.org/licenses/by/4.0/'),
       };
     });
 
@@ -280,7 +280,7 @@ describe('SP5: attribution', () => {
         wins: true,
         official: true,
         google: true,
-        licence: true,
+        license: true,
       })),
     );
   });

@@ -1,0 +1,36 @@
+The mutations that the feature proof of #1146 made, at b1e50c212 on 2026-12-26.
+
+## The check, .scripts/checks/american-spelling.ts, against its own 36 tests (Node, in a copy of the tree)
+
+unmutated 36 passed, 0 failed: 
+no site -> 10 passed, 26 failed: should refuse a British word in packages/site/roadmap.json / should refuse a British word in packages/site/src/pages/index.astro / should refuse a British word in packages/site/tests/rows/home.node.test.ts
+no mdx -> 35 passed, 1 failed: should refuse a British word in packages/material-x/src/badge/badge.mdx
+no stories -> 35 passed, 1 failed: should refuse a British word in packages/drag/src/sortable.stories.tsx
+no core -> 35 passed, 1 failed: should refuse a British word in packages/core/src/utils/spring.ts
+no box-quad -> 35 passed, 1 failed: should refuse a British word in packages/box-quad/src/index.ts
+fonts read -> 35 passed, 1 failed: should pass a font's license text
+.plan read -> 35 passed, 1 failed: should pass a British word in a file outside the sources
+no manifest -> 35 passed, 1 failed: should refuse a British word in a description of material-x's custom elements manifest
+no path names -> 35 passed, 1 failed: should refuse a British word in a file's name
+no labelledby -> 35 passed, 1 failed: should pass aria-labelledby, the DOM's names that are made from it and Material's grey-variant tokens
+no grey-variant -> 35 passed, 1 failed: should pass aria-labelledby, the DOM's names that are made from it and Material's grey-variant tokens
+no escape -> 35 passed, 1 failed: should refuse a British word in a description of material-x's custom elements manifest
+case sensitive ignore -> 35 passed, 1 failed: should pass aria-labelledby, the DOM's names that are made from it and Material's grey-variant tokens
+line off by one -> 6 passed, 30 failed: should refuse a British word in packages/site/roadmap.json / should refuse a British word in packages/site/src/pages/index.astro / should refuse a British word in packages/site/tests/rows/home.node.test.ts
+no lower case -> 35 passed, 1 failed: should refuse a British word inside an identifier
+no identifier split -> 34 passed, 2 failed: should refuse a British word inside an identifier / should pass American words that contain part of a British form
+untracked read -> 35 passed, 1 failed: should pass a file that Git doesn't track
+drop -our -> 23 passed, 13 failed: should refuse a British word in packages/site/roadmap.json / should refuse a British word in packages/site/src/pages/index.astro / should refuse a British word in packages/site/tests/rows/home.node.test.ts
+drop fulfil guard -> 35 passed, 1 failed: should pass American words that contain part of a British form
+only first of line -> 33 passed, 3 failed: should refuse a British word in a description of material-x's custom elements manifest / should refuse a British word in a file's name / should refuse a British word inside an identifier
+restored 36 passed, 0 failed: 
+
+## The picker's names, packages/site/tests/rows/picker.node.test.ts, filtered to 'Recolor this page|Seed color|HM9|the bar', one engine at a time
+
+unmutated, chromium: 9 passed
+The button's name and the seeds' group's name put back to the British ones (Page.astro, ThemeControls.astro):
+  chromium, firefox, webkit: 2 failed, 7 passed in each. PK3 "should be a dialog named 'Recolor this page', which a button of the same name opens"; PK10 "should be a radio group named 'Seed color' ..."
+The dialog's name alone put back (Page.astro):
+  chromium, firefox, webkit: 1 failed, 8 passed in each. PK3, the same row
+The selector '.recolor' put back to '.recolour' in show-page-selection.ts:
+  chromium: 1 failed, 8 passed. HM9 "should request neither with a stored theme"

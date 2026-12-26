@@ -1,0 +1,6 @@
+# SHA-256 of the built files of core and material-x, on Linux, 2026-12-26: the files in the two packages that git ignores.
+# The plugin's index.js of c491047ec: bfe3ca6a151dd106d7981d25910403ce7bd5481f64f974a60d45862cce97393b
+# The plugin's index.js of the repair to r4: 82a3c42f384da537b8782de5667593ebe2cea340d3221a4f5d4c766e8316cbec
+# core: 99 files, material-x: 709 files, the same for both plugins. The hash of each list:
+core f59b7a7d5b0e908ba1da512c7ac262c181fd2a34aa5af953e8cc7f747d59bd70 -
+material-x 108d9c31702dce16b299e34b6f7a1c448ff587cd717570c7d984659434d0e48a -

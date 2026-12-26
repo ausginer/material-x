@@ -203,11 +203,14 @@ fmt-check:
 # Check that the workspace manifests keep their dependencies at exact versions
 # (#648), then lint every package, then the repository-level files no package
 # owns. Each package's lint builds what its imports resolve to first, and the
-# Storybook sources read material-x's custom elements manifest.
+# Storybook sources read material-x's custom elements manifest. The check that
+# the site and the documentation that it shows are in American English
+# (`repo:RD-243`) reads the manifest too, so it runs after the manifest's build.
 lint:
     node .scripts/checks/exact-versions.ts
     nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,oxlint-plugin,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
+    node .scripts/checks/american-spelling.ts
     oxlint --ignore-pattern 'packages/**' .
     eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' .
 

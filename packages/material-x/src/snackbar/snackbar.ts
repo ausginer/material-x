@@ -80,7 +80,7 @@ const SnackbarConstructor: Composed<
  * @slot action - The action, such as an `mx-button` with `color="text"`.
  * @slot close - The close button, such as an `mx-icon-button`.
  *
- * @csspart impl - The container. A page moves it up or centres it by its
+ * @csspart impl - The container. A page moves it up or centers it by its
  * `inset` and `margin`.
  *
  * @event close - Fired each time the snackbar closes, except on its removal

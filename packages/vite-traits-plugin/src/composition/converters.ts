@@ -78,6 +78,7 @@ async function tableOf(
     r,
     origin.id,
     rawSpecifier,
+    { specifier: rawSpecifier, importer: ctx.id },
     className,
     pos,
   );

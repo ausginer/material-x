@@ -2,7 +2,7 @@ import type { ContentEntry } from '../content.ts';
 
 const entry: ContentEntry = {
   summary:
-    'A loading indicator shows that content is on its way, for waits too short to measure.',
+    'A loading indicator shows that content is loading, during a short wait.',
   preview: '<mx-loading-indicator aria-label="Loading"></mx-loading-indicator>',
   playground: {
     subject: 'mx-loading-indicator',

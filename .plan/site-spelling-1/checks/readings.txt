@@ -1,0 +1,205 @@
+Readings for #1082 at d1589f5ee, 2026-12-24.
+The pattern, as a PCRE for git grep: (?i)(colour|behaviour|favour|honour|neighbour|centre\b|centred|centring|\bgrey|licence|catalogue|labell(ed(?!by)|ing)|cancell(ed|ing)|modell(ed|ing)|signall(ed|ing)|(normal|initial|organ|optim|recogn|custom|minim|maxim|summar|synchron|serial|general|special|util|visual|local|final|prior)is(e|ed|es|ing|ation)\b|analys(e|ed|ing)\b|artefact|whilst|judgement|fulfil\b|metres?\b)
+
+## Occurrences in the tracked files, without .plan/, m3-spec/ and the token store
+
+490 packages/material-x/tests
+200 packages/material-x/src
+97 packages/site/src
+81 packages/site/tests
+18 .scripts
+17 .github
+15 CONTRIBUTING.md
+11 packages/core/tests
+9 .agents
+8 packages/drag/src
+7 .claude
+6 packages/core/src
+5 packages/box-quad/tests
+3 packages/vite-custom-element-assets/src
+3 packages/tproc/tests
+3 packages/site/astro.config.ts
+3 packages/drag/tests
+3 packages/core/README.md
+2 packages/mutator/src
+2 packages/box-quad/src
+1 packages/vite-custom-element-assets/tests
+1 packages/site/roadmap.json
+1 packages/material-x/Justfile
+1 packages/drag/Justfile
+1 packages/core/Justfile
+1 packages/box-quad/Justfile
+
+## The site's files with an occurrence
+
+packages/site/astro.config.ts:3
+packages/site/roadmap.json:1
+packages/site/src/code/code-card.ts:1
+packages/site/src/components/content.ts:2
+packages/site/src/components/content/badges.ts:1
+packages/site/src/components/content/buttons.ts:1
+packages/site/src/components/content/icon-buttons.ts:3
+packages/site/src/components/declarations.ts:1
+packages/site/src/components/pages.ts:3
+packages/site/src/components/tokens.ts:3
+packages/site/src/fonts/licences.ts:5
+packages/site/src/home/home-entry.ts:2
+packages/site/src/layouts/Page.astro:2
+packages/site/src/layouts/logo.ts:3
+packages/site/src/packages/packages.ts:1
+packages/site/src/pages/components/[name].astro:6
+packages/site/src/pages/components/index.astro:1
+packages/site/src/pages/get-started/index.astro:1
+packages/site/src/pages/icon.svg.ts:1
+packages/site/src/pages/index.astro:5
+packages/site/src/picker/ThemeControls.astro:2
+packages/site/src/picker/controls.styles.css:3
+packages/site/src/picker/controls.ts:2
+packages/site/src/picker/load-picker.ts:2
+packages/site/src/picker/palette.ts:1
+packages/site/src/picker/picker.ts:5
+packages/site/src/picker/show-page-selection.ts:3
+packages/site/src/roadmap/CoverageGlyphs.astro:1
+packages/site/src/spec/copy.ts:1
+packages/site/src/spec/llms.ts:1
+packages/site/src/styles/chrome.styles.css:1
+packages/site/src/styles/code-card.styles.css:1
+packages/site/src/styles/components.styles.css:6
+packages/site/src/styles/get-started.styles.css:1
+packages/site/src/styles/glyph.styles.css:3
+packages/site/src/styles/home.styles.css:8
+packages/site/src/styles/spec.styles.css:1
+packages/site/src/theme/apply-stored-theme.ts:3
+packages/site/src/theme/schemes.ts:5
+packages/site/src/theme/seeds.ts:3
+packages/site/src/theme/theme-css.ts:2
+packages/site/tests/rows/back-forward-cache.node.test.ts:3
+packages/site/tests/rows/components.node.test.ts:7
+packages/site/tests/rows/fonts.node.test.ts:5
+packages/site/tests/rows/home.node.test.ts:18
+packages/site/tests/rows/logo.node.test.ts:6
+packages/site/tests/rows/output.node.test.ts:1
+packages/site/tests/rows/picker.node.test.ts:25
+packages/site/tests/rows/roadmap.node.test.ts:7
+packages/site/tests/rows/search.node.test.ts:1
+packages/site/tests/rows/spec-files.node.test.ts:3
+packages/site/tests/rows/spec-page.node.test.ts:1
+packages/site/tests/rows/spec-rendering.node.test.ts:2
+packages/site/tests/support/snapshot.ts:2
+
+## MDX pages and stories of the packages
+
+packages/box-quad/src/box-quad.stories.tsx:181:/** A labelled native range with its current value beside it. */
+packages/material-x/src/badge/badge.mdx:72:- **Contrast:** The default colours keep the 3:1 contrast that Material asks of a badge. A page that change
+packages/material-x/src/badge/badge.mdx:81:- `--md-badge-color` overrides the badge's colour, and `--md-badge-label-text-color` the colour of the larg
+packages/material-x/src/badge/badge.mdx:96:  - The badge gives no default announcement for a small badge, because the library doesn't localise. The pa
+packages/material-x/src/button-group/connected-button-group.mdx:91:- **Press target:** a member drawn smaller than 48 px high takes presses in a targe
+packages/material-x/src/button/button.mdx:91:- **Press target:** at `xsmall` and `small`, the button takes presses in a target of 48 px in each axis i
+packages/material-x/src/button/icon-button.mdx:91:- **Press target:** at `xsmall` and `small`, the icon button takes presses in a target of 48 px in e
+packages/material-x/src/button/link-button.mdx:91:- **Press target:** at `xsmall` and `small`, the link button takes presses in a target of 48 px in e
+packages/material-x/src/button/split-button.mdx:143:- **Press target:** at `xsmall` and `small`, each of the two buttons takes presses in a target 48 
+packages/material-x/src/button/switch-button.mdx:115:- **Press target:** at `xsmall` and `small`, the switch button takes presses in a target of 48 px
+packages/material-x/src/button/switch-icon-button.mdx:115:- **Press target:** at `xsmall` and `small`, the switch icon button takes presses in a targe
+packages/material-x/src/chip/assist-chip.mdx:138:- **Press target:** the chip takes presses in a target 48 px high, centred on its box, and 48 px wide
+packages/material-x/src/chip/filter-chip.mdx:126:- **Press target:** the chip takes presses in a target 48 px high, centred on its box, and 48 px wide
+packages/material-x/src/chip/filter-chip.mdx:138:- The checkmark: drawn by the chip while it is selected, at the leading icon's size and colour.
+packages/material-x/src/chip/filter-chip.mdx:141:A change of `selected` changes the chip's colours, its checkmark and its width at once, with no anima
+packages/material-x/src/chip/input-chip.mdx:124:- **Press target:** each button takes presses in a target 48 px high, centred on the chip's box, witho
+packages/material-x/src/chip/suggestion-chip.mdx:100:- **Press target:** the chip takes presses in a target 48 px high, centred on its box, and 48 px 
+packages/material-x/src/dialog/dialog.mdx:102:`mx-dialog` is a modal dialog with two layouts. A basic dialog is centred in the window, over a scrim: a
+packages/material-x/src/dialog/dialog.mdx:149:- `layout="full-screen"` fills the window. The `close` slot takes the header's close button, and the con
+packages/material-x/src/dialog/dialog.mdx:195:A basic dialog is centred. A page places it elsewhere by the `inset` and `margin` of its `impl` part, re
+packages/material-x/src/menu/menu.mdx:138:## Colour styles
+packages/material-x/src/search/search.mdx:132:- `layout="docked"` docks the view on the bar, under a scrim. Material uses it in medium and expanded wi
+packages/material-x/src/search/search.mdx:147:The view draws the results' surface, and gives the slotted content no style. A list item paints its own 
+packages/material-x/src/select/select.mdx:95:### Colour styles
+packages/material-x/src/select/select.mdx:97:The menu is an `mx-menu`, drawn as Material 3 Expressive's menu. Omit `color` for its standard colour sty
+packages/material-x/src/slider/slider.mdx:75:The indicator is centred on the handle and stops at the slider's ends. A container that clips its overflo
+packages/material-x/src/snackbar/snackbar.mdx:240:The snackbar gives its slotted buttons its colours: a text button draws its label in the inverse pri
+packages/material-x/src/snackbar/snackbar.mdx:257:  - The slotted buttons' focus indicator draws in the inverse primary colour, which keeps its contra
+packages/material-x/src/switch/switch.mdx:66:Put an icon in the `selected-icon` slot, the `unselected-icon` slot, or both. Each shows only in its sele
+packages/material-x/src/switch/switch.mdx:130:- **Forced colours:** the track, the handle and the icons take system colours, and a selected track is `
+packages/material-x/src/switch/switch.mdx:145:- Uses CSS custom properties for the colours of the track, the outline, the handle and the icons.
+packages/material-x/src/tabs/tabs.mdx:150:- **Selection** shows through the indicator, which forced colors draw in a system colour, with the divider.
+packages/material-x/src/tabs/tabs.mdx:167:Uses Material 3 Expressive primary and secondary navigation tab tokens and works with the global Storybook l
+packages/material-x/src/tabs/tabs.stories.tsx:149:    {['Playground', 'Colours, sizes and shapes', 'Tokens', 'Accessibility'].map(
+packages/material-x/src/tooltip/rich-tooltip.mdx:121:- **Firefox ignores a transform on the tooltip or on an element around it,** and places the toolt
+packages/material-x/src/tooltip/rich-tooltip.mdx:143:Uses Material 3 rich tooltip tokens, and works with the global Storybook light/dark theme toggle.
+packages/material-x/src/tooltip/tooltip.mdx:127:The tooltip is centred above its anchor, 4px from it, and below it where there is no room above. Near 
+packages/material-x/src/tooltip/tooltip.mdx:136:- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip wh
+
+## JSDoc of core and box-quad
+
+packages/box-quad/src/box-quad.stories.tsx:181:/** A labelled native range with its current value beside it. */
+packages/box-quad/src/stories.module.css:1:/* Colours come from the preview's theme tokens, so each story reads in the light and the dark theme. */
+packages/core/src/controllers/useClickActivation.ts:27: * - A `click` that a listener has cancelled before the hook's listener gets it
+packages/core/src/controllers/useClickActivation.ts:28: *   isn't replaced. The listeners after that one get the same, cancelled
+packages/core/src/controllers/useFormActivation.ts:16: * behaviour: after the `click` has finished dispatching, and only if no
+packages/core/src/controllers/useFormActivation.ts:17: * listener cancelled it, wherever that listener is. A `click` aimed at the
+packages/core/src/controllers/useRovingTabindex.ts:229:   * goes to its neighbour.
+packages/core/src/utils/spring.ts:429:    // The replaced animation is cancelled before the shared effect changes:
+
+## Descriptions in material-x's custom elements manifest, a build in /workspaces/material-x
+
+/modules/0/declarations/mx-badge | ", in the page's language.  The default colours keep a 3:1 contrast wi
+/modules/1/declarations/mx-button/events/click | k()`, is replaced unless a listener has cancelled it, so a capture lis
+/modules/2/declarations/mx-icon-button/events/click | k()`, is replaced unless a listener has cancelled it, so a capture lis
+/modules/5/declarations/mx-switch-button/events/click | k()`, is replaced unless a listener has cancelled it, so a capture lis
+/modules/6/declarations/mx-switch-icon-button/events/click | k()`, is replaced unless a listener has cancelled it, so a capture lis
+/modules/13/declarations/mx-checkbox/cssProperties/--md-checkbox-check-duration | uce`, the mark appears at once, and the colours keep this duration.
+/modules/16/declarations/mx-filter-chip/events/click | k()`, is replaced unless a listener has cancelled it, so a capture lis
+/modules/25/declarations/mx-menu | enu, the menu closes, unless a listener cancelled it. A listener that 
+/modules/25/declarations/mx-menu/attributes/color | The colour style. Without the attr
+/modules/26/declarations/mx-menu-item | enu, the menu closes, unless a listener cancelled it. A `click` stoppe
+/modules/26/declarations/mx-menu-item/events/click | bubbles, is composed and is cancelable. Cancelling it keeps the menu o
+/modules/28/declarations/mx-navigation-item | il`, which lays it out and gives it its colours. It needs `href`, a la
+/modules/36/declarations/mx-sortable-list | move, and slide back when the move is   cancelled, refused or never co
+/modules/37/declarations/mx-radio/cssProperties/--md-radio-check-duration | duce`, the dot appears at once, and its colour keeps this duration.
+/modules/39/declarations/mx-search-view | rted. The view covers the anchor's top, centred on it, and moves to st
+/modules/41/declarations/mx-select/cssProperties/--md-text-field-focus-duration |  suffix appear at once, and the label's colour keeps this duration.
+/modules/41/declarations/mx-select/attributes/color | The menu's colour style. Without the attr
+/modules/42/declarations/mx-slider/attributes/indicator | le is held or has keyboard focus. It is centred on the handle and stop
+/modules/44/declarations/mx-switch | `input` and `change`, unless a listener cancelled the `click`. `input`
+/modules/44/declarations/mx-switch | k()`, is replaced unless a listener has cancelled it, so a capture lis
+/modules/47/declarations/mx-tab-panel |  only while its tab is selected, and is labelled by its tab. It takes 
+/modules/50/declarations/mx-multiline-text-field/cssProperties/--md-text-field-focus-durat |  suffix appear at once, and the label's colour keeps this duration.
+/modules/51/declarations/mx-text-field/cssProperties/--md-text-field-focus-duration |  suffix appear at once, and the label's colour keeps this duration.
+count 23
+
+## The live pages (https://ausginer.github.io/material-x/, 269 pages: text, titles, aria-label, alt)
+
+=== home 5
+- Recolour this page   <  1 >
+- Controllers compose lifecycle and behaviour, much like hooks in React. Traits compose attribute-backed    <  1 >
+- Drag, sort and custom drag behaviours.   <  1 >
+- @aria-label: Recolour this page   <  1 >
+- @aria-label: Seed colour   <  1 >
+=== get-started 3
+- Colours, type and shape come from Material token values as CSS cust   < get-started/ 1 >
+- @aria-label: Recolour this page   < get-started/ 1 >
+- @aria-label: Seed colour   < get-started/ 1 >
+=== components 9
+- elements, such as <mx-button>; filter by status to read the page as a catalogue or as a roadmap.   < components/ 1 >
+- @aria-label: Recolour this page   < components/ components/sliders/ components/switch/ 29 >
+- @aria-label: Favourite   < components/ components/icon-buttons/ 2 >
+- @aria-label: Seed colour   < components/ components/sliders/ components/switch/ 29 >
+-  2026-12-01_23-50-07, in the rendered context, as on the spec page. A colour follows this page's theme.   < components/sliders/ components/switch/ components/loading-indicator/ 28 >
+- Buttons start actions, in five colours and five sizes, with corners that morph when pressed.   < components/buttons/ 1 >
+- The default colours keep the 3:1 contrast that Material asks of a badge.   < components/badges/ 1 >
+- Icon buttons start an action with a single icon, in four colours, five sizes and two widths.   < components/icon-buttons/ 1 >
+- <mx-icon-button aria-label="Favourite">   < components/icon-buttons/ 1 >
+=== roadmap 3
+- Pick a seed colour and see this site recoloured with the scheme it makes.   < roadmap/ 1 >
+- @aria-label: Recolour this page   < roadmap/ 1 >
+- @aria-label: Seed colour   < roadmap/ 1 >
+=== api 4
+- behaviour: after the click has finished dispatching, and only if no   < api/core/functions/controllers_useFormActivation.useFormActivation.html 1 >
+- listener cancelled it, wherever that listener is. A click aimed at the   < api/core/functions/controllers_useFormActivation.useFormActivation.html 1 >
+- A click that a listener has cancelled before the hook's listener gets it   < api/core/functions/controllers_useClickActivation.useClickActivation.html 1 >
+- isn't replaced. The listeners after that one get the same, cancelled   < api/core/functions/controllers_useClickActivation.useClickActivation.html 1 >
+Under /spec/, the only occurrences outside Material's own text are the two names of the picker, _Recolour this page_ and _Seed colour_.
+
+## cspell 10.7.0, en-US, on packages/site/src and its JSON files
+
+109 packages installed. 54 unknown words: 13 British forms, and 41 names and technical words such as tproc and Pagefind.
+It doesn't report centre, centred, catalogue and labelled, which are in those files.

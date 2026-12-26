@@ -428,7 +428,7 @@ export class Spring {
       }));
     }
 
-    // The replaced animation is cancelled before the shared effect changes:
+    // The replaced animation is canceled before the shared effect changes:
     // WebKit finishes an animation whose effect's end moves to or before its
     // current time. A new animation is above every animation of the property
     // made before it, and taking the effect leaves the replaced one with none.

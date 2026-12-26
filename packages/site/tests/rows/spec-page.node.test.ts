@@ -1196,7 +1196,7 @@ describe('#849: the list on /spec/ begins under its introduction', () => {
   });
 
   for (const address of ['', RAIL]) {
-    it(`should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/${address}`, async () => {
+    it(`should put a space before llms.txt in the card, and draw its links in its text's color, on /spec/${address}`, async () => {
       const page = await openSpec(address, 1600);
 
       try {

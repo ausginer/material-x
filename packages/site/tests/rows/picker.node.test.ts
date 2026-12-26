@@ -1,6 +1,6 @@
 /*
  * The seed picker's rows, PK1 to PK12 (`repo:RD-170`,
- * `.plan/site-picker-1/site-picker-plan.md`), and HM9, Home's recolour bar
+ * `.plan/site-picker-1/site-picker-plan.md`), and HM9, Home's recolor bar
  * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`), and SM3 to SM5, the
  * popover's motion (`repo:RD-244`, `.plan/site-motion-1/site-motion-plan.md`).
  * PK1 reads the generated schemes in Node, and the others drive the built site
@@ -71,7 +71,7 @@ function toRGB(hex: string): string {
 
 type Mode = 'light' | 'dark';
 
-/** Each role's colour under `mode`, as `rgb()`, by role. */
+/** Each role's color under `mode`, as `rgb()`, by role. */
 function expectedColors(
   pairs: readonly ColorPair[],
   mode: Mode,
@@ -171,7 +171,7 @@ async function waitForEarlyLoads(page: Page): Promise<void> {
   await page.waitForTimeout(500);
 }
 
-/** Each colour role on the root as the page draws it, as `rgb()`. */
+/** Each color role on the root as the page draws it, as `rgb()`. */
 function readColors(page: Page): Promise<Record<string, string>> {
   return page.evaluate((roles) => {
     const probe = document.createElement('div');
@@ -276,7 +276,7 @@ describe('PK1: the schemes', () => {
     );
   });
 
-  it('should give each role a #rrggbb colour in light and dark', () => {
+  it('should give each role a #rrggbb color in light and dark', () => {
     for (const pairs of Object.values(data.schemes)) {
       expect(pairs).toHaveLength(data.roles.length);
 
@@ -310,7 +310,7 @@ describe('PK1: the schemes', () => {
   });
 });
 
-/** Strings of the colour library that a minifier keeps: its colours' names. */
+/** Strings of the color library that a minifier keeps: its colors' names. */
 const LIBRARY_MARKERS = ['primary_palette_key_color', 'surface_container_low'];
 
 async function listClientFiles(dir: string): Promise<string[]> {
@@ -327,7 +327,7 @@ const PICKER_ELEMENTS = [
 ];
 
 describe('PK2: nothing before use', () => {
-  it('should have the colour library in no built client file', async () => {
+  it('should have the color library in no built client file', async () => {
     const files = await listClientFiles(DIST);
     const found: string[] = [];
 
@@ -437,6 +437,17 @@ describe('PK3: the popover', () => {
   // The icon has focus when the popover opens, so each engine's popover
   // returns focus to it on Escape, with or without the picker's
   // `palette.focus()`. The next row is the one that needs the call.
+  it("should be a dialog named 'Recolor this page', which a button of the same name opens", async () => {
+    await withPage(await open(), async (page) => {
+      const name = 'Recolor this page';
+
+      await page.getByRole('button', { name, exact: true }).click();
+      await page.getByRole('dialog', { name, exact: true }).waitFor();
+
+      await expect(isOpen(page)).resolves.toBe(true);
+    });
+  });
+
   it('should close on Escape and return focus to the palette icon', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
@@ -851,8 +862,8 @@ describe('PK4: the controls show the state', () => {
   });
 });
 
-describe('PK5: recolour', () => {
-  it('should recolour the page, store the entry and show the selection', async () => {
+describe('PK5: recolor', () => {
+  it('should recolor the page, store the entry and show the selection', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'blue');
@@ -1046,7 +1057,7 @@ describe('PK8: the entry is checked', () => {
     });
   }
 
-  it('should recolour the page for the visit when storage throws', async () => {
+  it('should recolor the page for the visit when storage throws', async () => {
     await withPage(await open({ hasStorage: false }), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'blue');
@@ -1090,11 +1101,11 @@ describe('PK9: one scheme choice', () => {
 });
 
 describe('PK10: swatches', () => {
-  it("should be a radio group named 'Seed colour' of radios named as the board labels them", async () => {
+  it("should be a radio group named 'Seed color' of radios named as the board labels them", async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
 
-      const group = page.getByRole('radiogroup', { name: 'Seed colour' });
+      const group = page.getByRole('radiogroup', { name: 'Seed color' });
 
       await expect(
         group
@@ -1115,7 +1126,7 @@ describe('PK10: swatches', () => {
     });
   });
 
-  it('should select the next swatch with an arrow key and recolour the page', async () => {
+  it('should select the next swatch with an arrow key and recolor the page', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.keyboard.press('ArrowRight');
@@ -1312,7 +1323,7 @@ function readControlsOf(page: Page, root: string): Promise<Controls> {
   }));
 }
 
-const BAR = '.recolour';
+const BAR = '.recolor';
 
 /** What Home's bar shows as a frame begins, and what runs in it. */
 type Frame = Readonly<{
@@ -1365,7 +1376,7 @@ describe("PK12: Home's bar", () => {
     });
   });
 
-  it("should show a change in the bar in the popover and in the page's colours", async () => {
+  it("should show a change in the bar in the popover and in the page's colors", async () => {
     await withPage(await open({ path: '' }), async (page) => {
       await page.locator(`${BAR} input[value="coral"]`).click();
       await page.locator(`${BAR} mx-switch-button[value="vibrant"]`).click();
@@ -1553,7 +1564,7 @@ describe("PK12: Home's bar", () => {
     const arriving = await serveSite(DIST, undefined, {
       isWithoutExpect: true,
       splitPage: (html) => {
-        const start = html.indexOf('<section class="recolour"');
+        const start = html.indexOf('<section class="recolor"');
         const end = html.indexOf('</section>', start);
 
         return [
@@ -1756,7 +1767,7 @@ describe("PK12: Home's bar", () => {
     const otherEntry = entryOf('coral', otherVariant);
     const isOtherStored = Promise.withResolvers<null>();
     const held = await serveSite(DIST, undefined, {
-      splitPage: (html) => [html.indexOf('<section class="recolour"')],
+      splitPage: (html) => [html.indexOf('<section class="recolor"')],
       pause: async (part) => {
         if (part === 0) {
           await isOtherStored.promise;
@@ -1888,7 +1899,7 @@ describe("PK12: Home's bar", () => {
     await withPage(await open({ path: '' }), async (page) => {
       const whites = await Promise.all(
         (await page.locator(`${BAR} .swatch`).all()).map(async (swatch) => {
-          // The centre, where the check is and the shape has one colour.
+          // The center, where the check is and the shape has one color.
           const { x, y } = (await swatch.boundingBox())!;
           const { data } = PNG.sync.read(
             await page.screenshot({
@@ -1909,7 +1920,7 @@ describe("PK12: Home's bar", () => {
   });
 });
 
-describe('HM9: the recolour bar loads nothing before its first pick', () => {
+describe('HM9: the recolor bar loads nothing before its first pick', () => {
   /** Presses the switch, and then `control`, which picks `seed` and `variant`. */
   const expectFirstPick = async (
     control: string,
@@ -1968,11 +1979,11 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
   });
 });
 
-// Playwright emulates forced colours in Chromium and Firefox, not WebKit.
+// Playwright emulates forced colors in Chromium and Firefox, not WebKit.
 describe.skipIf(ENGINE === 'webkit')(
-  '#1042: the swatches in forced colours',
+  '#1042: the swatches in forced colors',
   () => {
-    /** Home with forced colours on, and with the popover open. */
+    /** Home with forced colors on, and with the popover open. */
     const openForced = async (colorScheme: Mode): Promise<Page> => {
       const page = await open({
         path: '',
@@ -2000,9 +2011,9 @@ describe.skipIf(ENGINE === 'webkit')(
       );
 
     for (const colorScheme of ['light', 'dark'] as const) {
-      // An engine paints the page's background behind text in forced colours,
+      // An engine paints the page's background behind text in forced colors,
       // which no computed value shows, so the row reads the drawing.
-      it(`should draw each seed's colour around its check in the ${colorScheme} scheme`, async () => {
+      it(`should draw each seed's color around its check in the ${colorScheme} scheme`, async () => {
         const context = { colorScheme, forcedColors: 'active' } as const;
 
         await withPage(await open({ path: '', context }), async (page) => {
@@ -2036,7 +2047,7 @@ describe.skipIf(ENGINE === 'webkit')(
         ["Home's bar", BAR],
         ['the popover', '#picker'],
       ] as const) {
-        it(`should show each swatch of ${name} in its seed's colour in the ${colorScheme} scheme`, async () => {
+        it(`should show each swatch of ${name} in its seed's color in the ${colorScheme} scheme`, async () => {
           await withPage(await openForced(colorScheme), async (page) => {
             const swatches = await readSwatches(page, root);
 
@@ -2076,9 +2087,9 @@ describe.skipIf(ENGINE === 'webkit')(
 type State = 'rest' | 'hover' | 'pressed' | 'focus';
 
 type Tick = Readonly<{
-  /** The colour drawn beside the tick, in its box. */
+  /** The color drawn beside the tick, in its box. */
   under: string;
-  /** The tick's contrast with that colour. */
+  /** The tick's contrast with that color. */
   ratio: number;
 }>;
 
@@ -2141,7 +2152,7 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
     return { rest, hover, pressed, focus };
   };
 
-  // Playwright emulates forced colours in Chromium and Firefox, not WebKit.
+  // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
   const forcedModes =
     ENGINE === 'webkit' ? (['none'] as const) : (['none', 'active'] as const);
 
@@ -2151,7 +2162,7 @@ describe('#1057: the tick of the chosen swatch in each state', () => {
         ["Home's bar", BAR],
         ['the popover', '#picker'],
       ] as const) {
-        it(`should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in ${name} in the ${colorScheme} scheme with forced colours ${forcedColors}`, async () => {
+        it(`should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in ${name} in the ${colorScheme} scheme with forced colors ${forcedColors}`, async () => {
           const context = { colorScheme, forcedColors } as const;
 
           await withPage(await open({ path: '', context }), async (page) => {

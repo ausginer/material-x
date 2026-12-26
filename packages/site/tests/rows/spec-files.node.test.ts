@@ -149,8 +149,8 @@ describe('SP14: llms.txt', () => {
     expect({
       titles: lines.filter((line) => line.startsWith('# ')).length,
       google: summary.includes('Google'),
-      licence: summary.includes('CC BY 4.0'),
-    }).toEqual({ titles: 1, google: true, licence: true });
+      license: summary.includes('CC BY 4.0'),
+    }).toEqual({ titles: 1, google: true, license: true });
   });
 
   it("should list each group's pages by title and the absolute address of their Markdown", async () => {
@@ -216,7 +216,7 @@ describe('SP15: manifest.json', () => {
       await readFile(resolve(DIST, 'spec/manifest.json'), 'utf8'),
     ) as Manifest;
 
-  it("should give the format's version, the store's release, and the notice with its licence", async () => {
+  it("should give the format's version, the store's release, and the notice with its license", async () => {
     const { version, storeRelease, notice, license } = await read();
 
     expect({ version, storeRelease, notice, license }).toEqual({
