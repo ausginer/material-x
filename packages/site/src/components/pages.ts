@@ -95,7 +95,11 @@ const MATERIAL_X = resolve(process.cwd(), '../material-x');
  * doesn't tell them from a tooltip, which has `show()` too and opens by
  * hover, focus and a long press.
  */
-const OPENED_BY_SCRIPT = new Set(['mx-dialog', 'mx-snackbar']);
+const OPENED_BY_SCRIPT = new Set([
+  'mx-bottom-sheet',
+  'mx-dialog',
+  'mx-snackbar',
+]);
 
 /** The path of a component's page under the site's base. */
 export function componentPath(address: string): string {

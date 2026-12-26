@@ -1,0 +1,22 @@
+$ node .plan/bottom-sheets-1/probes/heights.ts
+chromium 158.0.8127.18
+  translate: end: sheet top 400, bottom 1128; last row bottom 1128, inside the window false
+  translate: frame: 3.3 to 9.5 µs a step
+  translate: spring: transitions [CSSTransition translate linear(], top 400 → 184, 76, 68 → 72, passes the target true (least 67)
+  height: end: sheet top 400, bottom 800; last row bottom 800, inside the window true
+  height: frame: 59.9 to 95.2 µs a step
+  height: spring: transitions [CSSTransition max-height linear(], top 400 → 184, 71, 68 → 72, passes the target true (least 67)
+firefox 159.0
+  translate: end: sheet top 400, bottom 1128; last row bottom 1128, inside the window false
+  translate: frame: 7.0 to 18.0 µs a step
+  translate: spring: transitions [CSSTransition translate linear(], top 400 → 184, 76, 68 → 72, passes the target true (least 67)
+  height: end: sheet top 400, bottom 800; last row bottom 800, inside the window true
+  height: frame: 25.0 to 73.0 µs a step
+  height: spring: transitions [CSSTransition max-height linear(], top 400 → 183, 71, 68 → 72, passes the target true (least 67)
+webkit 27.2
+  translate: end: sheet top 400, bottom 1128; last row bottom 1128, inside the window false
+  translate: frame: 17.0 to 22.0 µs a step
+  translate: spring: transitions [CSSTransition translate linear(], top 400 → 161, 73, 68 → 72, passes the target true (least 67)
+  height: end: sheet top 400, bottom 800; last row bottom 800, inside the window true
+  height: frame: 97.0 to 103.0 µs a step
+  height: spring: transitions [CSSTransition max-height linear(], top 400 → 190, 73, 68 → 72, passes the target true (least 67)

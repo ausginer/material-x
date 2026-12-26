@@ -1,0 +1,205 @@
+/*
+ * The dialog is the element's box: a column of the drag handle and the
+ * content, fixed at the window's bottom edge, as wide as the window up to its
+ * maximum width and centered. It is as tall as its content, at most the
+ * collapsed limit, or the window less the top margin while expanded, and the
+ * content scrolls inside it. It is in the layer of `core/styles/dialog-layer`,
+ * which keeps it above the page until its closing has been drawn, draws the
+ * modal sheet's scrim, and hides the closed sheet.
+ *
+ * Opening slides the sheet up from below the window, and closing slides it
+ * down, on the spatial spring, with the height that it had; a change of height
+ * moves the top edge on the same spring. While a pointer drags the handle, the
+ * height follows it, with no transition.
+ *
+ * A window wider than 640px leaves margins at the sheet's sides and a smaller
+ * one above it. The margins come from `100vw` and not from a media query,
+ * because WebKit gives an element that joins the page a media query's result
+ * from before the window changed (https://bugs.webkit.org/show_bug.cgi?id=328087),
+ * and Firefox one that joins it again. `--_wide` is 0 in a window up to 640px
+ * wide, and longer than every margin in a wider one.
+ */
+:host {
+  --_wide: max(0px, (100vw - 640px) * 9999);
+  --_side-margin: min(var(--_wide), var(--_container-wide-side-margin));
+  --_top-margin: max(
+    var(--_container-top-margin) - var(--_wide),
+    var(--_container-wide-top-margin)
+  );
+  --_expanded-max-height: calc(100% - var(--_top-margin));
+
+  display: contents;
+}
+
+.host {
+  --_level: var(--_standard-container-elevation);
+
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+  inline-size: auto;
+  max-inline-size: min(
+    var(--_container-max-width),
+    100% - 2 * var(--_side-margin)
+  );
+  block-size: auto;
+  display: flex;
+  max-block-size: min(
+    var(
+      --md-bottom-sheet-collapsed-max-height,
+      var(--_container-collapsed-max-height)
+    ),
+    var(--_expanded-max-height)
+  );
+  flex-direction: column;
+  overflow: visible;
+  border-radius: var(--_container-shape-top-left)
+    var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+    var(--_container-shape-bottom-left);
+  background-color: var(--_container-color);
+  color: inherit;
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  translate: 0 100%;
+  /* The closing, through which the sheet keeps its height: `step-end` changes
+   * it once the slide has ended. */
+  transition:
+    translate var(--_spatial-duration) var(--_spatial-easing),
+    max-block-size var(--_spatial-duration) step-end;
+
+  /* The container's color continues below the window's edge, where the
+   * spring's overshoot lifts the sheet. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    block-size: var(--_top-margin);
+    background-color: inherit;
+  }
+}
+
+.host:modal {
+  --_level: var(--_modal-container-elevation);
+}
+
+.host[open] {
+  translate: 0 0;
+  transition:
+    translate var(--_spatial-duration) var(--_spatial-easing),
+    max-block-size var(--_spatial-duration) var(--_spatial-easing);
+}
+
+/* While a pointer drags the handle, the height is the drag's. A sheet that
+ * closes during the drag starts from it, with its transition. */
+.host.dragging {
+  max-block-size: min(var(--_drag-height), var(--_expanded-max-height));
+}
+
+/* The heights are read with no transition at a drag's start. */
+.host[open]:is(.measuring, .dragging) {
+  transition: none;
+}
+
+@starting-style {
+  .host[open] {
+    translate: 0 100%;
+  }
+}
+
+:host(:state(expanded)) .host:not(.dragging) {
+  max-block-size: var(--_expanded-max-height);
+}
+
+/* The handle: a button as wide as the sheet, whose visible part is centered
+ * with the set's padding above and below it. Without `handle`, it isn't
+ * drawn and takes no focus. */
+.handle {
+  display: none;
+  flex: none;
+  box-sizing: content-box;
+  margin: 0;
+  border: 0;
+  padding: var(--_drag-handle-padding) 0;
+  inline-size: 100%;
+  block-size: var(--_drag-handle-height);
+  border-radius: inherit;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: '';
+    display: block;
+    margin-inline: auto;
+    inline-size: var(--_drag-handle-width);
+    block-size: 100%;
+    border-radius: calc(var(--_drag-handle-height) / 2);
+    background-color: var(--_drag-handle-color);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  /* The focus indicator surrounds the visible part. */
+  &:focus-visible::before {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+}
+
+:host([handle]) .handle {
+  display: block;
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
+/* The content's scrolling doesn't reach the page. The scroller isn't the slot,
+ * which Chromium doesn't make a Tab stop for the keyboard to scroll. */
+.content {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+
+:host([handle]) .content {
+  border-radius: 0;
+}
+
+/* Forced colors replace the container's fill and its elevation, so the
+ * container keeps an edge, and the handle's visible part is drawn. The edge is
+ * outside the box, where content as wide as the sheet doesn't cover it. It
+ * would hide the dialog's focus ring, so it gives way to it. */
+@media (forced-colors: active) {
+  .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+  }
+
+  .handle::before {
+    background-color: CanvasText;
+  }
+}
+
+/* The private custom properties that the sheet sets only on its dialog or
+ * only during a drag, and the shadow color that the elevation's layers read,
+ * which the host doesn't always declare, unset so that no ancestor's value
+ * reaches them. Every other declaration of the element stands above the
+ * layer (#217). */
+@layer {
+  :host {
+    --_drag-height: initial;
+    --_level: initial;
+    --_shadow-color: initial;
+  }
+}

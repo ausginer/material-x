@@ -1,0 +1,131 @@
+# Each change made alone in useHeights.ts at 5dfc75383 and restored, by probes/recheck-2/mutations.mjs.txt, which holds each change's text. The rows are the drag's file.
+## chromium: control
+Tests  48 passed (48)
+
+## chromium: a mean of the last 50 ms alone, as at 02ee2a5e5
+Tests  2 failed | 46 passed (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px up, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px down, 60ms apart
+
+## chromium: at least the last three moves
+Tests  2 failed | 46 passed (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## chromium: a mean that keeps the moves before the last 50 ms
+Tests  4 failed | 44 passed (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## chromium: the last two moves alone
+Tests  48 passed (48)
+
+## chromium: one move with no check
+Tests  2 failed | 46 passed (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:181 > mx-bottom-sheet drag (B12) > should change nothing on a press of the expanded sheet that travels 10px sideways
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:288 > mx-bottom-sheet drag (B12) > should give a drag of one move no speed
+
+## chromium: the speed at 0
+Tests  12 failed | 36 passed (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -80px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 150px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of two moves up at 0.8px/ms
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of two moves down at 0.8px/ms
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px up, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px down, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## firefox: control
+Tests  46 passed | 2 skipped (48)
+
+## firefox: a mean of the last 50 ms alone, as at 02ee2a5e5
+Tests  2 failed | 44 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px up, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px down, 60ms apart
+
+## firefox: at least the last three moves
+Tests  2 failed | 44 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## firefox: a mean that keeps the moves before the last 50 ms
+Tests  4 failed | 42 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## firefox: the last two moves alone
+Tests  46 passed | 2 skipped (48)
+
+## firefox: one move with no check
+Tests  2 failed | 44 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:181 > mx-bottom-sheet drag (B12) > should change nothing on a press of the expanded sheet that travels 10px sideways
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:288 > mx-bottom-sheet drag (B12) > should give a drag of one move no speed
+
+## firefox: the speed at 0
+Tests  12 failed | 34 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -80px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 150px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of two moves up at 0.8px/ms
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of two moves down at 0.8px/ms
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px up, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px down, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## webkit: control
+Tests  46 passed | 2 skipped (48)
+
+## webkit: a mean of the last 50 ms alone, as at 02ee2a5e5
+Tests  2 failed | 44 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px up, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px down, 60ms apart
+
+## webkit: at least the last three moves
+Tests  2 failed | 44 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## webkit: a mean that keeps the moves before the last 50 ms
+Tests  4 failed | 42 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+## webkit: the last two moves alone
+Tests  46 passed | 2 skipped (48)
+
+## webkit: one move with no check
+Tests  2 failed | 44 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:181 > mx-bottom-sheet drag (B12) > should change nothing on a press of the expanded sheet that travels 10px sideways
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:288 > mx-bottom-sheet drag (B12) > should give a drag of one move no speed
+
+## webkit: the speed at 0
+Tests  12 failed | 34 passed | 2 skipped (48)
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by 80px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is collapsed and moves by -80px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 150px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:215 > mx-bottom-sheet drag (B12) > should settle a modal sheet that is expanded and moves by 420px, fast, by the release
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of two moves up at 0.8px/ms
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves up at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of two moves down at 0.8px/ms
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:258 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves down at 0.6px/ms after a slow drag
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px up, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:277 > mx-bottom-sheet drag (B12) > on a flick > should settle a collapsed modal sheet by the speed of four moves of 40px down, 60ms apart
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:296 > mx-bottom-sheet drag (B12) > should expand a modal sheet thrown back up from below half its collapsed height, with no cancel
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts:306 > mx-bottom-sheet drag (B12) > should keep a modal sheet of one height open when it is thrown back up from below half of it
+
+DONE

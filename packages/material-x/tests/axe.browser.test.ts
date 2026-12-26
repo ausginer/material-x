@@ -100,6 +100,10 @@ function openSearchView(fixture: HTMLElement): void {
 const DIALOG_CONTENT =
   '<h2 slot="headline">Discard draft?</h2>Your changes will be lost.<mx-button slot="actions" color="text">Cancel</mx-button><mx-button slot="actions" color="text">Discard</mx-button>';
 
+/** A bottom sheet's list of actions. */
+const BOTTOM_SHEET_CONTENT =
+  '<mx-list><mx-list-button-item>Copy link</mx-list-button-item><mx-list-button-item>Email</mx-list-button-item></mx-list>';
+
 function openDialog(fixture: HTMLElement): void {
   fixture.querySelector('mx-dialog')!.showModal();
 }
@@ -604,6 +608,22 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: MENU,
       change(fixture) {
         fixture.querySelector('mx-menu')!.showPopover();
+      },
+    },
+  ],
+  'mx-bottom-sheet': [
+    {
+      state: 'open, modal, with a handle and a list',
+      html: `<mx-bottom-sheet handle handlelabel="Resize" aria-label="Share">${BOTTOM_SHEET_CONTENT}</mx-bottom-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-bottom-sheet')!.showModal();
+      },
+    },
+    {
+      state: 'open, standard, without a handle',
+      html: `<mx-bottom-sheet aria-label="Share">${BOTTOM_SHEET_CONTENT}</mx-bottom-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-bottom-sheet')!.show();
       },
     },
   ],

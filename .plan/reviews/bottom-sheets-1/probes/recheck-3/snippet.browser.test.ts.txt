@@ -1,0 +1,21 @@
+// The snippets of bottom-sheet.mdx, as a reader copies them. Copy it to packages/material-x/tests/bottom-sheet/.
+import { expect, it } from 'vitest';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import mdx from '../../src/bottom-sheet/bottom-sheet.mdx?raw';
+const snippet = (n: string) => new RegExp('export const ' + n + ' = `([^`]*)`').exec(mdx)![1]!;
+it('probe', () => {
+  const read = (label: string) => {
+    const s = document.querySelector('mx-bottom-sheet')!;
+    console.log('PROBE ' + label + ' | sheet ' + getComputedStyle(s.shadowRoot!.querySelector('dialog')!).backgroundColor + ' | ' + [...s.querySelectorAll('mx-list-button-item')].map((i) => (i.hasAttribute('selected') ? 'selected ' : '') + getComputedStyle(i.shadowRoot!.querySelector('.host')!).backgroundColor).join(' ; '));
+  };
+  document.body.innerHTML = snippet('usageSnippet');
+  const sheet = document.querySelector('mx-bottom-sheet')!;
+  sheet.showModal();
+  sheet.querySelectorAll('mx-list-button-item')[1]!.toggleAttribute('selected', true);
+  read('without the rule');
+  const style = document.createElement('style'); style.textContent = snippet('listSnippet'); document.head.append(style);
+  read('with the rule');
+  expect(1).toBe(1);
+});

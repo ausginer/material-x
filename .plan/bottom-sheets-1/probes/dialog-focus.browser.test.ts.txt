@@ -1,0 +1,104 @@
+// Probe for mx-dialog and mx-search-view: where Tab goes and what the End key scrolls when the content is a long text with
+// no focusable element, and what mx-dialog draws when its native dialog has focus in emulated forced colors. It always
+// fails, and prints its readings as the error.
+//
+// Copy it to packages/material-x/tests/dialog/dialog-focus.browser.test.ts, then, from packages/material-x:
+//   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/dialog/dialog-focus
+import { describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import {
+  deepActiveElement,
+  part,
+  type DialogElement,
+} from './dialog.fixtures.ts';
+
+const wait = async (ms: number) =>
+  await new Promise((resolve) => setTimeout(resolve, ms));
+
+const TEXT = '<p style="height: 3000px">Text</p>';
+
+describe('readings', { tags: ['playwright'] }, () => {
+  it('should print', async () => {
+    const lines: string[] = [];
+
+    for (const [label, tag, scroller, html, layout] of [
+      ['mx-dialog, text', 'mx-dialog', '.content', TEXT],
+      [
+        'mx-dialog, text and an action',
+        'mx-dialog',
+        '.content',
+        `${TEXT}<button slot="actions">OK</button>`,
+      ],
+      ['full-screen mx-dialog, text', 'mx-dialog', '.content', TEXT, 'full-screen'],
+      ['mx-search-view, text', 'mx-search-view', '.results', TEXT],
+    ] as const) {
+      const host = document.createElement(tag) as DialogElement;
+      if (layout) host.setAttribute('layout', layout);
+      host.innerHTML = html;
+      document.body.append(host);
+      host.showModal();
+      await wait(400);
+      const content = part(host, scroller);
+      const stops: string[] = [];
+
+      for (let i = 0; i < 5; i++) {
+        await userEvent.keyboard('{End}');
+        await wait(400);
+        const active = deepActiveElement()!;
+        stops.push(
+          `${active.localName}${active.className ? `.${active.className}` : ''} ${Math.round(content.scrollTop)}`,
+        );
+        content.scrollTop = 0;
+        await userEvent.keyboard(TAB);
+      }
+
+      lines.push(
+        `${label}: scrolls by ${content.scrollHeight - content.clientHeight}; focus and End's scroll at the opening and after each Tab: ${stops.join(', ')}`,
+      );
+      host.close();
+      host.remove();
+    }
+
+    // Playwright doesn't emulate forced colors in WebKit through this command.
+    if (server.browser !== 'webkit') {
+      const host = document.createElement('mx-dialog');
+      host.innerHTML = '<p>Text</p>';
+      const opener = document.createElement('button');
+      opener.addEventListener('click', () => host.showModal());
+      document.body.append(opener, host);
+      const dialog = part(host, '.host');
+      const read = () => {
+        const { outlineStyle, outlineWidth, outlineColor } =
+          getComputedStyle(dialog);
+
+        return `focus ${dialog.matches(':focus')}, focus-visible ${dialog.matches(':focus-visible')}, outline ${outlineStyle} ${outlineWidth} ${outlineColor}`;
+      };
+
+      for (const [layout, forced] of [
+        ['basic', true],
+        ['basic', false],
+        ['full-screen', true],
+        ['full-screen', false],
+      ] as const) {
+        host.toggleAttribute('layout', false);
+        if (layout === 'full-screen') host.setAttribute('layout', layout);
+        await commands.emulateForcedColors(forced);
+        opener.focus();
+        await userEvent.keyboard('{Enter}');
+        await nextFrame();
+        lines.push(`${layout}, forced colors ${forced}, opened: ${read()}`);
+        dialog.blur();
+        lines.push(`${layout}, forced colors ${forced}, blurred: ${read()}`);
+        host.close();
+      }
+
+      host.remove();
+      opener.remove();
+    }
+
+    throw new Error(`READING\n${lines.join('\n')}`);
+  });
+});
