@@ -18,7 +18,7 @@
 
 **Revised an eighth time 2026-12-26 by the architect,** on the coordinator's task to check the plan against `main` at `a07c4ddc2`, which is merged into this branch. What changed here is reading 36, the design's cells, tab stop and place, and in the [production unit](#production) its start, its branch, what differs from P3, rows C7, C20 and C24 to C28, the engines, the suites, [the site's page](#the-sites-page) and [what `main` changed](#what-main-changed-by-2026-12-26). [`repo:RD-256`](../decisions/RD-256.md) is new.
 
-**Revised a ninth time 2026-12-26 by the architect,** on two questions of the implementer, relayed by the coordinator. The site's build opens its pages in print media, by [`repo:RD-257`](../decisions/RD-257.md), which is new, and [PL-4 reads the frame after its resize observers](#the-ruling-on-pl-4). Row C27 gained a witness, and row C29 is new.
+**Revised a ninth time 2026-12-26 by the architect,** on two questions of the implementer, relayed by the coordinator. The site's build opens its pages in print media, by [`repo:RD-257`](../decisions/RD-257.md), which is new, and [PL-4 reads the frame after its resize observers](#the-ruling-on-pl-4). Row C27 gained a witness, and row C29 is new. On the coordinator's next task of that day, `RD-222` gained property 18, on [a scroll before the upgrade](#a-scroll-before-the-upgrade), and row C30 is new.
 
 **What comes next:** the [production unit](#production), which can start now. It waits for nothing, and no question of the owner's is open for it.
 
@@ -250,8 +250,9 @@ The names are examples of what to look for. `mx-list` and `mx-tabs` are the clos
 | C27 | `/components/` and `/components/carousel/` draw the same with scripts off and before the upgrade as after it, at 599 and 1280, in the row that compares `/components/` and the Buttons page | an item has no place without its animation, an instance's width follows the window, or the build opens the page on screen (`RD-257`) |
 | C28 | The tile's carousel is whole in its area at each width that the row reads | the instance is wider than the narrowest tile |
 | C29 | PL-4 of the site's snapshot on `/components/` at 800 and 1280: no item's cell and no box that an item draws differs from before the upgrade in the first frame, once its resize observers have run, with the carousel or its items defined first | the carousel arranges its items one frame after its observer's delivery |
+| C30 | A prerendered carousel that is scrolled to a stop, or in `uncontained` to any position, before its definition has the same scroll position in the first frame after it, once that frame's resize observers have run, and 30 frames later. The items' visible boxes are then where they are after a scroll to that position on an upgraded page. In each of the five layouts, with the carousel or its items defined first | the position isn't read before the root is replaced, or is set before the first arrangement |
 
-**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only, because Chromium doesn't show them: C4's, and C15's by the keyframes. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21), the animation (C2, C11, C15, C18, C24), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
+**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only, because Chromium doesn't show them: C4's, and C15's by the keyframes. C30's run in WebKit, that file only: Chromium finds its position again by snapping, and Firefox loses it in the arranged layouts alone. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21), the animation (C2, C11, C15, C18, C24), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
 
 C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The carousel's grows by `AttributeClaimer`, which P3 doesn't have. The [suites and lists](#the-lists-that-take-the-elements) that name every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`.
 
@@ -298,7 +299,31 @@ The site's build and its rows ask the unit that gives a component its first elem
 
 **Rejected: a carousel that arranges its items as it connects.** It would force a layout for each carousel on every page that uses one, in the middle of the upgrade, and no frame would look different. `RD-143` property 5 has the serialization cost the client modules nothing of that kind.
 
-**Read beside it, and not ruled:** when the visitor scrolls the carousel before it upgrades, it is back at its start after the upgrade in Firefox and WebKit, and keeps its scroll position in Chromium, in one run of each. The cause wasn't traced.
+**Read beside it, and not ruled:** when the visitor scrolls the carousel before it upgrades, it is back at its start after the upgrade in Firefox and WebKit, and keeps its scroll position in Chromium, in one run of each. The cause wasn't traced. _(Ruled later that day: [a scroll before the upgrade](#a-scroll-before-the-upgrade).)_
+
+#### A scroll before the upgrade
+
+**Ruled 2026-12-26 by the architect,** on the coordinator's task. **This unit repairs it:** the fault is the carousel's own, no version with it is on `main`, and `RD-222` property 18 and row C30 say what is required. How the position is kept is the implementer's.
+
+**The cause** is in `RD-222`'s _Why_: the cells have no width of their own between the replacement of the root and the first arrangement.
+
+**How often a visitor meets it** ([output](checks/scroll-upgrade.txt), [probe](probes/scroll-upgrade.mjs)):
+
+- **Only on a page that holds the declarative root,** which the site's build alone writes, and there on `/components/carousel/`. The tile on `/components/` is inert, and a wheel over it scrolls nothing.
+- **Only between the first frame with the carousel and its definition.** In Chromium that was 0.4 to 0.6 seconds without a limit and at 9 Mbit/s, about 1 second at 1.6 Mbit/s, and 3.3 to 3.5 seconds at 400 kbit/s. The machine was loaded and the page's remote fonts were refused, so the times are rough.
+- **Not through the history.** Back and a reload that load the page anew start the carousel at 0 in the three engines, with scripts off too. A page that the browser kept whole comes back upgraded. A session that the browser restores wasn't read.
+- **Not through the address of an item,** whose position every engine keeps.
+- **Not when the scripts fail,** because nothing upgrades.
+
+So it is rare. The repair is small, and without it a visitor on a slow connection swipes, sees nothing move in an arranged layout, and has to swipe again.
+
+**Other elements that scroll.** These are on `main` and not this unit's. The architect proposes them as findings:
+
+- **`mx-link-tabs` and `mx-tabs` with `layout="scrollable"` lose their position in every engine,** because the node that scrolls is in the root that the upgrade replaces. On the site it is the section bar of every component page, in a window less than about 430px wide. At 320px, a visitor who scrolls it and presses _Accessibility_ before the upgrade has 107 of that tab's 113px out of view after it.
+- **`mx-navigation-rail` moves by 40px in Chromium,** by its scroll anchoring: with `overflow-anchor: none` it stays. The site's rail scrolls only in a window less than about 470px high. Firefox and WebKit keep the position.
+- **Beside them, and not from the upgrade:** a scrollable tab bar whose selected tab is out of view when the page loads doesn't bring it into view. At 320px, the address `#accessibility` shows that section with 107 of its tab's 113px cut off.
+
+The page's other scrolling areas are plain elements, which nothing replaces.
 
 ### What `main` changed by 2026-12-26
 
