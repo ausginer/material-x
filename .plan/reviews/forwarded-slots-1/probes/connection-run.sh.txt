@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -uo pipefail
+S=/tmp/claude-1000/s/220009258133/scratchpad; H="$S/head"; W=/workspaces/worktrees/h; P="$H/packages/material-x"; SRC=packages/material-x/src; HEADSHA=449011151; OLD=6e63aa5b7
+FILES="core/polyfills/has-slotted.ts core/utils/hasSlottedContent.ts text-field/hooks/useTextFieldARIA.ts list/ListInteractiveItemCore.ts select/hooks/useSlottedReferences.ts"
+put() { for f in $FILES; do git -C "$W" show "$1:$SRC/$f" > "$H/$SRC/$f"; done; }
+cd "$P" || exit 1
+t() { MX_TEST_ENGINES="$1" timeout 590 aube exec just test "${@:3}" > "$S/logs/$2.txt" 2>&1; echo "$2 exit $? $(grep -aE '^ +Tests ' "$S/logs/$2.txt")"; }
+case "$1" in
+probe) # engine source probe
+  [ "$3" = old ] && put $OLD || put $HEADSHA
+  if [ "$3" = cost ]; then node "$S/mutate.mjs" "$H" cost-switch || exit 1; fi
+  sed "s/NAME/$3-$2/g" "$S/p-$4.ts" > tests/zz-probe.browser.test.ts; t "$2" "probe-$4-$3-$2" tests/zz-probe.browser.test.ts
+  cp "$P"/zz-out/* "$S/out/"; rm -rf "${P:?}/tests/zz-probe.browser.test.ts" "${P:?}/zz-out";;
+rows) put $HEADSHA; t "$2" "rows-$2" tests/forwarded-slots.browser.test.ts;;
+affected) put $HEADSHA; t chromium affected-chromium "${@:2}";;
+mutate) for m in $3; do put $HEADSHA; node "$S/mutate.mjs" "$H" "$m" || { put $HEADSHA; exit 1; }; t "$2" "mut-$m-$2" "${@:4}"; done;;
+esac
+put $HEADSHA

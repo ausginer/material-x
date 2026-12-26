@@ -1,0 +1,47 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2); const src = root + '/packages/material-x/src/';
+const F = { u: 'core/utils/hasSlottedContent.ts', p: 'core/polyfills/has-slotted.ts', l: 'list/ListInteractiveItemCore.ts', s: 'select/hooks/useSlottedReferences.ts', t: 'text-field/hooks/useTextFieldARIA.ts', b: 'top-app-bar/top-app-bar.tpl.html' };
+const sub = (f, from, to) => { const x = src + F[f]; const t = readFileSync(x, 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches of ' + from); writeFileSync(x, t.replace(from, () => to)); };
+const CONN = `  useConnected(host, () => {
+    for (const slot of slots) {
+      mark(slot);
+    }
+  });`;
+const TCONN = `  useConnected(host, () => {
+    name();
+    describe();
+  });`;
+const M = {
+  // property 4
+  'no-connection-read': () => { M['marks-no-connection'](); M['label-no-connection'](); },
+  'marks-no-connection': () => sub('p', CONN, 'void useConnected;'),
+  'label-no-connection': () => sub('t', TCONN, 'useConnected(host, describe);'),
+  'marks-first-connection': () => sub('p', CONN, 'let read = false; useConnected(host, () => { if (read) return; read = true; for (const slot of slots) mark(slot); });'),
+  'label-first-connection': () => sub('t', TCONN, 'let read = false; useConnected(host, () => { if (!read) name(); read = true; describe(); });'),
+  'marks-connection-only-clears': () => sub('p', CONN, 'useConnected(host, () => { for (const slot of slots) if (!hasSlottedContent(slot)) mark(slot); });'),
+  'marks-connection-clears-all': () => sub('p', CONN, "useConnected(host, () => { for (const slot of slots) { slot.classList.remove('has-slotted'); toggleState(innards, 'has-' + (slot.name || DEFAULT_SLOT_STATE_NAME), false); } });"),
+  'marks-connection-first-slot': () => sub('p', CONN, 'useConnected(host, () => { for (const slot of slots) { mark(slot); break; } });'),
+  'support-no-connection': () => sub('t', TCONN, 'useConnected(host, name);'),
+  'label-connection-overwrites': () => sub('t', TCONN, "useConnected(host, () => { setAttribute(input, 'aria-labelledby', getLabel()); describe(); });"),
+  'select-no-connection': () => sub('s', 'useConnected(host, () => {\n    name();\n    describe();\n  });', 'void useConnected;'),
+  // properties 1 to 3
+  'no-white-space': () => sub('u', 'slot.assignedNodes({ flatten: true }).length > 0', "slot.assignedNodes({ flatten: true }).some((n) => n.textContent!.trim() !== '')"),
+  'unflattened': () => sub('u', 'assignedNodes({ flatten: true })', 'assignedNodes()'),
+  'elements-only': () => sub('u', 'assignedNodes({ flatten: true })', 'assignedElements({ flatten: true })'),
+  'marks-no-slotchange': () => sub('p', "slot.addEventListener('slotchange', () => {\n      mark(slot);\n    });", ''),
+  'marks-own-slotchange': () => sub('p', "slot.addEventListener('slotchange', () => {", "slot.addEventListener('slotchange', (event) => {\n      if (event.target !== slot) return;"),
+  'label-no-slotchange': () => sub('t', "labelSlot.addEventListener('slotchange', name);", ''),
+  'select-label-no-connection': () => sub('s', 'useConnected(host, () => {\n    name();\n    describe();\n  });', 'useConnected(host, describe);'),
+  'select-support-no-connection': () => sub('s', 'useConnected(host, () => {\n    name();\n    describe();\n  });', 'useConnected(host, name);'),
+  'select-label-unflattened': () => sub('s', 'hasSlottedContent(labelSlot) &&', 'labelSlot.assignedElements().length > 0 &&'),
+  'select-support-unflattened': () => sub('s', '(hasSlottedContent(supportSlot) ? supportSlot.assignedElements() : [])', 'supportSlot.assignedElements()'),
+  'field-label-unflattened': () => sub('t', '(hasSlottedContent(labelSlot) ?', '(labelSlot.assignedElements().length > 0 ?'),
+  'field-support-unflattened': () => sub('t', 'hasSlottedContent(slot))', 'slot.assignedElements().length > 0)'),
+  'field-support-first-only': () => sub('t', 'of supporting) {', 'of supporting.slice(0, 1)) {'),
+  // the top app bar's template
+  'bar-extra-element': () => { const x = src + F.b; writeFileSync(x, readFileSync(x, 'utf8') + '<span class="extra"></span>'); },
+  'bar-extra-bare-element': () => { const x = src + F.b; writeFileSync(x, readFileSync(x, 'utf8') + '<span></span>'); },
+  // not a mutation: the cost probe turns the read at the connection off and on
+  'cost-switch': () => { sub('p', CONN, 'useConnected(host, () => { if ((globalThis as any).__old) return; for (const slot of slots) mark(slot); });'); sub('t', TCONN, 'useConnected(host, () => { if (!(globalThis as any).__old) name(); describe(); });'); },
+};
+M[name]();
