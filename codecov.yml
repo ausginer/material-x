@@ -1,6 +1,7 @@
 # Coverage is diagnostic (`repo:RD-6` property 7): Codecov reports it and never
-# blocks a merge. Vitest's `coverage.include` limits the report to the packages'
-# source; the ignore list repeats that for anything outside it.
+# blocks a merge. Vitest's `coverage.include` and `coverage.exclude` limit the
+# report to the packages' source, without the site's; the ignore list repeats
+# that for anything outside it.
 coverage:
   status:
     project:
@@ -18,3 +19,4 @@ ignore:
   - 'packages/*/bench/**'
   - 'packages/*/.vite/**'
   - 'packages/*/.data/**'
+  - 'packages/site/**'

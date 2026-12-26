@@ -56,9 +56,8 @@ const LINKS = [
 
 /**
  * The options of a row that parses every page of the site. Without coverage
- * such a row takes about 2 s. `verify` runs it in its `chromium` job, whose
- * coverage makes the parse many times longer, and the slowest of GitHub's
- * machines doubles that.
+ * such a row takes about 2 s, and `verify` runs it so. The limit is for a local
+ * run with `--coverage`, which makes the parse many times longer.
  */
 const SITE_PARSE_OPTIONS = { timeout: 120_000 };
 
