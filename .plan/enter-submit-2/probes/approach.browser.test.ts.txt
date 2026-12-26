@@ -1,0 +1,71 @@
+// What the approach of the plan does in the package's own elements. It needs the approach in the sources: the readings beside it
+// were made with a scratch form of the two hooks, which isn't kept, so without an implementation the text field's lines read
+// "change" alone.
+//
+// Copy to packages/material-x/tests/approach.browser.test.ts, run `just _test-builds` at the root, and then in packages/material-x,
+// one engine at a time:
+//     MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox tests/approach.browser.test.ts
+// The project is `browser` for Chromium. It writes __probe__/approach-<engine>.txt. A click on an mx-button is listed twice,
+// because the listener is a capture listener above it, which sees the click and then its replacement.
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/slider/slider.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/button-group/button-group.ts';
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+const out = [`===== ${server.browser} =====`];
+async function read(name: string, html: string, keys = '{Enter}', prepare?: (f: HTMLFormElement) => void) {
+  document.body.innerHTML = `<form>${html}</form>`;
+  const form = document.querySelector('form')!;
+  const log: string[] = [];
+  form.addEventListener('submit', (e) => { e.preventDefault(); const s = e.submitter; log.push('submit by ' + (s ? s.localName + (s.id ? '#' + s.id : '') : 'nothing') + ' ' + JSON.stringify(Object.fromEntries(new FormData(form)))); });
+  form.addEventListener('change', () => log.push('change'));
+  form.addEventListener('click', (e) => log.push('click at ' + (e.target as Element).localName), true);
+  prepare?.(form);
+  const field = (form.querySelector('.f') ?? form.firstElementChild) as HTMLElement;
+  await new Promise((r) => setTimeout(r, 30));
+  field.focus();
+  await userEvent.keyboard('a');
+  await userEvent.keyboard(keys);
+  await new Promise((r) => setTimeout(r, 60));
+  out.push(`${name}: ${log.join(', ') || 'nothing'}`);
+}
+const F = '<mx-text-field name="t"></mx-text-field>';
+const B = '<button id="b">Go</button>';
+const M = '<mx-button id="m">Go</mx-button>';
+it('approach', async () => {
+  await read('native button', F + B);
+  await read('native button, two fields', F + F + B);
+  await read('mx-button', F + M);
+  await read('mx-button, two fields', F + F + M);
+  await read('mx-icon-button', F + '<mx-icon-button id="i" aria-label="Go"></mx-icon-button>');
+  await read('mx-button submit after a type=button and a reset', F + '<mx-button type="button">N</mx-button><mx-button type="reset">R</mx-button>' + M);
+  await read('mx-button of an unknown type', F + '<mx-button type="x">N</mx-button>');
+  await read('mx-button before a button', M + F.replace('name', 'class="f" name') + B);
+  await read('disabled button', F + '<button disabled>D</button>' + M);
+  await read('disabled mx-button', F + '<mx-button disabled>D</mx-button>' + B);
+  await read('mx-button of a disabled group', F + '<mx-button-group disabled><mx-button>D</mx-button></mx-button-group>' + B);
+  await read('mx-button of a disabled fieldset', F + '<fieldset disabled><mx-button>D</mx-button></fieldset>' + B);
+  await read('split button', F + F + '<mx-split-button secondarylabel="x">S</mx-split-button>');
+  await read('no button', F);
+  await read('no button, two', F + F);
+  await read('no button, and a native input', F + '<input>');
+  await read('no button, and a checkbox, a textarea and a multiline', F + '<input type="checkbox"><textarea></textarea><mx-multiline-text-field></mx-multiline-text-field>');
+  await read('image, then a button', F + '<input id="img" type="image" alt="i">' + B);
+  await read('a button outside with form=', F, '{Enter}', (f) => { f.id = 'ff'; const b = document.createElement('mx-button'); b.setAttribute('form', 'ff'); b.id = 'out'; document.body.append(b); });
+  await read('keydown prevented on the form', F + M, '{Enter}', (f) => f.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); }));
+  await read('keypress prevented on the window', F + M, '{Enter}', (f) => window.addEventListener('keypress', (e) => { if (f.isConnected && e.key === 'Enter') e.preventDefault(); }));
+  await read('keydown and keypress stopped on the form', F + M, '{Enter}', (f) => { f.addEventListener('keydown', (e) => e.stopPropagation()); f.addEventListener('keypress', (e) => e.stopPropagation()); });
+  for (const m of ['Shift', 'Control', 'Alt', 'Meta']) await read(m + '+Enter', F + M, `{${m}>}{Enter}{/${m}}`);
+  await read('invalid field', F + M, '{Enter}', (f) => (f.firstElementChild as any).setCustomValidity('no'));
+  await read('readonly', F.replace('name', 'readonly name') + M);
+  await read('multiline', '<mx-multiline-text-field></mx-multiline-text-field>' + M);
+  await read('slider', '<mx-slider></mx-slider>' + M);
+  await read('typed email, wrong', F.replace('name', 'type="email" name') + M);
+  for (const type of ['text', 'search', 'tel', 'url', 'email', 'password', 'number', 'date', 'month', 'week', 'time', 'datetime-local', 'color', 'range', 'file'])
+    await read('native input beside a native ' + type + ', no button', '<input><input type="' + type + '">');
+  await commands.writeFile(`__probe__/approach-${server.browser}.txt`, out.join('\n') + '\n');
+}, 120000);
