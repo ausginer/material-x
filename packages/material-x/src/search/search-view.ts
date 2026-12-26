@@ -177,9 +177,12 @@ export default class SearchView extends SearchViewConstructor {
       }
     });
 
-    // A dialog's `close` isn't composed, so the host fires its own.
-    this.#dialog.addEventListener('close', () => {
-      this.dispatchEvent(new Event('close'));
+    // A dialog's `close` isn't composed, so the host fires its own. A `close`
+    // that bubbles from a slotted element reaches the dialog too.
+    this.#dialog.addEventListener('close', ({ target }) => {
+      if (target === this.#dialog) {
+        this.dispatchEvent(new Event('close'));
+      }
     });
   }
 

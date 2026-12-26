@@ -1,0 +1,62 @@
+Each mutation of probes/mutate.mjs.txt, alone, on tests/search/search-view.browser.test.ts at 7058128d7.
+Playwright's three engines, one at a time, 2026-12-26.
+
+## no-composing, chromium: Tests 2 failed | 72 passed (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+  search-view.browser.test.ts:478 > mx-search-view arrow keys (S12) > should keep focus in the field and the composition open on ArrowDown (#1096)
+## no-composing, firefox: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## no-composing, webkit: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## composing-prevents, chromium: Tests 1 failed | 73 passed (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## composing-prevents, firefox: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## composing-prevents, webkit: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## code-229-only, chromium: Tests 2 failed | 72 passed (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+  search-view.browser.test.ts:478 > mx-search-view arrow keys (S12) > should keep focus in the field and the composition open on ArrowDown (#1096)
+## code-229-only, firefox: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## code-229-only, webkit: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:458 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## any-target, chromium: Tests 1 failed | 73 passed (74)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+## any-target, firefox: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+## any-target, webkit: Tests 1 failed | 69 passed | 4 skipped (74)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+## closed-instead-of-target, chromium: Tests 74 passed (74)
+## closed-instead-of-target, firefox: Tests 70 passed | 4 skipped (74)
+## closed-instead-of-target, webkit: Tests 70 passed | 4 skipped (74)
+## never-close, chromium: Tests 5 failed | 69 passed (74)
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+## never-close, firefox: Tests 5 failed | 65 passed | 4 skipped (74)
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+## never-close, webkit: Tests 5 failed | 65 passed | 4 skipped (74)
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+  search-view.browser.test.ts:144 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+## fires-cancel, chromium: Tests 3 failed | 71 passed (74)
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, docked layout, by Escape, with no cancel at the host
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, docked layout, by scrim, with no cancel at the host
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, undefined layout, by Escape, with no cancel at the host
+## fires-cancel, firefox: Tests 3 failed | 67 passed | 4 skipped (74)
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, docked layout, by Escape, with no cancel at the host
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, docked layout, by scrim, with no cancel at the host
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, undefined layout, by Escape, with no cancel at the host
+## fires-cancel, webkit: Tests 3 failed | 67 passed | 4 skipped (74)
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, docked layout, by Escape, with no cancel at the host
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, docked layout, by scrim, with no cancel at the host
+  search-view.browser.test.ts:164 > mx-search-view close and cancel events (#1118) > should close, undefined layout, by Escape, with no cancel at the host
