@@ -1,0 +1,256 @@
+The rows named #1071 in packages/site/tests/rows/picker.node.test.ts, read at d6b46553b on 2026-12-25, one engine at a time.
+Each mutation is a rule added to both built copies of the picker's styles. "…" stands for the name of the four rows that read the line.
+
+== chromium | unmutated
+   
+   Tests  8 passed | 76 skipped (84)  (114s)
+
+== chromium | no line, as before the repair
+   .swatch:before{content:none}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (66s)
+
+== chromium | the state layer over the line
+   .swatch:hover:before,.swatch:active:before,.swatch:has(:focus-visible):before,.keyed .swatch:has(:focus):before{background-image:linear-gradient(#0000001a,#0000001a)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (74s)
+
+== chromium | the light default outline in every theme
+   .swatch:before{background-color:rgb(117,121,108)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (70s)
+
+== chromium | outline-variant in place of outline
+   .swatch:before{background-color:var(--md-sys-color-outline-variant)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (56s)
+
+== chromium | a box of 47px in place of the scale
+   .swatch:before{scale:none;inline-size:47px;block-size:47px}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (76s)
+
+== chromium | the line does not turn
+   .swatch:before,.swatch:has(:checked):before{rotate:none}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (78s)
+
+== chromium | the line of the chosen swatch stays at 40deg
+   .swatch:has(:checked):before{rotate:40deg}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (75s)
+
+== chromium | no turn at rest
+   .swatch .shape,.swatch:before{rotate:none}.swatch :checked+.shape,.swatch:has(:checked):before{rotate:40deg}
+   × … Home's bar in the light scheme
+   × … Home's bar in the dark scheme
+   Tests  2 failed | 6 passed | 76 skipped (84)  (73s)
+
+== chromium | the line takes a grid row of its own
+   .swatch:before{grid-area:auto}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (71s)
+
+== chromium | a swatch of 50px
+   .swatch{inline-size:50px;block-size:50px}
+   × should take no room from the swatches of Home's bar
+   × should take no room from the swatches of the popover
+   Tests  2 failed | 6 passed | 76 skipped (84)  (89s)
+
+== chromium | a seed of 43px
+   .swatch .shape{inline-size:43px;block-size:43px}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   × should take no room from the swatches of Home's bar
+   × should take no room from the swatches of the popover
+   Tests  6 failed | 2 passed | 76 skipped (84)  (104s)
+
+== firefox | no line, as before the repair
+   .swatch:before{content:none}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (68s)
+
+== firefox | the state layer over the line
+   .swatch:hover:before,.swatch:active:before,.swatch:has(:focus-visible):before,.keyed .swatch:has(:focus):before{background-image:linear-gradient(#0000001a,#0000001a)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (97s)
+
+== firefox | the light default outline in every theme
+   .swatch:before{background-color:rgb(117,121,108)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (98s)
+
+== firefox | outline-variant in place of outline
+   .swatch:before{background-color:var(--md-sys-color-outline-variant)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (69s)
+
+== firefox | a box of 47px in place of the scale
+   .swatch:before{scale:none;inline-size:47px;block-size:47px}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (116s)
+
+== firefox | the line does not turn
+   .swatch:before,.swatch:has(:checked):before{rotate:none}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (97s)
+
+== firefox | the line of the chosen swatch stays at 40deg
+   .swatch:has(:checked):before{rotate:40deg}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (100s)
+
+== firefox | no turn at rest
+   .swatch .shape,.swatch:before{rotate:none}.swatch :checked+.shape,.swatch:has(:checked):before{rotate:40deg}
+   Tests  8 passed | 76 skipped (84)  (114s)
+
+== firefox | the line takes a grid row of its own
+   .swatch:before{grid-area:auto}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 76 skipped (84)  (92s)
+
+== firefox | a swatch of 50px
+   .swatch{inline-size:50px;block-size:50px}
+   × should take no room from the swatches of Home's bar
+   × should take no room from the swatches of the popover
+   Tests  2 failed | 6 passed | 76 skipped (84)  (163s)
+
+== firefox | a seed of 43px
+   .swatch .shape{inline-size:43px;block-size:43px}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   × should take no room from the swatches of Home's bar
+   × should take no room from the swatches of the popover
+   Tests  6 failed | 2 passed | 76 skipped (84)  (110s)
+
+== webkit | no line, as before the repair
+   .swatch:before{content:none}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (141s)
+
+== webkit | the state layer over the line
+   .swatch:hover:before,.swatch:active:before,.swatch:has(:focus-visible):before,.keyed .swatch:has(:focus):before{background-image:linear-gradient(#0000001a,#0000001a)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (226s)
+
+== webkit | the light default outline in every theme
+   .swatch:before{background-color:rgb(117,121,108)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (187s)
+
+== webkit | outline-variant in place of outline
+   .swatch:before{background-color:var(--md-sys-color-outline-variant)}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (104s)
+
+== webkit | a box of 47px in place of the scale
+   .swatch:before{scale:none;inline-size:47px;block-size:47px}
+   Tests  8 passed | 72 skipped (80)  (129s)
+
+== webkit | the line does not turn
+   .swatch:before,.swatch:has(:checked):before{rotate:none}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (143s)
+
+== webkit | the line of the chosen swatch stays at 40deg
+   .swatch:has(:checked):before{rotate:40deg}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (97s)
+
+== webkit | no turn at rest
+   .swatch .shape,.swatch:before{rotate:none}.swatch :checked+.shape,.swatch:has(:checked):before{rotate:40deg}
+   Tests  8 passed | 72 skipped (80)  (97s)
+
+== webkit | the line takes a grid row of its own
+   .swatch:before{grid-area:auto}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   Tests  4 failed | 4 passed | 72 skipped (80)  (105s)
+
+== webkit | a swatch of 50px
+   .swatch{inline-size:50px;block-size:50px}
+   × should take no room from the swatches of Home's bar
+   × should take no room from the swatches of the popover
+   Tests  2 failed | 6 passed | 72 skipped (80)  (99s)
+
+== webkit | a seed of 43px
+   .swatch .shape{inline-size:43px;block-size:43px}
+   × … Home's bar in the light scheme
+   × … the popover in the light scheme
+   × … Home's bar in the dark scheme
+   × … the popover in the dark scheme
+   × should take no room from the swatches of Home's bar
+   × should take no room from the swatches of the popover
+   Tests  6 failed | 2 passed | 72 skipped (80)  (148s)

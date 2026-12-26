@@ -316,11 +316,6 @@
   min-block-size: 200px;
   padding: 32px;
   box-sizing: border-box;
-  background-image: radial-gradient(
-    var(--md-sys-color-outline-variant) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
 }
 
 .playground-opener {

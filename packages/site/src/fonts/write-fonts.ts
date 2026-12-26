@@ -1,10 +1,10 @@
 /**
  * The `fonts` recipe: asks Google Fonts for the site's text fonts and for an
- * icon font with the icons that the pages of the last build name, pins the
- * display font's files to the one instance that the site draws, and writes the
- * font files and `fonts.json` into `packages/site/fonts` (`repo:RD-183`
- * property 3). It is their only writer. No build and no row runs it, because a
- * build reads no font from the network.
+ * icon font with the icons that the pages of the last build and the roadmap's
+ * entries name, pins the display font's files to the one instance that the site
+ * draws, and writes the font files and `fonts.json` into `packages/site/fonts`
+ * (`repo:RD-183` property 3). It is their only writer. No build and no row runs
+ * it, because a build reads no font from the network.
  *
  * It takes the icons from the reading of the check of the icons, which the
  * build writes into the file that `SITE_ICON_READING` names, also when that

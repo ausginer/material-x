@@ -1,0 +1,106 @@
+The rows named #1071 in packages/site/tests/rows/picker.node.test.ts, 2026-12-25, one engine at a time.
+Each mutation is a rule added to both built copies of the styles: the style sheet of Home and the one in the picker's module.
+"…" stands for "should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in".
+A failing row lists its wrong readings. The first one of the run is given, cut short.
+
+== chromium | no line, as before the repair
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(201, 216, 170)\",\"rgb(232, 233, 222)\",\"rgb(221, 227, 204)\",\"rgb(182, 205, 138)\",\"rgb(215, 224, 195)\",\"rgb(193, 212, 158)\",\"rgb(226, 230, 211)\",\"rgb(198, 214, 165)\",\"r
+
+== chromium | the state layer over the line
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+20 distinct swatch states wrong; first: +   "green, chosen, hover: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(105, 109, 97)\",\"rgb(106, 109, 97)\"],\"widths\":[1.0247548783981963,1.702562418976664],\"fill\":\"rgb(91, 147, 1)\"}",
+
+== chromium | the light default theme's outline alone
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "blue, chosen, rest: {\"beside\":[\"rgb(233, 231, 239)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[1.0962912017836262,1.75],\"fill\":\"rgb(47, 107, 255)\"}",
+
+== chromium | a line of 49px, wider than 2px
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[1.9005813167606567,2.760398644698074],\"fill\":\"rgb(99, 160, 2)\"}",
+
+== chromium | a line of 46px, under 1px
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\",\"rgb(121, 125, 111)\"],\"widths\":[0.6513878188659974,1.207737973711325],\"fill\":\"rgb(99, 160, 2)\"}",
+
+== chromium | a box of 47px in place of the scale
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\",\"rgb(132, 135, 123)\",\"rgb(139, 142, 129)\",\"rgb(147, 150, 138)\",\"rgb(125, 129, 116)\",\"rgb(126, 131, 118)\",\"rgb(170, 173, 161)\",\"rgb(128, 132, 119)\",\"r
+
+== chromium | no turn at rest
+     × … Home's bar in the light scheme
+     × … Home's bar in the dark scheme
+      Tests  2 failed | 6 passed | 76 skipped (84)
+12 distinct swatch states wrong; first: +   "blue, not chosen beside green, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[0.8680339887498949,1.9005813167606567],\"fill\":\"rgb(47, 107, 255)\"}",
+
+== chromium | the line does not turn with the shape
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\",\"rgb(232, 233, 222)\",\"rgb(133, 136, 124)\",\"rgb(221, 222, 211)\",\"rgb(221, 227, 204)\",\"rgb(195, 213, 161)\",\"rgb(223, 228, 208)\",\"rgb(199, 215, 168)\",\"r
+
+== chromium | the line cut off by the shape
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(180, 196, 150)\",\"rgb(232, 233, 222)\",\"rgb(213, 219, 196)\",\"rgb(204, 213, 184)\",\"rgb(169, 189, 135)\",\"rgb(220, 225, 206)\",\"rgb(176, 194, 144)\",\"rgb(185, 198, 156)\",\"r
+
+== chromium | a seed of 41px
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+     × should take no room from the swatches of Home's bar
+     × should take no room from the swatches of the popover
+      Tests  6 failed | 2 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(232, 233, 222)\",\"rgb(117, 121, 108)\",\"rgb(209, 211, 199)\",\"rgb(186, 189, 177)\",\"rgb(225, 227, 215)\",\"rgb(213, 214, 203)\",\"rgb(216, 218, 206)\",\"rgb(219, 221, 209)\",\"r
+
+== chromium | a swatch of 50px
+     × should take no room from the swatches of Home's bar
+     × should take no room from the swatches of the popover
+      Tests  2 failed | 6 passed | 76 skipped (84)
+0 distinct swatch states wrong; first: +     "left": 58,
+
+== firefox | no line, as before the repair
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 76 skipped (84)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(202, 217, 172)\",\"rgb(232, 233, 222)\",\"rgb(222, 228, 207)\",\"rgb(224, 229, 209)\",\"rgb(210, 220, 184)\",\"rgb(190, 210, 152)\",\"rgb(220, 226, 203)\",\"rgb(189, 210, 151)\",\"r
+
+== webkit | no line, as before the repair
+     × … Home's bar in the light scheme
+     × … the popover in the light scheme
+     × … Home's bar in the dark scheme
+     × … the popover in the dark scheme
+      Tests  4 failed | 4 passed | 72 skipped (80)
+28 distinct swatch states wrong; first: +   "green, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(232, 233, 222)\",\"rgb(220, 226, 203)\",\"rgb(181, 205, 137)\",\"rgb(213, 223, 190)\",\"rgb(226, 230, 211)\",\"rgb(215, 224, 195)\",\"rgb(198, 214, 165)\",\"rgb(159, 193, 103)\",\"r

@@ -1,0 +1,187 @@
+Why the browser jobs of `verify` come near their time limits. Read by the architect on 2026-12-25, about
+19:15Z, for #480 and for the finding on the site's rows. `verify.yml` on `main` at 9dd1db0b5 gives `chromium`
+44 minutes (2640 s), `firefox` 56 (3360 s) and `webkit` 31 (1860 s).
+
+How it was read
+---------------
+Runs:       gh api "repos/ausginer/material-x/actions/workflows/verify.yml/runs?per_page=100&created=>=2026-12-12"
+            (GitHub returns 1000 at most: from 2026-12-16T11:26:37Z to 2026-12-25T19:09:19Z)
+Durations:  gh api "repos/ausginer/material-x/actions/runs/<run>/jobs?filter=all&per_page=100"
+            completed_at - started_at of a job, in seconds.
+File times: gh run view --job <job> --log. Vitest prints each test file's project, tests and milliseconds. Files run
+            two at a time in `webkit`, `chromium` and the site's project, so a sum is about twice the time on the clock.
+The cut job's log was saved by the coordinator, because GitHub gives no log while a run is in progress.
+
+1. The jobs' durations by day, successful jobs, minimum/median/maximum in seconds
+---------------------------------------------------------------------------------
+day          chromium                firefox                 webkit
+2026-12-16   n31 1094/1261/1489      n27 1509/1637/1892      n31 769/898/1209     
+2026-12-17   n63 1231/1340/1628      n62 1601/1749/1953      n66 932/1034/1283    
+2026-12-19   n61 1285/1425/1733      n62 1683/1835/2139      n64 1026/1111/1349   
+2026-12-20   n64 1384/1537/1819      n64 1792/2002/2252      n58 1042/1219/1482   
+2026-12-21   n42 1530/1646/1893      n42 1968/2079/2292      n42 1208/1312/1554   
+2026-12-22   n92 1536/1686/2027      n96 2010/2142/2461      n95 1184/1352/1621   
+2026-12-23   n97 1606/1724/2011      n97 2033/2201/2597      n101 1216/1421/1697  
+2026-12-24   n78 1604/1795/2287      n74 2037/2245/2512      n78 1207/1376/1603   
+2026-12-25   n47 1650/1866/2140      n48 2124/2275/2518      n50 1298/1397/1653   
+
+A job that attempt 2 of a run carries over from attempt 1 is counted twice in this table.
+One job ended at its limit in this time: webkit 160233564828, run 51829015364, attempt 1, 1866 s.
+
+2. The runners: test files that didn't change, in `webkit`
+----------------------------------------------------------
+217 test files outside the site's project have the same number of tests in webkit 153728118251 (2026-12-16) and
+160237867125 (2026-12-25). The sum of their times, in seconds:
+
+2026-12-16   n20 min776 med784 max842
+2026-12-25   n39 min776 med789 max840
+the cut job  917
+
+So the runners were not slower on 2026-12-25. These files mostly wait, so they show a slow processor weakly, and
+section 5 is the better witness from day to day: each processor's median is about the same on both days. The cut
+job took longer for these files than each of the other jobs, so its runner was the slowest of the 60.
+
+3. What grew, in `webkit`: the sum of the file times by project, in seconds
+---------------------------------------------------------------------------
+                          2026-12-16                        2026-12-25
+the site's rows           n20 min147 med437 max679   n39 min885 med1009 max1323
+material-x, both projects n20 min754 med770 max862   n39 min971 med999 max1120
+The site's rows on 2026-12-25 in chromium: n38 min922 med1102 max1470; in firefox: n14 min906 med1099 max1336
+
+On the clock, from the last result before the site's project to its last result, in one job of median length each:
+             2026-12-16                 2026-12-25
+chromium     202 s of 1260 (153567199299)  603 s of 1866 (160144649210)
+firefox      119 s of 1599 (153644736598)  498 s of 2258 (160154302566)
+webkit       116 s of 885  (153407754247)  499 s of 1399 (160146036063)
+The site's builds run before the first test and aren't in these figures. All global setups and the first test file
+together take 167 s in webkit 160146036063, against 106 s in 153407754247.
+
+4. The site's files in `webkit`: tests/seconds
+----------------------------------------------
+file                              153407754247 160146036063  the cut job
+components.node.test.ts                    -   200/430   218/707
+picker.node.test.ts                    39/28     72/87    72/138
+snapshot.node.test.ts                  63/42     68/88    68/137
+spec-page.node.test.ts                 39/48     73/88    73/122
+fonts.node.test.ts                         -     41/85    49/118
+home.node.test.ts                          -    109/52    109/74
+snapshot-fixture.node.test.ts          45/37     54/34     54/47
+chrome.node.test.ts                    76/26     85/30     85/39
+search.node.test.ts                    12/12     14/14     16/26
+roadmap.node.test.ts                   34/16     40/14     40/24
+publish.node.test.ts                       -     16/12     16/22
+scheme.node.test.ts                      7/3       7/8      7/17
+page-change.node.test.ts                   -      4/10      4/15
+logo.node.test.ts                          -      12/7     12/13
+spec-rendering.node.test.ts             16/3      16/2     22/11
+code-card.node.test.ts                     -      14/7      14/9
+snapshot-rest.node.test.ts                 -      10/7      10/9
+api.node.test.ts                           -       8/4       8/6
+descriptions.node.test.ts                  -      14/0      15/1
+spec-files.node.test.ts                 12/0      12/0      12/0
+output.node.test.ts                      2/0       2/0       2/0
+serve.node.test.ts                         -       3/0       3/0
+
+5. The processor, from `chromium`'s log, 2026-12-24 (c24) and 2026-12-25 (c25), seconds
+---------------------------------------------------------------------------------------
+`webkit` and `firefox` don't print theirs.
+c24 AMD EPYC 7763 64-Core Processor
+    job n6 min1978 med2014 max2287; the site's rows n6 min1292 med1323 max1665
+c24 AMD EPYC 9V45 96-Core Processor
+    job n3 min1647 med1691 max1738; the site's rows n3 min909 med948 max1030
+c24 Intel(R) Xeon(R) 6975P-C
+    job n8 min1674 med1687 max1722; the site's rows n8 min916 med926 max979
+c24 INTEL(R) XEON(R) PLATINUM 8573C
+    job n3 min1745 med1888 max1920; the site's rows n3 min1018 med1159 max1197
+c24 AMD EPYC 9V74 80-Core Processor
+    job n3 min1784 med1847 max2016; the site's rows n3 min1070 med1145 max1317
+c24 Intel(R) Xeon(R) 6973P-C
+    job n1 min1720 med1720 max1720; the site's rows n1 min997 med997 max997
+c24 Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+    job n1 min1963 med1963 max1963; the site's rows n1 min1265 med1265 max1265
+c25 Intel(R) Xeon(R) 6975P-C
+    job n5 min1713 med1730 max1756; the site's rows n5 min963 med981 max998
+c25 INTEL(R) XEON(R) PLATINUM 8573C
+    job n3 min1822 med1906 max1971; the site's rows n3 min1098 med1152 max1271
+c25 AMD EPYC 7763 64-Core Processor
+    job n12 min2019 med2059 max2140; the site's rows n12 min1309 med1359 max1470
+c25 AMD EPYC 9V45 96-Core Processor
+    job n10 min1650 med1691 max1802; the site's rows n10 min922 med969 max1101
+c25 AMD EPYC 9V74 80-Core Processor
+    job n6 min1851 med1880 max2065; the site's rows n6 min1092 med1154 max1358
+c25 Intel(R) Xeon(R) 6973P-C
+    job n2 min1763 med1763 max1824; the site's rows n2 min1025 med1025 max1102
+
+6. What a full run takes on 2026-12-25, minutes
+-----------------------------------------------
+the sum of a run's jobs   n44 min98 med108 max118
+first start to last end   n44 min37 med46 max60
+A browser job's time outside its test step, in seconds: chromium median 44, firefox 50, webkit 63.
+The wait of a browser job for a runner, created_at to started_at, in seconds, attempt 1: chromium n64 min0 med122 max516;
+firefox n64 min0 med135 max901; webkit n64 min0 med91 max674.
+GitHub's Free plan runs 20 standard jobs at once, and they are free of charge in a public repository
+(docs.github.com, "Actions limits" and "GitHub Actions billing", read 2026-12-25). From these jobs' times, about
+236 minutes of the day had 20 or more jobs at once.
+
+7. The jobs of section 2 and 3, `webkit`: job, start, duration, unchanged files, site's rows, material-x
+-------------------------------------------------------------------------------------------------------
+153728118251  2026-12-16T19:26:23Z     938    776    419    754
+153716667150  2026-12-16T19:10:59Z    1057    784    566    768
+153725926517  2026-12-16T19:23:26Z    1002    781    446    771
+153704243694  2026-12-16T18:54:21Z    1018    792    479    783
+153685346290  2026-12-16T18:28:46Z     993    783    437    767
+153663360249  2026-12-16T17:59:38Z    1003    782    443    770
+153678298800  2026-12-16T18:19:19Z    1019    784    444    770
+153676118912  2026-12-16T18:16:26Z    1209    835    679    861
+153670965245  2026-12-16T18:09:40Z    1031    788    510    781
+153702754850  2026-12-16T18:52:20Z    1032    786    502    779
+153648871769  2026-12-16T17:39:56Z     997    786    480    774
+153654340722  2026-12-16T17:47:16Z     859    786    234    772
+153644736678  2026-12-16T17:34:27Z     820    781    147    763
+153644961602  2026-12-16T17:34:46Z     820    779    152    768
+153619127690  2026-12-16T17:01:21Z     824    783    151    767
+153593262935  2026-12-16T16:28:08Z     902    827    223    850
+153576785213  2026-12-16T16:07:20Z    1009    783    439    763
+153567199106  2026-12-16T15:55:19Z     769    779    147    761
+153508372688  2026-12-16T14:40:18Z     842    804    176    799
+153488184648  2026-12-16T14:13:36Z     898    842    207    862
+160237867125  2026-12-25T18:40:36Z    1597    815   1210   1099
+160234853514  2026-12-25T18:32:05Z    1653    840   1294   1120
+160229537204  2026-12-25T18:22:04Z    1336    777    892    978
+160228974081  2026-12-25T18:17:49Z    1353    780    901    976
+160225485872  2026-12-25T18:06:59Z    1341    777    885    981
+160221218751  2026-12-25T17:59:33Z    1349    776    907    973
+160220297933  2026-12-25T17:59:16Z    1450    792   1063   1012
+160217734094  2026-12-25T17:46:27Z    1420    786   1035   1004
+160216427596  2026-12-25T17:43:58Z    1345    784    932   1000
+160205585960  2026-12-25T17:23:09Z    1404    781   1040    981
+160212011393  2026-12-25T17:36:06Z    1595    826   1257   1080
+160210168303  2026-12-25T17:33:48Z    1361    780    914    981
+160205385428  2026-12-25T17:17:40Z    1472    795   1078   1025
+160199416682  2026-12-25T17:04:32Z    1342    786    911    990
+160206590825  2026-12-25T17:18:49Z    1357    781    940    979
+160202203276  2026-12-25T17:12:19Z    1491    790   1120   1000
+160199360919  2026-12-25T16:59:50Z    1340    781    926    977
+160191847034  2026-12-25T16:51:22Z    1345    781    902    983
+160186615154  2026-12-25T16:30:13Z    1445    792   1050   1025
+160186546387  2026-12-25T16:29:18Z    1338    780    897    971
+160191685394  2026-12-25T16:39:56Z    1341    780    909    979
+160190792992  2026-12-25T16:43:54Z    1525    812   1162   1046
+160184449315  2026-12-25T16:21:31Z    1507    802   1115   1030
+160184403315  2026-12-25T16:21:25Z    1586    812   1253   1059
+160177848858  2026-12-25T16:06:27Z    1652    821   1323   1090
+160182217527  2026-12-25T16:15:52Z    1334    777    935    999
+160170839520  2026-12-25T15:48:39Z    1422    789   1040    998
+160169307275  2026-12-25T15:44:10Z    1591    815   1261   1064
+160164590993  2026-12-25T15:34:42Z    1415    788   1014    999
+160165718573  2026-12-25T15:38:53Z    1362    783    944    976
+160161716594  2026-12-25T15:25:47Z    1370    783    972    987
+160158994803  2026-12-25T15:20:18Z    1422    793   1027   1011
+160158909388  2026-12-25T15:17:08Z    1431    794   1009   1015
+160154302585  2026-12-25T15:11:27Z    1397    789    988    998
+160149643964  2026-12-25T14:53:36Z    1418    794   1024   1005
+160150679616  2026-12-25T14:57:59Z    1340    790    905    996
+160153192294  2026-12-25T15:04:26Z    1358    791    944    997
+160147913001  2026-12-25T14:50:07Z    1578    808   1221   1055
+160146036063  2026-12-25T14:44:31Z    1399    789    979    995
+160233564828  2026-12-25T18:27:10Z    1866    917   1535   1265

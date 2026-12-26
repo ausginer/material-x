@@ -1,0 +1,67 @@
+// Probes of the feature proof at 878b8c392. Each part is appended to a copy of
+// the named test file, in packages/vite-traits-plugin/tests/, and uses its
+// helpers. Run with: aube exec -- vitest run -c vitest.config.ts tests/<copy> -t ZZ
+
+// ---- Part 1, after package-types.node.test.ts ----
+const LINKED: ReadonlyArray<readonly [string, object, string]> = [
+  ['exports, types first', SPLIT, 'pkg'],
+  ['exports, types after default', { exports: { '.': { default: CODE, types: TYPES } } }, 'pkg'],
+  ['main and types', { main: CODE, types: TYPES }, 'pkg'],
+];
+const REQ: ReadonlyArray<readonly [string, object]> = [
+  ['require with types first, then types first', { exports: { '.': { require: { types: './types/bad.d.ts', default: './dist/i.cjs' }, types: TYPES, default: CODE } } }],
+  ['require with types first, then types after default', { exports: { '.': { require: { types: './types/bad.d.ts', default: './dist/i.cjs' }, default: CODE, types: TYPES } } }],
+];
+describe.each(Object.entries(BUILDS))('ZZ %s', (host, build) => {
+  for (const [form, fields, spec] of LINKED) {
+    it('linked array ' + form, async () => {
+      const n = host + '-zz-' + form; await linkPackage(n);
+      await expect(names(build, n, overBase(spec), { ...PACKAGE, 'dist/package.json': '{"type":"module"}', ...manifest(fields) })).resolves.toEqual(['base', 'named']);
+    });
+    it('linked tuple ' + form, async () => {
+      const n = host + '-zzt-' + form; await linkPackage(n);
+      await expect(names(build, n, overBase(spec), { 'dist/index.js': "export class Base {\n  static names = ['base'];\n}\n", 'types/index.d.ts': base('readonly [string]'), 'dist/package.json': '{"type":"module"}', ...manifest(fields) })).rejects.toThrow(/declared as a tuple/u);
+    });
+  }
+  for (const [form, fields] of REQ) {
+    it('require array ' + form, async () => {
+      await expect(names(build, host + '-zzr-' + form, overBase('pkg'), { ...PACKAGE, 'types/bad.d.ts': base('readonly [string]'), ...manifest(fields) })).resolves.toEqual(['base', 'named']);
+    });
+    it('require tuple ' + form, async () => {
+      await expect(names(build, host + '-zzrt-' + form, overBase('pkg'), { 'dist/index.js': "export class Base {\n  static names = ['base'];\n}\n", 'types/index.d.ts': base('readonly [string]'), 'types/bad.d.ts': base('readonly string[]'), ...manifest(fields) })).rejects.toThrow(/declared as a tuple/u);
+    });
+  }
+});
+
+// ---- Part 2, after built-supertrait.node.test.ts ----
+describe.each<readonly [string, ReadonlyArray<RegExp | string>]>([
+  ['bundled', EXTERNAL],
+  ['external', [...EXTERNAL, new RegExp('^' + PACKAGE + '(?:/|$)', 'u')]],
+])('ZZ %s', (_, external) => {
+  it.each(['List', '[...List]'])('alias in types/ %s', async (list) => {
+    const dir = await library(FROM_MAIN, list);
+    await separateDeclarations(dir);
+    expect(surface(await build(dir, external))).toEqual(EXPECTED);
+  });
+});
+
+// ---- Part 3, after package-types.node.test.ts, with `appendFile` imported from
+// node:fs/promises. It writes what each build gives to the file ZZOUT ----
+const say = async (label: string, run: Promise<unknown>) => {
+  const out = await run.then((v) => 'BUILDS ' + JSON.stringify(v), (e: Error) => (/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0, 200)).replaceAll(/\/workspaces\S*?(?=node_modules|lib\/)/gu, '…/'));
+  await appendFile(process.env['ZZOUT']!, label + ' | ' + out + '\n');
+};
+const DIST = "export class Base {\n  static names = ['base'];\n}\n";
+it.each(Object.entries(BUILDS))('ZZ msg %s', async (host, build) => {
+  for (const [name, fields, files = {}, spec = 'pkg'] of FORMS.filter(([n]) => n.includes('#1032'))) {
+    await say(host + ' | array | ' + name, names(build, host + 'm' + name, overBase(spec), { ...PACKAGE, ...files, ...manifest(fields) }));
+  }
+  await say(host + ' | tuple | pattern', names(build, host + 'mtp', overBase('pkg/index'), { 'dist/index.js': DIST, 'types/index.d.ts': base('readonly [string]'), 'types/wide/index.d.ts': base('readonly string[]'), ...manifest(PATTERN_FIRST) }));
+  await linkPackage(host + 'ml');
+  await say(host + ' | array | linked', names(build, host + 'ml', overBase('pkg'), { ...PACKAGE, 'dist/package.json': '{"type":"module"}', ...manifest(SPLIT) }));
+  await linkPackage(host + 'mlt');
+  await say(host + ' | tuple | linked', names(build, host + 'mlt', overBase('pkg'), { 'dist/index.js': DIST, 'types/index.d.ts': base('readonly [string]'), 'dist/package.json': '{"type":"module"}', ...manifest(SPLIT) }));
+  for (const [f, text] of [['named', "export { Base } from './inner.js';\n"], ['star', "export * from './inner.js';\n"], ['import', "import { Base } from './inner.js';\nexport { Base };\n"]] as const) {
+    await say(host + ' | tuple | re-exported, ' + f, names(build, host + 'mr' + f, overBase('pkg'), { 'dist/index.js': DIST, 'types/index.d.ts': text, 'types/inner.d.ts': base('readonly [string]'), ...manifest(SPLIT) }));
+  }
+});
