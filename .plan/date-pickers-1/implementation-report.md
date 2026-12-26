@@ -37,19 +37,19 @@ Each change below was made alone and restored, and the row that it names failed.
 
 **The Enter key** (DP-47): without the hint in the template, the row fails in Chromium.
 
-## A record that the readings contradict
+## The floor in Firefox
 
-**`RD-217` property 8 gives Firefox 139 as the floor, and the picker needs Firefox 153.** The calendar reads the first day of the week from `Intl.Locale`'s `getWeekInfo()`, which MDN's browser-compat-data gives to Firefox from 153, and `Temporal` from 139. From Firefox 139 to 152, the picker would throw. This is read from the data and the code, and no such Firefox was tried. Firefox 159 and WebKit 27.2 have the method. The element's page says 153. The record stands as it was, and the architect decides: the floor becomes 153, or the picker gets a fallback.
+**It is 153 and not 139, as `RD-217` property 8 says since its amendment of 2026-12-26.** The calendar reads the first day of the week from `Intl.Locale`'s `getWeekInfo()`, which MDN's browser-compat-data gives to Firefox from 153, and `Temporal` from 139. This unit found it, and the architect ruled that the picker gets no fallback. No Firefox before 153 was tried. Firefox 159 and WebKit 27.2 have the method.
 
 ## Size
 
-Brotli, by the package's size rows, with `main` at #1155 merged: `date-picker/modal-date-picker` is 19,949 B, and P2's was 19.56 kB. It was 19,777 B before #1144 and #1155 came in with `main`. 12.4 kB is the size of `mx-text-field` alone, which it holds. `complete` is 66,153 B.
+Brotli, by the package's size rows, with `main` at #1155 merged: `date-picker/modal-date-picker` is 19,949 B, and P2's was 19.56 kB. It was 19,777 B before #1144 and #1155 came in with `main`. About 12.4 kB of it is `mx-text-field`, measured alone. `complete` is 66,153 B.
 
 ## Checks
 
 - **material-x,** the whole suite in Chromium and Node: 11,585 rows pass and 26 are skipped. **core,** in Chromium: 626 pass.
 - **Firefox and WebKit** ran only DP-46, DP-48 and DP-51. In WebKit, one row of DP-48 failed once, because a slow machine took longer for a press than the fade lasts. The rows now slow the fade down, and pass in Chromium and WebKit.
-- **By hand, in Chromium:** each story, and the documentation page.
+- **By a script with pictures, in Chromium:** each story, and the documentation page.
 - **Visual rows:** 22, seen here as pictures and then deleted. Their baselines are CI's to record.
 
 ## Not checked

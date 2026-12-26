@@ -82,9 +82,10 @@ const ModalDatePickerConstructor: Composed<
  * opening. A language tag can name another calendar, such as
  * `fa-u-ca-gregory`.
  *
- * **Browsers.** The picker needs `Temporal`: Chrome 144, Edge 144, Firefox 139
- * and Safari 27.3. TypeScript reads its types from the library
- * `esnext.temporal`.
+ * **Browsers.** The picker works from Chrome 144, Edge 144, Firefox 153 and
+ * Safari 27.3. It needs `Temporal`, and `getWeekInfo()` of `Intl.Locale` for
+ * the first day of the week, which Firefox has from 153. TypeScript reads the
+ * types of `Temporal` from the library `esnext.temporal`.
  *
  * @tag mx-modal-date-picker
  *
