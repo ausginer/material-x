@@ -38,6 +38,9 @@ export type {
  * sanitization of the text, and doesn't validate.
  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
  * Virtual keyboard hint.
+ * @attr {"enter"|"done"|"go"|"next"|"previous"|"search"|"send"} enterkeyhint -
+ * What the Enter key of an on-screen keyboard shows. It doesn't change what
+ * Enter does, so `next` doesn't move the focus.
  * @attr {boolean} outlined - Enables outlined style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.

@@ -650,6 +650,29 @@ function readSerializedDefault(field: HTMLElement): string {
     .defaultValue;
 }
 
+describe.each(FIELD_TAGS)('%s enterkeyhint (#1148)', (tag) => {
+  it("should give the native field the host's enterkeyhint, follow its change and remove it with the host's", () => {
+    const field = createField(tag);
+    const read = () => getInput(field).getAttribute('enterkeyhint');
+
+    field.setAttribute('enterkeyhint', 'search');
+    const set = read();
+    field.setAttribute('enterkeyhint', 'done');
+    const changed = read();
+    field.removeAttribute('enterkeyhint');
+
+    expect([set, changed, read()]).toEqual(['search', 'done', null]);
+  });
+
+  it("should give the native field the hint that a script sets on the host's enterKeyHint", () => {
+    const field = createField(tag);
+
+    field.enterKeyHint = 'send';
+
+    expect(getInput(field).enterKeyHint).toBe('send');
+  });
+});
+
 describe.each(FIELD_TAGS)('%s default value in the root (#742)', (tag) => {
   it("should serialize the value attribute as the inner field's default value at upgrade", async () => {
     const { field } = await createFieldInForm(tag, 'value="a"');
