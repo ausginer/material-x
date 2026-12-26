@@ -14,6 +14,7 @@ import '../../../src/chip/input-chip.ts';
 import '../../../src/chip/suggestion-chip.ts';
 import '../../../src/fab/fab.ts';
 import '../../../src/fab/link-fab.ts';
+import '../../../src/fab-menu/fab-menu-item.ts';
 import '../../../src/list/list-button-item.ts';
 import '../../../src/list/list-link-item.ts';
 import '../../../src/navigation/navigation-item.ts';
@@ -40,6 +41,7 @@ const TAGS: readonly string[] = [
   'mx-input-chip',
   'mx-fab',
   'mx-link-fab',
+  'mx-fab-menu-item',
   'mx-list-button-item',
   'mx-list-link-item',
   'mx-navigation-item',

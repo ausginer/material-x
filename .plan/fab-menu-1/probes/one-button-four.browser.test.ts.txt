@@ -1,0 +1,47 @@
+import { it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import '../../src/fab/fab.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/select/option.ts';
+import { centreOf, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { createTooltip, deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, SIX_LABELS, markup, partsOf, render as render0, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const act = () => { let e = document.activeElement; const p: string[] = []; while (e) { p.push(e.localName + (e.id ? '#' + e.id : '')); e = e.shadowRoot?.activeElement ?? null; } const d = deepActiveElement(); const it = (d?.getRootNode() as ShadowRoot)?.host; return p.join('>') + (it?.localName === 'mx-fab-menu-item' ? ':' + it.textContent : ''); };
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(r1); };
+type P = FABMenuParts & { icon: HTMLElement; glyph: HTMLElement; fabEl: HTMLElement; items2: HTMLElement };
+const more = (p: FABMenuParts): P => { const root = p.menu.shadowRoot!; return { ...p, icon: root.querySelector<HTMLElement>('.icon')!, glyph: root.querySelector<HTMLElement>('.glyph')!, fabEl: root.querySelector<HTMLElement>('.fab')!, items2: root.querySelector<HTMLElement>('.items')! }; };
+const render = async (html?: string) => more(await render0(html));
+const st = (p: P) => ({ pop: p.popover.matches(':popover-open'), layer: p.layer.matches(':popover-open'), open: p.menu.matches(':state(open)'), exp: p.fab.getAttribute('aria-expanded') });
+const look = (p: P) => { const c = getComputedStyle(p.fab); const b = p.fab.getBoundingClientRect(); const m = p.menu.getBoundingClientRect(); return { w: r1(b.width), h: r1(b.height), dt: r1(b.top - m.top), dr: r1(m.right - b.right), dl: r1(b.left - m.left), rad: c.borderTopLeftRadius, bg: c.backgroundColor, ic: r1(Number(getComputedStyle(p.icon).opacity)), gl: r1(Number(getComputedStyle(p.glyph).opacity)), hov: getComputedStyle(p.fab.querySelector('.ripple')!, '::before').opacity, sh: c.boxShadow.length, lay: p.layer.matches(':popover-open'), last: r1(Number(getComputedStyle(p.buttons.at(-1)!).opacity)) }; };
+const trace = async (p: P, go: () => void, ms = 700) => { const t0 = performance.now(); const l: any[] = []; go(); while (performance.now() - t0 < ms) { l.push([Math.round(performance.now() - t0), look(p)]); await nextFrame(); } return l; };
+const short = (l: any[]) => l.map(([t, x]) => [t, x.w, x.h, x.dt, x.dr, x.rad, x.bg.replace(/[^0-9,.]/g, ''), x.ic, x.gl, x.hov, x.lay ? 1 : 0, x.last].join(' '));
+
+
+const roots = (p: P) => [p.menu.shadowRoot!, p.fabEl.shadowRoot!, ...p.items.map((i) => i.shadowRoot!)];
+const anims = (p: P) => roots(p).flatMap((r) => r.getAnimations()).concat(p.menu.getAnimations({ subtree: true })).filter((a) => a.effect?.getComputedTiming().iterations !== Infinity && (a as CSSAnimation).animationName !== 'popover-closed');
+const FX = CORNER;
+
+it('W wave', async () => {
+  const p = await render('<div style="position:absolute;left:100px;top:300px;width:200px;height:140px">' + markup('size="large" tonal style="position:absolute;right:8px;bottom:8px"') + '</div>');
+  await clickCentre(p.fab); await wait(700); const b = p.fab.getBoundingClientRect(); const x = b.left + 28, y = b.top + 28; await commands.pointerMove(x, y, 2); await wait(200);
+  await commands.pointerPress(x, y); const t0 = performance.now(); await commands.pointerRelease(); let t = 0; while (look(p).w < 88 && t < 60) { await nextFrame(); t++; }
+  const at = performance.now() - t0; const rip = p.fabEl.shadowRoot!.querySelector('.ripple')!; const c = getComputedStyle(rip, '::after'); const as = document.getAnimations().concat(anims(p), rip.getAnimations({ subtree: true })); as.forEach((a) => a.pause());
+  await nextFrame(); await nextFrame(); out('W', { at: Math.round(at), w: look(p).w, op: c.opacity, width: c.width, scale: c.scale, tr: c.translate }); await page.screenshot({ path: './zz-wave-' + server.browser + '.png' });
+}, 20000);
+it('F2 forced colors', { tags: ['playwright'] }, async () => {
+  if (server.browser === 'webkit') return;
+  const svg = '<svg slot="icon" viewBox="0 0 24 24" width="24" height="24" style="fill:currentColor"><path d="M4 4h16v16H4z"/></svg>';
+  await commands.emulateForcedColors(true);
+  try { const p = await render(markup('style="' + FX + '"') + '<mx-fab id="f">' + svg + '</mx-fab><mx-icon-button id="ib" color="filled">' + svg.replace('slot="icon"', '') + '</mx-icon-button><button id="nb" style="color:white;background:teal">' + svg.replace('slot="icon"', '') + '</button>');
+    const rd = (e: Element) => { const c = getComputedStyle(e); return [c.color, c.fill, c.backgroundColor, c.forcedColorAdjust]; };
+    const all = () => ({ fab: rd(p.fab), glyph: rd(p.glyph), plainFab: rd(document.querySelector('#f')!.shadowRoot!.querySelector('button')!), plainSvg: rd(document.querySelector('#f svg')!), ib: rd(document.querySelector('#ib')!), ibSvg: rd(document.querySelector('#ib svg')!), native: rd(document.querySelector('#nb')!), nativeSvg: rd(document.querySelector('#nb svg')!) });
+    const c = all(); await clickCentre(p.fab); await wait(600); out('F2', { closed: c, open: all() }); await page.screenshot({ path: './zz-forced2-' + server.browser + '.png' });
+  } finally { await commands.emulateForcedColors(false); }
+});

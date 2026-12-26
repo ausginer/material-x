@@ -95,6 +95,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     dockedToolbar,
     floatingToolbar,
     bottomSheet,
+    fabMenu,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -148,6 +149,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/toolbar/styles/docked/tokens.ts'),
     import('../../src/toolbar/styles/floating/tokens.ts'),
     import('../../src/bottom-sheet/styles/tokens.ts'),
+    import('../../src/fab-menu/styles/default/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -254,6 +256,14 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'toolbar.docked.color.standard': dockedToolbar.standardColorTokens,
     'toolbar.docked.color.vibrant': dockedToolbar.vibrantColorTokens,
     'bottom-sheet': bottomSheet.bottomSheetTokens,
+    'fab-menu': fabMenu.commonTokens,
+    // Both arrays are in this order of colors.
+    ...Object.fromEntries(
+      ['tertiary', 'primary', 'secondary'].flatMap((color, index) => [
+        [`fab-menu.close-button.${color}`, fabMenu.closeButtonTokens[index]!],
+        [`fab-menu.item.${color}`, fabMenu.itemTokens[index]!],
+      ]),
+    ),
     'toolbar.floating': floatingToolbar.floatingTokens,
     'toolbar.floating.fab': floatingToolbar.fabTokens,
     'toolbar.floating.color.standard': floatingToolbar.standardColorTokens,

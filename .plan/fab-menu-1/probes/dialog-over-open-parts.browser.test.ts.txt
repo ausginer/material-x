@@ -1,0 +1,61 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+
+/* What a component says and where focus is when a dialog opens over its open part. */
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const DIALOG = '<dialog id="d"><button id="ok">OK</button></dialog>';
+const render = async (html: string) => { document.body.innerHTML = html + DIALOG; await nextFrame(); await nextFrame(); return $<HTMLDialogElement>('#d'); };
+const SELECT = '<mx-select id="s"><span slot="label">Size</span><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select>';
+const says = () => { const s = $('#s'); const m = s.shadowRoot!.querySelector('mx-menu')!; const f = s.shadowRoot!.querySelector('[aria-expanded]') ?? s; return { state: s.matches(':state(open)'), expanded: f.getAttribute('aria-expanded') ?? (s as any).ariaExpanded, menu: m.matches(':popover-open') }; };
+
+it('select', async () => {
+  for (const way of ['showModal', 'show'] as const) for (const how of ['press', 'key']) for (const next of ['press', 'ArrowDown', 'nothing']) {
+    const d = await render(SELECT); const s = $('#s');
+    if (how === 'press') await clickCentre(s); else { s.focus(); await userEvent.keyboard('{ArrowDown}'); }
+    await wait(400); const open = says(); d[way](); await wait(400); const under = says(); d.close(); await wait(300); const after = { ...says(), act: act() };
+    if (next === 'press') await clickCentre(s); else if (next === 'ArrowDown') { s.focus(); await userEvent.keyboard('{ArrowDown}'); }
+    await wait(400); out('select ' + [way, how, next].join(' '), { open, under, after, next: says() });
+  }
+}, 60000);
+it('select change opens a dialog', async () => {
+  const d = await render(SELECT); const s = $('#s'); s.addEventListener('change', () => d.showModal()); s.focus(); await userEvent.keyboard('{ArrowDown}'); await wait(300); await userEvent.keyboard('{ArrowDown}'); await userEvent.keyboard('{Enter}'); await wait(400); const o = [d.open, says()]; await userEvent.keyboard('{Escape}'); await wait(300); out('select change', { o, act: act() });
+});
+it('menu', async () => {
+  const MENU = '<button id="b" popovertarget="m">b</button><mx-menu id="m"><mx-menu-item id="i">Rename</mx-menu-item><mx-menu-item>Delete</mx-menu-item></mx-menu>';
+  for (const how of ['key', 'press']) for (const when of ['listener', 'task', '20ms']) {
+    const d = await render(MENU); const log: string[] = []; for (const t of ['beforetoggle', 'toggle']) $('#m').addEventListener(t, (e) => log.push(t[0] + ':' + (e as ToggleEvent).newState));
+    $('#i').addEventListener('click', () => { if (when === 'listener') d.showModal(); else setTimeout(() => d.showModal(), when === 'task' ? 0 : 20); });
+    $('#b').focus(); await userEvent.keyboard('{Enter}'); await wait(300); if (how === 'key') await userEvent.keyboard('{Enter}'); else await clickCentre($('#i')); await wait(300); const o = d.open; await userEvent.keyboard('{Escape}'); await wait(300); out('menu ' + how + ' ' + when, { dialogOpened: o, act: act(), menuOpen: $('#m').matches(':popover-open'), log });
+  }
+  const d = await render(MENU); const log: string[] = []; for (const t of ['beforetoggle', 'toggle']) $('#m').addEventListener(t, (e) => log.push(t[0] + ':' + (e as ToggleEvent).newState)); $('#b').focus(); await userEvent.keyboard('{Enter}'); await wait(300); d.showModal(); await wait(300); d.close(); await wait(200); out('menu script', { act: act(), log });
+}, 60000);
+it('native popover', async () => {
+  const d = await render('<button id="b" popovertarget="m">b</button><div id="m" popover><button id="i" autofocus>Rename</button></div>'); $('#i').addEventListener('click', () => d.showModal()); $('#b').focus(); await userEvent.keyboard('{Enter}'); await wait(200); $('#i').focus(); await userEvent.keyboard('{Enter}'); await wait(200); const o = d.open; await userEvent.keyboard('{Escape}'); await wait(200); out('native', { o, act: act(), open: $('#m').matches(':popover-open') });
+});
+it('tooltips', async () => {
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+    const d = await render('<' + tag + ' id="t"><button id="b">b</button><span slot="supporting-text">Text</span>' + (tag === 'mx-rich-tooltip' ? '<mx-button id="a" slot="action" color="text">Open</mx-button>' : '') + '</' + tag + '>'); let closes = 0; $('#t').addEventListener('close', () => { closes++; }); const pop = () => $('#t').shadowRoot!.querySelector('[part=impl]')!.matches(':popover-open');
+    ($('#t') as any).show(); await wait(400); const open = pop(); d.showModal(); await wait(400); const under = pop(); d.close(); await wait(400); const r: any = { open, under, after: pop(), closes };
+    if (tag === 'mx-rich-tooltip') { ($('#t') as any).show(); await wait(300); $('#a').addEventListener('click', () => d.showModal()); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(400); r.o = d.open; r.popUnder = pop(); await userEvent.keyboard('{Escape}'); await wait(400); r.act = act(); }
+    out(tag, r);
+  }
+}, 30000);
+it('search view and snackbar', async () => {
+  let d = await render('<button id="b">b</button><mx-search-view id="v" placeholder="Search"><mx-list><mx-list-button-item id="i">Result</mx-list-button-item></mx-list></mx-search-view>'); const v = $<any>('#v'); $('#i').addEventListener('click', () => { v.close(); d.showModal(); }); $('#b').focus(); v.showModal(); await wait(400); $('#i').focus(); await userEvent.keyboard('{Enter}'); await wait(500); const o = d.open; await userEvent.keyboard('{Escape}'); await wait(400); out('search view', { o, act: act() });
+  d = await render('<mx-snackbar id="n">Saved<mx-button id="a" slot="action" color="text">Open</mx-button></mx-snackbar>'); ($('#n') as any).show(); await wait(400); $('#a').addEventListener('click', () => d.showModal()); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(400); const o2 = d.open; await userEvent.keyboard('{Escape}'); await wait(400); out('snackbar', { o: o2, act: act(), open: $('#n').shadowRoot!.querySelector('[part=impl]')!.matches(':popover-open') });
+}, 30000);

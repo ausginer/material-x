@@ -10,6 +10,7 @@ import '../src/dialog/dialog.ts';
 import '../src/divider/divider.ts';
 import '../src/fab/fab.ts';
 import '../src/fab/link-fab.ts';
+import '../src/fab-menu/fab-menu.ts';
 import '../src/icon/icon.ts';
 import '../src/menu/menu-item.ts';
 import '../src/menu/menu.ts';
@@ -135,6 +136,35 @@ function readFABColor(element: HTMLElement): unknown {
     readStyle(part(element, '.host'), ['background-color']),
     readStyle(element.querySelector('mx-icon')!, ['color']),
   ];
+}
+
+/**
+ * What a FAB menu's `size` and `color` change: the FAB's box, the place of the
+ * open close button in it, and the colors of both buttons and an item.
+ */
+async function readFABMenu(element: HTMLElement): Promise<unknown> {
+  const fab = part(part(element, '.fab'), '.host');
+  const close = part(element, '.close');
+  const colors = ['background-color', 'color'];
+  const closed = readStyle(fab, colors);
+  element.focus();
+  await userEvent.keyboard('{Enter}');
+  await settleAnimations(element);
+  const { top } = fab.getBoundingClientRect();
+  const look = [
+    sizeOf(fab),
+    closed,
+    Math.round(close.getBoundingClientRect().top - top),
+    readStyle(close, colors),
+    readStyle(
+      part(element.querySelector('mx-fab-menu-item')!, '.host'),
+      colors,
+    ),
+  ];
+  await userEvent.keyboard('{Escape}');
+  await settleAnimations(element);
+
+  return look;
 }
 
 const FAB_CONTENT = '<mx-icon slot="icon">add</mx-icon>';
@@ -362,6 +392,21 @@ const CASES: readonly Case[] = [
       return await Promise.resolve(readFABColor(element));
     },
   },
+  ...(
+    [
+      ['size', 'regular'],
+      ['color', 'tertiary'],
+    ] as const
+  ).map(([attr, keyword]): Case => ({
+    elements: ['mx-fab-menu'],
+    attr,
+    keyword,
+    reads:
+      "the FAB's box, the close button's place, and the colors of both and of an item",
+    attributes: { 'aria-label': 'Actions' },
+    content: `${FAB_CONTENT}<mx-fab-menu-item>Edit</mx-fab-menu-item>`,
+    read: readFABMenu,
+  })),
   {
     elements: ['mx-fab', 'mx-link-fab'],
     attr: 'extended',

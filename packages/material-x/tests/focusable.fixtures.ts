@@ -19,6 +19,7 @@ import '../src/chip/input-chip.ts';
 import '../src/chip/suggestion-chip.ts';
 import '../src/fab/fab.ts';
 import '../src/fab/link-fab.ts';
+import '../src/fab-menu/fab-menu.ts';
 import '../src/icon/icon.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
@@ -101,6 +102,11 @@ export const PRESSABLE: readonly Focusable[] = [
     'mx-link-fab',
     '<mx-link-fab href="#" aria-label="Add"><mx-icon>add</mx-icon></mx-link-fab>',
   ],
+  [
+    'mx-fab-menu',
+    '<mx-fab-menu aria-label="Actions"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>',
+  ],
+  ['mx-fab-menu-item', '<mx-fab-menu-item>Edit</mx-fab-menu-item>'],
   [
     'mx-navigation-item',
     '<mx-navigation-item href="#"><mx-icon slot="icon">home</mx-icon>Home</mx-navigation-item>',

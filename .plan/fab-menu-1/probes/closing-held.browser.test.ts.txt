@@ -1,0 +1,66 @@
+
+import { expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const out: string[] = [];
+const log = (...a: unknown[]) => out.push(a.join(' '));
+function make(attrs: string, items = 3, wrapStyle = '', dir = '', pos = 'right:16px;bottom:16px') {
+  const wrap = document.createElement('div'); wrap.style.cssText = wrapStyle; if (dir) wrap.dir = dir;
+  wrap.innerHTML = '<mx-fab-menu aria-label="A" ' + attrs + ' style="position:fixed;' + pos + '"><mx-icon slot="icon">add</mx-icon>' + Array.from({ length: items }, (_, i) => '<mx-fab-menu-item>Item number ' + i + '</mx-fab-menu-item>').join('') + '</mx-fab-menu><button id="after">after</button>';
+  document.body.append(wrap);
+  const m = wrap.querySelector('mx-fab-menu')!; const root = m.shadowRoot!;
+  const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+  return { wrap, m, root, surface: q('.surface'), close: q('.close'), glyph: q('.glyph'), fab: q('.fab'), impl: q('.fab').shadowRoot!.querySelector('button')!, items: [...m.querySelectorAll('mx-fab-menu-item')].map((i) => i.shadowRoot!.querySelector('button')!) };
+}
+const b = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => v.toFixed(1)).join(','); };
+it('closing frames', async () => {
+  for (const [name, attrs, how] of [['large', 'size="large"', 'button'], ['large rtl wrapper', 'size="large" dir="rtl"', 'escape']] as const) {
+    const x = make(attrs); await nextFrame(); await nextFrame(); x.fab.click(); await wait(800);
+    log('## close', name);
+    if (how === 'button') x.close.click(); else if (how === 'item') x.items[0]!.click(); else if (how === 'escape') await userEvent.keyboard('{Escape}'); else await userEvent.click(x.wrap.querySelector('#after')!);
+    const start = performance.now(); let n = 0;
+    for (let t = 0; t < 600; t = performance.now() - start) {
+      if (n++ % 6 === 0) log(Math.round(t) + 'ms open=' + x.surface.matches(':popover-open'), 'closing=' + x.m.matches(':state(closing)'), 'disp=' + getComputedStyle(x.surface).display, 'close=' + x.close.getBoundingClientRect().width.toFixed(1) + '/' + parseFloat(getComputedStyle(x.close).borderTopLeftRadius).toFixed(1) + ' op=' + Number(getComputedStyle(x.close).opacity).toFixed(2), 'glyph=' + Number(getComputedStyle(x.glyph).opacity).toFixed(2), 'fabOpacity=' + getComputedStyle(x.impl).opacity, 'items=' + x.items.map((i) => Number(getComputedStyle(i).opacity).toFixed(2)).join('|'), 'focus=' + (x.root.activeElement?.className ?? document.activeElement?.tagName), 'corner d=' + (x.close.getBoundingClientRect().right - x.impl.getBoundingClientRect().right).toFixed(1) + ',' + (x.close.getBoundingClientRect().top - x.impl.getBoundingClientRect().top).toFixed(1));
+      await nextFrame();
+    }
+    x.wrap.remove(); await nextFrame();
+  }
+});
+it('reopen while closing', async () => {
+  const x = make(''); await nextFrame(); await nextFrame(); await userEvent.click(x.impl); await wait(700);
+  await userEvent.click(x.close); await wait(100);
+  const p = x.impl.getBoundingClientRect(); const hit = document.elementFromPoint(p.left + 28, p.top + 28);
+  log('## reopen: hit during closing', hit?.tagName, 'state', x.m.matches(':state(closing)'));
+  x.impl.click(); await wait(700);
+  log('after reopening open=', x.surface.matches(':popover-open'), 'closing=', x.m.matches(':state(closing)'), 'close', b(x.close), 'fab', b(x.impl), 'inert', x.surface.inert, 'focus', x.root.activeElement?.className);
+  x.wrap.remove();
+});
+it('directions', async () => {
+  for (const [pd, wd] of [['ltr', ''], ['rtl', ''], ['ltr', 'rtl'], ['rtl', 'ltr']] as const) for (const size of ['regular', 'medium', 'large']) {
+    document.documentElement.dir = pd;
+    const x = make('size="' + size + '"', 3, '', wd, 'left:300px;top:320px'); await nextFrame(); await nextFrame(); x.fab.click(); await wait(700);
+    const rtl = (wd || pd) === 'rtl';
+    log('## dir page=' + pd + ' wrap=' + (wd || '-') + ' ' + size, 'fab', b(x.impl), 'close', b(x.close), 'items', x.items.map((i) => b(i)).join(' ; '), 'corner', rtl ? x.close.getBoundingClientRect().left - x.impl.getBoundingClientRect().left : x.close.getBoundingClientRect().right - x.impl.getBoundingClientRect().right);
+    x.wrap.remove(); document.documentElement.removeAttribute('dir');
+  }
+});
+for (const pad of [true, false]) it('scroll', async () => {
+  await page.viewport(400, 360);
+  const x = make('', 6); if (!pad) { const s = new CSSStyleSheet(); s.replaceSync('.items{scroll-padding:0 !important}'); x.root.adoptedStyleSheets = [...x.root.adoptedStyleSheets, s]; } log('## pad', pad, innerHeight); await nextFrame(); await nextFrame(); x.fab.click(); await wait(700);
+  const sc = x.root.querySelector<HTMLElement>('.items')!;
+  log('## scroll height', sc.clientHeight, sc.scrollHeight, 'top', sc.scrollTop, 'surface', b(x.surface));
+  for (let i = 0; i < 6; i++) { await userEvent.keyboard('{Tab}'); await wait(120); const it = x.items[i]!.getBoundingClientRect(), cl = x.close.getBoundingClientRect(); log('tab', i, 'focused', x.m.children[i + 1] === document.activeElement, 'item', it.top.toFixed(1), it.bottom.toFixed(1), 'close.top', cl.top.toFixed(1), it.bottom <= cl.top ? 'CLEAR' : 'UNDER'); }
+  await userEvent.keyboard('{Tab}'); await wait(50); log('after last tab open=', x.surface.matches(':popover-open'), document.activeElement?.id || document.activeElement?.tagName);
+  x.wrap.remove(); await page.viewport(414, 896);
+});
+it('stack', async () => {
+  for (const css of ['', 'overflow:hidden;position:relative;width:100px;height:100px;z-index:0', 'transform:translate(0,0);overflow:hidden;width:300px;height:100px']) {
+    const x = make('', 3, css); const over = document.createElement('div'); over.style.cssText = 'position:fixed;inset:0;z-index:10;pointer-events:none;background:#fff5'; document.body.append(over);
+    await nextFrame(); await nextFrame(); x.fab.click(); await wait(700); const open = b(x.close); x.close.click(); await wait(60);
+    log('## stack [' + css + '] open', open, 'closing', b(x.close), 'item0', b(x.items[0]!)); over.remove(); x.wrap.remove();
+  }
+});
+it('write', async () => { await commands.writeFile('__probe__/fix-' + server.browser + '.txt', out.join('\n')); expect(out.length).toBeGreaterThan(5); });

@@ -1,0 +1,31 @@
+import { it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import { centreOf, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { createTooltip, deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, SIX_LABELS, markup, partsOf, render as render0, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const act = () => { let e = document.activeElement; const p: string[] = []; while (e) { p.push(e.localName + (e.id ? '#' + e.id : '')); e = e.shadowRoot?.activeElement ?? null; } const d = deepActiveElement(); const it = (d?.getRootNode() as ShadowRoot)?.host; return p.join('>') + (it?.localName === 'mx-fab-menu-item' ? ':' + it.textContent : ''); };
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(r1); };
+type P = FABMenuParts & { icon: HTMLElement; glyph: HTMLElement; fabEl: HTMLElement; items2: HTMLElement };
+const more = (p: FABMenuParts): P => { const root = p.menu.shadowRoot!; return { ...p, icon: root.querySelector<HTMLElement>('.icon')!, glyph: root.querySelector<HTMLElement>('.glyph')!, fabEl: root.querySelector<HTMLElement>('.fab')!, items2: root.querySelector<HTMLElement>('.items')! }; };
+const render = async (html?: string) => more(await render0(html));
+const st = (p: P) => ({ pop: p.popover.matches(':popover-open'), layer: p.layer.matches(':popover-open'), open: p.menu.matches(':state(open)'), exp: p.fab.getAttribute('aria-expanded') });
+const look = (p: P) => { const c = getComputedStyle(p.fab); const b = p.fab.getBoundingClientRect(); const m = p.menu.getBoundingClientRect(); return { w: r1(b.width), h: r1(b.height), dt: r1(b.top - m.top), dr: r1(m.right - b.right), dl: r1(b.left - m.left), rad: c.borderTopLeftRadius, bg: c.backgroundColor, ic: r1(Number(getComputedStyle(p.icon).opacity)), gl: r1(Number(getComputedStyle(p.glyph).opacity)), hov: getComputedStyle(p.fab.querySelector('.ripple')!, '::before').opacity, sh: c.boxShadow.length, lay: p.layer.matches(':popover-open'), last: r1(Number(getComputedStyle(p.buttons.at(-1)!).opacity)) }; };
+const trace = async (p: P, go: () => void, ms = 700) => { const t0 = performance.now(); const l: any[] = []; go(); while (performance.now() - t0 < ms) { l.push([Math.round(performance.now() - t0), look(p)]); await nextFrame(); } return l; };
+const short = (l: any[]) => l.map(([t, x]) => [t, x.w, x.h, x.dt, x.dr, x.rad, x.bg.replace(/[^0-9,.]/g, ''), x.ic, x.gl, x.hov, x.lay ? 1 : 0, x.last].join(' '));
+
+
+for (const v of ['plain']) it('H ' + v, async () => {
+  const p = await render(markup('style="' + CORNER + '" size="large" tonal'));
+  if (v === 'overlay') { const s = new CSSStyleSheet(); s.replaceSync('.popover, .layer { transition: overlay 450ms allow-discrete; }'); p.menu.shadowRoot!.adoptedStyleSheets.push(s); }
+  const b = p.fab.getBoundingClientRect(); const x = b.right - 28; const y = b.top + 28;
+  const seq = (l: any[]) => { const r: string[] = []; for (const [t, q] of l) { const k = q.hov; if (!r.length || !r.at(-1)!.endsWith(':' + k)) r.push(t + ':' + k); } return r.join(' '); };
+  await commands.pointerMove(x, y, 3); await wait(200);
+  for (const how of ['open', 'close', 'open', 'close']) { await commands.pointerPress(x, y); const rel = commands.pointerRelease(); const l = await trace(p, () => {}, 1000); await rel; out('H ' + v + ' ' + how, [seq(l), st(p).open, [...new Set(l.map(([, q]) => q.sh))]]); }
+  await commands.pointerPress(x, y); await commands.pointerRelease(); await wait(700);
+  const k = userEvent.keyboard('{Escape}'); const l = await trace(p, () => {}, 900); await k; out('H ' + v + ' esc', [seq(l), st(p).open]);
+}, 30000);

@@ -1,0 +1,902 @@
+diff --git a/packages/material-x/src/fab-menu/fab-menu-item.tpl.html b/packages/material-x/src/fab-menu/fab-menu-item.tpl.html
+index 309d53b27..fd8aeca7a 100644
+--- a/packages/material-x/src/fab-menu/fab-menu-item.tpl.html
++++ b/packages/material-x/src/fab-menu/fab-menu-item.tpl.html
+@@ -1,5 +1,5 @@
+ <button class="host" type="button" part="impl">
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+-  <!--#ripple-->
+-</button>
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
++</button>
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/fab-menu-item.ts b/packages/material-x/src/fab-menu/fab-menu-item.ts
+index e691a88f3..c7f62bfa5 100644
+--- a/packages/material-x/src/fab-menu/fab-menu-item.ts
++++ b/packages/material-x/src/fab-menu/fab-menu-item.ts
+@@ -1,13 +1,10 @@
+ import {
+   ControlledElement,
+-  internals,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+-import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple, useRipple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+ import '../core/styles/elevation/elevation.runtime.ts';
+ import focusStyles from '../core/styles/focus/focus.css.ts' with { type: 'css' };
+@@ -16,10 +13,8 @@ import {
+   useFocusForwarding,
+ } from '../core/traits/focus-forwarding.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+-import { menuItemLabels, readLabel } from '../menu/utils.ts';
+ import template from './fab-menu-item.tpl.html' with { type: 'html' };
+ import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
+-import { fabMenuItemReceivers } from './utils.ts';
+ 
+ export type FABMenuItemProperties = EmptyObject;
+ export type FABMenuItemEvents = Readonly<{
+@@ -55,7 +50,6 @@ const FABMenuItemConstructor: Composed<
+  * @event click - Fired at the item when the user activates it. It bubbles and
+  *   is composed.
+  */
+-@withParts($ripple)
+ export default class FABMenuItem extends FABMenuItemConstructor {
+   constructor() {
+     super();
+@@ -68,32 +62,11 @@ export default class FABMenuItem extends FABMenuItemConstructor {
+       { delegatesFocus: true },
+     );
+     const target = root.querySelector<HTMLButtonElement>('.host')!;
+-    const label = root.querySelector<HTMLSlotElement>('.label')!;
+-    const innards = internals(this);
+ 
+     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
+     // `mx-menu` focuses an item through its host.
+     useFocusForwarding(this, target);
+ 
+-    // `mx-menu` takes an element as its item when it has a label here: the
+-    // menu's typeahead matches it.
+-    menuItemLabels.set(this, () => readLabel(label));
+-
+-    fabMenuItemReceivers.set(this, {
+-      setLayout: (layout) => {
+-        const isMenu = layout === 'menu';
+-
+-        toggleState(innards, 'menu', isMenu);
+-
+-        if (isMenu) {
+-          target.setAttribute('role', 'menuitem');
+-          target.tabIndex = -1;
+-        } else {
+-          target.removeAttribute('role');
+-          target.removeAttribute('tabindex');
+-        }
+-      },
+-    });
+   }
+ }
+ 
+@@ -103,4 +76,4 @@ declare global {
+   interface HTMLElementTagNameMap {
+     'mx-fab-menu-item': FABMenuItem;
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/fab-menu-like.ts b/packages/material-x/src/fab-menu/fab-menu-like.ts
+deleted file mode 100644
+index 71dc20e11..000000000
+--- a/packages/material-x/src/fab-menu/fab-menu-like.ts
++++ /dev/null
+@@ -1,19 +0,0 @@
+-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+-import {
+-  AnyElement,
+-  attribute,
+-  type Props,
+-} from '@ydinjs/core/traits/attribute-traits.js';
+-import { trait } from '@ydinjs/core/traits/composition.js';
+-
+-/** The FAB menu's form. Without the attribute, `floating`. */
+-export type FABMenuLayout = 'floating' | 'menu';
+-
+-@trait
+-export class FABMenuLike extends AnyElement {
+-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+-  @attribute(Str as ConverterOf<FABMenuLayout>)
+-  accessor layout!: FABMenuLayout | null;
+-}
+-
+-export type FABMenuLikeProps = Props<typeof FABMenuLike>;
+diff --git a/packages/material-x/src/fab-menu/fab-menu.stories.tsx b/packages/material-x/src/fab-menu/fab-menu.stories.tsx
+deleted file mode 100644
+index 1f4253d2a..000000000
+--- a/packages/material-x/src/fab-menu/fab-menu.stories.tsx
++++ /dev/null
+@@ -1,155 +0,0 @@
+-import type { Meta, StoryObj } from '@storybook/react-vite';
+-import { type JSX, useEffect } from 'react';
+-import '../icon/icon.ts';
+-// oxlint-disable-next-line import/no-duplicates
+-import './fab-menu.ts';
+-import type {
+-  FABColor,
+-  FABExtended,
+-  FABMenuLayout,
+-  FABSize,
+-} from './fab-menu.ts';
+-
+-const meta: Meta = {
+-  title: 'FAB / Menu',
+-  parameters: { layout: 'fullscreen' },
+-};
+-
+-export default meta;
+-
+-const ITEMS = [
+-  ['edit', 'Edit'],
+-  ['share', 'Share'],
+-  ['archive', 'Archive'],
+-  ['label', 'Label'],
+-  ['schedule', 'Snooze'],
+-  ['delete', 'Delete'],
+-] as const;
+-
+-const TEXT = Array.from(
+-  { length: 30 },
+-  (_, index) =>
+-    `Paragraph ${index + 1}. The page scrolls under the FAB menu, which stays at the window's bottom trailing corner. Open it, scroll, and resize the window: a short window makes the items scroll behind the close button.`,
+-);
+-
+-/** Sets the page's direction while the story is shown. */
+-function usePageDirection(dir: 'ltr' | 'rtl'): void {
+-  useEffect(() => {
+-    document.documentElement.dir = dir;
+-    return () => {
+-      document.documentElement.removeAttribute('dir');
+-    };
+-  }, [dir]);
+-}
+-
+-type PlaygroundArgs = Readonly<{
+-  layout: FABMenuLayout;
+-  size: FABSize;
+-  color: FABColor;
+-  extended: FABExtended;
+-  label: string;
+-  tonal: boolean;
+-  dir: 'ltr' | 'rtl';
+-  items: 3 | 6;
+-}>;
+-
+-function Playground({
+-  layout,
+-  size,
+-  color,
+-  extended,
+-  label,
+-  tonal,
+-  dir,
+-  items,
+-}: PlaygroundArgs): JSX.Element {
+-  usePageDirection(dir);
+-
+-  return (
+-    <div style={{ padding: '16px 16px 120px', maxInlineSize: '640px' }}>
+-      {TEXT.map((text) => (
+-        <p key={text}>{text}</p>
+-      ))}
+-      <mx-fab-menu
+-        aria-label="Message actions"
+-        layout={layout}
+-        size={size}
+-        color={color}
+-        extended={extended}
+-        tonal={tonal}
+-        style={{
+-          position: 'fixed',
+-          insetBlockEnd: '16px',
+-          insetInlineEnd: '16px',
+-        }}
+-      >
+-        <mx-icon slot="icon">add</mx-icon>
+-        <span slot="label">{label}</span>
+-        {ITEMS.slice(0, items).map(([icon, text]) => (
+-          <mx-fab-menu-item key={text}>
+-            <mx-icon slot="icon">{icon}</mx-icon>
+-            {text}
+-          </mx-fab-menu-item>
+-        ))}
+-      </mx-fab-menu>
+-    </div>
+-  );
+-}
+-
+-/**
+- * PROTOTYPE. The floating layout by default. A short window, such as 360 high
+- * in the browser's device toolbar, with six items, shows the items scrolling
+- * behind the close button.
+- */
+-export const Default: StoryObj<PlaygroundArgs> = {
+-  args: {
+-    layout: 'floating',
+-    size: 'regular',
+-    color: 'tertiary',
+-    extended: 'none',
+-    label: 'Create',
+-    tonal: false,
+-    dir: 'ltr',
+-    items: 3,
+-  },
+-  argTypes: {
+-    layout: { control: 'inline-radio', options: ['floating', 'menu'] },
+-    size: { control: 'inline-radio', options: ['regular', 'medium', 'large'] },
+-    color: {
+-      control: 'inline-radio',
+-      options: ['tertiary', 'primary', 'secondary'],
+-    },
+-    extended: { control: 'inline-radio', options: ['none', 'open', 'closed'] },
+-    label: { control: 'text' },
+-    tonal: { control: 'boolean' },
+-    dir: { control: 'inline-radio', options: ['ltr', 'rtl'] },
+-    items: { control: 'inline-radio', options: [3, 6] },
+-  },
+-  render: (args) => <Playground {...args} />,
+-};
+-
+-/**
+- * PROTOTYPE. The spec page's web figure: an extended FAB at the window's top
+- * leading corner that opens a menu of four items.
+- */
+-export const WebFigure = (): JSX.Element => (
+-  <mx-fab-menu
+-    aria-label="Create"
+-    layout="menu"
+-    extended="open"
+-    style={{
+-      position: 'fixed',
+-      insetBlockStart: '16px',
+-      insetInlineStart: '16px',
+-    }}
+-  >
+-    <mx-icon slot="icon">edit</mx-icon>
+-    <span slot="label">Compose</span>
+-    {ITEMS.slice(0, 4).map(([icon, text]) => (
+-      <mx-fab-menu-item key={text}>
+-        <mx-icon slot="icon">{icon}</mx-icon>
+-        {text}
+-      </mx-fab-menu-item>
+-    ))}
+-  </mx-fab-menu>
+-);
+diff --git a/packages/material-x/src/fab-menu/fab-menu.tpl.html b/packages/material-x/src/fab-menu/fab-menu.tpl.html
+index b51d65846..1546bc0ba 100644
+--- a/packages/material-x/src/fab-menu/fab-menu.tpl.html
++++ b/packages/material-x/src/fab-menu/fab-menu.tpl.html
+@@ -1,15 +1,15 @@
+ <mx-fab class="fab" part="fab" aria-expanded="false">
+-  <slot class="icon" slot="icon"></slot>
+-  <slot class="label"></slot>
++  <slot class="icon" name="icon" slot="icon"></slot>
+ </mx-fab>
+-<div class="surface" popover>
+-  <button class="close" type="button" aria-expanded="true">
+-    <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">
+-      <path
+-        d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+-      />
+-    </svg>
+-  </button>
+-  <div class="items" tabindex="-1"><slot class="floating"></slot></div>
++<div class="layer" popover="manual">
++  <div class="surface" popover>
++    <button class="close" type="button" aria-expanded="true">
++      <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">
++        <path
++          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
++        />
++      </svg>
++    </button>
++    <div class="items" tabindex="-1"><slot class="floating"></slot></div>
++  </div>
+ </div>
+-<mx-menu class="menu" popover><slot class="listed"></slot></mx-menu>
+diff --git a/packages/material-x/src/fab-menu/fab-menu.ts b/packages/material-x/src/fab-menu/fab-menu.ts
+index 291790965..0edbfb320 100644
+--- a/packages/material-x/src/fab-menu/fab-menu.ts
++++ b/packages/material-x/src/fab-menu/fab-menu.ts
+@@ -1,299 +1,93 @@
+ import { setAttribute } from '@ydinjs/core/attribute.js';
+-import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
+-import {
+-  ControlledElement,
+-  internals,
+-  type ControlledElementConstructor,
+-} from '@ydinjs/core/element.js';
++import { transfer, useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
++import { ControlledElement, internals, use, type ControlledElementConstructor } from '@ydinjs/core/element.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+ import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+ import '../core/styles/elevation/elevation.runtime.ts';
+ import focusStyles from '../core/styles/focus/focus.css.ts' with { type: 'css' };
++import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+-import type { FABLike, FABLikeProps } from '../fab/fab-like.ts';
++import type { FABLike } from '../fab/fab-like.ts';
+ import '../fab/fab.ts';
+-import '../menu/menu.ts';
+ import './fab-menu-item.ts';
+-import type { FABMenuLike, FABMenuLikeProps } from './fab-menu-like.ts';
+ import template from './fab-menu.tpl.html' with { type: 'html' };
+ import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
+-import { fabMenuItemReceivers } from './utils.ts';
+ 
+-export type { FABColor, FABExtended, FABSize } from '../fab/fab-like.ts';
+-export type { FABMenuLayout } from './fab-menu-like.ts';
+-export type {
+-  FABMenuItemCSSProperties,
+-  FABMenuItemEvents,
+-  FABMenuItemProperties,
+-} from './fab-menu-item.ts';
++const FABMenuConstructor: Composed<ControlledElementConstructor, [typeof FABLike]> = compose(ControlledElement);
+ 
+-export type FABMenuProperties = Readonly<FABLikeProps & FABMenuLikeProps>;
+-export type FABMenuEvents = Record<never, never>;
+-export type FABMenuCSSProperties = Record<never, never>;
+-
+-const FABMenuConstructor: Composed<
+-  ControlledElementConstructor,
+-  [typeof FABLike, typeof FABMenuLike]
+-> = compose(ControlledElement);
+-
+-/**
+- * PROTOTYPE of `repo:RD-196`.
+- *
+- * **The floating layout**, without `layout`: a press on the FAB, `Enter` and
+- * `Space` open a close button in the FAB's place, with the items above it,
+- * and focus the close button. `Tab` goes through the items from the top.
+- * The close button, `Escape`, a press outside, focus that leaves the FAB menu
+- * and an item's `click` close it, and focus that was in it returns to the FAB.
+- *
+- * **The menu layout**, `layout="menu"`: the FAB opens an `mx-menu` of the
+- * items, 4 from the FAB, with the menu's keys and focus. A second press on the
+- * FAB closes it.
+- *
+- * Give the FAB menu a name with `aria-label`, which describes the menu.
+- *
+- * @tag mx-fab-menu
+- *
+- * @summary A FAB that opens related actions.
+- *
+- * @attr {"floating"|"menu"} layout - The form: `floating` opens a close button
+- *   and the items, and `menu` opens a menu. Without the attribute,
+- *   `floating`.
+- * @attr {"regular"|"medium"|"large"} size - The FAB's size. Without the
+- *   attribute, `regular`.
+- * @attr {"tertiary"|"primary"|"secondary"} color - The FAB's colour, and the
+- *   floating layout's colour set. Without the attribute, `tertiary`.
+- * @attr {"none"|"open"|"closed"} extended - The FAB's extended form. Without
+- *   the attribute, `none`.
+- * @attr {boolean} tonal - The FAB's tonal style.
+- *
+- * @slot - The `mx-fab-menu-item` elements.
+- * @slot icon - The FAB's icon.
+- * @slot label - The extended FAB's label.
+- *
+- * @csspart fab - The FAB, an `mx-fab`.
+- *
+- * @state open - The floating layout is open.
+- * @state menu - The FAB menu has the menu layout.
+- */
+ export default class FABMenu extends FABMenuConstructor {
++  static override readonly observedAttributes: readonly string[] = ['aria-label'];
++
+   constructor() {
+     super();
+-
+-    // Each child is assigned by the FAB menu, because its items go to the
+-    // floating layout's slot or to the menu's, which one layout or the other
+-    // shows.
+-    const root = useCore(
+-      this,
+-      [template],
+-      {},
+-      [elevationStyles, focusStyles, defaultStyles],
+-      { slotAssignment: 'manual' },
+-    );
+-
++    const root = useCore(this, [template], {}, [elevationStyles, focusStyles, defaultStyles], { delegatesFocus: true });
+     const fab = root.querySelector<HTMLElement>('.fab')!;
++    const layer = root.querySelector<HTMLElement>('.layer')!;
+     const surface = root.querySelector<HTMLElement>('.surface')!;
+     const close = root.querySelector<HTMLButtonElement>('.close')!;
+-    const menu = root.querySelector<HTMLElement>('.menu')!;
+-    const iconSlot = root.querySelector<HTMLSlotElement>('.icon')!;
+-    const labelSlot = root.querySelector<HTMLSlotElement>('.label')!;
+-    const floatingSlot = root.querySelector<HTMLSlotElement>('.floating')!;
+-    const listedSlot = root.querySelector<HTMLSlotElement>('.listed')!;
++    const slot = root.querySelector<HTMLSlotElement>('.floating')!;
+     const innards = internals(this);
++    const items = () => slot.assignedElements();
+ 
+-    let items: readonly Element[] = [];
+-    // Whether the menu was open when the current press on the FAB began. Light
+-    // dismiss closes it before the press's `click`, which then doesn't open
+-    // it again.
+-    let wasOpen = false;
+-
+-    const isMenu = () => this.layout === 'menu';
+-
+-    // Assigns the host's children to the slots, and gives each item the
+-    // layout.
+-    const assign = () => {
+-      const icons: Element[] = [];
+-      const labels: Element[] = [];
+-      const next: Element[] = [];
+-
+-      for (const child of this.children) {
+-        const name = child.getAttribute('slot');
+-
+-        if (name === 'icon') {
+-          icons.push(child);
+-        } else if (name === 'label') {
+-          labels.push(child);
+-        } else {
+-          next.push(child);
+-        }
+-      }
+-
+-      iconSlot.assign(...icons);
+-      labelSlot.assign(...labels);
+-      (isMenu() ? floatingSlot : listedSlot).assign();
+-      (isMenu() ? listedSlot : floatingSlot).assign(...next);
+-
+-      for (const item of items) {
+-        if (!next.includes(item)) {
+-          fabMenuItemReceivers.get(item)?.setLayout(null);
+-        }
+-      }
+-
+-      const layout = isMenu() ? 'menu' : 'floating';
+-
+-      for (const child of next) {
+-        fabMenuItemReceivers.get(child)?.setLayout(layout);
+-      }
+-
+-      items = next;
+-    };
+-
+-    const hide = () => {
+-      for (const part of [surface, menu]) {
+-        if (part.matches(':popover-open')) {
+-          part.hidePopover();
+-        }
+-      }
+-    };
+-
+-    const syncName = () => {
+-      const name = this.getAttribute('aria-label');
+-      setAttribute(fab, 'aria-label', name);
+-      setAttribute(close, 'aria-label', name);
+-    };
+-
+-    useConnected(this, () => {
+-      assign();
+-      syncName();
+-    });
+-    useMutationObserver(this, assign, { childList: true });
+-    useMutationObserver(this, syncName, { attributeFilter: ['aria-label'] });
+-
++    useARIAReferences(this, [fab, close], [fab, close]);
+     useAttributes(this, {
+-      layout: () => {
+-        hide();
+-        toggleState(innards, 'menu', isMenu());
+-        setAttribute(fab, 'aria-haspopup', isMenu() ? 'menu' : null);
+-        assign();
+-      },
+-      color: (oldValue, newValue) => {
+-        switchState(innards, oldValue, newValue);
+-        setAttribute(fab, 'color', newValue);
++      'aria-label': (_, value) => {
++        setAttribute(fab, 'aria-label', value);
++        setAttribute(close, 'aria-label', value);
+       },
+-      size: (oldValue, newValue) => {
+-        switchState(innards, oldValue, newValue);
+-        setAttribute(fab, 'size', newValue);
+-      },
+-      extended: (_, newValue) => {
+-        setAttribute(fab, 'extended', newValue);
+-      },
+-      tonal: (_, newValue) => {
+-        setAttribute(fab, 'tonal', newValue);
+-      },
+-    });
+-
+-    for (const part of [surface, menu]) {
+-      part.addEventListener('beforetoggle', (event) => {
+-        const willOpen = event.newState === 'open';
+-
+-        if (part === surface) {
+-          toggleState(innards, 'open', willOpen);
+-        }
+-
+-        fab.setAttribute('aria-expanded', String(willOpen));
+-
+-        // Focus that is in the open part returns to the FAB, after the
+-        // popover's own return of focus, which the FAB menu doesn't rely on: a
+-        // press gives the FAB no focus in WebKit.
+-        if (!willOpen && part.matches(':focus-within')) {
+-          queueMicrotask(() => {
+-            fab.focus();
+-          });
+-        }
+-      });
+-    }
+-
+-    const noteOpen = () => {
+-      wasOpen = menu.matches(':popover-open');
++      color: (oldValue, newValue) => { switchState(innards, oldValue, newValue); setAttribute(fab, 'color', newValue); },
++      size: (oldValue, newValue) => { switchState(innards, oldValue, newValue); setAttribute(fab, 'size', newValue); },
++      tonal: transfer(fab, 'tonal'),
++    } as never);
++
++    const end = () => {
++      toggleState(innards, 'open', false);
++      toggleState(innards, 'closing', false);
++      surface.inert = false;
++      fab.setAttribute('aria-expanded', 'false');
++      if (layer.matches(':popover-open')) layer.hidePopover();
+     };
+ 
+-    fab.addEventListener('pointerdown', noteOpen);
+-    fab.addEventListener('keydown', noteOpen);
+-
+-    fab.addEventListener('click', () => {
+-      const pressedOpen = wasOpen;
+-      wasOpen = false;
+-
+-      // A FAB menu that is out of the document can't show a popover.
+-      if (!this.isConnected) {
+-        return;
++    surface.addEventListener('beforetoggle', (event) => {
++      const willOpen = event.newState === 'open';
++      toggleState(innards, 'open', willOpen);
++      toggleState(innards, 'closing', !willOpen);
++      const had = surface.matches(':focus-within');
++      surface.inert = !willOpen;
++      fab.setAttribute('aria-expanded', String(willOpen));
++      if (!willOpen) {
++        if (had) queueMicrotask(() => fab.focus());
+       }
+-
+-      if (isMenu()) {
+-        if (!pressedOpen) {
+-          menu.showPopover();
+-        }
+-      } else {
+-        surface.showPopover();
+-        close.focus();
++    });
++    surface.addEventListener('toggle', (event) => {
++      if (event.newState === 'closed') {
++        void Promise.allSettled(surface.getAnimations({ subtree: true }).map(async (a) => a.finished)).then(() => {
++          if (!surface.matches(':popover-open')) end();
++        });
+       }
+     });
++    use(this, { disconnected: end });
+ 
+-    close.addEventListener('click', () => {
+-      surface.hidePopover();
++    fab.addEventListener('click', () => {
++      if (!this.isConnected) return;
++      if (!this.hasAttribute('data-nolayer') && !layer.matches(':popover-open')) layer.showPopover();
++      surface.showPopover();
++      close.focus();
+     });
+-
+-    // An item's `click` that reaches the host closes the floating layout once
+-    // the dispatch has ended, unless a listener cancelled it, as `mx-menu`
+-    // closes. The menu layout's menu closes itself.
++    close.addEventListener('click', () => surface.hidePopover());
+     this.addEventListener('click', (event) => {
+-      if (
+-        isMenu() ||
+-        !event.composedPath().some((node) => items.includes(node as Element))
+-      ) {
+-        return;
+-      }
+-
++      if (!event.composedPath().some((node) => items().includes(node as Element))) return;
+       setTimeout(() => {
+-        if (!event.defaultPrevented && surface.matches(':popover-open')) {
+-          surface.hidePopover();
+-        }
++        if (!event.defaultPrevented && surface.matches(':popover-open')) surface.hidePopover();
+       });
+     });
+-
+-    // Whether focus is in the FAB menu: in its shadow tree or in an item. In
+-    // Chromium, focus in a slotted item doesn't make the host match
+-    // `:focus-within`, although the slot and the popover match it.
+-    const hasFocus = () =>
+-      !!root.activeElement ||
+-      items.some((item) => item.matches(':focus-within'));
+-
+-    // Tab that moves focus out of the floating layout closes it, once the
+-    // key's task has ended, as `mx-menu` closes on Tab.
+     this.addEventListener('keydown', (event) => {
+-      if (event.key !== 'Tab' || isMenu()) {
+-        return;
+-      }
+-
++      if (event.key !== 'Tab') return;
+       setTimeout(() => {
+-        if (
+-          !event.defaultPrevented &&
+-          !hasFocus() &&
+-          surface.matches(':popover-open')
+-        ) {
+-          surface.hidePopover();
+-        }
++        if (!event.defaultPrevented && !surface.matches(':focus-within') && surface.matches(':popover-open')) surface.hidePopover();
+       });
+     });
+   }
+ }
+-
+ customElements.define('mx-fab-menu', FABMenu);
+-
+-declare global {
+-  interface HTMLElementTagNameMap {
+-    'mx-fab-menu': FABMenu;
+-  }
+-}
+diff --git a/packages/material-x/src/fab-menu/styles/default/main.css.ts b/packages/material-x/src/fab-menu/styles/default/main.css.ts
+index 2a86a8282..e5b30a6bf 100644
+--- a/packages/material-x/src/fab-menu/styles/default/main.css.ts
++++ b/packages/material-x/src/fab-menu/styles/default/main.css.ts
+@@ -7,4 +7,4 @@ const tokens = [commonTokens, ...fabStartTokens, ...colorTokens]
+ 
+ const styles: string = [tokens, css].join('\n\n');
+ 
+-export default styles;
++export default styles;
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/styles/default/main.styles.css b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+index 05d8aee72..950496609 100644
+--- a/packages/material-x/src/fab-menu/styles/default/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+@@ -18,6 +18,30 @@
+   visibility: hidden;
+ }
+ 
++:host(:state(closing)) .fab::part(impl) {
++  animation: fab-held calc(var(--_fab-menu-spatial-duration) - var(--_fab-menu-effects-duration)) step-end;
++}
++
++@keyframes fab-held {
++  from { opacity: 0; }
++  to { opacity: 0; }
++}
++
++.layer {
++  position: fixed;
++  inset: 0;
++  inline-size: auto;
++  block-size: auto;
++  margin: 0;
++  border: none;
++  padding: 0;
++  background: none;
++  color: inherit;
++  overflow: visible;
++  pointer-events: none;
++}
++:host([data-nolayer]) .layer { display: contents; }
++
+ /*
+  * The floating layout's open part: a popover in the top layer, holding the
+  * close button and the items above it. It is placed above the FAB, its
+@@ -31,32 +55,41 @@
+   --_close-size: var(--_fab-menu-close-button-container-height);
+ 
+   box-sizing: border-box;
+-  margin: 0 0 calc(-1 * var(--_close-size));
++  position: fixed;
++  margin: 0;
+   border: none;
+   padding: 0;
+   inset: auto;
+   position-anchor: --fab;
+-  position-area: top span-left;
+-  /* The FAB that anchors it is hidden while it is open, and an anchored box
+-   * whose anchor isn't visible would be hidden too. */
+   position-visibility: always;
+-  max-block-size: calc(100% + var(--_close-size));
++  block-size: auto;
++  max-block-size: none;
+   overflow: visible;
+   background: none;
+   color: inherit;
+   pointer-events: none;
+-  transition:
+-    display var(--_fab-menu-spatial-duration) allow-discrete,
+-    overlay var(--_fab-menu-spatial-duration) allow-discrete;
+ }
+ 
+-:host(:dir(rtl)) .surface {
+-  position-area: top span-right;
+-}
+-
+-.surface:popover-open {
++:host(:is(:state(open), :state(closing))) .surface {
+   display: flex;
+   flex-direction: column;
++  justify-content: flex-end;
++  top: 0;
++  right: anchor(right);
++  bottom: calc(anchor(top) - var(--_close-size));
++}
++
++:host(:is(:state(open), :state(closing)):dir(rtl)) .surface {
++  right: auto;
++  left: anchor(left);
++}
++
++:host(:state(closing)) .surface .close {
++  opacity: 0;
++  pointer-events: none;
++}
++:host(:state(closing)) .floating::slotted(*) {
++  pointer-events: none;
+ }
+ 
+ /*
+@@ -87,24 +120,18 @@
+   pointer-events: auto;
+ }
+ 
+-.floating::slotted(:nth-last-child(2)) {
+-  --_fab-menu-item-order: 1;
+-}
+-
+-.floating::slotted(:nth-last-child(3)) {
+-  --_fab-menu-item-order: 2;
+-}
+-
+-.floating::slotted(:nth-last-child(4)) {
+-  --_fab-menu-item-order: 3;
+-}
+-
+-.floating::slotted(:nth-last-child(5)) {
+-  --_fab-menu-item-order: 4;
+-}
+-
+-.floating::slotted(:nth-last-child(n + 6)) {
+-  --_fab-menu-item-order: 5;
++.floating::slotted(:nth-last-child(2 of :not([slot]))) { --_fab-menu-item-order: 1; }
++.floating::slotted(:nth-last-child(3 of :not([slot]))) { --_fab-menu-item-order: 2; }
++.floating::slotted(:nth-last-child(4 of :not([slot]))) { --_fab-menu-item-order: 3; }
++.floating::slotted(:nth-last-child(5 of :not([slot]))) { --_fab-menu-item-order: 4; }
++.floating::slotted(:nth-last-child(n + 6 of :not([slot]))) { --_fab-menu-item-order: 5; }
++:host(:state(closing)) {
++  .floating::slotted(:nth-child(1 of :not([slot]))) { --_fab-menu-item-order: 0; }
++  .floating::slotted(:nth-child(2 of :not([slot]))) { --_fab-menu-item-order: 1; }
++  .floating::slotted(:nth-child(3 of :not([slot]))) { --_fab-menu-item-order: 2; }
++  .floating::slotted(:nth-child(4 of :not([slot]))) { --_fab-menu-item-order: 3; }
++  .floating::slotted(:nth-child(5 of :not([slot]))) { --_fab-menu-item-order: 4; }
++  .floating::slotted(:nth-child(n + 6 of :not([slot]))) { --_fab-menu-item-order: 5; }
+ }
+ 
+ .surface:not(:popover-open) .floating::slotted(*) {
+@@ -150,6 +177,8 @@
+       var(--_fab-menu-spatial-easing),
+     background-color var(--_fab-menu-effects-duration)
+       var(--_fab-menu-effects-easing),
++    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
++      calc(var(--_fab-menu-spatial-duration) - var(--_fab-menu-effects-duration)),
+     --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+ 
+   /* The state layer. */
+@@ -236,18 +265,9 @@
+   }
+ }
+ 
+-/*
+- * The menu layout's menu, 4 from the FAB, on whichever side `mx-menu` takes.
+- * The page's recommended gap.
+- */
+-.menu {
+-  position-anchor: --fab;
+-  margin-block: 4px;
+-}
+-
+ @media (forced-colors: active) {
+   .close {
+     outline: 1px solid CanvasText;
+     outline-offset: -1px;
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/styles/default/tokens.ts b/packages/material-x/src/fab-menu/styles/default/tokens.ts
+index 759ec1be1..2f02e1eda 100644
+--- a/packages/material-x/src/fab-menu/styles/default/tokens.ts
++++ b/packages/material-x/src/fab-menu/styles/default/tokens.ts
+@@ -131,4 +131,4 @@ export const colorTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =
+           .build(),
+       ),
+     ];
+-  });
++  });
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/styles/item/main.css.ts b/packages/material-x/src/fab-menu/styles/item/main.css.ts
+index c43507fe4..37b00f039 100644
+--- a/packages/material-x/src/fab-menu/styles/item/main.css.ts
++++ b/packages/material-x/src/fab-menu/styles/item/main.css.ts
+@@ -2,4 +2,4 @@ import css from './main.styles.css';
+ 
+ const styles: string = css;
+ 
+-export default styles;
++export default styles;
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/styles/item/main.styles.css b/packages/material-x/src/fab-menu/styles/item/main.styles.css
+index 42aa0e685..b51d358fc 100644
+--- a/packages/material-x/src/fab-menu/styles/item/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/item/main.styles.css
+@@ -195,4 +195,4 @@ slot {
+     outline: 1px solid CanvasText;
+     outline-offset: -1px;
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/styles/utils.ts b/packages/material-x/src/fab-menu/styles/utils.ts
+index 55d5e5ff0..1d80a408b 100644
+--- a/packages/material-x/src/fab-menu/styles/utils.ts
++++ b/packages/material-x/src/fab-menu/styles/utils.ts
+@@ -23,4 +23,4 @@ export function createFABMenuDeclarationRenderer(
+     declarations,
+     selectors: [selector(':host', color ? pseudoClass('state', color) : null)],
+   });
+-}
++}
+\ No newline at end of file
+diff --git a/packages/material-x/src/fab-menu/utils.ts b/packages/material-x/src/fab-menu/utils.ts
+deleted file mode 100644
+index beb08354e..000000000
+--- a/packages/material-x/src/fab-menu/utils.ts
++++ /dev/null
+@@ -1,19 +0,0 @@
+-import type { FABMenuLayout } from './fab-menu-like.ts';
+-
+-/** What a FAB menu reaches of its item. */
+-export type FABMenuItemReceiver = Readonly<{
+-  /**
+-   * Gives the item its FAB menu's layout, which sets its role, its tab stop
+-   * and its drawing, or takes it back, with `null`.
+-   */
+-  setLayout: (layout: FABMenuLayout | null) => void;
+-}>;
+-
+-/**
+- * The receiver of each item, which a FAB menu finds its items by. It maps an
+- * element to its own receiver.
+- *
+- * @internal
+- */
+-export const fabMenuItemReceivers: WeakMap<Element, FABMenuItemReceiver> =
+-  new WeakMap<Element, FABMenuItemReceiver>();

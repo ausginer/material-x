@@ -1,0 +1,109 @@
+The probes' output at 0c53fe688, 2026-12-26, one engine at a time, but for
+about 2 s in which the first Firefox and WebKit runs overlapped.
+P* are edges, Q* dialog-and-label, R* webkit-layer, S* to V* ways-of-closing.
+The first Chromium block is a selection copied from the run's output, because a later run replaced its log.
+
+PROBE chromium P1 {"during":[true,false,"button.#ok"],"later":[true,false,"button.#ok"],"after":[false,"body.mx-test-body#"]}
+PROBE chromium P1b {"during":[false,"button.#ok"],"later":[false,"button.#ok"],"after":"body.mx-test-body#"}
+PROBE chromium P2 {"buttons":[[-200.3,444,344,500],[254,504,344,560]],"list":[-216.3,428,360,624],"popover":[-200.3,0,344,624],"label":496,"win":360}
+PROBE chromium P3 ltr {"close":[16,648,72,704],"buttons":[[-71.3,464,72,520],[-18,524,72,580],[-30.9,584,72,640]],"clip":[[95,95],[42,42],[55,55]]}
+PROBE chromium P14 {"gap":[[892,272,976,356],[892,272,976,356]],"res":[[24,164],[114,74],[176,12],[100,88],[176,12],[176,12]]}
+PROBE chromium Q1 press {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE chromium Q1 key {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE chromium Q1 later {"during":"button.#ok","open":false,"after":"button.host#"}
+PROBE chromium Q2 mx-fab {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE chromium Q2 button {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE chromium Q3 {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE chromium Q4 {"f":[[-31,284,304,340],[214,344,304,400]],"menu":[24,45,320,83]}
+
+PROBE firefox P1 {"during":[true,false,"button.#ok"],"later":[true,false,"button.#ok"],"after":[false,"body.mx-test-body#"]}
+PROBE firefox P1b {"during":[false,"button.#ok"],"later":[false,"button.#ok"],"after":"body.mx-test-body#"}
+PROBE firefox P2 {"buttons":[[-200.4,444,344,500],[254,504,344,560]],"list":[-216.4,428,360,624],"popover":[-200.4,0,344,624],"label":496,"win":360}
+PROBE firefox P3 ltr {"close":[16,648,72,704],"buttons":[[-71.3,464,72,520],[-18,524,72,580],[-30.9,584,72,640]],"clip":[[95,95],[42,42],[55,55]]}
+PROBE firefox P3 rtl {"close":[1208,648,1264,704],"buttons":[[1208,464,1351.3,520],[1208,524,1298,580],[1208,584,1310.9,640]],"clip":[[95,95],[42,42],[55,55]]}
+PROBE firefox P4 {"states":[true,false,true,false,true,false],"open":false}
+PROBE firefox P4b {"states":[true,false,true,false,true,false]}
+PROBE firefox P5 {"close":[true,false,"button.close#"],"item":[false,true,"button.host#"],"back":[true,false,"button.close#"]}
+PROBE firefox P6 {"opening":["0 | 0.6 | 0px 16px | 0.15s, 0.15s, 0.15s, 0s | 143.283px 56px | 143 | 56","0 | 0.6 | 0px 16px | 0.15s, 0.15s, 0.15s, 0s | 90.0167px 56px | 90 | 56","0 | 0.6 | 0px 16px | 0.15s, 0.15s, 0.15s, 0s | 102.883px 56px | 103 | 56","0 | 0.6 | 0px 16px | 0.12s, 0.12s, 0.12s, 0s | 87.6667px 56px | 88 | 56","0 | 0.6 | 0px 16px | 0.09s, 0.09s, 0.09s, 0s | 102px 56px | 102 | 56","0 | 0.6 | 0px 16px | 0.06s, 0.06s, 0.06s, 0s | 94.4667px 56px | 94 | 56","0 | 0.6 | 0px 16px | 0.03s, 0.03s, 0.03s, 0s | 92.2px 56px | 92 | 56","0 | 0.6 | 0px 16px | 0s, 0s, 0s, 0s | 85.15px 56px | 85 | 56"],"g":["-90deg","0"],"closing":["0s, 0s, 0s, 0s","0.03s, 0.03s, 0.03s, 0s","0.06s, 0.06s, 0.06s, 0s","0.09s, 0.09s, 0.09s, 0s","0.12s, 0.12s, 0.12s, 0s","0.15s, 0.15s, 0.15s, 0s","0.15s, 0.15s, 0.15s, 0s","0.15s, 0.15s, 0.15s, 0s"],"td":"0s, 0s, 0s, 0s, 0s, 0.274s, 0.274s","tdur":"0.412s, 0.412s, 0.412s, 0.138s, 0.138s, 0.138s, 0s","held":"0.274s"}
+PROBE firefox P7 {"b":[[1120.7,524,1264,580],[1174,584,1264,640],[0,0,0,0]],"close":[1208,648,1264,704],"delay":["0.06s, 0.06s, 0.06s, 0s","0.03s, 0.03s, 0.03s, 0s","0s, 0s, 0s, 0s"]}
+PROBE firefox P8 {Enter} {"open":true,"act":"button.close#","exp":"true"}
+PROBE firefox P8b {Enter} {"open":true,"layer":true,"vis":"hidden"}
+PROBE firefox P8   {"open":true,"act":"button.close#","exp":"true"}
+PROBE firefox P8b   {"open":true,"layer":true,"vis":"hidden"}
+PROBE firefox P9 {"a":[true,false,"body.mx-test-body#"],"b":[true,true,"hidden"],"c":[false,false]}
+PROBE firefox P10 {"open":false,"layer":false,"st":false,"exp":"false","inert":true,"drawn":"visible","pv":false}
+PROBE firefox P11 {"a":[false,"input.#i"],"b":[false,"body.mx-test-body#"]}
+PROBE firefox P12 {"hover":"0.08","onItem":["0","0.08","0",true,false],"close":[1208,608,1264,664],"fab":[1168,608,1264,704],"last":[1161.1,544,1264,600]}
+PROBE firefox P13 {"open":false,"layer":false,"vis":"visible","act":"button.host#"}
+PROBE firefox P14 {"gap":[[892,272,976,356],[892,272,976,356]],"res":[[24,164],[114,74],[204,-16],[100,88],[190,-2],[176,12]]}
+PROBE firefox P15 {"dialog":true,"open":false,"act":"button.host#"}
+PROBE firefox P16 {"n":21,"first":275,"total":400,"bad":[]}
+PROBE firefox Q1 press {"during":"button.#ok","open":false,"after":"body.mx-test-body#","seen":["button.host#","button.host#","button.#ok"]}
+PROBE firefox Q1 key {"during":"button.#ok","open":false,"after":"body.mx-test-body#","seen":["button.host#","button.host#","button.#ok"]}
+PROBE firefox Q1 later {"during":"button.#ok","open":false,"after":"button.host#","seen":["button.host#","button.host#","button.host#","button.#ok","button.host#"]}
+PROBE firefox Q2 mx-fab {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE firefox Q2 button {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE firefox Q3 {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE firefox Q4 {"f":[[-31,284,304,340],[214,344,304,400]],"menu":[24,47,320,86]}
+
+PROBE webkit Q1 press {"during":"button.#ok","open":false,"after":"button.host#","seen":["button.host#","button.host#","button.#ok","button.host#"]}
+PROBE webkit P1 {"during":[true,false,"button.#ok"],"later":[true,true,"button.#ok"],"after":[false,"button.host#"]}
+PROBE webkit Q1 key {"during":"button.#ok","open":false,"after":"button.host#","seen":["button.host#","button.host#","button.#ok","button.host#"]}
+PROBE webkit Q1 later {"during":"button.#ok","open":false,"after":"button.host#","seen":["button.host#","button.host#","button.host#","button.#ok","button.host#"]}
+PROBE webkit P1b {"during":[false,"button.#ok"],"later":[true,"button.#ok"],"after":"button.host#"}
+PROBE webkit P2 {"buttons":[[-200.3,444,344,500],[254,504,344,560]],"list":[-216.3,428,360,624],"popover":[-200.3,0,344,624],"label":496,"win":360}
+PROBE webkit P3 ltr {"close":[16,648,72,704],"buttons":[[-71.3,464,72,520],[-18,524,72,580],[-30.9,584,72,640]],"clip":[[95,95],[42,42],[55,55]]}
+PROBE webkit P3 rtl {"close":[1208,648,1264,704],"buttons":[[1208,464,1351.3,520],[1208,524,1298,580],[1208,584,1310.9,640]],"clip":[[95,95],[42,42],[55,55]]}
+PROBE webkit Q2 mx-fab {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE webkit P4 {"states":[true,false,true,false,true,false],"open":false}
+PROBE webkit P4b {"states":[true,false,true,false,true]}
+PROBE webkit Q2 button {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE webkit P5 {"close":[true,false,"button.close#"],"item":[false,true,"button.host#"],"back":[true,false,"button.close#"]}
+PROBE webkit Q3 {"during":"button.#ok","open":false,"after":"body.mx-test-body#"}
+PROBE webkit P6 {"opening":["0 | 0.6 | 0px 16px | 0.15s, 0.15s, 0.15s, 0s | 143.265625px 56px | 143 | 56","0 | 0.6 | 0px 16px | 0.15s, 0.15s, 0.15s, 0s | 90.03125px 56px | 90 | 56","0 | 0.6 | 0px 16px | 0.15s, 0.15s, 0.15s, 0s | 102.90625px 56px | 103 | 56","0 | 0.6 | 0px 16px | 0.12s, 0.12s, 0.12s, 0s | 87.65625px 56px | 88 | 56","0 | 0.6 | 0px 16px | 0.09s, 0.09s, 0.09s, 0s | 102.03125px 56px | 102 | 56","0 | 0.6 | 0px 16px | 0.06s, 0.06s, 0.06s, 0s | 94.46875px 56px | 94 | 56","0 | 0.6 | 0px 16px | 0.03s, 0.03s, 0.03s, 0s | 92.21875px 56px | 92 | 56","0 | 0.6 | 0px 16px | 0s, 0s, 0s, 0s | 85.15625px 56px | 85 | 56"],"g":["-90deg","0"],"closing":["0s, 0s, 0s, 0s","0.03s, 0.03s, 0.03s, 0s","0.06s, 0.06s, 0.06s, 0s","0.09s, 0.09s, 0.09s, 0s","0.12s, 0.12s, 0.12s, 0s","0.15s, 0.15s, 0.15s, 0s","0.15s, 0.15s, 0.15s, 0s","0.15s, 0.15s, 0.15s, 0s"],"td":"0s, 0s, 0s, 0s, 0s, 0.274s, 0.274s","tdur":"0.412s, 0.412s, 0.412s, 0.138s, 0.138s, 0.138s, 0s","held":"0.274s"}
+PROBE webkit Q4 {"f":[[-31,284,304,340],[214,344,304,400]],"menu":[24,54,320,96]}
+PROBE webkit P7 {"b":[[1120.7,524,1264,580],[1174,584,1264,640],[0,0,0,0]],"close":[1208,648,1264,704],"delay":["0.06s, 0.06s, 0.06s, 0s","0.03s, 0.03s, 0.03s, 0s","0s, 0s, 0s, 0s"]}
+PROBE webkit P8 {Enter} {"open":true,"act":"button.close#","exp":"true"}
+PROBE webkit P8b {Enter} {"open":true,"layer":true,"vis":"hidden"}
+PROBE webkit P8   {"open":true,"act":"button.close#","exp":"true"}
+PROBE webkit P8b   {"open":true,"layer":true,"vis":"hidden"}
+PROBE webkit P9 {"a":[true,false,"body.mx-test-body#"],"b":[true,true,"hidden"],"c":[false,false]}
+PROBE webkit P10 "none"
+PROBE webkit P11 {"a":[false,"input.#i"],"b":[false,"body.mx-test-body#"]}
+PROBE webkit P12 {"hover":"0","onItem":["0","0.08","0",false,false],"close":[1208,608,1264,664],"fab":[1168,608,1264,704],"last":[1161.1,544,1264,600]}
+PROBE webkit P13 {"open":false,"layer":false,"vis":"visible","act":"button.host#"}
+PROBE webkit P14 {"gap":[[892,272,976,356],[892,272,976,356]],"res":[[24,164],[114,74],[176,12],[100,88],[176,12],[176,12]]}
+PROBE webkit P15 {"dialog":true,"open":false,"act":"button.host#"}
+PROBE webkit P16 {"n":16,"first":273,"total":412,"bad":[]}
+
+PROBE webkit R dialog {"log":[["open",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running"]]],"t100":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":["running237"]},"t1100":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]},"t3100":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]},"closed":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]},"re":false,"end":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]}}
+PROBE webkit R none {"log":[["open",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running"]],["closed",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running","box-shadow:running","opacity:running"]],["open",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running"]],["closed",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running","box-shadow:running","opacity:running"]]],"t100":{"layer":true,"an":["border-bottom-left-radius:running:101","border-bottom-right-radius:running:101","border-top-left-radius:running:101","border-top-right-radius:running:101","box-shadow:running:101","opacity:running:101"],"op":"1","fab":"opacity(0)","it":["0.014616","0.067929","1"],"fan":["running162","running101"]},"t1100":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]},"t3100":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]},"closed":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]},"re":true,"end":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]}}
+PROBE webkit R popover {"log":[["open",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running"]],["closed",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running","box-shadow:running","opacity:running"]],["open",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running"]],["closed",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running","box-shadow:running","opacity:running"]]],"t100":{"layer":true,"an":["border-bottom-left-radius:running:140","border-bottom-right-radius:running:140","border-top-left-radius:running:140","border-top-right-radius:running:140","box-shadow:running:140","opacity:running:140"],"op":"1","fab":"opacity(0)","it":["0","0.009636","0.043536"],"fan":["running238","running140"]},"t1100":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]},"t3100":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]},"closed":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]},"re":true,"end":{"layer":false,"an":[],"op":"0","fab":"none","it":["1","0","0"],"fan":[]}}
+PROBE webkit R show {"log":[["open",["border-bottom-left-radius:running","border-bottom-right-radius:running","border-top-left-radius:running","border-top-right-radius:running"]]],"t100":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":["running166"]},"t1100":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]},"t3100":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]},"closed":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]},"re":false,"end":{"layer":true,"an":[],"op":"1","fab":"none","it":["1","1","1"],"fan":[]}}
+
+PROBE webkit S dialog.showModal {"ev":["beforetoggle:open","toggle:open"],"under":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":""},"after":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{},"act":"button.host#"},"press":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}},"esc":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}}}
+PROBE webkit S dialog.show {"ev":["beforetoggle:open","toggle:open"],"under":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}},"after":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{},"act":"button.host#"},"press":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}},"esc":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}}}
+PROBE webkit T {"ev":["beforetoggle:open","toggle:open"],"open":false}
+PROBE webkit U another auto popover {"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}
+PROBE webkit U an mx-menu {"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}
+PROBE webkit U outer hides {"hid":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"},"shown":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}}
+PROBE webkit U dialog around closes {"c":{"popover":true,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":false,"inert":false,"hit":"mx-test-body"},"shown":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":""}}
+PROBE webkit V {"s":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":""},"e":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}}
+PROBE chromium S dialog.showModal {"ev":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"],"under":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":""},"after":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body","act":"body.mx-test-body#"},"press":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"},"esc":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}}
+PROBE chromium S dialog.show {"ev":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"],"under":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"},"after":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body","act":"button.host#"},"press":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"},"esc":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}}
+PROBE chromium T {"ev":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"],"open":false}
+PROBE chromium U another auto popover {"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}
+PROBE chromium U an mx-menu {"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}
+PROBE chromium U outer hides {"hid":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"},"shown":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}}
+PROBE chromium U dialog around closes {"c":{"popover":true,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":false,"inert":false,"hit":"mx-test-body"},"shown":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":""}}
+PROBE chromium V {"s":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":""},"e":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":"mx-test-body"}}
+PROBE firefox S dialog.showModal {"ev":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"],"under":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null},"after":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null,"act":"body.mx-test-body#"},"press":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null},"esc":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}}
+PROBE firefox S dialog.show {"ev":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"],"under":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null},"after":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null,"act":"body.mx-test-body#"},"press":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null},"esc":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}}
+PROBE firefox T {"ev":["beforetoggle:open","toggle:open","beforetoggle:closed","toggle:closed"],"open":false}
+PROBE firefox U another auto popover {"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}
+PROBE firefox U an mx-menu {"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}
+PROBE firefox U outer hides {"hid":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null},"shown":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}}
+PROBE firefox U dialog around closes {"c":{"popover":true,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":false,"inert":false,"hit":null},"shown":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}}
+PROBE firefox V {"s":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null},"e":{"popover":false,"layer":false,"st":false,"exp":"false","fabVis":"visible","closeDrawn":false,"inert":true,"hit":null}}
+
+PROBE webkit S mx-dialog.showModal {"ev":["beforetoggle:open","toggle:open"],"under":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":""},"after":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{},"act":"button.host#"},"press":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}},"esc":{"popover":false,"layer":true,"st":true,"exp":"true","fabVis":"hidden","closeDrawn":"1","inert":false,"hit":{}}}

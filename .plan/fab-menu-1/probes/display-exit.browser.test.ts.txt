@@ -1,0 +1,49 @@
+
+import { expect, it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const out: string[] = [];
+async function trace(name: string, el: HTMLElement, extra: () => string) {
+  el.hidePopover();
+  const start = performance.now(); const rows: string[] = [];
+  let last = '';
+  for (let t = 0; t < 600; t = performance.now() - start) {
+    const s = getComputedStyle(el);
+    const l = 'disp=' + s.display + ' op=' + Number(s.opacity).toFixed(1) + ' ' + extra();
+    if (l !== last) rows.push(Math.round(t) + 'ms ' + l);
+    last = l; await nextFrame();
+  }
+  out.push('## ' + name, 'transition: ' + getComputedStyle(el).transition, ...rows.slice(0, 5), '...', ...rows.slice(-2));
+}
+async function fab(name: string, css: string, how: 'fabclick' | 'show' = 'fabclick') {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = '<mx-fab-menu aria-label="A" style="position:fixed;right:16px;bottom:16px"><mx-fab-menu-item>Edit</mx-fab-menu-item><mx-fab-menu-item>Share</mx-fab-menu-item></mx-fab-menu>';
+  document.body.append(wrap);
+  const m = wrap.querySelector('mx-fab-menu')!; const root = m.shadowRoot!;
+  const sheet = new CSSStyleSheet(); sheet.replaceSync(css); root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+  await nextFrame(); await nextFrame();
+  const surface = root.querySelector<HTMLElement>('.surface')!;
+  if (how === 'fabclick') root.querySelector<HTMLElement>('.fab')!.click(); else surface.showPopover();
+  await wait(800);
+  const item = m.querySelector('mx-fab-menu-item')!.shadowRoot!.querySelector('button')!;
+  await trace(name, surface, () => 'close=' + getComputedStyle(root.querySelector('.close')!).borderTopLeftRadius + ' item=' + Number(getComputedStyle(item).opacity).toFixed(1));
+  wrap.remove();
+}
+it('why', async () => {
+  await fab('as is', '');
+  await fab('no overlay in the list', '.surface{transition: display 412ms allow-discrete !important}');
+  await fab('own opacity transition', '.surface{transition: opacity 412ms linear, display 412ms allow-discrete, overlay 412ms allow-discrete !important} .surface:not(:popover-open){opacity:0.01}');
+  await fab('no position-visibility', '.surface{position-visibility: normal !important}');
+  await fab('no position-area', '.surface{position-area: none !important; inset:auto 16px 16px auto !important}');
+  await fab('fab stays visible', ':host(:state(open)) .fab{visibility: visible !important}');
+  await fab('animation keeps', '@keyframes keep{from{display:flex}to{display:flex}} .surface:not(:popover-open){animation: keep 412ms}');
+  await fab('literal display rule', '.surface{display:none; } .surface:popover-open{display:flex}');
+  const w = document.createElement('div'); w.innerHTML = '<button>b</button><mx-menu popover><mx-menu-item>One</mx-menu-item></mx-menu>'; document.body.append(w);
+  const mm = w.querySelector('mx-menu') as HTMLElement; await nextFrame(); (mm as any).showPopover({ source: w.querySelector('button') }); await wait(800);
+  await trace('mx-menu', mm, () => ''); w.remove();
+  await commands.writeFile('__probe__/why-' + server.browser + '.txt', out.join('\n'));
+  expect(1).toBe(1);
+}, 60000);

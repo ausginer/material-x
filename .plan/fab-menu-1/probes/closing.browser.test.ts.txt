@@ -1,0 +1,52 @@
+
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function run(size: string | null, tonal: boolean, how: 'button'|'escape'|'item'|'outside') {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<mx-fab-menu aria-label="Actions" style="position: fixed; right: 16px; bottom: 16px" ${size ? `size="${size}"` : ''} ${tonal ? 'tonal' : ''}>
+    <mx-icon slot="icon">add</mx-icon>
+    <mx-fab-menu-item>Edit</mx-fab-menu-item><mx-fab-menu-item>Share</mx-fab-menu-item><mx-fab-menu-item>Archive</mx-fab-menu-item>
+  </mx-fab-menu>`;
+  document.body.append(wrap);
+  onTestFinished(() => { wrap.remove(); });
+  const menu = wrap.querySelector('mx-fab-menu')!;
+  const root = menu.shadowRoot!;
+  const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+  const surface = q('.surface'), close = q('.close'), glyph = q('.glyph'), fab = q('.fab');
+  const items = [...menu.querySelectorAll('mx-fab-menu-item')].map((i) => i.shadowRoot!.querySelector('button')!);
+  await nextFrame(); await nextFrame();
+  fab.click();
+  await wait(900);
+  const out: string[] = [];
+  let start = 0;
+  const line = () => {
+    const s = getComputedStyle(surface), cs = getComputedStyle(close), gs = getComputedStyle(glyph);
+    const r = close.getBoundingClientRect();
+    const f = getComputedStyle(fab.shadowRoot!.querySelector('button')!);
+    out.push([Math.round(performance.now() - start) + 'ms', 'open=' + surface.matches(':popover-open'), 'disp=' + s.display, 'overlay=' + s.getPropertyValue('overlay'),
+      'close=' + r.width.toFixed(1) + '/' + cs.borderTopLeftRadius + '/' + cs.backgroundColor, 'glyph=' + gs.rotate + '/' + Number(gs.opacity).toFixed(2), 'fab=' + f.visibility + '/' + f.backgroundColor,
+      'items=' + items.map((i) => { const x = getComputedStyle(i); return Number(x.opacity).toFixed(2) + ',' + x.scale + ',' + x.translate; }).join(' | '),
+      'anims=' + root.getAnimations().length].join('  '));
+  };
+  start = performance.now(); line();
+  if (how === 'button') close.click();
+  else if (how === 'item') items[0]!.click();
+  else if (how === 'escape') await userEvent.keyboard('{Escape}');
+  else surface.hidePopover();
+  start = performance.now();
+  for (let t = 0; t < 650; t = performance.now() - start) { line(); await nextFrame(); }
+  return out;
+}
+describe('closing', () => {
+  for (const [size, tonal, how] of [[null,false,'button'],[null,false,'item'],[null,false,'escape'],['large',false,'button'],['large',true,'button'],[null,true,'button']] as const) {
+    it(`${size} ${tonal} ${how}`, async () => {
+      const out = await run(size, tonal, how);
+      await commands.writeFile(`__probe__/close-${server.browser}-${size ?? 'regular'}-${tonal ? 'tonal' : 'plain'}-${how}.txt`, out.join('\n'));
+      expect(out.length).toBeGreaterThan(5);
+    });
+  }
+});

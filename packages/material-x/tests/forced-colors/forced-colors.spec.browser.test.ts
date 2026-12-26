@@ -12,6 +12,7 @@ import '../../src/card/card.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/fab/fab.ts';
 import '../../src/fab/link-fab.ts';
+import '../../src/fab-menu/fab-menu.ts';
 import '../../src/icon/icon.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -310,6 +311,44 @@ describe.skipIf(server.browser === 'webkit')(
 
         expect(getComputedStyle(part).outlineStyle).toBe('none');
       });
+    });
+
+    describe('an open FAB menu', () => {
+      /** Opens the FAB menu, and returns its close button. */
+      const openMenu = (element: HTMLElement): HTMLElement => {
+        const root = element.shadowRoot!;
+        const close = root.querySelector<HTMLElement>('.close')!;
+        root.querySelector<HTMLElement>('.fab')!.click();
+        // The focus indicator would replace the edge.
+        close.blur();
+
+        return close;
+      };
+      const html = `<mx-fab-menu aria-label="Actions" style="position: fixed; right: 16px; bottom: 16px">${ICON}<mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>`;
+
+      it.each([
+        { name: "mx-fab-menu's close button", html, part: openMenu },
+        {
+          name: 'mx-fab-menu-item',
+          html,
+          part(element) {
+            openMenu(element);
+
+            return host(element.querySelector('mx-fab-menu-item')!);
+          },
+        },
+      ] satisfies Case[])(
+        'should give $name a 1px CanvasText edge inset by 1px',
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
+
+          expect([
+            ...readEdge(part),
+            getComputedStyle(part).outlineOffset,
+          ]).toEqual([...edge('CanvasText'), '-1px']);
+        },
+      );
     });
 
     describe('a toolbar (RD-198 property 12)', () => {

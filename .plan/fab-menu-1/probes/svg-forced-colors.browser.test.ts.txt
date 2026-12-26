@@ -1,0 +1,65 @@
+import { expect, it } from 'vitest';
+import { commands, page, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/icon/icon.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/list.ts';
+import '../src/menu/menu-item.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/search/search-bar.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/switch/switch.ts';
+import '../src/tabs/tab.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame, settleAnimations, whenFontsReady } from './browser.ts';
+
+/* The color of a page's own <svg> in each icon slot under forced colors. */
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const svg = (slot = '', style = '') => '<svg ' + (slot ? 'slot="' + slot + '" ' : '') + 'viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="' + style + '"><path d="M4 4h16v16H4z"/></svg>';
+const el = (tag: string, slot: string, attrs = '', label = 'Label') => '<' + tag + ' aria-label="x" ' + attrs + '>' + svg(slot) + (label ? '<span>' + label + '</span>' : '') + '</' + tag + '>';
+const CASES: Record<string, string> = {
+  'native button': '<button style="color:white;background:teal">' + svg() + '</button>',
+  'native button, svg with a color': '<button style="color:white;background:teal">' + svg('', 'color:white') + '</button>',
+  'native button, svg with a color and forced-color-adjust auto': '<button style="color:white;background:teal">' + svg('', 'color:white;forced-color-adjust:auto') + '</button>',
+  'mx-icon in mx-fab': '<mx-fab aria-label="x"><mx-icon slot="icon">check</mx-icon></mx-fab>',
+  'svg in mx-icon in mx-fab': '<mx-fab aria-label="x"><mx-icon slot="icon">' + svg() + '</mx-icon></mx-fab>',
+  'svg in span in mx-fab': '<mx-fab aria-label="x"><span slot="icon">' + svg() + '</span></mx-fab>',
+  'mx-fab': el('mx-fab', 'icon', '', ''), 'mx-fab primary': el('mx-fab', 'icon', 'color="primary"', ''), 'mx-fab tonal': el('mx-fab', 'icon', 'tonal', ''), 'mx-link-fab': el('mx-link-fab', 'icon', 'href="#"', ''),
+  'mx-icon-button filled': el('mx-icon-button', '', '', ''), 'mx-icon-button tonal': el('mx-icon-button', '', 'color="tonal"', ''), 'mx-icon-button standard': el('mx-icon-button', '', 'color="standard"', ''), 'mx-link-icon-button': el('mx-link-icon-button', '', 'href="#"', ''),
+  'mx-button filled': el('mx-button', 'icon'), 'mx-button text': el('mx-button', 'icon', 'color="text"'), 'mx-button disabled': el('mx-button', 'icon', 'disabled'), 'mx-link-button': el('mx-link-button', 'icon', 'href="#"'), 'mx-split-button': el('mx-split-button', 'icon'),
+  'mx-switch-button': el('mx-switch-button', 'icon'), 'mx-switch-button checked': el('mx-switch-button', 'icon', 'checked'), 'mx-switch-icon-button checked': el('mx-switch-icon-button', '', 'checked', ''),
+  'mx-assist-chip': el('mx-assist-chip', 'icon'), 'mx-filter-chip': el('mx-filter-chip', 'icon'), 'mx-input-chip': el('mx-input-chip', 'icon'), 'mx-suggestion-chip': el('mx-suggestion-chip', 'icon'),
+  'mx-list-item': el('mx-list-item', 'lead'), 'mx-list-button-item': el('mx-list-button-item', 'lead'), 'mx-list-link-item': el('mx-list-link-item', 'lead', 'href="#"'), 'mx-menu-item': el('mx-menu-item', 'lead'), 'mx-option': el('mx-option', 'lead', 'value="1"'),
+  'mx-navigation-item': el('mx-navigation-item', 'icon', 'href="#"'), 'mx-navigation-item selected': el('mx-navigation-item', 'icon', 'href="#" aria-current="page"'), 'mx-tab': el('mx-tab', 'icon'),
+  'mx-search-bar': el('mx-search-bar', 'icon'), 'mx-select': el('mx-select', 'lead', '', ''), 'mx-text-field': el('mx-text-field', 'lead', '', ''),
+  'mx-switch': '<mx-switch aria-label="x" checked>' + svg('selected-icon') + svg('unselected-icon') + '</mx-switch>',
+};
+it('svg', { tags: ['playwright'] }, async () => {
+  if (server.browser === 'webkit') return;
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  await commands.emulateForcedColors(true);
+  try {
+    document.body.innerHTML = '<div data-testid="z" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px;width:720px;background:Canvas">' + Object.entries(CASES).map(([n, h]) => '<div data-n="' + n + '">' + h + '</div>').join('') + '</div>';
+    const p = document.createElement('p'); p.style.color = 'ButtonText'; p.style.backgroundColor = 'ButtonFace'; document.body.append(p); const c = getComputedStyle(p); out('system', [dark, c.color, c.backgroundColor]);
+    await nextFrame(); await whenFontsReady(); await settleAnimations(document.body); await nextFrame();
+    const res: Record<string, unknown> = {};
+    for (const w of document.querySelectorAll<HTMLElement>('[data-n]')) { const icons = [...w.querySelectorAll('svg')]; res[w.dataset['n']!] = icons.length ? icons.map((i) => { const s = getComputedStyle(i); return [s.fill, s.forcedColorAdjust, i.getBoundingClientRect().width].join(' '); }).join(' | ') : getComputedStyle(w.querySelector('mx-icon')!).color; }
+    for (const [k, v] of Object.entries(res)) out(k, v);
+    await expect.element(page.getByTestId('z')).toMatchScreenshot('zz-svg.png');
+  } finally { await commands.emulateForcedColors(false); }
+}, 30000);

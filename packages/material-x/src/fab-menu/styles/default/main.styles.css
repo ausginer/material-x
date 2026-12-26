@@ -1,0 +1,316 @@
+/*
+ * The host is a box as large as its FAB, and draws nothing of its own. A page
+ * places it where it would place the FAB.
+ *
+ * The FAB menu is open while the host has the state `open`, and closing while
+ * `.layer` is shown without it.
+ */
+:host {
+  /*
+   * When the FAB takes over from the closing close button: the button has the
+   * FAB's size and shape then, and fades out in the time that is left.
+   */
+  --_takeover: calc(
+    var(--_fab-menu-spatial-duration) - var(--_fab-menu-effects-duration)
+  );
+
+  display: inline-flex;
+  vertical-align: top;
+}
+
+/* The open part is anchored to the FAB's native button. */
+.fab::part(impl) {
+  anchor-name: --fab;
+}
+
+/* The FAB keeps its box, and isn't drawn, pressed or announced. */
+:host(:state(open)) .fab {
+  visibility: hidden;
+}
+
+/*
+ * Until it takes over, the FAB isn't drawn during closing. It isn't hidden by
+ * `visibility`, because it has focus and takes a press.
+ */
+:host(:not(:state(open))) .fab:has(~ .layer:popover-open)::part(impl) {
+  animation: fab-held var(--_takeover);
+}
+
+/*
+ * A filter and not `opacity`, because the build scales a filter's time by the
+ * reduced-motion multiplier. Under reduced motion, the FAB is drawn from the
+ * close on, and the close button, which has its size and shape at once, covers
+ * it until its own fade, whose delay isn't scaled.
+ */
+@keyframes fab-held {
+  from,
+  to {
+    filter: opacity(0);
+  }
+}
+
+.layer,
+.popover,
+.close {
+  all: unset;
+}
+
+/* Draws nothing. The close button and the items take the presses. */
+.layer {
+  position: fixed;
+  pointer-events: none;
+}
+
+.layer:not(:popover-open) {
+  display: none;
+}
+
+/*
+ * From the window's top to the FAB's bottom edge, with the FAB's trailing edge.
+ * It has the insets only while it is drawn: in WebKit, a closed element whose
+ * styles have `anchor()` keeps the page from drawing anything until every
+ * image and font has loaded (#858). `position-area` would misplace it in
+ * Firefox where its direction isn't the page's.
+ */
+.layer:popover-open > .popover {
+  --_fab-menu-item-shown: 1;
+
+  position: fixed;
+  position-anchor: --fab;
+  /* The FAB is hidden, and would hide what is anchored to it. */
+  position-visibility: always;
+  top: 0;
+  right: anchor(right);
+  bottom: anchor(bottom);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &:dir(rtl) {
+    right: auto;
+    left: anchor(left);
+  }
+}
+
+:host(:not(:state(open))) .layer:popover-open > .popover {
+  --_fab-menu-item-shown: 0;
+}
+
+/*
+ * The items' scroll container ends with the FAB's box, so the items scroll
+ * behind the close button, which is at that box's top. The padding keeps the last
+ * item above the close button, and has room at the other edges for the items'
+ * shadows and focus indicators, which the container clips.
+ */
+.items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--_fab-menu-item-between-space);
+  min-block-size: 0;
+  margin-inline: -16px;
+  padding: 16px;
+  padding-block-end: calc(
+    var(--_fab-container-height) + var(--_close-button-between-space)
+  );
+  scroll-padding-block: 16px
+    calc(var(--_fab-container-height) + var(--_close-button-between-space));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.close,
+.items ::slotted(*) {
+  pointer-events: auto;
+}
+
+/*
+ * An item's place in the order in which the items move, which delays it. On
+ * opening, the item next to the FAB is the first, and on closing the last. No
+ * item is later than the sixth.
+ */
+.items ::slotted(*) {
+  --_fab-menu-item-order: 5;
+}
+
+:host(:state(open)) .items {
+  ::slotted(:nth-last-child(1 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 0;
+  }
+
+  ::slotted(:nth-last-child(2 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 1;
+  }
+
+  ::slotted(:nth-last-child(3 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 2;
+  }
+
+  ::slotted(:nth-last-child(4 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 3;
+  }
+
+  ::slotted(:nth-last-child(5 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 4;
+  }
+}
+
+:host(:not(:state(open))) .items {
+  ::slotted(:nth-child(1 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 0;
+  }
+
+  ::slotted(:nth-child(2 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 1;
+  }
+
+  ::slotted(:nth-child(3 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 2;
+  }
+
+  ::slotted(:nth-child(4 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 3;
+  }
+
+  ::slotted(:nth-child(5 of mx-fab-menu-item)) {
+    --_fab-menu-item-order: 4;
+  }
+}
+
+/*
+ * The close button's top trailing corner is the FAB's at every size that it
+ * has while it moves: its top is the FAB's height above the open part's end. It
+ * is before the items in the tree, so that Tab reaches it first, and above them.
+ */
+.close {
+  --_level: var(--_close-button-container-elevation);
+  --_shadow-color: var(--_close-button-container-shadow-color);
+  --_ripple-color: var(--_close-button-state-layer-color);
+  --_ripple-opacity: var(--_close-button-state-layer-opacity);
+
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% - var(--_fab-container-height));
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--_close-button-container-width);
+  block-size: var(--_close-button-container-height);
+  border-radius: var(--_close-button-container-shape);
+  background-color: var(--_close-button-container-color);
+  color: var(--_close-button-icon-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  transition:
+    inline-size var(--_fab-menu-spatial-duration)
+      var(--_fab-menu-spatial-easing),
+    block-size var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+    border-radius var(--_fab-menu-spatial-duration)
+      var(--_fab-menu-spatial-easing),
+    background-color var(--_fab-menu-effects-duration)
+      var(--_fab-menu-effects-easing),
+    color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing),
+    --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+
+  &:focus-visible {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+}
+
+.glyph {
+  inline-size: var(--_close-button-icon-size);
+  block-size: var(--_close-button-icon-size);
+  fill: currentColor;
+  transition:
+    rotate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+}
+
+/* Opening starts as the FAB. */
+@starting-style {
+  .close {
+    inline-size: var(--_fab-container-width);
+    block-size: var(--_fab-container-height);
+    border-radius: var(--_fab-container-shape);
+    background-color: var(--_fab-container-color);
+    color: var(--_fab-icon-color);
+  }
+
+  .glyph {
+    rotate: -90deg;
+    opacity: 0;
+  }
+}
+
+/*
+ * Closing goes back to the FAB, and the close button then fades out over it. The
+ * FAB draws its own shadow from the takeover on, so the button's goes at once
+ * then. The level stays, because in WebKit a transition of a custom property ends
+ * the others that start with it on the element. The close icon stays as it is
+ * and goes with the button's fade, because the FAB's icon appears only by it.
+ */
+:host(:not(:state(open))) {
+  .close {
+    inline-size: var(--_fab-container-width);
+    block-size: var(--_fab-container-height);
+    border-radius: var(--_fab-container-shape);
+    background-color: var(--_fab-container-color);
+    color: var(--_fab-icon-color);
+    box-shadow: none;
+    opacity: 0;
+    transition:
+      inline-size var(--_fab-menu-spatial-duration)
+        var(--_fab-menu-spatial-easing),
+      block-size var(--_fab-menu-spatial-duration)
+        var(--_fab-menu-spatial-easing),
+      border-radius var(--_fab-menu-spatial-duration)
+        var(--_fab-menu-spatial-easing),
+      background-color var(--_fab-menu-effects-duration)
+        var(--_fab-menu-effects-easing),
+      color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing),
+      opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
+        var(--_takeover),
+      box-shadow 0s linear calc(var(--_takeover));
+  }
+}
+
+/*
+ * The state layer follows the close button's own hover, and not the host's. In
+ * Chromium, a pointer over the open part, which is in the top layer, doesn't
+ * hover the host.
+ */
+:host .close:not(:hover, :focus-visible) > .ripple::before {
+  opacity: 0;
+}
+
+:host .close:is(:hover, :focus-visible) > .ripple::before {
+  opacity: var(--_close-button-state-layer-opacity);
+}
+
+/* The press wave, at the pressed state's opacity, hovered or not. */
+:host .ripple::after {
+  opacity: var(--_close-button-press-layer-opacity);
+}
+
+/* Forced colors replace the container's fill and its elevation, so it keeps an
+ * edge. The focus indicator replaces it while it shows. */
+@media (forced-colors: active) {
+  .close:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* An unset value falls back, and an ancestor's doesn't reach it. */
+@layer {
+  :host {
+    --_ripple-color: initial;
+    --_ripple-opacity: initial;
+    --_shadow-color: initial;
+  }
+}

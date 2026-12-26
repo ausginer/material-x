@@ -48,6 +48,7 @@ const { Valuable } = await import('@ydinjs/core/traits/valuable.js');
 const { ButtonLike } = await import('../src/button/ButtonCore.ts');
 const { IconButtonLike } = await import('../src/button/IconButtonCore.ts');
 const { FABLike } = await import('../src/fab/fab-like.ts');
+const { FABMenuLike } = await import('../src/fab-menu/fab-menu-like.ts');
 const { SelectLike } = await import('../src/select/select-like.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
 const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
@@ -89,6 +90,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   ButtonLike,
   IconButtonLike,
   FABLike,
+  FABMenuLike,
   SelectLike,
   SliderLike,
   SplitButtonLike,

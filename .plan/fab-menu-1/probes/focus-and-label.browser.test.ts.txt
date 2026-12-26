@@ -1,0 +1,27 @@
+
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const out: string[] = []; const log = (...a: unknown[]) => out.push(a.join(' '));
+function make(label: string, attrs = '') {
+  const w = document.createElement('div');
+  w.innerHTML = '<button id="before">b</button><mx-fab-menu aria-label="A" ' + attrs + ' style="position:fixed;right:16px;bottom:16px"><mx-icon slot="icon">add</mx-icon>' + label + '<mx-fab-menu-item>One</mx-fab-menu-item><mx-fab-menu-item>Two</mx-fab-menu-item></mx-fab-menu><button id="after">a</button>';
+  document.body.append(w); const m = w.querySelector('mx-fab-menu')!; const root = m.shadowRoot!;
+  return { w, m, root, fab: root.querySelector<HTMLElement>('.fab')!, impl: root.querySelector('.fab')!.shadowRoot!.querySelector('button')!, surface: root.querySelector<HTMLElement>('.surface')! };
+}
+it('x', async () => {
+  for (const [n, l, a] of [['no label', '', ''], ['label, no extended', '<span slot="label">Create</span>', ''], ['label, extended=none', '<span slot="label">Create</span>', 'extended="none"']] as const) { const x = make(l, a); await nextFrame(); await nextFrame(); log('FAB width,', n, x.impl.getBoundingClientRect().width); x.w.remove(); }
+  const x = make(''); await nextFrame(); await nextFrame();
+  const who = () => document.activeElement?.tagName + '>' + (x.root.activeElement?.className ?? '-');
+  x.m.focus(); log('closed focus():', who(), 'inner', x.fab.shadowRoot!.activeElement?.className);
+  (document.activeElement as HTMLElement).blur(); x.w.querySelector<HTMLElement>('#before')!.focus(); await userEvent.keyboard('{Tab}'); log('Tab from before:', who()); await userEvent.keyboard('{Tab}'); log('Tab again:', document.activeElement?.id);
+  await userEvent.click(x.impl); await wait(600); log('open:', who());
+  x.w.querySelector<HTMLElement>('#after')!.focus(); await wait(50); log('script focus out, open=', x.surface.matches(':popover-open'), document.activeElement?.id);
+  x.m.focus(); log('open focus():', who());
+  await userEvent.keyboard('{Tab}'); log('Tab:', document.activeElement?.textContent); await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); log('Shift+Tab:', who());
+  await userEvent.click(x.m.querySelector('mx-fab-menu-item')!.shadowRoot!.querySelector('button')!); await wait(600); log('item press closes, open=', x.surface.matches(':popover-open'), who());
+  x.w.remove(); await commands.writeFile('__probe__/last-' + server.browser + '.txt', out.join('\n')); expect(1).toBe(1);
+});
