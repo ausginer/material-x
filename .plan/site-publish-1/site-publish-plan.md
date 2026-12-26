@@ -78,6 +78,11 @@ In [`readings.txt`](checks/readings.txt), with the [probes](probes/README.md), i
 - **PB3:** Storybook built for `/material-x/`; `withDocsBase` as it is at `9f9e94be3`, which leaves three dead links; one component's Storybook id changed; the API reference's links to `../?path=` kept, which only the redirect repairs.
 - **PB7:** each repair removed.
 
+**Dated 2026-12-24 by the architect, on `main` at `d44576a9a`:** two of these witnesses are corrected, on the [feature proof](../reviews/site-publish-1/feature-proof-claude.md) of #1054. No property and no row changes, and no work is owed.
+
+- **PB1 (finding feature-proof-4).** `location.assign` in place of `location.replace` can't fail the row. The script runs in the head, and a page that hasn't loaded replaces its entry in the history with either call. The witness is `location.assign` in a task after the page's load, which fails the row in the three engines. The code keeps `replace`, because it says what `RD-235` property 2 asks for.
+- **PB7 (finding feature-proof-3).** _Each repair removed_ is wider than P7. The witnesses are `overflow-wrap: anywhere` put back on the chart's labels, and `align-content: start` removed from the roadmap's cards. The third rule, `grid-template-columns: minmax(0, 1fr)` on the chart's items, isn't a repair that P7 needs: without it, no label breaks inside a word and none is over another. It stays, because it keeps a label that is wider than its column in the middle and the bars equally wide. At 1200px, the bar of _checkbox_ would otherwise be 3.2px wider than the others. No row reads that, and a difference that small needs none.
+
 **A feature proof is asked for,** because S7 changes what the gate checks and what is public.
 
 ## Order of work

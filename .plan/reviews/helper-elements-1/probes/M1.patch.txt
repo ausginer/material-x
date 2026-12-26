@@ -1,0 +1,12 @@
+diff --git a/packages/material-x/src/progress-indicator/hooks/useArcShape.ts b/packages/material-x/src/progress-indicator/hooks/useArcShape.ts
+index 40ffcb3ab..61205e577 100644
+--- a/packages/material-x/src/progress-indicator/hooks/useArcShape.ts
++++ b/packages/material-x/src/progress-indicator/hooks/useArcShape.ts
+@@ -66,7 +66,6 @@ export function useArcShape(
+     let start = end;
+
+     if (instant) {
+-      begunAt = -Infinity;
+     } else {
+       const now = animate.getCurrentTime();
+       const elapsed = (now - begunAt) * 1000;

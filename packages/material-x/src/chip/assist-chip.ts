@@ -51,6 +51,7 @@ export default class AssistChip extends AssistChipConstructor {
       this,
       root.querySelector<HTMLButtonElement>('.host')!,
       root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLSlotElement>('.icon')!,
     );
   }
 }

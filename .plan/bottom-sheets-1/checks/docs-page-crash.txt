@@ -1,0 +1,20 @@
+$ node .plan/bottom-sheets-1/probes/docs-page-crash.ts, 2026-12-24, Playwright's Chromium 1254,
+on .docs as docs-build left it at 12:53, the build whose page had crashed twice.
+The container's memory limit is 16 GB. Other sessions ran suites meanwhile.
+
+With the probe's first form, which opened no sheet and counted other sessions' renderers in its peaks:
+bottom-sheet--docs, 3 runs: drawn, 8 frames, no crash
+
+With its final form:
+
+bottom-sheet--docs run 1: drawn, 8 opened and closed, after 32.8 s; 8 frames in 1 renderers, peak 161 MB; 0 page errors ; OOM kills 0
+bottom-sheet--docs run 2: drawn, 8 opened and closed, after 32.6 s; 8 frames in 1 renderers, peak 156 MB; 0 page errors ; OOM kills 0
+bottom-sheet--docs run 3: drawn, 8 opened and closed, after 32.7 s; 8 frames in 1 renderers, peak 160 MB; 0 page errors ; OOM kills 0
+bottom-sheet--docs run 4: drawn, 8 opened and closed, after 32.8 s; 8 frames in 1 renderers, peak 156 MB; 0 page errors ; OOM kills 0
+bottom-sheet--docs run 5: drawn, 8 opened and closed, after 33.5 s; 8 frames in 1 renderers, peak 175 MB; 0 page errors ; OOM kills 0
+frames:dialog run 1: drawn, 9 opened and closed, after 35.2 s; 8 frames in 1 renderers, peak 188 MB; 0 page errors ; OOM kills 0
+frames:dialog run 2: drawn, 9 opened and closed, after 35.3 s; 8 frames in 1 renderers, peak 189 MB; 0 page errors ; OOM kills 0
+frames:bottom-sheet run 1: drawn, 8 opened and closed, after 33.9 s; 8 frames in 1 renderers, peak 201 MB; 0 page errors ; OOM kills 0
+frames:bottom-sheet run 2: drawn, 8 opened and closed, after 33.7 s; 8 frames in 1 renderers, peak 194 MB; 0 page errors ; OOM kills 0
+dialog--docs, 4 runs: drawn, 11 opened and closed; 1 frame, peaks 84 to 88 MB
+top-app-bar--docs, 4 runs: drawn; 2 frames, peaks 78 to 80 MB

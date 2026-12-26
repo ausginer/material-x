@@ -1,0 +1,269 @@
+// Whether a tooltip's text describes its button when a page's own element
+// forwards the button to the tooltip, in each engine's own accessibility tree:
+// with the text in the wrapper's shadow tree, and with the page's own text.
+//
+// node tooltip-description.ts <packages> <chromium|firefox|webkit>
+// Build the packages first. Derived from
+// .plan/forwarded-references-1/probes/forwarded-references.ts.txt (#1140).
+// WebKit's protocol gives no description, so only the list is read there.
+import { spawn } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createConnection } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { chromium, firefox, webkit } from 'playwright';
+import { buildPage, wrap } from './page.ts';
+
+const [PACKAGES, ENGINE] = process.argv.slice(2) as [string, string];
+
+const OWN = '<span slot="supporting-text">Tip</span>';
+const TEXT = '<slot name="text" slot="supporting-text"></slot>';
+const FILL = '<span slot="text">Tip</span>';
+const tip = (tag: string, anchor: string, text: string) =>
+  `<${tag}>${anchor}${text}</${tag}>`;
+const BUTTON = '<button class="t">B</button>';
+const ICON = '<mx-icon-button class="t" aria-label="B">b</mx-icon-button>';
+const FIELD = '<mx-text-field class="t" aria-label="B"></mx-text-field>';
+const SELECT = '<mx-select class="t" aria-label="B"></mx-select>';
+const T = '(W.querySelector(".t") ?? W.shadowRoot.querySelector(".t"))';
+const PIERCED = `${T}.shadowRoot.querySelector(".host, .input")`;
+
+// label, the wrapper's shadow tree, the page's content in it, the node to read
+// (W is the wrapper).
+type Case = readonly [string, string, string, string];
+const CASES: Case[] = (['mx-tooltip', 'mx-rich-tooltip'] as const).flatMap(
+  (tag) =>
+    [
+      ['<button>', BUTTON, T],
+      ['mx-icon-button', ICON, PIERCED],
+      ['mx-text-field', FIELD, PIERCED],
+      ['mx-select', SELECT, T],
+    ].flatMap(([name, anchor, node]): Case[] => [
+      [`${tag}, ${name}: direct`, tip(tag, anchor!, OWN), '', node!],
+      [
+        `${tag}, ${name}: forwarded, the wrapper's text`,
+        tip(tag, '<slot></slot>', OWN),
+        anchor!,
+        node!,
+      ],
+      [
+        `${tag}, ${name}: forwarded, the page's text`,
+        tip(tag, '<slot></slot>', TEXT),
+        anchor! + FILL,
+        node!,
+      ],
+    ]),
+);
+
+// The platform alone, without the package: the page's button and a reference
+// set by hand to an element of the wrapper's shadow tree, or of its own tree.
+const byHand = (list: string) =>
+  '<script>{ const w = document.currentScript.parentElement; w.querySelector(".t").ariaDescribedByElements = [' +
+  list +
+  ']; }</script>';
+const LIGHT = '<span slot="text">Tip</span>';
+CASES.push(
+  [
+    "by hand: an element of the wrapper's shadow tree",
+    '<slot></slot><span class="in">Tip</span>',
+    BUTTON + byHand('w.shadowRoot.querySelector(".in")'),
+    T,
+  ],
+  [
+    "by hand: the wrapper's slot, with the page's text",
+    '<slot></slot><slot name="text"></slot>',
+    BUTTON + LIGHT + byHand('w.shadowRoot.querySelector("[name=text]")'),
+    T,
+  ],
+  [
+    "by hand: the page's text itself",
+    '<slot></slot><slot name="text"></slot>',
+    BUTTON + LIGHT + byHand('w.querySelector("span")'),
+    T,
+  ],
+);
+
+const { url, remove } = await buildPage(
+  PACKAGES,
+  [
+    'tooltip/tooltip',
+    'tooltip/rich-tooltip',
+    'text-field/text-field',
+    'select/select',
+    'button/icon-button',
+  ],
+  CASES.map(
+    ([, shadow, light], n) =>
+      `<div role="group" aria-label="case ${n}">${wrap(shadow, light, `c${n}`)}</div>`,
+  ).join('\n'),
+);
+const print = (label: string, reading: unknown) =>
+  console.log(`${label.padEnd(66)} ${JSON.stringify(reading)}`);
+const expr = (n: number) =>
+  `((W) => ${CASES[n]![3]})(document.getElementById("c${n}"))`;
+// What the component wrote: each referenced element, and the slider's height.
+const wrote = (n: number) => `((W) => {
+  const E = ${expr(n)};
+  const names = (list) => list?.map((e) => e.localName + (e.localName === 'slot' ? '(' + e.assignedNodes({ flatten: true }).length + ')' : '')).join(' ');
+  const anchor = ${T};
+  const slot = W.shadowRoot.querySelector('slot:not([name])');
+  return JSON.stringify({ describedBy: names(anchor.ariaDescribedByElements), slotDescribedBy: slot ? names(slot.ariaDescribedByElements) : undefined, slotMark: slot?.hasAttribute('data-mx-described') });
+})(document.getElementById("c${n}"))`;
+
+if (ENGINE === 'chromium' || ENGINE === 'webkit') {
+  const browser = await (ENGINE === 'chromium' ? chromium : webkit).launch();
+  console.log(`# ${ENGINE} ${browser.version()}`);
+  const p = await browser.newPage();
+  p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+  await p.goto(url);
+  await p.waitForFunction('window.__done');
+  const s: any =
+    ENGINE === 'chromium'
+      ? await p.context().newCDPSession(p)
+      : (p as any)._connection.toImpl(p).delegate._session;
+  await (ENGINE === 'chromium'
+    ? s.send('Accessibility.enable')
+    : s.send('DOM.getDocument'));
+  for (const [n, [label]] of CASES.entries()) {
+    const { result } = await s.send('Runtime.evaluate', {
+      expression: expr(n),
+    });
+    const written = JSON.parse((await p.evaluate(wrote(n))) as string);
+    if (ENGINE === 'chromium') {
+      const { nodes } = await s.send('Accessibility.getPartialAXTree', {
+        objectId: result.objectId,
+        fetchRelatives: false,
+      });
+      const a = nodes[0];
+      print(label, {
+        name: a.name?.value,
+        description: a.description?.value,
+        ...written,
+      });
+    } else {
+      const { nodeId } = await s.send('DOM.requestNode', {
+        objectId: result.objectId,
+      });
+      const { properties: a } = await s.send(
+        'DOM.getAccessibilityPropertiesForNode',
+        { nodeId },
+      );
+      print(label, { name: a.label, ...written });
+      if (n === 0)
+        console.log(
+          '  every property that WebKit gives:',
+          Object.keys(a).join(' '),
+        );
+    }
+  }
+  await browser.close();
+} else {
+  const profile = await mkdtemp(join(tmpdir(), 'forwarded-ff-'));
+  await writeFile(
+    join(profile, 'user.js'),
+    'user_pref("marionette.port", 2857);\nuser_pref("browser.shell.checkDefaultBrowser", false);\n',
+  );
+  const proc = spawn(
+    firefox.executablePath(),
+    [
+      '--marionette',
+      '-headless',
+      '-no-remote',
+      '-remote-allow-system-access',
+      '-profile',
+      profile,
+    ],
+    {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' },
+    },
+  );
+  await new Promise<void>((resolve) => {
+    const on = (d: Buffer) => {
+      if (d.toString().includes('Listening on port')) resolve();
+    };
+    proc.stdout.on('data', on);
+    proc.stderr.on('data', on);
+  });
+  const sock = createConnection(2857, '127.0.0.1');
+  let buf = Buffer.alloc(0);
+  const pending = new Map<number, (v: [unknown, any]) => void>();
+  sock.on('data', (d: Buffer) => {
+    buf = Buffer.concat([buf, d]);
+    for (;;) {
+      const colon = buf.indexOf(':');
+      if (colon < 0) return;
+      const len = Number(buf.subarray(0, colon).toString());
+      if (buf.length < colon + 1 + len) return;
+      const msg = JSON.parse(
+        buf.subarray(colon + 1, colon + 1 + len).toString(),
+      );
+      buf = buf.subarray(colon + 1 + len);
+      if (Array.isArray(msg)) pending.get(msg[1])?.([msg[2], msg[3]]);
+    }
+  });
+  let seq = 0;
+  const send = (name: string, params: object = {}) =>
+    new Promise<any>((resolve, reject) => {
+      const id = ++seq;
+      pending.set(id, ([err, res]) =>
+        err
+          ? reject(new Error(JSON.stringify(err)))
+          : resolve(
+              res && typeof res === 'object' && 'value' in res
+                ? res.value
+                : res,
+            ),
+      );
+      const s = JSON.stringify([0, id, name, params]);
+      sock.write(`${Buffer.byteLength(s)}:${s}`);
+    });
+  await new Promise((r) => setTimeout(r, 300));
+  const session = await send('WebDriver:NewSession', { capabilities: {} });
+  console.log(`# firefox ${session.capabilities?.browserVersion}`);
+  await send('Marionette:SetContext', { value: 'chrome' });
+  await send('WebDriver:ExecuteScript', {
+    script:
+      "window.__acc = Cc['@mozilla.org/accessibilityService;1'].getService(Ci.nsIAccessibilityService);",
+    args: [],
+  });
+  await send('Marionette:SetContext', { value: 'content' });
+  await send('WebDriver:Navigate', { url });
+  await send('WebDriver:ExecuteAsyncScript', {
+    script:
+      'const done = arguments[0]; const t = setInterval(() => { const w = window.wrappedJSObject ?? window; if (w.__done) { clearInterval(t); done(); } }, 50);',
+    args: [],
+  });
+  const written: string[] = [];
+  for (const n of CASES.keys()) {
+    written.push(
+      await send('WebDriver:ExecuteScript', {
+        script: `return ${wrote(n)};`,
+        args: [],
+      }),
+    );
+  }
+  await send('Marionette:SetContext', { value: 'chrome' });
+  const tree: Record<string, object> = await send('WebDriver:ExecuteScript', {
+    script: `const svc = Cc['@mozilla.org/accessibilityService;1'].getService(Ci.nsIAccessibilityService);
+      const out = {};
+      const walk = (acc, key) => {
+        const role = svc.getStringRole(acc.role);
+        if (/^case /.test(acc.name ?? '')) key = acc.name;
+        else if (key && /button|entry|combobox/.test(role)) out[key] = { name: acc.name, description: acc.description };
+        for (let c = acc.firstChild; c; c = c.nextSibling) walk(c, key);
+      };
+      walk(svc.getAccessibleFor(gBrowser.selectedBrowser), '');
+      return out;`,
+    args: [],
+  });
+  for (const [n, [label]] of CASES.entries()) {
+    print(label, { ...tree[`case ${n}`], ...JSON.parse(written[n]!) });
+  }
+  await send('Marionette:SetContext', { value: 'content' }).catch(() => {});
+  await send('WebDriver:DeleteSession').catch(() => {});
+  sock.end();
+  proc.kill();
+  await rm(profile, { recursive: true, force: true });
+}
+await remove();

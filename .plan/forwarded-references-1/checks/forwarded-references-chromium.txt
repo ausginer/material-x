@@ -1,0 +1,59 @@
+Built packages of #1138 at 343c4bd29. The slider's and the tooltips' source is main's at 4e6cd36db.
+# chromium 158.0.8127.18
+plain, no text                                       {"name":"B","mark":false}
+plain, empty forwarded text                          {"name":"B","describedBy":"slot(0)","mark":false}
+plain, no text, title                                {"name":"B","description":"Hint","mark":false}
+plain, empty forwarded text, title                   {"name":"B","description":"Hint","describedBy":"slot(0)","mark":false}
+plain, no text, aria-description                     {"name":"B","description":"Hint","mark":false}
+plain, empty forwarded text, aria-description        {"name":"B","description":"Hint","describedBy":"slot(0)","mark":false}
+plain, forwarded text                                {"name":"B","description":"Tip","describedBy":"slot(1)","mark":false}
+plain, forwarded text, title                         {"name":"B","description":"Tip","describedBy":"slot(1)","mark":false}
+plain, forwarded fallback text                       {"name":"B","description":"Tip","describedBy":"slot(1)","mark":false}
+plain, forwarded text filled later                   {"name":"B","description":"Tip","describedBy":"slot(1)","mark":false}
+plain, forwarded text emptied later, title           {"name":"B","description":"Hint","describedBy":"slot(0)","mark":false}
+plain, mx-icon-button, no text, title                {"name":"B","mark":false}
+plain, mx-icon-button, empty forwarded, title        {"name":"B","describedBy":"slot(0)","mark":false}
+plain, mx-icon-button, forwarded text                {"name":"B","description":"Tip","describedBy":"slot(1)","mark":false}
+rich, empty forwarded subhead and text, title        {"name":"B","description":"Hint","describedBy":"slot(0) slot(0)","mark":false}
+rich, empty forwarded subhead, forwarded text        {"name":"B","description":"Tip","describedBy":"slot(0) slot(1)","mark":false}
+slider, no name                                      {"name":"","height":44}
+slider, aria-label                                   {"name":"Volume","height":44}
+slider, aria-label, empty forwarded label            {"name":"Volume","labelledBy":"label","height":44}
+slider, <label for>                                  {"name":"Volume","labelledBy":"label","height":44}
+slider, <label for>, empty forwarded label           {"name":"","labelledBy":"label","height":44}
+slider, <label> around                               {"name":"Volume","labelledBy":"label","height":44}
+slider, <label> around, empty forwarded label        {"name":"","labelledBy":"label","height":44}
+slider, aria-labelledby, empty forwarded label       {"name":"Volume","labelledBy":"span","height":44}
+slider, forwarded label                              {"name":"Volume","labelledBy":"label","height":62}
+slider, forwarded fallback label                     {"name":"Volume","labelledBy":"label","height":62}
+slider, <label for>, forwarded label emptied later   {"name":"","labelledBy":"label","height":44}
+
+Built packages of #1126 at 2ecec9d96, whose tooltip marks its anchor.
+# chromium 158.0.8127.18
+plain, no text                                       {"name":"B","mark":false}
+plain, empty forwarded text                          {"name":"B","describedBy":"slot(0)","mark":true}
+plain, no text, title                                {"name":"B","description":"Hint","mark":false}
+plain, empty forwarded text, title                   {"name":"B","description":"Hint","describedBy":"slot(0)","mark":true}
+plain, no text, aria-description                     {"name":"B","description":"Hint","mark":false}
+plain, empty forwarded text, aria-description        {"name":"B","description":"Hint","describedBy":"slot(0)","mark":true}
+plain, forwarded text                                {"name":"B","description":"Tip","describedBy":"slot(1)","mark":true}
+plain, forwarded text, title                         {"name":"B","description":"Tip","describedBy":"slot(1)","mark":true}
+plain, forwarded fallback text                       {"name":"B","description":"Tip","describedBy":"slot(1)","mark":true}
+plain, forwarded text filled later                   {"name":"B","description":"Tip","describedBy":"slot(1)","mark":true}
+plain, forwarded text emptied later, title           {"name":"B","description":"Hint","describedBy":"slot(0)","mark":true}
+plain, mx-icon-button, no text, title                {"name":"B","mark":false}
+plain, mx-icon-button, empty forwarded, title        {"name":"B","describedBy":"slot(0)","mark":true}
+plain, mx-icon-button, forwarded text                {"name":"B","description":"Tip","describedBy":"slot(1)","mark":true}
+rich, empty forwarded subhead and text, title        {"name":"B","description":"Hint","describedBy":"slot(0) slot(0)","mark":true}
+rich, empty forwarded subhead, forwarded text        {"name":"B","description":"Tip","describedBy":"slot(0) slot(1)","mark":true}
+slider, no name                                      {"name":"","height":44}
+slider, aria-label                                   {"name":"Volume","height":44}
+slider, aria-label, empty forwarded label            {"name":"Volume","labelledBy":"label","height":44}
+slider, <label for>                                  {"name":"Volume","labelledBy":"label","height":44}
+slider, <label for>, empty forwarded label           {"name":"","labelledBy":"label","height":44}
+slider, <label> around                               {"name":"Volume","labelledBy":"label","height":44}
+slider, <label> around, empty forwarded label        {"name":"","labelledBy":"label","height":44}
+slider, aria-labelledby, empty forwarded label       {"name":"Volume","labelledBy":"span","height":44}
+slider, forwarded label                              {"name":"Volume","labelledBy":"label","height":62}
+slider, forwarded fallback label                     {"name":"Volume","labelledBy":"label","height":62}
+slider, <label for>, forwarded label emptied later   {"name":"","labelledBy":"label","height":44}

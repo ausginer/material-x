@@ -1,0 +1,31 @@
+The readings of #1061 r1's repair, on repo/site-icon-font-1 with origin/main at
+1d591da3a merged. Each line is one `astro build` of packages/site with
+MX_SNAPSHOT=off, and SITE_ROADMAP naming a directory with the entries and the
+reading that the line describes. "Before" is that merge without the repair.
+
+The entries of roadmap.json whose icon the font lacked before: three of 26, one
+more than #1061 names. All three issues are closed, and no page shows them.
+  #669 feedback, #659 web_asset, #521 view_sidebar
+
+Build from                                             Before             After
+the committed reading                                  exit 0             exit 0
+the reading with #659 reopened and In progress         exit 1, web_asset  exit 0
+the reading with #521 reopened and Not urgent          exit 1, view_sidebar  exit 0
+the reading with #669 reopened and In progress         exit 1, feedback   exit 0
+one more entry, closed as not planned, with an icon    exit 0             exit 1, names the icon
+  that the font lacks
+tests/fixture/roadmap-icon                             exit 0 (1)         exit 1, paragliding
+
+(1) Read with the line of icons.ts that adds the entries' icons taken out.
+
+What `just fonts` changed: material-symbols-outlined.woff2, 12800 to 13216
+bytes, and three names in fonts.json. The other 21 files are the same bytes.
+
+The drawings, in Chromium:
+- Each of the 86 icons that the font held draws the same image at 96px from the
+  old and the new font, at FILL 0 and FILL 1. The three new names draw as one
+  glyph each, 96px wide.
+- The built site before and after, 320 files without the fonts' files: the same
+  bytes, but for the icon font's file name, which has a hash of its content.
+
+Rows, in Chromium: fonts.node.test.ts and roadmap.node.test.ts, 90 of 90 pass.

@@ -1,0 +1,21 @@
+The third recheck of #1097, at 48fee18c0, Chromium, 2026-12-25.
+
+## The snippets of bottom-sheet.mdx, copied as they are; the second item has "selected"
+without the rule | sheet rgb(243, 244, 233) | color(srgb 0.976471 0.980392 0.937255) ; selected color(srgb 0.862745 0.905882 0.784314) ; color(srgb 0.976471 0.980392 0.937255)
+with the rule | sheet rgb(243, 244, 233) | color(srgb 0 0 0 / 0) ; selected color(srgb 0.862745 0.905882 0.784314) ; color(srgb 0 0 0 / 0)
+
+## The site's built page after the merge: the sheet's color, the items' colors, how many items are selected
+412 light ["rgb(243, 244, 233)",["color(srgb 0 0 0 / 0)"],0]
+1280 light ["rgb(243, 244, 233)",["color(srgb 0 0 0 / 0)"],0]
+412 dark ["rgb(26, 28, 22)",["color(srgb 0 0 0 / 0)"],0]
+After a press on the first item, at each: the sheet is closed, and no item is selected.
+
+## useDialogLayer.ts without its new line, oxlint
+src/core/utils/useDialogLayer.ts:55:3: error ydin(no-mutation-observer)
+With the line: oxlint and ESLint report nothing.
+
+## Size, Brotli bytes
+bottom-sheet/bottom-sheet 6312, dialog/dialog 3781, complete 59396
+
+## The site's rows components, code-card and highlight
+Tests  297 passed (297)

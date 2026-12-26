@@ -6,6 +6,12 @@ import type {
   BadgeEvents,
   BadgeProperties,
 } from './badge/badge.ts';
+import type BottomSheet from './bottom-sheet/bottom-sheet.ts';
+import type {
+  BottomSheetCSSProperties,
+  BottomSheetEvents,
+  BottomSheetProperties,
+} from './bottom-sheet/bottom-sheet.ts';
 import type Button from './button/button.ts';
 import type {
   ButtonCSSProperties,
@@ -337,6 +343,12 @@ type JSXWrapper<
 
 type BadgeJSX = JSXWrapper<Badge, BadgeProperties, BadgeEvents>;
 
+type BottomSheetJSX = JSXWrapper<
+  BottomSheet,
+  BottomSheetProperties,
+  BottomSheetEvents
+>;
+
 type ButtonJSX = JSXWrapper<Button, ButtonProperties, ButtonEvents>;
 
 type IconButtonJSX = JSXWrapper<
@@ -549,6 +561,7 @@ declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'mx-badge': BadgeJSX;
+      'mx-bottom-sheet': BottomSheetJSX;
       'mx-button': ButtonJSX;
       'mx-icon-button': IconButtonJSX;
       'mx-link-button': LinkButtonJSX;
@@ -612,6 +625,7 @@ declare module 'react' {
   export interface CSSProperties
     extends
       BadgeCSSProperties,
+      BottomSheetCSSProperties,
       ButtonCSSProperties,
       IconButtonCSSProperties,
       LinkButtonCSSProperties,

@@ -23,16 +23,16 @@ const UNMIRRORED_ARIA: readonly string[] = [
  * `valuetext` while the host has no `aria-valuetext`.
  *
  * The name's sources, in order, are the host's `aria-labelledby`, the elements
- * in the slot of `label`, the host's `aria-label`, which `useARIA` mirrors, and
+ * assigned to `labelSlot`, the host's `aria-label`, which `useARIA` mirrors, and
  * the host's `<label>`s. `label`, the slot's container, names the input.
  */
 export function useSliderARIA(
   host: ControlledElement & SliderLike,
   input: HTMLInputElement,
   label: HTMLElement,
+  labelSlot: HTMLSlotElement,
 ): void {
   const innards = internals(host);
-  const slot = label.querySelector('slot')!;
 
   useAttributes(host, {
     valuetext: (_, value) => {
@@ -51,7 +51,7 @@ export function useSliderARIA(
   });
 
   const resolveReferences = useARIAReferences(host, [input], [input], () => {
-    if (slot.assignedElements().length > 0) {
+    if (labelSlot.assignedElements().length > 0) {
       return [label];
     }
 
@@ -61,7 +61,7 @@ export function useSliderARIA(
       : ([...innards.labels] as HTMLLabelElement[]);
   });
 
-  slot.addEventListener('slotchange', resolveReferences);
+  labelSlot.addEventListener('slotchange', resolveReferences);
   // The page may have added a `<label>` or a referenced element since the last
   // change.
   input.addEventListener('focus', resolveReferences);

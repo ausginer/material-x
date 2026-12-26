@@ -96,7 +96,13 @@ export default class CircularProgressIndicator extends CircularProgressIndicator
       root.querySelector<HTMLElement>('.indicator')!,
     );
 
-    const update = useArcShape(this, root.querySelector('.arc')!);
+    const [grow, shrink] = root.querySelectorAll('animate');
+    const update = useArcShape(
+      this,
+      root.querySelector('.arc')!,
+      grow!,
+      shrink!,
+    );
 
     useAttributes(this, {
       value: () => update(false),

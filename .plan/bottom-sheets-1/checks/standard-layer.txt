@@ -1,0 +1,142 @@
+$ node .plan/bottom-sheets-1/probes/standard-layer.ts
+chromium 158.0.8127.18
+  dialog-popover
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus s/button, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, toggle, page click, close, toggle, toggle], focus , box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: s
+  dialog-popover+return
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus s/button, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, toggle, page click, toggle, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: s
+  wrapper-popover
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus /-, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, page click, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet html; show() again: open true, :modal false
+    and over #cover: s
+  z-index
+    open: opens
+    opened: open true, :modal false, :popover-open -, focus s/button, over #cover cover, over #cover2 cover
+    aria: - dialog:
+    page: events [toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open -, events [toggle, page click, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: cover
+firefox 159.0
+  dialog-popover
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus s/button, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, toggle, page click, toggle, close, toggle], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: s
+  dialog-popover+return
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus s/button, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, toggle, page click, toggle, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: s
+  wrapper-popover
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus opener/-, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, page click, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet html; show() again: open true, :modal false
+    and over #cover: s
+  z-index
+    open: opens
+    opened: open true, :modal false, :popover-open -, focus s/button, over #cover cover, over #cover2 cover
+    aria: - dialog:
+    page: events [toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open -, events [toggle, page click, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: cover
+webkit 27.2
+  dialog-popover
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus s/button, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, toggle, page click, toggle, close, toggle], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: s
+  dialog-popover+return
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus s/button, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, toggle, page click, toggle, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: s
+  wrapper-popover
+    order show-first: opens
+    order popover-first: opens
+    open: opens
+    opened: open true, :modal false, :popover-open true, focus opener/-, over #cover s, over #cover2 s
+    aria: - dialog:
+    page: events [toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open false, events [toggle, page click, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet html; show() again: open true, :modal false
+    and over #cover: s
+  z-index
+    open: opens
+    opened: open true, :modal false, :popover-open -, focus s/button, over #cover cover, over #cover2 cover
+    aria: - dialog:
+    page: events [toggle, page click], at #page page
+    later popover: over the sheet pop
+    later modal dialog: over the sheet modal
+    closed: open false, :popover-open -, events [toggle, page click, toggle, close], focus opener, box 0, over the sheet cover
+    then showModal(): opens, :modal true, over the sheet s; show() again: open true, :modal false
+    and over #cover: cover

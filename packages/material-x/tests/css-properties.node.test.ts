@@ -1,6 +1,7 @@
 /**
  * Each CSS property that the package offers a page is read by a rule of its
- * built sheets, so that setting it does something (#1111). The build writes the
+ * built sheets, so that setting it does something (#1111), and is both in the
+ * elements' documentation and in their types (#1113). The build writes the
  * sheets without comments and keeps the names of these properties.
  */
 import { glob, readFile } from 'node:fs/promises';
@@ -47,6 +48,11 @@ async function namesIn(
   return names;
 }
 
+/** The names that the elements' types of CSS properties have. */
+async function typedNames(): Promise<ReadonlySet<string>> {
+  return await namesIn('**/*.d.ts', TYPED);
+}
+
 /** The names that the elements' documentation has. */
 async function documentedNames(): Promise<ReadonlySet<string>> {
   const { modules } = JSON.parse(
@@ -64,10 +70,7 @@ async function documentedNames(): Promise<ReadonlySet<string>> {
 describe('the CSS properties of the elements (#1111)', () => {
   it.each([
     ['documents', documentedNames],
-    [
-      'has in its type of CSS properties',
-      async () => await namesIn('**/*.d.ts', TYPED),
-    ],
+    ['has in its type of CSS properties', typedNames],
   ] as const)(
     'should be read by a rule of the built sheets, each one that an element %s',
     async (_, offeredNames) => {
@@ -76,6 +79,22 @@ describe('the CSS properties of the elements (#1111)', () => {
 
       expect(offered.size).toBeGreaterThan(0);
       expect([...offered].filter((name) => !read.has(name))).toEqual([]);
+    },
+  );
+});
+
+describe('the documentation and the types of the CSS properties (#1113)', () => {
+  it.each([
+    ['documents', 'in a type', documentedNames, typedNames],
+    ['has in its type', 'documented', typedNames, documentedNames],
+  ] as const)(
+    'should have each CSS property that an element %s also %s',
+    async (_, __, namesOfOne, namesOfOther) => {
+      const names = await namesOfOne();
+      const others = await namesOfOther();
+
+      expect(names.size).toBeGreaterThan(0);
+      expect([...names].filter((name) => !others.has(name))).toEqual([]);
     },
   );
 });

@@ -1,0 +1,472 @@
+# The recheck's readings at 9056d0db2: probes/recheck/repairs, then the feature proof's edges and flick, in each engine
+
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":16,"speed":2.5,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":16,"speed":2.5,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":33,"speed":1.21,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":33,"speed":1.21,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":48,"speed":0.83,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":48,"speed":0.83,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":51,"speed":0.78,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":51,"speed":0.78,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":60,"speed":0.67,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":60,"speed":0.67,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-178,"gaps":[25,8,17,25,17,16,17,9,25,16,3],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-178,"gaps":[16,17,17,10,18,16,15,17,25,16,9,3],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-188,"gaps":[8,17,20,15,15,17,17,16,18,8,25,8,4],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":185,"gaps":[24,9,24,10,24,9,16,17,25,16,9,3],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":186,"gaps":[8,9,25,16,17,9,18,23,17,9,24,9,2],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":186,"gaps":[16,17,16,16,10,24,18,15,9,24,9,12],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"up","travel":-178,"gaps":[33,26,26,24,17,33,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"up","travel":-179,"gaps":[24,25,26,33,17,35,16,3],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"up","travel":-179,"gaps":[25,25,22,20,26,24,27,11],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"down","travel":176,"gaps":[22,34,26,32,25,17,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"down","travel":189,"gaps":[17,26,25,26,25,27,23,21],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"down","travel":187,"gaps":[34,24,26,24,33,19,25,1],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-152,"gaps":[49,44,47,11],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-163,"gaps":[42,42,43,36],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-154,"gaps":[42,50,41,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":187,"gaps":[33,50,42,41,21],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":154,"gaps":[50,42,41,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":157,"gaps":[42,52,39,23],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-135,"gaps":[66,66,4],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-143,"gaps":[65,50,28],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-145,"gaps":[67,50,29],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":145,"gaps":[67,58,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":146,"gaps":[67,58,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":146,"gaps":[67,58,21],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-129,"gaps":[74,54],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-128,"gaps":[74,54],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-130,"gaps":[76,54],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":129,"gaps":[76,53],"whole":1,"rest":0,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":129,"gaps":[75,53],"whole":1,"rest":0,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":129,"gaps":[83,46],"whole":0.99,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-108,"gaps":[92,16],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-112,"gaps":[100,12],"whole":-0.98,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-187,"gaps":[91,95],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":109,"gaps":[92,17],"whole":0.99,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":111,"gaps":[102,9],"whole":0.99,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":104,"gaps":[92,11],"whole":0.99,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | not drawn | {"how":"ancestor display none","dy":-200,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE chromium | not drawn | {"how":"ancestor display none","dy":300,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE chromium | not drawn | {"how":"ancestor display none","dy":300,"interrupted":true,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE chromium | not drawn | {"how":"ancestor content-visibility","dy":-200,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE chromium | not drawn | {"how":"ancestor content-visibility","dy":300,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE chromium | not drawn | {"how":"ancestor content-visibility","dy":300,"interrupted":true,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE chromium | not drawn | {"how":"visibility hidden","dy":-200,"interrupted":false,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE chromium | not drawn | {"how":"visibility hidden","dy":300,"interrupted":false,"result":"closed","events":["cancel","close"],"cls":"host","h":0}
+PROBE chromium | not drawn | {"how":"visibility hidden","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE chromium | not drawn | {"how":"opacity 0","dy":-200,"interrupted":false,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE chromium | not drawn | {"how":"opacity 0","dy":300,"interrupted":false,"result":"closed","events":["cancel","close"],"cls":"host","h":0}
+PROBE chromium | not drawn | {"how":"opacity 0","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE chromium | throw | {"name":"modal, collapsed, 300 down, up 80 in 2","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | throw | {"name":"standard, the same","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, expanded, 700 down, up 40 in 2","result":"expanded","events":[],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, 300 down, up slowly 0.3px/ms","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, 300 down, then up at once, 2 moves at 2px/ms","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, 300 down, then up at once, 3 moves at 2px/ms","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, 300 down, then up at once, 4 moves at 2px/ms","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, 200 up, then down fast at once, 4 moves","result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | throw | {"name":"modal, cancel prevented","result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | synthetic | {"tag":"mx-dialog","type":"cancel","seen":[["input",true]],"open":true}
+PROBE chromium | close() | {"tag":"mx-dialog","type":"cancel","seen":[]}
+PROBE chromium | synthetic | {"tag":"mx-dialog","type":"close","seen":[["input",true]],"open":true}
+PROBE chromium | close() | {"tag":"mx-dialog","type":"close","seen":[["host",false]]}
+PROBE chromium | synthetic | {"tag":"mx-bottom-sheet","type":"cancel","seen":[["input",true]],"open":true}
+PROBE chromium | close() | {"tag":"mx-bottom-sheet","type":"cancel","seen":[]}
+PROBE chromium | synthetic | {"tag":"mx-bottom-sheet","type":"close","seen":[["input",true]],"open":true}
+PROBE chromium | close() | {"tag":"mx-bottom-sheet","type":"close","seen":[["host",false]]}
+PROBE chromium | synthetic | {"tag":"mx-search-view","type":"cancel","seen":[["input",true]]}
+PROBE chromium | close() | {"tag":"mx-search-view","type":"cancel","seen":[]}
+PROBE chromium | synthetic | {"tag":"mx-search-view","type":"close","seen":[["host",false],["input",true]]}
+PROBE chromium | close() | {"tag":"mx-search-view","type":"close","seen":[["host",false]]}
+PROBE chromium | real file chooser canceled | {"tag":"mx-dialog","seen":["input"],"open":true}
+PROBE chromium | then Escape | {"tag":"mx-dialog","seen":["host"],"open":false}
+PROBE chromium | real file chooser canceled | {"tag":"mx-bottom-sheet","seen":["input"],"open":true}
+PROBE chromium | then Escape | {"tag":"mx-bottom-sheet","seen":["host"],"open":false}
+PROBE chromium | synthetic bubbling cancel of a slotted input | {"seen":[["input",false,true]],"open":true}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":2,"travel":19,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":3,"travel":29,"result":"expanded"}
+PROBE chromium | real file chooser canceled | {"seen":[["input",false,true]],"open":true}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":4,"travel":38,"result":"expanded"}
+PROBE chromium | fling | {"n":4,"px":12,"ms":12,"moves":5,"span":104,"meanLast50":-0.57,"rest":19,"expanded":true}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":5,"travel":48,"result":"expanded"}
+PROBE chromium | fling | {"n":4,"px":10,"ms":16,"moves":5,"span":120,"meanLast50":-0.4,"rest":27,"expanded":false}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":8,"travel":77,"result":"expanded"}
+PROBE chromium | fling | {"n":3,"px":14,"ms":16,"moves":4,"span":86,"meanLast50":-0.59,"rest":8,"expanded":true}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":2,"travel":26,"result":"expanded"}
+PROBE chromium | fling | {"n":6,"px":10,"ms":8,"moves":7,"span":131,"meanLast50":-0.52,"rest":20,"expanded":true}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":3,"travel":38,"result":"expanded"}
+PROBE chromium | fling | {"n":6,"px":12,"ms":16,"moves":7,"span":134,"meanLast50":-0.72,"rest":13,"expanded":true}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":4,"travel":51,"result":"expanded"}
+PROBE chromium | fling | {"n":10,"px":12,"ms":16,"moves":11,"span":188,"meanLast50":-0.96,"rest":19,"expanded":true}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":5,"travel":64,"result":"expanded"}
+PROBE chromium | pointercancel | {"from":"collapsed","d":-200,"open":true,"expanded":true,"h":728,"events":["change"],"cls":"host"}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":8,"travel":102,"result":"expanded"}
+PROBE chromium | pointercancel | {"from":"collapsed","d":-60,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE chromium | pointercancel | {"from":"collapsed","d":300,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":2,"travel":29,"result":"expanded"}
+PROBE chromium | pointercancel | {"from":"expanded","d":250,"open":true,"expanded":false,"h":400,"events":["change"],"cls":"host"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":3,"travel":43,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":4,"travel":58,"result":"expanded"}
+PROBE chromium | up fast from 300 to 220 below | {"open":true,"events":["change"]}
+PROBE chromium | in the beforetoggle of a popover that opens | {"modal":true,"r":["InvalidStateError",false,false]}
+PROBE chromium | in the beforetoggle of a popover that opens | {"modal":false,"r":["InvalidStateError",false,false]}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":5,"travel":72,"result":"expanded"}
+PROBE chromium | initial | {"afterEsc":true,"open":false,"rv":"x","events":["cancel","close"]}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":8,"travel":115,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":2,"travel":38,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":3,"travel":58,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":4,"travel":77,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":5,"travel":96,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":8,"travel":154,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":2,"travel":48,"result":"expanded"}
+PROBE chromium | close partway | {"modal":true,"before":663,"after":663,"later":703,"shown":false,"box":false}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":3,"travel":72,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":4,"travel":96,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":5,"travel":120,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":8,"travel":192,"result":"expanded"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":2,"travel":19,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":3,"travel":29,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":4,"travel":38,"result":"closed"}
+PROBE chromium | close partway | {"modal":false,"before":660,"after":660,"later":700,"shown":false,"box":false}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":5,"travel":48,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":8,"travel":77,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":2,"travel":26,"result":"closed"}
+PROBE chromium | heights drawn while closing | {"distinct":[400,0],"shown":false}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":3,"travel":38,"result":"closed"}
+PROBE chromium | moveBefore during a drag | {"h1":500,"h2":600,"end":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":4,"travel":51,"result":"closed"}
+PROBE chromium | during a drag: handle | {"open":true,"h":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":5,"travel":64,"result":"closed"}
+PROBE chromium | during a drag: hidden | {"open":true,"h":400,"expanded":false,"cls":"host","events":[]}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":8,"travel":102,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":2,"travel":29,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":3,"travel":43,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":4,"travel":58,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":5,"travel":72,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":8,"travel":115,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":2,"travel":38,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":3,"travel":58,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":4,"travel":77,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":5,"travel":96,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":8,"travel":154,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":2,"travel":48,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":3,"travel":72,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":4,"travel":96,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":5,"travel":120,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":8,"travel":192,"result":"closed"}
+PROBE chromium | mx-dialog: cancel of a slotted file input | ["input"]
+PROBE chromium | native dialog: the same | ["input"]
+
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":16,"speed":2.5,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":16,"speed":2.5,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":33,"speed":1.21,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":33,"speed":1.21,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":48,"speed":0.83,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":48,"speed":0.83,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":51,"speed":0.78,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":51,"speed":0.78,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":60,"speed":0.67,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":60,"speed":0.67,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"up","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | 4 moves of 40px | {"dir":"down","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | not drawn | {"how":"ancestor display none","dy":-200,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE firefox | not drawn | {"how":"ancestor display none","dy":300,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE firefox | not drawn | {"how":"ancestor display none","dy":300,"interrupted":true,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE firefox | not drawn | {"how":"ancestor content-visibility","dy":-200,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE firefox | not drawn | {"how":"ancestor content-visibility","dy":300,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE firefox | not drawn | {"how":"ancestor content-visibility","dy":300,"interrupted":true,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE firefox | not drawn | {"how":"visibility hidden","dy":-200,"interrupted":false,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE firefox | not drawn | {"how":"visibility hidden","dy":300,"interrupted":false,"result":"closed","events":["cancel","close"],"cls":"host","h":0}
+PROBE firefox | not drawn | {"how":"visibility hidden","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE firefox | not drawn | {"how":"opacity 0","dy":-200,"interrupted":false,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE firefox | not drawn | {"how":"opacity 0","dy":300,"interrupted":false,"result":"closed","events":["cancel","close"],"cls":"host","h":0}
+PROBE firefox | not drawn | {"how":"opacity 0","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE firefox | throw | {"name":"modal, collapsed, 300 down, up 80 in 2","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | throw | {"name":"standard, the same","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, expanded, 700 down, up 40 in 2","result":"expanded","events":[],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, 300 down, up slowly 0.3px/ms","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, 300 down, then up at once, 2 moves at 2px/ms","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, 300 down, then up at once, 3 moves at 2px/ms","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, 300 down, then up at once, 4 moves at 2px/ms","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, 200 up, then down fast at once, 4 moves","result":"collapsed","events":[],"cls":"host"}
+PROBE firefox | throw | {"name":"modal, cancel prevented","result":"expanded","events":["change"],"cls":"host"}
+PROBE firefox | synthetic | {"tag":"mx-dialog","type":"cancel","seen":[["input",true]],"open":true}
+PROBE firefox | close() | {"tag":"mx-dialog","type":"cancel","seen":[]}
+PROBE firefox | synthetic | {"tag":"mx-dialog","type":"close","seen":[["input",true]],"open":true}
+PROBE firefox | close() | {"tag":"mx-dialog","type":"close","seen":[["host",false]]}
+PROBE firefox | synthetic | {"tag":"mx-bottom-sheet","type":"cancel","seen":[["input",true]],"open":true}
+PROBE firefox | close() | {"tag":"mx-bottom-sheet","type":"cancel","seen":[]}
+PROBE firefox | synthetic | {"tag":"mx-bottom-sheet","type":"close","seen":[["input",true]],"open":true}
+PROBE firefox | close() | {"tag":"mx-bottom-sheet","type":"close","seen":[["host",false]]}
+PROBE firefox | synthetic | {"tag":"mx-search-view","type":"cancel","seen":[["input",true]]}
+PROBE firefox | close() | {"tag":"mx-search-view","type":"cancel","seen":[]}
+PROBE firefox | synthetic | {"tag":"mx-search-view","type":"close","seen":[["host",false],["input",true]]}
+PROBE firefox | close() | {"tag":"mx-search-view","type":"close","seen":[["host",false]]}
+PROBE firefox | synthetic bubbling cancel of a slotted input | {"seen":[["input",false,true]],"open":true}
+PROBE firefox | fling | {"n":4,"px":12,"ms":12,"moves":5,"span":92,"meanLast50":-0.49,"rest":22,"expanded":false}
+PROBE firefox | fling | {"n":4,"px":10,"ms":16,"moves":5,"span":116,"meanLast50":-0.53,"rest":12,"expanded":true}
+PROBE firefox | fling | {"n":3,"px":14,"ms":16,"moves":4,"span":58,"meanLast50":-0.9,"rest":18,"expanded":true}
+PROBE firefox | fling | {"n":6,"px":10,"ms":8,"moves":7,"span":187,"meanLast50":-0.34,"rest":23,"expanded":false}
+PROBE firefox | fling | {"n":6,"px":12,"ms":16,"moves":7,"span":120,"meanLast50":-0.71,"rest":14,"expanded":true}
+PROBE firefox | fling | {"n":10,"px":12,"ms":16,"moves":11,"span":184,"meanLast50":-0.72,"rest":17,"expanded":true}
+PROBE firefox | pointercancel | {"from":"collapsed","d":-200,"open":true,"expanded":true,"h":728,"events":["change"],"cls":"host"}
+PROBE firefox | pointercancel | {"from":"collapsed","d":-60,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE firefox | pointercancel | {"from":"collapsed","d":300,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE firefox | pointercancel | {"from":"expanded","d":250,"open":true,"expanded":false,"h":400,"events":["change"],"cls":"host"}
+PROBE firefox | up fast from 300 to 220 below | {"open":true,"events":["change"]}
+PROBE firefox | in the beforetoggle of a popover that opens | {"modal":true,"r":["InvalidStateError",false,false]}
+PROBE firefox | in the beforetoggle of a popover that opens | {"modal":false,"r":["InvalidStateError",false,false]}
+PROBE firefox | initial | {"afterEsc":true,"open":false,"rv":"x","events":["cancel","close"]}
+PROBE firefox | close partway | {"modal":true,"before":660,"after":658,"later":694,"shown":false,"box":false}
+PROBE firefox | close partway | {"modal":false,"before":661,"after":659,"later":694,"shown":false,"box":false}
+PROBE firefox | heights drawn while closing | {"distinct":[400,0],"shown":false}
+PROBE firefox | moveBefore during a drag | {"h1":500,"h2":0,"end":false,"expanded":false,"cls":"host","events":["close"]}
+PROBE firefox | during a drag: handle | {"open":true,"h":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE firefox | during a drag: hidden | {"open":true,"h":400,"expanded":false,"cls":"host","events":[]}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":2,"travel":19,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":3,"travel":29,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":4,"travel":38,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":5,"travel":48,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":8,"travel":77,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":2,"travel":26,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":3,"travel":38,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":4,"travel":51,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":5,"travel":64,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":8,"travel":102,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":2,"travel":29,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":3,"travel":43,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":4,"travel":58,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":5,"travel":72,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":8,"travel":115,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":2,"travel":38,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":3,"travel":58,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":4,"travel":77,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":5,"travel":96,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":8,"travel":154,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":2,"travel":48,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":3,"travel":72,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":4,"travel":96,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":5,"travel":120,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":8,"travel":192,"result":"expanded"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":2,"travel":19,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":3,"travel":29,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":4,"travel":38,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":5,"travel":48,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":8,"travel":77,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":2,"travel":26,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":3,"travel":38,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":4,"travel":51,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":5,"travel":64,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":8,"travel":102,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":2,"travel":29,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":3,"travel":43,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":4,"travel":58,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":5,"travel":72,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":8,"travel":115,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":2,"travel":38,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":3,"travel":58,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":4,"travel":77,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":5,"travel":96,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":8,"travel":154,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":2,"travel":48,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":3,"travel":72,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":4,"travel":96,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":5,"travel":120,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":8,"travel":192,"result":"closed"}
+PROBE firefox | mx-dialog: cancel of a slotted file input | ["input"]
+PROBE firefox | native dialog: the same | ["input"]
+
+PROBE webkit | synthetic bubbling cancel of a slotted input | {"seen":[["input",false,true]],"open":true}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":16,"speed":2.5,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | fling | {"n":4,"px":12,"ms":12,"moves":5,"span":53,"meanLast50":-0.97,"rest":14,"expanded":true}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":16,"speed":2.5,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | fling | {"n":4,"px":10,"ms":16,"moves":5,"span":71,"meanLast50":-0.61,"rest":17,"expanded":true}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":33,"speed":1.21,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":33,"speed":1.21,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | fling | {"n":3,"px":14,"ms":16,"moves":4,"span":55,"meanLast50":-0.88,"rest":19,"expanded":true}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":48,"speed":0.83,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | fling | {"n":6,"px":10,"ms":8,"moves":7,"span":56,"meanLast50":-1.04,"rest":9,"expanded":true}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":48,"speed":0.83,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | fling | {"n":6,"px":12,"ms":16,"moves":7,"span":91,"meanLast50":-0.77,"rest":17,"expanded":true}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | fling | {"n":10,"px":12,"ms":16,"moves":11,"span":165,"meanLast50":-0.78,"rest":20,"expanded":true}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":51,"speed":0.78,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"collapsed","d":-200,"open":true,"expanded":true,"h":728,"events":["change"],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":51,"speed":0.78,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"collapsed","d":-60,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":60,"speed":0.67,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"collapsed","d":300,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":60,"speed":0.67,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"expanded","d":250,"open":true,"expanded":false,"h":400,"events":["change"],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"up","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | 4 moves of 40px | {"dir":"down","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | up fast from 300 to 220 below | {"open":true,"events":["change"]}
+PROBE webkit | in the beforetoggle of a popover that opens | {"modal":true,"r":["InvalidStateError",false,false]}
+PROBE webkit | in the beforetoggle of a popover that opens | {"modal":false,"r":["InvalidStateError",false,false]}
+PROBE webkit | not drawn | {"how":"ancestor display none","dy":-200,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE webkit | initial | {"afterEsc":true,"open":false,"rv":"x","events":["cancel","close"]}
+PROBE webkit | not drawn | {"how":"ancestor display none","dy":300,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE webkit | not drawn | {"how":"ancestor display none","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE webkit | not drawn | {"how":"ancestor content-visibility","dy":-200,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE webkit | not drawn | {"how":"ancestor content-visibility","dy":300,"interrupted":false,"result":"collapsed","events":[],"cls":"host","h":400}
+PROBE webkit | not drawn | {"how":"ancestor content-visibility","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE webkit | close partway | {"modal":true,"before":660,"after":659,"later":700,"shown":false,"box":false}
+PROBE webkit | not drawn | {"how":"visibility hidden","dy":-200,"interrupted":false,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE webkit | not drawn | {"how":"visibility hidden","dy":300,"interrupted":false,"result":"closed","events":["cancel","close"],"cls":"host","h":0}
+PROBE webkit | not drawn | {"how":"visibility hidden","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE webkit | close partway | {"modal":false,"before":660,"after":659,"later":700,"shown":false,"box":false}
+PROBE webkit | not drawn | {"how":"opacity 0","dy":-200,"interrupted":false,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE webkit | not drawn | {"how":"opacity 0","dy":300,"interrupted":false,"result":"closed","events":["cancel","close"],"cls":"host","h":0}
+PROBE webkit | heights drawn while closing | {"distinct":[400,0],"shown":false}
+PROBE webkit | not drawn | {"how":"opacity 0","dy":300,"interrupted":true,"result":"expanded","events":["change"],"cls":"host","h":728}
+PROBE webkit | moveBefore during a drag | "none"
+PROBE webkit | throw | {"name":"modal, collapsed, 300 down, up 80 in 2","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | during a drag: handle | {"open":true,"h":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE webkit | throw | {"name":"standard, the same","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | during a drag: hidden | {"open":true,"h":400,"expanded":false,"cls":"host","events":[]}
+PROBE webkit | throw | {"name":"modal, expanded, 700 down, up 40 in 2","result":"expanded","events":[],"cls":"host"}
+PROBE webkit | throw | {"name":"modal, 300 down, up slowly 0.3px/ms","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | throw | {"name":"modal, 300 down, then up at once, 2 moves at 2px/ms","result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":2,"travel":19,"result":"expanded"}
+PROBE webkit | throw | {"name":"modal, 300 down, then up at once, 3 moves at 2px/ms","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | throw | {"name":"modal, 300 down, then up at once, 4 moves at 2px/ms","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":3,"travel":29,"result":"expanded"}
+PROBE webkit | throw | {"name":"modal, 200 up, then down fast at once, 4 moves","result":"collapsed","events":[],"cls":"host"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":4,"travel":38,"result":"expanded"}
+PROBE webkit | throw | {"name":"modal, cancel prevented","result":"expanded","events":["change"],"cls":"host"}
+PROBE webkit | synthetic | {"tag":"mx-dialog","type":"cancel","seen":[["input",true]],"open":true}
+PROBE webkit | close() | {"tag":"mx-dialog","type":"cancel","seen":[]}
+PROBE webkit | synthetic | {"tag":"mx-dialog","type":"close","seen":[["input",true]],"open":true}
+PROBE webkit | close() | {"tag":"mx-dialog","type":"close","seen":[["host",false]]}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":5,"travel":48,"result":"expanded"}
+PROBE webkit | synthetic | {"tag":"mx-bottom-sheet","type":"cancel","seen":[["input",true]],"open":true}
+PROBE webkit | close() | {"tag":"mx-bottom-sheet","type":"cancel","seen":[]}
+PROBE webkit | synthetic | {"tag":"mx-bottom-sheet","type":"close","seen":[["input",true]],"open":true}
+PROBE webkit | close() | {"tag":"mx-bottom-sheet","type":"close","seen":[["host",false]]}
+PROBE webkit | synthetic | {"tag":"mx-search-view","type":"cancel","seen":[["input",true]]}
+PROBE webkit | close() | {"tag":"mx-search-view","type":"cancel","seen":[]}
+PROBE webkit | synthetic | {"tag":"mx-search-view","type":"close","seen":[["host",false],["input",true]]}
+PROBE webkit | close() | {"tag":"mx-search-view","type":"close","seen":[["host",false]]}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":8,"travel":77,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":2,"travel":26,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":3,"travel":38,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":4,"travel":51,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":5,"travel":64,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":8,"travel":102,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":2,"travel":29,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":3,"travel":43,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":4,"travel":58,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":5,"travel":72,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":8,"travel":115,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":2,"travel":38,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":3,"travel":58,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":4,"travel":77,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":5,"travel":96,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":8,"travel":154,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":2,"travel":48,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":3,"travel":72,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":4,"travel":96,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":5,"travel":120,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":8,"travel":192,"result":"expanded"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":2,"travel":19,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":3,"travel":29,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":4,"travel":38,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":5,"travel":48,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":8,"travel":77,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":2,"travel":26,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":3,"travel":38,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":4,"travel":51,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":5,"travel":64,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":8,"travel":102,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":2,"travel":29,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":3,"travel":43,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":4,"travel":58,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":5,"travel":72,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":8,"travel":115,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":2,"travel":38,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":3,"travel":58,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":4,"travel":77,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":5,"travel":96,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":8,"travel":154,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":2,"travel":48,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":3,"travel":72,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":4,"travel":96,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":5,"travel":120,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":8,"travel":192,"result":"closed"}
+PROBE webkit | mx-dialog: cancel of a slotted file input | ["input"]
+PROBE webkit | native dialog: the same | ["input"]
+
+# repairs, cases K and L, with bf2c0ec22's useHeights.ts, in Chromium
+
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":16,"speed":2.5,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":16,"speed":2.5,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":33,"speed":1.21,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":33,"speed":1.21,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":48,"speed":0.83,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":48,"speed":0.83,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":50,"speed":0.8,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":50,"speed":0.8,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":51,"speed":0.78,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":51,"speed":0.78,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":60,"speed":0.67,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":60,"speed":0.67,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"up","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | 4 moves of 40px | {"dir":"down","every":80,"speed":0.5,"result":"collapsed","events":[],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-181,"gaps":[26,8,17,17,17,17,16,17,25,16,6],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-187,"gaps":[8,9,24,9,24,17,17,17,9,17,25,8,4],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"up","travel":-187,"gaps":[17,9,17,24,17,17,9,17,17,16,17,12],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":187,"gaps":[9,17,17,25,10,16,17,17,16,25,17,3],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":187,"gaps":[9,25,9,24,9,17,17,16,16,17,25,4],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":0,"dir":"down","travel":187,"gaps":[17,17,9,18,27,7,23,17,9,25,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"up","travel":-175,"gaps":[39,25,25,18,32,17,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"up","travel":-187,"gaps":[27,24,25,25,17,26,24,21],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"up","travel":-187,"gaps":[16,26,25,17,25,25,25,17,12],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"down","travel":188,"gaps":[17,25,25,25,24,17,28,22,5],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"down","travel":173,"gaps":[26,24,17,26,24,17,26,14],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":20,"dir":"down","travel":187,"gaps":[17,25,26,16,26,24,17,33,4],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-154,"gaps":[34,51,40,29],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-161,"gaps":[50,42,42,28],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"up","travel":-154,"gaps":[50,42,42,20],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":154,"gaps":[42,50,42,20],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":154,"gaps":[42,42,42,29],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":40,"dir":"down","travel":161,"gaps":[50,41,42,29],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-145,"gaps":[54,63,28],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-146,"gaps":[68,57,21],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"up","travel":-138,"gaps":[58,67,13],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":145,"gaps":[58,60,27],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":145,"gaps":[59,60,27],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":55,"dir":"down","travel":186,"gaps":[57,58,58,12],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-125,"gaps":[72,53],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-128,"gaps":[76,53],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"up","travel":-130,"gaps":[75,55],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":187,"gaps":[67,75,45],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":188,"gaps":[67,76,45],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":70,"dir":"down","travel":188,"gaps":[75,75,37],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-106,"gaps":[92,15],"whole":-0.99,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-103,"gaps":[91,12],"whole":-0.98,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"up","travel":-188,"gaps":[84,100,5],"whole":-1,"rest":0,"result":"expanded","events":["change"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":104,"gaps":[91,13],"whole":0.99,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":188,"gaps":[84,100,5],"whole":1,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+PROBE chromium | touch at 1px/ms | {"busy":90,"dir":"down","travel":112,"gaps":[100,12],"whole":0.98,"rest":0,"result":"closed","events":["cancel","close"],"cls":"host"}
+
+# probes/recheck/interruption, in each engine
+
+PROBE chromium | interruption | {"how":"ancestor display none","before":{"expanded":false,"events":[],"clicks":0},"after":{"expanded":false,"events":[],"clicks":0}}
+PROBE chromium | interruption | {"how":"visibility hidden","before":{"expanded":false,"events":[],"clicks":0},"after":{"expanded":true,"events":["change"],"clicks":1}}
+PROBE firefox | interruption | {"how":"ancestor display none","before":{"expanded":false,"events":[],"clicks":0},"after":{"expanded":false,"events":[],"clicks":0}}
+PROBE firefox | interruption | {"how":"visibility hidden","before":{"expanded":false,"events":[],"clicks":0},"after":{"expanded":true,"events":["change"],"clicks":1}}
+PROBE webkit | interruption | {"how":"ancestor display none","before":{"expanded":false,"events":[],"clicks":0},"after":{"expanded":true,"events":["change"],"clicks":1}}
+PROBE webkit | interruption | {"how":"visibility hidden","before":{"expanded":false,"events":[],"clicks":0},"after":{"expanded":true,"events":["change"],"clicks":1}}
+
+# probes/recheck/tile, in Chromium, at 9056d0db2 merged with main at 3b120e9da
+
+bottom-sheets {"preview":{"top":388,"bottom":524,"height":136},"card":{"top":396,"bottom":528,"height":132},"overflow":"hidden","lines":[["mx-divider",{"top":412,"bottom":416,"height":4}],["p",{"top":432,"bottom":456,"height":24}],["p",{"top":472,"bottom":496,"height":24}]]}
+dialogs {"preview":{"top":704,"bottom":840,"height":136},"card":{"top":716,"bottom":828,"height":112},"overflow":"hidden","lines":[["strong",{"top":734,"bottom":753,"height":19}],["p",{"top":772,"bottom":796,"height":24}]]}
