@@ -1,8 +1,8 @@
 # `mx-side-sheet`, the standard and the modal side sheet — plan
 
-**Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with [the owner's answers](#the-owners-answers-2026-12-22) to its four questions.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with [the owner's answers](#the-owners-answers-2026-12-22) to its four questions.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. **Checked against `main` at `a07c4ddc2` on 2026-12-26** ([what changed](#what-main-changed-by-2026-12-26)). Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** production starts on this branch, after units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). No prototype comes first ([why](#no-prototype)).
+**What comes next:** production starts on this branch, for an implementer. It waits for nothing ([the open pull requests](#the-open-pull-requests)). No prototype comes first ([why](#no-prototype)), and no question is open.
 
 ## What a page and its users see
 
@@ -23,9 +23,15 @@
 - **The store's set** `md.comp.sheet.side`: `docked.container.width` 256px, `.height` 100%, `.shape` none; `docked.standard.container.color` `surface`, `.elevation` level 0; `docked.modal.container.color` `surface-container-low`, `.elevation` level 1, `.shape` `corner.large.start`, 16px on the start corners; `detached.container.shape` `corner.large`; `docked.headline.*` title large in `on-surface-variant`; `docked.divider.color` `outline`; `docked.action.*`, a text button's; `docked.focus.indicator.*`. No token gives a padding, a scrim or a motion.
 - **The page and the store disagree on the divider's colour:** `outline-variant` and `outline`. `test-architecture.md` makes tproc the tokenized source of truth, so the store's token applies. The line is darker than an `mx-divider`.
 - **material-x at `a016182f9`:** `mx-dialog` (`RD-151`) has the native dialog, the slots of page buttons, the initial focus and the scrim. `mx-navigation-rail` changes its inline size on the expressive default spatial spring and so moves the page's body.
-- **`mx-bottom-sheet`,** decided and not implemented (`repo:RD-197`, at `7636e85b5`): one element, `show()` and `showModal()`. Its standard sheet is above the page, as a manual popover.
+- **`mx-bottom-sheet`,** on `main` since #1097 (`repo:RD-197`): one element, `show()` and `showModal()`. Its standard sheet is above the page, in the layer that both of its variants show.
 - **This unit's probes,** in Playwright's Chromium 158, Firefox 159 and WebKit 27.2:
   - [`probes/in-flow-dialog.ts`](probes/in-flow-dialog.ts), output in [`checks/in-flow-dialog.txt`](checks/in-flow-dialog.txt). A dialog opened with `show()` as a flex item, a grid item, and in a sticky column of a scrolled document takes 256px, and the body the rest, on the left in RTL. As its inline size opens on the spring, no frame has a gap or an overlap between the body and the sheet, and the page can't scroll sideways. The native dialog returns focus. **Closing in CSS alone draws no frame in Firefox and WebKit.** A page's width on `::part(impl)` takes the opening's motion away. A sheet opened as the document loads takes focus, with a focus ring in Chromium. One frame's layout with a body of 400 paragraphs took 1.1 to 2.3 ms in this run.
+  - [`probes/moves-and-focus.ts`](probes/moves-and-focus.ts), output in [`checks/moves-and-focus.txt`](checks/moves-and-focus.txt), on 2026-12-26, with the layer's styles of `main`, which give it no size:
+    - an open standard sheet that is moved or taken out and put back is open in its new place in the three engines, and a later `close()` fires `close` and returns focus. The browser starts the opening's motion again, except in Chromium's `moveBefore()`;
+    - an open modal sheet is then open, not modal, with its layer hidden, so it is drawn as a standard sheet in the page's layout. Chromium's `moveBefore()` keeps it modal;
+    - the change of variant keeps the focus, the caret and the scroll position with this layer too;
+    - from the header's button, Tab reaches the scrolling text in Chromium only when the scroller is an element around the slot, and End then scrolls it. In Firefox both forms do, and in WebKit neither;
+    - in forced colors, the dialog's edge hides the browser's focus ring, and an edge that applies only without `:focus-visible` doesn't.
   - [`probes/held-exit.ts`](probes/held-exit.ts), output in [`checks/held-exit.txt`](checks/held-exit.txt). A closing that the sheet holds itself is drawn to its end in the three engines, for `close()`, Escape and a click on the scrim, and a press on the sheet's place during it reaches the page. With the dialog shown as a manual popover while it closes, the modal sheet also stays over a page element with `z-index: 10`, and its scrim fades. The change of variant in one task keeps the field's focus and caret, fires nothing at the host, and moves nothing. WebKit scrolls a focused field into view if it was scrolled out of it.
   - [`probes/closing-order.ts`](probes/closing-order.ts), output in [`checks/closing-order.txt`](checks/closing-order.txt), on 2026-12-22 after the owner's answers. It has the side sheet and the bottom sheet, each standard and modal. The three engines read the same:
     - with `held-exit.ts`'s popover, shown at the close, a closing modal sheet covers a modal dialog, a manual popover and an `auto` popover that were opened over it. With the dialog in a layer that is shown from the opening on, all three stay over it, and so does a dialog opened during the closing;
@@ -108,24 +114,26 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | # | Property (`RD-221`) | Witness |
 | --- | --- | --- |
 | S1 | **The container** (10, 11). Per variant, docked and detached: colour, elevation and shape; the rounded start corners at the right in RTL; 256px wide, 320px with the CSS property at 320px, and 400px with it at 500px. Modal: at the inline end, as tall as the window, or 16px from its edges. In a 240px window it is no wider than its place. | A spec row per variant and form, LTR and RTL. |
-| S2 | **The header, the content and the actions** (9). Each literal of [Tokens](#tokens), with and without `back`, and with nothing in the header. Long content scrolls between a header and actions that stay, never sideways, and its wheel past the end doesn't scroll the page. | A spec row per case, and a browser row with real wheel input. |
+| S2 | **The header, the content and the actions** (9). Each literal of [Tokens](#tokens), with and without `back`, and with nothing in the header. A slot that a wrapper forwards empty takes no room. Long content scrolls between a header and actions that stay, never sideways, and its wheel past the end doesn't scroll the page. | A spec row per case, and a browser row with real wheel input. |
 | S3 | **The dividers** (10). With `divider`: above the actions in both variants, only when there are actions; at the start edge of the docked standard sheet only. Colour and thickness by the tokens. | A spec row per case. |
 | S4 | **The page makes room** (4). In a flex row, in a grid with an `auto` column, and in a sticky column of a scrolled document: closed, the body has the whole layout, also with a `gap`; open, the body ends where the sheet starts, and the sheet is as tall as its layout. In RTL, the sheet is on the left. | A spec row per layout. It fails with a dialog that is positioned over the page. |
-| S5 | **The standard sheet** (4). A page button takes a real click, no scrim is drawn and `:modal` doesn't match. Escape inside it and on the page, and a real click outside it, leave it open and fire nothing. | Browser rows with real input. |
-| S6 | **The modal sheet** (5). `:modal` matches, the page can't take focus, and the scrim is `md.sys.color.scrim` at 0.32, or the page's `--md-sys-color-scrim` at 0.32 when the page sets it on the sheet. Escape and a real click on the scrim fire `cancel`, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A click on the sheet's own box doesn't close it. | A spec row on the scrim, and browser rows with real input. |
-| S7 | **Close reasons** (3). `close('ok')` and `requestClose('x')` as `mx-dialog`'s rows have them, per variant. The host fires `close` once per closing. A standard sheet that closes while focus is on the page leaves it there. | Browser rows. |
-| S8 | **The change of variant** (7), in both directions. A field of a slotted form with focus and its caret at 2, in view, in content scrolled by 120px: after the other method, the sheet is open in the other variant, focus, caret and scroll position are the same, the host has fired nothing, `returnValue` has its value, and no animation runs. With focus on the page, `showModal()` moves it into the sheet. A later close returns focus as property 7 says, and fires one `close`. | A browser row per direction and per place of focus. |
-| S9 | **Focus** (8). The initial focus per case of `RD-151` property 5, per variant. Tab reaches back, close, the content and the actions in that order. | Browser rows with real keys. |
+| S5 | **The standard sheet** (4). A page button takes a real click, no scrim is drawn and `:modal` doesn't match. Escape inside it and on the page, and a real click outside it, leave it open and fire nothing. With `pointer-events: none` that the page sets on the sheet, a real click at the sheet's place doesn't reach the sheet. | Browser rows with real input. The last one fails with `pointer-events: auto` on the dialog. |
+| S6 | **The modal sheet** (5). `:modal` matches, the page can't take focus, and the scrim is `md.sys.color.scrim` at 0.32, or the page's `--md-sys-color-scrim` at 0.32 when the page sets it on the sheet. Escape and a real click on the scrim fire `cancel`, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A click on the sheet's own box doesn't close it. With the page's `pointer-events: none` on the sheet, the dialog computes to `none`. | A spec row on the scrim, and browser rows with real input. |
+| S7 | **Close reasons** (3). `close('ok')` and `requestClose('x')` as `mx-dialog`'s rows have them, per variant. The host fires `close` once per closing. A standard sheet that closes while focus is on the page leaves it there. A `cancel` and a `close` that bubble from a slotted element leave the sheet open, and the page's listener on the host gets that event alone, with that element as its `target`. | Browser rows. |
+| S8 | **The change of variant** (7), in both directions. A field of a slotted form with focus and its caret at 2, in view, in content scrolled by 120px: after the other method, the sheet is open in the other variant, focus, caret and scroll position are the same, the host has fired nothing, `returnValue` has its value, and no animation runs, the scrim's included. With focus on the page, `showModal()` moves it into the sheet. A later close returns focus as property 7 says, and fires one `close`, also when the page calls `close()` in the same task as the change. | A browser row per direction and per place of focus. |
+| S9 | **Focus** (8). The initial focus per case of `RD-151` property 5, per variant. Of the sheet's controls, Tab reaches back, close, the content's and the actions in that order. Before the first, only the dialog itself may take focus, and before the content's, only the scroller. | Browser rows with real keys, which list each stop. |
 | S10 | **Role and name** (8). `dialog`, named by the headline, and by a host `aria-label` instead. | In Chromium's tree, the role and the name. In every engine, a row on its mechanism. |
 | S11 | **`initial`** (6). `show({ initial: true })` leaves focus where it is, and no animation runs. A later close has its motion. | A browser row. |
 | S12 | **The opening's motion** (12). In the frames of the standard sheet's opening, the sheet's start is the body's end, the sheet's end is the layout's, the content's width doesn't change, and the document never scrolls sideways. The modal sheet slides and its scrim fades. At the spring's overshoot, the docked modal sheet's container reaches the window's edge. | Browser rows that set the animations' time. |
 | S13 | **The closing's motion** (12). For `close()`, Escape and the scrim: frames are drawn between the open and the closed place; at a fixed time of the closing, the modal sheet covers a page element with `z-index: 10` and its scrim is partly faded; a real click at the sheet's place reaches the page, and nothing in the sheet takes focus. `close` has fired and focus is on the opener before the motion ends. After it, the sheet has no box. | Browser rows. They fail in Firefox and WebKit with an exit in CSS alone. |
-| S14 | **Interrupted** (12). The same method during closing continues from the drawn place. The other one opens at once. A sheet removed while it closes, and connected again, is closed with no box, and opens as before. | Browser rows. |
+| S14 | **Interrupted** (12). The same method during closing continues from the drawn place. The other one opens at once. A sheet removed while it closes, and connected again, is closed with no box, has fired `close` once, and opens as before. | Browser rows. |
 | S15 | **Reduced motion** (12). Under `reduce`, the size and the slide take no time, the fade keeps its time, and the closed sheet has no box afterwards. | A browser row. `tests/reduced-motion.browser.test.ts` lists the sheet. |
 | S16 | **`hidden`** (3). An open sheet with `hidden` isn't drawn, stays open, and shows again without it. The body has the whole layout meanwhile. | A browser row, and `tests/core/hidden.browser.test.ts`. |
-| S17 | **Forced colors** (11). A modal and a detached sheet draw a 1px `CanvasText` edge, a docked standard sheet none, and the dividers are `CanvasText`. | A spec row under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
+| S17 | **Forced colors** (11). A modal and a detached sheet draw a 1px `CanvasText` edge, a docked standard sheet none, and the dividers are `CanvasText`. While the dialog has focus from the keyboard, its outline is the browser's ring, and not the edge. | A spec row under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
 | S18 | **The order above the page** (12). A modal dialog, a manual popover and an `mx-snackbar`, each opened over the open modal sheet and overlapping it: at a fixed time of the closing, the overlap shows the thing above, and not the sheet or its scrim. The same for a dialog opened during closing. With the popover still open, `showModal()` during closing puts the sheet over it. | Browser rows that read the overlap's pixels. |
 | S19 | **An opening inside another popover's change** (5). In the `beforetoggle` of a popover that closes, `showModal()` throws `InvalidStateError`: a closed sheet stays closed, a standard one stays open as it was, and a call after the event opens the modal sheet. | A browser row. |
+| S20 | **A long text from the keyboard** (9). The sheet has a close button and one slotted text, taller than the sheet, in which nothing takes focus. Tab from the close button focuses the scroller, and End scrolls it to its end. With `tabindex="0"` on the text, Tab focuses the text, and End scrolls the content to its end. | Browser rows with real input, per variant. The first does the same with a plain scrolling `<div>` of the page that holds such a text, and is skipped where Tab doesn't stop at that one. The second runs everywhere. |
+| S21 | **A move or a removal of an open sheet** (12). **Standard:** appended to another layout, and removed and connected again a frame later, it is open, at its full width in the first frame, with no animation running, and the host has fired nothing. A later `close()` has its motion, fires one `close` and returns focus to the opener. **Modal:** in both cases it is closed, the host has fired one `close` and no `cancel`, it has no box, and `showModal()` opens it as a modal dialog. **`moveBefore()`:** the standard sheet stays open. The modal one stays open and modal when the browser keeps a plain element's layer shown through the same move, and is otherwise closed as above. | Browser rows. The last is skipped where the browser has no `moveBefore()`, as `useDialogLayer`'s row is. |
 
 **Witnesses for the implementer's report:**
 
@@ -138,9 +146,15 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - the change's native `close` forwarded to the host: S8 fails;
 - `initial` ignored: S11 fails;
 - the initial-focus step removed: S9 fails;
-- the shape's corners written for LTR alone: S1's RTL row fails.
+- the shape's corners written for LTR alone: S1's RTL row fails;
+- the slot as the scroller: S20's first row fails in Chromium;
+- the forced-colors edge on the focused dialog too: S17 fails;
+- the standard sheet closed at each disconnection, as the shared hook does at `46b437bc2`: S21's standard rows fail;
+- the opening's motion left to run after a move: S21's standard rows fail;
+- a modal sheet left open after a move: S21's modal rows fail;
+- the scrim's fade left to run at the change to the modal sheet: S8 fails.
 
-**Engines.** The closing, the initial focus and the change of variant differ between engines, so the unit asks for a feature proof. It reads Firefox's and WebKit's accessibility trees for S10 with a probe.
+**Engines.** The closing, the initial focus, the change of variant and a move differ between engines, so the unit asks for a feature proof. It runs the affected files in the three engines and reads Firefox's and WebKit's accessibility trees for S10 with a probe. The implementer runs Chromium, and the pull request's `verify` does too (`repo:RD-248`). The first witness is the one that needs Firefox and WebKit from him.
 
 ## Visual rows
 
@@ -157,10 +171,12 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | Layer | File | What |
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The sheet's package registered from its `styles/tokens.ts` |
-| spec | `tests/side-sheet/side-sheet.spec.browser.test.ts` | S1 to S4, S6's scrim, S17 |
-| browser | `tests/side-sheet/side-sheet.browser.test.ts`, `side-sheet-motion.browser.test.ts` | S2's wheel, S5 to S11, S16, S19; S12 to S15, S18 |
+| spec | `tests/side-sheet/side-sheet.spec.browser.test.ts` | S1 to S4, S6's scrim and `pointer-events`, S17 |
+| browser | `tests/side-sheet/side-sheet.browser.test.ts`, `side-sheet-motion.browser.test.ts` | S2's wheel, S5 to S11, S16, S19 to S21; S12 to S15, S18 |
+| browser | `tests/core/utils/useDialogLayer.browser.test.ts` | Its rows pass unchanged, and what the shared hook gains for the standard form has rows there |
 | visual | `tests/side-sheet/side-sheet.visual.browser.test.ts` | V1 to V5 |
-| suites that list elements | `axe` (both variants, open), `hidden`, `reduced-motion`, `traits-baseline`, `preflight-restore`, `package-entries`, `manifest-exports` | The element, as each suite lists the others |
+| suites that list elements | `axe` (both variants, open), `hidden`, `reduced-motion`, `traits-baseline`, `preflight-restore`, `package-entries`, `manifest-exports`, and `forwarded-slots` once #1138 has merged | The element, as each suite lists the others |
+| site | `packages/site/tests/rows/components.node.test.ts` | The component pages are one more, and _Show_ opens the sheet, which each of its buttons closes |
 
 ## Documentation page
 
@@ -174,6 +190,11 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - the close button, which Material requires, and naming;
 - unsaved input: the page prevents `cancel`;
 - content that reaches the sheet's edges, such as a list: a negative inline margin of 24px on the slotted element;
+- a list in the sheet lies on the sheet's color, by `--md-list-item-container-color: transparent` on its items that aren't selected. `mx-bottom-sheet`'s page has the rule, by the owner's answer of 2026-12-25, and each list in a sheet of the examples has it;
+- a long text in which nothing takes focus: the page gives it `tabindex="0"`, because the keyboard doesn't reach it in Safari's engine without it;
+- a move or a removal: a standard sheet stays open where the page puts it, and a modal one closes, fires `close` and doesn't return focus, so the page calls `close()` first. With `moveBefore()`, the modal sheet stays open where the browser keeps it above the page, as Chrome does;
+- a file input in the sheet fires a `cancel` of its own that bubbles, so the page checks the event's `target`;
+- Escape: the browser can close the modal sheet though the page prevents `cancel`, as `mx-dialog`'s page says;
 - `--md-side-sheet-container-width`, and why not a width on `::part(impl)`;
 - the actions in the order in which the page wants the focus. Material's figure focuses _Cancel_ before _Save_, which it draws first;
 - Safari before 27.3: a click on the scrim does nothing (`RD-151` property 13);
@@ -181,36 +202,56 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - **the scrim's colour:** `--md-sys-color-scrim` on the sheet changes its own scrim, and on the page every scrim. `::part(impl)::backdrop` doesn't reach the scrim. This stands beside the bullet above, as the element's two limits (`repo:RD-159` property 6);
 - what isn't built: predictive back, resizing by a drag, and a sheet at the start edge.
 
-`mx-bottom-sheet`'s page links to it where it says that a side sheet can replace it.
+`mx-bottom-sheet`'s page says _"The package has no side sheet yet."_, and links to this page in place of that sentence. The package's `README.md` lists `mx-side-sheet` under _Components_.
+
+**The site's page,** which its build and its rows ask of the unit that gives a component its first element ([`repo:RD-172`](../decisions/RD-172.md) properties 7 and 12):
+
+- `packages/site/src/components/elements.ts` gives `components/side-sheets` its element, `components-entry.ts` imports it, and `pages.ts` lists it in `OPENED_BY_SCRIPT`. The icon and the roadmap's entry are there already;
+- `content/side-sheets.ts`, the entry: a sheet with a headline, a close button and two actions, the token set `md.comp.sheet.side`, a preview of what the sheet looks like, because a closed sheet draws nothing, and notes on the role, the name, the keyboard and the close button;
+- _Show_ opens the modal sheet, because the script calls `showModal()` where an element has it. The controls have `detached` and `divider`.
 
 ## Work
 
-First, the branch merges `main` with #900's units 1 to 7, #682 and #883. Then, in `packages/material-x`:
+`main` is merged at `a07c4ddc2`. The unit is one pull request. It has four steps in this order, each committed and pushed with its own rows passing, so that a new session can take over between two of them. In `packages/material-x`:
 
-1. `src/side-sheet/`: `side-sheet.ts`, `side-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.css.ts`, `main.styles.css`), and `hooks/`.
-2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`.
-3. The rows, the visual rows and the documentation page.
-4. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
-5. `RD-221`'s status sentence, and that of `RD-159`'s amendment of 2026-12-22 for this element, once the pull request has its number.
+1. **The shared layer.** `core/utils/useDialogLayer.ts` gets what the standard form and the change of variant need ([what it lacks](#what-the-shared-layer-lacks)). `mx-bottom-sheet` doesn't change, and its rows and the hook's pass unchanged.
+2. **The element.** `src/side-sheet/`: `side-sheet.ts`, `side-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.css.ts`, `main.styles.css`), and `hooks/`. `files.json`, `package.json`'s exports through the usual build, `react.ts` and `preflight-restore.css`. The rows S1 to S21, and the suites that list elements.
+3. **What shows it:** the documentation page, the site's page with its rows, and the visual rows.
+4. **A report** in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head. Once the pull request has its number: the status sentences of `RD-221`, of `RD-159`'s amendments of 2026-12-22 and 2026-12-23 for this element, and of `RD-172`'s amendment of 2026-12-26.
 
-**What the owner's review asks of the code** (`repo:RD-203` to `repo:RD-209`, read at `ece26da81`):
+### What the shared layer lacks
+
+Read in the source at `46b437bc2`. `useDialogLayer` serves a dialog whose layer is always shown, as both of the bottom sheet's variants are, and #1097 left the rest to this unit. The modal side sheet fits it as it is. For the standard form and the change:
+
+- **It holds no closing of a dialog whose layer isn't shown.** Its observer returns there, so the standard sheet would leave at once.
+- **It closes the dialog at each disconnection where the layer isn't shown.** That is right for the modal sheet and wrong for an open standard one (S21).
+- **Its opening always shows the layer.**
+- **At the change to the modal sheet, the shared backdrop fades in,** and property 7 allows no fade.
+- **At a change, `useDialogEvents` passes on the `close` of the native dialog** that the change closes. That event comes in a later task, when the sheet is open again.
+- **A refused opening must leave an open standard sheet as it was** (S19). So the layer is shown before the open dialog is touched.
+- **`:modal` and `[open]` stop matching at the close.** The two variants have different places, so the variant has to outlast both until the closing has been drawn.
+
+One mechanism ends every closing, for both sheets (Q2). Whether that is the hook with a second form or a part that two hooks share is the implementer's.
+
+**What the owner's review asks of the code** (`repo:RD-203` to `repo:RD-209`, on `main` with their amendments):
 
 - the closing, the variant with its change, and what the dialog's events do for the host are hooks in `side-sheet/hooks/`, each with its state (`RD-205`). The constructor finds the elements and connects them;
-- what `mx-dialog`, `mx-bottom-sheet` and this sheet share, such as the initial focus, the host's `cancel` and `close` and the scrim's literal, is in `core/utils/` once (`RD-205` property 4). The layer and the held closing are one mechanism for both sheets (Q2). `mx-bottom-sheet` comes first and has it, so this unit uses it from there;
+- what `mx-dialog`, `mx-bottom-sheet` and this sheet share, such as the initial focus, the host's `cancel` and `close` and the scrim's literal, is in `core/utils/` once (`RD-205` property 4). #1097 put them there: `focusDialog`, `useDialogEvents`, `useDialogLayer`, and the layer's styles with the scrim's literal in `core/styles/dialog-layer/`. The layer and the held closing are one mechanism for both sheets (Q2);
 - the host's `aria-label` is followed through `observedAttributes` (`RD-207`), and the constructor assigns each element to its private field, with no second name (`RD-206`);
-- the sheet has no parent and no children of the package, so it has no `ChildContext` (`RD-204`). Its root doesn't delegate focus, so it has no `focus-visible` state (`RD-203`).
+- the sheet has no parent and no children of the package, so it has no `ChildContext` (`RD-204`). Its root doesn't delegate focus, so it has no `focus-visible` state (`RD-203`);
+- the sheet's styles have no media query of the window's width. WebKit and Firefox can keep its old result for a shadow tree that wasn't in the page (`RD-197` property 11), and percentages are enough here.
 
 How the template lays out the header, how the sheet holds its closing within property 12, and how it opens without moving focus are the implementer's. The probes' code is an example, and not the source to copy.
 
 ## Size
 
-No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `side-sheet/side-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and added 1139 B to `complete` (`RD-197`'s plan). This sheet has its mechanism and adds the closing and the change of variant, so an entry of 4 to 5 KB is an estimate and not a reading. An entry above 5 KB, or a sheet that adds more than 1.5 KB to `complete`, returns to the architect with the composition of the entry.
+No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `side-sheet/side-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and added 1139 B to `complete` (`RD-197`'s plan). `mx-bottom-sheet` is 6312 B, of which about 2.1 KB is drag's kernel, and `complete` was 59396 B with it (#1097). This sheet has the dialog's slots, the layer that the bottom sheet brought and the change of variant, so an entry of 4 to 5 KB is an estimate and not a reading. An entry above 5 KB, or a sheet that adds more than 1.5 KB to `complete`, returns to the architect with the composition of the entry.
 
 ## Stopping boundary
 
 The implementer stops and returns to the architect if any of these happen:
 
-- a row needs an engine condition, other than S10's Chromium tree row and S17 in WebKit;
+- a row needs an engine condition, other than S10's Chromium tree row, S17 in WebKit and the two rows that a plain element of the page decides, S20's first and S21's on `moveBefore()`;
 - the closing can't be drawn to its end for one of the ways of closing, the modal sheet can't stay above the page while it closes, or what was opened above it can't stay above it;
 - the change of variant loses focus or the caret, or shows a frame without the sheet;
 - the shared code would change what `mx-dialog` or `mx-bottom-sheet` does;
@@ -261,9 +302,56 @@ He gave them with Mx Architect Explainer, and the coordinator relayed them, on t
 
 **What the plan said between the two answers.** The status ended _"with the owner's answers to Q1, Q2 and Q3, and one question open to him, Q4."_, _What comes next_ began _"the owner answers Q4, and the architect records the answer."_, and the questions' lead ended _"Q4 is open."_ S6 didn't name the page's colour, and its witness and the documentation's bullet on the scrim's colour didn't exist.
 
+## What `main` changed by 2026-12-26
+
+By the architect, on the coordinator's task, with `main` at `a07c4ddc2` merged into this branch. The merge had no conflict. Each property, trap and row was read against what had merged. Where a row says _nothing_, it asks nothing of the sheet.
+
+| What merged | For the sheet |
+| --- | --- |
+| The bottom sheets (#1097), `RD-197` with its amendments of 2026-12-23 to 25 | `RD-221` properties 3, 8, 9, 11 and 12, and S5, S6, S7, S9, S17, S20 and S21. The amendments on the drag, the handle and the heights ask nothing |
+| `useDialogLayer`, `useDialogEvents`, `focusDialog` and the layer's styles | The modal sheet uses them as they are. The standard form and the change of variant need [more](#what-the-shared-layer-lacks) |
+| [`RD-159`](../decisions/RD-159.md) property 6 with its bullet on the press | `RD-221` property 2, S5 and S6 |
+| The owner's review (#900): `RD-203` to `RD-209`, `RD-230` | [Work](#work), whose rules on the code stand. `RD-207`'s implementation asks nothing more: `aria-label` goes through `observedAttributes`, as planned |
+| [`RD-226`](../decisions/RD-226.md) and [`RD-228`](../decisions/RD-228.md) | The sheet stays a native container, and its open state is its own. Properties 2 and 3 name them |
+| [`RD-248`](../decisions/RD-248.md), the engines | The paragraph _Engines_ after the witnesses. The feature proof stays |
+| The site's component pages ([`RD-172`](../decisions/RD-172.md)) | **Work that the plan missed,** as the bottom sheets' did: [the site's page](#documentation-page) and `RD-172`'s amendment |
+| The owner's answer on a list's fill in a sheet (2026-12-25) | One bullet of the [documentation page](#documentation-page) |
+| American spelling (#1085) | What the unit writes. The older text of this plan and of `RD-221` stays |
+| Material's page and the token set | Nothing: neither changed since the plan |
+
+### The two findings on `mx-dialog`
+
+The side sheet never has either fault, and this unit repairs neither in `mx-dialog`, whose findings stay open.
+
+- **#1051, the keyboard can't scroll a long text.** The scroller is an element around the slot, so Tab reaches it in Chrome as in Firefox, and End scrolls it. For Safari's engine, the documentation gives the page's `tabindex="0"`. It is the bottom sheet's answer. Property 9 and S20.
+- **#1052, forced colors hide the focus ring.** The edge of a modal or a detached sheet gives way to the ring while the dialog has the keyboard's focus. It is the bottom sheet's answer. Property 11 and S17. A docked standard sheet has no edge that could hide the ring.
+
+### The open pull requests
+
+Production can start on `main` now. The first version waited for #900 and #682, which are merged, and for #883.
+
+| Pull request | For this unit |
+| --- | --- |
+| #1157, `mx-fab-menu` | No wait. The sheet uses nothing of it: its shared hooks close a menu on Tab and on an item's click. Both units add to the same lists, such as `files.json`, `react.ts`, the suites that list elements and the site's rows. Whichever merges second merges `main` and adds its lines |
+| #1150, a moved `mx-dialog` | No wait, and no shared file. Its `useCloseOnRemoval` is for a dialog without a layer. The modal sheet closes through `useDialogLayer` |
+| #1138, `hasSlottedContent` | No wait. The sheet marks its slots through the shared helper that this pull request repairs, and gets the repair with it. Its row file lists every element that marks its slots, so the unit that merges second adds the sheet there |
+| #944, `mx-dialog` in the layer, which has no pull request yet | It would change `useDialogLayer` too. The two aren't built at the same time |
+
+The date pickers (#936) and this unit change no common file but the package's lists and, through #944, `useDialogLayer`.
+
+### Texts for the project's documents
+
+A documentation unit of its own brings these to `main` after this unit's merge, after or with the bottom sheets' [texts](../bottom-sheets-1/bottom-sheets-plan.md#texts-for-the-projects-documents):
+
+- **`architecture.md` §Components:** `mx-side-sheet` in the list of native containers and among the components that open a surface, with `RD-221` property 3; _"side sheets"_ in the list of what the package contains; and at the layer, that a standard side sheet leaves it hidden, as `display: contents`, and is a box of the page's layout.
+- **`accessibility.md`,** a section _Side sheet_. _Fulfilled:_ the role `dialog` in both variants, named by the headline or the host's `aria-label`; the initial focus and its return, and focus and caret that stay through a change of variant; the inert page behind the modal sheet; nothing of a closing sheet in the accessibility tree; reduced motion and forced colors. _Missing, `[Docs]`:_ the page gives the sheet its close button and a name, focuses something itself when a sheet closes that was open from the load, gives a long text `tabindex="0"`, and closes a modal sheet before it removes it.
+
+**What the plan said before 2026-12-26.** _What comes next_ and _Work_ waited for #900's units 1 to 7, #682 and #883. Properties S20 and S21, six witnesses, the site's page, [what the shared layer lacks](#what-the-shared-layer-lacks) and this section didn't exist. S14 had the removal of a closing sheet alone, S9 named no stops of the browser's own, and _Engines_ didn't name `RD-248`. _Work_ was a list of five without steps.
+
 ## Not read
 
 - The videos, which have no alt text, and Material's motion for side sheets, which the copy doesn't state.
+- `useDialogLayer` itself with a side sheet, in an engine. The probe of 2026-12-26 has its styles, and what the hook lacks is read from its source.
 - Safari itself, and a tablet's rotation. The change of variant was read in one window size, by calling the methods.
 - The accessibility trees, for either variant and during closing.
 - The motion of a detached standard sheet, whose margins open with it.
