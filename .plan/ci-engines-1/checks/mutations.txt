@@ -85,8 +85,9 @@ a job without a check counts as skipped: 4 failed
     .scripts/coordinator/coordinator.node.test.ts:1284 > coordinator.sh status > should give the mode of a run without Firefox and WebKit
     .scripts/coordinator/coordinator.node.test.ts:1308 > coordinator.sh status > should read the newest run of verify, and no other workflow's jobs
 
-The two that survived in the feature proof (proof-1), made again on 2026-12-26
-with the rows added for them, and the same tests of .scripts/checks/.
+The two that survived in the feature proof, which is proof-1 in
+.plan/reviews/ci-engines-1/feature-proof-claude.md. They were made again on
+2026-12-26 with the rows added for them, and the same tests of .scripts/checks/.
 
 property 4's paths are read before [noci]: 1 failed
     .scripts/checks/ci-scope.node.test.ts:467 > decide > should reduce a marked pull request that also changes an engine path
