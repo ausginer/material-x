@@ -1,0 +1,113 @@
+// Run beside the lib.ts of .plan/reviews/trait-links-1/probes, whose function td takes the platform of tsdown as a third argument here, in place of neutral.
+
+import { app, attempt, builtTrait, component, createServer, dirOf, EXT, named, pj, put, rd, short, td, types, viteTraitsPlugin, which, type Files } from './lib.ts';
+import { rm, writeFile, readFile, cp } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { build as vite } from 'vite';
+import { join } from 'node:path';
+const dirs: string[] = [];
+const MAIN = "import { Named } from 'pkg';\nimport { C } from './component.ts';\nconst c = new C();\nconsole.log(JSON.stringify([c.hi(), C.names, c instanceof Named]));\n";
+const base: Files = { 'package.json': '{"name":"project","type":"module"}', 'main.ts': MAIN };
+const mk = async (files: Files, links: Files = {}) => { const d = await dirOf(); dirs.push(d); await put(d, { ...base, ...files }, links); return d; };
+const DEP_X = { '.': { types: './index.d.ts', default: './index.js' }, './named.js': { types: './named.d.ts', default: './named.js' }, './helper.js': './helper.js' };
+const helperNamed = await builtTrait(named("import { help } from './helper.js';", 'help()', 'v'));
+const dep = (d: string, v: string, ex: any = DEP_X): Files => ({ [d + '/package.json']: pj('dep', ex), [d + '/index.js']: "export { Named } from './named.js';\nexport { help } from './helper.js';\n", [d + '/index.d.ts']: "import type { Named } from './named.js';\nexport { Named } from './named.js';\nexport declare const help: () => string;\nexport type DepList = readonly [typeof Named];\n", [d + '/helper.js']: "globalThis.LOADS = (globalThis.LOADS ?? 0) + 1;\nexport const help = () => '" + v + ":' + globalThis.LOADS;\n", [d + '/named.js']: helperNamed, [d + '/named.d.ts']: types() });
+const ownJs = await builtTrait(named("import { help } from 'dep';", 'help()', 'own'));
+const pkgOwn = (d: string): Files => ({ [d + '/package.json']: pj('pkg', undefined, { dependencies: { dep: '1' } }), [d + '/index.js']: ownJs, [d + '/index.d.ts']: types() });
+const pkgList = (d: string, n = 'pkg'): Files => ({ [d + '/package.json']: pj(n, undefined, { dependencies: { dep: '1' } }), [d + '/index.js']: "export { Named } from 'dep';\n", [d + '/index.d.ts']: "import type { Named } from 'dep/named.js';\nexport { Named } from 'dep';\nexport type List = readonly [typeof Named];\n" });
+const C_OWN = component("import type { Named } from 'pkg';", '[typeof Named]');
+const C_LIST = component("import type { List } from 'pkg';", 'List');
+const only = new RegExp(process.argv[3] ?? '.');
+const sec = async (n: string, f: () => Promise<void>) => { if (only.test(n)) { console.log('##', n); await f(); } };
+
+
+const ENTRY = "import { Named } from 'pkg';\nimport { C } from './component.ts';\nconst c = new C();\nexport const result = [c.hi(), C.names, c instanceof Named, new Named().hi()];\n";
+const text = (e: any, d: string) => String(e?.message ?? e).replace(/\x1b\[[0-9;]*m/g, '').replaceAll(d, '<dir>').split('\n').filter((l) => l.trim()).slice(0, 3).join(' / ').slice(0, 330);
+const say = (...x: unknown[]) => console.log('[' + which + ']', ...x);
+const serverRun = async (d: string, ssr: any, more: any = {}) => {
+  (globalThis as any).LOADS = 0;
+  const s = await createServer({ root: d, configFile: false, logLevel: 'silent', plugins: [...(more.plugins ?? []), ...(more.plain ? [] : [viteTraitsPlugin()])], ssr, server: { middlewareMode: true, ws: false }, appType: 'custom' });
+  try { const m = await s.ssrLoadModule('/entry.ts'); return JSON.stringify((m as any).result) + ' loads ' + (globalThis as any).LOADS; } catch (e) { return 'ERR ' + text(e, d); } finally { await s.close(); }
+};
+const ONE = dep('node_modules/dep', 'v');
+const TWO = { ...dep('node_modules/dep', 'v1'), ...dep('node_modules/pkg/node_modules/dep', 'v2') };
+
+// Two values: what the component runs, and what the trait's own class runs.
+const PAIR = "import { Named } from 'WHERE';\nimport { C } from './component.ts';\nconst c = new C();\n";
+const ENT = (w: string) => PAIR.replace('WHERE', w) + "export const result = [c.hi(), new Named().hi(), c instanceof Named];\n";
+// An application build deletes the members of the trait's own class, so only a library reads both.
+const MN = (w: string) => PAIR.replace('WHERE', w) + "console.log(JSON.stringify([c.hi(), c instanceof Named]));\n";
+const ML = (w: string) => PAIR.replace('WHERE', w) + "console.log(JSON.stringify([c.hi(), new Named().hi(), c instanceof Named]));\n";
+const page = async (d: string, plugins: any[], more: any = {}) => {
+  const s = await createServer({ root: d, configFile: false, logLevel: 'silent', plugins: [...plugins, viteTraitsPlugin()], server: { middlewareMode: true, ws: false }, ...more });
+  try {
+    await s.transformRequest('/main.ts');
+    const t = await s.transformRequest('/component.ts');
+    const all = [...t!.code.matchAll(/from "([^"]+)"/g)].map((x) => x[1]!).filter((x) => !x.includes('composition'));
+    const out: string[] = [];
+    for (const u of new Set(all)) { const got = await s.transformRequest(u.replace(/^\/@id\/__x00__/, '\0').replace(/^\/@id\//, '')).then((x) => /virtual[a-z ]*|the file/.exec(x?.code ?? '')?.[0] ?? '-', () => 'ERR'); out.push(u.replaceAll(d, '<dir>') + ' = ' + got); }
+    const o = (s.environments.client as any).depsOptimizer?.metadata;
+    return out.join(', ') + ' | entries ' + Object.keys({ ...o?.optimized, ...o?.discovered }).map((x) => x.replaceAll(d, '<dir>')).join(',');
+  } catch (e) { return 'ERR ' + text(e, d); } finally { await s.close(); }
+};
+
+await sec('X1 a plugin of the project gives a virtual module', async () => {
+  const gen = (spec: string, id: (d: string, importer: string) => string, code = "export const t = 'virtual';") => (d: string) => ({ name: 'v', enforce: 'pre' as const, resolveId: (s: string, i: string) => (s === spec ? id(d, i) : null), load: (l: string) => (l === '\0by component' ? "export const t = 'virtual of the component';" : l === '\0by trait' ? "export const t = 'virtual of the trait';" : /(__t|\0t|virt\/t|real\.js\?x$)/.test(l) ? code : null) });
+  for (const [n, spec, plugin] of [
+    ['null byte', 'virtual:t', gen('virtual:t', () => '\0t')],
+    ['in place of an installed package', 'dep', gen('dep', () => '\0t')],
+    ['an absolute id', 'virtual:t', gen('virtual:t', () => '/__t.js')],
+    ['an absolute id, in place of a package', 'dep', gen('dep', () => '/__t.js')],
+    ['an id in node_modules', 'virtual:t', gen('virtual:t', (d) => d + '/node_modules/virt/t.js')],
+    ['a file with a query', 'virtual:t', gen('virtual:t', (d) => d + '/real.js?x')],
+    ['a file of a package with a query', 'virtual:t', gen('virtual:t', (d) => d + '/node_modules/dep/real.js?x')],
+    ['by the importer', 'virtual:t', gen('virtual:t', (_d, i) => (i.includes('component') ? '\0by component' : '\0by trait'))],
+    ['relative, null byte', './gen.js', gen('./gen.js', () => '\0t')],
+    ['relative, absolute id', './gen.js', gen('./gen.js', () => '/__t.js')],
+  ] as const)
+  for (const where of ['project', 'pkg']) {
+    const src = named("import { t } from '" + spec + "';", 't', 'own');
+    const files: Files = where === 'project'
+      ? { 'sub/named.ts': src, 'component.ts': component("import type { Named } from './sub/named.ts';", '[typeof Named]'), 'entry.ts': ENT('./sub/named.ts'), 'main.ts': MN('./sub/named.ts') }
+      : { 'node_modules/pkg/package.json': pj('pkg'), 'node_modules/pkg/index.js': await builtTrait(src), 'node_modules/pkg/index.d.ts': types(), 'component.ts': C_OWN, 'entry.ts': ENT('pkg'), 'main.ts': MN('pkg') };
+    const d = await mk({ ...files, 'real.js': "export const t = 'the file';\n", 'node_modules/dep/package.json': pj('dep'), 'node_modules/dep/index.js': "export const t = 'the file';\n", 'node_modules/dep/real.js': "export const t = 'the file';\n" });
+    const p = plugin(d);
+    await attempt([n, where, 'app'].join(', '), d, () => app(d, { plugins: [p] }));
+    say(n, where, 'page', await page(d, [p], where === 'pkg' ? { optimizeDeps: { exclude: ['pkg'] } } : {}));
+    say(n, where, 'runner', await serverRun(d, where === 'pkg' ? { noExternal: ['pkg'] } : undefined, { plugins: [p] }));
+  }
+});
+
+await sec('X2 a package with the name of a built-in', async () => {
+  const at = (d: string, v: string): Files => ({ [d + '/package.json']: JSON.stringify({ name: 'path', version: '1.0.0', main: './index.js', type: 'module' }), [d + '/index.js']: "export const basename = () => '" + v + "';\n" });
+  for (const spec of ['path', 'node:path'])
+  for (const [lay, extra] of [['none installed', {}], ['one version', at('node_modules/path', 'v')], ['two versions', { ...at('node_modules/path', 'v1'), ...at('node_modules/pkg/node_modules/path', 'v2') }], ['out of reach', at('node_modules/pkg/node_modules/path', 'v2')]] as const) {
+    if (spec === 'node:path' && lay !== 'two versions') continue;
+    const fresh = async () => await mk({ 'node_modules/pkg/package.json': pj('pkg'), 'node_modules/pkg/index.js': await builtTrait(named("import { basename } from '" + spec + "';", "basename('/a/built-in')", 'own')), 'node_modules/pkg/index.d.ts': types(), 'component.ts': C_OWN, 'entry.ts': ENT('pkg'), 'main.ts': MN('pkg'), ...extra });
+    const P = /^(node:)?path$/;
+    for (const [how, f] of [
+      ['rolldown, pkg bundled', (d: string) => rd(d, [...EXT, P])],
+      ['rolldown, pkg external', (d: string) => rd(d, [...EXT, P, /^pkg$/])],
+      ['tsdown, its default platform', (d: string) => td(d, { alwaysBundle: [/^pkg$/] }, 'node')],
+    ] as const) {
+      const d = await fresh();
+      await writeFile(join(d, 'main.ts'), ML('pkg'));
+      await attempt([spec, lay, how].join(', '), d, () => f(d));
+      const lib = await readFile(join(d, 'out/main.js'), 'utf8').catch(() => null);
+      if (lib && spec === 'path') { await writeFile(join(d, 'lib.js'), lib.replace('new Named().hi()', '0')); await writeFile(join(d, 'main.ts'), "import './lib.js';\n"); await attempt('    then in an application', d, () => app(d)); }
+    }
+    for (const [how, more] of [['vite app', {}], ['vite ssr build', { ssr: true }]] as const) { const d = await fresh(); await attempt([spec, lay, how].join(', '), d, () => app(d, more)); }
+    for (const [how, ssr] of [['runner', undefined], ['runner, noExternal pkg', { noExternal: ['pkg'] }], ['runner, noExternal true', { noExternal: true }], ['runner, discovery', { optimizeDeps: { noDiscovery: false } }]] as const) { const d = await fresh(); say(spec, lay, how, await serverRun(d, ssr)); }
+  }
+});
+
+await sec('X3 the first start of the runner, with include', async () => {
+  for (const [lay, extra, include] of [['one version', ONE, ['pkg', 'dep/named.js']], ['two versions', TWO, ['pkg', 'pkg > dep/named.js']], ['one version, only pkg', ONE, ['pkg']]] as const) {
+    const e = await mk({ ...pkgList('node_modules/pkg'), ...extra, 'component.ts': C_LIST, 'entry.ts': ENTRY });
+    const s = await createServer({ root: e, configFile: false, logLevel: 'silent', plugins: [viteTraitsPlugin()], ssr: { noExternal: true, optimizeDeps: { noDiscovery: false, include: [...include] } } as any, server: { middlewareMode: true, ws: false }, appType: 'custom' });
+    for (const ask of [1, 2]) { try { say(lay, include.join(' and '), 'request', ask, JSON.stringify((await s.ssrLoadModule('/entry.ts') as any).result)); } catch (x) { say(lay, include.join(' and '), 'request', ask, 'ERR', text(x, e).slice(0, 60)); } await new Promise((r) => setTimeout(r, 400)); }
+    await s.close();
+  }
+});
+for (const d of dirs) await rm(d, { recursive: true, force: true });
+process.exit(0);

@@ -61,3 +61,76 @@ I ran the reviewer's forms again, and added sections K to N to them ([probe](pro
 6. Bring the report and the pull request's description up to date. The first limit in both no longer holds.
 
 **The recheck** then reads the module runner, the forms without a file, and the new rows. Nothing here waits for the owner.
+
+# Rulings on the recheck
+
+**By the architect, 2026-12-26,** on `reviewer-5` and `reviewer-6` of the [recheck](../reviews/trait-links-1/feature-proof-claude.md) at `7be53503c`, and on two points that I ruled on 2026-12-25 after revision 3. They bring #1003 to revision 4. No decision changes, and nothing waits for the owner.
+
+I read each form at `c491047ec` and `7be53503c` ([probe](probes/modules-forms.ts.txt), [readings](checks/modules.txt)). A [provisional change](probes/modules.diff.txt) shows that the rulings hold together. With it, 1088 of the plugin's 1089 rows pass, and the last one is the row that `reviewer-6`'s ruling reverses. One type check in `declarations.node.test.ts` failed once, while probes ran beside it, and passed twice alone. It isn't the code to write.
+
+## reviewer-5: the specifier stays when it gives the component the same module
+
+**Accepted, tier A.** A valid component builds and isn't served, and `main` serves it.
+
+**One rule replaces revision 3's two exceptions.** They asked whether the specifier gives the component a file, and the plugin asked that of a resolver that doesn't know the project's plugins. The question that matters is whether both modules get the same thing. It has one answer for a build, a page and the module runner, and the id's form doesn't matter.
+
+**It covers more than the finding's two forms:**
+
+| A plugin gives the specifier | `c491047ec` | `7be53503c` |
+| --- | --- | --- |
+| `\0dep`, and `dep` is installed | served | `trait-unresolved` |
+| an absolute path where no file is | served | _"Failed to resolve import"_ on a page |
+| a file's path with a query of the plugin's | served | **the file without the plugin's text, with no message,** on a page and in the module runner |
+| one module for the trait and another for the component | the component's, with no message | the same |
+
+The third is the worst, because it is silent and the unit causes it. It is the same for a file inside `node_modules`.
+
+- **A name of the package's own `imports`** keeps its exception. When neither module gets anything for it, the two results are equal and the name still means two things.
+- **A relative import of a module that isn't on disk** can't keep its specifier in another directory. It fails with `trait-unresolved`, as on `main`.
+- **In the module runner, the trait's module gets what Node loads** for a package that is external. So a plugin's module in place of an installed `dep` isn't used there, and the component gets the installed one too.
+
+**Vite can answer without registering anything.** The plugin container of the environment resolves with the project's plugins, and its option `scan` leaves the optimizer out, as Vite's own scanner does. The provisional change uses it, and the row that an unused `dep` isn't registered passes. The implementer can choose another way.
+
+## reviewer-6: the name is the package, unless a server runs the output
+
+**Accepted, tier A.** The contract didn't say which one it is, so this is property 8.
+
+| Who runs the output | `events`, left out of the bundle | Why |
+| --- | --- | --- |
+| Vite's build for a server, and the dev server's module runner | the built-in | Vite and Node give the built-in there, whatever is installed |
+| Any other build | the package, when one is installed for the trait's module | an application for a browser takes the package |
+
+- **An error for every build was rejected.** An application on a server would stop building when `pkg` depends on `events` and the project doesn't, which is ordinary in a strict layout. It runs correctly on `main`.
+- **The built-in for every build was rejected.** This is the unit's present choice. A library for browsers mixes two versions with no message, or its application gets an empty module and fails when it runs.
+- **`platform` was rejected as the sign.** `tsdown` builds for Node unless the project says otherwise, so a library for browsers can have that value without a decision.
+
+**Given up:** a library that only Node runs fails when it and `pkg` have two copies of such a package. The error is clear, and the library builds when it depends on the package in `pkg`'s version. I know of no such library.
+
+**The unit's row** _"should give the component the built-in when the project and pkg have two copies of a package of its name"_ states the opposite, so it changes.
+
+## A pattern of `exports`, in the module runner
+
+**A specifier that only a pattern gives counts there** ([probe](probes/pattern-forms.ts.txt), [readings](checks/pattern.txt)). Without it, a package with `"./*"` in its `exports` and one version gets a second instance, although a specifier gives the file. This is property 7's own case.
+
+**In a build nothing changes.** There a pattern is still an error for an external package. Three rows of #995 state it, and they fail when a pattern counts everywhere.
+
+## The optimizer's entry before the path, and the first start
+
+**The order stays.** With `ssr.noExternal` and the optimizer's discovery, the entry gives one instance of another version from the second start on. The path gives two on every start.
+
+**The failed requests on the first start are allowed.** The reviewer is right that they are more than a reload.
+
+- They need two settings that aren't Vite's defaults, and `main` has them with one version.
+- The cause is Vite's: a request of `ssrLoadModule` finds a module that the optimizer doesn't have yet, and the server doesn't recover.
+- **The remedy works on the first request:** `ssr.optimizeDeps.include` with `dep/named.js`, or with `pkg > dep/named.js` for `pkg`'s own version (section X3).
+
+## What is left for the implementer
+
+1. Repair `reviewer-5` and `reviewer-6` to properties 1 and 8 of #1003 r4, and the pattern to property 7, with their witnesses.
+2. Change the unit's row about two copies of a package with a built-in's name.
+3. Show that each new row fails without its repair, or with its mutation.
+4. Compare the built files of `core` and `material-x` again, for property 5.
+5. Bring [the text for `trait-flattener-plugin.md`](trait-flattener-plugin-text.md) up to date: item 1 for the one rule, item 2, whose last sentence says that a built-in stays one, and item 3 for the pattern, for the first start with its remedy, and for the built-in where a server runs the modules.
+6. Bring the report and the pull request's description up to date. Both list the pattern as a limit, and both describe the two exceptions.
+
+**The recheck** then reads the forms of a plugin's module, property 8 and the pattern.
