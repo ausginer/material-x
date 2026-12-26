@@ -2370,6 +2370,112 @@ describe('useRovingTabindex', () => {
       expectTabStop(items, items[1]);
     });
 
+    describe("passed on by a page's own element", () => {
+      /**
+       * A host in the shadow tree of a page's element, around two containers
+       * there. A slot in the first passes the page's items on.
+       */
+      async function mountForwarded(mode: ShadowRootMode = 'open') {
+        const element = createHost({
+          roving: { getAxis: () => 'vertical', isItem: isButton, nested: true },
+        });
+        const containers = [
+          document.createElement('div'),
+          document.createElement('div'),
+        ];
+        const items = createButtons(2);
+        const [own] = createButtons(1);
+        const page = document.createElement('div');
+
+        containers[0]!.append(document.createElement('slot'));
+        containers[1]!.append(own!);
+        element.append(...containers);
+        page.append(...items);
+        document.body.append(page);
+        page.attachShadow({ mode }).append(element);
+        await nextFrame();
+
+        return { page, containers, items: [...items, own!] };
+      }
+
+      it('should be in the group in place of the slot', async () => {
+        const { items } = await mountForwarded();
+
+        items[1]!.focus();
+        await userEvent.setup().keyboard('{ArrowDown}');
+
+        expect(items[2]!.matches(':focus')).toBe(true);
+      });
+
+      it.each(['open', 'closed'] as const)(
+        'should have one tab stop in an %s shadow root',
+        async (mode) => {
+          const { items } = await mountForwarded(mode);
+
+          expectTabStop(items, items[0]);
+        },
+      );
+
+      it('should follow an item that the page adds and removes', async () => {
+        const { page, items } = await mountForwarded();
+        const [added] = createButtons(1);
+
+        page.prepend(added!);
+        await nextFrame();
+        expectTabStop([added!, ...items], added);
+
+        added!.remove();
+        await nextFrame();
+        expectTabStop(items, items[0]);
+      });
+
+      it('should follow a disabled attribute', async () => {
+        const { items } = await mountForwarded();
+
+        items[0]!.disabled = true;
+        await nextFrame();
+
+        expectTabStop(items, items[1]);
+      });
+
+      it('should be out of the tab stop while the container of the slot is hidden', async () => {
+        const { containers, items } = await mountForwarded();
+
+        containers[0]!.hidden = true;
+        await nextFrame();
+
+        expectTabStop(items, items[2]);
+      });
+
+      it.each(['open', 'closed'] as const)(
+        'should have a tab stop when the page shows the %s element after it was built hidden',
+        async (mode) => {
+          document.body.hidden = true;
+          onTestFinished(() => {
+            document.body.hidden = false;
+          });
+          const { items } = await mountForwarded(mode);
+
+          document.body.hidden = false;
+          await nextFrame();
+
+          expectTabStop(items, items[0]);
+        },
+      );
+    });
+
+    it('should leave a slot outside any shadow tree an element like any other', async () => {
+      const { containers } = await mountNested();
+      const slot = document.createElement('slot');
+      const [added] = createButtons(1);
+
+      slot.append(added!);
+      containers[0]!.prepend(slot);
+      await nextFrame();
+
+      expectTabStop([added!], added);
+    });
+
     it('should manage a nested item defined after the host is connected', async () => {
       class LateItem extends HTMLElement {}
       const name = nameCE();

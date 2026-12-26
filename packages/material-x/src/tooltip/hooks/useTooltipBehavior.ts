@@ -1,3 +1,4 @@
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 import { descriptionContext } from '../../core/utils/descriptionContext.ts';
 import { useChildren } from '../../core/utils/useChildren.ts';
@@ -102,6 +103,8 @@ export function useTooltipBehavior(
   isPersistent: () => boolean = () => false,
 ): TooltipControl {
   let anchor: HTMLElement | undefined;
+  // The elements of the text slots, in order.
+  let text: readonly Element[] = [];
   // The anchor, unless it takes the text as a value: the element on which the
   // tooltip writes its list.
   let described: HTMLElement | undefined;
@@ -210,17 +213,15 @@ export function useTooltipBehavior(
 
   // The anchor is the default slot's first element. One that takes the text as
   // a value can be defined after the tooltip wrote the list on its host, and
-  // the list is then removed. The text is read here too, because the insertion
-  // of a tooltip that was built earlier with an empty forwarded slot changes it
-  // without a `slotchange`.
+  // the list is then removed.
   const describe = () => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     anchor = anchorSlot.assignedElements({ flatten: true })[0] as
       | HTMLElement
       | undefined;
-    const text = textSlots
-      .flatMap((slot) => slot.assignedElements({ flatten: true }))
-      .filter((element) => anchor && canDescribe(anchor, element));
+    const list = text.filter(
+      (element) => anchor && canDescribe(anchor, element),
+    );
     const next = anchor && descriptionContext.has(anchor) ? undefined : anchor;
 
     // A write since the tooltip's own is the page's.
@@ -248,7 +249,7 @@ export function useTooltipBehavior(
 
     if (described) {
       if (written || !hasPageDescription(described)) {
-        written = text.length ? text : undefined;
+        written = list.length ? list : undefined;
         described.ariaDescribedByElements = written ?? null;
       }
 
@@ -257,7 +258,7 @@ export function useTooltipBehavior(
     }
 
     for (const child of children.get()) {
-      children.giveTo(child, { description: child === anchor ? text : [] });
+      children.giveTo(child, { description: child === anchor ? list : [] });
     }
   };
 
@@ -275,6 +276,23 @@ export function useTooltipBehavior(
     describe();
   });
 
+  const readText = () => {
+    text = textSlots.flatMap((slot) =>
+      slot.assignedElements({ flatten: true }),
+    );
+  };
+
+  // The insertion of a tooltip that was built earlier with a forwarded slot can
+  // change the text without a `slotchange`. A text that hasn't been read has its
+  // `slotchange` still to come, and the anchor may not be defined before it: the
+  // tooltip would write on an anchor that takes the text as a value. The read
+  // comes before the one below, which describes the anchor.
+  useConnected(host, () => {
+    if (text.length) {
+      readText();
+    }
+  });
+
   // The read of the default slot runs `describe` at each change of the slot
   // and at each connection of the tooltip.
   const children = useChildren(host, anchorSlot, descriptionContext, {
@@ -290,7 +308,10 @@ export function useTooltipBehavior(
   };
 
   for (const slot of textSlots) {
-    slot.addEventListener('slotchange', describe);
+    slot.addEventListener('slotchange', () => {
+      readText();
+      describe();
+    });
   }
 
   use(host, {

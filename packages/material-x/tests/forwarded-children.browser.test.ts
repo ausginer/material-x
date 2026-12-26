@@ -1,0 +1,712 @@
+/**
+ * `repo:RD-126` properties 2 and 9, `repo:RD-116` property 1 and
+ * `repo:RD-146` property 7: a component's children, and the parts and texts of
+ * an item, include what a page's own element passes on through a slot of its own
+ * (#1142). A row that names the content runs once with the component's own.
+ */
+import { describe, expect, it, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../src/badge/badge.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list.ts';
+import type { ReorderEvent } from '../src/list/ReorderEvent.ts';
+import '../src/list/sortable-list.ts';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import { nextFrame } from './browser.ts';
+import {
+  CONTENT,
+  createWrapper,
+  mount,
+  mountBuiltBefore,
+  type Mounted,
+} from './wrapper.fixtures.ts';
+
+const OPTIONS =
+  '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option>';
+const TABS =
+  '<mx-tab selected>A</mx-tab><mx-tab>B</mx-tab><mx-tab-panel slot="panel">Panel A</mx-tab-panel><mx-tab-panel slot="panel">Panel B</mx-tab-panel>';
+const TAB_SLOTS = '<slot></slot><slot name="panel" slot="panel"></slot>';
+const RESULTS =
+  '<mx-list-button-item>1</mx-list-button-item><mx-list-button-item>2</mx-list-button-item>';
+
+const renderSelect = (content: string) =>
+  `<mx-select aria-label="Number" value="1">${content}</mx-select>`;
+const renderTabs = (content: string) =>
+  `<mx-tabs aria-label="Letters">${content}</mx-tabs>`;
+
+/** The text that the select's field shows. */
+function fieldOf({ find }: Mounted): string {
+  return find('mx-select').shadowRoot!.querySelector('.input')!.textContent;
+}
+
+/** The texts of the panels that are shown. */
+function shownPanels({ findAll }: Mounted): string[] {
+  return findAll('mx-tab-panel')
+    .filter((panel) => panel.checkVisibility())
+    .map((panel) => panel.textContent);
+}
+
+/** The `tabindex` of the native control of each element that matches. */
+function tabIndexes(
+  { findAll }: Mounted,
+  selector: string,
+): ReadonlyArray<string | null> {
+  return findAll(selector).map((element) =>
+    element.shadowRoot!.querySelector('.host')!.getAttribute('tabindex'),
+  );
+}
+
+/** Which of `states` each element that matches has. */
+function statesOf(
+  { findAll }: Mounted,
+  selector: string,
+  states: readonly string[],
+): ReadonlyArray<readonly string[]> {
+  return findAll(selector).map((element) =>
+    states.filter((state) => element.matches(`:state(${state})`)),
+  );
+}
+
+/** Records each proposed move of `list`, and rejects it. */
+function recordMoves(list: HTMLElement): unknown[] {
+  const moves: unknown[] = [];
+  list.addEventListener('reorder', (event) => {
+    const { item, from, to } = event as ReorderEvent;
+    moves.push([item.textContent, from, to]);
+    event.preventDefault();
+  });
+
+  return moves;
+}
+
+/** The wrapper's element that has focus, by its text. */
+function focusedText({ wrapper }: Mounted): string | null | undefined {
+  const { activeElement } = document;
+
+  return activeElement === wrapper
+    ? wrapper.shadowRoot!.activeElement?.textContent
+    : activeElement?.textContent;
+}
+
+describe.each(CONTENT)('a parent with %s', (_, forwarded) => {
+  it('should show the option of the value of mx-select in its field', async () => {
+    const mounted = await mount(renderSelect, OPTIONS, forwarded);
+
+    expect([
+      fieldOf(mounted),
+      statesOf(mounted, 'mx-option', ['selected']),
+    ]).toEqual(['One', [['selected'], []]]);
+  });
+
+  it('should fire input at the option of mx-select that a key chooses', async () => {
+    const mounted = await mount(renderSelect, OPTIONS, forwarded);
+    const chosen: unknown[] = [];
+    mounted.find('mx-select').addEventListener('input', ({ target }) => {
+      chosen.push(target);
+    });
+    mounted.find('mx-select').focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Enter}');
+
+    expect(chosen).toEqual([mounted.findAll('mx-option')[1]]);
+  });
+
+  it('should show the panel of the selected tab of mx-tabs, with one tab stop', async () => {
+    const mounted = await mount(renderTabs, TABS, forwarded, TAB_SLOTS);
+
+    expect([shownPanels(mounted), tabIndexes(mounted, 'mx-tab')]).toEqual([
+      ['Panel A'],
+      [null, '-1'],
+    ]);
+  });
+
+  it.each([
+    [
+      'mx-link-tabs',
+      'mx-link-tab',
+      '<mx-link-tab href="#1" selected>A</mx-link-tab><mx-link-tab href="#2">B</mx-link-tab>',
+    ],
+    [
+      'mx-chip-set',
+      'mx-filter-chip',
+      '<mx-filter-chip>A</mx-filter-chip><mx-filter-chip>B</mx-filter-chip>',
+    ],
+    [
+      'mx-docked-toolbar',
+      'mx-button',
+      '<mx-button>A</mx-button><mx-button>B</mx-button>',
+    ],
+    [
+      'mx-floating-toolbar',
+      'mx-button',
+      '<mx-button>A</mx-button><mx-button>B</mx-button>',
+    ],
+  ])(
+    'should give one tab stop to the children of %s, and move focus by an arrow',
+    async (tag, child, content) => {
+      const mounted = await mount(
+        (inner) => `<${tag} aria-label="Group">${inner}</${tag}>`,
+        content,
+        forwarded,
+      );
+      const stops = tabIndexes(mounted, child);
+      mounted.find(child).focus();
+      await userEvent.keyboard('{ArrowRight}');
+
+      expect([stops, focusedText(mounted)]).toEqual([[null, '-1'], 'B']);
+    },
+  );
+
+  it('should give the values of mx-button-group to its members', async () => {
+    const mounted = await mount(
+      (inner) =>
+        `<mx-button-group size="large" disabled>${inner}</mx-button-group>`,
+      '<mx-button>A</mx-button>',
+      forwarded,
+    );
+
+    expect(statesOf(mounted, 'mx-button', ['large', 'disabled'])).toEqual([
+      ['large', 'disabled'],
+    ]);
+  });
+
+  it('should give the value and the ends of mx-connected-button-group to its members', async () => {
+    const mounted = await mount(
+      (inner) =>
+        `<mx-connected-button-group aria-label="Group" value="b">${inner}</mx-connected-button-group>`,
+      '<mx-switch-button value="a">A</mx-switch-button><mx-switch-button value="b">B</mx-switch-button>',
+      forwarded,
+    );
+
+    expect(
+      statesOf(mounted, 'mx-switch-button', [
+        'group-first',
+        'group-last',
+        'checked',
+      ]),
+    ).toEqual([['group-first'], ['group-last', 'checked']]);
+  });
+
+  it.each([
+    ['mx-navigation-bar', 'layout="horizontal"'],
+    ['mx-navigation-rail', 'expanded'],
+  ])('should give the layout of %s to its items', async (tag, attribute) => {
+    const mounted = await mount(
+      (inner) => `<${tag} ${attribute}>${inner}</${tag}>`,
+      '<mx-navigation-item href="#a">A</mx-navigation-item>',
+      forwarded,
+    );
+
+    expect(
+      statesOf(mounted, 'mx-navigation-item', ['layout-horizontal']),
+    ).toEqual([['layout-horizontal']]);
+  });
+
+  it('should move an item of mx-sortable-list by a key', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-sortable-list>${inner}</mx-sortable-list>`,
+      '<mx-list-item>A</mx-list-item><mx-list-item>B</mx-list-item>',
+      forwarded,
+    );
+    const moves = recordMoves(mounted.find('mx-sortable-list'));
+    mounted.find('mx-list-item').focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(moves).toEqual([['A', 0, 1]]);
+  });
+
+  it('should focus the first result of mx-search-view on ArrowDown in the field', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-search-view aria-label="Search">${inner}</mx-search-view>`,
+      `<mx-list>${RESULTS}</mx-list>`,
+      forwarded,
+    );
+    mounted.find<HTMLElementTagNameMap['mx-search-view']>('mx-search-view').showModal();
+    await nextFrame();
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(focusedText(mounted)).toBe('1');
+  });
+
+  it('should keep the tab stop of a toolbar that the page hides while it is built', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-docked-toolbar>${inner}</mx-docked-toolbar>`,
+      '',
+      forwarded,
+    );
+    const page = document.createElement('div');
+    page.style.display = 'none';
+    mounted.wrapper.replaceWith(page);
+    page.append(mounted.wrapper);
+    (forwarded
+      ? mounted.wrapper
+      : mounted.find('mx-docked-toolbar')
+    ).insertAdjacentHTML(
+      'beforeend',
+      '<mx-button>A</mx-button><mx-button>B</mx-button>',
+    );
+    await nextFrame();
+    page.style.display = '';
+    await nextFrame();
+
+    expect(tabIndexes(mounted, 'mx-button')).toEqual([null, '-1']);
+  });
+});
+
+describe('children that come and go in a wrapper', () => {
+  it('should follow the options of mx-select', async () => {
+    const mounted = await mount(
+      renderSelect,
+      '<mx-option value="2">Two</mx-option>',
+      true,
+    );
+    const fields = [fieldOf(mounted)];
+    const option = document.createElement('mx-option');
+    option.value = '1';
+    option.append('One');
+
+    mounted.wrapper.append(option);
+    await nextFrame();
+    fields.push(fieldOf(mounted));
+
+    option.remove();
+    await nextFrame();
+    fields.push(fieldOf(mounted));
+
+    expect([fields, option.matches(':state(selected)')]).toEqual([
+      ['', 'One', ''],
+      false,
+    ]);
+  });
+
+  it('should follow the tabs and the panels of mx-tabs', async () => {
+    const mounted = await mount(renderTabs, TABS, true, TAB_SLOTS);
+    const [first] = mounted.findAll('mx-tab');
+    const [firstPanel] = mounted.findAll('mx-tab-panel');
+    mounted.findAll('mx-tab')[1]!.toggleAttribute('selected', true);
+    first!.remove();
+    firstPanel!.remove();
+    await nextFrame();
+    const removed = shownPanels(mounted);
+
+    first!.toggleAttribute('selected', false);
+    mounted.wrapper.append(first!, firstPanel!);
+    mounted.findAll('mx-tab')[0]!.toggleAttribute('selected', false);
+    first!.toggleAttribute('selected', true);
+    await nextFrame();
+
+    expect([removed, shownPanels(mounted)]).toEqual([['Panel B'], ['Panel A']]);
+  });
+
+  it('should take a child in the call that inserts it', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-button-group size="large">${inner}</mx-button-group>`,
+      '<mx-button>A</mx-button>',
+      true,
+    );
+
+    mounted.wrapper.insertAdjacentHTML('beforeend', '<mx-button>B</mx-button>');
+
+    expect(statesOf(mounted, 'mx-button', ['large'])).toEqual([
+      ['large'],
+      ['large'],
+    ]);
+  });
+
+  it('should take the children in the order of the slots', async () => {
+    const mounted = await mount(
+      (inner) =>
+        `<mx-connected-button-group aria-label="Group">${inner}</mx-connected-button-group>`,
+      '<mx-button>Last</mx-button>',
+      true,
+      '<slot name="first"></slot><slot></slot>',
+    );
+
+    mounted.wrapper.insertAdjacentHTML(
+      'beforeend',
+      '<mx-button slot="first">First</mx-button>',
+    );
+
+    expect(
+      statesOf(mounted, 'mx-button', ['group-first', 'group-last']),
+    ).toEqual([['group-last'], ['group-first']]);
+  });
+
+  it('should take a wrapper’s fallback content until the page passes a child on', async () => {
+    const mounted = await mount(
+      renderSelect,
+      '',
+      true,
+      '<slot><mx-option value="1">Fallback</mx-option></slot>',
+    );
+    const fields = [fieldOf(mounted)];
+
+    mounted.wrapper.innerHTML = OPTIONS;
+    await nextFrame();
+    fields.push(fieldOf(mounted));
+
+    expect(fields).toEqual(['Fallback', 'One']);
+  });
+
+  it('should leave out fallback content that comes while it isn’t shown', async () => {
+    const mounted = await mount(renderSelect, OPTIONS, true);
+
+    mounted
+      .find('slot')
+      .insertAdjacentHTML('beforeend', '<mx-option value="1">No</mx-option>');
+
+    expect(
+      statesOf(mounted, 'mx-option', ['selected']),
+    ).toEqual([['selected'], [], []]);
+  });
+
+  it('should take no child from a slot outside any shadow tree', async () => {
+    document.body.innerHTML = renderSelect(`<slot>${OPTIONS}</slot>`);
+    await nextFrame();
+    const select = document.querySelector('mx-select')!;
+
+    expect(select.shadowRoot!.querySelector('.input')!.textContent).toBe('');
+  });
+
+  it('should read the slot as often for 200 children as for 50', async () => {
+    const countReads = async (count: number): Promise<number> => {
+      const mounted = await mount(renderSelect, '', true);
+      const slot = mounted
+        .find('mx-select')
+        .shadowRoot!.querySelector('slot:not([name])');
+      const spy = vi.spyOn(HTMLSlotElement.prototype, 'assignedElements');
+
+      try {
+        mounted.wrapper.innerHTML = Array.from(
+          { length: count },
+          (_, index) => `<mx-option value="${index}">${index}</mx-option>`,
+        ).join('');
+        await nextFrame();
+
+        return spy.mock.contexts.filter((context) => context === slot).length;
+      } finally {
+        spy.mockRestore();
+      }
+    };
+    const few = await countReads(50);
+
+    expect(await countReads(200)).toBe(few);
+  });
+});
+
+/**
+ * `component` in a wrapper with a closed shadow root, whose slots a wrapper
+ * around it fills with `content`. The page's element is the outer wrapper.
+ */
+function createNested(
+  component: string,
+  slots: string,
+  content: string,
+): Readonly<{ outer: HTMLElement; component: HTMLElement }> {
+  const inner = document.createElement('div');
+  const root = inner.attachShadow({ mode: 'closed' });
+  root.innerHTML = component;
+  inner.innerHTML = slots;
+  const { wrapper } = createWrapper('', content);
+  wrapper.shadowRoot!.append(inner);
+
+  return { outer: wrapper, component: root.firstElementChild as HTMLElement };
+}
+
+describe('children that come through two wrappers, the inner one closed', () => {
+  it('should be the options of mx-select, also one that comes later', async () => {
+    const { outer, component } = createNested(
+      renderSelect('<slot></slot>'),
+      '<slot></slot>',
+      '<mx-option value="2">Two</mx-option>',
+    );
+    await nextFrame();
+    outer.insertAdjacentHTML('beforeend', '<mx-option value="1">One</mx-option>');
+    const [two, one] = outer.children;
+    await nextFrame();
+
+    expect([
+      component.shadowRoot!.querySelector('.input')!.textContent,
+      two!.matches(':state(selected)'),
+      one!.matches(':state(selected)'),
+    ]).toEqual(['One', false, true]);
+  });
+
+  it('should be the tabs and the panels of mx-tabs, also ones that come later', async () => {
+    const { outer } = createNested(
+      renderTabs(TAB_SLOTS),
+      TAB_SLOTS,
+      '<mx-tab>A</mx-tab><mx-tab-panel slot="panel">Panel A</mx-tab-panel>',
+    );
+    await nextFrame();
+    outer.insertAdjacentHTML(
+      'beforeend',
+      '<mx-tab selected>B</mx-tab><mx-tab-panel slot="panel">Panel B</mx-tab-panel>',
+    );
+    await nextFrame();
+
+    expect(
+      [...outer.querySelectorAll('mx-tab-panel')]
+        .filter((panel) => panel.checkVisibility())
+        .map((panel) => panel.textContent),
+    ).toEqual(['Panel B']);
+  });
+});
+
+describe('children that come through two wrappers, the outer one closed', () => {
+  it('should be the options of mx-select, also one that comes later', async () => {
+    const outer = document.createElement('div');
+    const outerRoot = outer.attachShadow({ mode: 'closed' });
+    const { wrapper, find } = createWrapper(
+      renderSelect('<slot></slot>'),
+      '<slot></slot>',
+    );
+    outer.innerHTML = '<mx-option value="2">Two</mx-option>';
+    outerRoot.append(wrapper);
+    document.body.append(outer);
+    await nextFrame();
+    outer.insertAdjacentHTML('beforeend', '<mx-option value="1">One</mx-option>');
+    const states = [...outer.children].map((option) =>
+      option.matches(':state(selected)'),
+    );
+    await nextFrame();
+
+    expect([
+      states.length,
+      find('mx-select').shadowRoot!.querySelector('.input')!.textContent,
+    ]).toEqual([2, 'One']);
+  });
+});
+
+describe.each(CONTENT)('a part of an item with %s', (_, forwarded) => {
+  it('should be the label of mx-option in the field, before and after its text changes', async () => {
+    const mounted = await mount(
+      (inner) =>
+        renderSelect(`<mx-option value="1">${inner}</mx-option>`),
+      '<b>One</b>',
+      forwarded,
+    );
+    const fields = [fieldOf(mounted)];
+
+    (mounted.find('b').firstChild as Text).data = 'Uno';
+    await nextFrame();
+    fields.push(fieldOf(mounted));
+
+    expect(fields).toEqual(['One', 'Uno']);
+  });
+
+  it('should be the label of mx-menu-item that a typed letter finds', async () => {
+    const mounted = await mount(
+      (inner) =>
+        `<mx-menu aria-label="Menu"><mx-menu-item id="a">Alpha</mx-menu-item><mx-menu-item id="b">${inner}</mx-menu-item></mx-menu>`,
+      'Beta',
+      forwarded,
+    );
+    mounted.find('mx-menu').showPopover();
+    await nextFrame();
+    await userEvent.keyboard('b');
+
+    expect(mounted.wrapper.shadowRoot!.activeElement?.id).toBe('b');
+  });
+
+  it.each(['mx-list-item', 'mx-list-button-item'])(
+    'should be the handle that moves %s',
+    async (tag) => {
+      const mounted = await mount(
+        (inner) =>
+          `<mx-sortable-list><${tag}>A${inner}</${tag}><${tag}>B</${tag}></mx-sortable-list>`,
+        '<span slot="actions" data-handle></span>',
+        forwarded,
+        '<slot name="actions" slot="actions"></slot>',
+      );
+      const moves = recordMoves(mounted.find('mx-sortable-list'));
+      const handle = mounted.find('[data-handle]');
+      handle.focus();
+      await userEvent.keyboard('{ArrowDown}');
+
+      expect([handle.getAttribute('role'), moves]).toEqual([
+        'button',
+        [['A', 0, 1]],
+      ]);
+    },
+  );
+
+  it('should give nothing to a data-handle in lead of an interactive item', async () => {
+    const mounted = await mount(
+      (inner) =>
+        `<mx-sortable-list><mx-list-button-item>A${inner}</mx-list-button-item></mx-sortable-list>`,
+      '<span slot="lead" data-handle></span>',
+      forwarded,
+      '<slot name="lead" slot="lead"></slot>',
+    );
+
+    expect(mounted.find('[data-handle]').getAttributeNames()).toEqual([
+      'slot',
+      'data-handle',
+    ]);
+  });
+
+  it('should make the lead of mx-list-item large with data-large', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-list-item>${inner}A</mx-list-item>`,
+      '<span slot="lead" data-large></span>',
+      forwarded,
+      '<slot name="lead" slot="lead"></slot>',
+    );
+
+    expect(statesOf(mounted, 'mx-list-item', ['lead-large'])).toEqual([
+      ['lead-large'],
+    ]);
+  });
+
+  it('should make mx-badge large while its text has a character', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-badge>${inner}</mx-badge>`,
+      '9',
+      forwarded,
+    );
+    const badge = mounted.find('mx-badge');
+    const text = (forwarded ? mounted.wrapper : badge).firstChild as Text;
+    const states = [badge.matches(':state(large)')];
+
+    for (const data of ['', '10']) {
+      text.data = data;
+      // oxlint-disable-next-line no-await-in-loop -- each text is read before the next replaces it
+      await nextFrame();
+      states.push(badge.matches(':state(large)'));
+    }
+
+    expect(states).toEqual([true, false, true]);
+  });
+});
+
+describe('a component that was built before its insertion into a wrapper', () => {
+  it('should show the option of mx-select that the page passes on', async () => {
+    expect(fieldOf(await mountBuiltBefore(renderSelect, OPTIONS))).toBe('One');
+  });
+
+  it('should show the panel of mx-tabs that the page passes on', async () => {
+    expect(
+      shownPanels(await mountBuiltBefore(renderTabs, TABS, TAB_SLOTS)),
+    ).toEqual(['Panel A']);
+  });
+
+  it.each([
+    ['large with a text', '9', [['large']]],
+    ['small without one', '', [[]]],
+  ])('should make mx-badge %s', async (_, content, expected) => {
+    const mounted = await mountBuiltBefore(
+      (inner) => `<mx-badge>${inner}</mx-badge>`,
+      content,
+    );
+
+    expect(statesOf(mounted, 'mx-badge', ['large'])).toEqual(expected);
+  });
+
+  it('should make the lead of mx-list-item large by the fallback content of the wrapper', async () => {
+    const mounted = await mountBuiltBefore(
+      (inner) => `<mx-list-item>${inner}A</mx-list-item>`,
+      '',
+      '<slot name="lead" slot="lead"><span data-large></span></slot>',
+    );
+
+    expect(statesOf(mounted, 'mx-list-item', ['lead-large'])).toEqual([
+      ['lead-large'],
+    ]);
+  });
+});
+
+describe.each(CONTENT)('mx-snackbar with %s', (_, forwarded) => {
+  it('should return focus to the page’s button after it moved from the action to the close button', async () => {
+    const before = document.createElement('button');
+    document.body.append(before);
+    const mounted = await mount(
+      (inner) => `<mx-snackbar>Saved${inner}</mx-snackbar>`,
+      '<button slot="action">Undo</button><button slot="close">Close</button>',
+      forwarded,
+      '<slot name="action" slot="action"></slot><slot name="close" slot="close"></slot>',
+    );
+    const snackbar =
+      mounted.find<HTMLElementTagNameMap['mx-snackbar']>('mx-snackbar');
+    before.focus();
+    snackbar.show();
+    mounted.find('[slot=action]:not(slot)').focus();
+    mounted.find('[slot=close]:not(slot)').focus();
+    snackbar.close();
+
+    expect(document.activeElement).toBe(before);
+  });
+});
+
+describe.each(CONTENT)(
+  'mx-search-view around an mx-list with %s',
+  (_, forwarded) => {
+    it('should focus the first item on ArrowDown, also one that comes later', async () => {
+      const mounted = await mount(
+        (inner) =>
+          `<mx-search-view aria-label="Search"><mx-list>${inner}</mx-list></mx-search-view>`,
+        RESULTS,
+        forwarded,
+      );
+      const view =
+        mounted.find<HTMLElementTagNameMap['mx-search-view']>('mx-search-view');
+      view.showModal();
+      await nextFrame();
+      await userEvent.keyboard('{ArrowDown}');
+      const texts = [focusedText(mounted)];
+
+      view.focus();
+      mounted
+        .find('mx-list-button-item')
+        .insertAdjacentHTML(
+          'beforebegin',
+          '<mx-list-button-item>0</mx-list-button-item>',
+        );
+      await nextFrame();
+      await userEvent.keyboard('{ArrowDown}');
+      texts.push(focusedText(mounted));
+
+      expect(texts).toEqual(['1', '0']);
+    });
+
+    it('should move focus between the items by the arrows', async () => {
+      const mounted = await mount(
+        (inner) =>
+          `<mx-search-view aria-label="Search"><mx-list>${inner}</mx-list></mx-search-view>`,
+        RESULTS,
+        forwarded,
+      );
+      mounted
+        .find<HTMLElementTagNameMap['mx-search-view']>('mx-search-view')
+        .showModal();
+      await nextFrame();
+      await userEvent.keyboard('{ArrowDown}');
+      await userEvent.keyboard('{ArrowDown}');
+
+      expect(focusedText(mounted)).toBe('2');
+    });
+  },
+);
