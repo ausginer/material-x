@@ -1,0 +1,18 @@
+The architect's reading of 2026-12-25: the six runs of the merge queue that
+failed only in `firefox` or `webkit` from 2026-12-16 to 2026-12-25
+(verify-runs.txt), and what the pull request needed before it merged. The
+commits are those that `gh pr view <number> --json commits,mergedAt` lists
+after the time of the failed run.
+
+pull request  failed run    job      failed at             merged at             commits between
+#1046         51406535985   firefox  2026-12-23T18:26:29Z  2026-12-23T20:21:04Z  none
+#1005         51331236730   webkit   2026-12-23T12:23:00Z  2026-12-23T17:17:38Z  none
+#990          51311568067   webkit   2026-12-23T10:38:53Z  2026-12-23T13:44:11Z  none
+#890          50638277550   webkit   2026-12-20T14:35:38Z  2026-12-20T16:27:17Z  none
+#829          50606428036   webkit   2026-12-20T09:15:50Z  2026-12-20T11:01:25Z  none
+#806          50008789572   firefox  2026-12-17T08:18:49Z  2026-12-17T10:47:43Z  none
+
+"Failed at" is when the run was created. Each of the six merged with the head
+that had failed, so none of the failures was of the pull request's change that
+a repair then removed. Three of them are of one day, 2026-12-23. Which rows
+failed was not read.

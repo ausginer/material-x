@@ -1,0 +1,42 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { findChanges } from '../../../site/src/snapshot/page.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { anchorOf, createTooltip, NATIVE_BUTTON } from './tooltip.fixtures.ts';
+const out: string[] = [];
+const M = 'data-mx-described';
+const st = (a: any) => JSON.stringify([a.getAttribute('aria-describedby'), (a.ariaDescribedByElements ?? []).map((e: any) => e.textContent), a.hasAttribute(M)]);
+const empty = (a: any) => { a.ariaDescribedByElements = []; };
+const unmark = (a: any) => { a.removeAttribute(M); };
+const cases: Record<string, [((a: any) => void) | undefined, ((a: any) => void) | undefined, ((a: any) => void) | undefined]> = {
+  'none': [undefined, undefined, undefined],
+  'empty list before': [empty, undefined, undefined],
+  'empty list same task': [undefined, empty, undefined],
+  'empty list later task': [undefined, undefined, empty],
+  'mark removed before': [unmark, undefined, undefined],
+  'mark removed same task': [undefined, unmark, undefined],
+  'mark removed later task': [undefined, undefined, unmark],
+};
+it('probe', async () => {
+  for (const kind of ['tooltip', 'button']) for (const [name, [b, s, l]] of Object.entries(cases)) {
+    document.body.replaceChildren();
+    const host = await createTooltip(NATIVE_BUTTON, 'First');
+    let a: any;
+    if (kind === 'tooltip') { const c = host.cloneNode(true) as any; a = anchorOf(c); b?.(a); document.body.append(c); s?.(a); }
+    else { a = anchorOf(host).cloneNode(true); const second = await createTooltip(NATIVE_BUTTON, 'Second'); b?.(a); anchorOf(second).replaceWith(a); s?.(a); }
+    await slotChanged(); await nextFrame();
+    if (l) { l(a); await nextFrame(); }
+    out.push(kind + ' | ' + name + ' | ' + st(a));
+  }
+  document.body.replaceChildren();
+  // The page as a build wrote it: the running page without the two attributes.
+  // Another anchor has an empty attribute of the page's in its markup.
+  const text = '<span slot="supporting-text">Text</span>';
+  document.body.innerHTML = '<mx-tooltip><button id="described">Save</button>' + text + '</mx-tooltip><mx-tooltip><button id="off" aria-describedby="">Save</button>' + text + '</mx-tooltip>';
+  await nextFrame();
+  const page = document.documentElement.outerHTML.replace('<button id="described" aria-describedby="" data-mx-described="">', '<button id="described">');
+  out.push('snapshot, described | ' + st(document.querySelector('#described')));
+  out.push('snapshot, changes | ' + JSON.stringify(findChanges(page).filter(({ path }) => path.includes('mx-tooltip'))));
+  document.body.replaceChildren();
+  expect(server.browser + '\n' + out.join('\n')).toBe('');
+});
