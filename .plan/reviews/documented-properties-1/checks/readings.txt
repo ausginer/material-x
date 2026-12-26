@@ -1,0 +1,105 @@
+Readings at 00b1c41408d06a51499f52a5d093c1194a3e998a, on 2026-12-25, in Playwright's browsers.
+
+review-1122-move, one engine at a time. "The step" is split-button.mdx's: open is set to what
+menu.matches(':popover-open') says directly after the removal or the move. WebKit has no moveBefore().
+
+chromium | in the page | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in the page | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in the page | moveBefore() of the menu | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | in the page | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in the page | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in the page | moveBefore() of the host | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | in the page | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in the page | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in the page | moveBefore() of its parent | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | in a shadow root | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in a shadow root | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in a shadow root | moveBefore() of the menu | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | in a shadow root | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in a shadow root | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in a shadow root | moveBefore() of the host | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | in a shadow root | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in a shadow root | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | in a shadow root | moveBefore() of its parent | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | slotted into a shadow root | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | slotted into a shadow root | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | slotted into a shadow root | moveBefore() of the menu | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | slotted into a shadow root | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | slotted into a shadow root | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | slotted into a shadow root | moveBefore() of the host | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+chromium | slotted into a shadow root | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | slotted into a shadow root | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+chromium | slotted into a shadow root | moveBefore() of its parent | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+
+firefox | in the page | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in the page | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in the page | moveBefore() of the menu | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+firefox | in the page | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in the page | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in the page | moveBefore() of the host | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+firefox | in the page | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in the page | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in the page | moveBefore() of its parent | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+firefox | in a shadow root | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | moveBefore() of the menu | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+firefox | in a shadow root | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | moveBefore() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | in a shadow root | moveBefore() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | moveBefore() of the menu | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+firefox | slotted into a shadow root | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | moveBefore() of the host | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+firefox | slotted into a shadow root | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+firefox | slotted into a shadow root | moveBefore() of its parent | menu open, expanded true | then menu open, expanded true | after the step menu open, expanded true | events none
+
+webkit | in the page | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in the page | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in the page | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in the page | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in the page | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in the page | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in a shadow root | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in a shadow root | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in a shadow root | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in a shadow root | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in a shadow root | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | in a shadow root | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | slotted into a shadow root | remove() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | slotted into a shadow root | append() of the menu | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | slotted into a shadow root | remove() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | slotted into a shadow root | append() of the host | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | slotted into a shadow root | remove() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+webkit | slotted into a shadow root | append() of its parent | menu open, expanded true | then menu closed, expanded true | after the step menu closed, expanded false | events none
+
+review-1122-list, Chromium. How many of 84 items changed as given when the one property was set. The items are the three
+elements with one, two and three lines, with and without actions, with mx-icon and with data-icon, and the interactive two
+also selected and disabled.
+
+12 | container-color: color -> rgb(1, 2, 3)
+84 | container-height: height -> 150
+84 | container-shape: shape -> 7px
+84 | leading-space: leading -> 41
+84 | trailing-space: trailing -> 43
+84 | leading-icon-size: leadIcon -> 31px
+84 | trailing-icon-size: trailIcon -> 33px
+72 | container-color: color -> color(srgb 0.00392157 0.00784314 0.0117647)
+
+chromium | mx-list-item | shape 7px | at rest 7px | hovered 7px
+chromium | mx-list-item | shape 7px 9px | at rest 7px 9px | hovered 7px 9px
+chromium | mx-list-item | shape 0 | at rest 0px | hovered 0px
+chromium | mx-list-item | shape 50% | at rest 50% | hovered 50%
+chromium | mx-list-button-item | shape 7px | at rest 7px | hovered 7px
+chromium | mx-list-button-item | shape 7px 9px | at rest 0px | hovered 0px
+chromium | mx-list-button-item | shape 0 | at rest 0px | hovered 0px
+chromium | mx-list-button-item | shape 50% | at rest 50% | hovered 50%
+chromium | mx-list-link-item | shape 7px | at rest 7px | hovered 7px
+chromium | mx-list-link-item | shape 7px 9px | at rest 0px | hovered 0px
+chromium | mx-list-link-item | shape 0 | at rest 0px | hovered 0px
+chromium | mx-list-link-item | shape 50% | at rest 50% | hovered 50%

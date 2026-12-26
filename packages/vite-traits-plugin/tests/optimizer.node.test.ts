@@ -1,4 +1,7 @@
+import { once } from 'node:events';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
+import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -193,6 +196,19 @@ async function optimized({ environments }: ViteDevServer): Promise<void> {
 }
 
 /**
+ * Starts the HTTP server of `server` and returns its origin. The system chooses
+ * the port as the server binds it. For `port: 0`, `server.listen()` finds a free
+ * port, releases it and then binds its number, so another process can take the
+ * port in between.
+ */
+async function listen({ httpServer }: ViteDevServer): Promise<string> {
+  httpServer!.listen(0, '127.0.0.1');
+  await once(httpServer!, 'listening');
+
+  return `http://127.0.0.1:${(httpServer!.address() as AddressInfo).port}`;
+}
+
+/**
  * Starts a dev server on `dir` and asks for `paths` in turn, as a page does,
  * and then for the optimizer's copies that the last one imports. The server
  * closes once the optimizer has written its cache, so the next server on `dir`
@@ -221,13 +237,12 @@ async function serve(
     configFile: false,
     customLogger,
     plugins: [viteTraitsPlugin()],
-    server: { host: '127.0.0.1', port: 0 },
     ...config,
   });
   try {
-    await server.listen();
+    const origin = await listen(server);
     const ask = async (path: string): Promise<Response> =>
-      await fetch(new URL(path, server.resolvedUrls!.local[0]), {
+      await fetch(new URL(path, origin), {
         headers: { accept: path === '/' ? 'text/html' : '*/*' },
       });
     const statuses: number[] = [];
@@ -271,6 +286,23 @@ async function serve(
   } finally {
     await server.close();
   }
+}
+
+/**
+ * The class `Named` that the optimizer's copy of `src` exports. Await each call
+ * before the next one: when two imports need a module at the same time, Vitest
+ * can evaluate it twice, which gives two classes for one file.
+ */
+async function copiedTrait(
+  entries: readonly Entry[],
+  src: string,
+): Promise<unknown> {
+  const { file } = entries.find((entry) => entry.src === src)!;
+  const { Named }: Readonly<{ Named: unknown }> = await import(
+    pathToFileURL(file).href
+  );
+
+  return Named;
 }
 
 const PAGE = ['/', '/main.ts', '/component.ts'];
@@ -437,21 +469,18 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
       }),
     );
     const { statuses, code, entries } = await serve(dir, PAGE, cached(dir));
-    const copyOf = (name: string): string =>
-      entries.find(
-        ({ src }) => src === viteJoin(dir, 'node_modules/pkg', name),
-      )!.file;
-    const [trait, pkg] = (await Promise.all(
-      [copyOf('named.js'), copyOf('index.js')].map(
-        async (path) => await import(pathToFileURL(path).href),
-      ),
-    )) as ReadonlyArray<Readonly<{ Named: unknown }>>;
+    const module = viteJoin(dir, 'node_modules/pkg/named.js');
+    const trait = await copiedTrait(entries, module);
+    const exported = await copiedTrait(
+      entries,
+      viteJoin(dir, 'node_modules/pkg/index.js'),
+    );
 
     expect([statuses, traitPaths(code)]).toEqual([
       [200, 200, 200],
-      [copyOf('named.js').slice(dir.length)],
+      [entries.find(({ src }) => src === module)!.file.slice(dir.length)],
     ]);
-    expect(trait!.Named).toBe(pkg!.Named);
+    expect(trait).toBe(exported);
   });
 
   it("should link a trait that the module of the package's tuple alias declares to the copy", async () => {
@@ -469,6 +498,77 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
     expect(new Set(linked.map((url) => url.split('?', 1)[0]))).toEqual(
       new Set([`/${cache}/deps/pkg.js`]),
     );
+  });
+
+  it("should give a component the trait that the package's trait composes, of the package's instance", async () => {
+    const over = await transform('/over.ts', {
+      files: {
+        '/named.ts': TRAIT,
+        '/over.ts': `import { bound, compose, trait, type Bound, type Composed } from '${COMPOSITION}';
+import type { Named } from './named.ts';
+const TBase: Bound<object> = bound();
+const TOver: Composed<typeof TBase, [typeof Named]> = compose(TBase);
+
+@trait
+export class Over extends TOver {
+  over() { return 'over'; }
+}
+`,
+      },
+    });
+    const dir = await project(
+      component(
+        "import type { Over } from 'pkg/over.js';\nclass Base {}",
+        'typeof Over',
+      ),
+      installed(
+        {
+          'index.js': "export { Named } from './named.js';\n",
+          'index.d.ts': "export { Named } from './named.js';\n",
+          'named.js': await builtTrait('trait', 'name() { return 1; }'),
+          'named.d.ts': TRAIT_TYPES,
+          'over.js': stripTypeScriptTypes(over.code),
+          'over.d.ts': `import type { Bound, Composed } from '${COMPOSITION}';
+import type { Named } from './named.js';
+declare const TBase: Bound<object>;
+declare const TOver: Composed<typeof TBase, [typeof Named]>;
+export declare class Over extends TOver {
+  over(): string;
+}
+`,
+        },
+        {
+          '.': { types: './index.d.ts', default: './index.js' },
+          './over.js': { types: './over.d.ts', default: './over.js' },
+        },
+      ),
+    );
+    await writeFile(
+      join(dir, 'main.ts'),
+      "import './component.ts';\nimport { Named } from 'pkg';\nconsole.log(Named);\n",
+    );
+    const { statuses, code, errors, entries } = await serve(
+      dir,
+      PAGE,
+      cached(dir),
+    );
+    const trait = await copiedTrait(
+      entries,
+      viteJoin(dir, 'node_modules/pkg/named.js'),
+    );
+    const exported = await copiedTrait(
+      entries,
+      viteJoin(dir, 'node_modules/pkg/index.js'),
+    );
+
+    expect({ statuses, errors }).toEqual({
+      statuses: [200, 200, 200],
+      errors: '',
+    });
+    expect(code).toContain(MERGED);
+    expect(code).toMatch(/name\(\) \{[^}]*\}\s*over\(\) \{/u);
+    expect(code).toMatch(/impl\(this, \w+, \w+\)/u);
+    expect(trait).toBe(exported);
   });
 
   it("should serve the optimizer's copy as the optimizer wrote it", async () => {
@@ -720,18 +820,83 @@ describe('a linked package that the optimizer includes', () => {
   });
 });
 
+describe('a linked package whose links the host keeps in its ids', () => {
+  it('should have its own declarations', async () => {
+    const dir = await project(
+      OVER_PACKAGE_BASE,
+      Object.fromEntries(
+        Object.entries({
+          'package.json':
+            '{"name":"pkg","version":"1.0.0","type":"module","main":"./index.js","types":"./types/index.d.ts"}',
+          'index.js': base("(() => ['base'])()"),
+          'types/index.d.ts': baseTypes('readonly string[]'),
+        }).map(([name, text]) => [`linked/pkg/${name}`, text]),
+      ),
+      { 'node_modules/pkg': '../linked/pkg' },
+    );
+    const { statuses, code } = await serve(dir, PAGE, {
+      resolve: { preserveSymlinks: true },
+    });
+
+    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
+  });
+});
+
+describe('an import that an alias takes to another package', () => {
+  const aliased = async (
+    own: string,
+    type: string,
+  ): Promise<Awaited<ReturnType<typeof serve>>> =>
+    await serve(
+      await project(OVER_PACKAGE_BASE, {
+        ...installed({
+          'index.js': base("['pkg']"),
+          'index.d.ts': baseTypes(own),
+        }),
+        ...packageAt('node_modules/other', {
+          'index.js': base("['other']"),
+          'index.d.ts': baseTypes(type),
+        }),
+      }),
+      PAGE,
+      { resolve: { alias: { pkg: 'other' } } },
+    );
+
+  it('should have the declarations of the package that the server takes', async () => {
+    const { statuses, code } = await aliased(
+      'readonly [string]',
+      'readonly string[]',
+    );
+
+    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
+  });
+
+  it('should refuse a static that they declare as a tuple', async () => {
+    const { statuses, errors } = await aliased(
+      'readonly string[]',
+      'readonly [string]',
+    );
+
+    expect(statuses).toEqual([200, 200, 500]);
+    expect(errors).toMatch(
+      /\(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*\/node_modules\/other\/index\.d\.ts:2:3/u,
+    );
+  });
+});
+
 describe("a null target in a package's exports", () => {
   const nullFirst = async (): Promise<string> =>
     await project(
       OVER_PACKAGE_BASE,
       installed(
         {
-          'index.js': base("['base']"),
-          'index.d.ts': baseTypes('readonly string[]'),
+          // Only the declarations give the kind, and only `exports` gives them.
+          'index.js': base("(() => ['base'])()"),
+          'types/index.d.ts': baseTypes('readonly string[]'),
         },
         {
           './internal/*': null,
-          '.': { types: './index.d.ts', default: './index.js' },
+          '.': { default: './index.js', types: './types/index.d.ts' },
         },
       ),
     );

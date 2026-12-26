@@ -1,0 +1,41 @@
+# Feature proof of #1120 at 038257e1a, against 3b12349b3, contract #1023 r4.
+# The reviewer, 2026-12-25, in a separate worktree, on Linux, in Node. Vite 8.4.0-beta.1, Vitest 5.1.0.
+# [head] is tests/optimizer.node.test.ts at 038257e1a. [base] is the same file at 3b12349b3. The source is the same.
+# Other sessions used the machine during the runs.
+
+## Unmutated
+[head]  36 pass    [base]  36 pass
+the plugin's whole suite at the head: 926 pass, 21 files. fmt-check, lint and typecheck pass.
+
+## Property 1: slow-copy.config.ts, the two rows with both cacheDirs, 40 runs, four at once
+[head]   0 of 40 runs fail
+[base]  20 of 40 runs fail, each with "expected [Function Named] to be [Function Named]"
+        the tuple alias's row in 13, the composed trait's row in 14, all with cacheDir outside node_modules
+## The same with every file under /deps/ slowed to 300 ms, 12 runs, four at once
+[head]   0 of 12 runs fail
+
+## Property 2: "?second" after the URL of the trait's copy, in one row at a time, the whole file
+the tuple alias's row     that row fails with both cacheDirs, at expect(trait).toBe(exported). 34 pass
+the composed trait's row  that row fails with both cacheDirs, at expect(trait).toBe(exported). 34 pass
+## The class twice on disk: before the imports, the package's copy is changed to import its own copy of each file
+## that has the trait. No URL has a query.
+both rows fail with both cacheDirs, at expect(trait).toBe(exported). 32 pass
+
+## Property 3: take-port.mjs, the whole file
+[head]  36 pass
+[base]  35 of 36 fail, "Port ... is already in use"
+## Each call of net.Server.prototype.listen in a run of the file, N for a port by its number
+[head]  42 x (0, 127.0.0.1)
+[base]  42 x (0, 0.0.0.0), 84 x (N, 127.0.0.1), 42 x (N, ::), 42 x (N, 0000:0000:0000:0000:0000:0000:0000:0000)
+
+## The whole file, 60 runs, six at once
+[head]  0 of 60 runs fail
+
+## Mutations of src/plugin.ts, bundledSpecifier, the whole file. The same rows fail in [head] and in [base].
+no new entry, the module is linked by its path  9 fail, both rows on one instance among them, with both cacheDirs
+no lookup of an existing entry                  3 fail
+no module is known as a bundled one             11 fail, both rows on one instance among them, with both cacheDirs
+
+## verify, run 51825845946 on 038257e1a, read at 18:11 UTC
+windows passes: tests/optimizer.node.test.ts 36 tests, the plugin's suite 926. scope and static pass.
+chromium, firefox, webkit, docs and measurements are in progress.

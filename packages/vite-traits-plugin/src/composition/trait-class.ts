@@ -6,7 +6,7 @@
  * recorded for renaming.
  */
 import { createHash } from 'node:crypto';
-import { dirname, join, relative } from 'node:path';
+import { dirname, relative } from 'node:path';
 import type {
   Expression,
   MethodDefinition,
@@ -50,8 +50,10 @@ import {
 import {
   declarationsOf,
   declaredClass,
+  packageOf,
   staticField,
   type DeclarationScope,
+  type ImportOrigin,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -187,36 +189,6 @@ export async function consumerSpecifier(
   return path.startsWith('.') ? path : `./${path}`;
 }
 
-/** A package's directory, and what its manifest gives. */
-type Package = Readonly<{
-  dir: string;
-  name: string;
-  exports?: unknown;
-}>;
-
-/** The package of module `id`: the nearest manifest above it with a name. */
-export async function packageOf(
-  loader: Pick<ModuleLoader, 'loadDeclared'>,
-  id: string,
-): Promise<Package | null> {
-  for (let dir = dirname(id); ; dir = dirname(dir)) {
-    try {
-      // The nearest manifest is found by walking up, one read at a time.
-      // oxlint-disable-next-line no-await-in-loop
-      const text = await loader.loadDeclared(join(dir, 'package.json'));
-      const { name, exports } = JSON.parse(text) as Partial<Package>;
-      if (name) {
-        return { dir, name, exports };
-      }
-    } catch {
-      // The directory has no manifest that can be read.
-    }
-    if (dirname(dir) === dir) {
-      return null;
-    }
-  }
-}
-
 /**
  * A relative import of an origin module, as a specifier the consumer can use:
  * its path from the consumer when both are in one package, and otherwise
@@ -348,6 +320,8 @@ export type TraitRef = Readonly<{
   ctx: ModuleCtx;
   /** Specifier the consumer imports the module through; empty for itself. */
   specifier: string;
+  /** The import that reaches the module, when another module imports it. */
+  origin: ImportOrigin | undefined;
   install: TraitInstall;
   cls: TopClass;
 }>;
@@ -720,7 +694,7 @@ export async function normalizeTraitClass(
           );
         }
         // oxlint-disable-next-line no-await-in-loop
-        scope ??= await declarationsOf(r.loader, ctx.id, ctx.code);
+        scope ??= await declarationsOf(r.loader, ctx.id, ctx.code, ref.origin);
         const type = scope
           ? staticField(declaredClass(scope, cls.node.id?.name ?? name), key)
               ?.typeAnnotation?.typeAnnotation

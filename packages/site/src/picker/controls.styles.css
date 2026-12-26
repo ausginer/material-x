@@ -29,7 +29,8 @@
 /*
  * A swatch is its label, which isn't clipped and draws the focus ring. The
  * radio covers it and is transparent. The shape is clipped, and draws the
- * seed and the state layer (`repo:RD-110` property 5).
+ * seed and the state layer (`repo:RD-110` property 5). The line around the
+ * shape is a larger copy of it, behind it.
  */
 .swatch {
   position: relative;
@@ -70,19 +71,57 @@
   pointer-events: none;
 }
 
-.swatch .shape {
-  position: relative;
-  inline-size: 44px;
-  block-size: 44px;
-  background-color: var(--seed);
-  clip-path: var(--md-shape-cookie-9-sided);
+/*
+ * The line around the shape: the scheme's `outline` is at least 3:1 with the
+ * bar and the popover, and some of the seeds aren't (#1071). It is on the
+ * label, because the shape's clip would cut it off, and the state layer would
+ * darken it. The copy is scaled to 47px and not sized, because the line would
+ * be uneven: Chromium and Firefox round the position of a centered 47px box,
+ * which is half a pixel off, and Firefox rounds an inset of half a pixel.
+ */
+.swatch::before {
+  content: '';
+  grid-area: 1 / 1;
+  background-color: var(--md-sys-color-outline);
+  scale: calc(47 / 44);
 }
 
+.swatch .shape {
+  position: relative;
+  background-color: var(--seed);
+}
+
+/*
+ * The shape has nine equal lobes, so a turn by a multiple of 40deg keeps the
+ * form of its outline, and a selected swatch turns by one lobe. The outline
+ * moves by a fraction of a pixel, because the shape's center isn't exactly the
+ * box's. The turn isn't zero at rest, because Chromium draws a box with a
+ * transform from a whole pixel, and one without from where it is. The shape and
+ * its line, which always has one, would then have different centers.
+ */
+.swatch .shape,
+.swatch::before {
+  inline-size: 44px;
+  block-size: 44px;
+  clip-path: var(--md-shape-cookie-9-sided);
+  rotate: 40deg;
+}
+
+.swatch :checked + .shape,
+.swatch:has(:checked)::before {
+  rotate: 80deg;
+}
+
+/*
+ * The state layer is black in both schemes, because the seed and the white
+ * check are the same in both. A light layer, as `on-surface` is in the dark
+ * scheme, would bring the green seed below 3:1 with the check (#1057).
+ */
 .swatch .shape::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--md-sys-color-on-surface);
+  background-color: #000;
   opacity: 0;
 }
 
@@ -96,13 +135,9 @@
   opacity: 0.1;
 }
 
-/* A selected swatch turns by one lobe of nine, so its outline is the same. */
-.swatch :checked + .shape {
-  rotate: 40deg;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .swatch .shape {
+  .swatch .shape,
+  .swatch::before {
     transition: rotate 300ms cubic-bezier(0.2, 0, 0, 1);
   }
 }

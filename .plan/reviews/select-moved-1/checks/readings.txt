@@ -1,0 +1,61 @@
+Readings of the feature proof of #1105, 2026-12-25, at 832c38aca, in the unit's worktree, in Playwright's Chromium, Firefox and WebKit.
+One engine at a time. Other sessions' runs shared the machine.
+
+## Affected files, unmutated: tests/select, tests/menu, tests/axe.browser.test.ts
+chromium  883 passed,   5 skipped
+firefox   688 passed, 200 skipped
+webkit    686 passed, 202 skipped
+
+## The other files that use a select, and split-button.browser, unmutated, Chromium
+12 files, 709 passed: traits-baseline, reduced-motion, default-keywords, parent-child, parent-child-sequences, tooltip-description, form-state-restore, first-paint, closing-place, forced-colors.spec, field-rtl.spec, split-button.browser
+
+## Mutations of useListbox.ts, over select.browser.test.ts. Failed rows
+                                                             chromium  firefox  webkit
+M1 nothing is read at the disconnection                             4       10       8
+M2 every disconnection says that the menu is closed                 2        0       0
+M3 the active option isn't cleared when the menu closes             8       10       8
+M4 no reset of the press at the disconnection (#1035)               1        1       2
+M5 the menu is read in a microtask after the disconnection          4       10       8
+M1, M5: Chromium, the four removed or appended rows without the focus. Firefox, all but the two ArrowDown rows. WebKit, the eight removed or appended rows.
+M2: the two moveBefore() rows. Firefox closes the menu there, and WebKit skips them.
+M3: the eight removed or appended rows, and in Firefox the two moveBefore() rows.
+M4: "inside a label should stay closed on a press from the label's text ... when the page takes the select out ...", and in WebKit "... when the page moves the select in one task ..." too.
+
+## probes/review-1105, the select
+18 sequences (13 in WebKit, which has no moveBefore()), each with the focus and without, in the page and in a shadow root.
+"agrees": the menu, aria-expanded, :state(open), the active option and the active descendant all say open, or all say closed. Read before the call, as it returns, 80 ms later, back in the document, and after ArrowDown, Enter and Escape.
+chromium  72 sequences  all agree; closed in 56, open in 16
+firefox   72 sequences  all agree; closed in 72
+webkit    52 sequences  all agree; closed in 52
+The 16 are moveBefore() of the select, within its parent, of its parent, and twice. The keys then move the active option on from where it was.
+No sequence raised an error on the page. After each, ArrowDown opens the menu or moves in it, Enter chooses and Escape closes.
+
+## probes/review-1105, React's keyed reorder and removal, by flushSync
+abc->bca with a open, abc->cab with a open, abc->cba with b open, abc->bc with a open; with the focus and without: 8 in each engine.
+with the repair: closed, and all parts agree, in the 8, in each engine.
+
+## Control: the select and React sequences of the same probe with M1. Sequences with a part that disagrees
+chromium 37 of 80, firefox 80 of 80, webkit 60 of 60
+
+## probes/review-1105, mx-menu alone, and a plain popover beside it: the same results
+menu.remove(), its parent removed, appended, its parent appended; in the page and in a shadow root:
+  each engine: closed, no beforetoggle, no toggle
+moveBefore() of the menu, of its parent, of the element around that:
+  chromium: open in each. firefox: open in each, but closed with no event when the menu is in a shadow root and its host is moved
+A menu that is opened and removed in one task is closed, and the "toggle" of its opening, newState "open", still comes after. Each engine.
+
+## probes/review-1105, the split button by its page's listeners, each engine
+opened: menu open, aria-expanded true | its parent appended elsewhere: menu closed, aria-expanded true | the page sets open to false: aria-expanded false
+pressed: menu open, aria-expanded true | Escape: menu closed, aria-expanded false
+
+## probes/review-1105-host, the split button by its page's listeners, moved by moveBefore(). No event in any row
+                                                     chromium                  firefox
+in the page, the host or its parent                  open, expanded true       open, expanded true
+in a shadow root, the host or its parent             open, expanded true       CLOSED, expanded true
+slotted into a shadow root, the host or its parent   open, expanded true       open, expanded true
+
+## Merges, by git merge-tree: clean into origin/main a9eb83e08, and with #1103's head e0ddfcc2a
+
+## CI, run 51806361465 on 832c38aca, read at 16:00 UTC
+static, windows, webkit, docs, measurements: success. chromium, firefox: in progress.
+Size report: select/select 10031 -> 10065 (+34), complete 57396 -> 57379 (-17). No other material-x row that was read changes.

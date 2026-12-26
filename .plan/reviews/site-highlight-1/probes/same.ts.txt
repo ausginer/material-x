@@ -1,0 +1,28 @@
+// Run in packages/site. S holds main's build and the head's build, as r1092-main and r1092-head.
+import { serveSite } from './tests/support/serve.ts';
+import { launchBrowser, openPage, waitForChrome, waitForFonts, listPages } from './tests/support/site.ts';
+const S=process.env['S']!;
+const [b,m,h]=await Promise.all([launchBrowser(),serveSite(S+'/r1092-main'),serveSite(S+'/r1092-head')]);
+const paths=(await listPages()).filter(p=>/^(index|404|api\/|roadmap\/|get-started|components\/|spec\/index|spec\/components\/(buttons|navigation-rail|snackbar|switch)\/|spec\/styles\/typography\/)/.test(p));
+async function read(url:string,width:number,colorScheme:'light'|'dark'){
+  const page=await openPage(b,{viewport:{width,height:900},colorScheme,reducedMotion:'reduce'});
+  const errors:string[]=[]; page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto(url); await waitForChrome(page); await waitForFonts(page);
+  const r=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>!/^syntax-/.test(e.getAttribute('class')??'')).map(e=>{
+    const c=getComputedStyle(e); const q=e.getBoundingClientRect(); const o:Record<string,string>={}; for(const k of c) if(!k.startsWith('--')) o[k]=c.getPropertyValue(k);
+    return {n:e.tagName+'.'+(e.getAttribute('class')??''),q:[q.x,q.y,q.width,q.height].map(v=>Math.round(v*10)/10).join(),o,t:e.closest('pre')?e.textContent:''};}));
+  await page.context().close(); return {r,errors};
+}
+let n=0,els=0;
+for(const p of paths) for(const [w,s] of [[1280,'light'],[400,'dark']] as const){
+  const u=p.replace(/index\.html$/,''); const [x,y]=[await read(m.url+u,w,s),await read(h.url+u,w,s)]; n++; els+=x.r.length;
+  const d:string[]=[]; if(x.r.length!==y.r.length) d.push('count '+x.r.length+' '+y.r.length);
+  else x.r.forEach((e,i)=>{const f=y.r[i]!; const ks=Object.keys(e.o).filter(k=>e.o[k]!==f.o[k]); if(e.n!==f.n||e.q!==f.q||e.t!==f.t||ks.length) d.push(e.n+(e.n!==f.n?' name '+f.n:'')+(e.q!==f.q?' box '+e.q+' / '+f.q:'')+(e.t!==f.t?' text':'')+' '+ks.slice(0,4).map(k=>k+': '+e.o[k]+' / '+f.o[k]).join('; '));});
+  if(d.length||x.errors.length||y.errors.length) console.log(w,s,p,d.length,d.slice(0,4),x.errors,y.errors);
+}
+console.log('chromium: page readings',n,'of',paths.length,'pages; elements',els);
+for(const [p,w,s] of [['',1280,'light'],['',400,'dark'],['api/',1280,'light'],['components/snackbar/',1280,'dark'],['components/menus/',1280,'light'],['get-started/',1280,'light']] as const){
+  const page=await openPage(b,{viewport:{width:w,height:900},colorScheme:s}); await page.goto(h.url+p); await waitForChrome(page); await waitForFonts(page);
+  await page.screenshot({path:S+'/r1092-'+(p.replaceAll('/','-')||'home-')+w+'-'+s+'.png',fullPage:true}); await page.context().close();
+}
+await Promise.all([b.close(),m.close(),h.close()]);

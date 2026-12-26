@@ -172,13 +172,15 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 | the constructors of the slider, the search view, the input chip, the menu and the connected button group | each behaviour that RD-205 property 1 names |
 | `button/useGroupMember.ts`, `list/useSortable.ts`, `tooltip/useTooltipBehavior.ts` | moved to `hooks/` |
 | `text-field/TextFieldCore.ts:146`, `useTextFieldARIA` (added 2026-12-22) | moved to `text-field/hooks/`, because it isn't one of a shared core's two functions |
+| the constructors of the chip set, the navigation rail and the two link buttons (added 2026-12-23) | each behaviour that RD-205 property 1 names, as the implementer found |
+| `dialog/dialog.ts`, the listeners of `cancel` and `close` (added 2026-12-23) | the dialog's events at the host, [below](#unit-7-after-the-feature-proof) |
 
 **What stays where it is** (RD-205 property 4, amended 2026-12-22): the two functions of each shared core, such as `ButtonCore.ts`'s, each trait's hook in the trait's module, and the hooks in the folders of `src/core/`, such as the ripple's.
 
 **The names** (RD-206), in every file of `core` and `material-x`. The [readings](checks/lint.txt) list the shapes that the rule reports: `dialog.ts`, `search-view.ts`, `slider.ts`, `TextFieldCore.ts` and `snackbar.ts`, whose change the owner made himself in the main checkout ([patch](prototypes/snackbar/snackbar.patch.txt)). It isn't there any more, and the unit makes it again, with `close()`'s `popover` and the `from` of the `focusin` listener. `returnTo` in `snackbar.ts`, `held` in `Holder.ts` and `previous` in `ActiveDescendant.ts` stay, each with its reason, because the field is written after the read. The event fields:
 
 - in the parameter: `chip/chip-set.ts:62`, `core/animations/ripple/ripple.ts:105`;
-- read in place: `menu/menu.ts:216`, `chip/input-chip.ts:182`, `core/animations/press/press.ts:137`, and core's `useRovingTabindex.ts:448`;
+- read in place: `menu/menu.ts:216`, `chip/input-chip.ts:182`, and core's `useRovingTabindex.ts:448`. This list also named `core/animations/press/press.ts:137` until 2026-12-23, which was wrong ([below](#unit-7-after-the-feature-proof));
 - no second name for `event.target` (added 2026-12-22, read at `55f1570bb`): `chip` in `chip/chip-set.ts:95` and `child` in `core/utils/useChildren.ts:143`. No lint rule reports these two.
 
 **A lint message** (added 2026-12-22): `ydin/no-alias`'s message for a parameter offers reading in place only when the function also uses the parameter whole. RD-206 property 4 allows it for any parameter that isn't an event, and the unit changes the message to say so.
@@ -189,15 +191,50 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 
 The implementer also reads the 24 variables that no rule reports, which the same file lists, and gives the kept ones their comments.
 
-**Rows owed:** none new. The behaviour doesn't change, and every existing row passes in the three engines. **Measurement:** `just size`, reported.
+**Rows owed:** the ones [below](#unit-7-after-the-feature-proof). Until 2026-12-23 this said _"none new"_, because the behaviour doesn't change. Every existing row passes in the three engines. **Measurement:** `just size`, reported.
 
 If the diff is too large for one review, the unit splits in two: the hooks, and then the names. The rule on aliases then goes on with the second.
+
+### Unit 7: after the feature proof
+
+Decided 2026-12-23 by the architect, on the coordinator's task, on [`reviewer-3`](../reviews/owner-review-2026-12-21/feature-proof-unit-7-claude.md) and the review's two points for the architect, read at `b8d246696`. My own readings are in [`checks/unit-7-rulings.txt`](checks/unit-7-rulings.txt).
+
+**The rows go with this unit.** The unit wrote each of these behaviours again in a new place, so its rows are what holds them, as with the five rows of the select from unit 6's review. The probes for them exist, and a later unit would have to read the same code again.
+
+| The row | Its contract | It fails when |
+| --- | --- | --- |
+| In a chip set, the first ArrowLeft after an ArrowRight enters an input chip at its remove button, and the first ArrowRight after an ArrowLeft enters it at its primary button | [`repo:RD-154`](../decisions/RD-154.md) property 8 | `useBackwardKey` is called after `useRovingTabindex` (`x1`) |
+| An input chip whose own `remove` listener removes it gives its focus to the chip that takes its place | RD-154 property 10 | `useRemovedFocus` hears `remove` in the bubble phase (`m6`) |
+| Tab enters a chip set at the remove button of a remove-only chip that is its tab stop | RD-154 property 15 | `removeonly` doesn't move the chip's own tab stop (`m8`) |
+| `focus()` on a disabled link button in a toolbar focuses nothing | [`repo:RD-124`](../decisions/RD-124.md) property 1 | the disabled anchor gets the toolbar's `tabindex` (`m11`) |
+| A connected group, and `mx-tabs`, still have one tab stop after a child joins by the removal of its `slot` attribute | [`repo:RD-144`](../decisions/RD-144.md) property 1 | the parent doesn't choose its tab stop again after a read (`m12`, and the same in `TabsCore.ts`) |
+| A page that cancels ArrowDown in the search view's field keeps focus in the field | [`repo:RD-113`](../decisions/RD-113.md) property 9 | `useResultsKeyboard` doesn't read `defaultPrevented` (`m17`) |
+
+- **The chip set needs no row for `x3`.** _should have the values of the parent it is assigned to in the chip set and its chips_, in `parent-child-sequences.browser.test.ts`, fails with it, and so do the toolbars' rows with the same mutation. The review ran `x3` against `chip-set.browser.test.ts` alone.
+- **The tabs are in the fifth row** because no row fails there either, and unit 8 changes how both parents hear of their children.
+- **The fourth row reads the host's `focus()`,** which a page calls, and not the anchor's.
+- **The order.** The six rows are committed before `main` is merged into the branch, so they pass on the unit's own code first and again after the merge. The chips' three go in `chip-set.browser.test.ts`, which #974 doesn't change.
+- **In that merge,** #974's `usePressParts(this, [remove])` stays before `useChipActions` in `input-chip.ts`. Both hear the host's `click` in the capture phase, and `useChipActions` would otherwise activate the primary button for a press that slid from one button to the other. The implementer checks that one of #974's rows fails with the other order.
+
+**`press.ts` follows RD-206 property 4.** The `pointerdown` listener uses only the event's fields, as they are at the call, so it takes them in the parameter. The plan was wrong to name it under _read in place_. The inner listener has a `pointerId` too, so one of the two gets another name in its parameter, as `key` has in the same file. The `dragstart` listener stays: it reads `defaultPrevented` in a later task, as RD-206's reading of property 4 says. I searched `core` and `material-x` for an arrow function whose parameter `event` is used for its fields alone, and these two are the only ones left.
+
+**The dialog's `cancel` and `close` are one behaviour, and it is a hook.** They fire the dialog's own events at the host, with two listeners, which is RD-205 property 1's condition.
+
+- It is in `dialog/hooks/`, because one component uses it. It takes the host and the native dialog, and returns nothing.
+- The `scroll` listener stays in the constructor: it is one listener without state.
+- `mx-search-view` keeps its one `close` listener, for the same reason. It fires no `cancel`.
+- It is done here and not with #682, whose sheet fires the same two events. If the sheet uses the hook, #682 moves it to `core/utils/`, by RD-205 property 4.
+- It owes no new row when each of its two listeners, removed, fails an existing row of the dialog. Otherwise the unit adds the row.
+
+**The other constructors with two or more listeners keep them:** the menu's `click` and `toggle`, the snackbar's `focusin` and `keydown`, and the text fields' `input` and `change`. In each, the listeners are separate behaviours of one listener, and the state that one writes is a private field, because a method or an accessor of the class uses it too. This is by reading.
 
 ## Unit 8: the observers of the light DOM
 
 **Its design is a task of the architect's,** given after unit 4 merges, on RD-207 property 6's terms. It decides how `useRovingTabindex` takes items from a parent and hears of their changes. It reads the toolbars as they are then. The FAB menu doesn't use `useRovingTabindex`, so unit 8 moves nothing in it.
 
 **What moves** (RD-207 property 4): `connected-button-group.ts:160` (`hidden`), `useSortable.ts:133` (`disabled`), and `useRovingTabindex.ts:347` for the tabs, the chip set, the connected group and the toolbars. The item of a sortable list already follows its own `disabled`, and a plain list's items carry no sortable code (RD-126 property 8), so the item reports the change and the list acts on it.
+
+**The design is [`repo:RD-230`](../decisions/RD-230.md), and the unit's [plan](unit-8-plan.md) governs it** (added 2026-12-23). They replace what this section says otherwise.
 
 **What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, `useTooltipBehavior.ts`'s observer of the anchor, which #991 added (RD-207's amendment of 2026-12-23), and `useMutationObserver.ts:21`, which is the hook itself.
 
@@ -241,4 +278,5 @@ The rest has no effect on a page.
 - [`checks/split-button.txt`](checks/split-button.txt), by [its probe](probes/split-button.browser.test.ts.txt).
 - [`checks/split-button-press.txt`](checks/split-button-press.txt), by [its probe](probes/split-button-press.browser.test.ts.txt): the split button's presses in four forms, for the [ruling](unit-1-ruling.md) on unit 1's feature proof.
 - [`checks/lint.txt`](checks/lint.txt), by [the trial plugin](probes/lint-plugin.ts.txt) and [its configuration](probes/lint-oxlintrc.json.txt).
+- [`checks/unit-7-rulings.txt`](checks/unit-7-rulings.txt), by [its probe](probes/unit-7-rulings.browser.test.ts.txt): which rows fail when a parent doesn't choose its tab stop again, for the [rulings](#unit-7-after-the-feature-proof) after unit 7's feature proof.
 - [`prototypes/`](prototypes/): the Explainer's three prototypes and the owner's edit of the snackbar, against `86a197412`. They are evidence and a starting point, not code to merge. The architect read them and didn't run them again, so their sizes and test results are the Explainer's.

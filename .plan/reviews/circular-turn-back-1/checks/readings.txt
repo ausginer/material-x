@@ -1,0 +1,822 @@
+Readings of the feature proof of #1104, 2026-12-25, at 62e3c9adf, in a worktree of its own. One engine at a time in this review. Other sessions ran on the machine at the same time.
+"Base" is 42c8d6a58's src/progress-indicator under the head's tests. The troughs' radius is in dp: 18.8 is the whole wave, and 22 is the ring.
+
+## Affected files, unmutated, Chromium: 11 files, 420 rows, all pass
+axe.browser.test.ts 164
+reduced-motion-document.browser.test.ts 42
+reduced-motion.browser.test.ts 95
+traits-baseline.browser.test.ts 1
+progress-indicator/circular-progress-indicator-a11y.browser.test.ts 7
+progress-indicator/circular-progress-indicator.browser.test.ts 60
+progress-indicator/progress-indicator-upgrade.browser.test.ts 6
+reduced-motion.node.test.ts 5
+progress-indicator/circular-template.node.test.ts 7
+progress-indicator/wave.node.test.ts 1
+progress-indicator/circular-progress-indicator.spec.browser.test.ts 32
+
+## CI, run 51804145864 on 62e3c9adf: success
+firefox: Test Files 289 passed | 4 skipped (293), Tests 12504 passed | 12 expected fail | 556 skipped (13072)
+webkit:  Test Files 288 passed | 5 skipped (293), Tests 12267 passed | 801 skipped (13068)
+The affected browser files pass in both jobs. axe.browser is skipped in both.
+
+## Mutations of hooks/useArcShape.ts, circular-progress-indicator.browser.test.ts (60 rows)
+none chromium: exit 0; files 1; passed 60, failed 0, skipped 0
+none firefox: exit 0; files 1; passed 60, failed 0, skipped 0
+none webkit: exit 0; files 1; passed 59, failed 0, skipped 1
+base chromium: exit 1; files 1; passed 56, failed 4, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065): AssertionError: expected 1.2581875346790419 to be less than 0.1
+   - should start a change back to the wave from the current wave when connected flat (#1065): AssertionError: expected 2.693710210510467 to be less than 0.1
+   - should start a change back to the ring from the current wave when connected wavy (#1065): AssertionError: expected 1.5990146563428667 to be less than 0.1
+   - should start a third change from the current wave while the second one runs (#1065): AssertionError: expected 2.9780427351766363 to be less than 0.1
+base firefox: exit 1; files 1; passed 56, failed 4, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   - should start a change back to the wave from the current wave when connected flat (#1065)
+   - should start a change back to the ring from the current wave when connected wavy (#1065)
+   - should start a third change from the current wave while the second one runs (#1065)
+   values expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5957826337384091 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1
+base webkit: exit 1; files 1; passed 55, failed 4, skipped 1
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   - should start a change back to the wave from the current wave when connected flat (#1065)
+   - should start a change back to the ring from the current wave when connected wavy (#1065)
+   - should start a third change from the current wave while the second one runs (#1065)
+   values expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5968532725584694 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1
+M1_no_from chromium: exit 1; files 1; passed 56, failed 4, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065): AssertionError: expected 1.2581875346790419 to be less than 0.1
+   - should start a change back to the wave from the current wave when connected flat (#1065): AssertionError: expected 2.693710210510467 to be less than 0.1
+   - should start a change back to the ring from the current wave when connected wavy (#1065): AssertionError: expected 1.5990146563428667 to be less than 0.1
+   - should start a third change from the current wave while the second one runs (#1065): AssertionError: expected 2.9780427351766363 to be less than 0.1
+M1_no_from firefox: exit 1; files 1; passed 56, failed 4, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   - should start a change back to the wave from the current wave when connected flat (#1065)
+   - should start a change back to the ring from the current wave when connected wavy (#1065)
+   - should start a third change from the current wave while the second one runs (#1065)
+   values expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5957826337384091 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1
+M1_no_from webkit: exit 1; files 1; passed 55, failed 4, skipped 1
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   - should start a change back to the wave from the current wave when connected flat (#1065)
+   - should start a change back to the ring from the current wave when connected wavy (#1065)
+   - should start a third change from the current wave while the second one runs (#1065)
+   values expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5968532725584694 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1
+M2_never_read chromium: exit 1; files 1; passed 55, failed 5, skipped 0
+   - should start a change back from the current wave: AssertionError: expected 0.38769142223232933 to be less than 0.1
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065): AssertionError: expected 1.3615183350871156 to be less than 0.1
+   - should start a change back to the wave from the current wave when connected flat (#1065): AssertionError: expected 2.693710210510467 to be less than 0.1
+   - should start a change back to the ring from the current wave when connected wavy (#1065): AssertionError: expected 1.5990146563428667 to be less than 0.1
+   - should start a third change from the current wave while the second one runs (#1065): AssertionError: expected 3.0965593367270756 to be less than 0.1
+M2_never_read firefox: exit 1; files 1; passed 55, failed 5, skipped 0
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   - should start a change back to the wave from the current wave when connected flat (#1065)
+   - should start a change back to the ring from the current wave when connected wavy (#1065)
+   - should start a third change from the current wave while the second one runs (#1065)
+   values expected 0.38671509834717455 to be less than 0.1 | expected 1.3567295777846304 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5957826337384091 to be less than 0.1 | expected 3.0954570535135737 to be less than 0.1
+M2_never_read webkit: exit 1; files 1; passed 54, failed 5, skipped 1
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   - should start a change back to the wave from the current wave when connected flat (#1065)
+   - should start a change back to the ring from the current wave when connected wavy (#1065)
+   - should start a third change from the current wave while the second one runs (#1065)
+   values expected 0.38778573716723486 to be less than 0.1 | expected 1.357217494829591 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5968532725584694 to be less than 0.1 | expected 3.0955529107267274 to be less than 0.1
+M3_always_read chromium: exit 0; files 1; passed 60, failed 0, skipped 0
+M3_always_read firefox: exit 0; files 1; passed 60, failed 0, skipped 0
+M3_always_read webkit: exit 0; files 1; passed 59, failed 0, skipped 1
+M4_turn_back_takes_half chromium: exit 1; files 1; passed 59, failed 1, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065): AssertionError: expected 1.340107317644616 to be less than 0.1
+M4_turn_back_takes_half firefox: exit 1; files 1; passed 59, failed 1, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   values expected 1.340107317644616 to be less than 0.1
+M4_turn_back_takes_half webkit: exit 1; files 1; passed 58, failed 1, skipped 1
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)
+   values expected 1.340107317644616 to be less than 0.1
+M5_no_reduced_motion chromium: exit 1; files 1; passed 58, failed 2, skipped 0
+   - should change the wave at once: AssertionError: expected false to be true // Object.is equality
+   - should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value: AssertionError: expected false to be true // Object.is equality
+M5_no_reduced_motion firefox: exit 1; files 1; passed 58, failed 2, skipped 0
+   - should change the wave at once
+   - should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+   values expected false to be true // Object.is equality
+M5_no_reduced_motion webkit: exit 1; files 1; passed 57, failed 2, skipped 1
+   - should change the wave at once
+   - should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+   values expected false to be true // Object.is equality
+M6_no_append chromium: exit 1; files 1; passed 56, failed 4, skipped 0
+   - should end in the wave when a change turns back while the indicator is hidden: AssertionError: expected 3.186504424778761 to be less than 0.1
+   - should draw the whole wave when the progress passes 0.1 in the task of the connection (#1058): AssertionError: expected false to be true // Object.is equality
+   - should draw the whole wave when wavy is set in the task of the connection (#1058): AssertionError: expected false to be true // Object.is equality
+   - should draw the whole wave when the progress passes 0.95 and returns in one task (#1058): AssertionError: expected false to be true // Object.is equality
+M6_no_append firefox: exit 1; files 1; passed 56, failed 4, skipped 0
+   - should end in the wave when a change turns back while the indicator is hidden
+   - should draw the whole wave when the progress passes 0.1 in the task of the connection (#1058)
+   - should draw the whole wave when wavy is set in the task of the connection (#1058)
+   - should draw the whole wave when the progress passes 0.95 and returns in one task (#1058)
+   values expected 3.186504424778761 to be less than 0.1 | expected false to be true // Object.is equality
+M6_no_append webkit: exit 0; files 1; passed 59, failed 0, skipped 1
+
+## probes/review-1104, head, chromium
+PATHS 96 cases, wrong 0 (got/due at 1, 100, 250, 600 ms)
+
+END
+
+RUNNING 30 cases, wrong 0, worst 0.005
+
+END
+
+DRIFT 30 turns, worst 0.029, last from 4878 characters END
+
+READS
+connection: 0
+first change, in the task of the connection: 0
+from rest, running clock: 0
+from rest again: 0
+same shape during a change: 0
+turn back at 100 ms: 2
+turn back in the same task: 2
+wavy removed during a change: 0
+wavy set: 0
+change after wavy, same task: 0
+moved at rest: 0
+change after the move: 0
+taken out, changed, put back during a change: 0
+change after it: 0
+reduced, during a change: 0
+reduced, again: 0
+from rest after reduced: 0
+END
+
+NOT DRAWN, errors []
+grow, display none: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, parent display none: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, content-visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, size 0: 1 ms 19.20 due 19.19; end 21.99 due 22
+shrink, display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, parent display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, content-visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, size 0: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+END
+
+ZOOM
+zoom: 2: the start is at 19.29, due 19.29
+zoom: 0.5: the start is at 19.29, due 19.29
+transform: scale(0.5): the start is at 19.29, due 19.29
+direction: rtl: the start is at 19.29, due 19.29
+END
+
+IFRAME
+shown: from M24 2l1.0932733297348023 0.1376267242431; end at 18.80 due 18.80; errors []
+hidden: from M24 2l1.0999999642372131 0.0300005722045; end at 18.80 due 18.80; errors []
+END
+
+## probes/review-1104, head, firefox
+PATHS 96 cases, wrong 0 (got/due at 1, 100, 250, 600 ms)
+
+END
+
+RUNNING 30 cases, wrong 0, worst 0.006
+
+END
+
+DRIFT 30 turns, worst 0.029, last from 4871 characters END
+
+READS
+connection: 0
+first change, in the task of the connection: 0
+from rest, running clock: 0
+from rest again: 0
+same shape during a change: 0
+turn back at 100 ms: 2
+turn back in the same task: 2
+wavy removed during a change: 0
+wavy set: 0
+change after wavy, same task: 0
+moved at rest: 0
+change after the move: 0
+taken out, changed, put back during a change: 0
+change after it: 0
+reduced, during a change: 0
+reduced, again: 0
+from rest after reduced: 0
+END
+
+NOT DRAWN, errors []
+grow, display none: 1 ms 21.99 due 19.19; end 21.99 due 22
+grow, parent display none: 1 ms 21.99 due 19.19; end 21.99 due 22
+grow, visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, content-visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, size 0: 1 ms 19.20 due 19.19; end 21.99 due 22
+shrink, display none: 1 ms 18.80 due 19.29; end 18.80 due 18.8
+shrink, parent display none: 1 ms 18.80 due 19.29; end 18.80 due 18.8
+shrink, visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, content-visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, size 0: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+END
+
+ZOOM
+zoom: 2: the start is at 19.29, due 19.29
+zoom: 0.5: the start is at 19.29, due 19.29
+transform: scale(0.5): the start is at 19.29, due 19.29
+direction: rtl: the start is at 19.29, due 19.29
+END
+
+IFRAME
+shown: from M24 2l1.0933316469192507 0.1366936492919; end at 18.80 due 18.80; errors []
+hidden: from M24 2l1.0999999642372131 0.0300005722045; end at 18.80 due 18.80; errors []
+END
+
+## probes/review-1104, head, webkit
+PATHS 96 cases, wrong 53 (got/due at 1, 100, 250, 600 ms)
+grow grow 0 1: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+grow grow 0 2: 18.80/22.00 18.80/20.40 18.80/19.19 18.80/18.80
+grow grow 0 3: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+grow grow 0 4: 18.80/22.00 18.80/20.40 18.80/19.19 18.80/18.80
+grow grow 30 2: 18.80/21.86 18.80/20.33 18.80/19.17 18.80/18.80
+grow grow 30 3: 18.80/21.86 18.89/21.86 19.29/21.88 21.99/22.00
+grow grow 30 4: 18.80/21.86 18.80/20.33 18.80/19.17 18.80/18.80
+grow grow 100 2: 18.80/20.40 18.80/19.60 18.80/19.00 18.80/18.80
+grow grow 100 3: 18.80/20.40 18.89/20.44 19.29/20.65 21.99/22.00
+grow grow 100 4: 18.80/20.40 18.80/19.60 18.80/19.00 18.80/18.80
+grow grow 250 2: 18.80/19.19 18.80/19.00 18.80/18.85 18.80/18.80
+grow grow 250 3: 18.80/19.19 18.89/19.25 19.29/19.62 21.99/22.00
+grow grow 250 4: 18.80/19.19 18.80/19.00 18.80/18.85 18.80/18.80
+grow shrink 250 2: 18.80/19.29 18.89/19.35 19.29/19.71 21.99/22.00
+grow shrink 250 3: 18.80/19.29 18.80/19.05 18.80/18.86 18.80/18.80
+grow shrink 250 4: 18.80/19.29 18.89/19.35 19.29/19.71 21.99/22.00
+grow shrink 400 2: 18.80/20.34 18.89/20.38 19.29/20.60 21.99/22.00
+grow shrink 400 3: 18.80/20.34 18.80/19.57 18.80/18.99 18.80/18.80
+grow shrink 400 4: 18.80/20.34 18.89/20.38 19.29/20.60 21.99/22.00
+grow shrink 700 2: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+grow shrink 700 3: 18.80/22.00 18.80/20.40 18.80/19.19 18.80/18.80
+grow shrink 700 4: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+shrink grow 30 2: 21.99/21.86 20.40/20.33 19.19/19.17 18.80/18.80
+shrink grow 30 3: 21.99/21.86 21.99/21.86 21.99/21.88 21.99/22.00
+shrink grow 30 4: 21.99/21.86 20.40/20.33 19.19/19.17 18.80/18.80
+shrink grow 100 2: 21.99/20.40 20.40/19.60 19.19/19.00 18.80/18.80
+shrink grow 100 3: 21.99/20.40 21.99/20.44 21.99/20.65 21.99/22.00
+shrink grow 100 4: 21.99/20.40 20.40/19.60 19.19/19.00 18.80/18.80
+shrink grow 250 2: 21.99/19.19 20.40/19.00 19.19/18.85 18.80/18.80
+shrink grow 250 3: 21.99/19.19 21.99/19.25 21.99/19.62 21.99/22.00
+shrink grow 250 4: 21.99/19.19 20.40/19.00 19.19/18.85 18.80/18.80
+shrink grow 400 2: 21.99/18.85 20.40/18.82 19.19/18.81 18.80/18.80
+shrink grow 400 3: 21.99/18.85 21.99/18.92 21.99/19.33 21.99/22.00
+shrink grow 400 4: 21.99/18.85 20.40/18.82 19.19/18.81 18.80/18.80
+shrink grow 700 2: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink grow 700 3: 21.99/18.80 21.99/18.87 21.99/19.29 21.99/22.00
+shrink grow 700 4: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 0 1: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 0 2: 21.99/18.80 21.99/18.87 21.99/19.29 21.99/22.00
+shrink shrink 0 3: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 0 4: 21.99/18.80 21.99/18.87 21.99/19.29 21.99/22.00
+shrink shrink 30 2: 21.99/18.81 21.99/18.88 21.99/19.30 21.99/22.00
+shrink shrink 30 3: 21.99/18.81 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 30 4: 21.99/18.81 21.99/18.88 21.99/19.30 21.99/22.00
+shrink shrink 100 2: 21.99/18.87 21.99/18.94 21.99/19.35 21.99/22.00
+shrink shrink 100 3: 21.99/18.87 20.40/18.84 19.19/18.81 18.80/18.80
+shrink shrink 100 4: 21.99/18.87 21.99/18.94 21.99/19.35 21.99/22.00
+shrink shrink 250 2: 21.99/19.29 21.99/19.35 21.99/19.71 21.99/22.00
+shrink shrink 250 3: 21.99/19.29 20.40/19.05 19.19/18.86 18.80/18.80
+shrink shrink 250 4: 21.99/19.29 21.99/19.35 21.99/19.71 21.99/22.00
+shrink shrink 400 2: 21.99/20.34 21.99/20.38 21.99/20.60 21.99/22.00
+shrink shrink 400 3: 21.99/20.34 20.40/19.57 19.19/18.99 18.80/18.80
+shrink shrink 400 4: 21.99/20.34 21.99/20.38 21.99/20.60 21.99/22.00
+END
+
+RUNNING 30 cases, wrong 18, worst 3.161
+grow 40 2: 18.80 due 21.23 to 21.99
+grow 40 3: 18.80 due 21.00 to 21.95
+grow 90 2: 18.80 due 20.22 to 21.19
+grow 90 3: 18.80 due 20.30 to 21.34
+grow 170 2: 18.80 due 19.46 to 19.83
+grow 170 3: 18.80 due 19.43 to 19.80
+grow 260 2: 18.80 due 19.06 to 19.24
+grow 260 3: 18.80 due 19.06 to 19.24
+shrink 40 2: 21.99 due 18.80 to 18.83
+shrink 40 3: 21.99 due 18.80 to 18.84
+shrink 90 2: 21.99 due 18.82 to 18.89
+shrink 90 3: 21.99 due 18.83 to 18.90
+shrink 170 2: 21.99 due 18.96 to 19.10
+shrink 170 3: 21.99 due 18.96 to 19.10
+shrink 260 2: 21.99 due 19.25 to 19.49
+shrink 260 3: 21.99 due 19.23 to 19.47
+shrink 380 2: 21.99 due 19.94 to 20.42
+shrink 380 3: 21.99 due 19.86 to 20.30
+END
+
+DRIFT 30 turns, worst 0.029, last from 4871 characters END
+
+READS
+connection: 0
+first change, in the task of the connection: 0
+from rest, running clock: 0
+from rest again: 0
+same shape during a change: 0
+turn back at 100 ms: 2
+turn back in the same task: 2
+wavy removed during a change: 0
+wavy set: 0
+change after wavy, same task: 0
+moved at rest: 0
+change after the move: 0
+taken out, changed, put back during a change: 0
+change after it: 0
+reduced, during a change: 0
+reduced, again: 0
+from rest after reduced: 0
+END
+
+NOT DRAWN, errors []
+grow, display none: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, parent display none: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, visibility hidden: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, content-visibility hidden: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, size 0: 1 ms 19.19 due 19.19; end 21.99 due 22
+shrink, display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, parent display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, content-visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, size 0: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+END
+
+ZOOM
+zoom: 2: the start is at 19.29, due 19.29
+zoom: 0.5: the start is at 19.29, due 19.29
+transform: scale(0.5): the start is at 19.29, due 19.29
+direction: rtl: the start is at 19.29, due 19.29
+END
+
+IFRAME
+shown: from M24 2l1.0936940670013429 0.1308949279785; end at 18.80 due 18.80; errors []
+hidden: from M24 2l1.0936712384223939 0.1312601852416; end at 18.80 due 18.80; errors []
+END
+
+## probes/review-1104, base, webkit, the first two tests
+PATHS 96 cases, wrong 70 (got/due at 1, 100, 250, 600 ms)
+grow grow 0 1: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+grow grow 0 2: 18.80/22.00 18.85/20.40 18.88/19.19 18.80/18.80
+grow grow 0 3: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+grow grow 0 4: 18.80/22.00 18.85/20.40 18.88/19.19 18.80/18.80
+grow grow 30 1: 18.80/21.86 18.89/21.86 19.29/21.88 21.99/22.00
+grow grow 30 2: 18.80/21.86 18.85/20.33 18.88/19.17 18.80/18.80
+grow grow 30 3: 18.80/21.86 18.89/21.86 19.29/21.88 21.99/22.00
+grow grow 30 4: 18.80/21.86 18.85/20.33 18.88/19.17 18.80/18.80
+grow grow 100 1: 18.80/20.40 18.89/20.44 19.29/20.65 21.99/22.00
+grow grow 100 2: 18.80/20.40 18.85/19.60 18.88/19.00 18.80/18.80
+grow grow 100 3: 18.80/20.40 18.89/20.44 19.29/20.65 21.99/22.00
+grow grow 100 4: 18.80/20.40 18.85/19.60 18.88/19.00 18.80/18.80
+grow grow 250 1: 18.80/19.19 18.89/19.25 19.29/19.62 21.99/22.00
+grow grow 250 2: 18.80/19.19 18.85/19.00 18.88/18.85 18.80/18.80
+grow grow 250 3: 18.80/19.19 18.89/19.25 19.29/19.62 21.99/22.00
+grow grow 250 4: 18.80/19.19 18.85/19.00 18.88/18.85 18.80/18.80
+grow shrink 100 1: 18.89/18.87 18.98/18.84 18.96/18.81 18.80/18.80
+grow shrink 250 1: 19.29/19.29 19.35/19.05 19.19/18.86 18.80/18.80
+grow shrink 250 2: 18.80/19.29 18.89/19.35 19.29/19.71 21.99/22.00
+grow shrink 250 3: 18.80/19.29 18.85/19.05 18.88/18.86 18.80/18.80
+grow shrink 250 4: 18.80/19.29 18.89/19.35 19.29/19.71 21.99/22.00
+grow shrink 400 1: 20.37/20.34 20.40/19.57 19.19/18.99 18.80/18.80
+grow shrink 400 2: 18.80/20.34 18.89/20.38 19.29/20.60 21.99/22.00
+grow shrink 400 3: 18.80/20.34 18.85/19.57 18.88/18.99 18.80/18.80
+grow shrink 400 4: 18.80/20.34 18.89/20.38 19.29/20.60 21.99/22.00
+grow shrink 700 2: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+grow shrink 700 3: 18.80/22.00 18.85/20.40 18.88/19.19 18.80/18.80
+grow shrink 700 4: 18.80/22.00 18.89/22.00 19.29/22.00 21.99/22.00
+shrink grow 0 1: 21.86/22.00 20.06/22.00 19.57/22.00 21.99/22.00
+shrink grow 0 3: 21.99/22.00 20.44/22.00 19.62/22.00 21.99/22.00
+shrink grow 30 1: 21.84/21.86 20.04/21.86 19.57/21.88 21.99/22.00
+shrink grow 30 2: 21.99/21.86 20.40/20.33 19.19/19.17 18.80/18.80
+shrink grow 30 3: 21.99/21.86 20.44/21.86 19.62/21.88 21.99/22.00
+shrink grow 30 4: 21.99/21.86 20.40/20.33 19.19/19.17 18.80/18.80
+shrink grow 100 1: 20.39/20.40 19.50/20.44 19.39/20.65 21.99/22.00
+shrink grow 100 2: 21.99/20.40 20.40/19.60 19.19/19.00 18.80/18.80
+shrink grow 100 3: 21.99/20.40 20.44/20.44 19.62/20.65 21.99/22.00
+shrink grow 100 4: 21.99/20.40 20.40/19.60 19.19/19.00 18.80/18.80
+shrink grow 250 1: 19.19/19.19 19.01/19.25 19.29/19.62 21.99/22.00
+shrink grow 250 2: 21.99/19.19 20.40/19.00 19.19/18.85 18.80/18.80
+shrink grow 250 3: 21.99/19.19 20.44/19.25 19.62/19.62 21.99/22.00
+shrink grow 250 4: 21.99/19.19 20.40/19.00 19.19/18.85 18.80/18.80
+shrink grow 400 2: 21.99/18.85 20.40/18.82 19.19/18.81 18.80/18.80
+shrink grow 400 3: 21.99/18.85 20.44/18.92 19.62/19.33 21.99/22.00
+shrink grow 400 4: 21.99/18.85 20.40/18.82 19.19/18.81 18.80/18.80
+shrink grow 700 2: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink grow 700 3: 21.99/18.80 20.44/18.87 19.62/19.29 21.99/22.00
+shrink grow 700 4: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 0 1: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 0 2: 21.99/18.80 20.44/18.87 19.62/19.29 21.99/22.00
+shrink shrink 0 3: 21.99/18.80 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 0 4: 21.99/18.80 20.44/18.87 19.62/19.29 21.99/22.00
+shrink shrink 30 1: 21.99/18.81 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 30 2: 21.99/18.81 20.44/18.88 19.62/19.30 21.99/22.00
+shrink shrink 30 3: 21.99/18.81 20.40/18.80 19.19/18.80 18.80/18.80
+shrink shrink 30 4: 21.99/18.81 20.44/18.88 19.62/19.30 21.99/22.00
+shrink shrink 100 1: 21.99/18.87 20.40/18.84 19.19/18.81 18.80/18.80
+shrink shrink 100 2: 21.99/18.87 20.44/18.94 19.62/19.35 21.99/22.00
+shrink shrink 100 3: 21.99/18.87 20.40/18.84 19.19/18.81 18.80/18.80
+shrink shrink 100 4: 21.99/18.87 20.44/18.94 19.62/19.35 21.99/22.00
+shrink shrink 250 1: 21.99/19.29 20.40/19.05 19.19/18.86 18.80/18.80
+shrink shrink 250 2: 21.99/19.29 20.44/19.35 19.62/19.71 21.99/22.00
+shrink shrink 250 3: 21.99/19.29 20.40/19.05 19.19/18.86 18.80/18.80
+shrink shrink 250 4: 21.99/19.29 20.44/19.35 19.62/19.71 21.99/22.00
+shrink shrink 400 1: 21.99/20.34 20.40/19.57 19.19/18.99 18.80/18.80
+shrink shrink 400 2: 21.99/20.34 20.44/20.38 19.62/20.60 21.99/22.00
+shrink shrink 400 3: 21.99/20.34 20.40/19.57 19.19/18.99 18.80/18.80
+shrink shrink 400 4: 21.99/20.34 20.44/20.38 19.62/20.60 21.99/22.00
+shrink shrink 700 2: 21.99/22.00 20.44/22.00 19.62/22.00 21.99/22.00
+shrink shrink 700 4: 21.99/22.00 20.44/22.00 19.62/22.00 21.99/22.00
+END
+
+RUNNING 30 cases, wrong 27, worst 3.151
+grow 40 1: 18.80 due 20.77 to 21.86
+grow 40 2: 18.80 due 21.20 to 21.98
+grow 40 3: 18.80 due 20.69 to 21.81
+grow 90 1: 18.80 due 20.24 to 21.22
+grow 90 2: 18.80 due 20.07 to 20.91
+grow 90 3: 18.80 due 20.10 to 20.96
+grow 170 1: 18.80 due 19.38 to 19.72
+grow 170 2: 18.80 due 19.22 to 19.48
+grow 170 3: 18.80 due 19.42 to 19.78
+grow 260 1: 18.80 due 19.05 to 19.23
+grow 260 2: 18.80 due 19.05 to 19.22
+grow 260 3: 18.80 due 19.10 to 19.31
+shrink 40 1: 21.99 due 18.80 to 18.84
+shrink 40 2: 21.99 due 18.81 to 18.85
+shrink 40 3: 21.99 due 18.81 to 18.86
+shrink 90 1: 21.99 due 18.84 to 18.91
+shrink 90 2: 21.98 due 18.82 to 18.88
+shrink 90 3: 21.99 due 18.83 to 18.90
+shrink 170 1: 21.99 due 18.93 to 19.05
+shrink 170 2: 21.99 due 18.95 to 19.09
+shrink 170 3: 21.99 due 18.98 to 19.12
+shrink 260 1: 21.99 due 19.24 to 19.48
+shrink 260 2: 21.99 due 19.35 to 19.63
+shrink 260 3: 21.99 due 19.23 to 19.47
+shrink 380 1: 21.99 due 20.00 to 20.50
+shrink 380 2: 21.99 due 19.98 to 20.47
+shrink 380 3: 21.99 due 20.21 to 20.79
+END
+
+## probes/review-1104-frame, head, webkit
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 21.99 due 18.80; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 21.99 due 18.80; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 22.00
+begun 22.00
+microtask 22.00
+timer 0 18.84
+frame 18.84
+frame 22.00
+END
+
+## probes/review-1104-frame, head, chromium
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 21.96; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 18.80
+begun 18.80
+microtask 18.80
+timer 0 18.80
+frame 22.00
+frame 22.00
+END
+
+## probes/review-1104-frame, head, firefox
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 21.96; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.81 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.95 due 22.00; 100 ms 21.95; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 18.80
+begun 18.80
+microtask 18.80
+timer 0 18.80
+frame 22.00
+frame 22.00
+END
+
+## probes/review-1104-frame, head without the append, webkit
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 22.00
+begun 22.00
+microtask 22.00
+timer 0 18.84
+frame 18.84
+frame 22.00
+END
+
+## probes/review-1104-frame, base, webkit
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 20.42; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 20.21; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 21.99 due 18.80; 100 ms 20.42; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 21.96 due 18.80; 100 ms 20.20; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 22.00
+begun 22.00
+microtask 22.00
+timer 0 18.86
+frame 18.86
+frame 18.86
+END
+
+## probes/review-1104-frame, base, chromium
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.87; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 21.96 due 18.80; 100 ms 20.19; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 18.80
+begun 18.80
+microtask 18.80
+timer 0 18.80
+frame 22.00
+frame 22.00
+END
+
+## probes/review-1104-frame, base, firefox
+READS
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 21.99 due 18.80; 100 ms 20.40; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 18.80 due 22.00; 100 ms 18.89; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.85; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.87; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.81 due 18.80; 100 ms 18.87; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.95 due 22.00; 100 ms 20.19; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 21.99 due 18.80; 100 ms 20.44; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 21.95 due 18.80; 100 ms 20.19; end 21.99
+END
+
+READS steps
+at rest 18.80
+from set 18.80
+appended 18.80
+begun 18.80
+microtask 18.80
+timer 0 18.80
+frame 22.00
+frame 22.00
+END
+
+## ../../circular-wave-2/probes/third-change, head, firefox
+THIRD
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.04, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.40, 0.97 +250 ms: 20.64, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.20, 0.97 +100 ms: 19.24, 0.5 +1 ms: 19.24, 0.5 +100 ms: 19.03, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.04, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.40, 0.97 +250 ms: 20.64, 0.97 +700 ms: 21.99
+END
+
+## ../../circular-wave-2/probes/third-change, head, webkit
+THIRD
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.04, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.40, 0.97 +250 ms: 20.64, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.19, 0.97 +100 ms: 19.24, 0.5 +1 ms: 19.24, 0.5 +100 ms: 19.03, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.29, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.04, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.40, 0.97 +250 ms: 20.64, 0.97 +700 ms: 21.99
+END
+
+## ../../circular-turn-back-1/probes/change-cost, head, chromium
+COST 700 ms after the change before: 1.6 1.8 2.0 2.1 2.4 2.4 2.8 2.9 3.1 3.3 3.6 3.6 3.7 4.1 4.4 5.0 5.1 5.5 5.9 6.6 | 50 ms after the change before: 76.0 82.7 89.0 95.7 96.2 97.3 98.0 99.2 100.9 106.3 111.5 117.7 117.8 118.0 121.1 124.5 124.6 134.7 160.5 168.2 END
+
+## ../../circular-turn-back-1/probes/change-cost, head, firefox
+COST 700 ms after the change before: 56.0 68.0 78.0 78.0 82.0 85.0 85.0 85.0 86.0 89.0 93.0 94.0 96.0 99.0 100.0 102.0 108.0 108.0 128.0 130.0 | 50 ms after the change before: 55.0 66.0 70.0 70.0 73.0 75.0 80.0 87.0 90.0 107.0 499.0 558.0 565.0 610.0 621.0 627.0 630.0 631.0 637.0 640.0 END
+
+## ../../circular-turn-back-1/probes/change-cost, head, webkit
+COST 700 ms after the change before: 4.0 5.0 7.0 7.0 8.0 8.0 9.0 10.0 10.0 11.0 11.0 12.0 12.0 14.0 14.0 15.0 15.0 15.0 16.0 18.0 | 50 ms after the change before: 146.0 201.0 212.0 213.0 216.0 218.0 225.0 229.0 232.0 233.0 240.0 243.0 243.0 245.0 245.0 267.0 276.0 277.0 320.0 340.0 END
+
+## probes/review-1104-cost, head, chromium
+COST
+1 indicators, from rest, to the ring: median 0.2, 0.1 to 0.3
+1 indicators, from rest, to the wave: median 0.3, 0.1 to 1.9
+1 indicators, during a change, to the ring: median 1.2, 1.1 to 9.7
+1 indicators, during a change, to the wave: median 1.3, 0.9 to 7.4
+10 indicators, from rest, to the ring: median 0.6, 0.4 to 9.0
+10 indicators, from rest, to the wave: median 0.6, 0.5 to 2.2
+10 indicators, during a change, to the ring: median 18.1, 11.5 to 34.1
+10 indicators, during a change, to the wave: median 14.2, 10.2 to 39.6
+100 indicators, from rest, to the ring: median 3.6, 2.3 to 8.8
+100 indicators, from rest, to the wave: median 4.3, 1.9 to 12.1
+100 indicators, during a change, to the ring: median 121.9, 69.6 to 176.9
+100 indicators, during a change, to the wave: median 125.9, 70.6 to 189.2
+END
+
+## probes/review-1104-cost, head, firefox
+COST
+1 indicators, from rest, to the ring: median 1.0, 0.0 to 1.0
+1 indicators, from rest, to the wave: median 0.0, 0.0 to 4.0
+1 indicators, during a change, to the ring: median 2.0, 2.0 to 13.0
+1 indicators, during a change, to the wave: median 3.0, 1.0 to 5.0
+10 indicators, from rest, to the ring: median 5.0, 2.0 to 14.0
+10 indicators, from rest, to the wave: median 3.0, 1.0 to 9.0
+10 indicators, during a change, to the ring: median 42.0, 34.0 to 74.0
+10 indicators, during a change, to the wave: median 40.0, 30.0 to 68.0
+100 indicators, from rest, to the ring: median 119.0, 68.0 to 173.0
+100 indicators, from rest, to the wave: median 106.0, 76.0 to 147.0
+100 indicators, during a change, to the ring: median 826.0, 744.0 to 946.0
+100 indicators, during a change, to the wave: median 100.0, 78.0 to 198.0
+END
+
+## probes/review-1104-cost, head, webkit
+COST
+1 indicators, from rest, to the ring: median 0.0, 0.0 to 1.0
+1 indicators, from rest, to the wave: median 0.0, 0.0 to 1.0
+1 indicators, during a change, to the ring: median 3.0, 2.0 to 8.0
+1 indicators, during a change, to the wave: median 2.0, 1.0 to 7.0
+10 indicators, from rest, to the ring: median 1.0, 0.0 to 3.0
+10 indicators, from rest, to the wave: median 1.0, 0.0 to 4.0
+10 indicators, during a change, to the ring: median 24.0, 19.0 to 32.0
+10 indicators, during a change, to the wave: median 24.0, 20.0 to 33.0
+100 indicators, from rest, to the ring: median 12.0, 4.0 to 21.0
+100 indicators, from rest, to the wave: median 10.0, 5.0 to 23.0
+100 indicators, during a change, to the ring: median 279.0, 231.0 to 331.0
+100 indicators, during a change, to the wave: median 261.0, 216.0 to 364.0
+END
+
+## probes/review-1104-cost, base, chromium
+COST
+1 indicators, from rest, to the ring: median 0.2, 0.1 to 0.4
+1 indicators, from rest, to the wave: median 0.2, 0.1 to 0.4
+1 indicators, during a change, to the ring: median 0.2, 0.1 to 0.3
+1 indicators, during a change, to the wave: median 0.2, 0.2 to 0.4
+10 indicators, from rest, to the ring: median 0.6, 0.3 to 3.8
+10 indicators, from rest, to the wave: median 0.6, 0.3 to 4.1
+10 indicators, during a change, to the ring: median 0.5, 0.4 to 0.7
+10 indicators, during a change, to the wave: median 0.7, 0.4 to 1.4
+100 indicators, from rest, to the ring: median 3.8, 2.5 to 52.2
+100 indicators, from rest, to the wave: median 4.0, 2.2 to 23.8
+100 indicators, during a change, to the ring: median 2.8, 1.9 to 7.9
+100 indicators, during a change, to the wave: median 3.5, 1.9 to 8.3
+END
+
+## probes/review-1104-cost, base, firefox
+COST
+1 indicators, from rest, to the ring: median 1.0, 0.0 to 2.0
+1 indicators, from rest, to the wave: median 0.0, 0.0 to 5.0
+1 indicators, during a change, to the ring: median 0.0, 0.0 to 1.0
+1 indicators, during a change, to the wave: median 0.0, 0.0 to 1.0
+10 indicators, from rest, to the ring: median 3.0, 1.0 to 6.0
+10 indicators, from rest, to the wave: median 4.0, 1.0 to 10.0
+10 indicators, during a change, to the ring: median 4.0, 2.0 to 12.0
+10 indicators, during a change, to the wave: median 4.0, 3.0 to 6.0
+100 indicators, from rest, to the ring: median 136.0, 102.0 to 258.0
+100 indicators, from rest, to the wave: median 143.0, 92.0 to 168.0
+100 indicators, during a change, to the ring: median 136.0, 95.0 to 162.0
+100 indicators, during a change, to the wave: median 124.0, 99.0 to 153.0
+END
+
+## probes/review-1104-cost, base, webkit
+COST
+1 indicators, from rest, to the ring: median 0.0, 0.0 to 2.0
+1 indicators, from rest, to the wave: median 1.0, 0.0 to 1.0
+1 indicators, during a change, to the ring: median 0.0, 0.0 to 1.0
+1 indicators, during a change, to the wave: median 1.0, 0.0 to 4.0
+10 indicators, from rest, to the ring: median 1.0, 1.0 to 6.0
+10 indicators, from rest, to the wave: median 1.0, 1.0 to 2.0
+10 indicators, during a change, to the ring: median 1.0, 0.0 to 6.0
+10 indicators, during a change, to the wave: median 1.0, 0.0 to 4.0
+100 indicators, from rest, to the ring: median 16.0, 5.0 to 24.0
+100 indicators, from rest, to the wave: median 13.0, 5.0 to 29.0
+100 indicators, during a change, to the ring: median 8.0, 6.0 to 23.0
+100 indicators, during a change, to the wave: median 9.0, 5.0 to 14.0
+END

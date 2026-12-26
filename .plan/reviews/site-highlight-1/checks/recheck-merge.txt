@@ -1,0 +1,205 @@
+# The unit's patch over 3ba4feb34 and over 3b120e9da (packages and lockfile, changed lines)
+3,5c3
+< -        "satteri": "0.11.7"
+< +        "satteri": "0.11.7",
+< +        "shiki": "4.6.0"
+---
+> +        "shiki": "4.6.0",
+8,10c6
+< -    "satteri": "0.11.7"
+< +    "satteri": "0.11.7",
+< +    "shiki": "4.6.0"
+---
+> +    "shiki": "4.6.0",
+721c717,722
+< +      without: ['404.html', 'components/index.html', 'roadmap/index.html'],
+---
+> +      without: [
+> +        '404.html',
+> +        'api/index.html',
+> +        'components/index.html',
+> +        'roadmap/index.html',
+> +      ],
+# Vitest, Chromium, at db20b05a0
+vitest run -c vitest.config.ts highlight spec-files spec-page spec-rendering code-card components home output search api descriptions fonts
+     × should draw /'s text within 1 s with scripts disabled 1722ms
+     × should draw /components/'s text within 1 s with scripts disabled 1900ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected Infinity to be less than 1000
+AssertionError: expected 1020 to be less than 1000
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 592 passed (594)
+   Duration  972.98s (tests 96%, import 3%, transform 1%)
+
+# FN3 alone, on main's build, then twice on the head's; and main's build against the head's
+main astro 0
+main pagefind 0
+== compare main -> head
+added 79 [] removed []
+changed non-html []
+html identical [ '404.html', 'api/index.html', 'roadmap/index.html' ]
+fragments 113 113 words 164367 different 0 []
+ 17:22:15 up 1 day,  3:52,  0 users,  load average: 24.18, 26.40, 30.25
+fn3 main1 0
+      Tests  12 passed | 37 skipped (49)
+ 17:22:43 up 1 day,  3:53,  0 users,  load average: 25.14, 26.35, 30.13
+fn3 head1 0
+      Tests  12 passed | 37 skipped (49)
+ 17:23:08 up 1 day,  3:53,  0 users,  load average: 20.60, 25.20, 29.65
+fn3 head2 0
+      Tests  12 passed | 37 skipped (49)
+db20b05a054c155698f562189be398623fe29fab
+# Wrapping, then each page of main against the head (the first four differences of a page; tabs in full after it)
+chromium visible blocks 84 differences 0
+
+1280 light components/app-bars/index.html 3 [
+  'CODE. box 416,889,605.3,187 / 416,889,605.4,187 ',
+  'SPAN.playground-tag box 433.8,910,560.8,19 / 433.8,910,560.9,19 ',
+  'SPAN.playground-tag box 433.8,994,587.5,19 / 433.8,994,587.6,19 '
+] [] []
+400 dark components/app-bars/index.html 1 [ 'SPAN.playground-tag box 48,1348,267,61 / 48,1348,267.1,61 ' ] [] []
+1280 light components/badges/index.html 1 [ 'SPAN.playground-tag box 416,865,240.3,19 / 416,865,240.4,19 ' ] [] []
+400 dark components/badges/index.html 2 [
+  'CODE. box 48,1181,178,40 / 48,1181,178.1,40 ',
+  'SPAN.playground-tag box 48,1181,169.1,40 / 48,1181,169.2,40 '
+] [] []
+1280 light components/buttons/index.html 2 [
+  'SPAN.playground-tag box 416,963,222.5,19 / 416,963,222.6,19 ',
+  'SPAN.playground-tag box 433.8,984,186.9,19 / 433.8,984,187,19 '
+] [] []
+400 dark components/buttons/index.html 1 [ 'SPAN.playground-tag box 48,1411,222.5,19 / 48,1411,222.6,19 ' ] [] []
+1280 light components/cards/index.html 2 [
+  'CODE. box 416,995,400.6,103 / 416,995,400.7,103 ',
+  'SPAN.playground-tag box 433.8,1058,213.6,19 / 433.8,1058,213.7,19 '
+] [] []
+400 dark components/cards/index.html 1 [ 'SPAN.playground-tag box 48,1534,115.7,40 / 48,1534,115.8,40 ' ] [] []
+1280 light components/checkbox/index.html 1 [ 'CODE. box 416,889,445.1,82 / 416,889,445.2,82 ' ] [] []
+1280 light components/chips/index.html 1 [ 'CODE. box 416,1013,525.2,145 / 416,1013,525.3,145 ' ] [] []
+400 dark components/chips/index.html 3 [
+  'CODE. box 48,1709,267,229 / 48,1709,267.1,229 ',
+  'SPAN.playground-tag box 48,1709,267,40 / 48,1709,267.1,40 ',
+  'SPAN.playground-tag box 48,1772,222.5,40 / 48,1772,222.6,40 '
+] [] []
+1280 light components/dialogs/index.html 2 [
+  'CODE. box 416,921,534.1,124 / 416,921,534.2,124 ',
+  'SPAN.playground-tag box 433.8,942,178,19 / 433.8,942,178.1,19 '
+] [] []
+400 dark components/dialogs/index.html 1 [ 'SPAN.playground-tag box 65.8,1258,178,19 / 65.8,1258,178.1,19 ' ] [] []
+1280 light components/extended-fab/index.html 2 [
+  'SPAN.playground-tag box 416,926,213.6,19 / 416,926,213.7,19 ',
+  'SPAN.playground-tag box 433.8,947,186.9,19 / 433.8,947,187,19 '
+] [] []
+400 dark components/extended-fab/index.html 1 [ 'SPAN.playground-tag box 48,1370,213.6,19 / 48,1370,213.7,19 ' ] [] []
+1280 light components/floating-action-button/index.html 2 [
+  'SPAN.playground-tag box 416,926,222.5,19 / 416,926,222.6,19 ',
+  'SPAN.playground-tag box 433.8,947,186.9,19 / 433.8,947,187,19 '
+] [] []
+400 dark components/floating-action-button/index.html 2 [
+  'CODE. box 48,1354,222.5,82 / 48,1354,222.6,82 ',
+  'SPAN.playground-tag box 48,1354,222.5,19 / 48,1354,222.6,19 '
+] [] []
+400 dark components/icon-buttons/index.html 1 [ 'SPAN.playground-tag box 48,1459,186.9,40 / 48,1459,187,40 ' ] [] []
+1280 light components/lists/index.html 3 [
+  'SPAN.playground-tag box 451.6,1079,186.9,19 / 451.6,1079,187,19 ',
+  'SPAN.playground-tag box 451.6,1121,186.9,19 / 451.6,1121,187,19 ',
+  'SPAN.playground-tag box 451.6,1184,186.9,19 / 451.6,1184,187,19 '
+] [] []
+400 dark components/lists/index.html 1 [ 'SPAN.playground-tag box 83.6,1898,186.9,19 / 83.6,1898,187,19 ' ] [] []
+1280 light components/loading-indicator/index.html 1 [ 'CODE. box 416,905,667.6,19 / 416,905,667.7,19 ' ] [] []
+400 dark components/loading-indicator/index.html 2 [
+  'CODE. box 48,1313,240.3,61 / 48,1313,240.4,61 ',
+  'SPAN.playground-tag box 48,1313,240.3,40 / 48,1313,240.4,40 '
+] [] []
+1280 light components/menus/index.html 4 [
+  'SPAN.playground-tag box 433.8,1021,169.1,19 / 433.8,1021,169.2,19 ',
+  'SPAN.playground-tag box 433.8,1042,222.5,19 / 433.8,1042,222.6,19 ',
+  'SPAN.playground-tag box 433.8,1063,213.6,19 / 433.8,1063,213.7,19 ',
+  'SPAN.playground-tag box 433.8,1084,213.6,19 / 433.8,1084,213.7,19 '
+] [] []
+400 dark components/menus/index.html 4 [
+  'CODE. box 48,1556,258.1,250 / 48,1556,258.2,250 ',
+  'SPAN.playground-tag box 48,1556,213.6,40 / 48,1556,213.7,40 ',
+  'SPAN.playground-tag box 48,1703,115.7,40 / 48,1703,115.8,40 ',
+  'SPAN.playground-tag box 48,1745,115.7,40 / 48,1745,115.8,40 '
+] [] []
+1280 light components/navigation-bar/index.html 2 [
+  'SPAN.playground-tag box 451.6,1008,186.9,19 / 451.6,1008,187,19 ',
+  'SPAN.playground-tag box 451.6,1092,186.9,19 / 451.6,1092,187,19 '
+] [] []
+400 dark components/navigation-bar/index.html 1 [ 'SPAN.playground-tag box 48,1430,213.6,40 / 48,1430,213.7,40 ' ] [] []
+1280 light components/navigation-rail/index.html 2 [
+  'SPAN.playground-tag box 451.6,1068,186.9,19 / 451.6,1068,187,19 ',
+  'SPAN.playground-tag box 451.6,1152,186.9,19 / 451.6,1152,187,19 '
+] [] []
+400 dark components/navigation-rail/index.html 1 [ 'SPAN.playground-tag box 48,1470,222.5,40 / 48,1470,222.6,40 ' ] [] []
+1280 light components/progress-indicators/index.html 1 [ 'CODE. box 416,962,738.8,82 / 416,962,738.9,82 ' ] [] []
+400 dark components/progress-indicators/index.html 3 [
+  'CODE. box 48,1510,267,166 / 48,1510,267.1,166 ',
+  'SPAN.playground-tag box 48,1510,267,40 / 48,1510,267.1,40 ',
+  'SPAN.playground-tag box 48,1594,267,61 / 48,1594,267.1,61 '
+] [] []
+1280 light components/radio-button/index.html 3 [
+  'CODE. box 416,865,640.9,208 / 416,865,641,208 ',
+  'SPAN.playground-tag box 451.6,907,507.4,19 / 451.6,907,507.5,19 ',
+  'SPAN.playground-tag box 451.6,991,436.2,19 / 451.6,991,436.3,19 '
+] [] []
+1280 light components/search/index.html 1 [ 'SPAN.playground-tag box 433.8,923,186.9,19 / 433.8,923,187,19 ' ] [] []
+1280 light components/sliders/index.html 2 [
+  'SPAN.playground-tag box 416,865,195.8,19 / 416,865,195.9,19 ',
+  'SPAN.playground-tag box 433.8,886,169.1,19 / 433.8,886,169.2,19 '
+] [] []
+400 dark components/sliders/index.html 2 [
+  'CODE. box 48,1181,231.4,82 / 48,1181,231.5,82 ',
+  'SPAN.playground-tag box 48,1181,195.8,19 / 48,1181,195.9,19 '
+] [] []
+1280 light components/snackbar/index.html 1 [ 'CODE. box 416,945,498.5,82 / 416,945,498.6,82 ' ] [] []
+400 dark components/snackbar/index.html 1 [ 'CODE. box 48,1261,258.1,103 / 48,1261,258.2,103 ' ] [] []
+1280 light components/split-button/index.html 1 [ 'SPAN.playground-tag box 433.8,886,186.9,19 / 433.8,886,187,19 ' ] [] []
+400 dark components/split-button/index.html 1 [ 'SPAN.playground-tag box 48,1205,186.9,61 / 48,1205,187,61 ' ] [] []
+1280 light components/switch/index.html 2 [
+  'CODE. box 416,865,409.5,82 / 416,865,409.6,82 ',
+  'SPAN.playground-tag box 433.8,886,284.8,19 / 433.8,886,284.9,19 '
+] [] []
+1280 light components/tabs/index.html 6 [
+  'CODE. box 416,1037,756.7,166 / 416,1037,756.8,166 ',
+  'SPAN.playground-tag box 433.8,1058,151.3,19 / 433.8,1058,151.4,19 ',
+  'SPAN.playground-tag box 433.8,1100,240.3,19 / 433.8,1100,240.4,19 ',
+  'SPAN.playground-tag box 674.2,1100,160.2,19 / 674.2,1100,160.3,19 '
+] [] []
+400 dark components/tabs/index.html 5 [
+  'SPAN.playground-tag box 65.8,1695,151.3,19 / 65.8,1695,151.4,19 ',
+  'SPAN.playground-tag box 65.8,1758,240.3,19 / 65.8,1758,240.4,19 ',
+  'SPAN.playground-tag box 48,1779,160.2,19 / 48,1779,160.3,19 ',
+  'SPAN.playground-tag box 65.8,1842,240.3,19 / 65.8,1842,240.4,19 '
+] [] []
+1280 light components/text-fields/index.html 1 [ 'SPAN.playground-tag box 433.8,963,169.1,19 / 433.8,963,169.2,19 ' ] [] []
+400 dark components/text-fields/index.html 1 [ 'CODE. box 48,1426,222.5,82 / 48,1426,222.6,82 ' ] [] []
+1280 light components/toolbars/index.html 1 [ 'SPAN.playground-tag box 754.3,1072,186.9,19 / 754.3,1072,187,19 ' ] [] []
+400 dark components/toolbars/index.html 4 [
+  'SPAN.playground-tag box 48,1362,231.4,40 / 48,1362,231.5,40 ',
+  'SPAN.playground-tag box 48,1425,151.3,40 / 48,1425,151.4,40 ',
+  'SPAN.playground-tag box 48,1509,151.3,40 / 48,1509,151.4,40 ',
+  'SPAN.playground-tag box 48,1698,160.2,40 / 48,1698,160.3,40 '
+] [] []
+1280 light components/tooltips/index.html 1 [ 'SPAN.playground-tag box 433.8,986,258.1,19 / 433.8,986,258.2,19 ' ] [] []
+400 dark components/tooltips/index.html 1 [ 'SPAN.playground-tag box 48,1444,222.5,40 / 48,1444,222.6,40 ' ] [] []
+chromium: page readings 80 of 40 pages; elements 88942
+
+[exited with code 0]
+
+1280 light components/tabs/index.html 6 [
+  'CODE. box 416,1037,756.7,166 / 416,1037,756.8,166 ',
+  'SPAN.playground-tag box 433.8,1058,151.3,19 / 433.8,1058,151.4,19 ',
+  'SPAN.playground-tag box 433.8,1100,240.3,19 / 433.8,1100,240.4,19 ',
+  'SPAN.playground-tag box 674.2,1100,160.2,19 / 674.2,1100,160.3,19 ',
+  'SPAN.playground-tag box 433.8,1142,240.3,19 / 433.8,1142,240.4,19 ',
+  'SPAN.playground-tag box 674.2,1142,160.2,19 / 674.2,1142,160.3,19 '
+] [] []
+400 dark components/tabs/index.html 5 [
+  'SPAN.playground-tag box 65.8,1695,151.3,19 / 65.8,1695,151.4,19 ',
+  'SPAN.playground-tag box 65.8,1758,240.3,19 / 65.8,1758,240.4,19 ',
+  'SPAN.playground-tag box 48,1779,160.2,19 / 48,1779,160.3,19 ',
+  'SPAN.playground-tag box 65.8,1842,240.3,19 / 65.8,1842,240.4,19 ',
+  'SPAN.playground-tag box 48,1863,160.2,19 / 48,1863,160.3,19 '
+] [] []
+chromium: page readings 2 of 1 pages; elements 2706

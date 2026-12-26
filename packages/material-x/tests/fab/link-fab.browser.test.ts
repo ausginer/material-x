@@ -29,7 +29,7 @@ describe('mx-link-fab custom states', () => {
   it.each([
     [{ extended: 'closed' }, 'extended'],
     [{ extended: 'open' }, 'extended'],
-    [{ extended: 'open' }, 'open'],
+    [{ extended: 'open' }, 'expanded'],
     [{ color: 'primary' }, 'primary'],
     [{ color: 'secondary' }, 'secondary'],
     [{ size: 'medium' }, 'medium'],

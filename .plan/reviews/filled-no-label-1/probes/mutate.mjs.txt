@@ -1,0 +1,23 @@
+
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2);
+const css = root + '/packages/material-x/src/core/styles/field/field.styles.css';
+const poly = root + '/packages/material-x/src/core/polyfills/has-slotted.ts';
+const BAND = 'calc(var(--_filled-padding-block-start) + var(--_label-text-populated-line-height)) calc(var(--_field-height) - var(--_filled-padding-block-start) - var(--_label-text-populated-line-height) - var(--_field-line-height))';
+const sub = (file, from, to) => { const t = readFileSync(file, 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches'); writeFileSync(file, t.replace(from, () => to)); };
+const BASE = '--_filled-margin-block: var(--_input-margin-block);';
+const M = {
+  // property 1's mechanism: a field without a label keeps the band
+  'band-always': () => sub(css, BASE, '--_filled-margin-block: ' + BAND + ';'),
+  // property 2's mechanism: a field with a label has no band
+  'band-never': () => sub(css, ':host:has(.label :has-slotted) {', ':host:has(.no-such-label :has-slotted) {'),
+  // the label's slot never reads as empty again
+  'label-sticks': () => sub(poly, 'const hasNodes = slot.assignedNodes().length > 0;', "const hasNodes = slot.assignedNodes().length > 0 || (slot.name === 'label' && slot.classList.contains('has-slotted'));"),
+  // the prefix and the suffix keep the band
+  'affixes-low': () => sub(css, '.suffix {\n  margin-block: var(--_filled-margin-block);', '.suffix {\n  margin-block: ' + BAND + ';'),
+  // the line is in the middle of the whole height, not of the 56px
+  'whole-middle': () => sub(css, BASE, '--_filled-margin-block: calc((var(--_field-height) - var(--_field-line-height)) / 2);'),
+  // the band only once the field is populated
+  'band-for-lead': () => sub(css, ':host:has(.label :has-slotted) {', ':host:has(.lead:has-slotted) {'),
+};
+M[name]();

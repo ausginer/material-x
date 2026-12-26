@@ -1,0 +1,146 @@
+# probes/types-after-default.ts.txt: rolldown builds, with rolldown 1.3.2 and tsc 7.0.2. The architect, 2026-12-23.
+# "main" is ed73d0c24, "head" is 3157b554c, and "proto" is head with probes/types-after-default.patch.txt. "tsc" is the file that TypeScript reads.
+# "array/call": the .d.ts declares an array and the .js has a call's result. "tuple/array": it declares a tuple, and the .js has an array.
+# The plugin's own rows with the patch: 16 files, 647 tests, all passing.
+types, default | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+types, default | tuple/array | tsc types/index.d.ts
+    main: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    head: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+default, types | tuple/array | tsc types/index.d.ts
+    main: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types, no subpath | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+default, types, no subpath | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+import{default, types} | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+import{default, types} | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+import{default}, types | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+import{default}, types | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default{import}, types | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+default{import}, types | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types{import} | array/call | tsc types/index.d.ts
+    main: FAILS Build failed with 1 error:
+
+[plugin trait-flattener] /fp2/root/runs/p-BRX8rY/c.ts
+TypeError: The "path" argument must be of type string. Received an instance 
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+default, types{import} | tuple/array | tsc types/index.d.ts
+    main: FAILS Build failed with 1 error:
+
+[plugin trait-flattener] /fp2/root/runs/p-d03LPo/c.ts
+TypeError: The "path" argument must be of type string. Received an instance 
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+pattern default, types | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+pattern default, types | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+array [default, types] | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+array [default, types] | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+array [js, {types}] | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+array [js, {types}] | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+default, types, .d.ts beside | array/call | tsc dist/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+default, types, .d.ts beside | tuple/array | tsc dist/index.d.ts
+    main: builds ["base","named"]
+    head: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at dist/index.d.ts:2:3
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at dist/index.d.ts:2:3
+two subpaths, both default first | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: builds ["base","named"]
+two subpaths, both default first | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+two subpaths, the other types first | array/call | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+two subpaths, the other types first | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+relative, default first | array/call | tsc (relative)
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+relative, default first | tuple/array | tsc (relative)
+    main: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    head: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+relative, import first | array/call | tsc (relative)
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+relative, import first | tuple/array | tsc (relative)
+    main: builds ["base","named"]
+    head: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+    proto: FAILS static-kind Base.names is declared as a tuple, which doesn't merge, at types/index.d.ts:2:3
+versioned, default | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+versioned, default | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: builds ["base","named"]
+default, versioned | array/call | tsc types/index.d.ts
+    main: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    head: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+    proto: FAILS static-kind Base.names has a value whose kind can't be read, at dist/index.js:2:21
+default, versioned | tuple/array | tsc types/index.d.ts
+    main: builds ["base","named"]
+    head: builds ["base","named"]
+    proto: builds ["base","named"]

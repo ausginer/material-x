@@ -1,59 +1,105 @@
+import type { BundledLanguage } from 'shiki';
+
+/** A file of a snippet, or a part of one, in one language. */
+export type SnippetFile = Readonly<{ language: BundledLanguage; text: string }>;
+
 /** A snippet of a code card (`repo:RD-173` property 4). */
 export type Snippet = Readonly<{
   /** The snippet's tab, or its card's label when the card has no tabs. */
   label: string;
-  code?: string;
+  code?: readonly SnippetFile[];
   /**
-   * The elements that the snippet shows after its code. The card's _Renders_
-   * well renders this same text.
+   * The elements that the snippet shows after its code. The card's preview
+   * renders this same text.
    */
   markup?: string;
 }>;
 
+/** The snippet's files in order, its markup last. */
+export function snippetFiles({
+  code = [],
+  markup,
+}: Snippet): readonly SnippetFile[] {
+  return markup === undefined
+    ? code
+    : [...code, { language: 'html', text: markup }];
+}
+
 /** The snippet's text, as a card shows and copies it. */
-export function snippetText({ code, markup }: Snippet): string {
-  return [code, markup].filter((part) => part !== undefined).join('\n\n');
+export function snippetText(snippet: Snippet): string {
+  return snippetFiles(snippet)
+    .map(({ text }) => text)
+    .join('\n\n');
 }
 
 /** The hero's card on Home. */
 export const HERO_SNIPPETS: readonly Snippet[] = [
   {
     label: 'HTML',
-    code: `<script type="module">
+    code: [
+      {
+        language: 'html',
+        text: `<script type="module">
   import '@ydinjs/material-x/button/button.js';
 </script>`,
+      },
+    ],
     markup: '<mx-button>Save</mx-button>',
   },
   {
     label: 'React',
-    code: `import '@ydinjs/material-x/button/button.js';
+    code: [
+      {
+        language: 'tsx',
+        text: `import '@ydinjs/material-x/button/button.js';
 
 export const Save = () => <mx-button>Save</mx-button>;`,
+      },
+    ],
   },
   {
     label: 'Vue',
-    code: `<script setup>
+    code: [
+      {
+        language: 'vue',
+        text: `<script setup>
 import '@ydinjs/material-x/button/button.js';
 </script>
 
 <template>
   <mx-button>Save</mx-button>
 </template>`,
+      },
+    ],
   },
 ];
 
 /** The commands that install the published package. */
 export const INSTALL_SNIPPETS: readonly Snippet[] = [
-  { label: 'npm', code: 'npm install @ydinjs/material-x' },
-  { label: 'pnpm', code: 'pnpm add @ydinjs/material-x' },
-  { label: 'yarn', code: 'yarn add @ydinjs/material-x' },
+  {
+    label: 'npm',
+    code: [{ language: 'shellscript', text: 'npm install @ydinjs/material-x' }],
+  },
+  {
+    label: 'pnpm',
+    code: [{ language: 'shellscript', text: 'pnpm add @ydinjs/material-x' }],
+  },
+  {
+    label: 'yarn',
+    code: [{ language: 'shellscript', text: 'yarn add @ydinjs/material-x' }],
+  },
 ];
 
 export const IMPORT_SNIPPETS: readonly Snippet[] = [
   {
     label: 'JavaScript',
-    code: `import '@ydinjs/material-x/button/button.js';
+    code: [
+      {
+        language: 'js',
+        text: `import '@ydinjs/material-x/button/button.js';
 import '@ydinjs/material-x/button/switch-button.js';`,
+      },
+    ],
   },
 ];
 
@@ -69,17 +115,25 @@ export const USE_SNIPPETS: readonly Snippet[] = [
 export const THEME_SNIPPETS: readonly Snippet[] = [
   {
     label: 'CSS',
-    code: `:root {
+    code: [
+      {
+        language: 'css',
+        text: `:root {
   --md-sys-color-primary: #3f6900;
   --md-sys-color-on-primary: #ffffff;
 }`,
+      },
+    ],
   },
 ];
 
 export const FRAMEWORK_SNIPPETS: readonly Snippet[] = [
   {
     label: 'React',
-    code: `import { useState } from 'react';
+    code: [
+      {
+        language: 'tsx',
+        text: `import { useState } from 'react';
 import '@ydinjs/material-x/switch/switch.js';
 // The JSX types of the elements, for TypeScript
 import type {} from '@ydinjs/material-x/react.js';
@@ -95,19 +149,26 @@ export function Notifications() {
     />
   );
 }`,
+      },
+    ],
   },
   {
     label: 'Vue',
-    code: `// vite.config.js
+    code: [
+      {
+        language: 'js',
+        text: `// vite.config.js
 import vue from '@vitejs/plugin-vue';
 
 const isCustomElement = (tag) => tag.startsWith('mx-');
 
 export default {
   plugins: [vue({ template: { compilerOptions: { isCustomElement } } })],
-};
-
-<!-- Notifications.vue -->
+};`,
+      },
+      {
+        language: 'vue',
+        text: `<!-- Notifications.vue -->
 <script setup>
 import { ref } from 'vue';
 import '@ydinjs/material-x/switch/switch.js';
@@ -122,10 +183,15 @@ const checked = ref(false);
     @change="checked = !checked"
   />
 </template>`,
+      },
+    ],
   },
   {
     label: 'Angular',
-    code: `import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+    code: [
+      {
+        language: 'angular-ts',
+        text: `import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
 import '@ydinjs/material-x/switch/switch.js';
 
 @Component({
@@ -142,5 +208,7 @@ import '@ydinjs/material-x/switch/switch.js';
 export class Notifications {
   readonly checked = signal(false);
 }`,
+      },
+    ],
   },
 ];

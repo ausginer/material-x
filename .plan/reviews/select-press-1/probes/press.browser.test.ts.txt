@@ -1,0 +1,133 @@
+// Feature proof of #1020 at 6a9c36994: what a press on an mx-select does, and what the repair changes beside it.
+// 'base' puts the press of the base (235c847b7) back in the shadow root; 'head' is the reviewed sheet.
+import '../../src/icon/icon.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { expect, it } from 'vitest';
+import { commands as c, page, server, userEvent } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = (n: string) => commands.writeFile('__probe__/' + n + '-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sel = () => document.querySelector('mx-select') as HTMLElement;
+const menu = () => sel().shadowRoot!.querySelector<HTMLElement>('.menu')!;
+const box = () => sel().shadowRoot!.querySelector<HTMLElement>('.notched-outline')!.getBoundingClientRect();
+const isOpen = () => menu().matches(':popover-open');
+const close = () => { if (isOpen()) menu().hidePopover(); };
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); };
+const drag = async (a: [number, number], b: [number, number]) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '', style = '') => '<mx-select value="1" ' + attrs + ' style="inline-size:240px;' + style + '"><span slot="label">Size</span>' + extra + O + '</mx-select>';
+const LEAD = '<mx-icon slot="lead">search</mx-icon>';
+const SUP = '<span slot="support">Choose one</span>';
+const base = new CSSStyleSheet();
+base.replaceSync(':host .notched-outline{pointer-events:none!important}:host::after{pointer-events:auto!important}');
+const put = async (html: string, which: 'head' | 'base' = 'head', dir = 'ltr') => {
+  document.body.innerHTML = '<div dir="' + dir + '" style="position:fixed;left:100px;top:100px;display:grid;justify-items:start">' + html + '</div>';
+  if (which === 'base') sel().shadowRoot!.adoptedStyleSheets.push(base);
+  await wait(60);
+};
+const grid = async () => {
+  const b = box(); const host = sel().getBoundingClientRect(); const rows: string[] = []; let n = 0, all = 0;
+  for (const y of [1.5, 4, 14, 28, 42, 52, 54.5]) {
+    let row = '';
+    for (const x of [1.5, 6, 14, 24, 40, 46, 60, 90, 120, 160, 196, 204, 216, 226, 234, 238.5]) {
+      close(); await press(b.left + x, b.top + y); const o = isOpen(); row += o ? '#' : '.'; all++; if (o) n++;
+    }
+    rows.push(row);
+  }
+  const below: string[] = [];
+  if (host.height > b.height + 1) for (const y of [b.height + 2, b.height + 12]) { let row = ''; for (const x of [4, 24, 40, 120, 216, 236]) { close(); await press(b.left + x, b.top + y); row += isOpen() ? '#' : '.'; } below.push(row); }
+  close();
+  return { n, all, rows, below };
+};
+
+it('points', async () => {
+  for (const dir of ['ltr', 'rtl']) for (const outlined of ['', 'outlined']) for (const [t, a, x] of [['plain', '', ''], ['icon+support', '', LEAD + SUP], ['error', 'error', LEAD + SUP], ['disabled', 'disabled', LEAD + SUP]] as const) for (const w of ['base', 'head'] as const) {
+    await put(S(outlined + ' ' + a, x), w, dir);
+    const g = await grid();
+    log('## points', dir, outlined || 'filled', t, w, g.n + '/' + g.all, 'support row', g.below, g.n === g.all || g.n === 0 ? '' : '\n   ' + g.rows.join('\n   '));
+  }
+  await save('points');
+}, 600000);
+
+it('a page that turns the pointer off', async () => {
+  const cases: Array<[string, string]> = [
+    ['pointer-events:none on the select', S('', '', 'pointer-events:none')],
+    ['pointer-events:none on its ancestor', '<div style="pointer-events:none">' + S() + '</div>'],
+    ['the same, outlined', '<div style="pointer-events:none">' + S('outlined') + '</div>'],
+    ['inert ancestor', '<div inert>' + S() + '</div>'],
+    ['disabled fieldset', '<fieldset disabled>' + S() + '</fieldset>'],
+  ];
+  for (const [t, html] of cases) for (const w of ['base', 'head'] as const) {
+    await put(html, w); const b = box(); const got: Record<string, unknown> = {};
+    for (const [p, x] of [['start', 4], ['text', 30], ['middle', 120], ['arrow', 216]] as const) { close(); (document.activeElement as HTMLElement)?.blur(); await press(b.left + x, b.top + (p === 'middle' ? 5 : 32)); got[p] = [isOpen() ? 'OPEN' : 'closed', document.activeElement === sel() ? 'focused' : 'not focused']; }
+    const at = document.elementFromPoint(b.left + 216, b.top + 28); log('##', t, w, got, 'elementFromPoint at the arrow', at?.localName ?? null, 'hover', sel().matches(':hover')); close();
+  }
+  await save('off');
+}, 100000);
+
+it('a press that moves', async () => {
+  for (const o of ['', 'outlined']) for (const w of ['base', 'head'] as const) {
+    await put(S(o, LEAD), w); const b = box(); const i = sel().shadowRoot!.querySelector('.input')!.getBoundingClientRect(); const mid = (i.top + i.bottom) / 2; const X = i.left + 20;
+    const cases: Array<[string, [number, number], [number, number]]> = [
+      ['within the text, 3px', [X, mid], [X + 3, mid]],
+      ['text to the room below, 3px', [X, i.bottom - 1], [X, i.bottom + 2]],
+      ['the room below to text, 3px', [X, i.bottom + 2], [X, i.bottom - 1]],
+      ['text to the arrow gap, 3px', [i.right - 1, mid], [i.right + 2, mid]],
+      ['the arrow gap to text, 3px', [i.right + 2, mid], [i.right - 1, mid]],
+      ['within the arrow, 3px', [b.left + 216, mid], [b.left + 213, mid]],
+    ];
+    for (const [t, p, q] of cases) { close(); await drag(p, q); await wait(20); log('## moves', o || 'filled', w, t, isOpen() ? 'OPEN' : 'closed'); }
+    close();
+  }
+  await save('moves');
+}, 100000);
+
+it('labels, focus, keys and slots', async () => {
+  const seen: string[] = [];
+  const listen = () => sel().addEventListener('click', (e) => { const n = e.composedPath()[0] as Element; seen.push(n === sel() ? 'HOST' : n.localName + '.' + n.className); }, { capture: true });
+  const at = (x: number, y = 28) => { const b = box(); return press(b.left + x, b.top + y); };
+  const read = (t: string) => { log('##', t, isOpen() ? 'OPEN' : 'closed', document.activeElement === sel() ? 'focused' : 'not focused', 'focus-visible ' + sel().matches(':focus-visible'), seen.splice(0)); };
+  for (const [t, html] of [['label for', '<label for="s" id="l"><span id="t">Fruit</span></label>' + S('id="s"')], ['label around', '<label id="l"><span id="t">Fruit</span>' + S() + '</label>'], ['label around, outlined', '<label id="l"><span id="t">Fruit</span>' + S('outlined') + '</label>']] as const) {
+    await put(html); listen(); const r = document.querySelector('#t')!.getBoundingClientRect();
+    await press(r.left + 5, r.top + 5); await wait(30); read(t + ': its text');
+    for (const x of [216, 4, 120]) { await at(x, 5); await wait(60); read(t + ': press at ' + x); await wait(300); await at(x, 5); await wait(60); read(t + ': second'); await wait(300); await at(x, 5); await wait(60); read(t + ': third'); close(); }
+    await press(r.left + 5, r.top + 5); await wait(30); read(t + ': its text again');
+    await at(216); await wait(300); await press(r.left + 5, r.top + 5); await wait(60); read(t + ': its text while open');
+  }
+  await put(S()); listen(); await at(216); read('arrow'); await userEvent.keyboard('{ArrowDown}{Enter}'); await wait(30); read('then ArrowDown Enter'); await userEvent.keyboard(' '); await wait(30); read('Space'); await userEvent.keyboard('{Escape}'); await wait(30); read('Escape'); await userEvent.keyboard('{ArrowDown}'); await wait(300); read('ArrowDown'); await at(216); await wait(30); read('press on the arrow while open by a key'); await at(216); await wait(30); read('and again');
+  for (const o of ['', 'outlined']) { await put(S(o, '<button slot="lead" id="b" style="inline-size:24px;block-size:24px">b</button><a slot="support" id="a" href="#x">more</a>')); listen(); let n = 0, m = 0; document.querySelector('#b')!.addEventListener('click', () => { n++; }); document.querySelector('#a')!.addEventListener('click', (e) => { e.preventDefault(); m++; });
+    for (const w of ['head', 'base'] as const) { if (w === 'base') sel().shadowRoot!.adoptedStyleSheets.push(base); n = m = 0; for (const id of ['b', 'a']) { const r = document.querySelector('#' + id)!.getBoundingClientRect(); let hit = 0; for (let y = r.top + 1; y < r.bottom; y += 4) for (let x = r.left + 1; x < r.right; x += 4) if (document.elementFromPoint(x, y)?.id === id) hit++; await press(r.left + r.width / 2, r.top + r.height / 2); log('## slot', o || 'filled', w, id, 'hit points', hit, 'clicks', id === 'b' ? n : m, isOpen() ? 'OPEN' : 'closed'); close(); } } }
+  await save('labels');
+}, 100000);
+
+it('pixels', { tags: ['playwright'], timeout: 300000 }, async () => {
+  if (E !== 'chromium') return;
+  const shot = async () => (await page.screenshot({ base64: true, save: false, element: document.body.firstElementChild as HTMLElement } as any)) as unknown as string | { base64: string };
+  const str = (s: any) => (typeof s === 'string' ? s : s.base64);
+  let diff = 0, all = 0;
+  for (const forced of [false, true]) { await commands.emulateForcedColors(forced);
+    for (const o of ['', 'outlined']) for (const a of ['', 'error', 'disabled']) for (const state of ['rest', 'hover the arrow', 'focus', 'pressed', 'open']) {
+      const shots: string[] = [];
+      for (const w of ['base', 'head'] as const) { await commands.pointerMove(700, 600, 1); await put(S(o + ' ' + a, LEAD + SUP), w); const b = box();
+        if (state === 'hover the arrow') await commands.pointerMove(b.left + 216, b.top + 28, 1);
+        if (state === 'focus') sel().focus();
+        if (state === 'pressed') await commands.pointerPress(b.left + 216, b.top + 28);
+        if (state === 'open' ) { menu().showPopover(); }
+        await wait(500); shots.push(str(await shot())); if (state === 'pressed') await commands.pointerRelease(); close(); }
+      all++; if (shots[0] !== shots[1]) { diff++; log('pixels differ', forced, o, a, state); }
+    } }
+  await commands.emulateForcedColors(false); log('## pixels: pairs', all, 'different', diff, '(forced colors off and on, filled and outlined, plain/error/disabled, 5 states)'); await save('pixels');
+}, 300000);
+
+it('touch and pen', async () => {
+  if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) { log('## touch: not on'); await save('touch'); return; }
+  for (const dir of ['ltr', 'rtl']) for (const o of ['', 'outlined']) { await put(S(o, LEAD + SUP), 'head', dir); const b = box(); const types = new Set<string>(); sel().addEventListener('pointerdown', (e) => types.add(e.pointerType)); const got: string[] = [];
+    for (const [x, y] of [[216, 28], [4, 28], [236, 28], [24, 28], [44, 28], [120, 4], [120, 52]] as const) { close(); await commands.tap(b.left + x, b.top + y); await wait(350); const first = isOpen(); await commands.tap(b.left + x, b.top + y); await wait(350); got.push(x + ',' + y + ':' + first + '/' + isOpen()); } log('## tap', dir, o || 'filled', [...types], got); }
+  if (E === 'chromium') { for (const w of ['base', 'head'] as const) { await put(S(), w); const b = box(); const i = sel().shadowRoot!.querySelector('.input')!.getBoundingClientRect(); const x = b.left + 120; const g: string[] = []; for (const [t, a, z] of [['text to the room below', i.bottom - 1, i.bottom + 2], ['the room below to text', i.bottom + 2, i.bottom - 1]] as const) { close(); await commands.touch('touchStart', [x, a]); await commands.touch('touchMove', [x, z]); await commands.touch('touchEnd'); await wait(350); g.push(t + ' ' + (isOpen() ? 'OPEN' : 'closed')); } log('## a touch that moves 3px', w, g); } }
+  if (E === 'chromium') { await put(S()); const b = box(); const g: boolean[] = []; for (let k = 0; k < 2; k++) { await commands.pen('down', b.left + 216, b.top + 28); await commands.pen('up', b.left + 216, b.top + 28); await wait(300); g.push(isOpen()); } log('## pen at the arrow, twice', g); }
+  await save('touch'); expect(1).toBe(1);
+}, 200000);

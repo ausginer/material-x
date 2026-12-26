@@ -1,4 +1,7 @@
-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
+import {
+  type RovingTabStopUpdate,
+  useRovingTabindex,
+} from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -9,15 +12,13 @@ import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import chipSetTemplate from './chip-set.tpl.html' with { type: 'html' };
 import { chipContext } from './ChipCore.ts';
+import { useBackwardKey } from './hooks/useBackwardKey.ts';
+import { useRemovedFocus } from './hooks/useRemovedFocus.ts';
 import setStyles from './styles/set/main.css.ts' with { type: 'css' };
 
 export type ChipSetProperties = EmptyObject;
 export type ChipSetEvents = EmptyObject;
 export type ChipSetCSSProperties = EmptyObject;
-
-function isChip(element: Element): element is ControlledElement {
-  return chipContext.has(element);
-}
 
 const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
   compose(ControlledElement);
@@ -51,94 +52,32 @@ export default class ChipSet extends ChipSetConstructor {
       setStyles,
     ]);
 
-    // Whether the key that moves focus goes backward, read before the roving
-    // controller moves it: moving backward into an input chip lands on its
-    // remove button.
-    let isBackward = false;
+    const isBackward = useBackwardKey(this);
 
-    this.addEventListener('keydown', (event) => {
-      const { key } = event;
-      isBackward =
-        (key === 'ArrowLeft' || key === 'ArrowRight') &&
-        (key === 'ArrowLeft') === (getComputedStyle(this).direction !== 'rtl');
-    });
-
-    const updateTabStop = useRovingTabindex(this, {
-      isItem: isChip,
-      getAxis: () => 'horizontal',
-      onKeyFocus(chip) {
-        if (isBackward) {
-          chips.actionsOf(chip).focusLast();
-        }
+    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
+      this,
+      () => chips.get(),
+      {
+        getAxis: () => 'horizontal',
+        onKeyFocus(chip) {
+          if (isBackward()) {
+            chips.actionsOf(chip).focusLast();
+          }
+        },
+        applyTabStop(chip, tabStop) {
+          chips.giveTo(chip, { tabStop });
+        },
       },
-      // The controller reads the slot apart from the set, so an item may not
-      // be a chip of this set yet, or be held by another set since. `giveTo`
-      // then gives nothing.
-      applyTabStop(chip, tabStop) {
-        chips.giveTo(chip, { tabStop });
-      },
-    });
-
-    // The chip that had focus when it asked to be removed, and its place.
-    // The set moves focus at its next read of the slot that no longer holds
-    // the chip, unless focus left the chip before.
-    let removed:
-      | Readonly<{ chip: ControlledElement; index: number }>
-      | undefined;
-
-    // A listener of the chip itself may remove it, so the set reads the chip
-    // in the capture phase, before the event reaches it. The listener is on
-    // the set's own host, so it needs no removal at a disconnection.
-    this.addEventListener(
-      'remove',
-      (event) => {
-        const chip = event.target as ControlledElement;
-        const index = chips.get().indexOf(chip);
-
-        if (index >= 0 && chip.matches(':focus-within')) {
-          removed = { chip, index };
-        }
-      },
-      { capture: true },
     );
 
-    // Focus that leaves the chip ends the record, after the task: Chromium
-    // fires `focusout` during the removal of a focused element, and the
-    // removal's slot change reads the record first.
-    this.addEventListener('focusout', (event) => {
-      const record = removed;
-
-      if (
-        record?.chip === event.target &&
-        !record.chip.contains(event.relatedTarget as Node | null)
-      ) {
-        setTimeout(() => {
-          if (removed === record) {
-            removed = undefined;
-          }
-        });
-      }
-    });
+    const restoreFocus = useRemovedFocus(this, () => chips.get());
 
     const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
       update(current) {
-        // The tab stop follows the chips at once: a chip that joins after the
-        // controller's read of the same change gets its own.
         updateTabStop();
-
-        if (removed && !current.includes(removed.chip)) {
-          // The chip in the removed one's place, or the one before it, among
-          // the chips that can take focus, as the arrows skip the others.
-          const { index } = removed;
-          const canTakeFocus = (chip: ControlledElement) =>
-            !chip.hidden && !chip.hasAttribute('disabled');
-          removed = undefined;
-          (
-            current.slice(index).find(canTakeFocus) ??
-            current.slice(0, index).findLast(canTakeFocus)
-          )?.focus();
-        }
+        restoreFocus(current);
       },
+      change: updateTabStop,
     });
   }
 }

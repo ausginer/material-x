@@ -1330,7 +1330,7 @@ describe('GS1: Get started', () => {
 
   it("should have Next's four cards as links", () => {
     expect(
-      byTag(byClass(getStarted, 'next-cards')[0]!, 'mx-link-card').map(
+      byTag(byClass(getStarted, 'link-cards')[0]!, 'mx-link-card').map(
         (card) => [plainText(byTag(card, 'h3')[0]!), attribute(card, 'href')],
       ),
     ).toEqual([

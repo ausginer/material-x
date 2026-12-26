@@ -63,6 +63,9 @@
   * - P = prefix
   * - S = suffix
   *
+  * 2.3. A field without a label has its input text in the middle, as the label
+  * is in the resting schema.
+  *
   * Grid setup of the field.
   * ┌───┬───┬───┬───┬─────────┬─────────┬───┬───┬───┐
   * │ a │ L │ P │ I │    I    │    I    │ S │ T │ z │
@@ -95,9 +98,9 @@
     var(--_input-text-line-height)
   );
   /*
-   * The label at rest, the icons and an outlined field's input line are
-   * centred in this height, from the top edge. The rest of the field's height
-   * is below them. The multiline field's sheet limits it.
+   * The label at rest, the icons and the input line of a field that is outlined
+   * or has no label are centred in this height, from the top edge. The rest of
+   * the field's height is below them. The multiline field's sheet limits it.
    */
   --_placement-height: var(--_field-height);
   /* The room above and below a part of the input's line. */
@@ -113,7 +116,7 @@
     (var(--_placement-height) - var(--_label-text-line-height)) / 2
   );
   /*
-   * A filled field with a value has the populated label's band above the
+   * A filled field with a label has the populated label's band above the
    * input's line. The band starts below the top edge by the focus padding, or
    * by half of the room that the band and the line leave in the placement
    * height where that is less. The rest of the height is below the line, so a
@@ -127,14 +130,8 @@
       ) /
       2
   );
-  --_filled-margin-block: calc(
-      var(--_filled-padding-block-start) +
-        var(--_label-text-populated-line-height)
-    )
-    calc(
-      var(--_field-height) - var(--_filled-padding-block-start) -
-        var(--_label-text-populated-line-height) - var(--_field-line-height)
-    );
+  /* Without a label, the line has no band above it. */
+  --_filled-margin-block: var(--_input-margin-block);
   --_padding-inline-start: var(
     --md-text-field-container-padding-inline,
     var(--_container-padding-inline)
@@ -169,6 +166,17 @@ slot {
 
 slot:has-slotted {
   display: block;
+}
+
+:host:has(.label :has-slotted) {
+  --_filled-margin-block: calc(
+      var(--_filled-padding-block-start) +
+        var(--_label-text-populated-line-height)
+    )
+    calc(
+      var(--_field-height) - var(--_filled-padding-block-start) -
+        var(--_label-text-populated-line-height) - var(--_field-line-height)
+    );
 }
 
 :host:has(.lead:has-slotted) {

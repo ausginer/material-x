@@ -19,6 +19,38 @@
   box-shadow:
     0 2px 6px 2px rgb(0 0 0 / 15%),
     0 1px 2px rgb(0 0 0 / 30%);
+  transform-origin: top;
+  /* The two discrete transitions keep a closing popover drawn, in the top
+   * layer, until its motion ends. Without `overlay`, as in Firefox and WebKit
+   * today, it leaves at once. */
+  transition:
+    opacity var(--picker-fade-duration) var(--picker-fade-easing),
+    scale var(--picker-growth-duration) var(--picker-growth-easing),
+    display var(--picker-growth-duration) allow-discrete,
+    overlay var(--picker-growth-duration) allow-discrete;
+}
+
+.picker:not(:popover-open) {
+  opacity: 0;
+}
+
+@starting-style {
+  .picker:popover-open {
+    opacity: 0;
+  }
+}
+
+/* Under reduced motion only the fade remains. */
+@media (prefers-reduced-motion: no-preference) {
+  .picker:not(:popover-open) {
+    scale: 1 0.8;
+  }
+
+  @starting-style {
+    .picker:popover-open {
+      scale: 1 0.8;
+    }
+  }
 }
 
 @media (width < 600px) {

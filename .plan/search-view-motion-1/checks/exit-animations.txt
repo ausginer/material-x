@@ -1,0 +1,75 @@
+The closing by keyframe animations, against 74a9e7ac1, behind the rulings on the feature proof of #1102.
+Read by the architect on 2026-12-25 in Playwright's three engines.
+"head" is packages/material-x/src/search and tests at bbaf482f4, whose code is that of 74a9e7ac1.
+"candidate" is head with probes/exit-animations.diff.txt. Probe: probes/exit-animations.browser.test.ts.txt.
+
+## The visual rows, in Chromium with subpixel text as on GitHub's runner
+FONTCONFIG_FILE is .plan/filled-label-room-1/probes/subpixel-fonts.conf.txt, with MX_TEST_VISUAL=1.
+src/search at main     the two docked rows pass
+head, two runs         search-view-docked: 116 pixels differ; docked forced colors passes
+                       The image is byte-identical to CI's in run 51802398665, sha1 192b7a38512a76307f065855645579d689e0eeab.
+head, without the results' resting clip-path: both pass
+head, without the header's entry, the results' entry, the results' fade or the scrim's transition, each alone: 116 pixels
+head, with 1500 ms more before the screenshot: 116 pixels
+head, with the resting clip 8px outside the results in place of 1px: 116 pixels
+candidate              the two docked rows and the full-screen row pass
+
+## The rows of the motion and of the reduced-motion sweep, with the candidate
+search-view-motion.browser.test.ts and reduced-motion.browser.test.ts, unchanged.
+Chromium               4 fail, 130 pass, 2 skipped. Firefox: 2 fail, 117 pass. WebKit: 2 fail, 116 pass.
+The failures name the mechanism: the sweep's two rows of a closed view look for a transition of margin-inline, and in Chromium
+the two rows of the exit expect transitions of the margins and of the clip. The rows under reduced motion pass.
+
+## The probe
+A line is a view's state: whether it is drawn, the header's distance from the view's sides, the results' clip and opacity.
+"f" has the states of the closing by time in ms. Firefox and WebKit draw no closing view.
+
+### Chromium, head
+chromium ring {"f":null,"fv":false,"px":["-5:173/173/173","-4:173/173/173","-3:173/173/173","-2:173/173/173","-1:173/173/173","0:232/233/222","1:232/233/222","2:232/233/222"],"clip":"inset(-1px round 12px)"}
+chromium exit docked {"rest":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1},"f":{"0":{"drawn":true,"inset":[0,0],"clip":"inset(-1px -1px calc(0% - 1px) round 12px)","op":1},"30":{"drawn":true,"inset":[2.98,2.98],"clip":"inset(-1px -1px calc(24.9737% - 0.750263px) round 12px)","op":0.45},"60":{"drawn":true,"inset":[7.89,7.89],"clip":"inset(-1px -1px calc(65.8645% - 0.341355px) round 12px)","op":0.12},"100":{"drawn":true,"inset":[12.13,12.13],"clip":"inset(-1px -1px calc(101.045% + 0.010453px) round 12px)","op":0.02},"130":{"drawn":true,"inset":[13.09,13.09],"clip":"inset(-1px -1px calc(109.139% + 0.0913941px) round 12px)","op":0}}}
+chromium exit docked reduced {"rest":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1},"f":{"0":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1},"30":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0.45},"60":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0.12},"100":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0.02},"130":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0}}}
+chromium exit full {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"30":{"drawn":true,"inset":[14.98,14.98],"clip":"none","op":1},"60":{"drawn":true,"inset":[19.89,19.89],"clip":"none","op":1},"100":{"drawn":true,"inset":[24.13,24.13],"clip":"none","op":1},"130":{"drawn":true,"inset":[25.09,25.09],"clip":"none","op":1}}}
+chromium exit full reduced {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"30":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"60":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"100":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"130":{"drawn":true,"inset":[12,12],"clip":"none","op":1}}}
+chromium close-while-opening {"at":{"drawn":true,"inset":[7.34,7.34],"clip":"inset(-1px -1px calc(61.2084% - 0.387916px) round 12px)","op":0.47},"c0":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0},"c30":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+chromium open-while-closing {"at":{"drawn":true,"inset":[4.64,4.64],"clip":"inset(-1px -1px calc(38.7916% - 0.612084px) round 12px)","op":0.29},"o0":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+chromium open-while-closing end {"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1}
+
+### Chromium, candidate
+chromium ring {"f":null,"fv":false,"px":["-5:173/173/173","-4:173/173/173","-3:173/173/173","-2:173/173/173","-1:173/173/173","0:232/233/222","1:232/233/222","2:232/233/222"],"clip":"none"}
+chromium exit docked {"rest":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"f":{"0":{"drawn":true,"inset":[0,0],"clip":"inset(-1px -1px calc(0% - 1px) round 12px)","op":1},"30":{"drawn":true,"inset":[2.98,2.98],"clip":"inset(-1px -1px calc(24.9737% - 0.750263px) round 12px)","op":0.45},"60":{"drawn":true,"inset":[7.89,7.89],"clip":"inset(-1px -1px calc(65.8645% - 0.341355px) round 12px)","op":0.12},"100":{"drawn":true,"inset":[12.13,12.13],"clip":"inset(-1px -1px calc(101.045% + 0.010453px) round 12px)","op":0.02},"130":{"drawn":true,"inset":[13.09,13.09],"clip":"inset(-1px -1px calc(109.139% + 0.0913941px) round 12px)","op":0}}}
+chromium exit docked reduced {"rest":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"f":{"0":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":true,"inset":[0,0],"clip":"none","op":0.45},"60":{"drawn":true,"inset":[0,0],"clip":"none","op":0.12},"100":{"drawn":true,"inset":[0,0],"clip":"none","op":0.02},"130":{"drawn":true,"inset":[0,0],"clip":"none","op":0}}}
+chromium exit full {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"30":{"drawn":true,"inset":[14.98,14.98],"clip":"none","op":1},"60":{"drawn":true,"inset":[19.89,19.89],"clip":"none","op":1},"100":{"drawn":true,"inset":[24.13,24.13],"clip":"none","op":1},"130":{"drawn":true,"inset":[25.09,25.09],"clip":"none","op":1}}}
+chromium exit full reduced {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"30":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"60":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"100":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"130":{"drawn":true,"inset":[12,12],"clip":"none","op":1}}}
+chromium close-while-opening {"at":{"drawn":true,"inset":[7.34,7.34],"clip":"inset(-1px -1px calc(61.2084% - 0.387916px) round 12px)","op":0.47},"c0":{"drawn":true,"inset":[0,0],"clip":"inset(-1px -1px calc(0% - 1px) round 12px)","op":0},"c30":{"drawn":true,"inset":[2.98,2.98],"clip":"inset(-1px -1px calc(24.9737% - 0.750263px) round 12px)","op":0}}
+chromium open-while-closing {"at":{"drawn":true,"inset":[4.64,4.64],"clip":"inset(-1px -1px calc(38.7916% - 0.612084px) round 12px)","op":0.29},"o0":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+chromium open-while-closing end {"drawn":true,"inset":[0,0],"clip":"none","op":1}
+
+### Firefox, head
+firefox ring {"f":"results has-slotted","fv":true,"px":["-5:173/173/173","-4:173/173/173","-3:173/173/173","-2:173/173/173","-1:0/96/223","0:232/233/222","1:232/233/222","2:232/233/222"],"clip":"inset(-1px round 12px)"}
+firefox exit docked {"rest":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0},"30":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0},"60":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0},"100":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0},"130":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0}}}
+firefox exit docked reduced {"rest":{"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0},"30":{"drawn":false,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0},"60":{"drawn":false,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0},"100":{"drawn":false,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0},"130":{"drawn":false,"inset":[0,0],"clip":"inset(-1px round 12px)","op":0}}}
+firefox exit full {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":1}}}
+firefox exit full reduced {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":1}}}
+firefox close-while-opening {"at":{"drawn":true,"inset":[7.35,7.35],"clip":"inset(-1px -1px calc(61.2084% - 0.387916px) round 12px)","op":0.47},"c0":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0},"c30":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+firefox open-while-closing {"at":{"drawn":false,"inset":[0,0],"clip":"inset(-1px -1px 100% round 12px)","op":0},"o0":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+firefox open-while-closing end {"drawn":true,"inset":[0,0],"clip":"inset(-1px round 12px)","op":1}
+
+### Firefox, candidate
+firefox ring {"f":"results has-slotted","fv":true,"px":["-5:173/173/173","-4:173/173/173","-3:255/255/255","-2:0/96/223","-1:0/96/223","0:232/233/222","1:232/233/222","2:232/233/222"],"clip":"none"}
+firefox exit docked {"rest":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":0}}}
+firefox exit docked reduced {"rest":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":0}}}
+firefox exit full {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":1}}}
+firefox exit full reduced {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":1}}}
+firefox close-while-opening {"at":{"drawn":true,"inset":[7.35,7.35],"clip":"inset(-1px -1px calc(61.2084% - 0.387916px) round 12px)","op":0.47},"c0":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"c30":{"drawn":false,"inset":[0,0],"clip":"none","op":0}}
+firefox open-while-closing {"at":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"o0":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+firefox open-while-closing end {"drawn":true,"inset":[0,0],"clip":"none","op":1}
+
+### WebKit, candidate
+webkit ring {"f":null,"fv":false,"px":["-5:173/173/173","-4:173/173/173","-3:173/173/173","-2:173/173/173","-1:173/173/173","0:232/233/222","1:232/233/222","2:232/233/222"],"clip":"none"}
+webkit exit docked {"rest":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":0}}}
+webkit exit docked reduced {"rest":{"drawn":true,"inset":[0,0],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":0}}}
+webkit exit full {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":1}}}
+webkit exit full reduced {"rest":{"drawn":true,"inset":[12,12],"clip":"none","op":1},"f":{"0":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"30":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"60":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"100":{"drawn":false,"inset":[0,0],"clip":"none","op":1},"130":{"drawn":false,"inset":[0,0],"clip":"none","op":1}}}
+webkit close-while-opening {"at":{"drawn":true,"inset":[7.34,7.34],"clip":"inset(-1px -1px calc(61.208391% - 0.387916px) round 12px)","op":0.47},"c0":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"c30":{"drawn":false,"inset":[0,0],"clip":"none","op":0}}
+webkit open-while-closing {"at":{"drawn":false,"inset":[0,0],"clip":"none","op":0},"o0":{"drawn":true,"inset":[12,12],"clip":"inset(-1px -1px 100% round 12px)","op":0}}
+webkit open-while-closing end {"drawn":true,"inset":[0,0],"clip":"none","op":1}

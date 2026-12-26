@@ -90,7 +90,7 @@ export function useInteractiveListItemCore(
  * Attaches an interactive list item's behavior to its target, the native
  * element of its shadow tree, to its `.ripple` element and to its `actions`
  * slot, all of which the component finds and passes. `useListItemBehavior`
- * comes first, with the target as the item's box.
+ * comes first, with the target as the item's box, and returns `updateSortable`.
  *
  * The item's press, from its native element, moves the host's `--_press`,
  * which mixes the container's corners at rest and pressed (`repo:RD-164`). A
@@ -153,6 +153,7 @@ export function useInteractiveListItemBehavior(
   ripple: HTMLElement,
   actions: HTMLSlotElement,
   current: 'page' | 'true',
+  updateSortable: () => void,
 ): void {
   useDisableable(host, target);
   useARIA(host, target, withoutReferences);
@@ -250,6 +251,9 @@ export function useInteractiveListItemBehavior(
       if (newValue) {
         press.end();
       }
+
+      // The sortable semantics read the state that is written above.
+      updateSortable();
     }),
   });
 }

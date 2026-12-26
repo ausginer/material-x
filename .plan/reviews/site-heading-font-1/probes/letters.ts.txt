@@ -1,0 +1,87 @@
+/**
+ * Every element of every built page that is drawn in Roboto Flex, and every
+ * h1, figure and step number: family, weight, tracking, the served cmap's cover
+ * of its text, the width of each icon. Usage: node letters.ts <repo> <dist> <engine> <widths> [limit]
+ */
+import { readFile, readdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , repo, dist, engine, widths, only] = process.argv;
+const req = createRequire(repo + '/packages/site/package.json');
+const pw = req('playwright');
+const fontverter = req('fontverter');
+const every = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('pagefind')).sort();
+const files = only ? every.filter((f) => only.split(',').includes(f)) : every;
+const types: any = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml', json: 'application/json' };
+// cmap of each served Roboto Flex file
+function cmap(b: Buffer): Set<number> {
+  const n = b.readUInt16BE(4); let off = 0;
+  for (let i = 0; i < n; i++) if (b.toString('latin1', 12 + i * 16, 16 + i * 16) === 'cmap') off = b.readUInt32BE(12 + i * 16 + 8);
+  const out = new Set<number>(); const t = b.readUInt16BE(off + 2);
+  for (let i = 0; i < t; i++) { const s = off + b.readUInt32BE(off + 4 + i * 8 + 4); const f = b.readUInt16BE(s);
+    if (f === 12) { const g = b.readUInt32BE(s + 12); for (let j = 0; j < g; j++) { const a = b.readUInt32BE(s + 16 + j * 12), z = b.readUInt32BE(s + 20 + j * 12); for (let c = a; c <= z; c++) out.add(c); } }
+    if (f === 4) { const c2 = b.readUInt16BE(s + 6); for (let j = 0; j < c2 / 2; j++) { const z = b.readUInt16BE(s + 14 + j * 2), a = b.readUInt16BE(s + 16 + c2 + j * 2), d = b.readUInt16BE(s + 16 + 2 * c2 + j * 2), rp = s + 16 + 3 * c2 + j * 2, r = b.readUInt16BE(rp); for (let c = a; c <= z && c < 0xffff; c++) { const g = r === 0 ? (c + d) & 0xffff : b.readUInt16BE(rp + r + (c - a) * 2); if (g) out.add(c); } } } }
+  return out;
+}
+const maps: Record<string, Set<number>> = {};
+for (const f of await readdir(dist + '/_astro')) { const m = /^(roboto-flex-[a-z-]+)\./.exec(f); if (m && f.endsWith('.woff2')) maps[m[1]] = cmap(await fontverter.convert(await readFile(dist + '/_astro/' + f), 'sfnt')); }
+const browser = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const context = await browser.newContext({ deviceScaleFactor: 1 });
+await context.route('**/*', async (route: any) => {
+  const url = new URL(route.request().url());
+  if (url.host !== '127.0.0.1') return route.abort();
+  let file = decodeURIComponent(url.pathname).replace('/material-x/', ''); if (file === '' || file.endsWith('/')) file += 'index.html';
+  try { await route.fulfill({ body: await readFile(dist + '/' + file), contentType: types[file.split('.').at(-1)!] ?? 'application/octet-stream' }); }
+  catch { await route.fulfill({ status: 404, body: '' }); }
+});
+const page = await context.newPage();
+const cdp = engine === 'chromium' ? await context.newCDPSession(page) : null;
+if (cdp) { await cdp.send('DOM.enable'); await cdp.send('CSS.enable'); }
+let readings = 0; const faults: string[] = []; const kinds = new Map<string, number>(); const chars = new Set<string>(); const platform = new Map<string, number>(); let icons = 0; const badIcons = new Set<string>(); const overflow: string[] = [];
+for (const width of widths.split(',').map(Number)) {
+  await page.setViewportSize({ width, height: 900 });
+  for (const file of files) {
+    await page.goto('http://127.0.0.1/material-x/' + file.replace(/index\.html$/, ''), { waitUntil: 'load' });
+    await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts') && document.documentElement.dataset.fonts === undefined);
+    const r = await page.evaluate(() => {
+      const found: any[] = []; const icons: any[] = [];
+      const visit = (root: any) => { for (const e of root.querySelectorAll('*')) {
+        if (e.shadowRoot) visit(e.shadowRoot);
+        const main = e.closest?.('main');
+        for (const pseudo of [null, '::before', '::after']) {
+          const s = getComputedStyle(e, pseudo as any);
+          if (pseudo && (s.content === 'none' || s.content === 'normal')) continue;
+          const flex = /^["']?Roboto Flex/.test(s.fontFamily);
+          const own = pseudo ? s.content : [...e.childNodes].filter((n: any) => n.nodeType === 3).map((n: any) => n.data).join('').trim();
+          const place = !pseudo && e.localName === 'h1' && main ? 'h1' : !pseudo && e.matches('.why-figures strong') ? 'figure' : !pseudo && e.matches('.coverage-counts strong') ? 'coverage' : pseudo === '::before' && e.matches('.steps > li') ? 'step' : null;
+          if (flex || place) found.push({ what: place ?? (e.localName + (pseudo ?? '') + (e.closest('h1') ? ' in h1' : '')), flex, own: own, all: pseudo ? '' : e.textContent, weight: s.fontWeight, size: parseFloat(s.fontSize), track: parseFloat(s.letterSpacing) / parseFloat(s.fontSize), stretch: s.fontStretch ?? s.fontWidth, transform: s.textTransform, synth: s.fontStyle });
+          if (/Material Symbols/.test(s.fontFamily) && (e.localName === 'mx-icon' || pseudo) && own && !pseudo) { const b = e.getBoundingClientRect(); const range = document.createRange(); range.selectNodeContents(e); const w = range.getBoundingClientRect().width; if (b.width) icons.push([own, w, parseFloat(s.fontSize)]); }
+        }
+      } };
+      visit(document);
+      return { found, icons, h1: document.querySelectorAll('main h1').length, scroll: document.documentElement.scrollWidth - innerWidth, face: [...document.fonts].filter((f) => f.status === 'loaded' && f.family.includes('Flex')).map((f) => f.family.replace(/["']/g, '') + ' ' + f.weight + ' ' + f.stretch + ' ' + f.unicodeRange.slice(0, 12)) };
+    });
+    if (r.h1 !== 1) faults.push(width + ' ' + file + ' h1 count ' + r.h1);
+    if (r.face.length !== 1) faults.push(width + ' ' + file + ' faces ' + r.face.join('; '));
+    if (r.scroll > 0) overflow.push(width + ' ' + file + ' scrolls ' + r.scroll);
+    for (const f of r.found) {
+      readings++; kinds.set(f.what, (kinds.get(f.what) ?? 0) + 1);
+      if (!f.flex || f.weight !== '680' || Math.abs(f.track + 0.02) > 0.0002) faults.push(width + ' ' + file + ' ' + JSON.stringify(f));
+      for (const c of f.own.replace(/\s+/g, ' ')) { chars.add(c); if (!/^counter/.test(f.own) && !maps['roboto-flex-latin'].has(c.codePointAt(0)!)) faults.push('not in latin: ' + file + ' ' + c); }
+    }
+    for (const [name, w, size] of r.icons) { icons++; if (Math.abs(w - size) > 0.6) badIcons.add(file + ' ' + name + ' ' + w + '/' + size); }
+    if (cdp) {
+      const { root } = await cdp.send('DOM.getDocument', { depth: 1 });
+      const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: 'main h1, .why-figures strong, .coverage-counts strong' });
+      for (const nodeId of nodeIds) for (const f of (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts) { const k = f.familyName + (f.isCustomFont ? ' custom ' : ' SYSTEM ') + f.postScriptName; platform.set(k, (platform.get(k) ?? 0) + f.glyphCount); }
+    }
+  }
+}
+console.log(engine, browser.version(), 'pages', files.length, 'widths', widths, 'readings', readings, 'icons', icons);
+console.log('kinds', JSON.stringify([...kinds]));
+console.log('platform fonts', JSON.stringify([...platform]));
+console.log('characters', [...chars].sort().join(''));
+console.log('cmap sizes', JSON.stringify(Object.fromEntries(Object.entries(maps).map(([k, v]) => [k, v.size]))));
+console.log('faults', faults.length, '\n' + faults.slice(0, 20).join('\n'));
+console.log('icons as wide as text', badIcons.size, [...badIcons].slice(0, 10).join('; '));
+console.log('pages that scroll sideways', overflow.length, overflow.slice(0, 10).join('; '));
+await browser.close();

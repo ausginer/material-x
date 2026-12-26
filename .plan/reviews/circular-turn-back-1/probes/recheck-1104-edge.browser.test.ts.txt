@@ -1,0 +1,50 @@
+// Copy to packages/material-x/tests/progress-indicator/zz-edge.browser.test.ts. Each test ends in an error, whose message is the reading.
+// The layout test needs the hooks/useArcShape.ts that calls the version that globalThis.__shape names; the other runs on the head as it is.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { animatesOf, createIndicator, pauseAt, read, SIZE, svgOf } from './circle.ts';
+type I = ReturnType<typeof createIndicator>;
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+const seek = (i: I, ms: number) => { const s = svgOf(i); s.pauseAnimations(); s.setCurrentTime(s.getCurrentTime() + ms / 1000); };
+async function troughs(i: I): Promise<string> {
+  pauseAt(i, 2000); const c = await read(i);
+  return (((c.centre('active', 20) ?? NaN) + (c.centre('active', 60) ?? NaN)) / 2 / (SIZE / 48)).toFixed(2);
+}
+it('a change after one that took no time, and at the end of a change', { timeout: 200000 }, async () => {
+  const out: string[] = [];
+  const start = async (first: string, rest: string) => { const i = createIndicator({ value: first, wavy: '' }); await wait(100); if (first !== rest) { i.setAttribute('value', rest); await nextFrame(); seek(i, 700); } else seek(i, 0); return i; };
+  const report = async (name: string, i: I, due: string) => { seek(i, 1); const a = await troughs(i); seek(i, 600); out.push(name + ': ' + a + ' due ' + due + '; end ' + (await troughs(i))); i.parentElement!.remove(); };
+  { const i = await start('0.05', '0.5'); i.setAttribute('value', '0.97'); seek(i, 100); i.removeAttribute('wavy'); seek(i, 5); i.setAttribute('wavy', ''); seek(i, 5); i.setAttribute('value', '0.5'); await report('flattens, wavy off and on, back to the wave', i, '22.00'); }
+  { const i = await start('0.05', '0.05'); i.setAttribute('value', '0.5'); seek(i, 100); i.removeAttribute('wavy'); seek(i, 5); i.setAttribute('wavy', ''); seek(i, 5); i.setAttribute('value', '0.97'); await report('grows, wavy off and on, back to the ring', i, '18.80'); }
+  { const i = await start('0.05', '0.05'); i.setAttribute('value', '0.5'); seek(i, 100); i.removeAttribute('wavy'); i.setAttribute('wavy', ''); i.setAttribute('value', '0.97'); await report('the same in one task', i, '18.80'); }
+  { const i = await start('0.05', '0.05'); i.setAttribute('value', '0.5'); seek(i, 100); const p = i.parentElement!; i.remove(); p.append(i); await nextFrame(); seek(i, 5); i.setAttribute('value', '0.97'); await report('grows, moved, back to the ring', i, '18.80'); }
+  for (const at of [499, 499.99, 499.9999, 499.999999, 499.99999999, 500, 500.001]) {
+    const i = await start('0.5', '0.97'); const s = svgOf(i);
+    i.setAttribute('value', '0.5'); s.setCurrentTime(animatesOf(i)[0].getStartTime() + at / 1000);
+    i.setAttribute('value', '0.97'); await report('turned back at ' + at + ' ms of the growth', i, '18.80');
+  }
+  { const i = await start('0.05', '0.5'); svgOf(i).setCurrentTime(1); i.setAttribute('value', '0.97'); svgOf(i).setCurrentTime(0.5); i.setAttribute('value', '0.5'); await report('the clock set back before the change', i, '18.80'); }
+  throw new Error('EDGE\n' + out.join('\n') + '\nEND');
+});
+it('layout', { timeout: 200000 }, async () => {
+  const out: string[] = [];
+  const box = document.createElement('div'); box.style.cssText = 'position:absolute;visibility:hidden;inline-size:600px';
+  box.innerHTML = '<p>some words that wrap when the box is narrow</p>'.repeat(12000); document.body.append(box);
+  for (const version of ['base', 'head', 'first']) for (const gap of [700, 100]) {
+    (globalThis as any).__shape = version;
+    const i = createIndicator({ value: '0.5', wavy: '' }); await wait(300);
+    const change: number[] = [], flush: number[] = [];
+    for (let k = 0; k < 9; k++) {
+      await nextFrame(); await wait(gap);
+      if (gap === 100) i.setAttribute('value', k % 2 ? '0.97' : '0.5');
+      if (gap === 100) await wait(100);
+      box.style.inlineSize = 200 + (k % 2) * 150 + 'px';
+      const a = performance.now(); i.setAttribute('value', k % 2 ? '0.5' : '0.97'); const b = performance.now(); void box.offsetHeight; const c = performance.now();
+      change.push(b - a); flush.push(c - b);
+    }
+    const m = (l: number[]) => l.toSorted((x, y) => x - y)[4]!.toFixed(1);
+    out.push(version + ', ' + (gap === 700 ? 'from rest' : 'turned back') + ': change ' + m(change) + ' ms, the layout after it ' + m(flush) + ' ms');
+    i.parentElement!.remove();
+  }
+  throw new Error('LAYOUT\n' + out.join('\n') + '\nEND');
+});

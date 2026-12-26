@@ -380,6 +380,164 @@ describe('mx-circular-progress-indicator', () => {
         Math.abs((await troughs(indicator)) - (22 - 3.2 * STANDARD(0.5))),
       ).toBeLessThan(0.1);
     });
+
+    it('should go from the current wave to the ring on emphasized accelerate when a change turns back (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 100, grow);
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 250, shrink);
+      const start = 22 - 3.2 * STANDARD(0.2);
+
+      expect(
+        Math.abs(
+          (await troughs(indicator)) -
+            (start + (22 - start) * EMPHASIZED_ACCELERATE(0.5)),
+        ),
+      ).toBeLessThan(0.1);
+    });
+
+    // In the next four rows, the last change goes back to a shape that isn't
+    // the connection's.
+    it('should start a change back to the wave from the current wave when connected flat (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 600, grow);
+      indicator.setAttribute('value', '0.97');
+      seekShape(indicator, 250, shrink);
+      indicator.setAttribute('value', '0.5');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, grow);
+
+      expect(
+        Math.abs(
+          (await troughs(indicator)) -
+            (18.8 + 3.2 * EMPHASIZED_ACCELERATE(0.5)),
+        ),
+      ).toBeLessThan(0.1);
+    });
+
+    it('should start a change back to the ring from the current wave when connected wavy (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.5', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.97');
+      seekShape(indicator, 600, shrink);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 100, grow);
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, shrink);
+
+      expect(
+        Math.abs((await troughs(indicator)) - (22 - 3.2 * STANDARD(0.2))),
+      ).toBeLessThan(0.1);
+    });
+
+    it('should start a third change from the current wave while the second one runs (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 250, grow);
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 100, shrink);
+      const before = await troughs(indicator);
+      indicator.setAttribute('value', '0.5');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, grow);
+
+      expect(Math.abs((await troughs(indicator)) - before)).toBeLessThan(0.1);
+    });
+
+    it('should start the second of two changes in one task from the whole wave when connected flat (#1065)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 600, grow);
+      await nextFrame();
+      indicator.setAttribute('value', '1');
+      indicator.setAttribute('value', '0.2');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, grow);
+
+      expect(Math.abs((await troughs(indicator)) - 18.8)).toBeLessThan(0.1);
+    });
+
+    it('should end in the wave when a change turns back while the indicator is hidden', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow] = animatesOf(indicator);
+      indicator.style.display = 'none';
+      await nextFrame();
+      indicator.setAttribute('value', '0.5');
+      indicator.setAttribute('value', '0.05');
+      indicator.setAttribute('value', '0.5');
+      indicator.style.display = '';
+      await nextFrame();
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 600, grow);
+
+      expect(Math.abs((await troughs(indicator)) - 18.8)).toBeLessThan(0.1);
+    });
+  });
+
+  // Each row reads the troughs 600 ms after its changes, past a 500 ms change.
+  describe('changes of the shape in one task', () => {
+    async function troughsAfterChange(
+      indicator: CircularProgressIndicator,
+    ): Promise<readonly number[]> {
+      seekShape(indicator, 600);
+      pauseAt(indicator, 2000);
+
+      return radii(await read(indicator), [20, 60]);
+    }
+
+    it('should draw the whole wave when the progress passes 0.1 in the task of the connection (#1058)', async () => {
+      const indicator = createIndicator({ value: '0.05', wavy: '' });
+      indicator.setAttribute('value', '0.5');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 18.8) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+
+    it('should draw the whole wave when wavy is set in the task of the connection (#1058)', async () => {
+      const indicator = createIndicator({ value: '0.5' });
+      indicator.setAttribute('wavy', '');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 18.8) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+
+    it('should draw the whole wave when the progress passes 0.95 and returns in one task (#1058)', async () => {
+      const indicator = await createRendered({ value: '0.5', wavy: '' });
+      indicator.setAttribute('value', '0.97');
+      indicator.setAttribute('value', '0.5');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 18.8) <= 0.1,
+        ),
+      ).toBe(true);
+    });
+
+    it('should draw the ring when the progress passes 0.95 in the task of the connection (#1058)', async () => {
+      const indicator = createIndicator({ value: '0.5', wavy: '' });
+      indicator.setAttribute('value', '0.97');
+
+      expect(
+        (await troughsAfterChange(indicator)).every(
+          (radius) => Math.abs(radius - 22) <= 0.1,
+        ),
+      ).toBe(true);
+    });
   });
 
   describe('rest and the first drawing', () => {

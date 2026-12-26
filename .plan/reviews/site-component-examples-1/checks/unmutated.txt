@@ -1,0 +1,20 @@
+components.node.test.ts and home.node.test.ts at 2d4de74a2, on the run's own build, in Chromium, 2026-12-25.
+vitest run -c vitest.config.ts tests/rows/components.node.test.ts tests/rows/home.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+
+ Test Files  2 passed (2)
+      Tests  317 passed (317)
+   Start at  13:11:18
+   Duration  1393.14s (tests 99%, import 1%)
+
+exit 0
+
+From verify run 51652072487, on the same head:
+ ✓  rows/site  tests/rows/home.node.test.ts (109 tests) 57039ms
+ ✓  rows/site  tests/rows/components.node.test.ts (208 tests) 385910ms
+ ✓  rows/site/firefox  tests/rows/home.node.test.ts (109 tests) 75403ms
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (208 tests | 2 skipped) 534003ms
+ ✓  rows/site/webkit  tests/rows/home.node.test.ts (109 tests | 2 skipped) 66120ms
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (208 tests | 2 skipped) 554251ms

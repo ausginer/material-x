@@ -1,0 +1,101 @@
+Readings of the feature proof of unit 8, on 2026-12-25, at 582f5c547, in slot d.
+main is 42c8d6a58. Each mutation was made in the source and undone after it.
+
+1. Unmutated
+
+Chromium: 67 files, 3887 rows passed: roving-children, parent-child*, traits-baseline,
+  manifest-exports and the folders tabs, toolbar, chip, button-group, list, search and
+  button of packages/material-x/tests, in the projects browser, spec and node. Core's
+  useRovingTabindex: 187 passed.
+Firefox and WebKit: from verify, run 51811497325 on 582f5c547, which passed. The jobs
+  firefox (12592 passed) and webkit (12355 passed) list roving-children, 44 rows, and
+  core's useRovingTabindex, 187 rows, as passed.
+
+2. Mutations: the number of rows that failed in each engine
+
+0 is a mutation that every row passed. m1 to m10 ran core's useRovingTabindex.
+x1 to x3 ran roving-children, x4 button-group's behavior and spec files, x5 to x8 the
+tabs' three behavior files, x9 and x10 sortable-list, x11 search-view. x7 also passes
+tests/tabs and tests/parent-child* (228 rows), and x11 tests/search, tests/list,
+tests/parent-child* and tests/slotted-content (1590 rows), both in Chromium alone.
+
+     mutation                                            Chromium Firefox  WebKit
+m1   keeps the items of its last choice                  2        2        2        
+m2   a key takes its item from the target                1        1        1        
+m3   focus events at the host                            1        1        1        
+m4   choice at once                                      1        1        1        
+m5   last item unchecked                                 1        1        1        
+m6   no tabindex back                                    17       17       17       
+m7   no choice at the connection                         3        3        3        
+m8   no observer in trackSlottedItems                    19       19       19       
+m9   no wait for definitions                             17       17       17       
+m10  focusout ignored                                    3        3        3        
+x1   no report of hidden, buttons, chips, tabs           12       12       12       
+x2   no report of disabled                               10       10       10       
+x3   three parents ignore a report                       20       20       20       
+x4   the ends ignore a report                            4        4        4        
+x5   each report of a selected tab is a selection        3        3        3        
+x6   guard of the last drawn tab only                    3        3        3        
+x7   no look at an appended tab                          0        0        0        
+x8   no look at a read                                   1        2        1        
+x9   sortable semantics before the state                 6        6        6        
+x10  no semantics after disabled                         5        5        5        
+x11  search view ignores a change of its items           0        0        0        
+
+x3 takes the change callback out of the toolbars, the chip set and the connected group.
+x6 is the reviewer's form of the prototype's guard, "shown !== item". The implementer's
+form failed one row.
+x8 in Firefox failed one more row in its first run, "secondary tabs in a primary tab's
+panel, during the motion". It passed in four more runs with x8 and in four without it.
+
+3. Items in the host's own shadow tree (probes/unit-8-own-items), the same in the three engines
+
+Three items, each <div tabindex=0> with a slot, and a <button> of the page in each slot.
+  at the start                                  tabIndex 0, -1, -1
+  focus on the button in the second item        tabIndex 0, -1, -1; the item matches :focus-within
+  focus on the button in the third item         tabIndex 0, -1, -1
+  ArrowLeft from there                          focus on the second item; tabIndex -1, 0, -1
+Two such items, with tabindex=-1 on the page's buttons:
+  focus in the second item, then Shift+Tab      focus on the first item, still in the host
+  focus in the second item                      tabIndex 0, -1
+  the component then asks for a choice          tabIndex -1, 0
+A host with a closed shadow root, or with none yet: useRovingTabindex throws a TypeError,
+  because host.shadowRoot is null.
+
+4. main against the unit (probes/unit-8-compare)
+
+Random sequences of nine steps, each of one to three actions in one task: hidden,
+disabled, value or selected, removal, insertion, a move to a second parent, focus, keys,
+the parent out of the document and back, and a scroll of the tabs' bar. After each step
+and two frames: the focused element, each child's tabindex, the ends, the handle's
+attributes, the bar's scroll position and the shown panels. core was built again for
+each side, because material-x reads its built output.
+
+40 sequences for each of 7 parents: docked toolbar, connected group, chip set, tabs, link
+tabs, sortable list, search view. The tabs' sequences have no disabled.
+             the same   different
+  Chromium   276        4
+  Firefox    278        2
+  WebKit     278        2
+Of the 8 that differ, 6 are one sequence, in the toolbar and in the chip set of each
+engine: a key that a script dispatches in the task that inserts an item now reaches that
+item. The other 2, in Chromium, differ in the order of a handle's attributes alone.
+
+An earlier series, in Chromium with other seeds, had disabled on the tabs too: 24 of 80
+sequences of the tabs differ, and none of 160 of the toolbar, the group, the chips and
+the sortable list.
+
+5. The two mutations that every row passes (probes/unit-8-gaps), in Chromium
+
+                                                        unit      x7        x11
+  scrollLeft after a selected tab is appended hidden    0         2293      0
+    to a scrollable bar and shown in the same task
+  tabindex of three results in an open search view      0,-1,-1   0,-1,-1   none on any
+  the same after the first gets hidden                  -1,0,-1   -1,0,-1   none on any
+
+6. Others
+
+  size-limit gives complete 57.42 kB, which agrees with the implementer's 57,425 B.
+  custom-elements.json, built on this head, has no attribute hidden.
+  traits-baseline changes for 12 elements.
+  ydin/no-mutation-observer is disabled in 9 places.

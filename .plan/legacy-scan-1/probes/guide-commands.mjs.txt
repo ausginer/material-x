@@ -1,0 +1,25 @@
+// Runs each guide that an npx command in a guide of modern-web-guidance names through the installed
+// package, and says whether it prints the guide or asks to opt in. It runs no npx command.
+// Usage: save as guide-commands.mjs outside the repository, and from the root run
+// unshare -rn node <path>/guide-commands.mjs node_modules/modern-web-guidance/skills/modern-web-guidance/guides
+import { spawnSync } from 'node:child_process';
+import { globSync, readFileSync } from 'node:fs';
+
+const files = globSync(`${process.argv[2]}/**/*.md`);
+const commands = files.flatMap((file) =>
+  [...readFileSync(file, 'utf8').matchAll(/npx [^`\n]*/g)].map(([command]) => ({ file, command })),
+);
+const named = /^npx -y modern-web-guidance@latest retrieve "([a-z0-9-]+)"$/;
+const ids = new Set(commands.flatMap(({ command }) => named.exec(command)?.[1] ?? []));
+const results = { guide: [], optIn: [], failed: [] };
+for (const id of ids) {
+  const { status, stdout, stderr } = spawnSync('aube', ['exec', 'modern-web-guidance', 'retrieve', id], {
+    encoding: 'utf8',
+  });
+  const optIn = (stdout + stderr).includes('require explicit project opt-in');
+  results[optIn ? 'optIn' : status === 0 ? 'guide' : 'failed'].push(id);
+}
+console.log('guide files', files.length, 'with an npx command', new Set(commands.map(({ file }) => file)).size);
+console.log('npx commands', commands.length, 'of another form', commands.filter(({ command }) => !named.test(command)).map(({ command }) => command));
+console.log('guides named', ids.size, 'printed', results.guide.length, 'failed', results.failed);
+console.log('asks to opt in', results.optIn);

@@ -41,6 +41,7 @@ export function useARIAReferences(
   fallback?: () => readonly Element[] | null,
 ): () => void {
   const resolve = () => {
+    // Each list is read once, because a read resolves the attribute's ids.
     let labelledBy = host.ariaLabelledByElements;
 
     if (!labelledBy?.length) {
@@ -60,6 +61,7 @@ export function useARIAReferences(
   };
 
   useConnected(host, resolve);
+  // oxlint-disable-next-line ydin/no-mutation-observer -- a second write of a reference leaves the attribute as it was, which runs no attribute callback
   useMutationObserver(host, resolve, {
     attributeFilter: [...REFERENCES, 'aria-label'],
   });

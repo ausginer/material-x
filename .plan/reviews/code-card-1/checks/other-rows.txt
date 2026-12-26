@@ -1,0 +1,44 @@
+# The groups of the four old rows, repeated against dist/ of the unit and of the base (8e055f61b)
+# load average  5.16, 4.16, 5.63 at the start of the runs of components.node.test.ts, 9.09, 9.07, 8.69 at their end
+unit | 0 | firefox | G10 | pass 2, fail 0
+unit | 0 | webkit | PL-1 | pass 33, fail 0
+unit | 1 | firefox | G10 | pass 2, fail 0
+unit | 1 | webkit | PL-1 | pass 33, fail 0
+unit | 2 | firefox | G10 | pass 2, fail 0
+unit | 2 | webkit | PL-1 | pass 33, fail 0
+unit | 3 | firefox | G10 | pass 2, fail 0
+unit | 3 | webkit | PL-1 | pass 33, fail 0
+base | 0 | firefox | G10 | pass 2, fail 0
+base | 0 | webkit | PL-1 | pass 33, fail 0
+base | 1 | firefox | G10 | pass 2, fail 0
+base | 1 | webkit | PL-1 | pass 33, fail 0
+base | 2 | firefox | G10 | pass 2, fail 0
+base | 2 | webkit | PL-1 | pass 33, fail 0
+base | 3 | firefox | G10 | pass 2, fail 0
+base | 3 | webkit | PL-1 | pass 33, fail 0
+unit | 0 | firefox | CC4: the section bar | pass 62, fail 0
+unit | 0 | webkit | CP4 | pass 4, fail 0
+unit | 1 | firefox | CC4: the section bar | pass 62, fail 0
+unit | 1 | webkit | CP4 | pass 4, fail 0
+unit | 2 | firefox | CC4: the section bar | pass 62, fail 0
+unit | 2 | webkit | CP4 | pass 4, fail 0
+unit | 3 | firefox | CC4: the section bar | pass 62, fail 0
+unit | 3 | webkit | CP4 | pass 4, fail 0
+unit | 4 | firefox | CC4: the section bar | pass 62, fail 0
+unit | 4 | webkit | CP4 | pass 4, fail 0
+unit | 5 | firefox | CC4: the section bar | pass 62, fail 0
+unit | 5 | webkit | CP4 | pass 4, fail 0
+base | 0 | firefox | CC4: the section bar | pass 62, fail 0
+base | 0 | webkit | CP4 | pass 4, fail 0
+base | 1 | firefox | CC4: the section bar | pass 62, fail 0
+base | 1 | webkit | CP4 | pass 4, fail 0
+base | 2 | firefox | CC4: the section bar | pass 62, fail 0
+base | 2 | webkit | CP4 | pass 4, fail 0
+base | 3 | firefox | CC4: the section bar | pass 62, fail 0
+base | 3 | webkit | CP4 | pass 4, fail 0
+base | 4 | firefox | CC4: the section bar | pass 62, fail 0
+base | 4 | webkit | CP4 | pass 3, fail 1
+    should show only the tiles that are not started and their groups, then every tile again :: Error: Test timed out in 30000ms.
+base | 5 | firefox | CC4: the section bar | pass 61, fail 1
+    should draw the tabs in print while the page stalls inside the section bar's script (`repo:RD-202` property 1) :: AssertionError: expected false to be true // Object.is equality
+base | 5 | webkit | CP4 | pass 4, fail 0

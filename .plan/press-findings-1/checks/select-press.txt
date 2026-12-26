@@ -1,0 +1,225 @@
+Where a press on an mx-select opens its list, 2026-12-23, on main at c0c661a77, with
+probes/select-press.browser.test.ts.txt as
+packages/material-x/tests/select/probe-press.browser.test.ts. One engine at a time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/select/probe-press.browser.test.ts --maxWorkers=1
+
+A map has one mark for each press of the mouse, 12px apart along the field and 8px
+apart down it: "#" opens the list and "." doesn't. "innermost elements" are the first
+nodes of the click's composed path, and HOST is the mx-select. The arrow is at 204px to
+228px of a field of 240px in left-to-right text, and at 12px to 36px in right-to-left.
+
+################ main at c0c661a77, Chromium ################
+===== chromium =====
+## map filled, no value 240x56
+  4 ....................
+ 12 .##.................
+ 20 .##.................
+ 28 .###############....
+ 36 .###############....
+ 44 .###############....
+ 52 ....................
+opens at 49 of 140 points; innermost elements ["HOST","span","span.input"]
+## map filled, a value 240x56
+  4 ....................
+ 12 .##.................
+ 20 .##.................
+ 28 .###############....
+ 36 .###############....
+ 44 .###############....
+ 52 ....................
+opens at 49 of 140 points; innermost elements ["HOST","span","span.input"]
+## map outlined, a value 240x56
+  4 ..##................
+ 12 ....................
+ 20 .###############....
+ 28 .###############....
+ 36 .###############....
+ 44 ....................
+ 52 ....................
+opens at 47 of 140 points; innermost elements ["HOST","span","span.input"]
+## map filled, a leading icon and supporting text 240x76
+  4 ....................
+ 12 ....##..............
+ 20 .##.##..............
+ 28 .##.############....
+ 36 .##.############....
+ 44 ....############....
+ 52 ....................
+ 60 ####################
+ 68 ####################
+opens at 86 of 180 points; innermost elements ["HOST","span","slot","span.input","div.texts support","slot.has-slotted"]
+## map filled, right to left 240x56
+  4 ....................
+ 12 .................##.
+ 20 .................##.
+ 28 ....###############.
+ 36 ....###############.
+ 44 ....###############.
+ 52 ....................
+opens at 49 of 140 points; innermost elements ["HOST","span","span.input"]
+## second press text first true second false
+   opened by a key, then a press false
+## second press arrow first false second false
+   opened by a key, then a press false
+## second press end padding first false second false
+   opened by a key, then a press false
+## second press start padding first false second false
+   opened by a key, then a press false
+## second press leading icon first true second false
+   opened by a key, then a press false
+## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"]
+## label for: label.click() open false focused true clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"]
+## label host.click() open false focused false clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"]
+## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"]
+## label around: a press on the field text open true focused true clicks ["span.input, detail 1, pointerType \"mouse\", at 220,147, trusted true"]
+## label around: a press on the arrow open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+## label around: the arrow, then the arrow again open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+## label a press on the arrow released on the page, then label.click() open false focused true clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"]
+## disabled, start padding, text, arrow: open [false,false,false]
+## disabled, start padding, text, arrow: open [false,false,false]
+## a button in lead: its clicks 1 open true
+## touch: not read in this run
+################ main at c0c661a77, the lines that differ from Chromium's ################
+===== firefox =====
+59: ## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 115,109, trusted true"]
+62: ## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 115,109, trusted true"]
+63: ## label around: a press on the field text open true focused true clicks ["span.input, detail 1, pointerType \"mouse\", at 220,147, trusted true"] => ## label around: a press on the field text open true focused true clicks ["span.input, detail 1, pointerType \"mouse\", at 220,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 220,147, trusted true"]
+64: ## label around: a press on the arrow open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"] => ## label around: a press on the arrow open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+65: ## label around: the arrow, then the arrow again open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"] => ## label around: the arrow, then the arrow again open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+66: ## label a press on the arrow released on the page, then label.click() open false focused true clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"] => ## label a press on the arrow released on the page, then label.click() open false focused true clicks []
+===== webkit =====
+59: ## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label for: a press on the label open false focused true clicks ["HOST, detail 0, pointerType \"\", at 116,109, trusted true"]
+62: ## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label around: a press on its text open false focused true clicks ["HOST, detail 0, pointerType \"\", at 116,109, trusted true"]
+
+################ a touch, with probes/touch.patch.txt, PROBE_TOUCH=1 and -t 'a touch' ################
+===== chromium =====
+## touch text first true second false ["touch","touch"]
+## touch arrow first false second false ["touch","touch"]
+## touch end padding first false second false ["touch","touch"]
+## touch start padding first false second false ["touch","touch"]
+## touch leading icon first true second false ["touch","touch"]===== firefox =====
+## touch text first true second false ["touch","touch"]
+## touch arrow first false second false ["touch","touch"]
+## touch end padding first false second false ["touch","touch"]
+## touch start padding first false second false ["touch","touch"]
+## touch leading icon first true second false ["touch","touch"]===== webkit =====
+## touch text first true second false ["touch","touch"]
+## touch arrow first false second false ["touch","touch"]
+## touch end padding first false second false ["touch","touch"]
+## touch start padding first false second false ["touch","touch"]
+## touch leading icon first true second false ["touch","touch"]
+################ with probes/select-press.patch.txt, Chromium ################
+===== chromium =====
+## map filled, no value 240x56
+  4 ####################
+ 12 ####################
+ 20 ####################
+ 28 ####################
+ 36 ####################
+ 44 ####################
+ 52 ####################
+opens at 140 of 140 points; innermost elements ["div.notched-outline","span","span.input"]
+## map filled, a value 240x56
+  4 ####################
+ 12 ####################
+ 20 ####################
+ 28 ####################
+ 36 ####################
+ 44 ####################
+ 52 ####################
+opens at 140 of 140 points; innermost elements ["div.notched-outline","span","span.input"]
+## map outlined, a value 240x56
+  4 ####################
+ 12 ####################
+ 20 ####################
+ 28 ####################
+ 36 ####################
+ 44 ####################
+ 52 ####################
+opens at 140 of 140 points; innermost elements ["div.notched-outline","span","span.input"]
+## map filled, a leading icon and supporting text 240x76
+  4 ####################
+ 12 ####################
+ 20 ####################
+ 28 ####################
+ 36 ####################
+ 44 ####################
+ 52 ####################
+ 60 ####################
+ 68 ####################
+opens at 180 of 180 points; innermost elements ["div.notched-outline","span","slot","span.input","div.texts support","slot.has-slotted"]
+## map filled, right to left 240x56
+  4 ####################
+ 12 ####################
+ 20 ####################
+ 28 ####################
+ 36 ####################
+ 44 ####################
+ 52 ####################
+opens at 140 of 140 points; innermost elements ["div.notched-outline","span","span.input"]
+## second press text first true second false
+   opened by a key, then a press false
+## second press arrow first true second false
+   opened by a key, then a press false
+## second press end padding first true second false
+   opened by a key, then a press false
+## second press start padding first true second false
+   opened by a key, then a press false
+## second press leading icon first true second false
+   opened by a key, then a press false
+## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"]
+## label for: label.click() open false focused true clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"]
+## label host.click() open false focused false clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"]
+## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"]
+## label around: a press on the field text open true focused true clicks ["span.input, detail 1, pointerType \"mouse\", at 220,147, trusted true"]
+## label around: a press on the arrow open true focused true clicks ["div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+## label around: the arrow, then the arrow again open false focused true clicks ["div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true","div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+## label a press on the arrow released on the page, then label.click() open false focused true clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"]
+## disabled, start padding, text, arrow: open [false,false,false]
+## disabled, start padding, text, arrow: open [false,false,false]
+## a button in lead: its clicks 1 open true
+## touch: not read in this run
+################ with the patch, the lines that differ from Chromium's ################
+===== firefox =====
+59: ## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 115,109, trusted true"]
+62: ## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 115,109, trusted true"]
+63: ## label around: a press on the field text open true focused true clicks ["span.input, detail 1, pointerType \"mouse\", at 220,147, trusted true"] => ## label around: a press on the field text open true focused true clicks ["span.input, detail 1, pointerType \"mouse\", at 220,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 220,147, trusted true"]
+64: ## label around: a press on the arrow open true focused true clicks ["div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true"] => ## label around: a press on the arrow open true focused true clicks ["div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+65: ## label around: the arrow, then the arrow again open false focused true clicks ["div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true","div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true"] => ## label around: the arrow, then the arrow again open false focused true clicks ["div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true","div.notched-outline, detail 1, pointerType \"mouse\", at 316,147, trusted true","HOST, detail 1, pointerType \"mouse\", at 316,147, trusted true"]
+66: ## label a press on the arrow released on the page, then label.click() open false focused true clicks ["HOST, detail 0, pointerType \"\", at 0,0, trusted false"] => ## label a press on the arrow released on the page, then label.click() open false focused true clicks []
+===== webkit =====
+59: ## label for: a press on the label open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label for: a press on the label open false focused true clicks ["HOST, detail 0, pointerType \"\", at 116,109, trusted true"]
+62: ## label around: a press on its text open false focused true clicks ["HOST, detail 1, pointerType \"mouse\", at 116,109, trusted true"] => ## label around: a press on its text open false focused true clicks ["HOST, detail 0, pointerType \"\", at 116,109, trusted true"]
+
+################ with the patch, a touch ################
+===== chromium =====
+## touch text first true second false ["touch","touch"]
+## touch arrow first true second false ["touch","touch"]
+## touch end padding first true second false ["touch","touch"]
+## touch start padding first true second false ["touch","touch"]
+## touch leading icon first true second false ["touch","touch"]===== firefox =====
+## touch text first true second false ["touch","touch"]
+## touch arrow first true second false ["touch","touch"]
+## touch end padding first true second false ["touch","touch"]
+## touch start padding first true second false ["touch","touch"]
+## touch leading icon first true second false ["touch","touch"]===== webkit =====
+## touch text first true second false ["touch","touch"]
+## touch arrow first true second false ["touch","touch"]
+## touch end padding first true second false ["touch","touch"]
+## touch start padding first true second false ["touch","touch"]
+## touch leading icon first true second false ["touch","touch"]
+################ origin/material-x/select-hooks-1 at 235c847b7 (#996), Chromium ################
+Without the patch: no line differs from main's. With the patch: no line differs from
+main's with the patch. The patch applies as it is, and tests/select passes with it there:
+253 passed, 3 skipped. The built core of the worktree had no useFormStateRestore.js, which
+the branch adds, so its source was used with its types removed.
+
+################ the package's rows with both patches of this directory, main, Chromium ################
+tests/select, tests/tooltip, tests/text-field, tests/press-target.browser.test.ts and
+tests/forced-colors: 1079 passed, 18 skipped.
+
+################ since when ################
+f93a5641d (#362), 2026-11-30, the select's first version, has the same test
+"path[0] !== this", the same arrow in :host::after, and "pointer-events: none" on
+.notched-outline. Read in the source, not run.

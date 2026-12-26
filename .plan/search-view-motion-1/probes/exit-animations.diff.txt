@@ -1,0 +1,111 @@
+diff --git a/main.styles.css b/main.styles.css
+index d5875f9..e18f35b 100644
+--- a/main.styles.css
++++ b/main.styles.css
+@@ -180,12 +180,6 @@
+ /* Docked */
+ 
+ :host([layout='docked']) {
+-  /* Unfolded, the clip lies 1px outside the results, so that it doesn't cut
+-   * their corners' smoothed pixels a second time. */
+-  .host {
+-    --_results-clip: inset(-1px round var(--_contained-docked-results-shape));
+-  }
+-
+   .host[open] {
+     --_docked-inline-size: clamp(
+       var(--_docked-container-min-width),
+@@ -304,7 +298,6 @@
+     margin-block-start: var(--_contained-docked-bar-results-gap);
+     border-radius: var(--_contained-docked-results-shape);
+     background-color: var(--_container-color);
+-    clip-path: var(--_results-clip);
+   }
+ 
+   .host[open] .results {
+@@ -315,27 +308,28 @@
+ 
+   .host:not([open]) .results {
+     opacity: 0;
+-    transition:
+-      clip-path var(--_spatial-duration) var(--_spatial-easing),
+-      opacity var(--_exit-duration) var(--_exit-easing);
++    animation: results-fold var(--_spatial-duration) var(--_spatial-easing);
++    transition: opacity var(--_exit-duration) var(--_exit-easing);
+   }
+ }
+ 
+-/*
+- * The start that the exit returns to. Where the document sheet's reduced-motion
+- * multiplier is 0 (`repo:RD-153`), the header and the results stay in place,
+- * because results that are cut off at once would hide their own fade.
+- */
+-@container not style(--_motion: 0) {
+-  .host:not([open]) .header {
++.host:not([open]) .header {
++  animation: header-narrow var(--_spatial-duration) var(--_spatial-easing);
++}
++
++@keyframes header-narrow {
++  to {
+     margin-inline: var(--_start-margin);
+-    transition: margin-inline var(--_spatial-duration) var(--_spatial-easing);
+   }
++}
+ 
+-  :host([layout='docked']) .host:not([open]) {
+-    --_results-clip: inset(
+-      -1px -1px 100% round var(--_contained-docked-results-shape)
+-    );
++@keyframes results-fold {
++  from {
++    clip-path: inset(-1px round var(--_contained-docked-results-shape));
++  }
++
++  to {
++    clip-path: inset(-1px -1px 100% round var(--_contained-docked-results-shape));
+   }
+ }
+ 
+@@ -351,6 +345,10 @@
+       -1px -1px 100% round var(--_contained-docked-results-shape)
+     );
+   }
++
++  to {
++    clip-path: inset(-1px round var(--_contained-docked-results-shape));
++  }
+ }
+ 
+ @keyframes fade-in {
+@@ -376,7 +374,6 @@
+     inset: calc(var(--_height) + var(--_contained-docked-bar-results-gap)) 0 0;
+     border: 1px solid CanvasText;
+     border-radius: var(--_contained-docked-results-shape);
+-    clip-path: var(--_results-clip);
+     pointer-events: none;
+   }
+ 
+@@ -390,9 +387,8 @@
+ 
+     .host:not([open])::after {
+       opacity: 0;
+-      transition:
+-        clip-path var(--_spatial-duration) var(--_spatial-easing),
+-        opacity var(--_exit-duration) var(--_exit-easing);
++      animation: results-fold var(--_spatial-duration) var(--_spatial-easing);
++      transition: opacity var(--_exit-duration) var(--_exit-easing);
+     }
+   }
+ }
+@@ -411,8 +407,7 @@
+     --_docked-inline-size: initial;
+     --_docked-max-top: initial;
+     --_height: initial;
+-    --_results-clip: initial;
+     --_shape: initial;
+     --_start-margin: initial;
+   }
+-}
++}
+\ No newline at end of file

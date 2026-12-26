@@ -1,0 +1,48 @@
+// How the plugin reads a package that is linked from outside node_modules and has a second package.json with no name (#1072, fp-10 of
+// the recheck of #1024 at 043af43f0).
+// Copy this file to packages/vite-traits-plugin/tests/ as a .node.test.ts file, with core and the plugins built, and run it there with
+// `aube exec just test <file>`.
+import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildAndImport, BUILDS, writeFiles } from './builds.ts';
+import { FIXTURES } from './helpers.ts';
+let dir: string;
+beforeAll(async () => { dir = await mkdtemp(join(fileURLToPath(FIXTURES), 'gen-')); });
+afterAll(async () => { await rm(dir, { recursive: true, force: true }); });
+const SOURCE = `import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from 'pkg';
+const Bound = bound<object>();
+@trait
+class Named extends Bound {
+  static readonly names: readonly string[] = ['named'];
+}
+const FooBase: Composed<typeof Base, [typeof Named]> = compose(Base);
+export class Foo extends FooBase {}
+`;
+const T1 = { types: './types/index.d.ts', default: './dist/index.js' };
+const T2 = { default: './dist/index.js', types: './types/index.d.ts' };
+describe.each(Object.entries(BUILDS))('%s', (host, build) => {
+  describe.each([['types first', T1], ['types after default', T2]])('%s', (form, entry) => {
+    it.each([
+      ['array', 'readonly string[]', "const make = () => ['base'];\nexport class Base { static names = make(); }\n"],
+      ['tuple', 'readonly [string]', "export class Base { static names = ['base']; }\n"],
+    ])('%s', async (kind, type, code) => {
+      const work = join(dir, [host, form, kind].join('-').replaceAll(' ', '-'));
+      await writeFiles(work, {
+        'app/package.json': '{"type":"module"}',
+        'app/foo.ts': SOURCE,
+        'lib/package.json': JSON.stringify({ name: 'pkg', type: 'module', exports: { '.': entry } }),
+        'lib/dist/package.json': '{"type":"module"}',
+        'lib/dist/index.js': code,
+        'lib/types/index.d.ts': `export declare class Base {\n  static readonly names: ${type};\n}\n`,
+      });
+      await mkdir(join(work, 'app/node_modules'), { recursive: true });
+      await symlink('../../lib', join(work, 'app/node_modules/pkg'), 'dir');
+      const run = buildAndImport<{ Foo: { names: string[] } }>(build, join(work, 'app/foo.ts')).then(({ module }) => module.Foo.names);
+      if (kind === 'array') await expect(run).resolves.toEqual(['base', 'named']);
+      else await expect(run).rejects.toThrow(/static-kind\): Base\.names is declared as a tuple.*types[\\/]index\.d\.ts:2:3/u);
+    });
+  });
+});
