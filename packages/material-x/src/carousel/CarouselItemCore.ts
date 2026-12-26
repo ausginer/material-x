@@ -66,6 +66,38 @@ function createYieldHandler(
 }
 
 /**
+ * Returns a function that animates `box` by `keyframes` over `timeline`, or at
+ * once without one, and that ends the animation without `keyframes`.
+ */
+function createScrollAnimation(
+  box: Element,
+): (
+  keyframes: Keyframe[] | undefined,
+  timeline: ScrollTimeline | undefined,
+) => void {
+  let animation: Animation | undefined;
+  let current: ScrollTimeline | undefined;
+
+  return (keyframes, timeline) => {
+    if (keyframes && animation && timeline === current) {
+      // An animation that has started takes new keyframes at once.
+      (animation.effect as KeyframeEffect).setKeyframes(keyframes);
+      return;
+    }
+
+    animation?.cancel();
+    current = timeline;
+    animation =
+      keyframes &&
+      box.animate(keyframes, {
+        timeline,
+        fill: 'both',
+        duration: timeline ? 'auto' : 0,
+      });
+  };
+}
+
+/**
  * Makes the host an item that a carousel finds, and draws `box`, the
  * template's `.place` around the visible box, where the carousel places it.
  *
@@ -80,40 +112,28 @@ export function useCarouselItemBehavior(
   setTabStop?: ChildValueHandlers<CarouselItemValues>['tabStop'],
   isPressed: CarouselItemActions['isPressed'] = () => false,
 ): () => void {
-  let placed: Animation | undefined;
+  const animatePlace = createScrollAnimation(box);
+  // The visible box has the numbers of a motion, which are custom properties.
+  // WebKit doesn't move a box with the scroll when its own keyframes have one
+  // beside its place.
+  const animateShifts = createScrollAnimation(box.firstElementChild!);
 
-  const place = (
-    placement: CarouselPlacement | undefined,
-    old: CarouselPlacement | undefined,
-  ) => {
+  const place = (placement: CarouselPlacement | undefined) => {
     toggleState(internals(host), PINNED_STATE, !!placement);
     box.removeAttribute('style');
+    animatePlace(placement?.keyframes, placement?.timeline);
+    animateShifts(placement?.shifts, placement?.timeline);
 
     if (!placement) {
-      placed?.cancel();
-      placed = undefined;
       return;
     }
 
-    // The animation covers these. Without it, as in a declarative shadow root
+    // The animations cover these. Without them, as in a declarative shadow root
     // before the upgrade, and in WebKit's first frame of a new animation of a
-    // scroll timeline, the box has the same place.
+    // scroll timeline, the boxes have the same places.
     for (const [name, value] of Object.entries(placement.style)) {
       box.style.setProperty(name, value);
     }
-
-    if (placed && old?.timeline === placement.timeline) {
-      // An animation that has started takes new keyframes at once.
-      (placed.effect as KeyframeEffect).setKeyframes(placement.keyframes);
-      return;
-    }
-
-    placed?.cancel();
-    placed = box.animate(placement.keyframes, {
-      timeline: placement.timeline,
-      fill: 'both',
-      duration: placement.timeline ? 'auto' : 0,
-    });
   };
 
   const report = useChildContext(

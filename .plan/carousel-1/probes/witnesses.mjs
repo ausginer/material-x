@@ -1,12 +1,12 @@
 /**
- * The witnesses of rows C1 to C25 of the carousel's plan: each mutation of the
+ * The witnesses of rows C1 to C25 and C31 of the carousel's plan: each mutation of the
  * production source, applied alone, and the rows that then fail.
  *
- * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>]
+ * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…]
  *
  * It writes on the source of the tree that it is in, which must be committed,
- * and restores each file. A mutation runs in Chromium, but the two that only
- * Firefox shows.
+ * and restores each file. A mutation runs in Chromium, but the three that
+ * only Firefox or WebKit shows.
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -27,6 +27,8 @@ const PLACEMENT = 'createPlacement.ts';
 const ARRANGE = 'hooks/useArrangement.ts';
 const FOCUSING = 'hooks/useItemFocus.ts';
 const ITEM_CSS = 'styles/item/main.styles.css';
+/** The package's tests read the built core. */
+const BUILT_SPRING = '../../../core/utils/spring.js';
 const HOST_CSS = 'styles/default/main.styles.css';
 
 /** [id, what fails, the row's name in a title, the suite, the edits, engine] */
@@ -63,9 +65,12 @@ const MUTATIONS = [
   ],
   [
     'C4',
-    'the cells have no size before the first arrangement',
+    'the cells and the padding have no size before the first arrangement',
     LAYOUT,
-    [[HOST_CSS, 'var(--_cell-width, 100%)', 'var(--_cell-width, 0px)']],
+    [
+      [HOST_CSS, 'var(--_cell-width, 100%)', 'var(--_cell-width)'],
+      [HOST_CSS, 'var(--_end-space, 0px)', 'var(--_end-space)'],
+    ],
     'firefox',
   ],
   [
@@ -75,8 +80,8 @@ const MUTATIONS = [
     [
       [
         ARRANGE,
-        'if (from || position > 0) {\n      position = Math.abs(host.scrollLeft);',
-        'if (from || position > 0) {\n      host.scrollLeft = position;\n      position = Math.abs(host.scrollLeft);',
+        'restoreScroll();\n      position = Math.abs(host.scrollLeft);',
+        'restoreScroll();\n      host.scrollLeft = position;\n      position = Math.abs(host.scrollLeft);',
       ],
     ],
   ],
@@ -166,7 +171,7 @@ const MUTATIONS = [
       [
         PLACEMENT,
         /: \{\s*start: \(index - stop\) \* arrangement\.pitch,\s*width: arrangement\.largeWidth,?\s*\}/u,
-        ': arrangement.placeAt(index, stop)',
+        ': arrangement.placeAt(index, Math.min(Math.max(stop, from), to))',
       ],
     ],
   ],
@@ -234,9 +239,9 @@ const MUTATIONS = [
     PRESS,
     [
       [
-        '../../../core/src/utils/spring.ts',
-        "'(prefers-reduced-motion: reduce)'",
-        "'(prefers-reduced-motion: none)'",
+        BUILT_SPRING,
+        '(prefers-reduced-motion: reduce)',
+        '(prefers-reduced-motion: none)',
       ],
     ],
   ],
@@ -269,9 +274,9 @@ const MUTATIONS = [
     MOTION,
     [
       [
-        HOST_CSS,
-        'slot {\n  --_rearrange: 0;',
-        'slot {\n  transition: grid-auto-columns 500ms;\n  --_rearrange: 0;',
+        ARRANGE,
+        "slot.style.setProperty('--_cell-width', `${to.largeWidth}px`);",
+        "setTimeout(() => slot.style.setProperty('--_cell-width', `${to.largeWidth}px`), from ? 200 : 0);",
       ],
     ],
   ],
@@ -311,9 +316,9 @@ const MUTATIONS = [
     STYLES,
     [
       [
-        'createPressedNeighbors.ts',
-        'startTogether(() => {\n      shown.forEach',
-        '(void startTogether, (run: () => void) => run())(() => {\n      shown.forEach',
+        BUILT_SPRING,
+        'function startTogether(callback) {',
+        'function startTogether(callback) {\n\tcallback();\n\treturn;',
       ],
     ],
   ],
@@ -420,8 +425,8 @@ const MUTATIONS = [
     [
       [
         'CarouselItemCore.ts',
-        "      duration: placement.timeline ? 'auto' : 0,\n    });",
-        "      duration: placement.timeline ? 'auto' : 0,\n    });\n    box.removeAttribute('style');",
+        '      box.style.setProperty(name, value);\n    }\n',
+        "      box.style.setProperty(name, value);\n    }\n    box.removeAttribute('style');\n",
       ],
     ],
   ],
@@ -432,13 +437,13 @@ const MUTATIONS = [
     [
       [
         'CarouselItemCore.ts',
-        "    box.removeAttribute('style');\n\n    if (!placement) {",
-        "    if (!placement) {\n      box.removeAttribute('style');",
+        "    box.removeAttribute('style');\n    animatePlace",
+        "    const isPlaced = box.style.length > 0;\n    if (!placement) {\n      box.removeAttribute('style');\n    }\n    animatePlace",
       ],
       [
         'CarouselItemCore.ts',
         '      box.style.setProperty(name, value);',
-        '      if (!placed || !/^in/u.test(name)) {\n        box.style.setProperty(name, value);\n      }',
+        '      if (!isPlaced || !/^in/u.test(name)) {\n        box.style.setProperty(name, value);\n      }',
       ],
     ],
   ],
@@ -454,12 +459,31 @@ const MUTATIONS = [
       ],
     ],
   ],
+  [
+    'C31a',
+    'the keyframes of the placed box have the numbers of the motion',
+    MOTION,
+    [
+      [
+        PLACEMENT,
+        '    keyframes,\n    shifts: shiftKeyframes,',
+        '    keyframes: [...keyframes, ...(shiftKeyframes ?? [])].sort((a, b) => a.offset! - b.offset!),\n    shifts: undefined,',
+      ],
+    ],
+    'webkit',
+  ],
+  [
+    'C31b',
+    "the items' part in the motion doesn't follow the scroll",
+    MOTION,
+    [[PLACEMENT, 'shifts: shiftKeyframes,', 'shifts: undefined,']],
+  ],
 ];
 
-const chosen = process.argv[2] ?? '';
+const chosen = (process.argv[2] ?? '').split(',');
 
 for (const [id, what, suite, edits, engine = 'chromium'] of MUTATIONS) {
-  if (!id.startsWith(chosen)) {
+  if (!chosen.some((prefix) => id.startsWith(prefix))) {
     continue;
   }
 

@@ -1,7 +1,8 @@
 /**
  * `repo:RD-222` property 17, by the row C20 of
  * `.plan/carousel-1/carousel-plan.md`: how often Chromium updates the style in
- * the task of a change and at a release.
+ * the task of a change and at a release, and how often the carousel chooses its
+ * tab stop.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
@@ -60,6 +61,50 @@ async function pressSecond({
   await settleAnimations(carousel);
   await arranged();
 }
+
+/**
+ * How often the carousel reads the computed style of an item after `change`. A
+ * choice of the tab stop reads it once, for the item that keeps the stop.
+ */
+async function countItemReads(
+  carousel: HTMLElement,
+  change: () => void,
+): Promise<number> {
+  const read = window.getComputedStyle;
+  let count = 0;
+
+  window.getComputedStyle = (element, pseudo) => {
+    count += Number(element.parentElement === carousel);
+    return read.call(window, element, pseudo);
+  };
+
+  try {
+    change();
+    await arranged();
+  } finally {
+    window.getComputedStyle = read;
+  }
+
+  return count;
+}
+
+describe('choices of the tab stop (C20)', () => {
+  it('should be none when the layout changes', async () => {
+    const { carousel } = await createCarousel();
+
+    expect(
+      await countItemReads(carousel, () => {
+        carousel.layout = 'hero';
+      }),
+    ).toBe(0);
+  });
+
+  it('should be one when an item is removed', async () => {
+    const { carousel, items } = await createCarousel();
+
+    expect(await countItemReads(carousel, () => items[4]!.remove())).toBe(1);
+  });
+});
 
 describe.runIf(server.browser === 'chromium')('style updates (C20)', () => {
   afterEach(async () => {

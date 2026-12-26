@@ -23,7 +23,7 @@ function createShiftStyle(shift?: Shift): Readonly<Record<string, string>> {
  * The placement of the item with that index: its place and width at each stop
  * of `arrangement` near it, as keyframes of the scroll, and at `position`, the
  * present scroll position, as its style. In a motion, `shifts` is the item's
- * part in it.
+ * part in it, which gets keyframes of its own.
  */
 export function createPlacement(
   arrangement: Arrangement,
@@ -99,6 +99,8 @@ export function createPlacement(
     };
   });
 
+  let shiftKeyframes: Keyframe[] | undefined;
+
   if (shifts) {
     const inside = new Map(
       shifts
@@ -114,13 +116,10 @@ export function createPlacement(
       arrangement.lastStop,
     ]);
 
-    keyframes.push(
-      ...[...shiftStops].filter(isStop).map((stop) => ({
-        offset: offsetOf(stop),
-        ...createShiftStyle(inside.get(stop)),
-      })),
-    );
-    keyframes.sort((a, b) => a.offset! - b.offset!);
+    shiftKeyframes = [...shiftStops].filter(isStop).map((stop) => ({
+      offset: offsetOf(stop),
+      ...createShiftStyle(inside.get(stop)),
+    }));
   }
 
   const present = arrangement.stopAt(position);
@@ -138,6 +137,7 @@ export function createPlacement(
 
   return {
     keyframes,
+    shifts: shiftKeyframes,
     style: {
       'inset-inline-start': start,
       'inline-size': size,

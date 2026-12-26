@@ -15,12 +15,13 @@ export const FULL_SCREEN_STATE = 'carousel-full-screen';
 export type CarouselPlacement = Readonly<{
   /**
    * The places and widths of the box around the visible one, from the
-   * carousel's inline padding, over the carousel's whole scroll, and in a
-   * motion how far the visible box is from there.
+   * carousel's inline padding, over the carousel's whole scroll.
    */
   keyframes: Keyframe[];
+  /** In a motion, how far the visible box is from there, over the same scroll. */
+  shifts: Keyframe[] | undefined;
   /**
-   * The same at the present scroll position, by the CSS names, and the widths
+   * Both at the present scroll position, by the CSS names, and the widths
    * that the item's content and its label need.
    */
   style: Readonly<Record<string, string>>;

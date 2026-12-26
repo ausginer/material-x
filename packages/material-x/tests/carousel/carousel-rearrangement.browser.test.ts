@@ -269,6 +269,71 @@ describe('a second change at 60ms (C18)', () => {
   });
 });
 
+describe.each(
+  CHANGES.filter(({ after: { layout, width } }) => layout ?? width),
+)(
+  'a scroll after $name, at 60ms (C31)',
+  ({ stop = 0, pitch = 194, change, after, position }) => {
+    /** The places at rest, some stops further than the change. */
+    async function restAt(
+      options: CarouselOptions,
+      stopWidth: number,
+      further: number,
+    ): Promise<readonly DrawnPlace[]> {
+      const { carousel, items } = await createCarousel(options);
+      carousel.style.scrollSnapType = 'none';
+      await scrollInline(carousel, (stop + further) * stopWidth);
+      // A small item comes into view from beside the last one shown. At rest it
+      // is further away, on its cell.
+      const end = carousel.offsetWidth - 24;
+      const places = items
+        .map(drawnPlaceOf)
+        .map((place) =>
+          place.start < end - 8 ? place : { start: end, width: 56 },
+        );
+      carousel.remove();
+      return places;
+    }
+
+    it.each([0.5, 1])(
+      'should take the items along by %f of an item',
+      async (further) => {
+        const newPitch = position / stop;
+        const old = await restAt({}, pitch, further);
+        const next = await restAt(after, newPitch, further);
+        const fixture = await createCarousel();
+        const { carousel } = fixture;
+        await scrollInline(carousel, stop * pitch);
+        change(fixture);
+        await arranged();
+        await holdAt(carousel, 60);
+        carousel.style.scrollSnapType = 'none';
+        await scrollInline(carousel, (stop + further) * newPitch);
+
+        const isBetween = (value: number, a: number, b: number) =>
+          value > Math.min(a, b) - 0.1 && value < Math.max(a, b) + 0.1;
+
+        expect({
+          position: carousel.scrollLeft,
+          openGaps: countOpenGaps(carousel),
+          astray: shownOf(carousel).flatMap(([index, start, width]) => {
+            const [a, b] = [old[index]!, next[index]!];
+
+            return isBetween(start, a.start, b.start) &&
+              isBetween(width, a.width, b.width)
+              ? []
+              : [{ index, start, width, a, b }];
+          }),
+        }).toEqual({
+          position: near((stop + further) * newPitch),
+          openGaps: 0,
+          astray: [],
+        });
+      },
+    );
+  },
+);
+
 describe('nothing moves (C19)', () => {
   const STILL: ReadonlyArray<
     Readonly<{

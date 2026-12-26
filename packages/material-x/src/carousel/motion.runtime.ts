@@ -10,7 +10,7 @@
  *   from 0 at a speed of 1 a second, both to 0. The carousel moves them.
  * - The lengths that the two are factors of: how far the item was from its new
  *   place when the arrangement changed, and how fast it moved then. They change
- *   with the scroll position.
+ *   with the scroll position, by an animation of the visible box.
  */
 for (const name of [
   '--_yield-before',

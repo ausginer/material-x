@@ -4,6 +4,7 @@
  * and C24 of `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import type { CarouselLayout } from '../../src/carousel/carousel.ts';
 import { nextFrame, setReducedMotion } from '../browser.ts';
 import {
@@ -389,18 +390,25 @@ describe('the scroll position', () => {
     ]);
   });
 
-  it('should keep the first large item when the carousel gets another width (C5)', async () => {
-    const { carousel } = await createCarousel();
-    await scrollInline(carousel, 4 * 194);
-    carousel.style.inlineSize = '600px';
-    await arranged();
-    await finishMotion(carousel);
+  // In hero, the old position would be nearer to another item.
+  it.each([
+    ['multi-browse', 194, 192],
+    ['hero', 324, 512],
+  ] as const)(
+    'should keep the first large item of %s when the carousel gets another width (C5)',
+    async (layout, pitch, newPitch) => {
+      const { carousel } = await createCarousel({ layout });
+      await scrollInline(carousel, 4 * pitch);
+      carousel.style.inlineSize = '600px';
+      await arranged();
+      await finishMotion(carousel);
 
-    expect([carousel.scrollLeft, shownOf(carousel)[0]]).toEqual([
-      near(4 * 192),
-      [4, near(0), near(184)],
-    ]);
-  });
+      expect([carousel.scrollLeft, shownOf(carousel)[0]]).toEqual([
+        near(4 * newPitch),
+        [4, near(0), near(newPitch - 8)],
+      ]);
+    },
+  );
 
   it('should keep it in the first frame of a width that keeps the numbers (C5)', async () => {
     const { carousel } = await createCarousel();
@@ -474,7 +482,12 @@ describe('the scroll position', () => {
     async (stop, index) => {
       const { carousel, items } = await createCarousel();
       await scrollInline(carousel, stop * 194);
+      // After a press, focus isn't visible, and the carousel leaves the scroll
+      // to the browser.
+      const [shown] = shownOf(carousel);
+      await userEvent.click(boxOf(items[shown![0]]!));
       items[index]!.focus();
+      expect(boxOf(items[index]!).matches(':focus-visible')).toBe(false);
 
       await expect
         .poll(() => {
