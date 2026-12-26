@@ -1372,37 +1372,46 @@ describe('coordinator.sh status', () => {
     });
   });
 
-  it.each<readonly [string, Check]>([
-    ['still runs', { name: 'webkit', conclusion: null, id: 5 }],
+  it.each<readonly [string, string, readonly Check[]]>([
     [
-      'has ended before the next one starts',
-      { name: 'webkit', conclusion: 'SUCCESS', id: 5 },
+      'verify itself runs',
+      'IN_PROGRESS',
+      [...PASSED.slice(0, 3), { name: 'verify', conclusion: null, id: 4 }],
     ],
-  ])(
-    'should give pending while a failed run is run again and its job %s',
-    async (_, job) => {
-      const fixture = await createFixture();
-      await save(fixture, [
-        repository({
-          open: page([
-            {
-              number: 1,
-              checks: [...failed(), job].map((check) => ({
-                ...check,
-                ended: false,
-              })),
-            },
-          ]),
-        }),
-      ]);
+    [
+      'a failed run is run again',
+      'IN_PROGRESS',
+      [...failed(), { name: 'webkit', conclusion: null, id: 5 }],
+    ],
+    [
+      'a failed run is run again and its next job has no check yet',
+      'IN_PROGRESS',
+      [...failed(), { name: 'webkit', conclusion: 'SUCCESS', id: 5 }],
+    ],
+    [
+      'a run that passed is run again and waits for a runner',
+      'QUEUED',
+      [...PASSED, { name: 'webkit', conclusion: null, id: 5 }],
+    ],
+  ])('should give pending while %s', async (_, runStatus, checks) => {
+    const fixture = await createFixture();
+    await save(fixture, [
+      repository({
+        open: page([
+          {
+            number: 1,
+            checks: checks.map((check) => ({ ...check, runStatus })),
+          },
+        ]),
+      }),
+    ]);
 
-      const { out } = await run(fixture, ['status']);
+    const { out } = await run(fixture, ['status']);
 
-      expect(JSON.parse(out)).toMatchObject({
-        pullRequests: [{ verify: { result: 'pending', failedJobs: [] } }],
-      });
-    },
-  );
+    expect(JSON.parse(out)).toMatchObject({
+      pullRequests: [{ verify: { result: 'pending', failedJobs: [] } }],
+    });
+  });
 
   it.each<readonly [string, readonly Check[], readonly string[]]>([
     [
