@@ -6,6 +6,8 @@
 
 **Superseded in part 2026-12-25 by [`RD-248`](RD-248.md),** from the merge of the pull request that implements it: the title and property 3, for which runs have `firefox` and `webkit`, and property 8's list of the modes. A pull request's run and `main`'s push run leave the two jobs out. The text below is unchanged, and the rest of it holds.
 
+**Superseded in part 2026-12-26 by [`RD-254`](RD-254.md),** from the merge of the pull requests that implement it: property 3, for the site's rows, which get jobs of their own; property 7, for the site's coverage; and property 8's list of the jobs. The text below is unchanged, and the rest of it holds.
+
 **Amended 2026-11-16, before implementation,** on the owner's direction relayed by the coordinator at `81d4c91b1` (O9 and O10 in the design): CI runs on a plain runner and doesn't pull the development image, and Chromium is Playwright's build. The title, property 2, property 4's third sentence, and the reasons about the image changed. What it said before is at the end.
 
 **Amended 2026-11-16 by `RD-12`,** on the owner's correction (O13): the third engine is Safari on a macOS runner, not Playwright's WebKit. The title, properties 2, 3, 4, 6, 7 and 8, and two reasons changed. `RD-12` holds the readings, the provider and the reasons. What they said before is at the end.

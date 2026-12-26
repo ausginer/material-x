@@ -402,6 +402,10 @@ function createTestBaseConfig(root: URL): UserConfig {
         // The packages' source: `packages/*/src` from the root, `src` from a
         // package. Not tests, fixtures, tooling, build output or dependencies.
         include: ['packages/*/src/**', 'src/**'],
+        // The site's rows drive its built pages from Node, and coverage doesn't
+        // see what runs in a page. The path is the root's: a run from the site's
+        // package still measures what its rows import.
+        exclude: ['packages/site/**'],
         reportsDirectory: '.coverage',
         // CI uploads coverage on every run, including one whose tests failed.
         reportOnFailure: true,

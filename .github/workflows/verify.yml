@@ -4,11 +4,13 @@
 # of three modes (`repo:RD-248`). A `full` run has every job but `records`: the
 # merge queue's, one started by hand, and a pull request's that changes how the
 # engines are installed, configured or chosen. A `chromium` run leaves out
-# `firefox` and `webkit`: every other pull request's, and the push run of a
-# commit that has passed a full run. A run whose head commit carries `[noci]`,
-# and whose changes since the last verified commit are records or Markdown, is
-# `reduced`: only `records` runs (`repo:RD-15`). Real Safari runs outside the
-# gate, in `safari.yml`, weekly and on demand (`repo:RD-12`).
+# `firefox`, `webkit`, `site-firefox` and `site-webkit`: every other pull
+# request's, and the push run of a commit that has passed a full run. A run whose
+# head commit carries `[noci]`, and whose changes since the last verified commit
+# are records or Markdown, is `reduced`: only `records` runs (`repo:RD-15`).
+# The site's tests run in the three `site-` jobs, and in no other
+# (`repo:RD-254`). Real Safari runs outside the gate, in `safari.yml`, weekly
+# and on demand (`repo:RD-12`).
 # `verify` is the one check the branch rule requires (`repo:RD-6`). `deploy`
 # publishes the docs build to GitHub Pages from `main` only (`repo:RD-14`).
 # `measurements` reports sizes and allocations and never fails the run
@@ -51,9 +53,10 @@ env:
 # request #27 (`.plan/ci-verification-1/ci-verification-report.md`), and
 # `docs`'s on its first two with the site in it
 # (`.plan/site-publish-1/site-publish-report.md`).
-# `chromium`'s, `firefox`'s and `webkit`'s are twice their longest successful
-# runs in the 30 runs of `.plan/ci-timeouts-3/checks/test-job-reading.txt`,
-# rounded up to a whole minute. `windows`'s is about twice its longest run in
+# `chromium`'s, `firefox`'s and `webkit`'s, and the site's three, are twice their
+# longest successful runs in the two runs of
+# `.plan/site-jobs-1/checks/split-runs.txt`, rounded up to a whole minute.
+# `windows`'s is about twice its longest run in
 # `.plan/windows-plugins-1/windows-runs.md`.
 jobs:
   # Decides the run's mode, by the rules at the top of the script
@@ -258,7 +261,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
-    timeout-minutes: 72
+    timeout-minutes: 42
     steps:
       # The record resolver's `repo` tests read retired scopes from history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -287,9 +290,11 @@ jobs:
         run: |
           echo "ImageOS: $ImageOS, ImageVersion: $ImageVersion"
           lscpu | grep 'Model name'
-      # Every project, visual included, without measurement rows, with coverage.
-      # Vitest's default reporters under GitHub Actions, and its exit status.
-      - run: aube exec -- just test --coverage --tags-filter '!measurement'
+      # Every project but the site's, visual included, without measurement rows,
+      # with coverage. Vitest's default reporters under GitHub Actions, and its
+      # exit status. The pattern excludes and lists nothing, so a new project of
+      # a package runs here.
+      - run: aube exec -- just test --project '!rows/site*' --coverage --tags-filter '!measurement'
         env:
           MX_TEST_VISUAL: '1'
       # Every run but a `merge_group` one uploads, including one whose tests
@@ -314,7 +319,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 84
+    timeout-minutes: 57
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -334,12 +339,7 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: firefox
-      # The site's build serializes its pages in Chromium (`repo:RD-143`), and
-      # this job's site rows run that build first.
-      - uses: ./.github/actions/browser
-        with:
-          engine: chromium
-      - run: aube exec -- just test --project '*/firefox' --tags-filter '!measurement'
+      - run: aube exec -- just test --project '*/firefox' --project '!rows/site*' --tags-filter '!measurement'
         env:
           MX_TEST_ENGINES: firefox
 
@@ -349,7 +349,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 56
+    timeout-minutes: 27
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -369,12 +369,107 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: webkit
-      # The site's build serializes its pages in Chromium (`repo:RD-143`), and
-      # this job's site rows run that build first.
+      - run: aube exec -- just test --project '*/webkit' --project '!rows/site*' --tags-filter '!measurement'
+        env:
+          MX_TEST_ENGINES: webkit
+
+  # The site's tests, one job for each engine (`repo:RD-254`). They measure no
+  # coverage: the rows drive the built pages from Node, so what runs in a page
+  # wouldn't count.
+  site-chromium:
+    needs: [scope, system-deps]
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install aube
+        id: aube
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install -g "@endevco/aube@$AUBE_VERSION"
+          echo "store=$(aube store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.aube.outputs.store }}
+          key: aube-${{ runner.os }}-${{ env.AUBE_VERSION }}-${{ hashFiles('package-lock.json') }}
+      - run: aube ci
       - uses: ./.github/actions/browser
         with:
           engine: chromium
-      - run: aube exec -- just test --project '*/webkit' --tags-filter '!measurement'
+      # The time of the site's rows depends on the processor.
+      - name: Processor
+        run: lscpu | grep 'Model name'
+      - run: aube exec -- just test --project rows/site --tags-filter '!measurement'
+
+  site-firefox:
+    needs: [scope, system-deps]
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install aube
+        id: aube
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install -g "@endevco/aube@$AUBE_VERSION"
+          echo "store=$(aube store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.aube.outputs.store }}
+          key: aube-${{ runner.os }}-${{ env.AUBE_VERSION }}-${{ hashFiles('package-lock.json') }}
+      - run: aube ci
+      - uses: ./.github/actions/browser
+        with:
+          engine: firefox
+      # The site's build serializes its pages in Chromium (`repo:RD-143`).
+      - uses: ./.github/actions/browser
+        with:
+          engine: chromium
+      - name: Processor
+        run: lscpu | grep 'Model name'
+      - run: aube exec -- just test --project rows/site/firefox --tags-filter '!measurement'
+        env:
+          MX_TEST_ENGINES: firefox
+
+  site-webkit:
+    needs: [scope, system-deps]
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 31
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install aube
+        id: aube
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install -g "@endevco/aube@$AUBE_VERSION"
+          echo "store=$(aube store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.aube.outputs.store }}
+          key: aube-${{ runner.os }}-${{ env.AUBE_VERSION }}-${{ hashFiles('package-lock.json') }}
+      - run: aube ci
+      - uses: ./.github/actions/browser
+        with:
+          engine: webkit
+      # The site's build serializes its pages in Chromium (`repo:RD-143`).
+      - uses: ./.github/actions/browser
+        with:
+          engine: chromium
+      - name: Processor
+        run: lscpu | grep 'Model name'
+      - run: aube exec -- just test --project rows/site/webkit --tags-filter '!measurement'
         env:
           MX_TEST_ENGINES: webkit
 
@@ -449,6 +544,9 @@ jobs:
         chromium,
         firefox,
         webkit,
+        site-chromium,
+        site-firefox,
+        site-webkit,
         docs,
       ]
     runs-on: ubuntu-24.04
@@ -464,9 +562,9 @@ jobs:
             echo "$1: $result, expected $2"
             [ "$result" = "$2" ] || failed=1
           }
-          chromium='system-deps static windows chromium docs'
+          chromium='system-deps static windows chromium site-chromium docs'
           case "$MODE" in
-            full) ran="$chromium firefox webkit" ;;
+            full) ran="$chromium firefox webkit site-firefox site-webkit" ;;
             chromium) ran="$chromium" ;;
             reduced) ran=records ;;
             *)
@@ -561,10 +659,11 @@ jobs:
         with:
           engine: chromium
       # A failing row is reported, not a failed step. A declaration project
-      # type-checks its files and has no tags, so it is not selected.
+      # type-checks its files and has no tags, so it is not selected. The site has
+      # no measurement row, and its projects would build it first.
       - name: Measurement rows
         run: >-
-          aube exec -- just test --tags-filter measurement --project '!declaration*' --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/measurements.json" || true
+          aube exec -- just test --tags-filter measurement --project '!declaration*' --project '!rows/site*' --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/measurements.json" || true
       - name: Sizes at the head
         run: aube exec just size-reading "$RUNNER_TEMP/head-size.json"
       # A push to `main` keeps its reading, for the pull requests whose merge
