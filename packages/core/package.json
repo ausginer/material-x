@@ -51,6 +51,10 @@
       "types": "./controllers/useFormStateRestore.d.ts",
       "default": "./controllers/useFormStateRestore.js"
     },
+    "./controllers/useImplicitSubmission.js": {
+      "types": "./controllers/useImplicitSubmission.d.ts",
+      "default": "./controllers/useImplicitSubmission.js"
+    },
     "./controllers/useIntersectionObserver.js": {
       "types": "./controllers/useIntersectionObserver.d.ts",
       "default": "./controllers/useIntersectionObserver.js"

@@ -84,7 +84,7 @@ Use the live example below to inspect interaction states:
 
 ## Accessibility
 
-- **Keyboard:** Focusable with `Tab`; activates with keyboard using native button behavior.
+- **Keyboard:** Focusable with `Tab`; activates with keyboard using native button behavior. In a form, `Enter` in `mx-text-field` presses the button when it is the form's first submit button. `Enter` in a native `<input>` doesn't, because the browser looks for a native submit button alone.
 - **Focus indicator:** Uses shared focus styles and delegates focus to the internal button.
 - **Name:** The default slot label provides the accessible name.
 - **Icon + text:** Use icon as supporting affordance, not a replacement for the text label.

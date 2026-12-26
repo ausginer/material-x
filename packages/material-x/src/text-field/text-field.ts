@@ -3,6 +3,7 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
+import { useImplicitSubmission } from '@ydinjs/core/controllers/useImplicitSubmission.js';
 import '../icon/icon.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
@@ -28,6 +29,14 @@ export type {
  * its script ran is kept with its selection, as the user's value, and no
  * `input` or `change` fires for it. Read `value` when the page's own script
  * starts.
+ *
+ * **Enter in a form.** Enter clicks the form's first submit button, a native one
+ * or an `mx-button` or `mx-icon-button` whose `type` isn't `button` or `reset`,
+ * and submits nothing when that button is disabled. In a form without a submit
+ * button, Enter submits the form when it has no other single-line text field.
+ * `preventDefault()` on the `keydown` or the `keypress` stops it. Prevent the
+ * key's default in a listener that submits the form itself, or the form is
+ * submitted twice.
  *
  * @tag mx-text-field
  *
@@ -105,6 +114,7 @@ export default class TextField extends TextFieldCore {
     useAttributes(this, {
       type: transfer(input(this), 'type'),
     });
+    useImplicitSubmission(this, input(this));
   }
 }
 

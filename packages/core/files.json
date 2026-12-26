@@ -10,6 +10,7 @@
     "controllers/useFormDisabled",
     "controllers/useFormReset",
     "controllers/useFormStateRestore",
+    "controllers/useImplicitSubmission",
     "controllers/useIntersectionObserver",
     "controllers/useMutationObserver",
     "controllers/useResizeObserver",
