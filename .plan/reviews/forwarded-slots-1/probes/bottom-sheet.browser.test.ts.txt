@@ -1,0 +1,44 @@
+
+import { internals } from '@ydinjs/core/element.js';
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/badge/badge.ts'; import '../src/bottom-sheet/bottom-sheet.ts';
+import '../src/chip/assist-chip.ts'; import '../src/chip/filter-chip.ts'; import '../src/chip/input-chip.ts'; import '../src/chip/suggestion-chip.ts';
+import '../src/dialog/dialog.ts'; import '../src/list/list-button-item.ts'; import '../src/list/list-item.ts'; import '../src/list/list-link-item.ts';
+import '../src/menu/menu-item.ts'; import '../src/navigation/navigation-rail.ts'; import '../src/search/search-bar.ts'; import '../src/search/search-view.ts';
+import '../src/select/option.ts'; import '../src/select/select.ts'; import '../src/snackbar/snackbar.ts'; import '../src/switch/switch.ts';
+import '../src/tabs/link-tab.ts'; import '../src/tabs/tab.ts'; import '../src/text-field/multiline-text-field.ts'; import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts'; import '../src/top-app-bar/top-app-bar.ts';
+const B = server.browser;
+const out: string[] = [];
+const say = (...a: unknown[]) => { out.push(a.join(' ')); };
+const wait = async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(0)))); };
+const TAGS = ['mx-assist-chip','mx-dialog','mx-filter-chip','mx-input-chip','mx-link-tab','mx-list-button-item','mx-list-item','mx-list-link-item','mx-menu-item','mx-multiline-text-field','mx-navigation-rail','mx-option','mx-rich-tooltip','mx-search-bar','mx-search-view','mx-select','mx-snackbar','mx-suggestion-chip','mx-switch','mx-tab','mx-text-field','mx-top-app-bar'];
+const flush = async (name: string) => { await commands.writeFile('zz-out/' + name + '-NAME.txt', out.join('\n') + '\n'); out.length = 0; };
+const line = (f: HTMLElement) => { if (!f.shadowRoot) return 'NOT UPGRADED'; const h = f.getBoundingClientRect(), i = f.shadowRoot!.querySelector('.input')!.getBoundingClientRect(); return (i.top - h.top).toFixed(1) + '/' + (i.left - h.left).toFixed(1) + '/h' + h.height.toFixed(1); };
+const refs = (f: any) => !f.shadowRoot ? '' : f.localName === 'mx-select'
+  ? 'name=' + (internals(f).ariaLabelledByElements?.map((e: Element) => e.localName).join() ?? null) + ' desc=' + (internals(f).ariaDescribedByElements?.map((e: Element) => e.localName).join() ?? null)
+  : 'name=' + f.shadowRoot.querySelector('.input').getAttribute('aria-labelledby') + ' desc=' + f.shadowRoot.querySelector('.input').getAttribute('aria-describedby');
+const st = (f: Element) => ['label','lead','support','trail','actions','default'].filter((s) => f.matches(':state(has-' + s + ')')).join('+') || '-';
+const mk = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]!); e.append(...kids); return e; };
+const wrap = (el: Node, mode: ShadowRootMode = 'open', slotAssignment: SlotAssignmentMode = 'named') => { const w = document.createElement('div'); w.style.inlineSize = '300px'; const r = w.attachShadow({ mode, slotAssignment }); r.append(el); return [w, r] as const; };
+/* the flattened content, computed without assignedNodes({flatten}) */
+const reach = (slot: HTMLSlotElement): Node[] => { const a = slot.assignedNodes(); return (a.length ? a : slot.getRootNode() instanceof ShadowRoot ? [...slot.childNodes].filter((n) => n.nodeType === 1 || n.nodeType === 3) : []).flatMap((n) => n instanceof HTMLSlotElement && n.getRootNode() instanceof ShadowRoot ? reach(n) : [n]); };
+
+
+
+it('sheet', async () => {
+  const task = () => new Promise((r) => setTimeout(r, 20));
+  for (const modal of [false, true]) for (const what of ['no slot', 'empty', 'empty, built before', 'direct', 'forwarded', 'forwarded, built before']) {
+    const f = mk('mx-bottom-sheet', { 'aria-label': 'Sheet' }) as any; const w = mk('div'), r = w.attachShadow({ mode: 'open' }); const b = mk('button', {}, 'B');
+    if (what === 'direct') f.append(b); else if (what !== 'no slot') { f.append(mk('slot')); if (what.startsWith('forwarded')) w.append(b); }
+    if (what.includes('before')) await task(); document.body.append(w); r.append(f); await wait();
+    if (modal) f.showModal(); else f.show(); await wait(); for (const a of f.shadowRoot.getAnimations()) { try { a.finish(); } catch {} } await wait();
+    const d = f.shadowRoot.querySelector('.host'); const q = d.getBoundingClientRect(); const all: string[] = [];
+    for (const e of [f, ...f.shadowRoot.querySelectorAll('*:not(style):not(slot)')]) { const c = getComputedStyle(e); let s = ''; for (let i = 0; i < c.length; i++) if (!c[i]!.startsWith('--')) s += c.getPropertyValue(c[i]!) + ';'; all.push(s); }
+    let h = 5381; for (const ch of all.join('')) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0;
+    say(modal ? 'modal' : 'standard', what + ':', q.width.toFixed(1) + 'x' + q.height.toFixed(1), 'styles', h.toString(16), 'slot classes', JSON.stringify(f.shadowRoot.querySelector('slot').className), 'focus', document.activeElement === b ? 'the button' : f.shadowRoot.activeElement?.className ?? document.activeElement?.localName);
+    f.close(); await wait(); w.remove();
+  }
+  await flush('sheet');
+}, 60000);

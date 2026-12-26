@@ -77,3 +77,39 @@ It says _"Whether a node other than a slot reaches `slot`"_. #1108 r2 changed th
 | `reviewer-3`: a page's own `<slot>` | Property 1 is amended. The code's comment is `reviewer-3` above |
 | `reviewer-4`: the evidence about Firefox | Amended, and the documentation of the marks has it |
 | `reviewer-5`: white space | The row is there |
+
+## Recheck at `a46d608fa`
+
+Written by the reviewer on 2026-12-26, on the coordinator's task. It reads the merge of `main` at `46b437bc2` (`6e3bcd88d`) and the repairs of this report's findings (`a46d608fa`), against #1108 r2.
+
+**Verdict: no finding is open.** The three repairs hold in Chromium, Firefox and WebKit, and the merge keeps what both proofs read. `verify`'s full [run](https://github.com/ausginer/material-x/actions/runs/51975404450) on this head was still running when I wrote this. Its `webkit` job has passed, and `chromium` and `firefox` were pending. Nothing is accepted before it passes.
+
+| Finding                                                 | State    |
+| ------------------------------------------------------- | -------- |
+| `reviewer-1`: the top app bar's row                     | Repaired |
+| `reviewer-2`: no row for the select's references        | Repaired |
+| `reviewer-3`: the first sentence of `hasSlottedContent` | Repaired |
+
+### The repairs
+
+- **The top app bar's row** compares each element's first class, so it passes whether or not the slot is marked yet. It passes with the new read and without it, and fails when the shadow root gets another element, with a class or without one.
+- **The select's two rows** read that it refers to no empty `label` and no empty `support` when it is built before its insertion. Each fails when its own read at the connection is removed.
+- **The comment** says "a node other than a forwarded slot", as property 1 does.
+
+### The merge
+
+- **The conflict** in `useTextFieldARIA.ts` is resolved right. It takes the pairs of a container and its slot from #1137, and keeps this unit's flattened read and its read at the connection. The merge differs from git's own in that file only.
+- **What the proofs read still holds** ([readings](checks/connection-recheck.txt), section 1). In the three engines, the 306 cases of drawing are the same and no move is wrong. In Chromium, the first proof's probe has no wrong step, and elements with content in a forwarded slot are drawn as on `main`.
+- **`mx-bottom-sheet` owes no row.** It marks no slot. With an empty forwarded slot, built before its insertion or not, its size, its styles and its focus are those of a sheet without content, standard and modal, in the three engines (section 2). Its opening looks for an element to focus among the flattened ones, so it finds a forwarded button.
+- **The elements that mark their slots** are still the same 22.
+
+### The report and the description
+
+They hold. The sizes are those of CI's `measurements` job on this head, row by row. The mutation counts that I repeated are right. The earlier marks are named in both texts.
+
+### What ran
+
+- **Mutations repeated in the three engines:** 13 ([list](checks/connection-recheck.txt), section 3). They cover the select's reads, the merged reads of the text fields, the read at the connection and the top app bar's row. Each fails the same rows in each engine.
+- **Unmutated:** the two changed test files in the three engines, and the 82 affected files in Chromium, the bottom sheet's included. All pass.
+- **Images:** the unit has no baselines proposal. The bottom sheet's images came with the merge and are #1097's.
+- **Pending:** the affected files in Firefox, from `verify`'s run, except the two changed ones, which I ran.
