@@ -119,10 +119,9 @@ aube run docs:build # build the demo
 
 ## Usage Notes
 
-All components are designed as controlled: they reflect state through attributes/properties and fire events, but do not update themselves. Your app is responsible for writing state back.
+A choice, and each other state that an attribute sets, is your app's: the component fires an event, and your app sets the state. The text of a field and the number of a slider are the user's, and the component changes them. A component that opens a surface, such as a dialog, a menu or a bottom sheet, owns whether it is open.
 
 - For switch variants, update `checked` in response to `change`.
-- For `mx-text-field`, update `value` in response to `input` or `change`.
 - For `mx-button-group` / `mx-connected-button-group`, provide an accessible group label (`aria-label` or `aria-labelledby`) in your app.
 - For `mx-text-field`, always provide a visible or explicit accessible label.
 
