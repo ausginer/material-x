@@ -1,0 +1,9 @@
+vitest run -c vitest.config.ts tests/text-field/enterkeyhint-probe.browser.test.ts --reporter=verbose
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/material-x
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-probe.browser.test.ts:11 > react 450ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-probe.browser.test.ts:32 > send in a multiline field adds a line, and the page example does not 93ms
+ ✓ |browser (chromium)| tests/text-field/enterkeyhint-probe.browser.test.ts:53 > the next example 100ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:22:24
+   Duration  3.03s (import 47%, worker 26%, tests 25%, setup 2%)

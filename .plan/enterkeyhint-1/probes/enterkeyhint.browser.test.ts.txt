@@ -1,0 +1,71 @@
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+
+const inner = (field: Element) =>
+  field.shadowRoot!.querySelector<HTMLInputElement>('.input')!;
+
+it('react', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const out: unknown[] = [];
+  for (const hint of ['done', 'send', undefined]) {
+    root.render(createElement('mx-text-field', { enterKeyHint: hint }));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const field = host.firstElementChild!;
+    out.push([hint, inner(field).getAttribute('enterkeyhint'), inner(field).enterKeyHint]);
+  }
+  root.unmount();
+  expect(out).toEqual([
+    ['done', 'done', 'done'],
+    ['send', 'send', 'send'],
+    // React writes the removed prop as the property's value, which reflects as
+    // an unknown keyword, and that gives no hint.
+    [undefined, 'undefined', ''],
+  ]);
+});
+
+it('send in a multiline field adds a line, and the page example does not', async () => {
+  document.body.innerHTML = '<mx-multiline-text-field enterkeyhint="send"></mx-multiline-text-field>';
+  const field = document.body.firstElementChild as HTMLElementTagNameMap['mx-multiline-text-field'];
+  field.focus();
+  await userEvent.keyboard('a{Enter}b');
+  const plain = field.value;
+  const sent: unknown[] = [];
+  field.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      sent.push(field.value);
+    }
+  });
+  await userEvent.keyboard('{Enter}{Shift>}{Enter}{/Shift}c');
+  expect({ plain, sent, after: field.value }).toEqual({
+    plain: 'a\nb',
+    sent: ['a\nb'],
+    after: 'a\nb\nc',
+  });
+});
+
+it('the next example', async () => {
+  document.body.innerHTML = '<mx-text-field enterkeyhint="next"></mx-text-field><mx-text-field></mx-text-field>';
+  const [field, nextField] = document.querySelectorAll('mx-text-field');
+  field!.focus();
+  await userEvent.keyboard('a{Enter}');
+  const before = document.activeElement === field;
+  field!.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      nextField!.focus();
+    }
+  });
+  await userEvent.keyboard('{Enter}b');
+  expect({
+    staysWithoutCode: before,
+    first: field!.value,
+    second: nextField!.value,
+  }).toEqual({ staysWithoutCode: true, first: 'a', second: 'b' });
+});
