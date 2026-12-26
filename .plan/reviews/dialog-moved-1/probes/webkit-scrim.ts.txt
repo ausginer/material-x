@@ -1,0 +1,12 @@
+import { webkit } from 'playwright';
+const b = await webkit.launch(); const p = await b.newPage({ viewport: { width: 400, height: 300 } });
+await p.setContent('<!doctype html><style>body{margin:0;background:white} </style><div id="a"></div><div id="b"></div>');
+await p.evaluate(() => {
+  customElements.define('x-d', class extends HTMLElement { constructor(){ super(); this.attachShadow({mode:'open'}).innerHTML = '<style>dialog{width:50px;height:50px;border:0;padding:0} @keyframes f{from{opacity:0}} dialog::backdrop{background:black;opacity:1} dialog[open]::backdrop{animation:f 4s linear}</style><dialog></dialog>'; this.d=this.shadowRoot.querySelector('dialog'); } disconnectedCallback(){ this.d.close(); } });
+  const e = document.createElement('x-d'); e.id='e'; document.querySelector('#a').append(e); e.d.showModal();
+});
+const px = async (n) => { const buf = await p.screenshot(); const r = await p.evaluate(async (s) => { const i = new Image(); i.src='data:image/png;base64,'+s; await i.decode(); const c=document.createElement('canvas'); c.width=i.width;c.height=i.height; const x=c.getContext('2d'); x.drawImage(i,0,0); return [...x.getImageData(5,5,1,1).data]; }, buf.toString('base64')); const a = await p.evaluate(() => document.querySelector('#e').shadowRoot.getAnimations().map(a => (a.animationName ?? a.transitionProperty)+' '+a.playState+' '+Math.round(a.currentTime)).join() || 'none'); console.log(n, r.join(','), 'animations:', a); };
+await p.waitForTimeout(1500); await px('open, 1.5 s into the scrim entry');
+await p.evaluate(() => document.querySelector('#b').append(document.querySelector('#e'))); await px('moved and closed');
+await p.waitForTimeout(500); await px('0.5 s later'); await p.waitForTimeout(3500); await px('4 s later');
+await b.close();

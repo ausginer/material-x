@@ -1,0 +1,389 @@
+Readings of the feature proof of #1150, at 1d40a1cc1, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+By the reviewer on 2026-12-26.
+
+# The mutations
+
+The #1045 rows of tests/dialog/dialog.browser.test.ts and tests/search/search-view.browser.test.ts: 52 in Chromium and
+Firefox, 48 in WebKit, which has no moveBefore().
+
+no hook in mx-dialog: Chromium 22 failed, 30 passed; Firefox 24 failed, 28 passed; WebKit 22 failed, 26 passed
+no hook in mx-search-view: Chromium 22 failed, 30 passed; Firefox 24 failed, 28 passed; WebKit 22 failed, 26 passed
+exit left running: Chromium 12 failed, 40 passed; Firefox 0 failed, 52 passed; WebKit 0 failed, 48 passed
+closed at every disconnection: Chromium 4 failed, 48 passed; Firefox 0 failed, 52 passed; WebKit 0 failed, 48 passed
+closed only out of the document: Chromium 40 failed, 12 passed; Firefox 44 failed, 8 passed; WebKit 40 failed, 8 passed
+open removed in place of close(): Chromium 16 failed, 36 passed; Firefox 20 failed, 32 passed; WebKit 16 failed, 32 passed
+every animation finished: Chromium 4 failed, 48 passed; Firefox 0 failed, 52 passed; WebKit 0 failed, 48 passed
+no check of open: Chromium 0 failed, 52 passed; Firefox 0 failed, 52 passed; WebKit 0 failed, 48 passed
+no subtree: Chromium 0 failed, 52 passed; Firefox 0 failed, 52 passed; WebKit 0 failed, 48 passed
+
+"no hook in mx-dialog" was run twice, because my probe ran beside its first run. Both runs give the same counts.
+
+# The failing rows, with the number of layouts
+
+## Chromium: no hook in mx-dialog
+  2 x mx-dialog | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-dialog | should be closed as remove() returns, and fire one close
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+## Firefox: no hook in mx-dialog
+  2 x mx-dialog | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-dialog | should be closed as remove() returns, and fire one close
+  2 x mx-dialog | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+## WebKit: no hook in mx-dialog
+  2 x mx-dialog | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-dialog | should be closed as remove() returns, and fire one close
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+## Chromium: no hook in mx-search-view
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-search-view | should be closed as remove() returns, and fire one close
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## Firefox: no hook in mx-search-view
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-search-view | should be closed as remove() returns, and fire one close
+  2 x mx-search-view | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## WebKit: no hook in mx-search-view
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-search-view | should be closed as remove() returns, and fire one close
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## Chromium: exit left running
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## Chromium: closed at every disconnection
+  2 x mx-dialog | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  2 x mx-search-view | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+## Chromium: closed only out of the document
+  2 x mx-dialog | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## Firefox: closed only out of the document
+  2 x mx-dialog | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-dialog | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-search-view | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## WebKit: closed only out of the document
+  2 x mx-dialog | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+  2 x mx-search-view | when it is appended elsewhere alone should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with its parent should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+## Chromium: open removed in place of close()
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | should be closed as remove() returns, and fire one close
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | should be closed as remove() returns, and fire one close
+## Firefox: open removed in place of close()
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | should be closed as remove() returns, and fire one close
+  2 x mx-dialog | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | should be closed as remove() returns, and fire one close
+  2 x mx-search-view | should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+## WebKit: open removed in place of close()
+  2 x mx-dialog | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-dialog | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-dialog | should be closed as remove() returns, and fire one close
+  2 x mx-search-view | when it is appended elsewhere alone should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  2 x mx-search-view | when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  2 x mx-search-view | should be closed as remove() returns, and fire one close
+## Chromium: every animation finished
+  2 x mx-dialog | should throw nothing when it moves with an infinite animation of the page on its part
+  2 x mx-search-view | should throw nothing when it moves with an infinite animation of the page on its part
+
+# The probe, probes/moved.browser.test.ts.txt
+
+Each line starts with the engines that read it. "motion" lists the transitions and animations of the element, its shadow tree
+and its slotted elements, without the finished, zero-length --_press effect that a slotted button or list item has after any
+reconnection. A run of the probe that overlapped with the mutations was discarded, and this one ran alone.
+
+[all three] dialog basic | appended | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] dialog basic | appended | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | appended | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | appended | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | appended | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | in a layout reader | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] dialog basic | in a layout reader | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | in a layout reader | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | in a layout reader | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] dialog basic | moveBefore() | settled | at the return | open, modal, BOX, motion: none | focus in it (mx-button) | 2 frames later open, modal, BOX, motion: none | [] | errors none
+[Chromium] dialog basic | moveBefore() | during the entry | at the return | open, modal, BOX, motion: host::backdrop:opacity host:opacity | focus in it (mx-button) | 2 frames later open, modal, BOX, motion: host::backdrop:opacity host:opacity | [] | errors none
+[Chromium] dialog basic | moveBefore() | during the exit | at the return | closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay | focus opener | 2 frames later closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay | [close] | errors none
+[Chromium] dialog basic | moveBefore() | after close() in the same task | at the return | closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity | focus opener | 2 frames later closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay | [close] | errors none
+[all three] dialog full | appended | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] dialog full | appended | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[all three] dialog full | appended | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | appended | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | appended | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | in a layout reader | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] dialog full | in a layout reader | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[all three] dialog full | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | in a layout reader | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | in a layout reader | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] dialog full | moveBefore() | settled | at the return | open, modal, BOX, motion: none | focus in it (mx-icon-button) | 2 frames later open, modal, BOX, motion: none | [] | errors none
+[Chromium] dialog full | moveBefore() | during the entry | at the return | open, modal, BOX, motion: host::backdrop:opacity host:opacity | focus in it (mx-icon-button) | 2 frames later open, modal, BOX, motion: host::backdrop:opacity host:opacity | [] | errors none
+[Chromium] dialog full | moveBefore() | during the exit | at the return | closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay | focus opener | 2 frames later closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay | [close] | errors none
+[Chromium] dialog full | moveBefore() | after close() in the same task | at the return | closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity | focus opener | 2 frames later closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay | [close] | errors none
+[all three] view full | appended | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] view full | appended | then | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[all three] view full | appended | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | appended | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | appended | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | in a layout reader | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] view full | in a layout reader | then | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[all three] view full | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | in a layout reader | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | in a layout reader | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] view full | moveBefore() | settled | at the return | open, modal, BOX, motion: none | focus host | 2 frames later open, modal, BOX, motion: none | [] | errors none
+[Chromium] view full | moveBefore() | during the entry | at the return | open, modal, BOX, motion: header:@header-widen host:opacity | focus host | 2 frames later open, modal, BOX, motion: header:@header-widen host:opacity | [] | errors none
+[Chromium] view full | moveBefore() | during the exit | at the return | closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay | focus opener | 2 frames later closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay | [close] | errors none
+[Chromium] view full | moveBefore() | after close() in the same task | at the return | closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay | focus opener | 2 frames later closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay | [close] | errors none
+[all three] view docked | appended | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] view docked | appended | then | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:opacity results:@fade-in results:@results-unfold | close() closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Chromium, Firefox] view docked | appended | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | appended | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | appended | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | in a layout reader | settled | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] view docked | in a layout reader | then | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:opacity results:@fade-in results:@results-unfold | close() closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity | same box true | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Chromium, Firefox] view docked | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | in a layout reader | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | in a layout reader | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Chromium] view docked | moveBefore() | settled | at the return | open, modal, BOX, motion: none | focus host | 2 frames later open, modal, BOX, motion: none | [] | errors none
+[Chromium] view docked | moveBefore() | during the entry | at the return | open, modal, BOX, motion: header:@header-widen host::backdrop:opacity results:@fade-in results:@results-unfold | focus host | 2 frames later open, modal, BOX, motion: header:@header-widen host::backdrop:opacity results:@fade-in results:@results-unfold | [] | errors none
+[Chromium] view docked | moveBefore() | during the exit | at the return | closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity | focus opener | 2 frames later closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity | [close] | errors none
+[Chromium] view docked | moveBefore() | after close() in the same task | at the return | closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity | focus opener | 2 frames later closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity | [close] | errors none
+[Chromium] dialog basic | never moved | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity
+[Chromium] dialog full | never moved | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, BOX, motion: host::backdrop:opacity host:display host:opacity host:overlay ripple::before:opacity
+[Chromium] view full | never moved | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, BOX, motion: header:@header-narrow host:display host:opacity host:overlay
+[Chromium] view docked | never moved | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:opacity results:@fade-in results:@results-unfold | close() closed, not modal, BOX, motion: header:@header-narrow host::backdrop:opacity host:display host:overlay results:@results-fold results:opacity
+[all three] dialog basic | page transition all 5s on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | page finite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | page infinite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | page transition on the host | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog full | page transition all 5s on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog full | page finite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog full | page infinite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog full | page transition on the host | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view full | page transition all 5s on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view full | page finite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view full | page infinite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view full | page transition on the host | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view docked | page transition all 5s on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view docked | page finite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view docked | page infinite animation on the part | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view docked | page transition on the host | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | forced colors | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog full | forced colors | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view full | forced colors | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view docked | forced colors | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | reduced motion | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog full | reduced motion | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view full | reduced motion | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] view docked | reduced motion | at the return | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[all three] dialog basic | removed | settled | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | closed, then moved and removed | [close]
+[Chromium, Firefox] dialog basic | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | removed | settled | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog full | closed, then moved and removed | [close]
+[Chromium, Firefox] dialog full | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | removed | settled | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view full | closed, then moved and removed | [close]
+[all three] view full | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | removed | settled | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] view docked | closed, then moved and removed | [close]
+[Chromium, Firefox] view docked | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[all three] dialog basic | moved into an iframe | closed, not modal, no box, motion: none | [close] | showModal() open, modal, BOX, motion: none | errors none
+[all three] dialog full | moved into an iframe | closed, not modal, no box, motion: none | [close] | showModal() open, modal, BOX, motion: none | errors none
+[all three] view full | moved into an iframe | closed, not modal, no box, motion: none | [close] | showModal() open, modal, BOX, motion: none | errors none
+[all three] view docked | moved into an iframe | closed, not modal, no box, motion: none | [close] | showModal() open, modal, BOX, motion: none | errors none
+[Chromium, Firefox] a view open in an open dialog | closed, not modal, no box, motion: none / closed, not modal, no box, motion: none | [outer:mx-dialog,inner:mx-search-view] | both again: open, modal, BOX, motion: header:@header-widen host::backdrop:opacity host:opacity host:opacity / open, modal, BOX, motion: header:@header-widen host:opacity | errors none
+[all three] a dialog with an open select list | closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | errors none
+[Chromium] the page under a docked view, mean red | appended | before 255.00 | during the slowed entry 184.30 | moved then 255.00 | closed, not modal, no box, motion: none | later closed, not modal, no box, motion: none
+[Chromium, Firefox] the page under a docked view, appended ... 400 ms later | closed, not modal, no box, motion: none
+[Chromium, Firefox] the page under a docked view, appended ... opened again | open, modal, BOX, motion: none | 182.33
+[Chromium] the page under a docked view, mean red | in a layout reader | before 255.00 | during the slowed entry 184.30 | moved then 255.00 | closed, not modal, no box, motion: none | later closed, not modal, no box, motion: none
+[Chromium, Firefox] the page under a docked view, in a layout reader ... 400 ms later | closed, not modal, no box, motion: none
+[Chromium, Firefox] the page under a docked view, in a layout reader ... opened again | open, modal, BOX, motion: none | 182.33
+[Firefox] dialog basic | appended | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] dialog basic | in a layout reader | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] dialog basic | moveBefore() | settled | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog basic | moveBefore() | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] dialog basic | moveBefore() | during the entry | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog basic | moveBefore() | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog basic | moveBefore() | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog full | appended | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] dialog full | in a layout reader | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] dialog full | moveBefore() | settled | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog full | moveBefore() | then | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] dialog full | moveBefore() | during the entry | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog full | moveBefore() | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog full | moveBefore() | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox, WebKit] view full | appended | then | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox, WebKit] view full | in a layout reader | then | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] view full | moveBefore() | settled | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view full | moveBefore() | then | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] view full | moveBefore() | during the entry | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view full | moveBefore() | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view full | moveBefore() | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view docked | appended | then | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:@fade-in results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] view docked | in a layout reader | then | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:@fade-in results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] view docked | moveBefore() | settled | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view docked | moveBefore() | then | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:@fade-in results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[Firefox] view docked | moveBefore() | during the entry | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view docked | moveBefore() | during the exit | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] view docked | moveBefore() | after close() in the same task | at the return | closed, not modal, no box, motion: none | focus opener | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+[Firefox] dialog basic | never moved | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none
+[Firefox] dialog full | never moved | showModal() open, modal, BOX, motion: host::backdrop:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none
+[Firefox, WebKit] view full | never moved | showModal() open, modal, BOX, motion: header:@header-widen host:opacity | close() closed, not modal, no box, motion: none
+[Firefox] view docked | never moved | showModal() open, modal, BOX, motion: header:@header-widen host::backdrop:@fade-in results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none
+[Firefox] the page under a docked view, mean red | appended | before 255.00 | during the slowed entry 188.56 | moved then 255.00 | closed, not modal, no box, motion: none | later closed, not modal, no box, motion: none
+[Firefox] the page under a docked view, mean red | in a layout reader | before 255.00 | during the slowed entry 188.56 | moved then 255.00 | closed, not modal, no box, motion: none | later closed, not modal, no box, motion: none
+[WebKit] dialog basic | appended | then | showModal() open, modal, BOX, motion: host:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[WebKit] dialog basic | in a layout reader | then | showModal() open, modal, BOX, motion: host:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[WebKit] dialog full | appended | then | showModal() open, modal, BOX, motion: host:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[WebKit] dialog full | in a layout reader | then | showModal() open, modal, BOX, motion: host:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[WebKit] view docked | appended | then | showModal() open, modal, BOX, motion: header:@header-widen results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[WebKit] view docked | appended | during the entry | at the return | closed, not modal, no box, motion: host:@fade-in | focus body | 2 frames later closed, not modal, no box, motion: host:@fade-in | [close] | errors none
+[WebKit] view docked | in a layout reader | then | showModal() open, modal, BOX, motion: header:@header-widen results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none | same box false | focus opener | at the end closed, not modal, no box, motion: none | errors none
+[WebKit] view docked | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: host:@fade-in | focus body | 2 frames later closed, not modal, no box, motion: host:@fade-in | [close] | errors none
+[WebKit] dialog basic | never moved | showModal() open, modal, BOX, motion: host:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none
+[WebKit] dialog full | never moved | showModal() open, modal, BOX, motion: host:opacity host:opacity ripple::before:opacity | close() closed, not modal, no box, motion: none
+[WebKit] view docked | never moved | showModal() open, modal, BOX, motion: header:@header-widen host:@fade-in results:@fade-in results:@results-unfold | close() closed, not modal, no box, motion: none
+[WebKit] dialog basic | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: host:opacity | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
+[WebKit] dialog full | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: host:opacity | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
+[WebKit] view docked | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: host:@fade-in | 2 frames later closed, not modal, no box, motion: host:@fade-in | [close] | errors none
+[WebKit] a view open in an open dialog | closed, not modal, no box, motion: none / closed, not modal, no box, motion: none | [outer:mx-dialog,inner:mx-search-view] | both again: open, modal, BOX, motion: header:@header-widen host:opacity host:opacity host:opacity / open, modal, BOX, motion: header:@header-widen host:opacity | errors none
+[WebKit] the page under a docked view, mean red | appended | before 255.00 | during the slowed entry 255.00 | moved then 255.00 | closed, not modal, no box, motion: host:@fade-in | later closed, not modal, no box, motion: host:@fade-in
+[WebKit] the page under a docked view, appended ... 400 ms later | closed, not modal, no box, motion: host:@fade-in
+[WebKit] the page under a docked view, appended ... opened again | open, modal, BOX, motion: none | 255.00
+[WebKit] the page under a docked view, mean red | in a layout reader | before 255.00 | during the slowed entry 255.00 | moved then 255.00 | closed, not modal, no box, motion: host:@fade-in | later closed, not modal, no box, motion: host:@fade-in
+[WebKit] the page under a docked view, in a layout reader ... 400 ms later | closed, not modal, no box, motion: host:@fade-in
+[WebKit] the page under a docked view, in a layout reader ... opened again | open, modal, BOX, motion: none | 255.00
+
+# The same probe with two of the mutations, in Chromium
+
+no subtree: every reading of the two elements is the same.
+no check of open: an element that moveBefore() moves during its exit, or after close() in the same task, loses the exit. Each
+other reading of the two elements is the same.
+
+# A scrim whose element has moved, in WebKit: probes/webkit-scrim.ts.txt
+
+A plain modal <dialog> with a 4 s fade of its ::backdrop, whose host closes it when it is disconnected. The color is the
+page's at (5, 5).
+
+open, 1.5 s into the scrim entry 158,158,158,255 animations: f running 1563
+moved and closed 255,255,255,255 animations: f running 1593
+0.5 s later 255,255,255,255 animations: f running 2112
+4 s later 255,255,255,255 animations: none
