@@ -1,0 +1,34 @@
+tests/search/search-view.browser.test.ts at 986d31ff3, with the source as committed (head) and with each mutation of probes/mutate.mjs.txt alone.
+"base" is the two source files of 4e6cd36db. Playwright's three engines, one at a time, 2026-12-26.
+
+## head, chromium: Tests 75 passed (75)
+## head, firefox: Tests 71 passed | 4 skipped (75)
+## head, webkit: Tests 71 passed | 4 skipped (75)
+## base, chromium: Tests 4 failed | 71 passed (75)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+  search-view.browser.test.ts:477 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+  search-view.browser.test.ts:497 > mx-search-view arrow keys (S12) > should keep focus in the field and the composition open on ArrowDown (#1096)
+## base, firefox: Tests 3 failed | 68 passed | 4 skipped (75)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+  search-view.browser.test.ts:477 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## base, webkit: Tests 3 failed | 68 passed | 4 skipped (75)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+  search-view.browser.test.ts:477 > mx-search-view arrow keys (S12) > should leave an ArrowDown of a composition to the input method (#1096)
+## closed-instead-of-target, chromium: Tests 1 failed | 74 passed (75)
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+## closed-instead-of-target, firefox: Tests 1 failed | 70 passed | 4 skipped (75)
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+## closed-instead-of-target, webkit: Tests 1 failed | 70 passed | 4 skipped (75)
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+## any-target, chromium: Tests 2 failed | 73 passed (75)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+## any-target, firefox: Tests 2 failed | 69 passed | 4 skipped (75)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element
+## any-target, webkit: Tests 2 failed | 69 passed | 4 skipped (75)
+  search-view.browser.test.ts:176 > mx-search-view close and cancel events (#1118) > should fire no close of its own for a close that bubbles from a slotted element
+  search-view.browser.test.ts:191 > mx-search-view close and cancel events (#1118) > should fire no close of its own, once closed, for a close that bubbles from a slotted element

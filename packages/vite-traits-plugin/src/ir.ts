@@ -10,7 +10,7 @@
  * Bumped whenever the serialized shape changes. Persisted caches and snapshots
  * compare against this before trusting a stored IR.
  */
-export const TRAIT_IR_VERSION = 4;
+export const TRAIT_IR_VERSION = 5;
 
 /**
  * A value that lives in some module and that the flattened component imports
@@ -29,6 +29,12 @@ export type BindingRef = Readonly<{
   synthetic?: string;
   /** The binding is in the consumer module's own scope, with no import. */
   local?: boolean;
+  /**
+   * The module that writes `specifier`, and the offset in it of the code that
+   * reads the binding. Set while `specifier` is still that module's own, which
+   * can give the consumer another module. Lowering reads no such link.
+   */
+  writer?: Readonly<{ id: string; pos: number }>;
 }>;
 
 /** A name that a member reads from its origin module, linked into the consumer. */

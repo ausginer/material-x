@@ -1,0 +1,21 @@
+---
+// Serializes: an `mx-tooltip` describes its button, and marks it with
+// `data-mx-described`.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tooltip</title>
+  </head>
+  <body>
+    <mx-tooltip>
+      <button type="button">Save</button>
+      <span slot="supporting-text">Saves a copy to your drive</span>
+    </mx-tooltip>
+    <script>
+      import '@ydinjs/material-x/tooltip/tooltip.js';
+    </script>
+  </body>
+</html>

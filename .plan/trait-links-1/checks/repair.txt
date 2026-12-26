@@ -1,0 +1,156 @@
+# probes/rulings-forms.ts.txt on the repaired source, on Linux, 2026-12-25. Vite 8.4.0-beta.1, rolldown 1.3.2.
+# [now] is that source. Section N ran in a process of its own. checks/rulings.txt has the readings before the repair.
+
+## A no-file imports
+[now] builtin rolldown ["b",["own"],true] | imports node:path
+[now] builtin rolldown pkg external ["b",["own"],true] | imports pkg,node:path
+[now] virtual app ["virtual",["own"],true] | imports
+[now] dep reachable by both through parents, external ["proj:1",["own"],true] | imports dep
+[now] browser field false, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #imports, rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #imports, rolldown, dep external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+## B both external and bundled reach
+[now] pkg first, pkg external, other bundled, rolldown ["v2:2",["v"],false] | imports pkg
+[now] pkg first, both bundled, rolldown ["v2:1",["v"],true] | imports
+[now] other first, pkg external, other bundled, rolldown ["v2:2",["v"],false] | imports pkg
+[now] other first, both bundled, rolldown ["v2:1",["v"],true] | imports
+[now] pkg alone, pkg external, other bundled, rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:5:6
+[now] pkg alone, both bundled, rolldown ["v2:1",["v"],true] | imports
+## D external by resolved path
+[now] own /node_modules/ rolldown ["v:1",["own"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/index.js
+[now] own /node_modules/ app ["v:1",["own"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/index.js
+[now] own fn: not relative, not absolute ["v:1",["own"],true] | imports pkg,dep
+[now] own exact strings pkg,dep ["v:1",["own"],true] | imports pkg,dep
+[now] own exact string pkg ["v:2",["own"],true] | imports pkg
+[now] own vite ssr build ["v:1",["own"],true] | imports pkg,dep
+[now] own tsdown, pkg in dependencies ["v:2",["own"],true] | imports pkg
+[now] own tsdown, both in dependencies ["v:1",["own"],true] | imports pkg,dep
+[now] list /node_modules/ rolldown ["v:1",["v"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/named.js,<dir>/node_modules/dep/helper.js
+[now] list /node_modules/ app ["v:1",["v"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/named.js,<dir>/node_modules/dep/helper.js
+[now] list fn: not relative, not absolute ["v:1",["v"],true] | imports pkg,dep/named.js,dep/helper.js
+[now] list exact strings pkg,dep ["v:2",["v"],false] | imports pkg
+[now] list exact string pkg ["v:2",["v"],false] | imports pkg
+[now] list vite ssr build ["v:1",["v"],true] | imports pkg,dep/named.js,dep/helper.js
+[now] list tsdown, pkg in dependencies ["v:2",["v"],false] | imports pkg
+[now] list tsdown, both in dependencies ["v:1",["v"],true] | imports pkg,dep/named.js,dep/helper.js
+[now] own two versions, vite ssr build BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] own two versions, /node_modules/ rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] list two versions, vite ssr build BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6
+[now] list two versions, /node_modules/ rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6
+## C dev server, module runner
+[now] own one version ["v:1",["own"],true,"v:1"] loads of helper 1 /@fs<repo>/packages/core/traits/composition.js, pkg, pkg, dep
+[now] list one version ["v:1",["v"],true,"v:1"] loads of helper 1 /@fs<repo>/packages/core/traits/composition.js, dep/named.js, dep/named.js, dep/helper.js
+[now] own two versions ["v2:2",["own"],true,"v2:2"] loads of helper 2 /@fs<repo>/packages/core/traits/composition.js, pkg, pkg, /node_modules/pkg/node_modules/dep/index.js
+[now] list two versions ["v2:2",["v"],false,"v2:2"] loads of helper 2 /@fs<repo>/packages/core/traits/composition.js, /node_modules/pkg/node_modules/dep/named.js, /node_modules/pkg/node_modules/dep/named.js, /node_modules/pkg/node_modules/dep/helper.js
+## E no file, silent
+[now] two versions, dep has only browser, dep external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] two versions, dep has only browser, both bundled ["v2:1",["own"],true] | imports
+[now]   library Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #n is node:path in pkg and own.js in the project, bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #n, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #n in pkg alone, bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #n in pkg alone, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] browser false Build failed with 1 error:
+
+[plugin trait-flattener] <probe>/gen-56b4n8/component.ts
+RolldownError: trait-flattener (trait-member): Named reads dep, which isn't an import or a module variable, at <probe>/gen-56b4n8/node_modules/pkg/index.js:11:24
+    at error (file://<repo>/node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24)
+    at TransformPluginContextImpl.
+## H client dev server, page
+[now] default | one version own first ["v:1",["own"],true,"v:1"] loads 1
+[now] default | one version own next ["v:1",["own"],true,"v:1"] loads 1
+[now] default | one version list first ["v:1",["v"],true,"v:1"] loads 1
+[now] default | one version list next ["v:1",["v"],true,"v:1"] loads 1
+[now] default | two versions own first ["v2:1",["own"],true,"v2:1"] loads 1
+[now] default | two versions own next ["v2:1",["own"],true,"v2:1"] loads 1
+[now] default | two versions list first ["v2:1",["v"],true,"v2:1"] loads 1
+[now] default | two versions list next ["v2:1",["v"],true,"v2:1"] loads 1
+[now] exclude pkg | one version own first ["v:1",["own"],true,"v:1"] loads 1
+[now] exclude pkg | one version own next ["v:1",["own"],true,"v:1"] loads 1
+[now] exclude pkg | one version list first ["v:1",["v"],true,"v:1"] loads 1
+[now] exclude pkg | one version list next ["v:1",["v"],true,"v:1"] loads 1
+[now] exclude pkg | two versions own first ["v2:1",["own"],true,"v2:1"] loads 1
+[now] exclude pkg | two versions own next ["v2:1",["own"],true,"v2:1"] loads 1
+[now] exclude pkg | two versions list first ["v2:1",["v"],true,"v2:1"] loads 1
+[now] exclude pkg | two versions list next ["v2:1",["v"],true,"v2:1"] loads 1
+[now] exclude dep | one version own first ["v:1",["own"],true,"v:1"] loads 1
+[now] exclude dep | one version own next ["v:1",["own"],true,"v:1"] loads 1
+[now] exclude dep | one version list first ["v:1",["v"],true,"v:1"] loads 1
+[now] exclude dep | one version list next ["v:1",["v"],true,"v:1"] loads 1
+[now] exclude dep | two versions own first ["v2:1",["own"],true,"v2:1"] loads 1
+[now] exclude dep | two versions own next ["v2:1",["own"],true,"v2:1"] loads 1
+[now] exclude dep | two versions list first ["v2:1",["v"],true,"v2:1"] loads 1
+[now] exclude dep | two versions list next ["v2:1",["v"],true,"v2:1"] loads 1
+[now] exclude both | one version own first ["v:1",["own"],true,"v:1"] loads 1
+[now] exclude both | one version own next ["v:1",["own"],true,"v:1"] loads 1
+[now] exclude both | one version list first ["v:1",["v"],true,"v:1"] loads 1
+[now] exclude both | one version list next ["v:1",["v"],true,"v:1"] loads 1
+[now] exclude both | two versions own first ["v2:1",["own"],true,"v2:1"] loads 1
+[now] exclude both | two versions own next ["v2:1",["own"],true,"v2:1"] loads 1
+[now] exclude both | two versions list first ["v2:1",["v"],true,"v2:1"] loads 1
+[now] exclude both | two versions list next ["v2:1",["v"],true,"v2:1"] loads 1
+## I module runner, noExternal
+[now] own noExternal ["pkg"] ["v:1",["own"],true,"v:1"]
+[now] own noExternal ["pkg","dep"] ["v:1",["own"],true,"v:1"]
+[now] own noExternal true ["v:1",["own"],true,"v:1"]
+[now] list noExternal ["pkg"] ["v:1",["v"],true,"v:1"]
+[now] list noExternal ["pkg","dep"] ["v:1",["v"],true,"v:1"]
+[now] list noExternal true ["v:1",["v"],true,"v:1"]
+## J two packages, one relative specifier
+[now] bundled, no helper in exports ["pa","pb"] | imports
+## F vitest
+[now] vitest own one version RESULT ["v:1",["own"],true,"v:1"]
+[now] vitest list one version RESULT ["v:1",["v"],true,"v:1"]
+[now] vitest own two versions RESULT ["v2:1",["own"],true,"v2:1"]
+[now] vitest list two versions RESULT ["v2:1",["v"],true,"v2:1"]
+## G installed core, module runner
+[now] @ydinjs/core/traits/composition.js, @ydinjs/core/traits/disableable.js, @ydinjs/core/traits/disableable.js, @ydinjs/core/attribute.js, @ydinjs/core/attribute.js
+## K own traits, both reach, order
+[now] pkg first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] pkg first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] pkg first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] other first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] other first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] other first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] two components, pkg first, pkg external, other bundled, rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] two components, pkg first, pkg external, other bundled, rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] two components, pkg first, pkg external, other bundled, rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] two components, other first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] two components, other first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+[now] two components, other first, pkg external, other bundled, rolldown ["v2:2",["own"],true] | imports pkg
+## L module runner, optimizeDeps.include and out of reach
+[now] own, include ["v:1",["own"],true,"v:1"] loads 1 pkg, pkg, dep
+[now] list, include ["v:1",["v"],true,"v:1"] loads 1 dep/named.js, dep/named.js, dep/helper.js
+[now] list, one version, discovery on ["v:1",["v"],true,"v:1"] loads 1 dep/named.js, dep/named.js, dep/helper.js
+[now] spread, one version ["v:1",["v"],true,"v:1"] loads 1 dep/named.js, dep/named.js, dep/helper.js
+[now] spread, one version, helper not in exports ["v:2",["v"],true,"v:2"] loads 2 dep/named.js, dep/named.js, /node_modules/dep/helper.js
+[now] own, out of reach ["v2:2",["own"],true,"v2:2"] loads 2 pkg, pkg, /node_modules/.store/dep@2/node_modules/dep/index.js
+[now] list, out of reach ["v2:2",["v"],false,"v2:2"] loads 2 /node_modules/.store/dep@2/node_modules/dep/named.js, /node_modules/.store/dep@2/node_modules/dep/named.js, /node_modules/.store/dep@2/node_modules/dep/helper.js
+[now] list, out of reach, noExternal true ["v2:1",["v"],true,"v2:1"] loads 1 /node_modules/.store/dep@2/node_modules/dep/named.js, /node_modules/.store/dep@2/node_modules/dep/named.js, /node_modules/.store/dep@2/node_modules/dep/helper.js
+[now] list, two versions, noExternal both ["v2:1",["v"],true,"v2:1"] loads 1 /node_modules/pkg/node_modules/dep/named.js, /node_modules/pkg/node_modules/dep/named.js, /node_modules/pkg/node_modules/dep/helper.js
+## M own imports of the component package, browser false
+[now] #n in the component package itself, rolldown ["b",["own"],true] | imports #n
+[now] browser false, default import, app ; pkg gets an empty object BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] #n in pkg alone, vite ssr build BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[now] one version, dep has only browser, dep external RUN FAIL Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in <dir>/node_modules/dep/package.json imported from <dir>/out/main.js | imports dep
+## N browser field and names of imports
+[now] browser fs false, app ["undefined",["own"],true] | imports
+[now] fs with no browser field, app ["undefined",["own"],true] | imports
+[now] fs, vite ssr build ["function",["own"],true] | imports pkg,fs
+
+# The optimizer's entry against the path in the module runner, when no specifier gives the file: a trait of dep that pkg's list names.
+# The method, the static and instanceof, and how often the process evaluated dep's function.
+# "discovery" is ssr.optimizeDeps.noDiscovery: false, "noExternal" is ssr.noExternal: true, and "include" is ssr.optimizeDeps.include.
+# setting | the project has | start | with the entry | with the path
+discovery | its own version | first | ["v2",["v2"],false] 2 | ["v2",["v2"],false] 2
+discovery | its own version | next | ["v2",["v2"],false] 1 | ["v2",["v2"],false] 1
+discovery+noExternal | its own version | first | ERR There is a new version of the pre-bundle for , a page reload is going to ask for it. 2 | ["v2",["v2"],false] 2
+discovery+noExternal | its own version | next | ["v2",["v2"],true] 1 | ["v2",["v2"],false] 2
+include pkg + noExternal | its own version | first | ["v2",["v2"],false] 2 | ["v2",["v2"],false] 2
+include pkg + noExternal | its own version | next | ["v2",["v2"],false] 2 | ["v2",["v2"],false] 2
+discovery | no dep | first | ["v2",["v2"],false] 2 | ["v2",["v2"],false] 2
+discovery | no dep | next | ["v2",["v2"],false] 1 | ["v2",["v2"],false] 1
+discovery+noExternal | no dep | first | ERR There is a new version of the pre-bundle for , a page reload is going to ask for it. 2 | ["v2",["v2"],false] 2
+discovery+noExternal | no dep | next | ["v2",["v2"],true] 1 | ["v2",["v2"],false] 2
+include pkg + noExternal | no dep | first | ["v2",["v2"],false] 2 | ["v2",["v2"],false] 2
+include pkg + noExternal | no dep | next | ["v2",["v2"],false] 2 | ["v2",["v2"],false] 2

@@ -50,11 +50,13 @@ export function useResultsKeyboard(
   });
 
   // ArrowDown in the field doesn't come from an item, so the view moves
-  // focus to the first item itself, which makes it the tab stop.
+  // focus to the first item itself, which makes it the tab stop. During a
+  // composition, the key chooses among the input method's candidates.
   field.addEventListener('keydown', (event) => {
     if (
       event.key !== 'ArrowDown' ||
       event.defaultPrevented ||
+      event.isComposing ||
       event.altKey ||
       event.ctrlKey ||
       event.metaKey ||

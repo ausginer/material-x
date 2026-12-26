@@ -1,0 +1,27 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const [root, name] = process.argv.slice(2);
+const keys = 'packages/material-x/src/search/hooks/useResultsKeyboard.ts';
+const view = 'packages/material-x/src/search/search-view.ts';
+const sub = (file, from, to) => {
+  const path = root + '/' + file;
+  const text = readFileSync(path, 'utf8');
+  const count = text.split(from).length - 1;
+  if (count !== 1) throw new Error(name + ': ' + count + ' matches');
+  writeFileSync(path, text.replace(from, () => to));
+};
+const COMPOSING = '      event.isComposing ||\n';
+const TARGET = 'if (target === this.#dialog) {';
+const CLOSE = "    this.#dialog.addEventListener('close', ({ target }) => {";
+const M = {
+  head: () => {},
+  base: () => { for (const f of [keys, view]) writeFileSync(root + '/' + f, execFileSync('git', ['-C', root, 'show', '4e6cd36db:' + f])); },
+  'no-composing': () => sub(keys, COMPOSING, ''),
+  'composing-prevents': () => sub(keys, "  field.addEventListener('keydown', (event) => {\n", "  field.addEventListener('keydown', (event) => {\n    if (event.isComposing && event.key === 'ArrowDown') event.preventDefault();\n"),
+  'code-229-only': () => sub(keys, COMPOSING, '      event.keyCode === 229 ||\n'),
+  'any-target': () => sub(view, TARGET, 'if (target) {'),
+  'closed-instead-of-target': () => sub(view, TARGET, 'if (target && !this.#dialog.open) {'),
+  'never-close': () => sub(view, TARGET, 'if (target === this) {'),
+  'fires-cancel': () => sub(view, CLOSE, "    this.#dialog.addEventListener('cancel', () => { this.dispatchEvent(new Event('cancel')); });\n" + CLOSE),
+};
+M[name]();

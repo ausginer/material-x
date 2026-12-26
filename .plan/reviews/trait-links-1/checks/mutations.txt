@@ -1,0 +1,127 @@
+# One change of packages/vite-traits-plugin/src at b2b2df714 at a time, and the plugin's whole suite of 1053 rows, in Node on Linux.
+# The x1121 ones are on the merge of b2b2df714 and f3e8de1c3 (#1121), 1086 rows. Up to three lines of failing rows are listed.
+
+all_members | Tests  2 failed | 1051 passed (1053)
+    src/plugin.ts: "const taken = await Promise.all(" -> "await Promise.all(traits.map((trait) => reachImports(r, trait)));\n  const taken = await Promise.all("
+      × should be no entry of the optimizer when the component has its own member in place of the one that reads it
+      × should fail no library build when the component has its own member in place of the one that reads it
+      FAIL  |node| tests/trait-links.node.test.ts:533 > a module that a trait of a package reads (#1003) > should be no entry of the optimizer when the component has its own member in place of the one that reads it
+served_asks_host | Tests  1 failed | 1052 passed (1053)
+    src/plugin.ts: "if (isServed(context)) {" -> "if (isServed(context) && id === '') {"
+      × should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
+      FAIL  |node| tests/trait-links.node.test.ts:556 > a module that a trait of a package reads (#1003) > should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
+no_outside | Tests  24 failed | 1029 passed (1053)
+    src/plugin.ts: "external.has(id) || outside.get(id) === true" -> "external.has(id)"
+      × should fail with trait-unresolved with Vite's library build when the library leaves pkg external and has its own version
+      × should fail with trait-unresolved with Vite's library build when the library leaves pkg external and has its own version
+      × should fail with trait-unresolved with Vite's library build when the library leaves pkg external and has its own version
+importer_in_build_doesnt_count | Tests  2 failed | 1051 passed (1053)
+    src/plugin.ts: "isExternal(importer) && outside.get(onDisk) !== false" -> "isExternal(importer) || outside.get(onDisk) === true"
+      × should not keep the component from a module of a trait that it also names itself, in the list [...List, typeof Named]
+      × should not keep the component from a module of a trait that it also names itself, in the list [typeof Named, ...List]
+      FAIL  |node| tests/trait-links.node.test.ts:609 > a specifier that pkg writes (#1003) > should not keep the component from a module of a trait that it also names itself, in the list [...List, typeof Named]
+external_bundled_by_spec | Tests  1 failed | 1052 passed (1053)
+    src/plugin.ts: "? Boolean(resolved?.external)" -> "? true"
+      × should fail with trait-unresolved for a listed trait whose module the build doesn't leave out
+      FAIL  |node| tests/external.node.test.ts:452 > a package that a build leaves external in part (#995) > should fail with trait-unresolved for a listed trait whose module the build doesn't leave out
+candidate_not_compared | Tests  89 failed | 964 passed (1053)
+    src/composition/trait-class.ts: "if (candidate && (await r.loader.gives(candidate, id, r.consumerId))) {" -> "if (candidate) {"
+      × should be bundled with Vite's application build when the project has its own version
+      × should be bundled with Vite's application build when the project has no dep
+      × should be bundled with Vite's application build when the project has pkg's version
+candidate_never | Tests  4 failed | 1016 passed | 33 skipped (1053)
+    src/composition/trait-class.ts: "if (candidate && (await" -> "if (id === '' && candidate && (await"
+      × should be written as it is with Vite's build when it gives the component the same module
+      × should be written as it is with rolldown when it gives the component the same module
+      × should be written as it is with tsdown when it gives the component the same module
+path_for_external | Tests  90 failed | 963 passed (1053)
+    src/composition/trait-class.ts: "return r.loader.isExternal(id)" -> "return id === ''"
+      × should be imported by its name for a listed trait that its own import map names
+      × should be imported by its name for a listed trait that its own import map names
+      × should be imported by its name for a listed trait that its own import map names
+listed_kept | Tests  49 failed | 1004 passed (1053)
+    src/composition/trait-class.ts: "if (named && importer === r.consumerId) {" -> "if (named) {"
+      × should be imported by its name for a listed trait that its own import map names
+      × should be imported by its name for a listed trait that its own import map names
+      × should be imported by its name for a listed trait that its own import map names
+no_entry | Tests  22 failed | 1031 passed (1053)
+    src/composition/trait-class.ts: "const bundled = query ? null : r.loader.bundledSpecifier(id);" -> "const bundled = null as string | null;"
+      × should be no entry of the optimizer when the component has its own member in place of the one that reads it
+      × should be of the version that pkg gets, in its one instance, on both starts of the dev server when the project has its own version
+      × should be of the version that pkg gets, in its one instance, on both starts of the dev server when the project has its own version
+entry_for_query | Tests  1 failed | 1052 passed (1053)
+    src/composition/trait-class.ts: "query ? null : r.loader" -> "r.loader"
+      × should be served from the file that pkg gets
+      FAIL  |node| tests/trait-links.node.test.ts:673 > an import with a query in a trait of pkg (#1003) > should be served from the file that pkg gets
+no_query_on_path | Tests  2 failed | 1051 passed (1053)
+    src/composition/trait-class.ts: ": pathSpecifier(r, id) + query;" -> ": pathSpecifier(r, id);"
+      × should be served from the file that pkg gets
+      × should give the component the text that pkg gets in Vite's application build
+      FAIL  |node| tests/trait-links.node.test.ts:663 > an import with a query in a trait of pkg (#1003) > should give the component the text that pkg gets in Vite's application build
+no_query_same_package | Tests  1053 passed (1053)
+    src/composition/trait-class.ts: "return pathSpecifier(r, id) + query;" -> "return pathSpecifier(r, id);"
+no_installed_compare | Tests  37 failed | 1016 passed (1053)
+    src/plugin.ts: "if (external.has(id) && installed(specifier, importer) !== id) {" -> "if (id === '') {"
+      × should be imported by the subpath that exports gives a listed trait's module
+      × should be imported by the subpath that exports gives a listed trait's module
+      × should be imported by the subpath that exports gives a listed trait's module
+rethrow | Tests  5 failed | 1048 passed (1053)
+    src/plugin.ts: "// Vite throws for a subpath that `exports` doesn't name.\n      return false;" -> "throw new Error('mutant');"
+      × should be bundled with Vite's application build when the project has its own version
+      × should be bundled with Vite's application build when the project has pkg's version
+      × should be bundled with Vite's library build when the project has its own version
+served_no_nm_test | Tests  1 failed | 1052 passed (1053)
+    src/plugin.ts: "!/[\\\\/]node_modules[\\\\/]/u.test(id) &&" -> ""
+      × should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
+      FAIL  |node| tests/trait-links.node.test.ts:556 > a module that a trait of a package reads (#1003) > should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
+served_never | Tests  1 failed | 1052 passed (1053)
+    src/plugin.ts: "(await bundledFile(specifier, importer)) === id\n      );" -> "id === ''\n      );"
+      × should compose core's Nameable, whose module reads another of core's
+      FAIL  |node| tests/hosts.node.test.ts:86 > a component whose parts are in other files, with Vite's dev server (#976) > should compose core's Nameable, whose module reads another of core's
+no_ext_relative | Tests  38 failed | 1015 passed (1053)
+    src/plugin.ts: "external.add(onDisk);" -> "void 0;"
+      × should be imported by its name for a listed trait that its own import map names
+      × should be imported by its name for a listed trait that its own import map names
+      × should be imported by its name for a listed trait that its own import map names
+null_id_fails | Tests  1053 passed (1053)
+    src/composition/trait-class.ts: "return isRelative ? null : specifier;" -> "return null;"
+no_specifier_bundled | Tests  1053 passed (1053)
+    src/plugin.ts: "addSpecifier(onDisk, specifier);" -> ""
+no_writer_in_error | Tests  36 failed | 1017 passed (1053)
+    src/composition/trait-class.ts: "imported from ${specifier} by ${importer}, is in" -> "is in"
+      × should fail with trait-unresolved with Vite's library build when the library leaves dep external and has its own version
+      × should fail with trait-unresolved with Vite's library build when the library leaves dep external and has its own version
+      × should fail with trait-unresolved with Vite's library build when the library leaves dep external and has its own version
+cache_by_specifier | Tests  1053 passed (1053)
+    src/composition/trait-class.ts: "const key = `${writer}\\0${specifier}`;" -> "const key = specifier;"
+no_same_package | Tests  8 failed | 1045 passed (1053)
+    src/composition/trait-class.ts: "if (r.consumerId.startsWith(id.slice(0, dir.length + 1))) {" -> "if (id === '') {"
+      × should be imported from dep, with no copy of its modules, with Vite's library build when the library leaves dep external and has pkg's version
+      × should be imported from dep, with no copy of its modules, with Vite's library build when the library leaves dep external and has pkg's version
+      × should be imported from dep, with no copy of its modules, with Vite's library build when the library leaves dep external and has pkg's version
+no_fields | Tests  1030 passed | 23 skipped (1053)
+    src/composition/trait-class.ts: "fields: await Promise.all(trait.fields.map(reach))," -> "fields: trait.fields,"
+      FAIL  |node| tests/state.node.test.ts:49 > a trait with private members and a constructor
+no_ctor | Tests  1030 passed | 23 skipped (1053)
+    src/composition/trait-class.ts: "trait.constructorBody && (await reach(trait.constructorBody))," -> "trait.constructorBody,"
+      FAIL  |node| tests/state.node.test.ts:49 > a trait with private members and a constructor
+x1121_M1 | Tests  40 failed | 1046 passed (1086)
+    src/composition/annotation.ts: "origin = { specifier: rawSpecifier, importer: scope.file };" -> "origin = { specifier: rawSpecifier, importer: scope.moduleId };"
+      × should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)
+      × should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)
+      × should fail with trait-unresolved with Vite's library build when the library leaves dep external and has its own version
+x1121_V7 | Tests  3 failed | 1083 passed (1086)
+    src/composition/declarations.ts: "importer: scope.file," -> "importer: scope.moduleId,"
+      × should give a component both traits when only the manifest's types field gives the declarations, and one names the other in a list alias (#1107)
+      × should give a component both traits when only the manifest's types field gives the declarations, and one names the other in a list alias (#1107)
+      × should typecheck a component that composes both traits and declares its own #x
+x1121_cond | Tests  6 failed | 1080 passed (1086)
+    src/composition/declarations.ts: "new Set(['types', 'import', 'default'])" -> "new Set(['types', 'import', 'default', 'node', 'require'])"
+      × should give the kind of a base's static with types after default, and other types for node first (#1032)
+      × should give the kind of a base's static with types after default, and other types for node first (#1032)
+      × should give the kind of a base's static with types after default, and other types for node first (#1032)
+x1121_V3 | Tests  3 failed | 1083 passed (1086)
+    src/types-resolver.ts: "conditionNames: ['types', 'import']," -> "conditionNames: ['types', 'import', 'require'],"
+      × should give the kind of a base's static with types and default, and other types for require first (#1032)
+      × should give the kind of a base's static with types and default, and other types for require first (#1032)
+      × should give the kind of a base's static with types and default, and other types for require first (#1032)

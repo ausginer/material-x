@@ -16,14 +16,17 @@ type IconButtonTooltipProps = Readonly<{
   label: string;
 }>;
 
-/** An icon button with a plain tooltip that repeats its label. */
+/**
+ * An icon button with a plain tooltip that repeats its label. The empty
+ * `aria-describedby` keeps a screen reader from reading the label twice.
+ */
 function IconButtonTooltip({
   icon,
   label,
 }: IconButtonTooltipProps): JSX.Element {
   return (
     <mx-tooltip>
-      <mx-icon-button color="standard" aria-label={label}>
+      <mx-icon-button color="standard" aria-label={label} aria-describedby="">
         <mx-icon>{icon}</mx-icon>
       </mx-icon-button>
       <span slot="supporting-text">{label}</span>
@@ -66,7 +69,11 @@ export const BelowAnAppBar = (): JSX.Element => (
     <mx-top-app-bar>
       <h1>Inbox</h1>
       <mx-tooltip slot="trail" className="below">
-        <mx-icon-button color="standard" aria-label="Search">
+        <mx-icon-button
+          color="standard"
+          aria-label="Search"
+          aria-describedby=""
+        >
           <mx-icon>search</mx-icon>
         </mx-icon-button>
         <span slot="supporting-text">Search</span>
@@ -86,7 +93,11 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   render: ({ text }) => (
     <div style={{ paddingBlockStart: '72px' }}>
       <mx-tooltip>
-        <mx-icon-button color="standard" aria-label="Settings">
+        <mx-icon-button
+          color="standard"
+          aria-label="Settings"
+          aria-describedby=""
+        >
           <mx-icon>settings</mx-icon>
         </mx-icon-button>
         <span slot="supporting-text">{text}</span>

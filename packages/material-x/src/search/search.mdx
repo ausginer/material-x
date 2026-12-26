@@ -63,7 +63,9 @@ export const resultsSnippet = `view.addEventListener('input', () => {
   status.textContent = \`\${results.length} results\`;
 });
 view.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') {
+  // An Enter that confirms an input method's word executes no search. Safari
+  // marks it only with the key code 229, and not with \`isComposing\`.
+  if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {
     // Execute the search, such as by following the first result.
   }
 });`;
