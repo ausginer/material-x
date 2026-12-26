@@ -1,0 +1,88 @@
+import { afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { createView } from '../search/search.fixtures.ts';
+import { createDialog } from './dialog.fixtures.ts';
+
+// Reads whether an open mx-dialog, or mx-search-view, that a page moves is drawn after it has closed, and for how long: its
+// boxes, whether the exit runs, and its events, when the page's call has returned, in the next frame, and later.
+// Run as a file of packages/material-x/tests/dialog/, with a repair that closes the dialog at the disconnection, such as
+// closes-when-not-modal-2.patch.txt. It asserts nothing.
+const lines: string[] = [];
+const frame = () => new Promise((resolve) => { requestAnimationFrame(resolve); });
+const wait = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+type Move = (element: Element, to: Element) => void;
+// An element of the page that reads the layout when it is disconnected, before the callbacks of what is in it.
+customElements.define('x-reads-layout', class extends HTMLElement {
+  disconnectedCallback() { this.getBoundingClientRect(); }
+});
+
+const MOVES: Record<string, Move> = {
+  'close(), not moved': (e) => { (e as HTMLElementTagNameMap['mx-dialog']).close(); },
+  'removed and put back': (e) => {
+    const parent = e.parentElement!;
+    e.remove();
+    parent.append(e);
+  },
+  'appended elsewhere': (e, to) => { to.append(e); },
+  'its parent appended': (e, to) => { to.append(e.parentElement!); },
+  'in an element that reads the layout, appended': (e, to) => { to.append(e.closest('x-reads-layout')!); },
+  'moveBefore()': (e, to) => {
+    (to as unknown as { moveBefore: (n: Node, c: null) => void }).moveBefore(e, null);
+  },
+};
+const KINDS = ['dialog, basic', 'dialog, full-screen', 'search view, full-screen', 'search view, docked'] as const;
+
+afterEach(async () => {
+  document.body.replaceChildren();
+  await commands.writeFile('./zz-closing-motion-' + server.browser + '.txt', lines.join('\n') + '\n');
+});
+
+async function create(kind: (typeof KINDS)[number]) {
+  if (kind.startsWith('dialog')) {
+    const { host, dialog } = await createDialog(kind === 'dialog, basic' ? {} : { layout: 'full-screen' });
+    return { host, dialog };
+  }
+  const { view, dialog } = await createView(kind === 'search view, docked' ? { layout: 'docked' } : {});
+  return { host: view, dialog };
+}
+
+for (const kind of KINDS) {
+  for (const [label, move] of Object.entries(MOVES)) {
+    it(kind + ' ' + label, async () => {
+      if (label === 'moveBefore()' && !('moveBefore' in Element.prototype)) {
+        lines.push([kind, label, 'no moveBefore()'].join(' | '));
+        return;
+      }
+      const { host, dialog } = await create(kind);
+      const from = document.createElement(label.startsWith('in an element') ? 'x-reads-layout' : 'div');
+      const to = document.createElement('div');
+      document.body.append(from, to);
+      from.append(host);
+      const events: string[] = [];
+      for (const type of ['cancel', 'close']) host.addEventListener(type, () => { events.push(type); });
+      host.showModal();
+      await wait(600); // past the entry's motion
+      const read = () => [
+        dialog.open ? 'open' : 'closed',
+        dialog.matches(':modal') ? 'modal' : 'not modal',
+        dialog.getClientRects().length > 0 ? 'has a box' : 'no box',
+        'position ' + getComputedStyle(dialog).position + ', opacity ' + Number(getComputedStyle(dialog).opacity).toFixed(2),
+        dialog.getAnimations({ subtree: true }).length + ' animations',
+        '[' + events.join(', ') + ']',
+      ].join(', ');
+      move(host, to);
+      const say = (when: string) => { lines.push([kind, label, when, read()].join(' | ')); };
+      say('at the return');
+      await frame();
+      say('next frame');
+      await wait(50);
+      say('50 ms later');
+      await wait(350);
+      say('400 ms later');
+      host.showModal();
+      await wait(600);
+      say('showModal() again');
+    });
+  }
+}

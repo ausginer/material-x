@@ -1,0 +1,78 @@
+Whether an element that a page moves is drawn after it has closed, by probes/closing-motion.browser.test.ts.txt, on this
+branch with main at 46b437bc2 merged into it, which has the search view's motion (#1102). By the architect on 2026-12-26,
+in Playwright's Chromium 158, Firefox 159 and WebKit 27.2, one engine at a time. The probe reads at the return of the
+page's call, in the next frame, and 50 and 400 ms later.
+
+A: the hook closes the dialog at the disconnection when it isn't modal any more, and does nothing else, which is the patch
+   of 2026-12-23 as a hook.
+B: A, and the search view reads its box in `beforetoggle` only while its dialog is modal.
+C: A, and the hook ends the animations of the dialog's subtree after the close, probes/closes-when-not-modal-2.patch.txt.
+
+Firefox and WebKit, with each of A, B and C: every moved element has no box at every reading.
+Chromium, C: every moved element has no box at every reading.
+With each of them, moveBefore() leaves the element open and modal in Chromium, and closes it in Firefox. WebKit has none.
+After every move, showModal() opens the element as a modal one.
+
+Chromium, A: the readings that have a box
+  dialog, basic | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, []
+  dialog, basic | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  dialog, basic | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  dialog, full-screen | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, []
+  dialog, full-screen | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  dialog, full-screen | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  search view, full-screen | appended elsewhere | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, []
+  search view, full-screen | appended elsewhere | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, full-screen | appended elsewhere | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, full-screen | its parent appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, []
+  search view, full-screen | its parent appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, full-screen | its parent appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, full-screen | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, []
+  search view, full-screen | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, full-screen | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, docked | appended elsewhere | at the return | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, []
+  search view, docked | appended elsewhere | next frame | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+  search view, docked | appended elsewhere | 50 ms later | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+  search view, docked | its parent appended | at the return | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, []
+  search view, docked | its parent appended | next frame | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+  search view, docked | its parent appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+  search view, docked | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, []
+  search view, docked | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+  search view, docked | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+
+Chromium, B: the readings that have a box
+  dialog, basic | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, []
+  dialog, basic | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  dialog, basic | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  dialog, full-screen | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, []
+  dialog, full-screen | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  dialog, full-screen | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 1 animations, [close]
+  search view, full-screen | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, []
+  search view, full-screen | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, full-screen | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 0.00, 2 animations, [close]
+  search view, docked | in an element that reads the layout, appended | at the return | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, []
+  search view, docked | in an element that reads the layout, appended | next frame | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+  search view, docked | in an element that reads the layout, appended | 50 ms later | closed, not modal, has a box, position absolute, opacity 1.00, 3 animations, [close]
+
+Chromium, an ordinary close(), for comparison
+  dialog, basic | close(), not moved | at the return | closed, not modal, has a box, position fixed, opacity 1.00, 4 animations, []
+  dialog, basic | close(), not moved | next frame | closed, not modal, has a box, position fixed, opacity 1.00, 4 animations, [close]
+  dialog, basic | close(), not moved | 50 ms later | closed, not modal, has a box, position fixed, opacity 0.39, 4 animations, [close]
+  dialog, basic | close(), not moved | 400 ms later | closed, not modal, no box, position absolute, opacity 0.00, 0 animations, [close]
+  dialog, full-screen | close(), not moved | at the return | closed, not modal, has a box, position fixed, opacity 1.00, 4 animations, []
+  dialog, full-screen | close(), not moved | next frame | closed, not modal, has a box, position fixed, opacity 1.00, 4 animations, [close]
+  dialog, full-screen | close(), not moved | 50 ms later | closed, not modal, has a box, position fixed, opacity 0.19, 4 animations, [close]
+  dialog, full-screen | close(), not moved | 400 ms later | closed, not modal, no box, position absolute, opacity 0.00, 0 animations, [close]
+  search view, full-screen | close(), not moved | at the return | closed, not modal, has a box, position fixed, opacity 1.00, 4 animations, []
+  search view, full-screen | close(), not moved | next frame | closed, not modal, has a box, position fixed, opacity 1.00, 4 animations, [close]
+  search view, full-screen | close(), not moved | 50 ms later | closed, not modal, has a box, position fixed, opacity 0.19, 4 animations, [close]
+  search view, full-screen | close(), not moved | 400 ms later | closed, not modal, no box, position absolute, opacity 0.00, 0 animations, [close]
+  search view, docked | close(), not moved | at the return | closed, not modal, has a box, position fixed, opacity 1.00, 6 animations, []
+  search view, docked | close(), not moved | next frame | closed, not modal, has a box, position fixed, opacity 1.00, 6 animations, [close]
+  search view, docked | close(), not moved | 50 ms later | closed, not modal, has a box, position fixed, opacity 1.00, 6 animations, [close]
+  search view, docked | close(), not moved | 400 ms later | closed, not modal, no box, position absolute, opacity 1.00, 0 animations, [close]
+
+With C, on the same tree:
+- probes/moved-while-open.browser.test.ts.txt reads the same as closes-when-not-modal.txt in the three engines, but for 14
+  readings in Chromium, 100 ms after an Escape or a close() of the search view: the view is still drawn, by its exit.
+- tests/dialog and tests/search in the project "browser", in Chromium: 242 rows pass, and 4 are skipped by their own
+  conditions.
