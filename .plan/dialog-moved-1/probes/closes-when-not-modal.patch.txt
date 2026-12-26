@@ -1,0 +1,46 @@
+diff --git a/packages/material-x/src/dialog/dialog.ts b/packages/material-x/src/dialog/dialog.ts
+index 6a0591b55..219db78ae 100644
+--- a/packages/material-x/src/dialog/dialog.ts
++++ b/packages/material-x/src/dialog/dialog.ts
+@@ -11,6 +11,7 @@ import {
+ } from '@ydinjs/core/controllers/useAttributes.js';
+ import {
+   ControlledElement,
++  use,
+   internals,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+@@ -188,6 +189,14 @@ export default class Dialog extends DialogConstructor {
+       this.dispatchEvent(new Event('close'));
+     });
+ 
++    use(this, {
++      disconnected() {
++        if (!dialog.matches(':modal')) {
++          dialog.close();
++        }
++      },
++    });
++
+     // The full-screen header takes its on-scroll colour while the content is
+     // scrolled from its start. Each opening reads the position again, because
+     // a closed dialog's content fires no `scroll`.
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index 4f1511bfb..006128c16 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -290,6 +290,14 @@ export default class SearchView extends SearchViewConstructor {
+       }
+     });
+ 
++    use(this, {
++      disconnected() {
++        if (!dialog.matches(':modal')) {
++          dialog.close();
++        }
++      },
++    });
++
+     // A dialog's `close` isn't composed, so the host fires its own.
+     dialog.addEventListener('close', () => {
+       this.dispatchEvent(new Event('close'));

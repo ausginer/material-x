@@ -1,0 +1,18 @@
+import { expect, it } from 'vitest';
+import '../../src/text-field/text-field.ts';
+
+// It fails by design, so that the reading is in the output.
+it('native', () => {
+  const input = document.createElement('input');
+  const proto = 'enterKeyHint' in HTMLElement.prototype;
+  const before = String(input.enterKeyHint);
+  input.setAttribute('enterkeyhint', 'done');
+  const reflected = String(input.enterKeyHint);
+  input.enterKeyHint = 'send';
+  const native = input.getAttribute('enterkeyhint');
+  const field = document.createElement('mx-text-field');
+  document.body.append(field);
+  field.setAttribute('enterkeyhint', 'go');
+  const attr = field.shadowRoot!.querySelector('.input')!.getAttribute('enterkeyhint');
+  expect(JSON.stringify({ proto, before, reflected, native, attr })).toBe('');
+});

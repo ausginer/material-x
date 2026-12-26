@@ -1,0 +1,311 @@
+The readings of moved-while-open.txt again, by the same probe, with
+probes/closes-when-not-modal.patch.txt applied: each element closes its dialog
+when it is disconnected and the dialog isn't modal any more. By the architect on
+2026-12-23, at a002f7606, whose source is ef56f995a's, in Playwright's Chromium
+158, Firefox 159 and WebKit 27.2, one engine at a time.
+
+With the patch, tests/dialog and tests/search pass in Chromium in the project
+"browser": 201 rows, and 1 skipped by its own condition.
+
+dialog, basic | none | page
+    all three: takes focus false, a real click reaches it false
+dialog, basic | none | after
+    all three: open true, modal, drawn, focus action 0, events []
+dialog, basic | none | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events []
+dialog, basic | none | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus opener, events [cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus opener, events [cancel, close]
+dialog, basic | none | close()
+    Chromium: open false, not modal, drawn, focus opener, events [close]
+    Firefox, WebKit: open false, not modal, not drawn, focus opener, events [close]
+dialog, basic | none | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, basic | removed and put back | page
+    all three: takes focus true, a real click reaches it true
+dialog, basic | removed and put back | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | removed and put back | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events [close]
+dialog, basic | removed and put back | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus body, events [close, cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus body, events [close, cancel, close]
+dialog, basic | removed and put back | close()
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | removed and put back | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, basic | appended elsewhere | page
+    all three: takes focus true, a real click reaches it true
+dialog, basic | appended elsewhere | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | appended elsewhere | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events [close]
+dialog, basic | appended elsewhere | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus body, events [close, cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus body, events [close, cancel, close]
+dialog, basic | appended elsewhere | close()
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | appended elsewhere | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, basic | its parent appended | page
+    all three: takes focus true, a real click reaches it true
+dialog, basic | its parent appended | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | its parent appended | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events [close]
+dialog, basic | its parent appended | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus body, events [close, cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus body, events [close, cancel, close]
+dialog, basic | its parent appended | close()
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | its parent appended | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, basic | moveBefore() | page
+    Chromium: takes focus false, a real click reaches it false
+    Firefox: takes focus true, a real click reaches it true
+    WebKit: no moveBefore()
+dialog, basic | moveBefore() | after
+    Chromium: open true, modal, drawn, focus action 0, events []
+    Firefox: open false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+dialog, basic | moveBefore() | showModal()
+    Chromium: no error, open true, modal, drawn, focus action 0, events []
+    Firefox: no error, open true, modal, drawn, focus action 0, events [close]
+    WebKit: no moveBefore()
+dialog, basic | moveBefore() | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus opener, events [cancel, close]
+    Firefox: open false, not modal, not drawn, focus opener, events [close, cancel, close]
+    WebKit: no moveBefore()
+dialog, basic | moveBefore() | close()
+    Chromium: open false, not modal, drawn, focus opener, events [close]
+    Firefox: open false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+dialog, basic | moveBefore() | close(), showModal()
+    Chromium: open true, modal, drawn, focus action 0, events [close]
+    Firefox: open true, modal, drawn, focus action 0, events [close]
+    WebKit: no moveBefore()
+dialog, full-screen | none | page
+    all three: takes focus false, a real click reaches it false
+dialog, full-screen | none | after
+    all three: open true, modal, drawn, focus action 0, events []
+dialog, full-screen | none | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events []
+dialog, full-screen | none | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus opener, events [cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus opener, events [cancel, close]
+dialog, full-screen | none | close()
+    Chromium: open false, not modal, drawn, focus opener, events [close]
+    Firefox, WebKit: open false, not modal, not drawn, focus opener, events [close]
+dialog, full-screen | none | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | removed and put back | page
+    all three: takes focus true, a real click reaches it true
+dialog, full-screen | removed and put back | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, full-screen | removed and put back | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | removed and put back | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus body, events [close, cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus body, events [close, cancel, close]
+dialog, full-screen | removed and put back | close()
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, full-screen | removed and put back | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | appended elsewhere | page
+    all three: takes focus true, a real click reaches it true
+dialog, full-screen | appended elsewhere | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, full-screen | appended elsewhere | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | appended elsewhere | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus body, events [close, cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus body, events [close, cancel, close]
+dialog, full-screen | appended elsewhere | close()
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, full-screen | appended elsewhere | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | its parent appended | page
+    all three: takes focus true, a real click reaches it true
+dialog, full-screen | its parent appended | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, full-screen | its parent appended | showModal()
+    all three: no error, open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | its parent appended | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus body, events [close, cancel, close]
+    Firefox, WebKit: open false, not modal, not drawn, focus body, events [close, cancel, close]
+dialog, full-screen | its parent appended | close()
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, full-screen | its parent appended | close(), showModal()
+    all three: open true, modal, drawn, focus action 0, events [close]
+dialog, full-screen | moveBefore() | page
+    Chromium: takes focus false, a real click reaches it false
+    Firefox: takes focus true, a real click reaches it true
+    WebKit: no moveBefore()
+dialog, full-screen | moveBefore() | after
+    Chromium: open true, modal, drawn, focus action 0, events []
+    Firefox: open false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+dialog, full-screen | moveBefore() | showModal()
+    Chromium: no error, open true, modal, drawn, focus action 0, events []
+    Firefox: no error, open true, modal, drawn, focus action 0, events [close]
+    WebKit: no moveBefore()
+dialog, full-screen | moveBefore() | Escape with focus in it
+    Chromium: open false, not modal, drawn, focus opener, events [cancel, close]
+    Firefox: open false, not modal, not drawn, focus opener, events [close, cancel, close]
+    WebKit: no moveBefore()
+dialog, full-screen | moveBefore() | close()
+    Chromium: open false, not modal, drawn, focus opener, events [close]
+    Firefox: open false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+dialog, full-screen | moveBefore() | close(), showModal()
+    Chromium: open true, modal, drawn, focus action 0, events [close]
+    Firefox: open true, modal, drawn, focus action 0, events [close]
+    WebKit: no moveBefore()
+search view, full-screen | none | page
+    all three: takes focus false, a real click reaches it false
+search view, full-screen | none | after
+    all three: open has none, the native one true, modal, drawn, focus dialog, events []
+search view, full-screen | none | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events []
+search view, full-screen | none | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+search view, full-screen | none | close()
+    all three: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+search view, full-screen | none | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | removed and put back | page
+    all three: takes focus true, a real click reaches it true
+search view, full-screen | removed and put back | after
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, full-screen | removed and put back | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | removed and put back | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close, close]
+search view, full-screen | removed and put back | close()
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, full-screen | removed and put back | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | appended elsewhere | page
+    all three: takes focus true, a real click reaches it true
+search view, full-screen | appended elsewhere | after
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, full-screen | appended elsewhere | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | appended elsewhere | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close, close]
+search view, full-screen | appended elsewhere | close()
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, full-screen | appended elsewhere | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | its parent appended | page
+    all three: takes focus true, a real click reaches it true
+search view, full-screen | its parent appended | after
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, full-screen | its parent appended | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | its parent appended | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close, close]
+search view, full-screen | its parent appended | close()
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, full-screen | its parent appended | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, full-screen | moveBefore() | page
+    Chromium: takes focus false, a real click reaches it false
+    Firefox: takes focus true, a real click reaches it true
+    WebKit: no moveBefore()
+search view, full-screen | moveBefore() | after
+    Chromium: open has none, the native one true, modal, drawn, focus dialog, events []
+    Firefox: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+search view, full-screen | moveBefore() | showModal()
+    Chromium: no error, open has none, the native one true, modal, drawn, focus dialog, events []
+    Firefox: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+    WebKit: no moveBefore()
+search view, full-screen | moveBefore() | Escape with focus in it
+    Chromium: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    Firefox: open has none, the native one false, not modal, not drawn, focus opener, events [close, close]
+    WebKit: no moveBefore()
+search view, full-screen | moveBefore() | close()
+    Chromium: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    Firefox: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+search view, full-screen | moveBefore() | close(), showModal()
+    Chromium: open has none, the native one true, modal, drawn, focus dialog, events [close]
+    Firefox: open has none, the native one true, modal, drawn, focus dialog, events [close]
+    WebKit: no moveBefore()
+search view, docked | none | page
+    all three: takes focus false, a real click reaches it false
+search view, docked | none | after
+    all three: open has none, the native one true, modal, drawn, focus dialog, events []
+search view, docked | none | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events []
+search view, docked | none | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+search view, docked | none | close()
+    all three: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+search view, docked | none | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | removed and put back | page
+    all three: takes focus true, a real click reaches it true
+search view, docked | removed and put back | after
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, docked | removed and put back | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | removed and put back | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close, close]
+search view, docked | removed and put back | close()
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, docked | removed and put back | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | appended elsewhere | page
+    all three: takes focus true, a real click reaches it true
+search view, docked | appended elsewhere | after
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, docked | appended elsewhere | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | appended elsewhere | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close, close]
+search view, docked | appended elsewhere | close()
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, docked | appended elsewhere | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | its parent appended | page
+    all three: takes focus true, a real click reaches it true
+search view, docked | its parent appended | after
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, docked | its parent appended | showModal()
+    all three: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | its parent appended | Escape with focus in it
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close, close]
+search view, docked | its parent appended | close()
+    all three: open has none, the native one false, not modal, not drawn, focus body, events [close]
+search view, docked | its parent appended | close(), showModal()
+    all three: open has none, the native one true, modal, drawn, focus dialog, events [close]
+search view, docked | moveBefore() | page
+    Chromium: takes focus false, a real click reaches it false
+    Firefox: takes focus true, a real click reaches it true
+    WebKit: no moveBefore()
+search view, docked | moveBefore() | after
+    Chromium: open has none, the native one true, modal, drawn, focus dialog, events []
+    Firefox: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+search view, docked | moveBefore() | showModal()
+    Chromium: no error, open has none, the native one true, modal, drawn, focus dialog, events []
+    Firefox: no error, open has none, the native one true, modal, drawn, focus dialog, events [close]
+    WebKit: no moveBefore()
+search view, docked | moveBefore() | Escape with focus in it
+    Chromium: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    Firefox: open has none, the native one false, not modal, not drawn, focus opener, events [close, close]
+    WebKit: no moveBefore()
+search view, docked | moveBefore() | close()
+    Chromium: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    Firefox: open has none, the native one false, not modal, not drawn, focus opener, events [close]
+    WebKit: no moveBefore()
+search view, docked | moveBefore() | close(), showModal()
+    Chromium: open has none, the native one true, modal, drawn, focus dialog, events [close]
+    Firefox: open has none, the native one true, modal, drawn, focus dialog, events [close]
+    WebKit: no moveBefore()
+dialog, basic | removed, and left out | after
+    all three: open false, not modal, not drawn, focus body, events [close]
+dialog, basic | removed, and put back 100 ms later | after
+    all three: open false, not modal, not drawn, focus body, events [close]
