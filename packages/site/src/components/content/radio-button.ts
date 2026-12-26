@@ -33,7 +33,7 @@ const entry: ContentEntry = {
     {
       icon: 'group_work',
       title: 'Grouping',
-      text: `Wrap a set in an element with role="radiogroup" and a name: the radio doesn't add one.`,
+      text: 'Wrap a set in an element with role="radiogroup" and a name. The radio button adds neither.',
     },
     {
       icon: 'flag',

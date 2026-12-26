@@ -1240,6 +1240,71 @@ describe('coordinator.sh status', () => {
     ]);
   });
 
+  it.each<
+    readonly [string, string | null, Readonly<Record<string, string | null>>]
+  >([
+    [
+      'a full run',
+      'full',
+      { records: 'SKIPPED', static: 'SUCCESS', chromium: null, firefox: null },
+    ],
+    [
+      'a run without Firefox and WebKit',
+      'chromium',
+      {
+        records: 'SKIPPED',
+        static: 'SUCCESS',
+        chromium: null,
+        firefox: 'SKIPPED',
+        webkit: 'SKIPPED',
+      },
+    ],
+    [
+      'a run of records alone',
+      'reduced',
+      { records: null, static: 'SKIPPED', chromium: 'SKIPPED' },
+    ],
+    [
+      'a run whose browser jobs have no check yet',
+      null,
+      { records: 'SKIPPED', static: 'SUCCESS', 'system-deps (webkit)': null },
+    ],
+    [
+      'a run cancelled before its browser jobs started',
+      null,
+      {
+        records: 'SKIPPED',
+        static: 'SUCCESS',
+        chromium: 'CANCELLED',
+        firefox: 'CANCELLED',
+        webkit: 'CANCELLED',
+      },
+    ],
+    ['a run that is choosing its mode', null, { scope: null }],
+  ])('should give the mode of %s', async (_, mode, jobs) => {
+    const fixture = await createFixture();
+    await save(fixture, [
+      repository({
+        open: page([
+          {
+            number: 1,
+            checks: Object.entries(jobs).map(([name, conclusion], id) => ({
+              name,
+              conclusion,
+              id: id + 1,
+            })),
+          },
+        ]),
+      }),
+    ]);
+
+    const { out } = await run(fixture, ['status']);
+
+    expect(JSON.parse(out)).toMatchObject({
+      pullRequests: [{ verify: { result: 'pending', mode } }],
+    });
+  });
+
   it("should read the newest run of verify, and no other workflow's jobs", async () => {
     const fixture = await createFixture();
     await save(fixture, [

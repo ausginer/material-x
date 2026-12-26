@@ -1,0 +1,43 @@
+The implementer's readings of 2026-12-25 on GitHub, for repo:RD-248 properties 1
+to 3 and 6. The throwaway pull request #1130 had the branch of #1128 as its base
+and changed one comment in packages/box-quad/src/index.ts. Its second commit
+added a record, with [noci]. It was closed unmerged and its branch deleted.
+verify skips a draft, so each run started when the pull request was marked ready
+for review (ready_for_review), and not at the push. scope sees the same event,
+pull_request, in both cases.
+
+1. chromium mode: run 51841155137 at 95e430d96, 20:07:54Z to 20:39:34Z
+
+success
+scope completed success 2026-12-25T20:07:57Z 2026-12-25T20:08:10Z
+system-deps (firefox) completed success 2026-12-25T20:08:13Z 2026-12-25T20:08:24Z
+windows completed success 2026-12-25T20:08:12Z 2026-12-25T20:09:50Z
+static completed success 2026-12-25T20:08:13Z 2026-12-25T20:11:23Z
+system-deps (chromium) completed success 2026-12-25T20:08:12Z 2026-12-25T20:08:24Z
+system-deps (webkit) completed success 2026-12-25T20:08:13Z 2026-12-25T20:08:26Z
+records completed skipped 2026-12-25T20:08:10Z 2026-12-25T20:08:10Z
+docs completed success 2026-12-25T20:08:29Z 2026-12-25T20:13:14Z
+measurements completed success 2026-12-25T20:08:29Z 2026-12-25T20:13:28Z
+chromium completed success 2026-12-25T20:08:28Z 2026-12-25T20:39:28Z
+webkit completed skipped 2026-12-25T20:08:26Z 2026-12-25T20:08:26Z
+firefox completed skipped 2026-12-25T20:08:27Z 2026-12-25T20:08:26Z
+deploy completed skipped 2026-12-25T20:13:14Z 2026-12-25T20:13:14Z
+verify completed success 2026-12-25T20:39:30Z 2026-12-25T20:39:34Z
+
+scope's log:
+H: 95e430d960064b331ddb38c5a9b88275e90b6720
+B: none
+mode: chromium, because 95e430d960064b331ddb38c5a9b88275e90b6720's message carries no [noci], and the merge queue tests in Firefox and WebKit
+
+2. reduced mode, after run 1: run 51844957437 at ca0f4e7da, success
+
+scope, records and verify succeeded. system-deps, static, windows, docs,
+measurements, chromium, firefox, webkit and deploy were skipped.
+
+scope's log:
+H: ca0f4e7da01c581b0b8af1116137f803016c33be
+B: 95e430d960064b331ddb38c5a9b88275e90b6720 (https://github.com/ausginer/material-x/actions/runs/51841155137)
+mode: reduced, because [noci], and every path in the range is a record or Markdown
+
+.scripts/coordinator.sh status gave "pending", "chromium" during run 1, and
+"passed", "reduced" after run 2.

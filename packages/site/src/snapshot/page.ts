@@ -192,8 +192,10 @@ export async function checkRest(bound: number): Promise<Unrest> {
  * Compares the page's light DOM with `html` parsed, and returns each attribute
  * and node that a script added, removed or changed. The empty attribute that
  * the platform writes for an ARIA element reference, such as a tooltip's
- * `ariaDescribedByElements` on its anchor, is no change (`repo:RD-181`): the
- * element that sets the reference sets it again when it upgrades.
+ * `ariaDescribedByElements` on its anchor, is no change (`repo:RD-181`), and
+ * neither is the `data-mx-described` that the tooltip sets with it
+ * (`repo:RD-249`): the element that sets the reference sets both again when it
+ * upgrades.
  */
 export function findChanges(html: string): Change[] {
   const changes: Change[] = [];
@@ -216,6 +218,7 @@ export function findChanges(html: string): Change[] {
     'aria-flowto': (element) => element.ariaFlowToElements,
     'aria-labelledby': (element) => element.ariaLabelledByElements,
     'aria-owns': (element) => element.ariaOwnsElements,
+    'data-mx-described': (element) => element.ariaDescribedByElements,
   };
   const isReference = (element: Element, name: string) =>
     [references[name]?.(element) ?? []].flat().length > 0;

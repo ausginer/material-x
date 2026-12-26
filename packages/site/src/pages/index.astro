@@ -75,7 +75,7 @@ const selectionScript = `(${showPageSelection.toString()})(${[
   .join()})`;
 
 /**
- * The shape row's shapes, each with its colour role (`repo:RD-237`). A narrow
+ * The shape row's shapes, each with its color role (`repo:RD-237`). A narrow
  * window shows the first ones.
  */
 const SHAPES = [
@@ -102,14 +102,14 @@ const REASONS = [
   {
     icon: 'speed',
     shape: 'sunny',
-    title: 'Small and fast by construction.',
+    title: 'Built to be small and fast.',
     text: 'No Lit and no runtime framework. Traits are flattened at build time. Component CSS is prebuilt, with its custom properties mangled.',
   },
   {
     icon: 'extension',
     shape: 'cookie-6-sided',
     title: 'A different element model.',
-    text: 'Controllers compose lifecycle and behaviour, much like hooks in React. Traits compose attribute-backed properties.',
+    text: 'Controllers compose lifecycle and behavior, much like hooks in React. Traits compose attribute-backed properties.',
   },
 ];
 const SPEC_POINTS = [
@@ -119,7 +119,7 @@ const SPEC_POINTS = [
   },
   { icon: 'content_copy', text: 'Copy as Markdown, one click' },
   { icon: 'smart_toy', text: '/llms.txt indexes the whole spec' },
-  { icon: 'verified', text: 'Release stamps on pages and on tokens' },
+  { icon: 'verified', text: 'The release of each page and of its tokens' },
 ];
 const TEASER: ReadonlyArray<readonly [Column, string]> = [
   ['now', 'Now'],
@@ -162,9 +162,9 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
     </p>
   </div>
   <CodeCard label="Framework" snippets={HERO_SNIPPETS} />
-  <section class="recolour" aria-labelledby="recolour">
-    <p id="recolour" class="recolour-label">
-      Recolour this page
+  <section class="recolor" aria-labelledby="recolor">
+    <p id="recolor" class="recolor-label">
+      Recolor this page
     </p>
     <ThemeControls name="bar-seed" />
   </section>
@@ -219,8 +219,8 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
   <section class="home-coverage" aria-labelledby="coverage">
     <h2 id="coverage">Material 3, component by component.</h2>
     <p>
-      Every component page of the Material 3 specification, and where Material X
-      stands on it. Generated at build time.
+      Every component page of the Material 3 specification, with the component's
+      status in Material X. Generated at build time.
     </p>
     <div class="coverage">
       <CoverageGlyphs />
@@ -280,7 +280,7 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
 
   <section class="home-teaser" aria-labelledby="teaser">
     <div>
-      <h2 id="teaser">What lands next.</h2>
+      <h2 id="teaser">What comes next.</h2>
       <p>
         From the project's roadmap, read at build time. Now and Next are also
         marked on the map.
@@ -321,10 +321,10 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
   </section>
 
   <section class="home-packages" aria-labelledby="packages">
-    <h2 id="packages">Four packages, one core.</h2>
+    <h2 id="packages">Four packages.</h2>
     <p>
-      Each stands on its own. Material X is built on core, and its sortable list
-      on drag.
+      Material X is built on core, its sortable list on drag, and drag on
+      box-quad. You can use those three without Material X.
     </p>
     {/* The roles keep the table a table where CSS lays its rows out as
     grids. */}

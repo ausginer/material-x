@@ -134,7 +134,10 @@ globalThis.background = (...args) => {
 - **`head`:** nothing by itself, except for a baselines proposal, which owes the inspection of its changed images.
 - **`verify`:** passed, continue with the unit's next step or arm it. Failed, read why with `.scripts/coordinator.sh failures <run>`, which takes the run's URL from the report, and route it to the implementer.
 - **`conflict`:** merge `main` into the branch, or route the resolution, as [Around an armed pull request](#arm-a-pull-request) says.
-- **`dequeued`:** the pull request is open and unarmed, unless `queued` says that it is in the queue again. Read the reason and the failed jobs, and arm it again or route the failure.
+- **`dequeued`:** the pull request is open and unarmed, unless `queued` says that it is in the queue again. Read the reason and the failed jobs, and arm it again or route the failure. The queue is the first full run of most pull requests, so [a failure only in Firefox or WebKit](test-architecture.md#which-run-tests-in-which-engines) is expected now and then (`repo:RD-248`):
+  - **The change can have caused it:** route it to the implementer, and the repair to a recheck.
+  - **The change can't have caused it:** arm the pull request again, and route the row that fails at random to the architect as a finding, unless it is one.
+  - **On one day, more than one pull request needed a change for such a failure:** tell the owner, who decides whether pull requests get the two engines back.
 - **`merged`:** it goes in the merge digest, and what waited for it can go on.
 - **`closed`:** find out why when you didn't expect it, and what the unit still owes.
 

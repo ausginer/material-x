@@ -1,10 +1,12 @@
 /** GitHub as the coordinator's command reads it, and the pull requests in it. */
 import { execFile } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
+import { JOBS, type Mode } from '../checks/ci-scope.ts';
 
 export type Verify = Readonly<{
   result: 'passed' | 'failed' | 'cancelled' | 'pending' | 'none';
-  mode: 'full' | 'reduced' | null;
+  /** `null` while the run's jobs allow more than one mode, or none. */
+  mode: Mode | null;
   /** The run's URL. */
   run: string | null;
   failedJobs: readonly string[];
@@ -282,6 +284,28 @@ export async function ask<T>(
   return repository;
 }
 
+/**
+ * The one mode that the run's jobs allow. GitHub creates a job's check once the
+ * jobs that it needs have ended. So a job without a check says nothing yet, and
+ * neither does a cancelled one, which may never have started.
+ */
+function readMode(jobs: ReadonlyMap<string, CheckRun>): Mode | null {
+  const gate = new Set(Object.values(JOBS).flat());
+  const modes = (Object.keys(JOBS) as Mode[]).filter((mode) =>
+    [...gate].every((name) => {
+      const job = jobs.get(name);
+
+      return (
+        !job ||
+        job.conclusion === 'CANCELLED' ||
+        JOBS[mode].includes(name) === (job.conclusion !== 'SKIPPED')
+      );
+    }),
+  );
+
+  return modes.length === 1 ? modes[0]! : null;
+}
+
 /** Reads the newest run of the workflow on the commit, at its last attempt. */
 function readVerify({ oid, statusCheckRollup }: Commit): VerifyReading {
   const contexts = statusCheckRollup?.contexts;
@@ -322,8 +346,6 @@ function readVerify({ oid, statusCheckRollup }: Commit): VerifyReading {
     };
   }
 
-  const ran = (name: string): boolean =>
-    jobs.has(name) && jobs.get(name)!.conclusion !== 'SKIPPED';
   const gate = [...jobs.values()].filter(({ name }) => !OUTSIDE.has(name));
   // GitHub creates the verdict's check after the jobs that it needs. So a later
   // job is a new attempt's, whose verdict doesn't exist yet.
@@ -340,12 +362,7 @@ function readVerify({ oid, statusCheckRollup }: Commit): VerifyReading {
             ? 'cancelled'
             : 'failed'
         : 'pending',
-      mode:
-        ran('records') === ran('static')
-          ? null
-          : ran('static')
-            ? 'full'
-            : 'reduced',
+      mode: readMode(jobs),
       run: url,
       failedJobs: gate
         .filter(

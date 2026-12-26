@@ -7,7 +7,7 @@ import {
   vi,
   type Mock,
 } from 'vitest';
-import { commands, page, server, userEvent } from 'vitest/browser';
+import { cdp, commands, page, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import { findRole } from './search.a11y.ts';
@@ -154,6 +154,59 @@ describe.each(CLOSINGS)(
     });
   },
 );
+
+describe('mx-search-view close and cancel events (#1118)', () => {
+  it.each([
+    [undefined, 'Escape'],
+    ['docked', 'Escape'],
+    ['docked', 'scrim'],
+  ] as const)(
+    'should close, %s layout, by %s, with no cancel at the host',
+    async (layout, how) => {
+      const view = await createView({ layout });
+      const cancel: Mock<EventListener> = vi.fn();
+      view.view.addEventListener('cancel', cancel);
+      await open(view);
+      await closeBy(how, view);
+
+      expect([view.dialog.open, cancel.mock.calls.length]).toEqual([false, 0]);
+    },
+  );
+
+  it('should fire no close of its own for a close that bubbles from a slotted element', async () => {
+    const view = await createView();
+    const notice = createPageText('notice', 'Results may be out of date');
+    view.view.append(notice);
+    const targets: Array<EventTarget | null> = [];
+    view.view.addEventListener('close', ({ target }) => {
+      targets.push(target);
+    });
+    await open(view);
+
+    notice.dispatchEvent(new Event('close', { bubbles: true }));
+
+    expect([targets, view.dialog.open]).toEqual([[notice], true]);
+  });
+
+  it('should fire no close of its own, once closed, for a close that bubbles from a slotted element', async () => {
+    const view = await createView();
+    const notice = createPageText('notice', 'Results may be out of date');
+    view.view.append(notice);
+    const targets: Array<EventTarget | null> = [];
+    view.view.addEventListener('close', ({ target }) => {
+      targets.push(target);
+    });
+    await open(view);
+    await new Promise((resolve) => {
+      view.view.addEventListener('close', resolve, { once: true });
+      view.view.close();
+    });
+
+    notice.dispatchEvent(new Event('close', { bubbles: true }));
+
+    expect([targets, view.dialog.open]).toEqual([[view.view, notice], false]);
+  });
+});
 
 describe('mx-search-view light dismiss', () => {
   it('should stay open on a click outside the full-screen view', async () => {
@@ -420,6 +473,55 @@ describe('mx-search-view arrow keys (S12)', () => {
 
     expect(deepActiveElement()).toBe(view.field);
   });
+
+  it('should leave an ArrowDown of a composition to the input method (#1096)', async () => {
+    const { view } = await openWithTwoLists();
+    const event = new KeyboardEvent('keydown', {
+      key: 'ArrowDown',
+      isComposing: true,
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+    });
+
+    view.field.dispatchEvent(event);
+
+    expect([deepActiveElement(), event.defaultPrevented]).toEqual([
+      view.field,
+      false,
+    ]);
+  });
+
+  // A composition is driven through CDP, which only Chromium has.
+  it.runIf(server.browser === 'chromium')(
+    'should keep focus in the field and the composition open on ArrowDown (#1096)',
+    async () => {
+      const { view } = await openWithTwoLists();
+      const events: string[] = [];
+      view.field.addEventListener('keydown', ({ key, isComposing }) => {
+        events.push(`${key}, ${isComposing ? 'composing' : 'not composing'}`);
+      });
+      view.field.addEventListener('compositionend', ({ type }) => {
+        events.push(type);
+      });
+      onTestFinished(() => {
+        view.field.blur();
+      });
+      await cdp().send('Input.imeSetComposition', {
+        text: 'にほ',
+        selectionStart: 2,
+        selectionEnd: 2,
+      });
+
+      await userEvent.keyboard('{ArrowDown}');
+      await nextFrame();
+
+      expect([deepActiveElement(), events]).toEqual([
+        view.field,
+        ['ArrowDown, composing'],
+      ]);
+    },
+  );
 
   it('should have one tab stop in the results before focus was in any, the first item', async () => {
     const { items } = await openWithTwoLists();

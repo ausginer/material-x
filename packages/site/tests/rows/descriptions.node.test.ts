@@ -222,7 +222,7 @@ describe('SD4: the picture', () => {
     expect(`#${data.toString('hex', 0, 3)}`).toBe(light.surface.toLowerCase());
   });
 
-  // Each part is read by a colour that no other part has on its side of the
+  // Each part is read by a color that no other part has on its side of the
   // plate's edge. The plate's own pixels give its place.
   it('should show the name and the heading left of the plate, and the mark inside it', () => {
     const plate = findPixels(light.primaryContainer);

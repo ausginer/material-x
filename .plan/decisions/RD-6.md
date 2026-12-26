@@ -4,6 +4,8 @@
 
 **Implemented 2026-11-16** by pull request #27, squash-merged to `main` as `275ad0f5c`. `verify` passed on that push, run 43865448668. **The branch rule is on:** on 2026-11-16 the owner added `verify` from GitHub Actions as a required status check to the ruleset _Main protection_ (20963220), active on the default branch with no bypass actor, read back by the architect through the API. The ruleset also requires the branch to be up to date with `main`, which the [design](../ci-verification-1/ci-verification-design.md) §5 step 5 called unnecessary; that is the owner's choice.
 
+**Superseded in part 2026-12-25 by [`RD-248`](RD-248.md),** from the merge of the pull request that implements it: the title and property 3, for which runs have `firefox` and `webkit`, and property 8's list of the modes. A pull request's run and `main`'s push run leave the two jobs out. The text below is unchanged, and the rest of it holds.
+
 **Amended 2026-11-16, before implementation,** on the owner's direction relayed by the coordinator at `81d4c91b1` (O9 and O10 in the design): CI runs on a plain runner and doesn't pull the development image, and Chromium is Playwright's build. The title, property 2, property 4's third sentence, and the reasons about the image changed. What it said before is at the end.
 
 **Amended 2026-11-16 by `RD-12`,** on the owner's correction (O13): the third engine is Safari on a macOS runner, not Playwright's WebKit. The title, properties 2, 3, 4, 6, 7 and 8, and two reasons changed. `RD-12` holds the readings, the provider and the reasons. What they said before is at the end.

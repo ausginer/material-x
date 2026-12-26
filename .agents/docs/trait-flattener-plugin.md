@@ -280,7 +280,7 @@ The plugin's node tests cover:
 - the traits, a trait list's alias and a base of an installed package that tsdown, rolldown and Vite's build leave external, run from the built file, and a trait that comes through a list alias: in its trait's module, in another module, and where `exports` gives the trait's module another subpath, a pattern, with the component's own specifier before the list, after it and in a later component of the module, or no subpath, which is an error, as is a trait of another installed copy of the package (`tests/external.node.test.ts`);
 - the import boundary between `composition/` and `attributes/`.
 
-**The tests run on Windows too,** in the job `windows` of `verify`, which runs `just test-build-plugins` in every full run (`repo:RD-231`). No row is skipped there.
+**The tests run on Windows too,** in the job `windows` of `verify`, which runs `just test-build-plugins` in every run that isn't reduced (`repo:RD-231`). No row is skipped there.
 
 A change to the plugin is also checked by building `@ydinjs/core` and `@ydinjs/material-x` with it: the build prints no `trait-member-conflict`, and, for a change no trait adopts, the output is byte-identical to `main`'s.
 

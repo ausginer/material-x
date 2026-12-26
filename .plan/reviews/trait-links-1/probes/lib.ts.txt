@@ -1,0 +1,56 @@
+
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile, realpath } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
+import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite, createServer } from 'vite';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+export const which = process.argv[2]!;
+const { viteTraitsPlugin } = await import('../src-' + which + '/plugin.ts');
+export { viteTraitsPlugin };
+export const HERE = dirname(fileURLToPath(import.meta.url));
+const COMP = '@ydinjs/core/traits/composition.js';
+export type Files = Record<string, string>;
+export const put = async (dir: string, files: Files, links: Files = {}) => {
+  for (const [n, t] of Object.entries(files)) { await mkdir(dirname(join(dir, n)), { recursive: true }); await writeFile(join(dir, n), t); }
+  for (const [n, t] of Object.entries(links)) { await mkdir(dirname(join(dir, n)), { recursive: true }); await symlink(t, join(dir, n), 'dir'); }
+};
+/** A trait's built JS through a library build of the head's plugin. */
+export async function builtTrait(src: string): Promise<string> {
+  const dir = await mkdtemp(join(HERE, 'gen-t-'));
+  try {
+    await writeFile(join(dir, 't.ts'), src);
+    const { viteTraitsPlugin: head } = await import('../src-head/plugin.ts');
+    const b = await rolldown({ input: join(dir, 't.ts'), external: () => true && ((id: string) => !id.endsWith('t.ts')) as any, plugins: head(), logLevel: 'silent', treeshake: false }).catch(() => null);
+    const b2 = await rolldown({ input: join(dir, 't.ts'), external: (id) => !/[\\/]t\.ts$/.test(id), plugins: head(), logLevel: 'silent' });
+    const { output } = await b2.generate({ format: 'es' }); await b2.close();
+    return output[0].code;
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
+export const named = (imp: string, body: string, value: string, name = 'Named', m = 'hi', s = 'names') => "import { trait } from '" + COMP + "';\n" + imp + "\n@trait\nexport class " + name + " {\n  static " + s + " = ['" + value + "'];\n  " + m + "() { return " + body + "; }\n}\n";
+export const types = (name = 'Named', m = 'hi', s = 'names') => 'export declare class ' + name + ' {\n  static readonly ' + s + ': readonly string[];\n  ' + m + '(): string;\n}\n';
+export const pj = (name: string, exports: unknown = { '.': { types: './index.d.ts', default: './index.js' } }, more = {}) => JSON.stringify({ name, version: '1.0.0', type: 'module', exports, ...more });
+export const component = (imports: string, list: string, extra = '') => "import { compose, type Composed } from '" + COMP + "';\n" + imports + "\nclass Base {}\nconst X: Composed<typeof Base, " + list + "> = compose(Base);\nexport class C extends X {}\n" + extra;
+export const dirOf = async () => await realpath(await mkdtemp(join(HERE, 'gen-')));
+export const EXT = [/^@ydinjs\//u];
+export async function rd(dir: string, external: any = EXT) {
+  const b = await rolldown({ input: join(dir, 'main.ts'), external, plugins: viteTraitsPlugin(), logLevel: 'silent' });
+  await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close();
+}
+export async function td(dir: string, deps: any = {}) {
+  await tsdown({ config: false, cwd: dir, entry: join(dir, 'main.ts'), outDir: join(dir, 'out'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: join(HERE, '../tsconfig.json'), dts: false, deps, plugins: viteTraitsPlugin(), logLevel: 'silent' } as any);
+}
+export async function app(dir: string, more: any = {}) {
+  await vite({ root: dir, configFile: false, logLevel: 'silent', plugins: [...(more.plugins ?? []), viteTraitsPlugin()], build: { outDir: join(dir, 'out'), minify: false, modulePreload: false, ssr: more.ssr, rolldownOptions: { input: join(dir, 'main.ts'), external: more.external, output: { entryFileNames: 'main.js' } } } });
+}
+export const node = (dir: string) => execFileSync(process.execPath, [join(dir, 'out/main.js')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+export const importsIn = async (dir: string) => [...(await readFile(join(dir, 'out/main.js'), 'utf8')).matchAll(/from ["']([^"']+)["']/g)].map((m) => m[1]).filter((s) => !s!.startsWith('@ydinjs')).join(',');
+export const short = (e: any, dir: string) => String(e?.stderr || e?.message || e).replace(/\x1b\[[0-9;]*m/g, '').replaceAll(dir, '<dir>').split('\n').map((l) => l.trim()).filter((l) => /rror|trait-|Cannot find|does not provide/.test(l)).slice(0, 2).join(' / ').slice(0, 420);
+export async function attempt(label: string, dir: string, f: () => Promise<unknown>) {
+  await rm(join(dir, 'out'), { recursive: true, force: true });
+  try { await f(); } catch (e) { console.log('[' + which + ']', label, 'BUILD FAIL', short(e, dir)); return; }
+  try { console.log('[' + which + ']', label, node(dir), '| imports', (await importsIn(dir)).replaceAll(dir, '<dir>')); } catch (e) { console.log('[' + which + ']', label, 'RUN FAIL', short(e, dir), '| imports', await importsIn(dir)); }
+}
+export { createServer };

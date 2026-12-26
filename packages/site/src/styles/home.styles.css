@@ -134,7 +134,7 @@
   margin-block-start: 24px;
 }
 
-.recolour {
+.recolor {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -164,11 +164,11 @@
  * Nothing after the bar is parsed until then, so nothing moves, and controls
  * that weren't displayed have no earlier style to run a transition from.
  */
-.recolour:not(:has(+ script + *)) .controls {
+.recolor:not(:has(+ script + *)) .controls {
   display: none;
 }
 
-.recolour-label {
+.recolor-label {
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
@@ -192,7 +192,7 @@
   block-size: 200px;
   margin-block: 32px;
   overflow: clip;
-  /* Forced colours would give each shape the page's background. */
+  /* Forced colors would give each shape the page's background. */
   forced-color-adjust: none;
 
   > span {
@@ -370,7 +370,7 @@
   background-color: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
 
-  /* The buttons take the band's colours. */
+  /* The buttons take the band's colors. */
   --md-sys-color-primary: var(--md-sys-color-tertiary);
   --md-sys-color-on-primary: var(--md-sys-color-on-tertiary);
   --md-sys-color-on-surface-variant: var(--md-sys-color-on-tertiary-container);
@@ -580,7 +580,7 @@
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 
-  /* The buttons take the band's colours. */
+  /* The buttons take the band's colors. */
   --md-sys-color-primary: var(--md-sys-color-on-primary-container);
   --md-sys-color-on-primary: var(--md-sys-color-primary-container);
   --md-sys-color-on-surface-variant: var(--md-sys-color-on-primary-container);
@@ -612,7 +612,7 @@
       grid-row: 5;
     }
 
-    > .recolour {
+    > .recolor {
       grid-row: 6;
     }
   }
@@ -647,7 +647,7 @@
     flex: 1 1 100%;
   }
 
-  .recolour .selection {
+  .recolor .selection {
     margin-inline-start: 0;
   }
 }

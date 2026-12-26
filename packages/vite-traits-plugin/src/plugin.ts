@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import {
   SourceMap,
   type SourceMapPayload,
@@ -13,7 +13,12 @@ import {
   type TransformPluginContext,
 } from 'rolldown';
 import { ResolverFactory } from 'rolldown/experimental';
-import type { createIdResolver, Environment, Plugin } from 'vite';
+import type {
+  createIdResolver,
+  DevEnvironment,
+  Environment,
+  Plugin,
+} from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
 import {
   baseStaticKind,
@@ -26,7 +31,7 @@ import {
   type Site,
 } from './composition/annotation.ts';
 import { linkConverters, mayReadConverters } from './composition/converters.ts';
-import { packageOf } from './composition/declarations.ts';
+import { packageOf, subpathsTo } from './composition/declarations.ts';
 import {
   lowerCompositions,
   type AnalyzedComposition,
@@ -45,6 +50,8 @@ import {
 import {
   moduleCtx,
   normalizeTraitClass,
+  queryOf,
+  reachImports,
   type ModuleCtx,
   type Resolver,
 } from './composition/trait-class.ts';
@@ -66,6 +73,9 @@ import {
   type ModuleLoader,
 } from './syntax.ts';
 import { typesResolver } from './types-resolver.ts';
+
+/** A module of an installed package. */
+const IN_NODE_MODULES = /[\\/]node_modules[\\/]/u;
 
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
@@ -153,6 +163,13 @@ function optimizerOf({ environment }: Readonly<{ environment?: Environment }>) {
   return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
 }
 
+/** Whether the host is a dev server, which serves the module. */
+function isServed<T extends Readonly<{ environment?: Environment }>>(
+  context: T,
+): context is T & Readonly<{ environment: DevEnvironment }> {
+  return context.environment?.mode === 'dev';
+}
+
 /** Whether the host is Vite. A context of another host has no environment. */
 function isVite({
   environment,
@@ -174,6 +191,69 @@ function isCandidate(
 
 /** Vite's own resolver, as {@link createIdResolver} gives it. */
 type IdResolver = ReturnType<typeof createIdResolver>;
+
+/**
+ * Whether `specifier` names a built-in of the runtime that runs the modules of
+ * the environment. Vite states these for an environment that a server runs, and
+ * none for a page. A context of another host has no environment.
+ */
+function isRuntimeBuiltin(
+  { environment }: Readonly<{ environment?: Environment }>,
+  specifier: string,
+): boolean {
+  return (
+    environment?.config.resolve.builtins.some((builtin) =>
+      typeof builtin === 'string'
+        ? builtin === specifier
+        : builtin.test(specifier),
+    ) ?? false
+  );
+}
+
+/**
+ * The id that the dev server's host gives an import, with the project's
+ * plugins. With `scan`, which Vite's own scanner sets and its declarations
+ * leave out, the host registers nothing with the optimizer.
+ */
+async function servedId(
+  environment: DevEnvironment,
+  specifier: string,
+  importer: string,
+): Promise<string | undefined> {
+  const options: Parameters<
+    DevEnvironment['pluginContainer']['resolveId']
+  >[2] & { scan: boolean } = { scan: true };
+
+  return (
+    await environment.pluginContainer.resolveId(specifier, importer, options)
+  )?.id;
+}
+
+/**
+ * Vite's ids of the empty module that a browser gets in place of a built-in, or
+ * of a module that a manifest's `browser` field leaves out.
+ */
+const BROWSER_EXTERNAL = /^__vite-browser-external.*$/u;
+
+/** What an import gives a module. */
+type Given = Readonly<{
+  /** The module's id as the host has it, with its query. */
+  id?: string;
+  /** The file, when the module is one as it is on disk. */
+  file?: string | null;
+  /** Whether the build leaves the module out. */
+  isOut?: boolean;
+}>;
+
+/**
+ * The file of module `id`, which `specifier` gives, and `null` when the id isn't
+ * a path or has a query that the specifier doesn't, which a plugin added.
+ */
+function plainFile(id: string, specifier: string): string | null {
+  return isAbsolute(id) && queryOf(id) === queryOf(specifier)
+    ? id.split('?', 1)[0]!
+    : null;
+}
 
 /** The edits that lower a module's layer (b), or `null` when it has none. */
 function lowering(id: string, code: string): RolldownMagicString | null {
@@ -411,10 +491,17 @@ function hostLoader(
   const optimizer = optimizerOf(context);
   // The package files that the dev server serves from the optimizer's copies.
   const bundled = new Set<string>();
-  // The modules that the loader read of packages that the build leaves external,
-  // and the specifiers, other than paths, that it resolved to each.
-  const external = new Map<string, Set<string>>();
-  let resolver: ResolverFactory | undefined;
+  // The modules that the loader read of packages that the build leaves external.
+  const external = new Set<string>();
+  // Whether only a module outside the build imports each module that the build
+  // would bundle.
+  const outside = new Map<string, boolean>();
+  // The specifiers, other than paths, that the loader resolved to each module
+  // outside the build.
+  const specifiers = new Map<string, Set<string>>();
+  let resolvers: readonly ResolverFactory[] | undefined;
+  const isOnServer =
+    isServed(context) && context.environment.config.consumer === 'server';
   const resolveTypes = typesResolver();
 
   // Vite writes its ids with `/` on Windows too, and rolldown writes the
@@ -423,89 +510,185 @@ function hostLoader(
     isVite(context) ? path.replaceAll(sep, '/') : path;
 
   // The file that Node gives an import, for a package that the build leaves
-  // external.
+  // external, or else the one for a browser, which Node has no condition for. A
+  // package with the name of a built-in replaces it only where the host doesn't
+  // say that a server runs the output: a browser gets the package.
   const installed = (specifier: string, importer: string): string | null => {
-    resolver ??= new ResolverFactory({ conditionNames: ['node', 'import'] });
-    const { path } = resolver.sync(resolve(dirname(importer)), specifier);
+    if (isRuntimeBuiltin(context, specifier)) {
+      return null;
+    }
+    resolvers ??= ['node', 'browser'].map(
+      (platform) =>
+        new ResolverFactory({ conditionNames: [platform, 'import'] }),
+    );
+    const dir = resolve(dirname(importer));
+    for (const resolver of resolvers) {
+      const { path } = resolver.sync(dir, specifier);
+      if (path) {
+        return asHost(path);
+      }
+    }
 
-    return path ? asHost(path) : null;
+    return null;
   };
 
-  const addExternal = (id: string, specifier: string): void => {
-    const specifiers = external.get(id) ?? new Set();
-    external.set(id, specifiers);
+  // The file that the optimizer bundles for an import, found without the host.
+  const bundledFile = async (
+    specifier: string,
+    importer: string,
+  ): Promise<string | undefined> =>
+    (await resolveBundled!(context.environment, specifier, importer))?.split(
+      '?',
+      1,
+    )[0];
+
+  const isExternal = (id: string): boolean =>
+    external.has(id) || outside.get(id) === true;
+
+  const addSpecifier = (id: string, specifier: string): void => {
     if (!specifier.startsWith('.')) {
-      specifiers.add(specifier);
+      specifiers.set(id, (specifiers.get(id) ?? new Set()).add(specifier));
     }
+  };
+
+  // What an import gives, found without a registration with the optimizer.
+  const given = async (specifier: string, importer: string): Promise<Given> => {
+    try {
+      if (isServed(context)) {
+        // The module runner leaves a built-in's name to the server's runtime
+        // before it asks a plugin.
+        if (isRuntimeBuiltin(context, specifier)) {
+          return { id: specifier };
+        }
+        const id = await servedId(context.environment, specifier, importer);
+
+        return { id, file: id && plainFile(id, specifier) };
+      }
+      const resolved = await context.resolve(specifier, importer, {
+        skipSelf: true,
+      });
+
+      return resolved?.external
+        ? {
+            id: resolved.id,
+            file: installed(specifier, importer),
+            isOut: true,
+          }
+        : {
+            id: resolved?.id,
+            file: resolved && plainFile(resolved.id, specifier),
+          };
+    } catch {
+      // Vite throws for a subpath that `exports` doesn't name.
+      return {};
+    }
+  };
+
+  const isServerLoaded = (id: string): boolean =>
+    isOnServer && IN_NODE_MODULES.test(id);
+
+  const gives = async (
+    specifier: string,
+    id: string,
+    importer: string,
+  ): Promise<boolean> => {
+    // The host of a page serves a module outside `node_modules` that has no copy
+    // from its own file by every specifier.
+    if (
+      isServed(context) &&
+      !isServerLoaded(id) &&
+      (bundled.has(id) || IN_NODE_MODULES.test(id))
+    ) {
+      return false;
+    }
+    const { file, isOut = false } = await given(specifier, importer);
+
+    // The host can bundle a module by one specifier and leave it out by another.
+    return file === id && isOut === external.has(id);
   };
 
   const loadDeclared = async (id: string): Promise<string> =>
     loweredForReader(id, await readFile(id, 'utf8'));
 
-  return {
-    resolve: async (specifier, importer) => {
-      // A copy imports a package that `exclude` names through the host.
-      if (
-        bundled.has(importer) &&
-        !optimizer!.options.exclude?.some(
-          (name) => specifier === name || specifier.startsWith(`${name}/`),
-        )
-      ) {
-        const source = (
-          await resolveBundled!(context.environment, specifier, importer)
-        )?.split('?', 1)[0];
-        if (!source || !isAbsolute(source)) {
+  // The module that an import gives, as a path that the loader reads.
+  const locate = async (
+    specifier: string,
+    importer: string,
+  ): Promise<string | null> => {
+    // The module runner leaves a package to the server also when the optimizer has
+    // a copy of it, and the name is then the built-in, whatever is installed.
+    if (isServed(context) && isRuntimeBuiltin(context, specifier)) {
+      return null;
+    }
+    // A copy imports a package that `exclude` names through the host.
+    if (
+      bundled.has(importer) &&
+      !optimizer!.options.exclude?.some(
+        (name) => specifier === name || specifier.startsWith(`${name}/`),
+      )
+    ) {
+      const source = await bundledFile(specifier, importer);
+      if (!source || !isAbsolute(source)) {
+        return null;
+      }
+      bundled.add(source);
+
+      return source;
+    }
+    const resolved = await context.resolve(specifier, importer, {
+      skipSelf: true,
+    });
+    if (resolved && !resolved.external) {
+      const onDisk = resolved.id.split('?', 1)[0]!;
+      if (optimizer?.isOptimizedDepFile(onDisk)) {
+        // The copy has no `.d.ts` and may not be written yet. Its code is the
+        // file that it bundles, which its entry names.
+        const source = optimizer.metadata.depInfoList.find(
+          ({ file, src }) => file === onDisk && src,
+        )?.src;
+        if (!source) {
           return null;
         }
         bundled.add(source);
 
         return source;
       }
-      const resolved = await context.resolve(specifier, importer, {
-        skipSelf: true,
-      });
-      if (resolved && !resolved.external) {
-        const onDisk = resolved.id.split('?', 1)[0]!;
-        if (optimizer?.isOptimizedDepFile(onDisk)) {
-          // The copy has no `.d.ts` and may not be written yet. Its code is the
-          // file that it bundles, which its entry names.
-          const source = optimizer.metadata.depInfoList.find(
-            ({ file, src }) => file === onDisk && src,
-          )?.src;
-          if (!source) {
-            return null;
-          }
-          bundled.add(source);
-
-          return source;
+      if (isAbsolute(onDisk)) {
+        // The host gives a file for an external module's import of another
+        // module of its package.
+        if (external.has(importer) && /^[.#]/u.test(specifier)) {
+          external.add(onDisk);
         }
-        if (isAbsolute(onDisk)) {
-          // The host gives a file for an external module's import of another
-          // module of its package.
-          if (external.has(importer) && /^[.#]/u.test(specifier)) {
-            addExternal(onDisk, specifier);
-          }
+        outside.set(
+          onDisk,
+          isExternal(importer) && outside.get(onDisk) !== false,
+        );
+        addSpecifier(onDisk, specifier);
 
-          return onDisk;
-        }
+        return onDisk;
       }
-      // The bundler gives no file to read for a package that it leaves external.
-      // The package's built modules are on disk, and Node's resolution of an
-      // import in the importer finds them.
-      if (
-        resolved?.external &&
-        (!specifier.startsWith('.') || external.has(importer))
-      ) {
-        const path = installed(specifier, importer);
-        if (path) {
-          addExternal(path, specifier);
-        }
-
-        return path;
+    }
+    // The bundler gives no file to read for a package that it leaves external.
+    // The package's built modules are on disk, and Node's resolution of an
+    // import in the importer finds them.
+    if (
+      resolved?.external &&
+      (!specifier.startsWith('.') || external.has(importer))
+    ) {
+      const path = installed(specifier, importer);
+      if (path) {
+        external.add(path);
+        addSpecifier(path, specifier);
       }
 
-      return null;
-    },
+      return path;
+    }
+
+    return null;
+  };
+
+  return {
+    resolve: locate,
     load: async (id) => {
       const code = await readFile(id, 'utf8');
       const expansion = await macros?.expand(context, code, id);
@@ -522,31 +705,74 @@ function hostLoader(
 
       return path && asHost(path);
     },
-    isExternal: (id) => external.has(id),
+    fileOf: async (specifier, importer) => {
+      const id = await locate(specifier, importer);
+      if (!id || bundled.has(id)) {
+        return id;
+      }
+      const { file } = await given(specifier, importer);
+      if (!file) {
+        return null;
+      }
+      try {
+        await access(file);
+
+        return id;
+      } catch {
+        // A plugin's id can be a path where no file is.
+        return null;
+      }
+    },
+    givesSame: async (candidate, consumer, specifier, writer) => {
+      const [own, other] = await Promise.all([
+        given(candidate, consumer),
+        given(specifier, writer),
+      ]);
+      const [ownId, otherId] = [own, other].map(({ id }) =>
+        id?.replace(BROWSER_EXTERNAL, ''),
+      );
+
+      return (
+        // The host reports a name that gives nothing, or leaves it out of the
+        // build. It would report a path in the component, which has none.
+        (ownId !== undefined || !candidate.startsWith('.')) &&
+        ownId === otherId &&
+        own.file === other.file &&
+        // The module runner can leave a package's name to Node, which loads what
+        // is installed and no plugin's module.
+        (!isOnServer ||
+          installed(candidate, consumer) === installed(specifier, writer))
+      );
+    },
+    gives,
+    isExternal,
+    isServerLoaded,
     // A specifier that the loader resolved can be one that only the module that
     // has it can use, so each candidate is resolved from the importer.
-    externalSpecifier: async (id, importer) => {
-      const candidates = [...external.get(id)!];
+    packageSpecifier: async (id, importer) => {
+      const candidates = [...(specifiers.get(id) ?? [])];
       const found = await packageOf({ loadDeclared }, id);
       if (found) {
-        const { dir, name, exports } = found;
+        const { dir, name, exports = null } = found;
+        const path = relative(dir, id).replaceAll('\\', '/');
         candidates.push(
-          `${name}/${relative(dir, id).replaceAll('\\', '/')}`,
+          `${name}/${path}`,
           name,
-          ...Object.keys(exports ?? {})
-            .filter((key) => key.startsWith('./') && !key.includes('*'))
-            .map((key) => name + key.slice(1)),
+          // A subpath that only a pattern gives counts where a server runs the
+          // modules: the module's path is a second instance there, and an error
+          // in a build that leaves the package external.
+          ...subpathsTo(exports, `./${path}`)
+            .filter(
+              ({ subpath }) =>
+                isServerLoaded(id) ||
+                Object.keys(exports ?? {}).includes(subpath),
+            )
+            .map(({ subpath }) => name + subpath.slice(1)),
         );
       }
       for (const specifier of candidates) {
-        // The host is asked only about a specifier that gives the module. It can
-        // bundle the module by one specifier and leave it out by another.
-        if (
-          installed(specifier, importer) === id &&
-          // oxlint-disable-next-line no-await-in-loop
-          (await context.resolve(specifier, importer, { skipSelf: true }))
-            ?.external
-        ) {
+        // oxlint-disable-next-line no-await-in-loop
+        if (await gives(specifier, id, importer)) {
           return specifier;
         }
       }
@@ -638,6 +864,9 @@ async function analyzeSite(
   checkMergedStatics(site.consumer, traits, pos);
   const layers = checkLayers(site.consumer, traits, pos);
   warnings.push(...layers.warnings);
+  const taken = await Promise.all(
+    layers.traits.map((trait) => reachImports(r, trait)),
+  );
   checkMemberScope(ctx, site.consumer, traits, pos);
   checkPrivateNames(site.consumer, traits, pos);
   checkComponentFields(site.consumer, traits);
@@ -653,8 +882,8 @@ async function analyzeSite(
   const baseSource = ctx.code.slice(base.start, base.end);
 
   return {
-    traits: layers.traits,
-    constructorSite: constructorSite(site.consumer, traits, pos),
+    traits: taken,
+    constructorSite: constructorSite(site.consumer, taken, pos),
     kinds: staticKinds(traits, { name: baseSource, kinds: baseKinds }, pos),
     baseSource,
     declarationSpan: [site.statement.start, site.statement.end],
@@ -708,7 +937,7 @@ export async function flattenModule(
     consumerId: id,
     loader,
     ctxCache: new Map([[id, ctx]]),
-    rebaseCache: new Map(),
+    importCache: new Map(),
     dependencies: new Set(),
   };
   await linkConverters(r, ctx, removals, edit);

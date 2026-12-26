@@ -1,0 +1,76 @@
+# probes/pattern-forms.ts.txt, section P, on Linux, 2026-12-25, with the source of 7be53503c.
+# [now] is that source, [pat] takes a pattern of exports in the module runner alone, [path] has the path before the optimizer entry, and [all] takes a pattern in every build.
+# A result is [the method, the static, instanceof against the class of pkg, the method of that class].
+## P patterns, and the entry, module runner
+[now] pkg's own list, a pattern of pkg first ["v:2",["v"],false,"v:2"] loads 2
+[now] pkg's own list, a pattern of pkg next ["v:1",["v"],false,"v:1"] loads 1
+[now] dep's list spread, a pattern of dep first ["v:2",["v"],false,"v:2"] loads 2
+[now] dep's list spread, a pattern of dep next ["v:1",["v"],false,"v:1"] loads 1
+[now] pkg's own list, a pattern of pkg, noExternal first ["v:1",["v"],true,"v:1"] loads 1
+[now] pkg's own list, a pattern of pkg, noExternal next ["v:1",["v"],true,"v:1"] loads 1
+[now] own, two versions, discovery first ["v2:2",["own"],true,"v2:2"] loads 2
+[now] own, two versions, discovery next ["v2:1",["own"],true,"v2:1"] loads 1
+[now] list, two versions, discovery first ["v2:2",["v"],false,"v2:2"] loads 2
+[now] list, two versions, discovery next ["v2:1",["v"],false,"v2:1"] loads 1
+[now] list, two versions, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[now] list, two versions, discovery, noExternal true next ["v2:1",["v"],true,"v2:1"] loads 1
+[now] list, one version, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[now] list, one version, discovery, noExternal true next ["v:1",["v"],true,"v:1"] loads 1
+
+## P patterns, and the entry, module runner
+[pat] pkg's own list, a pattern of pkg first ["v:1",["v"],true,"v:1"] loads 1
+[pat] pkg's own list, a pattern of pkg next ["v:0",["v"],true,"v:0"] loads 0
+[pat] dep's list spread, a pattern of dep first ["v:1",["v"],true,"v:1"] loads 1
+[pat] dep's list spread, a pattern of dep next ["v:0",["v"],true,"v:0"] loads 0
+[pat] pkg's own list, a pattern of pkg, noExternal first ["v:1",["v"],true,"v:1"] loads 1
+[pat] pkg's own list, a pattern of pkg, noExternal next ["v:1",["v"],true,"v:1"] loads 1
+[pat] own, two versions, discovery first ["v2:2",["own"],true,"v2:2"] loads 2
+[pat] own, two versions, discovery next ["v2:1",["own"],true,"v2:1"] loads 1
+[pat] list, two versions, discovery first ["v2:2",["v"],false,"v2:2"] loads 2
+[pat] list, two versions, discovery next ["v2:1",["v"],false,"v2:1"] loads 1
+[pat] list, two versions, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[pat] list, two versions, discovery, noExternal true next ["v2:1",["v"],true,"v2:1"] loads 1
+[pat] list, one version, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[pat] list, one version, discovery, noExternal true next ["v:1",["v"],true,"v:1"] loads 1
+
+## P patterns, and the entry, module runner
+[path] pkg's own list, a pattern of pkg first ["v:2",["v"],false,"v:2"] loads 2
+[path] pkg's own list, a pattern of pkg next ["v:1",["v"],false,"v:1"] loads 1
+[path] dep's list spread, a pattern of dep first ["v:2",["v"],false,"v:2"] loads 2
+[path] dep's list spread, a pattern of dep next ["v:1",["v"],false,"v:1"] loads 1
+[path] pkg's own list, a pattern of pkg, noExternal first ["v:1",["v"],true,"v:1"] loads 1
+[path] pkg's own list, a pattern of pkg, noExternal next ["v:1",["v"],true,"v:1"] loads 1
+[path] own, two versions, discovery first ["v2:2",["own"],true,"v2:2"] loads 2
+[path] own, two versions, discovery next ["v2:1",["own"],true,"v2:1"] loads 1
+[path] list, two versions, discovery first ["v2:2",["v"],false,"v2:2"] loads 2
+[path] list, two versions, discovery next ["v2:1",["v"],false,"v2:1"] loads 1
+[path] list, two versions, discovery, noExternal true first ["v2:2",["v"],false,"v2:2"] loads 2
+[path] list, two versions, discovery, noExternal true next ["v2:2",["v"],false,"v2:2"] loads 2
+[path] list, one version, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[path] list, one version, discovery, noExternal true next ["v:1",["v"],true,"v:1"] loads 1
+
+## P patterns, and the entry, module runner
+[all] pkg's own list, a pattern of pkg first ["v:1",["v"],true,"v:1"] loads 1
+[all] pkg's own list, a pattern of pkg next ["v:0",["v"],true,"v:0"] loads 0
+[all] dep's list spread, a pattern of dep first ["v:1",["v"],true,"v:1"] loads 1
+[all] dep's list spread, a pattern of dep next ["v:0",["v"],true,"v:0"] loads 0
+[all] pkg's own list, a pattern of pkg, noExternal first ["v:1",["v"],true,"v:1"] loads 1
+[all] pkg's own list, a pattern of pkg, noExternal next ["v:1",["v"],true,"v:1"] loads 1
+[all] own, two versions, discovery first ["v2:2",["own"],true,"v2:2"] loads 2
+[all] own, two versions, discovery next ["v2:1",["own"],true,"v2:1"] loads 1
+[all] list, two versions, discovery first ["v2:2",["v"],false,"v2:2"] loads 2
+[all] list, two versions, discovery next ["v2:1",["v"],false,"v2:1"] loads 1
+[all] list, two versions, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[all] list, two versions, discovery, noExternal true next ["v2:1",["v"],true,"v2:1"] loads 1
+[all] list, one version, discovery, noExternal true first FAIL There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_
+[all] list, one version, discovery, noExternal true next ["v:1",["v"],true,"v:1"] loads 1
+
+# The rows of the plugin with [all]: three of #995 fail.
+   ❯ an installed package that a build with tsdown leaves external (#995) (18)
+     × should not be said to give a listed trait's module by no specifier when a pattern of exports does 170ms
+   ❯ an installed package that a build with rolldown leaves external (#995) (18)
+     × should not be said to give a listed trait's module by no specifier when a pattern of exports does 151ms
+   ❯ an installed package that a build with Vite leaves external (#995) (18)
+     × should not be said to give a listed trait's module by no specifier when a pattern of exports does 269ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 1086 passed (1089)

@@ -123,7 +123,7 @@ const SelectConstructor: Composed<
  * @attr {string} value - The value of the selected option. No option is
  *   selected while no option has it.
  * @attr {boolean} outlined - Enables outlined style.
- * @attr {"standard"|"vibrant"} color - The menu's colour style. Without the
+ * @attr {"standard"|"vibrant"} color - The menu's color style. Without the
  *   attribute, `standard`.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data. The form value is the
@@ -157,7 +157,7 @@ const SelectConstructor: Composed<
  * arrow's size.
  * @cssprop --md-text-field-focus-duration - Overrides focus transition
  * duration. Under `prefers-reduced-motion: reduce`, the label moves and the
- * prefix and the suffix appear at once, and the label's colour keeps this
+ * prefix and the suffix appear at once, and the label's color keeps this
  * duration.
  * @cssprop --md-text-field-focus-easing - Overrides focus transition easing.
  * @cssprop --md-text-field-supporting-text-row-gap - Overrides gap above

@@ -19,7 +19,7 @@ export const summary = declaration?.summary?.trim();
 
 export const importSnippet = `import '@ydinjs/material-x/tooltip/tooltip.js';`;
 export const usageSnippet = `<mx-tooltip>
-  <mx-icon-button aria-label="Settings">
+  <mx-icon-button aria-label="Settings" aria-describedby="">
     <mx-icon>settings</mx-icon>
   </mx-icon-button>
   <span slot="supporting-text">Settings</span>
@@ -88,7 +88,7 @@ The anchor is the first element in the default slot, one element, and the text i
 
 ## When to use it
 
-- Give an icon button a plain tooltip that repeats its label, as Material's toolbars do. The icon button keeps its own `aria-label`.
+- Give an icon button a plain tooltip that repeats its label, as Material's toolbars do. The icon button keeps its own `aria-label`, and has an empty `aria-describedby` in its markup, as in _Basic usage_. Without it, the text is the button's name and its description, and a screen reader can read the word twice.
 - Don't give a plain tooltip to an element that already shows its label, such as a button with a text: the tooltip would only repeat it.
 - Keep the text short, on one line. A text longer than the tooltip's 320px wraps, and the tooltip clips it at 56px.
 
@@ -125,7 +125,7 @@ The tooltip's box is its anchor's: the anchor keeps its size and place in a line
 
 ## Placement
 
-The tooltip is centred above its anchor, 4px from it, and below it where there is no room above. Near the window's sides, it shifts to stay in the window. A page moves it through its `impl` part, for example below the actions of an app bar:
+The tooltip is centered above its anchor, 4px from it, and below it where there is no room above. Near the window's sides, it shifts to stay in the window. A page moves it through its `impl` part, for example below the actions of an app bar:
 
 <Source code={belowSnippet} language="css" />
 
@@ -134,7 +134,7 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 <Source code={textSnippet} language="css" />
 
 - **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
-- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centred with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Centre the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
+- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centered with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Center the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
 
 ## Accessibility
 
@@ -146,7 +146,8 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 
 - **An element that comes into the document later,** such as an error message, is named by its id in `aria-describedby`, and it describes the anchor once it is there. A page that sets `ariaDescribedByElements` in place of the ids sets it once each of its elements is in the document. A list that has the tooltip's text and is set earlier leaves the later element out.
 - **When the page removes its own description,** by removing `aria-describedby` or by setting `ariaDescribedByElements` to null, the tooltip's text describes the anchor again. The tooltip's text also comes back when the page removes it in one of these ways.
-- **For an anchor without a description,** set its `ariaDescribedByElements` to an empty list, `[]`. In WebKit, Safari's engine, an empty `aria-describedby` that the page writes over the tooltip's text changes nothing, and the anchor keeps the text.
+- **For an anchor without a description,** write an empty `aria-describedby` in its markup. An anchor that has it before the tooltip describes it gets no text from the tooltip, in every engine. On an anchor that the tooltip already describes, set `ariaDescribedByElements` to an empty list, `[]`. In WebKit, Safari's engine, an empty `aria-describedby` that the page writes over the tooltip's text changes nothing, and the anchor keeps the text.
+- **A copy of a button:** a button that the tooltip describes has the attribute `data-mx-described`. A copy of the button, from `cloneNode()` or from its markup, has that attribute too, and the tooltip around the copy describes it. A page that wants no description on a copy sets the empty list after it has inserted the copy, in a later task, because the tooltip describes the copy just after the insertion.
 - **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
 - **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows the tooltip, and Escape closes it.

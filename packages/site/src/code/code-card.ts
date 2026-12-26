@@ -1,5 +1,5 @@
 /**
- * The code cards' behaviour (`repo:RD-173` property 4): a pressed tab is the
+ * The code cards' behavior (`repo:RD-173` property 4): a pressed tab is the
  * selected one, and the copy button copies the snippet that the card shows.
  */
 import '@ydinjs/material-x/button/icon-button.js';

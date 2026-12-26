@@ -1,0 +1,69 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+import { PRESSABLE, SELF_FOCUSED, TEXT_FIELDS } from '../focusable.fixtures.ts';
+
+const M = 'data-mx-described';
+const ALL = [
+  ...SELF_FOCUSED, ...PRESSABLE, ...TEXT_FIELDS,
+  ['mx-input-chip removeonly', '<mx-input-chip removeonly removelabel="Remove">Label</mx-input-chip>'],
+];
+const settle = async () => { for (let i = 0; i < 3; i += 1) { await nextFrame(); await new Promise((r) => { setTimeout(r); }); } };
+const anchor = (t: any) => t.querySelector(':scope > :not([slot])') as any;
+
+function nodes(root: any, path: string, out: string[]) {
+  const all = [root, ...(root.shadowRoot?.querySelectorAll('*') ?? [])];
+  for (const e of all) {
+    const list = e.ariaDescribedByElements;
+    if (list?.length) out.push((e === root ? path + 'host' : path + (e.className || e.localName)) + '=' + list.map((x: any) => x.textContent.trim()).join('+'));
+    if (e !== root && e.shadowRoot) nodes(e, path + e.localName + '>', out);
+  }
+}
+function descriptions(tree: any, out: string[] = []): string[] {
+  for (const n of Array.isArray(tree) ? tree : [tree]) {
+    if (n?.description) out.push(n.role + ':' + n.description);
+    if (n?.children) descriptions(n.children, out);
+  }
+  return out;
+}
+async function read(tip: any): Promise<string> {
+  await settle();
+  const a = anchor(tip); const out: string[] = [];
+  nodes(a, '', out);
+  let tree = '';
+  if (server.browser === 'chromium') {
+    tip.parentElement.id = 'wrap';
+    tree = ' tree[' + descriptions(await commands.readAccessibilityTree('#wrap')).join(',') + ']';
+    tip.parentElement.removeAttribute('id');
+  }
+  return 'attr=' + JSON.stringify(a.getAttribute('aria-describedby')) + ' mark=' + a.hasAttribute(M) + ' [' + out.join(', ') + ']' + tree;
+}
+const group = () => { const d = document.createElement('div'); d.role = 'group'; d.ariaLabel = 'G'; document.body.append(d); return d; };
+async function make(tag: string, markup: string, text: string) {
+  const d = group();
+  d.innerHTML = '<' + tag + '>' + markup + '<span slot="supporting-text">' + text + '</span></' + tag + '>';
+  await settle();
+  return d.firstElementChild as any;
+}
+
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) for (const [name, markup] of ALL as any) {
+    const run = async (label: string, f: () => Promise<any>) => { document.body.replaceChildren(); lines.push([tag, name, label, await read(await f())].join(' | ')); };
+    await run('original', () => make(tag, markup, 'One'));
+    await run('clone of the tooltip', async () => { const c = (await make(tag, markup, 'One')).cloneNode(true); group().append(c); return c; });
+    await run('its markup again', async () => { const o = await make(tag, markup, 'One'); const g = group(); g.innerHTML = o.outerHTML; return g.firstElementChild; });
+    await run('clone of the anchor in a second tooltip', async () => { const c = anchor(await make(tag, markup, 'One')).cloneNode(true); const t = await make(tag, markup, 'Two'); anchor(t).replaceWith(c); return t; });
+    await run('EMPTY attribute on the clone of the tooltip, before', async () => { const c = (await make(tag, markup, 'One')).cloneNode(true); anchor(c).setAttribute('aria-describedby', ''); group().append(c); return c; });
+    await run('EMPTY list on the clone of the tooltip, before', async () => { const c = (await make(tag, markup, 'One')).cloneNode(true); anchor(c).ariaDescribedByElements = []; group().append(c); return c; });
+    await run('EMPTY attribute on the clone of the anchor, before', async () => { const c = anchor(await make(tag, markup, 'One')).cloneNode(true); c.setAttribute('aria-describedby', ''); const t = await make(tag, markup, 'Two'); anchor(t).replaceWith(c); return t; });
+    await run('EMPTY list on the clone of the anchor, same task after', async () => { const c = anchor(await make(tag, markup, 'One')).cloneNode(true); const t = await make(tag, markup, 'Two'); anchor(t).replaceWith(c); c.ariaDescribedByElements = []; return t; });
+    await run('EMPTY list on a copy, a later task', async () => { const c = (await make(tag, markup, 'One')).cloneNode(true); group().append(c); await settle(); anchor(c).ariaDescribedByElements = []; return c; });
+    await run('mark removed, EMPTY attribute, before', async () => { const c = (await make(tag, markup, 'One')).cloneNode(true); anchor(c).removeAttribute(M); anchor(c).setAttribute('aria-describedby', ''); group().append(c); return c; });
+    await run('empty attribute in the markup', () => make(tag, markup.replace(/^<([a-z-]+)/, '<$1 aria-describedby=""'), 'One'));
+    await run('empty list, then null', async () => { const t = await make(tag, markup, 'One'); anchor(t).ariaDescribedByElements = []; await settle(); anchor(t).ariaDescribedByElements = null; return t; });
+  }
+  expect(server.browser + '\nBEGIN\n' + lines.join('\n') + '\nEND').toBe('');
+}, 300_000);

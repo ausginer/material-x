@@ -1,7 +1,7 @@
 /**
  * The text of `/llms.txt`, as the llms.txt proposal lays it out
  * (`repo:RD-162` property 9): the site's name, a summary that names Google's
- * content and its licence, and a section for each group of the spec copy that
+ * content and its license, and a section for each group of the spec copy that
  * lists each page's Markdown by its absolute address. S2 writes the spec's
  * sections; a later unit may add its own. The _For agents_ card shows its
  * start.

@@ -13,8 +13,8 @@ import type { Typeable } from '../traits/typeable.ts';
  *
  * The submission or the reset runs at `target`'s command, which the hook
  * gives `target` on itself. A command runs as the button's activation
- * behaviour: after the `click` has finished dispatching, and only if no
- * listener cancelled it, wherever that listener is. A `click` aimed at the
+ * behavior: after the `click` has finished dispatching, and only if no
+ * listener canceled it, wherever that listener is. A `click` aimed at the
  * host reaches `target` through `useClickActivation`, which the component
  * calls. While the host is out of the document, an activation submits and
  * resets nothing. The form's listener that names the host as the submitter
