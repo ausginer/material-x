@@ -4,10 +4,10 @@
  * property 5), material-x's manifest and size check, tproc's store and the
  * content entries, which the build checks first.
  */
-import { readFile, readdir } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname } from 'node:path';
 import { REPOSITORY_URL, url } from '../site.ts';
 import { pagePath, readSpecCopy, type SpecPage } from '../spec/copy.ts';
+import type { Category } from './categories.ts';
 import {
   checkContent,
   CONTENT_DIR,
@@ -23,7 +23,6 @@ import {
   readControls,
   readDeclarations,
   type Control,
-  type Declaration,
 } from './declarations.ts';
 import { cutAtSubject, withAttribute, type SubjectMarkup } from './markup.ts';
 import { readSizes } from './sizes.ts';
@@ -32,6 +31,7 @@ import {
   type ComponentState,
   type ComponentStatus,
 } from './status.ts';
+import { checkSections, docsPath, readStories } from './stories.ts';
 import { hasTokenSet, readTokenTable, type TokenTable } from './tokens.ts';
 
 /** A component's element, as its page's header card lists it. */
@@ -53,7 +53,7 @@ export type ComponentPage = Readonly<{
   /** The last segment of the address, the page's route. */
   name: string;
   title: string;
-  group: string;
+  category: Category;
   status: ComponentStatus;
   elements: readonly PageElement[];
   entry: ContentEntry;
@@ -73,7 +73,7 @@ export type ComponentPage = Readonly<{
 export type Tile = Readonly<{
   address: string;
   title: string;
-  group: string;
+  category: Category;
   status: ComponentStatus;
   /** The tag of its first element, for an available component. */
   firstElement: string | null;
@@ -87,8 +87,6 @@ export type Components = Readonly<{
   tiles: readonly Tile[];
   pages: readonly ComponentPage[];
 }>;
-
-const MATERIAL_X = resolve(process.cwd(), '../material-x');
 
 /**
  * The elements that draw nothing until a script opens them. The manifest
@@ -139,39 +137,6 @@ export function tilePath(
     : pagePath(target.address);
 }
 
-/**
- * Storybook's docs page of the element's stories: the stories module beside
- * its module, or its directory's, whose `title` gives the page's id.
- */
-async function findStories({ path }: Declaration): Promise<string> {
-  const dir = resolve(MATERIAL_X, dirname(path));
-  const names = await readdir(dir);
-  const name = [
-    path.slice(path.lastIndexOf('/') + 1).replace(/\.ts$/u, '.stories.tsx'),
-    `${dir.slice(dir.lastIndexOf('/') + 1)}.stories.tsx`,
-  ].find((candidate) => names.includes(candidate));
-
-  if (!name) {
-    throw new Error(`material-x has no stories beside ${path}`);
-  }
-
-  const title = /\btitle:\s*['"](?<title>[^'"]+)['"]/u.exec(
-    await readFile(resolve(dir, name), 'utf8'),
-  )?.groups?.['title'];
-
-  if (!title) {
-    throw new Error(`material-x's ${name} has no title`);
-  }
-
-  // Storybook's id of a title: its words in lower case, joined by `-`.
-  const id = title
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/gu, '-')
-    .replaceAll(/^-|-$/gu, '');
-
-  return url(`storybook/?path=/docs/${id}--docs`);
-}
-
 async function readComponents(): Promise<Components> {
   const [states, { pages: specPages }, declarations, entries, icons, sizes] =
     await Promise.all([
@@ -183,6 +148,16 @@ async function readComponents(): Promise<Components> {
       readSizes(),
     ]);
   const withPage = states.filter(hasPage);
+  const stories = new Map(
+    (
+      await Promise.all(
+        [...new Set(states.flatMap(({ elements }) => elements))].map(
+          async (tag) =>
+            [tag, await readStories(declarations.get(tag)!)] as const,
+        ),
+      )
+    ).flatMap(([tag, own]) => (own ? [[tag, own]] : [])),
+  );
 
   checkContent(entries, {
     pages: withPage,
@@ -196,69 +171,75 @@ async function readComponents(): Promise<Components> {
     iconsFile: ICONS_FILE,
   });
 
+  checkSections(states, stories);
+
   const allLink: Link = { title: 'All components', href: url('components/') };
-  const pages = await Promise.all(
-    withPage.map(async (state, index): Promise<ComponentPage> => {
-      const name = nameOf(state.address);
-      const { entry } = entries.get(name)!;
-      const first = declarations.get(state.elements[0]!)!;
-      const subject = cutAtSubject(
-        entry.playground.markup,
-        entry.playground.subject,
-      );
-      const declaration = declarations.get(entry.playground.subject)!;
-      const controls = readControls(declaration, entry);
-      const isOpenedByScript = OPENED_BY_SCRIPT.has(subject.tag);
-      const neighbor = (other: ComponentState | undefined): Link =>
-        other
-          ? { title: other.title, href: url(componentPath(other.address)) }
-          : allLink;
+  const pages = withPage.map((state, index): ComponentPage => {
+    const name = nameOf(state.address);
+    const { entry } = entries.get(name)!;
+    const first = declarations.get(state.elements[0]!)!;
+    const subject = cutAtSubject(
+      entry.playground.markup,
+      entry.playground.subject,
+    );
+    const declaration = declarations.get(entry.playground.subject)!;
+    const controls = readControls(declaration, entry);
+    const isOpenedByScript = OPENED_BY_SCRIPT.has(subject.tag);
+    const neighbor = (other: ComponentState | undefined): Link =>
+      other
+        ? { title: other.title, href: url(componentPath(other.address)) }
+        : allLink;
 
-      return {
-        address: state.address,
-        name,
-        title: state.title,
-        group: state.group,
-        status: state.status,
-        elements: state.elements.map((tag) => {
-          const module = entryOf(declarations.get(tag)!);
+    const firstStories = stories.get(state.elements[0]!);
 
-          return {
-            tag,
-            module: `@ydinjs/material-x/${module}.js`,
-            size: sizes.get(module)!,
-          };
-        }),
-        entry,
-        spec: specPages.find(({ address }) => address === state.address)!,
-        storybook: await findStories(first),
-        source: `${REPOSITORY_URL}/tree/main/packages/material-x/${dirname(first.path)}/`,
-        subject,
-        isOpenedByScript,
-        controls,
-        variants: [
-          ...controls.flatMap(({ attribute, label: name, choices }) =>
-            choices && !isOpenedByScript
-              ? [
-                  {
-                    name,
-                    isEntryRow: false,
-                    instances: choices.map(({ value, label }) => ({
-                      label,
-                      markup: withAttribute(subject, attribute, value),
-                    })),
-                  },
-                ]
-              : [],
-          ),
-          ...(entry.rows ?? []).map((row) => ({ ...row, isEntryRow: true })),
-        ],
-        tokenTables: entry.tokenSets.map(readTokenTable),
-        previous: neighbor(withPage[index - 1]),
-        next: neighbor(withPage[index + 1]),
-      };
-    }),
-  );
+    if (!firstStories) {
+      throw new Error(`material-x has no stories beside ${first.path}`);
+    }
+
+    return {
+      address: state.address,
+      name,
+      title: state.title,
+      category: state.category,
+      status: state.status,
+      elements: state.elements.map((tag) => {
+        const module = entryOf(declarations.get(tag)!);
+
+        return {
+          tag,
+          module: `@ydinjs/material-x/${module}.js`,
+          size: sizes.get(module)!,
+        };
+      }),
+      entry,
+      spec: specPages.find(({ address }) => address === state.address)!,
+      storybook: url(docsPath(firstStories)),
+      source: `${REPOSITORY_URL}/tree/main/packages/material-x/${dirname(first.path)}/`,
+      subject,
+      isOpenedByScript,
+      controls,
+      variants: [
+        ...controls.flatMap(({ attribute, label: name, choices }) =>
+          choices && !isOpenedByScript
+            ? [
+                {
+                  name,
+                  isEntryRow: false,
+                  instances: choices.map(({ value, label }) => ({
+                    label,
+                    markup: withAttribute(subject, attribute, value),
+                  })),
+                },
+              ]
+            : [],
+        ),
+        ...(entry.rows ?? []).map((row) => ({ ...row, isEntryRow: true })),
+      ],
+      tokenTables: entry.tokenSets.map(readTokenTable),
+      previous: neighbor(withPage[index - 1]),
+      next: neighbor(withPage[index + 1]),
+    };
+  });
   const previewOf = (address: string) =>
     entries.get(nameOf(address))?.entry.preview ?? null;
 
@@ -270,7 +251,7 @@ async function readComponents(): Promise<Components> {
       return {
         address: state.address,
         title: state.title,
-        group: state.group,
+        category: state.category,
         status: state.status,
         firstElement: state.elements[0] ?? null,
         href: url(tilePath(state, states)),

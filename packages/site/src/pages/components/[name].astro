@@ -10,7 +10,7 @@ import type { GetStaticPaths } from 'astro';
 import { highlightPlayground } from '../../code/highlight.ts';
 import BreakableCode from '../../components/BreakableCode.astro';
 import ComponentTree from '../../components/ComponentTree.astro';
-import { groupId, STATUS_TITLES } from '../../components/labels.ts';
+import { categoryId, STATUS_TITLES } from '../../components/labels.ts';
 import {
   readComponentPages,
   type ComponentPage,
@@ -65,7 +65,9 @@ const valueOf = (attribute: string) =>
         <a href={url('components/')}>Components</a>
       </li>
       <li>
-        <a href={url(`components/#${groupId(page.group)}`)}>{page.group}</a>
+        <a href={url(`components/#${categoryId(page.category)}`)}>
+          {page.category}
+        </a>
       </li>
       <li>
         <a href={url(`components/${page.name}/`)} aria-current="page">
@@ -75,7 +77,7 @@ const valueOf = (attribute: string) =>
     </ol>
   </nav>
   <ul slot="lead" class="stamps" aria-label="Page details">
-    <li class="stamp-group">{page.group}</li>
+    <li class="stamp-group">{page.category}</li>
     <li class="stamp-status">{STATUS_TITLES[page.status]}</li>
   </ul>
   <div class="component-body" data-pagefind-body>

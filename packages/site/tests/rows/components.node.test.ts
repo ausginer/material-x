@@ -3,7 +3,9 @@
  * CP6, CC1 to CC16, CS1 and CG1 to CG4 of
  * `.plan/site-components-1/site-components-plan.md`, read from the built
  * site, from the site built with the roadmap's fixture and from functions of
- * the build, in the engine of the project.
+ * the build, in the engine of the project. CP1, CP4, CC9 and CC10 also hold
+ * CG1 and CG2 of `.plan/site-categories-1/site-categories-plan.md`
+ * (`repo:RD-258`), and the rows of #1163 the rest of CG2 and CG5.
  */
 import { execFileSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
@@ -12,6 +14,7 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import fonts from '../../fonts/fonts.json' with { type: 'json' };
+import { COMPONENT_CATEGORIES } from '../../src/components/categories.ts';
 import {
   checkContent,
   readContentEntries,
@@ -32,6 +35,11 @@ import {
   readStatuses,
 } from '../../src/components/status.ts';
 import {
+  checkSections,
+  readStories,
+  type Stories,
+} from '../../src/components/stories.ts';
+import {
   joinRoadmap,
   readEntries,
   readReading,
@@ -39,6 +47,7 @@ import {
 import { findChanges } from '../../src/snapshot/page.ts';
 import { readCopy } from '../../src/spec/copy.ts';
 import { SEEDS } from '../../src/theme/seeds.ts';
+import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -134,6 +143,16 @@ const entries = new Map(
 );
 const states = readStatuses(copy.components, roadmap, declared);
 const withPage = states.filter(hasPage);
+/** The components with a page by category, in `repo:RD-258`'s order. */
+const withPageByCategory = CATEGORIES.map(
+  ([category, titles]) =>
+    [
+      category,
+      titles.flatMap(
+        (title) => withPage.find((state) => state.title === title) ?? [],
+      ),
+    ] as const,
+);
 const nameOf = (address: string) => address.slice(address.lastIndexOf('/') + 1);
 const [index, fixtureIndex, buttons] = await Promise.all([
   readPage('components'),
@@ -166,22 +185,21 @@ const STATUS_TITLES = {
 } as const;
 
 describe('CP1: tiles', () => {
-  it("should draw the copy's groups in order, each with its count of available components", () => {
-    const groups = [...Map.groupBy(states, ({ group }) => group)];
-
+  it('should draw the six categories in order, each with its count of available components and its components by title', () => {
     expect(
-      byClass(index, 'components-group').map((section) =>
+      byClass(index, 'components-group').map((section) => [
         text(find(section, ({ tagName }) => tagName === 'h2')!),
-      ),
+        readTiles(section).map(({ name }) => name),
+      ]),
     ).toEqual(
-      groups.map(
-        ([group, members]) =>
-          `${group} ${members.filter(({ status }) => status === 'available').length} of ${members.length} available`,
-      ),
+      CATEGORIES.map(([category, titles]) => [
+        `${category} ${states.filter(({ title, status }) => titles.includes(title) && status === 'available').length} of ${titles.length} available`,
+        titles,
+      ]),
     );
   });
 
-  it("should draw a tile for each of the 36 components in the copy's order, with its glyph, name, status and first element", () => {
+  it('should draw a tile for each of the 36 components, with its glyph, name, status and first element', () => {
     expect(states).toHaveLength(36);
     expect(
       readTiles(index).map(({ name, status, tag, glyph }) => ({
@@ -474,15 +492,19 @@ describe('CP3: previews', () => {
 });
 
 describe('CP4: the filter', () => {
-  /** The shown tiles' names and the shown groups' count. */
+  /** The shown tiles' statuses and the shown categories. */
   function readShown(page: Page) {
     return page.evaluate(() => ({
       tiles: [...document.querySelectorAll<HTMLElement>('.tiles > li')]
         .filter((item) => item.checkVisibility())
         .map((item) => item.dataset['status']),
-      groups: [
+      categories: [
         ...document.querySelectorAll<HTMLElement>('.components-group'),
-      ].filter((group) => group.checkVisibility()).length,
+      ]
+        .filter((section) => section.checkVisibility())
+        .map((section) =>
+          section.querySelector('h2')!.firstChild!.textContent!.trim(),
+        ),
     }));
   }
 
@@ -519,21 +541,25 @@ describe('CP4: the filter', () => {
     }
   });
 
-  it('should show only the tiles that are not started and their groups, then every tile again', async () => {
+  it('should show only the tiles in progress and their categories, then every tile again', async () => {
     const page = await openComponents(1280);
-    const notStarted = states.filter(({ status }) => status === 'not-started');
+    const inProgress = states.filter(({ status }) => status === 'in-progress');
+
+    expect(inProgress).not.toEqual([]);
 
     try {
-      await page.getByRole('switch', { name: /^Not started/u }).click();
+      await page.getByRole('switch', { name: /^In progress/u }).click();
       await expect(readShown(page)).resolves.toEqual({
-        tiles: notStarted.map(() => 'not-started'),
-        groups: new Set(notStarted.map(({ group }) => group)).size,
+        tiles: inProgress.map(() => 'in-progress'),
+        categories: CATEGORIES.filter(([, titles]) =>
+          inProgress.some(({ title }) => titles.includes(title)),
+        ).map(([category]) => category),
       });
 
       await page.getByRole('switch', { name: /^All/u }).click();
       await expect(readShown(page)).resolves.toEqual({
         tiles: states.map(({ status }) => status),
-        groups: new Set(states.map(({ group }) => group)).size,
+        categories: CATEGORIES.map(([category]) => category),
       });
     } finally {
       await page.context().close();
@@ -2441,17 +2467,20 @@ describe('CC8: tokens', () => {
 });
 
 describe('CC9: previous and next', () => {
-  it("should lead each page's previous and next to its neighbors in the copy's order, and the ends to /components/", () => {
-    const read = [...pages].map(([, document]) => [
-      attribute(byClass(document, 'previous')[0]!, 'href'),
-      attribute(byClass(document, 'next')[0]!, 'href'),
-    ]);
+  it("should lead each page's previous and next to its neighbors through all the categories, and the ends to /components/", () => {
+    const ordered = withPageByCategory.flatMap(([, members]) => members);
+    const read = ordered.map(({ address }) =>
+      ['previous', 'next'].map((name) =>
+        attribute(byClass(pages.get(address)!, name)[0]!, 'href'),
+      ),
+    );
     const path = (index: number) =>
-      withPage[index]
-        ? `${BASE}components/${nameOf(withPage[index].address)}/`
+      ordered[index]
+        ? `${BASE}components/${nameOf(ordered[index].address)}/`
         : `${BASE}components/`;
 
-    expect(read).toEqual(withPage.map((_, at) => [path(at - 1), path(at + 1)]));
+    expect(ordered).toHaveLength(withPage.length);
+    expect(read).toEqual(ordered.map((_, at) => [path(at - 1), path(at + 1)]));
   });
 
   for (const width of [360, 599]) {
@@ -2508,7 +2537,7 @@ describe('CC9: previous and next', () => {
 });
 
 describe('CC10: the tree', () => {
-  it('should list the components with a page under their groups, the current one current in an open group', () => {
+  it('should list the components with a page under their categories, the current one current in an open category', () => {
     for (const [address, document] of pages) {
       const tree = byClass(document, 'component-tree')[0]!;
       const groups = byClass(tree, 'tree-group').map((group) => ({
@@ -2521,16 +2550,14 @@ describe('CC10: the tree', () => {
       }));
 
       expect(groups, address).toEqual(
-        [...Map.groupBy(withPage, ({ group }) => group)].map(
-          ([group, members]) => ({
-            group,
-            open: members.some((member) => member.address === address),
-            links: members.map((member) => [
-              `${BASE}components/${nameOf(member.address)}/`,
-              member.address === address ? 'page' : null,
-            ]),
-          }),
-        ),
+        withPageByCategory.map(([group, members]) => ({
+          group,
+          open: members.some((member) => member.address === address),
+          links: members.map((member) => [
+            `${BASE}components/${nameOf(member.address)}/`,
+            member.address === address ? 'page' : null,
+          ]),
+        })),
       );
     }
   });
@@ -2554,6 +2581,108 @@ describe('CC10: the tree', () => {
     } finally {
       await page.context().close();
     }
+  });
+});
+
+describe("#1163: a component page's category", () => {
+  it("should be its stamp, and its breadcrumb, which leads to the category's heading on /components/", () => {
+    const headings = new Map(
+      byClass(index, 'components-group').map((section) => {
+        const heading = find(section, ({ tagName }) => tagName === 'h2')!;
+
+        return [
+          `${BASE}components/#${attribute(heading, 'id')}`,
+          text(heading).replace(/ \d+ of \d+ available$/u, ''),
+        ];
+      }),
+    );
+
+    for (const [category, members] of withPageByCategory) {
+      for (const { address } of members) {
+        const document = pages.get(address)!;
+        const [, breadcrumb] = findAll(
+          byClass(document, 'breadcrumbs')[0]!,
+          ({ tagName }) => tagName === 'a',
+        );
+
+        expect(
+          {
+            stamp: text(byClass(document, 'stamp-group')[0]!),
+            breadcrumb: text(breadcrumb!),
+            heading: headings.get(attribute(breadcrumb!, 'href')!),
+          },
+          address,
+        ).toEqual({
+          stamp: category,
+          breadcrumb: category,
+          heading: category,
+        });
+      }
+    }
+  });
+});
+
+describe('#1163: the build refuses other sections in Storybook', async () => {
+  const stories = new Map(
+    (
+      await Promise.all(
+        [...declarations].map(
+          async ([tag, declaration]) =>
+            [tag, await readStories(declaration, MATERIAL_X)] as const,
+        ),
+      )
+    ).flatMap(([tag, own]) => (own ? [[tag, own] as const] : [])),
+  );
+  const moved = (tag: string, title: string): ReadonlyMap<string, Stories> =>
+    new Map([...stories, [tag, { ...stories.get(tag)!, title }]]);
+
+  it("should pass the real stories, and read those of each component's first element", () => {
+    expect(() => {
+      checkSections(states, stories);
+    }).not.toThrow();
+    expect(
+      states.filter(
+        ({ elements: [first] }) => first !== undefined && !stories.has(first),
+      ),
+    ).toEqual([]);
+  });
+
+  it("should refuse the stories of an element that isn't its component's first, naming the component, the file and both sections", () => {
+    expect(() => {
+      checkSections(states, moved('mx-select', 'Text input/Select'));
+    }).toThrow(
+      'components/menus is in Selection, and packages/material-x/src/select/select.stories.tsx is in Text input: change the title of the stories, or the category in packages/site/src/components/categories.ts',
+    );
+  });
+
+  it('should refuse a title without a section', () => {
+    expect(() => {
+      checkSections(states, moved('mx-tabs', 'Tabs'));
+    }).toThrow(
+      'components/tabs is in Navigation, and packages/material-x/src/tabs/tabs.stories.tsx is in Tabs:',
+    );
+  });
+
+  it('should fail the build for a component without a page', () => {
+    expect(inject('categoriesFailOutput')).toContain(
+      'components/navigation-drawer is in Containment, and packages/material-x/src/navigation/navigation-rail.stories.tsx is in Navigation:',
+    );
+  });
+
+  it('should refuse a component without a category', () => {
+    const { 'components/carousel': _, ...categories } = COMPONENT_CATEGORIES;
+
+    expect(() =>
+      readStatuses(
+        copy.components,
+        roadmap,
+        declared,
+        COMPONENT_ELEMENTS,
+        categories,
+      ),
+    ).toThrow(
+      'components/carousel has no category: add it in packages/site/src/components/categories.ts',
+    );
   });
 });
 
