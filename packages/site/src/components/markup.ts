@@ -1,10 +1,11 @@
 /**
  * The entries' markup at build time (`repo:RD-172` properties 7 and 8): the
  * playground's subject, which is the first element of the subject's tag, the
- * markup with an attribute of the subject changed, and the markup cut at its
- * start tags.
+ * markup with an attribute of the subject changed, and the markup cut into the
+ * pieces that its code is laid out in.
  */
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
+import type { PieceKind } from '../code/syntax.ts';
 import { writeStartTag, type Attribute } from './start-tag.ts';
 
 type ParentNode = DefaultTreeAdapterMap['parentNode'];
@@ -18,8 +19,13 @@ export type SubjectMarkup = Readonly<{
   after: string;
 }>;
 
-/** A piece of the markup: an element's start tag, or what is between two. */
-export type MarkupPiece = Readonly<{ text: string; isStartTag: boolean }>;
+/** A piece of the markup, by its offsets, with the pieces inside it. */
+export type MarkupPiece = Readonly<{
+  kind: PieceKind;
+  start: number;
+  end: number;
+  pieces: readonly MarkupPiece[];
+}>;
 
 /** The elements under `node`, in document order. */
 function elementsOf(node: ParentNode): Element[] {
@@ -53,25 +59,72 @@ export function cutAtSubject(markup: string, tag: string): SubjectMarkup {
   };
 }
 
+/** The pieces of an element's start tag: each attribute with the space before it. */
+function cutAttributes({
+  tagName,
+  sourceCodeLocation,
+}: Element): MarkupPiece[] {
+  const { attrs = {}, startOffset } = sourceCodeLocation!;
+  // Each attribute's piece starts where the one before it, or the name, ends.
+  let end = startOffset + 1 + tagName.length;
+
+  return Object.values(attrs).map((attribute) => {
+    const start = end;
+    end = attribute.endOffset;
+    return { kind: 'attribute', start, end, pieces: [] };
+  });
+}
+
 /**
- * The pieces of `markup`, in order. Its start tags are in the document order
- * of their elements.
+ * The pieces of what `node` holds, in order. White space alone between two
+ * elements is in no piece. The start tags are in the document order of their
+ * elements, which the playground's script finds them by.
  */
-export function cutAtStartTags(markup: string): MarkupPiece[] {
-  const pieces: MarkupPiece[] = [];
-  let end = 0;
+function cutContent(node: ParentNode): MarkupPiece[] {
+  return node.childNodes.flatMap((child): MarkupPiece[] => {
+    const { startOffset, endOffset } = child.sourceCodeLocation!;
 
-  for (const { sourceCodeLocation } of parseElements(markup)) {
-    const { startOffset, endOffset } = sourceCodeLocation!.startTag!;
+    if (!('tagName' in child)) {
+      return 'value' in child && child.value.trim() === ''
+        ? []
+        : [{ kind: 'text', start: startOffset, end: endOffset, pieces: [] }];
+    }
 
-    pieces.push(
-      { text: markup.slice(end, startOffset), isStartTag: false },
-      { text: markup.slice(startOffset, endOffset), isStartTag: true },
-    );
-    end = endOffset;
-  }
+    const { startTag, endTag } = child.sourceCodeLocation!;
+    const pieces: MarkupPiece[] = [
+      {
+        kind: 'tag',
+        start: startTag!.startOffset,
+        end: startTag!.endOffset,
+        pieces: cutAttributes(child),
+      },
+    ];
 
-  return [...pieces, { text: markup.slice(end), isStartTag: false }];
+    if (child.childNodes.length > 0) {
+      pieces.push({
+        kind: 'content',
+        start: startTag!.endOffset,
+        end: endTag?.startOffset ?? endOffset,
+        pieces: cutContent(child),
+      });
+    }
+
+    if (endTag) {
+      pieces.push({
+        kind: 'end-tag',
+        start: endTag.startOffset,
+        end: endTag.endOffset,
+        pieces: [],
+      });
+    }
+
+    return pieces;
+  });
+}
+
+/** The pieces of `markup`, in order. */
+export function cutMarkup(markup: string): MarkupPiece[] {
+  return cutContent(parseFragment(markup, { sourceCodeLocationInfo: true }));
 }
 
 /** The markup with the subject's `name` set to `value`, or removed. */
