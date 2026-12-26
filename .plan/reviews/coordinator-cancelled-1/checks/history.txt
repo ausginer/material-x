@@ -1,0 +1,33 @@
+# readCommits of .scripts/coordinator/coordinator-github.ts at b6642d8a3 (old) and at
+# 281d7212f (new), on the head commit of each of the 3,595 runs of the workflow
+# verify that GitHub lists: 3,258 commits. Read 2026-12-26. Status and conclusion
+# are those of the commit's newest run in GitHub's list, which was read some
+# minutes before. The command can read another run of the commit.
+
+  2069  completed success passed->passed
+   603  completed cancelled failed->failed
+   296  completed failure failed->failed
+   192  completed cancelled pending->failed
+    35  completed failure none->none
+    21  completed skipped none->none
+    15  completed action_required none->none
+     8  in_progress - pending->pending
+     6  completed cancelled passed->passed
+     4  completed cancelled none->none
+     2  completed success none->none
+     2  completed failure pending->failed
+     1  in_progress - none->none
+     1  in_progress - passed->passed
+     1  completed startup_failure passed->passed
+     1  completed success pending->passed
+     1  completed startup_failure none->none
+
+pending -> passed, the one commit:
+  a4d6f03a80a5f071e619baadaf57b28b835dfba4, run 44875222605, attempt 3
+  Attempt 1 passed. Attempts 2 and 3 ran only measurements again, and GitHub
+  copied every other job, verify included. In attempt 3 it copied scope and
+  records some seconds after verify, so both have a higher number.
+
+pending -> failed, and the run's conclusion is failure and not cancelled:
+  run 45864216326: scope failed, and the later jobs were skipped
+  run 45863942656: scope failed, and the later jobs were skipped

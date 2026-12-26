@@ -1,0 +1,27 @@
+# Each mutation of `finished` in readVerify, and the rows of
+# coordinator.node.test.ts that fail with it. Run 2026-12-26, after the feature
+# proof, over the rows of status and wait. Unchanged: the file's 160 rows pass.
+
+the run's status isn't read: 4 failed
+  wait:   should report a run of verify whose first job was cancelled
+  status: should give the result of a run that has ended and whose jobs after verify were skipped
+  status: ... were cancelled
+  status: ... passed in an earlier attempt
+
+only skipped later jobs are left out: 2 failed
+  status: should give the result of a run that has ended and whose jobs after verify were cancelled
+  status: ... passed in an earlier attempt
+
+the numbers aren't compared: 3 failed
+  status: should give pending while a failed run is run again
+  status: ... and its next job has no check yet
+  status: should give pending while a run that passed is run again and waits for a runner
+
+only a run that has ended is finished: 1 failed
+  status: should read the newest run of verify, and no other workflow's jobs (its deploy still runs)
+
+verify's own status isn't read: 1 failed
+  status: should give pending while verify itself runs
+
+each status of the run but IN_PROGRESS counts as ended: 1 failed
+  status: should give pending while a run that passed is run again and waits for a runner

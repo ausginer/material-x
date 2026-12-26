@@ -77,6 +77,8 @@ type CheckRun = Readonly<{
   status: string;
   conclusion: string | null;
   checkSuite: Readonly<{
+    /** The run's status, which also waits for the jobs that the verdict doesn't read. */
+    status: string;
     workflowRun: Readonly<{
       databaseId: number;
       url: string;
@@ -172,6 +174,7 @@ const CHECKS = `oid
         ... on CheckRun {
           databaseId name status conclusion
           checkSuite {
+            status
             workflowRun { databaseId url workflow { name } }
           }
         }
@@ -347,11 +350,13 @@ function readVerify({ oid, statusCheckRollup }: Commit): VerifyReading {
   }
 
   const gate = [...jobs.values()].filter(({ name }) => !OUTSIDE.has(name));
-  // GitHub creates the verdict's check after the jobs that it needs. So a later
-  // job is a new attempt's, whose verdict doesn't exist yet.
+  // While the run goes on, a job later than the verdict is a new attempt's,
+  // whose verdict doesn't exist yet. In a run that has ended, it is one that was
+  // skipped, cancelled before it started or copied from an earlier attempt.
   const finished =
     verdict?.status === 'COMPLETED' &&
-    gate.every(({ databaseId }) => databaseId <= verdict.databaseId);
+    (verdict.checkSuite.status === 'COMPLETED' ||
+      gate.every(({ databaseId }) => databaseId <= verdict.databaseId));
 
   return {
     verify: {
