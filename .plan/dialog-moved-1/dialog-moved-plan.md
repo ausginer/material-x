@@ -1,6 +1,6 @@
 # An `mx-dialog` or an `mx-search-view` that a page moves while it is open — plan
 
-**Status: decided, not implemented.** By the architect on 2026-12-23, for #1045, on `material-x/dialog-moved-1` from `main` at `ef56f995a`. The properties are [`repo:RD-151`](../decisions/RD-151.md) property 14 and [`repo:RD-113`](../decisions/RD-113.md) property 3's last bullet. #1045 has the rows that the repair owes. Where this plan and either differ, they govern. Size: small. No question is open. **Brought up to `main` on 2026-12-26,** at `46b437bc2`: [what changed](#what-changed-on-2026-12-26).
+**Status: implemented** by #1150, with this [report](implementation-report.md). By the architect on 2026-12-23, for #1045, on `material-x/dialog-moved-1` from `main` at `ef56f995a`. The properties are [`repo:RD-151`](../decisions/RD-151.md) property 14 and [`repo:RD-113`](../decisions/RD-113.md) property 3's last bullet. #1045 has the rows that the repair owes. Where this plan and either differ, they govern. Size: small. No question is open. **Brought up to `main` on 2026-12-26,** at `46b437bc2`: [what changed](#what-changed-on-2026-12-26).
 
 ## Readings
 
