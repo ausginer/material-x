@@ -1,0 +1,22 @@
+
+import { readFileSync, writeFileSync } from 'node:fs';
+const R='packages/site/src/';
+const M={
+A:[['code/CodeCard.astro','<code set:html={codes[0]} />','<code>{snippetText(snippets[0]!)}</code>'],['code/CodeCard.astro',"import type { Snippet } from './snippets.ts';","import { snippetText, type Snippet } from './snippets.ts';"],
+ ['components/playground.ts',"import { syntaxClass } from '../code/syntax.ts';","import { syntaxClass } from '../code/syntax.ts';\nimport { highlight } from '../code/highlight.ts';\n(globalThis as any).hl = highlight;"],
+ ['spec/view.ts','let drawing: Promise<void> | undefined;',"let drawing: Promise<void> | undefined;\n  void fetchText(source.dataset['highlighted']!);"],
+ ['components/playground.ts','if (!kind) {','if (!kind || kind) {'],
+ ['styles/code.styles.css','#24732c','#3d8c46']],
+B:[['code/snippets.ts',"};`,\n      },\n      {\n        language: 'vue',\n        text: `<!-- Notif","};\n\n<!-- Notif"],['code/snippets.ts',"language: 'js',\n        text: `// vite.config.js","language: 'vue',\n        text: `// vite.config.js"],
+ ['code/snippets.ts',"'angular-ts'","'ts'"],
+ ['code/highlight.ts','html += `${escapeHTML(text.slice(at, token.start))}',"html += `${escapeHTML(text.slice(at, token.start)).replace('\\n', '')}"],
+ ['styles/code.styles.css','light-dark(#724a9b, #d3b4f9)','var(--md-sys-color-primary)'],
+ ['styles/code.styles.css','color: var(--syntax-comment-color)','color: var(--md-sys-color-on-surface-variant)']],
+C:[['code/highlight.ts',"return text\n    .replaceAll('&', '&amp;')\n    .replaceAll('<', '&lt;')\n    .replaceAll('>', '&gt;');",'return text;'],
+ ['code/highlight.ts','if (!(language in bundledLanguages))','if (!bundledLanguages)']],
+D:[['components/start-tag.ts',/\[\n\s+`"\$\{value(.*?)\}"`,\n\s+'string',\n\s+\],/s,"['\"'], [`${value$1}`, 'string'], ['\"'],"],
+ ['spec/view.ts','drawing ??= ','drawing = '],
+ ['spec/AgentsCard.astro',"<code set:html={await highlight(start, 'markdown')} />",'<code>{start}</code>'],
+ ['styles/code.styles.css','.syntax-name {','.syntax-name {\n  font-weight: 700;']],
+};
+for(const [f,a,b] of M[process.argv[2]]){const t=readFileSync(R+f,'utf8');const n=typeof a==='string'?t.replace(a,()=>b):t.replace(a,b);if(n===t)throw new Error('no match '+f+' '+a);writeFileSync(R+f,n);}

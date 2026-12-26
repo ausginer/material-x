@@ -1,0 +1,119 @@
+// Which form each host gives a path in. Copy to a .ts file in the root of a
+// checkout that has its dependencies installed and the build plugins and
+// @ydinjs/core built, and run it with node.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { MessageChannel, Worker } from 'node:worker_threads';
+import { rolldown, watch } from 'rolldown';
+import { ResolverFactory } from 'rolldown/experimental';
+import { build as tsdown } from 'tsdown';
+import { build as vite, createIdResolver, createServer } from 'vite';
+
+const dir = await mkdtemp(join(import.meta.dirname, 'packages/macros/tests/gen-paths-'));
+const write = async (name: string, text: string) => {
+  await mkdir(join(dir, name, '..'), { recursive: true });
+  await writeFile(join(dir, name), text);
+};
+await write('package.json', '{"name":"probe","type":"module"}');
+await write('main.ts', "import { a } from './a.ts';\nimport { p } from 'pkg';\nexport const main: readonly number[] = [a, p];\n");
+await write('a.ts', 'export const a: number = 1;\n');
+await write('main.css.ts', "import { a } from './a.ts';\nexport default ':host { order: ' + a + '; }';\n");
+await write('node_modules/pkg/package.json', '{"name":"pkg","version":"1.0.0","type":"module","exports":"./index.js"}');
+await write('node_modules/pkg/index.js', 'export const p = 1;\n');
+const input = join(dir, 'main.ts');
+console.log('join', input);
+
+const own = (id: unknown) => typeof id === 'string' && /gen-paths-|gen_paths|pkg/u.test(id);
+const spy = (host: string) => {
+  const seen = new Set<string>();
+  const say = (...line: unknown[]) => {
+    const text = [host, ...line.map((part) => (typeof part === 'string' ? part : JSON.stringify(part)))].join(' | ');
+    if (!seen.has(text)) { seen.add(text); console.log(text); }
+  };
+  return {
+    say,
+    plugin: {
+      name: 'spy',
+      enforce: 'pre' as const,
+      resolveId(source: string, importer?: string) { if (own(source) || own(importer)) say('resolveId', source, importer ?? 'no importer'); return null; },
+      load(id: string) { if (own(id)) say('load', id); return null; },
+      async transform(this: any, _code: string, id: string) {
+        if (!own(id)) return null;
+        say('transform', id);
+        if (/main\.ts$/u.test(id)) {
+          for (const specifier of ['./a.ts', './a.ts?raw', 'pkg', '@ydinjs/core/attribute.js', './none.ts', id, join(dir, 'a.ts')]) {
+            try { const found = await this.resolve(specifier, id, { skipSelf: true }); say('this.resolve', specifier, found ? { id: found.id, external: found.external } : 'null'); } catch (error) { say('this.resolve', specifier, String(error)); }
+          }
+        }
+        return null;
+      },
+      watchChange(id: string) { say('watchChange', id); },
+      handleHotUpdate({ file }: { file: string }) { say('handleHotUpdate', file); },
+    },
+  };
+};
+const attempt = async (name: string, run: () => Promise<unknown>) => {
+  try { await run(); } catch (error) { console.log(name, '| FAILS', (error as Error).message); }
+};
+
+await attempt('rolldown', async () => {
+  const bundle = await rolldown({ input, plugins: [spy('rolldown').plugin], external: [/^@ydinjs/u], logLevel: 'silent' });
+  const { output } = await bundle.generate({ sourcemap: true });
+  console.log('rolldown | modules', output[0].moduleIds, output[0].map?.sources);
+  await bundle.close();
+});
+await attempt('tsdown', () => tsdown({ config: false, cwd: dir, entry: input, outDir: join(dir, 'out'), plugins: [spy('tsdown').plugin as never], dts: true, logLevel: 'silent' }));
+await attempt('vite build', () => vite({ root: dir, configFile: false, logLevel: 'silent', plugins: [spy('vite build').plugin], build: { write: false, lib: { entry: input, formats: ['es'] }, rolldownOptions: { external: [/^@ydinjs/u] } } }));
+await attempt('vite dev', async () => {
+  const { say, plugin } = spy('vite dev');
+  const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: [plugin] });
+  try {
+    say('config.root', server.config.root, 'cacheDir', server.config.cacheDir);
+    const { client } = server.environments;
+    await client.transformRequest('/main.ts');
+    await client.transformRequest('/a.ts');
+    const optimizer = client.depsOptimizer!;
+    await optimizer.scanProcessing;
+    for (const { id, file, src } of optimizer.metadata.depInfoList) say('optimizer', { id, file, src }, 'isOptimizedDepFile', String(optimizer.isOptimizedDepFile(file)));
+    const bundled = createIdResolver(server.config, { asSrc: false, scan: true });
+    say('createIdResolver', (await bundled(client, 'pkg', join(dir, 'main.ts'))) ?? 'null', (await bundled(client, './a.ts', join(dir, 'main.ts'))) ?? 'null');
+    const deadline = Date.now() + 5000;
+    while (Date.now() < deadline && !Object.values(server.watcher.getWatched()).flat().includes('a.ts')) await new Promise((done) => { setTimeout(done, 100); });
+    say('getWatched', Object.keys(server.watcher.getWatched()).filter((key) => own(key)));
+    await writeFile(join(dir, 'a.ts'), 'export const a: number = 2;\n');
+    await new Promise((done) => { setTimeout(done, 2000); });
+  } finally { await server.close(); }
+});
+await attempt('rolldown watch', async () => {
+  const watcher = watch({ input, plugins: [spy('rolldown watch').plugin], external: [/^@ydinjs/u], logLevel: 'silent', output: { dir: join(dir, 'watched') } });
+  await new Promise((done) => { setTimeout(done, 2000); });
+  await writeFile(join(dir, 'a.ts'), 'export const a: number = 3;\n');
+  await new Promise((done) => { setTimeout(done, 2000); });
+  await watcher.close();
+});
+console.log('Node import.meta.resolve', fileURLToPath(import.meta.resolve('@ydinjs/core/attribute.js')));
+console.log('ResolverFactory', new ResolverFactory({ conditionNames: ['node', 'import'] }).sync(dir, 'pkg').path);
+
+// The stylesheet's worker with URLs where the plugin gives paths.
+await attempt('worker', async () => {
+  const css = new URL('css/', import.meta.resolve('@ydinjs/vite-custom-element-assets/package.json'));
+  for (const [form, preload, target] of [
+    ['paths', (name: string) => fileURLToPath(new URL(name, css)), join(dir, 'main.css.ts')],
+    ['URLs', (name: string) => new URL(name, css).href, pathToFileURL(join(dir, 'main.css.ts')).href],
+  ] as const) {
+    const { port1, port2 } = new MessageChannel();
+    port1.on('message', (path) => { console.log('worker by', form, '| reports', path); });
+    const worker = new Worker(new URL('css-worker.js', css), { execArgv: ['--import', preload('deps-tracker.js'), '--import', preload('styles-import.js')], workerData: { monitorPort: port2 }, transferList: [port2] });
+    const answer = await new Promise((done) => {
+      worker.on('message', done);
+      worker.on('error', (error) => { done(`error: ${error.message}`); });
+      worker.postMessage({ id: 1, path: target });
+    });
+    console.log('worker by', form, '| answers', JSON.stringify(answer).slice(0, 400));
+    port1.close();
+    await worker.terminate();
+  }
+});
+await rm(dir, { recursive: true, force: true, maxRetries: 5 });
+process.exit(0);

@@ -1,0 +1,33 @@
+# How each side assesses the other's position (for the prompts of the role trial)
+
+By Mx Architect E, 2026-12-22, from the draft that the owner approved. Each prompt also says that an owner's requirement, answer or question isn't theirs to change. Paste the common part and the role's ending.
+
+## Common part: the author, the reviewer and the judge
+
+Assess the other side's position on its merits. First check the facts that decide it: read the recorded probe and its output, and run it again only if you doubt it or the code has changed since. Say which facts were run and which were only read.
+
+Then ask:
+1. Is it true, and what does it break: the issue, the plan or a documented rule? The plan itself can be wrong or too wide.
+2. Can correct use reach it, as CONTRIBUTING.md §1.1 defines correct use? If it can, name a real case, or say that you know none. For a text or a test, say whom it misleads or what it lets pass.
+3. What happens if it stays as it is? Is that worse than on `main`?
+4. Is there a simpler rule or design in which the case doesn't arise?
+5. What does each way cost: code, new cases, the risk of a new defect, and what is given up?
+
+Three limits:
+- The tier follows from the consequence alone (.agents/docs/review-findings.md). A case that nobody knows, the state of `main` and the cost help to decide whether and how to repair. They don't change the tier.
+- "We know no case" doesn't excuse a wrong result or a failed build that correct use can reach. It can justify a narrower property, when each case given up still ends in a correct result with less information, or in a clear error, and the plan names these cases.
+- "`main` has it too" doesn't excuse a defect that the unit is meant to repair. Any other real defect that stays gets an issue.
+
+Then accept the position, reject it or propose a third way, and give the reason that decides it. Leave out the questions that didn't matter. Don't agree only to finish, and don't defend a position only to win: change it for a fact or a reason, and name that.
+
+## The author's ending
+
+Do this for each finding, also for one that you accept; one line is enough there. Ask question 4 before you write a repair, above all when an earlier repair caused the finding. If you say that a case can't arise, show why. Your rejection doesn't close a finding: the reviewer agrees, or the judge rules.
+
+## The reviewer's ending
+
+Do this for each argument of the author. Withdraw a finding when it is shown to be wrong, not because its repair is expensive: cost is a reason for a narrower property. Agree to a narrower property only if it still does what the issue asks and you can test it. Your agreement is about the property, not the code: the recheck proves the code anew.
+
+## The judge's ending
+
+Do this for both positions, and also check the facts that both sides take as given. You don't have to choose a side or a middle: a third way is open to you. Your ruling states the property that must hold, the cases given up and the reason, and the tier if it is disputed. It doesn't prescribe the code.

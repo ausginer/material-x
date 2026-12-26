@@ -1,0 +1,183 @@
+Read 2026-12-23 at 1a92a4a6a, one engine at a time.
+probes/forgotten-tab. b is selected, then c, then the step, then b again, in one task. "running": b's first motion has run for 4 frames.
+"a new tab added first" adds it before the last tab, not first in the set.
+
+## head, chromium
+tabs | c removed (the row) | earlier motion none | in place
+tabs | c removed (the row) | earlier motion running | in place
+tabs | c moved into a hidden set | earlier motion none | in place
+tabs | c moved into a hidden set | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+tabs | c moved into a visible set | earlier motion none | in place
+tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+tabs | c replaced by a new tab | earlier motion none | in place
+tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -35.4 anim 1
+tabs | c removed, a new tab added last | earlier motion none | in place
+tabs | c removed, a new tab added last | earlier motion running | in place
+tabs | c removed, a new tab added first | earlier motion none | in place
+tabs | c removed, a new tab added first | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion none | in place
+tabs | c hidden, a new tab added before the last | earlier motion running | in place
+link-tabs | c removed (the row) | earlier motion none | in place
+link-tabs | c removed (the row) | earlier motion running | in place
+link-tabs | c moved into a hidden set | earlier motion none | in place
+link-tabs | c moved into a hidden set | earlier motion running | MOVES 18 frames, from -35.6 anim 1
+link-tabs | c moved into a visible set | earlier motion none | in place
+link-tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+link-tabs | c replaced by a new tab | earlier motion none | in place
+link-tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+link-tabs | c removed, a new tab added last | earlier motion none | in place
+link-tabs | c removed, a new tab added last | earlier motion running | in place
+link-tabs | c removed, a new tab added first | earlier motion none | in place
+link-tabs | c removed, a new tab added first | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion none | in place
+link-tabs | c hidden, a new tab added before the last | earlier motion running | in place
+
+## without the check, chromium
+tabs | c removed (the row) | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c removed (the row) | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+tabs | c moved into a hidden set | earlier motion none | in place
+tabs | c moved into a hidden set | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+tabs | c moved into a visible set | earlier motion none | in place
+tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -35.6 anim 1
+tabs | c replaced by a new tab | earlier motion none | in place
+tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+tabs | c removed, a new tab added last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c removed, a new tab added last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+tabs | c removed, a new tab added first | earlier motion none | in place
+tabs | c removed, a new tab added first | earlier motion running | MOVES 18 frames, from -35.6 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c removed (the row) | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c removed (the row) | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c moved into a hidden set | earlier motion none | in place
+link-tabs | c moved into a hidden set | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+link-tabs | c moved into a visible set | earlier motion none | in place
+link-tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+link-tabs | c replaced by a new tab | earlier motion none | in place
+link-tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -35.5 anim 1
+link-tabs | c removed, a new tab added last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c removed, a new tab added last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c removed, a new tab added first | earlier motion none | in place
+link-tabs | c removed, a new tab added first | earlier motion running | MOVES 18 frames, from -35.6 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+
+## head, firefox
+tabs | c removed (the row) | earlier motion none | in place
+tabs | c removed (the row) | earlier motion running | in place
+tabs | c moved into a hidden set | earlier motion none | in place
+tabs | c moved into a hidden set | earlier motion running | MOVES 19 frames, from -38.9 anim 1
+tabs | c moved into a visible set | earlier motion none | in place
+tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -31.6 anim 1
+tabs | c replaced by a new tab | earlier motion none | in place
+tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -33.1 anim 1
+tabs | c removed, a new tab added last | earlier motion none | in place
+tabs | c removed, a new tab added last | earlier motion running | in place
+tabs | c removed, a new tab added first | earlier motion none | in place
+tabs | c removed, a new tab added first | earlier motion running | MOVES 19 frames, from -42.1 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion none | in place
+tabs | c hidden, a new tab added before the last | earlier motion running | in place
+link-tabs | c removed (the row) | earlier motion none | in place
+link-tabs | c removed (the row) | earlier motion running | in place
+link-tabs | c moved into a hidden set | earlier motion none | in place
+link-tabs | c moved into a hidden set | earlier motion running | MOVES 19 frames, from -39.3 anim 1
+link-tabs | c moved into a visible set | earlier motion none | in place
+link-tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -41.7 anim 1
+link-tabs | c replaced by a new tab | earlier motion none | in place
+link-tabs | c replaced by a new tab | earlier motion running | MOVES 19 frames, from -39.1 anim 1
+link-tabs | c removed, a new tab added last | earlier motion none | in place
+link-tabs | c removed, a new tab added last | earlier motion running | in place
+link-tabs | c removed, a new tab added first | earlier motion none | in place
+link-tabs | c removed, a new tab added first | earlier motion running | MOVES 19 frames, from -38.2 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion none | in place
+link-tabs | c hidden, a new tab added before the last | earlier motion running | in place
+
+## without the check, firefox
+tabs | c removed (the row) | earlier motion none | MOVES 23 frames, from -317.1 anim 1
+tabs | c removed (the row) | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+tabs | c moved into a hidden set | earlier motion none | in place
+tabs | c moved into a hidden set | earlier motion running | MOVES 19 frames, from -39.4 anim 1
+tabs | c moved into a visible set | earlier motion none | in place
+tabs | c moved into a visible set | earlier motion running | MOVES 19 frames, from -40.4 anim 1
+tabs | c replaced by a new tab | earlier motion none | in place
+tabs | c replaced by a new tab | earlier motion running | MOVES 16 frames, from -42.1 anim 1
+tabs | c removed, a new tab added last | earlier motion none | MOVES 23 frames, from -317.1 anim 1
+tabs | c removed, a new tab added last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+tabs | c removed, a new tab added first | earlier motion none | in place
+tabs | c removed, a new tab added first | earlier motion running | MOVES 19 frames, from -38.0 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c removed (the row) | earlier motion none | MOVES 23 frames, from -317.1 anim 1
+link-tabs | c removed (the row) | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c moved into a hidden set | earlier motion none | in place
+link-tabs | c moved into a hidden set | earlier motion running | MOVES 19 frames, from -38.9 anim 1
+link-tabs | c moved into a visible set | earlier motion none | in place
+link-tabs | c moved into a visible set | earlier motion running | MOVES 19 frames, from -39.4 anim 1
+link-tabs | c replaced by a new tab | earlier motion none | in place
+link-tabs | c replaced by a new tab | earlier motion running | MOVES 19 frames, from -39.3 anim 1
+link-tabs | c removed, a new tab added last | earlier motion none | MOVES 23 frames, from -317.1 anim 1
+link-tabs | c removed, a new tab added last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c removed, a new tab added first | earlier motion none | in place
+link-tabs | c removed, a new tab added first | earlier motion running | MOVES 19 frames, from -38.4 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion none | MOVES 23 frames, from -317.1 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+
+## head, webkit
+tabs | c removed (the row) | earlier motion none | in place
+tabs | c removed (the row) | earlier motion running | in place
+tabs | c moved into a hidden set | earlier motion none | in place
+tabs | c moved into a hidden set | earlier motion running | MOVES 18 frames, from -16.9 anim 1
+tabs | c moved into a visible set | earlier motion none | in place
+tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -23.8 anim 1
+tabs | c replaced by a new tab | earlier motion none | in place
+tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -16.1 anim 1
+tabs | c removed, a new tab added last | earlier motion none | in place
+tabs | c removed, a new tab added last | earlier motion running | in place
+tabs | c removed, a new tab added first | earlier motion none | in place
+tabs | c removed, a new tab added first | earlier motion running | MOVES 18 frames, from -19.4 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion none | in place
+tabs | c hidden, a new tab added before the last | earlier motion running | in place
+link-tabs | c removed (the row) | earlier motion none | in place
+link-tabs | c removed (the row) | earlier motion running | in place
+link-tabs | c moved into a hidden set | earlier motion none | in place
+link-tabs | c moved into a hidden set | earlier motion running | MOVES 15 frames, from 0.1 anim 1
+link-tabs | c moved into a visible set | earlier motion none | in place
+link-tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -16.9 anim 1
+link-tabs | c replaced by a new tab | earlier motion none | in place
+link-tabs | c replaced by a new tab | earlier motion running | MOVES 19 frames, from -20.3 anim 1
+link-tabs | c removed, a new tab added last | earlier motion none | in place
+link-tabs | c removed, a new tab added last | earlier motion running | in place
+link-tabs | c removed, a new tab added first | earlier motion none | in place
+link-tabs | c removed, a new tab added first | earlier motion running | MOVES 18 frames, from -16.9 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion none | in place
+link-tabs | c hidden, a new tab added before the last | earlier motion running | in place
+
+## without the check, webkit
+tabs | c removed (the row) | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c removed (the row) | earlier motion running | MOVES 22 frames, from -317.1 anim 1
+tabs | c moved into a hidden set | earlier motion none | in place
+tabs | c moved into a hidden set | earlier motion running | MOVES 19 frames, from -25.6 anim 1
+tabs | c moved into a visible set | earlier motion none | in place
+tabs | c moved into a visible set | earlier motion running | MOVES 18 frames, from -15.3 anim 1
+tabs | c replaced by a new tab | earlier motion none | in place
+tabs | c replaced by a new tab | earlier motion running | MOVES 17 frames, from -4.7 anim 1
+tabs | c removed, a new tab added last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c removed, a new tab added last | earlier motion running | MOVES 22 frames, from -317.1 anim 1
+tabs | c removed, a new tab added first | earlier motion none | in place
+tabs | c removed, a new tab added first | earlier motion running | MOVES 17 frames, from -7.6 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+tabs | c hidden, a new tab added before the last | earlier motion running | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c removed (the row) | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c removed (the row) | earlier motion running | MOVES 21 frames, from -317.1 anim 1
+link-tabs | c moved into a hidden set | earlier motion none | in place
+link-tabs | c moved into a hidden set | earlier motion running | MOVES 18 frames, from -19.4 anim 1
+link-tabs | c moved into a visible set | earlier motion none | in place
+link-tabs | c moved into a visible set | earlier motion running | MOVES 17 frames, from -3.1 anim 1
+link-tabs | c replaced by a new tab | earlier motion none | in place
+link-tabs | c replaced by a new tab | earlier motion running | MOVES 18 frames, from -11.6 anim 1
+link-tabs | c removed, a new tab added last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c removed, a new tab added last | earlier motion running | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c removed, a new tab added first | earlier motion none | in place
+link-tabs | c removed, a new tab added first | earlier motion running | MOVES 16 frames, from 0.8 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion none | MOVES 22 frames, from -317.1 anim 1
+link-tabs | c hidden, a new tab added before the last | earlier motion running | MOVES 22 frames, from -317.1 anim 1

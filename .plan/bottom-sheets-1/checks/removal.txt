@@ -1,0 +1,60 @@
+$ node .plan/bottom-sheets-1/probes/removal.ts
+chromium 158.0.8127.18
+  x-plain modal removed: open true modal false events [] focus body
+  x-plain modal closed: open false modal false events [close] focus opener
+  x-plain modal moved: open true modal false events [] focus body
+  x-plain modal before: open true modal true events [] focus input
+  x-plain standard removed: open true modal false events [] focus body
+  x-plain standard closed: open false modal false events [close] focus opener
+  x-plain standard outside: open true modal false events [] focus other
+  x-plain standard moved: open true modal false events [] focus body
+  x-plain standard before: open true modal false events [] focus input
+  x-layer modal removed: open false modal false events [close] focus body
+  x-layer modal closed: open false modal false events [close] focus opener
+  x-layer modal moved: open false modal false events [close] focus body
+  x-layer modal before: open false modal false events [close] focus opener
+  x-layer standard removed: open false modal false events [close] focus body
+  x-layer standard closed: open false modal false events [close] focus opener
+  x-layer standard outside: open false modal false events [close] focus other
+  x-layer standard moved: open false modal false events [close] focus body
+  x-layer standard before: open false modal false events [close] focus opener
+  handle modal: without button, with dialog
+  handle standard: without button, with dialog
+firefox 159.0
+  x-plain modal removed: open true modal false events [] focus body
+  x-plain modal closed: open false modal false events [close] focus opener
+  x-plain modal moved: open true modal false events [] focus body
+  x-plain modal before: open true modal false events [] focus input
+  x-plain standard removed: open true modal false events [] focus body
+  x-plain standard closed: open false modal false events [close] focus opener
+  x-plain standard outside: open true modal false events [] focus other
+  x-plain standard moved: open true modal false events [] focus body
+  x-plain standard before: open true modal false events [] focus input
+  x-layer modal removed: open false modal false events [close] focus body
+  x-layer modal closed: open false modal false events [close] focus opener
+  x-layer modal moved: open false modal false events [close] focus body
+  x-layer modal before: open false modal false events [close] focus opener
+  x-layer standard removed: open false modal false events [close] focus body
+  x-layer standard closed: open false modal false events [close] focus opener
+  x-layer standard outside: open false modal false events [close] focus other
+  x-layer standard moved: open false modal false events [close] focus body
+  x-layer standard before: open false modal false events [close] focus opener
+  handle modal: without button, with dialog
+  handle standard: without button, with dialog
+webkit 27.2
+  x-plain modal removed: open true modal false events [] focus body
+  x-plain modal closed: open false modal false events [close] focus opener
+  x-plain modal moved: open true modal false events [] focus body
+  x-plain standard removed: open true modal false events [] focus body
+  x-plain standard closed: open false modal false events [close] focus opener
+  x-plain standard outside: open true modal false events [] focus other
+  x-plain standard moved: open true modal false events [] focus body
+  x-layer modal removed: open false modal false events [close] focus body
+  x-layer modal closed: open false modal false events [close] focus opener
+  x-layer modal moved: open false modal false events [close] focus body
+  x-layer standard removed: open false modal false events [close] focus body
+  x-layer standard closed: open false modal false events [close] focus opener
+  x-layer standard outside: open false modal false events [close] focus other
+  x-layer standard moved: open false modal false events [close] focus body
+  handle modal: without button, with dialog
+  handle standard: without button, with dialog

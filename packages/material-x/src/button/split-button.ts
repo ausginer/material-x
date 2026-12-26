@@ -18,6 +18,7 @@ import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
 import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
+import { usePressParts } from '../core/utils/usePressParts.ts';
 import '../icon/icon.ts';
 import './button.ts';
 import {
@@ -55,6 +56,11 @@ const SplitButtonConstructor: Composed<
  * action.
  *
  * @description
+ * The leading button fires `click`, and the trailing button
+ * `secondaryaction`. A press that starts on one of the two buttons and ends on
+ * the other, or in the empty space between or beside them, activates neither,
+ * and the split button's parent gets a `click` for it.
+ *
  * An `aria-describedby` or `ariaDescribedByElements` on the element, or the
  * text of a tooltip around it, describes the leading button. The trailing
  * button has no description.
@@ -84,6 +90,8 @@ const SplitButtonConstructor: Composed<
  *
  * @cssstate focus-visible - One of the two buttons has a visible focus. The
  * element itself never matches `:focus-visible`.
+ * @cssstate open - `open` is set. A tooltip around the split button doesn't
+ * show on hover, focus or a long press then.
  *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
@@ -105,6 +113,7 @@ export default class SplitButton extends SplitButtonConstructor {
     const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
 
     useFocusVisible(this, root);
+
     const leading = root.querySelector('mx-button')!;
 
     useFocusForwarding(this, leading);
@@ -112,6 +121,8 @@ export default class SplitButton extends SplitButtonConstructor {
     useARIAReferences(this, [], [leading]);
 
     const trailing = root.querySelector('mx-icon-button')!;
+
+    usePressParts(this, [leading, trailing]);
 
     trailing.addEventListener('click', (event) => {
       event.stopPropagation();

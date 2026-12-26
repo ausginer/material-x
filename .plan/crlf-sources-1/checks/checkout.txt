@@ -1,0 +1,50 @@
+$ bash probes/checkout.sh.txt <repository>   (at be900149d, on Linux, 2026-12-23)
+
+no conversion
+  text files, by line end on disk:  3 w/ 1 w/crlf 11114 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and every ready pull request, in 
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+core.autocrlf=true
+  text files, by line end on disk:  3 w/ 11115 w/crlf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: env: ‘sh\r’: No such file or directory
+  tproc's token store: Token store file doesn't match the manifest: /packages/tproc/tokens/context.json
+  oxfmt --check packages/core/src: Format issues found in above 31 files. Run without `--check` to fix.
+core.autocrlf=true, with the rule: packages/tproc/tokens/** -text
+  text files, by line end on disk:  3 w/ 10930 w/crlf 185 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: env: ‘sh\r’: No such file or directory
+  tproc's token store: loads
+  oxfmt --check packages/core/src: Format issues found in above 31 files. Run without `--check` to fix.
+core.autocrlf=true, with the rule: * text=auto eol=lf
+  text files, by line end on disk:  3 w/ 1 w/crlf 11114 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and every ready pull request, in 
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+core.eol=crlf
+  text files, by line end on disk:  3 w/ 1 w/crlf 11114 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and every ready pull request, in 
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+core.eol=crlf, with the rule: packages/tproc/tokens/** -text
+  text files, by line end on disk:  3 w/ 1 w/crlf 11114 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and every ready pull request, in 
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+core.eol=crlf, with the rule: * text=auto eol=lf
+  text files, by line end on disk:  3 w/ 1 w/crlf 11114 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and every ready pull request, in 
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+no conversion, with the rule: * text=auto eol=lf
+  text files, by line end on disk:  3 w/ 1 w/crlf 11114 w/lf 3 w/mixed 6 w/none 
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and every ready pull request, in 
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.

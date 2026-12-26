@@ -1,0 +1,85 @@
+import '../../src/icon/icon.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/button/button.ts';
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+
+const out: string[] = ['===== ' + server.browser + ' ====='];
+const log = (...a: unknown[]) => out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); };
+const save = () => commands.writeFile('__probe__/select-' + server.browser + '.txt', out.join('\n') + '\n');
+// Reads where a press on a select opens its list, and what tells a press from a label's activation.
+const OPTIONS = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const select = (attrs = '', extra = '') => '<mx-select ' + attrs + ' style="inline-size:240px">' + '<span slot="label">Size</span>' + extra + OPTIONS + '</mx-select>';
+const place = (html: string, dir = 'ltr') => { document.body.innerHTML = '<div dir="' + dir + '" style="position:fixed;left:100px;top:100px;display:grid;justify-items:start">' + html + '</div>'; };
+const menu = () => $('mx-select').shadowRoot!.querySelector<HTMLElement>('.menu')!;
+const isOpen = () => menu().matches(':popover-open');
+const close = () => { if (isOpen()) menu().hidePopover(); };
+const name = (e: Event) => { const n = e.composedPath()[0] as Element; return n === $('mx-select') ? 'HOST' : n.localName + (n.className ? '.' + n.className : ''); };
+const LEAD = '<mx-icon slot="lead">search</mx-icon>';
+const SUPPORT = '<span slot="support">Choose one</span>';
+
+const VARIANTS: ReadonlyArray<readonly [string, string, string?]> = [
+  ['filled, no value', select()], ['filled, a value', select('value="1"')], ['outlined, a value', select('outlined value="1"')],
+  ['filled, a leading icon and supporting text', select('value="1"', LEAD + SUPPORT)], ['filled, right to left', select('value="1"'), 'rtl'],
+];
+it.each(VARIANTS)('map: %s', async (title, html, dir) => {
+  place(html, dir); await wait(100);
+  const { left, top, width, height } = $('mx-select').getBoundingClientRect();
+  const seen = new Set<string>(); $('mx-select').addEventListener('click', (e) => { if (!isOpen()) seen.add(name(e)); }, { capture: true });
+  log('## map', title, Math.round(width) + 'x' + Math.round(height)); let opened = 0, all = 0;
+  for (let y = 4; y < height; y += 8) {
+    let row = '';
+    for (let x = 6; x < width; x += 12) { close(); await press(left + x, top + y); const o = isOpen(); row += o ? '#' : '.'; all++; if (o) opened++; }
+    log(String(y).padStart(3), row);
+  }
+  close(); log('opens at', opened, 'of', all, 'points; innermost elements', [...seen]); await save();
+}, 120000);
+
+it('second press at each kind of place', async () => {
+  place(select('value="1"', LEAD)); await wait(100); const r = $('mx-select').getBoundingClientRect(); const y = r.top + r.height / 2;
+  for (const [title, x] of [['text', 120], ['arrow', r.width - 24], ['end padding', r.width - 4], ['start padding', 4], ['leading icon', 24]] as const) {
+    close(); await press(r.left + x, y); const first = isOpen(); await wait(250); await press(r.left + x, y); await wait(50); log('## second press', title, 'first', first, 'second', isOpen());
+    close(); $('mx-select').focus(); await userEvent.keyboard('{ArrowDown}'); await wait(250); await press(r.left + x, y); await wait(50); log('   opened by a key, then a press', isOpen());
+  }
+  await save();
+});
+
+it('a label', async () => {
+  const seen: string[] = [];
+  const listen = () => $('mx-select').addEventListener('click', (e) => { const c = e as PointerEvent; seen.push([name(c), 'detail ' + c.detail, 'pointerType ' + JSON.stringify(c.pointerType), 'at ' + Math.round(c.clientX) + ',' + Math.round(c.clientY), 'trusted ' + c.isTrusted].join(', ')); }, { capture: true });
+  const read = async (title: string, act: () => unknown) => { close(); seen.length = 0; (document.activeElement as HTMLElement)?.blur(); await act(); await wait(50); log('## label', title, 'open', isOpen(), 'focused', document.activeElement === $('mx-select'), 'clicks', seen.slice()); };
+  const at = async (el: Element, dx?: number) => { const r = el.getBoundingClientRect(); await press(r.left + (dx ?? r.width / 2), r.top + r.height / 2); };
+  place('<label for="s" id="l">Fruit</label>' + select('id="s" value="1"')); listen(); await wait(100);
+  await read('for: a press on the label', () => at($('#l'))); await read('for: label.click()', () => $('#l').click()); await read('host.click()', () => $('mx-select').click());
+  place('<label id="l"><span id="t">Fruit</span>' + select('value="1"') + '</label>'); listen(); await wait(100);
+  await read('around: a press on its text', () => at($('#t'))); await read('around: a press on the field text', () => at($('mx-select'))); await read('around: a press on the arrow', () => at($('mx-select'), 216));
+  await read('around: the arrow, then the arrow again', async () => { await at($('mx-select'), 216); await wait(250); await at($('mx-select'), 216); });
+  await read('a press on the arrow released on the page, then label.click()', async () => { const r = $('mx-select').getBoundingClientRect(); await commands.pointerPress(r.left + 216, r.top + 28); await commands.pointerMove(700, 500, 2); await commands.pointerRelease(); $('#l').click(); });
+  await save();
+});
+
+it('disabled', async () => {
+  for (const html of [select('disabled value="1"'), '<fieldset disabled>' + select('value="1"') + '</fieldset>']) {
+    place(html); await wait(100); const r = $('mx-select').getBoundingClientRect(); const got: boolean[] = [];
+    for (const x of [6, 120, 216]) { await press(r.left + x, r.top + 28); got.push(isOpen()); } log('## disabled, start padding, text, arrow: open', got);
+  }
+  await save();
+});
+
+it('a page button in the lead slot', async () => {
+  place(select('value="1"', '<button slot="lead" id="b">b</button>')); await wait(100); let n = 0; $('#b').addEventListener('click', (e) => { n++; });
+  const r = $('#b').getBoundingClientRect(); await press(r.left + r.width / 2, r.top + r.height / 2); log('## a button in lead: its clicks', n, 'open', isOpen()); await save();
+});
+
+it('a touch', async () => {
+  const tap = (commands as unknown as { tap?: (x: number, y: number) => Promise<void> }).tap; if (!('ontouchstart' in window) || !tap) { log('## touch: not read in this run'); await save(); return; }
+  place(select('value="1"', LEAD)); await wait(100); const r = $('mx-select').getBoundingClientRect(); const types: string[] = []; $('mx-select').addEventListener('pointerdown', (e) => types.push(e.pointerType));
+  for (const [title, x] of [['text', 120], ['arrow', r.width - 24], ['end padding', r.width - 4], ['start padding', 4], ['leading icon', 24]] as const) {
+    close(); types.length = 0; await tap(r.left + x, r.top + 28); await wait(400); const first = isOpen(); await tap(r.left + x, r.top + 28); await wait(400); log('## touch', title, 'first', first, 'second', isOpen(), types);
+  }
+  await save(); expect(out.length).toBeGreaterThan(3);
+});

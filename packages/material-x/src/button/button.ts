@@ -75,6 +75,7 @@ const ButtonConstructor: Composed<
  */
 export default class Button extends ButtonConstructor {
   static override formAssociated = true;
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
 
   constructor() {
     super();

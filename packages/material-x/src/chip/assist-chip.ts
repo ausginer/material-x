@@ -42,6 +42,8 @@ const AssistChipConstructor: Composed<
  * @event click - Fired when the chip is activated.
  */
 export default class AssistChip extends AssistChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useChipCore(this, chipTemplate, [assistStyles]);
@@ -49,6 +51,7 @@ export default class AssistChip extends AssistChipConstructor {
       this,
       root.querySelector<HTMLButtonElement>('.host')!,
       root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLSlotElement>('.icon')!,
     );
   }
 }

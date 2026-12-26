@@ -1,0 +1,199 @@
+The feature proof's readings of unit 7 at b8d246696, 2026-12-23. The base is
+d80bf83bd, unit 6. The mutations, the probes and the sizes ran in scratch
+worktrees of those commits, one engine at a time.
+
+== 1. Unmutated
+
+Chromium, 135 test files of material-x that test the changed source, without the
+visual rows: 8327 passed, 11 skipped, 0 failed.
+Core in Chromium: 569 passed. The lint plugin: 32 passed.
+The files of section 2 without a mutation, with probes/unit-7-moved-behaviour:
+  chromium  3610 passed, 4 skipped
+  firefox   3514 passed, 100 skipped
+  webkit    3492 passed, 122 skipped
+CI: verify's run 51314245043 on b8d246696 passes in each job, chromium,
+firefox, webkit, docs, measurements and static among them.
+
+== 2. The mutations: rows that fail, as "the package's rows + my probes'"
+
+m1 to m17 are the implementer's, written again from his list. x1 and x2 are mine.
+
+                              chromium firefox  webkit
+m1                                 3+0     2+0     2+0
+m2                                 2+0     1+0     1+0
+m3                                 3+0     3+0     3+0
+m4                                 0+0     0+0     0+0
+m5                                 1+0     1+0     1+0
+m6                                 0+1     0+1     0+1
+m7                                 2+0     2+0     2+0
+m8                                 0+2     0+2     0+2
+m9                                 2+0     2+0     2+0
+m10                                2+0     2+0     2+0
+m11                                0+1     0+1     0+1
+m12                                0+0     0+0     0+0
+m13                                1+0     0+0     1+0
+m14                                1+0     1+0     1+0
+m15                                0+1     0+1     0+1
+m16                                1+0     1+0     1+0
+m17                                0+1     0+1     0+1
+x1-backward-key-after-roving       0+0     0+0     0+0
+x2-no-focusin                      9+0    10+0     9+0
+
+m4 is written there so that a state with another element's name is still cut at
+its colon, and nothing fails. As the implementer has it, with only the check of
+the prefix removed, form-state-restore fails 0 rows in Chromium and WebKit and 1
+in Firefox: "should give mx-slider no other element's state when mx-checkbox is
+defined first".
+
+m13's row is in button-group-focus.spec.browser.test.ts: "should follow the
+focused control after a click and a letter". The row says that the engine decides
+whether the letter shows the focus, and in Firefox it doesn't.
+
+x1 puts useBackwardKey after useRovingTabindex in the chip set.
+x2 removes useMembersFocusVisible's focusin listener.
+
+With probes/unit-7-order-and-joins, in each of the three engines:
+  x1   2 of its rows fail: after a change of direction, an arrow lands on the
+       wrong button of the input chip
+  m12  1 row fails: a switch button whose slot attribute is removed joins the
+       group, and the group has two tab stops
+  x3   the same in the chip set, with updateTabStop() removed from its update:
+       1 of the probe's rows fails, and no row of chip-set.browser.test.ts
+
+m15, a circle that goes from 0.5 to 1 while it is out of the document. The arc's
+length is 142.7 as the wave and 138.2 as the ring:
+              path while out  at the return  first frame  later
+  chromium    ring            138.2          138.2        138.2
+    m15       wave            142.7          138.2        138.2
+  firefox     ring            142.7          138.2        138.2
+    m15       wave            138.2          138.2        138.2
+  webkit      ring            138.2          138.2        138.2
+    m15       wave            142.7          138.2        138.2
+
+== 3. The base against the head
+
+The probes' 13 rows pass on d80bf83bd and on b8d246696, in the three engines.
+
+probes/unit-7-registrations, in Chromium, records each addEventListener call and
+each controller given to use while an element is constructed, for the 57 elements:
+  - For each target, event type and phase, each element has the same number of
+    listeners. Where there are several, they are in the same order.
+  - For each lifecycle callback, each element has the same functions in the same
+    order, except the slider's. Its disconnection ends the press after the
+    observer of useARIAReferences stops, and before it on the base. Its
+    formDisabled is two functions in place of one, in the same order.
+The built CSS files are the same. In the declarations, two import paths differ,
+of button/hooks/useGroupMember.js, which moved. In custom-elements.json, the
+default "place" of the search view's private field #place is gone.
+
+== 4. Size
+
+size-limit gives each of the 48 rows of checks/unit-7.txt, before and after, and
+no other row of the 58 differs.
+
+complete, in bytes. "Listed" is with the entries in the order of files.json. The
+others are over 40 orders of the same imports, the base and the head in the same
+order each time:
+  the hooks  122db6d08  minified 617, as listed 302, mean 210, least 51, median 211, most 446
+  the names  d80e9e9ce  minified 96, as listed 37, mean -2, least -116, median 15, most 127
+  the unit              minified 713, as listed 339, mean 209, least 68, median 199, most 389
+
+The hooks of each component alone on the base, as listed:
+               minified  Brotli
+moved              0    -23
+slider           151    111
+textfield         98     69
+search           115     90
+checkbox          34     52
+circular          33    -12
+inputchip         54    112
+chipset          116    152
+menu              49     -1
+connected         63     89
+rail              10     79
+links             34     89
+useConnected     -18     62
+useValueRestore is counted in the slider and in the text fields. The Brotli
+column adds up to 869 and not to 302.
+
+With useRemovedFocus's find and indexOf as one indexOf, complete is 2 bytes
+smaller minified and 7 in Brotli.
+
+== 5. The recheck at b7b5e810b
+
+Unmutated, in Chromium: 111 files of the behaviour and spec projects, 6524 rows
+passed, 0 failed, 15 skipped. They are tests/{button,button-group,list,switch,fab,
+card,chip,dialog,search,select,tabs,toolbar,core} and the files at the top of
+tests/ for the press target, the form restore, parents and children, the disabled
+fieldset and axe.
+
+Mutations, one engine at a time. A run has several mutations, each aimed at a test
+file of its own. The counts are of the rows that failed, the same rows in Chromium,
+Firefox and WebKit. No row failed that isn't counted here.
+
+run 1, the nine changed test files
+  x1      chip-set.ts: useBackwardKey after useRovingTabindex             2, both new
+  m11     useLinkTreatment.ts: a disabled anchor gets the tabindex        2, both new
+  m12     useConnectedMembers.ts: no onUpdate() after a read              1, new
+  tabs    TabsCore.ts: no updateTabStop() after a read                    2, both new
+  m17     useResultsKeyboard.ts: defaultPrevented isn't read              1, new
+  press   press.ts: the comparison of the two pointer ids removed         1, new
+  cancel  useDialogEvents.ts: no cancel listener                          8
+  s1      useSelectKeyboard.ts: Alt+Space doesn't choose                  1, new
+run 2, the same nine files
+  m6      useRemovedFocus.ts: remove is heard in the bubble phase         1, new
+  close   useDialogEvents.ts: no close listener                           6
+  s9      useSlottedReferences.ts: no slotchange listener on the label    1, new
+run 3, chip-set, select and select-a11y
+  m8      useTabStops.ts: removeonly doesn't move the tab stop            1, new
+  s2      useSelection.ts: no useFormStateRestore                         1, new
+runs 4 to 6, select and select-a11y
+  s13     useSelectKeyboard.ts: metaKey isn't read                        2, both new
+  s16     closed: Alt with Home, End or a character opens                 3, all new
+  s17     open: Alt with a move key or a character moves                  6, all new
+
+The restore, by probes/unit-7-restore.browser.test.ts.txt. A page has the select in
+a form and defines it in a classic script. The page sets value to b, goes to another
+page and comes back, and the markup has no value. So the form must submit nothing.
+Each cell: the form value when the browser calls formStateRestoreCallback, then the
+one at the end without the select's hook. With the hook, the end is always nothing.
+
+                                        Chromium       Firefox        WebKit
+script before the form, two options     b, b           b, nothing     nothing, nothing
+script before the form, no option       b, b           b, b           nothing, nothing
+script after the form, either           nothing twice  nothing twice  nothing twice
+
+A script between the select and the end of the form changes nothing.
+
+== 6. The merge of main, at fabcdbccc, 2026-12-24
+
+The base is main at 458ef2d87. Both ran in scratch worktrees, one engine at a time.
+
+Unmutated, in Chromium:
+  tests/{chip,tooltip,core,dialog,menu,select,button,button-group,tabs,toolbar}
+      75 files, 4351 passed, 8 skipped, 0 failed
+  tests/{list,card,switch,checkbox,search,forced-colors} and, at the top of
+  tests/, reduced-motion*, default-keywords, parent-child*, traits-baseline,
+  manifest-exports, form-state-restore and axe
+      46 files, 2477 passed, 3 failed, axe's 164 rows skipped, at a load of about 50
+      the 3 are rows of list/sortable-list.spec: an opacity of 0.03 to 0.06, not 0.1
+      list/sortable-list.spec alone: 41 passed. axe alone: 164 passed
+  core: 33 files, 573 passed
+
+probes/unit-7-registrations, main against fabcdbccc, 57 elements:
+  476 groups of one target, event type and phase, 34 of them with several listeners.
+  Each group has the same number of listeners, in the same order.
+  The slider's disconnected and formDisabled differ as in section 3. The attribute
+  callbacks of the input chip and the slider are one more each, because a hook has
+  its own useAttributes.
+
+Mutations. Run A has the first three, on chip, chip-set, tooltip, rich-tooltip and
+tooltip-description. Run B has the last, on chip.
+                                                       chromium firefox webkit
+  input-chip.ts: usePressParts after useChipActions          13      13     13
+  useTabStops.ts: removeonly doesn't move the tab stop        1       1      1
+  useTooltipBehavior.ts: no anchorObserver.observe            4       4      4
+  input-chip.ts: useARIA in place of useButtonARIA            7       5      5
+The same rows fail in each engine. The two that only Chromium runs are "should
+describe the first button of mx-input-chip" and "of a remove-only mx-input-chip by
+the text of a tooltip around it".

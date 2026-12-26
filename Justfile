@@ -22,25 +22,33 @@ clean-build:
 
 # Start the Storybook dev server (full stack: the core and box-quad API sections
 # and material-x Storybook). The API sections are named, not every project with
-# the target: a package's section joins the site with its release.
+# the target: a package's section joins the site with its release. The list of
+# the sections is a page of the site, so this server has none at `/api/`.
 docs-dev:
     nx run-many -t docs:api:prepare --projects=core,box-quad --skipNxCache --tui=false
-    node .scripts/docs-api.ts --out node_modules/.cache/docs/api
     MATERIAL_X_API_STATIC_DIR=$PWD/node_modules/.cache/docs/api nx run @ydinjs/material-x:docs:dev --skipNxCache --tui=false
 
-# Build the full docs site (Storybook + API). Storybook collects every package's
-# stories, and the packages they import resolve to their builds: `_package-builds`
-# builds them first, as it does for the tests.
+# Build what GitHub Pages serves into an empty `.docs`: the site at its root,
+# Storybook in `storybook/` and each package's API reference in `api/`, beside
+# the site's page that lists them (`repo:RD-235`, `repo:RD-242`). The site's
+# build indexes its own pages before the other two join it, and it reads
+# material-x's build, which Nx builds first. Storybook collects every package's
+# stories, and the packages they import resolve to their builds:
+# `_package-builds` builds them first, as it does for the tests.
 docs-build: _package-builds
+    rm -rf .docs
+    nx run @ydinjs/site:build --skipNxCache --tui=false
+    cp -R packages/site/dist .docs
     nx run @ydinjs/material-x:docs:build --skipNxCache --tui=false
     nx run-many -t docs:api:build --projects=core,box-quad --skipNxCache --tui=false
-    node .scripts/docs-api.ts --out .docs/api
 
-# Load the built docs site in Chromium: every Storybook entry, the manager, the
-# API index and every section it links. Fails on any page error (`repo:RD-14`).
+# Load the built docs in Chromium: every page of the site, every Storybook entry,
+# the manager, and every section that the site's page `api/` links. Fails on any
+# page error, on any link between them that leads nowhere (`repo:RD-235`), and on
+# a section without a link back to `api/` (`repo:RD-242`).
 # Reads `.docs` and builds nothing: run `docs-build` first.
 docs-smoke:
-    node .scripts/docs-smoke.ts
+    node .scripts/docs/docs-smoke.ts
 
 # Debug a material-x .css.ts file — path is relative to packages/material-x/src
 debug FILE:
@@ -91,6 +99,16 @@ test-safari *ARGS: _test-builds
     done <<< "$projects"
     exit "$failed"
 
+# Run the tests of the packages whose plugins an author's build runs, which
+# have to work on Windows too (`repo:RD-231`): the traits plugin, the assets
+# plugin and the macros. It builds only what their tests import, and each
+# package has its own Vitest configuration, because the root's reads
+# material-x's stylesheets and needs more builds. A failing package doesn't
+# stop the next one, and the recipe then fails.
+test-build-plugins:
+    nx run-many -t build --projects=core,vite-custom-element-assets,vite-traits-plugin,macros --skipNxCache
+    failed=0; for name in vite-traits-plugin vite-custom-element-assets macros; do (cd "packages/$name" && just test) || failed=1; done; exit "$failed"
+
 # The packages that tests, stories and the Vite configuration import by name
 # resolve to their builds, as a consumer's do: material-x's sortable list imports
 # drag. drag's consumer project also builds drag in its global setup, and
@@ -115,12 +133,12 @@ size:
 
 # Write the rows that `size` measures, as JSON, to FILE (builds first)
 size-reading FILE:
-    node .scripts/size-reading.ts {{ FILE }}
+    node .scripts/checks/size-reading.ts {{ FILE }}
 
 # Write the size report's Markdown from a head reading, and optionally a base
 # reading and Vitest's JSON report of the measurement rows
 size-report *ARGS:
-    node .scripts/size-report.ts {{ ARGS }}
+    node .scripts/checks/size-report.ts {{ ARGS }}
 
 # ---------------------------------------------------------------------------
 # Release
@@ -130,7 +148,7 @@ size-report *ARGS:
 # without the checks of the tag, the commit and the registry's versions: build,
 # size, pack, and the pack's and a consumer's checks (`repo:RD-27`)
 release-check NAME:
-    node .scripts/release-check.ts local {{ NAME }}
+    node .scripts/checks/release-check.ts local {{ NAME }}
 
 # ---------------------------------------------------------------------------
 # Type checking
@@ -187,7 +205,7 @@ fmt-check:
 # owns. Each package's lint builds what its imports resolve to first, and the
 # Storybook sources read material-x's custom elements manifest.
 lint:
-    node .scripts/exact-versions.ts
+    node .scripts/checks/exact-versions.ts
     nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,oxlint-plugin,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     oxlint --ignore-pattern 'packages/**' .
@@ -200,6 +218,13 @@ lint-fix:
     oxlint --fix --ignore-pattern 'packages/**' .
     eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' --fix .
 
+# Scan files or directories for patterns that a newer web platform feature
+# replaces, with Chrome's Modern Web Guidance (`repo:RD-247`). Its findings are
+# advice: it exits with 0 when it has some, and no other recipe and no workflow
+# runs it. `.mwgrc` turns the package's telemetry off.
+legacy-scan +PATHS:
+    modern-web-guidance legacy-scan {{ PATHS }}
+
 # ---------------------------------------------------------------------------
 # Misc
 # ---------------------------------------------------------------------------
@@ -207,7 +232,7 @@ lint-fix:
 # Regenerate `.oxlintrc.migrated.json` from `eslint.base.config.ts`.
 # `.oxlintrc.json` is written by hand and extends it.
 oxlint-migrate:
-    node .scripts/oxlint-migrate.ts
+    node .scripts/dev/oxlint-migrate.ts
     oxfmt .oxlintrc.migrated.json
 
 # Walk a cants call graph from a root callable — `just calls --help` for options

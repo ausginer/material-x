@@ -30,6 +30,7 @@
     "utils/AttributeClaimer",
     "utils/DOM",
     "utils/runtime",
+    "utils/slottedItems",
     "utils/spring",
     "utils/Typeahead"
   ],

@@ -1,4 +1,3 @@
-import { setAttribute } from '@ydinjs/core/attribute.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -6,7 +5,6 @@ import {
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
-  useDisableableLinkable,
   useLinkable,
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
@@ -22,6 +20,7 @@ import {
   type DownloadableProps,
   useDownloadable,
 } from './downloadable.ts';
+import { useLinkTreatment } from './hooks/useLinkTreatment.ts';
 import {
   type IconButtonLike,
   type IconButtonProperties,
@@ -90,6 +89,8 @@ const LinkIconButtonConstructor: Composed<
  * @event click - Fired when the link is activated.
  */
 export default class LinkIconButton extends LinkIconButtonConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useButtonCore(this, linkIconButtonTemplate, [
@@ -103,36 +104,15 @@ export default class LinkIconButton extends LinkIconButtonConstructor {
     useLinkable(this, anchor);
     useDownloadable(this, anchor);
 
-    const setLinkDisabled = useDisableableLinkable(this, anchor);
-    // A disabled link has no `href` and no `tabindex`, so it can't take
-    // focus. The tab stop that its parent gives it while it is disabled, or
-    // gives back when it leaves that parent, is written when it is enabled.
-    let isDisabled = false;
-    let isTabStop = true;
-    const writeTabStop = () => {
-      setAttribute(anchor, 'tabindex', isTabStop ? null : '-1');
-    };
+    const { setDisabled, setTabStop } = useLinkTreatment(this, anchor);
 
     useButtonBehavior(
       this,
       anchor,
       root.querySelector<HTMLElement>('.ripple')!,
-      (disabled) => {
-        isDisabled = disabled;
-        setLinkDisabled(disabled);
-
-        if (!disabled) {
-          writeTabStop();
-        }
-      },
+      setDisabled,
       undefined,
-      (tabStop) => {
-        isTabStop = tabStop;
-
-        if (!isDisabled) {
-          writeTabStop();
-        }
-      },
+      setTabStop,
     );
 
     useIconButtonCore(this);

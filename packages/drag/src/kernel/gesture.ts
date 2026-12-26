@@ -312,7 +312,13 @@ export class Gesture<
         !ownsInteraction(event, admission.handle ?? admission.item)
       ) {
         admitted.add(event);
-        this.#open(admission, event.clientX, event.clientY, event.pointerId);
+        this.#open(
+          admission,
+          event.clientX,
+          event.clientY,
+          event.timeStamp,
+          event.pointerId,
+        );
       }
     }
   }
@@ -332,7 +338,7 @@ export class Gesture<
     ) {
       admitted.add(event);
       event.preventDefault();
-      this.#open(admission, 0, 0);
+      this.#open(admission, 0, 0, event.timeStamp);
     }
   }
 
@@ -340,6 +346,7 @@ export class Gesture<
     admission: Admission<State>,
     x: number,
     y: number,
+    timeStamp: number,
     pointerId?: number,
   ): void {
     this.#session = new Session(
@@ -351,6 +358,7 @@ export class Gesture<
       admission,
       x,
       y,
+      timeStamp,
       pointerId,
     );
   }

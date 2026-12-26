@@ -1,0 +1,21 @@
+// The mappings that build-compare.mjs finds different: node map-compare.mjs <lf> <crlf> <map>...
+// It counts, for each segment that only one of the two maps has, what the source has at its place.
+import {readFileSync} from 'node:fs'; import {createRequire} from 'node:module';
+const [,,A,B,...maps]=process.argv; const {decodedMappings,TraceMap}=createRequire(A+'/packages/macros/tests/x.js')('@jridgewell/trace-mapping');
+const total={};
+for(const f of maps){
+  const [a,b]=[A,B].map(d=>JSON.parse(readFileSync(d+'/'+f,'utf8'))); const [da,db]=[a,b].map(m=>decodedMappings(new TraceMap(m)));
+  const count={}; const add=k=>{count[k]=(count[k]??0)+1; total[k]=(total[k]??0)+1};
+  for(let i=0;i<Math.max(da.length,db.length);i++){
+    // A name's index differs when one map has more names, so the name itself is compared.
+    const key=(m,s)=>JSON.stringify([...s.slice(0,4),s[4]===undefined?null:m.names[s[4]]]);
+    const [x,y]=[[a,da],[b,db]].map(([m,d])=>new Map((d[i]??[]).map(s=>[key(m,s),s])));
+    const lf=[...x].filter(([k])=>!y.has(k)).map(([,s])=>s), crlf=[...y].filter(([k])=>!x.has(k)).map(([,s])=>s);
+    for(const s of crlf){ const line=b.sourcesContent[s[1]].split('\n')[s[2]]; const twin=lf.find(t=>t[0]===s[0]);
+      const end=s[3]>=line.replace(/\r$/,'').length;
+      add(twin?(twin[2]===s[2]&&end?'same line, one column further, at the line end':'ANOTHER PLACE'):end?'only in CRLF, at the end of a line':'ONLY IN CRLF, ELSEWHERE'); }
+    for(const s of lf) if(!crlf.some(t=>t[0]===s[0])) add('ONLY IN LF');
+  }
+  console.log(f,JSON.stringify(count));
+}
+console.log('all',JSON.stringify(total));

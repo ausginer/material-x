@@ -76,6 +76,7 @@ export default class Badge extends BadgeConstructor {
     const updateVariant = () => {
       toggleState(innards, 'large', this.textContent.trim() !== '');
     };
+    // oxlint-disable-next-line ydin/no-mutation-observer -- a text that changes in place dispatches no `slotchange`
     useMutationObserver(this, updateVariant, TEXT_OBSERVER_OPTIONS);
     // The observer runs only while the badge is connected, and an element that
     // upgrades after its markup already has its text.

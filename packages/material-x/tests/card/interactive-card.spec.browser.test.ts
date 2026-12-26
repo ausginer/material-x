@@ -18,6 +18,7 @@ import {
   settleAnimations,
   srgb,
 } from '../browser.ts';
+import { pseudoElementShadow } from '../support/elevation-layers.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
@@ -170,9 +171,9 @@ function insetOf(value: number): Readonly<Record<string, number>> {
 /** The shadows that the box draws, in `mx-card`'s order: umbra, penumbra, ambient. */
 function shadowsOf(box: HTMLElement): string {
   return [
-    getComputedStyle(box, '::before').boxShadow,
+    pseudoElementShadow(box, '::before'),
     getComputedStyle(box).boxShadow,
-    getComputedStyle(box, '::after').boxShadow,
+    pseudoElementShadow(box, '::after'),
   ].join(', ');
 }
 

@@ -1,0 +1,15 @@
+// Run from packages/site after `just build`, as a .ts file there: node pictures.ts <directory> [scale] [none|active]
+// It writes one picture of the four swatches for each place and scheme.
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForChrome, openPicker } from './tests/support/site.ts';
+const [out, scale = '4', forced = 'none'] = process.argv.slice(2);
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+try { for (const colorScheme of ['light','dark'] as const) {
+ const page = await openPage(browser, { viewport:{width:1280,height:800}, colorScheme, deviceScaleFactor:Number(scale), forcedColors: forced as 'none' });
+ await page.goto(server.url); await waitForChrome(page); await page.waitForTimeout(800);
+ console.log(await page.locator('.recolour .swatch').first().evaluate((s)=>{const b=getComputedStyle(s,'::before'),p=getComputedStyle(s.querySelector('.shape')!);return JSON.stringify([b.rotate,b.width,b.transformOrigin,b.translate,p.rotate,p.transformOrigin,p.clipPath.slice(0,400), b.clipPath===p.clipPath])}));
+ for (const [name, root] of [['bar','.recolour'],['popover','#picker']] as const) {
+  if (name==='popover') await openPicker(page); await page.mouse.move(2,2); await page.waitForTimeout(700);
+  const b=(await page.locator(root+' .seeds').boundingBox())!;
+  await page.screenshot({path: out+'/'+name+'-'+colorScheme+'.png', clip:{x:b.x-12,y:b.y-12,width:b.width+24,height:b.height+24}});
+ } await page.context().close(); } } finally { await browser.close(); await server.close(); }

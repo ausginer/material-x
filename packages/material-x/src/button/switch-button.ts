@@ -97,6 +97,7 @@ const SwitchButtonConstructor: Composed<
  */
 export default class SwitchButton extends SwitchButtonConstructor {
   static override formAssociated = true;
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
 
   constructor() {
     super();

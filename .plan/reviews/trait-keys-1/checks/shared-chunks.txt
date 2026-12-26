@@ -1,0 +1,192 @@
+# probes/shared-chunks.ts.txt, with the plugin of 3157b554c ("head") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1.
+head DTS import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+declare const B0: Bound<object>;
+export declare class A extends B0 {
+  static make: string;
+  describe(): string;
+}
+declare class Base {}
+declare const FooBase: Composed<typeof Base, [typeof A]>;
+/** Foo */
+export declare abstract class Foo extends FooBase {
+  /** narrower */
+  static make: "a";
+  /** d */
+  describe: () => "a";
+  z: number;
+  abstract accessor q: string;
+}
+export {};
+-- rolldown a.js
+import { n as PA, r as __mxflat_PA_make_e1a525e1, t as $pA } from "./pa-CMeC4SdT.js";
+
+export { $pA, PA, __mxflat_PA_make_e1a525e1 };
+-- rolldown b.js
+import { n as PA } from "./pa-CMeC4SdT.js";
+
+// probe/gen-head-c.ts/rolldownstr/t/b.ts
+const isPA = (x) => x instanceof PA;
+
+export { isPA };
+-- rolldown c.js
+import { r as __mxflat_PA_make_e1a525e1, t as $pA } from "./pa-CMeC4SdT.js";
+import { impl } from "@ydinjs/core/traits/composition.js";
+
+// probe/gen-head-c.ts/rolldownstr/t/c.ts
+var Base = class {};
+var C = class extends Base {
+	static make = "pa";
+	static {
+		impl(this, $pA);
+	}
+};
+
+export { C };
+-- rolldown pa-CMeC4SdT.js
+import { bound } from "@ydinjs/core/traits/composition.js";
+
+// probe/gen-head-c.ts/rolldownstr/t/pa.ts
+const Bound = bound();
+const $pA = Symbol("PA");
+const __mxflat_PA_make_e1a525e1 = "pa";
+var PA = class extends Bound {
+	static [Symbol.hasInstance](o) {
+		return o != null && o[$pA] === true;
+	}
+	static make = "pa";
+};
+
+export { PA as n, __mxflat_PA_make_e1a525e1 as r, $pA as t };
+head CHUNK rolldown str consumer of b in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK rolldown str consumer of b in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK rolldown str consumer of c in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK rolldown str consumer of c in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK rolldown arr consumer of b in rolldown | OK false
+head CHUNK rolldown arr consumer of b in vite | OK false
+head CHUNK rolldown arr consumer of c in rolldown | OK ["pa"]
+head CHUNK rolldown arr consumer of c in vite | OK ["pa"]
+-- tsdown a.js
+import { n as PA, r as __mxflat_PA_make_e1a525e1, t as $pA } from "./pa-z3uOlDwd.js";
+
+export { $pA, PA, __mxflat_PA_make_e1a525e1 };
+-- tsdown b.js
+import { n as PA } from "./pa-z3uOlDwd.js";
+
+// probe/gen-head-c.ts/tsdownstr/t/b.ts
+const isPA = (x) => x instanceof PA;
+
+export { isPA };
+-- tsdown c.js
+import { r as __mxflat_PA_make_e1a525e1, t as $pA } from "./pa-z3uOlDwd.js";
+import { impl } from "@ydinjs/core/traits/composition.js";
+
+// probe/gen-head-c.ts/tsdownstr/t/c.ts
+var Base = class {};
+var C = class extends Base {
+	static make = "pa";
+	static {
+		impl(this, $pA);
+	}
+};
+
+export { C };
+-- tsdown pa-z3uOlDwd.js
+import { bound } from "@ydinjs/core/traits/composition.js";
+
+// probe/gen-head-c.ts/tsdownstr/t/pa.ts
+const Bound = bound();
+const $pA = Symbol("PA");
+const __mxflat_PA_make_e1a525e1 = "pa";
+var PA = class extends Bound {
+	static [Symbol.hasInstance](o) {
+		return o != null && o[$pA] === true;
+	}
+	static make = "pa";
+};
+
+export { PA as n, __mxflat_PA_make_e1a525e1 as r, $pA as t };
+head CHUNK tsdown str consumer of b in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK tsdown str consumer of b in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK tsdown str consumer of c in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK tsdown str consumer of c in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK tsdown arr consumer of b in rolldown | OK false
+head CHUNK tsdown arr consumer of b in vite | OK false
+head CHUNK tsdown arr consumer of c in rolldown | OK ["pa"]
+head CHUNK tsdown arr consumer of c in vite | OK ["pa"]
+-- vite a.js
+export { t as $pA, n as PA, r as __mxflat_PA_make_e1a525e1 } from "./pa-ChVVLWjh.js";
+
+-- vite b.js
+import { n as PA } from "./pa-ChVVLWjh.js";
+// probe/gen-head-c.ts/vitestr/t/b.ts
+var isPA = (x) => x instanceof PA;
+export { isPA };
+
+-- vite c.js
+import { t as $pA } from "./pa-ChVVLWjh.js";
+import { impl } from "@ydinjs/core/traits/composition.js";
+// probe/gen-head-c.ts/vitestr/t/c.ts
+var Base = class {};
+var C = class extends Base {
+	static make = "pa";
+	static {
+		impl(this, $pA);
+	}
+};
+export { C };
+
+-- vite pa-ChVVLWjh.js
+import { bound } from "@ydinjs/core/traits/composition.js";
+// probe/gen-head-c.ts/vitestr/t/pa.ts
+var Bound = bound();
+var $pA = Symbol("PA");
+var __mxflat_PA_make_e1a525e1 = "pa";
+var PA = class extends Bound {
+	static [Symbol.hasInstance](o) {
+		return o != null && o[$pA] === true;
+	}
+	static make = "pa";
+};
+export { PA as n, __mxflat_PA_make_e1a525e1 as r, $pA as t };
+
+head CHUNK vite str consumer of b in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK vite str consumer of b in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK vite str consumer of c in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK vite str consumer of c in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head CHUNK vite arr consumer of b in rolldown | OK false
+head CHUNK vite arr consumer of b in vite | OK false
+head CHUNK vite arr consumer of c in rolldown | OK ["pa"]
+head CHUNK vite arr consumer of c in vite | OK ["pa"]
+base DTS ERR [PARSE_ERROR] Identifier `describe` has already been declared
+         ╭─[ probe/gen-base-c.ts/dts/foo.ts:19:3 ]
+         │
+      19 │   describe(): string { return 'a'; }
+         │   ────┬───
+         │       ╰───── `describe` has already been declared here
+         │
+      27 │  declare describe: () => 'a';
+         │          ────┬───
+base CHUNK rolldown str consumer of b in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK rolldown str consumer of b in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK rolldown str consumer of c in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK rolldown str consumer of c in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK rolldown arr consumer of b in rolldown | OK false
+base CHUNK rolldown arr consumer of b in vite | OK false
+base CHUNK rolldown arr consumer of c in rolldown | OK ["pa"]
+base CHUNK rolldown arr consumer of c in vite | OK ["pa"]
+base CHUNK tsdown str consumer of b in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK tsdown str consumer of b in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK tsdown str consumer of c in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK tsdown str consumer of c in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK tsdown arr consumer of b in rolldown | OK false
+base CHUNK tsdown arr consumer of b in vite | OK false
+base CHUNK tsdown arr consumer of c in rolldown | OK ["pa"]
+base CHUNK tsdown arr consumer of c in vite | OK ["pa"]
+base CHUNK vite str consumer of b in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK vite str consumer of b in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK vite str consumer of c in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK vite str consumer of c in vite | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base CHUNK vite arr consumer of b in rolldown | OK false
+base CHUNK vite arr consumer of b in vite | OK false
+base CHUNK vite arr consumer of c in rolldown | OK ["pa"]
+base CHUNK vite arr consumer of c in vite | OK ["pa"]

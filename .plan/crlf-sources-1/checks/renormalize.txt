@@ -1,0 +1,19 @@
+Fresh clones, each then given "git add --renormalize ." and "git diff --cached --name-only" (on Linux, 2026-12-23)
+
+before the licence has LF, core.autocrlf=false
+  text files with CRLF on disk whose attributes say LF: 1
+  files that the renormalization changes: 1
+    packages/site/fonts/LICENSE-roboto-flex.txt
+
+before the licence has LF, core.autocrlf=true
+  text files with CRLF on disk whose attributes say LF: 1
+  files that the renormalization changes: 1
+    packages/site/fonts/LICENSE-roboto-flex.txt
+
+after the licence has LF, core.autocrlf=false
+  text files with CRLF on disk whose attributes say LF: 0
+  files that the renormalization changes: 0
+
+after the licence has LF, core.autocrlf=true
+  text files with CRLF on disk whose attributes say LF: 0
+  files that the renormalization changes: 0

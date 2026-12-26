@@ -1,0 +1,314 @@
+# Probes: ../probes/*, with the form at the end of this file in the source, for RD-234 (#989).
+# Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-23, in slot n at 46a493889. Vitest's own lines are left out.
+# The columns are those of ways.txt. The first block of an engine is ways.browser.test.ts.txt, without the lines of mx-list-link-item, which are
+# the same. The second is effects.browser.test.ts.txt. "inert left": whether the native element is inert after the press.
+# The third is edges.browser.test.ts.txt: the focus after the press with the source as it is, ==> and with the form.
+
+#### chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mouse | form | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | form | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | form | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+touch | form | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | form | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+touch | form | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+touch | form | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+touch | form | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+touch | form | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+touch | form | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+touch | form | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+touch | form | button-item | split gap | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | form | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | form | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | form | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+
+outside | native disabled | active=mx-test-body
+outside | icon disabled | active=mx-test-body
+outside | text | active=mx-test-body
+form | mx-list-button-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+form | mx-list-button-item | after press on disabled | field | Tab | item>host | Shift+Tab | mx-test-body
+form | mx-list-button-item | item had focus, press disabled | item>host
+form | mx-list-button-item | Space after press | nothing
+form | mx-list-button-item | [href="#x"] focus() | item>host
+form | mx-list-button-item | [href="#x" disabled] focus() | field
+form | mx-list-button-item | [] focus() | item>host
+form | mx-list-button-item | dialog [href="#x"] | item>host
+form | mx-list-button-item | dialog [href="#x" disabled] | a1
+form | mx-list-button-item | dialog autofocus | first
+form | mx-list-button-item | selection | "selectable text" | mx-test-body
+form | mx-list-button-item | closed root | a
+form | mx-list-button-item | disabled to enabled | field | pointerdown@a0 click@item click@list
+form | mx-list-button-item | inert left | false
+form | mx-list-button-item | disabled item, disabled action | field
+form | mx-list-button-item | events |  | focus-visible=false
+form | mx-list-link-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+form | mx-list-link-item | after press on disabled | field | Tab | item>host | Shift+Tab | mx-test-body
+form | mx-list-link-item | item had focus, press disabled | item>host
+form | mx-list-link-item | Space after press | nothing
+form | mx-list-link-item | [href="#x"] focus() | item>host
+form | mx-list-link-item | [href="#x" disabled] focus() | field
+form | mx-list-link-item | [] focus() | field
+form | mx-list-link-item | dialog [href="#x"] | item>host
+form | mx-list-link-item | dialog [href="#x" disabled] | a1
+form | mx-list-link-item | dialog autofocus | first
+form | mx-list-link-item | selection | "selectable text" | mx-test-body
+form | mx-list-link-item | closed root | a
+form | mx-list-link-item | disabled to enabled | field | pointerdown@a0 click@item click@list
+form | mx-list-link-item | inert left | false
+form | mx-list-link-item | disabled item, disabled action | field
+form | mx-list-link-item | events |  | focus-visible=false
+
+mx-list-button-item | item had focus, press text | item>host   ==> item>host
+mx-list-button-item | text whose listeners stop the events | item>host   ==> mx-test-body
+mx-list-button-item | disabled button in a span that stops the events | item>host   ==> field
+mx-list-button-item | link in a disabled fieldset | a   ==> a
+mx-list-button-item | contenteditable | a   ==> a
+mx-list-button-item | tabindex=-1 | a   ==> a
+mx-list-button-item | disabled inside a closed root | item>host   ==> item>host
+mx-list-button-item | label of a checkbox | c   ==> c
+mx-list-button-item | disabled in a tooltip | item>host   ==> field
+mx-list-button-item | text, focusable container | item>host   ==> mx-test-body
+mx-list-button-item | sortable drag from disabled | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-button-item | sortable drag from text | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-link-item | item had focus, press text | item>host   ==> item>host
+mx-list-link-item | text whose listeners stop the events | item>host   ==> mx-test-body
+mx-list-link-item | disabled button in a span that stops the events | item>host   ==> field
+mx-list-link-item | link in a disabled fieldset | a   ==> a
+mx-list-link-item | contenteditable | a   ==> a
+mx-list-link-item | tabindex=-1 | a   ==> a
+mx-list-link-item | disabled inside a closed root | item>host   ==> item>host
+mx-list-link-item | label of a checkbox | c   ==> c
+mx-list-link-item | disabled in a tooltip | item>host   ==> field
+mx-list-link-item | text, focusable container | item>host   ==> mx-test-body
+mx-list-link-item | sortable drag from disabled | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-link-item | sortable drag from text | reorder | i1>host   ==> reorder | mx-test-body
+outside | text, focusable container | box   ==> box
+
+#### firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mouse | form | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | form | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | form | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+
+outside | native disabled | active=mx-test-body
+outside | icon disabled | active=mx-test-body
+outside | text | active=mx-test-body
+form | mx-list-button-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+form | mx-list-button-item | after press on disabled | field | Tab | item>host | Shift+Tab | mx-test-body
+form | mx-list-button-item | item had focus, press disabled | item>host
+form | mx-list-button-item | Space after press | nothing
+form | mx-list-button-item | [href="#x"] focus() | item>host
+form | mx-list-button-item | [href="#x" disabled] focus() | field
+form | mx-list-button-item | [] focus() | item>host
+form | mx-list-button-item | dialog [href="#x"] | item>host
+form | mx-list-button-item | dialog [href="#x" disabled] | a1
+form | mx-list-button-item | dialog autofocus | item>host
+form | mx-list-button-item | selection | "selectable text" | mx-test-body
+form | mx-list-button-item | closed root | a
+form | mx-list-button-item | disabled to enabled | field | pointerdown@a0 click@item click@list
+form | mx-list-button-item | inert left | false
+form | mx-list-button-item | disabled item, disabled action | field
+form | mx-list-button-item | events |  | focus-visible=false
+form | mx-list-link-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+form | mx-list-link-item | after press on disabled | field | Tab | item>host | Shift+Tab | mx-test-body
+form | mx-list-link-item | item had focus, press disabled | item>host
+form | mx-list-link-item | Space after press | nothing
+form | mx-list-link-item | [href="#x"] focus() | item>host
+form | mx-list-link-item | [href="#x" disabled] focus() | field
+form | mx-list-link-item | [] focus() | field
+form | mx-list-link-item | dialog [href="#x"] | item>host
+form | mx-list-link-item | dialog [href="#x" disabled] | a1
+form | mx-list-link-item | dialog autofocus | item>host
+form | mx-list-link-item | selection | "selectable text" | mx-test-body
+form | mx-list-link-item | closed root | a
+form | mx-list-link-item | disabled to enabled | field | pointerdown@a0 click@item click@list
+form | mx-list-link-item | inert left | false
+form | mx-list-link-item | disabled item, disabled action | field
+form | mx-list-link-item | events |  | focus-visible=false
+
+mx-list-button-item | item had focus, press text | item>host   ==> mx-test-body
+mx-list-button-item | text whose listeners stop the events | item>host   ==> mx-test-body
+mx-list-button-item | disabled button in a span that stops the events | item>host   ==> field
+mx-list-button-item | link in a disabled fieldset | a   ==> a
+mx-list-button-item | contenteditable | a   ==> a
+mx-list-button-item | tabindex=-1 | a   ==> a
+mx-list-button-item | disabled inside a closed root | item>host   ==> item>host
+mx-list-button-item | label of a checkbox | c   ==> c
+mx-list-button-item | disabled in a tooltip | item>host   ==> field
+mx-list-button-item | text, focusable container | item>host   ==> box
+mx-list-button-item | sortable drag from disabled | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-button-item | sortable drag from text | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-link-item | item had focus, press text | item>host   ==> mx-test-body
+mx-list-link-item | text whose listeners stop the events | item>host   ==> mx-test-body
+mx-list-link-item | disabled button in a span that stops the events | item>host   ==> field
+mx-list-link-item | link in a disabled fieldset | a   ==> a
+mx-list-link-item | contenteditable | a   ==> a
+mx-list-link-item | tabindex=-1 | a   ==> a
+mx-list-link-item | disabled inside a closed root | item>host   ==> item>host
+mx-list-link-item | label of a checkbox | c   ==> c
+mx-list-link-item | disabled in a tooltip | item>host   ==> field
+mx-list-link-item | text, focusable container | item>host   ==> box
+mx-list-link-item | sortable drag from disabled | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-link-item | sortable drag from text | reorder | i1>host   ==> reorder | mx-test-body
+outside | text, focusable container | box   ==> box
+
+#### webkit
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mouse | form | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+mouse | form | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | form | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | form | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | form | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+
+outside | native disabled | active=mx-test-body
+outside | icon disabled | active=mx-test-body
+outside | text | active=mx-test-body
+form | mx-list-button-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+form | mx-list-button-item | after press on disabled | field | Tab | item>host | Shift+Tab | mx-test-body
+form | mx-list-button-item | item had focus, press disabled | item>host
+form | mx-list-button-item | Space after press | nothing
+form | mx-list-button-item | [href="#x"] focus() | item>host
+form | mx-list-button-item | [href="#x" disabled] focus() | field
+form | mx-list-button-item | [] focus() | item>host
+form | mx-list-button-item | dialog [href="#x"] | item>host
+form | mx-list-button-item | dialog [href="#x" disabled] | a1
+form | mx-list-button-item | dialog autofocus | item>host
+form | mx-list-button-item | selection | "selectable tex" | mx-test-body
+form | mx-list-button-item | closed root | a
+form | mx-list-button-item | disabled to enabled | field | pointerdown@a0 click@item click@list
+form | mx-list-button-item | inert left | false
+form | mx-list-button-item | disabled item, disabled action | field
+form | mx-list-button-item | events |  | focus-visible=false
+form | mx-list-link-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+form | mx-list-link-item | after press on disabled | field | Tab | item>host | Shift+Tab | mx-test-body
+form | mx-list-link-item | item had focus, press disabled | item>host
+form | mx-list-link-item | Space after press | nothing
+form | mx-list-link-item | [href="#x"] focus() | item>host
+form | mx-list-link-item | [href="#x" disabled] focus() | field
+form | mx-list-link-item | [] focus() | field
+form | mx-list-link-item | dialog [href="#x"] | item>host
+form | mx-list-link-item | dialog [href="#x" disabled] | a1
+form | mx-list-link-item | dialog autofocus | item>host
+form | mx-list-link-item | selection | "selectable tex" | mx-test-body
+form | mx-list-link-item | closed root | a
+form | mx-list-link-item | disabled to enabled | field | pointerdown@a0 click@item click@list
+form | mx-list-link-item | inert left | false
+form | mx-list-link-item | disabled item, disabled action | field
+form | mx-list-link-item | events |  | focus-visible=false
+
+mx-list-button-item | item had focus, press text | item>host   ==> mx-test-body
+mx-list-button-item | text whose listeners stop the events | item>host   ==> mx-test-body
+mx-list-button-item | disabled button in a span that stops the events | item>host   ==> field
+mx-list-button-item | link in a disabled fieldset | a   ==> a
+mx-list-button-item | contenteditable | a   ==> a
+mx-list-button-item | tabindex=-1 | a   ==> a
+mx-list-button-item | disabled inside a closed root | item>host   ==> item>host
+mx-list-button-item | label of a checkbox | c   ==> c
+mx-list-button-item | disabled in a tooltip | item>host   ==> field
+mx-list-button-item | text, focusable container | item>host   ==> mx-test-body
+mx-list-button-item | sortable drag from disabled | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-button-item | sortable drag from text | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-link-item | item had focus, press text | item>host   ==> mx-test-body
+mx-list-link-item | text whose listeners stop the events | item>host   ==> mx-test-body
+mx-list-link-item | disabled button in a span that stops the events | item>host   ==> field
+mx-list-link-item | link in a disabled fieldset | a   ==> a
+mx-list-link-item | contenteditable | a   ==> a
+mx-list-link-item | tabindex=-1 | a   ==> a
+mx-list-link-item | disabled inside a closed root | item>host   ==> item>host
+mx-list-link-item | label of a checkbox | c   ==> c
+mx-list-link-item | disabled in a tooltip | item>host   ==> field
+mx-list-link-item | text, focusable container | item>host   ==> mx-test-body
+mx-list-link-item | sortable drag from disabled | reorder | i1>host   ==> reorder | mx-test-body
+mx-list-link-item | sortable drag from text | reorder | i1>host   ==> reorder | mx-test-body
+outside | text, focusable container | box   ==> box
+
+#### the rows, chromium, with the form
+tests/list tests/chip tests/button tests/tooltip, --project 'browser*': 32 files passed, 1650 passed, 2 skipped
+
+#### sizes, bytes of Brotli, "just size", at 46a493889 and with the form
+list/list: 939 -> 939 (+0)
+list/list-item: 3496 -> 3496 (+0)
+list/list-button-item: 7758 -> 7820 (+62)
+list/list-link-item: 7972 -> 8034 (+62)
+list/sortable-list: 10776 -> 10776 (+0)
+complete: 56671 -> 56766 (+95)
+Every other row is the same.
+
+#### the form
+diff --git a/packages/material-x/src/list/ListInteractiveItemCore.ts b/packages/material-x/src/list/ListInteractiveItemCore.ts
+index ce3829586..308e77984 100644
+--- a/packages/material-x/src/list/ListInteractiveItemCore.ts
++++ b/packages/material-x/src/list/ListInteractiveItemCore.ts
+@@ -114,11 +114,42 @@ export function useInteractiveListItemBehavior(
+ 
+   // The host delegates focus, so a press on its own box would focus the native
+   // element.
+-  host.addEventListener('mousedown', (event) => {
+-    if (isOnSpace(event)) {
+-      event.preventDefault();
+-    }
+-  });
++  host.addEventListener(
++    'mousedown',
++    (event) => {
++      if (isOnSpace(event)) {
++        event.preventDefault();
++      } else if (event.composedPath().includes(actions)) {
++        // The browser moves the focus after this event, to the nearest element
++        // around the press that takes it, and an inert one doesn't.
++        target.inert = true;
++        setTimeout(() => {
++          target.inert = false;
++        });
++      }
++    },
++    { capture: true },
++  );
++
++  // A press on a disabled control fires no `mousedown`.
++  host.addEventListener(
++    'pointerdown',
++    (event) => {
++      const path = event.composedPath();
++
++      if (
++        path
++          .slice(0, Math.max(0, path.indexOf(actions)))
++          .some(
++            (node) =>
++              node instanceof Element && node.matches(':disabled:not(fieldset)'),
++          )
++      ) {
++        event.preventDefault();
++      }
++    },
++    { capture: true },
++  );
+ 
+   // In the capture phase, so that it also runs before the page's capture
+   // listeners on the host. A press's click has the number of presses as its

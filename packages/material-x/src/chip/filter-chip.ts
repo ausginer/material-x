@@ -70,11 +70,18 @@ const FilterChipConstructor: Composed<
  * @event change - Fired after `input`.
  */
 export default class FilterChip extends FilterChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useChipCore(this, filterChipTemplate, [filterStyles]);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useChipBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
+    useChipBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLSlotElement>('.icon')!,
+    );
 
     const innards = internals(this);
 

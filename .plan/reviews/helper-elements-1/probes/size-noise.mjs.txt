@@ -1,0 +1,10 @@
+import zlib from 'node:zlib';import {readFileSync,writeFileSync} from 'node:fs';import {execFileSync,spawnSync} from 'node:child_process';
+const D='<scratch>/size/';const s=readFileSync(D+'base/min.js','utf8');const br=t=>zlib.brotliCompressSync(Buffer.from(t)).length;const gz=t=>zlib.gzipSync(Buffer.from(t),{level:9}).length;
+const b0=br(s),g0=gz(s);const semi=[];for(let i=0;i<s.length;i++)if(s[i]===';')semi.push(i+1);
+let seed=7;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+for(const n of [1,2]){const d=[],g=[];for(let k=0;k<60;k++){const p=semi[Math.floor(rnd()*semi.length)];const t=s.slice(0,p)+';'.repeat(n)+s.slice(p);d.push(br(t)-b0);g.push(gz(t)-g0);}
+d.sort((a,b)=>a-b);g.sort((a,b)=>a-b);console.log('insert',n,'";" at a random statement end, 60 sites: brotli min/median/max',d[0],d[30],d[59],'n>=100:',d.filter(x=>x>=100).length,'n<=-20:',d.filter(x=>x<=-20).length,'gzip',g[0],g[30],g[59]);}
+const tok=t=>t.match(/[A-Za-z_$][\w$]*|\d+|\s+|[^\w\s]/g).join('\n')+'\n';
+for(const n of ['head','chip','arc','ariaT']){writeFileSync(D+'a.tok',tok(s));writeFileSync(D+'b.tok',tok(readFileSync(D+n+'/min.js','utf8')));
+const o=spawnSync('diff',['--minimal',D+'a.tok',D+'b.tok'],{encoding:'utf8',maxBuffer:1e8}).stdout;
+console.log(n,'tokens removed',(o.match(/^</gm)||[]).length,'added',(o.match(/^>/gm)||[]).length,'hunks',(o.match(/^\d/gm)||[]).length);}

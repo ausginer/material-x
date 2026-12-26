@@ -1,0 +1,65 @@
+diff --git a/packages/vite-traits-plugin/src/composition/declarations.ts b/packages/vite-traits-plugin/src/composition/declarations.ts
+index 4ae888699..59d4830f6 100644
+--- a/packages/vite-traits-plugin/src/composition/declarations.ts
++++ b/packages/vite-traits-plugin/src/composition/declarations.ts
+@@ -155,12 +155,18 @@ async function declarationFile(
+   id: string,
+   origin: ImportOrigin | undefined,
+ ): Promise<string> {
++  const found = await manifestOf(loader, id);
+   const imported =
+     origin && (await loader.resolveTypes(origin.specifier, origin.importer));
+   if (imported) {
+-    return imported;
++    // The build can take the import to another package, by an alias or by
++    // `paths`, which the types' resolver doesn't read.
++    const named =
++      imported.origin && (await manifestOf(loader, imported.origin));
++    if (!named || named.dir === found?.dir) {
++      return imported.types;
++    }
+   }
+-  const found = await manifestOf(loader, id);
+   if (found) {
+     const subpaths = subpathsTo(
+       found.manifest.exports ?? null,
+diff --git a/packages/vite-traits-plugin/src/syntax.ts b/packages/vite-traits-plugin/src/syntax.ts
+index 098a9c13c..49ea999e4 100644
+--- a/packages/vite-traits-plugin/src/syntax.ts
++++ b/packages/vite-traits-plugin/src/syntax.ts
+@@ -583,7 +583,10 @@ export interface ModuleLoader {
+    * The file that TypeScript reads the types of `specifier` from, imported in
+    * the file `importer`. `null` when it finds JavaScript alone, or nothing.
+    */
+-  resolveTypes(specifier: string, importer: string): Promise<string | null>;
++  resolveTypes(
++    specifier: string,
++    importer: string,
++  ): Promise<Readonly<{ types: string; origin?: string }> | null>;
+   /**
+    * The specifier that reaches module `id` in the host's bundled copy of its
+    * package, where the module's path would give a second instance. `null` for a
+diff --git a/packages/vite-traits-plugin/src/types-resolver.ts b/packages/vite-traits-plugin/src/types-resolver.ts
+index 4db434fed..92bee357a 100644
+--- a/packages/vite-traits-plugin/src/types-resolver.ts
++++ b/packages/vite-traits-plugin/src/types-resolver.ts
+@@ -1,3 +1,4 @@
++import { dirname } from 'node:path';
+ import { ResolverFactory } from 'rolldown/experimental';
+ import type { ModuleLoader } from './syntax.ts';
+ 
+@@ -16,7 +17,13 @@ export function typesResolver(): ModuleLoader['resolveTypes'] {
+   return async (specifier, importer) => {
+     resolver ??= new ResolverFactory({ conditionNames: ['types', 'import'] });
+     const { path } = await resolver.resolveDtsAsync(importer, specifier);
++    if (!path || !TYPES.test(path)) {
++      return null;
++    }
++    // The package that the specifier names. The declarations can be in another,
++    // under `@types`.
++    const { path: origin } = await resolver.async(dirname(importer), specifier);
+ 
+-    return path && TYPES.test(path) ? path : null;
++    return { types: path, origin };
+   };
+ }

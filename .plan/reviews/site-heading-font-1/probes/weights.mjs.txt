@@ -1,0 +1,6 @@
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'; import { createHash } from 'node:crypto'; import { pathToFileURL } from 'node:url';
+// The link preview's picture with each weight in the code. Run in packages/site.
+const base = await readFile('src/preview/integration.ts', 'utf8');
+for (const w of [100, 400, 680, 1000]) { const f = 'src/preview/review-' + w + '.ts'; const d = process.argv[2] + '/w' + w + '/'; await mkdir(d, { recursive: true });
+ try { await writeFile(f, base.replace("'680 84px", "'" + w + " 84px")); const { previewIntegration } = await import(pathToFileURL(process.cwd() + '/' + f)); await previewIntegration().hooks['astro:build:done']({ dir: pathToFileURL(d), logger: { info() {} } }); } finally { await rm(f, { force: true }); }
+ console.log(w, createHash('sha256').update(await readFile(d + 'link-preview.png')).digest('hex').slice(0, 16)); }

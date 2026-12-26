@@ -1,0 +1,72 @@
+Readings of probes/composition.ts.txt, 2026-12-25, in the development container.
+The site is a build of 2026-12-17. Its Enter listener is the one of main at
+8bbc48fc7, and has no check for a composition. One engine ran at a time.
+
+"navigated in the same task" is read right after dispatchEvent() returns, in the
+same task. "dispatched" events aren't trusted, and CDP's composition is.
+
+chromium 158.0.8127.18
+dispatched on the field
+    keydown {"key":"Enter","keyCode":229,"isComposing":true}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"Enter","keyCode":229,"isComposing":false}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"Enter","keyCode":13,"isComposing":false}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"ArrowDown","keyCode":229,"isComposing":true}
+    navigated in the same task: undefined | focus: mx-list-link-item
+composed through CDP
+    compositionstart
+    keydown {"key":"Enter","keyCode":13,"isComposing":true}
+    navigate to /material-x/roadmap/
+    focus: mx-search-view
+    compositionend
+    keydown {"key":"Enter","keyCode":13,"isComposing":false}
+    navigate to /material-x/roadmap/
+    value: shipped
+composed through CDP
+    compositionstart
+    keydown {"key":"ArrowDown","keyCode":40,"isComposing":true}
+    compositionend
+    focus: mx-list-link-item
+    value: shipped
+
+firefox 159.0
+dispatched on the field
+    keydown {"key":"Enter","keyCode":229,"isComposing":true}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"Enter","keyCode":229,"isComposing":false}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"Enter","keyCode":13,"isComposing":false}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"ArrowDown","keyCode":229,"isComposing":true}
+    navigated in the same task: undefined | focus: mx-list-link-item
+
+webkit 27.2
+dispatched on the field
+    keydown {"key":"Enter","keyCode":229,"isComposing":true}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"Enter","keyCode":229,"isComposing":false}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"Enter","keyCode":13,"isComposing":false}
+    navigate to /material-x/roadmap/
+    navigated in the same task: /material-x/roadmap/ | focus: mx-search-view
+dispatched on the field
+    keydown {"key":"ArrowDown","keyCode":229,"isComposing":true}
+    navigated in the same task: undefined | focus: mx-list-link-item

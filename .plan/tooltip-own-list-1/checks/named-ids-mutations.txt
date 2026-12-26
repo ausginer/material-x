@@ -1,0 +1,14 @@
+# The rows and the mutations of #1007 r2, the implementer, 2026-12-23, in slot h, while other sessions used the container.
+# Playwright's Chromium. "good" ran rich-tooltip and tooltip-description.browser.test.ts, each other run rich-tooltip alone.
+# good: no mutation. base: useTooltipBehavior.ts without the check of the attribute's value, which is the code at 0b1c5412e.
+# noOrder: the elements compared without their order.
+
+#### good chromium (exit 0)
+Tests 140 passed (140)
+#### base chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:817 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that names the text and an element that comes into the document later
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:832 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that names the text alone on an anchor that leaves the tooltip
+Tests 2 failed | 90 passed (92)
+#### noOrder chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:844 > mx-tooltip describes its anchor (T19) > should keep the page's order of the elements on an anchor that leaves the tooltip
+Tests 1 failed | 91 passed (92)

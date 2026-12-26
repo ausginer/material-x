@@ -42,6 +42,8 @@ const SuggestionChipConstructor: Composed<
  * @event click - Fired when the chip is activated.
  */
 export default class SuggestionChip extends SuggestionChipConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useChipCore(this, chipTemplate, [suggestionStyles]);
@@ -49,6 +51,7 @@ export default class SuggestionChip extends SuggestionChipConstructor {
       this,
       root.querySelector<HTMLButtonElement>('.host')!,
       root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLSlotElement>('.icon')!,
     );
   }
 }

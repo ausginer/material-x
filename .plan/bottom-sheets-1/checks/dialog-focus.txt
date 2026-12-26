@@ -1,0 +1,35 @@
+The readings of probes/dialog-focus.browser.test.ts.txt at ab514fd2b, per engine of MX_TEST_ENGINES.
+
+chromium
+mx-dialog, text: scrolls by 2468; focus and End's scroll at the opening and after each Tab: dialog.host 0, body.mx-test-body 0, body.mx-test-body 0, body.mx-test-body 0, body.mx-test-body 0
+mx-dialog, text and an action: scrolls by 2513; focus and End's scroll at the opening and after each Tab: button 0, body.mx-test-body 0, button 0, body.mx-test-body 0, button 0
+full-screen mx-dialog, text: scrolls by 2364; focus and End's scroll at the opening and after each Tab: dialog.host 0, body.mx-test-body 0, body.mx-test-body 0, body.mx-test-body 0, body.mx-test-body 0
+mx-search-view, text: scrolls by 2384; focus and End's scroll at the opening and after each Tab: input.field 0, body.mx-test-body 0, input.field 0, input.field 0, body.mx-test-body 0
+basic, forced colors true, opened: focus true, focus-visible true, outline solid 1px rgb(0, 0, 0)
+basic, forced colors true, blurred: focus false, focus-visible false, outline solid 1px rgb(0, 0, 0)
+basic, forced colors false, opened: focus true, focus-visible true, outline auto 1px rgb(16, 16, 16)
+basic, forced colors false, blurred: focus false, focus-visible false, outline none 3px rgb(68, 72, 61)
+full-screen, forced colors true, opened: focus true, focus-visible true, outline none 3px rgba(5, 0, 73, 0.8)
+full-screen, forced colors true, blurred: focus false, focus-visible false, outline none 3px rgb(0, 0, 0)
+full-screen, forced colors false, opened: focus true, focus-visible true, outline auto 1px rgb(16, 16, 16)
+full-screen, forced colors false, blurred: focus false, focus-visible false, outline none 3px rgb(68, 72, 61)
+
+firefox
+mx-dialog, text: scrolls by 2468; focus and End's scroll at the opening and after each Tab: dialog.host 0, slot.content has-slotted 2468, body.mx-test-body 0, dialog.host 0, slot.content has-slotted 2468
+mx-dialog, text and an action: scrolls by 2515; focus and End's scroll at the opening and after each Tab: button 0, body.mx-test-body 0, dialog.host 0, slot.content has-slotted 2515, button 0
+full-screen mx-dialog, text: scrolls by 2364; focus and End's scroll at the opening and after each Tab: dialog.host 0, slot.content has-slotted 2364, body.mx-test-body 0, dialog.host 0, slot.content has-slotted 2364
+mx-search-view, text: scrolls by 2384; focus and End's scroll at the opening and after each Tab: input.field 0, slot.results has-slotted 2384, body.mx-test-body 0, input.field 0, slot.results has-slotted 2384
+basic, forced colors true, opened: focus true, focus-visible true, outline solid 1px rgb(0, 0, 0)
+basic, forced colors true, blurred: focus false, focus-visible false, outline solid 1px rgb(0, 0, 0)
+basic, forced colors false, opened: focus true, focus-visible true, outline auto 1px rgb(68, 72, 61)
+basic, forced colors false, blurred: focus false, focus-visible false, outline none 3px rgb(68, 72, 61)
+full-screen, forced colors true, opened: focus true, focus-visible true, outline none 3px rgb(0, 0, 0)
+full-screen, forced colors true, blurred: focus false, focus-visible false, outline none 3px rgb(0, 0, 0)
+full-screen, forced colors false, opened: focus true, focus-visible true, outline auto 1px rgb(68, 72, 61)
+full-screen, forced colors false, blurred: focus false, focus-visible false, outline none 3px rgb(68, 72, 61)
+
+webkit
+mx-dialog, text: scrolls by 2468; focus and End's scroll at the opening and after each Tab: dialog.host 0, body.mx-test-body 0, dialog.host 0, body.mx-test-body 0, dialog.host 0
+mx-dialog, text and an action: scrolls by 2522; focus and End's scroll at the opening and after each Tab: button 0, body.mx-test-body 0, dialog.host 0, button 0, body.mx-test-body 0
+full-screen mx-dialog, text: scrolls by 2364; focus and End's scroll at the opening and after each Tab: dialog.host 0, body.mx-test-body 0, dialog.host 0, body.mx-test-body 0, dialog.host 0
+mx-search-view, text: scrolls by 2384; focus and End's scroll at the opening and after each Tab: input.field 0, body.mx-test-body 0, dialog.host 0, input.field 0, body.mx-test-body 0

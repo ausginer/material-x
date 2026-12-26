@@ -1,0 +1,547 @@
+# The recheck's readings for #966 at e6123f3cc, 2026-12-23. Vite 8.4.0-beta.1, Playwright's Chromium.
+# [now] is the plugin's source at e6123f3cc, [main] at be900149d. [rel], [noex] and [exsub] are the head with one change, named below.
+# "loads" counts the page's load events. A reload that comes before the first load event isn't counted, and the log line names it.
+# G, B, D, H, L: linked.ts. A, E, N: aliases.ts. X: trait-modules.ts. R: repair.ts. C: installed.ts. Q, M: recheck.ts.
+
+### aliases.ts, now
+## A1 unexported, index re-exports all of it (export *) [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-BUjiLZMW
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-BUjiLZMW
+## A2 unexported, index re-exports the class by name [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-DlrgN4Q6
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-DlrgN4Q6
+## A3 unexported, no runtime entry reaches it [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+## E1 exports null for a subpath, base in the package [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1} 
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E2 exports nested conditions [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+## E3 exports import/require strings [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+## E4 exports wildcard onto dist [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/dist/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/dist/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/dist/named.js pkg
+## E5 exports wildcard identity [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+## E6 no exports field (main) [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+## N1 null subpath after the entry, base in the entry [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1} 
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E7 null subpath, alias [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+
+### linked.ts, now
+## G1 a copied member uses a module that the package does not export [now]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [now]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+     log: dependencies optimized: pkg/helper.js, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [now]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/linked/named.js pkg named-Mqpve0Mb
+     log: dependency optimized: mxflat<dir>/linked/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/linked/named.js pkg named-Mqpve0Mb
+## L4 as L1, the component imports the trait itself [now]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [now]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-DDo4b8rf
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-DDo4b8rf
+## L3 linked, no include, alias [now]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps 
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps 
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-mufO5x/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-mufO5x/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [now]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+
+### trait-modules.ts, now
+## X8 as X7, the alias lists the trait by its specifier [now]
+  build ok {"nested":2,"names":["v1"]} 
+  dev first: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+     log: dependencies optimized: dep/named.js, pkg
+  dev next: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+## X11 a trait of the package calls a function of its dependency, two versions [now]
+  build ok {"copied":"v1"} 
+  dev first: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+     log: dependency optimized: dep
+  dev next: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+## X12 as X11, strict layout, one version [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-oG50ba/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-oG50ba/component.ts". Does the file exist?
+## X7 two versions of the package that holds the trait [now]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} 
+  dev first: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<dir>/node_modules/dep/named.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg composition-bOiVRxNS
+     log: dependencies optimized: dep, mxflat<dir>/node_modules/dep/named.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<dir>/node_modules/dep/named.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg composition-bOiVRxNS
+## X1 as E4, the page imports the trait by its exported subpath [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [now]
+  build ok {"inst":true} 
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [now]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg
+## X4 as A1, the component imported on a click [now]
+  build ok {"inst":true} 
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-CWBEmxiq
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-CWBEmxiq
+## X5 as A1, noDiscovery with include [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## X6 as A1, cacheDir outside node_modules [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-en_FVLp_
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg named-en_FVLp_
+
+### repair.ts, now
+## R1 a package that exclude names, under a pre-bundled one [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true} 
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+## R2 as R1, with nothing excluded [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true} 
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+## R3 the package is outside the project root, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-D3_iA-1n
+     log: dependency optimized: mxflat<probe>/outside-root/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-D3_iA-1n
+## R4 a path with a space, a plus and parentheses, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-D6ALbfgX
+     log: dependency optimized: mxflat<dir>/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-D6ALbfgX
+
+### installed.ts, now
+## C1 @ydinjs/core installed [now]
+  build ok {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} 
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BG_Z_Gwc useAttributes-BM-K-QOC
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=0d842a9d /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=9af1290a /node_modules/.vite/deps/@ydinjs_core_traits_disableable__j
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BG_Z_Gwc useAttributes-BM-K-QOC
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=ebabdca8 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=ebabdca8 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__j
+## C2 @ydinjs/core installed, cacheDir outside node_modules [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-DDvEuL7D useAttributes-CM-Yq-Xq
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: 
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-DDvEuL7D useAttributes-CM-Yq-Xq
+     urls: 
+## C3 @ydinjs/core installed and excluded [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps 
+     urls: 
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps 
+     urls: 
+## C4 @ydinjs/material-x and core installed, a component over Button [now]
+  build ok {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} 
+  dev first: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 2 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-BxF6y5E8
+     log: dependency optimized: @ydinjs/core/attribute.js
+     log: optimized dependencies changed. reloading
+     urls: 
+  dev next: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-BxF6y5E8
+     urls:
+
+### B1 and B2 again, round 2
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+
+### round 3
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+
+### round 4
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+
+### linked.ts, main
+## B1 linked, optimizeDeps.include, eager [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [main]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+
+### aliases.ts, main
+## A1 unexported, index re-exports all of it (export *) [main]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E1 exports null for a subpath, base in the package [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E2 exports nested conditions [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E7 null subpath, alias [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+
+### recheck.ts, now
+## Q1 the page imports the exported trait module late, after the plugin has an entry for its file [now]
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg pkg/named named-BavP7Ed4
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+     log: dependency optimized: pkg/named
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/pkg/named.js pkg pkg/named named-BavP7Ed4
+## Q2 include names the dependency under the package (pkg > dep/named), strict layout [now]
+  build ok {"hi":1,"names":["v1"]} 
+  dev first: {"hi":1,"names":["v1"]} loads 1 errors [] | deps pkg pkg > dep/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["v1"]} loads 1 errors [] | deps pkg pkg > dep/named
+## Q3 exclude names a dependency that the project cannot resolve, strict layout [now]
+  build ok {"hi":1,"names":["v1"]} 
+  dev first: {"hi":1,"names":["v1"]} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["v1"]} loads 1 errors [] | deps pkg
+## Q4 exclude names a dependency of which the package has its own version [now]
+  build ok {"hi":2,"names":["v2"],"inst":false} 
+  dev first: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps pkg
+## Q5 as Q4, nothing excluded [now]
+  build ok {"hi":2,"names":["v2"],"inst":false} 
+  dev first: {"hi":2,"names":["v2"],"inst":false} loads 2 errors [] | deps dep/named mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg composition-bOiVRxNS
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, pkg
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps dep/named mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg composition-bOiVRxNS
+## Q6 exclude names the package, and its dependency is pre-bundled [now]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":true} loads 2 errors [] | deps dep mxflat<dir>/node_modules/dep/named.js named-D4tOau5b
+     log: dependency optimized: mxflat<dir>/node_modules/dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps dep mxflat<dir>/node_modules/dep/named.js named-D4tOau5b
+## Q7 exclude names the dependency, whose index the page imports [now]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+## Q8 a path of more than 170 characters [now]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/node_modules/pkg/named.js pkg named-CJtwzRyH
+     log: dependency optimized: mxflat<dir>/node_modules/.store/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/node_modules/pkg/named.js pkg named-CJtwzRyH
+## Q9 the project aliases the dependency to another package [now]
+  build ok {"hi":2,"names":["v2"]} 
+  dev first: {"hi":2,"names":["v2"]} loads 1 errors [] | deps mxflat<dir>/node_modules/dep2/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep2/named.js, pkg
+  dev next: {"hi":2,"names":["v2"]} loads 1 errors [] | deps mxflat<dir>/node_modules/dep2/named.js pkg
+## M1 the project moves to another directory with its cache [now]
+  first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] hash f20cd892 | deps mxflat<dir>/node_modules/pkg/named.js pkg named-Dw1S7rN5
+  next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] hash f20cd892 | deps mxflat<dir>/node_modules/pkg/named.js pkg named-Dw1S7rN5
+  moved: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] hash 25992920 | deps mxflat<dir>/node_modules/pkg/named.js pkg named-bmO6HuBG
+  moved, next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] hash 25992920 | deps mxflat<dir>/node_modules/pkg/named.js pkg named-bmO6HuBG
+## Q10 as Q7, the package imports a subpath of the excluded dependency [now]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+
+### Without each departure
+# rel: the entry is named by the path from the root. noex: no check of optimizeDeps.exclude. exsub: the check takes the whole name only.
+## R3 the package is outside the project root, not in exports [rel]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat/../outside-root/node_modules/pkg/named.js pkg named-D3_iA-1n
+     log: dependency optimized: mxflat/../outside-root/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/../outside-root/node_modules/pkg/named.js pkg named-D3_iA-1n
+## Q5 as Q4, nothing excluded [rel]
+  build ok {"hi":2,"names":["v2"],"inst":false} 
+  dev first: {"hi":2,"names":["v2"],"inst":false} loads 2 errors [] | deps dep/named mxflat/node_modules/pkg/node_modules/dep/named.js pkg composition-bOiVRxNS
+     log: dependencies optimized: mxflat/node_modules/pkg/node_modules/dep/named.js, pkg
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps dep/named mxflat/node_modules/pkg/node_modules/dep/named.js pkg composition-bOiVRxNS
+## Q8 a path of more than 170 characters [rel]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat/node_modules/.store/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/node_modules/pkg/named.js pkg named-CdGLz0CX
+     log: dependency optimized: mxflat/node_modules/.store/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/node_modules/.store/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/a-long-directory-name-of-a-package-manager/node_modules/pkg/named.js pkg named-CdGLz0CX
+## R1 a package that exclude names, under a pre-bundled one [noex]
+  build ok {"hi":1,"names":["d","Named"],"inst":true} 
+  dev first: {"hi":1,"names":["d","Named"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+     log: dependency optimized: mxflat<dir>/node_modules/dep/named.js
+  dev next: {"hi":1,"names":["d","Named"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+## Q3 exclude names a dependency that the project cannot resolve, strict layout [noex]
+  build ok {"hi":1,"names":["v1"]} 
+  dev first: {"hi":1,"names":["v1"]} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js, pkg
+  dev next: {"hi":1,"names":["v1"]} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## Q4 exclude names a dependency of which the package has its own version [noex]
+  build ok {"hi":2,"names":["v2"],"inst":false} 
+  dev first: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg
+## Q7 exclude names the dependency, whose index the page imports [noex]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/named.js, pkg
+  dev next: {"hi":1,"names":["v1"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+## Q10 as Q7, the package imports a subpath of the excluded dependency [exsub]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/named.js, pkg
+  dev next: {"hi":1,"names":["v1"],"inst":false} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/named.js pkg
+
+### Mutations, tests/optimizer.node.test.ts (30 rows). × fails, and the count before it is the number of cacheDirs. "own:" is this review's.
+## host resolves in a bundled file, tracked
+      1       Tests  3 failed | 27 passed (30)
+      1      × should be of the version that the package gets, not the project's 139ms
+      1      × should be served from its own file when it is of a package that the optimizer excludes 129ms
+      1      × should register no dependency for its base over a class of another package 146ms
+## no lookup of an existing entry
+      1       Tests  3 failed | 27 passed (30)
+      1      × should be linked by the optimizer's own entry for its module 141ms
+      1      × should link a trait that the module of the package's tuple alias declares to the copy 117ms
+      1      × should link a trait that the module of the package's tuple alias declares to the copy 123ms
+## no new entry
+      1       Tests  7 failed | 23 passed (30)
+      1      × should be of the version that the package gets, not the project's 60ms
+      1      × should be served on the first start and on the next when exports doesn't name its module 102ms
+      1      × should be served on the first start and on the next when exports names its module with a wildcard onto another directory 62ms
+      1      × should be served on the first start and on the next when exports names its module with import and no default 66ms
+      1      × should be served on the first start and on the next when exports names its module with nested conditions 126ms
+      1      × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has 34ms
+      1      × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has 69ms
+## new entry under noDiscovery
+      1       Tests  1 failed | 29 passed (30)
+      1      × should be served from its own file when the optimizer takes no new entry 105ms
+## no check of exclude
+      1       Tests  2 failed | 28 passed (30)
+      1      × should be served from its own file when it is of a package that the optimizer excludes 207ms
+      1      × should place an error about a refused value in the package's own file 83ms
+      1 Error: ENOTEMPTY: directory not empty, rmdir '<scratch>/merged/packages/vite-traits-plugin/tests/fixtures/gen-xyhaky/node_modules'
+## path test for the optimizer check
+      1       Tests  1 failed | 29 passed (30)
+      1      × should serve the optimizer's copy as the optimizer wrote it 121ms
+## the copy itself is read
+      1       Tests  24 failed | 6 passed (30)
+      1      × should be linked by the optimizer's own entry for its module 68ms
+      1      × should be of the version that the package gets, not the project's 116ms
+      1      × should be served from its own file when it is of a package that the optimizer excludes 64ms
+      1      × should be served from its own file when the optimizer takes no new entry 67ms
+      1      × should be served on the first start and on the next when exports doesn't name its module 102ms
+      1      × should be served on the first start and on the next when exports names its module with a wildcard onto another directory 125ms
+      1      × should be served on the first start and on the next when exports names its module with import and no default 120ms
+      1      × should be served on the first start and on the next when exports names its module with nested conditions 125ms
+      1      × should be served when it is a dependency's that the project can't resolve 124ms
+      1      × should link a trait that the module of the package's tuple alias declares to the copy 110ms
+      1      × should link a trait that the module of the package's tuple alias declares to the copy 61ms
+      1      × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has 117ms
+      1      × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has 87ms
+      1      × should merge a static that the package's .d.ts declares as an array over a call's result 103ms
+      1      × should merge a static that the package's .d.ts declares as an array over a call's result 108ms
+      1      × should not stop the dev server from serving a component 92ms
+      1      × should place an error about a refused value in the package's own file 81ms
+      1      × should place an error about a refused value in the package's own file 96ms
+      1      × should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts 113ms
+      1      × should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts 132ms
+      1      × should register no dependency for its base over a class of another package 83ms
+      1      × should serve a component over the package's base on the first start 139ms
+      2      × should serve a component with the package's trait on the first start 88ms
+## own: exclude matches the whole name only
+      1       Tests  30 passed (30)
+## own: a bundled file's import is not tracked
+      1       Tests  7 failed | 23 passed (30)
+      1      × should be of the version that the package gets, not the project's 78ms
+      1      × should be served on the first start and on the next when exports doesn't name its module 134ms
+      1      × should be served on the first start and on the next when exports names its module with a wildcard onto another directory 96ms
+      1      × should be served on the first start and on the next when exports names its module with import and no default 88ms
+      1      × should be served on the first start and on the next when exports names its module with nested conditions 115ms
+      1      × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has 61ms
+      1      × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has 81ms
+## own: the entry is named by the path from the root
+      1       Tests  30 passed (30)
+## no null guard
+      1       Tests  2 failed | 28 passed (30)
+      1      × should not stop a build of a component 34ms
+      1      × should not stop the dev server from serving a component 50ms
+
+### reviewer-5: "the copy itself is read", 7 runs, the failed first-start rows
+1       Tests  24 failed | 6 passed (30)
+      1      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+--
+1       Tests  24 failed | 6 passed (30)
+      1      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+--
+1       Tests  24 failed | 6 passed (30)
+      1      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+--
+1       Tests  25 failed | 5 passed (30)
+      2      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+--
+1       Tests  25 failed | 5 passed (30)
+      2      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+--
+1       Tests  25 failed | 5 passed (30)
+      2      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+--
+1       Tests  25 failed | 5 passed (30)
+      2      × should serve a component over the package's base on the first start
+      2      × should serve a component with the package's trait on the first start
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+### reviewer-6: the unmutated file
+Alone: 0 of 30 runs of the file fail, and 0 of 8 of the whole suite.
+Six at once: 4 of 120 runs of the file fail, each with
+FAIL  |node| tests/optimizer.node.test.ts:353 > a pre-bundled package with cacheDir outside node_modules > should place an error about a refused value in the package's own file
+Error: ENOTEMPTY: directory not empty, rmdir '<scratch>/merged/packages/vite-traits-plugin/tests/fixtures/gen-6jzfnf'
+
+### after-close.ts, now
+the project changes after close() in 0 of 40 rounds: 
+under load, six at once:
+the project changes after close() in 6 of 40 rounds: +.cache/vite/deps_temp_X +.cache/vite/deps_temp_X/pkg.js +.cache/vite/deps_temp_X/pkg.js.map
+the project changes after close() in 4 of 40 rounds: +.cache/vite/deps_temp_X +.cache/vite/deps_temp_X/pkg.js +.cache/vite/deps_temp_X/pkg.js.map
+the project changes after close() in 3 of 40 rounds: +.cache/vite/deps_temp_X +.cache/vite/deps_temp_X/pkg.js +.cache/vite/deps_temp_X/pkg.js.map
+the project changes after close() in 0 of 40 rounds: 
+the project changes after close() in 4 of 40 rounds: +.cache/vite/deps_temp_X +.cache/vite/deps_temp_X/pkg.js +.cache/vite/deps_temp_X/pkg.js.map
+the project changes after close() in 0 of 40 rounds:
+
+### The built packages
+macros, vite-custom-element-assets, vite-traits-plugin, box-quad, core, tproc, drag and material-x (build-prepare, build-lib), built in a tree at e6123f3cc and in one at be900149d.
+The plugin's index.js differs. core's and material-x's untracked .js, .map, .d.ts, .css and .json files: 716 and 716, 0 with another sha256.
+
+### Merged with #987
+e6123f3cc merged with 08b89c9c9: no conflict. 15 files, 442 tests pass. At e6123f3cc: 14 files, 400 tests pass.

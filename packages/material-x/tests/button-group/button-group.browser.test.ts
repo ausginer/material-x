@@ -480,6 +480,20 @@ describe('mx-connected-button-group with one tab stop', () => {
     ]);
   });
 
+  it('should be entered at the same member by Tab and Shift+Tab after a member joins it by the removal of its slot attribute', async () => {
+    const group = createConnected(['one', 'two', 'three']);
+    group.children[2]!.slot = 'none';
+    await nextFrame();
+    group.children[2]!.removeAttribute('slot');
+    await slotChanged();
+    await nextFrame();
+
+    expect([await shiftTabInto(group), await tabInto(group)]).toEqual([
+      group.children[0],
+      group.children[0],
+    ]);
+  });
+
   it('should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group', async () => {
     const source = createConnected(['a1', 'a2']);
     const group = createConnected(['b1', 'b2']);

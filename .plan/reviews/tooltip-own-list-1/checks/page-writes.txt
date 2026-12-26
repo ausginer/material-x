@@ -1,0 +1,256 @@
+# The readings of ../probes/page-writes.browser.test.ts.txt, the reviewer, 2026-12-23, in slot h, one engine at a time, while other sessions ran tests in the container.
+# Playwright's Chromium, Firefox and WebKit. A list is the elements of the anchor's aria-describedby, "none" is no attribute, and each arrow is a read after a step.
+# The lines are the native button's. The mx-button's are the same in every run, so they are left out.
+# "same" is a write of the elements that the list already has. LIMIT is a case of the second limit that the thirteenth amendment adds to property 12.
+
+#### 0b1c5412e, chromium
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip] -> [New]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip] -> [Tip + More]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip]
+ids of the text and of a note, the note inserted in that task: [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip] -> [New]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip] -> [New]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip] -> [Tip + More]
+id of a note alone, the note inserted later, the text replaced: [Tip] -> [] -> [Note] -> [Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> [New]
+id of the text, the anchor moved out: [Tip] -> [Tip] -> none
+two texts in the other order, the anchor moved out: [Tip] -> [Tip + More] -> [More + Tip] -> [More + Tip]
+the text twice, the anchor moved out: [Tip] -> [Tip] -> none
+the page, then the same elements in one task, the anchor moved out: [Tip] -> [Tip] -> none
+same and a second text, one task, the anchor moved out: [Tip] -> [Tip + More] -> none
+same and into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> [New]
+same, removed and into the second tooltip, one task: [Tip] -> [Tip 2]
+same, and the text and the anchor into the second tooltip, one task: [Tip] -> [Tip 2 + Tip] -> none
+same, the tooltip out and back, one task, the anchor moved out: [Tip] -> [Tip] -> none
+page and the anchor moved out, one task: [Tip] -> [Page]
+page and removed, one task, later outside: [Tip] -> [] -> [Page]
+empty list and removed, one task, later outside: [Tip] -> [] -> []
+empty list and into the second tooltip, one task: [Tip] -> []
+the text replaced and the page names the new one, one task, replaced again: [Tip] -> [New] -> []
+null and the text replaced, one task: [Tip] -> [New]
+null and the anchor moved out, one task: [Tip] -> none
+LIMIT same and removed, one task, later outside: [Tip] -> [] -> [Tip]
+LIMIT same and removed, one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+LIMIT same and the text replaced, one task: [Tip] -> []
+LIMIT empty attribute and removed, one task, later outside: [Tip] -> [] -> []
+LIMIT empty attribute and the text replaced, one task: [Tip] -> []
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [New]
+tooltip out, later same, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> none
+tooltip out, later an empty attribute, later back, the anchor moved out: [Tip] -> [Tip] -> [] -> [] -> []
+tooltip out, later an empty attribute, later back, the text replaced: [Tip] -> [Tip] -> [] -> [] -> []
+EMPTY attribute over the text: [Tip] -> []
+EMPTY attribute, the text replaced, moved out: [Tip] -> [] -> [] -> []
+EMPTY list, the text replaced, moved out: [Tip] -> [] -> [] -> []
+EMPTY attribute on an anchor before it enters, the text replaced: [Tip] -> none -> none
+  that anchor: []
+
+#### 0b1c5412e, firefox
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip] -> [New]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip] -> [Tip + More]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip]
+ids of the text and of a note, the note inserted in that task: [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip] -> [New]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip] -> [New]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip] -> [Tip + More]
+id of a note alone, the note inserted later, the text replaced: [Tip] -> [] -> [Note] -> [Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> [New]
+id of the text, the anchor moved out: [Tip] -> [Tip] -> none
+two texts in the other order, the anchor moved out: [Tip] -> [Tip + More] -> [More + Tip] -> [More + Tip]
+the text twice, the anchor moved out: [Tip] -> [Tip + Tip] -> [Tip + Tip]
+the page, then the same elements in one task, the anchor moved out: [Tip] -> [Tip] -> none
+same and a second text, one task, the anchor moved out: [Tip] -> [Tip + More] -> none
+same and into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> [New]
+same, removed and into the second tooltip, one task: [Tip] -> [Tip 2]
+same, and the text and the anchor into the second tooltip, one task: [Tip] -> [Tip 2 + Tip] -> none
+same, the tooltip out and back, one task, the anchor moved out: [Tip] -> [Tip] -> none
+page and the anchor moved out, one task: [Tip] -> [Page]
+page and removed, one task, later outside: [Tip] -> [] -> [Page]
+empty list and removed, one task, later outside: [Tip] -> [] -> []
+empty list and into the second tooltip, one task: [Tip] -> []
+the text replaced and the page names the new one, one task, replaced again: [Tip] -> [New] -> []
+null and the text replaced, one task: [Tip] -> [New]
+null and the anchor moved out, one task: [Tip] -> none
+LIMIT same and removed, one task, later outside: [Tip] -> [] -> [Tip]
+LIMIT same and removed, one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+LIMIT same and the text replaced, one task: [Tip] -> []
+LIMIT empty attribute and removed, one task, later outside: [Tip] -> [] -> []
+LIMIT empty attribute and the text replaced, one task: [Tip] -> []
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [New]
+tooltip out, later same, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> none
+tooltip out, later an empty attribute, later back, the anchor moved out: [Tip] -> [Tip] -> [] -> [] -> []
+tooltip out, later an empty attribute, later back, the text replaced: [Tip] -> [Tip] -> [] -> [] -> []
+EMPTY attribute over the text: [Tip] -> []
+EMPTY attribute, the text replaced, moved out: [Tip] -> [] -> [] -> []
+EMPTY list, the text replaced, moved out: [Tip] -> [] -> [] -> []
+EMPTY attribute on an anchor before it enters, the text replaced: [Tip] -> none -> none
+  that anchor: []
+
+#### 0b1c5412e, webkit
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip] -> [New]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip] -> [Tip + More]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip]
+ids of the text and of a note, the note inserted in that task: [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip] -> [New]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip] -> [New]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip] -> [Tip + More]
+id of a note alone, the note inserted later, the text replaced: [Tip] -> [] -> [Note] -> [Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> [New]
+id of the text, the anchor moved out: [Tip] -> [Tip] -> none
+two texts in the other order, the anchor moved out: [Tip] -> [Tip + More] -> [More + Tip] -> [More + Tip]
+the text twice, the anchor moved out: [Tip] -> [Tip + Tip] -> [Tip + Tip]
+the page, then the same elements in one task, the anchor moved out: [Tip] -> [Tip] -> none
+same and a second text, one task, the anchor moved out: [Tip] -> [Tip + More] -> none
+same and into the second tooltip, one task: [Tip] -> [Tip 2] -> none
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> [New]
+same, removed and into the second tooltip, one task: [Tip] -> [Tip 2]
+same, and the text and the anchor into the second tooltip, one task: [Tip] -> [Tip 2 + Tip] -> none
+same, the tooltip out and back, one task, the anchor moved out: [Tip] -> [Tip] -> none
+page and the anchor moved out, one task: [Tip] -> [Page]
+page and removed, one task, later outside: [Tip] -> [] -> [Page]
+empty list and removed, one task, later outside: [Tip] -> [] -> []
+empty list and into the second tooltip, one task: [Tip] -> []
+the text replaced and the page names the new one, one task, replaced again: [Tip] -> [New] -> []
+null and the text replaced, one task: [Tip] -> [New]
+null and the anchor moved out, one task: [Tip] -> none
+LIMIT same and removed, one task, later outside: [Tip] -> [] -> [Tip]
+LIMIT same and removed, one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+LIMIT same and the text replaced, one task: [Tip] -> []
+LIMIT empty attribute and removed, one task, later outside: [Tip] -> [] -> [Tip]
+LIMIT empty attribute and the text replaced, one task: [Tip] -> []
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [New]
+tooltip out, later same, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> none
+tooltip out, later an empty attribute, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> none
+tooltip out, later an empty attribute, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [New]
+EMPTY attribute over the text: [Tip] -> [Tip]
+EMPTY attribute, the text replaced, moved out: [Tip] -> [Tip] -> [New] -> none
+EMPTY list, the text replaced, moved out: [Tip] -> [] -> [] -> []
+EMPTY attribute on an anchor before it enters, the text replaced: [Tip] -> none -> none
+  that anchor: []
+
+#### useTooltipBehavior.ts as at 87e4dad69, chromium: the lines that differ from 0b1c5412e
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip + Note] -> [Note]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+id of the text, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+the text twice, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+the page, then the same elements in one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+same and a second text, one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+same and into the second tooltip, one task: [Tip] -> [Tip] -> [Tip]
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> []
+same, removed and into the second tooltip, one task: [Tip] -> [Tip]
+same, and the text and the anchor into the second tooltip, one task: [Tip] -> [Tip] -> [Tip]
+same, the tooltip out and back, one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+tooltip out, later same, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [Tip]
+
+#### useTooltipBehavior.ts as at 87e4dad69, firefox: the lines that differ from 0b1c5412e
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip + Note] -> [Note]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+id of the text, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+the page, then the same elements in one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+same and a second text, one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+same and into the second tooltip, one task: [Tip] -> [Tip] -> [Tip]
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> []
+same, removed and into the second tooltip, one task: [Tip] -> [Tip]
+same, and the text and the anchor into the second tooltip, one task: [Tip] -> [Tip] -> [Tip]
+same, the tooltip out and back, one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+tooltip out, later same, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [Tip]
+
+#### useTooltipBehavior.ts as at 87e4dad69, webkit: the lines that differ from 0b1c5412e
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip + Note] -> [Note]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+id of the text, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+the page, then the same elements in one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+same and a second text, one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+same and into the second tooltip, one task: [Tip] -> [Tip] -> [Tip]
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> []
+same, removed and into the second tooltip, one task: [Tip] -> [Tip]
+same, and the text and the anchor into the second tooltip, one task: [Tip] -> [Tip] -> [Tip]
+same, the tooltip out and back, one task, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+tooltip out, later same, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [Tip]
+tooltip out, later an empty attribute, later back, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip] -> [Tip]
+tooltip out, later an empty attribute, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+EMPTY attribute, the text replaced, moved out: [Tip] -> [Tip] -> [] -> []
+
+#### useTooltipBehavior.ts as at 9f932ee32, chromium: the lines that differ from 0b1c5412e
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip + Note] -> [Note]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> []
+null and the text replaced, one task: [Tip] -> []
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+EMPTY attribute on an anchor before it enters, the text replaced: [Tip] -> [] -> []
+
+#### useTooltipBehavior.ts as at 9f932ee32, firefox: the lines that differ from 0b1c5412e
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip + Note] -> [Note]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> []
+null and the text replaced, one task: [Tip] -> []
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+EMPTY attribute on an anchor before it enters, the text replaced: [Tip] -> [] -> []
+
+#### useTooltipBehavior.ts as at 9f932ee32, webkit: the lines that differ from 0b1c5412e
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+elements: the text and a note, the note inserted later, the text replaced: [Tip] -> [Tip] -> [Tip + Note] -> [Note]
+elements: the text and a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+same and into the second tooltip and back, one task, the text replaced: [Tip] -> [Tip] -> []
+null and the text replaced, one task: [Tip] -> []
+tooltip out, later same, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+tooltip out, later an empty attribute, later back, the text replaced: [Tip] -> [Tip] -> [Tip] -> [Tip] -> []
+EMPTY attribute, the text replaced, moved out: [Tip] -> [Tip] -> [] -> []
+EMPTY attribute on an anchor before it enters, the text replaced: [Tip] -> [] -> []

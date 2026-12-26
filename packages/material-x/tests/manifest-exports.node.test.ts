@@ -108,13 +108,15 @@ describe('custom-elements.json', () => {
     ).toEqual([]);
   });
 
-  it('should list no aria-* attribute, which every element has (repo:RD-207)', () => {
+  it('should list no aria-* attribute and no hidden, which every element has (repo:RD-207)', () => {
     expect(
       manifest.modules
         .flatMap(({ declarations = [] }) => declarations)
         .flatMap(({ name: declaration, attributes = [] }) =>
           attributes
-            .filter(({ name }) => name?.startsWith('aria-'))
+            .filter(
+              ({ name }) => name === 'hidden' || name?.startsWith('aria-'),
+            )
             .map(({ name }) => ({ declaration, name })),
         ),
     ).toEqual([]);

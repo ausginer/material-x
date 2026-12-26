@@ -6,7 +6,7 @@
  * recorded for renaming.
  */
 import { createHash } from 'node:crypto';
-import { dirname, join, relative } from 'node:path';
+import { dirname, relative } from 'node:path';
 import type {
   Expression,
   MethodDefinition,
@@ -50,8 +50,10 @@ import {
 import {
   declarationsOf,
   declaredClass,
+  packageOf,
   staticField,
   type DeclarationScope,
+  type ImportOrigin,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -146,19 +148,41 @@ export async function declaresClass(
 
 /**
  * The specifier the consumer imports module `originId` through: empty for the
- * consumer itself, a package specifier as it is, and otherwise a path from
- * the consumer.
+ * consumer itself, a package specifier as it is, the package's own specifier for
+ * a module of an external package, the name of the host's bundled copy when it
+ * serves the module from one, and otherwise a path from the consumer.
+ *
+ * Trait `name` of an external package that no such specifier reaches fails at
+ * `pos`, an offset in the consumer: a path would bundle a second copy of it.
  */
-export function consumerSpecifier(
+export async function consumerSpecifier(
   r: Resolver,
   originId: string,
   rawSpecifier: string,
-): string {
+  name: string,
+  pos: number,
+): Promise<string> {
   if (originId === r.consumerId) {
     return '';
   }
+  // A module of the package names another one by no specifier, by a path or
+  // through its manifest's `imports`, and the consumer can use none of them.
+  if (r.loader.isExternal(originId) && /^(?:$|[.#])/u.test(rawSpecifier)) {
+    return (
+      (await r.loader.externalSpecifier(originId, r.consumerId)) ??
+      fail(
+        CODE.TRAIT_UNRESOLVED,
+        `trait ${name} is in ${originId}, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build`,
+        pos,
+      )
+    );
+  }
   if (rawSpecifier && !rawSpecifier.startsWith('.')) {
     return rawSpecifier;
+  }
+  const bundled = r.loader.bundledSpecifier(originId);
+  if (bundled) {
+    return bundled;
   }
   const path = relative(dirname(r.consumerId), originId).replaceAll('\\', '/');
 
@@ -180,29 +204,21 @@ async function rebase(
   if (!id) {
     return null;
   }
-  for (let dir = dirname(id); ; dir = dirname(dir)) {
-    let name: string | undefined;
-    try {
-      // The nearest manifest is found by walking up, one read at a time.
-      // oxlint-disable-next-line no-await-in-loop
-      const manifest = await r.loader.loadDeclared(join(dir, 'package.json'));
-      ({ name } = JSON.parse(manifest) as { name?: string });
-    } catch {
-      name = undefined;
-    }
-    if (name) {
-      // A consumer in the same package reaches the module by its path.
-      if (r.consumerId.startsWith(`${dir}/`)) {
-        const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
-        return path.startsWith('.') ? path : `./${path}`;
-      }
-      const path = relative(dir, id).replaceAll('\\', '/');
-      return path ? `${name}/${path}` : name;
-    }
-    if (dirname(dir) === dir) {
-      return null;
-    }
+  const found = await packageOf(r.loader, id);
+  if (!found) {
+    return null;
   }
+  const { dir, name } = found;
+  // A consumer in the same package reaches the module by its path. Both ids
+  // have the host's separators, so both start with the directory and the
+  // separator after it.
+  if (r.consumerId.startsWith(id.slice(0, dir.length + 1))) {
+    const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
+    return path.startsWith('.') ? path : `./${path}`;
+  }
+  const path = relative(dir, id).replaceAll('\\', '/');
+
+  return path ? `${name}/${path}` : name;
 }
 
 /** Every relative import of module `ctx`, rebased onto a package. */
@@ -304,6 +320,8 @@ export type TraitRef = Readonly<{
   ctx: ModuleCtx;
   /** Specifier the consumer imports the module through; empty for itself. */
   specifier: string;
+  /** The import that reaches the module, when another module imports it. */
+  origin: ImportOrigin | undefined;
   install: TraitInstall;
   cls: TopClass;
 }>;
@@ -676,7 +694,7 @@ export async function normalizeTraitClass(
           );
         }
         // oxlint-disable-next-line no-await-in-loop
-        scope ??= await declarationsOf(r.loader, ctx.id, ctx.code);
+        scope ??= await declarationsOf(r.loader, ctx.id, ctx.code, ref.origin);
         const type = scope
           ? staticField(declaredClass(scope, cls.node.id?.name ?? name), key)
               ?.typeAnnotation?.typeAnnotation
