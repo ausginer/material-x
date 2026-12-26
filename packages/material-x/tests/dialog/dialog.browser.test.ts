@@ -243,6 +243,24 @@ describe('mx-dialog closing (D13)', () => {
     ]).toEqual([false, false, false, 1]);
   });
 
+  it.each(['cancel', 'close'])(
+    'should fire no %s of its own for one that bubbles from a slotted element, and stay open',
+    async (type) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      const dialog = await createDialog({ content: input });
+      const targets: unknown[] = [];
+      dialog.host.addEventListener(type, ({ target }) => {
+        targets.push(target);
+      });
+      await open(dialog);
+      // A file input fires such a `cancel` when the user dismisses its picker.
+      input.dispatchEvent(new Event(type, { bubbles: true }));
+
+      expect([dialog.host.open, targets]).toEqual([true, [input]]);
+    },
+  );
+
   it('should return focus to the element that had it when the dialog opened', async () => {
     const dialog = await createDialog();
     await open(dialog);

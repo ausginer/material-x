@@ -9,6 +9,7 @@ Project status: early-stage / pre-release.
 ## Components
 
 - `mx-badge`
+- `mx-bottom-sheet`
 - `mx-button`
 - `mx-icon-button`
 - `mx-link-button`

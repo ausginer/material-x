@@ -28,9 +28,10 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { focusDialog } from '../core/utils/focusDialog.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
-import { useDialogEvents } from './hooks/useDialogEvents.ts';
 import styles from './styles/main.css.ts' with { type: 'css' };
 
 export type DialogLayout = 'basic' | 'full-screen';
@@ -54,13 +55,6 @@ export type DialogEvents = Readonly<{
   close: Event;
 }>;
 export type DialogCSSProperties = EmptyObject;
-
-/** Focuses `element`, and tells whether it took focus. */
-function focuses(element: HTMLElement): boolean {
-  element.focus();
-
-  return element.matches(':focus');
-}
 
 const DialogConstructor: Composed<
   ControlledElementConstructor,
@@ -216,21 +210,7 @@ export default class Dialog extends DialogConstructor {
     this.#dialog.returnValue = '';
     this.#dialog.showModal();
     toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
-
-    // Engines differ on what a dialog focuses when its content is slotted:
-    // Chromium a focusable element in the flat tree, Firefox and WebKit the
-    // dialog, ignoring a slotted `autofocus`.
-    const elements = this.#slots.flatMap(
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      (slot) => slot.assignedElements({ flatten: true }) as HTMLElement[],
-    );
-    const marked = elements.find((element) =>
-      element.hasAttribute('autofocus'),
-    );
-
-    if (!(marked && focuses(marked)) && !elements.some(focuses)) {
-      this.#dialog.focus();
-    }
+    focusDialog(this.#dialog, this.#slots);
   }
 
   /** Closes the dialog, with `returnValue` as its return value. */

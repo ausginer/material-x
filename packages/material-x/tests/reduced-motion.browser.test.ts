@@ -10,6 +10,7 @@
  * one without the preference second. Each change of the preference waits until
  * the page has delivered it.
  */
+import '../src/bottom-sheet/bottom-sheet.ts';
 import '../src/button/button.ts';
 import '../src/button/split-button.ts';
 import '../src/card/button-card.ts';
@@ -190,6 +191,12 @@ async function openSnackbar(element: HTMLElement): Promise<void> {
 /** Opens a dialog, which starts its fade. */
 async function openDialog(element: HTMLElement): Promise<void> {
   (element as HTMLElementTagNameMap['mx-dialog']).showModal();
+  await nextFrame();
+}
+
+/** Opens a modal bottom sheet, which starts its slide and its scrim's fade. */
+async function openSheet(element: HTMLElement): Promise<void> {
+  (element as HTMLElementTagNameMap['mx-bottom-sheet']).showModal();
   await nextFrame();
 }
 
@@ -419,6 +426,13 @@ const CASES: readonly Case[] = [
     act: openDialog,
     expects: 'opacity',
   })),
+  {
+    // The sheet slides, and its scrim fades (`repo:RD-197` property 12).
+    name: 'mx-bottom-sheet, opening',
+    mount: () => mount('<mx-bottom-sheet>Text</mx-bottom-sheet>'),
+    act: openSheet,
+    expects: 'translate',
+  },
   ...['tooltip', 'rich-tooltip'].map((kind): Case => ({
     // The container scales and fades in (`repo:RD-155` property 10).
     name: `mx-${kind}, opening`,

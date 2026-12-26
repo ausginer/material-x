@@ -8,6 +8,11 @@ import files from '../files.json' with { type: 'json' };
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DRAG = '@ydinjs/drag';
+/** The entries that import it. */
+const DRAGGING: readonly string[] = [
+  'bottom-sheet/bottom-sheet',
+  'list/sortable-list',
+];
 
 /** The specifiers of a module's static imports and re-exports. */
 async function staticImports(file: string): Promise<readonly string[]> {
@@ -108,15 +113,15 @@ const reachesDrag = (entry: string) =>
   );
 
 describe('runtime entries', () => {
-  it.each(files.runtime.filter((entry) => entry !== 'list/sortable-list'))(
+  it.each(files.runtime.filter((entry) => !DRAGGING.includes(entry)))(
     'should not reach @ydinjs/drag from %s',
     async (entry) => {
       expect(await reachesDrag(entry)).toBe(false);
     },
   );
 
-  it('should reach @ydinjs/drag from list/sortable-list', async () => {
-    expect(await reachesDrag('list/sortable-list')).toBe(true);
+  it.each(DRAGGING)('should reach @ydinjs/drag from %s', async (entry) => {
+    expect(await reachesDrag(entry)).toBe(true);
   });
 
   // A plain list's items carry no sortable code (`repo:RD-126` property 8).
