@@ -1,0 +1,6 @@
+# Brotli bytes of each material-x size row that the repair of #1025 changes, by `aube exec just size --json` in packages/material-x, the implementer, 2026-12-25.
+# Before: a33cc48d2. After: that commit with the repair. Every other row of the 58 is the same.
+
+tooltip/rich-tooltip     3831 -> 3882  +51
+tooltip/tooltip          3112 -> 3176  +64
+complete                 57434 -> 57608  +174

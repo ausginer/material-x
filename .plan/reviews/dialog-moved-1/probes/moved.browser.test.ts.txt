@@ -1,0 +1,214 @@
+import { afterAll, afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import { capture, nextFrame, nextPaint, setReducedMotion, settleAnimations } from '../browser.ts';
+import { createView } from '../search/search.fixtures.ts';
+import { createDialog, focusedHost } from './dialog.fixtures.ts';
+
+// Run as a file of packages/material-x/tests/dialog/. It asserts nothing.
+const lines: string[] = [];
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+class Reads extends HTMLElement {
+  disconnectedCallback() { this.getBoundingClientRect(); }
+  connectedCallback() { this.getBoundingClientRect(); }
+}
+customElements.define('x-reads', Reads);
+
+type Kind = 'dialog basic' | 'dialog full' | 'view full' | 'view docked';
+const KINDS: readonly Kind[] = ['dialog basic', 'dialog full', 'view full', 'view docked'];
+async function make(kind: Kind): Promise<any> {
+  if (kind.startsWith('dialog')) {
+    const d = await createDialog(kind === 'dialog full' ? { layout: 'full-screen', close: true } : { icon: true });
+    return { host: d.host, dialog: d.dialog, opener: d.opener };
+  }
+  const v = await createView({ ...(kind === 'view docked' ? { layout: 'docked' as const } : {}), results: 3, lead: 'icon', trail: 'button' });
+  return { host: v.view, dialog: v.dialog, opener: v.opener };
+}
+const name = (a: Animation) => {
+  const e = a.effect as KeyframeEffect;
+  const t = e.target as Element;
+  return (t.className || t.localName) + (e.pseudoElement ?? '') + ':' + ((a as any).transitionProperty ?? '@' + (a as any).animationName);
+};
+const motionOf = (x: any) => {
+  const all = new Set<Animation>([...x.host.getAnimations({ subtree: true }), ...x.host.shadowRoot.getAnimations(), ...x.dialog.getAnimations({ subtree: true })]);
+  for (const el of x.host.querySelectorAll('*')) for (const a of el.shadowRoot?.getAnimations() ?? []) all.add(a);
+  // The finished --_press effect of a slotted button or list item isn't the dialog's: a button that moves alone has it.
+  return [...all].filter((a) => a instanceof CSSTransition || a instanceof CSSAnimation || a.playState !== 'finished').map(name).sort().join(' ') || 'none';
+};
+const state = (x: any) => [x.dialog.open ? 'open' : 'closed', x.dialog.matches(':modal') ? 'modal' : 'not modal', x.dialog.getClientRects().length ? 'BOX' : 'no box', 'motion: ' + motionOf(x)].join(', ');
+const focus = (x: any) => { const f = focusedHost(); return f === x.opener ? 'opener' : f === x.host ? 'host' : x.host.contains(f) ? 'in it (' + f!.localName + ')' : (f?.localName ?? 'none'); };
+const say = (...parts: string[]) => { lines.push(parts.join(' | ')); };
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message); e.preventDefault(); });
+const takeErrors = () => 'errors ' + (errors.splice(0).join('; ') || 'none');
+
+afterEach(async () => { document.body.replaceChildren(); await nextFrame(); });
+afterAll(async () => { await commands.writeFile('./zz-moved-' + server.browser + '.txt', lines.join('\n') + '\n'); });
+
+const WAYS: Record<string, (x: any) => () => void> = {
+  'appended': (x) => { const to = document.createElement('div'); document.body.append(to); return () => to.append(x.host); },
+  'in a layout reader': (x) => { const r = document.createElement('x-reads'); const to = document.createElement('x-reads'); document.body.append(to); x.host.before(r); r.append(x.host); return () => to.append(r); },
+  'moveBefore()': (x) => { const to = document.createElement('div'); document.body.append(to); return () => (to as any).moveBefore(x.host, null); },
+};
+const TIMES: Record<string, (x: any) => Promise<void>> = {
+  'settled': async (x) => { x.host.showModal(); await nextFrame(); await settleAnimations(x.host); },
+  'during the entry': async (x) => { x.host.showModal(); await nextPaint(); await wait(40); },
+  'during the exit': async (x) => { x.host.showModal(); await nextFrame(); await settleAnimations(x.host); x.host.close(); await nextPaint(); },
+  'after close() in the same task': async (x) => { x.host.showModal(); await nextFrame(); await settleAnimations(x.host); x.host.close(); },
+};
+for (const kind of KINDS) for (const [way, prepare] of Object.entries(WAYS)) for (const [time, before] of Object.entries(TIMES)) {
+  it([kind, way, time].join(' '), async () => {
+    if (way === 'moveBefore()' && !('moveBefore' in Element.prototype)) return;
+    const x = await make(kind);
+    const go = prepare(x);
+    await nextFrame();
+    const events: string[] = [];
+    for (const t of ['cancel', 'close']) x.host.addEventListener(t, () => events.push(t));
+    x.opener.focus();
+    await before(x);
+    go();
+    const at = state(x);
+    const f = focus(x);
+    await nextPaint();
+    say(kind, way, time, 'at the return', at, 'focus ' + f, '2 frames later ' + state(x), '[' + events + ']', takeErrors());
+    if (time !== 'settled') return;
+    // The next opening and the next ordinary closing, beside an element that never moved.
+    if (x.dialog.open) return;
+    x.opener.focus();
+    x.host.showModal();
+    const again = state(x);
+    await nextFrame(); await settleAnimations(x.host);
+    const box = JSON.stringify(x.dialog.getBoundingClientRect());
+    x.host.close();
+    const closing = state(x);
+    const boxClosing = JSON.stringify(x.dialog.getBoundingClientRect());
+    const f2 = focus(x);
+    await wait(500);
+    say(kind, way, 'then', 'showModal() ' + again, 'close() ' + closing, 'same box ' + (box === boxClosing), 'focus ' + f2, 'at the end ' + state(x), takeErrors());
+  });
+}
+for (const kind of KINDS) it(kind + ' unmoved', async () => {
+  const x = await make(kind);
+  x.opener.focus();
+  x.host.showModal();
+  const again = state(x);
+  await nextFrame(); await settleAnimations(x.host);
+  x.host.close();
+  say(kind, 'never moved', 'showModal() ' + again, 'close() ' + state(x));
+});
+const STYLES: Record<string, string> = {
+  'page transition all 5s on the part': 'X::part(impl) { transition: all 5s allow-discrete; }',
+  'page finite animation on the part': '@keyframes p { from { rotate: 0deg } to { rotate: 1deg } } X::part(impl) { animation: p 5s; }',
+  'page infinite animation on the part': '@keyframes p { from { rotate: 0deg } to { rotate: 1deg } } X::part(impl) { animation: p 5s infinite; }',
+  'page transition on the host': 'X { transition: all 5s allow-discrete; } X *{ transition: all 5s allow-discrete; }',
+};
+for (const kind of KINDS) for (const [label, css] of Object.entries(STYLES)) it(kind + label, async () => {
+  const x = await make(kind);
+  const style = document.createElement('style'); style.textContent = css.replaceAll('X', x.host.localName); document.body.append(style);
+  const go = WAYS['in a layout reader']!(x);
+  await nextPaint();
+  x.host.showModal(); await nextFrame(); await settleAnimations(x.host);
+  go();
+  const at = state(x);
+  await nextPaint();
+  say(kind, label, 'at the return', at, '2 frames later ' + state(x), takeErrors());
+});
+for (const [label, on, off] of [
+  ['forced colors', () => commands.emulateForcedColors(true), () => commands.emulateForcedColors(false)],
+  ['reduced motion', () => setReducedMotion(true), () => setReducedMotion(false)],
+] as const) for (const kind of KINDS) it(kind + label, { tags: ['playwright'] }, async () => {
+  await on();
+  try {
+    const x = await make(kind);
+    const go = WAYS['in a layout reader']!(x);
+    await TIMES['settled']!(x);
+    go();
+    const at = state(x);
+    await nextPaint();
+    say(kind, label, 'at the return', at, '2 frames later ' + state(x), takeErrors());
+  } finally { await off(); }
+});
+for (const kind of KINDS) for (const open of ['settled', 'during the entry']) it(kind + ' removed ' + open, async () => {
+  const x = await make(kind);
+  const events: string[] = [];
+  for (const t of ['cancel', 'close']) x.host.addEventListener(t, () => events.push(t));
+  await TIMES[open]!(x);
+  x.host.remove();
+  const at = state(x);
+  await wait(50);
+  document.body.append(x.host);
+  const back = state(x);
+  await nextPaint();
+  say(kind, 'removed', open, at, 'put back ' + back, '2 frames later ' + state(x), '[' + events + ']', takeErrors());
+  document.body.append(x.host);
+  x.host.remove();
+  await wait(50);
+  say(kind, 'closed, then moved and removed', '[' + events + ']');
+});
+for (const kind of KINDS) it(kind + ' iframe', async () => {
+  const x = await make(kind);
+  const frame = document.createElement('iframe'); document.body.append(frame);
+  frame.contentDocument!.body.innerHTML = '';
+  const events: string[] = [];
+  for (const t of ['cancel', 'close']) x.host.addEventListener(t, () => events.push(t));
+  await TIMES['settled']!(x);
+  frame.contentDocument!.body.append(x.host);
+  const at = state(x);
+  await wait(50);
+  let again = '';
+  try { x.host.showModal(); again = state(x); } catch (e) { again = String(e); }
+  say(kind, 'moved into an iframe', at, '[' + events + ']', 'showModal() ' + again, takeErrors());
+});
+it('nested', async () => {
+  const outer = await make('dialog basic');
+  const inner = await make('view full');
+  outer.host.append(inner.host);
+  const go = WAYS['in a layout reader']!(outer);
+  const events: string[] = [];
+  outer.host.addEventListener('close', (e: Event) => events.push('outer:' + (e.target as Element).localName));
+  inner.host.addEventListener('close', (e: Event) => events.push('inner:' + (e.target as Element).localName));
+  await TIMES['settled']!(outer);
+  await TIMES['settled']!(inner);
+  go();
+  const at = [state(outer), state(inner)].join(' / ');
+  await wait(50);
+  outer.host.showModal(); await nextFrame();
+  inner.host.showModal();
+  say('a view open in an open dialog', at, '[' + events + ']', 'both again: ' + state(outer) + ' / ' + state(inner), takeErrors());
+});
+it('select', async () => {
+  const outer = await make('dialog basic');
+  const select = document.createElement('mx-select'); 
+  for (const v of ['a', 'b']) { const o = document.createElement('mx-option'); o.setAttribute('value', v); o.textContent = v; select.append(o); }
+  outer.host.append(select);
+  await nextFrame();
+  const go = WAYS['appended']!(outer);
+  await TIMES['settled']!(outer);
+  (select as any).showPicker?.();
+  await nextPaint();
+  go();
+  const at = state(outer);
+  await nextPaint();
+  say('a dialog with an open select list', at, '2 frames later ' + state(outer), takeErrors());
+});
+
+for (const way of ['appended', 'in a layout reader']) it('backdrop ' + way, async () => {
+  const under = document.createElement('div'); under.style.cssText = 'position: fixed; inset: 0; background: white;';
+  document.body.append(under);
+  const mean = async () => { const { data } = await capture(under); let s = 0, n = 0; for (let i = 0; i < data.length; i += 4 * 97) { s += data[i]!; n += 1; } return (s / n).toFixed(2); };
+  const x = await make('view docked');
+  x.opener.style.visibility = 'hidden';
+  const go = WAYS[way]!(x);
+  const before = await mean();
+  x.host.showModal(); await nextFrame();
+  for (const a of x.host.shadowRoot.getAnimations()) { a.currentTime = 100; a.playbackRate = 0.001; }
+  const during = await mean();
+  go();
+  const at = state(x);
+  const after = await mean();
+  say('the page under a docked view, mean red', way, 'before ' + before, 'during the slowed entry ' + during, 'moved then ' + after, at, 'later ' + state(x));
+  await wait(400);
+  say('... 400 ms later', state(x));
+  x.host.showModal(); await nextFrame(); await settleAnimations(x.host); say('... opened again', state(x), await mean());
+});

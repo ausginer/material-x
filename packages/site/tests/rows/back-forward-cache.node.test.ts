@@ -256,7 +256,7 @@ function readAllControls(
 
 /** Home, with the picker's popover mounted, and a page without either. */
 const PAGES = [
-  { path: '', controls: ['#picker', '.recolour'] },
+  { path: '', controls: ['#picker', '.recolor'] },
   { path: 'roadmap/', controls: [] },
 ] as const;
 
@@ -390,7 +390,7 @@ describe.runIf(ENGINE === 'chromium')(
           button: CHOOSES_LIGHT,
         });
         await expect(
-          readAllControls(page, ['#picker', '.recolour']),
+          readAllControls(page, ['#picker', '.recolor']),
         ).resolves.toEqual([CORAL_DARK, CORAL_DARK]);
         await expect(readPageRequests(page, requests)).resolves.toEqual([]);
       } finally {
@@ -424,7 +424,7 @@ describe.runIf(ENGINE === 'chromium')(
           button: CHOOSES_DARK,
         });
         await expect(
-          readAllControls(page, ['#picker', '.recolour']),
+          readAllControls(page, ['#picker', '.recolor']),
         ).resolves.toEqual([STARTING, STARTING]);
         await expect(readPageRequests(page, requests)).resolves.toEqual([]);
       } finally {

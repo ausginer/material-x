@@ -593,12 +593,48 @@ export interface ModuleLoader {
    * module that the host serves from its own file.
    */
   bundledSpecifier(id: string): string | null;
-  /** Whether module `id` is of a package that the build leaves external. */
+  /**
+   * The module that {@link resolve} gives, when it is a file as it is on disk.
+   * `null` for a built-in, for a module that a plugin of the project makes,
+   * whatever its id is, and for none.
+   */
+  fileOf(specifier: string, importer: string): Promise<string | null>;
+  /**
+   * Whether `candidate` gives module `consumer` the same module, from outside
+   * the build or bundled, as `specifier` gives module `writer`. It is for a
+   * module that {@link fileOf} gives no file for, and never makes a dev server
+   * bundle one.
+   */
+  givesSame(
+    candidate: string,
+    consumer: string,
+    specifier: string,
+    writer: string,
+  ): Promise<boolean>;
+  /**
+   * Whether `specifier` in module `importer` gives module `id` as the build has
+   * it: from outside the build when the build leaves `id` external, and
+   * otherwise bundled. On a dev server's page, `false` for a module that the
+   * host can bundle, because the host would bundle what the specifier gives.
+   */
+  gives(specifier: string, id: string, importer: string): Promise<boolean>;
+  /**
+   * Whether the build leaves module `id` external, or reaches it only through a
+   * module that it leaves external. The path of such a module would bundle a
+   * second instance of it.
+   */
   isExternal(id: string): boolean;
   /**
-   * The specifier by which module `importer` imports module `id` of an external
-   * package from the package, so the build keeps the import. `null` when no
-   * specifier of the package does.
+   * Whether module `id` is of an installed package and a server runs the
+   * modules of the dev server. Vite's module runner leaves to the server's own
+   * loader only what an import names by its package, so the path of such a
+   * module can give a second instance of it.
    */
-  externalSpecifier(id: string, importer: string): Promise<string | null>;
+  isServerLoaded(id: string): boolean;
+  /**
+   * A specifier of module `id`'s package that {@link gives} it in module
+   * `importer`, or another one that the loader resolved to it. `null` when none
+   * does.
+   */
+  packageSpecifier(id: string, importer: string): Promise<string | null>;
 }

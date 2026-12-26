@@ -1,0 +1,35 @@
+# One mutation at a time at 449011151 (probes/connection-mutate.mjs.txt), one engine at a time.
+# Failed rows of tests/forwarded-slots.browser.test.ts, 130 rows. Firefox and WebKit skip the 6 rows of Chromium's accessibility tree.
+# Each mutation fails the same rows in the three engines, but for three of those 6 rows with elements-only.
+
+mutation                           chr    ff    wk
+no-connection-read                  32    32    32
+marks-no-connection                 28    28    28
+label-no-connection                  4     4     4
+marks-first-connection               3     3     3
+label-first-connection               2     2     2
+marks-connection-first-slot         25    25    25
+marks-connection-clears-all          0     0     0
+marks-connection-only-clears         0     0     0
+support-no-connection                0     0     0
+label-connection-overwrites          0     0     0
+select-no-connection                 0     0     0
+no-white-space                       1     1     1
+unflattened                         88    88    88
+elements-only                       10     7     7
+marks-no-slotchange                  9     9     9
+marks-own-slotchange                 9     9     9
+label-no-slotchange                  2     2     2
+
+# The five that survive there, on the 77 affected files in Chromium, 5100 rows that run. The top app bar's row of reviewer-1 fails
+# without a mutation, and is left out of the counts where it fails.
+marks-connection-clears-all         35: link-tabs' spec 18, slotted-content 10, list-item-actions 4, sortable-list 2, snackbar 1. The top app bar's row passes with it
+marks-connection-only-clears        0, and the top app bar's row passes with it
+support-no-connection               4, of text-field and tooltip-description
+label-connection-overwrites         4, of text-field
+select-no-connection                0
+
+# Unmutated: forwarded-slots, Chromium 130 passed, Firefox and WebKit 124 passed and 6 skipped.
+# The 77 affected files in Chromium: 1 failed, 5099 passed, 14 skipped.
+# tests/top-app-bar/top-app-bar.browser.test.ts in Firefox and in WebKit: 1 failed, 33 passed, 2 skipped.
+# With marks-no-connection it passes: Chromium 36, Firefox and WebKit 34 and 2 skipped.

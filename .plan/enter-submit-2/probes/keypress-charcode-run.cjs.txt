@@ -1,0 +1,15 @@
+// Compares a native field's submission with its keypress, in a headed browser with an X server's test keyboard. Start `Xvfb :93`, put this
+// file as run.cjs in one directory with keypress-charcode-page.html as page.html and, as keys.py, the feature proof's real-keyboard-keys.py
+// with 'm':0x6d and 'j':0x6a added to its map S, and run `DISPLAY=:93 node run.cjs firefox <the worktree>`.
+const {createRequire}=require('module');const W=process.argv[3];let pw;try{pw=createRequire(W+'/packages/material-x/package.json')('playwright')}catch{pw=createRequire(W+'/package.json')('playwright')}
+const http=require('http'),fs=require('fs'),{execFileSync}=require('child_process');
+const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(fs.readFileSync(__dirname+'/page.html'))}).listen(0,async()=>{
+ const e=process.argv[2],D=process.env.DISPLAY;const b=await pw[e].launch({headless:false,...(e==='chromium'?{args:['--no-sandbox']}:{})});
+ try{const g=await b.newPage();await g.goto('http://localhost:'+srv.address().port+'/');await g.waitForFunction('window.ready');console.log(e,b.version());
+ let first=true;
+ for(const k of ['Enter','Shift+Enter','Control+Enter','Control+Shift+Enter','Meta+Enter','Alt+Enter','KPEnter','Control+KPEnter','Control+m','Control+j']){
+  await g.bringToFront();await g.click('#native');await g.evaluate('log.length=0');
+  execFileSync('python3',[__dirname+'/keys.py',D,k,...(first?['focus']:[])]);first=false;await g.waitForTimeout(400);
+  console.log(k.padEnd(20),(await g.evaluate('log')).join(', ')||'no keypress, no submission');}
+ for(const c of [13,10,0]){await g.evaluate('log.length=0');await g.evaluate('fake('+c+')');await g.waitForTimeout(100);console.log(('dispatched '+c).padEnd(20),(await g.evaluate('log')).join(', '));}
+ }finally{await b.close();srv.close();}});

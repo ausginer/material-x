@@ -2,7 +2,7 @@ import type { ContentEntry } from '../content.ts';
 
 const entry: ContentEntry = {
   summary:
-    'Buttons start actions, in five colours and five sizes, with corners that morph when pressed.',
+    'Buttons start actions, in five colors and five sizes, with corners that morph when pressed.',
   preview: `<mx-button>Button</mx-button>
 <mx-button color="tonal">Tonal</mx-button>`,
   playground: {
@@ -19,7 +19,7 @@ const entry: ContentEntry = {
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Tab reaches the button, and Enter or Space activates it, as a native button.',
+      text: 'Tab reaches the button, and Enter or Space activates it, as on a native button.',
     },
     {
       icon: 'touch_app',

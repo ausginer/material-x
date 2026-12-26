@@ -23,6 +23,9 @@ export const importSnippet =
 export const usageSnippet = `<mx-text-field>
   <div slot="label">Email</div>
 </mx-text-field>`;
+export const enterKeySnippet = `<mx-text-field enterkeyhint="search">
+  <span slot="label">City</span>
+</mx-text-field>`;
 export const describedSnippet = `<mx-text-field aria-describedby="card-error card-note">
   <span slot="label">Card number</span>
   <span slot="support" id="card-error">Enter 16 digits</span>
@@ -87,6 +90,29 @@ When the user comes back to the page with the browser's Back button, and the bro
 
 The text isn't restored when the browser hands the field another element's saved state. Firefox does so when the elements are defined after the page is parsed, depending on the order in which they are defined. The field then keeps the value that its `value` attribute gives.
 
+## The Enter key of an on-screen keyboard
+
+`enterkeyhint` says what the Enter key of an on-screen keyboard shows, as on a native field: `enter`, `done`, `go`, `next`, `previous`, `search` or `send`. Each keyboard draws them in its own way, as a word or as an icon.
+
+<Source code={enterKeySnippet} language="html" />
+
+- **It changes how the key looks and not what it does.** Enter does the same in the field with the hint and without it.
+- **With any hint, Chrome for Android no longer moves to the next field by itself.** Without one, its Enter key can move the focus from field to field.
+- **`next` needs code of your own.** The key then shows _Next_ and still sends Enter. Move the focus yourself, and prevent the key's default so that Enter does nothing else:
+
+```js
+field.addEventListener('keydown', (event) => {
+  // An input method, such as a Japanese one, takes Enter to confirm a word.
+  // In Safari on macOS, only the key code 229 says so.
+  const confirmsWord = event.isComposing || event.keyCode === 229;
+
+  if (event.key === 'Enter' && !confirmsWord) {
+    event.preventDefault();
+    nextField.focus();
+  }
+});
+```
+
 ## Validation
 
 The element has no native validators: its validity and its error display are both yours to set.
@@ -94,6 +120,7 @@ The element has no native validators: its validity and its error display are bot
 - **Validity:** `setCustomValidity(message)` makes the element invalid with a non-empty message, and valid with `''`. An invalid element blocks form submission and fires `invalid` at the host, which doesn't bubble. `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()` behave as a native control's.
 - **Error display:** the `error` attribute. While it is set, the field draws Material's error appearance, matches `:state(error)` and its input is announced as invalid. No method, event, submission or reset sets or clears it.
 - **`required`:** announces the control as required and does nothing else. It doesn't block submission and doesn't make `:required` match: validate in your own code, and select `[required]` in styles.
+- **Enter submits an unfinished form.** Enter in the field submits the form, and `required` doesn't hold the submission back, where it does in a native field: only `setCustomValidity()` does. In Firefox for Android, Enter in the first of several fields submits the form, where a native field goes on to the next one. Check your fields with `setCustomValidity()`, so that Enter doesn't submit an unfinished form.
 - **`type` doesn't validate.** It sets the keyboard, autofill and the native sanitization of the text. `type="email"` accepts any text until your validator says otherwise.
 - **`readonly`** makes the field read-only and removes it from validation.
 - **Error text:** put the message in the `support` slot while `error` is set. It describes the field.
@@ -121,7 +148,7 @@ field.addEventListener('input', () => {
 
 <Source code={describedSnippet} language="html" />
 
-- **Keyboard:** Input remains focusable and editable with native text-field behavior.
+- **Keyboard:** Input remains focusable and editable with native text-field behavior. In a form, `Enter` presses the first submit button, a native one or the package's, such as `mx-button`. A page with a listener of its own for `Enter` prevents the key's default with `preventDefault()`, or the form is submitted twice.
 - **Disabled:** `disabled` prevents user editing and interaction.
 
 ## Content guidelines

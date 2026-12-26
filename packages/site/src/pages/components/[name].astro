@@ -74,7 +74,7 @@ const valueOf = (attribute: string) =>
       </li>
     </ol>
   </nav>
-  <ul slot="lead" class="stamps" aria-label="Stamps">
+  <ul slot="lead" class="stamps" aria-label="Page details">
     <li class="stamp-group">{page.group}</li>
     <li class="stamp-status">{STATUS_TITLES[page.status]}</li>
   </ul>
@@ -273,7 +273,7 @@ const valueOf = (attribute: string) =>
         <h2 id="tokens-title">Tokens</h2>
         <p class="tokens-note">
           From tproc's store at release {storeRelease}, in the rendered context,
-          as on the <a href={specPage}>spec page</a>. A colour follows this
+          as on the <a href={specPage}>spec page</a>. A color follows this
           page's theme.
         </p>
         {tokenTables.map(({ name, title, rows }) => (
@@ -344,14 +344,14 @@ const valueOf = (attribute: string) =>
         ))}
       </ul>
     </section>
-    <nav class="neighbours" aria-label="Components" data-pagefind-ignore>
+    <nav class="neighbors" aria-label="Components" data-pagefind-ignore>
       <mx-link-card class="previous" href={page.previous.href}>
-        <span class="neighbour-label">Previous</span>
-        <span class="neighbour-title">{page.previous.title}</span>
+        <span class="neighbor-label">Previous</span>
+        <span class="neighbor-title">{page.previous.title}</span>
       </mx-link-card>
       <mx-link-card class="next" href={page.next.href}>
-        <span class="neighbour-label">Next</span>
-        <span class="neighbour-title">{page.next.title}</span>
+        <span class="neighbor-label">Next</span>
+        <span class="neighbor-title">{page.next.title}</span>
       </mx-link-card>
     </nav>
   </div>

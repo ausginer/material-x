@@ -3,6 +3,7 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
+import { useImplicitSubmission } from '@ydinjs/core/controllers/useImplicitSubmission.js';
 import '../icon/icon.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
@@ -29,6 +30,14 @@ export type {
  * `input` or `change` fires for it. Read `value` when the page's own script
  * starts.
  *
+ * **Enter in a form.** Enter clicks the form's first submit button, a native one
+ * or an `mx-button` or `mx-icon-button` whose `type` isn't `button` or `reset`,
+ * and submits nothing when that button is disabled. In a form without a submit
+ * button, Enter submits the form when it has no other single-line text field.
+ * `preventDefault()` on the `keydown` or the `keypress` stops it. Prevent the
+ * key's default in a listener that submits the form itself, or the form is
+ * submitted twice.
+ *
  * @tag mx-text-field
  *
  * @summary Text fields let users enter and edit single-line text.
@@ -38,6 +47,9 @@ export type {
  * sanitization of the text, and doesn't validate.
  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
  * Virtual keyboard hint.
+ * @attr {"enter"|"done"|"go"|"next"|"previous"|"search"|"send"} enterkeyhint -
+ * What the Enter key of an on-screen keyboard shows. It doesn't change what
+ * Enter does, so `next` doesn't move the focus.
  * @attr {boolean} outlined - Enables outlined style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.
@@ -83,7 +95,7 @@ export type {
  * @cssprop --md-text-field-trailing-icon-size - Overrides trailing icon size.
  * @cssprop --md-text-field-focus-duration - Overrides focus transition
  * duration. Under `prefers-reduced-motion: reduce`, the label moves and the
- * prefix and the suffix appear at once, and the label's colour keeps this
+ * prefix and the suffix appear at once, and the label's color keeps this
  * duration.
  * @cssprop --md-text-field-focus-easing - Overrides focus transition easing.
  * @cssprop --md-text-field-prefix-gap - Overrides gap after prefix content.
@@ -105,6 +117,7 @@ export default class TextField extends TextFieldCore {
     useAttributes(this, {
       type: transfer(input(this), 'type'),
     });
+    useImplicitSubmission(this, input(this));
   }
 }
 

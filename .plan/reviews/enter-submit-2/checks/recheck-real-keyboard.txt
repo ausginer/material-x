@@ -1,0 +1,38 @@
+A native <input> with a <button> ("native"), mx-text-field with a <button> ("field") and with an mx-button ("field-mx"), at 1809b750c, 2026-12-26, Linux.
+The keys are an X server's test keyboard (XTEST) in a headed browser under Xvfb. In Firefox, Control with J is a command of the browser that
+took the page away and ended the run, so that one reading is missing.
+
+chromium 158.0.8127.18
+Enter                native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Shift+Enter          native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+Enter        native: keypress(charCode=10) | field: keypress(charCode=10) | field-mx: keypress(charCode=10)
+Control+Shift+Enter  native: keypress(charCode=10) | field: keypress(charCode=10) | field-mx: keypress(charCode=10)
+Meta+Enter           native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Alt+Enter            native: nothing | field: nothing | field-mx: nothing
+KPEnter              native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+KPEnter      native: keypress(charCode=10) | field: keypress(charCode=10) | field-mx: keypress(charCode=10)
+Control+m            native: nothing | field: nothing | field-mx: nothing
+Control+j            native: nothing | field: nothing | field-mx: nothing
+
+firefox 159.0
+Enter                native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Shift+Enter          native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+Enter        native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+Shift+Enter  native: submit by button | field: nothing | field-mx: nothing
+Meta+Enter           native: submit by button | field: nothing | field-mx: nothing
+Alt+Enter            native: submit by button | field: nothing | field-mx: nothing
+KPEnter              native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+KPEnter      native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+m            native: nothing | field: nothing | field-mx: nothing
+
+webkit 27.2
+Enter                native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Shift+Enter          native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+Enter        native: nothing | field: nothing | field-mx: nothing
+Control+Shift+Enter  native: nothing | field: nothing | field-mx: nothing
+Meta+Enter           native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Alt+Enter            native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+KPEnter              native: keypress(charCode=13), submit by button | field: keypress(charCode=13), submit by button | field-mx: keypress(charCode=13), submit by mx-button
+Control+KPEnter      native: nothing | field: nothing | field-mx: nothing
+Control+m            native: nothing | field: nothing | field-mx: nothing
+Control+j            native: nothing | field: nothing | field-mx: nothing

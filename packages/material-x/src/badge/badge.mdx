@@ -69,7 +69,7 @@ The story below places each badge in a wrapper of its own, `position: relative` 
 - **Role:** The badge has no role. Its text is read where it stands in its container's accessible name, after the destination, as in "Inbox 3".
 - **Label:** `label` is what the badge announces in place of its text, as in "Inbox 3 unread", and its text isn't read then.
 - **Small badge:** A small badge has no text, and announces nothing without `label`. Material's announcement for it is "New notification", in the page's language: give it as `label`, such as `label="New notification"`.
-- **Contrast:** The default colours keep the 3:1 contrast that Material asks of a badge. A page that changes them keeps that contrast.
+- **Contrast:** The default colors keep the 3:1 contrast that Material asks of a badge. A page that changes them keeps that contrast.
 - **Forced colors:** The fill is removed, and the badge keeps an edge in `CanvasText`.
 
 ## Anatomy
@@ -78,7 +78,7 @@ The story below places each badge in a wrapper of its own, `position: relative` 
 
 ## Theming
 
-- `--md-badge-color` overrides the badge's colour, and `--md-badge-label-text-color` the colour of the large badge's text.
+- `--md-badge-color` overrides the badge's color, and `--md-badge-label-text-color` the color of the large badge's text.
 - Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 
 <Canvas of={Stories.CustomColors} />
@@ -93,7 +93,7 @@ The story below places each badge in a wrapper of its own, `position: relative` 
 - Material 3 specs: [https://m3.material.io/components/badges/specs](https://m3.material.io/components/badges/specs)
 - Deltas:
   - The badge doesn't place itself: its host does, because only the host knows the icon's box.
-  - The badge gives no default announcement for a small badge, because the library doesn't localise. The page gives Material's "New notification" as `label`.
+  - The badge gives no default announcement for a small badge, because the library doesn't localize. The page gives Material's "New notification" as `label`.
   - API metadata in this page is generated from the local CEM output.
 
 ## Changelog / stability

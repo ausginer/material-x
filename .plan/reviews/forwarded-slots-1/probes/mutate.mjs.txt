@@ -1,0 +1,25 @@
+
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2); const src = root + '/packages/material-x/src/';
+const F = { u: 'core/utils/hasSlottedContent.ts', p: 'core/polyfills/has-slotted.ts', l: 'list/ListInteractiveItemCore.ts', s: 'select/hooks/useSlottedReferences.ts', t: 'text-field/hooks/useTextFieldARIA.ts' };
+const sub = (f, from, to) => { const x = src + F[f]; const t = readFileSync(x, 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches of ' + from); writeFileSync(x, t.replace(from, () => to)); };
+const own = (s) => "slot.addEventListener('slotchange', (event) => { if (event.target !== event.currentTarget) return;";
+const M = {
+  'unflattened': () => sub('u', 'assignedNodes({ flatten: true })', 'assignedNodes()'),
+  'elements-only': () => sub('u', 'assignedNodes({ flatten: true })', 'assignedElements({ flatten: true })'),
+  'no-white-space': () => sub('u', 'slot.assignedNodes({ flatten: true }).length > 0', "slot.assignedNodes({ flatten: true }).some((n) => n.textContent!.trim() !== '')"),
+  'marks-own-slotchange': () => sub('p', "slot.addEventListener('slotchange', () => {", "slot.addEventListener('slotchange', (event) => {\n      if (event.target !== slot) return;"),
+  'marks-unflattened': () => sub('p', 'hasSlottedContent(slot);', 'slot.assignedNodes().length > 0;'),
+  'marks-stick': () => sub('p', 'hasSlottedContent(slot);', "hasSlottedContent(slot) || slot.classList.contains('has-slotted');"),
+  'list-unflattened': () => sub('l', 'hasSlottedContent(actions);', 'actions.assignedNodes().length > 0;'),
+  'list-never': () => sub('l', 'hasSlottedContent(actions);', 'actions.assignedNodes().some((n) => !(n instanceof HTMLSlotElement));'),
+  'field-label-unflattened': () => sub('t', '(hasSlottedContent(labelSlot) ?', '(labelSlot.assignedElements().length > 0 ?'),
+  'field-support-unflattened': () => sub('t', '.filter(hasSlottedContent)', '.filter((slot) => slot.assignedElements().length > 0)'),
+  'field-label-own-slotchange': () => sub('t', "labelSlot.addEventListener('slotchange', () => {", "labelSlot.addEventListener('slotchange', (event) => {\n    if (event.target !== labelSlot) return;"),
+  'field-support-own-slotchange': () => sub('t', "slot.addEventListener('slotchange', describe);", "slot.addEventListener('slotchange', (event) => { if (event.target === slot) describe(); });"),
+  'select-label-unflattened': () => sub('s', 'hasSlottedContent(labelSlot) &&', 'labelSlot.assignedElements().length > 0 &&'),
+  'select-support-unflattened': () => sub('s', '(hasSlottedContent(supportSlot) ? supportSlot.assignedElements() : [])', 'supportSlot.assignedElements()'),
+  'select-own-slotchange': () => { sub('s', "labelSlot.addEventListener('slotchange', name);", "labelSlot.addEventListener('slotchange', (event) => { if (event.target === labelSlot) name(); });"); sub('s', "supportSlot.addEventListener('slotchange', describe);", "supportSlot.addEventListener('slotchange', (event) => { if (event.target === supportSlot) describe(); });"); },
+  'select-flattened-refs': () => sub('s', '? labelSlot.assignedElements()', '? labelSlot.assignedElements({ flatten: true })'),
+};
+if (name === 'list') console.log(Object.keys(M).join(' ')); else M[name]();

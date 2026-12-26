@@ -15,6 +15,7 @@ import type {
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
+import { hasSlottedContent } from '../core/utils/hasSlottedContent.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -168,7 +169,7 @@ export function useInteractiveListItemBehavior(
   const isOnSpace = (event: Event) =>
     event.target === host &&
     !event.composedPath().includes(target) &&
-    actions.assignedNodes().length > 0;
+    hasSlottedContent(actions);
 
   // The browser moves the focus after the event, in the same task, and passes
   // over an inert element.

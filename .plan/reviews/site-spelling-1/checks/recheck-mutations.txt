@@ -1,0 +1,17 @@
+The mutations that the recheck of #1146 made to .scripts/checks/american-spelling.ts, at 663178c0c on 2026-12-26, against its own tests (Node, in a copy of the tree).
+
+unmutated -> 42 passed, 0 failed:
+no grey tokens -> 41 passed, 1 failed: should pass the names of Material's grey tokens
+grey-variant only (the old state) -> 40 passed, 2 failed: should pass the names of Material's grey tokens / should refuse grey in a name that is not a token of Material
+no -variant -> 41 passed, 1 failed: should pass the names of Material's grey tokens
+any name with grey and a digit -> 41 passed, 1 failed: should refuse grey in a name that is not a token of Material
+one digit only -> 42 passed, 0 failed:
+deleted files read -> 41 passed, 1 failed: should read the other files when a tracked file is deleted and the deletion is not staged
+only deleted files read -> 7 passed, 35 failed: should refuse a British word in packages/site/roadmap.json / should refuse a British word in packages/site/src/pages/index.astro / should refuse a British word in packages/site/tests/rows/home.node.test.ts
+catalogue as before -> 40 passed, 2 failed: should refuse catalogued and name cataloged / should refuse cataloguing and name cataloging
+no e guard -> 41 passed, 1 failed: should refuse catalogued and name cataloged
+no color in -ise -> 41 passed, 1 failed: should refuse colourise and name colorize
+-our rule after -ise -> 41 passed, 1 failed: should refuse colourise and name colorize
+no labelledby -> 41 passed, 1 failed: should pass aria-labelledby and the DOM's names that are made from it
+no manifest -> 41 passed, 1 failed: should refuse a British word in a description of material-x's custom elements manifest
+restored -> 42 passed, 0 failed:

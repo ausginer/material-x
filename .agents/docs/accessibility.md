@@ -31,6 +31,29 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 - **A small badge without `label` announces nothing.** The page gives the text in its own language. `[Docs]`
 
+## Bottom Sheet
+
+### Fulfilled requirements
+
+- `mx-bottom-sheet` renders a native `<dialog>`, whose role is `dialog`. The host's `aria-label` names it, or an `aria-labelledby` that references a slotted element. The modal sheet makes the page outside it inert, and the standard sheet leaves the page interactive (`src/bottom-sheet/bottom-sheet.ts`, `src/bottom-sheet/bottom-sheet.tpl.html`, [`repo:RD-197`](../../.plan/decisions/RD-197.md); `tests/bottom-sheet/bottom-sheet.browser.test.ts`).
+- Opening focuses a slotted element with `autofocus`, else the first slotted element that takes focus, else the dialog. `show({ initial: true })`, for a sheet that is open from the page's load, moves no focus. At the close, and not at the end of the motion, focus returns to the element that had it when the sheet opened.
+- The drag handle is a native `<button>`, named by `handlelabel`, and the first of the sheet's controls in the Tab order. Firefox and Safari's engine stop at the dialog itself before it, which shows their focus ring, in forced colors too.
+- The handle is 48px tall. `Enter`, `Space` or a press changes the sheet's height as a drag does, so no height needs a drag.
+- From the close on, nothing in the sheet is in the accessibility tree or takes focus, also while the sheet slides out (`src/core/utils/useDialogLayer.ts`; `tests/bottom-sheet/bottom-sheet-motion.browser.test.ts`).
+- Under reduced motion, the slide and the change of height take no time, and the scrim's fade keeps its time.
+- In forced colors, the container has an edge (`src/bottom-sheet/styles/main.styles.css`; `tests/bottom-sheet/bottom-sheet.spec.browser.test.ts`).
+
+### Missing requirements
+
+- **The page names the sheet,** and gives `handlelabel` with `handle`. Without `handlelabel`, the handle has no name. `[Docs]`
+- **An `aria-describedby` on the host doesn't reach the dialog.** `[Docs]`
+- **The initial focus doesn't look inside a slotted element,** not for `autofocus` either. The page focuses a field of a slotted form itself, after it opens the sheet. `[Docs]`
+- **A long text in which nothing takes focus needs `tabindex="0"`,** which the page sets. Tab doesn't stop at a scroller in Safari's engine, so the keyboard doesn't reach the text there without it. `[Docs]`
+- **A page that removes the open sheet closes it first,** so that focus returns. `[Docs]`
+- **The browser can close the modal sheet on an Escape whose `cancel` the page can't prevent.** `[Docs]`
+- Before Safari 27.3, Escape in an open menu or select closes the modal sheet around it too, and a click on the scrim doesn't close the sheet ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+- The handle doesn't announce which height the sheet has. `[Docs]`
+
 ## Button
 
 ### Fulfilled requirements
@@ -453,12 +476,14 @@ These three gaps share one root cause and one intended fix: a grouping component
 ### Fulfilled requirements
 
 - `mx-tooltip` and `mx-rich-tooltip` show a popover with the `tooltip` role, and their hosts have no role. The tooltip describes its anchor by its slotted text, through the anchor's `ariaDescribedByElements`, also while it is closed. The text reaches the node that takes focus of every focusable element of the package. In a split button, that is the leading button, and in an input chip the primary button, or the remove button with `removeonly`. A text field and a select take the text as a value, and read it after their own supporting text (`src/core/utils/descriptionContext.ts`, [`repo:RD-223`](../../.plan/decisions/RD-223.md); `tests/tooltip/tooltip-description.browser.test.ts`). A description that the page gives the anchor stands, an empty one included, and the tooltip's text describes the anchor again once the page removes it (`src/tooltip/tooltip.ts`, `src/tooltip/rich-tooltip.ts`, `src/tooltip/hooks/useTooltipBehavior.ts`, [`repo:RD-155`](../../.plan/decisions/RD-155.md); `tests/tooltip/tooltip.browser.test.ts`, `tests/tooltip/rich-tooltip.browser.test.ts`).
+- A copy of an anchor that a tooltip describes is described by the tooltip around the copy. The attribute `data-mx-described`, which the tooltip sets on its anchor, tells the copy's empty `aria-describedby` from a page's. An empty description that the page writes on such a copy before the tooltip describes the copy doesn't stand. On a text field and a select, once defined, the tooltip sets neither attribute, so an empty description on their copy is the page's and stands (`repo:RD-155` properties 7 and 12, `repo:RD-223` property 3; `tests/tooltip/tooltip-copy.browser.test.ts`).
 - A tooltip shows on hover, on a long press, and at once on a visible focus, around every focusable element of the package (`repo:RD-203` property 5). It stays while the pointer is on it, and Escape closes it.
 - Opening doesn't move focus. A rich tooltip's actions take focus after the anchor, and focus in them keeps it open. Closing with focus on an action returns focus to the anchor.
 - A rich tooltip with `persistent` shows on a click on its anchor, and not on hover or focus.
 
 ### Missing requirements
 
+- **A tooltip whose text is its anchor's name describes the anchor too,** and a screen reader can read the word twice. The page writes an empty `aria-describedby` on the anchor in its markup (`repo:RD-155` property 12). `[Docs]`
 - **A tooltip around a split button also shows on focus of the trailing button,** where its text isn't read (`repo:RD-223`). `[Docs]`
 - **A page's own anchor of `display: contents` doesn't show the tooltip on focus,** only on hover and a long press (`repo:RD-155` property 12). `[Docs]`
 - **In WebKit, an empty `aria-describedby` written over the tooltip's text changes nothing.** An empty list in `ariaDescribedByElements` takes the text off the anchor in every engine (`repo:RD-155` property 12). `[Docs]`
