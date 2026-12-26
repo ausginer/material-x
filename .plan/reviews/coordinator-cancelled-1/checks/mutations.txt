@@ -1,0 +1,30 @@
+# Mutations of readVerify at 281d7212f, and the rows that fail. Run 2026-12-26 in
+# a scratch copy of .scripts, both test files of .scripts/coordinator.
+# Unchanged: 234 of 234 rows pass.
+
+The implementer's, run again:
+M1 the run's status isn't read: 4 fail
+  wait:   should report a run of verify whose first job was cancelled
+  status: ... whose jobs after verify were skipped / were cancelled / passed in an earlier attempt
+M2 the numbers aren't compared: 2 fail
+  status: should give pending while a failed run is run again and its job still runs
+  status: ... and its job has ended before the next one starts
+M3 only a run that has ended is finished: 1 fails
+  status: should read the newest run of verify, and no other workflow's jobs
+
+The review's:
+M4 verify's own status isn't read: 0 fail
+M5 the query doesn't ask for the suite's status: 0 fail (the stub answers any query)
+M6 finished when no job that verify reads still runs: 1 fails
+  status: ... and its job has ended before the next one starts
+M7 each suite status but IN_PROGRESS counts as ended: 0 fail
+
+Scratch rows for M4 and M7, through the fixture. Unchanged, each gives pending:
+  verify itself runs, and has the highest number
+      M4 gives failed
+  a new attempt with a later job, the first attempt's verify passed, and the
+  suite is QUEUED, WAITING, PENDING or REQUESTED
+      M7 gives passed for each
+Unchanged, an ended run whose verify passed and that has a later copied job gives
+passed, and a run whose jobs so far have all passed and that has no verify gives
+pending.
