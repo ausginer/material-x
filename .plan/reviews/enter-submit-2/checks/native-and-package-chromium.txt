@@ -1,0 +1,69 @@
+===== chromium =====
+button, form removed at keydown | input: change
+button, field removed at keydown | input: change
+button, form removed at keypress | input: change, click button
+button, field removed at keypress | input: change
+button, form removed at change | input: change, click button
+button, field removed at change | input: change
+button, form moved at keypress | input: change, click button, submit by button
+button, button disabled at change | input: change
+button, beside a multiline of type text | input: change, click button, submit by button
+button, beside a textarea | input: change, click button, submit by button
+mx-button, form removed at keydown | input: change
+mx-button, field removed at keydown | input: change
+mx-button, form removed at keypress | input: change
+mx-button, field removed at keypress | input: change
+mx-button, form removed at change | input: change
+mx-button, field removed at change | input: change
+mx-button, form moved at keypress | input: change, submit by nothing
+mx-button, button disabled at change | input: change, submit by nothing
+mx-button, beside a multiline of type text | input: change, submit by nothing
+mx-button, beside a textarea | input: change, submit by nothing
+no button, form removed at keydown | input: change
+no button, field removed at keydown | input: change
+no button, form removed at keypress | input: change
+no button, field removed at keypress | input: change
+no button, form removed at change | input: change
+no button, field removed at change | input: change
+no button, form moved at keypress | input: change, submit by nothing
+no button, button disabled at change | input: change, submit by nothing
+no button, beside a multiline of type text | input: change, submit by nothing
+no button, beside a textarea | input: change, submit by nothing
+formnovalidate native button, invalid native beside | input: change, click button, submit by button
+method=dialog | input: change, submit by nothing
+button outside with form= | input: change, submit by button
+button before the field in the document with form= | input: change, click button, submit by button
+button, form removed at keydown | mx-text-field: change
+button, field removed at keydown | mx-text-field: change
+button, form removed at keypress | mx-text-field: change
+button, field removed at keypress | mx-text-field: change
+button, form removed at change | mx-text-field: change
+button, field removed at change | mx-text-field: change
+button, form moved at keypress | mx-text-field: change, click button, submit by button
+button, button disabled at change | mx-text-field: change
+button, beside a multiline of type text | mx-text-field: change, click button, submit by button
+button, beside a textarea | mx-text-field: change, click button, submit by button
+mx-button, form removed at keydown | mx-text-field: change
+mx-button, field removed at keydown | mx-text-field: change
+mx-button, form removed at keypress | mx-text-field: change
+mx-button, field removed at keypress | mx-text-field: change
+mx-button, form removed at change | mx-text-field: change
+mx-button, field removed at change | mx-text-field: change
+mx-button, form moved at keypress | mx-text-field: change, click mx-button, submit by mx-button
+mx-button, button disabled at change | mx-text-field: change
+mx-button, beside a multiline of type text | mx-text-field: change, click mx-button, submit by mx-button
+mx-button, beside a textarea | mx-text-field: change, click mx-button, submit by mx-button
+no button, form removed at keydown | mx-text-field: change
+no button, field removed at keydown | mx-text-field: change
+no button, form removed at keypress | mx-text-field: change
+no button, field removed at keypress | mx-text-field: change
+no button, form removed at change | mx-text-field: change
+no button, field removed at change | mx-text-field: change
+no button, form moved at keypress | mx-text-field: change, submit by nothing
+no button, button disabled at change | mx-text-field: change, submit by nothing
+no button, beside a multiline of type text | mx-text-field: change, submit by nothing
+no button, beside a textarea | mx-text-field: change, submit by nothing
+formnovalidate native button, invalid native beside | mx-text-field: change, click button, submit by button
+method=dialog | mx-text-field: change, click mx-button, submit by mx-button
+button outside with form= | mx-text-field: change, submit by button
+button before the field in the document with form= | mx-text-field: change, submit by mx-button

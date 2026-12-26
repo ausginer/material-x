@@ -1,0 +1,26 @@
+import ctypes as C,sys,time
+X=C.CDLL('libX11.so.6');T=C.CDLL('libXtst.so.6')
+X.XOpenDisplay.restype=C.c_void_p;X.XOpenDisplay.argtypes=[C.c_char_p]
+d=X.XOpenDisplay(sys.argv[1].encode())
+X.XDefaultRootWindow.restype=C.c_ulong;X.XDefaultRootWindow.argtypes=[C.c_void_p]
+X.XQueryTree.argtypes=[C.c_void_p,C.c_ulong,C.POINTER(C.c_ulong),C.POINTER(C.c_ulong),C.POINTER(C.POINTER(C.c_ulong)),C.POINTER(C.c_uint)]
+X.XGetGeometry.argtypes=[C.c_void_p,C.c_ulong,C.POINTER(C.c_ulong)]+[C.POINTER(C.c_int)]*2+[C.POINTER(C.c_uint)]*4
+X.XSetInputFocus.argtypes=[C.c_void_p,C.c_ulong,C.c_int,C.c_ulong]
+X.XKeysymToKeycode.argtypes=[C.c_void_p,C.c_ulong];X.XKeysymToKeycode.restype=C.c_ubyte
+X.XSync.argtypes=[C.c_void_p,C.c_int];X.XGetInputFocus.argtypes=[C.c_void_p,C.POINTER(C.c_ulong),C.POINTER(C.c_int)]
+T.XTestFakeKeyEvent.argtypes=[C.c_void_p,C.c_uint,C.c_int,C.c_ulong]
+ES=C.CFUNCTYPE(C.c_int,C.c_void_p,C.c_void_p);h=ES(lambda a,b:0);X.XSetErrorHandler(h)
+root=X.XDefaultRootWindow(d)
+def biggest():
+  r=C.c_ulong();p=C.c_ulong();k=C.POINTER(C.c_ulong)();n=C.c_uint()
+  X.XQueryTree(d,root,r,p,C.byref(k),n);best=(0,0)
+  for i in range(n.value):
+    x=C.c_int();y=C.c_int();w=C.c_uint();hh=C.c_uint();b=C.c_uint();dd=C.c_uint();q=C.c_ulong()
+    if X.XGetGeometry(d,k[i],q,x,y,w,hh,b,dd): best=max(best,(w.value*hh.value,k[i]))
+  return best[1]
+f=C.c_ulong();rv=C.c_int();X.XGetInputFocus(d,f,rv)
+if f.value in (0,1,root) or len(sys.argv)>3: X.XSetInputFocus(d,biggest(),1,0);X.XSync(d,0);time.sleep(.3)
+S={'Control':0xffe3,'Shift':0xffe1,'Alt':0xffe9,'Meta':0xffeb,'Enter':0xff0d,'a':0x61,'KPEnter':0xff8d}
+ks=[X.XKeysymToKeycode(d,S[k]) for k in sys.argv[2].split('+')]
+for k in ks: T.XTestFakeKeyEvent(d,k,1,0);X.XSync(d,0);time.sleep(.04)
+for k in reversed(ks): T.XTestFakeKeyEvent(d,k,0,0);X.XSync(d,0);time.sleep(.04)

@@ -1,0 +1,79 @@
+What a real key does, read with an X server's test keyboard (XTEST) in a headed browser under Xvfb, and with Playwright's key.
+"native" is an <input>, "hook" a host of useImplicitSubmission, each in a form with a <button>. At da0104ebd, 2026-12-26, Linux.
+"microtask" is one that the first keypress listener set, and "listener 2" the second keypress listener on the form.
+
+chromium 158.0.8127.18
+x          native Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Control+Enter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=10 charCode=10), microtask, listener 2
+x          native Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+x          native Meta+Enter    keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native KPEnter       keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Control+KPEnter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=10 charCode=10), microtask, listener 2
+x          hook   Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Control+Enter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=10 charCode=10), microtask, listener 2, click button, submit by button
+x          hook   Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+x          hook   Meta+Enter    keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   KPEnter       keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Control+KPEnter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=10 charCode=10), microtask, listener 2, click button, submit by button
+playwright native Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright native Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright native Control+Enter keydown(Enter keyCode=13 charCode=0)
+playwright native Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+playwright native Meta+Enter    keydown(Enter keyCode=13 charCode=0)
+playwright hook   Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright hook   Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright hook   Control+Enter keydown(Enter keyCode=13 charCode=0)
+playwright hook   Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+playwright hook   Meta+Enter    keydown(Enter keyCode=13 charCode=0)
+firefox 159.0
+x          native Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Control+Enter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Alt+Enter     keydown(Enter keyCode=13 charCode=0), click button, submit by button
+x          native Meta+Enter    keydown(Enter keyCode=13 charCode=0), click button, submit by button
+x          native KPEnter       keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Control+KPEnter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Control+Enter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+x          hook   Meta+Enter    keydown(Enter keyCode=13 charCode=0)
+x          hook   KPEnter       keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Control+KPEnter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright native Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), listener 2, click button, submit by button, microtask
+playwright native Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), listener 2, click button, submit by button, microtask
+playwright native Control+Enter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), listener 2, click button, submit by button, microtask
+playwright native Alt+Enter     keydown(Enter keyCode=13 charCode=0), click button, submit by button
+playwright native Meta+Enter    keydown(Enter keyCode=13 charCode=0), click button, submit by button
+playwright hook   Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), listener 2, microtask, click button, submit by button
+playwright hook   Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), listener 2, microtask, click button, submit by button
+playwright hook   Control+Enter keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), listener 2, microtask, click button, submit by button
+playwright hook   Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+playwright hook   Meta+Enter    keydown(Enter keyCode=13 charCode=0)
+webkit 27.2
+x          native Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Control+Enter keydown(Enter keyCode=13 charCode=0)
+x          native Alt+Enter     keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Meta+Enter    keydown(Super keyCode=0 charCode=0), keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native KPEnter       keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          native Control+KPEnter keydown(Enter keyCode=13 charCode=0)
+x          hook   Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Control+Enter keydown(Enter keyCode=13 charCode=0)
+x          hook   Alt+Enter     keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Meta+Enter    keydown(Super keyCode=0 charCode=0), keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   KPEnter       keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+x          hook   Control+KPEnter keydown(Enter keyCode=13 charCode=0)
+playwright native Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright native Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright native Control+Enter keydown(Enter keyCode=13 charCode=0)
+playwright native Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+playwright native Meta+Enter    keydown(Enter keyCode=13 charCode=0)
+playwright hook   Enter         keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright hook   Shift+Enter   keydown(Enter keyCode=13 charCode=0), keypress(Enter keyCode=13 charCode=13), microtask, listener 2, click button, submit by button
+playwright hook   Control+Enter keydown(Enter keyCode=13 charCode=0)
+playwright hook   Alt+Enter     keydown(Enter keyCode=13 charCode=0)
+playwright hook   Meta+Enter    keydown(Enter keyCode=13 charCode=0)
