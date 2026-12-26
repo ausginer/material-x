@@ -118,6 +118,10 @@ const TextFieldCoreConstructor: Composed<
 export let input: (element: TextFieldCore) => InputElement;
 
 export class TextFieldCore extends TextFieldCoreConstructor {
+  static override readonly observedAttributes: readonly string[] = [
+    'enterkeyhint',
+  ];
+
   static {
     input = (element: TextFieldCore): InputElement => element.#input;
   }
@@ -176,6 +180,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     useValidatable(this, this.#input);
 
     useAttributes(this, {
+      enterkeyhint: transfer(this.#input, 'enterkeyhint'),
       inputmode: transfer(this.#input, 'inputmode'),
       readonly: transfer(this.#input, 'readonly'),
       value: (_, newValue) => {
