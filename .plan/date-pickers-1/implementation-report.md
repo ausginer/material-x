@@ -17,6 +17,8 @@ By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](
 - **Two actions that don't fit** in one row stack by `flex-wrap: wrap-reverse`, so the confirm action is above and Tab still reaches the cancel action first (DP-36).
 - **DP-46 has a row for a selected day too.** In the typed view, the witness changes nothing in Chromium and Firefox, and fails in WebKit. On a day, it fails in Chromium.
 - **The fixture of the site's roadmap** takes _Side sheets_ as its component without an element. #937 has to take another one.
+- **The site's icon font** lacked four icons that the picker draws in its own root: `arrow_drop_down`, `calendar_today`, `chevron_left` and `chevron_right`. The row CG4 found it. They are in the list of `src/fonts/icons.ts` now, and the recipe `fonts` wrote the font again. It left out `call_to_action`, which no page draws anymore.
+- **The site's row CC9** reads the previous and the next link inside the page's navigation. The picker's month buttons, which the build writes into the page, have the same class names.
 - **The titles of the stories** follow `repo:RD-258`, on the coordinator's word of 2026-12-26, before that record is on `main`.
 
 ## The witnesses
@@ -45,11 +47,12 @@ Each change below was made alone and restored, and the row that it names failed.
 
 ## Size
 
-Brotli, by the package's size rows, with `main` at #1155 merged: `date-picker/modal-date-picker` is 19,949 B, and P2's was 19.56 kB. It was 19,777 B before #1144 and #1155 came in with `main`. About 12.4 kB of it is `mx-text-field`, measured alone. `complete` is 66,153 B.
+Brotli, by the package's size rows, with `main` at `58ebc6642` merged: `date-picker/modal-date-picker` is 20,005 B, and P2's was 19.56 kB. It was 19,777 B before #1144 and #1155 came in with `main`. About 12.4 kB of it is `mx-text-field`, measured alone. `complete` is 66,197 B.
 
 ## Checks
 
-- **material-x,** the whole suite in Chromium and Node: 11,585 rows pass and 26 are skipped. **core,** in Chromium: 626 pass.
+- **material-x,** the whole suite in Chromium and Node: 11,585 rows pass and 26 are skipped. **core,** in Chromium: 626 pass. That run was before DP-56 and before #1150 came in with `main`. After DP-56, the picker's own five files pass, 172 rows.
+- **The site,** all its rows in Chromium: 1056 of 1063 pass, on a loaded machine. The seven that fail are waits of 1 s, 30 s or 120 s that ran out on the pages of Search, the buttons, the extended FAB and Home. Four of them share one reading. The six in `components.node.test.ts` passed in the run before. The load isn't proven to be the cause, so `verify` on CI decides.
 - **Firefox and WebKit** ran only DP-46, DP-48 and DP-51. In WebKit, one row of DP-48 failed once, because a slow machine took longer for a press than the fade lasts. The rows now slow the fade down, and pass in Chromium and WebKit.
 - **By a script with pictures, in Chromium:** each story, and the documentation page.
 - **Visual rows:** 22, seen here as pictures and then deleted. Their baselines are CI's to record.

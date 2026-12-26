@@ -2447,10 +2447,16 @@ describe('CC8: tokens', () => {
 
 describe('CC9: previous and next', () => {
   it("should lead each page's previous and next to its neighbors in the copy's order, and the ends to /components/", () => {
-    const read = [...pages].map(([, document]) => [
-      attribute(byClass(document, 'previous')[0]!, 'href'),
-      attribute(byClass(document, 'next')[0]!, 'href'),
-    ]);
+    // An element's root on the page can have the same classes, as the date
+    // picker's buttons do.
+    const read = [...pages].map(([, document]) => {
+      const [neighbors] = byClass(document, 'neighbors');
+
+      return [
+        attribute(byClass(neighbors!, 'previous')[0]!, 'href'),
+        attribute(byClass(neighbors!, 'next')[0]!, 'href'),
+      ];
+    });
     const path = (index: number) =>
       withPage[index]
         ? `${BASE}components/${nameOf(withPage[index].address)}/`
