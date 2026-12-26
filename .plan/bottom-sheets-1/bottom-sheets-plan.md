@@ -2,7 +2,7 @@
 
 **Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1, his two answers on the drag and his answers on the side sheets' plan, which are for this sheet too. Checked against `main` at `be900149d` on 2026-12-23 ([what changed](#what-main-changed-by-2026-12-23)).** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says. **It starts when unit 7 of the owner's review of 2026-12-21 (#900) has merged.** Units 1 to 5 of [their plan](../owner-review-2026-12-21/owner-review-plan.md) are on `main`, and unit 6 is #996. It doesn't wait for unit 8, as the owner answered its Q1 with (b) on 2026-12-21. The sheet doesn't use `useRovingTabindex`, so unit 8 has nothing to change in it. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan is open. The owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)). His answers on the side sheets are [below](#the-owners-answers-on-both-sheets-2026-12-22), and so is [his answer on a list's fill](#the-owners-answer-on-a-lists-fill-2026-12-25).
+**What comes next:** #1097 has built the production element, as [Work](#work) says, and [the closure of its findings is accepted](#the-closure-of-the-units-findings-2026-12-26). What is owed after the merge is there too. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan is open. The owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)). His answers on the side sheets are [below](#the-owners-answers-on-both-sheets-2026-12-22), and so is [his answer on a list's fill](#the-owners-answer-on-a-lists-fill-2026-12-25).
 
 ## Readings
 
@@ -417,6 +417,34 @@ The [ruling](../reviews/bottom-sheets-1/feature-proof-recheck-ruling-claude.md) 
 ### After the second recheck, 2026-12-25
 
 The [ruling](../reviews/bottom-sheets-1/feature-proof-recheck-2-ruling-claude.md) answers `reviewer-9`, and says what #1097 still takes in. B12's uneven ends and their witness are new. No property of `RD-197` changes. The row on `RD-207` said _"Nothing. The sheet has no observer of its own."_ That was wrong from step 2 on, when the layer's hook got its observer.
+
+### The closure of the unit's findings, 2026-12-26
+
+**Accepted by the architect at `48fee18c0`,** the last commit that changes more than records, on the coordinator's task, in slot b. The head was then `ac663dd8d`, which adds the third recheck. The contract is `repo:RD-197`, `repo:RD-151` property 4 and this plan, as they are at that commit. #682 has no `tier:` label, so no _Accepted for closure_ comment is due on it ([findings.md](../../.agents/docs/findings.md#closing)), and #1097's `Closes #682` closes it.
+
+| Finding | Tier | Repaired, by the review that read it |
+| --- | --- | --- |
+| `reviewer-1` to `reviewer-3`, `reviewer-5` | A | The [recheck](../reviews/bottom-sheets-1/feature-proof-recheck-claude.md) |
+| `reviewer-4` | B | The same |
+| `reviewer-6` | C | The same |
+| `reviewer-7`, `reviewer-8` | A | The [second recheck](../reviews/bottom-sheets-1/feature-proof-recheck-2-claude.md) |
+| `reviewer-9` | B | The [third recheck](../reviews/bottom-sheets-1/feature-proof-recheck-3-claude.md) |
+
+**What it rests on:**
+
+- **The reviews.** The third recheck has no finding, and no question of the owner's is open.
+- **`verify`.** Run [51861297140](https://github.com/ausginer/material-x/actions/runs/51861297140) passes on `48fee18c0` in Chromium, Firefox and WebKit. Run [51865713392](https://github.com/ausginer/material-x/actions/runs/51865713392), on `ac663dd8d`, is the reduced one for records.
+- **The architect's own reading,** with no test run. `useHeights.ts` and `useDialogEvents.ts` do what `RD-197` properties 6 and 10 say, and B12 has the four uneven ends of the ruling. The six baselines are those that the `baselines` pass approved.
+- **`main` at `9c69b0142`,** which is newer than the branch's last merge. Git merges the two without a conflict. `main`'s new row asks that each CSS property is both typed and documented (#1113), and the sheet's one property is. The icon font on `main` has the icons of the sheet's page. No test ran on this merge.
+
+**Not covered,** as the reviews say: a screen reader, Safari itself, a real phone's touch on the production element, and a real Windows contrast theme.
+
+**Owed after the merge,** and no reason to wait:
+
+- the [texts for the project's documents](#texts-for-the-projects-documents), in a unit of their own;
+- the links in #944, #1045, #1051, #1052 and #1118 to this unit's files on `material-x/bottom-sheets-1` and `material-x/bottom-sheets-tab-1`. The architect amends those of each finding that is still open to `main` ([findings.md](../../.agents/docs/findings.md#links)). A link breaks if its branch is deleted first.
+
+Before the acceptance, _What comes next_ began _"the implementer builds the production element on this branch, as Work says. It starts when unit 7 of the owner's review of 2026-12-21 (#900) has merged."_ It also said that units 1 to 5 were on `main`, that unit 6 was #996, and that the sheet didn't wait for unit 8, because it doesn't use `useRovingTabindex`.
 
 ### What the plan said before 2026-12-23
 
