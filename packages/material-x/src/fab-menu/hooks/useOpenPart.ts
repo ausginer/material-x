@@ -15,12 +15,15 @@ export type OpenPart = Readonly<{
   popover: HTMLElement;
   /** The button that takes the FAB's place while the popover is open. */
   close: HTMLElement;
+  /** The scroll container of the items. */
+  list: HTMLElement;
 }>;
 
 /**
  * Opens the FAB menu's popover from its FAB and closes it from its close
  * button, moves focus between the two buttons, and keeps the custom state
- * `open` and the FAB's expanded state.
+ * `open` and the FAB's expanded state. Each opening scrolls the items to their
+ * end, which is next to the FAB.
  *
  * An `auto` popover leaves the top layer when it closes, before its closing is
  * drawn. So the layer around it stays shown until the motion has ended, and
@@ -29,7 +32,7 @@ export type OpenPart = Readonly<{
  */
 export function useOpenPart(
   host: ControlledElement,
-  { fab, layer, popover, close }: OpenPart,
+  { fab, layer, popover, close, list }: OpenPart,
 ): void {
   const innards = internals(host);
 
@@ -99,6 +102,8 @@ export function useOpenPart(
     }
 
     popover.showPopover();
+    // A scroll position can outlive the close.
+    list.scrollTop = list.scrollHeight;
     close.focus();
   });
 

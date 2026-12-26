@@ -38,7 +38,7 @@ const FABMenuItemConstructor: Composed<
  *
  * **Activation.** A press, `Enter` and `Space` fire `click` at the item. When
  * the `click` reaches the FAB menu, the FAB menu closes, unless a listener
- * cancelled it. Activation changes no state of the item.
+ * canceled it. Activation changes no state of the item.
  *
  * @tag mx-fab-menu-item
  *
@@ -53,7 +53,7 @@ const FABMenuItemConstructor: Composed<
  * element itself never does.
  *
  * @event click - Fired at the item when the user activates it. It bubbles, is
- *   composed and is cancelable. Cancelling it keeps the FAB menu open, and so
+ *   composed and is cancelable. Canceling it keeps the FAB menu open, and so
  *   does stopping it before it reaches the FAB menu.
  */
 export default class FABMenuItem extends FABMenuItemConstructor {

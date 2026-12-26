@@ -16,6 +16,21 @@
  * @param item - An element in the list's content.
  */
 export function revealItem(list: HTMLElement, item: Element): void {
+  revealBox(list, item.getBoundingClientRect());
+}
+
+/** The edges of a box in the block axis, in the window's coordinates. */
+export type BlockEdges = Readonly<Pick<DOMRectReadOnly, 'top' | 'bottom'>>;
+
+/**
+ * Scrolls `list` as {@link revealItem} does, to a box of its content. An item
+ * that moves by a transform of its own gives the box that it will have, and not
+ * the one that it is drawn at.
+ */
+export function revealBox(
+  list: HTMLElement,
+  { top, bottom }: BlockEdges,
+): void {
   // What `focus()` leaves cut in Firefox (#780).
   const box = list.getBoundingClientRect();
   // The rendered size over the layout size: a transform's scale. A list with
@@ -26,7 +41,6 @@ export function revealItem(list: HTMLElement, item: Element): void {
     return;
   }
 
-  const { top, bottom } = item.getBoundingClientRect();
   const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(list);
   const view = box.top + list.clientTop * scale;
   // The initial value, `auto`, is no padding.

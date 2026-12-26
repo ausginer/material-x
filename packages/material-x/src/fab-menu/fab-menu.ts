@@ -62,8 +62,9 @@ const FABMenuConstructor: Composed<
  *
  * **Placement.** Place the element where you would place a FAB, usually at the
  * window's bottom trailing corner. The open FAB menu is in the top layer, so no
- * ancestor clips it. The items are always above the close button, and scroll
- * behind it where the window is too short for them.
+ * ancestor clips it. The items are always above the close button. Where the
+ * window is too short for them, they scroll behind the close button, and the FAB
+ * menu opens at the items next to it.
  *
  * **Keyboard and focus.** Opening focuses the close button. `Tab` then moves
  * through the items from the top, and `Enter` and `Space` activate the focused
@@ -119,6 +120,7 @@ export default class FABMenu extends FABMenuConstructor {
     const fab = root.querySelector<HTMLElement>('.fab')!;
     const popover = root.querySelector<HTMLElement>('.popover')!;
     const close = root.querySelector<HTMLElement>('.close')!;
+    const list = root.querySelector<HTMLElement>('.items')!;
     const slot = root.querySelector<HTMLSlotElement>('.items > slot')!;
     const innards = internals(this);
 
@@ -144,8 +146,9 @@ export default class FABMenu extends FABMenuConstructor {
       layer: root.querySelector<HTMLElement>('.layer')!,
       popover,
       close,
+      list,
     });
-    useRevealedFocus(this, root.querySelector<HTMLElement>('.items')!);
+    useRevealedFocus(this, list);
     useCloseOnTab(this, popover);
     useCloseOnItemClick(this, popover, () =>
       slot

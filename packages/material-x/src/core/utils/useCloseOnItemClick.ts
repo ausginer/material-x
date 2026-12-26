@@ -1,6 +1,6 @@
 /**
  * Closes `popover` when the `click` of one of its items reaches `host`, unless
- * a listener cancelled it (`repo:RD-147`). A `click` that a listener stopped
+ * a listener canceled it (`repo:RD-147`). A `click` that a listener stopped
  * before it reached the host closes nothing.
  *
  * @param host - The element that hears the items' events: the popover itself,

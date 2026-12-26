@@ -1,6 +1,6 @@
 /**
  * Closes `popover` when Tab or Shift+Tab, pressed in `host`, moves focus out of
- * the popover's flat tree, unless a listener cancelled the key (`repo:RD-188`).
+ * the popover's flat tree, unless a listener canceled the key (`repo:RD-188`).
  * No other move of focus closes it.
  *
  * @param host - The element that hears the popover's keys: the popover itself,

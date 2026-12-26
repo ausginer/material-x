@@ -38,8 +38,9 @@
 
 /*
  * A filter and not `opacity`, because the build scales a filter's time by the
- * reduced-motion multiplier. The FAB takes over at once under reduced motion,
- * where the close button has its size and shape at once and covers it.
+ * reduced-motion multiplier. Under reduced motion, the FAB is drawn from the
+ * close on, and the close button, which has its size and shape at once, covers
+ * it until its own fade, whose delay isn't scaled.
  */
 @keyframes fab-held {
   from,
@@ -65,9 +66,8 @@
 }
 
 /*
- * From the window's top to one close button below the FAB's top, so that the
- * close button at its end has the FAB's top. Its trailing edge is the FAB's. It
- * has the insets only while it is drawn: in WebKit, a closed element whose
+ * From the window's top to the FAB's bottom edge, with the FAB's trailing edge.
+ * It has the insets only while it is drawn: in WebKit, a closed element whose
  * styles have `anchor()` keeps the page from drawing anything until every
  * image and font has loaded (#858). `position-area` would misplace it in
  * Firefox where its direction isn't the page's.
@@ -81,7 +81,7 @@
   position-visibility: always;
   top: 0;
   right: anchor(right);
-  bottom: calc(anchor(top) - var(--_close-button-container-height));
+  bottom: anchor(bottom);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -97,10 +97,10 @@
 }
 
 /*
- * The items' scroll container ends with the close button, so the items scroll
- * behind it. The padding keeps the last item above the close button, and has
- * room at the other edges for the items' shadows and focus indicators, which
- * the container clips.
+ * The items' scroll container ends with the FAB's box, so the items scroll
+ * behind the close button, which is at that box's top. The padding keeps the last
+ * item above the close button, and has room at the other edges for the items'
+ * shadows and focus indicators, which the container clips.
  */
 .items {
   display: flex;
@@ -111,12 +111,10 @@
   margin-inline: -16px;
   padding: 16px;
   padding-block-end: calc(
-    var(--_close-button-container-height) + var(--_close-button-between-space)
+    var(--_fab-container-height) + var(--_close-button-between-space)
   );
   scroll-padding-block: 16px
-    calc(
-      var(--_close-button-container-height) + var(--_close-button-between-space)
-    );
+    calc(var(--_fab-container-height) + var(--_close-button-between-space));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -182,8 +180,8 @@
 
 /*
  * The close button's top trailing corner is the FAB's at every size that it
- * has while it moves. It is before the items in the tree, so that Tab reaches it
- * first, and above them.
+ * has while it moves: its top is the FAB's height above the open part's end. It
+ * is before the items in the tree, so that Tab reaches it first, and above them.
  */
 .close {
   --_level: var(--_close-button-container-elevation);
@@ -194,7 +192,7 @@
   box-sizing: border-box;
   position: absolute;
   z-index: 1;
-  inset-block-start: calc(100% - var(--_close-button-container-height));
+  inset-block-start: calc(100% - var(--_fab-container-height));
   inset-inline-end: 0;
   display: grid;
   place-items: center;
@@ -253,7 +251,8 @@
  * Closing goes back to the FAB, and the close button then fades out over it. The
  * FAB draws its own shadow from the takeover on, so the button's goes at once
  * then. The level stays, because in WebKit a transition of a custom property ends
- * the others that start with it on the element.
+ * the others that start with it on the element. The close icon stays as it is
+ * and goes with the button's fade, because the FAB's icon appears only by it.
  */
 :host(:not(:state(open))) {
   .close {
@@ -277,11 +276,6 @@
       opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
         var(--_takeover),
       box-shadow 0s linear calc(var(--_takeover));
-  }
-
-  .glyph {
-    rotate: -90deg;
-    opacity: 0;
   }
 }
 

@@ -480,77 +480,143 @@ describe('mx-fab-menu placement', () => {
   });
 });
 
-describe('mx-fab-menu scrolling', () => {
-  const renderShort = async () => {
-    await setWindow(1000, 380);
-    const parts = await render(markup(undefined, SIX_LABELS));
-    await open(parts);
-    return parts;
-  };
-
-  it('should have the close button above an item that is behind it, and take its press', async () => {
-    const parts = await renderShort();
-    const [x, y] = centreOf(parts.close);
-    const isBehind = document
-      .elementsFromPoint(x, y)
-      .some((element) => parts.items.includes(element as HTMLElement));
-
-    expect([
-      isBehind,
-      parts.close.contains(parts.menu.shadowRoot!.elementFromPoint(x, y)),
-    ]).toEqual([true, true]);
-  });
-
-  it('should show each end of the items by a scroll', async () => {
-    const parts = await renderShort();
-    const first = parts.buttons[0]!;
-    const last = parts.buttons.at(-1)!;
-    parts.list.scrollTop = parts.list.scrollHeight;
-    const lastGap =
-      parts.close.getBoundingClientRect().top -
-      last.getBoundingClientRect().bottom;
-    parts.list.scrollTop = 0;
-
-    expect([
-      lastGap,
-      first.getBoundingClientRect().top >= 0,
-      document.elementFromPoint(...centreOf(first)),
-    ]).toEqual([8, true, parts.items[0]]);
-  });
-
-  it('should bring each item that Tab focuses clear of the close button', async () => {
-    const parts = await renderShort();
-    const gaps: number[] = [];
-
-    for (const button of parts.buttons) {
-      // oxlint-disable-next-line no-await-in-loop -- each key follows the last
-      await userEvent.keyboard(TAB);
-      gaps.push(
-        parts.close.getBoundingClientRect().top -
-          button.getBoundingClientRect().bottom,
+describe.each(['regular', 'large'] as const)(
+  'mx-fab-menu scrolling with size="%s"',
+  (size) => {
+    /** In a window that is too short for six items. */
+    const renderShort = async () => {
+      await setWindow(1000, 380);
+      return await render(
+        markup(`size="${size}" style="${CORNER}"`, SIX_LABELS),
       );
-    }
+    };
 
-    expect(gaps.every((gap) => gap >= 8)).toBe(true);
-  });
+    const openShort = async () => {
+      const parts = await renderShort();
+      await open(parts);
+      return parts;
+    };
 
-  it('should scroll nothing on a press on an item that is partly behind the close button', async () => {
-    const parts = await renderShort();
-    const onClick = vi.fn<(event: Event) => void>();
-    const { top } = parts.close.getBoundingClientRect();
-    const index = parts.buttons.findIndex(
-      (button) => button.getBoundingClientRect().bottom > top,
-    );
-    parts.items[index]!.addEventListener('click', onClick);
-    const { left, top: itemTop } =
-      parts.buttons[index]!.getBoundingClientRect();
-    await commands.pointerPress(left + 20, itemTop + 4);
-    const scrolled = parts.list.scrollTop;
-    await commands.pointerRelease();
+    /** At a scroll position between the two ends. */
+    const openBetween = async () => {
+      const parts = await openShort();
+      parts.list.scrollTop = 30;
+      return parts;
+    };
 
-    expect([scrolled, onClick.mock.calls.length]).toEqual([0, 1]);
-  });
-});
+    /** How far the last item is above the close button. */
+    const lastGap = ({ close, buttons }: FABMenuParts) =>
+      close.getBoundingClientRect().top -
+      buttons.at(-1)!.getBoundingClientRect().bottom;
+
+    /** Whether an item is whole in the area and clear of the close button. */
+    const isInView = ({ close, list }: FABMenuParts, button: Element) => {
+      const { top, bottom } = button.getBoundingClientRect();
+
+      return (
+        top >= list.getBoundingClientRect().top &&
+        bottom <= close.getBoundingClientRect().top - 8
+      );
+    };
+
+    it("should end the items' area at the FAB's bottom edge", async () => {
+      const parts = await openShort();
+
+      expect(parts.list.getBoundingClientRect().bottom).toBeCloseTo(
+        parts.fab.getBoundingClientRect().bottom,
+        1,
+      );
+    });
+
+    it('should open at the end of the items, with the last one 8 above the close button', async () => {
+      const parts = await openShort();
+
+      expect(lastGap(parts)).toBeCloseTo(8, 1);
+    });
+
+    it('should open at the end of the items again after a scroll to the top', async () => {
+      const parts = await openShort();
+      parts.list.scrollTop = 0;
+      const scrolled = lastGap(parts);
+      await userEvent.keyboard('{Escape}');
+      await settle(parts);
+      await open(parts);
+
+      expect(scrolled).toBeLessThan(0);
+      expect(lastGap(parts)).toBeCloseTo(8, 1);
+    });
+
+    it('should show the first item by a scroll', async () => {
+      const parts = await openShort();
+      const first = parts.buttons[0]!;
+      const isShown = isInView(parts, first);
+      parts.list.scrollTop = 0;
+
+      expect([
+        isShown,
+        isInView(parts, first),
+        document.elementFromPoint(...centreOf(first)),
+      ]).toEqual([false, true, parts.items[0]]);
+    });
+
+    it('should have the close button above an item that is behind it, and take its press', async () => {
+      const parts = await openBetween();
+      const [x, y] = centreOf(parts.close);
+      const isBehind = document
+        .elementsFromPoint(x, y)
+        .some((element) => parts.items.includes(element as HTMLElement));
+
+      expect([
+        isBehind,
+        parts.close.contains(parts.menu.shadowRoot!.elementFromPoint(x, y)),
+      ]).toEqual([true, true]);
+    });
+
+    it('should bring each item that Tab focuses whole into view, clear of the close button', async () => {
+      const parts = await openShort();
+      const reached: boolean[] = [];
+
+      for (const button of parts.buttons) {
+        // oxlint-disable-next-line no-await-in-loop -- each key follows the last
+        await userEvent.keyboard(TAB);
+        reached.push(hasFocus(button) && isInView(parts, button));
+      }
+
+      expect(reached).toEqual(SIX_LABELS.map(() => true));
+    });
+
+    it('should have the first item whole in view after a Tab during the opening', async () => {
+      const parts = await renderShort();
+      parts.fab.focus();
+      await userEvent.keyboard('{Enter}');
+      stopAt(parts, 0);
+      await userEvent.keyboard(TAB);
+      resume(parts);
+      await settle(parts);
+      const first = parts.buttons[0]!;
+
+      expect([hasFocus(first), isInView(parts, first)]).toEqual([true, true]);
+    });
+
+    it('should scroll nothing on a press on an item that is partly behind the close button', async () => {
+      const parts = await openBetween();
+      const before = parts.list.scrollTop;
+      const onClick = vi.fn<(event: Event) => void>();
+      const { top } = parts.close.getBoundingClientRect();
+      const index = parts.buttons.findIndex(
+        (button) => button.getBoundingClientRect().bottom > top,
+      );
+      parts.items[index]!.addEventListener('click', onClick);
+      const { left, top: itemTop } =
+        parts.buttons[index]!.getBoundingClientRect();
+      await commands.pointerPress(left + 20, itemTop + 4);
+      const pressed = parts.list.scrollTop;
+      await commands.pointerRelease();
+
+      expect([before, pressed, onClick.mock.calls.length]).toEqual([30, 30, 1]);
+    });
+  },
+);
 
 /** A small box that clips its content, and a bar of the page over it. */
 function inClippingBox(content: string): string {
@@ -559,7 +625,7 @@ function inClippingBox(content: string): string {
 
 const IN_BOX = 'style="position: absolute; right: 8px; bottom: 8px"';
 
-/** The colour that the page paints at a point, by a screenshot. */
+/** The color that the page paints at a point, by a screenshot. */
 async function paintedAt(x: number, y: number): Promise<readonly number[]> {
   const frame = document.createElement('div');
   frame.style.cssText = `position: fixed; left: ${Math.round(x) - 2}px; top: ${Math.round(y) - 2}px; width: 4px; height: 4px; pointer-events: none;`;
@@ -577,7 +643,7 @@ function containerPoint(button: Element): readonly [number, number] {
   return [left + 12, top + height / 2];
 }
 
-/** The items' container colour, `tertiary-container`. */
+/** The items' container color, `tertiary-container`. */
 const ITEM_COLOR = [188, 236, 231];
 
 describe('mx-fab-menu layering', () => {
@@ -677,6 +743,8 @@ type Frame = Readonly<{
   isFABDrawn: boolean;
   radius: string;
   background: string;
+  /** Whether the close icon has its full opacity and isn't turned. */
+  isIconWhole: boolean;
   items: readonly number[];
 }>;
 
@@ -684,6 +752,9 @@ function readFrame(parts: FABMenuParts): Frame {
   const close = parts.close.getBoundingClientRect();
   const fab = parts.fab.getBoundingClientRect();
   const { borderRadius, backgroundColor } = getComputedStyle(parts.close);
+  const { opacity: iconOpacity, rotate } = getComputedStyle(
+    parts.close.querySelector('.glyph')!,
+  );
 
   return {
     scale: close.width - fab.width,
@@ -694,6 +765,7 @@ function readFrame(parts: FABMenuParts): Frame {
     isFABDrawn: isFABDrawn(parts),
     radius: borderRadius,
     background: backgroundColor,
+    isIconWhole: iconOpacity === '1' && rotate === 'none',
     items: parts.buttons.map((button) =>
       Number(getComputedStyle(button).opacity),
     ),
@@ -746,7 +818,7 @@ describe('mx-fab-menu closing animation', () => {
       }).toEqual({ between: true, corner: true, faded: true });
     });
 
-    it('should draw the FAB only once the close button has its size, shape and colour', async () => {
+    it('should draw the FAB only once the close button has its size, shape and color', async () => {
       const { parts, frames } = await readClosing(attributes, close);
       const { borderRadius, backgroundColor } = getComputedStyle(parts.fab);
       const early = frames.filter(
@@ -763,6 +835,12 @@ describe('mx-fab-menu closing animation', () => {
         frames.some((frame) => frame.isFABDrawn),
         frames[0]!.isFABDrawn,
       ]).toEqual([[], true, false]);
+    });
+
+    it('should keep its close icon whole in every frame', async () => {
+      const { frames } = await readClosing(attributes, close);
+
+      expect(frames.every(({ isIconWhole }) => isIconWhole)).toBe(true);
     });
 
     it('should fade the item furthest from the FAB first', async () => {
@@ -811,7 +889,7 @@ describe('mx-fab-menu closing animation', () => {
     });
   });
 
-  it("should start the opening from the FAB's size, shape and colours", async () => {
+  it("should start the opening from the FAB's size, shape and colors", async () => {
     const parts = await render(markup(`size="large" tonal style="${CORNER}"`));
     const { borderRadius, backgroundColor } = getComputedStyle(parts.fab);
     parts.fab.click();
