@@ -24,11 +24,11 @@ By the implementer, on the coordinator's task for #883, by the [plan](fab-menu-p
 
 Brotli bytes, before the second merge of `main`:
 
-| Row | Size |
-| --- | ---: |
-| `fab-menu/fab-menu` | 7679 |
-| `fab-menu/fab-menu-item` | 3927 |
-| `complete` | 61351 |
+| Row                                |  Size |
+| ---------------------------------- | ----: |
+| `fab-menu/fab-menu`                |  7679 |
+| `fab-menu/fab-menu-item`           |  3927 |
+| `complete`                         | 61351 |
 | `complete` without the two entries | 59592 |
 
 The two add 1759 to `complete`.
