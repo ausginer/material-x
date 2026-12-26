@@ -88,6 +88,7 @@ const SnackbarConstructor: Composed<
  */
 export default class Snackbar extends SnackbarConstructor {
   readonly #popover: HTMLElement;
+  readonly #slots: NodeListOf<HTMLSlotElement>;
   #timer: ReturnType<typeof setTimeout> | undefined;
   /** The element that had focus before focus entered the snackbar. */
   #returnTo: HTMLElement | null = null;
@@ -97,15 +98,18 @@ export default class Snackbar extends SnackbarConstructor {
     const root = useCore(this, [template], { role: 'status' }, [styles]);
 
     this.#popover = root.querySelector<HTMLElement>('.host')!;
+    this.#slots = root.querySelectorAll('slot');
 
-    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+    useHasSlottedPolyfill(this, this.#slots);
 
     // Focus that moves inside the snackbar keeps the element that it
     // came from (`repo:RD-152` property 14).
     this.#popover.addEventListener('focusin', ({ relatedTarget }) => {
-      if (!(relatedTarget instanceof Node && this.contains(relatedTarget))) {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        this.#returnTo = relatedTarget as HTMLElement | null;
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      const previous = relatedTarget as HTMLElement | null;
+
+      if (!this.#slotted.some((element) => element.contains(previous))) {
+        this.#returnTo = previous;
       }
     });
     // A modal dialog that holds the snackbar stays open.
@@ -115,6 +119,16 @@ export default class Snackbar extends SnackbarConstructor {
         this.close();
       }
     });
+  }
+
+  /**
+   * The elements in the snackbar. One that a page's own element passes on isn't
+   * a descendant of the host.
+   */
+  get #slotted(): readonly Element[] {
+    return Array.from(this.#slots).flatMap((slot) =>
+      slot.assignedElements({ flatten: true }),
+    );
   }
 
   /** Whether the snackbar is open. */
@@ -161,10 +175,10 @@ export default class Snackbar extends SnackbarConstructor {
 
     // A manual popover that hides with focus in it leaves focus on `body`.
     // Chromium doesn't match `:focus-within` on the host while a slotted
-    // element of the popover has focus, so the root's focused element is read.
+    // element of the popover has focus, so the slotted elements are read.
     if (
       returnTo?.isConnected &&
-      this.contains((this.getRootNode() as Document | ShadowRoot).activeElement)
+      this.#slotted.some((element) => element.matches(':focus-within'))
     ) {
       returnTo.focus();
     }

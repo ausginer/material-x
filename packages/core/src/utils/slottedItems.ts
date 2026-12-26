@@ -6,14 +6,15 @@
 export interface SlottedItemsOptions<T extends HTMLElement> {
   /**
    * Accepts the slot's elements that are items. Without it, every HTML element
-   * assigned to the slot is an item.
+   * that reaches the slot is an item.
    */
   readonly isItem?: (element: Element) => element is T;
   /**
    * Takes the items from the slot's elements and their light-DOM descendants,
-   * in tree order, rather than from the slot's elements alone. Give `isItem`
-   * with it: without it, every HTML element is an item. Shadow trees are not
-   * searched.
+   * in tree order, rather than from the slot's elements alone. A `<slot>` of a
+   * shadow tree among the descendants stands for the elements that reach it, and
+   * their descendants. Give `isItem` with it: without it, every HTML element is
+   * an item. Shadow trees are not searched.
    */
   readonly nested?: boolean;
 }
@@ -22,15 +23,26 @@ function isHTMLElement(element: Element): element is HTMLElement {
   return element instanceof HTMLElement;
 }
 
+/** Whether `element` is a `<slot>` that passes elements on. */
+function isForwardedSlot(element: Element): element is HTMLSlotElement {
+  return (
+    element instanceof HTMLSlotElement &&
+    element.getRootNode() instanceof ShadowRoot
+  );
+}
+
 /**
- * Finds a component's items among the elements assigned to `slot`, and follows
- * their changes. It is for a component that has no other way to know its items,
+ * Finds a component's items among the elements that reach `slot`, and follows
+ * their changes. An element reaches `slot` when it is assigned to it, or when a
+ * `<slot>` of another shadow tree that is assigned to it passes the element on,
+ * as in a page's own element that wraps the component. That `<slot>` is no item. It is for a component that has no other way to know its items,
  * and gives `useRovingTabindex` the function that returns them.
  *
  * `onChange` runs after each of these changes: the slot's content; an item's
  * `hidden` or `disabled` attribute; and the definition of a slotted element
  * that is defined later. With `options.nested`, it also runs when an element is
- * added to or removed from the assigned elements' subtrees, when `hidden` or
+ * added to or removed from those elements' subtrees, when a `<slot>` in them
+ * passes other elements on, when `hidden` or
  * `disabled` changes on any element in them, and when an element in them is
  * defined later. A custom element name's definition is awaited at most once at a
  * time, and a wait keeps no element reachable.
@@ -56,7 +68,9 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
   }: SlottedItemsOptions<T> = {},
 ): () => readonly T[] {
   let items: readonly T[] = [];
-  let assigned: readonly Element[] = [];
+  // The elements that reach the slot and, with `nested`, the ones that a
+  // forwarded slot inside them passes on. Their subtrees have the items.
+  let roots: Element[] = [];
   // The names whose definition is awaited. A wait holds the name and not the
   // element, so an element that leaves the items isn't kept reachable when its
   // name is never defined.
@@ -72,13 +86,36 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
     }
   });
 
-  const getCandidates = () =>
-    nested
-      ? assigned.flatMap((element) => [
-          element,
-          ...element.querySelectorAll('*'),
-        ])
-      : assigned;
+  // Finds the roots again, and returns the elements that can be items, in the
+  // order in which the slot shows them.
+  const getCandidates = (): readonly Element[] => {
+    roots = slot.assignedElements({ flatten: true });
+
+    if (!nested) {
+      return roots;
+    }
+
+    const candidates: Element[] = [];
+
+    const add = (element: Element) => {
+      candidates.push(element);
+
+      for (const child of element.children) {
+        if (isForwardedSlot(child)) {
+          const passed = child.assignedElements({ flatten: true });
+          roots.push(...passed);
+          passed.forEach(add);
+        } else {
+          add(child);
+        }
+      }
+    };
+
+    // A copy, because `add` appends to the roots.
+    [...roots].forEach(add);
+
+    return candidates;
+  };
 
   const read = () => {
     const candidates = getCandidates();
@@ -87,7 +124,7 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
 
     observer.disconnect();
 
-    for (const element of nested ? assigned : items) {
+    for (const element of nested ? roots : items) {
       observer.observe(element, {
         attributeFilter: ['hidden', 'disabled'],
         childList: nested,
@@ -116,7 +153,6 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
 
   const readDefined = (name: string) => {
     awaited.delete(name);
-    assigned = slot.assignedElements();
 
     const named = getCandidates().filter(({ localName }) => localName === name);
 
@@ -131,10 +167,8 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
     }
   };
 
-  slot.addEventListener('slotchange', () => {
-    assigned = slot.assignedElements();
-    read();
-  });
+  // The `slotchange` of a forwarded slot inside the roots bubbles to here too.
+  slot.addEventListener('slotchange', read);
 
   return () => items;
 }

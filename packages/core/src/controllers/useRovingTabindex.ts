@@ -73,17 +73,47 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
  */
 export type RovingTabStopUpdate = () => void;
 
+/**
+ * `host`, and each element whose shadow tree holds the one before it: the
+ * page's own elements that wrap the host, from the innermost out.
+ */
+function getWrappers(host: Element): readonly Element[] {
+  const root = host.getRootNode();
+
+  return root instanceof ShadowRoot ? [host, ...getWrappers(root.host)] : [host];
+}
+
+/**
+ * The slot of a wrapper's shadow tree that passes `element` on to the host, the
+ * first of `wrappers`. It is `null` when that shadow root is closed.
+ */
+function getForwardedSlot(
+  element: Element,
+  wrappers: readonly Element[],
+): HTMLSlotElement | null {
+  const slot = element.assignedSlot;
+  const root = slot?.getRootNode();
+
+  return root instanceof ShadowRoot && wrappers.indexOf(root.host) > 0
+    ? slot
+    : null;
+}
+
 function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
   if (item.hasAttribute('disabled')) {
     return false;
   }
 
+  const wrappers = getWrappers(host);
+
   // The item and the elements between it and the host. A nested item's
-  // computed `display` isn't `none` when only an ancestor's is.
+  // computed `display` isn't `none` when only an ancestor's is. An item that a
+  // wrapper passes on isn't a descendant of the host, and the wrapper itself is
+  // around the host, so it doesn't count.
   for (
     let element: HTMLElement | null = item;
-    element && element !== host;
-    element = element.parentElement
+    element && !wrappers.includes(element);
+    element = getForwardedSlot(element, wrappers) ?? element.parentElement
   ) {
     // `hidden` is read first because it is never stale: an engine can keep the
     // former computed `display` in a subtree that isn't rendered. The computed
