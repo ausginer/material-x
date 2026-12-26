@@ -136,7 +136,9 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * `.mx-test-fixture *` does not match through a shadow boundary; and
  * `Document.getAnimations()` does not report them, so each shadow root has to
  * be asked directly. Infinite animations are skipped: `finish()` throws on
- * them, and they have no end state to settle to.
+ * them, and they have no end state to settle to. An animation on the timeline
+ * of a scroll is skipped too: it has no end in time, and `finish()` would take
+ * it off the scroll.
  *
  * In WebKit, an animation that ends by itself between two frames is
  * `finished` at once, while a computed style keeps the last frame's value
@@ -175,7 +177,8 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
       .filter(
         (animation) =>
           (animation.playState !== 'finished' || !settled.has(animation)) &&
-          animation.effect?.getComputedTiming().iterations !== Infinity,
+          animation.effect?.getComputedTiming().iterations !== Infinity &&
+          !(animation.timeline instanceof ScrollTimeline),
       );
 
     if (unsettled.length === 0) {

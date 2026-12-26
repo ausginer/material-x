@@ -43,24 +43,36 @@ export function useCarouselInteractiveItemCore(
  * Attaches an interactive carousel item's behavior to `box`, which the
  * carousel places, to `target`, the native element in it, and to the `.ripple`
  * element, all of which the component finds and passes. A press widens the item
- * in a carousel that arranges its items. The component disables `target` itself.
+ * in a carousel that arranges its items.
+ *
+ * `setDisabled` disables and enables `target`.
  */
 export function useCarouselInteractiveItemBehavior(
   host: CarouselInteractiveItemCore,
   box: HTMLElement,
   target: HTMLAnchorElement | HTMLButtonElement,
   ripple: HTMLElement,
+  setDisabled: (disabled: boolean) => void,
 ): void {
-  const part = useCarouselItemBehavior(host, box);
+  let isPressed = false;
+  let isTabStop = true;
 
-  part.setTabStop = (isTabStop) => {
-    // A disabled link has no `tabindex`, or it could take focus. The next
-    // choice of the tab stop, after the item is enabled, writes it.
+  // A disabled link has no `tabindex`, or it could take focus.
+  const writeTabIndex = () => {
     if (!host.disabled) {
       setAttribute(target, 'tabindex', isTabStop ? null : '-1');
     }
   };
-  part.hasVisibleFocus = () => target.matches(':focus-visible');
+
+  const report = useCarouselItemBehavior(
+    host,
+    box,
+    (value = true) => {
+      isTabStop = value;
+      writeTabIndex();
+    },
+    () => isPressed,
+  );
 
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
@@ -70,15 +82,25 @@ export function useCarouselInteractiveItemBehavior(
     host,
     target,
     () => host.disabled,
-    (isPressed) => part.onPress?.(isPressed),
+    (value) => {
+      isPressed = value;
+      report();
+    },
   );
+
   useAttributes(host, {
     disabled: via(Bool, (_, value) => {
       toggleState(internals(host), 'disabled', value);
+      setDisabled(value);
+      // An enabled link gets back the `tabindex` from before, and the tab stop
+      // can have moved since.
+      writeTabIndex();
 
       if (value) {
         press.end();
       }
+
+      report();
     }),
   });
 }

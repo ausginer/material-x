@@ -1,8 +1,9 @@
 /**
  * The shared settling: it reaches a transition whose target is the settled
  * element itself, which no shadow root's `getAnimations()` lists (#633), and
- * one that ended by itself between two frames (#909), and it returns when a
- * finished animation stays in the list.
+ * one that ended by itself between two frames (#909), it returns when a
+ * finished animation stays in the list, and it leaves an animation on a scroll's
+ * timeline on the scroll.
  */
 import { expect, it } from 'vitest';
 import '../src/list/list-button-item.ts';
@@ -128,4 +129,26 @@ it('should return when a finished animation stays in the list because of its for
   await settleAnimations(element);
 
   expect(element.getAnimations()).toEqual([animation]);
+});
+
+it('should leave an animation on a scroll timeline at the scroll position', async () => {
+  const scroller = document.createElement('div');
+  scroller.style.cssText = 'block-size: 100px; overflow: auto;';
+  const element = document.createElement('div');
+  element.style.cssText = 'block-size: 300px;';
+  scroller.append(element);
+  document.body.append(scroller);
+  element.animate(
+    { opacity: [0, 1] },
+    { fill: 'both', timeline: new ScrollTimeline({ source: scroller }) },
+  );
+  await nextFrame();
+
+  await settleAnimations(scroller);
+  const atStart = getComputedStyle(element).opacity;
+  scroller.scrollTop = 100;
+  await nextFrame();
+  await nextFrame();
+
+  expect([atStart, getComputedStyle(element).opacity]).toEqual(['0', '0.5']);
 });

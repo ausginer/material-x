@@ -1,13 +1,17 @@
 import type { ControlledElement } from '@ydinjs/core/element.js';
-import type { Held } from '../core/utils/useChildren.ts';
+import type { ChildContext } from '../core/utils/useChildContext.ts';
+import type { Children } from '../core/utils/useChildren.ts';
 
-/** An `mx-carousel-item` or one of its two interactive kinds. */
-export type CarouselItemHost = ControlledElement;
+/** The space between two items of a carousel that arranges them. */
+export const GAP = 8;
 
-/**
- * Where an item's box is, at each stop near the item, and the widths that its
- * content and its label need.
- */
+/** The custom state of an item whose box is held still against the scroll. */
+export const PINNED_STATE = 'carousel-pinned';
+
+/** The custom state of an item whose carousel's `layout` is `full-screen`. */
+export const FULL_SCREEN_STATE = 'carousel-full-screen';
+
+/** Where a carousel draws an item's box. */
 export type CarouselPlacement = Readonly<{
   /**
    * The places and widths of the box around the visible one, from the
@@ -15,55 +19,113 @@ export type CarouselPlacement = Readonly<{
    * motion how far the visible box is from there.
    */
   keyframes: Keyframe[];
-  /** The same at the present scroll position, by the CSS names. */
+  /**
+   * The same at the present scroll position, by the CSS names, and the widths
+   * that the item's content and its label need.
+   */
   style: Readonly<Record<string, string>>;
-  /** The carousel's scroll, or the document's timeline without a scroll. */
-  timeline: AnimationTimeline;
-  /** The width at which the item's content is laid out. */
-  largeWidth: number;
-  /** The width at which the label has faded out. */
-  smallWidth: number;
-  /** The width from which the label is opaque. */
-  mediumWidth: number;
+  /** The carousel's scroll, or `undefined` when the carousel doesn't scroll. */
+  timeline: ScrollTimeline | undefined;
+}>;
+
+/** What a carousel gives its item. */
+export type CarouselItemValues = {
+  /** The box's place in an arranged layout. Without it, the box fills its cell. */
+  placement: CarouselPlacement;
+  /** Whether the carousel's `layout` is `full-screen`. */
+  fullScreen: boolean;
+  /** Whether the item before this one is pressed. */
+  pressedBefore: boolean;
+  /** Whether the item after this one is pressed. */
+  pressedAfter: boolean;
+  /**
+   * Whether the item is its carousel's tab stop. Only an interactive item takes
+   * it, and one outside a carousel is in the tab order.
+   */
+  tabStop: boolean;
+};
+
+/** What a carousel asks of its item. */
+export type CarouselItemActions = Readonly<{
+  /** Whether the item is pressed. The item reports each change. */
+  isPressed: () => boolean;
+}>;
+
+/** A carousel's items. */
+export type CarouselItems = Children<CarouselItemValues, CarouselItemActions>;
+
+/**
+ * The items of the three kinds, which a carousel finds its own by. An item
+ * reports the changes of its press, its `hidden` and its `disabled`.
+ *
+ * @internal
+ */
+export const carouselItemContext: ChildContext<
+  CarouselItemValues,
+  CarouselItemActions
+> = new WeakMap();
+
+/** The items without `hidden`, which have a place. */
+export function getShown(items: CarouselItems): readonly ControlledElement[] {
+  return items.get().filter((item) => !item.hidden);
+}
+
+/**
+ * How far an item is from its place at the start of a motion, and how fast it
+ * moves then in a second, at one scroll position.
+ */
+export type Shift = Readonly<{
+  /** The scroll position, in stops. */
+  stop: number;
+  start: number;
+  width: number;
+  startSpeed: number;
+  widthSpeed: number;
 }>;
 
 /**
- * What a carousel reaches of its item. The carousel joins the item through it,
- * as `useChildren` does, and the item alone draws what it gets.
- *
- * @internal
+ * An item's part in a motion: its shift at some stops and between two, the
+ * first one first. Before the first and after the last, the item is out of
+ * view.
  */
-export type CarouselItemPart = Held & {
-  /** Places the item's box by the scroll position, or fills its cell. */
-  place: (placement: CarouselPlacement | null) => void;
-  /** Narrows the item's side that faces a pressed neighbour. */
-  yieldTo: (isBeforePressed: boolean, isAfterPressed: boolean) => void;
-  /**
-   * Takes `true` when the item's press starts and `false` when it ends. The
-   * carousel that holds the item sets it.
-   */
-  onPress?: ((isPressed: boolean) => void) | undefined;
-  /**
-   * Takes the item's native element in or out of the tab order. Only an
-   * interactive item has it. An item outside a carousel is in the tab order.
-   */
-  setTabStop?: (isTabStop: boolean) => void;
-  /** Whether the item's native element has visible focus. */
-  hasVisibleFocus?: () => boolean;
-};
+export type ItemShifts = readonly Shift[];
+
+/** The shift between two of `shifts`, or the nearest one's. */
+export function shiftAt(shifts: ItemShifts, stop: number): Shift {
+  const index = shifts.findIndex((shift) => shift.stop >= stop);
+
+  if (index <= 0) {
+    return shifts.at(index)!;
+  }
+
+  const from = shifts[index - 1]!;
+  const to = shifts[index]!;
+  const share = (stop - from.stop) / (to.stop - from.stop);
+  const mix = (a: number, b: number) => a + (b - a) * share;
+
+  return {
+    stop,
+    start: mix(from.start, to.start),
+    width: mix(from.width, to.width),
+    startSpeed: mix(from.startSpeed, to.startSpeed),
+    widthSpeed: mix(from.widthSpeed, to.widthSpeed),
+  };
+}
 
 /**
- * The items of this copy of the package, which a carousel finds its own by.
- *
- * @internal
+ * Returns a function that runs `callback` in a microtask, once for all its
+ * calls in one task.
  */
-export const carouselItems: WeakMap<Element, CarouselItemPart> = new WeakMap<
-  Element,
-  CarouselItemPart
->();
+export function oncePerTask(callback: () => void): () => void {
+  let isQueued = false;
 
-/** The custom state of an item whose box is held still against the scroll. */
-export const PINNED_STATE = 'carousel-pinned';
-
-/** The custom state of an item whose carousel's `layout` is `full-screen`. */
-export const FULL_SCREEN_STATE = 'carousel-full-screen';
+  return () => {
+    if (!isQueued) {
+      isQueued = true;
+      queueMicrotask(() => {
+        isQueued = false;
+        callback();
+      });
+    }
+  };
+}

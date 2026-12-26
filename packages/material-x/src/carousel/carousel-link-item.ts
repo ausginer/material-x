@@ -1,9 +1,7 @@
-import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -12,7 +10,6 @@ import {
   useLinkable,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './carousel-link-item.tpl.html' with { type: 'html' };
 import {
   type CarouselInteractiveItemCoreProperties,
@@ -54,25 +51,26 @@ const CarouselLinkItemConstructor: Composed<
  *
  * @csspart impl - Internal native anchor element, the item's visible box.
  *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the item is activated.
  */
-@withParts($ripple)
 export default class CarouselLinkItem extends CarouselLinkItemConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useCarouselInteractiveItemCore(this, template);
     const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
+    useLinkable(this, anchor);
     useCarouselInteractiveItemBehavior(
       this,
       root.querySelector<HTMLElement>('.place')!,
       anchor,
       root.querySelector<HTMLElement>('.ripple')!,
+      useDisableableLinkable(this, anchor),
     );
-    useLinkable(this, anchor);
-    const setLinkDisabled = useDisableableLinkable(this, anchor);
-    useAttributes(this, {
-      disabled: (_, value) => setLinkDisabled(value != null),
-    });
   }
 }
 

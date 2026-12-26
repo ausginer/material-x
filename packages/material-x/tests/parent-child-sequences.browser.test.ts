@@ -4,6 +4,8 @@ import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
 import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/list/list-item.ts';
@@ -185,6 +187,17 @@ const LINKS: readonly Link[] = [
       C: '<mx-chip-set><mx-filter-chip>C</mx-filter-chip></mx-chip-set>',
     },
     n: '<mx-filter-chip>N</mx-filter-chip>',
+    observe: tabIndexOf,
+    expected: expectedTabIndex,
+  },
+  {
+    name: 'the carousel and its items',
+    parents: {
+      A: '<mx-carousel><mx-carousel-button-item>X</mx-carousel-button-item><mx-carousel-button-item>A</mx-carousel-button-item></mx-carousel>',
+      B: '<mx-carousel><mx-carousel-button-item>B</mx-carousel-button-item></mx-carousel>',
+      C: '<mx-carousel><mx-carousel-button-item>C</mx-carousel-button-item></mx-carousel>',
+    },
+    n: '<mx-carousel-button-item>N</mx-carousel-button-item>',
     observe: tabIndexOf,
     expected: expectedTabIndex,
   },

@@ -1,26 +1,24 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { CarouselLike, CarouselLikeProps } from './carousel-like.ts';
 import template from './carousel.tpl.html' with { type: 'html' };
+import { createPressedNeighbors } from './createPressedNeighbors.ts';
 import { useArrangement } from './hooks/useArrangement.ts';
 import { useItemFocus } from './hooks/useItemFocus.ts';
-import { usePressedNeighbours } from './hooks/usePressedNeighbours.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import {
-  carouselItems,
-  type CarouselItemHost,
-  type CarouselItemPart,
-  FULL_SCREEN_STATE,
+  carouselItemContext,
+  type CarouselItems,
+  oncePerTask,
 } from './utils.ts';
 
 export type { CarouselLayout } from './carousel-like.ts';
@@ -79,65 +77,36 @@ export default class Carousel extends CarouselConstructor {
     const slot = root.querySelector('slot')!;
     const innards = internals(this);
 
-    const arrangement = useArrangement(this, slot);
-    const updateFocus = useItemFocus(this, arrangement.getStop);
+    // The items' changes in one task make one arrangement.
+    const updateItems = oncePerTask(() => {
+      arrangement.update(neighbors.update);
+      updateFocus();
+    });
 
-    const writeFullScreen = (item: CarouselItemHost, value: boolean) => {
-      toggleState(internals(item), FULL_SCREEN_STATE, value);
-    };
-
-    const neighbours = usePressedNeighbours(() => getItems());
-
-    const getItems = useChildren<CarouselItemPart>(this, slot, carouselItems, {
-      join: (item, part) => {
-        writeFullScreen(item, this.layout === 'full-screen');
-        neighbours.join(item, part);
-      },
-      leave(item, part) {
-        writeFullScreen(item, false);
-        neighbours.leave(item, part);
-        part.place(null);
-        part.setTabStop?.(true);
-      },
-      update(items) {
-        arrangement.update(items);
-        updateFocus(items);
-        neighbours.update();
+    const items: CarouselItems = useChildren(this, slot, carouselItemContext, {
+      update: updateItems,
+      change(item) {
+        if (!neighbors.followPress(item)) {
+          updateItems();
+        }
       },
     });
 
-    // The items' own attributes that change which of them are shown or take
-    // focus.
-    useMutationObserver(
-      this,
-      () => {
-        arrangement.update(getItems());
-        updateFocus(getItems());
-        neighbours.update();
-      },
-      {
-        attributeFilter: ['hidden', 'disabled'],
-        subtree: true,
-      },
-    );
+    const neighbors = createPressedNeighbors(items);
+    const arrangement = useArrangement(this, slot, items);
+    const updateFocus = useItemFocus(this, items, arrangement.getStop);
 
     // A layout or a greatest width changes neither which items are shown nor
     // which take focus, so the tab stop, whose choice forces style, stays.
-    const arrange = () => {
-      arrangement.update(getItems());
-    };
-
     useAttributes(this, {
       layout: (oldValue, newValue) => {
         switchState(innards, oldValue, newValue);
-
-        for (const item of getItems()) {
-          writeFullScreen(item, newValue === 'full-screen');
-        }
-
-        arrange();
+        items.give({ fullScreen: newValue === 'full-screen' });
+        arrangement.update();
       },
-      largemaxwidth: arrange,
+      largemaxwidth: () => {
+        arrangement.update();
+      },
     });
   }
 }

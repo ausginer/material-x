@@ -8,6 +8,8 @@ import '../../../src/button/switch-button.ts';
 import '../../../src/button/switch-icon-button.ts';
 import '../../../src/card/button-card.ts';
 import '../../../src/card/link-card.ts';
+import '../../../src/carousel/carousel-button-item.ts';
+import '../../../src/carousel/carousel-link-item.ts';
 import '../../../src/checkbox/checkbox.ts';
 import '../../../src/fab/fab.ts';
 import '../../../src/fab/link-fab.ts';
@@ -83,6 +85,8 @@ async function pressAndReadTargets(
 function create(tag: string, attributes: Record<string, string> = {}) {
   const element = document.createElement(tag);
   element.textContent = 'A';
+  // A carousel's item takes its block size from the carousel.
+  element.style.blockSize = '56px';
 
   for (const [name, value] of Object.entries(attributes)) {
     element.setAttribute(name, value);
@@ -101,6 +105,8 @@ describe('the ripple of each element with a .ripple in its template', () => {
     ['mx-switch-icon-button', {}],
     ['mx-button-card', {}],
     ['mx-link-card', { href: '#' }],
+    ['mx-carousel-button-item', {}],
+    ['mx-carousel-link-item', { href: '#' }],
     ['mx-checkbox', {}],
     ['mx-fab', {}],
     ['mx-link-fab', { href: '#' }],

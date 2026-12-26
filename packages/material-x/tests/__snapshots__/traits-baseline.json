@@ -73,6 +73,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -190,6 +191,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": true,
       "Indeterminable": false,
       "DividerLike": false,
@@ -304,6 +306,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -543,6 +546,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -694,6 +698,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -859,6 +864,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -991,6 +997,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1041,6 +1048,493 @@
           },
           {
             "key": "variant",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel",
+    "className": "Carousel",
+    "observedAttributes": [
+      "layout",
+      "largemaxwidth"
+    ],
+    "reflection": [
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "largemaxwidth",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": true,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Carousel"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Carousel",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "largemaxwidth",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:CarouselLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel-button-item",
+    "className": "CarouselButtonItem",
+    "observedAttributes": [
+      "disabled",
+      "hidden"
+    ],
+    "reflection": [
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CarouselButtonItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CarouselButtonItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel-item",
+    "className": "CarouselItem",
+    "observedAttributes": [
+      "hidden"
+    ],
+    "reflection": [
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CarouselItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CarouselItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel-link-item",
+    "className": "CarouselLinkItem",
+    "observedAttributes": [
+      "disabled",
+      "href",
+      "target",
+      "hidden"
+    ],
+    "reflection": [
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "href",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "target",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": true,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CarouselLinkItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CarouselLinkItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "href",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Linkable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "target",
             "kind": "get+set",
             "enumerable": false
           }
@@ -1190,6 +1684,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": true,
       "DividerLike": false,
@@ -1367,6 +1862,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1485,6 +1981,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1660,6 +2157,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1827,6 +2325,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1976,6 +2475,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": true,
@@ -2095,6 +2595,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2280,6 +2781,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2467,6 +2969,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2611,6 +3114,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2709,6 +3213,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2895,6 +3400,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3097,6 +3603,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3253,6 +3760,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3462,6 +3970,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3638,6 +4147,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3835,6 +4345,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4108,6 +4619,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4321,6 +4833,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4460,6 +4973,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4543,6 +5057,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4644,6 +5159,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4732,6 +5248,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4867,6 +5384,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4989,6 +5507,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5086,6 +5605,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5183,6 +5703,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5416,6 +5937,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5629,6 +6151,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5770,6 +6293,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5892,6 +6416,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6016,6 +6541,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6208,6 +6734,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6394,6 +6921,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6487,6 +7015,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6598,6 +7127,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6830,6 +7360,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7196,6 +7727,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7419,6 +7951,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7517,6 +8050,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7686,6 +8220,7 @@
       "SplitButtonLike": true,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7866,6 +8401,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8068,6 +8604,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8390,6 +8927,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8749,6 +9287,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8982,6 +9521,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9070,6 +9610,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9171,6 +9712,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9409,6 +9951,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9603,6 +10146,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9683,6 +10227,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,

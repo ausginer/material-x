@@ -8,6 +8,8 @@ import '../../../src/button/switch-button.ts';
 import '../../../src/button/switch-icon-button.ts';
 import '../../../src/card/button-card.ts';
 import '../../../src/card/link-card.ts';
+import '../../../src/carousel/carousel-button-item.ts';
+import '../../../src/carousel/carousel-link-item.ts';
 import '../../../src/chip/assist-chip.ts';
 import '../../../src/chip/filter-chip.ts';
 import '../../../src/chip/input-chip.ts';
@@ -34,6 +36,8 @@ const TAGS: readonly string[] = [
   'mx-switch-icon-button',
   'mx-button-card',
   'mx-link-card',
+  'mx-carousel-button-item',
+  'mx-carousel-link-item',
   'mx-assist-chip',
   'mx-suggestion-chip',
   'mx-filter-chip',

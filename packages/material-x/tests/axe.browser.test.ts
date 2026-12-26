@@ -80,6 +80,15 @@ function TABS_HTML(shown: number): string {
   return `<mx-tabs aria-label="Sections">${tabs}${panels}</mx-tabs>`;
 }
 
+/** Four items, of which a carousel in the fixture shows some. */
+function CAROUSEL_ITEMS(open: string): string {
+  const [tag] = open.split(' ');
+
+  return ['A', 'B', 'C', 'D']
+    .map((name) => `<${open}><span slot="label">${name}</span></${tag}>`)
+    .join('');
+}
+
 /** A rich tooltip's anchor, subhead, text and action. */
 const RICH_TOOLTIP_CONTENT =
   '<mx-button>Share</mx-button><span slot="subhead">Shared albums</span><span slot="supporting-text">Anyone with the link can add photos.</span><mx-button slot="action" color="text">Learn more</mx-button>';
@@ -625,6 +634,42 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       change(fixture) {
         fixture.querySelector('mx-bottom-sheet')!.show();
       },
+    },
+  ],
+  'mx-carousel': [
+    {
+      state: 'with button items',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-button-item')}</mx-carousel>`,
+    },
+    {
+      state: 'with plain items, a tab stop itself',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-item')}</mx-carousel>`,
+    },
+    {
+      state: 'full-screen',
+      html: `<mx-carousel aria-label="Places" layout="full-screen" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-button-item')}</mx-carousel>`,
+    },
+  ],
+  'mx-carousel-item': [
+    {
+      state: 'uncontained',
+      html: `<mx-carousel aria-label="Places" layout="uncontained" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-item')}</mx-carousel>`,
+    },
+  ],
+  'mx-carousel-button-item': [
+    {
+      state: 'disabled',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-button-item disabled')}</mx-carousel>`,
+    },
+  ],
+  'mx-carousel-link-item': [
+    {
+      state: 'enabled',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-link-item href="#x"')}</mx-carousel>`,
+    },
+    {
+      state: 'disabled',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-link-item href="#x" disabled')}</mx-carousel>`,
     },
   ],
   'mx-dialog': [

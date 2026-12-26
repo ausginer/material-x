@@ -22,6 +22,10 @@ Project status: early-stage / pre-release.
 - `mx-card`
 - `mx-link-card`
 - `mx-button-card`
+- `mx-carousel`
+- `mx-carousel-item`
+- `mx-carousel-button-item`
+- `mx-carousel-link-item`
 - `mx-checkbox`
 - `mx-assist-chip`
 - `mx-filter-chip`

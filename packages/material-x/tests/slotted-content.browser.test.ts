@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import '../src/button-group/connected-button-group.ts';
 import '../src/button/switch-button.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/list/list-item.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
@@ -101,6 +103,37 @@ describe.each(['mx-text-field', 'mx-multiline-text-field'] as const)(
     });
   },
 );
+
+describe('mx-carousel items', () => {
+  it.each(WAYS)('should be arranged when an item $when', async ({ run }) => {
+    const carousel = document.createElement('mx-carousel');
+    carousel.style.cssText = 'inline-size: 412px; block-size: 200px;';
+    const items = Array.from({ length: 3 }, () =>
+      document.createElement('mx-carousel-button-item'),
+    );
+    carousel.append(items[0]!, items[1]!);
+    await run(carousel, () => carousel.append(items[2]!));
+    await nextFrame();
+
+    for (const spring of carousel
+      .shadowRoot!.querySelector('slot')!
+      .getAnimations()) {
+      spring.finish();
+    }
+
+    await nextFrame();
+    await nextFrame();
+
+    expect(
+      items.map((item) =>
+        Math.round(
+          item.shadowRoot!.querySelector('.host')!.getBoundingClientRect()
+            .width,
+        ),
+      ),
+    ).toEqual([186, 122, 56]);
+  });
+});
 
 describe('mx-connected-button-group buttons', () => {
   function createButton(value: string): HTMLElement {

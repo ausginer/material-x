@@ -2,11 +2,8 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { useDisableable } from '@ydinjs/core/traits/disableable.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './carousel-button-item.tpl.html' with { type: 'html' };
 import {
   type CarouselInteractiveItemCoreProperties,
@@ -45,10 +42,14 @@ const CarouselButtonItemConstructor: Composed<
  *
  * @csspart impl - Internal native button element, the item's visible box.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the item is activated.
  */
-@withParts($ripple)
 export default class CarouselButtonItem extends CarouselButtonItemConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useCarouselInteractiveItemCore(this, template);
@@ -58,8 +59,10 @@ export default class CarouselButtonItem extends CarouselButtonItemConstructor {
       root.querySelector<HTMLElement>('.place')!,
       button,
       root.querySelector<HTMLElement>('.ripple')!,
+      (disabled) => {
+        button.disabled = disabled;
+      },
     );
-    useDisableable(this, button);
   }
 }
 

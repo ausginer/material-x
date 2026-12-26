@@ -7,6 +7,9 @@ import '../src/button/link-button.ts';
 import '../src/button/link-icon-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel-link-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/chip/assist-chip.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
@@ -27,6 +30,8 @@ import { TAB } from './focus-indicator.ts';
 type Family = Readonly<{ parent: string; child: string }>;
 
 const BUTTONS_AND_CHIPS: readonly Family[] = [
+  { parent: 'mx-carousel', child: 'mx-carousel-button-item' },
+  { parent: 'mx-carousel', child: 'mx-carousel-link-item' },
   { parent: 'mx-docked-toolbar', child: 'mx-button' },
   { parent: 'mx-docked-toolbar', child: 'mx-icon-button' },
   { parent: 'mx-docked-toolbar', child: 'mx-link-button' },

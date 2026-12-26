@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page } from 'vitest/browser';
 import '../../src/button/button.ts';
 import '../../src/card/card.ts';
+import '../../src/carousel/carousel-button-item.ts';
+import '../../src/carousel/carousel-item.ts';
+import '../../src/carousel/carousel-link-item.ts';
 import '../../src/fab/fab.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -298,6 +301,21 @@ const RESTING_CASES = [
     },
   },
   { name: 'filled mx-card', create: () => createCard(null) },
+  ...(
+    [
+      'mx-carousel-item',
+      'mx-carousel-button-item',
+      'mx-carousel-link-item',
+    ] as const
+  ).map((name) => ({
+    name,
+    create: () => {
+      const item = document.createElement(name);
+      item.setAttribute('href', '#');
+      item.style.blockSize = '80px';
+      return item;
+    },
+  })),
   {
     name: 'outlined mx-card',
     create: () => {

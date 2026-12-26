@@ -1,10 +1,13 @@
-/** The space between two items of a carousel that arranges them. */
-export const GAP = 8;
+import type { ControlledElement } from '@ydinjs/core/element.js';
+import { GAP } from './utils.ts';
 
 /** The layouts that take each item's width from the scroll position. */
 export type ArrangedLayout = 'multi-browse' | 'hero' | 'center-aligned-hero';
 
-export type Arrangement = Readonly<{
+/** An item's place at a stop, from the inline start of the room. */
+export type Place = Readonly<{ start: number; width: number }>;
+
+type Widths = Readonly<{
   /** How many items are large at a time. */
   largeCount: number;
   largeWidth: number;
@@ -14,20 +17,17 @@ export type Arrangement = Readonly<{
   leadingCount: number;
 }>;
 
-/** An item's place at a stop, from the inline start of the room. */
-export type Place = Readonly<{ start: number; width: number }>;
-
 /**
  * Fills `room` with the fewest large items that keep to `largeMaxWidth` and
  * the layout's smaller ones. With too few items for the layout,
  * `multi-browse` falls back to `hero`, and then all items are equally wide.
  */
-export function arrange(
+function measure(
   layout: ArrangedLayout,
   room: number,
   largeMaxWidth: number,
   count: number,
-): Arrangement {
+): Widths {
   const small = Math.min(56, Math.max(40, room * 0.15));
 
   if (layout === 'multi-browse') {
@@ -40,7 +40,7 @@ export function arrange(
     );
 
     if (largeCount + 2 > count) {
-      return arrange('hero', room, largeMaxWidth, count);
+      return measure('hero', room, largeMaxWidth, count);
     }
 
     // A whole pixel, because an engine can round the scroll position to one.
@@ -99,8 +99,8 @@ export function arrange(
  * index. An item that isn't shown stands past the end of the shown ones, one
  * gap away, so the gaps stay the same while it enters or leaves.
  */
-export function placeItems(
-  { largeCount, largeWidth, restWidths, leadingCount }: Arrangement,
+function placeItems(
+  { largeCount, largeWidth, restWidths, leadingCount }: Widths,
   count: number,
   stop: number,
 ): readonly Place[] {
@@ -123,24 +123,81 @@ export function placeItems(
   });
 }
 
-/** An item's place at a stop or between two, from its places at each stop. */
-export function placeBetween(
-  stops: ReadonlyArray<readonly Place[]>,
-  index: number,
-  stop: number,
-): Place {
-  const before = Math.floor(stop);
-  const share = stop - before;
-  const from = stops[before]![index]!;
+/** The places of a carousel's shown items at each of its stops. */
+export class Arrangement implements Widths {
+  readonly items: readonly ControlledElement[];
+  /** The width between the inline paddings. */
+  readonly room: number;
+  readonly largeCount: number;
+  readonly largeWidth: number;
+  readonly restWidths: readonly number[];
+  readonly leadingCount: number;
+  /** The scroll position of each stop is a multiple of it. */
+  readonly pitch: number;
+  /** The last stop. A carousel that doesn't scroll has one stop, 0. */
+  readonly lastStop: number;
+  /** How far from its own stop an item can be in view, in stops. */
+  readonly reach: number;
+  /** The room beside the large items. With it, the last stop ends the scroll. */
+  readonly endSpace: number;
+  readonly #stops: ReadonlyArray<readonly Place[]>;
 
-  if (share === 0) {
-    return from;
+  constructor(
+    layout: ArrangedLayout,
+    room: number,
+    largeMaxWidth: number,
+    items: readonly ControlledElement[],
+  ) {
+    const widths = measure(layout, room, largeMaxWidth, items.length);
+
+    this.items = items;
+    this.room = room;
+    this.largeCount = widths.largeCount;
+    this.largeWidth = widths.largeWidth;
+    this.restWidths = widths.restWidths;
+    this.leadingCount = widths.leadingCount;
+    this.pitch = this.largeWidth + GAP;
+    this.lastStop = items.length - this.largeCount;
+    this.reach = this.largeCount + this.restWidths.length;
+    this.endSpace = room - (this.largeCount * this.pitch - GAP);
+    this.#stops = Array.from({ length: this.lastStop + 1 }, (_, stop) =>
+      placeItems(widths, items.length, stop),
+    );
   }
 
-  const to = stops[before + 1]![index]!;
+  /** The stop at a scroll position, which can be between two stops. */
+  stopAt(position: number): number {
+    return Math.min(position / this.pitch, this.lastStop);
+  }
 
-  return {
-    start: from.start + (to.start - from.start) * share,
-    width: from.width + (to.width - from.width) * share,
-  };
+  /** The place of the item with that index at a stop or between two. */
+  placeAt(index: number, stop: number): Place {
+    const before = Math.floor(stop);
+    const share = stop - before;
+    const from = this.#stops[before]![index]!;
+
+    if (share === 0) {
+      return from;
+    }
+
+    const to = this.#stops[before + 1]![index]!;
+
+    return {
+      start: from.start + (to.start - from.start) * share,
+      width: from.width + (to.width - from.width) * share,
+    };
+  }
+
+  /** Whether the items of the two differ, or their numbers of each width do. */
+  differsFrom(other: Arrangement): boolean {
+    const old = new Set(other.items);
+
+    return (
+      other.items.length !== this.items.length ||
+      this.items.some((item) => !old.has(item)) ||
+      other.largeCount !== this.largeCount ||
+      other.restWidths.length !== this.restWidths.length ||
+      other.leadingCount !== this.leadingCount
+    );
+  }
 }

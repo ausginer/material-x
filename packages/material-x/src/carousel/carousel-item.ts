@@ -39,6 +39,8 @@ const CarouselItemConstructor: Composed<
  * `@container`.
  */
 export default class CarouselItem extends CarouselItemConstructor {
+  static override readonly observedAttributes: readonly string[] = ['hidden'];
+
   constructor() {
     super();
     const root = useCarouselItemCore(this, template);

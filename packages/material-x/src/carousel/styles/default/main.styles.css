@@ -107,6 +107,15 @@ slot {
   }
 }
 
+/* The private properties that the slot reads and its inline style declares, unset
+ * so that no ancestor's value reaches them (#217). */
+@layer {
+  :host {
+    --_cell-width: initial;
+    --_end-space: initial;
+  }
+}
+
 /* Forced colors would draw the transparent border. */
 @media (forced-colors: active) {
   :host {

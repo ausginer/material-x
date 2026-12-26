@@ -1,0 +1,224 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './carousel.stories';
+
+export const TAG = 'mx-carousel';
+export const ITEM_TAG = 'mx-carousel-item';
+export const BUTTON_ITEM_TAG = 'mx-carousel-button-item';
+export const LINK_ITEM_TAG = 'mx-carousel-link-item';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/carousel/carousel.js';
+import '@ydinjs/material-x/carousel/carousel-link-item.js';`;
+export const usageSnippet = `<mx-carousel aria-label="Places" style="block-size: 221px">
+  <mx-carousel-link-item href="/lisbon">
+    <img src="/lisbon.jpg" alt="" />
+    <span slot="label">Lisbon</span>
+  </mx-carousel-link-item>
+  <mx-carousel-link-item href="/porto">
+    <img src="/porto.jpg" alt="" />
+    <span slot="label">Porto</span>
+  </mx-carousel-link-item>
+  …
+</mx-carousel>`;
+export const showAllSnippet = `<h2 id="places">Places</h2>
+<mx-link-button color="text" href="/places">Show all</mx-link-button>
+<mx-carousel aria-labelledby="places" style="block-size: 221px">…</mx-carousel>`;
+export const stepSnippet = `function step(carousel, by) {
+  const items = [...carousel.children].filter((item) => !item.hidden);
+  const distance = Math.abs(items[1].offsetLeft - items[0].offsetLeft);
+  const first = Math.round(Math.abs(carousel.scrollLeft) / distance);
+  const next = Math.max(0, Math.min(first + by, items.length - 1));
+
+  items[next].scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest',
+    inline: 'start',
+  });
+}`;
+export const firstSnippet = `carousel.addEventListener('scrollend', () => {
+  const items = [...carousel.children].filter((item) => !item.hidden);
+  const distance = Math.abs(items[1].offsetLeft - items[0].offsetLeft);
+  const first = items[Math.round(Math.abs(carousel.scrollLeft) / distance)];
+});`;
+export const adaptiveSnippet = `.more {
+  display: none;
+}
+
+@container (inline-size > 150px) {
+  .more {
+    display: block;
+  }
+}`;
+export const uncontainedSnippet = `<mx-carousel
+  layout="uncontained"
+  aria-label="Photos"
+  style="block-size: 221px; scroll-snap-type: inline mandatory"
+>
+  <mx-carousel-item style="aspect-ratio: 16 / 9">…</mx-carousel-item>
+  <mx-carousel-item style="inline-size: 160px">…</mx-carousel-item>
+</mx-carousel>`;
+
+<Meta of={Stories} />
+
+# Carousel
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+- **The page gives the carousel its block size.** Its items fill it, less 8px above and below them.
+- **The page gives it a name,** with `aria-label` or with `aria-labelledby` that references a heading.
+
+## Items
+
+- **`mx-carousel-item`** isn't interactive.
+- **`mx-carousel-button-item`** is one button, and **`mx-carousel-link-item`** one link. Each gets wider while it is pressed, and its neighbors give way.
+
+<Canvas of={Stories.ItemKinds} />
+
+An item's default slot takes its visual, such as an image, and its `label` slot a short text. The visual is laid out at the width of a large item, and the item's box crops it at both sides, which gives a parallax as the carousel scrolls.
+
+Style what is in an item, and not the item: a `position`, a `transform` or another containing block on the item itself moves its box away from its place.
+
+## Layouts
+
+- Omitted, `layout` gives `multi-browse`: large items, a medium and a small one, for many items at once, such as photos.
+- `layout="hero"` gives large items and a small one, and `layout="center-aligned-hero"` large items between two small ones, for a few items that matter, such as featured films.
+- `layout="uncontained"` gives items of the widths that the page sets.
+- `layout="full-screen"` gives one item at a time, which fills the carousel and scrolls along the block axis.
+
+<Canvas of={Stories.Layouts} />
+
+The carousel shows as many large items as its width needs. `largemaxwidth` sets the greatest width of one, in CSS pixels: 200 without it in `multi-browse`, and 560 in the two hero layouts.
+
+<Canvas of={Stories.WideLayouts} />
+
+### Widths of the page's own
+
+In `uncontained`, give each item its width with `inline-size` or `aspect-ratio`. This layout comes to rest wherever the scroll ends. A `scroll-snap-type` on the carousel makes it rest at an item.
+
+<Source code={uncontainedSnippet} language="html" />
+
+<Canvas of={Stories.Uncontained} />
+
+## Labels
+
+A label fades out as its item gets small, and stays in the item's name. Each item's box is a size container, so a page's `@container` rule changes the label by the item's width.
+
+<Source code={adaptiveSnippet} language="css" />
+
+<Canvas of={Stories.AdaptiveLabel} />
+
+## Scrolling
+
+The carousel is a native scroll container. Scroll and follow it with the platform's own API: `scrollTo()`, an item's `scrollIntoView()`, `scroll` and `scrollend`.
+
+### Previous and next buttons
+
+The carousel draws no buttons and no scrollbar. Not everyone can swipe or use a wheel, so give the page buttons of its own, or a link to a page that shows every item.
+
+<Source code={stepSnippet} language="js" />
+
+<Canvas of={Stories.PreviousAndNextButtons} />
+
+### Show all
+
+<Source code={showAllSnippet} language="html" />
+
+<Canvas of={Stories.ShowAll} />
+
+### The first large item
+
+The scroll position is a multiple of the distance between two items' hosts, in every layout but `uncontained` and `full-screen`. The last large items share the last position.
+
+<Source code={firstSnippet} language="js" />
+
+### Long tasks
+
+The items follow the scroll on the page's main thread. While a long task of the page blocks it, the items stand still, and they go to their places when the task ends. Keep the page's tasks short while a carousel scrolls.
+
+## Changing the items
+
+When the page adds, removes, hides or shows an item, or changes `layout` or `largemaxwidth`, the other items move to their new places.
+
+<Canvas of={Stories.ChangingItems} />
+
+- **Change the items while the carousel is at rest** when you can, such as after `scrollend`. During a scroll, the browser can jump by an item.
+- **Before you remove the focused item,** move the focus to another one. The carousel doesn't move it, and the browser gives it to the page's body.
+
+## Playground
+
+<LinkTo kind="Carousel" story="Playground">
+  Playground
+</LinkTo>
+
+## Accessibility
+
+- **Roles:** the carousel is a list, and each item a list item, with the button or the link in it.
+- **Names:** name the carousel, and give each interactive item a label or a visual with an alternative text. An image beside a label that says the same has an empty `alt`.
+- **Keyboard:** the button and link items take one tab stop. ArrowLeft and ArrowRight move the focus between them, mirrored in right-to-left text, and stop at the ends. In `full-screen`, ArrowUp and ArrowDown do. Home and End reach the first and the last. The focused item is brought to the large width.
+- **Without an interactive item,** the carousel is a tab stop itself, and the browser's keys scroll it. A `tabindex` of the page's own replaces the carousel's.
+- **In Firefox,** the carousel is always a tab stop, before its items, as every scroll container is there.
+- **Reduced motion:** every item keeps the large width, without a parallax, and a change moves nothing.
+- **Forced colors:** each item has an edge.
+
+## Anatomy
+
+- `mx-carousel`: the scroll container, with a default slot for the items.
+- Each item:
+  - default slot: the visual;
+  - `label` slot: a short text at the bottom of the item;
+  - on `mx-carousel-button-item` and `mx-carousel-link-item`, the part `impl`: the native button or link, which is the item's visible box.
+
+## Theming
+
+Uses Material 3 Expressive carousel item tokens and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+<ApiTables tag={ITEM_TAG} />
+
+<ApiTables tag={BUTTON_ITEM_TAG} />
+
+<ApiTables tag={LINK_ITEM_TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/carousel/overview](https://m3.material.io/components/carousel/overview)
+- Not built:
+  - buttons for the previous and the next item, which the page adds;
+  - an item that opens to a full screen of its own.
+- Deltas:
+  - A plain item doesn't answer a press.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

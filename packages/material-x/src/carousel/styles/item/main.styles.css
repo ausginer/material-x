@@ -51,7 +51,7 @@
 
   /*
    * What moves the visible box beside the scroll: a press, which widens the
-   * item by 4px at each side while its neighbours give way, and a motion to a
+   * item by 4px at each side while its neighbors give way, and a motion to a
    * new place. `.place` reads neither, because Firefox doesn't redraw a box
    * whose keyframes read a value that another animation moves.
    */
@@ -68,7 +68,7 @@
   }
 }
 
-/* The animation of a new item takes effect at the next frame. */
+/* Its inline style has its present place, which its animation covers. */
 .place {
   position: absolute;
   inset-block: 0;
@@ -107,7 +107,7 @@
 
 /*
  * The visual keeps the large width, or the box's where that is greater, and is
- * centred, so the box crops both sides.
+ * centered, so the box crops both sides.
  */
 .content {
   position: absolute;

@@ -95,6 +95,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     dockedToolbar,
     floatingToolbar,
     bottomSheet,
+    carouselItem,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -148,6 +149,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/toolbar/styles/docked/tokens.ts'),
     import('../../src/toolbar/styles/floating/tokens.ts'),
     import('../../src/bottom-sheet/styles/tokens.ts'),
+    import('../../src/carousel/styles/item/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -226,6 +228,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'fab.extended.tonal.tertiary': fabExtended.extendedTokens[1]!,
     'fab.extended.tonal.primary': fabExtended.extendedTokens[5]!,
     'fab.extended.tonal.secondary': fabExtended.extendedTokens[6]!,
+    'carousel-item': carouselItem.itemTokens,
     'card.filled': card.defaultTokens,
     'card.elevated': elevatedCard.elevatedTokens,
     'card.outlined': outlinedCard.outlinedTokens,
