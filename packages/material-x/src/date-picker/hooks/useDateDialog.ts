@@ -1,253 +1,210 @@
 import { setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import type Button from '../../button/button.ts';
 import type IconButton from '../../button/icon-button.ts';
-import type TextField from '../../text-field/text-field.ts';
+import type { OpenDialogLayer } from '../../core/utils/useDialogLayer.ts';
 import {
   clampDate,
   createCalendarState,
   getMonth,
   getMonthIndex,
-  isBefore,
   isSameDate,
-  isSelectable,
   type CalendarState,
   type DateBounds,
 } from '../CalendarState.ts';
-import type { DatePickerMode } from '../date-dialog-like.ts';
+import type { DatePickerMode } from '../date-picker-like.ts';
+import { useDate } from './useDate.ts';
+import { useDateInput, type DateInputElements } from './useDateInput.ts';
+import { useLowLayout } from './useLowLayout.ts';
 import { useMonthGrid } from './useMonthGrid.ts';
 import { useScrollPool } from './useScrollPool.ts';
 import { useYearList } from './useYearList.ts';
 
-/** The first and the last date. A picker of one date has no last one. */
-export type DateSelection = readonly [
-  start: Temporal.PlainDate | null,
-  end: Temporal.PlainDate | null,
-];
-
-export type DateDialogOptions = Readonly<{
-  /** The block size of a month that scrolls vertically, for a range. */
-  rangeMonthSize?: number;
-  read(): DateSelection;
-  write(selection: DateSelection): void;
-}>;
-
-/** The selection and the day with the tab stop of a calendar of one date. */
-export type DateProgress = Pick<CalendarState, 'start' | 'cursor'>;
+export type DateDialogElements = DateInputElements &
+  Readonly<{
+    dialog: HTMLDialogElement;
+    /** The headline's two texts, of which one is drawn. */
+    empty: HTMLElement;
+    headline: HTMLElement;
+    /** The button that changes between the calendar and the text field. */
+    switcher: IconButton;
+    toolbar: HTMLElement;
+    yearButton: HTMLButtonElement;
+    monthLabel: HTMLElement;
+    previous: IconButton;
+    next: IconButton;
+    /** The scroll container of the months, and the elements that it shows. */
+    scroller: HTMLElement;
+    months: readonly HTMLElement[];
+    /** The scroll container of the years, and the elements that it shows. */
+    years: HTMLElement;
+    yearOptions: readonly HTMLElement[];
+    /** The view with the text field. */
+    inputs: HTMLElement;
+    cancelButton: Button;
+    confirmButton: Button;
+  }>;
 
 export type DateDialog = Readonly<{
-  readonly isOpen: boolean;
-  /** Opens the dialog, with a selection in progress if there is one. */
-  showModal(progress?: DateProgress): void;
-  close(): void;
-  /** Draws an open dialog again, after the page changed what it reads. */
+  /** The date that the user confirmed or the page set. */
+  getValue(): Temporal.PlainDate | null;
+  /** The page's write. In an open dialog, another day is also selected. */
+  setValue(value: Temporal.PlainDate | null): void;
+  /** Opens the dialog, unless it is open. */
+  showModal(): void;
+  /** Draws an open dialog again, after what bounds its dates has changed. */
   update(): void;
 }>;
 
-/** The dialog of each picker, for an element that has the picker in its tree. */
-export const dateDialogs: WeakMap<Element, DateDialog> = new WeakMap<
-  Element,
-  DateDialog
->();
-
 type View = 'calendar' | 'years' | 'input';
 
-/** The years' rows: 36px pills, 16px apart (`components/date-pickers`, specs-15). */
-const YEAR_ROW = 52;
-
-/** The behavior that the two dialogs share. `root` is the host's shadow root. */
+/**
+ * The dialog for one date: its value, the selection in progress of an open
+ * dialog, and its three views.
+ */
 export function useDateDialog(
   host: ControlledElement &
     DateBounds &
-    Readonly<{ mode: DatePickerMode | null }>,
-  root: ShadowRoot,
-  { rangeMonthSize, read, write }: DateDialogOptions,
+    Readonly<{
+      mode: DatePickerMode | null;
+      pickerlabel: string | null;
+      inputlabel: string | null;
+    }>,
+  {
+    dialog,
+    empty,
+    headline,
+    switcher,
+    toolbar,
+    yearButton,
+    monthLabel,
+    previous,
+    next,
+    scroller,
+    months,
+    years,
+    yearOptions,
+    inputs,
+    cancelButton,
+    confirmButton,
+    ...inputElements
+  }: DateDialogElements,
+  openLayer: OpenDialogLayer,
 ): DateDialog {
-  const isRange = rangeMonthSize != null;
-  const dialog = root.querySelector<HTMLDialogElement>('.host')!;
-  const empty = root.querySelector<HTMLElement>('.empty')!;
-  const headline = root.querySelector<HTMLElement>('.date')!;
-  const switcher = root.querySelector<IconButton>('.switch')!;
-  const calendar = root.querySelector<HTMLElement>('.calendar')!;
-  const scroller = root.querySelector<HTMLElement>('.months')!;
-  const months = [...root.querySelectorAll<HTMLElement>('.month')];
-  const years = root.querySelector<HTMLElement>('.years')!;
-  const inputs = root.querySelector<HTMLElement>('.inputs')!;
-  const fields = [...root.querySelectorAll<TextField>('mx-text-field')];
-  const hints = [...root.querySelectorAll<HTMLElement>('.hint')];
-  const errors = [...root.querySelectorAll<HTMLElement>('.error')];
-  const confirmButton = root.querySelector<Button>('.confirm')!;
-  // The toolbar of the picker of one date.
-  const toolbar = root.querySelector<HTMLElement>('.toolbar');
-  const yearButton = root.querySelector<HTMLButtonElement>('.menu-button');
-  const monthLabel = root.querySelector<HTMLElement>('.month-label');
-  const previous = root.querySelector<IconButton>('.previous');
-  const next = root.querySelector<IconButton>('.next');
-  const labelSlot = root.querySelector<HTMLSlotElement>('slot[name=label]')!;
-  // The range's one row of weekdays, over its months.
-  const names = [...root.querySelectorAll<HTMLElement>('.name')];
-
+  /** An opening makes it, and nothing reads it before the first. */
   let state: CalendarState;
   let view: View = 'calendar';
 
+  const readWindow = useLowLayout(host, dialog);
   const getState = () => state;
-  const canSelect = (date: Temporal.PlainDate) => isSelectable(host, date);
   const getFirstMonth = () => getMonth(state.first, state.locale);
-  const getMonthCount = () => getMonthIndex(state, state.last) + 1;
+  const getLastRow = () => getMonthIndex(state, state.last);
 
-  const grid = useMonthGrid(scroller, months, {
-    getState,
-    isSelectable: canSelect,
-    select(date) {
-      const { start, end } = state;
+  const drawHeader = () => {
+    empty.hidden = !!state.selected;
+    headline.hidden = !state.selected;
+    headline.textContent =
+      state.selected && state.locale.formatHeadline(state.selected);
+    confirmButton.disabled = view !== 'input' && !state.selected;
+  };
 
-      if (isRange && start && !end && !isBefore(date, start)) {
-        state.end = date;
-      } else {
-        state.start = date;
-        state.end = null;
-      }
-
-      state.cursor = date;
-      pool.update();
-      grid.focus(date);
-      drawHeader();
-    },
-    confirm: isRange ? undefined : () => commit(),
-    move(date) {
-      showDate(date, 'smooth');
-      grid.focus(date);
-    },
-    openYears: () => showView('years'),
-  });
-
-  const pool = useScrollPool(scroller, months, {
-    horizontal: !isRange,
-    rowSize: rangeMonthSize,
-    getCount: getMonthCount,
-    render(month, index) {
-      grid.render(month, getFirstMonth().add({ months: index }));
-
-      if (!isRange) {
-        month.inert = index !== pool.shown;
-      }
-    },
-    onShow(row, hadFocus) {
-      // The user scrolled the day with the tab stop away: the same day of the
-      // shown month takes the tab stop, and the focus if the day had it. In the
-      // range, that is once no element draws its month.
-      const cursorRow = getMonthIndex(state, state.cursor);
-
-      if (isRange ? !pool.has(cursorRow) : cursorRow !== row) {
-        const { day } = state.cursor.withCalendar(state.locale.calendar);
-        state.cursor = clampDate(
-          getFirstMonth()
-            .add({ months: row })
-            .with({ day })
-            .withCalendar('iso8601'),
-          state,
-        );
-        pool.update();
-
-        if (hadFocus) {
-          grid.focus(state.cursor);
-        }
-      } else {
-        pool.update();
-      }
-
-      drawToolbar();
-    },
-  });
-
-  const yearList = useYearList(
-    years,
-    [...years.querySelectorAll<HTMLElement>('.option')],
-    { columns: 3, rowSize: YEAR_ROW },
-    getState,
-    (year) => {
-      state.cursor = clampDate(
-        state.cursor
-          .withCalendar(state.locale.calendar)
-          .with({ year })
-          .withCalendar('iso8601'),
-        state,
-      );
-      showView('calendar');
-      grid.focus(state.cursor);
-    },
-  );
+  const drawSwitcher = () => {
+    setAttribute(
+      switcher,
+      'aria-label',
+      view === 'input' ? host.pickerlabel : host.inputlabel,
+    );
+  };
 
   const drawToolbar = () => {
-    if (!toolbar) {
-      return;
-    }
-
-    const { locale } = state;
     const isYears = view === 'years';
-    const row = pool.shown;
-    const month = getFirstMonth().add({ months: row });
-    const lastRow = getMonthCount() - 1;
+    const month = getFirstMonth().add({ months: pool.shown });
 
-    monthLabel!.textContent = locale.formatMonthYear(month);
-    yearButton!.setAttribute('aria-expanded', String(isYears));
+    monthLabel.textContent = state.locale.formatMonthYear(month);
+    yearButton.setAttribute('aria-expanded', String(isYears));
 
     for (const [button, step] of [
-      [previous!, -1],
-      [next!, 1],
+      [previous, -1],
+      [next, 1],
     ] as const) {
-      const isEnd = row + step < 0 || row + step > lastRow;
+      const row = pool.shown + step;
+      const isEnd = row < 0 || row > getLastRow();
 
       // A disabled button loses the focus, and the page would have it.
       if (isEnd && button.matches(':focus-within')) {
-        yearButton!.focus();
+        yearButton.focus();
       }
 
       button.hidden = isYears;
       button.disabled = isEnd;
       button.setAttribute(
         'aria-label',
-        locale.formatMonthYear(isEnd ? month : month.add({ months: step })),
+        state.locale.formatMonthYear(
+          isEnd ? month : month.add({ months: step }),
+        ),
       );
     }
   };
 
-  const drawHeader = () => {
-    const { locale, start, end } = state;
+  const grid = useMonthGrid(host, scroller, months, {
+    getState,
+    select(date) {
+      state.selected = date;
+      state.cursor = date;
+      pool.update();
+      grid.focus(date);
+      drawHeader();
+    },
+    confirm: () => commit(),
+    move(date) {
+      showDate(date, 'smooth');
+      grid.focus(date);
+    },
+    openYears() {
+      showView('years');
+      yearList.focus();
+    },
+  });
 
-    empty.hidden = !!start;
-    headline.hidden = !start;
-    headline.textContent =
-      start &&
-      (isRange
-        ? locale.formatRange(start, end ?? start)
-        : locale.formatHeadline(start));
-    confirmButton.disabled = view !== 'input' && (!start || (isRange && !end));
-  };
+  const pool = useScrollPool(host, scroller, months, {
+    horizontal: true,
+    getCount: () => getLastRow() + 1,
+    render(month, index) {
+      grid.render(month, getFirstMonth().add({ months: index }));
+      month.inert = index !== pool.shown;
+    },
+    onShow(row, hadFocus) {
+      // The user scrolled to another month: its same day takes the tab stop,
+      // and the focus if the day had it.
+      const isScrolledAway = getMonthIndex(state, state.cursor) !== row;
 
-  /** Scrolls to `date`, which takes the tab stop. */
+      if (isScrolledAway) {
+        state.cursor = clampDate(
+          getFirstMonth()
+            .add({ months: row })
+            .with({ day: state.cursor.withCalendar(state.locale.calendar).day })
+            .withCalendar('iso8601'),
+          state,
+        );
+      }
+
+      pool.update();
+
+      if (isScrolledAway && hadFocus) {
+        grid.focus(state.cursor);
+      }
+
+      drawToolbar();
+    },
+  });
+
+  /** Scrolls to the month of `date`, which takes the tab stop. */
   const showDate = (date: Temporal.PlainDate, behavior: ScrollBehavior) => {
     const row = getMonthIndex(state, date);
+
     state.cursor = date;
-
-    if (isRange) {
-      // A month that is wholly in view stays where it is.
-      const top = row * rangeMonthSize - scroller.scrollTop;
-
-      if (
-        behavior === 'smooth' &&
-        pool.has(row) &&
-        top >= 0 &&
-        top + rangeMonthSize <= scroller.clientHeight
-      ) {
-        pool.update();
-        return;
-      }
-    }
-
-    // A smooth scroll draws the months beside the shown one alone.
+    // A smooth scroll draws only the months beside the shown one.
     pool.scrollTo(
       row,
       behavior === 'smooth' && pool.has(row) ? 'smooth' : 'instant',
@@ -255,238 +212,192 @@ export function useDateDialog(
     pool.update();
   };
 
-  const showErrors = (index: number | null) => {
-    fields.forEach((field, position) => {
-      const isWrong = position === index;
-      field.error = isWrong;
-      hints[position]!.hidden = isWrong;
-      errors[position]!.hidden = !isWrong;
-      // One slot takes the page's text, so the wrong field has it.
-      setAttribute(
-        errors[position]!.querySelector('slot')!,
-        'name',
-        isWrong || index === null ? 'error' : 'other-error',
-      );
-    });
-  };
+  const yearList = useYearList(host, years, yearOptions, getState, (year) => {
+    state.cursor = clampDate(
+      state.cursor
+        .withCalendar(state.locale.calendar)
+        .with({ year })
+        .withCalendar('iso8601'),
+      state,
+    );
+    showView('calendar');
+    grid.focus(state.cursor);
+  });
 
-  const drawFields = () => {
-    const { locale, start, end } = state;
-
-    fields.forEach((field, index) => {
-      const date = index === 0 ? start : end;
-      field.value = date ? locale.formatField(date) : '';
-    });
-    hints.forEach((hint) => {
-      hint.textContent = locale.hint;
-    });
-
-    if (!isRange) {
-      // The label is in the header, so the field takes its text.
-      root.querySelector('.field-label')!.textContent = labelSlot
-        .assignedNodes()
-        .map(({ textContent }) => textContent)
-        .join(' ')
-        .trim();
-    }
-  };
-
-  /** The date of each field that can be selected, or `null`. */
-  const readFields = (): ReadonlyArray<Temporal.PlainDate | null> => {
-    const dates = fields.map(({ value }) => {
-      const date = state.locale.parse(value ?? '');
-
-      return date && canSelect(date) ? date : null;
-    });
-    const [start, end] = dates;
-
-    return isRange && start && end && isBefore(end, start)
-      ? [start, null]
-      : dates;
-  };
+  const input = useDateInput(host, inputElements, {
+    getState,
+    select(date) {
+      state.selected = date;
+      drawHeader();
+    },
+    confirm: () => commit(),
+  });
 
   const showView = (value: View) => {
     view = value;
-    names.forEach((name, index) => {
-      name.textContent = state.locale.weekdays[index]!.narrow;
-    });
-    calendar.hidden = value !== 'calendar';
+    scroller.hidden = value !== 'calendar';
     years.hidden = value !== 'years';
     inputs.hidden = value !== 'input';
+    toolbar.hidden = value === 'input';
     dialog.classList.toggle('input', value === 'input');
-
-    if (toolbar) {
-      toolbar.hidden = value === 'input';
-    }
-
-    switcher.classList.toggle('to-calendar', value === 'input');
-    setAttribute(
-      switcher,
-      'aria-label',
-      host.getAttribute(value === 'input' ? 'pickerlabel' : 'inputlabel'),
-    );
 
     if (value === 'calendar') {
       showDate(state.cursor, 'instant');
     } else if (value === 'years') {
-      yearList.open(state.locale.yearField);
+      yearList.show();
     } else {
-      showErrors(null);
-      drawFields();
+      input.show();
     }
 
     drawHeader();
+    drawSwitcher();
     drawToolbar();
   };
 
   const commit = () => {
     if (view === 'input') {
-      const wrong = readFields().indexOf(null);
+      state.selected = input.read();
 
-      if (wrong !== -1) {
-        showErrors(wrong);
-        fields[wrong]!.focus();
+      if (!state.selected) {
+        drawHeader();
+        input.fail();
         return;
       }
-    } else if (confirmButton.disabled) {
-      return;
     }
 
-    const { start, end } = state;
-    const [oldStart, oldEnd] = read();
-    write([start, end]);
-
-    if (!isSameDate(oldStart, start) || !isSameDate(oldEnd, end)) {
+    if (date.set(state.selected)) {
       host.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
     dialog.close();
   };
 
-  previous?.addEventListener('click', () => {
+  /**
+   * Makes the state of an open dialog again, with this selection and this day
+   * with the tab stop. A view that shows the same days as before stays as it
+   * is, also in a scroll.
+   */
+  const refresh = (
+    selected: Temporal.PlainDate | null,
+    cursor: Temporal.PlainDate,
+  ) => {
+    // The state before this change.
+    const old = state;
+    const hadDayFocus = scroller.matches(':focus-within');
+    const hadYearFocus = years.matches(':focus-within');
+
+    state = createCalendarState(host, selected, cursor);
+
+    if (old.locale !== state.locale) {
+      input.translate(old.locale);
+    }
+
+    if (
+      old.locale !== state.locale ||
+      !isSameDate(old.first, state.first) ||
+      !isSameDate(old.last, state.last) ||
+      !isSameDate(old.cursor, state.cursor)
+    ) {
+      if (view === 'calendar') {
+        showDate(state.cursor, 'instant');
+      } else if (view === 'years') {
+        yearList.show();
+      }
+    } else if (view === 'calendar') {
+      pool.update();
+    }
+
+    // The days and the years may have moved to other elements.
+    if (hadDayFocus) {
+      grid.focus(state.cursor);
+    } else if (hadYearFocus) {
+      yearList.focus();
+    }
+
+    drawHeader();
+    drawToolbar();
+  };
+
+  const update = () => {
+    if (dialog.open) {
+      refresh(state.selected, state.cursor);
+    }
+  };
+
+  const replace = () => {
+    if (dialog.open) {
+      refresh(date.get(), date.get() ?? state.cursor);
+
+      if (view === 'input') {
+        input.show();
+      }
+    }
+  };
+
+  const date = useDate(host, replace);
+
+  previous.addEventListener('click', () => {
     pool.scrollTo(pool.shown - 1, 'smooth');
   });
-  next?.addEventListener('click', () => {
+  next.addEventListener('click', () => {
     pool.scrollTo(pool.shown + 1, 'smooth');
   });
-  yearButton?.addEventListener('click', () => {
-    showView(view === 'years' ? 'calendar' : 'years');
+  yearButton.addEventListener('click', () => {
+    if (view === 'years') {
+      showView('calendar');
+    } else {
+      showView('years');
+      yearList.focus();
+    }
   });
   switcher.addEventListener('click', () => {
     if (view === 'input') {
-      state.cursor = clampDate(state.start ?? state.cursor, state);
+      state.cursor = clampDate(state.selected ?? state.cursor, state);
       showView('calendar');
     } else {
       showView('input');
-      fields[0]!.focus();
+      input.focus();
     }
   });
   confirmButton.addEventListener('click', commit);
-  root.querySelector('.cancel')!.addEventListener('click', () => {
+  cancelButton.addEventListener('click', () => {
     dialog.requestClose();
   });
-  root.querySelector('.close')?.addEventListener('click', () => {
-    dialog.requestClose();
-  });
-
-  inputs.addEventListener('input', (event) => {
-    // The page hears no date that isn't confirmed.
-    event.stopPropagation();
-    [state.start = null, state.end = null] = readFields();
-    showErrors(null);
-    drawHeader();
-  });
-  inputs.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-      commit();
-    }
-  });
-
-  // A dialog's `cancel` and `close` don't bubble and aren't composed, so the
-  // host fires its own. The page prevents the host's `cancel`.
-  dialog.addEventListener('cancel', (event) => {
-    if (
-      !host.dispatchEvent(new Event('cancel', { cancelable: event.cancelable }))
-    ) {
-      event.preventDefault();
-    }
-  });
-  dialog.addEventListener('close', () => {
-    host.dispatchEvent(new Event('close'));
-  });
-
-  const update = () => {
-    if (!dialog.open) {
-      return;
-    }
-
-    const { start, end, cursor } = state;
-    const typed = fields.map(({ value }) => value ?? '');
-    const dates = typed.map((text) => state.locale.parse(text));
-    state = createCalendarState(host, start, end);
-    state.cursor = clampDate(cursor, state);
-    const hadFocus = scroller.matches(':focus-within');
-    showView(view);
-
-    // The days may have moved to other cells.
-    if (hadFocus) {
-      grid.focus(state.cursor);
-    }
-
-    if (view === 'input') {
-      // A text that isn't a date stays as it was typed.
-      fields.forEach((field, index) => {
-        const date = dates[index];
-        field.value = date ? state.locale.formatField(date) : typed[index]!;
-      });
-    }
-  };
-
-  const updateLabel = () => {
-    setAttribute(
-      switcher,
-      'aria-label',
-      host.getAttribute(view === 'input' ? 'pickerlabel' : 'inputlabel'),
-    );
-  };
 
   useAttributes(host, {
     min: update,
     max: update,
-    inputlabel: updateLabel,
-    pickerlabel: updateLabel,
+    lang: update,
+    pickerlabel: drawSwitcher,
+    inputlabel: drawSwitcher,
   });
-  useMutationObserver(host, update, { attributeFilter: ['lang'] });
 
-  const result: DateDialog = {
-    get isOpen() {
-      return dialog.open;
+  return {
+    getValue: () => date.get(),
+    setValue(value) {
+      if (date.set(value)) {
+        replace();
+      }
     },
-    showModal(progress) {
+    showModal() {
       if (dialog.open) {
         return;
       }
 
-      const [start, end] = read();
-      state = createCalendarState(host, progress ? progress.start : start, end);
+      // It throws while another popover opens or closes. A dialog whose closing
+      // is still drawn then keeps what it shows.
+      openLayer(true);
+      state = createCalendarState(host, date.get());
+      readWindow();
 
-      if (progress) {
-        state.cursor = clampDate(progress.cursor, state);
-      }
-
-      dialog.showModal();
-      showView(host.mode === 'input' ? 'input' : 'calendar');
-
-      if (view === 'input') {
-        fields[0]!.focus();
+      if (host.mode === 'input') {
+        showView('input');
+        input.focus();
       } else {
+        showView('calendar');
         grid.focus(state.cursor);
       }
     },
-    close: () => dialog.close(),
     update,
   };
-  dateDialogs.set(host, result);
-
-  return result;
 }

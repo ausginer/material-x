@@ -128,17 +128,9 @@
       "types": "./chip/suggestion-chip.d.ts",
       "default": "./chip/suggestion-chip.js"
     },
-    "./date-picker/date-picker.js": {
-      "types": "./date-picker/date-picker.d.ts",
-      "default": "./date-picker/date-picker.js"
-    },
     "./date-picker/modal-date-picker.js": {
       "types": "./date-picker/modal-date-picker.d.ts",
       "default": "./date-picker/modal-date-picker.js"
-    },
-    "./date-picker/modal-date-range-picker.js": {
-      "types": "./date-picker/modal-date-range-picker.d.ts",
-      "default": "./date-picker/modal-date-range-picker.js"
     },
     "./dialog/dialog.js": {
       "types": "./dialog/dialog.d.ts",

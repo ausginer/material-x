@@ -110,21 +110,11 @@ import type {
   SuggestionChipProperties,
 } from './chip/suggestion-chip.ts';
 import type SuggestionChip from './chip/suggestion-chip.ts';
-import type DatePicker from './date-picker/date-picker.ts';
-import type {
-  DatePickerEvents,
-  DatePickerProperties,
-} from './date-picker/date-picker.ts';
 import type ModalDatePicker from './date-picker/modal-date-picker.ts';
 import type {
   ModalDatePickerEvents,
   ModalDatePickerProperties,
 } from './date-picker/modal-date-picker.ts';
-import type ModalDateRangePicker from './date-picker/modal-date-range-picker.ts';
-import type {
-  ModalDateRangePickerEvents,
-  ModalDateRangePickerProperties,
-} from './date-picker/modal-date-range-picker.ts';
 import type Dialog from './dialog/dialog.ts';
 import type { DialogEvents, DialogProperties } from './dialog/dialog.ts';
 import type Divider from './divider/divider.ts';
@@ -451,20 +441,10 @@ type ButtonCardJSX = JSXWrapper<
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
-type DatePickerJSX = JSXWrapper<
-  DatePicker,
-  DatePickerProperties,
-  DatePickerEvents
->;
 type ModalDatePickerJSX = JSXWrapper<
   ModalDatePicker,
   ModalDatePickerProperties,
   ModalDatePickerEvents
->;
-type ModalDateRangePickerJSX = JSXWrapper<
-  ModalDateRangePicker,
-  ModalDateRangePickerProperties,
-  ModalDateRangePickerEvents
 >;
 
 type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
@@ -592,9 +572,7 @@ declare module 'react' {
       'mx-filter-chip': FilterChipJSX;
       'mx-input-chip': InputChipJSX;
       'mx-suggestion-chip': SuggestionChipJSX;
-      'mx-date-picker': DatePickerJSX;
       'mx-modal-date-picker': ModalDatePickerJSX;
-      'mx-modal-date-range-picker': ModalDateRangePickerJSX;
       'mx-dialog': DialogJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;

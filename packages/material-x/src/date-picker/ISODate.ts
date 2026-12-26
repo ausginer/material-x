@@ -1,5 +1,8 @@
 import type { ConverterOf } from '@ydinjs/core/attribute.js';
 
+/** What a page writes to a property that holds a date. */
+export type DateInput = Temporal.PlainDate | string | null;
+
 /** The same day in the ISO calendar, which every date that a picker gives has. */
 export function toISO(date: Temporal.PlainDate): Temporal.PlainDate {
   return date.withCalendar('iso8601');
@@ -23,3 +26,14 @@ export const ISODate: ConverterOf<Temporal.PlainDate> = {
   },
   to: (value) => (value ? toISO(value).toString() : null),
 };
+
+/** The date that a page wrote to a property, as a date or as its ISO text. */
+export function readDateInput(
+  value: DateInput | undefined,
+): Temporal.PlainDate | null {
+  if (typeof value === 'string') {
+    return ISODate.from(value);
+  }
+
+  return value ? toISO(value) : null;
+}

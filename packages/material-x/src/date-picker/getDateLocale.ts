@@ -8,8 +8,7 @@ export type DateLocale = Readonly<{
   firstDay: number;
   /** The field's format, such as `MM/DD/YYYY`. */
   hint: string;
-  /** The language's words for a month and a year, which name the lists. */
-  monthField: string;
+  /** The language's word for a year, which names the list of years. */
   yearField: string;
   /** The names of the days of the week, from the first. */
   weekdays: ReadonlyArray<Readonly<{ narrow: string; long: string }>>;
@@ -21,9 +20,6 @@ export type DateLocale = Readonly<{
   formatNumber(value: number): string;
   formatFullDate(date: Temporal.PlainDate): string;
   formatHeadline(date: Temporal.PlainDate): string;
-  formatRange(start: Temporal.PlainDate, end: Temporal.PlainDate): string;
-  formatMonth(date: Temporal.PlainDate): string;
-  formatShortMonth(date: Temporal.PlainDate): string;
   formatMonthYear(date: Temporal.PlainDate): string;
 }>;
 
@@ -89,25 +85,6 @@ function readDate(
   }
 }
 
-/** The language of the nearest `lang` attribute, across shadow roots. */
-export function getLanguage(host: Element): string | undefined {
-  let element: Element | undefined = host;
-
-  while (element) {
-    const language = element.getAttribute('lang');
-
-    if (language !== null) {
-      return language || undefined;
-    }
-
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const { host: shadowHost } = element.getRootNode() as Partial<ShadowRoot>;
-    element = element.parentElement ?? shadowHost;
-  }
-
-  return undefined;
-}
-
 function createDateLocale(language?: string): DateLocale {
   const create = (options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(language, options);
@@ -115,9 +92,6 @@ function createDateLocale(language?: string): DateLocale {
   const { locale, calendar, numberingSystem } = field.resolvedOptions();
   const full = create({ dateStyle: 'full' });
   const headline = create({ weekday: 'short', month: 'short', day: 'numeric' });
-  const range = create({ month: 'short', day: 'numeric' });
-  const month = create({ month: 'long' });
-  const shortMonth = create({ month: 'short' });
   const monthYear = create({ month: 'long', year: 'numeric' });
   const number = new Intl.NumberFormat(locale, {
     numberingSystem,
@@ -163,7 +137,6 @@ function createDateLocale(language?: string): DateLocale {
     calendar,
     firstDay,
     hint,
-    monthField: names.of('month')!,
     yearField: names.of('year')!,
     weekdays: Array.from({ length: 7 }, (_, index) => {
       const day = monday.add({ days: firstDay - 1 + index });
@@ -207,9 +180,6 @@ function createDateLocale(language?: string): DateLocale {
     formatNumber: (value) => number.format(value),
     formatFullDate: (date) => full.format(toISO(date)),
     formatHeadline: (date) => headline.format(toISO(date)),
-    formatRange: (start, end) => range.formatRange(toISO(start), toISO(end)),
-    formatMonth: (date) => month.format(toISO(date)),
-    formatShortMonth: (date) => shortMonth.format(toISO(date)),
     formatMonthYear: (date) => monthYear.format(toISO(date)),
   };
 }

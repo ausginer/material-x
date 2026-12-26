@@ -1,34 +1,43 @@
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
-import { ISODate, toISO } from '../ISODate.ts';
+import { isSameDate } from '../CalendarState.ts';
+import { ISODate } from '../ISODate.ts';
 
 /** A date that the user and the page change. */
 export type DateCell = Readonly<{
   get(): Temporal.PlainDate | null;
-  /** Sets the date, which the attribute then no longer changes. */
-  set(date: Temporal.PlainDate | null): void;
-  /** Takes the attribute's date again. */
-  reset(): void;
+  /**
+   * Sets the date, which the attribute then no longer changes. Returns whether
+   * it is another day.
+   */
+  set(date: Temporal.PlainDate | null): boolean;
 }>;
 
 /**
- * Holds a date whose initial value is the attribute `name`. It follows the
- * attribute until the user or a script sets it. `onChange` runs after each
- * change that the attribute makes.
+ * Holds the date whose initial value is the attribute `value`. It follows the
+ * attribute until the user or a script sets it. `onChange` runs after the
+ * attribute has changed it to another day.
  */
 export function useDate(
   host: ControlledElement,
-  name: string,
-  onChange?: () => void,
+  onChange: () => void,
 ): DateCell {
   let date: Temporal.PlainDate | null = null;
   let isDirty = false;
 
+  const write = (value: Temporal.PlainDate | null) => {
+    if (isSameDate(date, value)) {
+      return false;
+    }
+
+    date = value;
+    return true;
+  };
+
   useAttributes(host, {
-    [name]: via(ISODate, (_, value) => {
-      if (!isDirty) {
-        date = value;
-        onChange?.();
+    value: via(ISODate, (_, value) => {
+      if (!isDirty && write(value)) {
+        onChange();
       }
     }),
   });
@@ -36,12 +45,8 @@ export function useDate(
   return {
     get: () => date,
     set(value) {
-      date = value && toISO(value);
       isDirty = true;
-    },
-    reset() {
-      date = ISODate.from(host.getAttribute(name));
-      isDirty = false;
+      return write(value);
     },
   };
 }

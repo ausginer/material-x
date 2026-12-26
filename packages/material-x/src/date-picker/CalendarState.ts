@@ -1,23 +1,8 @@
-import type { DateRule } from './date-picker-like.ts';
-import {
-  getDateLocale,
-  getLanguage,
-  type DateLocale,
-} from './getDateLocale.ts';
+import { getDateLocale, type DateLocale } from './getDateLocale.ts';
+import { getLanguage } from './getLanguage.ts';
 
-/** What an open calendar draws. Every date has the ISO calendar. */
-export type CalendarState = {
-  locale: DateLocale;
-  today: Temporal.PlainDate;
-  /** The first and the last day that the calendar reaches. */
-  first: Temporal.PlainDate;
-  last: Temporal.PlainDate;
-  /** The selection in progress. A picker of one date has no `end`. */
-  start: Temporal.PlainDate | null;
-  end: Temporal.PlainDate | null;
-  /** The day with the tab stop. */
-  cursor: Temporal.PlainDate;
-};
+/** Whether a page's rule disables a date. */
+export type DateRule = (date: Temporal.PlainDate) => boolean;
 
 /** The parts of a picker that bound its dates. */
 export type DateBounds = Readonly<{
@@ -26,6 +11,19 @@ export type DateBounds = Readonly<{
   isDateDisabled: DateRule | null;
 }>;
 
+/** What an open calendar draws. Every date has the ISO calendar. */
+export type CalendarState = {
+  readonly locale: DateLocale;
+  readonly today: Temporal.PlainDate;
+  /** The first and the last day that the calendar reaches. */
+  readonly first: Temporal.PlainDate;
+  readonly last: Temporal.PlainDate;
+  /** The selection in progress. */
+  selected: Temporal.PlainDate | null;
+  /** The day with the tab stop. */
+  cursor: Temporal.PlainDate;
+};
+
 export function isSameDate(
   a: Temporal.PlainDate | null,
   b: Temporal.PlainDate | null,
@@ -33,10 +31,7 @@ export function isSameDate(
   return a && b ? a.equals(b) : a === b;
 }
 
-export function isBefore(
-  a: Temporal.PlainDate,
-  b: Temporal.PlainDate,
-): boolean {
+function isBefore(a: Temporal.PlainDate, b: Temporal.PlainDate): boolean {
   return Temporal.PlainDate.compare(a, b) < 0;
 }
 
@@ -81,24 +76,25 @@ export function getMonthIndex(
   }).months;
 }
 
-/** The state of a calendar that opens now, with a selection. */
+/**
+ * The state of a calendar as of now. `cursor` is the day that takes the tab
+ * stop, or the nearest one that the calendar reaches.
+ */
 export function createCalendarState(
   host: DateBounds & Element,
-  start: Temporal.PlainDate | null,
-  end: Temporal.PlainDate | null,
+  selected: Temporal.PlainDate | null,
+  cursor?: Temporal.PlainDate,
 ): CalendarState {
   const today = Temporal.Now.plainDateISO();
   let first = host.min ?? Temporal.PlainDate.from('1900-01-01');
   let last = host.max ?? Temporal.PlainDate.from('2100-12-31');
 
-  for (const date of [start, end]) {
-    if (date && isBefore(date, first)) {
-      first = date;
-    }
+  if (selected && isBefore(selected, first)) {
+    first = selected;
+  }
 
-    if (date && isBefore(last, date)) {
-      last = date;
-    }
+  if (selected && isBefore(last, selected)) {
+    last = selected;
   }
 
   return {
@@ -106,8 +102,7 @@ export function createCalendarState(
     today,
     first,
     last,
-    start,
-    end,
-    cursor: clampDate(start ?? today, { first, last }),
+    selected,
+    cursor: clampDate(cursor ?? selected ?? today, { first, last }),
   };
 }

@@ -1,3 +1,5 @@
+import type { ControlledElement } from '@ydinjs/core/element.js';
+
 export type ScrollPoolOptions = Readonly<{
   /** Whether the rows are columns, each as wide as the scroll container. */
   horizontal?: boolean;
@@ -44,6 +46,7 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
  * container would snap to a row before it.
  */
 export function useScrollPool(
+  host: ControlledElement,
   scroller: HTMLElement,
   items: readonly HTMLElement[],
   {
@@ -84,6 +87,7 @@ export function useScrollPool(
         (slot % columns)
       );
     });
+    // What the elements showed before.
     const previous = indexes;
     const hasMoved = next.some((index, slot) => index !== previous[slot]);
     indexes = next;
@@ -114,6 +118,7 @@ export function useScrollPool(
       onShow(row, hadFocus);
     }
   };
+
   const hasFocus = () => scroller.matches(':focus-within');
 
   const scrollTo = (row: number, behavior: 'instant' | 'smooth') => {
@@ -121,7 +126,6 @@ export function useScrollPool(
       behavior === 'smooth' &&
       !REDUCED_MOTION.matches &&
       Math.abs(getPosition() - row) > 0.01;
-
     const hadFocus = hasFocus();
     target = isSmooth ? row : null;
     scroller.classList.toggle('free', isSmooth);
@@ -134,7 +138,7 @@ export function useScrollPool(
 
     scroller.scrollTo({
       [horizontal ? 'left' : 'top']:
-        horizontal && scroller.matches(':dir(rtl)') ? -offset : offset,
+        horizontal && host.matches(':dir(rtl)') ? -offset : offset,
       behavior: isSmooth ? 'smooth' : 'instant',
     });
     show(row, false, hadFocus);
@@ -148,7 +152,6 @@ export function useScrollPool(
 
     const position = getPosition();
     const row = horizontal ? Math.round(position) : Math.floor(position + 0.01);
-
     const hadFocus = hasFocus();
 
     // A column that leaves is inert once another is shown, so the shown one

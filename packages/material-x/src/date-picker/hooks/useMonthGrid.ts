@@ -1,62 +1,54 @@
 import { setAttribute } from '@ydinjs/core/attribute.js';
-import { definePart, type Part } from '@ydinjs/core/parts.js';
+import type { ControlledElement } from '@ydinjs/core/element.js';
 import {
   clampDate,
-  isBefore,
   isSameDate,
+  isSelectable,
   type CalendarState,
+  type DateBounds,
 } from '../CalendarState.ts';
-import monthTemplate from '../month.tpl.html' with { type: 'html' };
-
-/**
- * A month: its title, its column headers and six weeks of days, which hold
- * every month of each calendar. A template places it with `<!--#month-->`.
- */
-export const $month: Part<'month'> = definePart('month', monthTemplate);
 
 export type MonthGridOptions = Readonly<{
-  /** Whether the days of the months beside it are drawn. */
-  drawsOutside?: boolean;
   getState(): CalendarState;
-  isSelectable(date: Temporal.PlainDate): boolean;
   /** The user pressed `date`, or selected it with a key. */
   select(date: Temporal.PlainDate): void;
-  /** The user pressed Enter on the selected day of a picker of one date. */
-  confirm?(): void;
+  /** The user pressed Enter on the selected day. */
+  confirm(): void;
   /** A key moved the tab stop to `date`, which takes focus. */
   move(date: Temporal.PlainDate): void;
-  openMonths?(): void;
   openYears(): void;
 }>;
 
 export type MonthGrid = Readonly<{
-  /** Draws the month that starts with `month` in a month's element. */
+  /** Draws the month that starts with `month` in an element of `months`. */
   render(element: HTMLElement, month: Temporal.PlainDate): void;
-  /** Focuses the day of `date`, if a month's element draws it. */
+  /** Focuses the day of `date`, if an element of `months` draws it. */
   focus(date: Temporal.PlainDate): void;
 }>;
 
 type MonthParts = Readonly<{
-  title: HTMLElement;
   weekdays: readonly HTMLElement[];
   weeks: readonly HTMLElement[];
   days: readonly HTMLElement[];
 }>;
 
-/** Draws months in `months`, elements of `container`, and handles their keys. */
+/**
+ * Draws months in `months`, elements of `container` with the markup of
+ * `month.tpl.html`, whose six weeks hold every month of each calendar, and
+ * handles the presses and the keys of their days.
+ */
 export function useMonthGrid(
+  host: ControlledElement & DateBounds,
   container: HTMLElement,
   months: readonly HTMLElement[],
-  options: MonthGridOptions,
+  { getState, select, confirm, move, openYears }: MonthGridOptions,
 ): MonthGrid {
-  const { getState } = options;
-  /** The date that each day's element shows. A day beside the month has none. */
+  /** The date that each day's element shows. A cell beside the month has none. */
   const dates = new Map<EventTarget, Temporal.PlainDate>();
   const partsOf = new Map<HTMLElement, MonthParts>(
     months.map((month) => [
       month,
       {
-        title: month.querySelector<HTMLElement>('.title')!,
         weekdays: [...month.querySelectorAll<HTMLElement>('.weekday')],
         weeks: [...month.querySelectorAll<HTMLElement>('.week')],
         days: [...month.querySelectorAll<HTMLElement>('.day')],
@@ -64,88 +56,81 @@ export function useMonthGrid(
     ]),
   );
 
-  container.addEventListener('click', (event) => {
-    const date = dates.get(event.target!);
+  container.addEventListener('click', ({ target }) => {
+    const date = dates.get(target!);
 
-    if (date && options.isSelectable(date)) {
-      options.select(date);
+    if (date && isSelectable(host, date)) {
+      select(date);
     }
   });
 
   container.addEventListener('keydown', (event) => {
     const date = dates.get(event.target!);
-    const { key, code, shiftKey } = event;
 
     if (!date || event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }
 
     const state = getState();
-    const { locale } = state;
-    const own = date.withCalendar(locale.calendar);
-    const column = (date.dayOfWeek - locale.firstDay + 7) % 7;
-    const forward = container.matches(':dir(rtl)') ? -1 : 1;
+    const own = date.withCalendar(state.locale.calendar);
+    const column = (date.dayOfWeek - state.locale.firstDay + 7) % 7;
+    const forward = host.matches(':dir(rtl)') ? -1 : 1;
     let next: Temporal.PlainDate | undefined;
 
-    if (key === 'ArrowRight') {
+    if (event.key === 'ArrowRight') {
       next = date.add({ days: forward });
-    } else if (key === 'ArrowLeft') {
+    } else if (event.key === 'ArrowLeft') {
       next = date.subtract({ days: forward });
-    } else if (key === 'ArrowDown') {
+    } else if (event.key === 'ArrowDown') {
       next = date.add({ days: 7 });
-    } else if (key === 'ArrowUp') {
+    } else if (event.key === 'ArrowUp') {
       next = date.subtract({ days: 7 });
-    } else if (key === 'Home') {
+    } else if (event.key === 'Home') {
       next = date.subtract({ days: column });
-    } else if (key === 'End') {
+    } else if (event.key === 'End') {
       next = date.add({ days: 6 - column });
-    } else if (key === 'PageDown') {
-      next = own.add(shiftKey ? { years: 1 } : { months: 1 });
-    } else if (key === 'PageUp') {
-      next = own.subtract(shiftKey ? { years: 1 } : { months: 1 });
-    } else if (key === 'Enter' || key === ' ') {
+    } else if (event.key === 'PageDown') {
+      next = own.add(event.shiftKey ? { years: 1 } : { months: 1 });
+    } else if (event.key === 'PageUp') {
+      next = own.subtract(event.shiftKey ? { years: 1 } : { months: 1 });
+    } else if (event.key === 'Enter' || event.key === ' ') {
       // A held key selects once, and doesn't go on to confirm.
       if (!event.repeat) {
-        if (
-          key === 'Enter' &&
-          options.confirm &&
-          isSameDate(state.start, date)
-        ) {
-          options.confirm();
-        } else if (options.isSelectable(date)) {
-          options.select(date);
+        if (event.key === 'Enter' && isSameDate(state.selected, date)) {
+          confirm();
+        } else if (isSelectable(host, date)) {
+          select(date);
         }
       }
-    } else if (shiftKey && code === 'KeyY') {
-      options.openYears();
-    } else if (shiftKey && code === 'KeyM' && options.openMonths) {
-      options.openMonths();
+    } else if (event.shiftKey && event.code === 'KeyY') {
+      openYears();
     } else {
       return;
     }
 
+    // The key ends here, also an Enter that closed the dialog: its default
+    // would act at the element that got the focus back.
     event.preventDefault();
 
     if (next) {
-      options.move(clampDate(next.withCalendar('iso8601'), state));
+      move(clampDate(next.withCalendar('iso8601'), state));
     }
   });
 
   return {
     render(element, month) {
-      const { locale, today, start, end, cursor } = getState();
-      const { title, weekdays, weeks, days } = partsOf.get(element)!;
-      const name = locale.formatMonthYear(month);
-      const offset = (month.dayOfWeek - locale.firstDay + 7) % 7;
+      const state = getState();
+      const { weekdays, weeks, days } = partsOf.get(element)!;
+      const offset = (month.dayOfWeek - state.locale.firstDay + 7) % 7;
+      // oxlint-disable-next-line ydin/no-alias -- a getter of the calendar, taken out of the loop over the days
       const { daysInMonth } = month;
       const firstDate = month
         .withCalendar('iso8601')
         .subtract({ days: offset });
 
-      element.setAttribute('aria-label', name);
-      title.textContent = name;
+      element.setAttribute('aria-label', state.locale.formatMonthYear(month));
       weekdays.forEach((weekday, index) => {
-        const { narrow, long } = locale.weekdays[index]!;
+        const { narrow, long } = state.locale.weekdays[index]!;
         weekday.textContent = narrow;
         weekday.setAttribute('aria-label', long);
       });
@@ -154,63 +139,52 @@ export function useMonthGrid(
       });
 
       days.forEach((day, index) => {
-        const date = firstDate.add({ days: index });
         const number = index - offset + 1;
-        const isInside = number > 0 && number <= daysInMonth;
-        const isStart = isInside && isSameDate(start, date);
-        const isEnd = isInside && isSameDate(end, date);
-        const isInRange =
-          isInside &&
-          !!start &&
-          !!end &&
-          !isBefore(date, start) &&
-          !isBefore(end, date);
 
-        day.classList.toggle('outside', !isInside);
-        day.classList.toggle('selected', isStart || isEnd);
-        // A range of one day has no indicator.
-        day.classList.toggle('in-range', isInRange && !start.equals(end));
-        day.classList.toggle('range-start', isStart);
-        day.classList.toggle('range-end', isEnd);
-
-        if (isInside) {
-          dates.set(day, date);
-          day.textContent = locale.formatNumber(number);
-          day.tabIndex = isSameDate(date, cursor) ? 0 : -1;
-        } else {
+        if (number < 1 || number > daysInMonth) {
           dates.delete(day);
-          day.textContent = options.drawsOutside
-            ? locale.formatNumber(date.withCalendar(locale.calendar).day)
-            : '';
-          day.removeAttribute('tabindex');
+          day.className = 'day outside';
+          day.textContent = '';
+
+          for (const name of [
+            'tabindex',
+            'aria-label',
+            'aria-selected',
+            'aria-current',
+            'aria-disabled',
+          ]) {
+            day.removeAttribute(name);
+          }
+
+          return;
         }
 
-        setAttribute(
-          day,
-          'aria-label',
-          isInside ? locale.formatFullDate(date) : null,
-        );
-        setAttribute(
-          day,
+        const date = firstDate.add({ days: index });
+
+        dates.set(day, date);
+        day.className = 'day';
+        day.textContent = state.locale.formatNumber(number);
+        day.tabIndex = isSameDate(date, state.cursor) ? 0 : -1;
+        day.setAttribute('aria-label', state.locale.formatFullDate(date));
+        day.setAttribute(
           'aria-selected',
-          isInside ? String(isStart || isInRange) : null,
+          String(isSameDate(state.selected, date)),
         );
         setAttribute(
           day,
           'aria-current',
-          isInside && date.equals(today) ? 'date' : null,
+          isSameDate(state.today, date) ? 'date' : null,
         );
         setAttribute(
           day,
           'aria-disabled',
-          isInside && options.isSelectable(date) ? null : 'true',
+          isSelectable(host, date) ? null : 'true',
         );
-        setAttribute(day, 'aria-hidden', isInside ? null : 'true');
       });
     },
     focus(date) {
       for (const [day, shown] of dates) {
-        if (shown.equals(date)) {
+        if (isSameDate(shown, date)) {
           // oxlint-disable-next-line typescript/no-unsafe-type-assertion
           (day as HTMLElement).focus({ preventScroll: true });
           return;

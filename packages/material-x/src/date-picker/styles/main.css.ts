@@ -1,5 +1,5 @@
 import { elevationTokens } from '../../core/styles/elevation/tokens.ts';
-import css from './modal.styles.css';
+import css from './main.styles.css';
 import month from './month.styles.css';
 import { inputTokens, modalTokens } from './tokens.ts';
 
