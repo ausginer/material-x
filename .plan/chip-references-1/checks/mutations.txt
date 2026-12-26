@@ -1,0 +1,98 @@
+# The mutations of #950's repair, the architect, 2026-12-23, in Playwright's Chromium 158, each alone on the repair.
+# In packages/material-x: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' tests/core/utils/useARIAReferences.browser.test.ts tests/chip/chip.browser.test.ts
+
+## M1 ChipCore.ts: no useARIAReferences
+-useARIAReferences(host, [target], [target]);
++(removed)
+Tests  27 failed | 320 passed (347)
+tests/chip/chip.browser.test.ts:1554 > chips in the accessibility tree > should describe the first button of mx-assist-chip by the text of a tooltip around it
+tests/chip/chip.browser.test.ts:1554 > chips in the accessibility tree > should describe the first button of mx-suggestion-chip by the text of a tooltip around it
+tests/chip/chip.browser.test.ts:1554 > chips in the accessibility tree > should describe the first button of mx-filter-chip by the text of a tooltip around it
+tests/core/utils/useARIAReferences.browser.test.ts:88 > mx-assist-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements
+tests/core/utils/useARIAReferences.browser.test.ts:88 > mx-assist-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements
+tests/core/utils/useARIAReferences.browser.test.ts:88 > mx-suggestion-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements
+tests/core/utils/useARIAReferences.browser.test.ts:88 > mx-suggestion-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements
+tests/core/utils/useARIAReferences.browser.test.ts:88 > mx-filter-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements
+tests/core/utils/useARIAReferences.browser.test.ts:88 > mx-filter-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements
+tests/core/utils/useARIAReferences.browser.test.ts:96 > mx-assist-chip relations > aria-labelledby > should give the native element the elements that the host's aria-labelledby references
+tests/core/utils/useARIAReferences.browser.test.ts:96 > mx-assist-chip relations > aria-describedby > should give the native element the elements that the host's aria-describedby references
+tests/core/utils/useARIAReferences.browser.test.ts:96 > mx-suggestion-chip relations > aria-labelledby > should give the native element the elements that the host's aria-labelledby references
+tests/core/utils/useARIAReferences.browser.test.ts:96 > mx-suggestion-chip relations > aria-describedby > should give the native element the elements that the host's aria-describedby references
+tests/core/utils/useARIAReferences.browser.test.ts:96 > mx-filter-chip relations > aria-labelledby > should give the native element the elements that the host's aria-labelledby references
+tests/core/utils/useARIAReferences.browser.test.ts:96 > mx-filter-chip relations > aria-describedby > should give the native element the elements that the host's aria-describedby references
+tests/core/utils/useARIAReferences.browser.test.ts:104 > mx-assist-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements when it is set again
+tests/core/utils/useARIAReferences.browser.test.ts:104 > mx-assist-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements when it is set again
+tests/core/utils/useARIAReferences.browser.test.ts:104 > mx-suggestion-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements when it is set again
+tests/core/utils/useARIAReferences.browser.test.ts:104 > mx-suggestion-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements when it is set again
+tests/core/utils/useARIAReferences.browser.test.ts:104 > mx-filter-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements when it is set again
+tests/core/utils/useARIAReferences.browser.test.ts:104 > mx-filter-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements when it is set again
+tests/core/utils/useARIAReferences.browser.test.ts:127 > mx-assist-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements set before the host connects
+tests/core/utils/useARIAReferences.browser.test.ts:127 > mx-assist-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements set before the host connects
+tests/core/utils/useARIAReferences.browser.test.ts:127 > mx-suggestion-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements set before the host connects
+tests/core/utils/useARIAReferences.browser.test.ts:127 > mx-suggestion-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements set before the host connects
+tests/core/utils/useARIAReferences.browser.test.ts:127 > mx-filter-chip relations > aria-labelledby > should give the native element the host's ariaLabelledByElements set before the host connects
+tests/core/utils/useARIAReferences.browser.test.ts:127 > mx-filter-chip relations > aria-describedby > should give the native element the host's ariaDescribedByElements set before the host connects
+
+## M2 ChipCore.ts: useARIA without withoutReferences
+-useARIA(host, target, withoutReferences)
++useARIA(host, target)
+Tests  347 passed (347)
+
+
+## M3 useButtonARIA.ts: both buttons described
+-const described: [HTMLButtonElement] = [primary];
++const described: HTMLButtonElement[] = [primary, remove];
+Tests  5 failed | 342 passed (347)
+tests/chip/chip.browser.test.ts:1224 > mx-input-chip references > should not give the remove button the elements that the host's aria-describedby names
+tests/chip/chip.browser.test.ts:1233 > mx-input-chip references > should not give the remove button the elements of the host's property for aria-describedby
+tests/chip/chip.browser.test.ts:1280 > mx-input-chip references > at a change of removeonly > should move the description to the remove button, and back
+tests/chip/chip.browser.test.ts:1311 > mx-input-chip references > at a change of removeonly > should give the button that takes focus a description that the page sets after it
+tests/chip/chip.browser.test.ts:1554 > chips in the accessibility tree > should describe the first button of mx-input-chip by the text of a tooltip around it
+
+## M4 useButtonARIA.ts: a change of removeonly does not write the list
+-described[0] = removeOnly ? remove : primary;
++(removed)
+Tests  6 failed | 341 passed (347)
+tests/chip/chip.browser.test.ts:1244 > mx-input-chip references > with removeonly > should describe the remove button alone by the elements that the host's aria-describedby names
+tests/chip/chip.browser.test.ts:1252 > mx-input-chip references > with removeonly > should describe the remove button alone by the host's ariaDescribedByElements
+tests/chip/chip.browser.test.ts:1280 > mx-input-chip references > at a change of removeonly > should move the description to the remove button, and back
+tests/chip/chip.browser.test.ts:1298 > mx-input-chip references > at a change of removeonly > should move the description while the chip is out of the document
+tests/chip/chip.browser.test.ts:1311 > mx-input-chip references > at a change of removeonly > should give the button that takes focus a description that the page sets after it
+tests/chip/chip.browser.test.ts:1554 > chips in the accessibility tree > should describe the first button of a remove-only mx-input-chip by the text of a tooltip around it
+
+## M5 useButtonARIA.ts: the old button keeps the description
+-described[0].ariaDescribedByElements = null;
++(removed)
+Tests  2 failed | 345 passed (347)
+tests/chip/chip.browser.test.ts:1280 > mx-input-chip references > at a change of removeonly > should move the description to the remove button, and back
+tests/chip/chip.browser.test.ts:1311 > mx-input-chip references > at a change of removeonly > should give the button that takes focus a description that the page sets after it
+
+## M6 useButtonARIA.ts: no update after the list is written
+-updateReferences();
++(removed)
+Tests  1 failed | 346 passed (347)
+tests/chip/chip.browser.test.ts:1280 > mx-input-chip references > at a change of removeonly > should move the description to the remove button, and back
+
+## M7 useButtonARIA.ts: useARIA without withoutReferences
+-useARIA(host, primary, withoutReferences)
++useARIA(host, primary)
+Tests  4 failed | 343 passed (347)
+tests/chip/chip.browser.test.ts:1244 > mx-input-chip references > with removeonly > should describe the remove button alone by the elements that the host's aria-describedby names
+tests/chip/chip.browser.test.ts:1252 > mx-input-chip references > with removeonly > should describe the remove button alone by the host's ariaDescribedByElements
+tests/chip/chip.browser.test.ts:1298 > mx-input-chip references > at a change of removeonly > should move the description while the chip is out of the document
+tests/chip/chip.browser.test.ts:1311 > mx-input-chip references > at a change of removeonly > should give the button that takes focus a description that the page sets after it
+
+## M8 useButtonARIA.ts: both buttons named by the host
+-useARIAReferences(host, [primary], described)
++useARIAReferences(host, [primary, remove], described)
+Tests  3 failed | 344 passed (347)
+tests/chip/chip.browser.test.ts:1224 > mx-input-chip references > should not give the remove button the elements that the host's aria-labelledby names
+tests/chip/chip.browser.test.ts:1233 > mx-input-chip references > should not give the remove button the elements of the host's property for aria-labelledby
+tests/chip/chip.browser.test.ts:1270 > mx-input-chip references > with removeonly > should not name the remove button by the host's aria-labelledby
+
+## M9 useButtonARIA.ts: the primary button gets no aria-label
+-useARIA(host, primary, withoutReferences)
++useARIA(host, primary, (name, value) => name === 'aria-label' ? null : withoutReferences(name, value))
+Tests  2 failed | 345 passed (347)
+tests/chip/chip.browser.test.ts:1165 > the aria-label of a chip > should name the button of mx-input-chip
+tests/chip/chip.browser.test.ts:1171 > the aria-label of a chip > should name the primary button of a remove-only input chip, and not the remove button

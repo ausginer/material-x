@@ -19,7 +19,7 @@ export const summary = declaration?.summary?.trim();
 
 export const importSnippet = `import '@ydinjs/material-x/tooltip/tooltip.js';`;
 export const usageSnippet = `<mx-tooltip>
-  <mx-icon-button aria-label="Settings">
+  <mx-icon-button aria-label="Settings" aria-describedby="">
     <mx-icon>settings</mx-icon>
   </mx-icon-button>
   <span slot="supporting-text">Settings</span>
@@ -88,15 +88,16 @@ The anchor is the first element in the default slot, one element, and the text i
 
 ## When to use it
 
-- Give an icon button a plain tooltip that repeats its label, as Material's toolbars do. The icon button keeps its own `aria-label`.
+- Give an icon button a plain tooltip that repeats its label, as Material's toolbars do. The icon button keeps its own `aria-label`, and has an empty `aria-describedby` in its markup, as in _Basic usage_. Without it, the text is the button's name and its description, and a screen reader can read the word twice.
 - Don't give a plain tooltip to an element that already shows its label, such as a button with a text: the tooltip would only repeat it.
 - Keep the text short, on one line. A text longer than the tooltip's 320px wraps, and the tooltip clips it at 56px.
 
 ## Showing and hiding
 
-- **Hover:** a mouse or a pen that stays over the anchor for 250 ms shows the tooltip. A pointer that crosses the anchor on its way elsewhere shows nothing.
+- **Hover:** a mouse or a pen that stays over the anchor for 250 ms shows the tooltip. A pointer that crosses the anchor on its way elsewhere shows nothing. A press on the anchor before the 250 ms shows nothing until the pointer has left and come back.
 - **Focus:** focus on the anchor from the keyboard shows it at once. A click that focuses the anchor doesn't.
 - **Long press:** a touch held on the anchor for 500 ms shows it. That touch doesn't click the anchor, and the tooltip stays after the finger lifts. A shorter touch clicks the anchor as usual and shows nothing.
+- **An open anchor:** hover, focus and a long press don't show the tooltip while the anchor has the custom state `open`, as an `mx-select` has while its list is open, and an `mx-split-button` while its attribute `open` is set. The same holds for a page's own element with that state. Once the state is gone, the next hover, focus or long press shows the tooltip. `show()` opens it in either case.
 - **Hiding:** the tooltip hides 1500 ms after the pointer has left the anchor and the tooltip, focus has left the anchor, and the touch has ended. A pointer moved from the anchor onto the tooltip keeps it open.
 - Escape and a press outside close it, and one tooltip is open at a time: opening one closes the other. An open menu stays open.
 - `show()` opens it, without moving focus, and `close()` closes it. `open` reads whether it is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that shows again before the `close` has fired, in the same task or in a later one.
@@ -106,8 +107,8 @@ The anchor is the first element in the default slot, one element, and the text i
 
 ## Anchors
 
-- An anchor that takes focus itself, such as a `<button>`, and the package's buttons, icon buttons, FABs, navigation items and search bars show the tooltip on focus.
-- A page's own element of `display: contents`, and `mx-split-button`, whose focus is in a nested button, show it on hover and a long press only.
+- Every focusable element of the package, and every other anchor that takes focus itself, such as a `<button>`, shows the tooltip on focus.
+- A page's own element of `display: contents` shows it on hover and a long press only.
 - The tooltip is placed at its anchor. Styles on the anchor itself can separate the two, and so can Firefox. _Layout_ says which styles those are and how to move the two together, and _Placement_ says where Firefox misplaces a tooltip.
 
 ## Layout
@@ -143,6 +144,12 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 
 <Source code={describedSnippet} language="html" />
 
+- **An element that comes into the document later,** such as an error message, is named by its id in `aria-describedby`, and it describes the anchor once it is there. A page that sets `ariaDescribedByElements` in place of the ids sets it once each of its elements is in the document. A list that has the tooltip's text and is set earlier leaves the later element out.
+- **When the page removes its own description,** by removing `aria-describedby` or by setting `ariaDescribedByElements` to null, the tooltip's text describes the anchor again. The tooltip's text also comes back when the page removes it in one of these ways.
+- **For an anchor without a description,** write an empty `aria-describedby` in its markup. An anchor that has it before the tooltip describes it gets no text from the tooltip, in every engine. On an anchor that the tooltip already describes, set `ariaDescribedByElements` to an empty list, `[]`. In WebKit, Safari's engine, an empty `aria-describedby` that the page writes over the tooltip's text changes nothing, and the anchor keeps the text.
+- **A copy of a button:** a button that the tooltip describes has the attribute `data-mx-described`. A copy of the button, from `cloneNode()` or from its markup, has that attribute too, and the tooltip around the copy describes it. A page that wants no description on a copy sets the empty list after it has inserted the copy, in a later task, because the tooltip describes the copy just after the insertion.
+- **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
+- **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows the tooltip, and Escape closes it.
 
 ## Anatomy

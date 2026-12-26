@@ -1,0 +1,45 @@
+The class of #1030's unit, on core/springs-together-1, against spring.ts at 715c7f770, read by
+start-together.mjs, one engine at a time on a loaded machine. The times say little.
+
+== chromium 158.0.8127.18, headless
+1 element, one spring
+  before   forced styles in 6 starts: 1 1 1 1 1 1; median time 0.80ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 0.90ms
+3 elements, a spring each
+  before   forced styles in 6 starts: 3 3 3 3 3 3; median time 5.20ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 2.00ms
+10 elements, a spring each
+  before   forced styles in 6 starts: 10 10 10 10 10 10; median time 6.40ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 4.40ms
+1 element, two springs, each set and then moved
+  before   forced styles in 6 starts: 2 2 2 2 2 2; median time 1.60ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 0.90ms
+values one after another and together: 60 read, greatest difference 0, range 0.000 to 1.020
+== firefox 159.0, headless
+1 element, one spring
+  before   median time 1.18ms
+  together median time 1.04ms
+3 elements, a spring each
+  before   median time 2.40ms
+  together median time 2.32ms
+10 elements, a spring each
+  before   median time 10.28ms
+  together median time 5.98ms
+1 element, two springs, each set and then moved
+  before   median time 1.70ms
+  together median time 1.62ms
+values one after another and together: 60 read, greatest difference 0, range 0.000 to 1.020
+== webkit 27.2, headless
+1 element, one spring
+  before   median time 1.00ms
+  together median time 1.00ms
+3 elements, a spring each
+  before   median time 3.00ms
+  together median time 3.00ms
+10 elements, a spring each
+  before   median time 6.00ms
+  together median time 5.00ms
+1 element, two springs, each set and then moved
+  before   median time 2.00ms
+  together median time 1.00ms
+values one after another and together: 60 read, greatest difference 0, range 0.000 to 1.020

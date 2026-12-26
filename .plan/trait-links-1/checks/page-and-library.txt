@@ -1,0 +1,98 @@
+# What a component gets from a trait whose package has its own version of a dependency (#1003), with the change.
+# The probe is .plan/prebundled-base-1/probes/trait-links.ts.txt, whose readings of the source before the change are in
+# .plan/prebundled-base-1/checks/trait-links.txt. Vite 8.4.0-beta.1, Playwright's Chromium. [var] is packages/vite-traits-plugin/src.
+# "hi" is what the trait's method gives, "names" is its static, "inst" is instanceof against the class that the page imports from pkg.
+# "loads 2" is the one reload of a first start that #966 allows.
+
+## Y1 two versions, alias of dep, whose trait calls a relative helper [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 2 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-BfrSsD6j
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-BfrSsD6j
+## Y2 as Y1, the helper is not exported [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-tTt3DAYt
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-tTt3DAYt
+## Y3 two versions, listed by specifier [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-Dl1nbamR
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-Dl1nbamR
+## Y4 two versions, pkg own trait calls dep [var]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/index.js pkg dep-CVardzXC
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/index.js pkg dep-CVardzXC
+## Y5 strict, listed by specifier [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js pkg named-CcoOXwyc
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js pkg named-CcoOXwyc
+## Y6 strict, spread, helper not exported [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js pkg named-CT1dyKRu
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js pkg named-CT1dyKRu
+## Y7 strict, pkg own trait calls dep [var]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js pkg dep-B3n5fwRB
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js pkg dep-B3n5fwRB
+## Y8 one version, listed by specifier [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js pkg named-AH5i7i4Q
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js pkg named-AH5i7i4Q
+## Y9 one version, own trait [var]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/index.js pkg dep-C6x484vX
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/index.js pkg dep-C6x484vX
+## Z1 one version, alias of dep, whose trait calls a relative helper [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js pkg named-qr1Cz0sg
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js pkg named-qr1Cz0sg
+## Z2 as Z1, the helper is not exported [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 2 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js pkg named-CWXiA9ka
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/helper.js, mxflat<dir>/node_modules/dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js pkg named-CWXiA9ka
+lib Y1 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y1 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/pkg/node_modules/dep/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list
+lib Y1 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/pkg/node_modules/dep/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list
+lib Y1 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/pkg/node_modules/dep/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list
+lib Y2 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y2 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/pkg/node_modules/dep/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list
+lib Y2 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/pkg/node_modules/dep/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list
+lib Y2 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/pkg/node_modules/dep/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list
+lib Y3 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y3 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from dep/named.js by <dir>/node_modules/pkg/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list is read throug
+lib Y3 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from dep/named.js by <dir>/node_modules/pkg/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list is read throug
+lib Y3 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from dep/named.js by <dir>/node_modules/pkg/index.d.ts, is in <dir>/node_modules/pkg/node_modules/dep/named.js, and none of the specifiers that the list is read throug
+lib Y4 both bundled [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y4 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:12:10
+lib Y4 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:12:10
+lib Y4 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:12:10
+lib Y5 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y5 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from dep/named.js by <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.d.ts, is in <dir>/node_modules/.store/dep@2/node_modules/dep/named.js, and none of the spec
+lib Y5 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from dep/named.js by <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.d.ts, is in <dir>/node_modules/.store/dep@2/node_modules/dep/named.js, and none of the spec
+lib Y5 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from dep/named.js by <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.d.ts, is in <dir>/node_modules/.store/dep@2/node_modules/dep/named.js, and none of the spec
+lib Y6 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y6 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/.store/dep@2/node_modules/dep/index.d.ts, is in <dir>/node_modules/.store/dep@2/node_modules/dep/named.js, and none of the specif
+lib Y6 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/.store/dep@2/node_modules/dep/index.d.ts, is in <dir>/node_modules/.store/dep@2/node_modules/dep/named.js, and none of the specif
+lib Y6 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named, imported from ./named.js by <dir>/node_modules/.store/dep@2/node_modules/dep/index.d.ts, is in <dir>/node_modules/.store/dep@2/node_modules/dep/named.js, and none of the specif
+lib Y7 both bundled [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y7 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js:12:10
+lib Y7 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js:12:10
+lib Y7 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js:12:10
+lib Y8 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 dep external [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 both external [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 pkg external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y9 both bundled [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 dep external [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 both external [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 pkg external [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Z1 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Z1 dep external [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Z1 both external [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Z1 pkg external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Z2 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Z2 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from ./helper.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/dep/named.js:12:10
+lib Z2 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from ./helper.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/dep/named.js:12:10
+lib Z2 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from ./helper.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/dep/named.js:12:10

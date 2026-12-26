@@ -1,0 +1,23 @@
+
+import { readFileSync } from 'node:fs';
+const root = process.argv[2]!;
+const pages = JSON.parse(readFileSync(root + '/manifest.json', 'utf8')).pages.filter((p: any) => p.sha256);
+const read = (a: string) => readFileSync(root + '/pages/' + a + '.md', 'utf8').split(/\n\s*\n/u).map((b) => b.trim());
+const listed = new Map<string, string>();
+const index = read('components');
+index.forEach((b, i) => { const m = /^\*\*\[[^\]]*\]\((components\/[^)#]+)\.md[^)]*\)\*\*$/u.exec(b); if (m) listed.set(m[1]!, index[i + 1]!); });
+const plain = (s: string) => s.replace(/\[([^\]]*)\]\([^)]*\)/gu, '$1').replace(/[*_`]/gu, '');
+const NOTICE = "Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.";
+const seen = new Map<string, string>();
+for (const { address, title } of pages) {
+  const blocks = read(address);
+  let rest = blocks.slice(blocks.findIndex((b) => b.startsWith('Material Design 3 content by Google')) + 1);
+  if (rest[0]!.startsWith('Left out of this copy')) rest = rest.slice(2);
+  const isLead = !/^(#|-|\||!|\d+\.|<|\*\*\[)/u.test(rest[0]!);
+  const from = isLead ? 'lead' : listed.has(address) ? 'components page' : 'NONE';
+  const s = isLead ? rest[0]! : listed.get(address) ?? title;
+  const text = plain(s).replace(/([^.!?])$/u, '$1.') + ' ' + NOTICE;
+  if (seen.has(text)) console.log('DUPLICATE', address, seen.get(text));
+  seen.set(text, address);
+  console.log([address, from, text.length, text].join(' | '));
+}

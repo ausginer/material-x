@@ -1,0 +1,50 @@
+// Copy to packages/vite-traits-plugin/tests/gen-rev3.ts and run it with node.
+// A built trait that takes its list through an alias. CORE_IN=1 bundles core into the package, RAW=1 prints the whole error.
+import { mkdir, mkdtemp, readFile, rm, writeFile, readdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const HEAD = "import { compose, bound, trait, type Bound, type Composed } from '" + C + "';\n";
+const TB = "const TBase: Bound<object> = bound();\n";
+const tr = (n: string, m: string, dflt = '') => HEAD + TB + "@trait\nexport " + dflt + "class " + n + " extends TBase { static readonly names: readonly string[] = ['" + m + "']; #c = '" + m + "'; " + m + "(): string { return this.#c; } }\n";
+const co = (n: string, m: string, imp: string, list: string, dflt = '') => HEAD + imp + TB + "const TOver: Composed<typeof TBase, " + list + "> = compose(TBase);\n@trait\nexport " + dflt + "class " + n + " extends TOver { static readonly names: readonly string[] = ['" + m + "']; #c = '" + m + "'; " + m + "(): string { return this.#c; } }\n";
+type F = { files: Record<string,string>; entries: string[]; imports: (at:(n:string)=>string)=>string; list: string; host?: string; dts?: any; base?: string };
+const LT = tr('A','a') + "export type List = readonly [typeof A];\n";
+const forms: Record<string, F> = {
+  'alias, declarations in a chunk': { files: { 'a.ts': LT, 'b.ts': co('B','b',"import type { List } from './a.ts';\n",'List'), 'c.ts': co('C','c',"import type { List } from './a.ts';\n",'[...List]') }, entries: ['a','b','c'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B' },
+  'spread alias, declarations in a chunk': { files: { 'a.ts': LT, 'b.ts': co('B','b',"import type { List } from './a.ts';\n",'List'), 'c.ts': co('C','c',"import type { List } from './a.ts';\n",'[...List]') }, entries: ['a','b','c'], imports: at => "import { C } from '"+at('c')+"';", list: 'typeof C' },
+  'alias in index and composed entries': { files: { 'a.ts': LT, 'b.ts': co('B','b',"import type { List } from './a.ts';\n",'List'), 'index.ts': "export * from './a.ts'; export * from './b.ts';" }, entries: ['index','b'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B' },
+};
+const only = process.argv[2];
+for (const [form, f] of Object.entries(forms)) { if (only && !form.includes(only)) continue;
+ for (const mode of ['source','bundled','external']) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-rev-'));
+  const pkg = join(dir, 'node_modules/published');
+  let line = '';
+  try {
+    await mkdir(pkg, { recursive: true });
+    const out = (p: string, t: string) => writeFile(join(dir, p), t);
+    await out('package.json', '{"name":"own","version":"1.0.0","type":"module"}');
+    for (const [n, t] of Object.entries(f.files)) await out(n, t);
+    await writeFile(join(pkg,'package.json'), JSON.stringify({ name:'published', version:'1.0.0', type:'module', exports: Object.fromEntries(f.entries.map(n => ['./'+n+'.js', { types:'./'+n+'.d.ts', default:'./'+n+'.js' }])) }));
+    if (mode !== 'source') {
+      await tsdown({ config:false, cwd:dir, entry: f.entries.map(n => join(dir, n+'.ts')), outDir: pkg, clean:false, format:'esm', fixedExtension:false, platform:'neutral', tsconfig:TSCONFIG, dts:true, deps:{ neverBundle:(process.env.CORE_IN ? [] : [/^@ydinjs\//u]) }, plugins: viteTraitsPlugin(), logLevel:'silent' } as any);
+      if (f.host === 'vite') await vite({ root:dir, configFile:false, logLevel:'silent', plugins: viteTraitsPlugin(), build:{ outDir: pkg, emptyOutDir:false, lib:{ entry: Object.fromEntries(f.entries.map(n=>[n, join(dir,n+'.ts')])), formats:['es'] }, rolldownOptions:{ external:[/^@ydinjs\//u], output:{ entryFileNames:'[name].js' } } } } as any);
+      if (process.env.SHOW && mode==='bundled') for (const n of (await readdir(pkg)).filter(n=>/\.(js|d\.ts)$/.test(n))) console.log('--- '+n+'\n'+await readFile(join(pkg,n),'utf8'));
+    }
+    const at = (n:string) => mode==='source' ? './'+n+'.ts' : 'published/'+n+'.js';
+    await out('component.ts', "import { compose, type Composed } from '"+C+"';\n"+f.imports(at)+"\n"+(f.base ?? 'class Base {}')+"\nconst K: Composed<typeof Base, ["+f.list+"]> = compose(Base);\nexport class Component extends K {}\n");
+    const b = await rolldown({ input: join(dir,'component.ts'), external: [/^@ydinjs\//u, ...(mode==='external'?[/^published\//u]:[])], plugins: viteTraitsPlugin(), logLevel:'silent' });
+    await b.write({ dir: join(dir,'out'), format:'es' }); await b.close();
+    const { Component } = await import(pathToFileURL(join(dir,'out/component.js')).href);
+    const i = new Component();
+    line = Object.getOwnPropertyNames(Component.prototype).filter(k=>k!=='constructor').map(k => k+'='+i[k]()).join(' ') + ' names=' + JSON.stringify(Component.names) + ' brands=' + Object.getOwnPropertySymbols(Component.prototype).concat(Object.getOwnPropertySymbols(i)).map(s=>s.description).join(',');
+  } catch (e: any) { line = 'FAILS ' + (/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0,400)) + (process.env.RAW ? '\n' + e.message : '').replaceAll(dir,'<dir>'); }
+  finally { await rm(dir, { recursive:true, force:true }); }
+  console.log(form+' | '+mode+' | '+line);
+ } }

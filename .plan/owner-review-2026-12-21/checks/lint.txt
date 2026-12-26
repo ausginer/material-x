@@ -1,0 +1,123 @@
+The trial plugin, probes/lint-plugin.ts.txt with probes/lint-oxlintrc.json.txt, at
+2174350cd, run by oxlint 1.93.0 on 2026-12-21 over packages/core/src and
+packages/material-x/src, without the stories and the styles folders. Both
+packages take 0.24 s.
+
+== a first argument other than this or host: 21
+core/src/controllers/useConnected.ts:20
+core/src/controllers/useFormDisabled.ts:24
+core/src/controllers/useFormReset.ts:20
+material-x/src/button-group/connected-button-group.ts:138
+material-x/src/button-group/connected-button-group.ts:142
+material-x/src/list/useSortable.ts:315
+material-x/src/list/useSortable.ts:320
+material-x/src/list/useSortable.ts:387
+material-x/src/navigation/NavigationCore.ts:51
+material-x/src/navigation/NavigationCore.ts:54
+material-x/src/navigation/NavigationCore.ts:64
+material-x/src/select/select.ts:243
+material-x/src/select/select.ts:247
+material-x/src/select/select.ts:273
+material-x/src/select/select.ts:274
+material-x/src/select/select.ts:283
+material-x/src/tabs/TabsCore.ts:109
+material-x/src/tabs/TabsCore.ts:117
+material-x/src/tabs/TabsCore.ts:139
+material-x/src/tabs/tabs.ts:81
+material-x/src/tabs/tabs.ts:99
+
+== use(this, …): 7
+material-x/src/checkbox/checkbox.ts:204
+material-x/src/progress-indicator/circular-progress-indicator.ts:150
+material-x/src/search/search-view.ts:209
+material-x/src/select/select.ts:389
+material-x/src/slider/slider.ts:280
+material-x/src/slider/slider.ts:302
+material-x/src/text-field/TextFieldCore.ts:266
+
+== new MutationObserver and useMutationObserver: 11
+core/src/controllers/useARIA.ts:104
+core/src/controllers/useMutationObserver.ts:21
+core/src/controllers/useRovingTabindex.ts:347
+core/src/utils/AttributeClaimer.ts:33
+material-x/src/badge/badge.ts:79
+material-x/src/button-group/connected-button-group.ts:160
+material-x/src/core/utils/useARIAReferences.ts:59
+material-x/src/dialog/dialog.ts:161
+material-x/src/list/useSortable.ts:133
+material-x/src/select/option.ts:88
+material-x/src/select/select.ts:369
+
+== a variable whose initializer is this.#field (core/utils/spring.ts:321 is a let, which the rule of RD-209 leaves out): 8
+core/src/utils/ActiveDescendant.ts:69
+core/src/utils/spring.ts:321
+material-x/src/core/utils/Holder.ts:16
+material-x/src/dialog/dialog.ts:222
+material-x/src/slider/slider.ts:439
+material-x/src/snackbar/snackbar.ts:154
+material-x/src/snackbar/snackbar.ts:162
+material-x/src/text-field/TextFieldCore.ts:324
+
+== this.#field assigned from a local variable: 9
+material-x/src/dialog/dialog.ts:141
+material-x/src/dialog/dialog.ts:142
+material-x/src/search/search-view.ts:136
+material-x/src/search/search-view.ts:137
+material-x/src/search/search-view.ts:205
+material-x/src/slider/slider.ts:195
+material-x/src/slider/slider.ts:440
+material-x/src/snackbar/snackbar.ts:100
+material-x/src/text-field/TextFieldCore.ts:207
+
+== a statement that destructures a parameter: 7
+core/src/controllers/useRovingTabindex.ts:448
+material-x/src/chip/chip-set.ts:62
+material-x/src/chip/input-chip.ts:182
+material-x/src/core/animations/press/press.ts:137
+material-x/src/core/animations/ripple/ripple.ts:105
+material-x/src/menu/menu.ts:216
+material-x/src/select/select.ts:417
+
+== a variable whose initializer is a plain name (not a rule of RD-209): 11
+core/src/controllers/useRovingTabindex.ts:111
+core/src/controllers/useShadowDOM.ts:35
+material-x/src/chip/chip-set.ts:111
+material-x/src/chip/input-chip.ts:121
+material-x/src/core/animations/press/press.ts:178
+material-x/src/core/animations/ripple/ripple.ts:209
+material-x/src/core/animations/ripple/ripple.ts:299
+material-x/src/list/useSortable.ts:319
+material-x/src/select/select.ts:480
+material-x/src/shape/polygon.ts:141
+material-x/src/shape/polygon.ts:251
+
+== a variable whose initializer is another object's member (not a rule of RD-209): 13
+core/src/controllers/useRovingTabindex.ts:410
+core/src/controllers/useShadowDOM.ts:58
+material-x/src/button/useGroupMember.ts:110
+material-x/src/core/animations/ripple/ripple.ts:243
+material-x/src/core/utils/useARIAReferences.ts:40
+material-x/src/core/utils/useARIAReferences.ts:46
+material-x/src/search/search-view.ts:309
+material-x/src/shape/definitions.ts:178
+material-x/src/shape/polygon.ts:100
+material-x/src/shape/polygon.ts:138
+material-x/src/shape/polygon.ts:171
+material-x/src/snackbar/snackbar.ts:107
+material-x/src/tooltip/useTooltipBehavior.ts:126
+
+== a variable whose initializer is a public member of this (not a rule of RD-209): 1
+material-x/src/progress-indicator/circular-progress-indicator.ts:86
+
+== RD-136 property 11's methods, whose scope is material-x (core's two are outside it): 2
+core/src/controllers/useShadowDOM.ts:31
+core/src/controllers/useShadowDOM.ts:31
+
+== one suppression with a reason, one without, and one call with none
+Three calls internals(option), the first after
+"// oxlint-disable-next-line ydin/host-first -- the reason is stated here", the
+second after the same line without a reason. oxlint reports the third alone.
+
+== RD-150's check, "this: void" without @bind
+export class A { m(this: void): void; m(): void { } } is reported, and
+export class B { @bind m(): void {} } isn't.

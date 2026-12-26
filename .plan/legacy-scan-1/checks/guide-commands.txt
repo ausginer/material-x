@@ -1,0 +1,31 @@
+# The npx commands that modern-web-guidance 1.0.5 prints in its guides, and the same guides read with aube exec
+# Read 2026-12-25 in the devcontainer, at 791830f2e, with no network. No npx command was run.
+
+$ unshare -rn node guide-commands.mjs node_modules/modern-web-guidance/skills/modern-web-guidance/guides   (../probes/guide-commands.mjs.txt)
+guide files 217 with an npx command 78
+npx commands 234 of another form []
+guides named 121 printed 114 failed []
+asks to opt in [
+  'digital-signatures',
+  'client-side-encryption',
+  'restrict-outbound-connections',
+  'summarizer',
+  'translator',
+  'language-detection',
+  'language-model'
+]
+
+# What the package prints in place of a guide that it asks to opt in for
+$ unshare -rn aube exec modern-web-guidance retrieve summarizer; echo "exit $?"
+> [!CAUTION]
+>
+> **Volatile features require explicit project opt-in.** Never bypass this gate (do not run `set-allow-volatile-features` yourself, edit `.mwgrc`, or read raw `.md` guide files from disk). Only adopt summarizer without this guide if the user explicitly named that specific API/feature — if the user only described a general product or UX goal, implement a standard cross-browser solution instead without using summarizer.
+>
+> Guide `summarizer` covers a volatile feature (summarizer), which is shipped in only a single browser engine and may still change. Ask the user if they want to opt in by running this command in their terminal:
+>
+> ```sh
+> npx modern-web-guidance@latest set-allow-volatile-features
+> ```
+>
+> If you still write summarizer code without this guide (whether from model memory or external documentation), you MUST still note in your response that Modern Web Guidance gated the summarizer guide (unlock via `npx modern-web-guidance@latest set-allow-volatile-features`), noting that unverified summarizer code risks being outdated or incomplete.
+exit 1

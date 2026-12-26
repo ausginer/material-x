@@ -1,0 +1,66 @@
+// Fourth recheck of #1020 at 8ed5947f2: when the select's pointerleave may not come, and when one comes that isn't the press's own.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/stale-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerleave', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+
+const LABEL = '<label id="l"><span id="t" style="user-select:none;-webkit-user-select:none">Fruit</span>' + S() + '</label>';
+const keep = (e: Event) => e.preventDefault();
+const stop = (e: Event) => { if ((e.target as Element).id === 't') e.stopImmediatePropagation(); };
+const label = (): P => mid(q('#t'));
+/** Presses at the first point, moves through the others with the button held, and releases at the last. */
+const via = async (...points: P[]) => { const [from, ...rest] = points; await commands.pointerPress(...from!); for (const p of rest) await commands.pointerMove(...p, 2); await commands.pointerRelease(); await wait(20); };
+const report = async (title: string) => { log('## ' + title + ':', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); await save(); };
+/** The press under question: from the label's text to the value's text, with the label's mousedown canceled. */
+const ask = async (title: string) => { if (isOpen()) part('.menu').hidePopover(); const before = seen.splice(0); await via(label(), text()); log('## ' + title + ' | before:', before, '| the label text to the text:', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); await save(); };
+const fresh = async (html = LABEL) => { await put(html); q('#t').addEventListener('mousedown', keep); };
+const move = async (p: P) => { await commands.pointerMove(...p, 2); await wait(30); };
+const twice = async () => { await via(text(), text()); await wait(300); await via(text(), text()); await wait(300); };
+it('stale', { timeout: 200000 }, async () => {
+  await fresh(); await twice(); sel().disabled = true; await wait(20); await move(OUT); sel().disabled = false; await wait(20); await ask('disabled under a pointer that rests, which then leaves, then enabled');
+  await fresh('<fieldset>' + LABEL + '</fieldset>'); await twice(); (q('fieldset') as HTMLFieldSetElement).disabled = true; await wait(20); await move(OUT); (q('fieldset') as HTMLFieldSetElement).disabled = false; await wait(20); await ask('the same with its fieldset');
+  for (const away of [true, false]) { await fresh(); await twice(); { const s = sel(); s.remove(); await wait(50); if (away) await move(OUT); q('#l').append(s); await wait(80); } await ask('taken out under a pointer that rests' + (away ? ', which then moves away' : '') + ', then put back'); }
+  await fresh(); await twice(); sel().style.display = 'none'; await wait(50); await move(OUT); sel().style.display = ''; await wait(50); await ask('display none under a pointer that rests, then shown');
+  await fresh(); await twice(); sel().style.pointerEvents = 'none'; await wait(50); await move(OUT); sel().style.pointerEvents = ''; await wait(50); await ask('pointer-events none under a pointer that rests, then auto');
+  await fresh(); await twice(); sel().inert = true; await wait(50); await move(OUT); sel().inert = false; await wait(50); await ask('inert under a pointer that rests, then not');
+  await fresh(); { const d = document.createElement('dialog'); d.style.cssText = 'inline-size:600px;block-size:500px'; document.body.append(d); await twice(); d.showModal(); await wait(50); await move(OUT); d.close(); await wait(50); d.remove(); } await ask('a modal dialog opens over a pointer that rests, then closes');
+  await fresh(); await via(text(), text()); await wait(300); { const o = document.querySelectorAll('mx-option')[1]!; await via(mid(o), mid(o)); } await ask('the list opened, and an option chosen');
+  await fresh(); { const s = sel(); s.addEventListener('change', () => { s.disabled = true; setTimeout(() => { s.disabled = false; }, 150); }); await via(text(), text()); await wait(300); const o = document.querySelectorAll('mx-option')[1]!; await via(mid(o), mid(o)); await move(OUT); await wait(250); } await ask('an option chosen, the page disables the select for 150ms, and the pointer leaves meanwhile');
+  await fresh(); { let once = true; const s = sel(); s.addEventListener('pointerdown', (e) => { if (once) { once = false; q('#t').setPointerCapture((e as PointerEvent).pointerId); } }); await via(text(), OUT); } await ask('the page captures the press for the label text, which ends outside');
+  await fresh(); { let once = true; const s = sel(); s.addEventListener('pointerdown', (e) => { if (once) { once = false; s.setPointerCapture((e as PointerEvent).pointerId); } }); await via(text(), OUT); } await ask('the page captures the press for the select, which ends outside');
+  await fresh(); { const f = (e: Event) => e.stopImmediatePropagation(); window.addEventListener('pointerleave', f, true); await via(text(), OUT); await ask('the page stops every pointerleave at the window, a press that ended outside'); window.removeEventListener('pointerleave', f, true); }
+  // A press on two parts that must still open.
+  await put(S('', '<button slot="lead">x</button><span slot="support">Supporting text</span>')); { const b = q('button'); const s = q('[slot=support]'); await via(mid(b), text(), mid(s), arrow()); await report('from the lead button over the text and the supporting text to the arrow'); await wait(300); await via(text(), mid(b), arrow()); await report('from the text over the lead button to the arrow'); }
+  await put(S()); { let n = 0; for (let k = 0; k < 30; k++) { await via(k % 2 ? arrow() : text(), k % 2 ? text() : arrow()); if (isOpen() === (k % 2 === 0)) n++; } log('## 30 presses on two parts, open and closed by turns as they should:', n); seen.splice(0); }
+  await put(S()); { const s = sel(); s.addEventListener('pointerdown', () => { s.style.translate = '0 3px'; }); await via(text(), arrow()); await report('the select moves 3px at the pointerdown, the text to the arrow'); }
+  await put(S()); await via(text(), OUT, arrow()); { const a = state(); await via(text(), arrow()); log('## the text, outside, the arrow:', a, 'and the next press on two parts:', state()); seen.splice(0); }
+  await put(S()); await via(text(), text()); { const a = state(); await via(text(), OUT, text()); log('## an open list:', a, ', then the text, outside, the text:', state()); await wait(300); seen.splice(0); }
+  await put(S()); await via(text(), text()); { const a = state(); await via(text(), OUT, arrow()); log('## an open list:', a, ', then the text, outside, the arrow:', state()); seen.splice(0); }
+  if (E === 'chromium') {
+    const touch = async (...ps: P[]) => { await commands.touch('touchStart', ps[0]); for (const p of ps.slice(1)) { await commands.touch('touchMove', p); await wait(16); } await commands.touch('touchEnd'); await wait(60); };
+    for (const [n, ps] of [['text, outside, text', [text, () => OUT, text]], ['text, outside, arrow', [text, () => OUT, arrow]], ['text, arrow', [text, arrow]]] as const) { await put(S()); sel().style.touchAction = 'none'; await touch(...ps.map((p) => p())); await report('a touch: ' + n); }
+    await put(S()); await commands.pointerPress(...text()); await touch(text()); if (isOpen()) part('.menu').hidePopover(); seen.splice(0); await commands.pointerMove(...arrow(), 2); await commands.pointerRelease(); await wait(30); await report('a mouse press on two parts, with a tap on the select while it is held');
+  }
+  await save();
+});

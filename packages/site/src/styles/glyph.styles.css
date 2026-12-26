@@ -45,6 +45,20 @@
   border-color: var(--md-sys-color-outline);
 }
 
+/*
+ * Forced colours remove a fill and its gradient, without which available and
+ * in progress are the same ring. The glyph keeps its own drawing, in the
+ * visitor's text colour.
+ */
+@media (forced-colors: active) {
+  .glyph {
+    --md-sys-color-primary: CanvasText;
+    --md-sys-color-outline: CanvasText;
+
+    forced-color-adjust: none;
+  }
+}
+
 /* The glyph's component and status, as text for assistive technology. */
 .glyph-text {
   position: absolute;

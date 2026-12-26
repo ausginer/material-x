@@ -1,0 +1,30 @@
+# probes/built-pages.ts.txt: the site built at 8e055f61b and at e8be27d78, without the hashes in file names and the GitHub star count
+components/index.html equal: true | equal without the grid's style and class: true
+roadmap/index.html equal: true | equal without the grid's style and class: true
+components/buttons/index.html equal: false | equal without the grid's style and class: true
+sheet equal without the grid's declarations: true .playground-instance{box-sizing:border-box;background-image:radial-gradient(var(--md-sys-color-outline-variant) 1px, transparent 1px);background-size:16px 16px;flex-wrap:wrap;justify-content:safe center;align-items:center;gap:16px;min-block-size:200px;padding:32px;display:flex;overflow-x:auto}
+# probes/playground.ts.txt: the playground's screenshot and computed grid in the two builds
+chromium buttons light 320 same pixels same styles
+chromium buttons light 840 same pixels same styles
+chromium buttons light 1280 same pixels same styles
+chromium buttons dark 320 same pixels same styles
+chromium buttons dark 840 same pixels same styles
+chromium buttons dark 1280 same pixels same styles
+chromium cards light 320 same pixels same styles
+chromium cards light 840 same pixels same styles
+chromium cards light 1280 same pixels same styles
+chromium cards dark 320 same pixels same styles
+chromium cards dark 840 same pixels same styles
+chromium cards dark 1280 same pixels same styles
+chromium text-fields light 320 same pixels same styles
+chromium text-fields light 840 same pixels same styles
+chromium text-fields light 1280 same pixels same styles
+chromium text-fields dark 320 same pixels same styles
+chromium text-fields dark 840 same pixels same styles
+chromium text-fields dark 1280 same pixels same styles
+chromium chips light 320 same pixels same styles
+chromium chips light 840 same pixels same styles
+chromium chips light 1280 same pixels same styles
+chromium chips dark 320 same pixels same styles
+chromium chips dark 840 same pixels same styles
+chromium chips dark 1280 same pixels same styles

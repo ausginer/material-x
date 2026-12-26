@@ -1,0 +1,82 @@
+// The package that a library build leaves external, whose traits the component
+// reaches through a list alias (#995 property 2). Copy to
+// packages/vite-traits-plugin/tests/external-list.node.test.ts and run
+// `aube exec -- vitest run -c vitest.config.ts tests/external-list.node.test.ts`
+// there. PACKAGE=@ydinjs/published installs the package where the plugin's own
+// place finds it too, which `main` needs.
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import process from 'node:process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { afterAll, describe, it } from 'vitest';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+
+const PACKAGE = process.env['PACKAGE'] ?? 'published';
+const HERE = import.meta.dirname;
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const COMPOSITION = '@ydinjs/core/traits/composition.js';
+const LEFT = [new RegExp(`^${PACKAGE}/`, 'u'), /^@ydinjs\//u];
+const TRAIT = `import { bound, trait, type Bound } from '${COMPOSITION}';
+const TBase: Bound<object> = bound();
+@trait
+export class Described extends TBase {
+  static readonly names: readonly string[] = ['described'];
+  describe(): string { return 'described'; }
+}
+export type Own = readonly [typeof Described];
+`;
+const LISTS = `import type { Described } from './traits.ts';
+export type Again = readonly [typeof Described];
+`;
+const dirs: string[] = [];
+afterAll(async () => { await Promise.all(dirs.map((d) => rm(d, { recursive: true, force: true }))); });
+
+async function library(component: string): Promise<string> {
+  const dir = await mkdtemp(join(HERE, 'fixtures/gen-external-list-'));
+  const installed = PACKAGE.startsWith('@') ? join(HERE, '../node_modules', PACKAGE) : join(dir, 'node_modules', PACKAGE);
+  dirs.push(dir, installed);
+  const files = {
+    [join(dir, 'package.json')]: JSON.stringify({ name: 'library', version: '1.0.0', type: 'module', dependencies: { [PACKAGE]: '1.0.0', '@ydinjs/core': '1.0.0' } }),
+    [join(dir, 'component.ts')]: component,
+    [join(dir, 'traits.ts')]: TRAIT,
+    [join(dir, 'lists.ts')]: LISTS,
+    [join(installed, 'package.json')]: JSON.stringify({ name: PACKAGE, version: '1.0.0', type: 'module', exports: { './traits.js': { types: './traits.d.ts', default: './traits.js' }, './lists.js': { types: './lists.d.ts', default: './lists.js' } } }),
+  };
+  for (const [file, text] of Object.entries(files)) { await mkdir(dirname(file), { recursive: true }); await writeFile(file, text); }
+  await tsdown({ config: false, cwd: dir, entry: [join(dir, 'traits.ts'), join(dir, 'lists.ts')], outDir: join(dir, 'built'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: true, plugins: viteTraitsPlugin(), logLevel: 'silent' });
+  await cp(join(dir, 'built'), installed, { recursive: true });
+  return dir;
+}
+const HOSTS: Record<string, (dir: string) => Promise<unknown>> = {
+  tsdown: async (dir) => await tsdown({ config: false, cwd: dir, entry: join(dir, 'component.ts'), outDir: join(dir, 'out'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: false, plugins: viteTraitsPlugin(), logLevel: 'silent' }),
+  async rolldown(dir) { const b = await rolldown({ input: join(dir, 'component.ts'), external: LEFT, plugins: viteTraitsPlugin(), logLevel: 'silent' }); await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close(); },
+  Vite: async (dir) => await vite({ root: dir, configFile: false, logLevel: 'silent', plugins: viteTraitsPlugin(), build: { outDir: join(dir, 'out'), minify: false, lib: { entry: join(dir, 'component.ts'), formats: ['es'], fileName: 'component' }, rolldownOptions: { external: LEFT } } }),
+};
+const over = (imports: string, list: string): string => `import { compose, type Composed } from '${COMPOSITION}';
+${imports}
+class Base {}
+const B: Composed<typeof Base, ${list}> = compose(Base);
+export class Component extends B {}
+`;
+const CASES: Record<string, string> = {
+  'the trait itself (control)': over(`import type { Described } from '${PACKAGE}/traits.js';`, '[typeof Described]'),
+  "a list in its trait's module": over(`import type { Own } from '${PACKAGE}/traits.js';`, 'Own'),
+  'a list in another module': over(`import type { Again } from '${PACKAGE}/lists.js';`, 'Again'),
+  "the unit's row, the trait and the other module's list": over(`import type { Described } from '${PACKAGE}/traits.js';\nimport type { Again } from '${PACKAGE}/lists.js';`, '[typeof Described, ...Again]'),
+};
+describe.each(Object.keys(HOSTS))('%s', (host) => {
+  it.each(Object.keys(CASES))('%s', async (name) => {
+    const dir = await library(CASES[name]!);
+    const built = await HOSTS[host]!(dir).then(() => null, (error: Error) => /trait-flattener \([^\n]*/u.exec(error.message)?.[0] ?? error.message);
+    if (built) { console.log(`@@ ${host} | ${name} | fails: ${built}`); return; }
+    const out = join(dir, 'out/component.js');
+    const text = await readFile(out, 'utf8');
+    const { Component } = await import(pathToFileURL(out).href) as { Component: new () => object };
+    const installed = PACKAGE.startsWith('@') ? join(HERE, '../node_modules', PACKAGE) : join(dir, 'node_modules', PACKAGE);
+    const { Described } = await import(pathToFileURL(join(installed, 'traits.js')).href) as { Described: new () => object };
+    console.log(`@@ ${host} | ${name} | imports ${JSON.stringify([...text.matchAll(/from "([^"]+)"/gu)].map((m) => m[1]))} | the file declares the trait's brand: ${/Symbol\("Described"\)/u.test(text)} | instanceof the package's trait: ${new Component() instanceof Described}`);
+  });
+});

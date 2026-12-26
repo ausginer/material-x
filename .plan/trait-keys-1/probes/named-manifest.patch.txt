@@ -1,0 +1,51 @@
+diff --git a/packages/vite-traits-plugin/src/composition/declarations.ts b/packages/vite-traits-plugin/src/composition/declarations.ts
+index 6c3465dd4..bcd8dfd99 100644
+--- a/packages/vite-traits-plugin/src/composition/declarations.ts
++++ b/packages/vite-traits-plugin/src/composition/declarations.ts
+@@ -52,12 +52,35 @@ type Package = Readonly<{
+   exports?: ExportTarget;
+ }>;
+ 
+-/** The package of module `id`: the nearest manifest above it with a name. */
++/** The directory in `node_modules` that a package is installed in. */
++const INSTALLED = /^.*[\\/]node_modules[\\/](?:@[^\\/]+[\\/])?[^\\/]+(?=[\\/])/u;
++
++/**
++ * The package of module `id`: the one that is installed in `node_modules`,
++ * whatever manifests its own directories have; or else the nearest manifest
++ * above the module with a name.
++ */
+ export async function packageOf(
+   loader: Pick<ModuleLoader, 'loadDeclared'>,
+   id: string,
+ ): Promise<Package | null> {
+-  for (let dir = dirname(id); ; dir = dirname(dir)) {
++  const installed = INSTALLED.exec(id)?.[0];
++  for (const dir of [installed, dirname(id)]) {
++    const found = dir && (await manifestIn(loader, dir, dir === installed));
++    if (found) {
++      return found;
++    }
++  }
++
++  return null;
++}
++
++async function manifestIn(
++  loader: Pick<ModuleLoader, 'loadDeclared'>,
++  from: string,
++  only: boolean,
++): Promise<Package | null> {
++  for (let dir = from; ; dir = dirname(dir)) {
+     try {
+       // The nearest manifest is found by walking up, one read at a time.
+       // oxlint-disable-next-line no-await-in-loop
+@@ -69,7 +92,7 @@ export async function packageOf(
+     } catch {
+       // The directory has no manifest that can be read.
+     }
+-    if (dirname(dir) === dir) {
++    if (only || dirname(dir) === dir) {
+       return null;
+     }
+   }

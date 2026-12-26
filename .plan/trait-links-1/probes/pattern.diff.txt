@@ -1,0 +1,36 @@
+diff -ru src-now/composition/declarations.ts src-pat/composition/declarations.ts
+--- src-now/composition/declarations.ts
++++ src-pat/composition/declarations.ts
+@@ -135,7 +135,7 @@
+ type Subpath = Readonly<{ subpath: string; tried: readonly string[] }>;
+
+ /** The subpaths of a package that `exports` maps to the file `path`. */
+-function subpathsTo(exports: ExportTarget, path: string): readonly Subpath[] {
++export function subpathsTo(exports: ExportTarget, path: string): readonly Subpath[] {
+   const entries: ReadonlyArray<readonly [string, ExportTarget]> =
+     exports &&
+     typeof exports === 'object' &&
+diff -ru src-now/plugin.ts src-pat/plugin.ts
+--- src-now/plugin.ts
++++ src-pat/plugin.ts
+@@ -26,7 +26,7 @@
+   type Site,
+ } from './composition/annotation.ts';
+ import { linkConverters, mayReadConverters } from './composition/converters.ts';
+-import { packageOf } from './composition/declarations.ts';
++import { packageOf, subpathsTo } from './composition/declarations.ts';
+ import {
+   lowerCompositions,
+   type AnalyzedComposition,
+@@ -633,9 +633,8 @@
+         candidates.push(
+           `${name}/${relative(dir, id).replaceAll('\\', '/')}`,
+           name,
+-          ...Object.keys(exports ?? {})
+-            .filter((key) => key.startsWith('./') && !key.includes('*'))
+-            .map((key) => name + key.slice(1)),
++          ...subpathsTo(exports ?? null, './' + relative(dir, id).replaceAll('\\', '/'))
++            .map(({ subpath }) => name + subpath.slice(1)).filter((s) => isServerLoaded(id) || Object.keys(exports ?? {}).includes('.' + s.slice(name.length))),
+         );
+       }
+       for (const specifier of candidates) {

@@ -9,15 +9,17 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { Holder } from '../core/utils/Holder.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import {
+  type ChildValueHandlers,
+  useChildContext,
+} from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
-import type { TabPart } from './utils.ts';
+import type { TabContext, TabValues } from './utils.ts';
 
 /** An `mx-tab` or an `mx-link-tab`. */
 export type TabHost = ControlledElement &
@@ -38,12 +40,12 @@ export function useTabCore(
 
 /**
  * What a tab does with the elements of its shadow tree: `target`, its native
- * element, `indicator`, its active indicator, `ripple` and its slots. It
- * registers its part in `parts`, where its container finds it, and returns
- * the part, to which the element adds its own members.
+ * element, `indicator`, its active indicator, `ripple` and its slots. Its
+ * container finds it in `context`.
  *
  * `writeSelected` writes the state of `selected` that the native element
- * reports, as `aria-selected` or `aria-current`.
+ * reports, as `aria-selected` or `aria-current`. `onPanel` takes the panel
+ * that the tab controls, for a tab that has one.
  */
 export function useTabBehavior(
   host: TabHost,
@@ -51,9 +53,10 @@ export function useTabBehavior(
   indicator: HTMLElement,
   ripple: HTMLElement,
   slots: Iterable<HTMLSlotElement>,
-  parts: WeakMap<Element, TabPart>,
+  context: TabContext,
   writeSelected: (selected: boolean) => void,
-): TabPart {
+  onPanel?: ChildValueHandlers<TabValues>['panel'],
+): void {
   const innards = internals(host);
 
   useARIA(host, target, withoutReferences);
@@ -62,57 +65,62 @@ export function useTabBehavior(
   useRipple(host, ripple, target);
   useHasSlottedPolyfill(host, slots);
 
-  // The indicator's motion alternates between two animations of the same
-  // keyframes, so that a motion that starts while another runs starts over.
-  let motion = false;
-
-  // A motion's state leaves when its animation ends or is cancelled. An
-  // element whose box returns after `display: none` starts its CSS animations
-  // again, so a state that stayed would replay the last motion, from where the
-  // former tab was then, each time the container is rendered again. Each
-  // state is named after its keyframes.
-  const endMotion = ({ animationName }: AnimationEvent) => {
-    toggleState(innards, animationName, false);
-  };
-  indicator.addEventListener('animationend', endMotion);
-  indicator.addEventListener('animationcancel', endMotion);
-
-  const part: TabPart = {
-    holder: new Holder(),
-    setTabStop(isTabStop) {
-      setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+  const notify = useChildContext(
+    host,
+    context,
+    {
+      secondary(value = false) {
+        toggleState(innards, 'tabs-secondary', value);
+      },
+      scrollable(value = false) {
+        toggleState(innards, 'tabs-scrollable', value);
+      },
+      tabStop(value = true) {
+        setAttribute(target, 'tabindex', value ? null : '-1');
+      },
+      panel: onPanel,
     },
-    getBox: () => target.getBoundingClientRect(),
-    getIndicatorBox: () => indicator.getBoundingClientRect(),
-    moveIndicatorFrom(from) {
-      const to = indicator.getBoundingClientRect();
+    {
+      getBox: () => target.getBoundingClientRect(),
+      getIndicatorBox: () => indicator.getBoundingClientRect(),
+      moveIndicatorFrom(from) {
+        // Ends a motion that still runs, so that `to` is the indicator's own
+        // place and not one on its way there.
+        indicator.style.transition = 'none';
+        const to = indicator.getBoundingClientRect();
 
-      // An indicator that isn't rendered has nowhere to move to.
-      if (to.width === 0) {
-        return;
-      }
+        // Without a box, the former tab, such as a removed one, has no place to
+        // move from. An indicator that isn't rendered, or is in a box that
+        // skips its content, such as a closed `<details>`, is drawn in its
+        // place next.
+        if (
+          from.width > 0 &&
+          indicator.checkVisibility({ contentVisibilityAuto: true })
+        ) {
+          // The shift of the inline start, and the ratio of the widths, from
+          // the inline start, which is the box's left edge in either direction.
+          indicator.style.transform = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
+          // Computes the style at `from`, which the sheet's transition starts
+          // from. Nothing else keeps the motion, so an indicator that loses its
+          // box loses the motion too, and none starts when the box returns.
+          indicator.getBoundingClientRect();
+          indicator.style.transform = '';
+        }
 
-      // The keyframes start at `from`: the shift of the inline start, and the
-      // ratio of the widths, from the inline start, which is the box's left
-      // edge in either direction.
-      indicator.style.setProperty('--_from-x', `${from.left - to.left}px`);
-      indicator.style.setProperty('--_from-scale', `${from.width / to.width}`);
-      toggleState(innards, 'indicator-motion', !motion);
-      toggleState(innards, 'indicator-motion-again', motion);
-      motion = !motion;
+        indicator.style.transition = '';
+        // Starts the transition now. In a box that skips its content before the
+        // next frame, it would otherwise start only when the box opens again.
+        indicator.getBoundingClientRect();
+      },
     },
-  };
+  );
 
   useAttributes(host, {
     selected: via(Bool, (_, selected) => {
       toggleState(innards, 'selected', selected);
       writeSelected(selected);
-      part.onSelectedChange?.();
+      notify();
     }),
+    hidden: notify,
   });
-
-  parts.set(host, part);
-  useConnectionAnnouncement(host);
-
-  return part;
 }

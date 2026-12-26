@@ -1,0 +1,608 @@
+Readings of the recheck of #1104 at 155c9f802, on 2026-12-25, in a detached worktree at that commit. One browser engine at a time, while other sessions used the machine.
+"base", "first" and "arch" are hooks/useArcShape.ts at 42c8d6a58, at 62e3c9adf, and at 62e3c9adf with the architect's computed-shape.patch.txt. "head" is 155c9f802.
+
+## The affected files, unmutated, chromium
+exit 0; files 14; passed 501, failed 0, skipped 0
+axe.browser.test.ts 164
+reduced-motion-document.browser.test.ts 42
+reduced-motion.browser.test.ts 95
+traits-baseline.browser.test.ts 1
+circular-progress-indicator-a11y.browser.test.ts 7
+circular-progress-indicator.browser.test.ts 61
+linear-progress-indicator-a11y.browser.test.ts 7
+linear-progress-indicator.browser.test.ts 45
+progress-indicator-upgrade.browser.test.ts 6
+reduced-motion.node.test.ts 5
+circular-template.node.test.ts 7
+wave.node.test.ts 1
+circular-progress-indicator.spec.browser.test.ts 32
+linear-progress-indicator.spec.browser.test.ts 28
+
+## The cost, ../probes/recheck-1104-cost.browser.test.ts.txt: ms of one task that changes 100 indicators
+Each round takes the three versions in turn in one page, and the order rotates. "per round" is each round's median.
+"rest" is a change from rest, and "turn" one that turns back during the change before.
+
+### firefox 1, load average 10.29 to 14.91
+rest base: n 48, min 32.0, quartile 45.0, median 61.0, max 98.0; per round 40.0 53.0 58.0 65.0 66.0 64.0; widest gap 867
+rest head: n 48, min 31.0, quartile 47.0, median 56.0, max 96.0; per round 45.0 58.0 56.0 54.0 52.0 65.0; widest gap 833
+rest arch: n 48, min 37.0, quartile 46.0, median 69.0, max 115.0; per round 69.0 70.0 56.0 78.0 59.0 72.0; widest gap 845
+rest head - base, by round: 5.0 5.0 -2.0 -11.0 -14.0 1.0
+rest arch - base, by round: 29.0 17.0 -2.0 13.0 -7.0 8.0
+turn base: n 96, min 32.0, quartile 49.0, median 69.0, max 112.0; per round 37.0 64.0 62.0 72.0 79.0 86.0; widest gap 220
+turn head: n 96, min 40.0, quartile 60.0, median 82.0, max 157.0; per round 81.0 81.0 82.0 85.0 62.0 115.0; widest gap 268
+turn arch: n 96, min 40.0, quartile 66.0, median 79.0, max 104.0; per round 71.0 71.0 80.0 84.0 86.0 87.0; widest gap 222
+turn head - base, by round: 44.0 17.0 20.0 13.0 -17.0 29.0
+turn arch - base, by round: 34.0 7.0 18.0 12.0 7.0 1.0
+
+### firefox 2, load average 14.91 to 9.58
+rest base: n 48, min 33.0, quartile 45.0, median 63.0, max 150.0; per round 96.0 54.0 53.0 78.0 54.0 62.0; widest gap 888
+rest head: n 48, min 27.0, quartile 40.0, median 52.0, max 91.0; per round 64.0 49.0 63.0 53.0 40.0 52.0; widest gap 827
+rest arch: n 48, min 32.0, quartile 46.0, median 59.0, max 88.0; per round 62.0 68.0 46.0 53.0 66.0 61.0; widest gap 813
+rest head - base, by round: -32.0 -5.0 10.0 -25.0 -14.0 -10.0
+rest arch - base, by round: -34.0 14.0 -7.0 -25.0 12.0 -1.0
+turn base: n 96, min 37.0, quartile 52.0, median 69.0, max 113.0; per round 84.0 51.0 80.0 60.0 64.0 67.0; widest gap 237
+turn head: n 96, min 45.0, quartile 60.0, median 80.0, max 130.0; per round 99.0 75.0 91.0 72.0 56.0 65.0; widest gap 244
+turn arch: n 96, min 37.0, quartile 47.0, median 62.0, max 103.0; per round 64.0 68.0 70.0 65.0 61.0 59.0; widest gap 182
+turn head - base, by round: 15.0 24.0 11.0 12.0 -8.0 -2.0
+turn arch - base, by round: -20.0 17.0 -10.0 5.0 -3.0 -8.0
+
+### chromium, load average 9.21 to 8.37
+rest base: n 24, min 0.7, quartile 1.1, median 1.9, max 2.4; per round 1.9 1.9 2.0; widest gap 764
+rest head: n 24, min 0.7, quartile 0.9, median 1.9, max 3.7; per round 2.7 2.1 0.9; widest gap 777
+rest arch: n 24, min 5.7, quartile 8.3, median 13.2, max 15.4; per round 13.2 12.7 13.7; widest gap 785
+rest head - base, by round: 0.8 0.2 -1.1
+rest arch - base, by round: 11.3 10.8 11.7
+turn base: n 48, min 0.6, quartile 0.8, median 1.0, max 2.7; per round 0.9 1.0 1.1; widest gap 164
+turn head: n 48, min 6.0, quartile 7.2, median 12.6, max 22.4; per round 11.5 16.5 6.8; widest gap 175
+turn arch: n 48, min 5.3, quartile 6.5, median 8.1, max 20.6; per round 7.4 11.6 9.6; widest gap 176
+turn head - base, by round: 10.6 15.5 5.7
+turn arch - base, by round: 6.5 10.6 8.5
+
+### webkit, load average 8.37 to 6.32
+rest base: n 24, min 1.0, quartile 2.0, median 3.0, max 4.0; per round 3.0 3.0 3.0; widest gap 753
+rest head: n 24, min 1.0, quartile 2.0, median 3.0, max 7.0; per round 3.0 4.0 3.0; widest gap 770
+rest arch: n 24, min 5.0, quartile 6.0, median 7.0, max 15.0; per round 6.0 7.0 13.0; widest gap 768
+rest head - base, by round: 0.0 1.0 0.0
+rest arch - base, by round: 3.0 4.0 10.0
+turn base: n 48, min 1.0, quartile 1.0, median 2.0, max 5.0; per round 2.0 2.0 2.0; widest gap 121
+turn head: n 48, min 8.0, quartile 9.0, median 12.0, max 27.0; per round 10.0 16.0 11.0; widest gap 163
+turn arch: n 48, min 5.0, quartile 7.0, median 9.0, max 19.0; per round 7.0 9.0 10.0; widest gap 134
+turn head - base, by round: 8.0 14.0 9.0
+turn arch - base, by round: 5.0 7.0 8.0
+
+### firefox 3, quieter, load average 3.70 to 6.65
+rest base: n 48, min 23.0, quartile 31.0, median 35.0, max 96.0; per round 28.0 32.0 36.0 38.0 39.0 63.0; widest gap 810
+rest head: n 48, min 20.0, quartile 26.0, median 28.0, max 52.0; per round 28.0 27.0 26.0 38.0 33.0 33.0; widest gap 775
+rest arch: n 48, min 26.0, quartile 32.0, median 40.0, max 63.0; per round 32.0 32.0 42.0 48.0 36.0 50.0; widest gap 778
+rest head - base, by round: 0.0 -5.0 -10.0 0.0 -6.0 -30.0
+rest arch - base, by round: 4.0 0.0 6.0 10.0 -3.0 -13.0
+turn base: n 96, min 27.0, quartile 33.0, median 39.0, max 109.0; per round 32.0 31.0 57.0 38.0 45.0 47.0; widest gap 198
+turn head: n 96, min 32.0, quartile 36.0, median 42.0, max 73.0; per round 36.0 36.0 36.0 45.0 45.0 57.0; widest gap 161
+turn arch: n 96, min 31.0, quartile 37.0, median 47.0, max 99.0; per round 35.0 35.0 52.0 52.0 47.0 73.0; widest gap 170
+turn head - base, by round: 4.0 5.0 -21.0 7.0 0.0 10.0
+turn arch - base, by round: 3.0 4.0 -5.0 14.0 2.0 26.0
+
+### firefox, all 18 rounds: the median of the rounds' differences
+turn head - base 11, rounds over 30 ms: 1; rest head - base -5; turn arch - base 5
+
+## ../probes/recheck-1104-edge.browser.test.ts.txt, head
+"the clock set back" is a case that no page can make, and its end isn't a due value.
+
+### chromium
+EDGE
+flattens, wavy off and on, back to the wave: 21.99 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 18.80 due 18.80; end 21.99
+the same in one task: 18.80 due 18.80; end 21.99
+grows, moved, back to the ring: 18.80 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+LAYOUT
+base, from rest: change 0.1 ms, the layout after it 66.9 ms
+base, turned back: change 0.1 ms, the layout after it 41.5 ms
+head, from rest: change 0.2 ms, the layout after it 61.6 ms
+head, turned back: change 0.4 ms, the layout after it 58.4 ms
+first, from rest: change 0.2 ms, the layout after it 63.8 ms
+first, turned back: change 59.8 ms, the layout after it 0.0 ms
+
+### firefox
+EDGE
+flattens, wavy off and on, back to the wave: 21.99 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 18.80 due 18.80; end 21.99
+the same in one task: 18.80 due 18.80; end 21.99
+grows, moved, back to the ring: 18.80 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+LAYOUT
+base, from rest: change 0.0 ms, the layout after it 58.0 ms
+base, turned back: change 0.0 ms, the layout after it 67.0 ms
+head, from rest: change 0.0 ms, the layout after it 68.0 ms
+head, turned back: change 0.0 ms, the layout after it 68.0 ms
+first, from rest: change 0.0 ms, the layout after it 61.0 ms
+first, turned back: change 3.0 ms, the layout after it 51.0 ms
+
+### webkit
+EDGE
+flattens, wavy off and on, back to the wave: 21.99 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 18.80 due 18.80; end 21.99
+the same in one task: 18.80 due 18.80; end 21.99
+grows, moved, back to the ring: 18.80 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+LAYOUT
+base, from rest: change 0.0 ms, the layout after it 86.0 ms
+base, turned back: change 0.0 ms, the layout after it 79.0 ms
+head, from rest: change 0.0 ms, the layout after it 64.0 ms
+head, turned back: change 0.0 ms, the layout after it 85.0 ms
+first, from rest: change 0.0 ms, the layout after it 61.0 ms
+first, turned back: change 64.0 ms, the layout after it 0.0 ms
+
+## The same probe's EDGE test under the two mutations that no row sees
+
+### R6_instant_keeps_begin, chromium
+EDGE
+flattens, wavy off and on, back to the wave: 18.91 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 20.23 due 18.80; end 21.99
+the same in one task: 20.40 due 18.80; end 21.99
+grows, moved, back to the ring: 20.32 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+END
+
+### R6_instant_keeps_begin, firefox
+EDGE
+flattens, wavy off and on, back to the wave: 18.91 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 20.23 due 18.80; end 21.99
+the same in one task: 20.40 due 18.80; end 21.99
+grows, moved, back to the ring: 20.32 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+END
+
+### R6_instant_keeps_begin, webkit
+EDGE
+flattens, wavy off and on, back to the wave: 18.91 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 20.23 due 18.80; end 21.99
+the same in one task: 20.40 due 18.80; end 21.99
+grows, moved, back to the ring: 20.14 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+END
+
+### R7_no_fill, chromium
+EDGE
+flattens, wavy off and on, back to the wave: 21.99 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 18.80 due 18.80; end 21.99
+the same in one task: 18.80 due 18.80; end 21.99
+grows, moved, back to the ring: 18.80 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 21.99 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+END
+
+### R7_no_fill, firefox
+EDGE
+flattens, wavy off and on, back to the wave: 21.99 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 18.80 due 18.80; end 21.99
+the same in one task: 18.80 due 18.80; end 21.99
+grows, moved, back to the ring: 18.80 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+END
+
+### R7_no_fill, webkit
+EDGE
+flattens, wavy off and on, back to the wave: 21.99 due 22.00; end 18.80
+grows, wavy off and on, back to the ring: 18.80 due 18.80; end 21.99
+the same in one task: 18.80 due 18.80; end 21.99
+grows, moved, back to the ring: 18.80 due 18.80; end 21.99
+turned back at 499 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.9999 ms of the growth: 21.99 due 18.80; end 21.99
+turned back at 499.999999 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 499.99999999 ms of the growth: 21.99 due 18.80; end 21.99
+turned back at 500 ms of the growth: 18.80 due 18.80; end 21.99
+turned back at 500.001 ms of the growth: 18.80 due 18.80; end 21.99
+the clock set back before the change: 18.80 due 18.80; end 18.89
+END
+
+## The first review's probes (review-1104, review-1104-frame), head
+
+### chromium
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 21.96; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+Error: PATHS 96 cases, wrong 0 (got/due at 1, 100, 250, 600 ms)
+Error: RUNNING 30 cases, wrong 0, worst 0.005
+Error: DRIFT 30 turns, worst 0.029, last from 4868 characters END
+connection: 0
+first change, in the task of the connection: 0
+from rest, running clock: 0
+from rest again: 0
+same shape during a change: 0
+turn back at 100 ms: 0
+turn back in the same task: 0
+wavy removed during a change: 0
+wavy set: 0
+change after wavy, same task: 0
+moved at rest: 0
+change after the move: 0
+taken out, changed, put back during a change: 0
+change after it: 0
+reduced, during a change: 0
+reduced, again: 0
+from rest after reduced: 0
+Error: NOT DRAWN, errors []
+grow, display none: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, parent display none: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, content-visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, size 0: 1 ms 19.20 due 19.19; end 21.99 due 22
+shrink, display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, parent display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, content-visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, size 0: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+zoom: 2: the start is at 19.29, due 19.29
+zoom: 0.5: the start is at 19.29, due 19.29
+transform: scale(0.5): the start is at 19.29, due 19.29
+direction: rtl: the start is at 19.29, due 19.29
+shown: from M24 2l1.093273336799915 0.13762661120135; end at 18.80 due 18.80; errors []
+hidden: from M24 2l1.0932736121455948 0.1376222056704; end at 18.80 due 18.80; errors []
+
+### firefox
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 21.96; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 21.96; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+Error: PATHS 96 cases, wrong 0 (got/due at 1, 100, 250, 600 ms)
+Error: RUNNING 30 cases, wrong 0, worst 0.006
+Error: DRIFT 30 turns, worst 0.029, last from 4877 characters END
+connection: 0
+first change, in the task of the connection: 0
+from rest, running clock: 0
+from rest again: 0
+same shape during a change: 0
+turn back at 100 ms: 0
+turn back in the same task: 0
+wavy removed during a change: 0
+wavy set: 0
+change after wavy, same task: 0
+moved at rest: 0
+change after the move: 0
+taken out, changed, put back during a change: 0
+change after it: 0
+reduced, during a change: 0
+reduced, again: 0
+from rest after reduced: 0
+Error: NOT DRAWN, errors []
+grow, display none: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, parent display none: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, content-visibility hidden: 1 ms 19.20 due 19.19; end 21.99 due 22
+grow, size 0: 1 ms 19.20 due 19.19; end 21.99 due 22
+shrink, display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, parent display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, content-visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, size 0: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+zoom: 2: the start is at 19.29, due 19.29
+zoom: 0.5: the start is at 19.29, due 19.29
+transform: scale(0.5): the start is at 19.29, due 19.29
+direction: rtl: the start is at 19.29, due 19.29
+shown: from M24 2l1.0933045057481607 0.1371279080294; end at 18.80 due 18.80; errors []
+hidden: from M24 2l1.1 0.03 1.09 0.08 1.09 0.14 1.08 ; end at 18.80 due 18.80; errors []
+
+### webkit
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.5, at rest at 0.97, then 0.5, 0.97, gap animation frame: 1 ms 21.97 due 22.00; 100 ms 21.97; end 21.99
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap none: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.5, at rest at 0.5, then 1, 0.2, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.80; end 18.80
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap none: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap microtask: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap timer 0: 1 ms 21.99 due 22.00; 100 ms 21.99; end 21.99
+connected at 0.05, at rest at 0.05, then 0.2, 1, gap animation frame: 1 ms 21.96 due 22.00; 100 ms 21.96; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap none: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap microtask: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap timer 0: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+connected at 0.05, at rest at 0.5, then 1, 0.2, 1, gap animation frame: 1 ms 18.80 due 18.80; 100 ms 18.89; end 21.99
+Error: PATHS 96 cases, wrong 0 (got/due at 1, 100, 250, 600 ms)
+Error: RUNNING 30 cases, wrong 0, worst 0.004
+Error: DRIFT 30 turns, worst 0.029, last from 4872 characters END
+connection: 0
+first change, in the task of the connection: 0
+from rest, running clock: 0
+from rest again: 0
+same shape during a change: 0
+turn back at 100 ms: 0
+turn back in the same task: 0
+wavy removed during a change: 0
+wavy set: 0
+change after wavy, same task: 0
+moved at rest: 0
+change after the move: 0
+taken out, changed, put back during a change: 0
+change after it: 0
+reduced, during a change: 0
+reduced, again: 0
+from rest after reduced: 0
+Error: NOT DRAWN, errors []
+grow, display none: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, parent display none: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, visibility hidden: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, content-visibility hidden: 1 ms 19.19 due 19.19; end 21.99 due 22
+grow, size 0: 1 ms 19.19 due 19.19; end 21.99 due 22
+shrink, display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, parent display none: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, content-visibility hidden: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+shrink, size 0: 1 ms 19.29 due 19.29; end 18.80 due 18.8
+zoom: 2: the start is at 19.29, due 19.29
+zoom: 0.5: the start is at 19.29, due 19.29
+transform: scale(0.5): the start is at 19.29, due 19.29
+direction: rtl: the start is at 19.29, due 19.29
+shown: from M24 2l1.093279370916419 0.13753006533729; end at 18.80 due 18.80; errors []
+hidden: from M24 2l1.0932721542415988 0.1376455321344; end at 18.80 due 18.80; errors []
+
+## The mutations, circular-progress-indicator.browser.test.ts
+A first attempt ran three engines beside each other over one source file. It was discarded, and these are from the run after it, one engine at a time, with the source compared after each run.
+
+base chromium: [browser (chromium)] exit 1; files 1; passed 56, failed 5, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 1.2581875346790419 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5990146563428667 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+first_62e3c9adf chromium: exit 0; files 1; passed 61, failed 0, skipped 0
+R1_no_from chromium: exit 1; files 1; passed 56, failed 5, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 1.2581875346790419 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5990146563428667 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+R2_never_computed chromium: exit 1; files 1; passed 55, failed 6, skipped 0
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 0.38769142223232933 to be less than 0.1 | expected 1.3615183350871156 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5990146563428667 to be less than 0.1 | expected 3.0965593367270756 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+R3_former_start_forgotten chromium: exit 1; files 1; passed 60, failed 1, skipped 0
+   - should start a third change from the current wave while the second one runs
+   values: expected 0.34693227621440315 to be less than 0.1
+R4_turn_keeps_begin chromium: exit 1; files 1; passed 60, failed 1, skipped 0
+   - should start a third change from the current wave while the second one runs
+   values: expected 0.9058283445177366 to be less than 0.1
+R5_new_changes_easing chromium: exit 1; files 1; passed 56, failed 5, skipped 0
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   values: expected 2.315801224218916 to be less than 0.1 | expected 1.2898465354522095 to be less than 0.1 | expected 2.3072062566703586 to be less than 0.1 | expected 1.5192854299610659 to be less than 0.1 | expected 0.2284420621447154 to be less than 0.1
+R6_instant_keeps_begin chromium: exit 0; files 1; passed 61, failed 0, skipped 0
+R7_no_fill chromium: exit 0; files 1; passed 61, failed 0, skipped 0
+R8_always_mixed chromium: exit 0; files 1; passed 61, failed 0, skipped 0
+R9_rest_keeps_amplitude chromium: exit 1; files 1; passed 59, failed 2, skipped 0
+   - should start a change back to the wave from the current wave when connected flat
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 2.693710210510467 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+M5_no_reduced_motion chromium: exit 1; files 1; passed 59, failed 2, skipped 0
+   - should change the wave at once
+   - should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+   values: expected false to be true // Object.is equality
+M6_no_append chromium: exit 1; files 1; passed 57, failed 4, skipped 0
+   - should end in the wave when a change turns back while the indicator is hidden
+   - should draw the whole wave when the progress passes 0.1 in the task of the connection
+   - should draw the whole wave when wavy is set in the task of the connection
+   - should draw the whole wave when the progress passes 0.95 and returns in one task
+   values: expected 3.186504424778761 to be less than 0.1 | expected false to be true // Object.is equality
+
+base firefox: [browser/firefox (firefox)] exit 1; files 1; passed 56, failed 5, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5957826337384091 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+first_62e3c9adf firefox: [browser/firefox (firefox)] exit 0; files 1; passed 61, failed 0, skipped 0
+R1_no_from firefox: [browser/firefox (firefox)] exit 1; files 1; passed 56, failed 5, skipped 0
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5957826337384091 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+R2_never_computed firefox: [browser/firefox (firefox)] exit 1; files 1; passed 55, failed 6, skipped 0
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 0.38671509834717455 to be less than 0.1 | expected 1.3567295777846304 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5957826337384091 to be less than 0.1 | expected 3.0954570535135737 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+R3_former_start_forgotten firefox: [browser/firefox (firefox)] exit 1; files 1; passed 60, failed 1, skipped 0
+   - should start a third change from the current wave while the second one runs
+   values: expected 0.34846655277056726 to be less than 0.1
+R4_turn_keeps_begin firefox: [browser/firefox (firefox)] exit 1; files 1; passed 60, failed 1, skipped 0
+   - should start a third change from the current wave while the second one runs
+   values: expected 0.9047808154486034 to be less than 0.1
+R5_new_changes_easing firefox: [browser/firefox (firefox)] exit 1; files 1; passed 56, failed 5, skipped 0
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   values: expected 2.315801224218916 to be less than 0.1 | expected 1.2902383442025105 to be less than 0.1 | expected 2.3072062566703586 to be less than 0.1 | expected 1.5203436143076203 to be less than 0.1 | expected 0.2279626860673929 to be less than 0.1
+R6_instant_keeps_begin firefox: [browser/firefox (firefox)] exit 0; files 1; passed 61, failed 0, skipped 0
+R7_no_fill firefox: [browser/firefox (firefox)] exit 0; files 1; passed 61, failed 0, skipped 0
+R8_always_mixed firefox: [browser/firefox (firefox)] exit 0; files 1; passed 61, failed 0, skipped 0
+R9_rest_keeps_amplitude firefox: [browser/firefox (firefox)] exit 1; files 1; passed 59, failed 2, skipped 0
+   - should start a change back to the wave from the current wave when connected flat
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 2.693710210510467 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+M5_no_reduced_motion firefox: [browser/firefox (firefox)] exit 1; files 1; passed 59, failed 2, skipped 0
+   - should change the wave at once
+   - should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+   values: expected false to be true // Object.is equality
+M6_no_append firefox: [browser/firefox (firefox)] exit 1; files 1; passed 57, failed 4, skipped 0
+   - should end in the wave when a change turns back while the indicator is hidden
+   - should draw the whole wave when the progress passes 0.1 in the task of the connection
+   - should draw the whole wave when wavy is set in the task of the connection
+   - should draw the whole wave when the progress passes 0.95 and returns in one task
+   values: expected 3.186504424778761 to be less than 0.1 | expected false to be true // Object.is equality
+
+base webkit: [browser/webkit (webkit)] exit 1; files 1; passed 55, failed 5, skipped 1
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5968532725584694 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+first_62e3c9adf webkit: [browser/webkit (webkit)] exit 1; files 1; passed 59, failed 1, skipped 1
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 3.186504424778761 to be less than 0.1
+R1_no_from webkit: [browser/webkit (webkit)] exit 1; files 1; passed 55, failed 5, skipped 1
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 1.2578871604184805 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5968532725584694 to be less than 0.1 | expected 2.9780427351766363 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+R2_never_computed webkit: [browser/webkit (webkit)] exit 1; files 1; passed 54, failed 6, skipped 1
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 0.38778573716723486 to be less than 0.1 | expected 1.357217494829591 to be less than 0.1 | expected 2.693710210510467 to be less than 0.1 | expected 1.5968532725584694 to be less than 0.1 | expected 3.0955529107267274 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+R3_former_start_forgotten webkit: [browser/webkit (webkit)] exit 1; files 1; passed 59, failed 1, skipped 1
+   - should start a third change from the current wave while the second one runs
+   values: expected 0.348562409983721 to be less than 0.1
+R4_turn_keeps_begin webkit: [browser/webkit (webkit)] exit 1; files 1; passed 59, failed 1, skipped 1
+   - should start a third change from the current wave while the second one runs
+   values: expected 0.9047808154486034 to be less than 0.1
+R5_new_changes_easing webkit: [browser/webkit (webkit)] exit 1; files 1; passed 55, failed 5, skipped 1
+   - should start a change back from the current wave
+   - should go from the current wave to the ring on emphasized accelerate when a change turns back
+   - should start a change back to the wave from the current wave when connected flat
+   - should start a change back to the ring from the current wave when connected wavy
+   - should start a third change from the current wave while the second one runs
+   values: expected 2.3159958988158174 to be less than 0.1 | expected 1.2899416673694368 to be less than 0.1 | expected 2.3072062566703586 to be less than 0.1 | expected 1.5192854299610659 to be less than 0.1 | expected 0.2278643328669432 to be less than 0.1
+R6_instant_keeps_begin webkit: [browser/webkit (webkit)] exit 0; files 1; passed 60, failed 0, skipped 1
+R7_no_fill webkit: [browser/webkit (webkit)] exit 0; files 1; passed 60, failed 0, skipped 1
+R8_always_mixed webkit: [browser/webkit (webkit)] exit 0; files 1; passed 60, failed 0, skipped 1
+R9_rest_keeps_amplitude webkit: [browser/webkit (webkit)] exit 1; files 1; passed 58, failed 2, skipped 1
+   - should start a change back to the wave from the current wave when connected flat
+   - should start the second of two changes in one task from the whole wave when connected flat
+   values: expected 2.693710210510467 to be less than 0.1 | expected 3.186504424778761 to be less than 0.1
+M5_no_reduced_motion webkit: [browser/webkit (webkit)] exit 1; files 1; passed 58, failed 2, skipped 1
+   - should change the wave at once
+   - should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+   values: expected false to be true // Object.is equality
+M6_no_append webkit: [browser/webkit (webkit)] exit 0; files 1; passed 60, failed 0, skipped 1
+
+## What each mutation changes in hooks/useArcShape.ts
+base, first_62e3c9adf: the whole file of that commit
+R1: no from attribute
+R2: `elapsed < duration` is `elapsed < 0`
+R3: a turn back starts from the former change's whole end, not from its startAmplitude
+R4: a turn back doesn't write begunAt
+R5: the former change is evaluated on the new change's keySplines
+R6: a change that takes no time doesn't reset begunAt
+R7: no fill
+R8: `elapsed < duration` is `elapsed < Infinity`
+R9: a change from rest doesn't write startAmplitude
+M5: no reading of reduced motion
+M6: no append

@@ -1,0 +1,92 @@
+# One change of packages/vite-traits-plugin/src at 7be53503c at a time, and the plugin's whole suite of 1089 rows, in Node on Linux.
+# Up to three lines of failing rows are listed.
+
+no_server | Tests  7 failed | 1082 passed (1089)
+    src/plugin.ts: "isOnServer && IN_NODE_MODULES.test(id)" -> "isOnServer && id === ''"
+      × should share the one instance of the modules of pkg with discovery
+      × should share the one instance of the modules of pkg with noExternal for pkg alone
+      × should share the one instance of the modules of pkg with optimizeDeps.include
+server_only_without_optimizer | Tests  2 failed | 1087 passed (1089)
+    src/plugin.ts: "context.environment.config.consumer === 'server';" -> "context.environment.config.consumer === 'server' && !optimizer;"
+      × should share the one instance of the modules of pkg with discovery
+      × should share the one instance of the modules of pkg with optimizeDeps.include
+      FAIL  |node| tests/trait-links.node.test.ts:1078 > a component in Vite's module runner (#1003) > should share the one instance of the modules of pkg with discovery
+server_no_package_specifier | Tests  1 failed | 1088 passed (1089)
+    src/composition/trait-class.ts: "(isExternal || loader.isServerLoaded(id))" -> "isExternal"
+      × should share the one instance of the modules of pkg, for a trait of dep's list, which pkg's list spreads
+      FAIL  |node| tests/trait-links.node.test.ts:1065 > a component in Vite's module runner (#1003) > should share the one instance of the modules of pkg, for a trait of dep's list, which pkg's list spreads
+entry_not_before_path | Tests  1 failed | 1088 passed (1089)
+    src/composition/trait-class.ts: "(query ? null : loader.bundledSpecifier(id)) ??" -> "(query || loader.isServerLoaded(id) ? null : loader.bundledSpecifier(id)) ??"
+      × should share the one instance of another version from the second start with noExternal and discovery
+      FAIL  |node| tests/trait-links.node.test.ts:1112 > a component in Vite's module runner (#1003) > should share the one instance of another version from the second start with noExternal and discovery
+hash_kept | Tests  5 failed | 1084 passed (1089)
+    src/composition/trait-class.ts: "if (specifier.startsWith('#')) {" -> "if (specifier.startsWith('#')) {\n    return true;"
+      × should fail with trait-unresolved for a name of the imports of a package that the library bundles
+      × should fail with trait-unresolved for a name of the imports of a package that the library bundles, and the project has the name too
+      × should fail with trait-unresolved for a name of the imports of a package that the library leaves external
+hash_refused | Tests  1 failed | 1088 passed (1089)
+    src/composition/trait-class.ts: "return own?.dir === other?.dir;" -> "return own === other && own?.dir === '';"
+      × should be kept by a component of the trait's own package for a name of its imports
+      FAIL  |node| tests/trait-links.node.test.ts:920 > an import that gives a trait no file (#1003) > should be kept by a component of the trait's own package for a name of its imports
+no_browser_file | Tests  1 failed | 1088 passed (1089)
+    src/plugin.ts: "['node', 'browser'].map(" -> "['node'].map("
+      × should fail with trait-unresolved when the project has another version
+      FAIL  |node| tests/trait-links.node.test.ts:982 > a package that stays external and exports its module only for a browser (#1003) > should fail with trait-unresolved when the project has another version
+browser_first | Tests  1089 passed (1089)
+    src/plugin.ts: "['node', 'browser'].map(" -> "['browser', 'node'].map("
+no_builtin | Tests  1 failed | 1088 passed (1089)
+    src/plugin.ts: "builtinModules: true," -> ""
+      × should give the component the built-in when the project and pkg have two copies of a package of its name
+      FAIL  |node| tests/trait-links.node.test.ts:847 > an import that gives a trait no file (#1003) > should give the component the built-in when the project and pkg have two copies of a package of its name
+no_catch | Tests  11 failed | 1078 passed (1089)
+    src/plugin.ts: "return {};" -> "throw new Error('mutant');"
+      × should be bundled with Vite's application build when the project has its own version
+      × should be bundled with Vite's application build when the project has pkg's version
+      × should be bundled with Vite's library build when the project has its own version
+copy_not_seen | Tests  1 failed | 1088 passed (1089)
+    src/plugin.ts: "(bundled.has(id) || IN_NODE_MODULES.test(id))" -> "IN_NODE_MODULES.test(id)"
+      × should be served from the copy that pkg gets
+      FAIL  |node| tests/trait-links.node.test.ts:630 > a linked package whose module a trait of pkg reads (#1003) > should be served from the copy that pkg gets
+out_not_compared | Tests  2 failed | 1087 passed (1089)
+    src/plugin.ts: "file === id && isOut === external.has(id)" -> "file === id"
+      × should fail with trait-unresolved for a listed trait whose module the build doesn't leave out
+      × should not take the component out of the build for a module that the build bundles
+      FAIL  |node| tests/external.node.test.ts:452 > a package that a build leaves external in part (#995) > should fail with trait-unresolved for a listed trait whose module the build doesn't leave out
+file_not_absolute | Tests  1 failed | 1088 passed (1089)
+    src/plugin.ts: "return file && isAbsolute(file) ? file : null;" -> "return file ?? null;"
+      × should give the component the virtual module that the trait reads
+      FAIL  |node| tests/trait-links.node.test.ts:864 > an import that gives a trait no file (#1003) > should give the component the virtual module that the trait reads
+cache_by_specifier | Tests  1 failed | 1088 passed (1089)
+    src/composition/trait-class.ts: "const key = `${writer}\\0${specifier}`;" -> "const key = specifier;"
+      × should each call the function of their own package
+      FAIL  |node| tests/trait-links.node.test.ts:1008 > traits of two packages with one relative specifier (#1003) > should each call the function of their own package
+null_id_fails | Tests  5 failed | 1084 passed (1089)
+    src/composition/trait-class.ts: "return !isRelative && (await isSharedName(r, specifier, writer))\n      ? specifier\n      : null;" -> "return null;"
+      × should be kept by a component of the trait's own package for a name of its imports
+      × should give the component the built-in that a trait of a package that the library bundles reads
+      × should give the component the built-in that a trait of a package that the library leaves external reads
+no_query_same_package | Tests  1 failed | 1088 passed (1089)
+    src/composition/trait-class.ts: "return pathSpecifier(r, id) + query;" -> "return pathSpecifier(r, id);"
+      × should be kept by a component of the trait's own package
+      FAIL  |node| tests/trait-links.node.test.ts:792 > an import with a query (#1003) > should be kept by a component of the trait's own package
+no_specifier_bundled | Tests  1 failed | 1088 passed (1089)
+    src/plugin.ts: "addSpecifier(onDisk, specifier);" -> ""
+      × should reach a trait that the list also names by a path, where only a pattern of exports gives it
+      FAIL  |node| tests/trait-links.node.test.ts:680 > a specifier that pkg writes (#1003) > should reach a trait that the list also names by a path, where only a pattern of exports gives it
+query_takes_specifier | Tests  1089 passed (1089)
+    src/composition/trait-class.ts: "if (!query && (isExternal" -> "if ((isExternal"
+candidate_not_compared | Tests  116 failed | 973 passed (1089)
+    src/composition/trait-class.ts: "if (candidate && (await loader.gives(candidate, id, consumerId))) {" -> "if (candidate) {"
+      × should be bundled with Vite's application build when the project has its own version
+      × should be bundled with Vite's application build when the project has no dep
+      × should be bundled with Vite's application build when the project has pkg's version
+path_for_external | Tests  59 failed | 1030 passed (1089)
+    src/composition/trait-class.ts: "if (isExternal) {\n    return null;\n  }" -> ""
+      × should fail with trait-unresolved for a listed trait of another installed copy
+      × should fail with trait-unresolved for a listed trait of another installed copy
+      × should fail with trait-unresolved for a listed trait of another installed copy
+nofile_kept | Tests  2 failed | 1087 passed (1089)
+    src/composition/trait-class.ts: "(await r.loader.fileOf(specifier, r.consumerId)) === null" -> "(await r.loader.fileOf(specifier, r.consumerId)) !== ''"
+      × should not be served as the project's package, nor registered, where the browser field leaves it out
+      × should not be the project's package where the browser field of the trait's package leaves it out
+      FAIL  |node| tests/trait-links.node.test.ts:951 > an import that gives a trait no file (#1003) > should not be the project's package where the browser field of the trait's package leaves it out

@@ -1,0 +1,18 @@
+Run 51588817738 of verify, on ea8f0ca7c, read 2026-12-24: https://github.com/ausginer/material-x/actions/runs/51588817738
+Each job succeeded; records and deploy were skipped.
+
+chromium (job 159449059103)
+ ✓  rows/site  tests/rows/home.node.test.ts (109 tests) 52431ms
+   ✓ HM13: the shape row's colours (7)
+ Test Files  403 passed (403)
+      Tests  15478 passed | 36 skipped (15514)
+firefox (job 159449059150)
+ ✓  rows/site/firefox  tests/rows/home.node.test.ts (109 tests) 69367ms
+   ✓ HM13: the shape row's colours (7)
+ Test Files  287 passed | 3 skipped (290)
+      Tests  12276 passed | 12 expected fail | 548 skipped (12836)
+webkit (job 159449059404)
+ ✓  rows/site/webkit  tests/rows/home.node.test.ts (109 tests | 2 skipped) 47856ms
+   ✓ HM13: the shape row's colours (7)
+ Test Files  286 passed | 4 skipped (290)
+      Tests  12059 passed | 777 skipped (12836)

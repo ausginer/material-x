@@ -1,13 +1,13 @@
 # Agent workflow
 
-The owner coordinates material-x through a local coordinator — a Codex session or a Claude `coordinator` session — and standalone Claude role sessions. This is coordinator and human documentation. Each role's definition under [.claude/agents/](../../.claude/agents/) is the executable truth for its authority and the documents it reads; this file is not automatically loaded into those sessions. Include a needed shared section in a handoff by reference rather than assuming the role has read it.
+The owner coordinates material-x through a local coordinator, which is a Claude `coordinator` session, and standalone Claude role sessions. This is coordinator and human documentation. Each role's definition under [.claude/agents/](../../.claude/agents/) is the executable truth for its authority and the documents it reads; this file is not automatically loaded into those sessions. Include a needed shared section in a handoff by reference rather than assuming the role has read it.
 
 ## Roles
 
 | Role | Owns |
 | --- | --- |
-| Owner | Goals, scope, priorities and product tradeoffs; relays prompts and returns |
-| Local coordinator (Codex or `coordinator`) | Recovers state, prepares bounded prompts, checks evidence and routes work; see [coordinator.md](coordinator.md) |
+| Owner | Goals, scope, priorities and product tradeoffs; starts the sessions and assigns their roles |
+| `coordinator` | Recovers state, prepares and sends bounded prompts, checks evidence and routes work; see [coordinator.md](coordinator.md) |
 | `architect` | Architecture, contracts, parity and public-surface decisions |
 | `implementer` | Implementation within settled constraints, with its tests, docs and measurements |
 | `reviewer` | Feature proof against plans, contracts, tests and parity requirements |
@@ -29,7 +29,32 @@ Straightforward defects go to the implementer. A change to architecture, contrac
 
 For a new or substantially reworked architecture, use the [prototype checkpoint](#architecture-prototypes) before committing to the full design and production implementation.
 
-Top-level prompts and closing messages travel as [coordinator-setup.md](coordinator-setup.md) describes: the owner relays them, or a `coordinator` session sends them directly. The consolidator's review-local dispatch is governed by its [role definition](../../.claude/agents/consolidator.md).
+### What a plan gives the implementer
+
+**The architect and the implementer are two sessions by default,** because writing the code anew is also the review of the plan.
+
+- **The plan states the properties, their witnesses, the chosen approach with its reason, and links to the probes.** The architect tries approaches as far as the choice needs. The plan has no draft of the code.
+- **A probe answers one question,** such as how a browser behaves, and ends there. Its code is evidence and not a model, so nobody puts it into the production code. When the answer needs most of a component, or the owner's eye, it is a [prototype](#architecture-prototypes), and an implementer builds it.
+- **The implementer designs the code and may argue with the plan.** The argument goes to the plan's architect, the way [a question](#blocking-questions-and-lack-of-progress) does.
+
+### One architect session for a whole unit
+
+**An architect session does a whole unit only when its prompt gives it the whole unit, and its plan applies a solution that the project already has, in one package.** Every other unit has two roles.
+
+1. **The plan names the existing solution and its place,** and is committed before the first commit of code. When the plan doesn't meet both conditions, the session returns the plan alone, for an implementer.
+2. **The session sends the coordinator a message when the plan is pushed,** and goes on without waiting for a reply. The coordinator writes the owner its [architect summary](coordinator.md#explain-architectural-decisions-before-implementation) from the plan.
+3. **The session follows `CONTRIBUTING.md`,** which it reads in full, and the operational rules of [`implementer.md`](../../.claude/agents/implementer.md). It owns the code, the tests, the documentation and the pull request.
+4. **When the code shows that the plan is wrong,** a commit of its own amends the plan and says why.
+5. **When the code or the review shows that the unit needs a new mechanism,** the unit goes back to two roles. The session pushes what it has and returns it, the plan is amended, and an implementer takes the branch.
+6. **A reviewer gives the feature proof,** with the plan as its contract. An architect other than the author accepts the closure of the unit's findings ([findings.md](findings.md#closing)).
+
+### An answer to a finding
+
+The author answers each finding of a feature proof with a repair or with an argument, in units of both kinds. [answering-findings.md](answering-findings.md) has the rounds, the judge and the questions that each side asks.
+
+### Prompts and returns
+
+Top-level prompts and closing messages travel as [coordinator-setup.md](coordinator-setup.md#direct-send) describes: the `coordinator` session sends the prompts, and the roles send their closing messages back to it. The consolidator's review-local dispatch is governed by its [role definition](../../.claude/agents/consolidator.md).
 
 ## One branch and one pull request per unit
 
@@ -74,17 +99,19 @@ After each return, compare its records with the delegated task and phase goal. I
 
 Keep a short working summary: current unit, latest revision, active or blocked sessions and next dependency. Its durable part is the work queue on GitHub ([work-queue.md](work-queue.md)): each unit's item, its `Status` and the comment that names its slot, branch and base. Durable decisions and results stay in the owning `packages/<package>/.plan/` or repository [.plan/](../../.plan/) record. Use an existing record rather than creating another ledger or a transcript of messages.
 
-A Claude coordinator's resume note is `.coordinator/resume.md` in the main checkout, which git ignores there. It is always current, because the coordinator's session is compacted without a warning, and [its definition](../../.claude/agents/coordinator.md) says what it holds. Before a deliberate reset of a Codex coordinator, a concise local resumption note may live in `.agents/codex/`, which root `.gitignore` excludes. Neither note is the only copy of a finalized result. Do not require session IDs to reconstruct the work.
+The coordinator's resume note is `.coordinator/resume.md` in the main checkout, which git ignores there. It is always current, because the coordinator's session is compacted without a warning, and [its definition](../../.claude/agents/coordinator.md) says what it holds. The note is never the only copy of a finalized result. Do not require session IDs to reconstruct the work.
 
 ### Blocking questions and lack of progress
 
-A blocked return states the question, what it prevents, the relevant source, partial work and unfinished checks. Return an existing explicit answer with its source; route contradictory contract meanings to the architect and product choices to the owner. Keep dependent work pending until the answer exists. Silence or a tool timeout is not an answer or approval.
+**A role session's question goes through the coordinator, and doesn't stop the work that doesn't depend on it.** [`AGENTS.md` §Questions](../../AGENTS.md#questions) is the session's side of the rule, and [`coordinator.md` §Questions from the role sessions](coordinator.md#questions-from-the-role-sessions) is the coordinator's.
+
+A blocked return states the question, what it prevents, the relevant source, partial work and unfinished checks. Keep dependent work pending until the answer exists. Silence or a tool timeout is not an answer or approval.
 
 Notice repeated failure and unexpected growth: the same blocker without new evidence, repeated fixes that leave the same property broken, circular argument or substantial unplanned work calls for an owner checkpoint. State the intended outcome, what was tried, what remains and the intervention needed. More messages or documents alone do not establish progress; changing roles does not reset the history. Honor an owner-specified budget without inventing one.
 
 ### Context reuse and usage
 
-[coordinator-setup.md](coordinator-setup.md#manual-relay) owns session reuse and when a session must be fresh. A relayed follow-up names the current revision and changed sources. Recover an unavailable session from the repository handoff rather than its transcript.
+[coordinator-setup.md](coordinator-setup.md#session-reuse) owns session reuse and when a session must be fresh. A follow-up names the current revision and changed sources. Recover an unavailable session from the repository handoff rather than its transcript.
 
 A targeted recheck may return to its original reviewer, but is identified as a recheck. Do not poll sessions or send keep-alives merely to preserve a cache. Report available usage honestly; do not invent token counts, cache savings or subscription costs.
 
@@ -132,9 +159,7 @@ Respect role write boundaries. In a shared checkout, serialize source and contra
 
 ## Prompt format
 
-Name the recipient outside the prompt. Use an editable writing block when the UI offers one; otherwise use a fenced text block. Keep the prompt compact: task and purpose, input revision, canonical records, new owner constraints and completion boundary. Let the role determine the solution within its authority. Do not reproduce rules and reasoning already in its inputs. Let the client wrap the prompt's prose rather than inserting line breaks inside sentences.
-
-Start each task prompt with `Could you please …`, followed by the concrete task. Keep the wording direct and concise.
+Keep the prompt compact: task and purpose, input revision, canonical records, new owner constraints and completion boundary. Let the role determine the solution within its authority. Do not reproduce rules and reasoning already in its inputs. Start each task prompt with `Could you please …`, followed by the concrete task. Keep the wording direct and concise.
 
 **An architect prompt carries the input for the decision, and nothing of the coordinator's own.** The input is the question, the evidence, the governing records, and the owner's answers, constraints and hypotheses. An owner's hypothesis is written as his, for the architect to test or reject. The coordinator adds no direction: no solution or preferred option, no verdict that a rule, decision or precedent applies, no test form, row or witness, and no structure for the documents. It names a record that bears on the question as input, and whether the record applies is the architect's decision.
 

@@ -1,0 +1,22 @@
+// Compares two builds of material-x, file by file, and says what differs:
+//   node <this file> <base>/packages/material-x <trial>/packages/material-x
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+const [a,b]=process.argv.slice(2);
+const files=JSON.parse(readFileSync(join(a,'files.json'),'utf8'));
+const skip=/^(node_modules|src|tests|docs|\.|coverage|storybook)/;
+const list=(d)=>readdirSync(d,{recursive:true}).filter(f=>!skip.test(f)&&!f.includes('node_modules')&&statSync(join(d,f)).isFile()&&/\.(js|d\.ts|map|css|json)$/.test(f));
+const A=new Set(list(a)),B=new Set(list(b));
+console.log('counts',A.size,B.size,'only base',[...A].filter(f=>!B.has(f)),'only trial',[...B].filter(f=>!A.has(f)));
+const entries=new Set(Object.values(files).flat().filter(x=>typeof x==='string'));
+console.log('groups',Object.entries(files).map(([k,v])=>[k,Array.isArray(v)?v.length:v]));
+const diff=[...A].filter(f=>B.has(f)&&readFileSync(join(a,f),'utf8')!==readFileSync(join(b,f),'utf8'));
+const kinds={};
+for(const f of diff){const e=entries.has(f.replace(/\.(js|d\.ts)(\.map)?$/,''));const k=(e?'entry ':'other ')+f.match(/\.(d\.ts\.map|js\.map|d\.ts|js|css|json)$/)[1];(kinds[k]??=[]).push(f);}
+console.log(JSON.stringify(kinds,null,1));
+let onlyComments=0;
+for(const f of diff.filter(f=>f.endsWith('.js'))){const x=readFileSync(join(a,f),'utf8').split('\n'),y=readFileSync(join(b,f),'utf8').split('\n');const d=x.map((l,i)=>[l,y[i],i]).filter(([l,m])=>l!==m);if(x.length===y.length&&d.every(([l,m])=>l.startsWith('//')&&m.startsWith('//')))onlyComments++;else console.log('MORE THAN COMMENTS',f,d.slice(0,3));if(f.includes('fab.tpl'))console.log(f,d);}
+console.log('js differing only in // lines',onlyComments);
+const maps=diff.filter(f=>f.endsWith('.map'));const mk={};
+for(const f of maps){const x=JSON.parse(readFileSync(join(a,f))),y=JSON.parse(readFileSync(join(b,f)));const k=Object.keys({...x,...y}).filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k])).join('+');(mk[k]??=[]).push(f);}
+console.log(JSON.stringify(mk,null,1));

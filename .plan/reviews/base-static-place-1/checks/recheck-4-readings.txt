@@ -1,0 +1,240 @@
+# The fourth recheck of #962 at 577e84dd3, slot n, 2026-12-22, Node v26.13.1.
+
+# 1. Rows
+vite-traits-plugin 370 pass, macros 280 pass with the plugin rebuilt. Typecheck, lint and format of vite-traits-plugin pass.
+
+# 2. Mutations of the rule, each alone: the rows of 370 that fail
+the file of the position from the map's name | 1
+a source whose name ends as the id does taken for the module | 0
+the check of the text left out | 0, and the typecheck fails: src/plugin.ts(304,23): error TS2345: Argument of type 'string | null | undefined' is not assignable to parameter of type 'string'.
+src/plugin.ts(306,26): error TS2345: Argument of type 'string | null | undefined' is not assignable to parameter of type 'string'.
+error: recipe `typecheck` failed on line 13 with exit code 2
+
+# 3. probes/recheck-4-right-maps.ts.txt, right maps of one to three plugins: a position that is right, or none ("no")
+
+## 1500 builds, seed 7, and part 2: the hook, the sources, the module's name, the texts, the position, the host's sources and texts
+{
+  'warning, vite: no': 125,
+  'warning, rolldown: no': 233,
+  'error, rolldown: no': 263,
+  'error, rolldown: right': 212,
+  'warning, vite: right': 170,
+  'warning, rolldown: right': 256,
+  'error, vite: right': 161,
+  'error, vite: no': 80
+}
+- Part 2
+transform | one | id | texts all | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | id | texts none | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | id | texts module null | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | id with a query | texts all | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | id with a query | texts none | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | id with a query | texts module null | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | relative | texts all | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | relative | texts none | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | relative | texts module null | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | ./relative | texts all | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | ./relative | texts none | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | ./relative | texts module null | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | file: URL | texts all | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | file: URL | texts none | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | file: URL | texts module null | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | under a sourceRoot | texts all | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | under a sourceRoot | texts none | right | [["<dir>/consumer.ts"],["module"]]
+transform | one | under a sourceRoot | texts module null | right | [["<dir>/consumer.ts"],["module"]]
+transform | module first | id | texts all | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+transform | module first | id | texts none | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | id | texts module null | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | id with a query | texts all | right | [["<dir>/consumer.ts?x","<dir>/other.tpl"],["module","other"]]
+transform | module first | id with a query | texts none | right | [["<dir>/consumer.ts?x","<dir>/other.tpl"],["module"]]
+transform | module first | id with a query | texts module null | right | [["<dir>/consumer.ts?x","<dir>/other.tpl"],["module"]]
+transform | module first | relative | texts all | no position | [["consumer.ts","<dir>/other.tpl"],["module","other"]]
+transform | module first | relative | texts none | no position | [["consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | relative | texts module null | no position | [["consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | ./relative | texts all | no position | [["./consumer.ts","<dir>/other.tpl"],["module","other"]]
+transform | module first | ./relative | texts none | no position | [["./consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | ./relative | texts module null | no position | [["./consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | file: URL | texts all | no position | [["file://<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+transform | module first | file: URL | texts none | no position | [["file://<dir>/consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | file: URL | texts module null | no position | [["file://<dir>/consumer.ts","<dir>/other.tpl"],["module"]]
+transform | module first | under a sourceRoot | texts all | no position | [["gen-cor-BALtTl/consumer.ts","gen-cor-BALtTl/other.tpl"],["module","other"]]
+transform | module first | under a sourceRoot | texts none | no position | [["gen-cor-BALtTl/consumer.ts","gen-cor-BALtTl/other.tpl"],["module"]]
+transform | module first | under a sourceRoot | texts module null | no position | [["gen-cor-BALtTl/consumer.ts","gen-cor-BALtTl/other.tpl"],["module"]]
+transform | other first | id | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts"],["other","module"]]
+transform | other first | id | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],["module"]]
+transform | other first | id | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],["other",null]]
+transform | other first | id with a query | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts?x"],["other","module"]]
+transform | other first | id with a query | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts?x"],["module"]]
+transform | other first | id with a query | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts?x"],["other",null]]
+transform | other first | relative | texts all | no position | [["<dir>/other.tpl","consumer.ts"],["other","module"]]
+transform | other first | relative | texts none | no position | [["<dir>/other.tpl","consumer.ts"],["module"]]
+transform | other first | relative | texts module null | no position | [["<dir>/other.tpl","consumer.ts"],["other",null]]
+transform | other first | ./relative | texts all | no position | [["<dir>/other.tpl","./consumer.ts"],["other","module"]]
+transform | other first | ./relative | texts none | no position | [["<dir>/other.tpl","./consumer.ts"],["module"]]
+transform | other first | ./relative | texts module null | no position | [["<dir>/other.tpl","./consumer.ts"],["other",null]]
+transform | other first | file: URL | texts all | no position | [["<dir>/other.tpl","file://<dir>/consumer.ts"],["other","module"]]
+transform | other first | file: URL | texts none | no position | [["<dir>/other.tpl","file://<dir>/consumer.ts"],["module"]]
+transform | other first | file: URL | texts module null | no position | [["<dir>/other.tpl","file://<dir>/consumer.ts"],["other",null]]
+transform | other first | under a sourceRoot | texts all | no position | [["gen-cor-BALtTl/other.tpl","gen-cor-BALtTl/consumer.ts"],["other","module"]]
+transform | other first | under a sourceRoot | texts none | no position | [["gen-cor-BALtTl/other.tpl","gen-cor-BALtTl/consumer.ts"],["module"]]
+transform | other first | under a sourceRoot | texts module null | no position | [["gen-cor-BALtTl/other.tpl","gen-cor-BALtTl/consumer.ts"],["other",null]]
+load | one | id | texts all | right | [["<dir>/consumer.ts"],["module"]]
+load | one | id | texts none | no position | [["<dir>/consumer.ts"],null]
+load | one | id | texts module null | no position | [["<dir>/consumer.ts"],null]
+load | one | id with a query | texts all | right | [["<dir>/consumer.ts?x"],["module"]]
+load | one | id with a query | texts none | no position | [["<dir>/consumer.ts?x"],null]
+load | one | id with a query | texts module null | no position | [["<dir>/consumer.ts?x"],null]
+load | one | relative | texts all | right | [["<dir>/consumer.ts"],["module"]]
+load | one | relative | texts none | no position | [["<dir>/consumer.ts"],null]
+load | one | relative | texts module null | no position | [["<dir>/consumer.ts"],null]
+load | one | ./relative | texts all | right | [["<dir>/consumer.ts"],["module"]]
+load | one | ./relative | texts none | no position | [["<dir>/consumer.ts"],null]
+load | one | ./relative | texts module null | no position | [["<dir>/consumer.ts"],null]
+load | one | file: URL | texts all | no position | [["<dir>/file:<dir>/consumer.ts"],["module"]]
+load | one | file: URL | texts none | no position | [["<dir>/file:<dir>/consumer.ts"],null]
+load | one | file: URL | texts module null | no position | [["<dir>/file:<dir>/consumer.ts"],null]
+load | one | under a sourceRoot | texts all | right | [["<dir>/consumer.ts"],["module"]]
+load | one | under a sourceRoot | texts none | no position | [["<dir>/consumer.ts"],null]
+load | one | under a sourceRoot | texts module null | no position | [["<dir>/consumer.ts"],null]
+load | module first | id | texts all | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+load | module first | id | texts none | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],null]
+load | module first | id | texts module null | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],[null,"other"]]
+load | module first | id with a query | texts all | right | [["<dir>/consumer.ts?x","<dir>/other.tpl"],["module","other"]]
+load | module first | id with a query | texts none | no position | [["<dir>/consumer.ts?x","<dir>/other.tpl"],null]
+load | module first | id with a query | texts module null | no position | [["<dir>/consumer.ts?x","<dir>/other.tpl"],[null,"other"]]
+load | module first | relative | texts all | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+load | module first | relative | texts none | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],null]
+load | module first | relative | texts module null | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],[null,"other"]]
+load | module first | ./relative | texts all | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+load | module first | ./relative | texts none | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],null]
+load | module first | ./relative | texts module null | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],[null,"other"]]
+load | module first | file: URL | texts all | no position | [["<dir>/file:<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+load | module first | file: URL | texts none | no position | [["<dir>/file:<dir>/consumer.ts","<dir>/other.tpl"],null]
+load | module first | file: URL | texts module null | no position | [["<dir>/file:<dir>/consumer.ts","<dir>/other.tpl"],[null,"other"]]
+load | module first | under a sourceRoot | texts all | right | [["<dir>/consumer.ts","<dir>/other.tpl"],["module","other"]]
+load | module first | under a sourceRoot | texts none | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],null]
+load | module first | under a sourceRoot | texts module null | no position | [["<dir>/consumer.ts","<dir>/other.tpl"],[null,"other"]]
+load | other first | id | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts"],["other","module"]]
+load | other first | id | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],null]
+load | other first | id | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],["other",null]]
+load | other first | id with a query | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts?x"],["other","module"]]
+load | other first | id with a query | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts?x"],null]
+load | other first | id with a query | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts?x"],["other",null]]
+load | other first | relative | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts"],["other","module"]]
+load | other first | relative | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],null]
+load | other first | relative | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],["other",null]]
+load | other first | ./relative | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts"],["other","module"]]
+load | other first | ./relative | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],null]
+load | other first | ./relative | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],["other",null]]
+load | other first | file: URL | texts all | no position | [["<dir>/other.tpl","<dir>/file:<dir>/consumer.ts"],["other","module"]]
+load | other first | file: URL | texts none | no position | [["<dir>/other.tpl","<dir>/file:<dir>/consumer.ts"],null]
+load | other first | file: URL | texts module null | no position | [["<dir>/other.tpl","<dir>/file:<dir>/consumer.ts"],["other",null]]
+load | other first | under a sourceRoot | texts all | right | [["<dir>/other.tpl","<dir>/consumer.ts"],["other","module"]]
+load | other first | under a sourceRoot | texts none | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],null]
+load | other first | under a sourceRoot | texts module null | no position | [["<dir>/other.tpl","<dir>/consumer.ts"],["other",null]]
+
+## 1500 builds, seed 4711
+{
+  'error, rolldown: right': 238,
+  'error, vite: right': 150,
+  'warning, rolldown: no': 267,
+  'error, vite: no': 96,
+  'error, rolldown: no': 263,
+  'warning, rolldown: right': 230,
+  'warning, vite: right': 170,
+  'warning, vite: no': 86
+}
+
+# 4. probes/recheck-3-random.ts.txt against the plugin of 6a73c437c, 1500 maps for each kind
+
+## seed 31337
+{
+  'error, vite: reported': 510,
+  'warning, rolldown: reported': 963,
+  'warning, rolldown: the output is the same': 963,
+  'error, rolldown: reported': 935,
+  'error, rolldown: the host refuses the map, with the same message': 51,
+  'warning, vite: reported': 232,
+  'warning, vite: the output is the same': 232,
+  'warning, vite: the host refuses the map, with the same message': 258,
+  'warning, rolldown: the host refuses the map, with the same message': 47,
+  'error, vite: the host refuses the map, with the same message': 4
+}
+
+## seed 2718
+{
+  'error, vite: reported': 502,
+  'warning, rolldown: reported': 956,
+  'warning, rolldown: the output is the same': 956,
+  'error, rolldown: reported': 938,
+  'warning, rolldown: the host refuses the map, with the same message': 59,
+  'warning, vite: the host refuses the map, with the same message': 255,
+  'error, rolldown: the host refuses the map, with the same message': 55,
+  'warning, vite: reported': 230,
+  'warning, vite: the output is the same': 230,
+  'error, vite: the host refuses the map, with the same message': 5
+}
+
+# 5. probes/recheck-3-ids.ts.txt
+All 48 lines have the line and the frame, and no message names another file.
+
+# 6. probes/recheck-2-builds.ts.txt
+- the error, no other plugin
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:8:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, a banner from license.txt with its text, then the module with no text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, the module from 100 lines down in template.txt, with no text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, the module from 100 lines down in template.txt, with its text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:108:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, the module with a text that is too short, which is wrong
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the warning, no other plugin
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, a banner from license.txt with its text, then the module with no text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, the module from 100 lines down in template.txt, with no text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, the module from 100 lines down in template.txt, with its text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, the module with a text that is too short, which is wrong
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+
+# 7. probes/recheck-2-one-source.ts.txt
+- transform, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- transform, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- transform, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:104:2, frame "104 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- transform, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+
+# 8. The diagnostics suite through a real host, as in the second recheck
+build | cases 113 | no position 0 | frame not at the code 0 | wrong file 0 | offset not at the line and column 0
+vite | cases 113 | no position 0 | frame not at the code 0 | wrong file 0 | offset not at the line and column 0
+dev | cases 113 | no position 0 | frame not at the code 0 | wrong file 0
+
+# 9. Built files of core and material-x with the plugin of 6a73c437c and of 577e84dd3
+752 lines of hashes, 0 differ.

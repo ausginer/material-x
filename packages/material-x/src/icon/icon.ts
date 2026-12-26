@@ -7,7 +7,6 @@ import iconStyles from './styles/icon.ctr.css' with { type: 'css' };
 export type IconProperties = EmptyObject;
 export type IconEvents = EmptyObject;
 export type IconCSSProperties = Readonly<{
-  '--md-icon-size'?: string;
   '--md-icon-font'?: string;
 }>;
 
@@ -22,7 +21,6 @@ export type IconCSSProperties = Readonly<{
  *
  * @slot - Icon glyph text/content.
  *
- * @cssprop --md-icon-size - Overrides icon font size.
  * @cssprop --md-icon-font - Overrides icon font family.
  */
 export default class Icon extends ControlledElement {

@@ -34,7 +34,11 @@ export const CODE = {
   TRAIT_ACCESSOR_HALF: 'trait-accessor-half',
   /** A static's declared kind can't be merged. */
   STATIC_KIND: 'static-kind',
-  /** Two contributors give one static key different kinds. */
+  /**
+   * Two contributors give one static key different kinds, or a trait's array or
+   * object static has the key of a static method or accessor of another trait or
+   * of the component.
+   */
   STATIC_KIND_MISMATCH: 'static-kind-mismatch',
   /** The component declares one half of a trait's accessor pair. */
   CLASS_ACCESSOR_HALF: 'class-accessor-half',
@@ -50,7 +54,9 @@ export const CODE = {
   COMPONENT_CONSTRUCTOR: 'component-constructor',
   /**
    * The list has a trait with a constructor, and an instance field
-   * initializer of the component references `this` or `super`.
+   * initializer of the component references `this` or `super`; or a trait
+   * supplies the key of a field of the component that has no value and no
+   * `declare` or `abstract`.
    */
   COMPONENT_FIELD: 'component-field',
   /**
@@ -77,40 +83,6 @@ export const CODE = {
    * resolves to a layer (b) trait.
    */
   ATTRIBUTE_CONVERTERS: 'attribute-converters',
-  /**
-   * A listed part's marker is in none of the class module's `.tpl.html`
-   * files, or a sub-part's marker isn't in its parent's markup.
-   */
-  PART_MARKER: 'part-marker',
-  /**
-   * Two parts of one module's composition, with their sub-parts, have one
-   * name, or a class lists one part twice.
-   */
-  PART_DUPLICATE: 'part-duplicate',
-  /** A part is its own sub-part, directly or through others. */
-  PART_CYCLE: 'part-cycle',
-  /**
-   * `definePart` is used other than as the value of a module-scope
-   * `export const $name = definePart('name', template, [$sub, …])`, or its
-   * name, its template or its sub-parts have another form.
-   */
-  PART_DEFINITION: 'part-definition',
-  /**
-   * `withParts` is used other than as `@withParts($a, …)` above a module-scope
-   * class, or an argument isn't a descriptor imported from the module that
-   * declares it.
-   */
-  PARTS_DECORATOR: 'parts-decorator',
-  /**
-   * A descriptor doesn't resolve to a `definePart` declaration in the source
-   * of the importer's package.
-   */
-  PART_UNRESOLVED: 'part-unresolved',
-  /**
-   * A descriptor is read as a value other than in a `@withParts` list or a
-   * `definePart` list, which the build removes.
-   */
-  PART_REFERENCE: 'part-reference',
   /** Two traits supply one key that doesn't merge; the last trait wins. */
   TRAIT_MEMBER_CONFLICT: 'trait-member-conflict',
 } as const;
@@ -123,8 +95,8 @@ export class FlattenerError extends Error {
   /** Offset in the module's source, when known. */
   readonly pos: number | undefined;
   /**
-   * The module the offset is in, when it isn't the module being transformed,
-   * as for a part's declaration that a class's module reads.
+   * The file the offset is in, for an error about a trait's member or a base's
+   * static, which can be in another file than the one being transformed.
    */
   readonly id: string | undefined;
 

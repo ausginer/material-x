@@ -1,0 +1,98 @@
+Rows of components.node.test.ts at 2d4de74a2 against one build of the site for each mutation, 2026-12-25. Each run is one engine. The first two ran while a probe ran in Firefox or WebKit, and the others with no other browser of this review.
+The mutations are named in probes/build-mutants.mjs.txt. The first five runs read every row of #1086, #1088 and CP6, and the others the rows of the mutated property.
+== no-min-block-size, chromium:       Tests  1 failed | 15 passed | 192 skipped (208)
+     × should draw each FAB whole in its instance, and give it the pointer at its center, when the page is laid out before the content of the vertical one arrives (#1088) 1449ms
+== no-snackbar-rule, chromium:       Tests  2 failed | 14 passed | 192 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 1641ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 1940ms
+== head, chromium:       Tests  16 passed | 192 skipped (208)
+== snackbar-host-only, chromium:       Tests  2 failed | 14 passed | 192 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 3671ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2989ms
+== snackbar-no-opacity, chromium:       Tests  2 failed | 14 passed | 192 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2937ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 3058ms
+== snackbar-impl-fixed, chromium:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 1943ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2164ms
+== snackbar-host-fixed, chromium:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 3954ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2624ms
+== no-card-reset, chromium:       Tests  1 failed | 207 skipped (208)
+     × should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile 2496ms
+== no-card-color-reset, chromium:       Tests  1 failed | 207 skipped (208)
+     × should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile 1799ms
+== no-card-padding-reset, chromium:       Tests  1 failed | 207 skipped (208)
+     × should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile 2714ms
+== auto-fit-columns, chromium:       Tests  1 failed | 1 passed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 4088ms
+== no-small-title, chromium:       Tests  1 failed | 1 passed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 3006ms
+== unequal-columns, chromium:       Tests  2 failed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 2817ms
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 599px (#1086) 2800ms
+== entries-as-before, chromium:       Tests  4 failed | 2 passed | 202 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 1835ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 1634ms
+     × should draw the label of the select in the tile of Menus 1919ms
+     × should have a control for error only where error draws something, and a note about it on the other pages (#1086) 72ms
+== error-omitted-no-note, chromium:       Tests  1 failed | 5 passed | 202 skipped (208)
+     × should have a control for error only where error draws something, and a note about it on the other pages (#1086) 145ms
+== no-min-block-size, firefox:       Tests  1 passed | 207 skipped (208)
+== no-snackbar-rule, firefox:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 3544ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 6397ms
+== no-card-reset, firefox:       Tests  1 failed | 207 skipped (208)
+     × should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile 7980ms
+== auto-fit-columns, firefox:       Tests  1 failed | 1 passed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 7009ms
+== no-small-title, firefox:       Tests  1 failed | 1 passed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 8621ms
+== entries-as-before, firefox:       Tests  4 failed | 2 passed | 202 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2679ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2197ms
+     × should draw the label of the select in the tile of Menus 5242ms
+     × should have a control for error only where error draws something, and a note about it on the other pages (#1086) 165ms
+== error-omitted-no-note, firefox:       Tests  1 failed | 5 passed | 202 skipped (208)
+     × should have a control for error only where error draws something, and a note about it on the other pages (#1086) 91ms
+== snackbar-host-only, firefox:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2597ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 7586ms
+== snackbar-impl-fixed, firefox:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2814ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 4730ms
+== snackbar-host-fixed, firefox:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 3089ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 6313ms
+== unequal-columns, firefox:       Tests  2 failed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 6228ms
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 599px (#1086) 3530ms
+== no-min-block-size, webkit:       Tests  1 passed | 207 skipped (208)
+== no-snackbar-rule, webkit:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2817ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 3789ms
+== no-card-reset, webkit:       Tests  1 failed | 207 skipped (208)
+     × should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile 2894ms
+== auto-fit-columns, webkit:       Tests  1 failed | 1 passed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 4936ms
+== no-small-title, webkit:       Tests  1 failed | 1 passed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 3405ms
+== entries-as-before, webkit:       Tests  4 failed | 2 passed | 202 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2849ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 1899ms
+     × should draw the label of the select in the tile of Menus 1736ms
+     × should have a control for error only where error draws something, and a note about it on the other pages (#1086) 76ms
+== error-omitted-no-note, webkit:       Tests  1 failed | 5 passed | 202 skipped (208)
+     × should have a control for error only where error draws something, and a note about it on the other pages (#1086) 43ms
+== snackbar-host-only, webkit:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2536ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2081ms
+== snackbar-impl-fixed, webkit:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 2250ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2510ms
+== snackbar-host-fixed, webkit:       Tests  2 failed | 206 skipped (208)
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 1280px 3059ms
+     × should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at 360px 2667ms
+== unequal-columns, webkit:       Tests  2 failed | 206 skipped (208)
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 360px (#1086) 2464ms
+     × should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at 599px (#1086) 2459ms

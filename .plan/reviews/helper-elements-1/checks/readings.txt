@@ -1,0 +1,134 @@
+Readings of the feature proof of #1137 at dcf0f22c7, on 2026-12-25. One browser engine at a time, while other sessions used the machine.
+
+## The affected files, unmutated, chromium
+exit 0; files 46; passed 4355, failed 0, skipped 16
+tests/aria-own-value.browser.test.ts
+tests/axe.browser.test.ts
+tests/chip/chip-set.browser.test.ts
+tests/chip/chip.browser.test.ts
+tests/chip/chip.spec.browser.test.ts
+tests/core/polyfills/has-slotted.browser.test.ts
+tests/core/utils/useARIAReferences.browser.test.ts
+tests/custom-states-collected.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/entered-value.browser.test.ts
+tests/fieldset-disabled.browser.test.ts
+tests/forced-colors/forced-colors.spec.browser.test.ts
+tests/form-state-restore.browser.test.ts
+tests/icon/icon.browser.test.ts
+tests/list/list-item-actions.browser.test.ts
+tests/manifest-exports.node.test.ts
+tests/parent-child-sequences.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/press-target.browser.test.ts
+tests/private-properties.browser.test.ts
+tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts
+tests/progress-indicator/circular-progress-indicator.browser.test.ts
+tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+tests/progress-indicator/circular-template.node.test.ts
+tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts
+tests/progress-indicator/linear-progress-indicator.browser.test.ts
+tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts
+tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+tests/progress-indicator/wave.node.test.ts
+tests/reduced-motion-document.browser.test.ts
+tests/reduced-motion.browser.test.ts
+tests/roving-children.browser.test.ts
+tests/select/select.browser.test.ts
+tests/select/select.spec.browser.test.ts
+tests/slider/slider.browser.test.ts
+tests/slider/slider.spec.browser.test.ts
+tests/slotted-content.browser.test.ts
+tests/support/visual-contracts.node.test.ts
+tests/text-field/field-outline.browser.test.ts
+tests/text-field/field-rtl.spec.browser.test.ts
+tests/text-field/text-field.browser.test.ts
+tests/text-field/text-field.spec.browser.test.ts
+tests/toolbar/toolbar.browser.test.ts
+tests/tooltip/tooltip-description.browser.test.ts
+tests/traits-baseline.browser.test.ts
+tests/validatable.browser.test.ts
+
+# The mutations. The counts are failed rows by file.
+M1: a change that takes no time leaves begunAt as it was. File: circular-progress-indicator.browser.test.ts.
+M2: every helper gets a wrong element or none: grow and shrink swapped; an empty slot in place of the slider's label slot; readEdit gets undefined; the containers of the supporting text and the counter swapped. The chips get their label's slot in place of the icon's. Files: the circular indicator's, the chip's, the slider's and the text field's behavior files, entered-value and form-state-restore.
+M3: the chips' part of M2 alone. In Chromium the 13 files that could read it, in Firefox and WebKit chip.spec.browser.test.ts.
+
+## M1-chromium
+ Test Files  1 failed (1)
+      Tests  1 failed | 61 passed (62)
+      1 tests/progress-indicator/circular-progress-indicator.browser.test.ts
+## M1-firefox
+ Test Files  1 failed (1)
+      Tests  1 failed | 61 passed (62)
+      1 tests/progress-indicator/circular-progress-indicator.browser.test.ts
+## M1-webkit
+ Test Files  1 failed (1)
+      Tests  1 failed | 60 passed | 1 skipped (62)
+      1 tests/progress-indicator/circular-progress-indicator.browser.test.ts
+## M2-chromium
+ Test Files  5 failed | 1 passed (6)
+      Tests  91 failed | 770 passed | 2 skipped (863)
+     23 tests/entered-value.browser.test.ts
+      9 tests/form-state-restore.browser.test.ts
+     42 tests/progress-indicator/circular-progress-indicator.browser.test.ts
+     11 tests/slider/slider.browser.test.ts
+      6 tests/text-field/text-field.browser.test.ts
+## M2-firefox
+ Test Files  5 failed | 1 passed (6)
+      Tests  88 failed | 700 passed | 75 skipped (863)
+     23 tests/entered-value.browser.test.ts
+      9 tests/form-state-restore.browser.test.ts
+     42 tests/progress-indicator/circular-progress-indicator.browser.test.ts
+      8 tests/slider/slider.browser.test.ts
+      6 tests/text-field/text-field.browser.test.ts
+## M2-webkit
+ Test Files  5 failed | 1 passed (6)
+      Tests  82 failed | 705 passed | 76 skipped (863)
+     23 tests/entered-value.browser.test.ts
+      9 tests/form-state-restore.browser.test.ts
+     36 tests/progress-indicator/circular-progress-indicator.browser.test.ts
+      8 tests/slider/slider.browser.test.ts
+      6 tests/text-field/text-field.browser.test.ts
+## M3-chromium
+ Test Files  1 failed | 12 passed (13)
+      Tests  12 failed | 1360 passed | 11 skipped (1383)
+     12 tests/chip/chip.spec.browser.test.ts
+## M3-firefox
+ Test Files  1 failed (1)
+      Tests  12 failed | 238 passed (250)
+     12 tests/chip/chip.spec.browser.test.ts
+## M3-webkit
+ Test Files  1 failed (1)
+      Tests  12 failed | 220 passed | 18 skipped (250)
+     12 tests/chip/chip.spec.browser.test.ts
+
+## The row of #1123 under M1
+ FAIL  |browser (chromium)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:469 > mx-circular-progr
+AssertionError: expected 1.6009820143037388 to be less than 0.1
+ FAIL  |browser/firefox (firefox)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:469 > mx-circula
+AssertionError: expected 1.6008861537171306 to be less than 0.1
+ FAIL  |browser/webkit (webkit)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:469 > mx-circular-
+AssertionError: expected 1.5981783674861383 to be less than 0.1
+# The size of the complete bundle, built with rolldown as size-limit-preset-rolldown does (../probes/size-measure.mjs.txt)
+base is packages/material-x/src at 4e6cd36db. arc, chip and rest are base with one part of the change: progress-indicator; chip; the slider, the text fields and readEdit.
+"min" is minified, which is what the size row measures. base and head were built twice each, with the same figures.
+
+head min 1 raw 369180 br 58081 br-w24 58081 br-text 58081 q10 58811 q9 63168 q6 64541 gz 80909 zstd 61965
+head plain 1 raw 718955 br 121249 br-w24 121249 br-text 121249 q10 123740 q9 133340 q6 138439 gz 171888 zstd 128122
+base min 1 raw 369041 br 57957 br-w24 57957 br-text 57957 q10 58763 q9 63143 q6 64521 gz 80869 zstd 61964
+base plain 1 raw 718598 br 121229 br-w24 121229 br-text 121229 q10 123737 q9 133247 q6 138367 gz 171800 zstd 128035
+arc min 1 raw 369048 br 57922 br-w24 57922 br-text 57922 q10 58738 q9 63145 q6 64524 gz 80869 zstd 61969
+arc plain 1 raw 718730 br 121256 br-w24 121256 br-text 121256 q10 123746 q9 133295 q6 138403 gz 171839 zstd 128077
+chip min 1 raw 369083 br 58148 br-w24 58148 br-text 58148 q10 58751 q9 63137 q6 64513 gz 80873 zstd 61940
+chip plain 1 raw 718670 br 121293 br-w24 121293 br-text 121293 q10 123773 q9 133273 q6 138383 gz 171812 zstd 128063
+rest min 1 raw 369131 br 57973 br-w24 57973 br-text 57973 q10 58759 q9 63162 q6 64546 gz 80905 zstd 61990
+rest plain 1 raw 718751 br 121190 br-w24 121190 br-text 121190 q10 123852 q9 133256 q6 138386 gz 171837 zstd 128051
+
+# How far Brotli moves for a neutral edit of the base's minified bundle (../probes/size-noise.mjs.txt)
+insert 1 ";" at a random statement end, 60 sites: brotli min/median/max -36 71 157 n>=100: 16 n<=-20: 4 gzip -1 1 4
+insert 2 ";" at a random statement end, 60 sites: brotli min/median/max -50 75 233 n>=100: 20 n<=-20: 1 gzip 0 2 7
+head tokens removed 116 added 176 hunks 63
+chip tokens removed 21 added 39 hunks 11
+arc tokens removed 31 added 38 hunks 20
+rest tokens removed 64 added 99 hunks 32

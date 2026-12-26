@@ -1,0 +1,86 @@
+// The recheck's probe for #914 r1, properties 1 and 2, and of the WebKit command.
+// Copy it to packages/material-x/tests/fab/zz-recheck.browser.test.ts, and run it
+// with MX_TEST_ENGINES=webkit or chromium. It writes its table to the file OUT.
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+
+const OUT = `zz-recheck-${server.browser}.txt`;
+const LABELS = {
+  'text and an element': 'Create <b>file</b>',
+  'an element that wraps, with text and an element': '<span style="white-space: normal">Create <b>file</b></span>',
+  'elements that each wrap': '<b style="white-space: normal">Create</b> <span style="white-space: normal">new file</span>',
+  'an element with pre-line': '<span style="white-space: pre-line">Create <b>new</b> file</span>',
+  'blocks': '<div>Create</div><div>file</div>',
+  'an inline flex box': '<span style="display: inline-flex">Create <b>file</b></span>',
+  'an inline block with text and an element': '<span style="display: inline-block">Create <b>file</b></span>',
+  'a wbr': 'Create<wbr><b>file</b>',
+  'a visually hidden element': 'Create <span style="position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%)">a new file</span>',
+};
+const find = (node: any, role: string): any =>
+  node.role === role ? node : node.children.map((c: any) => find(c, role)).find((n: unknown) => n !== undefined);
+const read = async (tag: string) =>
+  server.browser === 'webkit'
+    ? await commands.readWebKitAccessibility(tag, '.host')
+    : (({ role, name } = {} as any) => ({ role, name }))(find(await commands.readAccessibilityTree('#frame'), tag === 'mx-fab' ? 'button' : 'link'));
+const show = (tag: string, attr: string, label: string, frame = '') => {
+  document.body.innerHTML = `<div id="frame" ${frame}><${tag} href="#" ${attr}><mx-icon slot="icon">add</mx-icon>${label}</${tag}></div>`;
+};
+const lines: string[] = [];
+const save = async () => await commands.writeFile(OUT, lines.join('\n') + '\n');
+
+it('names', async () => {
+  for (const tag of ['mx-fab', 'mx-link-fab']) {
+    for (const [kind, label] of Object.entries(LABELS)) {
+      const names: any[] = [];
+      for (const attr of ['extended="closed"', 'extended="none"', '', 'extended="open"']) {
+        show(tag, attr, label);
+        await nextFrame();
+        names.push((await read(tag)).name);
+      }
+      lines.push(`${names[0] === names[1] && names[0] === names[2] ? 'same' : 'DIFF'}  ${tag}, ${kind}: ${JSON.stringify(names)}`);
+    }
+  }
+  await save();
+}, 200_000);
+
+it('controls of the command', async () => {
+  const attempt = async (what: string, f: () => Promise<unknown>) => {
+    let r: unknown;
+    try { r = await f(); } catch (e) { r = 'THROWS ' + String(e).slice(0, 160); }
+    lines.push(`control, ${what}: ${JSON.stringify(r)}`);
+  };
+  for (const [what, attr, frame] of [
+    ['aria-label on the host', 'aria-label="Add"', ''],
+    ['no label', '', ''],
+    ['the frame is aria-hidden', '', 'aria-hidden="true"'],
+    ['the frame is inert', '', 'inert'],
+    ['the frame has visibility: hidden', '', 'style="visibility: hidden"'],
+    ['the frame has display: none', '', 'style="display: none"'],
+  ] as const) {
+    show('mx-fab', attr, what === 'no label' ? '' : 'Create <b>file</b>', frame);
+    await nextFrame();
+    await attempt(what, () => read('mx-fab'));
+  }
+  if (server.browser === 'webkit') {
+    show('mx-fab', '', 'Create');
+    await nextFrame();
+    await attempt('no such host', () => commands.readWebKitAccessibility('mx-none', '.host'));
+    await attempt('no such element in the shadow tree', () => commands.readWebKitAccessibility('mx-fab', '.none'));
+    await attempt('after both errors', () => read('mx-fab'));
+  }
+  let clicks = 0;
+  show('mx-fab', '', 'Create');
+  document.querySelector('mx-fab')!.addEventListener('click', () => { clicks += 1; });
+  await nextFrame();
+  await read('mx-fab');
+  await userEvent.click(document.querySelector('mx-fab')!.shadowRoot!.querySelector('.host')!);
+  await read('mx-fab');
+  await userEvent.click(document.querySelector('mx-fab')!.shadowRoot!.querySelector('.host')!);
+  lines.push('control, clicks through the provider around two readings: ' + clicks);
+  await save();
+  expect(clicks).toBe(2);
+}, 200_000);

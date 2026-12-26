@@ -46,7 +46,10 @@ export async function readPreReleaseCopy(): Promise<PreReleaseCopy> {
       text: `Until ${release}, build it from the repository, with Node 24 or later and aube. Until then, a TypeScript project with React also maps react to its own types in tsconfig.json: "paths": { "react": ["./node_modules/@types/react"] }. From ${release}, it comes from npm, and the other tabs have those commands.`,
       snippet: {
         label: 'From the repository',
-        code: `git clone ${REPOSITORY_URL}.git
+        code: [
+          {
+            language: 'shellscript',
+            text: `git clone ${REPOSITORY_URL}.git
 cd material-x
 aube install
 aube exec nx build @ydinjs/material-x
@@ -55,6 +58,8 @@ cd ..
 mkdir my-app
 cd my-app
 aube add ../material-x/packages/core ../material-x/packages/material-x`,
+          },
+        ],
       },
     },
   };

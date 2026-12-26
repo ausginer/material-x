@@ -1,0 +1,8 @@
+Readings of ../circular-wave-2/probes/third-change.browser.test.ts.txt on 2026-12-25, with the repair of #1065, chromium.
+The troughs' radius in dp: 18.8 is the whole wave, and 22 is the ring. Each step is a value and the time after it.
+
+connected flat; the wave whole; flattens 250 ms; back to the wave | 0.5 +700 ms: 18.80, 0.97 +250 ms: 19.28, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.04, 0.5 +700 ms: 18.80
+connected wavy; flat; grows 100 ms; back to flat | 0.97 +700 ms: 21.99, 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.40, 0.97 +250 ms: 20.64, 0.97 +700 ms: 21.99
+connected flat; grows 250 ms; flattens 100 ms; back to the wave | 0.5 +250 ms: 19.19, 0.97 +100 ms: 19.24, 0.5 +1 ms: 19.24, 0.5 +100 ms: 19.03, 0.5 +700 ms: 18.80
+control: connected wavy; flattens 250 ms; back to the wave | 0.97 +250 ms: 19.28, 0.5 +1 ms: 19.29, 0.5 +100 ms: 19.04, 0.5 +700 ms: 18.80
+control: connected flat; grows 100 ms; back to flat | 0.5 +100 ms: 20.40, 0.97 +1 ms: 20.40, 0.97 +250 ms: 20.64, 0.97 +700 ms: 21.99

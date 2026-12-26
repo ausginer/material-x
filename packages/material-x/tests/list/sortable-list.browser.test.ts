@@ -8,7 +8,12 @@ import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/list.ts';
 import { ReorderEvent } from '../../src/list/sortable-list.ts';
-import { nextFrame, resolveComputed, whenFontsReady } from '../browser.ts';
+import {
+  nextFrame,
+  resolveComputed,
+  slotChanged,
+  whenFontsReady,
+} from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 
 type ListTag = 'mx-list' | 'mx-sortable-list';
@@ -1501,6 +1506,31 @@ describe('mx-sortable-list handle slot (#279)', () => {
     expect(isDragged(a!)).toBe(false);
   });
 
+  it.each([
+    ['should lift', 'without a handle', false],
+    ['should not lift', 'with a handle in actions', true],
+  ] as const)(
+    '%s an mx-list-button-item %s on a mouse drag from its trailing space',
+    async (_, __, hasHandle) => {
+      const [, [a]] = await createList(['A', 'B'], {
+        item: 'mx-list-button-item',
+        handles: hasHandle,
+      });
+      const action = document.createElement('button');
+      action.slot = 'actions';
+      action.textContent = 'Action';
+      a!.append(action);
+      await nextFrame();
+      const { right } = a!.getBoundingClientRect();
+      const [, y] = centerOf(a!);
+
+      await commands.pointerPress(right - 4, y);
+      await commands.pointerMove(right - 4, y + 12, 3);
+
+      expect(isDragged(a!)).toBe(!hasHandle);
+    },
+  );
+
   it('should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child', async () => {
     const [list, [a], handle] = await createWithHandle(
       'mx-list-button-item',
@@ -2675,8 +2705,12 @@ describe('mx-sortable-list when other items change during the commit wait', () =
     item.focus();
 
     await userEvent.keyboard('{ArrowDown}');
+    // An item that is out of the list has no drag state while its drag waits.
     await expect
-      .poll(() => isDragged(item), { interval: 10, timeout: 2000 })
+      .poll(() => !item.isConnected || isDragged(item), {
+        interval: 10,
+        timeout: 2000,
+      })
       .toBe(false);
     const early = performance.now() - proposed < 400;
     return [announcementOf(list), early];
@@ -2699,6 +2733,41 @@ describe('mx-sortable-list when other items change during the commit wait', () =
       expect(early).toBe(row.early);
     },
   );
+});
+
+// `repo:RD-204` property 9.
+describe('an item that leaves mx-sortable-list while its drag waits for the commit', () => {
+  it('should have no drag state out of the list, and have it again after its return', async () => {
+    const [list, items] = await createList(['A', 'B', 'C', 'D']);
+    const [, b, c] = items;
+    b!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const before = isDragged(b!);
+
+    b!.remove();
+    await slotChanged();
+    const out = isDragged(b!);
+    // Its old place, which doesn't end the wait.
+    list.insertBefore(b!, c!);
+    await slotChanged();
+    const returned = isDragged(b!);
+    await expect.poll(() => isDragged(b!), { timeout: 2000 }).toBe(false);
+
+    expect([before, out, returned]).toEqual([true, false, true]);
+  });
+
+  it('should have no drag state in another list', async () => {
+    const [, [, b]] = await createList(['A', 'B', 'C']);
+    const [second] = await createList(['Z']);
+    b!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const before = isDragged(b!);
+
+    second.append(b!);
+    await slotChanged();
+
+    expect([before, isDragged(b!)]).toEqual([true, false]);
+  });
 });
 
 describe('mx-sortable-list scrollable overflow', () => {
@@ -3583,7 +3652,7 @@ describe.runIf(server.browser === 'chromium')('mx-sortable-list touch', () => {
 });
 
 describe('mx-sortable-list live region part', () => {
-  it("should hold the polite live region where the template's marker stands", async () => {
+  it('should hold the polite live region where the template includes it', async () => {
     const [list] = await createList(['A', 'B']);
     const region = list.shadowRoot!.querySelector('slot')!.nextElementSibling!;
 

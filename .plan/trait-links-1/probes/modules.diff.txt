@@ -1,0 +1,173 @@
+diff -ru src-head/composition/declarations.ts src-prov/composition/declarations.ts
+--- src-head/composition/declarations.ts
++++ src-prov/composition/declarations.ts
+@@ -135,7 +135,7 @@
+ type Subpath = Readonly<{ subpath: string; tried: readonly string[] }>;
+
+ /** The subpaths of a package that `exports` maps to the file `path`. */
+-function subpathsTo(exports: ExportTarget, path: string): readonly Subpath[] {
++export function subpathsTo(exports: ExportTarget, path: string): readonly Subpath[] {
+   const entries: ReadonlyArray<readonly [string, ExportTarget]> =
+     exports &&
+     typeof exports === 'object' &&
+diff -ru src-head/composition/trait-class.ts src-prov/composition/trait-class.ts
+--- src-head/composition/trait-class.ts
++++ src-prov/composition/trait-class.ts
+@@ -214,7 +214,7 @@
+     return own?.dir === other?.dir;
+   }
+
+-  return (await r.loader.fileOf(specifier, r.consumerId)) === null;
++  return true;
+ }
+
+ /**
+@@ -272,10 +272,13 @@
+   const isRelative = specifier.startsWith('.');
+   const query = queryOf(specifier);
+   const id = await r.loader.resolve(specifier, writer);
+-  if (!id) {
+-    return !isRelative && (await isSharedName(r, specifier, writer))
+-      ? specifier
+-      : null;
++  // The tests' own loaders have neither function.
++  const made = (await r.loader.madeOf?.(specifier, writer, id)) ?? (id ? 'file' : 'nothing');
++  if (!isRelative && made !== 'file' && (await isSharedName(r, specifier, writer)) && (await r.loader.isShared?.(specifier, writer, r.consumerId)) !== false) {
++    return specifier;
++  }
++  if (!id || made === 'nothing') {
++    return null;
+   }
+   if (!isRelative) {
+     return await moduleSpecifier(r, id, specifier, query);
+diff -ru src-head/plugin.ts src-prov/plugin.ts
+--- src-head/plugin.ts
++++ src-prov/plugin.ts
+@@ -1,5 +1,7 @@
++import { existsSync } from 'node:fs';
+ import { readFile } from 'node:fs/promises';
+ import {
++  isBuiltin,
+   SourceMap,
+   type SourceMapPayload,
+   type SourceMapping,
+@@ -26,7 +28,7 @@
+   type Site,
+ } from './composition/annotation.ts';
+ import { linkConverters, mayReadConverters } from './composition/converters.ts';
+-import { packageOf } from './composition/declarations.ts';
++import { packageOf, subpathsTo } from './composition/declarations.ts';
+ import {
+   lowerCompositions,
+   type AnalyzedComposition,
+@@ -434,6 +436,17 @@
+   const isOnServer =
+     isServed(context) && context.environment.config.consumer === 'server';
+   const resolveTypes = typesResolver();
++  const isRunByServer = isVite(context) && context.environment.config.consumer === 'server';
++  // Vite's runner and Node give the built-in for such a name, whatever is installed.
++  const isServerBuiltin = (specifier: string): boolean => isOnServer && isBuiltin(specifier);
++  // The id that the dev server's host gives, with the project's plugins, and
++  // without a registration with the optimizer.
++  const servedId = async (specifier: string, importer: string): Promise<string | undefined> =>
++    isServerBuiltin(specifier)
++      ? `builtin:${specifier.replace(/^node:/u, '')}`
++      : bundled.has(importer)
++        ? await bundledFile(specifier, importer)
++        : (await (context.environment as any).pluginContainer.resolveId(specifier, importer, { scan: true }))?.id;
+
+   // Vite writes its ids with `/` on Windows too, and rolldown writes the
+   // system's separator, as Node does.
+@@ -448,7 +461,7 @@
+       (platform) =>
+         new ResolverFactory({
+           conditionNames: [platform, 'import'],
+-          builtinModules: true,
++          builtinModules: isRunByServer,
+         }),
+     );
+     const dir = resolve(dirname(importer));
+@@ -490,7 +503,7 @@
+   ): Promise<Readonly<{ file?: string | null; isOut?: boolean }>> => {
+     try {
+       if (isServed(context)) {
+-        return { file: await bundledFile(specifier, importer) };
++        return { file: (await servedId(specifier, importer))?.split('?', 1)[0] };
+       }
+       const resolved = await context.resolve(specifier, importer, {
+         skipSelf: true,
+@@ -533,6 +546,9 @@
+
+   return {
+     resolve: async (specifier, importer) => {
++      if (isServerBuiltin(specifier)) {
++        return null;
++      }
+       // A copy imports a package that `exclude` names through the host.
+       if (
+         bundled.has(importer) &&
+@@ -620,6 +636,37 @@
+
+       return file && isAbsolute(file) ? file : null;
+     },
++    madeOf: async (specifier, writer, id) => {
++      if (!id || !existsSync(id)) {
++        return 'nothing';
++      }
++      if (bundled.has(writer) || bundled.has(id)) {
++        return 'file';
++      }
++      const raw = isServed(context)
++        ? await servedId(specifier, writer)
++        : (await context.resolve(specifier, writer, { skipSelf: true }))?.id;
++      const own = (text: string | undefined): string => (text?.split('?')[1] ?? '').split('&').filter((part) => part && !/^v=/u.test(part)).join('&');
++      return own(raw) && own(raw) !== own(specifier) ? 'query' : 'file';
++    },
++    isShared: async (specifier, writer, consumer) => {
++      const [a, b] = await Promise.all([writer, consumer].map(async (importer) => {
++        try {
++          if (isServed(context)) {
++            const id = await servedId(specifier, importer);
++            return { id, file: id && isAbsolute(id) ? id : null };
++          }
++          const resolved = await context.resolve(specifier, importer, { skipSelf: true });
++          return resolved?.external
++            ? { id: resolved.id, file: installed(specifier, importer) }
++            : { id: resolved?.id, file: resolved && isAbsolute(resolved.id) ? resolved.id : null };
++        } catch {
++          return { id: undefined, file: null };
++        }
++      }));
++      return a!.id === b!.id && a!.file === b!.file ||
++        isBuiltin(specifier) && !a!.file && !b!.file;
++    },
+     gives,
+     isExternal,
+     isServerLoaded,
+@@ -633,9 +680,9 @@
+         candidates.push(
+           `${name}/${relative(dir, id).replaceAll('\\', '/')}`,
+           name,
+-          ...Object.keys(exports ?? {})
+-            .filter((key) => key.startsWith('./') && !key.includes('*'))
+-            .map((key) => name + key.slice(1)),
++          ...(isServerLoaded(id)
++            ? subpathsTo(exports ?? null, './' + relative(dir, id).replaceAll('\\', '/')).map(({ subpath }) => name + subpath.slice(1))
++            : Object.keys(exports ?? {}).filter((key) => key.startsWith('./') && !key.includes('*')).map((key) => name + key.slice(1))),
+         );
+       }
+       for (const specifier of candidates) {
+diff -ru src-head/syntax.ts src-prov/syntax.ts
+--- src-head/syntax.ts
++++ src-prov/syntax.ts
+@@ -599,6 +599,10 @@
+    * Unlike {@link resolve}, it never makes a dev server bundle the module.
+    */
+   fileOf(specifier: string, importer: string): Promise<string | null>;
++  /** Whether a plugin makes what `specifier` gives in `writer`: no file on disk, or a file with a query of its own. */
++  madeOf?(specifier: string, writer: string, id: string | null): Promise<'nothing' | 'query' | 'file'>;
++  /** Whether `specifier`, which gives module `writer` no file, gives `consumer` the same module. */
++  isShared?(specifier: string, writer: string, consumer: string): Promise<boolean>;
+   /**
+    * Whether `specifier` in module `importer` gives module `id` as the build has
+    * it: from outside the build when the build leaves `id` external, and

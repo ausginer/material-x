@@ -14,6 +14,7 @@ import {
   type ImportRemovals,
   type ModuleLoader,
 } from '../src/syntax.ts';
+import { typesResolver } from '../src/types-resolver.ts';
 
 /** The fixtures' directory. */
 export const FIXTURES: URL = new URL('./fixtures/', import.meta.url);
@@ -35,7 +36,7 @@ const FIXTURE_SCOPE = '@fixture/';
 export function loader(
   files: Readonly<Record<string, string>> = {},
 ): ModuleLoader {
-  return {
+  const host: ModuleLoader = {
     resolve: (specifier, importer) => {
       if (specifier.startsWith('.')) {
         return Promise.resolve(
@@ -61,7 +62,21 @@ export function loader(
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     loadDeclared: async (id) =>
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
+    resolveTypes: typesResolver(),
+    bundledSpecifier: () => null,
+    fileOf: async (specifier, importer) =>
+      await host.resolve(specifier, importer),
+    givesSame: async (candidate, consumer, specifier, writer) =>
+      (await host.resolve(candidate, consumer)) ===
+      (await host.resolve(specifier, writer)),
+    gives: async (specifier, id, importer) =>
+      (await host.resolve(specifier, importer)) === id,
+    isExternal: () => false,
+    isServerLoaded: () => false,
+    packageSpecifier: () => Promise.resolve(null),
   };
+
+  return host;
 }
 
 /** One module after both plugin steps. */

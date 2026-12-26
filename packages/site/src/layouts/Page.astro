@@ -7,14 +7,18 @@ import {
 } from '../fonts/fonts.ts';
 import { waitForTextFonts } from '../fonts/wait-for-text-fonts.ts';
 import { starCount } from '../github.ts';
+import { openStorybookPage } from '../home/open-storybook-page.ts';
 import {
   DESTINATIONS,
   GET_STARTED,
   REPOSITORY_URL,
+  SECTION_LABELS,
   type Section,
   url,
 } from '../site.ts';
+import { absoluteURL } from '../spec/addresses.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
+import { PICTURE } from '../preview/picture.ts';
 import {
   MARK_DOT_RADIUS,
   MARK_SQUARES,
@@ -31,6 +35,17 @@ type Props = {
   /** The page's title, which is its `<h1>` unless the `heading` slot has one. */
   title: string;
   /**
+   * What the page is, as plain text, for a search engine and the preview of a
+   * link to the page (`repo:RD-240`). No other page has the same. A page with
+   * `null` has no preview.
+   */
+  description: string | null;
+  /**
+   * Whether the `<title>` also names the section, for a page whose title is
+   * that of another section's page.
+   */
+  isSectionInTitle?: boolean;
+  /**
    * The page's section, which selects its navigation item and tags its
    * search results. Pagefind indexes only a page that has one.
    */
@@ -45,7 +60,30 @@ type Props = {
   mainClass?: string;
 };
 
-const { title, section, indexMain = true, mainClass } = Astro.props;
+const {
+  title,
+  description,
+  isSectionInTitle = false,
+  section,
+  indexMain = true,
+  mainClass,
+} = Astro.props;
+const documentTitle = [
+  title,
+  ...(isSectionInTitle && section ? [SECTION_LABELS[section]] : []),
+  ...(section === 'home' ? [] : ['Material X']),
+].join(' · ');
+const preview = {
+  'og:title': documentTitle,
+  'og:description': description,
+  'og:type': 'website',
+  'og:site_name': 'Material X',
+  'og:url': new URL(Astro.url.pathname, Astro.site).href,
+  'og:image': absoluteURL(Astro.site, PICTURE.path),
+  'og:image:width': String(PICTURE.width),
+  'og:image:height': String(PICTURE.height),
+  'og:image:alt': PICTURE.alt,
+};
 
 /** The id of the style element with the text fonts' rules. */
 const TEXT_FONTS_ID = 'text-fonts';
@@ -55,6 +93,12 @@ const TEXT_FONTS_ID = 'text-fonts';
  */
 const FOOTER_ID = 'site-footer';
 const headScript = [
+  // Storybook's pages were at the root, so Home alone has their old addresses.
+  ...(section === 'home'
+    ? [
+        `(${openStorybookPage.toString()})(${JSON.stringify(url('storybook/'))})`,
+      ]
+    : []),
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
   `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
@@ -75,7 +119,16 @@ const githubLabel =
     Chromium stops waiting at the named element's start tag. */}
     <link rel="expect" href={`#${FOOTER_ID}`} blocking="render" />
     <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
-    <title>{section === 'home' ? title : `${title} · Material X`}</title>
+    <title>{documentTitle}</title>
+    {description !== null && (
+      <>
+        <meta name="description" content={description} />
+        {Object.entries(preview).map(([property, content]) => (
+          <meta property={property} content={content} />
+        ))}
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     {PRELOADED_FONTS.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
@@ -172,14 +225,18 @@ const githubLabel =
       >
         <mx-icon>palette</mx-icon>
       </mx-icon-button>
-      <mx-switch-icon-button
+      {/* The icon and the name say what a press does. The chrome's styles
+      display one of the two icons before any script runs, and
+      `scheme-switch.ts` writes the name. */}
+      <mx-icon-button
         slot="trail"
         class="scheme"
         color="standard"
-        aria-label="Dark theme"
+        aria-label="Switch to dark theme"
       >
-        <mx-icon>dark_mode</mx-icon>
-      </mx-switch-icon-button>
+        <mx-icon class="to-dark">dark_mode</mx-icon>
+        <mx-icon class="to-light">light_mode</mx-icon>
+      </mx-icon-button>
       <mx-link-button
         slot="trail"
         class="wide"

@@ -1,0 +1,137 @@
+# A provisional change of the plugin at 4798a3c06, which shows that the repair
+# of reviewer-1 is possible inside `hostLoader`. It isn't the code to write: its
+# error doesn't name the trait.
+diff --git a/packages/vite-traits-plugin/src/plugin.ts b/packages/vite-traits-plugin/src/plugin.ts
+index bfdd4fcac..1911e17f8 100644
+--- a/packages/vite-traits-plugin/src/plugin.ts
++++ b/packages/vite-traits-plugin/src/plugin.ts
+@@ -4,7 +4,14 @@ import {
+   type SourceMapPayload,
+   type SourceMapping,
+ } from 'node:module';
+-import { dirname, isAbsolute, resolve, sep } from 'node:path';
++import {
++  dirname,
++  isAbsolute,
++  join,
++  relative,
++  resolve,
++  sep,
++} from 'node:path';
+ import {
+   RolldownMagicString,
+   VERSION,
+@@ -399,6 +406,7 @@ function hostLoader(
+   context: PluginContext,
+   macros: MacrosApi | undefined,
+   resolveBundled: IdResolver | undefined,
++  consumerId: string,
+ ): ModuleLoader &
+   Readonly<{ place(file: string, pos: number): Promise<string> }> {
+   // The expansions that the loader read, by module.
+@@ -407,6 +415,40 @@ function hostLoader(
+   // The package files that the dev server serves from the optimizer's copies.
+   const bundled = new Set<string>();
+   let resolver: ResolverFactory | undefined;
++  // The files of packages that the build leaves external, and the specifiers
++  // that the modules read so far reach them by.
++  const external = new Map<string, Set<string>>();
++  const fromDisk = (specifier: string, importer: string): string | null => {
++    resolver ??= new ResolverFactory({ conditionNames: ['node', 'import'] });
++    const { path } = resolver.sync(resolve(dirname(importer)), specifier);
++
++    return path ? asHost(path) : null;
++  };
++  const nameOf = async (id: string): Promise<readonly string[]> => {
++    for (let dir = dirname(id); dirname(dir) !== dir; dir = dirname(dir)) {
++      try {
++        // oxlint-disable-next-line no-await-in-loop
++        const text = await readFile(join(dir, 'package.json'), 'utf8');
++        const { name, exports } = JSON.parse(text) as {
++          name?: string;
++          exports?: object;
++        };
++        if (name) {
++          return [
++            `${name}/${relative(dir, id).replaceAll('\\', '/')}`,
++            name,
++            ...Object.keys(exports ?? {})
++              .filter((key) => key.startsWith('./') && !key.includes('*'))
++              .map((key) => name + key.slice(1)),
++          ];
++        }
++      } catch {
++        // No manifest here.
++      }
++    }
++
++    return [];
++  };
+
+   // Vite writes its ids with `/` on Windows too, and rolldown writes the
+   // system's separator, as Node does.
+@@ -451,6 +493,16 @@ function hostLoader(
+           return source;
+         }
+         if (isAbsolute(onDisk)) {
++          if (external.has(importer) && specifier.startsWith('.')) {
++            external.set(
++              onDisk,
++              new Set([
++                ...(external.get(onDisk) ?? []),
++                ...(await nameOf(onDisk)),
++              ]),
++            );
++          }
++
+           return onDisk;
+         }
+       }
+@@ -458,12 +510,12 @@ function hostLoader(
+       // The package's built modules are on disk, and Node's resolution of an
+       // import in the importer finds them.
+       if (resolved?.external && !specifier.startsWith('.')) {
+-        resolver ??= new ResolverFactory({
+-          conditionNames: ['node', 'import'],
+-        });
+-        const { path } = resolver.sync(resolve(dirname(importer)), specifier);
++        const path = fromDisk(specifier, importer);
++        if (path) {
++          external.set(path, new Set([...(external.get(path) ?? []), specifier]));
++        }
+
+-        return path ? asHost(path) : null;
++        return path;
+       }
+
+       return null;
+@@ -484,6 +536,20 @@ function hostLoader(
+     // gets one for its file, whether or not its package exports it, and the
+     // optimizer then shares the module between that entry's copy and the others.
+     bundledSpecifier: (id) => {
++      const specifiers = external.get(id);
++      if (specifiers) {
++        const found = [...specifiers].find(
++          (specifier) => fromDisk(specifier, consumerId) === id,
++        );
++        if (!found) {
++          throw new FlattenerError(
++            'trait-unresolved',
++            `no specifier of its package gives ${id} from the component`,
++          );
++        }
++
++        return found;
++      }
+       if (!optimizer || !bundled.has(id)) {
+         return null;
+       }
+@@ -790,7 +856,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
+       ) {
+         return null;
+       }
+-      const loader = hostLoader(this, macros, resolveBundled);
++      const loader = hostLoader(this, macros, resolveBundled, cleanId);
+       try {
+         const result = await flattenModule(
+           code,

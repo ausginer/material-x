@@ -1,0 +1,8 @@
+// Run in place of `cases` in unit-2-error-places.ts.txt.
+const PAD = "// a comment of the component\n".repeat(20);
+const cases: Record<string, Record<string, string>> = {
+  'tuple alias, the refused accessor in the alias module': { 'refused.ts': T('@attribute(Bool) accessor open!: boolean;\n  accessor label!: string;') + 'export type All = [typeof Refused];\n', 'consumer.ts': "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { All } from './refused.ts';\nclass Base {}\nconst B: Composed<typeof Base, All> = compose(Base);\nexport class C extends B {}\n" + PAD },
+  'astral characters and CRLF before a refused @attribute': { 'refused.ts': T('/* \u{1F600} é */ @attribute(Bool) accessor open: boolean = true;').replaceAll('\n', '\r\n'), 'consumer.ts': consumer() + PAD },
+  'on a method, and on a private accessor of a second class': { 'refused.ts': T('run(): void {}') + '@trait\nexport class Two extends AnyElement { @attribute(Str) run(): void {} }\n', 'consumer.ts': consumer() + PAD },
+  'the trait module itself is the entry, position kept': { 'consumer.ts': T('@attribute(make()) accessor open!: boolean;') },
+};

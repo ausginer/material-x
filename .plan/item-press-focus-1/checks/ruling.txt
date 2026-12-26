@@ -1,0 +1,374 @@
+# The architect's readings for the amendment of RD-234 (#989), 2026-12-23, in slot n. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, one at a time.
+# Probe: ../probes/ruling.browser.test.ts.txt.
+# Each line: the item, or "outside" for the same element outside a list | the case | the focus after the press with ListInteractiveItemCore.ts of 46a493889 ==> with that of
+# 83cd254fd ==> with the form at the end of this file. One reading for a line means that the three engines agree.
+# A text field, "field", has the focus before each press. "item>host" is the item's native element, "mx-test-body" is no element. a, w, s, f and c are the elements of the case.
+# A FACE is a page's own form-associated custom element.
+
+#### a mouse
+mx-list-button-item | select, disabled option | s ==> field ==> s
+mx-list-button-item | select, option in a disabled optgroup | s ==> field ==> s
+mx-list-button-item | disabled select, option | item>host ==> field ==> field
+mx-list-button-item | link in a disabled FACE | a ==> field ==> a
+mx-list-button-item | text in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | link without href in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | tabindex=-1 in a disabled FACE | a ==> field ==> a
+mx-list-button-item | contenteditable in a disabled FACE | a ==> field ==> a
+mx-list-button-item | contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | summary in a disabled FACE | a ==> field ==> a
+mx-list-button-item | input in the root of a disabled FACE | f>inner ==> field ==> f>inner
+mx-list-button-item | input in the root of a FACE in a disabled fieldset | f>inner ==> field ==> f>inner
+mx-list-button-item | input in a closed root in a disabled FACE | a ==> field ==> field
+mx-list-button-item | disabled FACE with tabindex, its text | item>host ==> field ==> field
+mx-list-button-item | button in trail of a disabled mx-text-field | a ==> field ==> a
+mx-list-button-item | mx-icon-button in trail of a disabled mx-text-field | a>host ==> field ==> a>host
+mx-list-button-item | link in support of a disabled mx-text-field | a ==> field ==> a
+mx-list-button-item | text in support of a disabled mx-text-field | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-icon-button in trail of an enabled mx-text-field | chromium mx-test-body ==> field ==> mx-test-body ; firefox f>field ==> field ==> f>field ; webkit mx-test-body ==> field ==> mx-test-body
+mx-list-button-item | disabled button in trail of an enabled mx-text-field | f>field ==> field ==> f>field
+mx-list-button-item | disabled button in a focusable span | w ==> field ==> w
+mx-list-button-item | disabled mx-icon-button in a focusable span | chromium mx-test-body ==> field ==> mx-test-body ; firefox w ==> field ==> w ; webkit mx-test-body ==> field ==> mx-test-body
+mx-list-button-item | disabled button in a hidden-by-inert focusable span | item>host ==> mx-test-body ==> mx-test-body
+mx-list-button-item | disabled button in a label of an input | item>host ==> field ==> field
+mx-list-button-item | disabled button in an unfocusable [contenteditable=false] | item>host ==> field ==> field
+mx-list-button-item | video with controls in a disabled FACE | chromium a ==> a ==> a ; firefox a ==> a ==> a ; webkit a ==> field ==> field
+mx-list-button-item | text in a contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | disabled button in a contenteditable | w ==> field ==> w
+mx-list-button-item | disabled button | item>host ==> field ==> field
+mx-list-button-item | disabled mx-icon-button | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-text-field | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-select | item>host ==> field ==> field
+mx-list-button-item | disabled mx-switch | item>host ==> field ==> field
+mx-list-button-item | disabled mx-slider | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-input-chip | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-icon-button in an mx-tooltip | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-button-item | link in a disabled fieldset | a ==> a ==> a
+mx-list-button-item | text in a disabled fieldset | item>host ==> mx-test-body ==> mx-test-body
+mx-list-button-item | disabled button in a disabled fieldset | item>host ==> field ==> field
+mx-list-button-item | enabled button | a ==> a ==> a
+mx-list-button-item | pointerdown listener calls item.focus() and cancels | item>host ==> item>host ==> item>host
+mx-list-button-item | label of the item | item>host ==> item>host ==> item>host
+mx-list-button-item | label of a disabled item | mx-test-body ==> mx-test-body ==> mx-test-body
+mx-list-link-item | select, disabled option | s ==> field ==> s
+mx-list-link-item | select, option in a disabled optgroup | s ==> field ==> s
+mx-list-link-item | disabled select, option | item>host ==> field ==> field
+mx-list-link-item | link in a disabled FACE | a ==> field ==> a
+mx-list-link-item | text in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | link without href in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | tabindex=-1 in a disabled FACE | a ==> field ==> a
+mx-list-link-item | contenteditable in a disabled FACE | a ==> field ==> a
+mx-list-link-item | contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | summary in a disabled FACE | a ==> field ==> a
+mx-list-link-item | input in the root of a disabled FACE | f>inner ==> field ==> f>inner
+mx-list-link-item | input in the root of a FACE in a disabled fieldset | f>inner ==> field ==> f>inner
+mx-list-link-item | input in a closed root in a disabled FACE | a ==> field ==> field
+mx-list-link-item | disabled FACE with tabindex, its text | item>host ==> field ==> field
+mx-list-link-item | button in trail of a disabled mx-text-field | a ==> field ==> a
+mx-list-link-item | mx-icon-button in trail of a disabled mx-text-field | a>host ==> field ==> a>host
+mx-list-link-item | link in support of a disabled mx-text-field | a ==> field ==> a
+mx-list-link-item | text in support of a disabled mx-text-field | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-icon-button in trail of an enabled mx-text-field | chromium mx-test-body ==> field ==> mx-test-body ; firefox f>field ==> field ==> f>field ; webkit mx-test-body ==> field ==> mx-test-body
+mx-list-link-item | disabled button in trail of an enabled mx-text-field | f>field ==> field ==> f>field
+mx-list-link-item | disabled button in a focusable span | w ==> field ==> w
+mx-list-link-item | disabled mx-icon-button in a focusable span | chromium mx-test-body ==> field ==> mx-test-body ; firefox w ==> field ==> w ; webkit mx-test-body ==> field ==> mx-test-body
+mx-list-link-item | disabled button in a hidden-by-inert focusable span | item>host ==> mx-test-body ==> mx-test-body
+mx-list-link-item | disabled button in a label of an input | item>host ==> field ==> field
+mx-list-link-item | disabled button in an unfocusable [contenteditable=false] | item>host ==> field ==> field
+mx-list-link-item | video with controls in a disabled FACE | chromium a ==> a ==> a ; firefox a ==> a ==> a ; webkit a ==> field ==> field
+mx-list-link-item | text in a contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | disabled button in a contenteditable | w ==> field ==> w
+mx-list-link-item | disabled button | item>host ==> field ==> field
+mx-list-link-item | disabled mx-icon-button | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-text-field | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-select | item>host ==> field ==> field
+mx-list-link-item | disabled mx-switch | item>host ==> field ==> field
+mx-list-link-item | disabled mx-slider | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-input-chip | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-icon-button in an mx-tooltip | chromium mx-test-body ==> field ==> field ; firefox item>host ==> field ==> field ; webkit mx-test-body ==> field ==> field
+mx-list-link-item | link in a disabled fieldset | a ==> a ==> a
+mx-list-link-item | text in a disabled fieldset | item>host ==> mx-test-body ==> mx-test-body
+mx-list-link-item | disabled button in a disabled fieldset | item>host ==> field ==> field
+mx-list-link-item | enabled button | a ==> a ==> a
+mx-list-link-item | pointerdown listener calls item.focus() and cancels | item>host ==> item>host ==> item>host
+mx-list-link-item | label of the item | item>host ==> item>host ==> item>host
+mx-list-link-item | label of a disabled item | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | select, disabled option | s ==> s ==> s
+outside | select, option in a disabled optgroup | s ==> s ==> s
+outside | disabled select, option | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | link in a disabled FACE | a ==> a ==> a
+outside | text in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | link without href in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | tabindex=-1 in a disabled FACE | a ==> a ==> a
+outside | contenteditable in a disabled FACE | a ==> a ==> a
+outside | contenteditable=false in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | summary in a disabled FACE | a ==> a ==> a
+outside | input in the root of a disabled FACE | f>inner ==> f>inner ==> f>inner
+outside | input in the root of a FACE in a disabled fieldset | f>inner ==> f>inner ==> f>inner
+outside | input in a closed root in a disabled FACE | a ==> a ==> a
+outside | disabled FACE with tabindex, its text | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | button in trail of a disabled mx-text-field | a ==> a ==> a
+outside | mx-icon-button in trail of a disabled mx-text-field | a>host ==> a>host ==> a>host
+outside | link in support of a disabled mx-text-field | a ==> a ==> a
+outside | text in support of a disabled mx-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button in trail of an enabled mx-text-field | chromium mx-test-body ==> mx-test-body ==> mx-test-body ; firefox f>field ==> f>field ==> f>field ; webkit mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in trail of an enabled mx-text-field | f>field ==> f>field ==> f>field
+outside | disabled button in a focusable span | w ==> w ==> w
+outside | disabled mx-icon-button in a focusable span | chromium mx-test-body ==> mx-test-body ==> mx-test-body ; firefox w ==> w ==> w ; webkit mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a hidden-by-inert focusable span | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a label of an input | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in an unfocusable [contenteditable=false] | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | video with controls in a disabled FACE | a ==> a ==> a
+outside | text in a contenteditable=false in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a contenteditable | w ==> w ==> w
+outside | disabled button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-select | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-switch | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-slider | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-input-chip | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button in an mx-tooltip | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | link in a disabled fieldset | a ==> a ==> a
+outside | text in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | enabled button | a ==> a ==> a
+mx-list-button-item | disabled button in a span whose tabindex is empty | item>host ==> field ==> mx-test-body
+mx-list-link-item | disabled button in a span whose tabindex is empty | item>host ==> field ==> mx-test-body
+outside | disabled button in a span whose tabindex is empty | mx-test-body ==> mx-test-body ==> mx-test-body
+mx-list-button-item | checkbox in a disabled FACE | a ==> field ==> a
+mx-list-button-item | read-only textarea in a disabled FACE | a ==> field ==> a
+mx-list-link-item | checkbox in a disabled FACE | a ==> field ==> a
+mx-list-link-item | read-only textarea in a disabled FACE | a ==> field ==> a
+outside | checkbox in a disabled FACE | a ==> a ==> a
+outside | read-only textarea in a disabled FACE | a ==> a ==> a
+
+#### a touch, Chromium, a tap by the DevTools protocol
+mx-list-button-item | select, disabled option | s ==> s ==> s
+mx-list-button-item | select, option in a disabled optgroup | s ==> s ==> s
+mx-list-button-item | disabled select, option | item>host ==> field ==> field
+mx-list-button-item | link in a disabled FACE | a ==> field ==> a
+mx-list-button-item | text in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | link without href in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | tabindex=-1 in a disabled FACE | a ==> field ==> a
+mx-list-button-item | contenteditable in a disabled FACE | a ==> field ==> a
+mx-list-button-item | contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | summary in a disabled FACE | a ==> field ==> a
+mx-list-button-item | input in the root of a disabled FACE | f>inner ==> field ==> f>inner
+mx-list-button-item | input in the root of a FACE in a disabled fieldset | f>inner ==> field ==> f>inner
+mx-list-button-item | input in a closed root in a disabled FACE | a ==> field ==> field
+mx-list-button-item | disabled FACE with tabindex, its text | item>host ==> field ==> field
+mx-list-button-item | button in trail of a disabled mx-text-field | a ==> field ==> a
+mx-list-button-item | mx-icon-button in trail of a disabled mx-text-field | a>host ==> field ==> a>host
+mx-list-button-item | link in support of a disabled mx-text-field | a ==> field ==> a
+mx-list-button-item | text in support of a disabled mx-text-field | mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-icon-button in trail of an enabled mx-text-field | mx-test-body ==> field ==> mx-test-body
+mx-list-button-item | disabled button in trail of an enabled mx-text-field | f>field ==> field ==> f>field
+mx-list-button-item | disabled button in a focusable span | w ==> field ==> w
+mx-list-button-item | disabled mx-icon-button in a focusable span | mx-test-body ==> field ==> mx-test-body
+mx-list-button-item | disabled button in a hidden-by-inert focusable span | item>host ==> mx-test-body ==> mx-test-body
+mx-list-button-item | disabled button in a label of an input | item>host ==> field ==> field
+mx-list-button-item | disabled button in an unfocusable [contenteditable=false] | item>host ==> field ==> field
+mx-list-button-item | video with controls in a disabled FACE | a ==> a ==> a
+mx-list-button-item | text in a contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-button-item | disabled button in a contenteditable | w ==> field ==> w
+mx-list-button-item | disabled button | item>host ==> field ==> field
+mx-list-button-item | disabled mx-icon-button | mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-text-field | mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-select | item>host ==> field ==> field
+mx-list-button-item | disabled mx-switch | item>host ==> field ==> field
+mx-list-button-item | disabled mx-slider | mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-input-chip | mx-test-body ==> field ==> field
+mx-list-button-item | disabled mx-icon-button in an mx-tooltip | mx-test-body ==> field ==> field
+mx-list-button-item | link in a disabled fieldset | a ==> a ==> a
+mx-list-button-item | text in a disabled fieldset | item>host ==> mx-test-body ==> mx-test-body
+mx-list-button-item | disabled button in a disabled fieldset | item>host ==> field ==> field
+mx-list-button-item | enabled button | a ==> a ==> a
+mx-list-button-item | pointerdown listener calls item.focus() and cancels | item>host ==> item>host ==> item>host
+mx-list-button-item | label of the item | item>host ==> item>host ==> item>host
+mx-list-button-item | label of a disabled item | mx-test-body ==> mx-test-body ==> mx-test-body
+mx-list-link-item | select, disabled option | s ==> s ==> s
+mx-list-link-item | select, option in a disabled optgroup | s ==> s ==> s
+mx-list-link-item | disabled select, option | item>host ==> field ==> field
+mx-list-link-item | link in a disabled FACE | a ==> field ==> a
+mx-list-link-item | text in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | link without href in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | tabindex=-1 in a disabled FACE | a ==> field ==> a
+mx-list-link-item | contenteditable in a disabled FACE | a ==> field ==> a
+mx-list-link-item | contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | summary in a disabled FACE | a ==> field ==> a
+mx-list-link-item | input in the root of a disabled FACE | f>inner ==> field ==> f>inner
+mx-list-link-item | input in the root of a FACE in a disabled fieldset | f>inner ==> field ==> f>inner
+mx-list-link-item | input in a closed root in a disabled FACE | a ==> field ==> field
+mx-list-link-item | disabled FACE with tabindex, its text | item>host ==> field ==> field
+mx-list-link-item | button in trail of a disabled mx-text-field | a ==> field ==> a
+mx-list-link-item | mx-icon-button in trail of a disabled mx-text-field | a>host ==> field ==> a>host
+mx-list-link-item | link in support of a disabled mx-text-field | a ==> field ==> a
+mx-list-link-item | text in support of a disabled mx-text-field | mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-icon-button in trail of an enabled mx-text-field | mx-test-body ==> field ==> mx-test-body
+mx-list-link-item | disabled button in trail of an enabled mx-text-field | f>field ==> field ==> f>field
+mx-list-link-item | disabled button in a focusable span | w ==> field ==> w
+mx-list-link-item | disabled mx-icon-button in a focusable span | mx-test-body ==> field ==> mx-test-body
+mx-list-link-item | disabled button in a hidden-by-inert focusable span | item>host ==> mx-test-body ==> mx-test-body
+mx-list-link-item | disabled button in a label of an input | item>host ==> field ==> field
+mx-list-link-item | disabled button in an unfocusable [contenteditable=false] | item>host ==> field ==> field
+mx-list-link-item | video with controls in a disabled FACE | a ==> a ==> a
+mx-list-link-item | text in a contenteditable=false in a disabled FACE | item>host ==> field ==> field
+mx-list-link-item | disabled button in a contenteditable | w ==> field ==> w
+mx-list-link-item | disabled button | item>host ==> field ==> field
+mx-list-link-item | disabled mx-icon-button | mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-text-field | mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-select | item>host ==> field ==> field
+mx-list-link-item | disabled mx-switch | item>host ==> field ==> field
+mx-list-link-item | disabled mx-slider | mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-input-chip | mx-test-body ==> field ==> field
+mx-list-link-item | disabled mx-icon-button in an mx-tooltip | mx-test-body ==> field ==> field
+mx-list-link-item | link in a disabled fieldset | a ==> a ==> a
+mx-list-link-item | text in a disabled fieldset | item>host ==> mx-test-body ==> mx-test-body
+mx-list-link-item | disabled button in a disabled fieldset | item>host ==> field ==> field
+mx-list-link-item | enabled button | a ==> a ==> a
+mx-list-link-item | pointerdown listener calls item.focus() and cancels | item>host ==> item>host ==> item>host
+mx-list-link-item | label of the item | item>host ==> item>host ==> item>host
+mx-list-link-item | label of a disabled item | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | select, disabled option | s ==> s ==> s
+outside | select, option in a disabled optgroup | s ==> s ==> s
+outside | disabled select, option | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | link in a disabled FACE | a ==> a ==> a
+outside | text in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | link without href in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | tabindex=-1 in a disabled FACE | a ==> a ==> a
+outside | contenteditable in a disabled FACE | a ==> a ==> a
+outside | contenteditable=false in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | summary in a disabled FACE | a ==> a ==> a
+outside | input in the root of a disabled FACE | f>inner ==> f>inner ==> f>inner
+outside | input in the root of a FACE in a disabled fieldset | f>inner ==> f>inner ==> f>inner
+outside | input in a closed root in a disabled FACE | a ==> a ==> a
+outside | disabled FACE with tabindex, its text | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | button in trail of a disabled mx-text-field | a ==> a ==> a
+outside | mx-icon-button in trail of a disabled mx-text-field | a>host ==> a>host ==> a>host
+outside | link in support of a disabled mx-text-field | a ==> a ==> a
+outside | text in support of a disabled mx-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button in trail of an enabled mx-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in trail of an enabled mx-text-field | f>field ==> f>field ==> f>field
+outside | disabled button in a focusable span | w ==> w ==> w
+outside | disabled mx-icon-button in a focusable span | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a hidden-by-inert focusable span | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a label of an input | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in an unfocusable [contenteditable=false] | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | video with controls in a disabled FACE | a ==> a ==> a
+outside | text in a contenteditable=false in a disabled FACE | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a contenteditable | w ==> w ==> w
+outside | disabled button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-select | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-switch | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-slider | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-input-chip | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button in an mx-tooltip | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | link in a disabled fieldset | a ==> a ==> a
+outside | text in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | enabled button | a ==> a ==> a
+mx-list-button-item | disabled button in a span whose tabindex is empty | item>host ==> field ==> item>host
+mx-list-link-item | disabled button in a span whose tabindex is empty | item>host ==> field ==> item>host
+outside | disabled button in a span whose tabindex is empty | mx-test-body ==> mx-test-body ==> mx-test-body
+mx-list-button-item | checkbox in a disabled FACE | a ==> field ==> a
+mx-list-button-item | read-only textarea in a disabled FACE | a ==> field ==> a
+mx-list-link-item | checkbox in a disabled FACE | a ==> field ==> a
+mx-list-link-item | read-only textarea in a disabled FACE | a ==> field ==> a
+outside | checkbox in a disabled FACE | a ==> a ==> a
+outside | read-only textarea in a disabled FACE | a ==> a ==> a
+
+#### the form without the native element made inert in the pointerdown listener, a mouse, the three engines
+mx-list-button-item | disabled button in a span whose tabindex is empty | item>host
+mx-list-link-item | disabled button in a span whose tabindex is empty | item>host
+
+#### the form with a disabled <fieldset> counted as something disabled, a mouse, the three engines
+mx-list-button-item | text in a disabled fieldset | field
+mx-list-link-item | text in a disabled fieldset | field
+
+#### the rows, chromium, with the form
+tests/list tests/chip tests/button tests/tooltip, --project 'browser*': 32 files passed, 1667 passed, 2 skipped
+
+#### sizes, bytes of Brotli, "just size", at 46a493889 (from form.txt), at 83cd254fd and with the form
+list/list-button-item: 7758, 7820 -> 7891 (+71, and +133 in all)
+list/list-link-item: 7972, 8034 -> 8133 (+99, and +161 in all)
+complete: 56671, 56766 -> 56815 (+49, and +144 in all)
+Every other row is the same.
+
+#### the form, on 83cd254fd. Format, lint and typecheck pass. Its comments and the JSDoc aren't the repair's
+diff --git a/packages/material-x/src/list/ListInteractiveItemCore.ts b/packages/material-x/src/list/ListInteractiveItemCore.ts
+index 9dfacf016..fc10ee671 100644
+--- a/packages/material-x/src/list/ListInteractiveItemCore.ts
++++ b/packages/material-x/src/list/ListInteractiveItemCore.ts
+@@ -47,6 +47,9 @@ export type ListInteractiveItemCore = InstanceType<
+   Composed<typeof ControlledElement, ListInteractiveItemCoreTraits>
+ >;
+ 
++const FOCUSABLE =
++  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++
+ /**
+  * Gives an interactive list item its shadow root, which delegates focus.
+  *
+@@ -124,6 +127,15 @@ export function useInteractiveListItemBehavior(
+     !event.composedPath().includes(target) &&
+     actions.assignedNodes().length > 0;
+ 
++  // The browser moves the focus after the event, in the same task, and passes
++  // over an inert element.
++  const yieldFocus = () => {
++    target.inert = true;
++    setTimeout(() => {
++      target.inert = false;
++    });
++  };
++
+   // The host delegates focus, so a press on anything around the native element
+   // that takes no focus would focus the native element. This listener and the
+   // next one are in the capture phase, so that a listener on an element in
+@@ -134,12 +146,7 @@ export function useInteractiveListItemBehavior(
+       if (isOnSpace(event)) {
+         event.preventDefault();
+       } else if (event.composedPath().includes(actions)) {
+-        // The browser moves the focus after this event, in the same task, and
+-        // passes over an inert element.
+-        target.inert = true;
+-        setTimeout(() => {
+-          target.inert = false;
+-        });
++        yieldFocus();
+       }
+     },
+     { capture: true },
+@@ -152,17 +159,22 @@ export function useInteractiveListItemBehavior(
+     'pointerdown',
+     (event) => {
+       const path = event.composedPath();
++      const inActions = path
++        .slice(0, Math.max(0, path.indexOf(actions)))
++        .filter((node) => node instanceof Element);
+ 
+-      if (
+-        path
+-          .slice(0, Math.max(0, path.indexOf(actions)))
+-          .some(
++      if (inActions.some((node) => node.matches(':disabled:not(fieldset)'))) {
++        if (
++          inActions.some(
+             (node) =>
+-              node instanceof Element &&
+-              node.matches(':disabled:not(fieldset)'),
++              !node.matches(':disabled,[disabled]') &&
++              (node.matches(FOCUSABLE) || node.shadowRoot?.delegatesFocus),
+           )
+-      ) {
+-        event.preventDefault();
++        ) {
++          yieldFocus();
++        } else {
++          event.preventDefault();
++        }
+       }
+     },
+     { capture: true },

@@ -1,0 +1,56 @@
+Readings of 2026-12-23 at 846c54ef4: probes/sweep.ts at a device scale of 1 (each width from 320px to 1300px) and 1.5 (each seventh), then probes/decor.ts.
+
+chromium dpr 1 widths 981 changes {"320":"3 (room 288, size 90.66)","456":"4 (room 424, size 100.00)","564":"5 (room 532, size 100.00)","600":"3 (room 456, size 146.66)","728":"4 (room 584, size 140.00)","876":"5 (room 732, size 140.00)","1024":"6 (room 880, size 140.00)"} violations 0 []
+chromium dpr 1.5 widths 141 changes {"320":"3 (room 288, size 90.66)","460":"4 (room 428, size 101.00)","565":"5 (room 533, size 100.19)","600":"3 (room 456, size 146.66)","733":"4 (room 589, size 141.25)","880":"5 (room 736, size 140.80)","1027":"6 (room 883, size 140.50)"} violations 0 []
+chromium no script ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+chromium 1440 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium aria ""
+chromium Vibrant ["rgb(63, 105, 0)","rgb(180, 240, 203)","rgb(157, 251, 0)","rgb(49, 105, 76)","rgb(203, 235, 197)","rgb(74, 101, 71)"]
+chromium Expressive ["rgb(147, 71, 81)","rgb(172, 240, 219)","rgb(255, 217, 220)","rgb(36, 105, 89)","rgb(200, 236, 201)","rgb(71, 102, 74)"]
+chromium Tonal spot ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+chromium blue ["rgb(76, 92, 146)","rgb(255, 214, 247)","rgb(219, 225, 255)","rgb(116, 84, 112)","rgb(221, 225, 249)","rgb(89, 94, 114)"]
+chromium 1440 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 320 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 412 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 599 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 600 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 840 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 1280 light forced true colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+chromium 412 dark forced true colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+exit 0
+
+firefox dpr 1 widths 981 changes {"320":"3 (room 288, size 90.67)","456":"4 (room 424, size 100.00)","564":"5 (room 532, size 100.00)","600":"3 (room 456, size 146.67)","728":"4 (room 584, size 140.00)","876":"5 (room 732, size 140.00)","1024":"6 (room 880, size 140.00)"} violations 0 []
+firefox dpr 1.5 widths 141 changes {"320":"3 (room 288, size 90.67)","460":"4 (room 428, size 101.00)","565":"5 (room 533, size 100.20)","600":"3 (room 456, size 146.67)","733":"4 (room 589, size 141.25)","880":"5 (room 736, size 140.80)","1027":"6 (room 883, size 140.50)"} violations 0 []
+firefox no script ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+firefox 1440 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox aria ""
+firefox Vibrant ["rgb(63, 105, 0)","rgb(180, 240, 203)","rgb(157, 251, 0)","rgb(49, 105, 76)","rgb(203, 235, 197)","rgb(74, 101, 71)"]
+firefox Expressive ["rgb(147, 71, 81)","rgb(172, 240, 219)","rgb(255, 217, 220)","rgb(36, 105, 89)","rgb(200, 236, 201)","rgb(71, 102, 74)"]
+firefox Tonal spot ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+firefox blue ["rgb(76, 92, 146)","rgb(255, 214, 247)","rgb(219, 225, 255)","rgb(116, 84, 112)","rgb(221, 225, 249)","rgb(89, 94, 114)"]
+firefox 1440 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 320 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 412 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 599 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 600 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 840 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 1280 light forced true colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+firefox 412 dark forced true colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+exit 0
+
+webkit dpr 1 widths 981 changes {"320":"3 (room 288, size 90.66)","456":"4 (room 424, size 100.00)","564":"5 (room 532, size 100.00)","600":"3 (room 456, size 146.66)","728":"4 (room 584, size 140.00)","876":"5 (room 732, size 140.00)","1024":"6 (room 880, size 140.00)"} violations 0 []
+webkit dpr 1.5 widths 141 changes {"320":"3 (room 288, size 90.66)","460":"4 (room 428, size 101.00)","565":"5 (room 533, size 100.19)","600":"3 (room 456, size 146.66)","733":"4 (room 589, size 141.25)","880":"5 (room 736, size 140.80)","1027":"6 (room 883, size 140.50)"} violations 0 []
+webkit no script ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+webkit 1440 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+webkit aria ""
+webkit Vibrant ["rgb(63, 105, 0)","rgb(180, 240, 203)","rgb(157, 251, 0)","rgb(49, 105, 76)","rgb(203, 235, 197)","rgb(74, 101, 71)"]
+webkit Expressive ["rgb(147, 71, 81)","rgb(172, 240, 219)","rgb(255, 217, 220)","rgb(36, 105, 89)","rgb(200, 236, 201)","rgb(71, 102, 74)"]
+webkit Tonal spot ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+webkit blue ["rgb(76, 92, 146)","rgb(255, 214, 247)","rgb(219, 225, 255)","rgb(116, 84, 112)","rgb(221, 225, 249)","rgb(89, 94, 114)"]
+webkit 1440 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+webkit 320 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+webkit 412 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+webkit 599 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+webkit 600 light forced false colours ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+webkit 840 dark forced false colours ["rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)"] pressed same true unmoved true url same true {"a":0,"t":["0s"],"cur":["auto"],"tab":[-1]}
+exit 0

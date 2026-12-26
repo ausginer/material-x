@@ -1,13 +1,13 @@
 import { ControlledElement } from '@ydinjs/core/element.js';
 import type { EmptyObject } from 'type-fest';
 import { useCore } from '../core/utils/useCore.ts';
-import sharedStyles from './styles/main.css.ts' with { type: 'css' };
-import plainStyles from './styles/plain/main.css.ts' with { type: 'css' };
-import template from './tooltip.tpl.html' with { type: 'html' };
 import {
   useTooltipBehavior,
   type TooltipControl,
-} from './useTooltipBehavior.ts';
+} from './hooks/useTooltipBehavior.ts';
+import sharedStyles from './styles/main.css.ts' with { type: 'css' };
+import plainStyles from './styles/plain/main.css.ts' with { type: 'css' };
+import template from './tooltip.tpl.html' with { type: 'html' };
 
 export type TooltipProperties = EmptyObject;
 export type TooltipEvents = Readonly<{
@@ -34,21 +34,32 @@ export type TooltipCSSProperties = EmptyObject;
  *
  * The tooltip shows 250 ms after a mouse or a pen enters the anchor, at once
  * when the anchor takes focus from the keyboard, and when a touch has held the
- * anchor for 500 ms. It hides 1500 ms after the pointer and focus have left
- * the anchor and the tooltip and the touch has ended. Escape and a press
- * outside close it, and one tooltip is open at a time: opening one closes the
- * other. An engine without `popover="hint"`, such as Safari before 27.3,
- * leaves the others open and doesn't close one on Escape or a press outside.
+ * anchor for 500 ms. A press on the anchor before the 250 ms shows nothing
+ * until the pointer has left and come back. It hides 1500 ms after the pointer
+ * and focus have left the anchor and the tooltip and the touch has ended.
+ * Escape and a press outside close it, and one tooltip is open at a time:
+ * opening one closes the other. An engine without `popover="hint"`, such as
+ * Safari before 27.3, leaves the others open and doesn't close one on Escape or
+ * a press outside.
  *
- * An anchor shows the tooltip on focus when it takes focus itself, as a
- * `<button>` does, or is one of this package's buttons, FABs, navigation items
- * or search bars. Another anchor, such as `mx-split-button` or an element of
- * `display: contents`, shows it on hover and a long press only.
+ * Hover, focus and a long press don't show the tooltip while the anchor has the
+ * custom state `open`, as an `mx-select` has while its list is open. That holds
+ * for a page's own element with that state too. `show()` opens the tooltip in
+ * either case.
+ *
+ * Every focusable element of this package, and every other anchor that takes
+ * focus itself, as a `<button>` does, shows the tooltip on focus. A page's own
+ * element of `display: contents` shows it on hover and a long press only.
  *
  * The anchor's `ariaDescribedByElements` is the slotted text, so a screen
  * reader reads the text with the anchor, while the tooltip is closed too. An
  * anchor that has the page's `aria-describedby` or `ariaDescribedByElements`
- * keeps it, and the tooltip adds nothing.
+ * keeps it, and the tooltip adds nothing until the page removes it.
+ *
+ * A text field or a select has its own supporting text in its description, and
+ * the tooltip's text comes after it. Its host's `ariaDescribedByElements`
+ * doesn't have the text. In an `mx-split-button`, the text describes the
+ * leading button.
  *
  * @slot - The anchor: one element, such as an `mx-icon-button`.
  * @slot supporting-text - The text.

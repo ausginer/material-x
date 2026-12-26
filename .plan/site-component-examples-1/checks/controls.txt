@@ -1,0 +1,28 @@
+button-groups: disabled changes, color 5 looks of 5, size 5 looks of 5, shape 2 looks of 2
+buttons: disabled changes, color 5 looks of 5, size 5 looks of 5, shape 2 looks of 2
+extended-fab: tonal changes, disabled NOTHING, size 3 looks of 3, color 3 looks of 3, extended 2 looks of 2
+floating-action-button: tonal changes, disabled NOTHING, size 3 looks of 3, color 3 looks of 3
+icon-buttons: disabled changes, color 5 looks of 5, size 5 looks of 5, shape 2 looks of 2, width 3 looks of 3
+split-button: disabled changes, color 5 looks of 5, size 5 looks of 5, shape 2 looks of 2
+loading-indicator: contained changes
+progress-indicators: wavy NOTHING
+navigation-bar: layout 2 looks of 2
+navigation-rail: expanded changes
+app-bars: no controls
+badges: no controls
+cards: variant 3 looks of 3
+checkbox: checked changes, indeterminate changes, disabled changes, error changes
+chips: disabled changes, elevated changes
+dialogs: not read, opened by a script
+divider: inset 3 looks of 3
+lists: no controls
+menus: outlined changes, disabled changes, error changes, color 1 looks of 2
+radio-button: checked changes, disabled changes, error NOTHING
+search: no controls
+sliders: indicator NOTHING, disabled changes, error NOTHING, size 5 looks of 5
+snackbar: not read, opened by a script
+switch: checked changes, disabled changes, error NOTHING
+tabs: variant 2 looks of 2, layout 2 looks of 2
+text-fields: outlined changes, disabled changes, error changes, readonly NOTHING
+toolbars: color 2 looks of 2, layout 2 looks of 2
+tooltips: no controls

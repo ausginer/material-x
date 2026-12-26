@@ -1,0 +1,72 @@
+// Reads every table of the published site's pages at each width, with the
+// site's rules (now) and with the first column's no-wrap rule kept to token
+// names (then).
+// To run it, copy it to tables.ts beside this file. Then, from the repository's
+// root: node .plan/site-spec-tables-1/probes/tables.ts [base]
+import { chromium } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+const WIDTHS = [360, 600, 840, 1280, 1600, 1920];
+const THEN =
+  '.spec-article td:first-child { white-space: normal }' +
+  '.spec-article td:has(> .copy-token) { white-space: nowrap }';
+
+const manifest = (await (await fetch(`${BASE}spec/manifest.json`)).json()) as {
+  pages: Array<{ address: string }>;
+};
+const paths = [
+  '',
+  'get-started/',
+  'roadmap/',
+  'components/',
+  ...manifest.pages.map(({ address }) => `spec/${address}/`),
+];
+const browser = await chromium.launch({ channel: 'chromium' });
+const context = await browser.newContext();
+await context.route('**/*', (route) =>
+  new URL(route.request().url()).origin === new URL(BASE).origin
+    ? route.continue()
+    : route.abort(),
+);
+const page = await context.newPage();
+
+const read = () =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('table')].map((table) => {
+      const area = table.parentElement!;
+      const row = table.querySelector('tbody tr') ?? table.querySelector('tr')!;
+      const columns = [...row.children].map((cell) =>
+        Math.round(cell.getBoundingClientRect().width),
+      );
+      return {
+        token: table.querySelector('.copy-token') !== null,
+        columns,
+        height: Math.round(table.getBoundingClientRect().height),
+        overflow: area.scrollWidth - area.clientWidth,
+        first: (table.querySelector('tbody td')?.textContent ?? '').trim().slice(0, 40),
+      };
+    }),
+  );
+
+for (const path of paths) {
+  await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.fonts.ready);
+
+  if ((await page.locator('table').count()) === 0) {
+    continue;
+  }
+
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    const now = await read();
+    const style = await page.addStyleTag({ content: THEN });
+    const then = await read();
+    await style.evaluate((element) => (element as Element).remove());
+
+    for (const [index, table] of now.entries()) {
+      console.log(JSON.stringify({ path, width, index, now: table, then: then[index] }));
+    }
+  }
+}
+
+await browser.close();

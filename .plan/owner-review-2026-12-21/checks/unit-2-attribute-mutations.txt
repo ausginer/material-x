@@ -1,0 +1,82 @@
+Mutations of the repair of reviewer-1, run on 2026-12-22, each alone, on the
+source of the commit that adds this file, with the traits plugin built again for
+each. Each ran vite-traits-plugin/tests/trait-place.node.test.ts, then
+macros/tests/builds.node.test.ts. Failing rows are listed. m1 and m3 repeat the
+mutations of unit-2-mutations.txt on the changed place().
+
+r1: an error of the loader's lowering stays at the trait's offset (the head of the feature proof)
+build 0
+ × |node| a build's error about @attribute in another module (#931) > should name the place of attribute-accessor, and have no position in the module that reads it 11ms
+ × |node| a build's error about @attribute in another module (#931) > should name the place of attribute-decorator, and have no position in the module that reads it 3ms
+ × |node| a build's error about @attribute in another module (#931) > should name the place for a converters() call that reads the trait's table 4ms
+ × |node| a build's error about @attribute in another module (#931) > should name the place for a component whose base class is in the module 5ms
+ × |node| a build's error about @attribute in another module (#931) > should name the place for a component whose trait list is the module's tuple alias 3ms
+ × |node| the dev server's error about a trait of another module > should name the place of attribute-accessor, and show no line of the component's module 13ms
+ × |node| the dev server's error about a trait of another module > should name the place of attribute-decorator, and show no line of the component's module 12ms
+      Tests  7 failed | 11 passed (18)
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 28ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 21ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 17ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 18ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with vite > should be at the place in the file, the macros first 16ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with vite > should be at the place in the file, the flattener first 19ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with tsdown > should be at the place in the file, the macros first 12ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with tsdown > should be at the place in the file, the flattener first 12ms
+      Tests  8 failed | 62 passed (70)
+r2: the lowering's error isn't mapped through the expansion
+build 0
+      Tests  18 passed (18)
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 19ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 19ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 13ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 13ms
+      Tests  4 failed | 66 passed (70)
+r3: only a module read for its code has the place
+build 0
+ × |node| a build's error about @attribute in another module (#931) > should name the place for a component whose trait list is the module's tuple alias 10ms
+      Tests  1 failed | 17 passed (18)
+ × |node| the flattener's diagnostic in a module that it reads as written, with vite > should be at the place in the file, the macros first 25ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with vite > should be at the place in the file, the flattener first 21ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with tsdown > should be at the place in the file, the macros first 15ms
+ × |node| the flattener's diagnostic in a module that it reads as written, with tsdown > should be at the place in the file, the flattener first 20ms
+      Tests  4 failed | 66 passed (70)
+m1: no mapping through the lowering
+build 0
+ × |node| a build's error about a trait of another module > should name the place in the file as written of a member after a line with @attribute accessors 12ms
+ × |node| a build's error about a trait of another module > should name the place in the file as written of a member on the line of @attribute accessors 7ms
+ × |node| a build's error about a trait of another module > should name the place in the file as written of a member on the line of the import that loses attribute 6ms
+ × |node| a build's error about a trait of another module > should name the place of a converter that the component can't import, at its accessor 9ms
+      Tests  4 failed | 14 passed (18)
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on a line of its own 16ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 14ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 16ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on a line of its own 13ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 14ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 15ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on a line of its own 10ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 15ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 23ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on a line of its own 9ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 14ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 27ms
+      Tests  12 failed | 58 passed (70)
+m3: no mapping through the expansion
+build 0
+      Tests  18 passed (18)
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on a line of its own 18ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 19ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 19ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 15ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on a line of its own 18ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 33ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 22ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 13ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on a line of its own 14ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls 16ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call 42ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 22ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on a line of its own 16ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls 19ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call 21ms
+ × |node| the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line 13ms
+      Tests  16 failed | 54 passed (70)

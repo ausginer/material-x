@@ -1,0 +1,29 @@
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const S = process.argv[2]!, OUT = process.argv[3]!;
+const { MARK_SQUARES, MARK_DOT_RADIUS, NAME_BOX, NAME_OUTLINES } = await import(S + '/src/layouts/logo.ts');
+const theme = JSON.parse(readFileSync(S + '/material-theme.json', 'utf8'));
+const c = theme.schemes.light;
+const font = (f: string) => readFileSync(S + '/fonts/' + f).toString('base64');
+const mark = (size: number) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><g fill="none" stroke="${c.onSurface}">${MARK_SQUARES.map((q: any) => `<rect x="${q.inset}" y="${q.inset}" width="${q.side}" height="${q.side}" rx="${q.radius}" stroke-width="${q.strokeWidth}" transform="rotate(${q.angle} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="${MARK_DOT_RADIUS}" fill="${c.primary}"/></svg>`;
+const h = 52;
+const html = `<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Flex;font-weight:1000;src:url(data:font/woff2;base64,${font('roboto-flex-latin.woff2')})}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:${c.surface};color:${c.onSurface};display:grid;grid-template-columns:1fr 400px;column-gap:40px;padding:72px;align-items:center;overflow:hidden}
+.t{display:grid;row-gap:48px}
+h1{font:1000 84px/1.06 Flex}
+h1 span{display:block}.a{color:${c.primary}}
+.p{width:400px;height:400px;border-radius:110px;background:${c.primaryContainer};display:grid;place-items:center}
+</style><div class="t"><svg width="${NAME_BOX.width * h / NAME_BOX.height}" height="${h}" viewBox="0 ${NAME_BOX.top} ${NAME_BOX.width} ${NAME_BOX.height}" overflow="visible"><path d="${NAME_OUTLINES.ydin}" fill="${c.onSurface}"/><path d="${NAME_OUTLINES.js}" fill="${c.onSurfaceVariant}"/></svg>
+<h1><span>Material 3 Expressive,</span><span class="a">as web components.</span></h1></div><div class="p">${mark(300)}</div>`;
+const { chromium } = createRequire(S + '/package.json')('playwright');
+const t = performance.now();
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+await p.setContent(html); await p.evaluate(() => document.fonts.ready);
+const png = await p.screenshot(); writeFileSync(OUT, png);
+console.log('fonts', await p.evaluate(() => [...document.fonts].map((f) => f.status)), 'overflow', await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight, [...document.querySelectorAll('h1 span')].map((s) => s.getClientRects().length + ':' + s.getBoundingClientRect().height)]));
+console.log(png.length, 'bytes', Math.round(performance.now() - t), 'ms');
+await b.close();

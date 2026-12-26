@@ -94,7 +94,7 @@ class MyElement extends MyCore {
 }
 ```
 
-`@ydinjs/vite-traits-plugin` is a required build step. In a trait's own build it compiles `@trait`, and turns each `@attribute(Converter) accessor` line into a getter and a setter that read and write the attribute through the converter. In a component's build it copies each trait's members into the class, in list order, merges `observedAttributes` with the base's, and brands the class, so `element instanceof Labelled` is `true`. A module that needs a trait's converters, such as one forwarding its attributes, reads them as `converters(Labelled)`, which the plugin compiles into the trait's generated table. Without the plugin, a trait's or a component's module fails when it is evaluated: `@trait`, `@attribute()`, `converters()` and `compose()` throw.
+`@ydinjs/vite-traits-plugin` is a required build step. In a trait's own build it compiles `@trait`, and turns each `@attribute(Converter) accessor` line into a getter and a setter that read and write the attribute through the converter. In a component's build it copies the traits' members into the class, in list order, except one whose key the component or a later trait supplies, merges `observedAttributes` with the base's, and brands the class, so `element instanceof Labelled` is `true`. A module that needs a trait's converters, such as one forwarding its attributes, reads them as `converters(Labelled)`, which the plugin compiles into the trait's generated table. Without the plugin, a trait's or a component's module fails when it is evaluated: `@trait`, `@attribute()`, `converters()` and `compose()` throw.
 
 Pre-built traits:
 
@@ -103,51 +103,6 @@ import { Disableable } from '@ydinjs/core/traits/disableable.js'; // disabled: b
 import { Valuable } from '@ydinjs/core/traits/valuable.js'; // value: string | null
 import { Checkable } from '@ydinjs/core/traits/checkable.js'; // checked: boolean, indeterminate: boolean
 ```
-
-### Parts
-
-A part is a hook's own markup: the elements that exist only for the hook's behavior, such as a ripple's `<div class="ripple">`. The hook's module declares it once, beside the hook, from a `.tpl.html` file:
-
-```ts
-// ripple.ts
-import { definePart, type Part } from '@ydinjs/core/parts.js';
-import rippleTemplate from './ripple.tpl.html' with { type: 'html' };
-
-export const $ripple: Part<'ripple'> = definePart('ripple', rippleTemplate);
-
-export function useRipple(host: ControlledElement, element: HTMLElement) {
-  /* … */
-}
-```
-
-A component's template marks where the part goes with a comment, `<!--#ripple-->`, anywhere in the template, and the component's class lists the part:
-
-```html
-<!-- button.tpl.html -->
-<button class="host"><slot></slot><!--#ripple--></button>
-```
-
-```ts
-// button.ts
-import { withParts } from '@ydinjs/core/parts.js';
-import { $ripple, useRipple } from './ripple.ts';
-import template from './button.tpl.html' with { type: 'html' };
-
-@withParts($ripple)
-export default class Button extends ControlledElement {
-  constructor() {
-    super();
-    // The shadow root holds the template with the part's markup at the
-    // marker, so the component finds the element and passes it to the hook.
-  }
-}
-```
-
-The build composes each `.tpl.html` that the class's module imports with the parts whose markers it holds, so the composed template is the one that had the markup inline. Removing `@withParts($ripple)` removes the element; a decorator left without its hook is acceptable. A part may list sub-parts, `definePart('outline', template, [$sub])`, whose markers are in its own markup.
-
-`@ydinjs/vite-traits-plugin` and `@ydinjs/vite-custom-element-assets` are required build steps. They remove every `definePart` declaration and `@withParts` decorator, so nothing of a part ships but its markup. A misuse fails the build where it stands: a listed part with no marker, two parts with one name, a cycle of sub-parts, a declaration or a decorator of another form, or a descriptor read anywhere but in a `@withParts` list or a `definePart` list. Without the plugins, `definePart` and `withParts` throw when they run.
-
-A part is composed in the build of the package that lists it, from source: a descriptor imported from another package's built JavaScript fails the build.
 
 ### Controllers
 
@@ -162,6 +117,7 @@ A component calls its hooks in its constructor.
 | `@ydinjs/core/controllers/useFormActivation.js` | Submit or reset the host's form, as a native submit or reset button does |
 | `@ydinjs/core/controllers/useFormDisabled.js` | A form-associated host's disabled state, from its own `disabled` or a `<fieldset>` |
 | `@ydinjs/core/controllers/useFormReset.js` | A form-associated host's form reset |
+| `@ydinjs/core/controllers/useFormStateRestore.js` | The browser's restore of a form-associated host's state, after a navigation or by autofill |
 | `@ydinjs/core/controllers/useCSSProps.js` | Read and parse the host's computed CSS variables; `parseMs` reads a CSS time in milliseconds |
 | `@ydinjs/core/controllers/useConnected.js` | Connected / disconnected callbacks |
 | `@ydinjs/core/controllers/useRovingTabindex.js` | Roving focus over a composite's items, with or without selection following focus |
@@ -182,8 +138,9 @@ toggleState(internals, 'checked', true); // add/remove a custom state from Eleme
 | `@ydinjs/core/utils/DOM.js` | `toggleState` and `switchState` for the custom states of `ElementInternals`, and DOM helpers |
 | `@ydinjs/core/utils/ActiveDescendant.js` | The active item of a widget whose focus stays on one element: `aria-activedescendant`, clamped navigation and scrolling the item into view |
 | `@ydinjs/core/utils/Typeahead.js` | Find the item that the user's typing names, as a listbox's or a menu's typeahead |
+| `@ydinjs/core/utils/slottedItems.js` | `trackSlottedItems` finds a component's items among the elements of its slot, and follows their changes, for `useRovingTabindex` |
 | `@ydinjs/core/utils/AttributeClaimer.js` | Write attributes on a consumer's element only while the consumer hasn't |
-| `@ydinjs/core/utils/spring.js` | `Spring` moves a numeric CSS property as a damped spring with Web Animations, keeping its velocity when its target changes. `springTransition` draws a spring as a CSS `linear()` easing and its duration |
+| `@ydinjs/core/utils/spring.js` | `Spring` moves a numeric CSS property as a damped spring with Web Animations, keeping its velocity when its target changes. `startTogether` starts several springs with one computation of the style. `springTransition` draws a spring as a CSS `linear()` easing and its duration |
 
 ## Building a Component
 

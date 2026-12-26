@@ -1,0 +1,8 @@
+The merge of d48c20ecc with main at 8bbc48fc7, 2026-12-25. The picture is always drawn by Chromium.
+The pixels left of the plate that have the light scheme's primary, in px.
+
+$ node picture.ts
+as on main, with the pinned file {"left":74,"right":583,"width":510,"top":380,"bottom":545}
+680, no tracking {"left":74,"right":583,"width":510,"top":380,"bottom":545}
+680, -0.02em {"left":74,"right":566,"width":493,"top":380,"bottom":545}
+680, -0.02em, Arial {"left":75,"right":571,"width":497,"top":379,"bottom":545}
