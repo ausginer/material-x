@@ -1,0 +1,15 @@
+# Three runs that still ran, read every 8 s on 2026-12-26, from 17:30 to 17:47 UTC.
+# Each line is a change: the suite's status, the job verify, the highest number
+# of a job that verify reads, the jobs that haven't ended, and the result of
+# readCommits at b6642d8a3 (old) and at 281d7212f (new). Read only.
+# 281d7212f is #1160's run. a46d608fa and b1d071879 are second attempts.
+
+17:30:47 281d7212f suite 51982478623/140525726293:IN_PROGRESS | verify none | highest gate 160722116462 | not ended: static:IN_PROGRESS,chromium:IN_PROGRESS,docs:IN_PROGRESS,measurements:IN_PROGRESS | old pending new pending
+17:30:47 a46d608fa suite 51975404450/140505265418:IN_PROGRESS | verify none | highest gate 160715789367 | not ended: chromium:IN_PROGRESS | old pending new pending
+17:30:47 b1d071879 suite 51974104151/140501562899:IN_PROGRESS | verify none | highest gate 160716792071 | not ended: chromium:IN_PROGRESS,firefox:IN_PROGRESS,webkit:IN_PROGRESS | old pending new pending
+17:31:37 281d7212f suite 51982478623/140525726293:IN_PROGRESS | verify none | highest gate 160722116462 | not ended: chromium:IN_PROGRESS,docs:IN_PROGRESS,measurements:IN_PROGRESS | old pending new pending
+17:31:48 281d7212f suite 51982478623/140525726293:IN_PROGRESS | verify none | highest gate 160722116462 | not ended: chromium:IN_PROGRESS,measurements:IN_PROGRESS | old pending new pending
+17:33:20 281d7212f suite 51982478623/140525726293:IN_PROGRESS | verify none | highest gate 160722116462 | not ended: chromium:IN_PROGRESS | old pending new pending
+17:43:41 a46d608fa suite 51975404450/140505265418:QUEUED | verify 160728233528:QUEUED:null | highest gate 160728233528 | not ended: verify:QUEUED | old pending new pending
+17:44:09 a46d608fa suite 51975404450/140505265418:COMPLETED | verify 160728233528:COMPLETED:SUCCESS | highest gate 160728233528 | not ended: none | old passed new passed
+17:46:13 b1d071879 suite 51974104151/140501562899:IN_PROGRESS | verify none | highest gate 160716792071 | not ended: chromium:IN_PROGRESS,firefox:IN_PROGRESS | old pending new pending
