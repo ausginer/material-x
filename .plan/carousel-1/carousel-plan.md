@@ -16,7 +16,9 @@
 
 **Revised a seventh time 2026-12-24 by the architect,** on the owner's trial of [P3's follow-up](#p3s-follow-up), relayed by the coordinator, and on the three points that its report left. What changed here is readings 34 and 35, the follow-up's result, and in the [production unit](#production) its branch, its dependencies, row C20, rows C21 to C23 and one reading of the frames.
 
-**What comes next:** the [production unit](#production). It is complete, and no question of the owner's is open for it. It waits for #1009, which is unit 7 of #900, for unit 8 (`repo:RD-230`), and for #682, #883 and #1030 (#1034). #1008 is closed.
+**Revised an eighth time 2026-12-26 by the architect,** on the coordinator's task to check the plan against `main` at `a07c4ddc2`, which is merged into this branch. What changed here is reading 36, the design's cells, tab stop and place, and in the [production unit](#production) its start, its branch, what differs from P3, rows C7, C20 and C24 to C28, the engines, the suites, [the site's page](#the-sites-page) and [what `main` changed](#what-main-changed-by-2026-12-26). [`repo:RD-256`](../decisions/RD-256.md) is new.
+
+**What comes next:** the [production unit](#production), which can start now. It waits for nothing, and no question of the owner's is open for it.
 
 ## Inputs
 
@@ -65,18 +67,19 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 
 34. **`useRovingTabindex` chooses the tab stop once more than the carousel asks,** because it reads the slot and the items' attributes itself. In the follow-up's source, a removal beside a pressed item forces style three times, an addition three times and five with a press, and the removal of the pressed item four times ([reading](checks/forced-style-callers.txt), [probe](probes/forced-style-callers.mjs)). With one choice after the change, and the neighbours' springs started with the rearrangement's, every removal, hiding and showing takes two. The removal of the pressed item, which has focus, still takes four: its press ends and the focus moves. An addition after the second item takes three, two of them in the one read of the scroll position, for a reason that wasn't followed. The planned source was emulated in Chromium by changing the served files, and its drawn boxes weren't compared.
 35. **WebKit's gap in the follow-up's runs** came where it did before: the carousel gets wider during a smooth scroll, with the pointer over it. All 57 runs with each source are of that kind. 12 have the gap with the follow-up's source and 7 with the one before, and none of the 12 runs that also add an item has it with either. The two sources don't differ clearly (p = 0.31, Fisher's exact test).
+36. **An animation on a scroll timeline never comes to rest.** Its `playState` is `running` at the start of the scroll, in the three engines, and the site's rest check in Chromium waits out its bound for it. `finish()`, which the tests' `settleAnimations()` calls, takes the box to its last stop, and the box no longer follows the scroll. A place that the box also has in its inline style, or in custom properties that its sheet reads, changes nothing that the animation draws ([reading](checks/rest.txt), [probe](probes/rest.mjs)).
 
-**Not read:** whether a frame is lost in the owner's Firefox at a change, and that the forced styles are why; the carousel in a build without React's development mode; how often Firefox and WebKit compute the style; the forced styles of a change of the carousel's width; Firefox drawing with a GPU, or any build of it but Playwright's; a real device, real Safari, touch in Firefox or WebKit, a screen reader, whether Safari presents reading 29's frame, and a rearrangement or a press while the main thread is busy.
+**Not read:** the site's build with a carousel on a page, and the site's tile with `zoom` around one; whether a frame is lost in the owner's Firefox at a change, and that the forced styles are why; the carousel in a build without React's development mode; how often Firefox and WebKit compute the style; the forced styles of a change of the carousel's width; Firefox drawing with a GPU, or any build of it but Playwright's; a real device, real Safari, touch in Firefox or WebKit, a screen reader, whether Safari presents reading 29's frame, and a rearrangement or a press while the main thread is busy.
 
 ## Design
 
 - **The files:** `src/carousel/` with the four entries, their templates, `hooks/`, `styles/`, `carousel.mdx` and `carousel.stories.tsx`, and the entries' lines in `files.json` and `react.ts`.
-- **The cells.** The carousel lays its slot out as a grid whose columns are the large width, so an item's host is a cell that never moves within the content, and is the snap area. The carousel writes nothing on an item.
+- **The cells.** The carousel lays its slot out as a grid whose columns are the large width, so an item's host is a cell that never moves within the content, and is the snap area. The carousel writes no attribute or style on an item: what it tells one goes through the `ChildContext`.
 - **The box is held still against the scroll,** in the three arranged layouts. The host has no `position`, so an absolutely positioned track in its shadow tree spans the carousel's whole slot, which has one. In the track, a sticky element without a width stays at the inline padding, and the item's native element, or the plain item's box, is placed in it. The host and the track take no pointer. In `uncontained` and `full-screen` the box fills its cell, and the scroll moves it.
 - **The end padding** is the room less the large places, so that the last stop is where the last item is large.
-- **The places** are keyframes on one `ScrollTimeline` of the host, one for each stop near the item. They animate layout properties only. A transform beside them can run on another thread than the width, and the gaps would open. Outside the stops near the item, the places are the cell's own (reading 16), and the multiplier's 0 gives the cell's place at every stop (reading 17).
+- **The places** are keyframes on one `ScrollTimeline` of the host, one for each stop near the item. They animate layout properties only. A transform beside them can run on another thread than the width, and the gaps would open. Outside the stops near the item, the places are the cell's own (reading 16), and the multiplier's 0 gives the cell's place at every stop (reading 17). The item's own tree also has its present place, with the same multiplier, which each arrangement writes again and the animation covers (`RD-222` property 14, reading 36).
 - **The arrangement** runs again when the host's size, `layout`, `largemaxwidth` or the items change. The cells and the padding have a size before the first one (reading 9).
-- **`useRovingTabindex`** serves property 9. If unit 8 of #900 has merged, it takes its items from the carousel.
+- **`useRovingTabindex`** serves property 9. It takes its items from the carousel (`repo:RD-230`).
 - **The content's width** is the greater of the large width and the box's (reading 23), in the sheet alone.
 - **The press** adds to the place and the width that the keyframes give, as P2's variant does, through a value that the item's own `Spring` moves. The keyframes don't read it: they place a box around the visible one, and the sheet insets the visible box in it (reading 27). When all items are equally wide, P2 gives them no keyframes, so its variant does nothing there, and production has to widen them too.
 - **The rearrangement** is P3's: two `Spring`s on the slot of the carousel, which has a box, move two registered numbers that the items inherit. Each item's keyframes hold its distance from the new place, and its speed, at each stop, and the sheet insets the visible box by them. Both start in one `startTogether` (`repo:RD-233`), and their `animation` says when the motion ends. A `scroll` listener keeps the position that was drawn last. Equally wide items are placed by an animation of the document's timeline, so that the press and the motion work without a scroll.
@@ -185,9 +188,21 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 
 **Name: _Carousel_. Recipient: an implementer.** It implements `RD-222` properties 1 to 17, from P3's source, without the parts that only the prototype has. It sets no fill on a `Spring`'s animation, because core's has it (#1016).
 
-**It starts after #1009, unit 8 of #900, #682, #883 and #1034 have merged.** Unit 8 is new here. The carousel is a user of `useRovingTabindex`, property 17 can't hold with the controller as it is (reading 34), and its new signature would have the carousel written twice.
+**It can start now.** What it waited for is on `main`, and it doesn't wait for #883 ([the open pull requests](#the-open-pull-requests)).
 
-**Its branch is `material-x/carousel-1`,** which has the plan's first commit. The implementer merges `proto/carousel-1` into it, which is a fast-forward, and then `origin/main`, and takes `main`'s `spring.ts` and `press.ts`. `proto/carousel-1` stays as it is.
+**Its branch is `material-x/carousel-1`,** which has P3's source and `main` at `a07c4ddc2`. The only conflict was `spring.ts`, and the branch has `main`'s `spring.ts` and `press.ts`. `proto/carousel-1` stays as it is.
+
+**The branch doesn't typecheck, and that is expected.** P3's source is written against what `main` has since replaced, and the typecheck of `packages/material-x` reports about 28 errors in `src/carousel/`. The merge repaired none of them, because each is the unit's work:
+
+| P3 uses | `main` has |
+| --- | --- |
+| `@ydinjs/core/parts.js` with `@withParts`, and `$ripple` | the include of `core/animations/ripple/ripple.tpl.html` in the item's template (`repo:RD-208`) |
+| `Holder`, `useConnectionAnnouncement` and the `carouselItems` parts | `ChildContext` and `useChildContext` (`repo:RD-204`) |
+| `useChildren` as a function that returns the items, with its joins in `carousel.ts` | `useChildren`, which returns an object. The array that its `get()` gives is the hook's own, so code that keeps it copies it |
+| `useRovingTabindex` with `isItem` | the function that gives the items, as its second argument (`repo:RD-230`) |
+| a `MutationObserver` on the items' `hidden` and `disabled` | the items' reports (`repo:RD-207`) |
+
+The names are examples of what to look for. `mx-list` and `mx-tabs` are the closest components that are written the new way. In a slot whose built packages are old, the typecheck also reports errors outside the carousel, such as in `src/bottom-sheet/`: build core and drag first.
 
 **What differs from P3's source,** besides the prototype's own parts:
 
@@ -195,6 +210,11 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 - an item reports `hidden` and `disabled` through its link, and the carousel observes no attribute of an item (`repo:RD-207`, `repo:RD-230` property 6). The reports of one task make one arrangement;
 - `useRovingTabindex` takes the carousel's own items, so the check that an item is joined goes;
 - the neighbours' springs start in the `startTogether` of the rearrangement, between the read of the scroll position and the first write of a place. The carousel's `animation` is read after it returns;
+- the default `tabindex` of the host tells the page's own from the component's by who wrote it, and not by its value (`RD-222` property 10). `AttributeClaimer` of `@ydinjs/core` does that, and `useDefaultAttributes` alone doesn't, because it writes only at the connection and this default comes and goes with the items;
+- an arranged item keeps its present place in its own tree. P3 has it there only until the animation has started, for WebKit. It goes when the carousel stops placing the item;
+- the button and link items document `focus-visible` with `@cssstate`, as `mx-button-card` does;
+- `settleAnimations()` in `packages/material-x/tests/browser.ts` leaves an animation on a scroll timeline alone (reading 36). Otherwise a test that calls it on a carousel reads the last stop, and the items no longer follow the scroll. `tests/settle-animations.browser.test.ts` gets a row for it;
+- new text is in American English (`repo:RD-243`), and P3's words _neighbour_ and _centred_ go with it, in names, comments and stories. The check of #1146 reads `carousel.mdx`, the stories, the elements' JSDoc through the manifest, and the whole of `packages/site`, and it fails `lint` once #1146 is on `main`;
 - `CONTRIBUTING.md`'s rules on hooks, names and observers, which are newer than P3, hold for the whole source.
 
 | Row | What it reads | Fails when |
@@ -205,7 +225,7 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 | C4 | The first item is large after the first arrangement | the cells and the padding have no size before it |
 | C5 | A resize keeps the first large item | the scroll position is kept in pixels |
 | C6 | One tab stop, arrows, `Home`, `End`, `Tab` out; the focused item is large; a press scrolls nothing | `focus()` alone brings the item into view |
-| C7 | The host's `tabindex` with interactive items, with plain items, and with the page's own; `Tab` reaches an item | the host has `-1`, or `0` beside interactive items |
+| C7 | The host's `tabindex` with interactive items, with plain items, and with the page's own, also when the page writes `0` over the component's `0` and an interactive item comes after it; `Tab` reaches an item | the host has `-1`, or `0` beside interactive items; the component knows its own value by comparing it |
 | C8 | Reduced motion: equal widths, the last item in view at the end, each box on its cell along the scroll, and a change of the preference | the animation ignores the preference, or the places leave out the end space |
 | C9 | The `list`, the `listitem` and the names, with a label that has faded | the label leaves the tree when it fades |
 | C10 | The set's tokens in each state, and the focus indicator uncut at the first and the last item | the cut has no room for the indicator |
@@ -218,16 +238,85 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 | C17 | Under reduced motion, a press changes the width at once | the press value ignores the preference |
 | C18 | An item added, removed, hidden and shown, and a change of `layout`, of `largemaxwidth` and of the width that changes the numbers. With the springs held at 0, 60 and 160ms: at 0 each item is where it was drawn, a new one has no width, the gaps between the others are 8, and the stops are the new ones. A second change at 60ms starts where the items are. At the end each item is in its place | the motion starts at the new places or from rest, or the cells move with the drawing |
 | C19 | Nothing moves at the first arrangement, under reduced motion, to and from `uncontained` and `full-screen`, for a new order of the same items, and when every item is replaced. A change of the width that keeps the numbers moves the items at once | every arrangement starts the springs |
-| C20 | Chromium's count of style updates: at most one in the task that sets `layout` or `largemaxwidth`; at most two when an item is removed, hidden or shown, and when several are hidden in one task, each with no press and with the item beside it held pressed; at most three when one is added between two others; at most four when the pressed and focused item is removed; and one in the `pointerup` of a pressed item between two others. The page has no other script that reads the style. No row reads a time | the springs start one after another, a neighbour's spring starts apart from the rearrangement's, `getAnimations()` is read, the tab stop is chosen twice, or a change of the layout chooses it |
+| C20 | Chromium's count of style updates: at most one in the task that sets `layout` or `largemaxwidth`; at most two when an item is removed, hidden or shown, and when several are hidden in one task, each with no press and with the item beside it held pressed; at most three when one is added between two others; at most four when the pressed and focused item is removed; and one in the `pointerup` of a pressed item between two others. The page has no other script that reads the style. No row reads a time | the springs start one after another, a neighbour's spring starts apart from the rearrangement's, `getAnimations()` is read, the tab stop is chosen twice, or a change of the layout chooses it. The witness of the tab stop needs a second call of the update that `useRovingTabindex` returns, in a later task, because it chooses once for each task |
 | C21 | A scroll that ends between two stops comes to rest at a stop in the arranged layouts and in `full-screen`, and stays where it is in `uncontained`, until the page sets `scroll-snap-type` | the host has no snapping, or the page's own doesn't replace it |
 | C22 | `full-screen` and `uncontained`: the paddings, the gaps, the page's own widths, and the arrow keys of the block axis in `full-screen` | the arrangement's cells or its axis stay after a change of `layout` |
 | C23 | The label is opaque at the medium width and transparent at the small one, and no part of an item shows beyond the cut at a stop | the label's widths or the cut don't follow the arrangement |
+| C24 | An arranged item whose animation is cancelled has the same place and width as before, at the start and after an arrangement at another stop, also under reduced motion. An item that the carousel no longer places has none of it | the place goes when the animation starts, or keeps the first arrangement |
+| C25 | `:state(focus-visible)` of a button item and a link item, in the suite of `useFocusVisible` | the item doesn't connect the hook |
+| C26 | The site's rest check on a page with an animation on a scroll timeline, made by a script and by a sheet, reports rest before its bound. A transition beside it is still waited for | the check counts every running animation, or leaves out every animation of a script |
+| C27 | `/components/` and `/components/carousel/` draw the same with scripts off and before the upgrade as after it, at 599 and 1280, in the row that compares `/components/` and the Buttons page | an item has no place without its animation, or an instance's width follows the window |
+| C28 | The tile's carousel is whole in its area at each width that the row reads | the instance is wider than the narrowest tile |
 
-C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The suites that list every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`. The unit asks for a feature proof.
+**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only, because Chromium doesn't show them: C4's, and C15's by the keyframes. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21), the animation (C2, C11, C15, C18, C24), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
+
+C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The carousel's grows by `AttributeClaimer`, which P3 doesn't have. The [suites and lists](#the-lists-that-take-the-elements) that name every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`.
 
 **One reading of the frames, by the implementer, on the final source:** [`p3.mjs`](probes/p3.mjs) on the production stories, one engine at a time, committed with the machine's load beside it. It needs no quiet machine, because it asks where a gap opens and not how often. **It returns to the architect** when a gap between two shown items is off 8 by more than 1px in two of ten runs of one case. Outside that is WebKit's accepted gap, which is at most 8.5px, for one frame, in a change of the width during a smooth scroll with the pointer over the carousel. This is a probe's reading and no row, so CI doesn't run it.
 
 **The documentation** shows `aria-label` on the carousel, _Show all_, the buttons of Q1's answer, a label that adapts, `uncontained` with snapping, the block size that the page gives, how a page reads the first large item, that a page styles an item's content and not its `position` or `transform`, that the items stand still while the page blocks its main thread, that a page changes the items after `scrollend` when it can, because the browser can jump by an item otherwise, and that it moves the focus before it removes the focused item.
+
+### The lists that take the elements
+
+P3 has the lines in `files.json`, `package.json`, `react.ts`, `tests/private-properties.browser.test.ts` and `tests/reduced-motion.node.test.ts`. These are missing, by what the bottom sheets' unit (#1097) and #1157 touch:
+
+- **the package:** the _Components_ list in `README.md`, and each `:where()` list of `preflight-restore.css`. Without the latter, a page with Tailwind's preflight loses the carousel's border, which is its cut;
+- **every element:** `tests/axe.browser.test.ts`, `tests/traits-baseline.browser.test.ts` with its snapshot for `CarouselLike`, `tests/core/hidden.browser.test.ts`, `tests/aria-own-value.browser.test.ts`, `tests/slotted-content.browser.test.ts`, the default keywords' suite for `layout`, and the token packages in `tests/support/visual-contracts.node.ts`;
+- **the button and link items:** `tests/focusable.fixtures.ts`, `tests/fieldset-disabled.browser.test.ts` for the button item, and the suites of the ripple's wiring, focus forwarding, `useARIAReferences` and `useFocusVisible`;
+- **the rest,** where the component has what the suite reads: the parent and child suites, the roving children, elevation, the hover layer, reduced motion and forced colors.
+
+Each suite's own list says whether the element belongs there, so this one can be incomplete.
+
+### The site's page
+
+The site's build and its rows ask the unit that gives a component its first element for its page ([`repo:RD-172`](../decisions/RD-172.md) property 12). The plan missed it before.
+
+- **The entry:** `src/components/elements.ts` gives `components/carousel` its four elements, `components-entry.ts` imports them, and `content/carousel.ts` has the summary, the tile's preview, the playground with the subject `mx-carousel`, the default `multi-browse` of `layout`, the token set `md.comp.carousel-item`, and notes on the roles, the keyboard and the name. The icon and the roadmap's entry are there already. `largemaxwidth` gets no control, because only keywords and booleans have one.
+- **The snapshot:** `checkRest` in `src/snapshot/page.ts`, `readAnimations` in `tests/support/snapshot.ts` and any other reading of running animations in the site's tests follow [`repo:RD-256`](../decisions/RD-256.md) property 1. Without it the site's build fails, because it never sees rest.
+- **The instances' items are button items,** so that the component writes no `tabindex` on the host. The build fails when a script leaves an attribute on an element of the page. An instance with plain items alone has `tabindex="0"` in its markup, which `RD-172` property 12 allows.
+- **Each instance has one inline size at every window's width,** from the site's sheet, as a slider has. The build arranges the items in a window of 800px, and an instance that follows the window would jump at the upgrade in any other. The playground and the variants scroll an instance that is wider than their area. The tile doesn't, so its carousel fits the narrowest tile, by a small size or by the `zoom` that the rail has there. If `zoom` misplaces an item in an engine, the size it is.
+- **The block size is in the copied markup,** because every page has to give one.
+- **The items load nothing from the network.** The snapshot refuses such a request, so an image would be missing in what it writes.
+- **The tile's row, C28, takes a carousel by its host's box,** as it takes an icon. It refuses an element that cuts its content and one that is outside the area, and a carousel does both by design.
+- **Rows that name the carousel as a component without a page** take another one, of those that have none when the unit merges, such as the time pickers: the status with no link and the entry without a page in `tests/rows/components.node.test.ts`, with `tests/fixture/content-fail/carousel.ts`; Home's failing build, in `tests/fixture/home-components-fail.ts` and `tests/rows/home.node.test.ts`; and the statuses in `tests/rows/roadmap.node.test.ts`. The count of the components with a page, 29 on `main`, grows by one.
+
+**It returns to the architect** when C27 fails for a reason other than its two, such as a frame between the prerendered items and the arranged ones.
+
+### What `main` changed by 2026-12-26
+
+Each property, difference and row was read against `main` at `a07c4ddc2`.
+
+| What merged | For the carousel |
+| --- | --- |
+| Units 1 to 8 of #900: `RD-203` to `RD-209` and `RD-230` | The table of P3's source above. `RD-222` properties 10, 11 and 17 |
+| #1016 and #1034, `Spring` (`RD-232`, `RD-233`) | Nothing more: the plan already had both |
+| The bottom sheets (#1097) | No shared file but the lists. Their unit shows which lists there are |
+| [`RD-226`](../decisions/RD-226.md), the kinds of component | Nothing: it names the four elements, with the kinds of `RD-222` property 1 |
+| [`RD-228`](../decisions/RD-228.md), who owns a state | Nothing: the scroll position is the browser's, as `RD-222` property 2 has it, and no attribute holds it |
+| [`RD-248`](../decisions/RD-248.md), the engines | The paragraph _Engines_ |
+| The site's component pages (`RD-172`, `RD-143`, `RD-175`) | [The site's page](#the-sites-page), `RD-256` and `RD-222` property 14 |
+| American spelling (#1085) | What the unit writes. The older text of this plan and of `RD-222` stays |
+| Material's page and the token set | Nothing: neither changed since the plan |
+
+#### The open pull requests
+
+| Pull request | For this unit |
+| --- | --- |
+| #1157, `mx-fab-menu` (#883) | **No wait.** The carousel uses nothing of it. It also changes `core/styles/elevation/tokens.ts`, whose existing export stays as it is for the items. Both units add to the same lists |
+| The side sheets (#937), in production on `material-x/side-sheets-1` | No wait, and no shared file but the same lists and the site's count |
+| #1146, the spelling check | No wait. Whichever merges second is read by the check |
+| #1138 and #1150 | No wait. Neither repairs anything that the carousel's source uses: it marks no slot as filled, and opens no dialog |
+
+Whichever of these merges second merges `main` and adds its lines.
+
+#### Texts for the project's documents
+
+A documentation unit of its own brings these to `main` after this unit's merge:
+
+- **`architecture.md` §Components:** `mx-carousel` and `mx-carousel-item` in the list of host boxes, `mx-carousel-button-item` and `mx-carousel-link-item` in the list of native containers and among those whose host is a box because it is a `listitem`, and _"carousels"_ in what the package contains.
+- **`accessibility.md`,** a section _Carousel_. _Fulfilled:_ the `list` and the `listitem`s with their names, also when a label has faded; one tab stop with the arrow keys, `Home` and `End`; the focused item is brought into view at the large width; the keyboard scrolls a carousel in which nothing takes focus; reduced motion and forced colors. _Missing, `[Docs]`:_ the page names the carousel, gives buttons for a visitor who can't scroll it, and moves the focus before it removes the focused item. In Firefox the carousel is a tab stop before its items.
+
+**What the plan said before 2026-12-26.** The unit started _"after #1009, unit 8 of #900, #682, #883 and #1034 have merged"_, and the implementer made the two merges. The feature proof was one sentence, without the engines. Rows C24 to C28, the lists, the site's page and this section didn't exist, C7 didn't have a page's `0` over the component's, and C20 didn't say how to show a second choice of the tab stop.
 
 ## Not built
 

@@ -1,0 +1,41 @@
+== chromium 158.0.8127.18
+rest check, without a scroll timeline: running []
+rest check, with a scroll timeline: running ["div#none.place: Animation","div#inline.place: Animation","div#sheet.place: Animation"]
+playState at the start: running running running
+first keyframes, at 0: 202.00+122.00, all three the same
+first keyframes, at 0.25: 105.00+154.00, all three the same
+first keyframes, at 0.5: 8.00+186.00, all three the same
+first keyframes, at 0.75: -89.00+186.00, all three the same
+first keyframes, at 1: -186.00+186.00, all three the same
+new keyframes, at 0: 202.00+132.00, all three the same
+new keyframes, at 0.25: 105.00+164.00, all three the same
+new keyframes, at 0.5: 8.00+196.00, all three the same
+new keyframes, at 0.75: -89.00+191.00, all three the same
+new keyframes, at 1: -186.00+186.00, all three the same
+finish() at the start: 202.00+132.00 became -186.00+186.00, and at the middle of the scroll -186.00+186.00
+== firefox 159.0
+playState at the start: running running running
+first keyframes, at 0: 202.00+122.00, all three the same
+first keyframes, at 0.25: 105.00+154.00, all three the same
+first keyframes, at 0.5: 8.00+186.00, all three the same
+first keyframes, at 0.75: -89.00+186.00, all three the same
+first keyframes, at 1: -186.00+186.00, all three the same
+new keyframes, at 0: 202.00+132.00, all three the same
+new keyframes, at 0.25: 105.00+164.00, all three the same
+new keyframes, at 0.5: 8.00+196.00, all three the same
+new keyframes, at 0.75: -89.00+191.00, all three the same
+new keyframes, at 1: -186.00+186.00, all three the same
+finish() at the start: 202.00+132.00 became -186.00+186.00, and at the middle of the scroll -186.00+186.00
+== webkit 27.2
+playState at the start: running running running
+first keyframes, at 0: 202.00+122.00, all three the same
+first keyframes, at 0.25: 105.00+154.00, all three the same
+first keyframes, at 0.5: 8.00+186.00, all three the same
+first keyframes, at 0.75: -89.00+186.00, all three the same
+first keyframes, at 1: -186.00+186.00, all three the same
+new keyframes, at 0: 202.00+132.00, all three the same
+new keyframes, at 0.25: 105.00+164.00, all three the same
+new keyframes, at 0.5: 8.00+196.00, all three the same
+new keyframes, at 0.75: -89.00+191.00, all three the same
+new keyframes, at 1: -186.00+186.00, all three the same
+finish() at the start: 202.00+132.00 became -186.00+186.00, and at the middle of the scroll -186.00+186.00
