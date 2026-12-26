@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -uo pipefail
+S=/tmp/claude-1000/s/652018496679/scratchpad; H=/workspaces/worktrees/g; P="$H/packages/material-x"
+mkdir -p "$S/logs"
+SRC=(packages/material-x/src/search/hooks/useResultsKeyboard.ts packages/material-x/src/search/search-view.ts)
+restore() { git -C "$H" checkout -q -- "${SRC[@]}"; }
+cd "$P" || exit 1
+t() { MX_TEST_ENGINES="$1" timeout 580 aube exec just "$2" "${@:4}" > "$S/logs/$3.txt" 2>&1; echo "$3 exit $? $(grep -aE '^ +(Test Files|Tests) ' "$S/logs/$3.txt" | tr -s ' ' | tr '\n' ';')"; }
+restore
+case "$1" in
+affected) t chromium test-behavior affected-behavior tests/search tests/axe tests/core/hidden tests/core/utils/useFocusVisible tests/reduced-motion tests/first-paint tests/traits-baseline tests/default-keywords
+  t chromium test-spec affected-spec tests/search;;
+probe) for m in $3; do restore; node "$S/mutate.mjs" "$H" "$m" || exit 1; cp "$S/probe.ts" tests/search/zz-probe.browser.test.ts; t "$2" test "probe-$m-$2" tests/search/zz-probe; find . -name zz-out.txt -not -path "./node_modules/*" -exec mv {} "$S/logs/read-$m-$2.txt" \;; rm -f tests/search/zz-probe.browser.test.ts; done;;
+mutate) for m in $3; do restore; node "$S/mutate.mjs" "$H" "$m" || exit 1; t "$2" test "mut-$m-$2" tests/search/search-view.browser.test.ts; done;;
+esac
+restore
