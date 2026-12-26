@@ -1,0 +1,48 @@
+The check's word list on the built docs, for #1082 at ac6bd316e, 2026-12-26.
+`just docs-build`, then each HTML, CSS, JavaScript, JSON, text, XML and SVG file of `.docs`: 568 {"html":275,"css":16,"json":4,"txt":5,"xml":1,"svg":7,"js":260}
+Left out, as Material's own text: the article of each page under /spec/, and that directory's Markdown, highlighted text and manifest.
+Pagefind's compressed index wasn't read. It holds the text of the pages that were.
+
+No text that a page shows has a British word. The occurrences, all in other places:
+
+_astro/slider.BsT-ldTj.js: a state value in mx-slider's code, which no page shows
+    cancelled 4
+api/box-quad/assets/main.js: lunr's messages, in typedoc's script
+    serialised 1, serialising 1, unrecognised 2
+api/core/assets/main.js: lunr's messages, in typedoc's script
+    serialised 1, serialising 1, unrecognised 2
+api/core/classes/*.html: the DOM's ariaLabelledByElements, whose parts typedoc divides with <wbr/>
+    Labelled 27
+pagefind/pagefind-worker.js: a message of Pagefind's own script
+    initialising 1
+pagefind/pagefind.js: a message of Pagefind's own script
+    initialising 1
+storybook/assets/Color-6AOWCN3U-oN1E6KJY.js: code of Storybook and its libraries
+    darkgrey 1, darkslategrey 1, dimgrey 1, grey 1, lightgrey 1, lightslategrey 1, slategrey 1
+storybook/assets/blocks-sHesM7gL.js: code of Storybook and its libraries
+    darkgrey 1, darkslategrey 1, dimgrey 1, grey 1, initialised 1, lightgrey 1, lightslategrey 1, slategrey 1
+storybook/assets/components-BrMdQfQe.js: code of Storybook and its libraries
+    Customisations 13, grey 2
+storybook/assets/iframe-BmYb4WIH.js: code of Storybook and its libraries
+    Cancelled 4, Grey 1, grey 5, labellable 1, normalise 1
+storybook/assets/slider.stories-HjM4Fjnt.js: a state value in mx-slider's code, which no page shows
+    cancelled 4
+storybook/assets/theming-BrIbjp_p.js: code of Storybook and its libraries
+    darkgrey 1, darkslategrey 1, dimgrey 1, grey 1, initialised 1, lightgrey 1, lightslategrey 1, slategrey 1
+storybook/sb-addons/docs-1/manager-bundle.js: code of Storybook and its libraries
+    darkgrey 1, darkslategrey 1, dimgrey 1, grey 1, initialised 1, lightgrey 1, lightslategrey 1, slategrey 1
+storybook/sb-addons/storybook-core-server-presets-0/common-manager-bundle.js: code of Storybook and its libraries
+    cancelling 1, darkgrey 2, darkslategrey 2, dimgrey 2, grey 5, initialised 1, lightgrey 2, lightslategrey 2, slategrey 2
+storybook/sb-manager/globals-runtime.js: code of Storybook and its libraries
+    Cancelled 4, Customisations 14, Grey 1, Labelled 2, behaviour 1, cancelled 2, darkgrey 1, darkslategrey 1, dimgrey 1, grey 6, initialised 1, labellable 1, labelled 18, labelling 3, lightgrey 4, lightslategrey 1, normalise 6, slategrey 1
+storybook/sb-manager/runtime.js: code of Storybook and its libraries
+    CANCELLED 2, Customisations 3, cancelled 4, cancelling 1, customised 9, darkgrey 1, darkslategrey 1, dimgrey 1, grey 1, initialised 2, lightgrey 1, lightslategrey 1, slategrey 1
+
+## The site's files at d1589f5ee
+
+The check on a copy of the sources at d1589f5ee refuses 54 files of packages/site, the same 54 that readings.txt lists.
+
+## lint
+
+`just lint` passes on the unit's tree. With the line `// The colour.` added to packages/site/src/site.ts it exits 1:
+packages/site/src/site.ts:58: colour is British; the American form is color

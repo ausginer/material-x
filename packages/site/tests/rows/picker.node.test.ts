@@ -437,6 +437,17 @@ describe('PK3: the popover', () => {
   // The icon has focus when the popover opens, so each engine's popover
   // returns focus to it on Escape, with or without the picker's
   // `palette.focus()`. The next row is the one that needs the call.
+  it("should be a dialog named 'Recolor this page', which a button of the same name opens", async () => {
+    await withPage(await open(), async (page) => {
+      const name = 'Recolor this page';
+
+      await page.getByRole('button', { name, exact: true }).click();
+      await page.getByRole('dialog', { name, exact: true }).waitFor();
+
+      await expect(isOpen(page)).resolves.toBe(true);
+    });
+  });
+
   it('should close on Escape and return focus to the palette icon', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
