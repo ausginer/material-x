@@ -2,10 +2,29 @@
  * `repo:RD-151`: `mx-dialog`'s behaviour, rows D4, D5's clicks, D10 to D17 and
  * D20 of `.plan/dialog-1/dialog-plan.md`.
  */
-import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+  type Mock,
+} from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, nextPaint } from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import {
+  CLOSED,
+  keepsModal,
+  LAYOUT_READING_MOVE,
+  moveBefore,
+  MOVES,
+  OPEN,
+  openAndMove,
+  readDialog,
+  recordClosing,
+} from '../moved-dialog.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   createDialog,
@@ -759,3 +778,105 @@ describe('mx-dialog hidden (D17)', () => {
     ]);
   });
 });
+
+describe.each([
+  ['basic', undefined],
+  ['full-screen', 'full-screen'],
+] as const)(
+  'mx-dialog moved or removed while open, %s layout (#1045)',
+  (_, layout) => {
+    describe.each(MOVES)('when it is appended elsewhere $way', (move) => {
+      it('should be closed with no box as the call returns', async () => {
+        const dialog = await createDialog({ layout });
+        await openAndMove(dialog.host, move);
+
+        expect(readDialog(dialog.dialog)).toEqual(CLOSED);
+      });
+
+      it('should fire one close at the host, and no cancel', async () => {
+        const dialog = await createDialog({ layout });
+        const events = recordClosing(dialog.host);
+        await openAndMove(dialog.host, move);
+        await nextPaint();
+
+        expect(events).toEqual(['close']);
+      });
+
+      it('should open as a modal dialog again on showModal()', async () => {
+        const dialog = await createDialog({ layout });
+        await openAndMove(dialog.host, move);
+        dialog.host.showModal();
+
+        expect(readDialog(dialog.dialog)).toEqual(OPEN);
+      });
+    });
+
+    it('should be closed as remove() returns, and fire one close', async () => {
+      const dialog = await createDialog({ layout });
+      const events = recordClosing(dialog.host);
+      await open(dialog);
+      dialog.host.remove();
+      const removed = readDialog(dialog.dialog);
+      await nextPaint();
+
+      expect([removed, events]).toEqual([CLOSED, ['close']]);
+    });
+
+    it('should fire one close and return the focus when the page closes it before the removal', async () => {
+      const dialog = await createDialog({ layout });
+      const events = recordClosing(dialog.host);
+      await open(dialog);
+      dialog.host.close();
+      dialog.host.remove();
+      await nextPaint();
+
+      expect([events, document.activeElement]).toEqual([
+        ['close'],
+        dialog.opener,
+      ]);
+    });
+
+    // The browsers differ: Chromium keeps the dialog modal, and Firefox doesn't.
+    it.runIf('moveBefore' in Element.prototype)(
+      'should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close',
+      async () => {
+        const kept = keepsModal();
+        const dialog = await createDialog({ layout });
+        const events = recordClosing(dialog.host);
+        await open(dialog);
+        moveBefore(dialog.host);
+        const moved = readDialog(dialog.dialog);
+        await nextPaint();
+        const fired = [...events];
+        dialog.host.showModal();
+
+        expect([moved, fired, readDialog(dialog.dialog)]).toEqual([
+          kept ? OPEN : CLOSED,
+          kept ? [] : ['close'],
+          OPEN,
+        ]);
+      },
+    );
+
+    it('should throw nothing when it moves with an infinite animation of the page on its part', async () => {
+      const dialog = await createDialog({ layout });
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes page-pulse { to { outline-color: red; } }
+        mx-dialog::part(impl) { animation: page-pulse 1s infinite; }
+      `;
+      document.body.append(style);
+      const failed: Mock<(event: ErrorEvent) => void> = vi.fn(
+        (event: ErrorEvent) => event.preventDefault(),
+      );
+      window.addEventListener('error', failed);
+      onTestFinished(() => window.removeEventListener('error', failed));
+      await openAndMove(dialog.host, LAYOUT_READING_MOVE);
+
+      expect([failed.mock.calls.length, readDialog(dialog.dialog)]).toEqual([
+        0,
+        CLOSED,
+      ]);
+    });
+  },
+);
