@@ -2,6 +2,7 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import { descriptionContext } from '../../core/utils/descriptionContext.ts';
+import { hasSlottedContent } from '../../core/utils/hasSlottedContent.ts';
 import { useChildContext } from '../../core/utils/useChildContext.ts';
 
 /**
@@ -23,17 +24,19 @@ export function useSlottedReferences(
   let tooltipText: readonly Element[] = [];
 
   const name = () => {
-    const labels = labelSlot.assignedElements();
     innards.ariaLabelledByElements =
-      labels.length > 0 &&
+      hasSlottedContent(labelSlot) &&
       !host.hasAttribute('aria-labelledby') &&
       !host.hasAttribute('aria-label')
-        ? labels
+        ? labelSlot.assignedElements()
         : null;
   };
 
   const describe = () => {
-    const descriptions = [...supportSlot.assignedElements(), ...tooltipText];
+    const descriptions = [
+      ...(hasSlottedContent(supportSlot) ? supportSlot.assignedElements() : []),
+      ...tooltipText,
+    ];
     innards.ariaDescribedByElements =
       descriptions.length > 0 && !host.hasAttribute('aria-describedby')
         ? descriptions
