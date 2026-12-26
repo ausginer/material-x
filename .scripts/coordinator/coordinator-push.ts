@@ -1,7 +1,7 @@
 /**
  * `push`: pushes a commit to its branch once `verify` has passed on the head
  * that is there. A push during a run cancels it, and a commit with `[noci]` gets
- * a reduced run only after a full one has passed.
+ * a reduced run only after a run with tests has passed.
  */
 import { join } from 'node:path';
 import { git, isBranchName, Refusal } from './coordinator-checkout.ts';

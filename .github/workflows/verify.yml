@@ -1,15 +1,20 @@
 # The repository's verification: formatting, lint and types, the test suite in
 # Chromium, Firefox and Playwright's WebKit, on Linux and headless, and what
-# GitHub Pages serves, built and loaded in Chromium. Real Safari runs outside
-# the gate, in `safari.yml`, weekly and on demand (`repo:RD-12`).
+# GitHub Pages serves, built and loaded in Chromium. `scope` gives each run one
+# of three modes (`repo:RD-248`). A `full` run has every job but `records`: the
+# merge queue's, one started by hand, and a pull request's that changes how the
+# engines are installed, configured or chosen. A `chromium` run leaves out
+# `firefox` and `webkit`: every other pull request's, and the push run of a
+# commit that has passed a full run. A run whose head commit carries `[noci]`,
+# and whose changes since the last verified commit are records or Markdown, is
+# `reduced`: only `records` runs (`repo:RD-15`). Real Safari runs outside the
+# gate, in `safari.yml`, weekly and on demand (`repo:RD-12`).
 # `verify` is the one check the branch rule requires (`repo:RD-6`). `deploy`
 # publishes the docs build to GitHub Pages from `main` only (`repo:RD-14`).
 # `measurements` reports sizes and allocations and never fails the run
-# (`repo:RD-7`). `scope` makes a run whose head commit carries `[noci]`, and
-# whose changes since the last fully verified commit are records or Markdown,
-# a reduced one, in which only `records` runs (`repo:RD-15`). `system-deps`
-# fetches the engines' system packages before any test job starts, and each job
-# that launches a browser installs them offline from the cache (`repo:RD-21`).
+# (`repo:RD-7`). `system-deps` fetches the engines' system packages before any
+# test job starts, and each job that launches a browser installs them offline
+# from the cache (`repo:RD-21`).
 # A `merge_group` run is the merge queue's `verify` for an entry, on the merge
 # group's commit; it uploads no coverage and has no `measurements`
 # (`repo:RD-96`). `windows` runs the tests of the build plugins that have to
@@ -51,13 +56,12 @@ env:
 # rounded up to a whole minute. `windows`'s is about twice its longest run in
 # `.plan/windows-plugins-1/windows-runs.md`.
 jobs:
-  # Decides the run's mode (`repo:RD-15`). `reduced` only if the head commit
-  # carries `[noci]` and every change since the last fully verified commit is a
-  # record or Markdown; otherwise `full`. It installs nothing: the decision
-  # script uses Node's built-in modules, `git` and `gh`. It also fails when a
-  # record register claims one address twice, or a finding above the last number
-  # that its register's frozen paragraph names, because it is the job that every
-  # run of either mode requires (`.plan/duplicate-address-check-1`, `repo:RD-56`).
+  # Decides the run's mode, by the rules at the top of the script
+  # (`repo:RD-248`). It installs nothing: the script uses Node's built-in
+  # modules, `git` and `gh`. It also fails when a record register claims one
+  # address twice, or a finding above the last number that its register's frozen
+  # paragraph names, because it is the job that a run of every mode requires
+  # (`.plan/duplicate-address-check-1`, `repo:RD-56`).
   scope:
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
@@ -79,6 +83,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: node .scripts/checks/ci-scope.ts
       - run: .scripts/entry.sh --duplicates
       - run: .scripts/entry.sh --frozen
@@ -126,10 +131,12 @@ jobs:
   # read it as a hit. The limit covers WebKit's 125 MB from a slow mirror. When
   # every test job's restore hits, it is the only place a slow mirror can fail
   # a run. A test job whose own restore misses falls back to the mirror, and on
-  # a slow one it can time out (`repo:RD-21` property 4).
+  # a slow one it can time out (`repo:RD-21` property 4). A `chromium` run
+  # fetches all three sets too: other branches restore what `main`'s runs saved,
+  # and those are `chromium` runs.
   system-deps:
     needs: scope
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -190,7 +197,7 @@ jobs:
 
   static:
     needs: scope
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -222,7 +229,7 @@ jobs:
   # recipes do, and git converts no line ends, because the rows compare text.
   windows:
     needs: scope
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: windows-2025
     timeout-minutes: 6
     defaults:
@@ -249,7 +256,7 @@ jobs:
 
   chromium:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 72
     steps:
@@ -376,7 +383,7 @@ jobs:
   # artifact is what `deploy` publishes.
   docs:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -427,9 +434,9 @@ jobs:
         with:
           path: .docs
 
-  # Succeeds only if `scope` succeeded, every job of its mode succeeded, and
-  # every job outside the mode was skipped (`repo:RD-15` property 5). A
-  # cancelled or failed job fails it in either mode.
+  # Succeeds only if `scope` succeeded and named a mode, every job of that mode
+  # succeeded, and every other job of the gate was skipped (`repo:RD-248`
+  # property 1). A cancelled or failed job fails it in every mode.
   verify:
     if: always() && github.event.pull_request.draft != true
     needs:
@@ -457,21 +464,24 @@ jobs:
             echo "$1: $result, expected $2"
             [ "$result" = "$2" ] || failed=1
           }
-          expect scope success
+          chromium='system-deps static windows chromium docs'
           case "$MODE" in
-            full)
-              for job in system-deps static windows chromium firefox webkit docs; do expect "$job" success; done
-              expect records skipped
-              ;;
-            reduced)
-              expect records success
-              for job in system-deps static windows chromium firefox webkit docs; do expect "$job" skipped; done
-              ;;
+            full) ran="$chromium firefox webkit" ;;
+            chromium) ran="$chromium" ;;
+            reduced) ran=records ;;
             *)
               echo "scope named no mode: '$MODE'"
+              ran=
               failed=1
               ;;
           esac
+          for job in scope $ran; do expect "$job" success; done
+          for job in $(jq -r 'keys[]' <<< "$NEEDS"); do
+            case " scope $ran " in
+              *" $job "*) ;;
+              *) expect "$job" skipped ;;
+            esac
+          done
           exit "$failed"
 
   # Holds the Pages token, and runs only for `main`. Outside the gate: it needs
@@ -520,7 +530,7 @@ jobs:
   # A `merge_group` run has none: it would neither store a reading nor comment.
   measurements:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && github.event_name != 'merge_group' && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && github.event_name != 'merge_group' && needs.scope.outputs.mode != 'reduced'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true

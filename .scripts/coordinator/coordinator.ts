@@ -128,7 +128,9 @@ sessions, memory. Only pullRequests asks GitHub, with one request.
     sessions: Array<{ name, status, id, tokens: number | null }> | null,
     memory: { anon, limit: number | null } | null }
   verify: { result: 'passed' | 'failed' | 'cancelled' | 'pending' | 'none',
-    mode: 'full' | 'reduced' | null, run, failedJobs }
+    mode: 'full' | 'chromium' | 'reduced' | null, run, failedJobs }
+  mode: full tests in the three engines, chromium in Chromium only, and reduced
+  checks records and Markdown. It is null while the run's jobs don't say which.
   conflict is null while GitHub hasn't said. armed: auto-merge is on, or the
   queue holds it. unpushed is null when origin has no such branch. unconfirmed
   is the report that no wait has confirmed. sessions has each one that runs in a
