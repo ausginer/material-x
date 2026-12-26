@@ -562,9 +562,8 @@ describe('C30: a scroll of the carousel before its upgrade', () => {
     return page.evaluate(
       async ([chosen, definitions]) => {
         const carousel = document.querySelector<HTMLElement>(chosen)!;
-        const [first, , third] = [
-          ...carousel.children,
-        ] as readonly HTMLElement[];
+        const [first, , third] =
+          carousel.children as HTMLCollectionOf<HTMLElement>;
         const position = () =>
           [
             Math.round(carousel.scrollLeft),
@@ -630,22 +629,28 @@ describe('C30: a scroll of the carousel before its upgrade', () => {
     );
   }
 
+  /** The page of the carousel with every section, in `state`. */
+  const openCarousel = (state: LoadState) =>
+    openState(
+      browser,
+      `${server.url}components/carousel/`,
+      state,
+      { width: 1280, height: 900 },
+      { style: EVERY_SECTION },
+    );
+
+  const variant = (layout: string) =>
+    `.variant-instance > mx-carousel[layout="${layout}"]`;
+
   for (const [layout, selector] of [
     ['multi-browse', '.playground-instance > mx-carousel'],
-    ...['hero', 'center-aligned-hero', 'uncontained', 'full-screen'].map(
-      (name) => [name, `.variant-instance > mx-carousel[layout="${name}"]`],
-    ),
-  ] as ReadonlyArray<readonly [string, string]>) {
+    ['hero', variant('hero')],
+    ['center-aligned-hero', variant('center-aligned-hero')],
+    ['uncontained', variant('uncontained')],
+    ['full-screen', variant('full-screen')],
+  ] as const) {
     for (const order of ['containers', 'items'] as const) {
       it(`should keep the scroll position of ${layout} with the ${order} defined first`, async () => {
-        const openCarousel = (state: LoadState) =>
-          openState(
-            browser,
-            `${server.url}components/carousel/`,
-            state,
-            { width: 1280, height: 900 },
-            { style: EVERY_SECTION },
-          );
         const [held, upgraded] = await Promise.all([
           openCarousel('held'),
           openCarousel('on'),
