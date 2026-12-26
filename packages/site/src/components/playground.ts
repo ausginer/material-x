@@ -24,7 +24,7 @@ import { startTagParts } from './start-tag.ts';
 
 type Control = HTMLElement & { value: string | null; checked: boolean };
 
-/** A dialog, a bottom sheet or a snackbar. */
+/** A dialog, a sheet or a snackbar. */
 type Openable = Element & {
   showModal?: () => void;
   close: () => void;

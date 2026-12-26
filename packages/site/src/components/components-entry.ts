@@ -33,6 +33,7 @@ import '@ydinjs/material-x/progress-indicator/linear-progress-indicator.js';
 import '@ydinjs/material-x/radio/radio.js';
 import '@ydinjs/material-x/select/option.js';
 import '@ydinjs/material-x/select/select.js';
+import '@ydinjs/material-x/side-sheet/side-sheet.js';
 import '@ydinjs/material-x/slider/slider.js';
 import '@ydinjs/material-x/snackbar/snackbar.js';
 import '@ydinjs/material-x/switch/switch.js';

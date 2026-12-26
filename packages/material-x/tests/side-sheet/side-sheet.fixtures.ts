@@ -242,7 +242,7 @@ export async function finish(sheet: Sheet): Promise<void> {
 }
 
 /** Calls the method that opens the variant. */
-export function start({ host }: Sheet, modal: boolean): void {
+export function start({ host }: Pick<Sheet, 'host'>, modal: boolean): void {
   if (modal) {
     host.showModal();
   } else {
