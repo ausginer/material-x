@@ -541,18 +541,23 @@ describe('CP4: the filter', () => {
     }
   });
 
-  it('should show only the tiles in progress and their categories, then every tile again', async () => {
+  it('should show only the tiles of the chosen status and their categories, then every tile again', async () => {
     const page = await openComponents(1280);
-    const inProgress = states.filter(({ status }) => status === 'in-progress');
-
-    expect(inProgress).not.toEqual([]);
+    // A status that has tiles. Those of the available ones are in each category.
+    const { status: chosen } =
+      states.find(({ status }) => status !== 'available') ?? states[0]!;
+    const shown = states.filter(({ status }) => status === chosen);
 
     try {
-      await page.getByRole('switch', { name: /^In progress/u }).click();
+      await page
+        .getByRole('switch', {
+          name: new RegExp(`^${STATUS_TITLES[chosen]}`, 'u'),
+        })
+        .click();
       await expect(readShown(page)).resolves.toEqual({
-        tiles: inProgress.map(() => 'in-progress'),
+        tiles: shown.map(() => chosen),
         categories: CATEGORIES.filter(([, titles]) =>
-          inProgress.some(({ title }) => titles.includes(title)),
+          shown.some(({ title }) => titles.includes(title)),
         ).map(([category]) => category),
       });
 
