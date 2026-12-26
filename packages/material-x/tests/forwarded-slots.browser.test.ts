@@ -20,6 +20,7 @@ import '../src/search/search-bar.ts';
 import '../src/search/search-view.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
+import '../src/slider/slider.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/switch/switch.ts';
 import '../src/tabs/link-tab.ts';
@@ -84,7 +85,7 @@ const FIELD_TAGS = [
   'mx-select',
 ] as const;
 
-type Tag = (typeof MARKED)[number][0];
+type Tag = (typeof MARKED)[number][0] | 'mx-slider';
 
 type Fixture = Readonly<{
   /** The page's outermost element, which takes the page's content. */
@@ -483,6 +484,141 @@ describe('mx-select ARIA in a wrapper', () => {
       expect(
         internals(element as HTMLElementTagNameMap['mx-select'])[property],
       ).toBeNull();
+    },
+  );
+});
+
+/** The ways in which a `<label>` of the wrapper's shadow tree names an element. */
+const LABELS = ['for', 'around'] as const;
+
+/** Adds a `<label>` that names `element`, beside it or around it. */
+function addNativeLabel(
+  element: HTMLElement,
+  way: (typeof LABELS)[number] = 'for',
+): HTMLLabelElement {
+  const label = document.createElement('label');
+  label.textContent = 'Volume';
+  element.before(label);
+
+  if (way === 'for') {
+    element.id = 'slider';
+    label.htmlFor = 'slider';
+  } else {
+    label.append(element);
+  }
+
+  return label;
+}
+
+describe('mx-slider ARIA in a wrapper', () => {
+  function namesOf(slider: HTMLElement): readonly Element[] | null {
+    return inputOf(slider).ariaLabelledByElements;
+  }
+
+  function labelContainerOf(slider: HTMLElement): HTMLElement {
+    return slider.shadowRoot!.querySelector<HTMLElement>('.label')!;
+  }
+
+  it.each(LABELS)(
+    'should be named by a <label> %s it while the forwarded label is empty',
+    async (way) => {
+      const { wrapper, element } = createWrapped('mx-slider', ['label']);
+      const label = addNativeLabel(element, way);
+      document.body.append(wrapper);
+      await nextFrame();
+
+      expect(namesOf(element)).toEqual([label]);
+    },
+  );
+
+  it('should be named by its aria-label while the forwarded label is empty', async () => {
+    const { wrapper, element } = createWrapped('mx-slider', ['label']);
+    addNativeLabel(element);
+    element.ariaLabel = 'Loudness';
+    document.body.append(wrapper);
+    await nextFrame();
+
+    expect(namesOf(element)).toBeNull();
+    expect(inputOf(element).ariaLabel).toBe('Loudness');
+  });
+
+  it.each([
+    ['an element', ''],
+    ['fallback text alone', 'Named'],
+    ['white space alone', ' '],
+  ])('should be named by a forwarded label with %s', async (_, fallback) => {
+    const { wrapper, element } = createWrapped('mx-slider', ['label'], {
+      fallback,
+    });
+    addNativeLabel(element);
+
+    if (!fallback) {
+      wrapper.append(createContent('label'));
+    }
+
+    document.body.append(wrapper);
+    await nextFrame();
+
+    expect(namesOf(element)).toEqual([labelContainerOf(element)]);
+  });
+
+  it("should be named by a page's own empty slot outside a shadow tree", async () => {
+    const slider = document.createElement('mx-slider');
+    slider.append(createForwardedSlot('label'));
+    document.body.append(slider);
+    addNativeLabel(slider);
+    await nextFrame();
+
+    expect(namesOf(slider)).toEqual([labelContainerOf(slider)]);
+  });
+
+  it.each([1, 2])(
+    'should follow a label that is added and removed through %i wrappers',
+    async (depth) => {
+      const { wrapper, element } = createWrapped('mx-slider', ['label'], {
+        depth,
+      });
+      const label = addNativeLabel(element);
+      const content = createContent('label');
+      document.body.append(wrapper);
+      await nextFrame();
+      const names = [namesOf(element)];
+
+      wrapper.append(content);
+      await nextFrame();
+      names.push(namesOf(element));
+
+      content.remove();
+      await nextFrame();
+      names.push(namesOf(element));
+
+      expect(names).toEqual([[label], [labelContainerOf(element)], [label]]);
+    },
+  );
+
+  it.each(PLACES)(
+    'should be named by a <label> after it was built %s in an earlier task than its insertion',
+    async (_, inDocument) => {
+      const slider = document.createElement('mx-slider');
+      slider.append(createForwardedSlot('label'));
+
+      if (inDocument) {
+        document.body.append(slider);
+      }
+
+      await nextFrame();
+
+      const wrapper = document.createElement('div');
+      const label = document.createElement('label');
+      slider.id = 'slider';
+      label.htmlFor = 'slider';
+      label.textContent = 'Volume';
+      wrapper.attachShadow({ mode: 'open' }).append(label);
+      document.body.append(wrapper);
+      wrapper.shadowRoot!.append(slider);
+      await nextFrame();
+
+      expect(namesOf(slider)).toEqual([label]);
     },
   );
 });
