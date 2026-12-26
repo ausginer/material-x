@@ -117,7 +117,7 @@ const MenuConstructor: Composed<
  * isn't activated. The menu itself takes no focus.
  *
  * **Activation.** Activating an enabled item fires `click` at it. When that
- * `click` reaches the menu, the menu closes, unless a listener cancelled it. A
+ * `click` reaches the menu, the menu closes, unless a listener canceled it. A
  * listener that stops the `click` before it reaches the menu keeps the menu
  * open: close it with `hidePopover()`. The menu listens to nothing outside
  * itself.
@@ -134,13 +134,13 @@ const MenuConstructor: Composed<
  *
  * @summary Menus display a list of choices on a temporary surface.
  *
- * @attr {"standard"|"vibrant"} color - The colour style. Without the
+ * @attr {"standard"|"vibrant"} color - The color style. Without the
  *   attribute, `standard`.
  *
  * @slot - The `mx-menu-item` elements, and `mx-divider` elements between
  *   them.
  *
- * @state vibrant - The menu draws the vibrant colour style.
+ * @state vibrant - The menu draws the vibrant color style.
  *
  * @event beforetoggle - The popover's: fired before the menu opens or closes,
  *   except when a removal from the document or a move closes it.

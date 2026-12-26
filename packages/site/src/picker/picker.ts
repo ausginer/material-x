@@ -52,7 +52,7 @@ function isStarting({ seed, variant }: Selection): boolean {
 }
 
 /**
- * The stored selection when its colours are one of the schemes, or the starting
+ * The stored selection when its colors are one of the schemes, or the starting
  * selection. Another tab can have stored it after the page's head script ran,
  * and the page then takes it (`repo:RD-186` property 4).
  */
@@ -70,15 +70,15 @@ function readSelection({ version, roles, schemes }: Schemes): Selection {
 }
 
 /**
- * Puts the picker's controls in `popover` and recolours the page with the
- * selection. Choosing a seed or a variant recolours the page at once and
+ * Puts the picker's controls in `popover` and recolors the page with the
+ * selection. Choosing a seed or a variant recolors the page at once and
  * stores the theme. Choosing the starting selection removes the stored theme,
  * and the page has the export's theme from `theme.css` (`repo:RD-170` property
  * 3).
  */
 export function mountPicker(popover: HTMLElement, data: Schemes): void {
   const { version, roles, schemes } = data;
-  // The styles come with this module, so a page that isn't recoloured has
+  // The styles come with this module, so a page that isn't recolored has
   // none of them (`repo:RD-170` property 4).
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(shapeCSS + controlsCSS + PICKER_MOTION_CSS + pickerCSS);
@@ -134,7 +134,7 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
         localStorage.setItem(THEME_KEY, JSON.stringify(entry));
       }
     } catch {
-      // Without storage the pick recolours the page for the visit.
+      // Without storage the pick recolors the page for the visit.
     }
   });
 }

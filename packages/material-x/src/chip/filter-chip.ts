@@ -62,7 +62,7 @@ const FilterChipConstructor: Composed<
  *
  * @event click - Fired when the chip is activated. A disabled chip fires none.
  *   A `click` aimed at the element itself, such as the page's `click()`, is
- *   replaced unless a listener has cancelled it, so a capture listener above
+ *   replaced unless a listener has canceled it, so a capture listener above
  *   the element sees it and then its replacement.
  * @event input - Fired after `click` when the chip is activated, unless a
  *   listener prevented the `click`'s default. The chip doesn't change

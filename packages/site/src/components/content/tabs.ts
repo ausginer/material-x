@@ -22,7 +22,7 @@ const entry: ContentEntry = {
     {
       icon: 'tab',
       title: 'Roles',
-      text: 'Each tab of mx-tabs is a tab that controls its panel. mx-link-tabs is a navigation landmark of links.',
+      text: 'Each tab of mx-tabs has the role tab and controls its panel. mx-link-tabs is a navigation landmark of links.',
     },
     {
       icon: 'keyboard',

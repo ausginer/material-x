@@ -146,7 +146,7 @@ export const LinkTabs = (): JSX.Element => (
     layout="scrollable"
     style={{ inlineSize: '600px' }}
   >
-    {['Playground', 'Colours, sizes and shapes', 'Tokens', 'Accessibility'].map(
+    {['Playground', 'Colors, sizes and shapes', 'Tokens', 'Accessibility'].map(
       (label, index) => (
         <mx-link-tab
           key={label}

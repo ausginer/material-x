@@ -4,7 +4,7 @@
  */
 import { markdownToMdast, type MdastNode } from 'satteri';
 
-/** The start of the paragraph that names Google and the licence. */
+/** The start of the paragraph that names Google and the license. */
 const NOTICE = 'Material Design 3 content by Google';
 /** The paragraph above the list of the parts that the copy leaves out. */
 const LEFT_OUT = 'Left out of this copy:';

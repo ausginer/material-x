@@ -14,7 +14,7 @@ export type TabPanelCSSProperties = EmptyObject;
 /**
  * The panel goes in the slot `panel` of an `mx-tabs`, which pairs it with the
  * `mx-tab` of the same position: the first panel with the first tab, and so
- * on. It is rendered only while its tab is selected, and is labelled by its
+ * on. It is rendered only while its tab is selected, and is labeled by its
  * tab. It takes no tab stop of its own: give a panel that holds nothing that
  * takes focus `tabindex="0"`.
  *

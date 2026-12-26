@@ -72,7 +72,7 @@ const SortableListConstructor: Composed<
  *   `box-shadow`, applies to the item while it is lifted.
  * - **Neighbors.** The items that a move pushes aside slide to their new
  *   places, in a pointer drag and a key move, and slide back when the move is
- *   cancelled, refused or never committed. The slide animates each item's
+ *   canceled, refused or never committed. The slide animates each item's
  *   `translate`, added to the item's own. With
  *   `prefers-reduced-motion: reduce`, they move at once.
  * - **Nested controls.** A control inside an item without a handle that uses

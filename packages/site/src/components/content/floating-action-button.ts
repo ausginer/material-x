@@ -24,7 +24,7 @@ const entry: ContentEntry = {
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Tab reaches the FAB, and Enter or Space activates it, as a native button.',
+      text: 'Tab reaches the FAB, and Enter or Space activates it, as on a native button.',
     },
     {
       icon: 'block',

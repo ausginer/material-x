@@ -210,7 +210,7 @@ async function readImage(page: Page): Promise<PNG> {
   return PNG.sync.read(await page.screenshot());
 }
 
-/** The colour of a pixel of `image`, as `r,g,b`. */
+/** The color of a pixel of `image`, as `r,g,b`. */
 function colorAt({ data, width }: PNG, x: number, y: number): string {
   const start = (Math.floor(y) * width + Math.floor(x)) * 4;
 
@@ -248,7 +248,7 @@ function countPixels(
 
 /**
  * The pixels of `image` that aren't the page's surface. WebKit draws the
- * image's first pixel in another colour, so it doesn't count.
+ * image's first pixel in another color, so it doesn't count.
  */
 function findInk(image: PNG) {
   const surface = colorAt(image, 20, 20);
@@ -363,12 +363,12 @@ describe("FN1: every font is the site's", () => {
     );
   });
 
-  it("should publish each font's licence beside the files", async () => {
-    const licences = (await readdir(resolve(DIST, '_astro'))).filter((file) =>
+  it("should publish each font's license beside the files", async () => {
+    const licenses = (await readdir(resolve(DIST, '_astro'))).filter((file) =>
       file.startsWith('LICENSE-'),
     );
 
-    expect(new Set(licences)).toEqual(
+    expect(new Set(licenses)).toEqual(
       new Set([
         'LICENSE-material-symbols.txt',
         'LICENSE-roboto-flex.txt',

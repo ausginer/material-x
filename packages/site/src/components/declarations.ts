@@ -95,7 +95,7 @@ function capitalize(text: string): string {
  * attribute that `alwaysPresent` names has no choice for its absence, and
  * none for the default's keyword that `defaults` names, which selects the
  * same state. Any other attribute gets a choice for its absence first,
- * labelled as `absences` names it, or _Default_.
+ * labeled as `absences` names it, or _Default_.
  */
 export function readControls(
   { attributes }: Pick<Declaration, 'attributes'>,

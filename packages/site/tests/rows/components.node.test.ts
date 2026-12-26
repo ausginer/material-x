@@ -2139,7 +2139,7 @@ describe('CC6: a control changes the subject', () => {
 });
 
 describe('CC7: variants', () => {
-  it("should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute", () => {
+  it("should draw a row for each controlled attribute with a choice, one labeled instance for each choice, the default's without the attribute", () => {
     const rows = byClass(buttons, 'variant').map((variant) => ({
       label: text(find(variant, ({ tagName }) => tagName === 'h3')!),
       instances: findAll(variant, ({ tagName }) => tagName === 'li').map(
@@ -2253,7 +2253,7 @@ describe('CC7: variants', () => {
 });
 
 describe('CC8: tokens', () => {
-  it("should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role", async () => {
+  it("should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or color role", async () => {
     const [{ default: store }, { toCSSValue }] = await Promise.all([
       import('@ydinjs/tproc/store/index.js'),
       import('@ydinjs/tproc/processToken.js'),
@@ -2441,7 +2441,7 @@ describe('CC8: tokens', () => {
 });
 
 describe('CC9: previous and next', () => {
-  it("should lead each page's previous and next to its neighbours in the copy's order, and the ends to /components/", () => {
+  it("should lead each page's previous and next to its neighbors in the copy's order, and the ends to /components/", () => {
     const read = [...pages].map(([, document]) => [
       attribute(byClass(document, 'previous')[0]!, 'href'),
       attribute(byClass(document, 'next')[0]!, 'href'),
@@ -2470,7 +2470,7 @@ describe('CC9: previous and next', () => {
               const { paddingLeft, paddingRight } = getComputedStyle(card);
               const box = card.getBoundingClientRect();
               const title = document.createRange();
-              title.selectNodeContents(link.querySelector('.neighbour-title')!);
+              title.selectNodeContents(link.querySelector('.neighbor-title')!);
               const text = title.getBoundingClientRect();
 
               return {
@@ -2678,7 +2678,7 @@ describe('CC11: the build refuses a mismatch', () => {
         facts,
       );
     }).toThrow(
-      "components/buttons's control of color has two choices labelled Filled: change packages/site/src/components/content/buttons.ts",
+      "components/buttons's control of color has two choices labeled Filled: change packages/site/src/components/content/buttons.ts",
     );
   });
 
@@ -3931,7 +3931,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
   const fab = pages.get('components/extended-fab')!;
   const ENTRY_FABS = '.entry-row mx-fab';
 
-  it('should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode', () => {
+  it('should add the row Directions to Variants: three closed FABs, labeled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode', () => {
     const rows = byClass(fab, 'entry-row');
     const items = rows.flatMap((row) =>
       findAll(row, ({ tagName }) => tagName === 'li'),
@@ -3999,7 +3999,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
           // A hidden section's elements have no box (`repo:RD-190`).
           others: [
             ...document.querySelectorAll(
-              '.variant-row > li, .variant-instance, .variant-label, h1, h2, h3, .neighbours',
+              '.variant-row > li, .variant-instance, .variant-label, h1, h2, h3, .neighbors',
             ),
           ]
             .filter((node) => node.checkVisibility())

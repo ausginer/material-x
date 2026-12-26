@@ -99,7 +99,7 @@ export const placeSnippet = `#details::part(impl) {
 
 <SummaryOrWarning summary={summary} tag={TAG} />
 
-`mx-dialog` is a modal dialog with two layouts. A basic dialog is centred in the window, over a scrim: an optional icon, a headline, the content, and the actions. A full-screen dialog fills the window: a header with a close button, the headline and the actions, above the content.
+`mx-dialog` is a modal dialog with two layouts. A basic dialog is centered in the window, over a scrim: an optional icon, a headline, the content, and the actions. A full-screen dialog fills the window: a header with a close button, the headline and the actions, above the content.
 
 ## Quick start
 
@@ -146,7 +146,7 @@ The page opens the dialog with `showModal()`, and each action closes it with its
 ## Layouts
 
 - Omitted, `layout` gives a basic dialog, between 280px and 560px wide, and at least 56px from the window's edges. Its content scrolls between the headline and the actions.
-- `layout="full-screen"` fills the window. The `close` slot takes the header's close button, and the content scrolls under the header, which takes its on-scroll colour while the content is scrolled.
+- `layout="full-screen"` fills the window. The `close` slot takes the header's close button, and the content scrolls under the header, which takes its on-scroll color while the content is scrolled.
 - The `icon` slot is drawn only in a basic dialog, and the `close` slot only in a full-screen one.
 
 <Source code={fullScreenSnippet} language="html" />
@@ -192,7 +192,7 @@ A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a cl
 
 ## Placement
 
-A basic dialog is centred. A page places it elsewhere by the `inset` and `margin` of its `impl` part, respecting the window's margins:
+A basic dialog is centered. A page places it elsewhere by the `inset` and `margin` of its `impl` part, respecting the window's margins:
 
 <Source code={placeSnippet} language="css" />
 
@@ -206,7 +206,7 @@ A basic dialog is centred. A page places it elsewhere by the `inset` and `margin
 ## Anatomy
 
 - `close` slot: the full-screen dialog's close button.
-- `icon` slot: the basic dialog's icon, above the headline, which it centres.
+- `icon` slot: the basic dialog's icon, above the headline, which it centers.
 - `headline` slot: the headline.
 - Default slot: the content, which scrolls.
 - `actions` slot: the buttons, at the end.

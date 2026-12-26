@@ -1,6 +1,6 @@
 /*
  * The picker's controls (`repo:RD-170` property 8), in the popover and in
- * Home's recolour bar.
+ * Home's recolor bar.
  */
 
 .controls {
@@ -59,10 +59,10 @@
 }
 
 /*
- * Forced colours would replace the seed with the page's background, and put
+ * Forced colors would replace the seed with the page's background, and put
  * that background behind the check, over the shape. The seed is the control's
  * content, and white is at least 3:1 with each seed, so both keep their own
- * colours.
+ * colors.
  */
 .swatch .shape,
 .swatch mx-icon {

@@ -78,7 +78,7 @@ export type {
  * @cssprop --md-text-field-trailing-icon-size - Overrides trailing icon size.
  * @cssprop --md-text-field-focus-duration - Overrides focus transition
  * duration. Under `prefers-reduced-motion: reduce`, the label moves and the
- * prefix and the suffix appear at once, and the label's colour keeps this
+ * prefix and the suffix appear at once, and the label's color keeps this
  * duration.
  * @cssprop --md-text-field-focus-easing - Overrides focus transition easing.
  * @cssprop --md-text-field-prefix-gap - Overrides gap after prefix content.

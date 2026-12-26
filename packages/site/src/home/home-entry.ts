@@ -1,5 +1,5 @@
 /**
- * Home's entry (`repo:RD-173`): the code card, the recolour bar, whose first
+ * Home's entry (`repo:RD-173`): the code card, the recolor bar, whose first
  * pick loads the picker, and the material-x elements that the code card and the
  * components' tiles draw, previews included. The chrome's entry defines the
  * chrome's elements, `mx-icon` and the navigation bar's among them.
@@ -21,7 +21,7 @@ import {
 } from '../picker/controls.ts';
 import { loadPicker } from '../picker/load-picker.ts';
 
-const bar = document.querySelector<HTMLElement>('.recolour')!;
+const bar = document.querySelector<HTMLElement>('.recolor')!;
 // The seeds are native radios, so they answer a press before this module runs.
 // The bar's inline script marks the seed of the page's theme, and the browser
 // restores no mark, so another marked seed is the visitor's pick
