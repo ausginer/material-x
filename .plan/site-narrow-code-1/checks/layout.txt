@@ -1,0 +1,47 @@
+# Each level indented by calc(2ch + 2 * the letter spacing)
+
+chromium 158.0.8127.18, 29 entries, indent calc(2ch + 2 * var(--md-sys-typescale-body-large-tracking))
+360 {"before":6930,"after":9560,"wrapped":25,"sameSelection":0,"pages":29,"deepest":2,"columns":25,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+progress-indicators: a bare tag on 2 lines
+"<mx-navigation-rail\naria-label=\"Example\"\n>\n<mx-navigation-item\nhref=\"#playground\"\nselected\n>\n<mx-icon\nslot=\"icon\"\n>\nhome\n</mx-icon>\nHome\n</mx-navigation-item>\n<"
+412 {"before":5566,"after":9140,"wrapped":4,"sameSelection":0,"pages":29,"deepest":2,"columns":32,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+
+599 {"before":4092,"after":9060,"wrapped":1,"sameSelection":0,"pages":29,"deepest":2,"columns":54,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+
+600 {"before":4488,"after":4488,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":42,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+
+1280 {"before":3586,"after":3586,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":90,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+
+firefox 159.0, 29 entries, indent calc(2ch + 2 * var(--md-sys-typescale-body-large-tracking))
+360 {"before":6762,"after":9760,"wrapped":35,"sameSelection":2,"pages":29,"deepest":2,"columns":24,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.900"}
+progress-indicators: a bare tag on 2 lines
+"<mx-navigation-rail aria-label=\"Example\"> <mx-navigation-item href=\"#playground\" selected> <mx-icon slot=\"icon\">home</mx-icon> Home </mx-navigation-item> <mx-na"
+412 {"before":5544,"after":9240,"wrapped":9,"sameSelection":2,"pages":29,"deepest":2,"columns":30,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.900"}
+
+599 {"before":3948,"after":9060,"wrapped":1,"sameSelection":2,"pages":29,"deepest":2,"columns":51,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.900"}
+
+600 {"before":4536,"after":4536,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":40,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.900"}
+
+1280 {"before":3444,"after":3444,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":86,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.900"}
+
+webkit 27.2, 29 entries, indent calc(2ch + 2 * var(--md-sys-typescale-body-large-tracking))
+360 {"before":6846,"after":9760,"wrapped":35,"sameSelection":0,"pages":29,"deepest":2,"columns":24,"largestOffset":0.092,"gzip":[5717,6773],"spacing":"0.5px, advance 8.901"}
+progress-indicators: a bare tag on 2 lines
+"<mx-navigation-rail\naria-label=\"Example\"\n>\n<mx-navigation-item\nhref=\"#playground\"\nselected\n>\n<mx-icon\nslot=\"icon\"\n>\nhome\n</mx-icon>\nHome\n</mx-navigation-item>\n<"
+412 {"before":5586,"after":9240,"wrapped":9,"sameSelection":0,"pages":29,"deepest":2,"columns":30,"largestOffset":0.092,"gzip":[5717,6773],"spacing":"0.5px, advance 8.901"}
+
+599 {"before":3948,"after":9060,"wrapped":1,"sameSelection":0,"pages":29,"deepest":2,"columns":51,"largestOffset":0.092,"gzip":[5717,6773],"spacing":"0.5px, advance 8.901"}
+
+600 {"before":4536,"after":4536,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":40,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.901"}
+navigation-bar: 1 rows past the edge
+navigation-rail: 1 rows past the edge
+1280 {"before":3444,"after":3444,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":86,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.901"}
+
+# Each level indented by 2ch alone, in Chromium: each level is 0.12 of a character short
+
+chromium 158.0.8127.18, 29 entries, indent 2ch
+360 {"before":6930,"after":9360,"wrapped":15,"sameSelection":0,"pages":29,"deepest":2,"columns":25,"largestOffset":0.353,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+412 {"before":5566,"after":9140,"wrapped":4,"sameSelection":0,"pages":29,"deepest":2,"columns":32,"largestOffset":0.353,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+599 {"before":4092,"after":9060,"wrapped":1,"sameSelection":0,"pages":29,"deepest":2,"columns":54,"largestOffset":0.353,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+600 {"before":4488,"after":4488,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":42,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}
+1280 {"before":3586,"after":3586,"wrapped":0,"sameSelection":29,"pages":29,"deepest":2,"columns":90,"largestOffset":0,"gzip":[5717,6773],"spacing":"0.5px, advance 8.500"}

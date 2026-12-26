@@ -1,0 +1,37 @@
+# The witnesses of NC1 to NC5, in Chromium
+
+Each mutation had an `astro build` of its own with MX_SNAPSHOT=off, and then ran
+tests/rows/narrow-code.node.test.ts, and NC3's first one SH6 too. The source was
+restored after each. A count is of failed tests.
+
+control: no mutation
+  63 passed
+NC1, an attribute's indentation removed (components.styles.css)
+  failed: NC1 on 28 of 29 pages and its long word, NC3 twice, NC5
+  "slot="lead"" is at 2, not 4
+NC1, the ">" joined to the last attribute (markup.ts)
+  failed: NC1 on 28 pages and its long word, NC3 on Cards, NC5
+  "aria-label="Menu">" is drawn, not "aria-label="Menu""
+NC1, the letter spacing left out of the indentation (components.styles.css)
+  failed: NC1 on 10 pages, NC5
+  "menu" is at 5.66, not 6
+NC1, the wrapping of long words removed (components.styles.css)
+  failed: NC1's long word alone
+NC2, the styles applied at every width (components.styles.css)
+  failed: NC2 on 29 of 29 pages
+NC3, the script's start tag without the pieces (playground.ts)
+  failed: NC3 on Divider, SH6 on 24 pages
+NC3, a ">" that the script always gives its own line (start-tag.ts)
+  failed: NC3 on Cards
+  "<mx-card|>" is drawn, not "<mx-card>"
+NC4, the button copying the selection's text (playground.ts)
+  failed: NC4
+NC5, the pieces added by the script and not by the build (highlight.ts, [name].astro, playground.ts)
+  failed: NC5 alone
+
+## The first run of the witnesses
+
+Three mutations passed every row, before the row and the code changed:
+- the ">" left inline: its rule had no effect, so the rule and the ">"'s own element are gone;
+- a ">" that always has its own line: the row took any second row of a line as a wrap. A line that fits must now be one row;
+- the wrapping of long words removed: no word of today's entries needs it in Chromium. NC1 has a test with a word that does.

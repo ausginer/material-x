@@ -10,9 +10,9 @@ import {
   type BundledLanguage,
   type ThemeRegistrationRaw,
 } from 'shiki';
-import { cutAtStartTags } from '../components/markup.ts';
+import { cutMarkup, type MarkupPiece } from '../components/markup.ts';
 import { snippetFiles, type Snippet } from './snippets.ts';
-import { syntaxClass, type SyntaxKind } from './syntax.ts';
+import { pieceClass, syntaxClass, type SyntaxKind } from './syntax.ts';
 
 /** The theme's name for the text that keeps the block's color. */
 const PLAIN = 'plain';
@@ -132,20 +132,26 @@ export async function highlightSnippet(snippet: Snippet): Promise<string> {
 }
 
 /**
- * The HTML of a playground's markup, highlighted whole and then cut at its start
- * tags, each of which is in an element that the playground's script finds.
+ * The HTML of a playground's markup, highlighted whole and then cut into the
+ * pieces that a narrow window lays out, each in an element of its own.
  */
 export async function highlightPlayground(markup: string): Promise<string> {
   const tokens = await readTokens(markup, 'html');
-  let end = 0;
+  const writePieces = (
+    pieces: readonly MarkupPiece[],
+    start: number,
+    end: number,
+  ): string => {
+    let html = '';
+    let at = start;
 
-  return cutAtStartTags(markup)
-    .map(({ text, isStartTag }) => {
-      const start = end;
-      end += text.length;
-      const html = writeHTML(markup, tokens, start, end);
+    for (const piece of pieces) {
+      html += `${writeHTML(markup, tokens, at, piece.start)}<span class="${pieceClass(piece.kind)}">${writePieces(piece.pieces, piece.start, piece.end)}</span>`;
+      at = piece.end;
+    }
 
-      return isStartTag ? `<span class="playground-tag">${html}</span>` : html;
-    })
-    .join('');
+    return html + writeHTML(markup, tokens, at, end);
+  };
+
+  return writePieces(cutMarkup(markup), 0, markup.length);
 }

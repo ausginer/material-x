@@ -342,6 +342,34 @@
   overflow-wrap: anywhere;
 }
 
+/*
+ * In a narrow window each attribute, text and end tag of the code is on a line
+ * of its own (`repo:RD-255`). The white space between the pieces collapses, and
+ * each level is indented by the padding of the element that holds it. The `>`
+ * after a tag's attributes needs no rule: text after a block has its own line.
+ */
+@media (width < 600px) {
+  .code-block {
+    white-space: normal;
+  }
+
+  .playground-tag,
+  .playground-attribute,
+  .playground-content,
+  .playground-text,
+  .playground-end-tag {
+    display: block;
+  }
+
+  /* `ch` leaves out the letter spacing, which the code inherits from the body. */
+  .playground-attribute,
+  .playground-content {
+    padding-inline-start: calc(
+      2 * (1ch + var(--md-sys-typescale-body-large-tracking))
+    );
+  }
+}
+
 .playground-controls {
   display: flex;
   flex-wrap: wrap;
