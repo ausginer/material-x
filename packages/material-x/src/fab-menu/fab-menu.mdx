@@ -1,0 +1,200 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './fab-menu.stories';
+
+export const TAG = 'mx-fab-menu';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = "import '@ydinjs/material-x/fab-menu/fab-menu.js';";
+export const usageSnippet = `<mx-fab-menu aria-label="Message actions">
+  <mx-icon slot="icon" aria-hidden="true">add</mx-icon>
+  <mx-fab-menu-item>
+    <mx-icon slot="icon" aria-hidden="true">edit</mx-icon>
+    Edit
+  </mx-fab-menu-item>
+  <mx-fab-menu-item>
+    <mx-icon slot="icon" aria-hidden="true">share</mx-icon>
+    Share
+  </mx-fab-menu-item>
+</mx-fab-menu>`;
+export const placeSnippet = `mx-fab-menu {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-end: 16px;
+}`;
+export const clickSnippet = `fabMenu.addEventListener('click', (event) => {
+  const item = event.target.closest('mx-fab-menu-item');
+
+  if (item) {
+    // Act on the item. Call event.preventDefault() to keep the FAB menu open.
+  }
+});`;
+export const createSnippet = `<mx-fab id="create" extended="open" aria-haspopup="menu" aria-expanded="false">
+  <mx-icon slot="icon" aria-hidden="true">add</mx-icon>
+  Create
+</mx-fab>
+<mx-menu id="create-menu" aria-label="Create">
+  <mx-menu-item>
+    <mx-icon slot="lead" aria-hidden="true">description</mx-icon>
+    Document
+  </mx-menu-item>
+  <mx-menu-item>
+    <mx-icon slot="lead" aria-hidden="true">folder</mx-icon>
+    Folder
+  </mx-menu-item>
+</mx-menu>`;
+export const createStyleSnippet = `#create::part(impl) {
+  anchor-name: --create;
+}
+#create-menu {
+  position-anchor: --create;
+  margin-block: 4px;
+}`;
+export const createListenersSnippet = `const fab = document.getElementById('create');
+const menu = document.getElementById('create-menu');
+let wasOpen = false;
+
+// A press closes an open menu before its click.
+for (const type of ['pointerdown', 'keydown']) {
+  fab.addEventListener(type, () => {
+    wasOpen = menu.matches(':popover-open');
+  });
+}
+
+fab.addEventListener('click', () => {
+  if (!wasOpen) {
+    menu.togglePopover({ source: fab });
+  }
+  wasOpen = false;
+});
+
+menu.addEventListener('toggle', (event) => {
+  fab.setAttribute('aria-expanded', String(event.newState === 'open'));
+});`;
+
+<Meta of={Stories} />
+
+# FAB menu
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use to offer two to six related actions from a screen's FAB.
+- On the web in a large window, Material recommends [a FAB with a menu](#a-fab-with-a-menu) instead.
+
+## When not to use
+
+- For one action: use `mx-fab`.
+- To open actions from another button, such as an overflow button: use `mx-menu`.
+- From an extended FAB. Material doesn't open a FAB menu from one, and `mx-fab-menu` has no `extended`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+`fab-menu.js` also defines `mx-fab-menu-item`.
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+<Canvas of={Stories.Default} />
+
+The FAB menu holds its own FAB. `size`, `color` and `tonal` are the FAB's, and `color` also gives the close button and the items their colors. `tonal` changes the FAB alone.
+
+## Placement
+
+The page places the FAB menu where it would place a FAB, usually at the window's bottom trailing corner:
+
+<Source code={placeSnippet} language="css" />
+
+- **The close button** takes the FAB's place at its top trailing corner, and stays there in each `size`.
+- **The items** are above the close button, each as wide as its content. They never open below it, so leave room above the FAB.
+- **In a window too short for the items,** they scroll behind the close button. Each opening starts at the items next to it.
+- **The open FAB menu is in the top layer,** so no ancestor clips it, and the page's own content doesn't cover it.
+
+## Opening and closing
+
+A press on the FAB opens the FAB menu. The close button, `Escape`, a press outside, `Tab` out of the FAB menu and an item's `click` close it. Focus that was in it returns to the FAB.
+
+No attribute, property, method or event of the element opens the FAB menu, closes it or reports that it did. The custom state `open` matches while it is open: `mx-fab-menu:state(open)`.
+
+A FAB menu that is removed from the document while it is open is closed when it comes back.
+
+## Activation
+
+Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When the `click` reaches the FAB menu, the FAB menu closes. Cancel the `click` to keep it open. A listener that stops the `click` before it reaches the FAB menu keeps it open too. The FAB and the close button fire a `click` at the FAB menu itself, so a listener there looks for an item:
+
+<Source code={clickSnippet} language="js" />
+
+## A FAB with a menu
+
+Material's guidance is another form for the web in a large window: a FAB that opens a menu below it. That form is `mx-fab` with `mx-menu`, and the FAB can be extended. A page that uses both forms writes each with its own markup.
+
+<Canvas of={Stories.FABWithMenu} />
+
+<Source code={createSnippet} language="html" />
+
+A rule gives the FAB's `impl` part an `anchor-name`, and the menu the same name as its `position-anchor`. Material recommends a gap of 4px between the two:
+
+<Source code={createStyleSnippet} language="css" />
+
+The listeners open the menu, close it on a second press, and keep the FAB's `aria-expanded` in step with it. The <LinkTo kind="Menu" story="Playground">menu's page</LinkTo> says why the page notes whether the menu was open:
+
+<Source code={createListenersSnippet} language="js" />
+
+## Accessibility
+
+- **Name:** Set `aria-label` or `aria-labelledby` on the FAB menu, with a name that describes its actions. The FAB and the close button both have it. The icons aren't part of a name.
+- **Description:** `aria-describedby` and the text of a tooltip around the FAB menu describe both buttons too.
+- **Role and state:** The FAB is a collapsed button, and the close button an expanded one. One of the two is announced at a time. Each item is a button that its label names, and not a menu item.
+- **Keyboard:** Opening focuses the close button. `Tab` then moves through the items from the top. `Enter` and `Space` activate the focused button, and `Escape` closes the FAB menu. The arrow keys move no focus.
+- **Reduced motion:** nothing moves or changes its size, and the FAB menu still fades.
+
+## Anatomy
+
+- The FAB, with the `icon` slot. The CSS part `fab` is the `mx-fab`.
+- The close button, whose icon is the element's own.
+- Default slot: the `mx-fab-menu-item` elements. An item has an `icon` slot, and the default slot for its label.
+
+## Theming
+
+- The FAB is drawn by the FAB's tokens, and the close button and the items by the FAB menu's.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+<ApiTables tag="mx-fab-menu-item" />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/fab-menu/overview](https://m3.material.io/components/fab-menu/overview)
+- Material 3 guidelines: [https://m3.material.io/components/fab-menu/guidelines](https://m3.material.io/components/fab-menu/guidelines)
+- Material 3 specs: [https://m3.material.io/components/fab-menu/specs](https://m3.material.io/components/fab-menu/specs)
+- Deltas:
+  - The number of items isn't checked. Two to six is Material's guidance.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}
