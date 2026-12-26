@@ -1,0 +1,9 @@
+<!doctype html><title>k</title><script type="importmap">{"imports":{"@ydinjs/core/":"/core/"}}</script><body><script type="module">
+import '/material-x/text-field/text-field.js';import '/material-x/button/button.js';
+window.log=[];
+const F=[['native','<input id="native"><button>Go</button>'],['field','<mx-text-field id="field"></mx-text-field><button>Go</button>'],['field-mx','<mx-text-field id="field-mx"></mx-text-field><mx-button>Go</mx-button>']];
+for(const [n,h] of F){const f=document.createElement('form');f.innerHTML=h;document.body.append(f);
+ f.addEventListener('keypress',e=>log.push('keypress(charCode='+e.charCode+')'));
+ f.addEventListener('submit',e=>{e.preventDefault();log.push('submit by '+(e.submitter?.localName??'nothing'))});}
+window.ready=true;
+</script>

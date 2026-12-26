@@ -1,0 +1,16 @@
+Bundles made as size-limit-preset-rolldown makes them, at 1809b750c on 2026-12-26, in bytes, by compressor.
+old: material-x's sources that #1137 changed, as they were before the merge. new: as the merge has them.
+none: without the unit. unit1: the unit at da0104ebd. unit: with the repair. "br11" is what `just size` reads. "min" is the minified text.
+
+old-none     text-field/text-field  min 53284 gzip9 14064 br11 12339 br11text 12339 br10 12503 br9 13498 br6 13585 zstd19 13327
+old-none     button/button          min 29245 gzip9 9315 br11 8086 br11text 8086 br10 8270 br9 9004 br6 9031 zstd19 8936
+old-unit1    text-field/text-field  min 53830 gzip9 14285 br11 12449 br11text 12449 br10 12758 br9 13690 br6 13780 zstd19 13538
+old-unit1    button/button          min 29353 gzip9 9357 br11 8151 br11text 8151 br10 8287 br9 9039 br6 9072 zstd19 8973
+old-unit     text-field/text-field  min 53830 gzip9 14284 br11 12489 br11text 12489 br10 12732 br9 13697 br6 13780 zstd19 13540
+old-unit     button/button          min 29353 gzip9 9357 br11 8151 br11text 8151 br10 8287 br9 9039 br6 9072 zstd19 8973
+new-none     text-field/text-field  min 53331 gzip9 14094 br11 12290 br11text 12290 br10 12497 br9 13523 br6 13604 zstd19 13351
+new-none     button/button          min 29245 gzip9 9315 br11 8086 br11text 8086 br10 8270 br9 9004 br6 9031 zstd19 8936
+new-unit1    text-field/text-field  min 53877 gzip9 14317 br11 12526 br11text 12526 br10 12798 br9 13714 br6 13797 zstd19 13558
+new-unit1    button/button          min 29353 gzip9 9357 br11 8151 br11text 8151 br10 8287 br9 9039 br6 9072 zstd19 8973
+new-unit     text-field/text-field  min 53877 gzip9 14316 br11 12540 br11text 12540 br10 12724 br9 13715 br6 13799 zstd19 13559
+new-unit     button/button          min 29353 gzip9 9357 br11 8151 br11text 8151 br10 8287 br9 9039 br6 9072 zstd19 8973
