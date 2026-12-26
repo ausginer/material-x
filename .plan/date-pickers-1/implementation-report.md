@@ -34,3 +34,30 @@ Each change below was made alone and restored, and the row that it names failed.
 | DP-51 | a media query in place of the container: Firefox and WebKit |
 
 **Two changes fail nothing in Chromium,** as the plan's table expects of them: DP-48's transition alone, and DP-51's media query. That is why those rows need the other engines.
+
+**The Enter key** (DP-47): without the hint in the template, the row fails in Chromium.
+
+## A record that the readings contradict
+
+**`RD-217` property 8 gives Firefox 139 as the floor, and the picker needs Firefox 153.** The calendar reads the first day of the week from `Intl.Locale`'s `getWeekInfo()`, which MDN's browser-compat-data gives to Firefox from 153, and `Temporal` from 139. From Firefox 139 to 152, the picker would throw. This is read from the data and the code, and no such Firefox was tried. Firefox 159 and WebKit 27.2 have the method. The element's page says 153. The record stands as it was, and the architect decides: the floor becomes 153, or the picker gets a fallback.
+
+## Size
+
+Brotli, by the package's size rows, with `main` at #1155 merged: `date-picker/modal-date-picker` is 19,949 B, and P2's was 19.56 kB. It was 19,777 B before #1144 and #1155 came in with `main`. 12.4 kB is the size of `mx-text-field` alone, which it holds. `complete` is 66,153 B.
+
+## Checks
+
+- **material-x,** the whole suite in Chromium and Node: 11,585 rows pass and 26 are skipped. **core,** in Chromium: 626 pass.
+- **Firefox and WebKit** ran only DP-46, DP-48 and DP-51. In WebKit, one row of DP-48 failed once, because a slow machine took longer for a press than the fade lasts. The rows now slow the fade down, and pass in Chromium and WebKit.
+- **By hand, in Chromium:** each story, and the documentation page.
+- **Visual rows:** 22, seen here as pictures and then deleted. Their baselines are CI's to record.
+
+## Not checked
+
+- A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
+- `docs-build` and `docs-smoke`.
+- The rows in Firefox and WebKit other than the three above.
+
+## A finding to file
+
+**`mx-icon-button` with `color="standard"` draws a gray container when it is disabled.** Material's token set `md.comp.icon-button.standard` has a disabled icon color and opacity, and no container. It shows on the buttons for the previous and the next month at the ends of the bounds. This unit doesn't change it.

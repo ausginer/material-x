@@ -24,6 +24,7 @@ export const tsconfigSnippet = `{
   }
 }`;
 export const usageSnippet = `<mx-button id="choose">Choose a date</mx-button>
+<output id="chosen"></output>
 <mx-modal-date-picker
   id="picker"
   value="2025-08-17"
@@ -37,12 +38,13 @@ export const usageSnippet = `<mx-button id="choose">Choose a date</mx-button>
   <span slot="confirm">OK</span>
 </mx-modal-date-picker>`;
 export const openSnippet = `const picker = document.getElementById('picker');
+const chosen = document.getElementById('chosen');
 document.getElementById('choose').addEventListener('click', () => {
   picker.showModal();
 });
 picker.addEventListener('change', () => {
   // A Temporal.PlainDate, such as 2025-08-17.
-  output.textContent = picker.value.toLocaleString();
+  chosen.textContent = picker.value.toLocaleString();
 });`;
 export const convertSnippet = `// From a Date, on the day that it is in this time zone.
 picker.value = date
@@ -102,7 +104,7 @@ export const scrimSnippet = `#picker {
 
 ### Browsers
 
-The picker's dates are `Temporal.PlainDate`, which the browser has from Chrome 144, Edge 144, Firefox 139 and Safari 27.3. In an earlier browser, the picker works only with a polyfill of `Temporal` that the page brings. The rest of the package doesn't need it.
+The picker works from Chrome 144, Edge 144, Firefox 153 and Safari 27.3. Its dates are `Temporal.PlainDate`, and it reads the first day of the week from `Intl.Locale`'s `getWeekInfo()`, which Firefox has later than `Temporal`, from 153. In an earlier browser, the picker works only with polyfills that the page brings of what the browser lacks. The rest of the package doesn't need it.
 
 ### Import
 
