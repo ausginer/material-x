@@ -2,7 +2,7 @@
 
 **Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with [the owner's answers](#the-owners-answers-2026-12-22) to its four questions.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. **Checked against `main` at `a07c4ddc2` on 2026-12-26** ([what changed](#what-main-changed-by-2026-12-26)). Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** production starts on this branch, for an implementer. It waits for nothing ([the open pull requests](#the-open-pull-requests)). No prototype comes first ([why](#no-prototype)), and no question is open.
+**What comes next:** the feature proof of #1164, which [implements](implementation-report.md) this plan. No prototype came first ([why](#no-prototype)), and no question is open.
 
 ## What a page and its users see
 
