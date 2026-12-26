@@ -464,6 +464,15 @@ describe('decide', () => {
     expect(decision.paths).toEqual(['.github/probe.ts']);
   });
 
+  it('should reduce a marked pull request that also changes an engine path', async () => {
+    const base = await commit('ci', { '.github/a.yml': '1' });
+    const head = await commit('[noci] plan', { '.plan/a.md': 'x' });
+
+    const decision = await run(head, api([{ sha: base }]));
+
+    expect(decision.mode).toBe('reduced');
+  });
+
   it('should give a pull request that changes other source the chromium mode', async () => {
     const head = await commit('src', { 'src/a.ts': '1' });
 
@@ -520,6 +529,19 @@ describe('decide', () => {
 
     expect(decision.mode).toBe('chromium');
     expect(decision.base?.url).toBe('https://example.test/runs/1');
+  });
+
+  it('should reduce a marked push run when its commit has a full run', async () => {
+    const base = await commit('src', { 'src/a.ts': '1' });
+    const head = await commit('[noci] plan', { '.plan/a.md': 'x' });
+
+    const decision = await run(
+      head,
+      api([{ sha: head }, { sha: base }]),
+      'push',
+    );
+
+    expect(decision.mode).toBe('reduced');
   });
 
   it('should keep a push run full when only another commit has a full run', async () => {
