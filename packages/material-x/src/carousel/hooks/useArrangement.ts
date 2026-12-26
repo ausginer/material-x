@@ -40,11 +40,15 @@ export type CarouselArrangement = Readonly<{
  * When the items or the numbers of large and smaller ones change, the items
  * move to their new places. Only what is drawn moves: the cells and the stops
  * are the new ones at once.
+ *
+ * @param scrolled - Where the host was scrolled before it upgraded, if it had a
+ * declarative root. Without the root's cells the browser scrolls to the start.
  */
 export function useArrangement(
   host: CarouselLike & ControlledElement,
   slot: HTMLSlotElement,
   items: CarouselItems,
+  scrolled?: ScrollToOptions,
 ): CarouselArrangement {
   const scroll = new ScrollTimeline({ source: host, axis: 'inline' });
   let hostWidth = 0;
@@ -52,6 +56,15 @@ export function useArrangement(
   // The scroll position that was drawn last. After a change of the items, the
   // browser has already scrolled to the item that it snapped to.
   let position = 0;
+  let restored = scrolled;
+
+  // The cells need the host's size first.
+  const restoreScroll = () => {
+    if (restored && hostWidth > 0) {
+      host.scrollTo({ ...restored, behavior: 'instant' });
+      restored = undefined;
+    }
+  };
 
   const draw = () => {
     // A motion can end after the carousel took a layout without places.
@@ -93,6 +106,11 @@ export function useArrangement(
     if (!isArranged || hostWidth === 0 || shown.length === 0) {
       arrangement = undefined;
       rearrangement.end();
+
+      if (!isArranged) {
+        restoreScroll();
+      }
+
       moveOthers();
       return;
     }
@@ -113,7 +131,8 @@ export function useArrangement(
     // The read lays out the new cells and lets the browser snap to its item
     // before the items get their places. Otherwise Chromium draws one frame of
     // the new places at the old scroll position.
-    if (from || position > 0) {
+    if (from || position > 0 || restored) {
+      restoreScroll();
       position = Math.abs(host.scrollLeft);
     }
 

@@ -519,7 +519,11 @@ describe('PL-4: the upgrade', () => {
             expect(names.length).toBeGreaterThan(0);
             expect({
               animations,
-              microtasks: compareBoxes(before, microtasks),
+              // A carousel arranges its items at its resize observer's first
+              // delivery, which each frame makes before it draws.
+              microtasks: compareBoxes(before, microtasks).filter(
+                (key) => !/^mx-carousel-(?:button-|link-)?item /u.test(key),
+              ),
               frame: compareBoxes(before, frame),
             }).toEqual({ animations: [], microtasks: [], frame: [] });
           } finally {
@@ -527,6 +531,142 @@ describe('PL-4: the upgrade', () => {
           }
         });
       }
+    }
+  }
+});
+
+describe('C30: a scroll of the carousel before its upgrade', () => {
+  // With scripts on, a component page shows one section, and these rows need
+  // each layout.
+  const EVERY_SECTION =
+    '.component-section { display: block !important; min-block-size: 0 !important; }';
+
+  type Scroll = Readonly<{
+    /** `scrollLeft` and `scrollTop`. */
+    position: readonly [number, number];
+    /** The left, the top and the width of each item's box, in the carousel. */
+    boxes: ReadonlyArray<readonly number[]>;
+  }>;
+
+  /**
+   * Scrolls the carousel that `selector` finds by two items, or by 150px in
+   * `uncontained`, and reads it in the first frame after that, once the frame's
+   * resize observers have run, and 30 frames later. With `order`, it defines the
+   * held elements after the scroll.
+   */
+  function scrollAndRead(
+    page: Page,
+    selector: string,
+    order?: 'containers' | 'items',
+  ): Promise<Readonly<{ set: Scroll['position']; reads: readonly Scroll[] }>> {
+    return page.evaluate(
+      async ([chosen, definitions]) => {
+        const carousel = document.querySelector<HTMLElement>(chosen)!;
+        const [first, , third] = [
+          ...carousel.children,
+        ] as readonly HTMLElement[];
+        const position = () =>
+          [
+            Math.round(carousel.scrollLeft),
+            Math.round(carousel.scrollTop),
+          ] as const;
+        const frame = () =>
+          new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+        const read = () => {
+          const outer = carousel.getBoundingClientRect();
+
+          return {
+            position: position(),
+            boxes: [...carousel.children].map((item) => {
+              const box = item
+                .shadowRoot!.querySelector('.host')!
+                .getBoundingClientRect();
+
+              return [
+                box.left - outer.left,
+                box.top - outer.top,
+                box.width,
+              ].map((value) => Math.round(value * 2) / 2);
+            }),
+          };
+        };
+
+        carousel.scrollTo({
+          left:
+            carousel.getAttribute('layout') === 'uncontained'
+              ? 150
+              : third!.offsetLeft - first!.offsetLeft,
+          top: third!.offsetTop - first!.offsetTop,
+          behavior: 'instant',
+        });
+        await frame();
+        await frame();
+        const set = position();
+
+        if (definitions) {
+          window.__release!(definitions);
+        }
+
+        const drawn = await new Promise<ReturnType<typeof read>>((resolve) => {
+          requestAnimationFrame(() => {
+            const observer = new ResizeObserver(() => {
+              observer.disconnect();
+              resolve(read());
+            });
+            observer.observe(document.documentElement);
+          });
+        });
+
+        for (let turn = 0; turn < 30; turn += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+          await frame();
+        }
+
+        return { set, reads: [drawn, read()] };
+      },
+      [selector, order] as const,
+    );
+  }
+
+  for (const [layout, selector] of [
+    ['multi-browse', '.playground-instance > mx-carousel'],
+    ...['hero', 'center-aligned-hero', 'uncontained', 'full-screen'].map(
+      (name) => [name, `.variant-instance > mx-carousel[layout="${name}"]`],
+    ),
+  ] as ReadonlyArray<readonly [string, string]>) {
+    for (const order of ['containers', 'items'] as const) {
+      it(`should keep the scroll position of ${layout} with the ${order} defined first`, async () => {
+        const openCarousel = (state: LoadState) =>
+          openState(
+            browser,
+            `${server.url}components/carousel/`,
+            state,
+            { width: 1280, height: 900 },
+            { style: EVERY_SECTION },
+          );
+        const [held, upgraded] = await Promise.all([
+          openCarousel('held'),
+          openCarousel('on'),
+        ]);
+
+        try {
+          const { set, reads } = await scrollAndRead(held, selector, order);
+          const {
+            reads: [, expected],
+          } = await scrollAndRead(upgraded, selector);
+
+          expect(Math.max(...set)).toBeGreaterThan(100);
+          expect(expected!.position).toEqual(set);
+          expect(reads).toEqual([expected, expected]);
+        } finally {
+          await Promise.all([
+            held.context().close(),
+            upgraded.context().close(),
+          ]);
+        }
+      });
     }
   }
 });

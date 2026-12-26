@@ -349,9 +349,9 @@ describe("RM5: the components' status", () => {
       ),
     ).toEqual([
       'Buttons: available',
-      'Side sheets: in progress',
       'Date pickers: planned',
       'Time pickers: not started',
+      'Side sheets: in progress',
     ]);
   });
 

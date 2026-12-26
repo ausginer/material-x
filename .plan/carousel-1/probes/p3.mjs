@@ -6,7 +6,7 @@
 // ONLY names some of the cases, by a part of their names. REPEAT repeats each one, SNAP
 // names the kinds of scroll (`wheel`, `smooth scroll`, and with snapping `snapping wheel`
 // and `stopped wheel`, whose change comes while the scroll settles), and ROWS and BOXES
-// print every frame.
+// print every frame. POINTER=outside keeps the pointer off the carousel.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, openSync, readSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -101,7 +101,7 @@ if (!isMainThread) {
     page.on('pageerror', (error) => console.log('PAGE ERROR', error.message));
     await page.goto(
       origin +
-        '/iframe.html?id=carousel--playground&viewMode=story&args=' +
+        '/iframe.html?id=containment-carousel--playground&viewMode=story&args=' +
         args,
     );
     await page.waitForSelector('mx-carousel');
@@ -466,7 +466,10 @@ if (!isMainThread) {
           };
           requestAnimationFrame(tick);
         }, stop);
-        await page.mouse.move(box.x + 30, box.y + 190);
+        await page.mouse.move(
+          box.x + 30,
+          box.y + (process.env.POINTER === 'outside' ? 300 : 190),
+        );
         await page.waitForTimeout(200);
         const end = windowed && record();
         await page.waitForTimeout(80);

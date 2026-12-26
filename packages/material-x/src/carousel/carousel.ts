@@ -73,6 +73,11 @@ const CarouselConstructor: Composed<
 export default class Carousel extends CarouselConstructor {
   constructor() {
     super();
+    // Read before the root is replaced, and only where there is one to replace,
+    // because it forces layout.
+    const scrolled = this.shadowRoot
+      ? { left: this.scrollLeft, top: this.scrollTop }
+      : undefined;
     const root = useCore(this, [template], { role: 'list' }, [defaultStyles]);
     const slot = root.querySelector('slot')!;
     const innards = internals(this);
@@ -93,7 +98,7 @@ export default class Carousel extends CarouselConstructor {
     });
 
     const neighbors = createPressedNeighbors(items);
-    const arrangement = useArrangement(this, slot, items);
+    const arrangement = useArrangement(this, slot, items, scrolled);
     const updateFocus = useItemFocus(this, items, arrangement.getStop);
 
     // A layout or a greatest width changes neither which items are shown nor

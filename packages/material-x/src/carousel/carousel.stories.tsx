@@ -18,7 +18,7 @@ import './carousel-link-item.ts';
 import './carousel.ts';
 
 const meta: Meta = {
-  title: 'Carousel',
+  title: 'Containment/Carousel',
 };
 
 export default meta;
