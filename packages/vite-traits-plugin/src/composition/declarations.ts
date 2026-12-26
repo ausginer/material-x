@@ -135,7 +135,10 @@ function triedPaths(target: ExportTarget): readonly string[] {
 type Subpath = Readonly<{ subpath: string; tried: readonly string[] }>;
 
 /** The subpaths of a package that `exports` maps to the file `path`. */
-function subpathsTo(exports: ExportTarget, path: string): readonly Subpath[] {
+export function subpathsTo(
+  exports: ExportTarget,
+  path: string,
+): readonly Subpath[] {
   const entries: ReadonlyArray<readonly [string, ExportTarget]> =
     exports &&
     typeof exports === 'object' &&

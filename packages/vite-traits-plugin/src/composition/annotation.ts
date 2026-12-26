@@ -437,6 +437,7 @@ export async function reachTraits(
         r,
         trait.ctx.id,
         rawSpecifier,
+        trait.origin,
         trait.name,
         site.declarator.start,
       ),

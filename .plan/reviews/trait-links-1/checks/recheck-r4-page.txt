@@ -1,0 +1,74 @@
+# probes/recheck-r4-page.ts.txt, in a page in Chromium, on both starts, on Linux, 2026-12-26.
+# [head] is the plugin of d0cd3b817 and [base] of main. A result is [the component, the trait's own class, instanceof].
+
+## B1 a plugin module in place of dep
+[head] trait in pkg, one version first ["v:1","v:1",true]
+[head] trait in pkg, one version next ["v:1","v:1",true]
+[head] trait in pkg, two versions first ["v2:1","v2:1",true]
+[head] trait in pkg, two versions next ["v2:1","v2:1",true]
+[head] trait in pkg, out of reach first ["v2:1","v2:1",true]
+[head] trait in pkg, out of reach next ["v2:1","v2:1",true]
+[head] trait in the project, nested copy first ["made","made",true]
+[head] trait in the project, nested copy next ["made","made",true]
+[head] a path with a query first ["made","made",true]
+[head] a path with a query next ["made","made",true]
+[head] a path with a query, a plugin that skips the scan first ["v:1","made",true]
+[head] a path with a query, a plugin that skips the scan next ["v:1","made",true]
+## B2 a relative import that a plugin answers by its path
+[head] in the project first ["made","made",true]
+[head] in the project next ["made","made",true]
+[head] in the project, the file exists first ["made","made",true]
+[head] in the project, the file exists next ["made","made",true]
+[head] in pkg, the file exists first ["the file","the file",true]
+[head] in pkg, the file exists next ["the file","the file",true]
+## B3 alias and dedupe, two versions
+[head] dedupe first ["v1:1","v1:1",true]
+[head] dedupe next ["v1:1","v1:1",true]
+[head] alias to a file first ["mine","mine",true]
+[head] alias to a file next ["mine","mine",true]
+[head] alias to a package first ["other","other",true]
+[head] alias to a package next ["other","other",true]
+## B4 path in two versions, and a query
+[head] two versions first ["v2","v2",true]
+[head] two versions next ["v2","v2",true]
+[head] out of reach first ["v2","v2",true]
+[head] out of reach next ["v2","v2",true]
+[head] ?raw first ["raw text","raw text",true]
+[head] ?raw next ["raw text","raw text",true]
+
+# The same with the plugin of main
+
+## B1 a plugin module in place of dep
+[base] trait in pkg, one version first ["made","v:1",true]
+[base] trait in pkg, one version next ["made","v:1",true]
+[base] trait in pkg, two versions first ["made","v2:1",true]
+[base] trait in pkg, two versions next ["made","v2:1",true]
+[base] trait in pkg, out of reach first ["made","v2:1",true]
+[base] trait in pkg, out of reach next ["made","v2:1",true]
+[base] trait in the project, nested copy first ["made","made",true]
+[base] trait in the project, nested copy next ["made","made",true]
+[base] a path with a query first ["made","made",true]
+[base] a path with a query next ["made","made",true]
+[base] a path with a query, a plugin that skips the scan first ["made","made",true]
+[base] a path with a query, a plugin that skips the scan next ["made","made",true]
+## B2 a relative import that a plugin answers by its path
+[base] in the project first ERR 500
+[base] in the project next ERR 500
+[base] in the project, the file exists first ERR 500
+[base] in the project, the file exists next ERR 500
+[base] in pkg, the file exists first ERR 500
+[base] in pkg, the file exists next ERR 500
+## B3 alias and dedupe, two versions
+[base] dedupe first ["v1:1","v1:1",true]
+[base] dedupe next ["v1:1","v1:1",true]
+[base] alias to a file first ["mine","mine",true]
+[base] alias to a file next ["mine","mine",true]
+[base] alias to a package first ["other","other",true]
+[base] alias to a package next ["other","other",true]
+## B4 path in two versions, and a query
+[base] two versions first ["v1","v2",true]
+[base] two versions next ["v1","v2",true]
+[base] out of reach first ERR Module "path" has been externalized for browser compatibility. Cannot access "path.basename" in client code.  See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibil
+[base] out of reach next ERR Module "path" has been externalized for browser compatibility. Cannot access "path.basename" in client code.  See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibil
+[base] ?raw first ["/sub/a.txt","raw text",true]
+[base] ?raw next ["/sub/a.txt","raw text",true]

@@ -1,0 +1,379 @@
+# probes/modules-forms.ts.txt, on Linux, 2026-12-26. Vite 8.4.0-beta.1, rolldown 1.3.2, in Node.
+# [base] is the plugin of c491047ec, [head] of 7be53503c, and [prov] of modules.diff.txt.
+# An application build gives [the component's method, instanceof], and any other run gives [the component's method, the method of the trait's own class, instanceof].
+# A page gives each import of the component and what the module that it names has.
+
+## X1 a plugin of the project gives a virtual module
+[base] null byte, project, app ["virtual",true] | imports 
+[base] null byte project page /sub/named.ts = -, /@id/__x00__t = virtual | entries 
+[base] null byte project runner ["virtual","virtual",true] loads 0
+[base] null byte, pkg, app ["virtual",true] | imports 
+[base] null byte pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__t = virtual | entries 
+[base] null byte pkg runner ["virtual","virtual",true] loads 0
+[base] in place of an installed package, project, app ["virtual",true] | imports 
+[base] in place of an installed package project page /sub/named.ts = -, /@id/__x00__t = virtual | entries 
+[base] in place of an installed package project runner ["the file","the file",true] loads 0
+[base] in place of an installed package, pkg, app ["virtual",true] | imports 
+[base] in place of an installed package pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__t = virtual | entries 
+[base] in place of an installed package pkg runner ["the file","the file",true] loads 0
+[base] an absolute id, project, app ["virtual",true] | imports 
+[base] an absolute id project page /sub/named.ts = -, /__t.js = virtual | entries 
+[base] an absolute id project runner ["virtual","virtual",true] loads 0
+[base] an absolute id, pkg, app ["virtual",true] | imports 
+[base] an absolute id pkg page /node_modules/pkg/index.js?v=<hash> = -, /__t.js = virtual | entries 
+[base] an absolute id pkg runner ["virtual","virtual",true] loads 0
+[base] an absolute id, in place of a package, project, app ["virtual",true] | imports 
+[base] an absolute id, in place of a package project page /sub/named.ts = -, /__t.js = virtual | entries 
+[base] an absolute id, in place of a package project runner ["the file","the file",true] loads 0
+[base] an absolute id, in place of a package, pkg, app ["virtual",true] | imports 
+[base] an absolute id, in place of a package pkg page /node_modules/pkg/index.js?v=<hash> = -, /__t.js = virtual | entries 
+[base] an absolute id, in place of a package pkg runner ["the file","the file",true] loads 0
+[base] an id in node_modules, project, app ["virtual",true] | imports 
+[base] an id in node_modules project page /sub/named.ts = -, /node_modules/virt/t.js = virtual | entries 
+[base] an id in node_modules project runner ["virtual","virtual",true] loads 0
+[base] an id in node_modules, pkg, app ["virtual",true] | imports 
+[base] an id in node_modules pkg page /node_modules/pkg/index.js?v=<hash> = -, /node_modules/virt/t.js = virtual | entries 
+[base] an id in node_modules pkg runner ["virtual","virtual",true] loads 0
+[base] a file with a query, project, app ["virtual",true] | imports 
+[base] a file with a query project page /sub/named.ts = -, /real.js?x = virtual | entries 
+[base] a file with a query project runner ["virtual","virtual",true] loads 0
+[base] a file with a query, pkg, app ["virtual",true] | imports 
+[base] a file with a query pkg page /node_modules/pkg/index.js?v=<hash> = -, /real.js?x = virtual | entries 
+[base] a file with a query pkg runner ["virtual","virtual",true] loads 0
+[base] a file of a package with a query, project, app ["virtual",true] | imports 
+[base] a file of a package with a query project page /sub/named.ts = -, /node_modules/dep/real.js?x = virtual | entries 
+[base] a file of a package with a query project runner ["virtual","virtual",true] loads 0
+[base] a file of a package with a query, pkg, app ["virtual",true] | imports 
+[base] a file of a package with a query pkg page /node_modules/pkg/index.js?v=<hash> = -, /node_modules/dep/real.js?x = virtual | entries 
+[base] a file of a package with a query pkg runner ["virtual","virtual",true] loads 0
+[base] by the importer, project, app ["virtual of the component",true] | imports 
+[base] by the importer project page /sub/named.ts = -, /@id/__x00__by component = virtual of the component | entries 
+[base] by the importer project runner ["virtual of the component","virtual of the trait",true] loads 0
+[base] by the importer, pkg, app ["virtual of the component",true] | imports 
+[base] by the importer pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__by component = virtual of the component | entries 
+[base] by the importer pkg runner ["virtual of the component","virtual of the trait",true] loads 0
+[base] relative, null byte, project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] relative, null byte project page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] relative, null byte project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] relative, null byte, pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] relative, null byte pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] relative, null byte pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] relative, absolute id, project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] relative, absolute id project page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] relative, absolute id project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] relative, absolute id, pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] relative, absolute id pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] relative, absolute id pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+## X2 a package with the name of a built-in
+[base] path, none installed, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, none installed, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, none installed, tsdown, its default platform ["built-in","built-in",true] | imports path
+[base]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, none installed, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, none installed, vite ssr build ["built-in",true] | imports pkg,path
+[base] path none installed runner ["built-in","built-in",true] loads 0
+[base] path none installed runner, noExternal pkg ["built-in","built-in",true] loads 0
+[base] path none installed runner, noExternal true ["built-in","built-in",true] loads 0
+[base] path none installed runner, discovery ["built-in","built-in",true] loads 0
+[base] path, one version, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application ["v",0,true] | imports 
+[base] path, one version, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application ["v",0,true] | imports 
+[base] path, one version, tsdown, its default platform ["built-in","built-in",true] | imports path
+[base]     then in an application ["v",0,true] | imports 
+[base] path, one version, vite app ["v",true] | imports 
+[base] path, one version, vite ssr build ["built-in",true] | imports pkg,path
+[base] path one version runner ["built-in","built-in",true] loads 0
+[base] path one version runner, noExternal pkg ["built-in","built-in",true] loads 0
+[base] path one version runner, noExternal true ["built-in","built-in",true] loads 0
+[base] path one version runner, discovery ["built-in","built-in",true] loads 0
+[base] path, two versions, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application ["v1",0,true] | imports 
+[base] path, two versions, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application ["v1",0,true] | imports 
+[base] path, two versions, tsdown, its default platform ["built-in","built-in",true] | imports path
+[base]     then in an application ["v1",0,true] | imports 
+[base] path, two versions, vite app ["v1",true] | imports 
+[base] path, two versions, vite ssr build ["built-in",true] | imports pkg,path
+[base] path two versions runner ["built-in","built-in",true] loads 0
+[base] path two versions runner, noExternal pkg ["built-in","built-in",true] loads 0
+[base] path two versions runner, noExternal true ["built-in","built-in",true] loads 0
+[base] path two versions runner, discovery ["built-in","built-in",true] loads 0
+[base] path, out of reach, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, out of reach, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, out of reach, tsdown, its default platform ["built-in","built-in",true] | imports path
+[base]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, out of reach, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] path, out of reach, vite ssr build ["built-in",true] | imports pkg,path
+[base] path out of reach runner ["built-in","built-in",true] loads 0
+[base] path out of reach runner, noExternal pkg ["built-in","built-in",true] loads 0
+[base] path out of reach runner, noExternal true ["built-in","built-in",true] loads 0
+[base] path out of reach runner, discovery ["built-in","built-in",true] loads 0
+[base] node:path, two versions, rolldown, pkg bundled ["built-in","built-in",true] | imports node:path
+[base] node:path, two versions, rolldown, pkg external ["built-in","built-in",true] | imports pkg,node:path
+[base] node:path, two versions, tsdown, its default platform ["built-in","built-in",true] | imports node:path
+[base] node:path, two versions, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[base] node:path, two versions, vite ssr build ["built-in",true] | imports pkg,node:path
+[base] node:path two versions runner ["built-in","built-in",true] loads 0
+[base] node:path two versions runner, noExternal pkg ["built-in","built-in",true] loads 0
+[base] node:path two versions runner, noExternal true ["built-in","built-in",true] loads 0
+[base] node:path two versions runner, discovery ["built-in","built-in",true] loads 0
+## X3 the first start of the runner, with include
+[base] one version pkg and dep/named.js request 1 ["v:2",["v"],true,"v:2"]
+[base] one version pkg and dep/named.js request 2 ["v:3",["v"],true,"v:3"]
+[base] two versions pkg and pkg > dep/named.js request 1 ["v1:5",["v"],false,"v2:5"]
+[base] two versions pkg and pkg > dep/named.js request 2 ["v1:5",["v"],false,"v2:5"]
+[base] one version, only pkg pkg request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[base] one version, only pkg pkg request 2 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+
+## X1 a plugin of the project gives a virtual module
+[head] null byte, project, app ["virtual",true] | imports 
+[head] null byte project page /sub/named.ts = -, /@id/__x00__t = virtual | entries 
+[head] null byte project runner ["virtual","virtual",true] loads 0
+[head] null byte, pkg, app ["virtual",true] | imports 
+[head] null byte pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__t = virtual | entries 
+[head] null byte pkg runner ["virtual","virtual",true] loads 0
+[head] in place of an installed package, project, app ["virtual",true] | imports 
+[head] in place of an installed package project page ERR trait-flattener (trait-unresolved): Named reads t, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] in place of an installed package project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] in place of an installed package, pkg, app ["virtual",true] | imports 
+[head] in place of an installed package pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in place of an installed package pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] an absolute id, project, app ["virtual",true] | imports 
+[head] an absolute id project page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "probe/gen/component.ts". Does the file exist?
+[head] an absolute id project runner ["virtual","virtual",true] loads 0
+[head] an absolute id, pkg, app ["virtual",true] | imports 
+[head] an absolute id pkg page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "probe/gen/component.ts". Does the file exist?
+[head] an absolute id pkg runner ["virtual","virtual",true] loads 0
+[head] an absolute id, in place of a package, project, app ["virtual",true] | imports 
+[head] an absolute id, in place of a package project page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "probe/gen/component.ts". Does the file exist?
+[head] an absolute id, in place of a package project runner ["virtual","the file",true] loads 0
+[head] an absolute id, in place of a package, pkg, app ["virtual",true] | imports 
+[head] an absolute id, in place of a package pkg page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "probe/gen/component.ts". Does the file exist?
+[head] an absolute id, in place of a package pkg runner ["virtual","the file",true] loads 0
+[head] an id in node_modules, project, app ["virtual",true] | imports 
+[head] an id in node_modules project page ERR Failed to resolve import "./node_modules/virt/t.js" from "probe/gen/component.ts". Does the file exist?
+[head] an id in node_modules project runner ["virtual","virtual",true] loads 0
+[head] an id in node_modules, pkg, app ["virtual",true] | imports 
+[head] an id in node_modules pkg page ERR Failed to resolve import "./node_modules/virt/t.js" from "probe/gen/component.ts". Does the file exist?
+[head] an id in node_modules pkg runner ["virtual","virtual",true] loads 0
+[head] a file with a query, project, app ["virtual",true] | imports 
+[head] a file with a query project page /sub/named.ts = -, /real.js = the file | entries 
+[head] a file with a query project runner ["the file","virtual",true] loads 0
+[head] a file with a query, pkg, app ["virtual",true] | imports 
+[head] a file with a query pkg page /node_modules/pkg/index.js?v=<hash> = -, /real.js = the file | entries 
+[head] a file with a query pkg runner ["the file","virtual",true] loads 0
+[head] a file of a package with a query, project, app ["virtual",true] | imports 
+[head] a file of a package with a query project page /sub/named.ts = -, /node_modules/dep/real.js?v=<hash> = the file | entries 
+[head] a file of a package with a query project runner ["the file","virtual",true] loads 0
+[head] a file of a package with a query, pkg, app ["virtual",true] | imports 
+[head] a file of a package with a query pkg page /node_modules/pkg/index.js?v=<hash> = -, /node_modules/dep/real.js?v=<hash> = the file | entries 
+[head] a file of a package with a query pkg runner ["the file","virtual",true] loads 0
+[head] by the importer, project, app ["virtual of the component",true] | imports 
+[head] by the importer project page /sub/named.ts = -, /@id/__x00__by component = virtual of the component | entries 
+[head] by the importer project runner ["virtual of the component","virtual of the trait",true] loads 0
+[head] by the importer, pkg, app ["virtual of the component",true] | imports 
+[head] by the importer pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__by component = virtual of the component | entries 
+[head] by the importer pkg runner ["virtual of the component","virtual of the trait",true] loads 0
+[head] relative, null byte, project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] relative, null byte project page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] relative, null byte project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] relative, null byte, pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] relative, null byte pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] relative, null byte pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] relative, absolute id, project, app BUILD FAIL Build failed with 1 error:
+[head] relative, absolute id project page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "probe/gen/component.ts". Does the file exist?
+[head] relative, absolute id project runner ["virtual","virtual",true] loads 0
+[head] relative, absolute id, pkg, app BUILD FAIL Build failed with 1 error:
+[head] relative, absolute id pkg page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "probe/gen/component.ts". Does the file exist?
+[head] relative, absolute id pkg runner ["virtual","virtual",true] loads 0
+## X2 a package with the name of a built-in
+[head] path, none installed, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[head]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, none installed, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[head]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, none installed, tsdown, its default platform ["built-in","built-in",true] | imports path
+[head]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, none installed, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, none installed, vite ssr build ["built-in",true] | imports pkg,path
+[head] path none installed runner ["built-in","built-in",true] loads 0
+[head] path none installed runner, noExternal pkg ["built-in","built-in",true] loads 0
+[head] path none installed runner, noExternal true ["built-in","built-in",true] loads 0
+[head] path none installed runner, discovery ["built-in","built-in",true] loads 0
+[head] path, one version, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[head]     then in an application ["v",0,true] | imports 
+[head] path, one version, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[head]     then in an application ["v",0,true] | imports 
+[head] path, one version, tsdown, its default platform ["built-in","built-in",true] | imports path
+[head]     then in an application ["v",0,true] | imports 
+[head] path, one version, vite app ["v",true] | imports 
+[head] path, one version, vite ssr build ["built-in",true] | imports pkg,path
+[head] path one version runner ["built-in","built-in",true] loads 0
+[head] path one version runner, noExternal pkg ["built-in","built-in",true] loads 0
+[head] path one version runner, noExternal true ["built-in","built-in",true] loads 0
+[head] path one version runner, discovery ["built-in","built-in",true] loads 0
+[head] path, two versions, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[head]     then in an application ["v1",0,true] | imports 
+[head] path, two versions, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[head]     then in an application ["v1",0,true] | imports 
+[head] path, two versions, tsdown, its default platform ["built-in","built-in",true] | imports path
+[head]     then in an application ["v1",0,true] | imports 
+[head] path, two versions, vite app ["v2",true] | imports 
+[head] path, two versions, vite ssr build ["built-in",true] | imports pkg,path
+[head] path two versions runner ["v2","built-in",true] loads 0
+[head] path two versions runner, noExternal pkg ["v2","built-in",true] loads 0
+[head] path two versions runner, noExternal true ["v2","built-in",true] loads 0
+[head] path two versions runner, discovery ["v2","built-in",true] loads 0
+[head] path, out of reach, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[head]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, out of reach, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[head]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, out of reach, tsdown, its default platform ["built-in","built-in",true] | imports path
+[head]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] path, out of reach, vite app ["v2",true] | imports 
+[head] path, out of reach, vite ssr build ["built-in",true] | imports pkg,path
+[head] path out of reach runner ["v2","built-in",true] loads 0
+[head] path out of reach runner, noExternal pkg ["v2","built-in",true] loads 0
+[head] path out of reach runner, noExternal true ["v2","built-in",true] loads 0
+[head] path out of reach runner, discovery ["v2","built-in",true] loads 0
+[head] node:path, two versions, rolldown, pkg bundled ["built-in","built-in",true] | imports node:path
+[head] node:path, two versions, rolldown, pkg external ["built-in","built-in",true] | imports pkg,node:path
+[head] node:path, two versions, tsdown, its default platform ["built-in","built-in",true] | imports node:path
+[head] node:path, two versions, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[head] node:path, two versions, vite ssr build ["built-in",true] | imports pkg,node:path
+[head] node:path two versions runner ["built-in","built-in",true] loads 0
+[head] node:path two versions runner, noExternal pkg ["built-in","built-in",true] loads 0
+[head] node:path two versions runner, noExternal true ["built-in","built-in",true] loads 0
+[head] node:path two versions runner, discovery ["built-in","built-in",true] loads 0
+## X3 the first start of the runner, with include
+[head] one version pkg and dep/named.js request 1 ["v:2",["v"],true,"v:2"]
+[head] one version pkg and dep/named.js request 2 ["v:3",["v"],true,"v:3"]
+[head] two versions pkg and pkg > dep/named.js request 1 ["v2:5",["v"],true,"v2:5"]
+[head] two versions pkg and pkg > dep/named.js request 2 ["v2:6",["v"],true,"v2:6"]
+[head] one version, only pkg pkg request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[head] one version, only pkg pkg request 2 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+
+## X1 a plugin of the project gives a virtual module
+[prov] null byte, project, app ["virtual",true] | imports 
+[prov] null byte project page /sub/named.ts = -, /@id/__x00__t = virtual | entries 
+[prov] null byte project runner ["virtual","virtual",true] loads 0
+[prov] null byte, pkg, app ["virtual",true] | imports 
+[prov] null byte pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__t = virtual | entries 
+[prov] null byte pkg runner ["virtual","virtual",true] loads 0
+[prov] in place of an installed package, project, app ["virtual",true] | imports 
+[prov] in place of an installed package project page /sub/named.ts = -, /@id/__x00__t = virtual | entries 
+[prov] in place of an installed package project runner ["the file","the file",true] loads 0
+[prov] in place of an installed package, pkg, app ["virtual",true] | imports 
+[prov] in place of an installed package pkg page /node_modules/pkg/index.js?v=<hash> = -, /@id/__x00__t = virtual | entries 
+[prov] in place of an installed package pkg runner ["the file","the file",true] loads 0
+[prov] an absolute id, project, app ["virtual",true] | imports 
+[prov] an absolute id project page /sub/named.ts = -, /__t.js = virtual | entries 
+[prov] an absolute id project runner ["virtual","virtual",true] loads 0
+[prov] an absolute id, pkg, app ["virtual",true] | imports 
+[prov] an absolute id pkg page /node_modules/pkg/index.js?v=<hash> = -, /__t.js = virtual | entries 
+[prov] an absolute id pkg runner ["virtual","virtual",true] loads 0
+[prov] an absolute id, in place of a package, project, app ["virtual",true] | imports 
+[prov] an absolute id, in place of a package project page /sub/named.ts = -, /__t.js = virtual | entries 
+[prov] an absolute id, in place of a package project runner ["the file","the file",true] loads 0
+[prov] an absolute id, in place of a package, pkg, app ["virtual",true] | imports 
+[prov] an absolute id, in place of a package pkg page /node_modules/pkg/index.js?v=<hash> = -, /__t.js = virtual | entries 
+[prov] an absolute id, in place of a package pkg runner ["the file","the file",true] loads 0
+[prov] an id in node_modules, project, app ["virtual",true] | imports 
+[prov] an id in node_modules project page /sub/named.ts = -, /node_modules/virt/t.js = virtual | entries 
+[prov] an id in node_modules project runner ["virtual","virtual",true] loads 0
+[prov] an id in node_modules, pkg, app ["virtual",true] | imports 
+[prov] an id in node_modules pkg page /node_modules/pkg/index.js?v=<hash> = -, /node_modules/virt/t.js = virtual | entries 
+[prov] an id in node_modules pkg runner ["virtual","virtual",true] loads 0
+[prov] a file with a query, project, app ["virtual",true] | imports 
+[prov] a file with a query project page /sub/named.ts = -, /real.js?x = virtual | entries 
+[prov] a file with a query project runner ["virtual","virtual",true] loads 0
+[prov] a file with a query, pkg, app ["virtual",true] | imports 
+[prov] a file with a query pkg page /node_modules/pkg/index.js?v=<hash> = -, /real.js?x = virtual | entries 
+[prov] a file with a query pkg runner ["virtual","virtual",true] loads 0
+[prov] a file of a package with a query, project, app ["virtual",true] | imports 
+[prov] a file of a package with a query project page /sub/named.ts = -, /node_modules/dep/real.js?x = virtual | entries 
+[prov] a file of a package with a query project runner ["virtual","virtual",true] loads 0
+[prov] a file of a package with a query, pkg, app ["virtual",true] | imports 
+[prov] a file of a package with a query pkg page /node_modules/pkg/index.js?v=<hash> = -, /node_modules/dep/real.js?x = virtual | entries 
+[prov] a file of a package with a query pkg runner ["virtual","virtual",true] loads 0
+[prov] by the importer, project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] by the importer project page ERR trait-flattener (trait-unresolved): Named reads t, imported from virtual:t, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[prov] by the importer project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from virtual:t, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[prov] by the importer, pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] by the importer pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from virtual:t, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[prov] by the importer pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from virtual:t, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[prov] relative, null byte, project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] relative, null byte project page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[prov] relative, null byte project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[prov] relative, null byte, pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] relative, null byte pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[prov] relative, null byte pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[prov] relative, absolute id, project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] relative, absolute id project page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[prov] relative, absolute id project runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[prov] relative, absolute id, pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] relative, absolute id pkg page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[prov] relative, absolute id pkg runner ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+## X2 a package with the name of a built-in
+[prov] path, none installed, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[prov]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[prov] path, none installed, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[prov]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[prov] path, none installed, tsdown, its default platform ["built-in","built-in",true] | imports path
+[prov]     then in an application RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[prov] path, none installed, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[prov] path, none installed, vite ssr build ["built-in",true] | imports pkg,path
+[prov] path none installed runner ["built-in","built-in",true] loads 0
+[prov] path none installed runner, noExternal pkg ["built-in","built-in",true] loads 0
+[prov] path none installed runner, noExternal true ["built-in","built-in",true] loads 0
+[prov] path none installed runner, discovery ["built-in","built-in",true] loads 0
+[prov] path, one version, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[prov]     then in an application ["v",0,true] | imports 
+[prov] path, one version, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[prov]     then in an application ["v",0,true] | imports 
+[prov] path, one version, tsdown, its default platform ["built-in","built-in",true] | imports path
+[prov]     then in an application ["v",0,true] | imports 
+[prov] path, one version, vite app ["v",true] | imports 
+[prov] path, one version, vite ssr build ["built-in",true] | imports pkg,path
+[prov] path one version runner ["built-in","built-in",true] loads 0
+[prov] path one version runner, noExternal pkg ["built-in","built-in",true] loads 0
+[prov] path one version runner, noExternal true ["built-in","built-in",true] loads 0
+[prov] path one version runner, discovery ["built-in","built-in",true] loads 0
+[prov] path, two versions, rolldown, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] path, two versions, rolldown, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] path, two versions, tsdown, its default platform BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] path, two versions, vite app ["v2",true] | imports 
+[prov] path, two versions, vite ssr build ["built-in",true] | imports pkg,path
+[prov] path two versions runner ["built-in","built-in",true] loads 0
+[prov] path two versions runner, noExternal pkg ["built-in","built-in",true] loads 0
+[prov] path two versions runner, noExternal true ["built-in","built-in",true] loads 0
+[prov] path two versions runner, discovery ["built-in","built-in",true] loads 0
+[prov] path, out of reach, rolldown, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] path, out of reach, rolldown, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] path, out of reach, tsdown, its default platform BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[prov] path, out of reach, vite app ["v2",true] | imports 
+[prov] path, out of reach, vite ssr build ["built-in",true] | imports pkg,path
+[prov] path out of reach runner ["built-in","built-in",true] loads 0
+[prov] path out of reach runner, noExternal pkg ["built-in","built-in",true] loads 0
+[prov] path out of reach runner, noExternal true ["built-in","built-in",true] loads 0
+[prov] path out of reach runner, discovery ["built-in","built-in",true] loads 0
+[prov] node:path, two versions, rolldown, pkg bundled ["built-in","built-in",true] | imports node:path
+[prov] node:path, two versions, rolldown, pkg external ["built-in","built-in",true] | imports pkg,node:path
+[prov] node:path, two versions, tsdown, its default platform ["built-in","built-in",true] | imports node:path
+[prov] node:path, two versions, vite app RUN FAIL TypeError: (0 , import___vite_browser_external.basename) is not a function | imports 
+[prov] node:path, two versions, vite ssr build ["built-in",true] | imports pkg,node:path
+[prov] node:path two versions runner ["built-in","built-in",true] loads 0
+[prov] node:path two versions runner, noExternal pkg ["built-in","built-in",true] loads 0
+[prov] node:path two versions runner, noExternal true ["built-in","built-in",true] loads 0
+[prov] node:path two versions runner, discovery ["built-in","built-in",true] loads 0
+## X3 the first start of the runner, with include
+[prov] one version pkg and dep/named.js request 1 ["v:2",["v"],true,"v:2"]
+[prov] one version pkg and dep/named.js request 2 ["v:3",["v"],true,"v:3"]
+[prov] two versions pkg and pkg > dep/named.js request 1 ["v2:5",["v"],true,"v2:5"]
+[prov] two versions pkg and pkg > dep/named.js request 2 ["v2:6",["v"],true,"v2:6"]
+[prov] one version, only pkg pkg request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[prov] one version, only pkg pkg request 2 ERR There is a new version of the pre-bundle for "<dir>/node_mod

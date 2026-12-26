@@ -1,0 +1,148 @@
+# One change of packages/vite-traits-plugin/src at d0cd3b817 at a time, and the plugin's whole suite of 1143 rows, in Node on Linux, 2026-12-26.
+# Those that start with his_ are the 24 of the implementer's mutations-r4.txt, made again. The others are the reviewer's.
+# Up to two of the failing rows are named. Four suites ran at once: the row about a type check, in his_ids_not_compared, failed for that and not for the change.
+
+his_ids_not_compared | 7 failed
+    src/plugin.ts: "ownId === otherId &&" -> ""
+      the declarations of a trait with private members > should typecheck a component that composes both traits and declares its own #x
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved in Vite's application build, for another module for the component
+his_file_not_on_disk | 3 failed
+    src/plugin.ts: "await access(file);" -> ""
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved in Vite's application build, for a relative import of no file
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved on the dev server, for a relative import of no file
+his_query_not_seen | 5 failed
+    src/plugin.ts: "isAbsolute(id) && queryOf(id) === queryOf(specifier)" -> "isAbsolute(id)"
+      a module that a plugin of the project makes for a trait (#1003) > should be the component's on the dev server, for a path in node_modules with a query
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved in Vite's application build, for another query of one file for the component
+his_no_scan | 3 failed
+    src/plugin.ts: "= { scan: true };" -> "= { scan: false };"
+      a module that a trait of a package reads (#1003) > should be served from its own file, as pkg's import of it is, when the optimizer excludes pkg
+      an import that gives a trait no file (#1003) > should not be served as the project's package, nor registered, where the browser field leaves it out
+his_node_not_compared | 1 failed
+    src/plugin.ts: "(!isOnServer ||" -> "(true ||"
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved in the module runner when Node has another version of the package in its place
+his_empty_modules_differ | 1 failed
+    src/plugin.ts: "id?.replace(BROWSER_EXTERNAL, '')" -> "id"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the empty module of a page when pkg's browser field leaves out the built-in
+his_relative_of_nothing | 1 failed
+    src/plugin.ts: "(ownId !== undefined || !candidate.startsWith('.')) &&" -> ""
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved for a relative import that gives nothing
+his_external_relative | 1 failed
+    src/composition/trait-class.ts: "(loader.isExternal(writer) || loader.isServerLoaded(writer))" -> "loader.isServerLoaded(writer)"
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved for a relative import of a package that the library leaves external
+his_server_relative | 1 failed
+    src/composition/trait-class.ts: "(loader.isExternal(writer) || loader.isServerLoaded(writer))" -> "loader.isExternal(writer)"
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved for a relative import of a package in the module runner
+his_relative_as_written | 4 failed
+    src/composition/trait-class.ts: "? pathSpecifier(r, join(dirname(writer), specifier))" -> "? specifier"
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved in Vite's application build, for a relative import of no file
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved on the dev server, for a relative import of no file
+his_hash_kept | 2 failed
+    src/composition/trait-class.ts: "if (own?.dir !== other?.dir) {" -> "if (false) {"
+      an import that gives a trait no file (#1003) > should fail with trait-unresolved for a name of the imports of a package that the library bundles
+      an import that gives a trait no file (#1003) > should fail with trait-unresolved for a name of the imports of a package that the library leaves external
+his_builtin_is_package_installed | 8 failed
+    src/plugin.ts: "    if (isRuntimeBuiltin(context, specifier)) {\n      return null;\n    }\n    resolvers" -> "    resolvers"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in Vite's build for a server, when the project has its own version
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in Vite's build for a server, when the project can't reach it
+his_builtin_is_package_located | 2 failed
+    src/plugin.ts: "if (isServed(context) && isRuntimeBuiltin(context, specifier)) {" -> "if (false) {"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in the module runner with the optimizer's discovery, when the project has its own version
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in the module runner with the optimizer's discovery, when the project can't reach it
+his_no_builtin_anywhere | 8 failed
+    src/plugin.ts: "environment?.config.resolve.builtins.some(" -> "[].some("
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in Vite's build for a server, when the project has its own version
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in Vite's build for a server, when the project can't reach it
+his_builtin_everywhere | 7 failed
+    src/plugin.ts: "new ResolverFactory({ conditionNames: [platform, 'import'] })," -> "new ResolverFactory({ conditionNames: [platform, 'import'], builtinModules: true }),"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should fail with trait-unresolved in a library of rolldown that bundles pkg, when the project has its own version
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should fail with trait-unresolved in a library of rolldown that bundles pkg, when the project can't reach it
+his_node_builtins | 1 failed
+    src/plugin.ts: "environment?.config.resolve.builtins.some(" -> "(environment?.config.consumer === \"server\" ? [/^(?:node:)?path$/u] : []).some("
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be of pkg's version in an environment of a server that has no built-ins
+his_no_pattern | 2 failed
+    src/plugin.ts: "isServerLoaded(id) ||\n                Object" -> "false ||\n                Object"
+      a component in Vite's module runner (#1003) > should share the one instance of a module that only a pattern of exports gives, for pkg's trait in its list
+      a component in Vite's module runner (#1003) > should share the one instance of a module that only a pattern of exports gives, for a trait of dep in a list that pkg's list spreads
+his_pattern_everywhere | 3 failed
+    src/plugin.ts: "isServerLoaded(id) ||\n                Object" -> "true ||\n                Object"
+      an installed package that a build with tsdown leaves external (#995) > should not be said to give a listed trait's module by no specifier when a pattern of exports does
+      an installed package that a build with rolldown leaves external (#995) > should not be said to give a listed trait's module by no specifier when a pattern of exports does
+his_file_not_compared_same | 1 failed
+    src/plugin.ts: "own.file === other.file &&" -> ""
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should fail with trait-unresolved in a library when the project has one and pkg, which is linked, doesn't reach it
+his_without_plugins | 5 failed
+    src/plugin.ts: "const id = await servedId(context.environment, specifier, importer);" -> "const id = await resolveBundled!(context.environment, specifier, importer);"
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved on the dev server, for another module for the component
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved on the dev server, for another query of one file for the component
+his_builtin_is_package_given | 6 failed
+    src/plugin.ts: "        if (isRuntimeBuiltin(context, specifier)) {\n          return { id: specifier };" -> "        if (false) {\n          return { id: specifier };"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in the module runner with the default configuration, when the project has its own version
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in the module runner with noExternal for pkg, when the project has its own version
+his_made_refused | 31 failed
+    src/composition/trait-class.ts: "return (await loader.givesSame(candidate, consumerId, specifier, writer))" -> "return (await Promise.resolve(false))"
+      an import that gives a trait no file (#1003) > should give the component the built-in that a trait of a package that the library bundles reads
+      a module that a plugin of the project makes for a trait (#1003) > should be the component's in Vite's application build, for a path in node_modules with a query
+his_external_name_refused | 66 failed
+    src/plugin.ts: "return file === id && isOut === external.has(id);" -> "return file === id && !isOut && !external.has(id);"
+      2 | import type { Again } from 'published/lists.js';
+      3 | class Base {}
+      4 | const B: Composed<typeof Base, Again> = compose(Base);
+      |       ^
+      5 | expor
+      an installed package that a build with tsdown leaves external (#995) > should be imported by its name for a trait of a list in the trait's module
+      an installed package that a build with tsdown leaves external (#995) > should be imported by its name for a trait of a list in another module
+his_candidate_not_compared | 127 failed
+    src/composition/trait-class.ts: "if (candidate && (await loader.gives(candidate, id, consumerId))) {" -> "if (candidate) {"
+      ❯ onRollupLog ../../node_modules/vite/dist/node/chunks/node.js:35270:7
+      ❯ onLog ../../node_modules/vite/dist/node/chunks/node.js:35030:4
+      ❯ ../../node_modules/rolldown/dist/shared/create-bundler-option-3Cr4j1yj.mjs:46:26
+      ❯ logger ../../node_modules/rolldown/dist/shared/create-bundler-op
+      a trait of dep that pkg's list names (#1003) > should be of the version that pkg gets, in its one instance, with Vite's library build when the project has no dep
+      a trait of dep that pkg's list names (#1003) > should be of the version that pkg gets, in its one instance, with Vite's application build when the project has no dep
+copy_asked_again | none failed
+    src/plugin.ts: "if (!id || bundled.has(id)) {\n        return id;" -> "if (!id) {\n        return id;"
+external_has_no_file | 73 failed
+    src/plugin.ts: "file: installed(specifier, importer),\n            isOut: true," -> "file: null,\n            isOut: true,"
+      ❯ tsdown tests/external.node.test.ts:96:5
+      ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/73]⎯
+      FAIL  |node| tests/external.node.test.ts:316 > an installed package that a build with tsdown leaves external (#995) > should be imported by its name for a trait of a list in another modu
+      an installed package that a build with tsdown leaves external (#995) > should be imported by its name for a trait of a list in the trait's module
+      an installed package that a build with tsdown leaves external (#995) > should be imported by its name for a trait of a list in another modu
+empty_module_one_id | 1 failed
+    src/plugin.ts: "/^__vite-browser-external.*$/u" -> "/^__vite-browser-external$/u"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the empty module of a page when pkg's browser field leaves out the built-in
+out_not_compared | 2 failed
+    src/plugin.ts: "return file === id && isOut === external.has(id);" -> "return file === id;"
+      a package that a build leaves external in part (#995) > should fail with trait-unresolved for a listed trait whose module the build doesn't leave out
+      a specifier that pkg writes (#1003) > should not take the component out of the build for a module that the build bundles
+id_need_not_be_path | 1 failed
+    src/plugin.ts: "isAbsolute(id) && queryOf(id) === queryOf(specifier)" -> "queryOf(id) === queryOf(specifier)"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the empty module of a page when pkg's browser field leaves out the built-in
+any_query_is_made | 1 failed
+    src/plugin.ts: "isAbsolute(id) && queryOf(id) === queryOf(specifier)" -> "isAbsolute(id) && !queryOf(id)"
+      an import with a query (#1003) > should give the component the text that pkg gets in Vite's application build
+builtin_strings_only | none failed
+    src/plugin.ts: ": builtin.test(specifier)," -> ": false,"
+builtin_patterns_only | 8 failed
+    src/plugin.ts: "? builtin === specifier" -> "? false"
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in Vite's build for a server, when the project has its own version
+      a package with the name of a built-in that a trait of pkg reads (#1003) > should be the built-in in Vite's build for a server, when the project can't reach it
+relative_never_refused | 2 failed
+    src/composition/trait-class.ts: "(loader.isExternal(writer) || loader.isServerLoaded(writer))" -> "false"
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved for a relative import of a package that the library leaves external
+      a module that a plugin of the project makes for a trait (#1003) > should fail with trait-unresolved for a relative import of a package in the module runner
+relative_always_refused | 1 failed
+    src/composition/trait-class.ts: "(loader.isExternal(writer) || loader.isServerLoaded(writer))" -> "true"
+      a module that a plugin of the project makes for a trait (#1003) > should be reached by the component's own relative import when that gives it
+hash_never_kept | 1 failed
+    src/composition/trait-class.ts: "if (own?.dir !== other?.dir) {" -> "if (true) {"
+      an import that gives a trait no file (#1003) > should be kept by a component of the trait's own package for a name of its imports
+located_is_enough | 13 failed
+    src/composition/trait-class.ts: "const id = await r.loader.fileOf(specifier, writer);" -> "const id = await r.loader.resolve(specifier, writer);"
+      a module that a plugin of the project makes for a trait (#1003) > should be the component's in Vite's application build, for a file's path with a query
+      a module that a plugin of the project makes for a trait (#1003) > should be the component's in Vite's application build, for a path in node_modules with a query
+installed_compared_everywhere | none failed
+    src/plugin.ts: "(!isOnServer ||\n          installed" -> "(false ||\n          installed"
+browser_first | none failed
+    src/plugin.ts: "['node', 'browser'].map(" -> "['browser', 'node'].map("
