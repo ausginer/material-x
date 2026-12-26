@@ -2,6 +2,7 @@ import { setAttribute } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
+import { hasSlottedContent } from '../../core/utils/hasSlottedContent.ts';
 import { useARIAReferences } from '../../core/utils/useARIAReferences.ts';
 import type { SliderLike } from '../slider-like.ts';
 
@@ -22,8 +23,8 @@ const UNMIRRORED_ARIA: readonly string[] = [
  * Names and describes `input` by the host, and gives it the host's
  * `valuetext` while the host has no `aria-valuetext`.
  *
- * The name's sources, in order, are the host's `aria-labelledby`, the elements
- * assigned to `labelSlot`, the host's `aria-label`, which `useARIA` mirrors, and
+ * The name's sources, in order, are the host's `aria-labelledby`, the content
+ * that reaches `labelSlot`, the host's `aria-label`, which `useARIA` mirrors, and
  * the host's `<label>`s. `label`, the slot's container, names the input.
  */
 export function useSliderARIA(
@@ -51,7 +52,7 @@ export function useSliderARIA(
   });
 
   const resolveReferences = useARIAReferences(host, [input], [input], () => {
-    if (labelSlot.assignedElements().length > 0) {
+    if (hasSlottedContent(labelSlot)) {
       return [label];
     }
 
