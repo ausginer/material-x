@@ -1,3 +1,4 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   internals,
   use,
@@ -7,23 +8,23 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 
 /** The elements of the FAB menu's shadow tree that open and close. */
 export type OpenPart = Readonly<{
-  /** The FAB, which opens the popover. */
+  /** The FAB, which opens the popover and closes it. */
   fab: HTMLElement;
+  /** The close icon in the FAB. */
+  glyph: Element;
   /** The `manual` popover around `popover`. */
   layer: HTMLElement;
-  /** The `auto` popover that holds the close button and the items. */
+  /** The `auto` popover that holds the FAB and the items. */
   popover: HTMLElement;
-  /** The button that takes the FAB's place while the popover is open. */
-  close: HTMLElement;
   /** The scroll container of the items. */
   list: HTMLElement;
 }>;
 
 /**
- * Opens the FAB menu's popover from its FAB and closes it from its close
- * button, moves focus between the two buttons, and keeps the custom state
- * `open` and the FAB's expanded state. Each opening scrolls the items to their
- * end, which is next to the FAB.
+ * Opens and closes the FAB menu's popover from its FAB, and keeps the custom
+ * state `open` and what the FAB has of it: its expanded state, and `tonal`,
+ * which only a closed FAB takes from the host. Each opening scrolls the items to
+ * their end, which is next to the FAB.
  *
  * An `auto` popover leaves the top layer when it closes, before its closing is
  * drawn. So the layer around it stays shown until the motion has ended, and
@@ -32,25 +33,38 @@ export type OpenPart = Readonly<{
  */
 export function useOpenPart(
   host: ControlledElement,
-  { fab, layer, popover, close, list }: OpenPart,
+  { fab, glyph, layer, popover, list }: OpenPart,
 ): void {
   const innards = internals(host);
+
+  const isPopoverOpen = () => popover.matches(':popover-open');
+  const isLayerShown = () => layer.matches(':popover-open');
+
+  // Without `tonal`, the FAB has the colors of the close button.
+  const reflectTonal = () => {
+    fab.toggleAttribute(
+      'tonal',
+      host.hasAttribute('tonal') && !innards.states.has('open'),
+    );
+  };
 
   const reflectOpen = (isOpen: boolean) => {
     toggleState(innards, 'open', isOpen);
     fab.setAttribute('aria-expanded', String(isOpen));
-    // The closing popover is still drawn, and takes no press and no focus.
-    popover.inert = !isOpen;
+    // The closing items are still drawn, and take no press and no focus.
+    list.inert = !isOpen;
+    reflectTonal();
   };
 
-  const isLayerShown = () => layer.matches(':popover-open');
-
-  // The close button's motion is the last to end. The read computes the style,
-  // so the list has the transitions that the close has just started. A new
-  // opening cancels them, which settles their promises too.
+  // The close icon turns for as long as the FAB moves, and the list stays
+  // visible until its last item has faded, which is longer under reduced motion.
+  // The read computes the style, so it has the transitions that the close has
+  // just started. A new opening cancels them, which settles their promises too.
   const hideLayerAfterMotion = async () => {
     await Promise.allSettled(
-      close.getAnimations().map(async ({ finished }) => await finished),
+      [glyph, list]
+        .flatMap((element) => element.getAnimations())
+        .map(async ({ finished }) => await finished),
     );
 
     // A layer that has left the document is hidden and can't be hidden again.
@@ -59,42 +73,61 @@ export function useOpenPart(
     }
   };
 
-  // Each close runs it, whether by `Escape`, a press outside or the FAB menu,
-  // and before the popover's own return of focus. So the state is off, and the
-  // FAB can take focus, when focus returns to it.
-  popover.addEventListener('beforetoggle', ({ newState }) => {
-    const isOpen = newState === 'open';
-    // Read before the popover is inert.
-    const hasFocus = popover.matches(':focus-within');
+  const close = () => {
+    // Read before the list is inert.
+    const hasFocus = list.matches(':focus-within');
 
-    reflectOpen(isOpen);
+    reflectOpen(false);
 
-    if (isOpen) {
-      return;
-    }
-
-    // The popover's own return isn't enough. It returns focus to the element
-    // that had it before, and a press gives the FAB none in WebKit.
+    // The popover's own return isn't enough, because it returns focus to the
+    // element that had it before the opening.
     if (hasFocus) {
       fab.focus({ preventScroll: true });
     }
 
     void hideLayerAfterMotion();
+  };
+
+  // Each close that the browser reports runs it, whether by `Escape`, a press
+  // outside or the FAB menu, and before the popover's own return of focus. So
+  // the state is off when focus returns to the FAB.
+  popover.addEventListener('beforetoggle', ({ newState }) => {
+    if (newState === 'closed') {
+      close();
+    }
   });
+
+  // WebKit fires no event when it closes the popover for a dialog that opens.
+  // The styles start an animation on a closed popover whose layer is shown.
+  popover.addEventListener('animationstart', () => {
+    if (innards.states.has('open') && !isPopoverOpen()) {
+      close();
+    }
+  });
+
+  useAttributes(host, { tonal: reflectTonal });
 
   use(host, {
     // The browser closes a popover that leaves the document and fires no
     // `beforetoggle`. `moveBefore()` may leave it open.
     disconnected() {
-      reflectOpen(popover.matches(':popover-open'));
+      reflectOpen(isPopoverOpen());
     },
   });
 
   fab.addEventListener('click', () => {
+    if (isPopoverOpen()) {
+      popover.hidePopover();
+      return;
+    }
+
     // A popover that is out of the document can't be shown.
     if (!host.isConnected) {
       return;
     }
+
+    // A press gives a button no focus in Safari.
+    fab.focus({ preventScroll: true });
 
     // An opening during closing finds the layer shown.
     if (!isLayerShown()) {
@@ -102,12 +135,13 @@ export function useOpenPart(
     }
 
     popover.showPopover();
+    // In WebKit, an element whose ancestor enters the top layer has no earlier
+    // style. The read gives it the closed FAB's, which the opening starts from.
+    // It comes after both popovers, because WebKit drops the scroll position of
+    // a list that enters the top layer after a read.
+    getComputedStyle(fab).getPropertyValue('opacity');
+    reflectOpen(true);
     // A scroll position can outlive the close.
     list.scrollTop = list.scrollHeight;
-    close.focus();
-  });
-
-  close.addEventListener('click', () => {
-    popover.hidePopover();
   });
 }

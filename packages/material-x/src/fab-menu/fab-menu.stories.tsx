@@ -15,7 +15,7 @@ import './fab-menu.ts';
 import type { FABColor, FABSize } from './fab-menu.ts';
 
 const meta: Meta = {
-  title: 'FAB / Menu',
+  title: 'Actions/FAB/Menu',
   parameters: {
     layout: 'fullscreen',
     // A frame of its own, because the stories place the FAB in the window.
@@ -142,8 +142,8 @@ function Playground({
  * has a bar of the page above it. In both places it opens and closes whole,
  * above everything.
  *
- * With six items in a short window, the items scroll behind the close button,
- * and each opening starts at the items next to it.
+ * With six items in a short window, the items scroll behind the FAB, and each
+ * opening starts at the items next to it.
  */
 export const Default: StoryObj<PlaygroundArgs> = {
   args: {

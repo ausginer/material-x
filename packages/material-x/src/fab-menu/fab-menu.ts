@@ -8,11 +8,7 @@ import {
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
-import { useRipple } from '../core/animations/ripple/ripple.ts';
-import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
-import '../core/styles/elevation/elevation.runtime.ts';
-import focusStyles from '../core/styles/focus/focus.css.ts' with { type: 'css' };
+import { switchState } from '@ydinjs/core/utils/DOM.js';
 import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCloseOnItemClick } from '../core/utils/useCloseOnItemClick.ts';
 import { useCloseOnTab } from '../core/utils/useCloseOnTab.ts';
@@ -21,6 +17,7 @@ import '../fab/fab.ts';
 import FABMenuItem from './fab-menu-item.ts';
 import type { FABMenuLike, FABMenuLikeProps } from './fab-menu-like.ts';
 import template from './fab-menu.tpl.html' with { type: 'html' };
+import { useItemClickFocus } from './hooks/useItemClickFocus.ts';
 import { useOpenPart } from './hooks/useOpenPart.ts';
 import { useRevealedFocus } from './hooks/useRevealedFocus.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -42,8 +39,8 @@ const FABMenuConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * **Opening.** A press on the FAB, `Enter` and `Space` open the FAB menu: a
- * close button takes the FAB's place, with the items above it. No attribute,
+ * **Opening.** A press on the FAB, `Enter` and `Space` open the FAB menu: the
+ * FAB turns into the close button, with the items above it. No attribute,
  * property, method or event of the element opens or closes it.
  *
  * ```html
@@ -62,23 +59,25 @@ const FABMenuConstructor: Composed<
  *
  * **Placement.** Place the element where you would place a FAB, usually at the
  * window's bottom trailing corner. The open FAB menu is in the top layer, so no
- * ancestor clips it. The items are always above the close button. Where the
- * window is too short for them, they scroll behind the close button, and the FAB
- * menu opens at the items next to it.
+ * ancestor clips it. The items are always above the FAB, with their trailing
+ * edges on the FAB's, so they need room above it and on its leading side. Where
+ * the window is too short for them, they scroll behind the FAB, and the FAB menu
+ * opens at the items next to it. A label that is too long for the window goes on
+ * to more lines.
  *
- * **Keyboard and focus.** Opening focuses the close button. `Tab` then moves
+ * **Keyboard and focus.** Opening keeps focus on the FAB. `Tab` then moves
  * through the items from the top, and `Enter` and `Space` activate the focused
- * one. The arrow keys move no focus. `focus()` focuses the FAB while the FAB
- * menu is closed, and the close button while it is open.
+ * one. The arrow keys move no focus. `focus()` focuses the FAB, open or closed.
  *
- * **Closing.** The close button, `Escape`, a press outside, `Tab` out of the FAB
- * menu and an item's `click` close it, and focus that was in it returns to the
- * FAB. A `click` that a listener cancels, or stops before it reaches the FAB
- * menu, leaves it open.
+ * **Closing.** A press on the FAB, `Escape`, a press outside, `Tab` out of the
+ * FAB menu and an item's `click` close it, and focus that was in an item returns
+ * to the FAB. A `click` that a listener cancels, or stops before it reaches the
+ * FAB menu, leaves it open. An item's `click` listener can open a modal dialog,
+ * and focus returns to the FAB when the dialog closes.
  *
  * **Name.** Give the FAB menu a name with `aria-label` or `aria-labelledby` that
- * describes its actions. The FAB and the close button both have it, and both
- * have the element's `aria-describedby` or the text of a tooltip around it.
+ * describes its actions. The FAB has it, open and closed, and has the element's
+ * `aria-describedby` or the text of a tooltip around it.
  *
  * @tag mx-fab-menu
  *
@@ -86,21 +85,22 @@ const FABMenuConstructor: Composed<
  *
  * @attr {"regular"|"medium"|"large"} size - The FAB's size. Without the
  * attribute, `regular`.
- * @attr {"tertiary"|"primary"|"secondary"} color - The color of the FAB, the
- * close button and the items. Without the attribute, `tertiary`.
- * @attr {boolean} tonal - Gives the FAB its tonal style. The close button and
- * the items don't change.
+ * @attr {"tertiary"|"primary"|"secondary"} color - The color of the FAB
+ * and the items. Without the attribute, `tertiary`.
+ * @attr {boolean} tonal - Gives the closed FAB its tonal style. The open FAB
+ * and the items don't change.
  *
  * @slot - The `mx-fab-menu-item` elements.
- * @slot icon - The FAB's icon.
+ * @slot icon - The FAB's icon. While the FAB menu is open, a close icon is in its
+ * place.
  *
  * @csspart fab - The FAB, an `mx-fab`.
  *
  * @cssstate open - The FAB menu is open. It isn't set while the closing is drawn.
  * A tooltip around the FAB menu doesn't show on hover, focus or a long press
  * then.
- * @cssstate focus-visible - The FAB or the close button has a visible focus, which
- * the element itself never matches.
+ * @cssstate focus-visible - The FAB has a visible focus, which the element itself
+ * never matches.
  */
 export default class FABMenu extends FABMenuConstructor {
   static override readonly observedAttributes: readonly string[] = [
@@ -110,51 +110,41 @@ export default class FABMenu extends FABMenuConstructor {
   constructor() {
     super();
 
-    const root = useCore(
-      this,
-      [template],
-      {},
-      [elevationStyles, focusStyles, defaultStyles],
-      { delegatesFocus: true },
-    );
+    const root = useCore(this, [template], {}, [defaultStyles], {
+      delegatesFocus: true,
+    });
     const fab = root.querySelector<HTMLElement>('.fab')!;
     const popover = root.querySelector<HTMLElement>('.popover')!;
-    const close = root.querySelector<HTMLElement>('.close')!;
     const list = root.querySelector<HTMLElement>('.items')!;
     const slot = root.querySelector<HTMLSlotElement>('.items > slot')!;
     const innards = internals(this);
+    const getItems = () =>
+      slot
+        .assignedElements({ flatten: true })
+        .filter((element) => element instanceof FABMenuItem);
 
     useAttributes(this, {
       size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
-      tonal: (_, newValue) => toggleState(innards, 'tonal', newValue !== null),
-      'aria-label': transfer(close, 'aria-label'),
     });
     useAttributes(this, {
       size: transfer(fab, 'size'),
       color: transfer(fab, 'color'),
-      tonal: transfer(fab, 'tonal'),
       'aria-label': transfer(fab, 'aria-label'),
     });
-    useARIAReferences(this, [fab, close], [fab, close]);
-
-    // The FAB and the items are in the host too, and have ripples of their own.
-    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, close, close);
+    useARIAReferences(this, [fab], [fab]);
 
     useOpenPart(this, {
       fab,
+      glyph: root.querySelector('.glyph')!,
       layer: root.querySelector<HTMLElement>('.layer')!,
       popover,
-      close,
       list,
     });
     useRevealedFocus(this, list);
     useCloseOnTab(this, popover);
-    useCloseOnItemClick(this, popover, () =>
-      slot
-        .assignedElements({ flatten: true })
-        .filter((element) => element instanceof FABMenuItem),
-    );
+    useItemClickFocus(this, fab, popover, list, getItems);
+    useCloseOnItemClick(this, popover, getItems);
   }
 }
 

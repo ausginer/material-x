@@ -217,7 +217,7 @@ async function openFABMenu(element: HTMLElement): Promise<void> {
 
 /**
  * Closes the FAB menu of `element` once its opening has ended. A click on the
- * close button would start its ripple, whose size follows the button's.
+ * FAB would start its ripple, whose size follows the button's.
  */
 async function closeFABMenu(element: HTMLElement): Promise<void> {
   const { menu, fab, popover } = fabMenuParts(element);
@@ -339,7 +339,7 @@ const CASES: readonly Case[] = [
     act: hover,
     expects: '--_level',
   },
-  // The close button moves from the FAB's size and shape to its own, and back.
+  // The FAB moves to the close button's size and shape, and back.
   ...(
     [
       ['opening', openFABMenu],
@@ -350,7 +350,7 @@ const CASES: readonly Case[] = [
       name: `mx-fab-menu, ${name}`,
       mount: () => mount(FAB_MENU),
       act,
-      expects: 'inline-size',
+      expects: 'padding',
     },
     {
       name: `mx-fab-menu-item, ${name}`,
@@ -730,7 +730,7 @@ const INTERACTIONS: readonly Interaction[] = [
       name: `${verb} a FAB menu`,
       mount: () => mount(FAB_MENU),
       act,
-      properties: ['inline-size', 'block-size', 'border-radius', 'rotate'],
+      properties: ['padding-top', 'padding-left', 'border-radius', 'rotate'],
     },
     {
       name: `${verb} a FAB menu, on its item`,
@@ -1038,31 +1038,35 @@ describe('#183 reduced motion', { tags: ['playwright'] }, () => {
     );
   });
 
-  // `repo:RD-196` property 11.2.
-  it('should keep the close icon whole and the size of a closing mx-fab-menu’s button under reduced motion, and fade the button', async () => {
-    await setReducedMotion(true);
-    const element = mount(FAB_MENU);
-    await nextFrame();
-    const parts = fabMenuParts(element);
-    await closeFABMenu(element);
-    const icon = parts.close.querySelector('.glyph')!;
-    const frames = readFrames(parts, () => {
-      const { opacity, rotate } = getComputedStyle(icon);
+  // `repo:RD-196` properties 11.2 and 11.3.
+  it.each([
+    ['opening', openFABMenu, 56],
+    ['closing', closeFABMenu, 96],
+  ] as const)(
+    'should give a FAB menu its size at once in its %s under reduced motion, and fade its icons and items',
+    async (_, act, size) => {
+      await setReducedMotion(true);
+      const element = mount(FAB_MENU);
+      await nextFrame();
+      const parts = fabMenuParts(element);
+      await act(element);
+      const frames = readFrames(parts, () => ({
+        width: parts.fab.offsetWidth,
+        icons: [parts.icon, parts.glyph].map((icon) =>
+          Number(getComputedStyle(icon).opacity),
+        ),
+        item: Number(getComputedStyle(parts.buttons[0]!).opacity),
+      }));
 
-      return {
-        isMoved:
-          opacity !== '1' ||
-          rotate !== 'none' ||
-          parts.close.offsetWidth !== parts.fab.offsetWidth,
-        opacity: Number(getComputedStyle(parts.close).opacity),
-      };
-    });
-
-    expect({
-      isMoved: frames.some(({ isMoved }) => isMoved),
-      isFading: frames.some(({ opacity }) => opacity > 0 && opacity < 1),
-    }).toEqual({ isMoved: false, isFading: true });
-  });
+      expect({
+        sizes: [...new Set(frames.map(({ width }) => width))],
+        hasIcon: frames.every(
+          ({ icons: [own, close] }) => Math.abs(own! + close! - 1) <= 0.1,
+        ),
+        isFading: frames.some(({ item }) => item > 0 && item < 1),
+      }).toEqual({ sizes: [size], hasIcon: true, isFading: true });
+    },
+  );
 
   describe('property 3: a change of the preference', () => {
     it.for(CHANGES)(

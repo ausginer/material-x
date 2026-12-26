@@ -112,7 +112,7 @@ describe.runIf(server.browser === 'chromium')(
     it('should have the collapsed FAB alone while it closes and after', async () => {
       const parts = await renderNamed();
       await open(parts);
-      parts.close.click();
+      parts.fab.click();
       const closing = await readButtons();
       await settle(parts);
       const collapsed = [{ name: 'Actions', description: '', expanded: false }];
@@ -132,22 +132,26 @@ describe('mx-fab-menu accessibility of its elements', () => {
       button.checkVisibility({ visibilityProperty: true }) &&
       !button.closest('[inert]'),
   });
-  const read = ({ fab, close }: FABMenuParts) => ({
+  const read = ({ fab, buttons, list }: FABMenuParts) => ({
     fab: readButton(fab),
-    close: readButton(close),
+    reachedItems: list.inert
+      ? 0
+      : buttons.filter((button) =>
+          button.checkVisibility({ visibilityProperty: true }),
+        ).length,
   });
-  const common = { tag: 'button', label: 'Actions' };
+  const common = { tag: 'button', label: 'Actions', isReached: true };
 
-  it('should reach a collapsed FAB while it is closed, and an expanded close button while it is open', async () => {
+  it('should reach its FAB, collapsed while it is closed and expanded while it is open', async () => {
     const parts = await render();
-    const { fab: closed } = read(parts);
+    const closed = read(parts);
     await open(parts);
 
     expect({ closed, opened: read(parts) }).toEqual({
-      closed: { ...common, expanded: 'false', isReached: true },
+      closed: { fab: { ...common, expanded: 'false' }, reachedItems: 0 },
       opened: {
-        fab: { ...common, expanded: 'true', isReached: false },
-        close: { ...common, expanded: 'true', isReached: true },
+        fab: { ...common, expanded: 'true' },
+        reachedItems: LABELS.length,
       },
     });
   });
@@ -155,29 +159,24 @@ describe('mx-fab-menu accessibility of its elements', () => {
   it('should reach the collapsed FAB alone while it closes', async () => {
     const parts = await render();
     await open(parts);
-    parts.close.click();
+    parts.fab.click();
     // The FAB's native button takes the state after a change of its host's.
     await nextFrame();
 
     expect(read(parts)).toEqual({
-      fab: { ...common, expanded: 'false', isReached: true },
-      close: { ...common, expanded: 'true', isReached: false },
+      fab: { ...common, expanded: 'false' },
+      reachedItems: 0,
     });
   });
 
-  it("should give both buttons the elements of the host's aria-labelledby and aria-describedby", async () => {
-    const { fab, close } = await renderReferenced();
+  it("should give its FAB the elements of the host's aria-labelledby and aria-describedby", async () => {
+    const { fab } = await renderReferenced();
     const name = document.querySelector('#name');
     const description = document.querySelector('#description');
 
-    expect(
-      [fab, close].map((button) => [
-        button.ariaLabelledByElements,
-        button.ariaDescribedByElements,
-      ]),
-    ).toEqual([
-      [[name], [description]],
-      [[name], [description]],
+    expect([fab.ariaLabelledByElements, fab.ariaDescribedByElements]).toEqual([
+      [name],
+      [description],
     ]);
   });
 

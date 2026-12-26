@@ -18,11 +18,14 @@ export const CORNER = 'position: fixed; right: 16px; bottom: 16px;';
 
 export type FABMenuParts = Readonly<{
   menu: FABMenu;
-  /** The FAB's native button. */
+  /** The FAB's native button, which is the close button of an open FAB menu. */
   fab: HTMLButtonElement;
+  /** The slot of the FAB menu's own icon, which is drawn while it is closed. */
+  icon: HTMLElement;
+  /** The close icon. */
+  glyph: SVGElement;
   layer: HTMLElement;
   popover: HTMLElement;
-  close: HTMLButtonElement;
   list: HTMLElement;
   items: readonly HTMLElement[];
   /** Each item's native button, which is its box. */
@@ -46,9 +49,10 @@ export function partsOf(menu: FABMenu): FABMenuParts {
   return {
     menu,
     fab: root.querySelector('mx-fab')!.shadowRoot!.querySelector('button')!,
+    icon: root.querySelector<HTMLElement>('.icon')!,
+    glyph: root.querySelector<SVGElement>('.glyph')!,
     layer: root.querySelector<HTMLElement>('.layer')!,
     popover: root.querySelector<HTMLElement>('.popover')!,
-    close: root.querySelector<HTMLButtonElement>('.close')!,
     list: root.querySelector<HTMLElement>('.items')!,
     items,
     buttons: items.map((item) => item.shadowRoot!.querySelector('button')!),
@@ -87,13 +91,15 @@ function animationsOf({
   fab,
   buttons,
 }: FABMenuParts): readonly Animation[] {
-  return [menu, fab, ...buttons].flatMap((element) =>
-    (element.shadowRoot ?? (element.getRootNode() as ShadowRoot))
-      .getAnimations()
-      .filter(
-        ({ effect }) => effect?.getComputedTiming().iterations !== Infinity,
-      ),
-  );
+  return [menu, fab, ...buttons]
+    .flatMap((element) =>
+      (
+        element.shadowRoot ?? (element.getRootNode() as ShadowRoot)
+      ).getAnimations(),
+    )
+    .filter(
+      ({ effect }) => effect?.getComputedTiming().iterations !== Infinity,
+    );
 }
 
 /** Stops the motion that has just started at `time`, in milliseconds. */

@@ -151,8 +151,8 @@ describe('resolveTokenContract', () => {
     ['fab-menu', 'close-button.between-space', '8px'],
     [
       'fab-menu.close-button.primary',
-      'close-button.press-layer.opacity',
-      '0.1',
+      'close-button.container.color',
+      'var(--md-sys-color-primary, #4C662B)',
     ],
     [
       'fab-menu.item.secondary',

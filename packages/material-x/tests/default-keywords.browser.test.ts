@@ -139,23 +139,20 @@ function readFABColor(element: HTMLElement): unknown {
 }
 
 /**
- * What a FAB menu's `size` and `color` change: the FAB's box, the place of the
- * open close button in it, and the colors of both buttons and an item.
+ * What a FAB menu's `size` and `color` change: the FAB's box and colors, closed
+ * and open, and the colors of an item.
  */
 async function readFABMenu(element: HTMLElement): Promise<unknown> {
   const fab = part(part(element, '.fab'), '.host');
-  const close = part(element, '.close');
   const colors = ['background-color', 'color'];
-  const closed = readStyle(fab, colors);
+  const closed = [sizeOf(fab), readStyle(fab, colors)];
   element.focus();
   await userEvent.keyboard('{Enter}');
   await settleAnimations(element);
-  const { top } = fab.getBoundingClientRect();
   const look = [
-    sizeOf(fab),
     closed,
-    Math.round(close.getBoundingClientRect().top - top),
-    readStyle(close, colors),
+    sizeOf(fab),
+    readStyle(fab, colors),
     readStyle(
       part(element.querySelector('mx-fab-menu-item')!, '.host'),
       colors,

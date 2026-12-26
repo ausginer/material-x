@@ -46,7 +46,7 @@ async function resolveMaterial(token: string): Promise<string> {
   return String(values[token]!);
 }
 
-/** An open FAB menu whose items have icons, with focus on the close button. */
+/** An open FAB menu whose items have icons, with focus on its FAB. */
 async function renderOpen(attributes = ''): Promise<FABMenuParts> {
   const parts = await render(markup(`${attributes} style="${CORNER}"`));
 
@@ -55,7 +55,7 @@ async function renderOpen(attributes = ''): Promise<FABMenuParts> {
   }
 
   await open(parts);
-  // The press leaves the pointer where the close button is now.
+  // The press leaves the pointer on the button.
   await commands.pointerMove(0, 0, 1);
   await nextFrame();
 
@@ -70,7 +70,7 @@ const PARTS = [
     part: 'close-button',
     contract: 'fab-menu.close-button',
     set: (color: FABColor) => `md.comp.fab-menu.${color}.close-button`,
-    boxOf: ({ close }: FABMenuParts): HTMLElement => close,
+    boxOf: ({ fab }: FABMenuParts): HTMLElement => fab,
   },
   {
     part: 'fab-menu-item',
@@ -92,8 +92,8 @@ const ENTER: Readonly<
   async hovered(_, box) {
     await commands.pointerMove(...centreOf(box), 2);
   },
-  async focused({ close, buttons }, box) {
-    if (box === close) {
+  async focused({ fab, buttons }, box) {
+    if (box === fab) {
       buttons[0]!.focus();
       await userEvent.keyboard(SHIFT_TAB);
     } else {
@@ -145,7 +145,7 @@ describe.each(PARTS)(
         const parts = await renderOpen(attributes);
         const icon =
           part === 'close-button'
-            ? getComputedStyle(parts.close.querySelector('.glyph')!).fill
+            ? getComputedStyle(parts.glyph).fill
             : getComputedStyle(iconOf(parts.items[1]!)).color;
 
         expect([getComputedStyle(boxOf(parts)).backgroundColor, icon]).toEqual([
@@ -289,10 +289,10 @@ describe('mx-fab-menu close button measurements', () => {
       'close-button.container.width',
       'close-button.container.height',
     ]);
-    const { close } = await renderOpen('size="large"');
-    const { width, height } = close.getBoundingClientRect();
+    const { fab } = await renderOpen('size="large"');
+    const { width, height } = fab.getBoundingClientRect();
 
-    expect([width, height, radiiOf(close)]).toEqual([
+    expect([width, height, radiiOf(fab)]).toEqual([
       pixels(values['close-button.container.width']!),
       pixels(values['close-button.container.height']!),
       // A full shape: half the rendered height.
@@ -302,10 +302,8 @@ describe('mx-fab-menu close button measurements', () => {
 
   it('should render its icon at the icon size', async () => {
     const values = await resolve('fab-menu', ['close-button.icon.size']);
-    const { close } = await renderOpen();
-    const { width, height } = close
-      .querySelector('.glyph')!
-      .getBoundingClientRect();
+    const { glyph } = await renderOpen();
+    const { width, height } = glyph.getBoundingClientRect();
     const size = pixels(values['close-button.icon.size']!);
 
     expect([width, height]).toEqual([size, size]);
@@ -313,10 +311,10 @@ describe('mx-fab-menu close button measurements', () => {
 
   it('should leave its between space below the last item', async () => {
     const values = await resolve('fab-menu', ['close-button.between-space']);
-    const { close, buttons } = await renderOpen('size="large"');
+    const { fab, buttons } = await renderOpen('size="large"');
 
     expect(
-      close.getBoundingClientRect().top -
+      fab.getBoundingClientRect().top -
         buttons.at(-1)!.getBoundingClientRect().bottom,
     ).toBeCloseTo(pixels(values['close-button.between-space']!), 2);
   });
@@ -412,6 +410,7 @@ describe('mx-fab-menu item measurements', () => {
 describe('mx-fab-menu motion contract', () => {
   const SPATIAL = 'expressive.default-spatial';
   const EFFECTS = 'expressive.fast-effects';
+  const ICON_EFFECTS = 'expressive.default-effects';
 
   /** The duration and the easing of each transition of `element`. */
   const readTransitions = (element: Element) => {
@@ -431,7 +430,7 @@ describe('mx-fab-menu motion contract', () => {
 
   /** What {@link readTransitions} gives for `properties` on a motion. */
   const on = (
-    motion: typeof SPATIAL | typeof EFFECTS,
+    motion: typeof SPATIAL | typeof EFFECTS | typeof ICON_EFFECTS,
     ...properties: readonly string[]
   ) => {
     const spring = [
@@ -445,40 +444,42 @@ describe('mx-fab-menu motion contract', () => {
     return Object.fromEntries(properties.map((property) => [property, spring]));
   };
 
-  const BUTTON = {
-    ...on(SPATIAL, 'inline-size', 'block-size', 'border-radius'),
-    ...on(EFFECTS, 'background-color', 'color'),
+  const MOTION = {
+    button: {
+      ...on(SPATIAL, 'padding', 'border-radius'),
+      ...on(EFFECTS, 'background-color', '--_level'),
+    },
+    icon: {
+      ...on(SPATIAL, 'rotate'),
+      ...on(ICON_EFFECTS, 'opacity'),
+      ...on(EFFECTS, 'color'),
+    },
+    glyph: {
+      ...on(SPATIAL, 'rotate'),
+      ...on(ICON_EFFECTS, 'opacity'),
+      ...on(EFFECTS, 'color'),
+    },
+    item: {
+      ...on(SPATIAL, 'scale', 'translate'),
+      ...on(EFFECTS, 'opacity', '--_level'),
+    },
   };
 
-  it('should open on the default spatial and the fast effects springs', async () => {
-    const { close, buttons } = await renderOpen();
+  const readMotion = ({ fab, icon, glyph, buttons }: FABMenuParts) => ({
+    button: readTransitions(fab),
+    icon: readTransitions(icon),
+    glyph: readTransitions(glyph),
+    item: readTransitions(buttons[0]!),
+  });
 
-    expect({
-      close: readTransitions(close),
-      icon: readTransitions(close.querySelector('.glyph')!),
-      item: readTransitions(buttons[0]!),
-    }).toEqual({
-      close: { ...BUTTON, ...on(EFFECTS, '--_level') },
-      icon: { ...on(SPATIAL, 'rotate'), ...on(EFFECTS, 'opacity') },
-      item: {
-        ...on(SPATIAL, 'scale', 'translate'),
-        ...on(EFFECTS, 'opacity', '--_level'),
-      },
-    });
+  it('should open on the springs of its motion', async () => {
+    expect(readMotion(await renderOpen())).toEqual(MOTION);
   });
 
   it('should close on the same springs', async () => {
-    const { close, buttons } = await renderOpen();
-    close.click();
-    // The shadow goes at once, when the FAB draws its own.
-    const { 'box-shadow': _, ...transitions } = readTransitions(close);
+    const parts = await renderOpen();
+    parts.fab.click();
 
-    expect({ close: transitions, item: readTransitions(buttons[0]!) }).toEqual({
-      close: { ...BUTTON, ...on(EFFECTS, 'opacity') },
-      item: {
-        ...on(SPATIAL, 'scale', 'translate'),
-        ...on(EFFECTS, 'opacity', '--_level'),
-      },
-    });
+    expect(readMotion(parts)).toEqual(MOTION);
   });
 });

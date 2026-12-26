@@ -314,20 +314,19 @@ describe.skipIf(server.browser === 'webkit')(
     });
 
     describe('an open FAB menu', () => {
-      /** Opens the FAB menu, and returns its close button. */
+      /** Opens the FAB menu, and returns its button. */
       const openMenu = (element: HTMLElement): HTMLElement => {
-        const root = element.shadowRoot!;
-        const close = root.querySelector<HTMLElement>('.close')!;
-        root.querySelector<HTMLElement>('.fab')!.click();
+        const fab = host(element.shadowRoot!.querySelector('mx-fab')!);
+        fab.click();
         // The focus indicator would replace the edge.
-        close.blur();
+        fab.blur();
 
-        return close;
+        return fab;
       };
       const html = `<mx-fab-menu aria-label="Actions" style="position: fixed; right: 16px; bottom: 16px">${ICON}<mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>`;
 
       it.each([
-        { name: "mx-fab-menu's close button", html, part: openMenu },
+        { name: "mx-fab-menu's open button", html, part: openMenu },
         {
           name: 'mx-fab-menu-item',
           html,

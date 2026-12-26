@@ -22,8 +22,17 @@
   flex: none;
   align-items: center;
   gap: var(--_fab-menu-item-icon-label-space);
+  /* A label that is too long goes on to more lines, and isn't cut. */
+  min-inline-size: min-content;
   max-inline-size: 100%;
-  block-size: var(--_fab-menu-item-container-height);
+  min-block-size: var(--_fab-menu-item-container-height);
+  padding-block: calc(
+    (
+        var(--_fab-menu-item-container-height) -
+          var(--_fab-menu-item-label-text-line-height)
+      ) /
+      2
+  );
   padding-inline: var(--_fab-menu-item-leading-space)
     var(--_fab-menu-item-trailing-space);
   border-radius: var(--_fab-menu-item-container-shape);
@@ -34,7 +43,6 @@
   font-weight: var(--_fab-menu-item-label-text-font-weight);
   letter-spacing: var(--_fab-menu-item-label-text-font-tracking);
   line-height: var(--_fab-menu-item-label-text-line-height);
-  white-space: nowrap;
   /* `all: unset` resets the elevation stylesheet's penumbra. */
   box-shadow: var(--_elevation-penumbra);
   opacity: var(--_fab-menu-item-shown);
@@ -76,8 +84,6 @@
 
 .label {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 :host .host:focus-visible > .ripple::before {
