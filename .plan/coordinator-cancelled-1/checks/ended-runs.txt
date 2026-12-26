@@ -1,12 +1,19 @@
 # readCommits of .scripts/coordinator/coordinator-github.ts, on the commits of
-# three runs that ended long before the reading. Read 2026-12-26 at b6642d8a3.
+# three runs that ended long before the reading. Read 2026-12-26, before the
+# change at b6642d8a3, and after it on repo/coordinator-cancelled-1.
 # GitHub's GraphQL API gives the check suite of each run the status COMPLETED.
 
 run 51871337081, attempt 1: scope cancelled, the later jobs skipped
-d4bc5864e439c5794ad6d3dfe25c705454e8691c {"result":"pending","mode":null,"run":"https://github.com/ausginer/material-x/actions/runs/51871337081","failedJobs":["scope"]}
+before: d4bc5864e439c5794ad6d3dfe25c705454e8691c {"result":"pending","mode":null,"run":"https://github.com/ausginer/material-x/actions/runs/51871337081","failedJobs":["scope"]}
+after:  d4bc5864e439c5794ad6d3dfe25c705454e8691c {"result":"failed","mode":null,"run":"https://github.com/ausginer/material-x/actions/runs/51871337081","failedJobs":["scope"]}
 
 run 51977047903, attempt 1: the run cancelled in scope, the later jobs cancelled
-32434aa181cce0b4ad83fecfdd9f3bbbdcc3a06f {"result":"pending","mode":null,"run":"https://github.com/ausginer/material-x/actions/runs/51977047903","failedJobs":["scope","records","system-deps","static","windows","chromium","firefox","webkit","docs"]}
+before: 32434aa181cce0b4ad83fecfdd9f3bbbdcc3a06f {"result":"pending","mode":null,"run":"https://github.com/ausginer/material-x/actions/runs/51977047903","failedJobs":["scope","records","system-deps","static","windows","chromium","firefox","webkit","docs"]}
+after:  32434aa181cce0b4ad83fecfdd9f3bbbdcc3a06f {"result":"failed","mode":null,"run":"https://github.com/ausginer/material-x/actions/runs/51977047903","failedJobs":["scope","records","system-deps","static","windows","chromium","firefox","webkit","docs"]}
 
 run 51609023722, attempt 2: firefox cancelled, two later jobs copied from attempt 1
-a3dd7cc40deb8eb9618d61e7aa64a651d5ddc37c {"result":"pending","mode":"full","run":"https://github.com/ausginer/material-x/actions/runs/51609023722","failedJobs":["firefox"]}
+before: a3dd7cc40deb8eb9618d61e7aa64a651d5ddc37c {"result":"pending","mode":"full","run":"https://github.com/ausginer/material-x/actions/runs/51609023722","failedJobs":["firefox"]}
+after:  a3dd7cc40deb8eb9618d61e7aa64a651d5ddc37c {"result":"failed","mode":"full","run":"https://github.com/ausginer/material-x/actions/runs/51609023722","failedJobs":["firefox"]}
+
+run 51974104151, attempt 2, #1144's, which still ran: no job verify yet
+after:  b1d071879ef2cd515f22d11b8e3d8477d0684116 {"result":"pending","mode":"full","run":"https://github.com/ausginer/material-x/actions/runs/51974104151","failedJobs":[]}

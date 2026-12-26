@@ -38,7 +38,7 @@ In `readVerify`, a run whose `verify` job has completed is finished when the run
 
 #1156 has them. The rows are in `coordinator.node.test.ts`. The fixture gives a run the status _completed_ when each of its jobs has ended, unless the row says otherwise.
 
-**Mutations,** each of which fails a row:
+**Mutations,** each of which fails a row ([the reading](checks/mutations.txt)):
 
 | Mutation | Row |
 | --- | --- |

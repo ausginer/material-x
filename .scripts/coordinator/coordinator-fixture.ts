@@ -264,6 +264,8 @@ export type Check = Readonly<{
   id: number;
   run?: number;
   workflow?: string;
+  /** Whether its run has ended. By default, once each of the run's jobs has. */
+  ended?: boolean;
 }>;
 
 export type Removal = Readonly<{
@@ -317,12 +319,17 @@ export function toCommit(oid: string, checks: readonly Check[] = []): unknown {
                   id,
                   run: runId = 1,
                   workflow = 'verify',
+                  ended = checks.every(
+                    (check) =>
+                      (check.run ?? 1) !== runId || check.conclusion !== null,
+                  ),
                 }) => ({
                   databaseId: id,
                   name,
                   status: conclusion === null ? 'IN_PROGRESS' : 'COMPLETED',
                   conclusion,
                   checkSuite: {
+                    status: ended ? 'COMPLETED' : 'IN_PROGRESS',
                     workflowRun: {
                       databaseId: runId,
                       url: `${URL}${runId}`,

@@ -781,6 +781,40 @@ describe('coordinator.sh wait', () => {
     ]);
   });
 
+  it('should report a run of verify whose first job was cancelled', async () => {
+    const fixture = await createFixture();
+    await save(fixture, [
+      answer([{ number: 1 }]),
+      answer([
+        {
+          number: 1,
+          checks: [
+            { name: 'scope', conclusion: 'CANCELLED', id: 1 },
+            { name: 'verify', conclusion: 'FAILURE', id: 2 },
+            { name: 'records', conclusion: 'SKIPPED', id: 3 },
+            { name: 'static', conclusion: 'SKIPPED', id: 4 },
+          ],
+        },
+      ]),
+    ]);
+    await wait(fixture);
+
+    expect(await wait(fixture, '1')).toEqual({
+      report: 2,
+      events: [
+        event(1, {
+          event: 'verify',
+          verify: {
+            result: 'failed',
+            mode: null,
+            run: `${URL}1`,
+            failedJobs: ['scope'],
+          },
+        }),
+      ],
+    });
+  });
+
   it('should report a second failure of verify on the same head', async () => {
     const fixture = await createFixture();
     const rerun: readonly Check[] = [
@@ -1338,25 +1372,83 @@ describe('coordinator.sh status', () => {
     });
   });
 
-  it('should give pending while a failed run is run again', async () => {
-    const fixture = await createFixture();
-    await save(fixture, [
-      repository({
-        open: page([
-          {
-            number: 1,
-            checks: [...failed(), { name: 'webkit', conclusion: null, id: 5 }],
-          },
-        ]),
-      }),
-    ]);
+  it.each<readonly [string, Check]>([
+    ['still runs', { name: 'webkit', conclusion: null, id: 5 }],
+    [
+      'has ended before the next one starts',
+      { name: 'webkit', conclusion: 'SUCCESS', id: 5 },
+    ],
+  ])(
+    'should give pending while a failed run is run again and its job %s',
+    async (_, job) => {
+      const fixture = await createFixture();
+      await save(fixture, [
+        repository({
+          open: page([
+            {
+              number: 1,
+              checks: [...failed(), job].map((check) => ({
+                ...check,
+                ended: false,
+              })),
+            },
+          ]),
+        }),
+      ]);
 
-    const { out } = await run(fixture, ['status']);
+      const { out } = await run(fixture, ['status']);
 
-    expect(JSON.parse(out)).toMatchObject({
-      pullRequests: [{ verify: { result: 'pending', failedJobs: [] } }],
-    });
-  });
+      expect(JSON.parse(out)).toMatchObject({
+        pullRequests: [{ verify: { result: 'pending', failedJobs: [] } }],
+      });
+    },
+  );
+
+  it.each<readonly [string, readonly Check[], readonly string[]]>([
+    [
+      'were skipped',
+      [
+        { name: 'scope', conclusion: 'CANCELLED', id: 1 },
+        { name: 'verify', conclusion: 'FAILURE', id: 2 },
+        { name: 'static', conclusion: 'SKIPPED', id: 3 },
+        { name: 'webkit', conclusion: 'SKIPPED', id: 4 },
+      ],
+      ['scope'],
+    ],
+    [
+      'were cancelled',
+      [
+        { name: 'scope', conclusion: 'CANCELLED', id: 1 },
+        { name: 'verify', conclusion: 'FAILURE', id: 2 },
+        { name: 'static', conclusion: 'CANCELLED', id: 3 },
+        { name: 'webkit', conclusion: 'CANCELLED', id: 4 },
+      ],
+      ['scope', 'static', 'webkit'],
+    ],
+    [
+      'passed in an earlier attempt',
+      [
+        { name: 'webkit', conclusion: 'CANCELLED', id: 1 },
+        { name: 'verify', conclusion: 'FAILURE', id: 2 },
+        { name: 'static', conclusion: 'SUCCESS', id: 3 },
+      ],
+      ['webkit'],
+    ],
+  ])(
+    'should give the result of a run that has ended and whose jobs after verify %s',
+    async (_, checks, failedJobs) => {
+      const fixture = await createFixture();
+      await save(fixture, [
+        repository({ open: page([{ number: 1, checks }]) }),
+      ]);
+
+      const { out } = await run(fixture, ['status']);
+
+      expect(JSON.parse(out)).toMatchObject({
+        pullRequests: [{ verify: { result: 'failed', failedJobs } }],
+      });
+    },
+  );
 
   it("should read each slot's branch, changed files and unpushed commits", async () => {
     const fixture = await createFixture();
