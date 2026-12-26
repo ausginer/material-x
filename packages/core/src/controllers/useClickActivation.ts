@@ -24,8 +24,8 @@ import type { ControlledElement } from '../element.ts';
  *   tree sees the replacement alone, once. The replacement's `isTrusted` is
  *   false, and it has no coordinates, `detail` or modifier keys, also when a
  *   person pressed the `<label>`.
- * - A `click` that a listener has cancelled before the hook's listener gets it
- *   isn't replaced. The listeners after that one get the same, cancelled
+ * - A `click` that a listener has canceled before the hook's listener gets it
+ *   isn't replaced. The listeners after that one get the same, canceled
  *   `click`, and the control isn't activated.
  * - While the control is disabled, its `click()` does nothing. A capture listener
  *   that runs before the hook's, in any of the places that the first item names,

@@ -222,7 +222,7 @@ class RovingItems<T extends HTMLElement> {
    * The item `step` places from `from` among the items that can take focus,
    * wrapping at both ends unless `stops`, when a step past an end has no item.
    * `from` counts as a place even when it can't take focus, so a step from it
-   * goes to its neighbour.
+   * goes to its neighbor.
    */
   step(from: T, step: -1 | 1, stops: boolean): T | undefined {
     const places = this.#getItems().filter(

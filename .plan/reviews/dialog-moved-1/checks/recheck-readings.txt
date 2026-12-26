@@ -1,0 +1,99 @@
+Readings of the recheck of #1150, at fc5eb925b, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+By the reviewer on 2026-12-26.
+
+# The mutations, on the rows of #1045 and #1118 in the two changed files
+
+the exit left running | Chromium | 12 failed, 45 passed
+the exit left running | Firefox | 0 failed, 57 passed
+the exit left running | WebKit | 0 failed, 53 passed
+every animation finished | Chromium | 4 failed, 53 passed
+every animation finished | Firefox | 0 failed, 57 passed
+every animation finished | WebKit | 0 failed, 53 passed
+no hook in mx-search-view | Chromium | 22 failed, 35 passed
+no hook in mx-search-view | Firefox | 24 failed, 33 passed
+no hook in mx-search-view | WebKit | 22 failed, 31 passed
+the host's close for any target (#1141 undone) | Chromium | 2 failed, 55 passed
+the host's close for any target (#1141 undone) | Firefox | 2 failed, 55 passed
+the host's close for any target (#1141 undone) | WebKit | 2 failed, 51 passed
+
+"The host's close for any target" fails the two rows of #1118 on a slotted element's close, and no row of #1045.
+
+# The two units' closing: probes/recheck-both-closings.browser.test.ts.txt
+
+[all three] dialog basic | appended | closed no box | events: close of x-notice, close of mx-dialog | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[all three] dialog basic | removed | closed no box | events: close of x-notice, close of mx-dialog | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[Chromium] dialog basic | moveBefore() | open modal BOX | events: close of x-notice | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[all three] dialog full | appended | closed no box | events: close of x-notice, close of mx-dialog | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[all three] dialog full | removed | closed no box | events: close of x-notice, close of mx-dialog | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[Chromium] dialog full | moveBefore() | open modal BOX | events: close of x-notice | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[all three] view full | appended | closed no box | events: close of x-notice, close of mx-search-view | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[all three] view full | removed | closed no box | events: close of x-notice, close of mx-search-view | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[Chromium] view full | moveBefore() | open modal BOX | events: close of x-notice | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[all three] view docked | appended | closed no box | events: close of x-notice, close of mx-search-view | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[all three] view docked | removed | closed no box | events: close of x-notice, close of mx-search-view | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[Chromium] view docked | moveBefore() | open modal BOX | events: close of x-notice | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[all three] a view leaves the open dialog around it | dialog open modal BOX, view closed no box | mx-search-view hears mx-search-view
+[all three] both move together | dialog closed no box, view closed no box | mx-dialog hears mx-dialog, mx-search-view hears mx-search-view
+[Firefox] dialog basic | moveBefore() | closed no box | events: close of x-notice, close of mx-dialog | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[Firefox] dialog full | moveBefore() | closed no box | events: close of x-notice, close of mx-dialog | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-dialog
+[Firefox] view full | moveBefore() | closed no box | events: close of x-notice, close of mx-search-view | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+[Firefox] view docked | moveBefore() | closed no box | events: close of x-notice, close of mx-search-view | the notice's close afterwards: close of x-notice | opened again: open modal BOX, close of x-notice | then close(): close of mx-search-view
+
+# The probe of the first proof, again
+
+Chromium and Firefox: each line is the same as at 1d40a1cc1. WebKit: these lines differ, first at 1d40a1cc1 and then at
+fc5eb925b. "host:opacity" without a box is the scrim's fade, because WebKit names that pseudo-element "".
+
+- dialog basic | appended | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
++ dialog basic | appended | during the entry | at the return | closed, not modal, no box, motion: host:opacity | focus body | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
+- dialog basic | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
++ dialog basic | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: host:opacity | focus body | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
+- dialog full | appended | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
++ dialog full | appended | during the entry | at the return | closed, not modal, no box, motion: host:opacity | focus body | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
+- dialog full | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: none | focus body | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
++ dialog full | in a layout reader | during the entry | at the return | closed, not modal, no box, motion: host:opacity | focus body | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
+- dialog full | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: host:opacity | 2 frames later closed, not modal, no box, motion: host:opacity | [close] | errors none
++ dialog full | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: host:opacity | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+- view docked | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: host:@fade-in | 2 frames later closed, not modal, no box, motion: host:@fade-in | [close] | errors none
++ view docked | removed | during the entry | closed, not modal, no box, motion: none | put back closed, not modal, no box, motion: none | 2 frames later closed, not modal, no box, motion: none | [close] | errors none
+
+# That scrim in WebKit: probes/recheck-webkit-scrim.ts.txt
+
+A plain <dialog> with the sheet's transitions, slowed down. "own" finishes the dialog's own transitions, and "subtree" also
+the scrim's. "red" is the page's color at (5, 5): 255 is no scrim, and 0 is the whole one.
+
+webkit | own | transition | 1.5 s into the entry | red 125 | opacity of dialog running 1615, opacity of scrim running 1615; scrim opacity 0.54
+webkit | own | transition | moved | red 255 | opacity of scrim running 1681; scrim opacity 0.00
+webkit | own | transition | opened again | red 111 | opacity of dialog running 15, opacity of scrim running 1719; scrim opacity 0.58
+webkit | own | transition | 1 s later | red 21 | opacity of dialog running 1089, opacity of scrim running 2793; scrim opacity 0.93
+webkit | own | transition | 4.5 s later | red 0 | none; scrim opacity 1.00
+webkit | own | animation | 1.5 s into the entry | red 126 | opacity of dialog running 1548, f of scrim running 1548; scrim opacity 0.52
+webkit | own | animation | moved | red 255 | f of scrim running 1571; scrim opacity 0.00
+webkit | own | animation | opened again | red 119 | opacity of dialog running 18, f of scrim running 1605; scrim opacity 0.54
+webkit | own | animation | 1 s later | red 32 | opacity of dialog running 1044, f of scrim running 2631; scrim opacity 0.88
+webkit | own | animation | 4.5 s later | red 0 | none; scrim opacity 1.00
+webkit | subtree | transition | 1.5 s into the entry | red 126 | opacity of dialog running 1560, opacity of scrim running 1560; scrim opacity 0.52
+webkit | subtree | transition | moved | red 255 | none; scrim opacity 0.00
+webkit | subtree | transition | opened again | red 0 | opacity of dialog running 37; scrim opacity 1.00
+webkit | subtree | transition | 1 s later | red 0 | opacity of dialog running 1126; scrim opacity 1.00
+webkit | subtree | transition | 4.5 s later | red 0 | none; scrim opacity 1.00
+webkit | subtree | animation | 1.5 s into the entry | red 126 | opacity of dialog running 1562, f of scrim running 1562; scrim opacity 0.52
+webkit | subtree | animation | moved | red 255 | f of scrim running 1607; scrim opacity 0.00
+webkit | subtree | animation | opened again | red 117 | opacity of dialog running 0, f of scrim running 1624; scrim opacity 0.54
+webkit | subtree | animation | 1 s later | red 30 | opacity of dialog running 1032, f of scrim running 2656; scrim opacity 0.89
+webkit | subtree | animation | 4.5 s later | red 0 | none; scrim opacity 1.00
+
+# How late the close event is
+
+probes/recheck-late-close-row.browser.test.ts.txt has the steps of the row "docked layout, by close() should fire close once at
+the host", 150 times in each run, in Firefox. "read" is the number of close events when the row reads it.
+
+run 1, this head: 150 x open before close(): true, read 1, in the end 1
+run 1, with main's search-view.ts (e07b9e516): 150 x open before close(): true, read 1, in the end 1
+run 2, this head: 149 x open before close(): true, read 1, in the end 1; 1 x open before close(): true, read 0, in the end 1
+run 2, with main's search-view.ts (e07b9e516): 150 x open before close(): true, read 1, in the end 1
+run 3, this head: 145 x open before close(): true, read 1, in the end 1; 5 x open before close(): true, read 0, in the end 1
+run 3, with main's search-view.ts (e07b9e516): 149 x open before close(): true, read 1, in the end 1; 1 x open before close(): true, read 0, in the end 1
+
+probes/recheck-late-close-unit.browser.test.ts.txt has the steps of the rows of #1045 that read the event, 360 times in each run.
+Firefox, 4 runs, with a load of 13 to 20 on 12 cores: 1440 of 1440 read one close. Chromium and WebKit, one run each: 360 of 360.

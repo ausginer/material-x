@@ -209,7 +209,7 @@ async function readComponents(): Promise<Components> {
       const declaration = declarations.get(entry.playground.subject)!;
       const controls = readControls(declaration, entry);
       const isOpenedByScript = OPENED_BY_SCRIPT.has(subject.tag);
-      const neighbour = (other: ComponentState | undefined): Link =>
+      const neighbor = (other: ComponentState | undefined): Link =>
         other
           ? { title: other.title, href: url(componentPath(other.address)) }
           : allLink;
@@ -254,8 +254,8 @@ async function readComponents(): Promise<Components> {
           ...(entry.rows ?? []).map((row) => ({ ...row, isEntryRow: true })),
         ],
         tokenTables: entry.tokenSets.map(readTokenTable),
-        previous: neighbour(withPage[index - 1]),
-        next: neighbour(withPage[index + 1]),
+        previous: neighbor(withPage[index - 1]),
+        next: neighbor(withPage[index + 1]),
       };
     }),
   );

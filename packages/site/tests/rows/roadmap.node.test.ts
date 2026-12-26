@@ -406,7 +406,7 @@ async function openRoadmap(
   return page;
 }
 
-describe('RM7: the map without colour', () => {
+describe('RM7: the map without color', () => {
   it("should give each glyph's component and status as text in the accessibility tree", async () => {
     const page = await openRoadmap(1280);
 
@@ -423,7 +423,7 @@ describe('RM7: the map without colour', () => {
     }
   });
 
-  it('should tell each pair of statuses apart by a property that is not a colour', async () => {
+  it('should tell each pair of statuses apart by a property that is not a color', async () => {
     const page = await openRoadmap(1280);
 
     try {
@@ -463,9 +463,9 @@ function countDifferences(first: PNG, second: PNG): number {
   return count;
 }
 
-// Playwright emulates forced colours in Chromium and Firefox, not WebKit.
+// Playwright emulates forced colors in Chromium and Firefox, not WebKit.
 describe.skipIf(ENGINE === 'webkit')(
-  '#1042: the glyphs in forced colours',
+  '#1042: the glyphs in forced colors',
   () => {
     for (const colorScheme of ['light', 'dark'] as const) {
       const context = { colorScheme, forcedColors: 'active' } as const;
@@ -535,7 +535,7 @@ describe.skipIf(ENGINE === 'webkit')(
         }
       });
 
-      it(`should draw each glyph in the page's text colour in the ${colorScheme} scheme`, async () => {
+      it(`should draw each glyph in the page's text color in the ${colorScheme} scheme`, async () => {
         const page = await openRoadmap(1280, context);
 
         try {
@@ -665,14 +665,14 @@ describe('RM10: no jump, no flash, no runtime', () => {
 });
 
 describe('RM11: search', () => {
-  // Of the roadmap's text, _recoloured_ is only in the theme picker's
+  // Of the roadmap's text, _recolored_ is only in the theme picker's
   // summary. Pagefind also finds the words that share its stem, as Home's.
   it("should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap", async () => {
     const page = await openRoadmap(1280);
 
     try {
       await page.keyboard.press('Control+K');
-      await page.keyboard.type('recoloured');
+      await page.keyboard.type('recolored');
       await expect
         .poll(() =>
           page.evaluate(

@@ -19,7 +19,7 @@
 
     margin-inline: 28px;
 
-    /* The card's two colours divide the bar from the snippet. The bar ends
+    /* The card's two colors divide the bar from the snippet. The bar ends
      * before the copy button. */
     &::part(bar) {
       margin-inline: -16px 28px;

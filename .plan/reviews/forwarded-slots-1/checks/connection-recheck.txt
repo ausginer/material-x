@@ -1,0 +1,77 @@
+# Recheck of #1138 at a46d608fa with the reviewer's probes, in a copy of slot h, one engine at a time.
+
+## 1. The merge 6e3bcd88d
+# It differs from git's own merge of 2048ec440 and 46b437bc2 in one file, useTextFieldARIA.ts, which had the conflict.
+# probes/connection-read, in the three engines:
+built before: cases 306 same 306
+moves: checks 506 mismatches 0 (WebKit, without moveBefore(): checks 462 mismatches 0)
+# The first proof's probe in Chromium, with main's source at 46b437bc2 beside the head:
+main: steps 1332 mismatches 504, forwarded empty: same as without 37 different 65
+head: steps 1332 mismatches 0, forwarded empty: same as without 102 different 0
+# With content in the forwarded slot, as an element and as fallback text, the 102 cases are drawn as with main's source.
+
+## 2. mx-bottom-sheet (probes/bottom-sheet)
+# styles: a hash of the computed styles of the sheet and its shadow tree. "div" for direct: the focus is in the wrapper's shadow tree,
+# on the page's button.
+### Chromium
+standard no slot: 640.0x0.0 styles 93dd64da slot classes "" focus host
+standard empty: 640.0x0.0 styles 93dd64da slot classes "" focus host
+standard empty, built before: 640.0x0.0 styles 93dd64da slot classes "" focus host
+standard direct: 640.0x21.0 styles f7164ca slot classes "" focus div
+standard forwarded: 640.0x21.0 styles f7164ca slot classes "" focus the button
+standard forwarded, built before: 640.0x21.0 styles f7164ca slot classes "" focus the button
+modal no slot: 640.0x0.0 styles 4626d33f slot classes "" focus host
+modal empty: 640.0x0.0 styles 4626d33f slot classes "" focus host
+modal empty, built before: 640.0x0.0 styles 4626d33f slot classes "" focus host
+modal direct: 640.0x21.0 styles 64bf8baf slot classes "" focus div
+modal forwarded: 640.0x21.0 styles 64bf8baf slot classes "" focus the button
+modal forwarded, built before: 640.0x21.0 styles 64bf8baf slot classes "" focus the button
+### Firefox
+standard no slot: 640.0x0.0 styles f274d919 slot classes "" focus host
+standard empty: 640.0x0.0 styles f274d919 slot classes "" focus host
+standard empty, built before: 640.0x0.0 styles f274d919 slot classes "" focus host
+standard direct: 640.0x23.0 styles 1e7b3a9e slot classes "" focus div
+standard forwarded: 640.0x23.0 styles 1e7b3a9e slot classes "" focus the button
+standard forwarded, built before: 640.0x23.0 styles 1e7b3a9e slot classes "" focus the button
+modal no slot: 640.0x0.0 styles 7bc119ab slot classes "" focus host
+modal empty: 640.0x0.0 styles 7bc119ab slot classes "" focus host
+modal empty, built before: 640.0x0.0 styles 7bc119ab slot classes "" focus host
+modal direct: 640.0x23.0 styles baf4bdec slot classes "" focus div
+modal forwarded: 640.0x23.0 styles baf4bdec slot classes "" focus the button
+modal forwarded, built before: 640.0x23.0 styles baf4bdec slot classes "" focus the button
+### WebKit
+standard no slot: 640.0x0.0 styles d6ee781c slot classes "" focus host
+standard empty: 640.0x0.0 styles d6ee781c slot classes "" focus host
+standard empty, built before: 640.0x0.0 styles d6ee781c slot classes "" focus host
+standard direct: 640.0x30.0 styles c6eaa4f9 slot classes "" focus div
+standard forwarded: 640.0x30.0 styles c6eaa4f9 slot classes "" focus the button
+standard forwarded, built before: 640.0x30.0 styles c6eaa4f9 slot classes "" focus the button
+modal no slot: 640.0x0.0 styles d6ee781c slot classes "" focus host
+modal empty: 640.0x0.0 styles d6ee781c slot classes "" focus host
+modal empty, built before: 640.0x0.0 styles d6ee781c slot classes "" focus host
+modal direct: 640.0x30.0 styles c6eaa4f9 slot classes "" focus div
+modal forwarded: 640.0x30.0 styles c6eaa4f9 slot classes "" focus the button
+modal forwarded, built before: 640.0x30.0 styles c6eaa4f9 slot classes "" focus the button
+
+## 3. Mutations (probes/recheck-mutate.mjs.txt). Failed rows, the same rows in each engine.
+# tests/forwarded-slots.browser.test.ts, 132 rows, of which Firefox and WebKit skip 6
+mutation                           chr    ff    wk
+no-connection-read                  32    32    32
+select-label-no-connection           1     1     1
+select-support-no-connection         1     1     1
+select-no-connection                 2     2     2
+select-label-unflattened             2     2     2
+select-support-unflattened           2     2     2
+field-label-unflattened              6     6     6
+field-support-unflattened            4     4     4
+field-support-first-only             2     2     2
+unflattened                         90    90    90
+# tests/top-app-bar/top-app-bar.browser.test.ts, 36 rows, of which Firefox and WebKit skip 2
+bar-extra-element                    1     1     1
+bar-extra-bare-element               1     1     1
+marks-no-connection                  0     0     0   the bar's row no longer depends on when the slot is marked
+
+## 4. Unmutated
+forwarded-slots: Chromium 132 passed; Firefox and WebKit 126 passed, 6 skipped
+top-app-bar: Chromium 36 passed; Firefox and WebKit 34 passed, 2 skipped
+affected files in Chromium: 5336 passed, 14 skipped

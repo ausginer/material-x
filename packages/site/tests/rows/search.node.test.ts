@@ -393,7 +393,7 @@ describe('G11: docked and full-screen', () => {
         page.locator('mx-search-view').getAttribute('layout'),
       ).resolves.toBe('docked');
       expect(view.width).toBeLessThan(1280);
-      // The view covers the top of the bar, centred on it.
+      // The view covers the top of the bar, centered on it.
       expect(view.top).toBeCloseTo(bar.top, 0);
       expect(view.left + view.width / 2).toBeCloseTo(
         bar.left + bar.width / 2,

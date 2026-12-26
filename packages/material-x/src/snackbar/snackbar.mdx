@@ -55,7 +55,7 @@ function update() {
 }
 compact.addEventListener('change', update);
 update();`;
-export const placeSnippet = `/* Centres the snackbar. */
+export const placeSnippet = `/* Centers the snackbar. */
 #archived::part(impl) {
   margin-inline: auto;
 }
@@ -188,7 +188,7 @@ The snackbar states no breakpoint. The page chooses the layout by its window siz
 
 <Source code={layoutSnippet} language="js" />
 
-A page centres the first layout, or moves either up, above a FAB or a navigation bar, by the `inset` and `margin` of the `impl` part:
+A page centers the first layout, or moves either up, above a FAB or a navigation bar, by the `inset` and `margin` of the `impl` part:
 
 <Source code={placeSnippet} language="css" />
 
@@ -237,7 +237,7 @@ While a modal dialog is open, the page outside it is inert, so a snackbar there 
 - `action` slot: the action, a text button.
 - `close` slot: the close button, an icon button.
 
-The snackbar gives its slotted buttons its colours: a text button draws its label in the inverse primary colour, and an icon button its icon in the inverse on-surface colour.
+The snackbar gives its slotted buttons its colors: a text button draws its label in the inverse primary color, and an icon button its icon in the inverse on-surface color.
 
 ## Theming
 
@@ -254,7 +254,7 @@ Uses Material 3 Expressive snackbar tokens, and works with the global Storybook 
 - Material 3 overview: [https://m3.material.io/components/snackbar/overview](https://m3.material.io/components/snackbar/overview)
 - Deltas:
   - Two lines are 68px tall, the token's height. The guidelines' text says 64dp.
-  - The slotted buttons' focus indicator draws in the inverse primary colour, which keeps its contrast with the container.
+  - The slotted buttons' focus indicator draws in the inverse primary color, which keeps its contrast with the container.
   - The snackbar enters and exits with a fade.
   - Not built: a leading icon, which Material advises against; a snackbar that spans the window's whole width; moving a FAB up with the snackbar.
 

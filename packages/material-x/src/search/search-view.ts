@@ -25,6 +25,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { useCloseOnRemoval } from '../core/utils/useCloseOnRemoval.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDockedPlace } from './hooks/useDockedPlace.ts';
 import { useResultsKeyboard } from './hooks/useResultsKeyboard.ts';
@@ -61,6 +62,12 @@ const SearchViewConstructor: Composed<
  * click on the scrim of a docked view (in Safari, from 27.3). Closing returns
  * focus to the element that had it when the view opened, and fires `close`.
  *
+ * A view that the page moves or removes while it is open, alone or with an
+ * element around it, closes and fires `close`. Focus may then not return to
+ * the element that had it, so a page that needs it back calls `close()` first.
+ * A view that `moveBefore()` moves stays open where the browser keeps it
+ * modal, as Chrome does.
+ *
  * The view holds no index and no ranking. The page puts its results, such as
  * `mx-list` elements, in the default slot, and announces a change of results
  * with a `role="status"` element among them. Enter in the field reaches the
@@ -75,7 +82,7 @@ const SearchViewConstructor: Composed<
  * A docked view sits on an anchor that the page names: `anchor-name` on the
  * bar's part `impl`, and the same name as `position-anchor` on the view's part
  * `impl`. A docked view without an anchor isn't supported. The view covers the
- * anchor's top, centred on it, and moves to stay whole in the window where the
+ * anchor's top, centered on it, and moves to stay whole in the window where the
  * anchor is at an edge or scrolled away. It takes that place when it opens,
  * when `layout` docks it and when the window's size changes, and stays there
  * while the page scrolls under it.
@@ -177,9 +184,14 @@ export default class SearchView extends SearchViewConstructor {
       }
     });
 
-    // A dialog's `close` isn't composed, so the host fires its own.
-    this.#dialog.addEventListener('close', () => {
-      this.dispatchEvent(new Event('close'));
+    useCloseOnRemoval(this, this.#dialog);
+
+    // A dialog's `close` isn't composed, so the host fires its own. A `close`
+    // that bubbles from a slotted element reaches the dialog too.
+    this.#dialog.addEventListener('close', ({ target }) => {
+      if (target === this.#dialog) {
+        this.dispatchEvent(new Event('close'));
+      }
     });
   }
 

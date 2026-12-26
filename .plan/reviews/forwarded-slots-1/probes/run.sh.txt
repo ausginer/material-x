@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -uo pipefail
+S=/tmp/claude-1000/s/221396324425/scratchpad; H="$S/head"; W=/workspaces/worktrees/h; P="$H/packages/material-x"; SRC=packages/material-x/src; BASE=788327334
+restore() { rm -rf "${H:?}/$SRC"; cp -a "$W/$SRC" "$H/$SRC"; }
+base() { for f in core/polyfills/has-slotted.ts list/ListInteractiveItemCore.ts select/hooks/useSlottedReferences.ts text-field/hooks/useTextFieldARIA.ts; do git -C "$W" show $BASE:$SRC/$f > "$H/$SRC/$f"; done; }
+mkdir -p "$S/logs"; cd "$P"
+t() { MX_TEST_ENGINES="$1" timeout 580 aube exec just test "${@:3}" > "$S/logs/$2.txt" 2>&1; echo "$2 exit $? $(grep -aE '^ +Tests ' "$S/logs/$2.txt")"; }
+case "$1" in
+probe) restore; [ "$3" = base ] && base; sed "s/NAME/$3-$2/g" "$S/probe.ts" > tests/zz-probe.browser.test.ts; t "$2" "probe-$3-$2" tests/zz-probe.browser.test.ts; mkdir -p "$S/out"; cp /tmp/claude-1000/s/221396324425/scratchpad/head/packages/material-x/zz-out/* "$S/out/"; rm -rf tests/zz-probe.browser.test.ts /tmp/claude-1000/s/221396324425/scratchpad/head/packages/material-x/zz-out;;
+rows) restore; t "$2" "rows-$2" tests/forwarded-slots.browser.test.ts;;
+affected) restore; t chromium affected-chromium "${@:2}";;
+mutate) for m in $3; do restore; node "$S/mutate.mjs" "$H" "$m" || exit 1; t "$2" "mut-$m-$2" tests/forwarded-slots.browser.test.ts; done;;
+esac
+restore

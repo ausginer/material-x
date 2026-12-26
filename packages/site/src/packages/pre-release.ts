@@ -39,7 +39,7 @@ export async function readPreReleaseCopy(): Promise<PreReleaseCopy> {
 
   return {
     note: `Pre-release, not on npm yet. Watch the repository for ${release}.`,
-    closing: `Ready when ${release} is. Start reading now.`,
+    closing: `Start reading now, before ${release} is released.`,
     banner:
       "Material X isn't on npm yet. Step 1 builds it from the repository with aube, the repository's package manager. The other tabs are the commands from the first release.",
     install: {

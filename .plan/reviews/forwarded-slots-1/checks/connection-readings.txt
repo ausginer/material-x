@@ -1,0 +1,133 @@
+# The read at the connection, read at 449011151 with the reviewer's probes, in a copy of slot h.
+# "old" is the same tree with the five source files at 6e63aa5b7, which don't read at the connection. "head" is 449011151.
+# Chromium, Firefox and WebKit give the same lines unless a section says otherwise.
+
+## 1. Drawing, by the order of building (probes/connection-read, "drawing, built before")
+# 22 elements, each slot, filled and outlined for the fields, 102 pairs. For each: an empty forwarded slot, built 20ms before
+# the insertion, beside no forwarded slot; and an element and fallback text, built before, beside the usual order.
+# Compared: the box and all computed styles of each element of the shadow tree.
+head, three engines: built before: cases 306 same 306
+old, Chromium: built before: cases 306 same 241
+
+## 2. Moves (probes/connection-read, "moves")
+# 22 elements with an empty forwarded slot for each marked slot, 23 steps: between the document, an empty and a filled wrapper,
+# with an ancestor, out of the document, through two wrappers, with moveBefore(). Each step compares the states, the classes and,
+# for the fields and the select, the references with the nodes that reach the slot.
+head, Chromium and Firefox: moves: checks 506 mismatches 0
+head, WebKit, which has no moveBefore(): moves: checks 462 mismatches 0
+old, Chromium, the text field's and the select's lines and the total:
+MISMATCH mx-select into an empty wrapper, same task want - got lead,label,support,default class lead,label,support,default name=null desc=null
+MISMATCH mx-select into an empty wrapper want - got lead,label,support,default class lead,label,support,default name=null desc=null
+MISMATCH mx-select inner wrapper into an outer one want - got lead,label,support,default class lead,label,support,default name=null desc=null
+MISMATCH mx-select and into the emptied outer one want - got lead,label,support,default class lead,label,support,default name=null desc=null
+MISMATCH mx-select moveBefore back want lead,label,support,default got - class - name=slot desc=slot
+MISMATCH mx-text-field into an empty wrapper, same task want - got lead,prefix,label,suffix,trail,support,counter class lead,prefix,label,suffix,trail,support,counter name=label desc=null
+MISMATCH mx-text-field into an empty wrapper want - got lead,prefix,label,suffix,trail,support,counter class lead,prefix,label,suffix,trail,support,counter name=label desc=null
+MISMATCH mx-text-field inner wrapper into an outer one want - got lead,prefix,label,suffix,trail,support,counter class lead,prefix,label,suffix,trail,support,counter name=label desc=null
+MISMATCH mx-text-field and into the emptied outer one want - got lead,prefix,label,suffix,trail,support,counter class lead,prefix,label,suffix,trail,support,counter name=label desc=null
+MISMATCH mx-text-field moveBefore back want lead,prefix,label,suffix,trail,support,counter got - class - name=null desc=support counter
+moves: checks 506 mismatches 110
+
+## 3. React 19.3.1 (the first proof's probe, unchanged)
+# A text field's label and lead and a select's label, in a plain render and in a transition, alone and beside slow siblings.
+head, three engines: 12 of 12 lines are 16.0/16.0/h56.0 name=null desc=null marked false
+Firefox's own :has-slotted, empty: false when the wrapper has its shadow tree first, true when the slot is assigned first; after content came and went: false
+
+## 4. The first proof's probe, old beside head (probes/forwarded, unchanged)
+# The files changes, counts, drawing, other-reads, own-slots and page-slot, 218 lines, are the same with old and head in each engine:
+steps 1332 mismatches 0
+forwarded empty: same as without 102 different 0
+
+## 5. What an element has in the task that inserts it (probes/connection-timing)
+# Each element has content in each slot, without a wrapper. Firefox and WebKit differ only by 0.1px in Firefox's input chip.
+### old
+top app bar, in the inserting task: slot.lead slot.headline slot.trail div.scroll-start | a microtask later: slot.lead slot.headline has-slotted slot.trail div.scroll-start | two frames later: slot.lead slot.headline has-slotted slot.trail div.scroll-start
+mx-assist-chip in the inserting task: 0 marks 0.0x0.0 | two frames later: 1 marks 0.0x0.0
+mx-dialog in the inserting task: 0 marks 0.0x0.0 | two frames later: 5 marks 0.0x0.0
+mx-filter-chip in the inserting task: 0 marks 0.0x0.0 | two frames later: 1 marks 0.0x0.0
+mx-input-chip in the inserting task: 0 marks 113.0x32.0 | two frames later: 2 marks 105.0x32.0
+mx-link-tab in the inserting task: 0 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-list-button-item in the inserting task: 0 marks 1232.0x56.0 | two frames later: 6 marks 1232.0x88.0
+mx-list-item in the inserting task: 0 marks 1232.0x56.0 | two frames later: 6 marks 1232.0x88.0
+mx-list-link-item in the inserting task: 0 marks 1232.0x56.0 | two frames later: 6 marks 1232.0x88.0
+mx-menu-item in the inserting task: 0 marks 1232.0x19.0 | two frames later: 4 marks 1232.0x38.0
+mx-multiline-text-field in the inserting task: 0 marks 1232.0x56.0 | two frames later: 7 marks 1232.0x76.0
+mx-navigation-rail in the inserting task: 0 marks 96.0x82.0 | two frames later: 3 marks 96.0x182.0
+mx-option in the inserting task: 0 marks 1232.0x19.0 | two frames later: 3 marks 1232.0x19.0
+mx-rich-tooltip in the inserting task: 0 marks 10.0x19.0 | two frames later: 3 marks 10.0x19.0
+mx-search-bar in the inserting task: 0 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-search-view in the inserting task: 0 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-select in the inserting task: 0 marks 1232.0x56.0 | two frames later: 4 marks 1232.0x76.0
+mx-snackbar in the inserting task: 0 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-suggestion-chip in the inserting task: 0 marks 0.0x0.0 | two frames later: 1 marks 0.0x0.0
+mx-switch in the inserting task: 0 marks 52.0x32.0 | two frames later: 2 marks 52.0x32.0
+mx-tab in the inserting task: 0 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-text-field in the inserting task: 0 marks 1232.0x56.0 | two frames later: 7 marks 1232.0x76.0
+mx-top-app-bar in the inserting task: 0 marks 1232.0x64.0 | two frames later: 3 marks 1232.0x64.0
+### head
+top app bar, in the inserting task: slot.lead slot.headline has-slotted slot.trail div.scroll-start | a microtask later: slot.lead slot.headline has-slotted slot.trail div.scroll-start | two frames later: slot.lead slot.headline has-slotted slot.trail div.scroll-start
+mx-assist-chip in the inserting task: 1 marks 0.0x0.0 | two frames later: 1 marks 0.0x0.0
+mx-dialog in the inserting task: 5 marks 0.0x0.0 | two frames later: 5 marks 0.0x0.0
+mx-filter-chip in the inserting task: 1 marks 0.0x0.0 | two frames later: 1 marks 0.0x0.0
+mx-input-chip in the inserting task: 2 marks 105.0x32.0 | two frames later: 2 marks 105.0x32.0
+mx-link-tab in the inserting task: 3 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-list-button-item in the inserting task: 6 marks 1232.0x88.0 | two frames later: 6 marks 1232.0x88.0
+mx-list-item in the inserting task: 6 marks 1232.0x88.0 | two frames later: 6 marks 1232.0x88.0
+mx-list-link-item in the inserting task: 6 marks 1232.0x88.0 | two frames later: 6 marks 1232.0x88.0
+mx-menu-item in the inserting task: 4 marks 1232.0x38.0 | two frames later: 4 marks 1232.0x38.0
+mx-multiline-text-field in the inserting task: 7 marks 1232.0x76.0 | two frames later: 7 marks 1232.0x76.0
+mx-navigation-rail in the inserting task: 3 marks 96.0x182.0 | two frames later: 3 marks 96.0x182.0
+mx-option in the inserting task: 3 marks 1232.0x19.0 | two frames later: 3 marks 1232.0x19.0
+mx-rich-tooltip in the inserting task: 3 marks 10.0x19.0 | two frames later: 3 marks 10.0x19.0
+mx-search-bar in the inserting task: 3 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-search-view in the inserting task: 3 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-select in the inserting task: 4 marks 1232.0x76.0 | two frames later: 4 marks 1232.0x76.0
+mx-snackbar in the inserting task: 3 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-suggestion-chip in the inserting task: 1 marks 0.0x0.0 | two frames later: 1 marks 0.0x0.0
+mx-switch in the inserting task: 2 marks 52.0x32.0 | two frames later: 2 marks 52.0x32.0
+mx-tab in the inserting task: 3 marks 0.0x0.0 | two frames later: 3 marks 0.0x0.0
+mx-text-field in the inserting task: 7 marks 1232.0x76.0 | two frames later: 7 marks 1232.0x76.0
+mx-top-app-bar in the inserting task: 3 marks 1232.0x64.0 | two frames later: 3 marks 1232.0x64.0
+
+## 6. Transitions that run when an element with content connects and the page reads its layout in the same task (Chromium)
+old: 2 each in mx-list-button-item, mx-list-link-item and mx-switch. head: 0 in each of the 22 elements, in the three engines.
+
+## 7. Cost (probes/connection-cost)
+# One build with the read switched off and on in turn, 10 runs of each, medians. Other sessions used the machine (load 7 to 12 on
+# 12 cores), so the columns with the layout vary by more than the read costs.
+### Chromium
+mx-list-item x1000 in one insertion | insertion ms old 4.3 new 19.7 | with the layout after it old 87.1 new 97.2 | runs 10 10
+mx-text-field x1000 in one insertion | insertion ms old 14.8 new 33.3 | with the layout after it old 487.8 new 484.4 | runs 10 10
+mx-select x1000 in one insertion | insertion ms old 34.3 new 57.2 | with the layout after it old 575.1 new 821.2 | runs 10 10
+mx-tab x1000 in one insertion | insertion ms old 7.1 new 13.9 | with the layout after it old 81.2 new 72.6 | runs 10 10
+mx-text-field x250 one by one into one wrapper, a forwarded label each | insertion ms old 3.4 new 10.5 | with the layout after it old 43.1 new 63.5 | runs 10 10
+mx-text-field x500 one by one into one wrapper, a forwarded label each | insertion ms old 8.8 new 49.3 | with the layout after it old 144.9 new 210.3 | runs 10 10
+mx-text-field x1000 one by one into one wrapper, a forwarded label each | insertion ms old 21.9 new 166.8 | with the layout after it old 296.7 new 457.4 | runs 10 10
+mx-text-field x1000 each in a wrapper of its own, one by one | insertion ms old 9.9 new 21.4 | with the layout after it old 191.1 new 263.3 | runs 10 10
+### Firefox
+mx-list-item x1000 in one insertion | insertion ms old 11.0 new 28.0 | with the layout after it old 77.0 new 95.0 | runs 10 10
+mx-text-field x1000 in one insertion | insertion ms old 14.0 new 27.0 | with the layout after it old 198.0 new 243.0 | runs 10 10
+mx-select x1000 in one insertion | insertion ms old 37.0 new 70.0 | with the layout after it old 232.0 new 295.0 | runs 10 10
+mx-tab x1000 in one insertion | insertion ms old 12.0 new 14.0 | with the layout after it old 115.0 new 101.0 | runs 10 10
+mx-text-field x250 one by one into one wrapper, a forwarded label each | insertion ms old 6.0 new 13.0 | with the layout after it old 57.0 new 54.0 | runs 10 10
+mx-text-field x500 one by one into one wrapper, a forwarded label each | insertion ms old 15.0 new 21.0 | with the layout after it old 107.0 new 92.0 | runs 10 10
+mx-text-field x1000 one by one into one wrapper, a forwarded label each | insertion ms old 34.0 new 58.0 | with the layout after it old 182.0 new 268.0 | runs 10 10
+mx-text-field x1000 each in a wrapper of its own, one by one | insertion ms old 6.0 new 15.0 | with the layout after it old 123.0 new 136.0 | runs 10 10
+### WebKit
+mx-list-item x1000 in one insertion | insertion ms old 3.0 new 13.0 | with the layout after it old 120.0 new 90.0 | runs 10 10
+mx-text-field x1000 in one insertion | insertion ms old 6.0 new 15.0 | with the layout after it old 945.0 new 991.0 | runs 10 10
+mx-select x1000 in one insertion | insertion ms old 17.0 new 27.0 | with the layout after it old 822.0 new 829.0 | runs 10 10
+mx-tab x1000 in one insertion | insertion ms old 6.0 new 9.0 | with the layout after it old 103.0 new 106.0 | runs 10 10
+mx-text-field x250 one by one into one wrapper, a forwarded label each | insertion ms old 2.0 new 3.0 | with the layout after it old 66.0 new 70.0 | runs 10 10
+mx-text-field x500 one by one into one wrapper, a forwarded label each | insertion ms old 3.0 new 7.0 | with the layout after it old 208.0 new 207.0 | runs 10 10
+mx-text-field x1000 one by one into one wrapper, a forwarded label each | insertion ms old 6.0 new 11.0 | with the layout after it old 470.0 new 550.0 | runs 10 10
+mx-text-field x1000 each in a wrapper of its own, one by one | insertion ms old 6.0 new 10.0 | with the layout after it old 482.0 new 567.0 | runs 10 10
+
+## 8. The select without its read at the connection (mutation select-no-connection, "moves")
+# Firefox gives the same lines, and WebKit the same without moveBefore().
+MISMATCH mx-select into an empty wrapper, same task want - got - class - name=slot desc=slot
+MISMATCH mx-select into an empty wrapper want - got - class - name=slot desc=slot
+MISMATCH mx-select inner wrapper into an outer one want - got - class - name=slot desc=slot
+MISMATCH mx-select and into the emptied outer one want - got - class - name=slot desc=slot
+MISMATCH mx-select moveBefore back want lead,label,support,default got lead,label,support,default class lead,label,support,default name=null desc=null
+moves: checks 506 mismatches 5

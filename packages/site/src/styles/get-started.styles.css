@@ -30,7 +30,7 @@
   background-color: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
 
-  /* The button takes the banner's colours. */
+  /* The button takes the banner's colors. */
   --md-sys-color-primary: var(--md-sys-color-tertiary);
   --md-sys-color-on-primary: var(--md-sys-color-on-tertiary);
 
