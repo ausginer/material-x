@@ -481,7 +481,7 @@
 
 /* Previous and next */
 
-.neighbours {
+.neighbors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -498,24 +498,24 @@
   }
 }
 
-.neighbour-label,
-.neighbour-title {
+.neighbor-label,
+.neighbor-title {
   display: block;
 }
 
-.neighbour-label {
+.neighbor-label {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-medium-size);
 }
 
-.neighbour-title {
+.neighbor-title {
   font-size: var(--md-sys-typescale-title-large-size);
   line-height: var(--md-sys-typescale-title-large-line-height);
 }
 
 /* At the large size, a word of a title is wider than its card's content at 360px. */
 @media (width < 600px) {
-  .neighbour-title {
+  .neighbor-title {
     font-size: var(--md-sys-typescale-title-medium-size);
     line-height: var(--md-sys-typescale-title-medium-line-height);
   }

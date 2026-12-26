@@ -41,13 +41,13 @@ const SwitchConstructor: Composed<
  * and `required` rather than `aria-invalid` and `aria-required` on it.
  *
  * **Activation.** A press, `Space`, `Enter` and a click on its `<label>` each
- * fire `click`, then `input` and `change`, unless a listener cancelled the
+ * fire `click`, then `input` and `change`, unless a listener canceled the
  * `click`. `input` and `change` follow once the `click`'s dispatch has ended,
  * after every listener, and before the `click()` or `dispatchEvent()` that
  * dispatched it returns, as on a native checkbox. A press's `click` is the
  * press's own, which every listener sees once, and the keys dispatch one
  * `click`. A `click` aimed at the element itself, a `<label>`'s or a page's
- * `click()`, is replaced unless a listener has cancelled it, so a capture
+ * `click()`, is replaced unless a listener has canceled it, so a capture
  * listener above the element sees it and then its replacement.
  * A press up to 8px above or below the switch counts, for a target of 48px,
  * except where an ancestor clips it or another element is painted over it.

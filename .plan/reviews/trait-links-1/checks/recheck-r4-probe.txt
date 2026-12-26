@@ -1,0 +1,493 @@
+# probes/recheck-r4.ts.txt, on Linux, 2026-12-26. Vite 8.4.0-beta.1, rolldown 1.3.2, in Node.
+# [head] is the plugin of d0cd3b817 and [base] of c491047ec, which main has too (origin/main at 4e6a142e8 has the same source).
+# A result is [what the component runs, what the trait's own class runs, instanceof]. An application build has no second value.
+# A page line has the modules that the served component imports, with what the plugin's text test found in each, and the optimizer's entries.
+# "made" is the text of a plugin's module, "built-in" is Node's path, "project" is the project's package path.
+
+## N1 noExternal true and the copy of pkg, two versions of path
+[head] two versions noExternal true, include pkg ["built-in","v2",true] loads 0
+[head] two versions noExternal pkg, include pkg ["built-in","v2",true] loads 0
+[head] two versions include pkg ["built-in","built-in",true] loads 0
+[head] one version noExternal true, include pkg ["built-in","v",true] loads 0
+[head] one version noExternal pkg, include pkg ["built-in","v",true] loads 0
+[head] one version include pkg ["built-in","built-in",true] loads 0
+## N2 a plugin module in place of dep
+[head] trait in pkg, one version, app ["made",true] | imports 
+[head] trait in pkg, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/dep/index.js,pkg
+[head] trait in pkg, one version runner default ["v:1","v:1",true] loads 1
+[head] trait in pkg, one version runner noExternal pkg ["v:0","v:0",true] loads 0
+[head] trait in pkg, one version runner noExternal pkg and dep ["made","made",true] loads 0
+[head] trait in pkg, one version runner noExternal true ["made","made",true] loads 0
+[head] trait in pkg, two versions, app ["made",true] | imports 
+[head] trait in pkg, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/pkg/node_modules/dep/index.js,pkg
+[head] trait in pkg, two versions runner default ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, two versions runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, two versions runner noExternal pkg and dep ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, two versions runner noExternal true ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, out of reach, app ["made",true] | imports 
+[head] trait in pkg, out of reach page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/pkg/node_modules/dep/index.js,pkg
+[head] trait in pkg, out of reach runner default ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, out of reach runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, out of reach runner noExternal pkg and dep ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, out of reach runner noExternal true ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] trait in pkg, none installed, app ["made",true] | imports 
+[head] trait in pkg, none installed page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[head] trait in pkg, none installed runner default ERR Cannot find package 'dep' imported from <dir>/node_modules/pkg/index.js
+[head] trait in pkg, none installed runner noExternal pkg ["made","made",true] loads 0
+[head] trait in pkg, none installed runner noExternal pkg and dep ["made","made",true] loads 0
+[head] trait in pkg, none installed runner noExternal true ["made","made",true] loads 0
+[head] trait in the project, nested copy for the component, app ["made",true] | imports 
+[head] trait in the project, nested copy for the component page /app/component.ts = - | entries 
+[head] trait in the project, nested copy for the component runner default ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] trait in the project, nested copy for the component runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] trait in the project, nested copy for the component runner noExternal pkg and dep ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] trait in the project, nested copy for the component runner noExternal true ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+## N3 only the project has a package with the name of a built-in
+[head] a pnpm workspace, rolldown, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a pnpm workspace, rolldown, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a pnpm workspace, tsdown, neutral, path external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a pnpm workspace, Vite library, path external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a pnpm workspace, Vite library, path and pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a pnpm workspace, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a pnpm workspace page ERR trait-flattener (trait-unresolved): Named reads basename, imported from path, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/.pnpm/pkg@1.0.0/node_modules/pkg/index.js:11:10
+[head] a pnpm workspace runner default ["built-in","built-in",true] loads 0
+[head] a pnpm workspace, vite ssr build ["built-in","built-in",true] | imports pkg,path
+[head] a workspace package, rolldown, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a workspace package, rolldown, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a workspace package, tsdown, neutral, path external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a workspace package, Vite library, path external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a workspace package, Vite library, path and pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a workspace package, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] a workspace package page ERR trait-flattener (trait-unresolved): Named reads basename, imported from path, and no specifier gives the component the module that this gives the trait, at <dir>/packages/pkg/index.js:11:10
+[head] a workspace package runner default ["built-in","built-in",true] loads 0
+[head] a workspace package, vite ssr build RUN FAIL TypeError: (intermediate value).hi is not a function | imports path
+[head] npm, one directory, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[head]     then in an application ["project","project",true] | imports 
+[head] npm, one directory, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[head]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[head] npm, one directory, tsdown, neutral, path external ["built-in","built-in",true] | imports path
+[head]     then in an application ["project","project",true] | imports 
+[head] npm, one directory, Vite library, path external ["built-in","built-in",true] | imports path
+[head]     then in an application ["project","project",true] | imports 
+[head] npm, one directory, Vite library, path and pkg external ["built-in","built-in",true] | imports pkg,path
+[head]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[head] npm, one directory, app ["project",true] | imports 
+[head] npm, one directory page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_path_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/path/index.js,pkg
+[head] npm, one directory runner default ["built-in","built-in",true] loads 0
+[head] npm, one directory, vite ssr build ["built-in","built-in",true] | imports pkg,path
+## N4 a relative import that a plugin answers by its path
+[head] in the project, app ["made",true] | imports 
+[head] in the project page /sub/named.ts = -, /@id/__x00__t = - | entries 
+[head] in the project runner default ["made","made",true] loads 0
+[head] in the project runner noExternal pkg ["made","made",true] loads 0
+[head] in the project runner noExternal true ["made","made",true] loads 0
+[head] in the project, rolldown ["made","made",true] | imports 
+[head] in the project, the file exists, app ["made",true] | imports 
+[head] in the project, the file exists page /sub/named.ts = -, /@id/__x00__t = - | entries 
+[head] in the project, the file exists runner default ["made","made",true] loads 0
+[head] in the project, the file exists runner noExternal pkg ["made","made",true] loads 0
+[head] in the project, the file exists runner noExternal true ["made","made",true] loads 0
+[head] in pkg, exports has no gen.js, app ["made",true] | imports 
+[head] in pkg, exports has no gen.js page /node_modules/.vite/deps/pkg.js?v=<hash> = ERR, /@id/__x00__t = - | entries 
+[head] in pkg, exports has no gen.js runner default ERR Cannot find module '<dir>/node_modules/pkg/gen.js' imported from <dir>/node_modules/pkg/index.js
+[head] in pkg, exports has no gen.js runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has no gen.js runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has no gen.js, Vite library, pkg bundled ["made","made",true] | imports 
+[head] in pkg, exports has no gen.js, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] in pkg, exports has no gen.js, the file exists, app ["made",true] | imports 
+[head] in pkg, exports has no gen.js, the file exists page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_gen__js.js?v=<hash> = the file | entries mxflat<dir>/node_modules/pkg/gen.js,pkg
+[head] in pkg, exports has no gen.js, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has no gen.js, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has no gen.js, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has no gen.js, the file exists, Vite library, pkg bundled ["made","made",true] | imports 
+[head] in pkg, exports has no gen.js, the file exists, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] in pkg, exports has gen.js, app ["made",true] | imports 
+[head] in pkg, exports has gen.js page /node_modules/.vite/deps/pkg.js?v=<hash> = ERR, /@id/__x00__t = - | entries 
+[head] in pkg, exports has gen.js runner default ERR Cannot find module '<dir>/node_modules/pkg/gen.js' imported from <dir>/node_modules/pkg/index.js
+[head] in pkg, exports has gen.js runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has gen.js runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has gen.js, Vite library, pkg bundled ["made","made",true] | imports 
+[head] in pkg, exports has gen.js, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] in pkg, exports has gen.js, the file exists, app ["made",true] | imports 
+[head] in pkg, exports has gen.js, the file exists page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_gen__js.js?v=<hash> = the file | entries mxflat<dir>/node_modules/pkg/gen.js,pkg
+[head] in pkg, exports has gen.js, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has gen.js, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has gen.js, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, exports has gen.js, the file exists, Vite library, pkg bundled ["made","made",true] | imports 
+[head] in pkg, exports has gen.js, the file exists, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] in pkg, no exports, app ["made",true] | imports 
+[head] in pkg, no exports page /node_modules/.vite/deps/pkg.js?v=<hash> = ERR, /@id/__x00__t = - | entries 
+[head] in pkg, no exports runner default ERR Cannot find module '<dir>/node_modules/pkg/gen.js' imported from <dir>/node_modules/pkg/index.js
+[head] in pkg, no exports runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, no exports runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, no exports, Vite library, pkg bundled ["made","made",true] | imports 
+[head] in pkg, no exports, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] in pkg, no exports, the file exists, app ["made",true] | imports 
+[head] in pkg, no exports, the file exists page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_gen__js.js?v=<hash> = the file | entries mxflat<dir>/node_modules/pkg/gen.js,pkg
+[head] in pkg, no exports, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, no exports, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, no exports, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] in pkg, no exports, the file exists, Vite library, pkg bundled ["made","made",true] | imports 
+[head] in pkg, no exports, the file exists, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+## N5 a plugin that skips the scan
+[head] virtual, app ["made",true] | imports 
+[head] virtual page /sub/named.ts = -, /@id/__x00__t = - | entries 
+[head] virtual runner default ["made","made",true] loads 0
+[head] gives a file, app ["the file",true] | imports 
+[head] gives a file page /sub/named.ts = -, /real.js = the file | entries 
+[head] gives a file runner default ["the file","the file",true] loads 0
+[head] gives a file with a query, app ["made",true] | imports 
+[head] gives a file with a query page /sub/named.ts = -, /real.js?x = - | entries 
+[head] gives a file with a query runner default ["made","made",true] loads 0
+[head] in place of dep, app ["made",true] | imports 
+[head] in place of dep page /sub/named.ts = -, /@id/__x00__t = - | entries 
+[head] in place of dep runner default ["v:1","v:1",true] loads 1
+[head] in place of dep runner noExternal true ["made","made",true] loads 0
+[head] in place of dep, a path with a query, app ["made",true] | imports 
+[head] in place of dep, a path with a query page /sub/named.ts = -, /node_modules/dep/index.js?v=<hash> = - | entries 
+[head] in place of dep, a path with a query runner default ["v:1","v:1",true] loads 1
+[head] in place of dep, a path with a query runner noExternal true ["made","made",true] loads 0
+[head] by the importer, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] by the importer page /sub/named.ts = -, /@id/__x00__c = - | entries 
+[head] by the importer runner default ["the component","made",true] loads 0
+## N6 Vite library, path in two versions
+[head] two versions, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] two versions, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] one version, pkg bundled ["built-in","built-in",true] | imports path
+[head] one version, pkg external ["built-in","built-in",true] | imports pkg,path
+[head] out of reach, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] out of reach, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[head] none, pkg bundled ["built-in","built-in",true] | imports path
+[head] none, pkg external ["built-in","built-in",true] | imports pkg,path
+[head] two versions {"target":"webworker"} runner ["built-in","built-in",true] loads 0
+[head] two versions {"target":"webworker","noExternal":true} runner ["v2","v2",true] loads 0
+## N7 alias and dedupe
+[head] dedupe, one version, app ["v:1",true] | imports 
+[head] dedupe, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/dep/index.js,pkg
+[head] dedupe, one version runner default ["v:1","v:1",true] loads 1
+[head] dedupe, one version runner noExternal true ["v:1","v:1",true] loads 1
+[head] alias to a file, one version, app ["mine",true] | imports 
+[head] alias to a file, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_mine__js.js?v=<hash> = - | entries mxflat<dir>/mine.js,pkg
+[head] alias to a file, one version runner default ["mine","v:1",true] loads 1
+[head] alias to a file, one version runner noExternal true ["mine","mine",true] loads 0
+[head] alias to a package, one version, app ["other",true] | imports 
+[head] alias to a package, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_other_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/other/index.js,pkg
+[head] alias to a package, one version runner default ["other","v:1",true] loads 1
+[head] alias to a package, one version runner noExternal true ["other","other",true] loads 0
+[head] dedupe, two versions, app ["v1:1",true] | imports 
+[head] dedupe, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/dep/index.js,pkg
+[head] dedupe, two versions runner default ["v1:2","v2:2",true] loads 2
+[head] dedupe, two versions runner noExternal true ["v1:1","v1:1",true] loads 1
+[head] alias to a file, two versions, app ["mine",true] | imports 
+[head] alias to a file, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_mine__js.js?v=<hash> = - | entries mxflat<dir>/mine.js,pkg
+[head] alias to a file, two versions runner default ["mine","v2:1",true] loads 1
+[head] alias to a file, two versions runner noExternal true ["mine","mine",true] loads 0
+[head] alias to a package, two versions, app ["other",true] | imports 
+[head] alias to a package, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_other_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/other/index.js,pkg
+[head] alias to a package, two versions runner default ["other","v2:1",true] loads 1
+[head] alias to a package, two versions runner noExternal true ["other","other",true] loads 0
+## N8 a query, a url, a worker, extensionless, root-relative
+[head] ?raw, app ["raw text",true] | imports 
+[head] ?raw page /sub/named.ts = -, /sub/a.txt?import&raw = - | entries 
+[head] ?raw runner default ["raw text","raw text",true] loads 0
+[head] ?url, app ["data:text/plain;base64,cmF3IHRleHQ=",true] | imports 
+[head] ?url page /sub/named.ts = -, /sub/a.txt?import&url = - | entries 
+[head] ?url runner default ["/sub/a.txt","/sub/a.txt",true] loads 0
+[head] asset, app ["data:image/svg+xml,%3csvg/%3e",true] | imports 
+[head] asset page /sub/named.ts = -, /sub/a.svg?import = - | entries 
+[head] asset runner default ["data:image/svg+xml,%3csvg/%3e","data:image/svg+xml,%3csvg/%3e",true] loads 0
+[head] json, app ["json",true] | imports 
+[head] json page /sub/named.ts = -, /sub/a.json?import = - | entries 
+[head] json runner default ["json","json",true] loads 0
+[head] extensionless, app ["ts",true] | imports 
+[head] extensionless page /sub/named.ts = -, /sub/a.ts = - | entries 
+[head] extensionless runner default ["ts","ts",true] loads 0
+[head] a directory, app ["dir",true] | imports 
+[head] a directory page /sub/named.ts = -, /sub/dir/index.ts = - | entries 
+[head] a directory runner default ["dir","dir",true] loads 0
+[head] root-relative, app ["root",true] | imports 
+[head] root-relative page /sub/named.ts = -, /sub/a.ts = - | entries 
+[head] root-relative runner default ["root","root",true] loads 0
+[head] .js for .ts, app ["ts",true] | imports 
+[head] .js for .ts page /sub/named.ts = -, /sub/a.ts = - | entries 
+[head] .js for .ts runner default ["ts","ts",true] loads 0
+[head] a url, app RUN FAIL Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file and data are supported by the default ESM loader. Received protocol 'https:' | imports https://example.com/x.js
+[head] a url page /sub/named.ts = -, https://example.com/x.js = ERR | entries 
+[head] a url runner default ERR Only URLs with a scheme in: file and data are supported by the default ESM loader. Received protocol 'https:'
+[head] an external relative import, ./ext.js BUILD FAIL Build failed with 1 error:
+[head] an external relative import, its path RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<dir>/out/sub/ext.js' imported from <dir>/out/main.js | imports ./sub/ext.js
+[head] an external relative import, a pattern RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<dir>/out/sub/ext.js' imported from <dir>/out/main.js | imports ./sub/ext.js
+## M1 external dep with node and browser files
+[head] rolldown, dep external ["node","node",true] | imports dep
+## M2 a plugin in place of dep, two versions
+[head] trait in pkg, app ["made",true] | imports 
+[head] trait in pkg page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/pkg/node_modules/dep/index.js,pkg
+[head] trait in pkg runner default ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] Vite library ["made","made",true] | imports 
+## S1 case 2 in Vite build for a server
+[head] two versions, noExternal true, build ["made",true] | imports 
+[head] two versions noExternal true, runner ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[head] out of reach, noExternal true, build ["made",true] | imports 
+[head] out of reach noExternal true, runner ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+## S2 a trait alone with an external relative import
+[head] no component RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<dir>/out/sub/ext.js' imported from <dir>/out/main.js | imports ./sub/ext.js
+## S3 case 3, the project without the package
+[head] library ["built-in","built-in",true] | imports path
+
+# The same with the plugin of main
+
+## N1 noExternal true and the copy of pkg, two versions of path
+[base] two versions noExternal true, include pkg ["built-in","v2",true] loads 0
+[base] two versions noExternal pkg, include pkg ["built-in","v2",true] loads 0
+[base] two versions include pkg ["built-in","built-in",true] loads 0
+[base] one version noExternal true, include pkg ["built-in","v",true] loads 0
+[base] one version noExternal pkg, include pkg ["built-in","v",true] loads 0
+[base] one version include pkg ["built-in","built-in",true] loads 0
+## N2 a plugin module in place of dep
+[base] trait in pkg, one version, app ["made",true] | imports 
+[base] trait in pkg, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[base] trait in pkg, one version runner default ["v:1","v:1",true] loads 1
+[base] trait in pkg, one version runner noExternal pkg ["v:0","v:0",true] loads 0
+[base] trait in pkg, one version runner noExternal pkg and dep ["made","made",true] loads 0
+[base] trait in pkg, one version runner noExternal true ["made","made",true] loads 0
+[base] trait in pkg, two versions, app ["made",true] | imports 
+[base] trait in pkg, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[base] trait in pkg, two versions runner default ["v1:2","v2:2",true] loads 2
+[base] trait in pkg, two versions runner noExternal pkg ["v1:0","v2:0",true] loads 0
+[base] trait in pkg, two versions runner noExternal pkg and dep ["made","made",true] loads 0
+[base] trait in pkg, two versions runner noExternal true ["made","made",true] loads 0
+[base] trait in pkg, out of reach, app ["made",true] | imports 
+[base] trait in pkg, out of reach page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[base] trait in pkg, out of reach runner default ["made","v2:1",true] loads 1
+[base] trait in pkg, out of reach runner noExternal pkg ERR Cannot find module 'dep' imported from '<dir>/component.ts'
+[base] trait in pkg, out of reach runner noExternal pkg and dep ["made","made",true] loads 0
+[base] trait in pkg, out of reach runner noExternal true ["made","made",true] loads 0
+[base] trait in pkg, none installed, app ["made",true] | imports 
+[base] trait in pkg, none installed page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[base] trait in pkg, none installed runner default ERR Cannot find package 'dep' imported from <dir>/node_modules/pkg/index.js
+[base] trait in pkg, none installed runner noExternal pkg ["made","made",true] loads 0
+[base] trait in pkg, none installed runner noExternal pkg and dep ["made","made",true] loads 0
+[base] trait in pkg, none installed runner noExternal true ["made","made",true] loads 0
+[base] trait in the project, nested copy for the component, app ["made",true] | imports 
+[base] trait in the project, nested copy for the component page /app/component.ts = - | entries 
+[base] trait in the project, nested copy for the component runner default ["v3:2","v:2",true] loads 2
+[base] trait in the project, nested copy for the component runner noExternal pkg ["v3:0","v:0",true] loads 0
+[base] trait in the project, nested copy for the component runner noExternal pkg and dep ["made","made",true] loads 0
+[base] trait in the project, nested copy for the component runner noExternal true ["made","made",true] loads 0
+## N3 only the project has a package with the name of a built-in
+[base] a pnpm workspace, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] a pnpm workspace, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[base] a pnpm workspace, tsdown, neutral, path external ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] a pnpm workspace, Vite library, path external ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] a pnpm workspace, Vite library, path and pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[base] a pnpm workspace, app ["project",true] | imports 
+[base] a pnpm workspace page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/path.js?v=<hash> = - | entries path,pkg
+[base] a pnpm workspace runner default ["built-in","built-in",true] loads 0
+[base] a pnpm workspace, vite ssr build ["built-in","built-in",true] | imports pkg,path
+[base] a workspace package, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] a workspace package, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[base] a workspace package, tsdown, neutral, path external ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] a workspace package, Vite library, path external ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] a workspace package, Vite library, path and pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[base] a workspace package, app ["project",true] | imports 
+[base] a workspace package page /@fs<dir>/packages/pkg/index.js = -, /node_modules/.vite/deps/path.js?v=<hash> = - | entries path
+[base] a workspace package runner default ["built-in","built-in",true] loads 0
+[base] a workspace package, vite ssr build RUN FAIL TypeError: (intermediate value).hi is not a function | imports path
+[base] npm, one directory, rolldown, pkg bundled ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] npm, one directory, rolldown, pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[base] npm, one directory, tsdown, neutral, path external ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] npm, one directory, Vite library, path external ["built-in","built-in",true] | imports path
+[base]     then in an application ["project","project",true] | imports 
+[base] npm, one directory, Vite library, path and pkg external ["built-in","built-in",true] | imports pkg,path
+[base]     then in an application RUN FAIL TypeError: (intermediate value).hi is not a function | imports 
+[base] npm, one directory, app ["project",true] | imports 
+[base] npm, one directory page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/path.js?v=<hash> = - | entries path,pkg
+[base] npm, one directory runner default ["built-in","built-in",true] loads 0
+[base] npm, one directory, vite ssr build ["built-in","built-in",true] | imports pkg,path
+## N4 a relative import that a plugin answers by its path
+[base] in the project, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in the project page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project, rolldown BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in the project, the file exists, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in the project, the file exists page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in the project, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/sub/named.ts:6:17
+[base] in pkg, exports has no gen.js, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has no gen.js page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has no gen.js runner default ERR Cannot find module '<dir>/node_modules/pkg/gen.js' imported from <dir>/node_modules/pkg/index.js
+[base] in pkg, exports has no gen.js runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has no gen.js runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has no gen.js, Vite library, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has no gen.js, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has no gen.js, the file exists, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has no gen.js, the file exists page ERR "./gen.js" is not exported under the conditions ["module", "browser", "development", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+[base] in pkg, exports has no gen.js, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has no gen.js, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has no gen.js, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has no gen.js, the file exists, Vite library, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has no gen.js, the file exists, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has gen.js, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has gen.js page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has gen.js runner default ERR Cannot find module '<dir>/node_modules/pkg/gen.js' imported from <dir>/node_modules/pkg/index.js
+[base] in pkg, exports has gen.js runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has gen.js runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has gen.js, Vite library, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has gen.js, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has gen.js, the file exists, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has gen.js, the file exists page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/pkg_gen__js.js?v=<hash> = the file | entries pkg,pkg/gen.js
+[base] in pkg, exports has gen.js, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has gen.js, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has gen.js, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, exports has gen.js, the file exists, Vite library, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, exports has gen.js, the file exists, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, no exports, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, no exports page ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, no exports runner default ERR Cannot find module '<dir>/node_modules/pkg/gen.js' imported from <dir>/node_modules/pkg/index.js
+[base] in pkg, no exports runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, no exports runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, no exports, Vite library, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, no exports, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, no exports, the file exists, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, no exports, the file exists page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/pkg_gen__js.js?v=<hash> = the file | entries pkg,pkg/gen.js
+[base] in pkg, no exports, the file exists runner default ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, no exports, the file exists runner noExternal pkg ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, no exports, the file exists runner noExternal true ERR trait-flattener (trait-unresolved): Named reads t, imported from ./gen.js, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:11:10
+[base] in pkg, no exports, the file exists, Vite library, pkg bundled BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] in pkg, no exports, the file exists, Vite library, pkg external BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+## N5 a plugin that skips the scan
+[base] virtual, app ["made",true] | imports 
+[base] virtual page /sub/named.ts = -, /@id/__x00__t = - | entries 
+[base] virtual runner default ["made","made",true] loads 0
+[base] gives a file, app ["the file",true] | imports 
+[base] gives a file page /sub/named.ts = -, /real.js = the file | entries 
+[base] gives a file runner default ["the file","the file",true] loads 0
+[base] gives a file with a query, app ["made",true] | imports 
+[base] gives a file with a query page /sub/named.ts = -, /real.js?x = - | entries 
+[base] gives a file with a query runner default ["made","made",true] loads 0
+[base] in place of dep, app ["made",true] | imports 
+[base] in place of dep page /sub/named.ts = -, /@id/__x00__t = - | entries 
+[base] in place of dep runner default ["v:1","v:1",true] loads 1
+[base] in place of dep runner noExternal true ["made","made",true] loads 0
+[base] in place of dep, a path with a query, app ["made",true] | imports 
+[base] in place of dep, a path with a query page /sub/named.ts = -, /node_modules/dep/index.js?x = - | entries 
+[base] in place of dep, a path with a query runner default ["v:1","v:1",true] loads 1
+[base] in place of dep, a path with a query runner noExternal true ["made","made",true] loads 0
+[base] by the importer, app ["the component",true] | imports 
+[base] by the importer page /sub/named.ts = -, /@id/__x00__c = - | entries 
+[base] by the importer runner default ["the component","made",true] loads 0
+## N6 Vite library, path in two versions
+[base] two versions, pkg bundled ["built-in","built-in",true] | imports path
+[base] two versions, pkg external ["built-in","built-in",true] | imports pkg,path
+[base] one version, pkg bundled ["built-in","built-in",true] | imports path
+[base] one version, pkg external ["built-in","built-in",true] | imports pkg,path
+[base] out of reach, pkg bundled ["built-in","built-in",true] | imports path
+[base] out of reach, pkg external ["built-in","built-in",true] | imports pkg,path
+[base] none, pkg bundled ["built-in","built-in",true] | imports path
+[base] none, pkg external ["built-in","built-in",true] | imports pkg,path
+[base] two versions {"target":"webworker"} runner ["built-in","built-in",true] loads 0
+[base] two versions {"target":"webworker","noExternal":true} runner ["v1","v2",true] loads 0
+## N7 alias and dedupe
+[base] dedupe, one version, app ["v:1",true] | imports 
+[base] dedupe, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/dep.js?v=<hash> = - | entries dep,pkg
+[base] dedupe, one version runner default ["v:1","v:1",true] loads 1
+[base] dedupe, one version runner noExternal true ["v:1","v:1",true] loads 1
+[base] alias to a file, one version, app ["mine",true] | imports 
+[base] alias to a file, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /mine.js = - | entries pkg
+[base] alias to a file, one version runner default ["mine","v:1",true] loads 1
+[base] alias to a file, one version runner noExternal true ["mine","mine",true] loads 0
+[base] alias to a package, one version, app ["other",true] | imports 
+[base] alias to a package, one version page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/other.js?v=<hash> = - | entries other,pkg
+[base] alias to a package, one version runner default ["other","v:1",true] loads 1
+[base] alias to a package, one version runner noExternal true ["other","other",true] loads 0
+[base] dedupe, two versions, app ["v1:1",true] | imports 
+[base] dedupe, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/dep.js?v=<hash> = - | entries dep,pkg
+[base] dedupe, two versions runner default ["v1:2","v2:2",true] loads 2
+[base] dedupe, two versions runner noExternal true ["v1:1","v1:1",true] loads 1
+[base] alias to a file, two versions, app ["mine",true] | imports 
+[base] alias to a file, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /mine.js = - | entries pkg
+[base] alias to a file, two versions runner default ["mine","v2:1",true] loads 1
+[base] alias to a file, two versions runner noExternal true ["mine","mine",true] loads 0
+[base] alias to a package, two versions, app ["other",true] | imports 
+[base] alias to a package, two versions page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/other.js?v=<hash> = - | entries other,pkg
+[base] alias to a package, two versions runner default ["other","v2:1",true] loads 1
+[base] alias to a package, two versions runner noExternal true ["other","other",true] loads 0
+## N8 a query, a url, a worker, extensionless, root-relative
+[base] ?raw, app ["data:text/plain;base64,cmF3IHRleHQ=",true] | imports 
+[base] ?raw page /sub/named.ts = -, /sub/a.txt?import = - | entries 
+[base] ?raw runner default ["/sub/a.txt","raw text",true] loads 0
+[base] ?url, app ["data:text/plain;base64,cmF3IHRleHQ=",true] | imports 
+[base] ?url page /sub/named.ts = -, /sub/a.txt?import = - | entries 
+[base] ?url runner default ["/sub/a.txt","/sub/a.txt",true] loads 0
+[base] asset, app ["data:image/svg+xml,%3csvg/%3e",true] | imports 
+[base] asset page /sub/named.ts = -, /sub/a.svg?import = - | entries 
+[base] asset runner default ["data:image/svg+xml,%3csvg/%3e","data:image/svg+xml,%3csvg/%3e",true] loads 0
+[base] json, app ["json",true] | imports 
+[base] json page /sub/named.ts = -, /sub/a.json?import = - | entries 
+[base] json runner default ["json","json",true] loads 0
+[base] extensionless, app ["ts",true] | imports 
+[base] extensionless page /sub/named.ts = -, /sub/a.ts = - | entries 
+[base] extensionless runner default ["ts","ts",true] loads 0
+[base] a directory, app ["dir",true] | imports 
+[base] a directory page /sub/named.ts = -, /sub/dir/index.ts = - | entries 
+[base] a directory runner default ["dir","dir",true] loads 0
+[base] root-relative, app ["root",true] | imports 
+[base] root-relative page /sub/named.ts = -, /sub/a.ts = - | entries 
+[base] root-relative runner default ["root","root",true] loads 0
+[base] .js for .ts, app ["ts",true] | imports 
+[base] .js for .ts page /sub/named.ts = -, /sub/a.ts = - | entries 
+[base] .js for .ts runner default ["ts","ts",true] loads 0
+[base] a url, app RUN FAIL Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file and data are supported by the default ESM loader. Received protocol 'https:' | imports https://example.com/x.js
+[base] a url page /sub/named.ts = -, https://example.com/x.js = ERR | entries 
+[base] a url runner default ERR Only URLs with a scheme in: file and data are supported by the default ESM loader. Received protocol 'https:'
+[base] an external relative import, ./ext.js BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] an external relative import, its path BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] an external relative import, a pattern BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+## M1 external dep with node and browser files
+[base] rolldown, dep external ["node","node",true] | imports dep
+## M2 a plugin in place of dep, two versions
+[base] trait in pkg, app ["made",true] | imports 
+[base] trait in pkg page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[base] trait in pkg runner default ["v1:2","v2:2",true] loads 2
+[base] Vite library ["made","made",true] | imports 
+## S1 case 2 in Vite build for a server
+[base] two versions, noExternal true, build ["made",true] | imports 
+[base] two versions noExternal true, runner ["made","made",true] loads 0
+[base] out of reach, noExternal true, build ["made",true] | imports 
+[base] out of reach noExternal true, runner ["made","made",true] loads 0
+## S2 a trait alone with an external relative import
+[base] no component RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<dir>/out/sub/ext.js' imported from <dir>/out/main.js | imports ./sub/ext.js
+## S3 case 3, the project without the package
+[base] library ["built-in","built-in",true] | imports path
+
+# M1 and M2, each with one change of the source at d0cd3b817 that fails no row
+# [evry] is installed_compared_everywhere, [bfirst] is browser_first and [again] is copy_asked_again, of recheck-r4-mutations.txt.
+
+## M2 a plugin in place of dep, two versions
+[evry] trait in pkg, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[evry] trait in pkg page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /node_modules/.vite/deps/mxflat_<dir>_node___modules_pkg_node___modules_dep_index__js.js?v=<hash> = - | entries mxflat<dir>/node_modules/pkg/node_modules/dep/index.js,pkg
+[evry] trait in pkg runner default ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[evry] Vite library BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+## M1 external dep with node and browser files
+[bfirst] rolldown, dep external ["browser","node",true] | imports dep
+## M2 a plugin in place of dep, two versions
+[again] trait in pkg, app ["made",true] | imports 
+[again] trait in pkg page /node_modules/.vite/deps/pkg.js?v=<hash> = -, /@id/__x00__t = - | entries pkg
+[again] trait in pkg runner default ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/node_modules/pkg/index.js:11:10
+[again] Vite library ["made","made",true] | imports 

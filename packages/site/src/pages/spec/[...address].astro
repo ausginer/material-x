@@ -120,7 +120,7 @@ const component = (await readComponentStates()).find(
     </mx-link-button>
   </mx-docked-toolbar>
   <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>
-  <ul slot="lead" class="stamps" aria-label="Stamps">
+  <ul slot="lead" class="stamps" aria-label="Page details">
     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}
     <li>Spec page release {releaseDay(page.release)}</li>
     {hasTokens && <li>Token store release {releaseDay(storeRelease)}</li>}

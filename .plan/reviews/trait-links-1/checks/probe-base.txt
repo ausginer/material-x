@@ -1,0 +1,107 @@
+# probes/forms.ts.txt with the plugin of c491047ec, on Linux, 2026-12-25. Vite 8.4.0-beta.1, rolldown 1.3.2, Playwright's Chromium.
+# A result is [the method, the static, instanceof against pkg's class, and in the dev server's sections the method of pkg's own instance].
+# The number after the version counts how often a dep/helper.js was evaluated up to then.
+
+## A no-file imports
+[base] builtin rolldown ["b",["own"],true] | imports node:path
+[base] builtin rolldown pkg external ["b",["own"],true] | imports pkg,node:path
+[base] virtual app ["virtual",["own"],true] | imports 
+[base] dep reachable by both through parents, external ["proj:1",["own"],true] | imports dep
+[base] browser field false, app BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[base] #imports, rolldown RUN FAIL TypeError [ERR_PACKAGE_IMPORT_NOT_DEFINED]: Package import specifier "#n" is not defined in package <dir>/package.json imported from <dir>/out/main.js | imports #n,#h
+[base] #imports, rolldown, dep external RUN FAIL TypeError [ERR_PACKAGE_IMPORT_NOT_DEFINED]: Package import specifier "#n" is not defined in package <dir>/package.json imported from <dir>/out/main.js | imports #n,#h
+## B both external and bundled reach
+[base] pkg first, pkg external, other bundled, rolldown RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dep' imported from <dir>/out/main.js | imports pkg,dep/named.js,dep/helper.js
+[base] pkg first, both bundled, rolldown RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dep' imported from <dir>/out/main.js | imports dep/named.js,dep/helper.js
+[base] other first, pkg external, other bundled, rolldown RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dep' imported from <dir>/out/main.js | imports pkg,dep/named.js,dep/helper.js
+[base] other first, both bundled, rolldown RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dep' imported from <dir>/out/main.js | imports dep/named.js,dep/helper.js
+[base] pkg alone, pkg external, other bundled, rolldown RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dep' imported from <dir>/out/main.js | imports pkg,dep/named.js,dep/helper.js
+[base] pkg alone, both bundled, rolldown RUN FAIL Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dep' imported from <dir>/out/main.js | imports dep/named.js,dep/helper.js
+## D external by resolved path
+[base] own /node_modules/ rolldown ["v:1",["own"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/index.js
+[base] own /node_modules/ app ["v:1",["own"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/index.js
+[base] own fn: not relative, not absolute ["v:1",["own"],true] | imports pkg,dep
+[base] own exact strings pkg,dep ["v:1",["own"],true] | imports pkg,dep
+[base] own exact string pkg ["v:2",["own"],true] | imports pkg
+[base] own vite ssr build ["v:1",["own"],true] | imports pkg,dep
+[base] own tsdown, pkg in dependencies ["v:2",["own"],true] | imports pkg
+[base] own tsdown, both in dependencies ["v:1",["own"],true] | imports pkg,dep
+[base] list /node_modules/ rolldown ["v:1",["v"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/named.js,<dir>/node_modules/dep/helper.js
+[base] list /node_modules/ app ["v:1",["v"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/named.js,<dir>/node_modules/dep/helper.js
+[base] list fn: not relative, not absolute ["v:1",["v"],true] | imports pkg,dep/named.js,dep/helper.js
+[base] list exact strings pkg,dep ["v:2",["v"],false] | imports pkg
+[base] list exact string pkg ["v:2",["v"],false] | imports pkg
+[base] list vite ssr build ["v:1",["v"],true] | imports pkg,dep/named.js,dep/helper.js
+[base] list tsdown, pkg in dependencies ["v:2",["v"],false] | imports pkg
+[base] list tsdown, both in dependencies ["v:1",["v"],true] | imports pkg,dep/named.js,dep/helper.js
+[base] own two versions, vite ssr build ["v1:2",["own"],true] | imports pkg,dep
+[base] own two versions, /node_modules/ rolldown ["v1:2",["own"],true] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/index.js
+[base] list two versions, vite ssr build ["v1:2",["v"],false] | imports pkg,dep/named.js,dep/helper.js
+[base] list two versions, /node_modules/ rolldown ["v1:2",["v"],false] | imports <dir>/node_modules/pkg/index.js,<dir>/node_modules/dep/named.js,<dir>/node_modules/dep/helper.js
+## C dev server, module runner
+[base] own one version ["v:1",["own"],true,"v:1"] loads of helper 1 /@fs<repo>/packages/core/traits/composition.js, pkg, pkg, dep
+[base] list one version ["v:1",["v"],true,"v:1"] loads of helper 1 /@fs<repo>/packages/core/traits/composition.js, dep/named.js, dep/named.js, dep/helper.js
+[base] own two versions ["v1:2",["own"],true,"v2:2"] loads of helper 2 /@fs<repo>/packages/core/traits/composition.js, pkg, pkg, dep
+[base] list two versions ["v1:2",["v"],false,"v2:2"] loads of helper 2 /@fs<repo>/packages/core/traits/composition.js, dep/named.js, dep/named.js, dep/helper.js
+## E no file, silent
+[base] two versions, dep has only browser, dep external RUN FAIL Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in <dir>/node_modules/dep/package.json imported from <dir>/out/main.js | imports dep
+[base] two versions, dep has only browser, both bundled ["v1:2",["own"],true] | imports 
+[base]   that library in an application build ["v1:1",["own"],true] | imports 
+[base] #n is node:path in pkg and own.js in the project, bundled ["the project",["own"],true] | imports #n
+[base] #n, pkg external ["the project",["own"],true] | imports pkg
+[base] #n in pkg alone, bundled RUN FAIL TypeError [ERR_PACKAGE_IMPORT_NOT_DEFINED]: Package import specifier "#n" is not defined in package <dir>/package.json imported from <dir>/out/main.js | imports #n
+[base] #n in pkg alone, pkg external RUN FAIL TypeError [ERR_PACKAGE_IMPORT_NOT_DEFINED]: Package import specifier "#n" is not defined in package <dir>/package.json imported from <dir>/out/main.js | imports pkg,#n
+[base] browser false Build failed with 1 error:
+
+[plugin trait-flattener] <plugin>/probe/gen/component.ts
+RolldownError: trait-flattener (trait-member): Named reads dep, which isn't an import or a module variable, at <plugin>/probe/gen/node_modules/pkg/index.js:11:24
+    at error (file://<repo>/node_modules/rolldown/dist/shared/logs-Bph
+## H client dev server, page
+[base] default | one version own first ["v:1",["own"],true,"v:1"] loads 1 
+[base] default | one version own next ["v:1",["own"],true,"v:1"] loads 1 
+[base] default | one version list first ["v:1",["v"],true,"v:1"] loads 1 
+[base] default | one version list next ["v:1",["v"],true,"v:1"] loads 1 
+[base] default | two versions own first ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] default | two versions own next ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] default | two versions list first ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] default | two versions list next ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] exclude pkg | one version own first ["v:2",["own"],true,"v:2"] loads 1 
+[base] exclude pkg | one version own next ["v:1",["own"],true,"v:1"] loads 1 
+[base] exclude pkg | one version list first ["v:2",["v"],false,"v:2"] loads 1 
+[base] exclude pkg | one version list next ["v:2",["v"],false,"v:2"] loads 1 
+[base] exclude pkg | two versions own first ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] exclude pkg | two versions own next ["v1:1",["own"],true,"v1:1"] loads 1 
+[base] exclude pkg | two versions list first ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] exclude pkg | two versions list next ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] exclude dep | one version own first ["v:1",["own"],true,"v:1"] loads 1 
+[base] exclude dep | one version own next ["v:1",["own"],true,"v:1"] loads 1 
+[base] exclude dep | one version list first ["v:1",["v"],true,"v:1"] loads 1 
+[base] exclude dep | one version list next ["v:1",["v"],true,"v:1"] loads 1 
+[base] exclude dep | two versions own first ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] exclude dep | two versions own next ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] exclude dep | two versions list first ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] exclude dep | two versions list next ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] exclude both | one version own first ["v:1",["own"],true,"v:1"] loads 1 
+[base] exclude both | one version own next ["v:1",["own"],true,"v:1"] loads 1 
+[base] exclude both | one version list first ["v:1",["v"],true,"v:1"] loads 1 
+[base] exclude both | one version list next ["v:1",["v"],true,"v:1"] loads 1 
+[base] exclude both | two versions own first ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] exclude both | two versions own next ["v1:2",["own"],true,"v2:2"] loads 1 
+[base] exclude both | two versions list first ["v1:2",["v"],false,"v2:2"] loads 1 
+[base] exclude both | two versions list next ["v1:2",["v"],false,"v2:2"] loads 1 
+## I module runner, noExternal
+[base] own noExternal ["pkg"] ["v:1",["own"],true,"v:1"]
+[base] own noExternal ["pkg","dep"] ["v:1",["own"],true,"v:1"]
+[base] own noExternal true ["v:1",["own"],true,"v:1"]
+[base] list noExternal ["pkg"] ["v:1",["v"],true,"v:1"]
+[base] list noExternal ["pkg","dep"] ["v:1",["v"],true,"v:1"]
+[base] list noExternal true ["v:1",["v"],true,"v:1"]
+## J two packages, one relative specifier
+[base] bundled, no helper in exports BUILD FAIL Build failed with 2 errors:
+## F vitest
+[base] vitest own one version RESULT ["v:1",["own"],true,"v:1"]
+[base] vitest list one version RESULT ["v:1",["v"],true,"v:1"]
+[base] vitest own two versions RESULT ["v1:2",["own"],true,"v2:2"]
+[base] vitest list two versions RESULT ["v1:2",["v"],false,"v2:2"]
+## G installed core, module runner
+[base] @ydinjs/core/traits/composition.js, @ydinjs/core/traits/disableable.js, @ydinjs/core/traits/disableable.js, @ydinjs/core/attribute.js, @ydinjs/core/attribute.js

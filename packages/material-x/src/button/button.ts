@@ -70,8 +70,9 @@ const ButtonConstructor: Composed<
  * @event click - Fired when the button is activated. A disabled button fires
  *   none, also when its button group disables it. A `click` aimed at the
  *   element itself, a `<label>`'s or the page's `click()`, is replaced unless a
- *   listener has cancelled it, so a capture listener above the element sees it
+ *   listener has canceled it, so a capture listener above the element sees it
  *   and then its replacement.
+ *   Enter in an `mx-text-field` of its form aims such a `click` at it too.
  */
 export default class Button extends ButtonConstructor {
   static override formAssociated = true;

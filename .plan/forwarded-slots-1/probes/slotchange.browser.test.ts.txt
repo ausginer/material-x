@@ -1,0 +1,37 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+const wait = async () => { await new Promise((r) => setTimeout(r)); await new Promise((r) => requestAnimationFrame(() => r(0))); };
+it('probe', async () => {
+  const out: string[] = [];
+  for (const depth of [1, 2]) for (const fallback of ['', 'text', 'element']) {
+    const field = document.createElement('div');
+    const own = document.createElement('slot'); own.name = 'label'; own.textContent = 'own fallback';
+    field.attachShadow({ mode: 'open' }).append(own);
+    let events = 0;
+    own.addEventListener('slotchange', () => { events++; });
+    let inner: HTMLElement = field; let fwd!: HTMLSlotElement; const fwds: HTMLSlotElement[] = [];
+    for (let i = 0; i < depth; i++) {
+      const w = document.createElement('div');
+      fwd = document.createElement('slot'); fwd.name = 'label'; fwd.slot = 'label'; fwds.push(fwd);
+      inner.append(fwd); w.attachShadow({ mode: 'open' }).append(inner); inner = w;
+    }
+    const page = inner;
+    if (fallback === 'text') fwd.append('fb'); if (fallback === 'element') fwd.append(document.createElement('b'));
+    const read = async (step: string) => { await wait(); out.push([server.browser, 'depth' + depth, fallback || 'none', step, 'events=' + events, 'assigned=' + own.assignedNodes().length, 'flat=' + own.assignedNodes({ flatten: true }).map((n) => n.nodeName).join()].join(' ')); events = 0; };
+    document.body.append(page); await read('start');
+    const l = document.createElement('i'); l.slot = 'label'; l.textContent = 'x';
+    page.append(l); await read('add');
+    l.slot = 'other'; await read('slot attr off'); l.slot = 'label'; await read('slot attr on');
+    l.remove(); await read('remove');
+    page.append(l); l.remove(); await read('add+remove in a task');
+    fwd.append('late'); await read('fallback text added');
+    fwd.replaceChildren(); await read('fallback cleared');
+    fwds[0]!.append(document.createElement('u')); await read('innermost fallback added');
+    fwds[0]!.replaceChildren(); await read('innermost fallback cleared');
+    page.remove(); await wait(); events = 0; page.append(l); await read('add while out'); document.body.append(page); await read('back');
+    fwd.name = 'zzz'; await read('forwarder renamed'); fwd.name = 'label'; await read('name back');
+    fwds[0]!.remove(); await read('forwarder removed');
+    page.remove();
+  }
+  console.log('PROBE\n' + out.join('\n') + '\nEND');
+});

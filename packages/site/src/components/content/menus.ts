@@ -24,7 +24,7 @@ const entry: ContentEntry = {
     {
       icon: 'menu',
       title: 'Roles',
-      text: 'A menu is a menu and each item a menuitem. A select is a combobox with a listbox of options.',
+      text: 'A menu has the role menu, and each item the role menuitem. A select has the role combobox, and opens a listbox of options.',
     },
     {
       icon: 'keyboard',
