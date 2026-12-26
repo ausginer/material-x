@@ -1,7 +1,7 @@
 /**
- * #858 property 1: a closed `mx-menu`, `mx-select`, `mx-tooltip`,
- * `mx-rich-tooltip` or `mx-search-view`, docked or not, doesn't delay the
- * page's first frame, before the element's script has run and after.
+ * #858 property 1: a closed `mx-fab-menu`, `mx-menu`, `mx-select`,
+ * `mx-tooltip`, `mx-rich-tooltip` or `mx-search-view`, docked or not, doesn't
+ * delay the page's first frame, before the element's script has run and after.
  *
  * Each row opens a page of its own with the closed element, text, and an image
  * that is never answered, and reads its first contentful paint within 1 s of
@@ -21,6 +21,7 @@
  * the hold, and the docked search view's `layout` reads the dialog's
  * visibility, so its row after the script passes without the repair too.
  */
+import '../src/fab-menu/fab-menu.ts';
 import '../src/menu/menu-item.ts';
 import '../src/menu/menu.ts';
 import '../src/search/search-view.ts';
@@ -41,6 +42,7 @@ type Case = Readonly<{
   modules: readonly URL[];
 }>;
 
+const FAB_MENU = new URL('../src/fab-menu/fab-menu.ts', import.meta.url);
 const MENU = new URL('../src/menu/menu.ts', import.meta.url);
 const MENU_ITEM = new URL('../src/menu/menu-item.ts', import.meta.url);
 const SELECT = new URL('../src/select/select.ts', import.meta.url);
@@ -54,6 +56,11 @@ const DOCKED_ANCHOR =
   'mx-search-view::part(impl) { position-anchor: --search; } .search { anchor-name: --search; }';
 
 const CASES: Readonly<Record<string, Case>> = {
+  'mx-fab-menu': {
+    markup:
+      '<mx-fab-menu aria-label="Actions"><mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>',
+    modules: [FAB_MENU],
+  },
   'mx-menu': {
     markup: '<mx-menu><mx-menu-item>Copy</mx-menu-item></mx-menu>',
     modules: [MENU, MENU_ITEM],

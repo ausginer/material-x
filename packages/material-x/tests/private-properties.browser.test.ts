@@ -26,6 +26,12 @@ const INHERITED: Readonly<
   Record<string, ReadonlyArray<readonly [names: RegExp, reason: string]>>
 > = {
   'mx-menu-item': [[MENU_ITEM_TOKENS, MENU_ITEM_REASON]],
+  'mx-fab-menu-item': [
+    [
+      /^--_fab-menu-/u,
+      'mx-fab-menu declares its items’ tokens and motion on its host and gives each item its place in the opening, and its items inherit them (repo:RD-196)',
+    ],
+  ],
   // The select's menu is an `mx-menu`, which the options are slotted into.
   'mx-option': [[MENU_ITEM_TOKENS, MENU_ITEM_REASON]],
   'mx-navigation-item': [

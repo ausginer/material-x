@@ -115,6 +115,16 @@ function openSnackbar(fixture: HTMLElement): void {
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
   '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
+/** A FAB menu of two items. */
+const FAB_MENU = `<mx-fab-menu aria-label="Actions">${ICON_SLOT}<mx-fab-menu-item>${ICON_SLOT}Edit</mx-fab-menu-item><mx-fab-menu-item>Share</mx-fab-menu-item></mx-fab-menu>`;
+
+function openFABMenu(fixture: HTMLElement): void {
+  fixture
+    .querySelector('mx-fab-menu')!
+    .shadowRoot!.querySelector<HTMLElement>('.fab')!
+    .click();
+}
+
 /** A family of its own, so the document's icon font renders the other icons. */
 const ARROW_FAMILY = 'Keyboard Arrow Down';
 const ARROW_STYLE = `style="--md-icon-font: ${ARROW_FAMILY}"`;
@@ -588,6 +598,13 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'with button items',
       html: '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item><mx-list-button-item disabled>B</mx-list-button-item></mx-sortable-list>',
     },
+  ],
+  'mx-fab-menu': [
+    { state: 'closed', html: FAB_MENU },
+    { state: 'open', html: FAB_MENU, change: openFABMenu },
+  ],
+  'mx-fab-menu-item': [
+    { state: 'in an open FAB menu', html: FAB_MENU, change: openFABMenu },
   ],
   'mx-menu': [
     {

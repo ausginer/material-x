@@ -1,0 +1,30 @@
+Step 3's witnesses, 2026-12-26. Each change was made alone and restored. Chromium unless a line says otherwise.
+The number is of rows that fail.
+
+=== tests/fab-menu/fab-menu.browser.test.ts, on 99cbbc533
+the items' area ends at the close button in place of the FAB's box         1, the large FAB's area
+no scroll to the end at an opening                                         6, both start rows and the first item's, for both sizes
+a margin in place of the area's padding, so it ends above the close button 8, "close button above an item that is behind it" among them
+no reveal of the focused item                                              0 of the 16 scrolling rows; Firefox: 1, Tab with the regular FAB
+the reveal reads the drawn box and not the layout place                    WebKit: 2, Tab during the opening, for both sizes
+a closing rule that turns and fades the close icon                         7, every icon row
+a scroll padding with the close button's height                            1, Tab with the large FAB
+no scroll padding                                                          2, Tab for both sizes
+no scroll padding and no reveal                                            2, the same
+
+=== the same file, the rows in an mx-tooltip
+the state `open` cleared at the end of the closing (FM-T16)                1, the return of focus by Escape
+no state `open` (FM-T17)                                                   1, the pointer that rests on an item
+
+=== tests/fab-menu/fab-menu-a11y.browser.test.ts
+the host's description not given to the two buttons                        3, the description by reference, the tooltip's and the elements'
+the close button without the host's name by reference                      2
+
+=== tests/fab-menu/fab-menu.spec.browser.test.ts
+the hover layer by the host's hover alone, as before the repair            3, the close button's hovered layer in each color
+
+=== the package's sweeps
+reduced-motion: a close icon that fades at the closing                     1
+forced-colors: no edge on the close button                                 1
+first-paint, WebKit: anchor() on the closed layer                          2, before the element's script and after
+first-paint, WebKit: anchor() on the closed popover inside the layer       0. The layer isn't displayed, so WebKit doesn't read it

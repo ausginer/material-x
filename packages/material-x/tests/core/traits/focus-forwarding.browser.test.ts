@@ -7,6 +7,7 @@ import '../../../src/button/switch-button.ts';
 import '../../../src/button/switch-icon-button.ts';
 import '../../../src/fab/fab.ts';
 import '../../../src/fab/link-fab.ts';
+import '../../../src/fab-menu/fab-menu-item.ts';
 import '../../../src/navigation/navigation-item.ts';
 
 /** Every host that adopts the trait (`repo:RF-33`). */
@@ -19,6 +20,7 @@ const FORWARDING_TAGS = [
   'mx-switch-icon-button',
   'mx-fab',
   'mx-link-fab',
+  'mx-fab-menu-item',
   'mx-navigation-item',
 ] as const;
 

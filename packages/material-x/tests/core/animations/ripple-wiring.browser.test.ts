@@ -11,6 +11,7 @@ import '../../../src/card/link-card.ts';
 import '../../../src/checkbox/checkbox.ts';
 import '../../../src/fab/fab.ts';
 import '../../../src/fab/link-fab.ts';
+import '../../../src/fab-menu/fab-menu-item.ts';
 import '../../../src/list/list-button-item.ts';
 import '../../../src/list/list-link-item.ts';
 import '../../../src/navigation/navigation-item.ts';
@@ -104,6 +105,7 @@ describe('the ripple of each element with a .ripple in its template', () => {
     ['mx-checkbox', {}],
     ['mx-fab', {}],
     ['mx-link-fab', { href: '#' }],
+    ['mx-fab-menu-item', {}],
     ['mx-list-button-item', {}],
     ['mx-list-link-item', { href: '#' }],
     ['mx-navigation-item', { href: '#' }],

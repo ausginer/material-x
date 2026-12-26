@@ -68,6 +68,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -185,6 +186,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -299,6 +301,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -538,6 +541,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -689,6 +693,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -854,6 +859,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -986,6 +992,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -1185,6 +1192,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -1362,6 +1370,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -1480,6 +1489,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -1655,6 +1665,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -1822,6 +1833,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -1971,6 +1983,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -2090,6 +2103,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -2275,6 +2289,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": true,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -2377,6 +2392,225 @@
     ]
   },
   {
+    "tag": "mx-fab-menu",
+    "className": "FABMenu",
+    "observedAttributes": [
+      "size",
+      "color",
+      "tonal",
+      "aria-label"
+    ],
+    "reflection": [
+      {
+        "name": "size",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "tonal",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": true,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "FABMenu"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "FABMenu",
+        "keys": [
+          {
+            "key": "color",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "size",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FABMenuLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "tonal",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-fab-menu-item",
+    "className": "FABMenuItem",
+    "observedAttributes": [],
+    "reflection": [],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "FABMenuItem"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "FABMenuItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-filter-chip",
     "className": "FilterChip",
     "observedAttributes": [
@@ -2462,6 +2696,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -2606,6 +2841,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -2704,6 +2940,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -2890,6 +3127,7 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -3092,6 +3330,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -3248,6 +3487,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -3457,6 +3697,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -3633,6 +3874,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -3830,6 +4072,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": true,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4103,6 +4346,7 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4316,6 +4560,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4455,6 +4700,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4538,6 +4784,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4639,6 +4886,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4727,6 +4975,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4862,6 +5111,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -4984,6 +5234,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -5081,6 +5332,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -5178,6 +5430,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -5411,6 +5664,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -5624,6 +5878,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -5765,6 +6020,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -5887,6 +6143,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -6011,6 +6268,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -6203,6 +6461,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -6389,6 +6648,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -6482,6 +6742,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -6593,6 +6854,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -6825,6 +7087,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": true,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -7191,6 +7454,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": true,
       "SplitButtonLike": false,
@@ -7414,6 +7678,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -7512,6 +7777,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -7681,6 +7947,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": true,
@@ -7861,6 +8128,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -8063,6 +8331,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -8385,6 +8654,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -8744,6 +9014,7 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -8977,6 +9248,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -9065,6 +9337,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -9166,6 +9439,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -9404,6 +9678,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -9598,6 +9873,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
@@ -9678,6 +9954,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
       "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
