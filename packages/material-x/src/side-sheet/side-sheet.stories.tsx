@@ -21,7 +21,7 @@ import type SideSheet from './side-sheet.ts';
 import './side-sheet.ts';
 
 const meta: Meta = {
-  title: 'Side sheet',
+  title: 'Containment/Side sheet',
   parameters: {
     layout: 'fullscreen',
     // A frame of its own in the docs page, because the modal sheet takes its
