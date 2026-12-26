@@ -1,0 +1,269 @@
+/*
+ * The dialog is the element's box: a grid of the header's row, the content,
+ * which scrolls, and the actions. The layer of `core/styles/dialog-layer` around
+ * it draws the modal sheet's scrim and tells the variants apart, because
+ * `:modal` and `[open]` stop matching at the close, before the motion.
+ *
+ * - The standard sheet: the layer isn't shown, and is `display: contents`, so
+ *   the dialog is a child of the page's layout. The layer has the class
+ *   `in-page` from the opening until the closing has been drawn. The dialog's
+ *   width grows from 0, so the page's body gives way to it. The grid has the
+ *   open sheet's width from the first frame, and the dialog clips it.
+ * - The modal sheet: the layer is shown, and the dialog is fixed at the window's
+ *   inline end, and slides in from beyond it.
+ *
+ * The sizes come from percentages and not from a media query, whose result
+ * WebKit and Firefox can keep from before the window changed for an element that
+ * joins the page (https://bugs.webkit.org/show_bug.cgi?id=328087).
+ */
+:host {
+  /* The way to the inline end. */
+  --_direction: 1;
+  /* The space around the sheet. */
+  --_inset: 0px;
+  --_width: min(
+    var(--md-side-sheet-container-width, var(--_container-width)),
+    var(--_container-max-width)
+  );
+  /* The header's columns beside the headline. */
+  --_start-column: var(--_container-padding);
+  --_end-column: var(--_container-padding);
+
+  display: contents;
+}
+
+:host(:dir(rtl)) {
+  --_direction: -1;
+}
+
+:host([detached]) {
+  --_inset: var(--_container-margin);
+}
+
+:host(:state(has-back)) {
+  --_start-column: calc(
+    var(--_header-back-leading-space) + var(--_header-target-size)
+  );
+}
+
+:host(:state(has-close)) {
+  --_end-column: calc(
+    var(--_header-close-trailing-space) + var(--_header-target-size)
+  );
+}
+
+.layer:not(:popover-open) {
+  display: contents;
+}
+
+.layer:not(:popover-open, .in-page) .host {
+  display: none;
+}
+
+.host {
+  --_level: var(--_standard-container-elevation);
+
+  position: relative;
+  inset: auto;
+  flex: none;
+  box-sizing: border-box;
+  margin: var(--_inset) 0;
+  border: 0;
+  padding: 0;
+  inline-size: 0;
+  max-inline-size: none;
+  block-size: calc(var(--_container-height) - 2 * var(--_inset));
+  max-block-size: none;
+  display: grid;
+  grid-template:
+    auto minmax(0, 1fr) auto / var(--_start-column)
+    calc(var(--_width) - var(--_start-column) - var(--_end-column))
+    var(--_end-column);
+  overflow: clip;
+  border-start-start-radius: var(--_container-shape-top-left);
+  border-start-end-radius: var(--_container-shape-top-right);
+  border-end-end-radius: var(--_container-shape-bottom-right);
+  border-end-start-radius: var(--_container-shape-bottom-left);
+  background-color: var(--_standard-container-color);
+  color: inherit;
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  transition:
+    inline-size var(--_spatial-duration) var(--_spatial-easing),
+    margin-inline var(--_spatial-duration) var(--_spatial-easing);
+}
+
+.in-page .host[open] {
+  margin-inline: var(--_inset);
+  inline-size: var(--_width);
+}
+
+.layer:popover-open .host {
+  --_level: var(--_modal-container-elevation);
+
+  position: fixed;
+  inset-block: var(--_inset) auto;
+  inset-inline: auto var(--_inset);
+  margin: 0;
+  inline-size: min(var(--_width), 100% - 2 * var(--_inset));
+  grid-template-columns: var(--_start-column) minmax(0, 1fr) var(--_end-column);
+  border-start-start-radius: var(--_modal-container-shape-top-left);
+  border-start-end-radius: var(--_modal-container-shape-top-right);
+  border-end-end-radius: var(--_modal-container-shape-bottom-right);
+  border-end-start-radius: var(--_modal-container-shape-bottom-left);
+  background-color: var(--_modal-container-color);
+  /* The first layer continues the container beyond the window's edge, which the
+   * spring's overshoot moves the sheet from, by up to 1.5% of its width. */
+  box-shadow:
+    calc(var(--_direction) * 8px) 0 var(--_modal-container-color),
+    var(--_elevation-umbra),
+    var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  translate: calc(var(--_direction) * (100% + var(--_inset)));
+  transition: translate var(--_spatial-duration) var(--_spatial-easing);
+}
+
+.layer:popover-open .host[open] {
+  translate: 0;
+}
+
+@starting-style {
+  .in-page .host[open] {
+    margin-inline: 0;
+    inline-size: 0;
+  }
+
+  .layer:popover-open .host[open] {
+    translate: calc(var(--_direction) * (100% + var(--_inset)));
+  }
+}
+
+:host([detached]) .layer .host {
+  border-radius: var(--_detached-container-shape);
+}
+
+:host([detached]) .layer:popover-open .host {
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+}
+
+/* The header, which a sheet without one of its parts doesn't have. */
+.back.has-slotted,
+.close.has-slotted {
+  display: flex;
+  grid-row: 1;
+  justify-content: center;
+  align-items: center;
+  inline-size: var(--_header-target-size);
+  block-size: var(--_header-target-size);
+  margin-block: calc((var(--_header-height) - var(--_header-target-size)) / 2);
+}
+
+.back.has-slotted {
+  grid-column: 1;
+  margin-inline-start: var(--_header-back-leading-space);
+}
+
+.close.has-slotted {
+  grid-column: 3;
+}
+
+.headline {
+  display: block;
+  grid-area: 1 / 2;
+  overflow-wrap: break-word;
+  min-inline-size: 0;
+  color: var(--_headline-color);
+  font-family: var(--_headline-font);
+  font-size: var(--_headline-size);
+  font-weight: var(--_headline-weight);
+  line-height: var(--_headline-line-height);
+  letter-spacing: var(--_headline-tracking);
+}
+
+.headline.has-slotted {
+  padding-block: var(--_container-padding)
+    calc(
+      var(--_header-height) - var(--_container-padding) -
+        var(--_headline-line-height)
+    );
+}
+
+/* A slotted heading takes the headline's type, and keeps the page's level. */
+.headline::slotted(:is(h1, h2, h3, h4, h5, h6)) {
+  margin: 0;
+  font: inherit;
+}
+
+/* The content's scrolling doesn't reach the page. The scroller isn't the slot,
+ * which Chromium doesn't make a Tab stop for the keyboard to scroll. */
+.content {
+  grid-area: 2 / 1 / 3 / -1;
+  box-sizing: border-box;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--_container-padding) var(--_container-padding) 0;
+}
+
+:host(:is(:state(has-back), :state(has-headline), :state(has-close))) .content {
+  padding-block-start: 0;
+}
+
+.actions.has-slotted {
+  display: flex;
+  grid-area: 3 / 1 / 4 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_actions-space);
+  box-sizing: border-box;
+  min-block-size: var(--_actions-height);
+  padding: var(--_actions-top-space) var(--_container-padding)
+    var(--_container-padding);
+}
+
+/* The dividers. The actions' line is above their padding. */
+:host([divider]) .actions.has-slotted {
+  border-block-start: var(--_divider-thickness) solid var(--_divider-color);
+}
+
+:host([divider]:not([detached])) .in-page .host::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--_divider-thickness);
+  background-color: var(--_divider-color);
+}
+
+/* Forced colors replace the container's fill and its elevation, so a sheet that
+ * isn't the page's own surface keeps an edge. The edge is outside the box, where
+ * content as wide as the sheet doesn't cover it. It would hide the dialog's
+ * focus ring, so it gives way to it. */
+@media (forced-colors: active) {
+  .layer:popover-open .host:not(:focus-visible),
+  :host([detached]) .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+  }
+
+  :host([divider]:not([detached])) .in-page .host::before {
+    background-color: CanvasText;
+  }
+
+  :host([divider]) .actions.has-slotted {
+    border-color: CanvasText;
+  }
+}
+
+/* The private custom properties that the sheet sets only on its dialog, and the
+ * shadow color that the elevation's layers read, which the host doesn't always
+ * declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_level: initial;
+    --_shadow-color: initial;
+  }
+}

@@ -148,6 +148,7 @@ describe('resolveTokenContract', () => {
     ['dialog', 'container.elevation', '6'],
     ['full-screen-dialog', 'header.container.height', '56px'],
     ['bottom-sheet', 'drag-handle.width', '32px'],
+    ['side-sheet', 'container.width', '256px'],
     ['plain-tooltip', 'gap.trigger-tooltip', '4px'],
     ['rich-tooltip', 'container.elevation', '3'],
     ['snackbar', 'with-two-lines.container.height', '68px'],

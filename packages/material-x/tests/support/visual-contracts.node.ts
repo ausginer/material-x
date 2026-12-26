@@ -95,6 +95,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     dockedToolbar,
     floatingToolbar,
     bottomSheet,
+    sideSheet,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -148,6 +149,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/toolbar/styles/docked/tokens.ts'),
     import('../../src/toolbar/styles/floating/tokens.ts'),
     import('../../src/bottom-sheet/styles/tokens.ts'),
+    import('../../src/side-sheet/styles/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -254,6 +256,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'toolbar.docked.color.standard': dockedToolbar.standardColorTokens,
     'toolbar.docked.color.vibrant': dockedToolbar.vibrantColorTokens,
     'bottom-sheet': bottomSheet.bottomSheetTokens,
+    'side-sheet': sideSheet.sideSheetTokens,
     'toolbar.floating': floatingToolbar.floatingTokens,
     'toolbar.floating.fab': floatingToolbar.fabTokens,
     'toolbar.floating.color.standard': floatingToolbar.standardColorTokens,
