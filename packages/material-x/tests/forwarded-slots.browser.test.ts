@@ -471,6 +471,20 @@ describe('mx-select ARIA in a wrapper', () => {
       expect(values).toEqual([null, [element.querySelector('slot')], null]);
     },
   );
+
+  it.each([
+    ['label', 'ariaLabelledByElements'],
+    ['support', 'ariaDescribedByElements'],
+  ] as const)(
+    'should refer to no empty %s slot when it was built in an earlier task than its insertion',
+    async (slot, property) => {
+      const element = await insertBuiltBefore('mx-select', [slot]);
+
+      expect(
+        internals(element as HTMLElementTagNameMap['mx-select'])[property],
+      ).toBeNull();
+    },
+  );
 });
 
 describe.each(['mx-list-button-item', 'mx-list-link-item'] as const)(

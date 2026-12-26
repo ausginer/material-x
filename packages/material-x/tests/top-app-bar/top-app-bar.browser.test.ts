@@ -464,9 +464,10 @@ describe('mx-top-app-bar accessibility', () => {
   it('should hold only its three slots and the scroll start in its shadow root', () => {
     const bar = createPage();
 
+    // A slot with content has a second class, its mark.
     expect(
       [...bar.shadowRoot!.children].map(
-        (child) => `${child.localName}.${child.className}`,
+        (child) => `${child.localName}.${child.classList[0]}`,
       ),
     ).toEqual(['slot.lead', 'slot.headline', 'slot.trail', 'div.scroll-start']);
   });
