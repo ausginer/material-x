@@ -638,6 +638,12 @@ describe('mx-modal-date-picker input view', () => {
     expect([picker.host.open, valueOf(picker)]).toEqual([true, null]);
   });
 
+  it('should name the Enter key of an on-screen keyboard done in its text field (DP-47)', async () => {
+    const picker = await openPicker({ attributes: { mode: 'input' } });
+
+    expect(nativeInput(picker).getAttribute('enterkeyhint')).toBe('done');
+  });
+
   describe.each([
     ['in the text field', 'input'],
     ['on the selected day', 'calendar'],
