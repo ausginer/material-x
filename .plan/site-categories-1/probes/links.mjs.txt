@@ -1,0 +1,25 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/n/package.json');
+let pw; for (const n of ['playwright','playwright-core','@playwright/test']) { try { pw = require(n); break; } catch {} }
+if (!pw) { const { readdirSync } = await import('node:fs'); throw new Error('no playwright'); }
+const b = await pw.chromium.launch(); const p = await b.newPage();
+const base='https://ausginer.github.io/material-x/storybook/';
+const idx = await (await fetch(base+'index.json')).json();
+const seen=[]; for (const e of Object.values(idx.entries)) { const s=e.title; if (!seen.includes(s)) seen.push(s); }
+console.log('published order:', seen.join(' | '));
+for (const id of ['navigation-rail--docs','docked-toolbar--docs','floating-toolbar--docs']) {
+  await p.goto(base+'iframe.html?viewMode=docs&id='+id); await p.waitForSelector('.sbdocs-content h1'); await p.waitForTimeout(1500);
+  console.log(id, JSON.stringify(await p.$$eval('.sbdocs-content a', as=>as.map(a=>[a.textContent.trim(), a.getAttribute('href')]).filter(([t])=>t))));
+}
+await b.close();
+
+// old-address.mjs
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/n/package.json');
+let pw; for (const n of ['playwright','playwright-core','@playwright/test']) { try { pw = require(n); break; } catch {} }
+const b = await pw.chromium.launch(); const p = await b.newPage();
+await p.goto('https://ausginer.github.io/material-x/?path=/docs/no-such-page--docs'); await p.waitForTimeout(5000);
+console.log(p.url());
+const f = p.frames().find(f=>f.url().includes('iframe.html')); console.log(f?.url()); console.log((await f?.evaluate(()=>document.body.innerText))?.slice(0,600));
+console.log('sidebar:', (await p.evaluate(()=>document.querySelector('nav')?.innerText ?? '')).slice(0,200));
+await b.close();
