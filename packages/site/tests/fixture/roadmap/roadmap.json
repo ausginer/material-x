@@ -13,9 +13,9 @@
   },
   {
     "issue": 3,
-    "title": "Date pickers",
+    "title": "Side sheets",
     "summary": "A fixture entry with the Status Next.",
-    "page": "components/date-pickers"
+    "page": "components/side-sheets"
   },
   {
     "issue": 4,

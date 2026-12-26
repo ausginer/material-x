@@ -340,6 +340,8 @@ The first unit writes the page of _Date pickers_, `components/date-pickers`, bec
 
 Each suite's own list says whether an element belongs there, so this list can be incomplete.
 
+**The titles of the stories** follow `repo:RD-258` property 3, one title for each story file: _Selection/Date picker/Modal_ in unit 1, _Selection/Date picker/Field_ in unit 2 and _Selection/Date picker/Modal range_ in unit 3. Each `LinkTo` names a story. _(Added 2026-12-26.)_
+
 ### Texts for the project's documents
 
 They go to `main` in a documentation unit of its own after each merge, and not in the units' pull requests ([one pull request per unit](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit)). The plan had them in the units.

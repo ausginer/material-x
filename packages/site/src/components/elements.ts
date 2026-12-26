@@ -45,6 +45,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
     'mx-suggestion-chip',
     'mx-chip-set',
   ],
+  'components/date-pickers': ['mx-modal-date-picker'],
   'components/dialogs': ['mx-dialog'],
   'components/divider': ['mx-divider'],
   'components/lists': [

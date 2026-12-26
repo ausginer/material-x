@@ -19,6 +19,7 @@ import '@ydinjs/material-x/checkbox/checkbox.js';
 import '@ydinjs/material-x/chip/assist-chip.js';
 import '@ydinjs/material-x/chip/chip-set.js';
 import '@ydinjs/material-x/chip/filter-chip.js';
+import '@ydinjs/material-x/date-picker/modal-date-picker.js';
 import '@ydinjs/material-x/dialog/dialog.js';
 import '@ydinjs/material-x/divider/divider.js';
 import '@ydinjs/material-x/fab/fab.js';

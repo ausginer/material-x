@@ -1,0 +1,260 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './modal-date-picker.stories';
+
+export const TAG = 'mx-modal-date-picker';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/date-picker/modal-date-picker.js';`;
+export const tsconfigSnippet = `{
+  "compilerOptions": {
+    "lib": ["ESNext", "ESNext.Temporal", "DOM", "DOM.Iterable"]
+  }
+}`;
+export const usageSnippet = `<mx-button id="choose">Choose a date</mx-button>
+<mx-modal-date-picker
+  id="picker"
+  value="2025-08-17"
+  pickerlabel="Show the calendar"
+  inputlabel="Type the date"
+>
+  <span slot="label">Select date</span>
+  <span slot="empty">No date</span>
+  <span slot="error">Enter a date that you can choose</span>
+  <span slot="cancel">Cancel</span>
+  <span slot="confirm">OK</span>
+</mx-modal-date-picker>`;
+export const openSnippet = `const picker = document.getElementById('picker');
+document.getElementById('choose').addEventListener('click', () => {
+  picker.showModal();
+});
+picker.addEventListener('change', () => {
+  // A Temporal.PlainDate, such as 2025-08-17.
+  output.textContent = picker.value.toLocaleString();
+});`;
+export const convertSnippet = `// From a Date, on the day that it is in this time zone.
+picker.value = date
+  .toTemporalInstant()
+  .toZonedDateTimeISO('America/New_York')
+  .toPlainDate();
+
+// The user's own time zone.
+const timeZone = Temporal.Now.timeZoneId();
+
+// To a Date, at the start of the day in this time zone.
+const start = new Date(
+  picker.value.toZonedDateTime(timeZone).epochMilliseconds,
+);
+
+// To the ISO text, for a server.
+const text = String(picker.value);`;
+export const boundsSnippet = `const today = Temporal.Now.plainDateISO();
+picker.min = today;
+picker.max = today.add({ months: 3 });
+// No Saturday and no Sunday.
+picker.isDateDisabled = ({ dayOfWeek }) => dayOfWeek > 5;`;
+export const langSnippet = `<!-- German, with the Gregorian calendar. -->
+<mx-modal-date-picker lang="de">…</mx-modal-date-picker>
+
+<!-- Persian, with the Persian calendar, and with the Gregorian one. -->
+<mx-modal-date-picker lang="fa" dir="rtl">…</mx-modal-date-picker>
+<mx-modal-date-picker lang="fa-u-ca-gregory" dir="rtl">…</mx-modal-date-picker>`;
+export const reactStateSnippet = `// The page keeps the date that the user chose.
+const [date, setDate] = useState(null);
+
+<mx-modal-date-picker
+  value={date}
+  onChange={({ currentTarget }) => setDate(currentTarget.value)}
+>
+  …
+</mx-modal-date-picker>;`;
+export const reactOnceSnippet = `// The page makes the initial date once.
+const [initial] = useState(() => Temporal.Now.plainDateISO());
+
+<mx-modal-date-picker value={initial}>…</mx-modal-date-picker>;`;
+export const scrimSnippet = `#picker {
+  --md-sys-color-scrim: #1a237e;
+}`;
+
+<Meta of={Stories} />
+
+# Modal date picker
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-modal-date-picker` is Material's modal date picker for one date, with the calendar and the text field between which the user switches. The page opens it, and shows the date itself.
+
+## Quick start
+
+### Browsers
+
+The picker's dates are `Temporal.PlainDate`, which the browser has from Chrome 144, Edge 144, Firefox 139 and Safari 27.3. In an earlier browser, the picker works only with a polyfill of `Temporal` that the page brings. The rest of the package doesn't need it.
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+TypeScript reads the types of `Temporal` from its library `ESNext.Temporal`, so a page's `tsconfig.json` needs it:
+
+<Source code={tsconfigSnippet} language="json" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page opens the dialog, and reads the date at `change`:
+
+<Source code={openSnippet} language="js" />
+
+## Examples
+
+### A date
+
+<Canvas of={Stories.Calendar} />
+
+### A date that is typed
+
+A date far from today, such as a birthday, is quicker to type. `mode="input"` opens the dialog with the text field.
+
+<Canvas of={Stories.TextEntry} />
+
+### Dates that can be chosen
+
+<Canvas of={Stories.Bounds} />
+
+## Playground
+
+<LinkTo kind="Selection/Date picker/Modal" story="Playground">
+  Playground
+</LinkTo>
+
+## Dates
+
+`value`, `min` and `max` give a `Temporal.PlainDate`, a day with no time and no time zone, or `null`. The page writes such a date, its ISO text, such as `2025-08-17`, or `null`. A text that isn't a date reads as `null`. The attributes have the same text.
+
+A `Date` isn't accepted, because it is a moment, which is one day in New York and another in Tokyo. The page knows the time zone, so the page converts it:
+
+<Source code={convertSnippet} language="js" />
+
+### The date is the user's
+
+The attribute `value` gives the initial date. The picker follows it until the user or a script changes the date.
+
+- A pressed day is only selected. The confirm action makes it the `value` and fires `change`, and each other way of closing drops it.
+- A write of the date that the picker already has changes nothing. A write of another date to an open picker replaces what the user selected or typed.
+
+### Which dates can be chosen
+
+`min` and `max` bound the dates, and `isDateDisabled` is a function that says for each date between them whether it can't be chosen:
+
+<Source code={boundsSnippet} language="js" />
+
+Such a day takes focus, is announced as disabled and can't be selected. Without `min`, the calendar starts at 1900, and without `max` it ends with 2100. A `value` outside these years extends them.
+
+## Texts and languages
+
+The picker has no text of its own.
+
+- **The page gives** the texts of the slots `label`, `empty`, `error`, `cancel` and `confirm`, and the names of the two buttons that show only an icon: `inputlabel`, which shows the text field, and `pickerlabel`, which shows the calendar.
+- **Keep the texts of the two actions short.** Longer ones that don't fit side by side stand one above the other.
+- **The browser gives** the names of the months and the days, the digits, the order of a typed date and its hint, such as `MM/DD/YYYY`, the first day of the week and the calendar. They follow the language of the closest `lang` attribute, the picker's own first. A language tag can name another calendar:
+
+<Source code={langSnippet} language="html" />
+
+A change of the picker's own `lang` shows at once, also while it is open. A change of an ancestor's shows at the next opening.
+
+<Canvas of={Stories.German} />
+
+<Canvas of={Stories.Persian} />
+
+### Typed dates
+
+The text field takes the date in the language's order, with any separator, with or without leading zeros, in the language's digits or in `0` to `9`. It also takes eight digits with no separator, and the ISO form in every language. The year has four digits.
+
+If the text gives no date that can be chosen, the confirm action keeps the dialog open and shows the text of the slot `error`.
+
+## Opening and closing
+
+- `showModal()` opens the dialog with the month of `value`, or of today, and focuses its day. With `mode="input"`, it opens with the text field in focus. Each opening starts in the view of `mode`, whatever the user switched to before.
+- Escape, a press on the scrim, the cancel action and `requestClose()` request the close. The picker fires `cancel`, which the page may prevent, and then closes. The browser can close the dialog on an Escape whatever the page does, and the event's `cancelable` is then `false`.
+- `close()` closes the dialog at once, without `cancel`.
+- Each time the dialog closes, focus returns to the element that had it at the opening, and the picker fires `close`. `change` comes before it, when the confirm action changed the date.
+- The closed dialog then fades out. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
+- `open` reads whether the dialog is open.
+- The picker is no form control. The page puts the date in its form, such as in a hidden field, and Enter in the dialog submits no form.
+
+### In a low window
+
+In a window at least 560px wide and lower than 564px, such as a phone on its side, the header stands beside the calendar. An open dialog follows its window, and keeps its month and its selection.
+
+### Limits
+
+- `showModal()` throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call it from that popover's `toggle` listener instead.
+- **The scrim's color** is `--md-sys-color-scrim`. On the picker, it changes the picker's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
+
+<Source code={scrimSnippet} language="css" />
+
+- **Removing an open picker** from the document closes it and fires `close`, and doesn't return focus. Call `close()` first. A picker that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
+
+## In React
+
+React writes a prop to the picker when the prop isn't the same object as at the render before. A page that makes a new date at each render, also an equal one, therefore writes over the date that the user chose. Two forms keep it:
+
+<Source code={reactStateSnippet} language="tsx" />
+
+<Source code={reactOnceSnippet} language="tsx" />
+
+`useMemo` isn't one of them, because React may drop what it kept. A text, such as `value="2025-08-17"`, is equal at each render, so React doesn't write it again.
+
+**A page that is rendered on the server** writes `value`, `min` and `max` as text. React writes no attribute for an object, and doesn't set the property when it hydrates the page either. The other way is to set the properties in an effect.
+
+## Accessibility
+
+- **Role and name:** the dialog's role is `dialog`, and the slot `label` names it. It makes the page outside it inert.
+- **Calendar:** a month is a `grid`. Each day's name is its full date, and the selected day, today and the disabled days are announced as such. The buttons for the previous and the next month have the names of those months.
+- **Keyboard in the calendar:** the arrow keys move by a day and by a week, Home and End to the ends of the week, PageUp and PageDown by a month, and with Shift by a year. Enter and Space select, and Enter on the selected day confirms it. Shift+Y shows the years.
+- **Text field:** it is a way to give the date without the calendar. Enter in it is the confirm action. The text of the slot `error` is announced when it shows.
+- **Disabled days** are drawn at 38% of their color, so their contrast is low on purpose. Say in the page which dates can be chosen.
+- **Reduced motion:** the month changes at once, and the dialog still fades.
+
+## Anatomy
+
+- The header: the slot `label`, the selected date or the slot `empty`, and the button that switches between the calendar and the text field.
+- The calendar: the month's name, which opens the list of years, the two buttons for the months, and the days.
+- The text field, with its hint or the slot `error`.
+- The actions, with the slots `cancel` and `confirm`.
+
+## Theming
+
+Uses Material 3 Expressive modal date picker and date input tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/date-pickers/overview](https://m3.material.io/components/date-pickers/overview)
+- The dialog fades, as Material's dialogs do. A window that is low has the header beside the calendar.
+- Not built yet: the docked date picker with its field, and the picker for a range of dates.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

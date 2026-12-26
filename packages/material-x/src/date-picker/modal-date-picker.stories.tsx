@@ -15,7 +15,7 @@ import type { ModalDatePickerProperties } from './modal-date-picker.ts';
 import './modal-date-picker.ts';
 
 const meta: Meta = {
-  title: 'Date picker/Modal',
+  title: 'Selection/Date picker/Modal',
 };
 
 export default meta;

@@ -22,8 +22,14 @@ import {
   type Picker,
 } from './modal-date-picker.fixtures.ts';
 
-/** A time at which neither the dialog's fade nor the scrim's has ended. */
-const PARTWAY = 50;
+/** A time at which neither of the slow fades below has ended. */
+const PARTWAY = 500;
+
+/** Slows the closing, so that a stalled press doesn't outlast it. */
+function slowDown({ host }: Picker): void {
+  host.style.setProperty('--_exit-duration', '2000ms');
+  host.style.setProperty('--_scrim-exit-duration', '2000ms');
+}
 
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
@@ -100,6 +106,7 @@ describe('mx-modal-date-picker closing (DP-48)', () => {
     'should fade out on %s, over a page that takes presses, and then have no box',
     async (_way, close, events) => {
       const picker = await openPicker();
+      slowDown(picker);
       const below = document.createElement('button');
       below.style.cssText =
         'position: fixed; inset: 300px auto auto 150px; width: 100px; height: 40px;';
@@ -136,6 +143,7 @@ describe('mx-modal-date-picker closing (DP-48)', () => {
   it('should close under an mx-snackbar that was opened over it', async () => {
     // The dialog is as high as the window, so it lies behind the snackbar.
     const picker = await openPicker({ window: [412, 600] });
+    slowDown(picker);
     const snackbar = document.createElement('mx-snackbar');
     snackbar.textContent = 'Saved';
     document.body.append(snackbar);

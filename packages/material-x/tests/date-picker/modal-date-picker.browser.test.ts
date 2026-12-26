@@ -638,37 +638,48 @@ describe('mx-modal-date-picker input view', () => {
     expect([picker.host.open, valueOf(picker)]).toEqual([true, null]);
   });
 
-  it.each(['inside', 'outside'])(
-    'should confirm by Enter %s a form, and submit nothing (DP-46)',
-    async (place) => {
-      const form = document.createElement('form');
-      const input = document.createElement('input');
-      const submit = document.createElement('button');
-      form.append(input, submit);
-      document.body.append(form);
-      let submits = 0;
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        submits += 1;
-      });
-      const picker = await createPicker({
-        attributes: { mode: 'input' },
-        parent: place === 'inside' ? form : document.body,
-      });
-      input.focus();
-      await open(picker);
-      await type(picker, '08/05/2025');
-      await userEvent.keyboard('{Enter}');
-      await expect.poll(() => picker.events).toEqual(['change', 'close']);
-      await nextFrame();
+  describe.each([
+    ['in the text field', 'input'],
+    ['on the selected day', 'calendar'],
+  ])('%s', (_place, mode) => {
+    it.each(['inside', 'outside'])(
+      'should confirm by Enter %s a form, and submit nothing (DP-46)',
+      async (place) => {
+        const form = document.createElement('form');
+        const input = document.createElement('input');
+        const submit = document.createElement('button');
+        form.append(input, submit);
+        document.body.append(form);
+        let submits = 0;
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          submits += 1;
+        });
+        const picker = await createPicker({
+          attributes: { mode },
+          parent: place === 'inside' ? form : document.body,
+        });
+        input.focus();
+        await open(picker);
 
-      expect([valueOf(picker), document.activeElement, submits]).toEqual([
-        '2025-08-05',
-        input,
-        0,
-      ]);
-    },
-  );
+        if (mode === 'input') {
+          await type(picker, '08/05/2025');
+        } else {
+          await press(picker, 5);
+        }
+
+        await userEvent.keyboard('{Enter}');
+        await expect.poll(() => picker.events).toEqual(['change', 'close']);
+        await nextFrame();
+
+        expect([valueOf(picker), document.activeElement, submits]).toEqual([
+          '2025-08-05',
+          input,
+          0,
+        ]);
+      },
+    );
+  });
 });
 
 describe('mx-modal-date-picker writes of the page', () => {
