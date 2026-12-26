@@ -1,0 +1,213 @@
+What the pull requests merged from 2026-12-16 to 2026-12-26 changed, and what their runs took.
+Read by the architect on 2026-12-26 at b29dc48bf.
+
+1. By kind
+----------
+.plan/site-jobs-1/probes/merged-units.sh 2026-12-16T00:00:00Z b29dc48bf
+
+     15 engine
+     85 other
+     35 records
+     33 site
+
+2. The 33 that changed only the site, beside records and Markdown: their pull requests' runs of verify
+---------------------------------------------------------------------------------------------------
+gh api "repos/ausginer/material-x/actions/workflows/verify.yml/runs?event=pull_request&branch=<branch>&per_page=100",
+then each run's jobs. 176 runs, 116 of them with a `chromium` job that started. The jobs' minutes, cancelled jobs included:
+
+firefox       3182
+chromium      2516
+webkit        2035
+measurements  458
+static        343
+docs          280
+system-deps   64
+records       52
+scope         49
+windows       36
+verify        10
+
+These runs were made before #1128, so they have `firefox` and `webkit`.
+
+3. The 35 that changed only records and Markdown: the runs on their commit on main
+---------------------------------------------------------------------------------
+gh api "repos/ausginer/material-x/actions/workflows/verify.yml/runs?head_sha=<commit>", then each run's jobs, the sum of
+the jobs that weren't skipped. None of the 35 titles had [noci], so each run was full. All were made before
+#1128, which takes `firefox` and `webkit` out of main's run.
+
+the queue's run  n35  sum 3375 minutes  min 66  max 116
+main's push run  n35  sum 3520 minutes  min 70  max 122
+
+21 of them changed .plan/ alone, 10 also Markdown in .agents/ or at the root, 2 Markdown in .claude/, and 2 a package's
+README.md. A reduced run of such a commit took 1.5 minutes from start to end on 2026-12-04 (noci-titles.txt).
+
+4. The commits
+--------------
+2026-12-26	engine	b29dc48bf	repo: a pull request's verify tests in Chromium, and the merge queue's in Chromium, Firefox and WebKit (repo:RD-248) (#1128)
+2026-12-26	engine	46b437bc2	material-x: bottom sheets, standard and modal, with two heights and a drag handle (repo:RD-197) (#1097)
+2026-12-26	records	f02474c2b	repo: evidence for #1135, Enter in a text field that doesn't submit its form (#1136)
+2026-12-26	records	4e6a142e8	repo: evidence for #1142, components that don't find the elements that a page's wrapper passes on (#1143)
+2026-12-26	other	f3cdf0c68	material-x: five helpers take the elements that they use as arguments, and a row for a wave that is set again (#1094, #1123) (#1137)
+2026-12-25	records	9c69b0142	repo: evidence for #1139, a slider that loses its label's name to an empty forwarded slot (#1140)
+2026-12-25	site	76e1ef09e	site: the code card's live example stands on the playground's dotted grid, under Preview (#1131) (#1132)
+2026-12-25	site	4ae8a37f8	site: the icon font has the icon of every roadmap entry, shown or not (#1061) (#1133)
+2026-12-25	engine	21c4f3579	repo: verify's browser jobs take their time limits from a new reading of 30 full runs (#1125)
+2026-12-25	other	1cbfb80ce	material-x: the checkbox's and the radio's CSS properties are typed, the list items' are documented, and the menu's documentation says that moveBefore() can close it (#1113, #1018) (#1122)
+2026-12-25	site	f47aa38c8	site: a thin line in the outline color around each seed swatch (#1071) (#1115)
+2026-12-25	other	3f56183b3	vite-traits-plugin: rows for where the types of a built package's traits and bases are read from (#1107, #1032, #1072) (#1121)
+2026-12-25	other	4e6cd36db	material-x: a circular progress indicator's wave turns back from the shape on the screen (#1104)
+2026-12-25	other	788327334	core, material-x: useRovingTabindex takes its items from the component, and a child reports its hidden and disabled (RD-230, RD-207) (#1110)
+2026-12-25	records	f833dea34	repo: the project documents have the settled texts of the merged units, and evidence for #1072 (#1119)
+2026-12-25	other	c491047ec	vite-traits-plugin: the optimizer's tests load the copies one at a time and bind a port in one step (#1120)
+2026-12-25	other	11eb1ca74	material-x: an outlined text field or select without a label has no gap in its outline (#1109) (#1117)
+2026-12-25	site	1d591da3a	site: a moon or sun button for the theme, and the color popover opens and closes with motion (#1078) (#1091)
+2026-12-25	other	4d23343e5	drag: the test of what a drop measures gives one result in WebKit, and catches a drop that measures too much (#1114) (#1116)
+2026-12-25	engine	8e055f61b	site: the build highlights the code examples (#1081) (#1092)
+2026-12-25	other	5a8cbd95d	material-x: the search view opens and closes with motion (repo:RD-246) (#1083) (#1102)
+2026-12-25	other	a33cc48d2	material-x: a tooltip doesn't show over what a press on its button has just opened (#1014, #1021) (#1103)
+2026-12-25	other	9dd1db0b5	material-x: the documentation offers only CSS properties that a style reads, and rows for a press on aria-disabled elements in a list item (#1111, #1069) (#1112)
+2026-12-25	engine	a06dbc67f	repo: a static scan of Chrome's Modern Web Guidance at the end of a unit, as advice (repo:RD-247) (#1100)
+2026-12-25	other	55eec77f5	material-x: a select that is moved or removed while its menu is open says that the menu is closed, and the menu's documentation says that it fires no event then (#1017, #1018) (#1105)
+2026-12-25	other	3b12349b3	vite-traits-plugin: a component gets the traits that a built package's trait composes (#1037)
+2026-12-25	other	a0ddea9b5	material-x: the text of a filled text field or select without a label is in the middle of the field (#1087) (#1099)
+2026-12-25	site	7e83958e6	The site's search stays open when Enter confirms a word of an input method (#1101)
+2026-12-25	engine	3b120e9da	site: the headings have the letters of the logo, from a font file of 16 kB in place of 85 kB (repo:RD-139) (#1084)
+2026-12-25	site	80dcb3241	site: the examples on the component pages look like their components, previous and next share a row, and the FAB that opens down is always whole (#1093)
+2026-12-25	site	a9eb83e08	site: tables wrap their first column, alt text is readable in the dark scheme, and color samples keep one shape (#1090)
+2026-12-25	other	53d8bbc52	site: the API reference's list of packages is a page of the site, and Typedoc's pages link back to it (repo:RD-242) (#1089)
+2026-12-25	other	42c8d6a58	material-x: a circular progress indicator draws the shape of its last change when two come in one frame (#1064)
+2026-12-24	records	8bbc48fc7	repo: evidence for #1020 and #1021, a press anywhere on a select opens its list, and a press ends a tooltip's hover (repo:RD-72, repo:RD-155) (#1022)
+2026-12-24	site	6933cd4c3	site: each page has a description and a link preview, with one picture that the build draws (repo:RD-240) (#1066)
+2026-12-24	records	ec274d1a6	docs: the project writes American English (repo:RD-243) (#1085)
+2026-12-24	engine	b4a7a9f6a	repo: a commit older than one that GitHub Pages has served is not published (#1060) (#1076)
+2026-12-24	other	a609f05a5	material-x: a test that changes the reduced-motion setting computes the page's style first, so WebKit doesn't miss the change (#671) (#1074)
+2026-12-24	site	156c5c149	site: the rows of the section bar's script no longer fail on a page that stops after the script (#1068) (#1070)
+2026-12-24	other	5cd173db9	material-x: a press anywhere on a select's field opens its list (#1020) (#1035)
+2026-12-24	other	047b046a7	material-x, core: the other components' behaviour is in hooks, and each value has one name (RD-205, RD-206) (#1009)
+2026-12-24	other	7cebbce38	vite-traits-plugin: a component's type-only members leave a trait's member alone, a static that can't merge is an error, and traits and bases of a built package compose (#992, #993, #994, #1002) (#1024)
+2026-12-24	site	3ba4feb34	site: the tick on the chosen seed keeps 3:1 in every state (#1057) (#1067)
+2026-12-24	other	d1589f5ee	material-x: a press on something disabled or on a gap in a list item's actions no longer gives the focus to the item (#989, #1004) (#1055)
+2026-12-24	engine	d44576a9a	docs: the site is the root of GitHub Pages, with Storybook at /storybook/ (repo:RD-235, repo:RD-236) (#1054)
+2026-12-24	site	d3f4451b2	site: the row of the six faces waits for a page that comes late (#1038) (#1056)
+2026-12-24	other	46743f502	repo: the agent documents describe one Claude coordinator, and name the source of each list that changes (repo:RD-241) (#1063)
+2026-12-24	records	36164a8a4	repo: evidence for #1025, and a tooltip marks the button that it describes so that a copy is described too (repo:RD-155) (#1026)
+2026-12-24	site	6b64f4e93	site: a still row of Material shapes on Home, in the page's colours (#1050)
+2026-12-24	other	e7fe2aaed	core: springs that start together compute the style once (#1034)
+2026-12-24	other	29c2de1b7	material-x: a tooltip's text follows its button when the page replaces the text or takes the button out (repo:RD-155) (#1013)
+2026-12-24	engine	e39d8a398	build plugins: they work on Windows, where verify runs their tests, and a library composes the traits of any package (#977, #979, #995, repo:RD-231) (#1053)
+2026-12-24	records	4e34f649e	repo: evidence for #1058, a circular progress indicator whose wave stays flat when two changes come in one frame (#1059)
+2026-12-24	site	d89afc840	site: in forced colours, the seed swatches keep their colours and the status glyphs their drawings (#1042) (#1048)
+2026-12-24	records	2461bf4ea	repo: the architect and the implementer stay two sessions, and a role session's question goes through the coordinator (repo:RD-238, repo:RD-239) (#1049)
+2026-12-24	other	23c7d4e1b	repo: the coordinator's helper functions become tested commands of coordinator.sh (repo:RD-229) (#998)
+2026-12-23	records	458ef2d87	repo: evidence for #1045, a dialog and a search view that a page moves while they are open (#1046)
+2026-12-23	other	4b86951a9	material-x: the four chips pass the page's references and a tooltip's text on to their buttons (#950) (#1047)
+2026-12-23	other	a260ad349	material-x: a tab selected after the former tab closed shows its indicator in place (#975) (#1044)
+2026-12-23	records	46329d5ca	repo: evidence for #1042, the site's seed swatches and status glyphs in forced colours (#1043)
+2026-12-23	records	c4fa0c922	repo: evidence for #1038, a row of the site's fonts whose wait can end before the page has named its fonts (#1039)
+2026-12-23	other	71414278b	core: a spring shows the value that it starts from until its animation starts (#1016)
+2026-12-23	records	f2f8df6ea	repo: evidence for #1014, and a tooltip doesn't show while its select's list is open (repo:RD-155) (#1015)
+2026-12-23	other	12c6751e9	material-x: the floating toolbar paints its whole shadow (#949) (#983)
+2026-12-23	records	7b6dcd69e	repo: a read taken out of a hot loop allows a second name (repo:RD-206 Q1) (#1005)
+2026-12-23	site	362169430	site: the extended FAB's rows wait for the end of its motion and a drawn frame (#1001)
+2026-12-23	engine	a1e07895d	repo: the root of .scripts/ holds the commands, and folders hold the rest (repo:RD-224) (#963)
+2026-12-23	other	d49db633b	vite-traits-plugin: a component over a pre-bundled package is served as it is built (#966) (#988)
+2026-12-23	other	96dbd4a08	repo: a clone works when git converts line ends, and the build plugins read CRLF sources (#1011) (#1012)
+2026-12-23	other	461620058	material-x: a press that slides from one button of an input chip or a split button to the other activates neither (#945) (#974)
+2026-12-23	other	ef56f995a	material-x: the tab indicator's motion is a transition, so tabs that return after a selection show the indicator in its place (#745) (#973)
+2026-12-23	records	ed738f7f7	repo: evidence for #1017 and #1018, a select and a split button that move while their menu is open (#1019)
+2026-12-23	records	a387d1071	repo: evidence for #1008, a spring that can show its end for a frame before it starts (#1010)
+2026-12-23	other	eba422e01	material-x, core: the select's behaviour is in four hooks, and the select and the dialog follow their host's aria-* attributes through observedAttributes (RD-205, RD-206, RD-207) (#996)
+2026-12-23	other	9f9e94be3	material-x: a tooltip's text describes its anchor again when the page removes its own description (repo:RD-155) (#991)
+2026-12-23	other	668916fca	tests: the include row changes a file once the dev server watches it, and a wrong reduced-motion reading says what had the old setting (#990)
+2026-12-23	other	ed73d0c24	vite-traits-plugin: a TypeScript component that has a method of the same name as its trait's builds as a library (#967) (#987)
+2026-12-23	records	0d649339a	repo: evidence for #992, #993, #994 and #995, the fields and statics that a component shares with a trait, and traits of other packages (#997)
+2026-12-23	records	be900149d	contributing: the rules of the owner's review on hooks, names, observers, parents and children, and includes (#970)
+2026-12-22	records	c0c661a77	repo: evidence for #976, #977, #978 and #979, the build plugins with Windows' paths and a global that a type annotation names (#980)
+2026-12-22	other	f78ed8c5c	material-x: the two interactive cards focus their button or link without FocusForwarding (#952) (#972)
+2026-12-22	other	718dc157c	material-x: a tooltip's text describes a text field, a select and a split button, after their own supporting text (repo:RD-223) (#971)
+2026-12-22	records	9bf45dd17	repo: a native element decides a component's kind only when the component needs it whenever it draws anything (repo:RD-226) (#965)
+2026-12-22	other	d5309ac85	repo: an error about the kind of a base's static is at the static and names the class that declares it (#942) (#962)
+2026-12-22	other	9e736cd0f	repo: Firefox's tests run with dom.multiple_import_maps.enabled off, because Vitest's late import map crashes the page (#941) (#969)
+2026-12-22	other	55f1570bb	material-x: every parent gives its children values through one protocol, ChildContext, and a component calls internals only on its own host (RD-204, RD-209) (#961)
+2026-12-22	records	7858087f3	repo: evidence for #966, #967 and #942, a pre-bundled base on the dev server, a method that a trait and its component share, and an error's place without a source map (#968)
+2026-12-22	records	4cae95967	repo: architecture.md widens the composite and says who owns what a user changes (repo:RD-226, repo:RD-228) (#960)
+2026-12-22	other	c980019ad	repo: the tests that make git repositories keep the machine's git settings out of them (#958) (#959)
+2026-12-22	engine	6a73c437c	material-x: a template includes a shared part with an include comment, and an error about a trait of another module names its place (RD-208, #931) (#933)
+2026-12-22	engine	3148fad01	repo: the repository's own lint rules are an oxlint plugin (#932)
+2026-12-22	records	7f2ec12f4	repo: the architecture and accessibility documents describe every element of material-x (#934) (#947)
+2026-12-22	records	60e284b20	material-x: evidence for #745, a tab indicator's motion that plays again when its hidden tabs return (#948)
+2026-12-22	records	538acf4d7	repo: evidence for four findings on the documents' open points, and the categories of the badge and the navigation containers (#949, #950, #951, #952) (#953)
+2026-12-22	records	0fa31c914	material-x: evidence for #945, a press that slides from one button of an input chip or a split button to the other (#946)
+2026-12-22	other	b0ef54058	repo: the coordinator's command arms the pull requests that meet its conditions, and comments on each (#917) (#943)
+2026-12-22	other	e7c875747	material-x: a list item with actions takes its presses by the page's pointer-events (#935) (#940)
+2026-12-22	other	df7bcc081	material-x: every component that takes focus through its shadow tree has the focus-visible state, and a tooltip opens on it by keyboard (#902) (#925)
+2026-12-22	records	a6a375170	repo: the project's documents describe the card, the top app bar and the slider, the private traits plugin and the root typecheck (#247, #507, #496) (#930)
+2026-12-22	other	0069e561f	material-x: a FAB that isn't extended draws its icon alone, and its label still names it (#914) (#918)
+2026-12-22	other	c47272b22	material-x: a row for a docked search view low in a zoomed window (#920) (#927)
+2026-12-22	records	a83e7560d	repo: the testing documents describe tproc's rendered context and the axe-core checks (#929)
+2026-12-22	site	66f38c6c6	site: a /spec/ page's toolbar is an mx-docked-toolbar, and links stay tab stops without scripts (#891) (#915)
+2026-12-22	other	f7131b0d5	repo: one command waits for pull requests, reads their state and the slots', and edits the coordinator's two files (#917) (#923)
+2026-12-22	other	1870f8ef7	material-x: the docked toolbar's documentation says when its key-action example centres the key action (#922) (#928)
+2026-12-22	records	ea0edaf3a	material-x: evidence for #924, a split button that is as wide as its container (#926)
+2026-12-21	records	a016182f9	repo: the coordinator arms a pull request that changes only .plan/ without a review (repo:RD-215) (#921)
+2026-12-21	other	a63504969	material-x: the docked toolbar's key-action example puts a button in the middle (#912) (#913)
+2026-12-21	records	a7f8c2b82	repo: evidence for #916, a menu that closes without its exit in Firefox and WebKit (#919)
+2026-12-21	other	21a00acd1	material-x: a docked search view keeps its height on a zoomed page in Safari 27.2 (#903) (#908)
+2026-12-21	other	a6abdd5d5	material-x: the tests' shared settling gives a style its end value after a transition that ended by itself in WebKit (#909) (#911)
+2026-12-21	records	00ca24ca6	repo: handoff.md, a role repairs the lint errors that its unit causes (RD-211) (#910)
+2026-12-21	site	2e39e163a	site: a component page's tabs show one section at a time in their place, at its own address (#852) (#884)
+2026-12-21	site	9d415d11b	site: a row keeps a page drawn as its HTML arrives when its font wait ends before its first frame (#895) (#896)
+2026-12-21	site	b23549615	site: the rows' server cuts a page whose pause rejects, and leaves no error unhandled (#901) (#906)
+2026-12-21	other	eb362e4f8	material-x: the triage of the Safari run of 2026-12-21, and the tests' key presses that do something else on macOS (#904) (#907)
+2026-12-21	records	7183c64d7	contributing: a pointer gesture is a behavior on `@ydinjs/drag`'s `draggable`, not pointer tracking written in place (repo:RD-210) (#905)
+2026-12-21	other	38081aa17	material-x: the docked and floating toolbars hold their buttons' tab stop and give the buttons and the FAB their colors (#897)
+2026-12-20	records	2174350cd	contributing: every state an enumerated attribute selects has a keyword, the default included (repo:RD-194) (#886)
+2026-12-20	site	86a197412	site: the ydinjs logo and icon, and pages that cross-fade once their main is parsed (#854, #855) (#894)
+2026-12-20	site	57a653a31	site: the choices' group comment says what its width does, and CC12's label row is witnessed (#890)
+2026-12-20	other	31b474145	material-x: a tall multiline text field keeps its label, first line and icons where they are at 56px (#887) (#893)
+2026-12-20	other	a6e4a4d18	material-x: every other component's enumerated attribute has a keyword for its default, and the site names it (#872) (#889)
+2026-12-20	other	340be3173	site: the site serves its own fonts, and a page waits for them for at most 3 s (#804, #767) (#857)
+2026-12-20	other	062b7f758	material-x: a text field's and a select's container is as high as --md-text-field-container-height (#795) (#888)
+2026-12-20	site	fcb150092	site: the extended FAB's page shows it opening to the right, to the left and down (#878)
+2026-12-20	site	a5cdfe4f3	site: the FAB page shows the regular FAB's token set, which mx-fab draws (#881) (#885)
+2026-12-20	other	5890ad549	material-x: a filled text field or select that takes its width from its content has room for its label (#828) (#829)
+2026-12-20	other	20120038e	material-x: a button's own colour, size and shape win over its group's, and the group link is a module and a class of its own (#868)
+2026-12-20	other	687fd89a5	material-x: the menu's rows cover Tab with Alt or Meta, and End during its entry (#871, #877) (#880)
+2026-12-20	site	c246f4efe	site: a component page's tables break their long names and fit from 600px (#879)
+2026-12-19	engine	06323d474	repo: #863's reading finds Home's upgrade rows failing on Chromium's drawing of a page higher than its window (#876)
+2026-12-19	site	65106b900	site: a page restored from the back/forward cache keeps the visitor's theme and scheme (#807) (#867)
+2026-12-19	other	88e646872	material-x: the item that a key focuses in a menu or a search view's results is whole in the list's view (#875)
+2026-12-19	site	ac951dbd1	site: the extended FAB offers only Open and Closed, /spec/'s list begins under its introduction, and a copy's message shows in a snackbar (#861)
+2026-12-19	other	dd67946eb	material-x: a row checks a docked search view on its bar when the dialog that holds them opens again (#808) (#870)
+2026-12-19	other	4cc1edc5f	material-x: a second press on a menu's button closes the menu (#786) (#841)
+2026-12-19	other	7037f6bd5	material-x: a closed menu, select, tooltip or search view doesn't hold back WebKit's first frame (#866)
+2026-12-19	other	7b7887074	material-x: a prerendered text field or slider holds its value in the markup, and keeps what the reader entered (#742, #778) (#865)
+2026-12-19	site	5c8e2e5b8	site: each component tile's card fills its cell, and the Text fields playground's field keeps one width (#816, #824) (#864)
+2026-12-19	other	0372eddc7	site: the theme sets title-small and label-medium, and a row checks every role that the styles read (#862)
+2026-12-19	site	7850fc2e6	site: the spec section's pages fit the window from 320px, with smaller titles under 1200px (#838) (#839)
+2026-12-19	other	10b79f598	material-x: a tooltip that closes and is removed at once fires its close, and show() on an open snackbar never throws (#840, #812, #845) (#844)
+2026-12-19	site	68465196b	site: the picker's rows wait for the page's elements instead of networkidle (#831) (#856)
+2026-12-17	other	39354707a	material-x: typing in a field keeps its supporting text's lines, and a supporting text moves neither the label nor the value (#784) (#825)
+2026-12-17	other	94d4270e2	drag: the node tests run the benchmark's two dry checks (#827) (#843)
+2026-12-17	other	55e55d362	material-x: the documentation says when a page can't keep a dialog open on Escape, and its example of unsaved changes holds then (#835) (#842)
+2026-12-17	site	16b3ec282	site: Home and Get started, with every figure read at build time (RD-173) (#794)
+2026-12-17	site	44c00a71a	site: the rows that read every page have limits for GitHub's slowest machines (#836) (#837)
+2026-12-17	other	8acce9fd8	material-x: the tooltips' tests read the count of close after its event (#811) (#833)
+2026-12-17	other	cbf54f978	material-x: the documentation says from which Safari a click outside closes a dialog and a docked search view (#787) (#834)
+2026-12-17	other	3bac194da	drag: the benchmark's own checks apply to the current source again (#246) (#830)
+2026-12-17	site	634b369b1	site: the menus page's rows press the select's option without a scroll, so the press lands on it while the menu grows (#826) (#832)
+2026-12-17	other	ad44bab6a	material-x: a menu and a select's menu open on the side that has room, as wide as their content, and keep their scroll position in WebKit (#768, #769, #775, #776, #365) (#805)
+2026-12-17	other	c71a1d9f7	material-x: a text field and a select draw their label and outline mirrored in right-to-left text (#766) (#820)
+2026-12-17	other	7e1e6214f	material-x: the manifest lists the text fields' inputmode attribute by name (#747) (#821)
+2026-12-17	other	4398cac69	repo: LSP plugin, tmux and claude config improvements (#822)
+2026-12-17	other	30cf44fad	material-x: a button's label stays on one line, and the button is never narrower than its label (#294) (#818)
+2026-12-17	engine	a71edd88c	material-x: the tests press, focus and capture as Safari's driver allows, and the weekly Safari run fails only for two known causes (#650, #788, #789, #790, #791, #792, #793, #796) (#806)
+2026-12-17	site	f5e56f7be	site: the picker's two rows of a press outside press the page's introduction, which opens no page (#814) (#817)
+2026-12-17	other	840f29664	core: the package lists the files that it publishes (#499) (#815)
+2026-12-16	other	3b6e73927	core: useClickActivation's doc comment says which listeners run before its own (RD-176) (#785) (#810)
+2026-12-16	other	86a880f47	material-x: a tooltip shows when a menu returns focus to its button (#799) (#809)
+2026-12-16	site	9b0fdc373	site: the Components page and the component pages (S3) (#743)
+2026-12-16	other	df988287b	material-x: a docked search view stays whole in the window, and in place while the page scrolls (#770) (#779)
+2026-12-16	other	6cda2cc2c	material-x: the documentation shows how a page opens and closes a menu from the package's buttons, the assist chip and the split button (#428, #771, #772, #774) (#798)
+2026-12-16	engine	a1a4504b2	repo: verify's browser jobs take their time limits from a new reading of 30 runs (#800)
+2026-12-16	records	cb0f253de	repo: a number of CI runs that the owner allows counts only the runs that give a reading (#797)
