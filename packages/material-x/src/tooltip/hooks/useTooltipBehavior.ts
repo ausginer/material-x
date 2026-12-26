@@ -72,9 +72,9 @@ function canDescribe(anchor: Element, element: Element): boolean {
  * The anchor's `ariaDescribedByElements` is the text slots' elements that are in
  * the anchor's tree or in a tree around it, because the anchor can refer to no
  * other (`repo:RD-155` property 7). The tooltip sets none without such an
- * element, or when the anchor has a description of the page's: an `aria-describedby` attribute,
- * which setting `ariaDescribedByElements` also writes, that the tooltip didn't
- * set. The list that the tooltip set is its own until the page writes an
+ * element, or when the anchor has a description of the page's: an
+ * `aria-describedby` attribute, which setting `ariaDescribedByElements` also
+ * writes, that the tooltip didn't set. The list that the tooltip set is its own until the page writes an
  * attribute with a value, or a write of the page's changes the elements in the
  * list or their order. A write that leaves the attribute empty and the list as
  * it was, such as an empty attribute in WebKit, doesn't make it the page's. The

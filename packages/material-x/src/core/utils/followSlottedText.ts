@@ -9,11 +9,8 @@ const TEXT_OBSERVER_OPTIONS: MutationObserverInit = {
  * the component's own shadow tree: a change of the slot's content, also through
  * the slots that a page's own elements forward to it, a text node whose data
  * changes in place, and a change at any depth inside a slotted element
- * (`repo:RD-126` property 9).
- *
- * The insertion of a component that was built earlier with a forwarded slot can
- * change the text without a call. A component that keeps what it read reads it
- * again on each connection.
+ * (`repo:RD-126` property 9). The text that the component is built with has
+ * its first call after the task.
  */
 export function followSlottedText(
   slot: HTMLSlotElement,

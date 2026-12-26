@@ -75,9 +75,8 @@ export default class Badge extends BadgeConstructor {
       );
     };
     followSlottedText(slot, updateVariant);
-    // An element that upgrades after its markup has its text before the first
-    // `slotchange`, and one that was built with a forwarded slot can get
-    // another text by its insertion without one.
+    // The first `slotchange` comes after the task that inserts the badge, and
+    // the page can read its size in that task.
     useConnected(this, updateVariant);
 
     useAttributes(this, {

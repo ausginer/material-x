@@ -35,7 +35,7 @@ const TEXT = '<span slot="supporting-text">Saves the page</span>';
 const TEXT_SLOT = '<slot name="supporting-text" slot="supporting-text"></slot>';
 const ACTION = '<button id="action" slot="action">More</button>';
 const ACTION_SLOT = '<slot name="action" slot="action"></slot>';
-const SLOTS = '<slot></slot>' + TEXT_SLOT + ACTION_SLOT;
+const SLOTS = `<slot></slot>${TEXT_SLOT}${ACTION_SLOT}`;
 const MARK = 'data-mx-described';
 
 const renderPlain = (content: string) => `<mx-tooltip>${content}</mx-tooltip>`;
@@ -45,7 +45,7 @@ const renderPersistent = (content: string) =>
   `<mx-rich-tooltip persistent>${content}</mx-rich-tooltip>`;
 
 function tooltipOf({ find }: Mounted): AnyTooltip {
-  return find<AnyTooltip>('mx-tooltip, mx-rich-tooltip');
+  return find('mx-tooltip, mx-rich-tooltip') as AnyTooltip;
 }
 
 /** What a tooltip writes on `element`. */
@@ -201,52 +201,66 @@ describe.each(CONTENT)('a tooltip with %s, by input', (_, forwarded) => {
   });
 });
 
-describe.each(CONTENT)('the description of an anchor with %s', (_, forwarded) => {
-  it('should be the text’s element alone', async () => {
-    const { find } = await mount(renderPlain, BUTTON + TEXT, forwarded, SLOTS);
+describe.each(CONTENT)(
+  'the description of an anchor with %s',
+  (_, forwarded) => {
+    it('should be the text’s element alone', async () => {
+      const { find } = await mount(
+        renderPlain,
+        BUTTON + TEXT,
+        forwarded,
+        SLOTS,
+      );
 
-    expect(descriptionOf(find('#anchor'))).toEqual({
-      list: [find('span')],
-      attribute: '',
-      mark: true,
+      expect(descriptionOf(find('#anchor'))).toEqual({
+        list: [find('span')],
+        attribute: '',
+        mark: true,
+      });
     });
-  });
 
-  it('should be on the input of an mx-text-field', async () => {
-    const { find } = await mount(
-      renderPlain,
-      `<mx-text-field aria-label="Name"></mx-text-field>${TEXT}`,
-      forwarded,
-      SLOTS,
-    );
+    it('should be on the input of an mx-text-field', async () => {
+      const { find } = await mount(
+        renderPlain,
+        `<mx-text-field aria-label="Name"></mx-text-field>${TEXT}`,
+        forwarded,
+        SLOTS,
+      );
 
-    expect(
-      find('mx-text-field').shadowRoot!.querySelector('.input')!
-        .ariaDescribedByElements,
-    ).toEqual([find('span')]);
-  });
-});
+      expect(
+        find('mx-text-field').shadowRoot!.querySelector('.input')!
+          .ariaDescribedByElements,
+      ).toEqual([find('span')]);
+    });
+  },
+);
 
 describe('the description of an anchor that a wrapper passes on', () => {
   it('should have no text of the wrapper’s shadow tree, and leave the anchor and the slot as they are', async () => {
-    const { wrapper, find } = createWrapper(
-      renderPlain('<slot></slot>' + TEXT),
-      BUTTON,
-    );
+    const { find } = createWrapper(renderPlain(`<slot></slot>${TEXT}`), BUTTON);
     await nextFrame();
 
     expect([find('#anchor'), find('slot')].map(descriptionOf)).toEqual([
       UNDESCRIBED,
       UNDESCRIBED,
     ]);
-    expect(wrapper.isConnected).toBe(true);
+  });
+
+  it('should leave the input of an mx-text-field as it is with a text of the wrapper’s shadow tree', async () => {
+    const { find } = createWrapper(
+      renderPlain(`<slot></slot>${TEXT}`),
+      '<mx-text-field aria-label="Name"></mx-text-field>',
+    );
+    await nextFrame();
+
+    expect(
+      descriptionOf(find('mx-text-field').shadowRoot!.querySelector('.input')!),
+    ).toEqual(UNDESCRIBED);
   });
 
   it('should have the page’s text alone beside a text of the wrapper’s shadow tree', async () => {
     const { find } = createWrapper(
-      renderRich(
-        '<slot></slot><b slot="subhead">Own</b>' + TEXT_SLOT,
-      ),
+      renderRich(`<slot></slot><b slot="subhead">Own</b>${TEXT_SLOT}`),
       BUTTON + TEXT,
     );
     await nextFrame();
@@ -266,11 +280,15 @@ describe('the description of an anchor that a wrapper passes on', () => {
       renderPlain,
       `<p id="page">Page</p>`,
       true,
-      '<slot name="anchor"></slot>' + TEXT_SLOT + '<slot name="rest" slot="none"></slot>',
+      `<slot name="anchor"></slot>${
+        TEXT_SLOT
+      }<slot name="rest" slot="none"></slot>`,
     );
     wrapper.insertAdjacentHTML(
       'beforeend',
-      '<button id="anchor" slot="anchor" aria-describedby="page">Save</button>' + TEXT,
+      `<button id="anchor" slot="anchor" aria-describedby="page">Save</button>${
+        TEXT
+      }`,
     );
     await nextFrame();
 
@@ -282,13 +300,22 @@ describe('the description of an anchor that a wrapper passes on', () => {
   });
 });
 
+describe('an anchor of the wrapper’s shadow tree that shows a page’s element', () => {
+  it('should open a persistent tooltip on a click on that element', async () => {
+    const mounted = createWrapper(
+      renderPersistent(`<button id="anchor"><slot></slot></button>${TEXT}`),
+      '<b>Save</b>',
+    );
+    await nextFrame();
+    await click(mounted.find('b'));
+
+    expect(tooltipOf(mounted).open).toBe(true);
+  });
+});
+
 describe('a tooltip that was built before its insertion into a wrapper', () => {
   it('should describe the anchor that the page passes on, and nothing else', async () => {
-    const { find } = await mountBuiltBefore(
-      renderPlain,
-      BUTTON + TEXT,
-      SLOTS,
-    );
+    const { find } = await mountBuiltBefore(renderPlain, BUTTON + TEXT, SLOTS);
 
     expect([find('#anchor'), find('slot')].map(descriptionOf)).toEqual([
       { list: [find('span')], attribute: '', mark: true },

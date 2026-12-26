@@ -2408,7 +2408,7 @@ describe('useRovingTabindex', () => {
       });
 
       it.each(['open', 'closed'] as const)(
-        'should have one tab stop in an %s shadow root',
+        'should have one tab stop with the shadow root %s',
         async (mode) => {
           const { items } = await mountForwarded(mode);
 
@@ -2464,8 +2464,25 @@ describe('useRovingTabindex', () => {
       );
     });
 
+    it.each([false, true])(
+      "should have one tab stop among the items that a slot of a page's own element passes on, with nested: %s",
+      async (nested) => {
+        const element = createHost({ roving: { isItem: isButton, nested } });
+        const items = createButtons(2);
+        const page = document.createElement('div');
+
+        element.append(document.createElement('slot'));
+        page.append(...items);
+        document.body.append(page);
+        page.attachShadow({ mode: 'open' }).append(element);
+        await nextFrame();
+
+        expectTabStop(items, items[0]);
+      },
+    );
+
     it('should leave a slot outside any shadow tree an element like any other', async () => {
-      const { containers } = await mountNested();
+      const { containers, items } = await mountNested();
       const slot = document.createElement('slot');
       const [added] = createButtons(1);
 
@@ -2473,7 +2490,7 @@ describe('useRovingTabindex', () => {
       containers[0]!.prepend(slot);
       await nextFrame();
 
-      expectTabStop([added!], added);
+      expectTabStop([added!, ...items], added);
     });
 
     it('should manage a nested item defined after the host is connected', async () => {

@@ -35,16 +35,16 @@ function isForwardedSlot(element: Element): element is HTMLSlotElement {
  * Finds a component's items among the elements that reach `slot`, and follows
  * their changes. An element reaches `slot` when it is assigned to it, or when a
  * `<slot>` of another shadow tree that is assigned to it passes the element on,
- * as in a page's own element that wraps the component. That `<slot>` is no item. It is for a component that has no other way to know its items,
- * and gives `useRovingTabindex` the function that returns them.
+ * as in a page's own element that wraps the component. That `<slot>` is no
+ * item. The function is for a component that has no other way to know its
+ * items, and gives `useRovingTabindex` the function that returns them.
  *
  * `onChange` runs after each of these changes: the slot's content; an item's
  * `hidden` or `disabled` attribute; and the definition of a slotted element
  * that is defined later. With `options.nested`, it also runs when an element is
  * added to or removed from those elements' subtrees, when a `<slot>` in them
- * passes other elements on, when `hidden` or
- * `disabled` changes on any element in them, and when an element in them is
- * defined later. A custom element name's definition is awaited at most once at a
+ * passes other elements on, when `hidden` or `disabled` changes on any element
+ * in them, and when an element in them is defined later. A custom element name's definition is awaited at most once at a
  * time, and a wait keeps no element reachable.
  *
  * @remarks Call it while the component is constructed, before `slot` has its

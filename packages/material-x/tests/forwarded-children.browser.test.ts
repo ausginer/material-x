@@ -238,13 +238,31 @@ describe.each(CONTENT)('a parent with %s', (_, forwarded) => {
     expect(moves).toEqual([['A', 0, 1]]);
   });
 
+  it('should announce the position that a move of the page gives an item of mx-sortable-list', async () => {
+    const mounted = await mount(
+      (inner) => `<mx-sortable-list>${inner}</mx-sortable-list>`,
+      '<mx-list-item>A</mx-list-item><mx-list-item>B</mx-list-item>',
+      forwarded,
+    );
+    const list = mounted.find('mx-sortable-list');
+    const [a, b] = mounted.findAll('mx-list-item');
+    list.addEventListener('reorder', () => b!.after(a!));
+    a!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    await expect
+      .poll(() => list.shadowRoot!.querySelector('[aria-live]')!.textContent)
+      .toBe('Item 2 of 2.');
+  });
+
   it('should focus the first result of mx-search-view on ArrowDown in the field', async () => {
     const mounted = await mount(
-      (inner) => `<mx-search-view aria-label="Search">${inner}</mx-search-view>`,
+      (inner) =>
+        `<mx-search-view aria-label="Search">${inner}</mx-search-view>`,
       `<mx-list>${RESULTS}</mx-list>`,
       forwarded,
     );
-    mounted.find<HTMLElementTagNameMap['mx-search-view']>('mx-search-view').showModal();
+    mounted.find('mx-search-view').showModal();
     await nextFrame();
     await userEvent.keyboard('{ArrowDown}');
 
@@ -378,9 +396,11 @@ describe('children that come and go in a wrapper', () => {
       .find('slot')
       .insertAdjacentHTML('beforeend', '<mx-option value="1">No</mx-option>');
 
-    expect(
-      statesOf(mounted, 'mx-option', ['selected']),
-    ).toEqual([['selected'], [], []]);
+    expect(statesOf(mounted, 'mx-option', ['selected'])).toEqual([
+      ['selected'],
+      [],
+      [],
+    ]);
   });
 
   it('should take no child from a slot outside any shadow tree', async () => {
@@ -444,7 +464,10 @@ describe('children that come through two wrappers, the inner one closed', () => 
       '<mx-option value="2">Two</mx-option>',
     );
     await nextFrame();
-    outer.insertAdjacentHTML('beforeend', '<mx-option value="1">One</mx-option>');
+    outer.insertAdjacentHTML(
+      'beforeend',
+      '<mx-option value="1">One</mx-option>',
+    );
     const [two, one] = outer.children;
     await nextFrame();
 
@@ -488,7 +511,10 @@ describe('children that come through two wrappers, the outer one closed', () => 
     outerRoot.append(wrapper);
     document.body.append(outer);
     await nextFrame();
-    outer.insertAdjacentHTML('beforeend', '<mx-option value="1">One</mx-option>');
+    outer.insertAdjacentHTML(
+      'beforeend',
+      '<mx-option value="1">One</mx-option>',
+    );
     const states = [...outer.children].map((option) =>
       option.matches(':state(selected)'),
     );
@@ -504,8 +530,7 @@ describe('children that come through two wrappers, the outer one closed', () => 
 describe.each(CONTENT)('a part of an item with %s', (_, forwarded) => {
   it('should be the label of mx-option in the field, before and after its text changes', async () => {
     const mounted = await mount(
-      (inner) =>
-        renderSelect(`<mx-option value="1">${inner}</mx-option>`),
+      (inner) => renderSelect(`<mx-option value="1">${inner}</mx-option>`),
       '<b>One</b>',
       forwarded,
     );
@@ -649,8 +674,7 @@ describe.each(CONTENT)('mx-snackbar with %s', (_, forwarded) => {
       forwarded,
       '<slot name="action" slot="action"></slot><slot name="close" slot="close"></slot>',
     );
-    const snackbar =
-      mounted.find<HTMLElementTagNameMap['mx-snackbar']>('mx-snackbar');
+    const snackbar = mounted.find('mx-snackbar');
     before.focus();
     snackbar.show();
     mounted.find('[slot=action]:not(slot)').focus();
@@ -671,8 +695,7 @@ describe.each(CONTENT)(
         RESULTS,
         forwarded,
       );
-      const view =
-        mounted.find<HTMLElementTagNameMap['mx-search-view']>('mx-search-view');
+      const view = mounted.find('mx-search-view');
       view.showModal();
       await nextFrame();
       await userEvent.keyboard('{ArrowDown}');
@@ -699,9 +722,7 @@ describe.each(CONTENT)(
         RESULTS,
         forwarded,
       );
-      mounted
-        .find<HTMLElementTagNameMap['mx-search-view']>('mx-search-view')
-        .showModal();
+      mounted.find('mx-search-view').showModal();
       await nextFrame();
       await userEvent.keyboard('{ArrowDown}');
       await userEvent.keyboard('{ArrowDown}');

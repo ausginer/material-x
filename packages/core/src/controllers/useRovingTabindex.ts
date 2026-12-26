@@ -80,7 +80,9 @@ export type RovingTabStopUpdate = () => void;
 function getWrappers(host: Element): readonly Element[] {
   const root = host.getRootNode();
 
-  return root instanceof ShadowRoot ? [host, ...getWrappers(root.host)] : [host];
+  return root instanceof ShadowRoot
+    ? [host, ...getWrappers(root.host)]
+    : [host];
 }
 
 /**

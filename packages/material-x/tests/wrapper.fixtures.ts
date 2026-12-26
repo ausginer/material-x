@@ -14,9 +14,12 @@ export type Mounted = Readonly<{
   /** The page's element, whose light tree the page changes. */
   wrapper: HTMLElement;
   /** The first element that matches, in the wrapper's light or shadow tree. */
-  find: <T extends HTMLElement = HTMLElement>(selector: string) => T;
+  find: (<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+  ) => HTMLElementTagNameMap[K]) &
+    ((selector: string) => HTMLElement);
   /** All of them, those of the light tree first. */
-  findAll: <T extends HTMLElement = HTMLElement>(selector: string) => T[];
+  findAll: (selector: string) => HTMLElement[];
 }>;
 
 /** A wrapper with `shadow` in its shadow tree and `light` as its content. */
@@ -31,12 +34,16 @@ export function createWrapper(
   document.body.append(wrapper);
   root.innerHTML = shadow;
 
-  const findAll = <T extends HTMLElement>(selector: string) => [
-    ...wrapper.querySelectorAll<T>(selector),
-    ...root.querySelectorAll<T>(selector),
+  const findAll = (selector: string) => [
+    ...wrapper.querySelectorAll<HTMLElement>(selector),
+    ...root.querySelectorAll<HTMLElement>(selector),
   ];
 
-  return { wrapper, findAll, find: (selector) => findAll<any>(selector)[0]! };
+  return {
+    wrapper,
+    findAll,
+    find: (selector: string) => findAll(selector)[0] as any,
+  };
 }
 
 /**

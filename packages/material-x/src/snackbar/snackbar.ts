@@ -105,11 +105,13 @@ export default class Snackbar extends SnackbarConstructor {
     // Focus that moves inside the snackbar keeps the element that it
     // came from (`repo:RD-152` property 14).
     this.#popover.addEventListener('focusin', ({ relatedTarget }) => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const previous = relatedTarget as HTMLElement | null;
-
-      if (!this.#slotted.some((element) => element.contains(previous))) {
-        this.#returnTo = previous;
+      if (
+        !this.#slotted.some((element) =>
+          element.contains(relatedTarget as Node | null),
+        )
+      ) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        this.#returnTo = relatedTarget as HTMLElement | null;
       }
     });
     // A modal dialog that holds the snackbar stays open.
