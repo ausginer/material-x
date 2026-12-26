@@ -1,0 +1,74 @@
+tests/rows/narrow-code.node.test.ts on bfe39d9b2 with each mutation, 2026-12-26, one engine at a time.
+Each mutation had an astro build of its own with MX_SNAPSHOT=off and without Pagefind's index, in a copy of the tree.
+probes/mutations.json has the replaced texts. "script-no-pieces" also ran tests/rows/highlight.node.test.ts, whose
+SH4 row of the search fails in these builds because they have no index. It fails the same way on an unmutated build without one, so it isn't a result of the mutation.
+NC1 has 30 tests, 29 pages and the long word. NC2 has 29.
+
+control chromium: 63/63 passed;
+attr-indent-removed chromium: 31/63 passed; NC1 29, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(6) ] to deeply equal []
+attr-indent-removed firefox: 31/63 passed; NC1 29, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(6) ] to deeply equal []
+attr-indent-removed webkit: 31/63 passed; NC1 29, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(6) ] to deeply equal []
+gt-joined chromium: 32/63 passed; NC1 29, NC3 1 (cards), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(1) ] to deeply equal []
+gt-joined firefox: 32/63 passed; NC1 29, NC3 1 (cards), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(1) ] to deeply equal []
+gt-joined webkit: 32/63 passed; NC1 29, NC3 1 (cards), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(1) ] to deeply equal []
+spacing-left-out chromium: 52/63 passed; NC1 10, NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ '"menu" is at 5.66, not 6', …(1) ] to deeply equal []
+spacing-left-out firefox: 52/63 passed; NC1 10, NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ '"menu" is at 5.66, not 6', …(1) ] to deeply equal []
+spacing-left-out webkit: 36/63 passed; NC1 24, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ …(8) ] to deeply equal []
+wrap-removed chromium: 62/63 passed; NC1 1 ( a word without a break should wrap a word that is longe)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+wrap-removed firefox: 62/63 passed; NC1 1 ( a word without a break should wrap a word that is longe)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+wrap-removed webkit: 62/63 passed; NC1 1 ( a word without a break should wrap a word that is longe)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+hanging-rows chromium: 31/63 passed; NC1 29, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ …(13) ] to deeply equal []
+hanging-rows firefox: 31/63 passed; NC1 29, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ …(13) ] to deeply equal []
+hanging-rows webkit: 31/63 passed; NC1 29, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ …(13) ] to deeply equal []
+every-width chromium: 34/63 passed; NC2 29
+    e.g. AssertionError: 600px: expected '<mx-top-app-bar>\n<mx-icon-button\nsl…' to be '<mx-top-app-bar>\n  <mx-icon-button s…' // Object.is equality
+every-width firefox: 34/63 passed; NC2 29
+    e.g. AssertionError: 600px: expected '<mx-top-app-bar> <mx-icon-button slot…' to be '<mx-top-app-bar>\n  <mx-icon-button s…' // Object.is equality
+every-width webkit: 34/63 passed; NC2 29
+    e.g. AssertionError: 600px: expected '<mx-top-app-bar>\n<mx-icon-button\nsl…' to be '<mx-top-app-bar>\n  <mx-icon-button s…' // Object.is equality
+script-no-pieces chromium: 96/122 passed; SH4 1 ( the text stays as it is should let search find a word o), SH6 24, NC3 1 (divider)
+    e.g. Error: expected [] to deeply equal [ StringContaining{…} ]
+script-no-pieces firefox: 96/122 passed; SH4 1 ( the text stays as it is should let search find a word o), SH6 24, NC3 1 (divider)
+    e.g. Error: expected [] to deeply equal [ StringContaining{…} ]
+script-no-pieces webkit: 96/122 passed; SH4 1 ( the text stays as it is should let search find a word o), SH6 24, NC3 1 (divider)
+    e.g. Error: expected [] to deeply equal [ StringContaining{…} ]
+script-gt-own-line chromium: 62/63 passed; NC3 1 (cards)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+script-gt-own-line firefox: 62/63 passed; NC3 1 (cards)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+script-gt-own-line webkit: 62/63 passed; NC3 1 (cards)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+copy-selection chromium: 62/63 passed; NC4 1 ( the copy button in a narrow window should copy the code)
+    e.g. Error: expected [ Array(1) ] to deeply equal [ Array(1) ]
+copy-selection firefox: 62/63 passed; NC4 1 ( the copy button in a narrow window should copy the code)
+    e.g. Error: expected [ Array(1) ] to deeply equal [ Array(1) ]
+copy-selection webkit: 62/63 passed; NC4 1 ( the copy button in a narrow window should copy the code)
+    e.g. Error: expected [ Array(1) ] to deeply equal [ Array(1) ]
+scripting-only chromium: 62/63 passed; NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+scripting-only firefox: 62/63 passed; NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+scripting-only webkit: 62/63 passed; NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: expected [ Array(1) ] to deeply equal []
+boundary-600-in chromium: 34/63 passed; NC2 29
+    e.g. AssertionError: 600px: expected '<mx-top-app-bar>\n<mx-icon-button\nsl…' to be '<mx-top-app-bar>\n  <mx-icon-button s…' // Object.is equality
+boundary-599-out chromium: 34/63 passed; NC1 29
+    e.g. AssertionError: 599px: expected [ …(2) ] to deeply equal []
+white-space-kept chromium: 33/63 passed; NC1 27, NC3 2 (cards; divider), NC5 1 ( the lines without scripts should draw the code in its l)
+    e.g. AssertionError: 360px: expected [ Array(1) ] to deeply equal []
+text-rule-removed chromium: 63/63 passed;
