@@ -96,21 +96,22 @@ export function useChipCore(
 }
 
 /**
- * Attaches an assist, filter or suggestion chip's behavior to its button and
- * its `.ripple` element, which the component finds in its root: the host's
- * ARIA, focus, ripple, `disabled` and `elevated`, the `icon` slot's presence,
- * and what the chip takes from the chip set that holds it.
+ * Attaches an assist, filter or suggestion chip's behavior to its button, its
+ * `.ripple` element and its `icon` slot, which the component finds in its root:
+ * the host's ARIA, focus, ripple, `disabled` and `elevated`, the slot's
+ * presence, and what the chip takes from the chip set that holds it.
  */
 export function useChipBehavior(
   host: ChipCore,
   target: HTMLButtonElement,
   ripple: HTMLElement,
+  iconSlot: HTMLSlotElement,
 ): void {
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
   useFocusForwarding(host, target);
   useRipple(host, ripple, target);
-  useHasSlottedPolyfill(host, [target.querySelector('slot[name="icon"]')!]);
+  useHasSlottedPolyfill(host, [iconSlot]);
 
   const innards = internals(host);
 

@@ -9,7 +9,8 @@ const COORDINATE = /-?[\d.]+/gu;
 
 /**
  * Gives the path `arc` the shape of the wave while the indicator is wavy and
- * its wave isn't flat, and else the circle's.
+ * its wave isn't flat, and else the circle's. The two `<animate>` elements of
+ * `arc` are `grow`, toward the wave, and `shrink`, toward the circle.
  *
  * A change of the shape begins the `<animate>` toward it, whose `from` is the
  * shape on the screen. Without a `from`, it would start from what lies under
@@ -31,11 +32,12 @@ const COORDINATE = /-?[\d.]+/gu;
 export function useArcShape(
   host: ControlledElement,
   arc: Element,
+  grow: SVGAnimateElement,
+  shrink: SVGAnimateElement,
 ): (immediate: boolean) => void {
   const { states } = internals(host);
-  const [grow, shrink] = arc.querySelectorAll('animate');
   // In ms, as the template writes it.
-  const duration = Number.parseFloat(grow!.getAttribute('dur')!);
+  const duration = Number.parseFloat(grow.getAttribute('dur')!);
   let wave: boolean | undefined;
   let connected = false;
   // The last change that takes time: the amplitude that it started from, where 0
@@ -51,7 +53,7 @@ export function useArcShape(
     }
 
     wave = next;
-    const [animate, other] = next ? [grow!, shrink!] : [shrink!, grow!];
+    const [animate, other] = next ? [grow, shrink] : [shrink, grow];
     const end = animate.getAttribute('to')!;
 
     if (!connected) {
@@ -86,8 +88,8 @@ export function useArcShape(
           former.effect!.getComputedTiming().progress!;
         // The ring and the wave are the same lines, so a shape between them is
         // each coordinate's mix at one amplitude.
-        const waves = grow!.getAttribute('to')!.match(COORDINATE)!;
-        start = shrink!
+        const waves = grow.getAttribute('to')!.match(COORDINATE)!;
+        start = shrink
           .getAttribute('to')!
           .replace(COORDINATE, (ring) =>
             String(

@@ -12,14 +12,16 @@ import { useChildContext } from '../../core/utils/useChildContext.ts';
  *
  * Describes it by the host's `ariaDescribedByElements` while the host has an
  * `aria-describedby`, which the page alone sets. Without one, it is described
- * by the containers of `supportingSlots` that have an element, in order, and
+ * by each container of `supporting` whose slot has an element, in order, and
  * then by the text of the tooltip that the host is the anchor of.
  */
 export function useTextFieldARIA(
   host: ControlledElement,
   input: HTMLElement,
   labelSlot: HTMLSlotElement,
-  supportingSlots: readonly HTMLSlotElement[],
+  supporting: ReadonlyArray<
+    readonly [container: HTMLElement, slot: HTMLSlotElement]
+  >,
 ): void {
   let tooltipText: readonly Element[] = [];
 
@@ -27,9 +29,9 @@ export function useTextFieldARIA(
     labelSlot.assignedElements().length > 0 ? 'label' : null;
 
   const describe = () => {
-    const own = supportingSlots
-      .filter((slot) => slot.assignedElements().length > 0)
-      .map((slot) => slot.parentElement!);
+    const own = supporting
+      .filter(([, slot]) => slot.assignedElements().length > 0)
+      .map(([container]) => container);
 
     if (host.hasAttribute('aria-describedby')) {
       input.ariaDescribedByElements = host.ariaDescribedByElements;
@@ -62,7 +64,7 @@ export function useTextFieldARIA(
     }
   });
 
-  for (const slot of supportingSlots) {
+  for (const [, slot] of supporting) {
     slot.addEventListener('slotchange', describe);
   }
 
