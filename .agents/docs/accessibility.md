@@ -31,6 +31,29 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 - **A small badge without `label` announces nothing.** The page gives the text in its own language. `[Docs]`
 
+## Bottom Sheet
+
+### Fulfilled requirements
+
+- `mx-bottom-sheet` renders a native `<dialog>`, whose role is `dialog`. The host's `aria-label` names it, or an `aria-labelledby` that references a slotted element. The modal sheet makes the page outside it inert, and the standard sheet leaves the page interactive (`src/bottom-sheet/bottom-sheet.ts`, `src/bottom-sheet/bottom-sheet.tpl.html`, [`repo:RD-197`](../../.plan/decisions/RD-197.md); `tests/bottom-sheet/bottom-sheet.browser.test.ts`).
+- Opening focuses a slotted element with `autofocus`, else the first slotted element that takes focus, else the dialog. `show({ initial: true })`, for a sheet that is open from the page's load, moves no focus. At the close, and not at the end of the motion, focus returns to the element that had it when the sheet opened.
+- The drag handle is a native `<button>`, named by `handlelabel`, and the first of the sheet's controls in the Tab order. Firefox and Safari's engine stop at the dialog itself before it, which shows their focus ring, in forced colors too.
+- The handle is 48px tall. `Enter`, `Space` or a press changes the sheet's height as a drag does, so no height needs a drag.
+- From the close on, nothing in the sheet is in the accessibility tree or takes focus, also while the sheet slides out (`src/core/utils/useDialogLayer.ts`; `tests/bottom-sheet/bottom-sheet-motion.browser.test.ts`).
+- Under reduced motion, the slide and the change of height take no time, and the scrim's fade keeps its time.
+- In forced colors, the container has an edge (`src/bottom-sheet/styles/main.styles.css`; `tests/bottom-sheet/bottom-sheet.spec.browser.test.ts`).
+
+### Missing requirements
+
+- **The page names the sheet,** and gives `handlelabel` with `handle`. Without `handlelabel`, the handle has no name. `[Docs]`
+- **An `aria-describedby` on the host doesn't reach the dialog.** `[Docs]`
+- **The initial focus doesn't look inside a slotted element,** not for `autofocus` either. The page focuses a field of a slotted form itself, after it opens the sheet. `[Docs]`
+- **A long text in which nothing takes focus needs `tabindex="0"`,** which the page sets. Tab doesn't stop at a scroller in Safari's engine, so the keyboard doesn't reach the text there without it. `[Docs]`
+- **A page that removes the open sheet closes it first,** so that focus returns. `[Docs]`
+- **The browser can close the modal sheet on an Escape whose `cancel` the page can't prevent.** `[Docs]`
+- Before Safari 27.3, Escape in an open menu or select closes the modal sheet around it too, and a click on the scrim doesn't close the sheet ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+- The handle doesn't announce which height the sheet has. `[Docs]`
+
 ## Button
 
 ### Fulfilled requirements
