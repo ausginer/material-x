@@ -358,6 +358,35 @@ describe.each(VARIANTS)('mx-side-sheet header, %s (S2)', (_variant, modal) => {
     },
   );
 
+  it('should give no room to the slots that a wrapper forwards empty', async () => {
+    const content = createButton('First');
+    content.style.cssText = 'display: block; margin: 0;';
+    const sheet = await createSheet({
+      headline: false,
+      close: false,
+      content: [content],
+    });
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'contents';
+    sheet.row.append(wrapper);
+
+    for (const name of ['back', 'headline', 'close', 'actions']) {
+      const slot = document.createElement('slot');
+      slot.name = name;
+      slot.slot = name;
+      sheet.host.append(slot);
+    }
+
+    wrapper.attachShadow({ mode: 'open' }).append(sheet.host);
+    await nextFrame();
+    await open(sheet, modal);
+
+    expect([
+      placeOf(sheet, content).slice(0, 2),
+      sheet.actions.getClientRects().length,
+    ]).toEqual([[LITERALS.padding.value, LITERALS.padding.value], 0]);
+  });
+
   it('should render the headline’s type and color on a slotted heading', async () => {
     const values = await resolve(
       'headline.color',
