@@ -12,7 +12,7 @@ import type {
 } from './IconButtonCore.ts';
 
 const meta: Meta = {
-  title: 'Button/Switch Icon',
+  title: 'Actions/Button/Switch icon',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

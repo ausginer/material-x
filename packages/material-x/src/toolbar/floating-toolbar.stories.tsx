@@ -8,7 +8,7 @@ import type { ToolbarColor, ToolbarLayout } from './floating-toolbar.ts';
 import './floating-toolbar.ts';
 
 const meta: Meta = {
-  title: 'Floating toolbar',
+  title: 'Actions/Toolbar/Floating',
 };
 
 export default meta;

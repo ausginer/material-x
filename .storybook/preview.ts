@@ -31,6 +31,25 @@ const preview: Preview = {
   // from the URL for light.
   initialGlobals: { [THEME_GLOBAL]: 'light' },
   parameters: {
+    options: {
+      // The sidebar's sections: the site's component categories, then the rest
+      // (`repo:RD-258`). Storybook reads this from the file's text, so it is a
+      // literal and can't be imported.
+      storySort: {
+        method: 'alphabetical',
+        order: [
+          'Actions',
+          'Communication',
+          'Containment',
+          'Navigation',
+          'Selection',
+          'Text input',
+          'Styles',
+          'Other packages',
+          'Reference',
+        ],
+      },
+    },
     docs: {
       container: DocsContainer,
       codePanel: true,

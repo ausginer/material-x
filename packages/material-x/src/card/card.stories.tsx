@@ -8,7 +8,7 @@ import './card.ts';
 import type { CardVariant } from './card.ts';
 
 const meta: Meta = {
-  title: 'Card',
+  title: 'Containment/Card/Regular',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

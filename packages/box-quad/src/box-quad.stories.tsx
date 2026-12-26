@@ -39,7 +39,7 @@ import {
 import css from './stories.module.css';
 
 const meta: Meta = {
-  title: 'Box Quad',
+  title: 'Other packages/Box Quad',
   tags: ['autodocs'],
   parameters: {
     docs: {

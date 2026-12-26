@@ -15,7 +15,7 @@ import './connected-button-group.ts';
 import type ConnectedButtonGroup from './connected-button-group.ts';
 
 const meta: Meta = {
-  title: 'Button Group/Connected',
+  title: 'Actions/Button group/Connected',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={`${css['layout']} ${css['vertical']}`}>
