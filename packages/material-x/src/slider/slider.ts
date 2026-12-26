@@ -100,7 +100,7 @@ const SliderConstructor: Composed<
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Track and handle
  *   size. Without the attribute, `xsmall`.
  * @attr {boolean} indicator - Shows the value above the handle while the
- *   handle is held or has keyboard focus. It is centred on the handle and stops
+ *   handle is held or has keyboard focus. It is centered on the handle and stops
  *   at the slider's ends. A container that clips its overflow cuts it. Its text
  *   takes its direction from its own characters, so a negative number has its
  *   sign at the left in both directions.

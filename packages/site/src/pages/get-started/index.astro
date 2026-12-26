@@ -39,17 +39,17 @@ const STEPS: readonly Step[] = [
   },
   {
     title: 'Use the elements',
-    text: 'They are standard custom elements: attributes in, events out. The page owns their state, so a pressed switch fires its event and waits for the page to set it.',
+    text: 'They are standard custom elements. The page sets their attributes and listens to their events. The page owns their state, so a pressed switch fires its event and waits for the page to set it.',
     snippets: USE_SNIPPETS,
   },
   {
     title: 'Theme with tokens',
-    text: 'Colours, type and shape come from Material token values as CSS custom properties. Set a few at the root, or generate a full scheme.',
+    text: 'Colors, type and shape come from Material token values as CSS custom properties. Set a few at the root, or generate a full scheme.',
     snippets: THEME_SNIPPETS,
   },
   {
     title: 'Your framework',
-    text: 'Nothing to wrap. React takes the elements as they are, and Vue and Angular need one setting that tells them that mx- tags are custom elements.',
+    text: 'The elements need no wrapper. React takes the elements as they are, and Vue and Angular need one setting that tells them that mx- tags are custom elements.',
     label: 'Framework',
     snippets: FRAMEWORK_SNIPPETS,
   },

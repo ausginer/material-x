@@ -16,7 +16,7 @@ import { readOpening, readParagraph } from './sentence.ts';
 export const COPY_DIR: string =
   process.env['SITE_SPEC_COPY'] ?? '../../m3-spec';
 
-/** The licence that the copy's content is under. */
+/** The license that the copy's content is under. */
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 
 /** The copy's groups, in the order of its index. */

@@ -1,7 +1,7 @@
 /*
  * The site's logo and icon, LG1 to LG4 (#854, `repo:RD-192`). The logo in the
  * top bar is the mark and then the name, drawn from outlines in the theme's
- * colours, and the tab's icon is the brand book's.
+ * colors, and the tab's icon is the brand book's.
  */
 import type { Browser, BrowserContextOptions, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -48,7 +48,7 @@ const LOGO_ROLES = ['primary', 'on-surface', 'on-surface-variant'] as const;
 
 type LogoRole = (typeof LOGO_ROLES)[number];
 
-/** The default theme's colour of each of the logo's roles, as `rgb()`. */
+/** The default theme's color of each of the logo's roles, as `rgb()`. */
 function defaultColors(mode: Mode): Record<LogoRole, string> {
   const { primary, onSurface, onSurfaceVariant } = theme.schemes[mode];
 
@@ -59,7 +59,7 @@ function defaultColors(mode: Mode): Record<LogoRole, string> {
   };
 }
 
-/** A picked scheme's colour of each of the logo's roles, as `rgb()`. */
+/** A picked scheme's color of each of the logo's roles, as `rgb()`. */
 function pickedColors(
   seed: string,
   variant: string,
@@ -126,7 +126,7 @@ async function open({
   return page;
 }
 
-/** The colour of each part of the logo, as the engine draws it. */
+/** The color of each part of the logo, as the engine draws it. */
 type LogoColors = Readonly<{
   /** The stroke of each of the mark's lines. */
   lines: readonly string[];
@@ -160,7 +160,7 @@ function expectedLogoColors(colors: Record<LogoRole, string>): LogoColors {
   };
 }
 
-describe("LG1: the logo is in the theme's colours", () => {
+describe("LG1: the logo is in the theme's colors", () => {
   for (const mode of ['light', 'dark'] as const) {
     it(`should draw the circle primary and the lines and the name on-surface in the ${mode} scheme`, async () => {
       const page = await open({ context: { colorScheme: mode } });
@@ -271,7 +271,7 @@ describe('LG2: the mark and then the name', () => {
     expect(name[0] - (mark[0] + mark[2])).toBeCloseTo(8, 1);
   });
 
-  it('should centre the name on the mark', () => {
+  it('should center the name on the mark', () => {
     const [mark, name] = layout.parts.map(([, box]) => box) as [Box, Box];
 
     expect(name[1] + name[3] / 2).toBeCloseTo(mark[1] + mark[3] / 2, 1);

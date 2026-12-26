@@ -75,7 +75,7 @@ const SearchViewConstructor: Composed<
  * A docked view sits on an anchor that the page names: `anchor-name` on the
  * bar's part `impl`, and the same name as `position-anchor` on the view's part
  * `impl`. A docked view without an anchor isn't supported. The view covers the
- * anchor's top, centred on it, and moves to stay whole in the window where the
+ * anchor's top, centered on it, and moves to stay whole in the window where the
  * anchor is at an edge or scrolled away. It takes that place when it opens,
  * when `layout` docks it and when the window's size changes, and stays there
  * while the page scrolls under it.

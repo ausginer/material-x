@@ -24,7 +24,7 @@ const entry: ContentEntry = {
     {
       icon: 'contrast',
       title: 'Contrast',
-      text: 'The default colours keep the 3:1 contrast that Material asks of a badge.',
+      text: 'The default colors keep the 3:1 contrast that Material asks of a badge.',
     },
   ],
 };

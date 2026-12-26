@@ -1,0 +1,23 @@
+# tests/forwarded-slots.browser.test.ts at 343c4bd29 with one mutation at a time (probes/mutate.mjs.txt),
+# one engine at a time. 95 rows; Firefox and WebKit skip the 6 rows that read Chromium's accessibility tree.
+# Failed rows. Where the counts differ, the rows that only Chromium fails are rows of the control's name.
+
+mutation                           chr    ff    wk
+unflattened                         56    56    56
+elements-only                        9     6     6
+no-white-space                       0     0     0
+marks-own-slotchange                 9     9     9
+marks-unflattened                   46    46    46
+marks-stick                          9     9     9
+list-unflattened                     2     2     2
+list-never                           2     2     2
+field-label-unflattened              2     2     2
+field-support-unflattened            4     4     4
+field-label-own-slotchange           2     2     2
+field-support-own-slotchange         4     4     4
+select-label-unflattened             1     1     1
+select-support-unflattened           1     1     1
+select-own-slotchange                2     2     2
+select-flattened-refs                2     1     1
+
+# Unmutated in Chromium: 95 passed. The affected files in Chromium: Test Files 82 passed (82) Tests 5868 passed | 25 skipped (5893)
