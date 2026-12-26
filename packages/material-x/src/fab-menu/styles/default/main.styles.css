@@ -280,14 +280,15 @@
 }
 
 /*
- * The state layer follows the close button's own hover, and not the host's,
- * which a pointer over an item hovers too.
+ * The state layer follows the close button's own hover, and not the host's. In
+ * Chromium, a pointer over the open part, which is in the top layer, doesn't
+ * hover the host.
  */
-:host .close:not(:hover) > .ripple::before {
+:host .close:not(:hover, :focus-visible) > .ripple::before {
   opacity: 0;
 }
 
-:host .close:focus-visible > .ripple::before {
+:host .close:is(:hover, :focus-visible) > .ripple::before {
   opacity: var(--_close-button-state-layer-opacity);
 }
 
