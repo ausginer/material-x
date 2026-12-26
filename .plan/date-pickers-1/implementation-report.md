@@ -2,6 +2,8 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
+**Status: implemented** by #1178. The feature proof is owed.
+
 ## What there is
 
 - **The element,** in `packages/material-x/src/date-picker/`: `modal-date-picker.ts`, the shared parts that it needs of prototype P2, its styles, its stories and its page `modal-date-picker.mdx`.
