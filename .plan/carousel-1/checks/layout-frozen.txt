@@ -1,0 +1,158 @@
+Read 2026-12-26 by layout-frozen.mjs, on a static Storybook that the implementer
+built from this branch at 19:03 that day, before 1d7fe814a, one engine at a time, on a loaded
+machine (a load of 18 to 44).
+
+== webkit 27.2, headless, the pointer over the carousel
+multi-browse to hero:
+  6 of 33 frames off their place, up to 6 in a row, until 447ms, by up to 244px; a gap off by 0.0px in 0 frames
+  6 of 52 frames off their place, up to 6 in a row, until 450ms, by up to 1221px; a gap off by 0.0px in 0 frames
+  6 of 46 frames off their place, up to 6 in a row, until 439ms, by up to 448px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  8 of 55 frames off their place, up to 8 in a row, until 428ms, by up to 926px; a gap off by 0.0px in 0 frames
+  7 of 52 frames off their place, up to 7 in a row, until 455ms, by up to 931px; a gap off by 0.0px in 0 frames
+  4 of 50 frames off their place, up to 4 in a row, until 346ms, by up to 908px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  5 of 46 frames off their place, up to 5 in a row, until 444ms, by up to 848px; a gap off by 2.2px in 1 frames
+  5 of 52 frames off their place, up to 5 in a row, until 389ms, by up to 439px; a gap off by 0.0px in 0 frames
+  5 of 47 frames off their place, up to 5 in a row, until 391ms, by up to 570px; a gap off by 0.0px in 0 frames
+412 to 600:
+  7 of 47 frames off their place, up to 7 in a row, until 517ms, by up to 519px; a gap off by 0.0px in 0 frames
+  2 of 50 frames off their place, up to 2 in a row, until 299ms, by up to 519px; a gap off by 0.0px in 0 frames
+  6 of 55 frames off their place, up to 6 in a row, until 424ms, by up to 522px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 68 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 63 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 63 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== webkit 27.2, headless, the pointer outside
+multi-browse to hero:
+  21 of 76 frames off their place, up to 21 in a row, until 414ms, by up to 1409px; a gap off by 16.2px in 2 frames
+  24 of 78 frames off their place, up to 24 in a row, until 430ms, by up to 1425px; a gap off by 12.9px in 2 frames
+hero to center-aligned-hero:
+  26 of 80 frames off their place, up to 26 in a row, until 430ms, by up to 825px; a gap off by 0.8px in 0 frames
+  21 of 74 frames off their place, up to 21 in a row, until 426ms, by up to 832px; a gap off by 0.9px in 0 frames
+center-aligned-hero to multi-browse:
+  20 of 73 frames off their place, up to 20 in a row, until 424ms, by up to 902px; a gap off by 0.0px in 0 frames
+  12 of 66 frames off their place, up to 12 in a row, until 429ms, by up to 204px; a gap off by 0.0px in 0 frames
+412 to 600:
+  11 of 62 frames off their place, up to 11 in a row, until 432ms, by up to 725px; a gap off by 0.0px in 0 frames
+  12 of 65 frames off their place, up to 12 in a row, until 430ms, by up to 384px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 81 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 82 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== webkit 27.2, headless, the pointer over the carousel, REPAIR=1
+multi-browse to hero:
+  1 of 44 frames off their place, up to 1 in a row, until 295ms, by up to 556px; a gap off by 0.0px in 0 frames
+  1 of 53 frames off their place, up to 1 in a row, until 170ms, by up to 344px; a gap off by 0.0px in 0 frames
+  1 of 46 frames off their place, up to 1 in a row, until 222ms, by up to 556px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  1 of 56 frames off their place, up to 1 in a row, until 191ms, by up to 528px; a gap off by 0.0px in 0 frames
+  1 of 57 frames off their place, up to 1 in a row, until 164ms, by up to 528px; a gap off by 40.3px in 1 frames
+  0 of 47 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  1 of 52 frames off their place, up to 1 in a row, until 176ms, by up to 37px; a gap off by 1.8px in 1 frames
+  1 of 64 frames off their place, up to 1 in a row, until 159ms, by up to 37px; a gap off by 0.0px in 0 frames
+  1 of 60 frames off their place, up to 1 in a row, until 150ms, by up to 37px; a gap off by 0.0px in 0 frames
+412 to 600:
+  1 of 55 frames off their place, up to 1 in a row, until 197ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 50 frames off their place, up to 1 in a row, until 154ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 46 frames off their place, up to 1 in a row, until 269ms, by up to 44px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 64 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 68 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 66 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== webkit 27.2, headless, the pointer over the carousel, REPAIR=1
+multi-browse to hero:
+  2 of 51 frames off their place, up to 2 in a row, until 197ms, by up to 344px; a gap off by 26.1px in 1 frames
+  1 of 72 frames off their place, up to 1 in a row, until 165ms, by up to 556px; a gap off by 0.0px in 0 frames
+  1 of 64 frames off their place, up to 1 in a row, until 162ms, by up to 556px; a gap off by 0.0px in 0 frames
+  1 of 58 frames off their place, up to 1 in a row, until 127ms, by up to 344px; a gap off by 0.0px in 0 frames
+  1 of 53 frames off their place, up to 1 in a row, until 163ms, by up to 344px; a gap off by 0.0px in 0 frames
+  1 of 62 frames off their place, up to 1 in a row, until 145ms, by up to 344px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  1 of 58 frames off their place, up to 1 in a row, until 160ms, by up to 528px; a gap off by 0.0px in 0 frames
+  1 of 52 frames off their place, up to 1 in a row, until 209ms, by up to 528px; a gap off by 0.0px in 0 frames
+  1 of 49 frames off their place, up to 1 in a row, until 176ms, by up to 528px; a gap off by 0.0px in 0 frames
+  1 of 58 frames off their place, up to 1 in a row, until 143ms, by up to 124px; a gap off by 44.3px in 1 frames
+  1 of 53 frames off their place, up to 1 in a row, until 160ms, by up to 528px; a gap off by 0.0px in 0 frames
+  1 of 54 frames off their place, up to 1 in a row, until 159ms, by up to 528px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  1 of 64 frames off their place, up to 1 in a row, until 190ms, by up to 37px; a gap off by 0.0px in 0 frames
+  1 of 60 frames off their place, up to 1 in a row, until 145ms, by up to 37px; a gap off by 2.8px in 1 frames
+  1 of 62 frames off their place, up to 1 in a row, until 155ms, by up to 37px; a gap off by 1.8px in 1 frames
+  1 of 70 frames off their place, up to 1 in a row, until 151ms, by up to 37px; a gap off by 0.0px in 0 frames
+  1 of 60 frames off their place, up to 1 in a row, until 140ms, by up to 37px; a gap off by 0.0px in 0 frames
+  1 of 58 frames off their place, up to 1 in a row, until 159ms, by up to 37px; a gap off by 0.0px in 0 frames
+412 to 600:
+  1 of 50 frames off their place, up to 1 in a row, until 221ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 46 frames off their place, up to 1 in a row, until 252ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 49 frames off their place, up to 1 in a row, until 176ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 51 frames off their place, up to 1 in a row, until 237ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 46 frames off their place, up to 1 in a row, until 322ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 59 frames off their place, up to 1 in a row, until 112ms, by up to 44px; a gap off by 8.1px in 1 frames
+no change:
+  0 of 74 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 73 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 79 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 74 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 77 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 73 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== webkit 27.2, headless, the pointer outside, REPAIR=1
+multi-browse to hero:
+  1 of 79 frames off their place, up to 1 in a row, until 143ms, by up to 556px; a gap off by 0.0px in 0 frames
+  1 of 77 frames off their place, up to 1 in a row, until 145ms, by up to 556px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  1 of 77 frames off their place, up to 1 in a row, until 150ms, by up to 528px; a gap off by 0.0px in 0 frames
+  1 of 66 frames off their place, up to 1 in a row, until 179ms, by up to 528px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  1 of 69 frames off their place, up to 1 in a row, until 162ms, by up to 37px; a gap off by 0.0px in 0 frames
+  1 of 76 frames off their place, up to 1 in a row, until 162ms, by up to 37px; a gap off by 0.0px in 0 frames
+412 to 600:
+  1 of 61 frames off their place, up to 1 in a row, until 190ms, by up to 44px; a gap off by 0.0px in 0 frames
+  1 of 74 frames off their place, up to 1 in a row, until 145ms, by up to 44px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 81 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+  0 of 74 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== chromium 158.0.8127.18, headless, the pointer over the carousel
+multi-browse to hero:
+  0 of 74 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  0 of 73 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  0 of 75 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+412 to 600:
+  0 of 75 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== chromium 158.0.8127.18, headless, the pointer over the carousel, REPAIR=1
+multi-browse to hero:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+412 to 600:
+  0 of 75 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== firefox 159.0, headless, the pointer over the carousel
+multi-browse to hero:
+  0 of 64 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  0 of 67 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  0 of 66 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+412 to 600:
+  0 of 64 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 74 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+== firefox 159.0, headless, the pointer over the carousel, REPAIR=1
+multi-browse to hero:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+hero to center-aligned-hero:
+  0 of 75 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+center-aligned-hero to multi-browse:
+  0 of 75 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+412 to 600:
+  0 of 77 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
+no change:
+  0 of 78 frames off their place, up to 0 in a row, until 0ms, by up to 0px; a gap off by 0.0px in 0 frames
