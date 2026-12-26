@@ -1,0 +1,42 @@
+What main's commit takes from a pull request, and what a [noci] in its title does.
+Read by the architect on 2026-12-26 at b29dc48bf.
+
+1. The settings
+---------------
+gh api repos/ausginer/material-x
+  squash_merge_commit_title    PR_TITLE
+  squash_merge_commit_message  BLANK
+  allow_merge_commit false, allow_rebase_merge false, allow_squash_merge true
+The ruleset Main protection (20963220): merge_queue, merge_method SQUASH.
+
+2. main's commits
+-----------------
+git log origin/main --first-parent --since=2026-11-19
+Each subject is its pull request's title and number. Every body has Co-authored-by lines and nothing else, except
+one: d6f6cf60b (#310, 2026-11-26) lists the branch's commit messages, some of them with [noci].
+The sentence that a squash merge's message is made of the branch's commit messages came with 24c6672ce (#75, 2026-11-19).
+
+3. Titles with [noci]
+---------------------
+gh pr list --state all --limit 1000, titles that contain "[noci]": 17 pull requests besides #31, which introduced the
+marker. All merged, from 2026-11-26 to 2026-12-04, and each title is in the commit on main. None since.
+#290 #295 #297 #304 #309 #319 #324 #329 #474 #484 #485 #490 #491 #495 #500 #501 #509
+The commits of #337, #342 and #416 have it in their subject too, and GitHub's title of those pull requests doesn't today.
+
+The runs of verify on four of those commits: job that succeeded beside scope and verify, and start to end
+  c40dd5754 (#509)  merge_group 47342244924  records  1 min 11 s     push 47342516285  records  1 min 30 s
+  c6b429544 (#501)  merge_group 47340403630  records  1 min 24 s     push 47340702558  records  1 min 35 s
+  645d9f52a (#416)  (before the queue)                               push 46955469652  records  1 min 46 s
+  29d323668 (#342)  (before the queue)                               push 46068861844  records  1 min 25 s
+So the title's marker reduces the queue's run and main's.
+
+4. Markdown that more than `records` reads
+------------------------------------------
+`isRecordPath` in .scripts/checks/ci-scope.ts takes every .md file as a record. Of the tracked .md files outside
+.plan/, these are read by a job that a reduced run doesn't have:
+  m3-spec/**/*.md (80 files)         the site's spec pages (packages/site/src/spec/copy.ts), its rows, m3-spec-check in static
+  packages/<name>/CHANGELOG.md       the site's packages table (packages/site/src/packages/packages.ts, readPackage)
+  packages/site/tests/fixture/**     the site's rows build from them (packages/site/tests/support/build-site.node.ts)
+  .claude/agents/*.md                .scripts/cl.node.test.ts, "should read the repository definitions at their declared levels"
+Of main's commits with [noci], 0bd68db73 (#290) and 3fdd384b7 (#295) changed role definitions in .claude/agents/, so
+main's run of each had no test that reads them. None changed one of the other three.

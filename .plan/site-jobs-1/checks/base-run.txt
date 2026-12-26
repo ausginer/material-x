@@ -1,0 +1,41 @@
+run 51970790134, merge_group, b29dc48bf99633561915c7e3c15b5dee44317df8
+  job firefox: success, 2342 s, -
+  job chromium: success, 2236 s, AMD EPYC 7763 64-Core Processor
+  job webkit: success, 1491 s, -
+  project                          job               files    tests  skipped  files s  clock s
+  browser/box-quad                 chromium              7      242        0        0        1
+  browser/box-quad/firefox         firefox               7      242        0        0        1
+  browser/box-quad/webkit          webkit                7      242        0        0        0
+  browser/core                     chromium             28      543        0        8        7
+  browser/core/firefox             firefox              28      543        1        8        6
+  browser/core/webkit              webkit               28      543        1        8        5
+  browser/drag                     chromium             34      660        1      248      128
+  browser/drag/firefox             firefox              34      660       10      226      183
+  browser/drag/webkit              webkit               34      660       10      145       76
+  browser/material-x               chromium            126     6402       25      846      404
+  browser/material-x/firefox       firefox             126     6402      546      688      669
+  browser/material-x/webkit        webkit              126     6402      533      661      307
+  consumer/drag                    chromium             31      634        0      232      127
+  consumer/drag/firefox            firefox              31      634        9      211      166
+  consumer/drag/webkit             webkit               31      634        9      133       76
+  declaration/core                 chromium              5       60        0        0        0
+  declaration/drag                 chromium              4       28        0        0        0
+  node/drag                        chromium              5       51       10        8        5
+  node/macros                      chromium              5      304        0        5        1
+  node/material-x                  chromium             14      605        0        5        4
+  node/mutator                     chromium              1       37        0       76        0
+  node/oxlint-plugin               chromium              2       32        0        9        6
+  node/tproc                       chromium             15      379        0        3        8
+  node/vite-custom-element-assets  chromium              4       75        0        2        2
+  node/vite-traits-plugin          chromium             21      959        0       26       34
+  repo                             chromium             17      762        0      157       32
+  rows/site                        chromium             27     1056        0     1589      662
+  rows/site/firefox                firefox              24     1018       18     1051      407
+  rows/site/webkit                 webkit               24     1014       34     1100      393
+  shipped/drag                     chromium              1        9        2        2        0
+  shipped/drag/firefox             firefox               1        9        2        2        0
+  shipped/drag/webkit              webkit                1        9        2        1        0
+  spec/material-x                  chromium             54     4233        1      441      212
+  spec/material-x/firefox          firefox              54     4233        0      406      396
+  spec/material-x/webkit           webkit               54     4233      254      377      193
+  visual/material-x                chromium             29      164        0       33       19

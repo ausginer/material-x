@@ -1,0 +1,26 @@
+What the site's rows add to the coverage that verify uploads. Read by the architect on 2026-12-26.
+
+curl "https://api.codecov.io/api/v2/github/ausginer/repos/material-x/report/?branch=main", totals by package:
+
+package                       lines   hit
+box-quad                        324   194
+core                            592   548
+drag                           1290  1248
+macros                          650   594
+material-x                     5018  3237
+mutator                         405    35
+oxlint-plugin                    32     0
+site                           1866   379
+size-limit-preset-rolldown       20     0
+tproc                           450   369
+vite-custom-element-assets      596   405
+vite-traits-plugin             2081  1753
+
+The whole report: 13324 lines, 8762 hit, 65.8 %. Without the site: 11458 lines, 8383 hit, 73.2 %.
+
+The rows drive the built pages with Playwright from Node, and V8's coverage reads Vitest's own process. So the 379 lines
+are of the modules that a row imports for its expectations, and what runs in the pages counts as not covered: search,
+picker, chrome, scheme-switch and section-bar have 0 %. No row imports a source file of another package: at b29dc48bf the
+imports that leave packages/site reach packages/material-x/tests/support/build-package.node.ts and packages' builds.
+
+Coverage makes four rows' parse of every page about nine times longer (#836).
