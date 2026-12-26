@@ -1,12 +1,12 @@
 # A dialog or a search view that a page moves while it is open — implementation report
 
-By the implementer on 2026-12-26, on the coordinator's task for [#1045](https://github.com/ausginer/material-x/issues/1045) r4, by the [plan](dialog-moved-plan.md). Read at `2185f89db`, which has `main` at `b29dc48bf`.
+By the implementer on 2026-12-26, on the coordinator's task for [#1045](https://github.com/ausginer/material-x/issues/1045) r4, by the [plan](dialog-moved-plan.md). The readings are at `2185f89db`, which has `main` at `b29dc48bf`, except those of [the merge of #1141](#the-merge-of-1141-and-proof-1).
 
-**Status: implemented.** `main` with #1141 isn't merged in yet, on the coordinator's word: the pull request opens first, and the merge and the size after it follow. A trial merge of #1141's head had two conflicts, both of adjacent lines: the `close` listener in `search-view.ts`, and an import in its test file.
+**Status: implemented** by #1150, with `main` at `e07b9e516` merged in, which has #1141.
 
 ## What there is
 
-- **The hook** is `useCloseOnRemoval`, in `packages/material-x/src/core/utils/`. When the host is disconnected with its dialog open and not modal, it closes the dialog and finishes the CSS transitions in it. Both elements connect it.
+- **The hook** is `useCloseOnRemoval`, in `packages/material-x/src/core/utils/`. When the host is disconnected with its dialog open and not modal, it closes the dialog and finishes the dialog's own CSS transitions. Both elements connect it.
 - **The rows** are the last `describe` of each element's file, for its two layouts. What they share is in `tests/moved-dialog.fixtures.ts`.
 - **The documentation** is in the JSDoc of both elements, `dialog.mdx` and `search.mdx`.
 
@@ -51,16 +51,27 @@ These are the two files whole. Of this unit's rows, only _`moveBefore()`_ is ski
 - **Not run:** Safari itself, a screen reader, and the documentation's build, which is CI's.
 - **`verify`** is pending on the pull request's head.
 
+## The merge of #1141, and proof-1
+
+On 2026-12-26, after the [feature proof](../reviews/dialog-moved-1/feature-proof-claude.md) of `1d40a1cc1`.
+
+- **`search-view.ts`:** both sides stay. The call of the hook comes first, and after it #1141's `close` listener, which fires the host's `close` only for the dialog's own.
+- **`search-view.browser.test.ts`:** the imports of both sides, #1141's `cdp` and this unit's `nextPaint`. No row changed.
+- **proof-1 is accepted and repaired.** The hook calls `getAnimations()` without `subtree`. The dialog's own transitions keep its box, and every other motion in it ends with the box. A comment says so.
+- **What a page sees is what the proof read.** Neither the merge nor the repair changes what a move or a removal does.
+
+In Chromium, the two files pass, 184 rows, 7 of them from #1141. All behavior rows of the dialog and the search pass: 301, with 4 skipped. Of the changes above, the two of the loop were repeated on the repaired hook, and fail the same rows: 12 with the exit left running, and 4 with every animation finished. Lint, format and typecheck pass.
+
 ## Size
 
-`aube exec just size` in `packages/material-x`, Brotli bytes, with and without the hook on the same tree. No other row changes.
+`aube exec just size` in `packages/material-x`, Brotli bytes, with and without the hook on the same tree, with `main` at `e07b9e516`. No other row changes.
 
 | Row                  | Before | After |
 | -------------------- | -----: | ----: |
-| `dialog/dialog`      |   3781 |  3859 |
-| `search/search-view` |   5611 |  5651 |
-| `complete`           |  59504 | 59580 |
+| `dialog/dialog`      |   3781 |  3862 |
+| `search/search-view` |   5627 |  5648 |
+| `complete`           |  59631 | 59702 |
 
 ## Next
 
-The feature proof, on the pull request's head. After #1141 is on `main`: the merge, its two conflicts and the size again. The text for `.agents/docs/accessibility.md` is a unit of its own, as the plan says.
+The recheck of the merge and of proof-1. The text for `.agents/docs/accessibility.md` is a unit of its own, as the plan says.

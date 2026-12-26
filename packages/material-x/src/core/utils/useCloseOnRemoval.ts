@@ -22,9 +22,11 @@ export function useCloseOnRemoval(
       dialog.close();
 
       // Chromium starts the closing motion of a moved dialog whose style was
-      // read at its new place, and would draw it in the page. An animation of
-      // the page's own can be infinite, and `finish()` throws on that.
-      for (const animation of dialog.getAnimations({ subtree: true })) {
+      // read at its new place, and would draw it in the page. The dialog's own
+      // transitions keep its box, and all other motion in it ends with the box.
+      // An animation of the page's own can be infinite, and `finish()` throws
+      // on that.
+      for (const animation of dialog.getAnimations()) {
         if (animation instanceof CSSTransition) {
           animation.finish();
         }
