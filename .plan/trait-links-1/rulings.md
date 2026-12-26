@@ -134,3 +134,64 @@ The third is the worst, because it is silent and the unit causes it. It is the s
 6. Bring the report and the pull request's description up to date. Both list the pattern as a limit, and both describe the two exceptions.
 
 **The recheck** then reads the forms of a plugin's module, property 8 and the pattern.
+
+# Rulings on the recheck at r4
+
+**By the architect, 2026-12-26,** on `reviewer-7` to `reviewer-11` of the [recheck](../reviews/trait-links-1/feature-proof-claude.md) at `d0cd3b817`. They bring #1003 to revision 5 and register #1147. **No code and no row changes.** No decision changes, and nothing waits for the owner.
+
+I ran the probe's sections N1, N2, N3 and N7 again at `c491047ec` and `d0cd3b817`, with the reviewer's results, and read two remedies ([section](probes/remedies.ts.txt), [readings](checks/remedies.txt)). The mutations and the page in Chromium I only read in the report.
+
+**What the owner's plan changes.** `@ydinjs/macros` is to replace this plugin (`repo:RD-252`, in #1145), and no work on the plugin follows this unit. The plugin is unpublished, and the built files of `core` and `material-x` are the same with and without the unit. This doesn't change a tier. It decides between a repair and a narrower property where the case ends in a clear error.
+
+| Finding | Tier | Ruling |
+| --- | --- | --- |
+| `reviewer-7` | A | The error is allowed, and the contract and the documentation name it |
+| `reviewer-8` | A | The same |
+| `reviewer-9` | A | Outside #1003. It is #1147 |
+| `reviewer-10` | A | Outside the contract, because the plugin of the project would depend on an internal option of Vite |
+| `reviewer-11` | C | No rows. The cases are kept below |
+
+**An allowed error isn't a required one.** What replaces the plugin can build or serve both cases, and that would be the better result.
+
+## reviewer-7: the error stays
+
+- **The plugin can't tell the two apart.** Whether the installed `dep` or the plugin's module runs depends on what the runner leaves to Node, and Vite exports nothing that says so. By default the error is right: `main` silently gives the component another module there than the trait's class has.
+- **Serving it would guess.** The guess would be silently wrong in the default configuration, which is the more usual one.
+- **What is given up:** with `ssr.noExternal` for both packages, a component that `main` serves gets `trait-unresolved`. It takes a plugin's module in place of an installed `dep`, and a component that doesn't get the same installed file as the trait's module. `resolve.alias` to a file works with `ssr.noExternal: true` (section N7).
+- **The reviewer is right that one version is enough,** when only `pkg` reaches `dep`, or when a trait of the project and its component have different copies. The report's limit names two versions alone, and this ruling corrects it.
+
+## reviewer-8: the error stays
+
+**The build would be the better result.** The library is right on `main` when Node runs it, and an ordinary pnpm workspace has the form. I allow the error for these reasons:
+
+- **It is clear and it has a remedy.** It names the trait, the import and the file. With `node:` in the trait's module, or with `pkg` depending on the package and getting the project's copy, the library builds with `pkg` bundled and external (section Z1). For a `pkg` of somebody else, the second is a setting of the package manager.
+- **In an application for a browser and on a page the error is right,** because `pkg` itself gets an empty module there.
+- **Nobody has the case now.** The plugin is unpublished, and no trait of `core` or `material-x` reads such a name.
+- **The repair isn't free:** another case in the rule for built-ins, its rows, a recheck and a run of `verify`, for a plugin that goes.
+
+Property 8 said only that the name is the built-in when no package is installed for the trait's module. It now also says what the component gets. The report's limit names a library and a linked `pkg` alone, and the recheck's table is the full extent.
+
+## reviewer-9: a finding of its own
+
+**Accepted, tier A, and not in this unit.** It is silent, correct use reaches it, and `main` has it. Two versions with `dedupe` are #1003's own fault in the module runner, so property 7 no longer claims it, and #1147 does.
+
+- **Why not here:** an error wherever an alias applies would refuse projects that work today with `ssr.noExternal` (section N7). The repair first needs a way to know what the runner leaves to Node. That is the question of `reviewer-7` again, and a design of its own.
+- **The first of the implementer's four cases goes with it:** a built-in's name with `pkg` in `ssr.optimizeDeps.include` and in `ssr.noExternal`. It is silent too, `main` has it, and the plugin lacks the same knowledge. The report and the pull request name it only as a limit.
+
+## reviewer-10: outside the contract
+
+Vite's declarations of `resolveId` don't have `scan`, and Vite reads it in its own code. A plugin that answers by it depends on an internal of Vite, so correct use doesn't reach the case. No plugin with this form is known. This plugin uses `scan` too, and that risk is its own: a new version of Vite can change the option, and the rows on the optimizer's entries then fail.
+
+## reviewer-11: the cases without a row
+
+**The code is right in each, and no change of the plugin is planned,** so rows would guard nothing. No issue is opened for them. Whoever changes this code, or writes the tests of what replaces it, takes these cases:
+
+1. In an application build and in a library, a plugin's module stands in place of a `dep` in two versions, and the component is built with the plugin's module (section M2).
+2. On a page, the optimizer's copy of `pkg` has the installed `dep`, and a plugin gives `dep` another module. The component gets the installed one, as the trait's class does (sections B1 and M2).
+3. A library leaves external a `dep` whose `exports` gives Node one file and a browser another. The component gets the method of Node's file (section M1).
+
+## What is left
+
+1. **The implementer** adds the cases of `reviewer-7` and `reviewer-8` to the pull request's description, and names #1147 beside the limit about a built-in's name. No code, no row and no commit.
+2. **The text for `trait-flattener-plugin.md`** has all of this already, in its items 2 and 3.
+3. **The architect** accepts #1003 at revision 5 when `verify` has passed on the head. After the merge he moves the links of #1147 to `main`.

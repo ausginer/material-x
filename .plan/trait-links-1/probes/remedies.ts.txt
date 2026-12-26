@@ -1,0 +1,8 @@
+// One more section for recheck-r4.ts.txt of .plan/reviews/trait-links-1/probes. It goes before the loop that removes the directories.
+
+await sec('Z1 remedies where only the project has the package', async () => {
+  for (const [k, spec, own] of [['as it is', 'path', false], ['node: in pkg', 'node:path', false], ['pkg gets the same package', 'path', true]] as const) for (const ext of [['path'], ['path', 'pkg']]) {
+    const d = await mk({ 'packages/pkg/package.json': pj('pkg'), 'packages/pkg/index.js': await builtTrait(named("import { basename } from '" + spec + "';", "basename('/a/built-in')", 'own')), 'packages/pkg/index.d.ts': types(), 'packages/lib/package.json': '{"name":"lib","type":"module"}', 'packages/lib/component.ts': C_OWN, 'packages/lib/main.ts': ML('pkg'), ...at('store/path', 'project') }, { 'packages/lib/node_modules/pkg': '../../pkg', 'packages/lib/node_modules/path': '../../../store/path', ...(own ? { 'packages/pkg/node_modules/path': '../../../store/path' } : {}) });
+    const l = join(d, 'packages/lib'); await attempt(k + ', external ' + ext, l, () => rd(l, [...EXT, /^node:/, ...ext]));
+  }
+});
