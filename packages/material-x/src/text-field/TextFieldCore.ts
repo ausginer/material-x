@@ -132,7 +132,9 @@ export class TextFieldCore extends TextFieldCoreConstructor {
   constructor(template: HTMLTemplateElement, ...styles: CSSStyleSheet[]) {
     super();
 
-    const edit = readEdit(this);
+    const edit = readEdit(
+      this.shadowRoot?.querySelector<InputElement>('.input'),
+    );
     const root = useCore(
       this,
       [template, textFieldCoreTemplate],
@@ -217,8 +219,14 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       this.#input,
       root.querySelector<HTMLSlotElement>('.label slot')!,
       [
-        root.querySelector<HTMLSlotElement>('#support slot')!,
-        root.querySelector<HTMLSlotElement>('#counter slot')!,
+        [
+          root.querySelector<HTMLElement>('#support')!,
+          root.querySelector<HTMLSlotElement>('#support slot')!,
+        ],
+        [
+          root.querySelector<HTMLElement>('#counter')!,
+          root.querySelector<HTMLSlotElement>('#counter slot')!,
+        ],
       ],
     );
 

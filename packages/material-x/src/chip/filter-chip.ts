@@ -76,7 +76,12 @@ export default class FilterChip extends FilterChipConstructor {
     super();
     const root = useChipCore(this, filterChipTemplate, [filterStyles]);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useChipBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
+    useChipBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLSlotElement>('.icon')!,
+    );
 
     const innards = internals(this);
 

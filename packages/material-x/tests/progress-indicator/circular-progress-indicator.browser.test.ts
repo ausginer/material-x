@@ -466,6 +466,20 @@ describe('mx-circular-progress-indicator', () => {
       expect(Math.abs((await troughs(indicator)) - 18.8)).toBeLessThan(0.1);
     });
 
+    it('should start a change from the whole wave when wavy was set again while the wave grew (#1123)', async () => {
+      const indicator = await createRendered({ value: '0.05', wavy: '' });
+      const [grow, shrink] = animatesOf(indicator);
+      indicator.setAttribute('value', '0.5');
+      seekShape(indicator, 100, grow);
+      indicator.removeAttribute('wavy');
+      indicator.setAttribute('wavy', '');
+      indicator.setAttribute('value', '0.97');
+      pauseAt(indicator, 2000);
+      seekShape(indicator, 1, shrink);
+
+      expect(Math.abs((await troughs(indicator)) - 18.8)).toBeLessThan(0.1);
+    });
+
     it('should end in the wave when a change turns back while the indicator is hidden', async () => {
       const indicator = await createRendered({ value: '0.05', wavy: '' });
       const [grow] = animatesOf(indicator);
