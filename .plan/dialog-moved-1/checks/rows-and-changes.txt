@@ -1,0 +1,244 @@
+tests/dialog/dialog.browser.test.ts and tests/search/search-view.browser.test.ts of packages/material-x at 2185f89db, as
+committed and with each change of ../implementation-report.md alone. By the implementer on 2026-12-26, in Playwright's
+Chromium, Firefox and WebKit, one engine at a time. Under each change are its failing rows.
+
+## chromium: unmutated
+177 passed, 0 failed, 0 skipped
+## firefox: unmutated
+170 passed, 0 failed, 7 skipped
+## webkit: unmutated
+167 passed, 0 failed, 10 skipped
+## chromium: no hook in mx-dialog
+155 passed, 22 failed, 0 skipped
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) should be closed as remove() returns, and fire one close
+  mx-dialog, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+  mx-dialog, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## chromium: no hook in mx-search-view
+155 passed, 22 failed, 0 skipped
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+  mx-search-view, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) should be closed as remove() returns, and fire one close
+  mx-search-view, docked layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## chromium: the exit left running
+165 passed, 12 failed, 0 skipped
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## chromium: closed at every disconnection
+173 passed, 4 failed, 0 skipped
+  mx-dialog, basic layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-dialog, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-search-view, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-search-view, docked layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+## chromium: closed only when the host is out of the document
+137 passed, 40 failed, 0 skipped
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## chromium: open removed in place of close()
+161 passed, 16 failed, 0 skipped
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) should be closed as remove() returns, and fire one close
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) should be closed as remove() returns, and fire one close
+## chromium: every animation finished
+173 passed, 4 failed, 0 skipped
+  mx-dialog, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-dialog, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, docked layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## firefox: no hook in mx-dialog
+146 passed, 24 failed, 7 skipped
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) should be closed as remove() returns, and fire one close
+  mx-dialog, basic layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-dialog, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+  mx-dialog, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-dialog, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## firefox: no hook in mx-search-view
+146 passed, 24 failed, 7 skipped
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) should be closed as remove() returns, and fire one close
+  mx-search-view, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-search-view, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) should be closed as remove() returns, and fire one close
+  mx-search-view, docked layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-search-view, docked layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## firefox: closed only when the host is out of the document
+126 passed, 44 failed, 7 skipped
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, basic layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, basic layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-dialog, basic layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-dialog, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-dialog, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-dialog, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, full-screen layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, full-screen layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-search-view, full-screen layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere alone should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with its parent should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should be closed with no box as the call returns
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should fire one close at the host, and no cancel
+  mx-search-view, docked layout (#1045) when it is appended elsewhere with a parent that reads its layout should open as a modal dialog again on showModal()
+  mx-search-view, docked layout (#1045) should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close
+  mx-search-view, docked layout (#1045) should throw nothing when it moves with an infinite animation of the page on its part
+## firefox: the exit left running
+170 passed, 0 failed, 7 skipped

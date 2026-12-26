@@ -1,0 +1,62 @@
+diff --git a/packages/material-x/src/core/utils/useMovedDialog.ts b/packages/material-x/src/core/utils/useMovedDialog.ts
+new file mode 100644
+index 000000000..19472c155
+--- /dev/null
++++ b/packages/material-x/src/core/utils/useMovedDialog.ts
+@@ -0,0 +1,15 @@
++import { use, type ControlledElement } from '@ydinjs/core/element.js';
++
++export function useMovedDialog(host: ControlledElement, dialog: HTMLDialogElement): void {
++  use(host, {
++    disconnected() {
++      if (!dialog.matches(':modal')) {
++        dialog.close();
++
++        for (const animation of dialog.getAnimations({ subtree: true })) {
++          animation.finish();
++        }
++      }
++    },
++  });
++}
+diff --git a/packages/material-x/src/dialog/dialog.ts b/packages/material-x/src/dialog/dialog.ts
+index 0530f41e3..6be34f4b4 100644
+--- a/packages/material-x/src/dialog/dialog.ts
++++ b/packages/material-x/src/dialog/dialog.ts
+@@ -31,6 +31,7 @@ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+ import { focusDialog } from '../core/utils/focusDialog.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
++import { useMovedDialog } from '../core/utils/useMovedDialog.ts';
+ import template from './dialog.tpl.html' with { type: 'html' };
+ import styles from './styles/main.css.ts' with { type: 'css' };
+ 
+@@ -170,6 +171,7 @@ export default class Dialog extends DialogConstructor {
+     });
+ 
+     useDialogEvents(this, this.#dialog);
++    useMovedDialog(this, this.#dialog);
+ 
+     // The full-screen header takes its on-scroll colour while the content is
+     // scrolled from its start. Each opening reads the position again, because
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index c3809044d..159c12b69 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -26,6 +26,7 @@ import {
+   withoutReferences,
+ } from '../core/utils/useARIAReferences.ts';
+ import { useCore } from '../core/utils/useCore.ts';
++import { useMovedDialog } from '../core/utils/useMovedDialog.ts';
+ import { useDockedPlace } from './hooks/useDockedPlace.ts';
+ import { useResultsKeyboard } from './hooks/useResultsKeyboard.ts';
+ import template from './search-view.tpl.html' with { type: 'html' };
+@@ -177,6 +178,8 @@ export default class SearchView extends SearchViewConstructor {
+       }
+     });
+ 
++    useMovedDialog(this, this.#dialog);
++
+     // A dialog's `close` isn't composed, so the host fires its own.
+     this.#dialog.addEventListener('close', () => {
+       this.dispatchEvent(new Event('close'));

@@ -1,0 +1,27 @@
+import { webkit, chromium, firefox } from 'playwright';
+const PNGPX = async (p) => { const buf = await p.screenshot(); return await p.evaluate(async (s) => { const i = new Image(); i.src='data:image/png;base64,'+s; await i.decode(); const c=document.createElement('canvas'); c.width=i.width;c.height=i.height; const x=c.getContext('2d'); x.drawImage(i,0,0); return x.getImageData(5,5,1,1).data[0]; }, buf.toString('base64')); };
+for (const [name, engine] of Object.entries({ webkit })) {
+  const b = await engine.launch();
+  for (const how of ['own', 'subtree']) for (const kind of ['transition', 'animation']) {
+    const p = await b.newPage({ viewport: { width: 400, height: 300 } });
+    await p.setContent('<!doctype html><style>body{margin:0;background:white}</style><div id="a"></div><div id="b"></div>');
+    await p.evaluate(([how, kind]) => {
+      const scrim = kind === 'transition'
+        ? 'dialog::backdrop{background:black;opacity:0;transition:opacity 1s linear} dialog[open]::backdrop{opacity:1;transition:opacity 3s linear} @starting-style{dialog[open],dialog[open]::backdrop{opacity:0}}'
+        : '@keyframes f{from{opacity:0}} dialog::backdrop{background:black;opacity:0} dialog[open]::backdrop{opacity:1;animation:f 3s linear} @starting-style{dialog[open]{opacity:0}}';
+      customElements.define('x-d', class extends HTMLElement { constructor(){ super(); this.attachShadow({mode:'open'}).innerHTML = '<style>dialog{width:50px;height:50px;border:0;padding:0;opacity:0;transition:opacity 1s linear,display 1s allow-discrete,overlay 1s allow-discrete} dialog[open]{opacity:1;transition:opacity 3s linear}'+scrim+'</style><dialog></dialog>'; this.d=this.shadowRoot.querySelector('dialog'); }
+        disconnectedCallback(){ if(!this.d.open||this.d.matches(':modal')) return; this.d.close(); for (const a of this.d.getAnimations({subtree: how==='subtree'})) if (a instanceof CSSTransition) a.finish(); } });
+      const e = document.createElement('x-d'); e.id='e'; document.querySelector('#a').append(e); e.d.showModal();
+    }, [how, kind]);
+    const list = () => p.evaluate(() => { const e=document.querySelector('#e'); return (e.shadowRoot.getAnimations().map(a => (a.animationName ?? a.transitionProperty)+(a.effect.pseudoElement==null?' of dialog':' of scrim')+' '+a.playState+' '+Math.round(a.currentTime)).join(', ') || 'none') + '; scrim opacity ' + Number(getComputedStyle(e.d,'::backdrop').opacity).toFixed(2); });
+    const say = async (w) => console.log([name, how, kind, w, 'red ' + await PNGPX(p), await list()].join(' | '));
+    await p.waitForTimeout(1500); await say('1.5 s into the entry');
+    await p.evaluate(() => document.querySelector('#b').append(document.querySelector('#e'))); await say('moved');
+    await p.evaluate(() => document.querySelector('#e').d.showModal()); await say('opened again');
+    await p.waitForTimeout(1000); await say('1 s later'); await p.waitForTimeout(3500); await say('4.5 s later');
+    await p.close();
+    // Moved and opened again in one task, as a page that keeps its dialog open does.
+    const q = null;
+  }
+  await b.close();
+}

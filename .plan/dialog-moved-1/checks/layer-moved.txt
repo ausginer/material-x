@@ -1,0 +1,16 @@
+$ node .plan/dialog-moved-1/probes/layer-moved.ts
+chromium 158.0.8127.18
+  modal, append(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  modal, moveBefore(): at the disconnection: layer shown, open, modal; later: layer shown, open, modal
+  standard, append(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  standard, moveBefore(): at the disconnection: layer shown, open, not modal; later: layer shown, open, not modal
+firefox 159.0
+  modal, append(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  modal, moveBefore(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  standard, append(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  standard, moveBefore(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+webkit 27.2
+  modal, append(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  modal, moveBefore(): no moveBefore()
+  standard, append(): at the disconnection: layer hidden, open, not modal; later: layer hidden, open, not modal
+  standard, moveBefore(): no moveBefore()

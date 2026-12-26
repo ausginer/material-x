@@ -1,0 +1,24 @@
+import { afterAll, afterEach, it, vi } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createView, open } from './search.fixtures.ts';
+
+// Run as a file of packages/material-x/tests/search/. It asserts nothing. The steps of the row "docked layout, by close()
+// should fire close once at the host", 150 times, with the number of close events when the row reads it and 500 ms later.
+const seen: Record<string, number> = {};
+afterEach(() => { document.body.replaceChildren(); });
+for (let i = 0; i < 150; i += 1) it('row ' + i, async () => {
+  const view = await createView({ layout: 'docked' });
+  const close = vi.fn();
+  view.view.addEventListener('close', close);
+  await open(view);
+  await userEvent.keyboard('abc');
+  const was = view.dialog.open;
+  view.view.close();
+  await nextFrame(); await nextFrame();
+  const read = close.mock.calls.length;
+  if (read !== 1) await new Promise((resolve) => setTimeout(resolve, 500));
+  const key = 'open before close(): ' + was + ', read ' + read + ', in the end ' + close.mock.calls.length;
+  seen[key] = (seen[key] ?? 0) + 1;
+});
+afterAll(async () => { await commands.writeFile('./zz-row.txt', Object.entries(seen).map(([k, v]) => v + ' x ' + k).join('\n') + '\n'); });
