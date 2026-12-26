@@ -26,6 +26,21 @@ common one, the AMD EPYC 7763, on which the site's rows take about 40 % longer t
 From the start of `scope` to the end of `verify`: 32.8 minutes in 51978889345 and 35.8 in 51978899668. The jobs took 115 and
 111 runner minutes.
 
+AFTER THE LIMITS: THE THIRD FULL RUN
+
+51983740789  pull_request  d34bc1ec8, the commit that sets the limits. Every job that it requires passed. The limits don't
+                           count it, because #1124 property 2 takes them from one reading, and this run tests its result.
+
+job            seconds  of the limit  processor
+chromium       1160     46 %          AMD EPYC 9V45
+firefox        1772     52 %          not printed
+webkit         791      49 %          not printed
+site-chromium  905      58 %          AMD EPYC 7763, the slowest common one
+site-firefox   789      49 %          Intel Xeon 6973P-C
+site-webkit    892      48 %          AMD EPYC 9V74
+
+`firefox` and `site-chromium` took longer than in the two runs above. The architect ruled on 2026-12-26 that their limits stay.
+
 A FAILING ROW OF THE SITE FAILS `verify` (#1124, the witnesses of the required property)
 
 51978899668, `site-webkit`: 1 failed, 979 passed, 34 skipped, of 1014. Its `verify` job reads:
