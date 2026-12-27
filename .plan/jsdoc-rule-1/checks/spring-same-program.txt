@@ -1,0 +1,6 @@
+node same-program.mjs <repository> b0bb76cc5 packages/core/src/utils/spring.ts, on 2026-12-27.
+
+the sources are equal: false
+a comment is left: false
+without comments, base and head are equal: true
+without comments, base and the head with 0.002 changed to 0.003 are equal: false

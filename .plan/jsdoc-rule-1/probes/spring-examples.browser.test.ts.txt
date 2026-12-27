@@ -1,0 +1,166 @@
+import { expect, it } from 'vitest';
+import { Spring, startTogether } from '../../src/utils/spring.ts';
+
+function createElement(css = ''): HTMLElement {
+  const element = document.createElement('button');
+  element.style.cssText = '--stiffness: 800; --damping: 0.6; --k: 800; --z: 0.6;' + css;
+  document.body.append(element);
+  return element;
+}
+const read = (element: Element, property: string) =>
+  parseFloat(getComputedStyle(element).getPropertyValue(property));
+const settled = (promise: Promise<unknown>) =>
+  promise.then(() => 'resolved', () => 'rejected');
+
+CSS.registerProperty({ name: '--probe', syntax: '<number>', inherits: false, initialValue: '0' });
+const createSpring = (element = createElement()) => new Spring(element, '--probe', '--k', '--z');
+
+it('should have the target after the first example', async () => {
+const button = createElement('scale: calc(1 - 0.1 * var(--press));');
+// --- the first example, word for word
+CSS.registerProperty({
+  name: '--press',
+  syntax: '<number>',
+  inherits: false,
+  initialValue: '0',
+});
+
+const spring = new Spring(button, '--press', '--stiffness', '--damping');
+
+spring.to(1);
+// ---
+await spring.animation!.finished;
+expect(read(button, '--press')).toBe(1);
+expect(read(button, 'scale')).toBeCloseTo(0.9, 5);
+
+// The sentence after it: back from wherever the value is.
+spring.to(0);
+spring.animation!.pause();
+spring.animation!.currentTime = 40;
+const middle = read(button, '--press');
+expect(middle).toBeGreaterThan(0.1);
+expect(middle).toBeLessThan(0.9);
+spring.to(1);
+spring.animation!.pause();
+spring.animation!.currentTime = 0;
+// The keyframes' lines are within 0.001 of the spring's amplitude.
+expect(Math.abs(read(button, '--press') - middle)).toBeLessThan(0.001);
+});
+
+it('should start every spring of the second example after its callback', () => {
+// --- the second example, word for word
+function press(spring: Spring, onPress: () => void): void {
+  startTogether(() => {
+    spring.to(1);
+    onPress();
+  });
+}
+// ---
+const own = createSpring();
+const neighbors = [createSpring(), createSpring()];
+const inside: unknown[] = [];
+press(own, () => {
+  for (const neighbor of neighbors) {
+    neighbor.to(1);
+  }
+  inside.push(own.animation, ...neighbors.map((neighbor) => neighbor.animation));
+});
+expect(inside).toEqual([undefined, undefined, undefined]);
+for (const spring of [own, ...neighbors]) {
+  expect(spring.animation).toBeInstanceOf(Animation);
+}
+});
+
+it('should not cover a call after an await of an async callback', async () => {
+const before = createSpring();
+const after = createSpring();
+const seen: unknown[] = [];
+let done!: Promise<void>;
+startTogether(() => {
+  done = (async () => {
+    before.to(1);
+    seen.push(before.animation);
+    await Promise.resolve();
+    seen.push(before.animation instanceof Animation, after.animation);
+    after.to(1);
+    // It has started inside the callback, by itself.
+    seen.push(after.animation instanceof Animation);
+  })();
+});
+expect(before.animation).toBeInstanceOf(Animation);
+expect(after.animation).toBeUndefined();
+await done;
+expect(seen).toEqual([undefined, true, undefined, true]);
+
+// The type accepts an async callback itself.
+const third = createSpring();
+startTogether(async () => {
+  await Promise.resolve();
+  third.to(1);
+});
+expect(third.animation).toBeUndefined();
+});
+
+it('should reject finished only of a motion that has not ended', async () => {
+const spring = createSpring();
+spring.to(1);
+const pending = settled(spring.animation!.finished);
+spring.to(0);
+expect(await pending).toBe('rejected');
+const { finished } = spring.animation!;
+await finished;
+spring.to(1);
+expect(await settled(finished)).toBe('resolved');
+});
+
+it('should cover the own style unless it is important', () => {
+const element = createElement();
+const spring = createSpring(element);
+spring.set(0.5);
+element.style.setProperty('--probe', '0.2');
+expect(read(element, '--probe')).toBe(0.5);
+element.style.setProperty('--probe', '0.2', 'important');
+expect(read(element, '--probe')).toBe(0.2);
+element.style.removeProperty('--probe');
+spring.to(1);
+spring.animation!.finish();
+element.style.setProperty('--probe', '0.2');
+expect(read(element, '--probe')).toBe(1);
+element.style.setProperty('--probe', '0.2', 'important');
+expect(read(element, '--probe')).toBe(0.2);
+});
+
+it('should see the value of another spring only when it is set first', () => {
+const start = (isSet: boolean) => {
+  const element = createElement();
+  const first = createSpring(element);
+  const second = createSpring(element);
+  startTogether(() => {
+    first.set(1);
+    if (isSet) {
+      second.set(1);
+    }
+    second.to(0.5);
+  });
+  second.animation!.pause();
+  second.animation!.currentTime = 0;
+  return read(element, '--probe');
+};
+expect(start(false)).toBe(0);
+expect(start(true)).toBe(1);
+});
+
+it('should be below an animation made after startTogether only', () => {
+const element = createElement();
+const spring = createSpring(element);
+const cover = () => element.animate({ '--probe': [0.3, 0.3] }, { duration: 1000, fill: 'both' });
+startTogether(() => {
+  spring.set(0.7);
+  cover();
+});
+expect(read(element, '--probe')).toBe(0.7);
+cover();
+expect(read(element, '--probe')).toBe(0.3);
+spring.set(0.6);
+expect(read(element, '--probe')).toBe(0.6);
+});

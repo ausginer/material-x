@@ -1,0 +1,23 @@
+The probe spring-examples.browser.test.ts, run in Chromium on 2026-12-27, after `tsrs -p tsconfig.json --noEmit`.
+
+typecheck exit 0
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:18 > should have the target after the first example 355ms
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:50 > should start every spring of the second example after its callback 4ms
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:74 > should not cover a call after an await of an async callback 4ms
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:104 > should reject finished only of a motion that has not ended 4ms
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:116 > should cover the own style unless it is important 3ms
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:133 > should see the value of another spring only when it is set first 3ms
+ ✓ |browser (chromium)| tests/utils/jsdoc-examples.browser.test.ts:153 > should be below an animation made after startTogether only 1ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+Type Errors  no errors
+   Start at  23:51:21
+   Duration  2.14s (worker 61%, tests 24%, setup 14%, import 1%)
+
+vitest exit 0
