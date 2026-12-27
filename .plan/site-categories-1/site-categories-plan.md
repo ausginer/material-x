@@ -1,6 +1,6 @@
 # One set of component categories for the site and Storybook
 
-**Status: decided as [`repo:RD-258`](../decisions/RD-258.md), with no question open. An implementer can start.** Written by the architect on 2026-12-26, on the coordinator's task for #1163, on `repo/site-categories-1` from `origin/main` at `8c5457c5d`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1163`.
+**Status: decided as [`repo:RD-258`](../decisions/RD-258.md), and built in #1180 except [the amendment of 2026-12-27](#the-amendment-of-2026-12-27), which an implementer does before the feature proof. No question is open.** Written by the architect on 2026-12-26, on the coordinator's task for #1163, on `repo/site-categories-1` from `origin/main` at `8c5457c5d`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1163`.
 
 ## What a visitor sees change
 
@@ -29,7 +29,7 @@
 ## Approach
 
 - **The site has one module with the categories,** beside the mapping of the elements and the icons, by the components' addresses. What reads the copy's groups today reads it instead, and what is then unused goes. The fixture gives its component's category the way it gives its icon.
-- **The check is where the build reads the stories for its links.** It takes the stories of each element that has some, by the rule that finds them today.
+- **The check is where the build reads the stories for its links.** It reads each story file in the directories of a component's elements, as [the amendment](#the-amendment-of-2026-12-27) says. The link of a component's page keeps the rule that finds its file today.
 - **The sort order is in `.storybook/preview.ts`,** as a literal, with a comment that names `RD-258`.
 - **The titles, and the `LinkTo`s that name them, change together.** A `LinkTo` without a `story` gets `story="Playground"`, as the others have. Each of the five pages that they lead to has that story.
 - **The gate's new case** is in `docs-smoke.ts`, where it decides whether a link is dead.
@@ -45,7 +45,7 @@ One pull request has all of it, because the site's check fails while the titles 
 | CG2 | 2: on every component page, the tree has the categories in order, with the components that have a page by title, and the current one's open. The category's breadcrumb leads to a heading that `/components/` has. The stamp is the category. Previous and next follow the order through all the categories, with _All components_ at both ends |
 | CG3 | 2: the map has the six rows in order, each with a glyph for each of its components, by title, on `/roadmap/` and on Home |
 | CG4 | 2: the page of each component under `/spec/` has its category's stamp, and Scroll fields has none. The rows on the tree of `/spec/`, `manifest.json` and `llms.txt` pass unchanged |
-| CG5 | 4: the build fails as the property says, for an element that isn't the component's first, for a component without a page, and for a component without a category |
+| CG5 | 4: the build fails as the property says, for an element that isn't the component's first, for a story file that is named after no element, for a component without a page, and for a component without a category |
 | CG6 | 5: the docs gate passes on the built docs, and fails on a `LinkTo` to a title that doesn't exist and on one without a `story` |
 
 They replace what today's rows read of the copy's groups, in `components.node.test.ts` (the sections, the tree, the previous and next), `roadmap.node.test.ts` (the map) and `spec-page.node.test.ts` (the stamps). The stamp's row reads `navigation-rail`, whose group has the same name in both sets, so it can't tell them apart. App bars can: the copy has them in _All other components_.
@@ -56,10 +56,25 @@ They replace what today's rows read of the copy's groups, in `components.node.te
 - **CG2:** the previous and next in the copy's order; the breadcrumb's address made from another name than the heading's.
 - **CG3:** the map's rows from the copy's headings.
 - **CG4:** the stamp from the copy's headings.
-- **CG5:** the check on the first element alone, with `mx-select`'s stories moved to Text input; the check on the components with a page alone, with Navigation drawer moved to Containment.
+- **CG5:** the check on the first element alone, with `mx-select`'s stories moved to Text input; the check on the components with a page alone, with Navigation drawer moved to Containment; the files found by the elements' names, with the title of `interactive-card.stories.tsx` in Actions.
 - **CG6:** the gate without the new case.
 
 **By hand, in the report:** Storybook's index as `storybook index` prints it, against property 3's table; the sidebar of a built Storybook; and `/components/`, `/roadmap/`, Home and one component page, at 1280px and 400px. The feature proof reads the index again. No row holds property 3's titles, because property 4's check and the rule in `CONTRIBUTING.md` cover what a later unit can get wrong.
+
+## The amendment of 2026-12-27
+
+**The question,** from the implementer's [report](site-categories-report.md): the check finds stories by the names of an element's module and its directory, so it doesn't read `extended-fab.stories.tsx` and `interactive-card.stories.tsx`. **The answer:** it has to read them. `RD-258` property 4 now says so.
+
+**Read on the branch at `13550c08d`:** of material-x's 47 story files, the check reads 43. The directories of the components' elements hold 45, all with the right section, and each directory's components are in one category. The other two files are Icon's and Shape's, whose directories hold no component's element. So the check by directory passes on today's titles.
+
+**What has to hold after the change:**
+
+- The check reads the 45 files, and a new story file in such a directory with no list to extend.
+- A file whose title the build can't read fails it, naming the file, as today.
+- Each component page's link to Storybook leads where it leads now.
+- **The row of CG5 for these files finds them the way the build does.** Today's rows give the check a map that is already made, with one title changed, and such a row can't see a file that the search leaves out.
+
+The implementer also adds _"**Implemented** by #1180"_ to the amendment's paragraph in `RD-258`, and takes the question out of #1180's description.
 
 ## Order with the other units
 
@@ -82,7 +97,7 @@ Each of these components already has its category in this unit's module, so none
 ## Stop for the architect if
 
 - a link that is right resolves to the docs' host outside their base, so that the gate's new case fails on it;
-- an element's stories belong in another section than its component's category;
+- an element's stories belong in another section than its component's category, or a directory holds elements of components in two categories;
 - the check needs the build to run a story file and not only read its title.
 
 ## Not read
