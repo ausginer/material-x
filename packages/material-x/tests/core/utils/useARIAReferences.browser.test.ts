@@ -8,6 +8,10 @@ import '../../../src/button/switch-button.ts';
 import '../../../src/button/switch-icon-button.ts';
 import '../../../src/card/button-card.ts';
 import '../../../src/card/link-card.ts';
+import '../../../src/chip/assist-chip.ts';
+import '../../../src/chip/filter-chip.ts';
+import '../../../src/chip/input-chip.ts';
+import '../../../src/chip/suggestion-chip.ts';
 import '../../../src/fab/fab.ts';
 import '../../../src/fab/link-fab.ts';
 import '../../../src/list/list-button-item.ts';
@@ -17,8 +21,11 @@ import '../../../src/search/search-bar.ts';
 import { nextFrame } from '../../browser.ts';
 import { findRole } from '../../search/search.a11y.ts';
 
-/** Every native container, whose `.host` is its native element. */
-const NATIVE_CONTAINERS: readonly string[] = [
+/**
+ * Every native container, whose `.host` is its native element, and the input
+ * chip, whose `.primary` button has the host's references.
+ */
+const TAGS: readonly string[] = [
   'mx-button',
   'mx-icon-button',
   'mx-link-button',
@@ -27,6 +34,10 @@ const NATIVE_CONTAINERS: readonly string[] = [
   'mx-switch-icon-button',
   'mx-button-card',
   'mx-link-card',
+  'mx-assist-chip',
+  'mx-suggestion-chip',
+  'mx-filter-chip',
+  'mx-input-chip',
   'mx-fab',
   'mx-link-fab',
   'mx-list-button-item',
@@ -47,6 +58,10 @@ type Fixture = Readonly<{
   second: HTMLElement;
 }>;
 
+function nativeOf(host: HTMLElement): HTMLElement {
+  return host.shadowRoot!.querySelector<HTMLElement>('.host, .primary')!;
+}
+
 async function render(tag: string): Promise<Fixture> {
   const first = document.createElement('p');
   first.id = 'first-text';
@@ -62,13 +77,13 @@ async function render(tag: string): Promise<Fixture> {
 
   return {
     host,
-    native: host.shadowRoot!.querySelector<HTMLElement>('.host')!,
+    native: nativeOf(host),
     first,
     second,
   };
 }
 
-describe.each(NATIVE_CONTAINERS)('%s relations', (tag) => {
+describe.each(TAGS)('%s relations', (tag) => {
   describe.each(RELATIONS)('%s', (name, property) => {
     it(`should give the native element the host's ${property}`, async () => {
       const { host, native, first } = await render(tag);
@@ -117,9 +132,7 @@ describe.each(NATIVE_CONTAINERS)('%s relations', (tag) => {
       document.body.append(host);
       await nextFrame();
 
-      expect(
-        host.shadowRoot!.querySelector<HTMLElement>('.host')![property],
-      ).toEqual([first]);
+      expect(nativeOf(host)[property]).toEqual([first]);
     });
   });
 });

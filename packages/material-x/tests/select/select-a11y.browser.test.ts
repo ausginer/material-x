@@ -346,6 +346,29 @@ describe('mx-select accessibility through the platform', () => {
     expect(internals(select).ariaActiveDescendantElement).toBeNull();
   });
 
+  it('should reflect no active descendant once the active option leaves the open menu', async () => {
+    const { select } = createFixture();
+
+    await open(select);
+    optionNamed(select, 'Banana').remove();
+    await nextFrame();
+
+    expect(internals(select).ariaActiveDescendantElement).toBeNull();
+  });
+
+  it('should be named by the element that replaces the label slot’s after it is rendered', async () => {
+    const { select } = createFixture();
+    await nextFrame();
+    const label = document.createElement('span');
+    label.slot = 'label';
+    label.textContent = 'Berry';
+
+    select.querySelector('[slot=label]')!.replaceWith(label);
+    await nextFrame();
+
+    expect(internals(select).ariaLabelledByElements).toEqual([label]);
+  });
+
   it('should leave the host’s aria-invalid and aria-required to the consumer', () => {
     const { select } = createFixture();
 
@@ -380,3 +403,68 @@ describe('mx-select accessibility through the platform', () => {
     ]).toEqual(['true', 'true']);
   });
 });
+
+/** The host's attributes that replace what the slots give the combobox. */
+const REPLACING = [
+  ['aria-label', 'label', 'ariaLabelledByElements'],
+  ['aria-labelledby', 'label', 'ariaLabelledByElements'],
+  ['aria-describedby', 'support', 'ariaDescribedByElements'],
+] as const;
+
+describe.each(REPLACING)(
+  'mx-select whose host’s %s changes after it is rendered',
+  (attribute, slot, references) => {
+    /** A rendered select with a label and a supporting text, and the slot's element. */
+    function createNamed(): Readonly<{ select: Select; slotted: Element }> {
+      const { select } = createFixture(
+        '<mx-select><span slot="label">Fruit</span><span slot="support">Pick one</span></mx-select>',
+      );
+
+      return { select, slotted: select.querySelector(`[slot=${slot}]`)! };
+    }
+
+    it('should lose the slot’s element once the attribute is set', () => {
+      const { select } = createNamed();
+
+      select.setAttribute(attribute, 'wrap');
+
+      expect(internals(select)[references]).toBeNull();
+    });
+
+    it('should have the slot’s element again once the attribute is removed', () => {
+      const { select, slotted } = createNamed();
+
+      select.setAttribute(attribute, 'wrap');
+      const replaced = internals(select)[references];
+      select.removeAttribute(attribute);
+
+      expect([replaced, internals(select)[references]]).toEqual([
+        null,
+        [slotted],
+      ]);
+    });
+
+    it('should lose the slot’s element at once while it is out of the document', () => {
+      const { select } = createNamed();
+      select.remove();
+
+      select.setAttribute(attribute, 'wrap');
+
+      expect(internals(select)[references]).toBeNull();
+    });
+
+    it('should have the slot’s element again at once while it is out of the document', () => {
+      const { select, slotted } = createNamed();
+      select.setAttribute(attribute, 'wrap');
+      select.remove();
+      const replaced = internals(select)[references];
+
+      select.removeAttribute(attribute);
+
+      expect([replaced, internals(select)[references]]).toEqual([
+        null,
+        [slotted],
+      ]);
+    });
+  },
+);

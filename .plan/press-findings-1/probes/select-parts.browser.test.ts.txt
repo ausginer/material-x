@@ -1,0 +1,80 @@
+// #1020: a page's pointer-events on a select, and a mouse press that begins on one part of the field and ends on another.
+// It reads the source as it is, so it runs with select-parts.patch.txt on aa6c38a89 and without it.
+import '../../src/icon/icon.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = (n: string) => commands.writeFile('__probe__/' + n + '-' + E + '.txt', out.splice(0).join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sel = () => document.querySelector('mx-select') as HTMLElement;
+const root = () => sel().shadowRoot!;
+const menu = () => root().querySelector<HTMLElement>('.menu')!;
+const box = () => root().querySelector<HTMLElement>('.notched-outline')!.getBoundingClientRect();
+const isOpen = () => menu().matches(':popover-open');
+const close = () => { if (isOpen()) menu().hidePopover(); };
+const state = () => (isOpen() ? 'OPEN' : 'closed') + '/' + (document.activeElement === sel() ? 'focused' : 'not focused');
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); };
+const drag = async (a: number[], b: number[]) => { await commands.pointerPress(a[0], a[1]); await commands.pointerMove(b[0], b[1], 2); await commands.pointerRelease(); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', style = '', extra = '<mx-icon slot="lead">search</mx-icon><span slot="support">Choose one</span>') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px;' + style + '"><span slot="label">Size</span>' + extra + O + '</mx-select>';
+type Form = 'head' | 'inherit' | 'box';
+const FORMS: Form[] = ['head'];
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(':host .notched-outline{pointer-events:inherit!important}');
+const seen: string[] = [];
+const put = async (html: string, form: Form) => {
+  document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start">' + html + '</div>';
+  const r = root();
+  if (form !== 'head') r.adoptedStyleSheets.push(sheet);
+  if (form === 'box') { const b = document.createElement('div'); b.className = 'box'; b.style.display = 'contents'; r.prepend(b); b.append(...['.notched-outline', '.lead', '.label', '.input'].map((s) => r.querySelector(s)!)); }
+  sel().addEventListener('click', (e) => { const n = e.composedPath()[0] as Element; seen.push(n === sel() ? 'HOST' : n.localName + '.' + n.className); }, { capture: true });
+  for (const n of ['pointerdown', 'mousedown', 'pointerup']) sel().addEventListener(n, () => { seen.push(n); }, { capture: true });
+  await wait(80); seen.length = 0;
+};
+it('pointer-events of the page', async () => {
+  const cases: [string, string][] = [
+    ['none on the select', S('', 'pointer-events:none')],
+    ['none on the select, outlined', S('outlined', 'pointer-events:none')],
+    ['none on an ancestor', '<div style="pointer-events:none">' + S() + '</div>'],
+    ['none on an ancestor, auto on the select', '<div style="pointer-events:none">' + S('', 'pointer-events:auto') + '</div>'],
+    ['nothing', S()],
+  ];
+  for (const [t, html] of cases) for (const f of FORMS) {
+    await put(html, f); const b = box(); const got: Record<string, string> = {};
+    for (const [p, x, y] of [['inline-start edge', 4, 28], ['icon', 24, 28], ['text', 70, 36], ['top', 120, 4], ['arrow', 216, 28]] as const) { close(); (document.activeElement as HTMLElement)?.blur(); await press(b.left + x, b.top + y); got[p] = state(); }
+    log('##', t, '|', f, got, 'hover', sel().matches(':hover'), 'events at the select', seen.splice(0).length); close();
+  }
+  await save('off');
+}, 200000);
+it('a press that moves between two parts', async () => {
+  for (const o of ['', 'outlined']) for (const f of FORMS) {
+    await put('<button id="out" style="block-size:40px">outside</button>' + S(o), f); const b = box();
+    const R = (q: string) => root().querySelector(q)!.getBoundingClientRect(); const i = R('.input'); const mid = (i.top + i.bottom) / 2; const X = i.left + 20;
+    const icon = document.querySelector('mx-icon')!.getBoundingClientRect(); const lab = document.querySelector('[slot=label]')!.getBoundingClientRect(); const sup = document.querySelector('[slot=support]')!.getBoundingClientRect(); const ext = document.querySelector('#out')!.getBoundingClientRect();
+    const T = [X, mid], A = [b.left + 216, mid], L = [lab.left + 5, lab.top + lab.height / 2], I = [icon.left + 12, icon.top + 12], P = [b.left + 4, mid], U = [sup.left + 5, sup.top + 5], Q = [ext.left + 5, ext.top + 5];
+    const cases: [string, number[], number[]][] = [
+      ['text to the room below, 3px', [X, i.bottom - 1], [X, i.bottom + 2]], ['the room below to text, 3px', [X, i.bottom + 2], [X, i.bottom - 1]],
+      ['text to arrow', T, A], ['arrow to text', A, T], ['icon to text', I, T], ['text to icon', T, I], ['label to text', L, T], ['text to label', T, L], ['icon to arrow', I, A], ['padding to icon', P, I],
+      ['within the text', T, [X + 3, mid]], ['text to supporting text', T, U], ['supporting text to text', U, T], ['outside to text', Q, T], ['text to outside', T, Q],
+    ];
+    for (const [t, p, q] of cases) { close(); await wait(250); seen.length = 0; (document.activeElement as HTMLElement)?.blur(); await drag(p, q); await wait(20); let s = isOpen() ? 'OPEN' : 'closed'; if (isOpen()) { await wait(300); await drag(p, q); await wait(20); s += ', again: ' + (isOpen() ? 'OPEN' : 'closed'); } log('## moves', o || 'filled', '|', f, '|', t, '|', s, [...seen]); }
+    close();
+  }
+  await save('moves');
+}, 400000);
+it('labels', async () => {
+  for (const f of FORMS) for (const [t, html] of [['for', '<label for="s" id="l"><span id="t">Fruit</span></label>' + S()], ['around', '<label id="l"><span id="t">Fruit</span>' + S() + '</label>']] as const) {
+    await put(html, f); const b = box(); const i = root().querySelector('.input')!.getBoundingClientRect(); const mid = (i.top + i.bottom) / 2; const r = document.querySelector('#t')!.getBoundingClientRect(); const lt = [r.left + 5, r.top + 5];
+    const note = async (n: string) => { await wait(80); log('## label', t, '|', f, '|', n, '|', state(), seen.splice(0)); await wait(300); };
+    await press(lt[0], lt[1]); await note('its text'); (document.activeElement as HTMLElement)?.blur();
+    await drag([i.left + 20, mid], [b.left + 216, mid]); await note('text to arrow');
+    close(); await drag([i.left + 20, mid], [700, 600]); await note('text to outside'); await press(lt[0], lt[1]); await note('then its text');
+    await press(b.left + 216, mid); await note('arrow'); close(); await wait(300); seen.length = 0; await drag([i.left + 20, mid], [b.left + 216, mid]); await note('text to arrow'); await drag([i.left + 20, mid], [b.left + 216, mid]); await note('text to arrow again'); await press(b.left + 216, mid); await note('arrow, third'); await press(b.left + 216, mid); await note('arrow, fourth'); await drag([700, 600], [i.left + 20, mid]); await note('outside to text'); await press(lt[0], lt[1]); await note('then its text'); close();
+  }
+  await save('labels');
+}, 200000);

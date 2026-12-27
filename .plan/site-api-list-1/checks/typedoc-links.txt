@@ -1,0 +1,52 @@
+Typedoc 0.28.20 on packages/box-quad at d1589f5ee, with
+  "navigationLinks": { "All packages": "/material-x/api/" }
+added to its options. Chromium, by probes/typedoc-links.mts.txt.
+
+1280 index [
+  'tsd-toolbar-links All packages visible=true y=11 h=18',
+  'tsd-sidebar-links All packages visible=false y=0 h=0'
+]
+1280 functions/ancestry.html [
+  'tsd-toolbar-links All packages visible=true y=11 h=18',
+  'tsd-sidebar-links All packages visible=false y=0 h=0'
+]
+800 index [
+  'tsd-toolbar-links All packages visible=true y=11 h=18',
+  'tsd-sidebar-links All packages visible=false y=0 h=0'
+]
+800 functions/ancestry.html [
+  'tsd-toolbar-links All packages visible=true y=11 h=18',
+  'tsd-sidebar-links All packages visible=false y=0 h=0'
+]
+600 index [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=false y=368 h=28'
+]
+   menu open [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=true y=384 h=28'
+]
+600 functions/ancestry.html [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=false y=64 h=28'
+]
+   menu open [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=true y=80 h=28'
+]
+375 index [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=false y=368 h=28'
+]
+   menu open [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=true y=384 h=28'
+]
+375 functions/ancestry.html [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=false y=64 h=28'
+]
+   menu open [
+  'tsd-toolbar-links All packages visible=false y=0 h=0',
+  'tsd-sidebar-links All packages visible=true y=80 h=28'
+]

@@ -1,0 +1,37 @@
+/**
+ * The width of the accent lines of the link preview's heading, "as web
+ * components.", in the picture that the build draws, for four settings of its
+ * font. Copy it to packages/site of a merge of this branch with main, and run
+ * it there: node picture.ts. It writes variants of src/preview/integration.ts.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { PNG } from 'pngjs';
+import theme from './material-theme.json' with { type: 'json' };
+const base = await readFile('src/preview/integration.ts', 'utf8');
+const { light } = theme.schemes;
+const variants: Record<string, [string, string][]> = {
+  'as on main, with the pinned file': [],
+  '680, no tracking': [['1000 84px', '680 84px']],
+  '680, -0.02em': [['1000 84px', '680 84px'], ['line-height: 1.06;', 'line-height: 1.06; letter-spacing: -0.02em;']],
+  '680, -0.02em, Arial': [['1000 84px', '680 84px'], ['font: ${FONT};', 'font: 680 84px Arial;'], ['line-height: 1.06;', 'line-height: 1.06; letter-spacing: -0.02em;']],
+};
+let i = 0;
+for (const [name, edits] of Object.entries(variants)) {
+  let code = base;
+  for (const [a, b] of edits) { if (!code.includes(a)) throw new Error(a); code = code.replace(a, () => b); }
+  const file = 'src/preview/variant-' + i + '.ts';
+  await writeFile(file, code);
+  const dir = process.cwd() + '/out-' + i + '/';
+  await mkdir(dir, { recursive: true });
+  const { previewIntegration } = await import('./' + file);
+  await previewIntegration().hooks['astro:build:done']({ dir: pathToFileURL(dir), logger: { info() {} } });
+  const { width, height, data } = PNG.sync.read(await readFile(dir + 'link-preview.png'));
+  const box = (color: string, limit: number) => {
+    const v = Number.parseInt(color.slice(1), 16); let l = 1e9, r = -1, t = 1e9, b = -1;
+    for (let y = 0; y < height; y++) for (let x = 0; x < limit; x++) if (data.readUIntBE((y * width + x) * 4, 3) === v) { l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y); }
+    return { left: l, right: r, width: r - l + 1, top: t, bottom: b };
+  };
+  console.log(name, JSON.stringify(box(light.primary, 728)));
+  i++;
+}

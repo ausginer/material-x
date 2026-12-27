@@ -1,0 +1,123 @@
+// Does core's Spring show the value of the element's own style for a frame when it starts?
+// It uses Spring alone, without a component:
+// node spring-start.mjs <chromium|firefox|webkit> [the repository's root]
+// Copy it out of the record as spring-start.mjs first.
+// A value rests at 1 and goes to 0, and the element's own style has 0. A task after each
+// frame reads what the frame has drawn: the value, the animation's current time and the
+// width of a box, which is 300px at 1 and 100px at 0. A 0 with a greater value after it is a
+// frame in which the animation has no effect.
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+
+const [engine, root = process.cwd()] = process.argv.slice(2);
+const playwright = createRequire(root + '/packages/material-x/package.json')('playwright');
+const source = stripTypeScriptTypes(
+  readFileSync(root + '/packages/core/src/utils/spring.ts', 'utf8'),
+);
+const STARTS = 40;
+const browser = await playwright[engine].launch();
+console.log('== ' + engine + ' ' + browser.version() + ', headless');
+const page = await browser.newPage({ viewport: { width: 600, height: 300 } });
+page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+await page.route('http://probe.test/**', (route) =>
+  route.request().url().endsWith('spring.js')
+    ? route.fulfill({ contentType: 'text/javascript', body: source })
+    : route.fulfill({
+        contentType: 'text/html',
+        body: `<!doctype html><style>
+  #a { --s: 800; --d: 0.6; width: calc(100px + var(--x) * 200px); height: 40px; background: #06c }
+  #b { width: 40px; height: 40px; background: #c06; opacity: 0.2; transition: opacity 150ms linear }
+  #b.on { opacity: 0.9 }
+  #c { width: 300px; height: 100px; overflow: auto }
+  #c > div { width: 100000px; height: 80px; background: linear-gradient(90deg, #ccc, #333) 0 / 200px }
+</style><div id="a"></div><div id="b"></div><div id="c"><div></div></div>`,
+      }),
+);
+await page.goto('http://probe.test/');
+await page.mouse.move(100, 120);
+await page.evaluate(() =>
+  CSS.registerProperty({ name: '--x', syntax: '<number>', inherits: true, initialValue: '0' }),
+);
+// What happens beside the spring, and which fill its animation has.
+const SCROLL = 'another element scrolls';
+const TRANSITION = 'an opacity transition starts';
+const DRIVEN = 'a scroll-driven animation of an opacity starts';
+const cases = [
+  ['nothing beside it', 'forwards'],
+  [TRANSITION, 'forwards'],
+  [SCROLL + ', ' + TRANSITION, 'forwards'],
+  [SCROLL + ', ' + DRIVEN, 'forwards'],
+  [DRIVEN + ', ' + TRANSITION, 'forwards'],
+  [SCROLL + ', ' + DRIVEN + ', ' + TRANSITION, 'forwards'],
+  [SCROLL + ', ' + DRIVEN + ', ' + TRANSITION, 'both'],
+];
+for (const [beside, fill] of cases)
+  for (const load of [0, 30]) {
+    let isOn = beside.includes(SCROLL);
+    const wheel = (async () => {
+      while (isOn) {
+        page.mouse.wheel(12, 0).catch(() => {});
+        await new Promise((r) => setTimeout(r, 16));
+      }
+    })();
+    const { wrong, samples } = await page.evaluate(
+      async ([beside, fill, load, starts]) => {
+        const { Spring } = await import('/spring.js');
+        const [a, b, c] = ['#a', '#b', '#c'].map((s) => document.querySelector(s));
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const afterFrame = async () => {
+          await new Promise(requestAnimationFrame);
+          await new Promise((r) => {
+            const { port1, port2 } = new MessageChannel();
+            port1.onmessage = r;
+            port2.postMessage(0);
+          });
+        };
+        let wrong = 0;
+        const samples = [];
+        for (let run = 0; run < starts; run++) {
+          const spring = new Spring(a, '--x', '--s', '--d');
+          spring.set(1);
+          b.classList.remove('on');
+          await wait(220 + (run % 16));
+          spring.to(0);
+          const [animation] = a.getAnimations();
+          if (fill === 'both') animation.effect.updateTiming({ fill });
+          if (beside.includes('transition')) b.classList.add('on');
+          // The first frame takes this long.
+          if (load)
+            requestAnimationFrame(() => {
+              const end = performance.now() + load;
+              while (performance.now() < end);
+            });
+          if (beside.includes('scroll-driven')) {
+            const child = c.firstElementChild;
+            child.getAnimations().forEach((x) => x.cancel());
+            child.animate(
+              { opacity: [1, 0.5] },
+              { timeline: new ScrollTimeline({ source: c, axis: 'inline' }), fill: 'both' },
+            );
+          }
+          const read = [];
+          for (let i = 0; i < 6; i++) {
+            await afterFrame();
+            read.push([+getComputedStyle(a).getPropertyValue('--x'), animation.currentTime, a.offsetWidth]);
+          }
+          if (read.some(([x], i) => x === 0 && read.slice(i + 1).some(([y]) => y > 0.2))) {
+            wrong++;
+            if (samples.length < 2)
+              samples.push(read.map(([x, t, w]) => x.toFixed(2) + ' ' + t + 'ms ' + w + 'px').join(', '));
+          }
+          await wait(150);
+          a.getAnimations().forEach((x) => x.cancel());
+        }
+        return { wrong, samples };
+      },
+      [beside, fill, load, STARTS],
+    );
+    isOn = false;
+    await wheel;
+    console.log(beside + ', fill ' + fill + (load ? ', a first frame of ' + load + 'ms' : '') + ': ' + wrong + ' of ' + STARTS + ' starts have a frame at the style\'s own value');
+    for (const line of samples) console.log('  value, current time, width: ' + line);
+  }
+await browser.close();

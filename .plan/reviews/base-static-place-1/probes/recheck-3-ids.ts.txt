@@ -1,0 +1,42 @@
+// The third recheck's probe for #942 r3: a build's report for a module by the form of its id, with no
+// other plugin that changes it. Run from packages/vite-traits-plugin.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as viteBuild, createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+const HEAD = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n";
+const ERROR = HEAD + "@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\nclass Base extends HTMLElement {\n  static readonly names: readonly ['a'] = ['a'];\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n";
+const WARNING = HEAD + "@trait\nexport class First extends AnyElement { static readonly variant: string = 'a'; }\n@trait\nexport class Second extends AnyElement { static readonly variant: string = 'b'; }\nclass Base extends HTMLElement {}\nconst B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);\nexport class C extends B {}\n";
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const IDS: Record<string, string> = {
+  'a file on the disk': join(dir, 'consumer.ts'),
+  'a file whose directory has a space, # and %': join(dir, 'a #b%20c', 'consumer.ts'),
+  'a file whose name is not ASCII': join(dir, 'où.ts'),
+  'virtual:consumer.ts': 'virtual:consumer.ts',
+  'virtual:My Consumer.ts': 'virtual:My Consumer.ts',
+  '\\0virtual:consumer.ts': '\0virtual:consumer.ts',
+  '\\0consumer.ts': '\0consumer.ts',
+  'consumer.ts, a bare id': 'consumer.ts',
+  'virtual/consumer.ts, a bare id': 'virtual/consumer.ts',
+  '/virtual/../consumer.ts, not normalised': '/virtual/../consumer.ts',
+  'https://x.y/Consumer.ts': 'https://x.y/Consumer.ts',
+  'file: URL': pathToFileURL(join(dir, 'consumer.ts')).href,
+};
+const clean = (s: string) => s.replaceAll(dir, '<dir>').replaceAll(process.cwd(), '<cwd>').replaceAll('\0', '\\0');
+const show = (e: any) => clean(String(e.message).split('\n').filter(Boolean)[0]!.replace("is declared as a tuple, which doesn't merge", '…').replace("traits First and Second both supply variant; Second's wins", '…')) + ' | ' + (e.loc ? clean(String(e.loc.file)) + ':' + e.loc.line + ':' + e.loc.column : 'no loc') + ', ' + (e.frame ? 'frame' : 'no frame');
+const provide = (id: string, code: string) => ({ name: 'provide', enforce: 'pre', resolveId: (s: string) => (s === 'the-consumer' ? id : null), load: (i: string) => (i === id ? { code } : null) });
+try {
+  await writeFile(join(dir, 'entry.ts'), "export * from 'the-consumer';\n");
+  for (const [name, id] of Object.entries(IDS)) {
+    console.log('## ' + name);
+    for (const [kind, code] of [['error', ERROR], ['warning', WARNING]] as const) {
+      const warned: any[] = [];
+      try { const b = await rolldown({ input: join(dir, 'entry.ts'), plugins: [provide(id, code), viteTraitsPlugin()] as any, external: [/^@ydinjs/], onLog: (_: any, x: any) => { warned.push(x); } }); await b.generate({}); console.log('  ' + kind + ', rolldown: succeeded; ' + warned.map(show).join('; ')); } catch (e: any) { console.log('  ' + kind + ', rolldown: failed; ' + show(e.errors?.[0] ?? e)); }
+      const w2: any[] = [];
+      try { await viteBuild({ root: dir, configFile: false, logLevel: 'silent', plugins: [provide(id, code), viteTraitsPlugin()] as any, build: { write: false, rolldownOptions: { input: join(dir, 'entry.ts'), external: [/^@ydinjs/], onwarn: (x: any) => { w2.push(x); } } } }); console.log('  ' + kind + ', vite build: succeeded; ' + w2.map(show).join('; ')); } catch (e: any) { console.log('  ' + kind + ', vite build: failed; ' + show(e.errors?.[0] ?? e)); }
+    }
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

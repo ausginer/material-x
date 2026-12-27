@@ -1,0 +1,81 @@
+// The verdicts of main's recorder and of the reviewed one on the same loads.
+// node load.ts <engine> <loads> <parallel> <own|none> : the row's own cut, or no cut
+import { createRequire } from 'node:module';
+import { loadavg } from 'node:os';
+import { serveSite } from './serve.ts';
+const require = createRequire(process.env.SITE! + '/package.json');
+const pw = require('playwright');
+const [engine, loads, parallel, mode = 'own'] = process.argv.slice(2);
+const browser = await (engine === 'chromium' ? pw.chromium.launch({ channel: 'chromium' }) : pw[engine!].launch());
+const HASH = ['', '#tokens'];
+async function load(n: number) {
+  const site = await serveSite(process.env.SITE! + '/dist', undefined, {
+    isWithoutExpect: true,
+    splitPage: (html: string) => {
+      const start = html.indexOf('<script', html.indexOf('</mx-link-tabs>'));
+      const end = html.indexOf('</script>', start);
+      return mode === 'own' ? [Math.round((start + end) / 2)] : [];
+    },
+    pause: 1000,
+  });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  await context.route(({ origin }: URL) => origin !== new URL(site.url).origin, (r: any) => r.abort());
+  await context.route(/\/_astro\/.*\.js$/u, (r: any) => r.abort());
+  await context.addInitScript(() => {
+    const frames: any[] = [];
+    (window as any).__f = frames;
+    const visible = (e: any) => e?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ?? false;
+    const record = () => {
+      const bar = document.querySelector('.section-bar');
+      const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+      const script = document.querySelector('.section-bar + style + script');
+      frames.push({
+        t: Math.round(performance.now()),
+        script: !!script,
+        length: script?.textContent!.length ?? 0,
+        first: !!document.getElementById('playground'),
+        ran: history.state !== null,
+        bar: visible(bar) && tabs.some((t) => visible(t.shadowRoot?.querySelector('a'))),
+      });
+      requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+  });
+  const hash = HASH[n % 2]!; const began = Date.now();
+  try {
+    await page.goto(site.url + 'components/buttons/' + hash, { waitUntil: 'commit' });
+    await page.waitForSelector('#accessibility', { state: 'attached' });
+    await page.waitForTimeout(800);
+    const { frames, length, nav } = await page.evaluate(() => ({
+      frames: (window as any).__f,
+      length: document.querySelector('.section-bar + style + script')!.textContent!.length,
+      nav: Math.round((performance.getEntriesByType('navigation')[0] as any).responseStart),
+    }));
+    const partial = frames.filter((f: any) => f.script && !f.ran && f.length < length);
+    const whole = frames.filter((f: any) => f.script && !f.ran && f.length === length);
+    const inside = frames.filter((f: any) => f.script && !f.first);
+    return {
+      hash, ms: Date.now() - began, nav, partial: partial.length, whole: whole.length,
+      from: partial[0]?.t ?? null, to: partial.at(-1)?.t ?? null,
+      ranBeforeFirst: frames.filter((f: any) => f.ran && !f.first).length,
+      mainFails: inside.length === 0 ? 'no inside' : inside.some((f: any) => f.bar) ? 'bar' : '',
+      headFails: partial.length === 0 ? 'no partial' : frames.some((f: any) => !f.ran && f.bar) ? 'bar' : '',
+    };
+  } catch (e: any) { return { hash, error: String(e.message).split('\n')[0] }; }
+  finally { await context.close(); await site.close(); }
+}
+const out: any[] = [];
+let n = 0;
+const before = loadavg()[0]!;
+await Promise.all(Array.from({ length: Number(parallel) }, async () => {
+  while (n < Number(loads)) out.push(await load(n++));
+}));
+const ok = out.filter((o) => !o.error);
+const p = ok.map((o) => o.partial).sort((a, b) => a - b);
+const count = (k: string) => ok.reduce((a, o) => (o[k] ? { ...a, [o[k]]: (a[o[k]] ?? 0) + 1 } : a), {} as any);
+console.log(JSON.stringify({ engine, version: browser.version(), mode, loads: out.length, parallel, load1: [before, loadavg()[0]].map((x) => Math.round(x!)), errors: out.length - ok.length,
+  main: count('mainFails'), head: count('headFails'), partialMin: p[0], partialP5: p[Math.floor(p.length * 0.05)], partialMedian: p[p.length >> 1], loadsWithWhole: ok.filter((o) => o.whole).length }));
+for (const o of [...ok.filter((o) => o.mainFails || o.headFails), ...ok.filter((o) => !o.mainFails && !o.headFails).sort((a, b) => a.partial - b.partial).slice(0, 3)].slice(0, 10)) console.log('  ' + JSON.stringify(o));
+for (const o of out.filter((o) => o.error).slice(0, 2)) console.log('  ' + JSON.stringify(o));
+await browser.close();

@@ -1,0 +1,18 @@
+// The Bottom sheets tile beside the Dialogs tile, from the built site. Copy it to
+// packages/site/tests/ and run it with node after the build.
+import { serveSite } from './support/serve.ts';
+import { chromium } from 'playwright';
+const server: any = await serveSite(new URL('../dist', import.meta.url).pathname);
+const b = await chromium.launch();
+for (const [width, colorScheme] of [[360,'light'],[599,'light'],[840,'light'],[1280,'light'],[360,'dark'],[1280,'dark']] as const) {
+  const p = await b.newPage({ viewport: { width, height: 900 }, colorScheme });
+  await p.goto(new URL('/material-x/components/', server.url).href); await p.waitForTimeout(1500);
+  for (const name of ['bottom-sheets', 'dialogs']) {
+    const t = p.locator('.tile[href="/material-x/components/' + name + '/"]');
+    await t.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+    console.log(width, colorScheme, name, JSON.stringify(await t.evaluate((e) => { const v = e.querySelector('.tile-preview')!; const c = v.querySelector('mx-card')!; const r = (x: Element) => { const q = x.getBoundingClientRect(); return { left: Math.round(q.left), right: Math.round(q.right), top: Math.round(q.top * 10) / 10, bottom: Math.round(q.bottom * 10) / 10, height: Math.round(q.height * 10) / 10 }; }; return { preview: r(v), card: r(c), padding: getComputedStyle(c).padding, lines: [...c.children].map((x) => [x.localName, r(x).height]) }; })));
+    if (name === 'bottom-sheets') await t.screenshot({ path: '<scratch>/tile-' + width + '-' + colorScheme + '.png' });
+  }
+  await p.close();
+}
+await b.close(); await server.close();

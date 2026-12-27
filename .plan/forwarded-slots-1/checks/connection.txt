@@ -1,0 +1,117 @@
+# An element that is built with empty forwarded slots 20ms before it is inserted into a wrapper's shadow tree.
+# Read on 2026-12-26 with probes/connection.browser.test.ts.txt, in a copy of 13804a476. "head" is that commit, and
+# "patched" is it with checks/connection-patch.txt, which reads each marked slot and the text fields' label again at
+# the connection. Chromium, Firefox and WebKit give the same lines, but WebKit has no moveBefore(), so its lines of it are missing.
+# before: the slots that are marked while the element is outside a shadow tree. later: two frames after the insertion.
+
+## head
+all mx-assist-chip before icon | in the inserting task icon | later icon | class 1
+all mx-dialog before close,icon,headline,default,actions | in the inserting task close,icon,headline,default,actions | later close,icon,headline,default,actions | class 5
+all mx-filter-chip before icon | in the inserting task icon | later icon | class 1
+all mx-input-chip before avatar,icon | in the inserting task avatar,icon | later avatar,icon | class 2
+all mx-link-tab before icon,default,badge | in the inserting task icon,default,badge | later icon,default,badge | class 3
+all mx-list-button-item before lead,overline,default,support,trail,actions | in the inserting task lead,overline,default,support,trail,actions | later lead,overline,default,support,trail,actions | class 6
+all mx-list-item before lead,overline,default,support,trail,actions | in the inserting task lead,overline,default,support,trail,actions | later lead,overline,default,support,trail,actions | class 6
+all mx-list-link-item before lead,overline,default,support,trail,actions | in the inserting task lead,overline,default,support,trail,actions | later lead,overline,default,support,trail,actions | class 6
+all mx-menu-item before lead,default,support,trail | in the inserting task lead,default,support,trail | later lead,default,support,trail | class 4
+all mx-multiline-text-field before lead,prefix,label,suffix,trail,support,counter | in the inserting task lead,prefix,label,suffix,trail,support,counter | later lead,prefix,label,suffix,trail,support,counter | class 7
+all mx-navigation-rail before menu,fab,default | in the inserting task menu,fab,default | later menu,fab,default | class 3
+all mx-option before lead,default,trail | in the inserting task lead,default,trail | later lead,default,trail | class 3
+all mx-rich-tooltip before subhead,supporting-text,action | in the inserting task subhead,supporting-text,action | later subhead,supporting-text,action | class 3
+all mx-search-bar before icon,default,trail | in the inserting task icon,default,trail | later icon,default,trail | class 3
+all mx-search-view before lead,trail,default | in the inserting task lead,trail,default | later lead,trail,default | class 3
+all mx-select before lead,label,support,default | in the inserting task lead,label,support,default | later lead,label,support,default | class 4
+all mx-snackbar before default,action,close | in the inserting task default,action,close | later default,action,close | class 3
+all mx-suggestion-chip before icon | in the inserting task icon | later icon | class 1
+all mx-switch before selected-icon,unselected-icon | in the inserting task selected-icon,unselected-icon | later selected-icon,unselected-icon | class 2
+all mx-tab before icon,default,badge | in the inserting task icon,default,badge | later icon,default,badge | class 3
+all mx-text-field before lead,prefix,label,suffix,trail,support,counter | in the inserting task lead,prefix,label,suffix,trail,support,counter | later lead,prefix,label,suffix,trail,support,counter | class 7
+all mx-top-app-bar before lead,default,trail | in the inserting task lead,default,trail | later lead,default,trail | class 3
+mx-text-field label moveBefore MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label wrapper connects later MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label inner wrapper moved into an outer: before MARKED 24.0/16.0/h56.0 name=label desc=null | after MARKED 24.0/16.0/h56.0 name=label desc=null
+   filled MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label built before, wrapper filled MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label built before, fallback text MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label built before, aria-label MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-select label moveBefore MARKED 24.0/16.0/h56.0 name=null desc=null
+mx-select label wrapper connects later MARKED 24.0/16.0/h56.0 name=null desc=null
+mx-select label inner wrapper moved into an outer: before MARKED 24.0/16.0/h56.0 name=slot desc=null | after MARKED 24.0/16.0/h56.0 name=null desc=null
+   filled MARKED 24.0/16.0/h56.0 name=slot desc=null
+mx-select label built before, wrapper filled MARKED 24.0/16.0/h56.0 name=slot desc=null
+mx-select label built before, fallback text MARKED 24.0/16.0/h56.0 name=slot desc=null
+mx-select label built before, aria-label MARKED 24.0/16.0/h56.0 name=null desc=null
+mx-text-field support moveBefore MARKED 16.0/16.0/h60.0 name=null desc=null
+mx-text-field support wrapper connects later MARKED 16.0/16.0/h60.0 name=null desc=null
+mx-text-field support inner wrapper moved into an outer: before MARKED 16.0/16.0/h60.0 name=null desc=support | after MARKED 16.0/16.0/h60.0 name=null desc=null
+   filled MARKED 16.0/16.0/h76.0 name=null desc=support
+mx-text-field support built before, wrapper filled MARKED 16.0/16.0/h76.0 name=null desc=support
+mx-text-field support built before, fallback text MARKED 16.0/16.0/h76.0 name=null desc=support
+mx-text-field support built before, aria-label MARKED 16.0/16.0/h60.0 name=null desc=null
+
+## patched
+all mx-assist-chip before icon | in the inserting task - | later - | class 0
+all mx-dialog before close,icon,headline,default,actions | in the inserting task - | later - | class 0
+all mx-filter-chip before icon | in the inserting task - | later - | class 0
+all mx-input-chip before avatar,icon | in the inserting task - | later - | class 0
+all mx-link-tab before icon,default,badge | in the inserting task - | later - | class 0
+all mx-list-button-item before lead,overline,default,support,trail,actions | in the inserting task - | later - | class 0
+all mx-list-item before lead,overline,default,support,trail,actions | in the inserting task - | later - | class 0
+all mx-list-link-item before lead,overline,default,support,trail,actions | in the inserting task - | later - | class 0
+all mx-menu-item before lead,default,support,trail | in the inserting task - | later - | class 0
+all mx-multiline-text-field before lead,prefix,label,suffix,trail,support,counter | in the inserting task - | later - | class 0
+all mx-navigation-rail before menu,fab,default | in the inserting task - | later - | class 0
+all mx-option before lead,default,trail | in the inserting task - | later - | class 0
+all mx-rich-tooltip before subhead,supporting-text,action | in the inserting task - | later - | class 0
+all mx-search-bar before icon,default,trail | in the inserting task - | later - | class 0
+all mx-search-view before lead,trail,default | in the inserting task - | later - | class 0
+all mx-select before lead,label,support,default | in the inserting task - | later - | class 0
+all mx-snackbar before default,action,close | in the inserting task - | later - | class 0
+all mx-suggestion-chip before icon | in the inserting task - | later - | class 0
+all mx-switch before selected-icon,unselected-icon | in the inserting task - | later - | class 0
+all mx-tab before icon,default,badge | in the inserting task - | later - | class 0
+all mx-text-field before lead,prefix,label,suffix,trail,support,counter | in the inserting task - | later - | class 0
+all mx-top-app-bar before lead,default,trail | in the inserting task - | later - | class 0
+mx-text-field label moveBefore not marked 16.0/16.0/h56.0 name=null desc=null
+mx-text-field label wrapper connects later not marked 16.0/16.0/h56.0 name=null desc=null
+mx-text-field label inner wrapper moved into an outer: before MARKED 24.0/16.0/h56.0 name=label desc=null | after not marked 16.0/16.0/h56.0 name=null desc=null
+   filled MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label built before, wrapper filled MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label built before, fallback text MARKED 24.0/16.0/h56.0 name=label desc=null
+mx-text-field label built before, aria-label not marked 16.0/16.0/h56.0 name=null desc=null
+mx-select label moveBefore not marked 16.0/16.0/h56.0 name=null desc=null
+mx-select label wrapper connects later not marked 16.0/16.0/h56.0 name=null desc=null
+mx-select label inner wrapper moved into an outer: before MARKED 24.0/16.0/h56.0 name=slot desc=null | after not marked 16.0/16.0/h56.0 name=null desc=null
+   filled MARKED 24.0/16.0/h56.0 name=slot desc=null
+mx-select label built before, wrapper filled MARKED 24.0/16.0/h56.0 name=slot desc=null
+mx-select label built before, fallback text MARKED 24.0/16.0/h56.0 name=slot desc=null
+mx-select label built before, aria-label not marked 16.0/16.0/h56.0 name=null desc=null
+mx-text-field support moveBefore not marked 16.0/16.0/h56.0 name=null desc=null
+mx-text-field support wrapper connects later not marked 16.0/16.0/h56.0 name=null desc=null
+mx-text-field support inner wrapper moved into an outer: before MARKED 16.0/16.0/h60.0 name=null desc=support | after not marked 16.0/16.0/h56.0 name=null desc=null
+   filled MARKED 16.0/16.0/h76.0 name=null desc=support
+mx-text-field support built before, wrapper filled MARKED 16.0/16.0/h76.0 name=null desc=support
+mx-text-field support built before, fallback text MARKED 16.0/16.0/h76.0 name=null desc=support
+mx-text-field support built before, aria-label not marked 16.0/16.0/h56.0 name=null desc=null
+
+## The reviewer's probe built-before, number of cases that keep the mark
+head: 32 in each engine
+patched: 0 in each engine
+
+## The time of the call that connects 1000 elements with a text and a "support" element, median of 7, in ms.
+# One run for each line. The head and the patched runs don't alternate, so the lines show the size of the cost and no more.
+head chromium mx-list-item connect 1000, median ms 3.6
+head chromium mx-text-field connect 1000, median ms 8.7
+head firefox mx-list-item connect 1000, median ms 13.0
+head firefox mx-text-field connect 1000, median ms 8.0
+head webkit mx-list-item connect 1000, median ms 7.0
+head webkit mx-text-field connect 1000, median ms 17.0
+patched chromium mx-list-item connect 1000, median ms 18.6
+patched chromium mx-text-field connect 1000, median ms 26.8
+patched firefox mx-list-item connect 1000, median ms 20.0
+patched firefox mx-text-field connect 1000, median ms 24.0
+patched webkit mx-list-item connect 1000, median ms 15.0
+patched webkit mx-text-field connect 1000, median ms 29.0
+
+## The rows of tests/forwarded-slots, text-field, select, list and core/polyfills with the patch, Chromium
+2765 passed, 5 skipped

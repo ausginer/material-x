@@ -1,0 +1,4 @@
+// Runs the site's rows on the site already built in packages/site/dist, without
+// the global setup, which builds it again.
+export default { root: process.env.SITE, test: { include: [process.env.FILE ?? 'tests/rows/components.node.test.ts'], env: { SITE_ENGINE: process.env.ENGINE }, testTimeout: 30000, hookTimeout: 60000,
+  provide: { siteBuildFailure: null, fixtureFailOutput: null, roadmapFailOutput: null, iconFailOutput: null, contentFailOutput: null, releaseFailOutput: null, excerptFailOutput: null, tilesFailOutput: null } } };

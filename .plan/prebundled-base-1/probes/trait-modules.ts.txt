@@ -1,0 +1,64 @@
+
+import { run,comp,pj,one,built,traitTypes,traitSrc,BASE_JS,BASE_TS,chromium,which } from './lib.ts';
+const only=new RegExp(process.argv[3]??'.');const DIRECT=process.argv[4]==='direct';
+const NAMED=await built('Named');
+const ALIAS="import type { Named } from './named.js';\nexport type List = readonly [typeof Named];\n";
+const consumer=DIRECT?comp("import { Named } from 'pkg/named';\nclass Base {}",'typeof Named'):comp("import type { List } from 'pkg';\nclass Base {}",'...List');
+const main=(imp:string,expr:string)=>"import { C } from './component.ts';\n"+imp+"const c = new C();\n(globalThis as any).result = { hi: (c as any).hiNamed(), names: (C as any).names, "+expr+" };\n";
+const NP='node_modules/pkg/';
+// A form that meets both: an optimizer entry for the module that the package doesn't export.
+const register={name:'probe-register',enforce:'pre' as const,async resolveId(this:any,id:string,importer:string){
+  const o=this.environment.mode==='dev'?this.environment.depsOptimizer:undefined;
+  if(!o||id!=='pkg/named.js'||!importer||importer.includes('/node_modules/'))return null;
+  await o.scanProcessing;
+  const file=importer.slice(0,importer.lastIndexOf('/'))+'/node_modules/pkg/named.js';
+  const info=o.registerMissingImport(id,file);return o.getOptimizedDepId(info)}};
+const alias=(exports:any,extra:any={},file='named')=>({files:{[NP+'package.json']:pj('pkg',exports),[NP+'index.js']:'export {};\n',[NP+'index.d.ts']:ALIAS.replace('./named.js','./'+file+'.js'),[NP+file+'.js']:NAMED,[NP+file+'.d.ts']:traitTypes('Named'),'component.ts':consumer,'main.ts':main('','x:1'),...extra}});
+const cases:Record<string,any>={
+ 'A1 unexported, index re-exports all of it (export *)':alias(one,{[NP+'index.js']:"export * from './named.js';\n",[NP+'index.d.ts']:ALIAS+"export * from './named.js';\n",'main.ts':main("import { Named } from 'pkg';\n",'inst: c instanceof Named')}),
+ 'A2 unexported, index re-exports the class by name':alias(one,{[NP+'index.js']:"export { Named } from './named.js';\n",[NP+'index.d.ts']:ALIAS+"export { Named } from './named.js';\n",'main.ts':main("import { Named } from 'pkg';\n",'inst: c instanceof Named')}),
+ 'A3 unexported, no runtime entry reaches it':alias(one),
+ 'E1 exports null for a subpath, base in the package':{files:{[NP+'package.json']:pj('pkg',{'./internal/*':null,...one}),[NP+'index.js']:BASE_JS,[NP+'index.d.ts']:BASE_TS,'named.ts':traitSrc('Named'),'component.ts':comp("import { Base } from 'pkg';\nimport { Named } from './named.ts';",'typeof Named'),'main.ts':main('','x:1')}},
+ 'E2 exports nested conditions':alias({'.':{import:{types:'./index.d.ts',default:'./index.js'}},'./named':{import:{types:'./named.d.ts',default:'./named.js'}}}),
+ 'E3 exports import/require strings':alias({'.':{types:'./index.d.ts',import:'./index.js'},'./named':{types:'./named.d.ts',import:'./named.js'}}),
+ 'E4 exports wildcard onto dist':alias({'.':{types:'./index.d.ts',default:'./index.js'},'./*':{types:'./dist/*.d.ts',default:'./dist/*.js'}},{},'dist/named'),
+ 'E5 exports wildcard identity':alias({'.':{types:'./index.d.ts',default:'./index.js'},'./*.js':{types:'./*.d.ts',default:'./*.js'}}),
+ 'E6 no exports field (main)':{...alias(one),files:{...alias(one).files,[NP+'package.json']:JSON.stringify({name:'pkg',version:'1.0.0',type:'module',main:'index.js',types:'index.d.ts'})}},
+ 'N1 null subpath after the entry, base in the entry':{files:{[NP+'package.json']:pj('pkg',{...one,'./internal/*':null}),[NP+'index.js']:BASE_JS,[NP+'index.d.ts']:BASE_TS,'named.ts':traitSrc('Named'),'component.ts':comp("import { Base } from 'pkg';\nimport { Named } from './named.ts';",'typeof Named'),'main.ts':main('','x:1')}},
+ 'E7 null subpath, alias':alias({'./internal/*':null,...one,'./named':{types:'./named.d.ts',default:'./named.js'}}),
+};
+const W={'.':{types:'./index.d.ts',default:'./index.js'},'./*':{types:'./dist/*.d.ts',default:'./dist/*.js'}};
+const types=(exports:any,js:string,dts:string)=>({files:{[NP+'package.json']:pj('pkg',exports),[NP+js+'index.js']:BASE_JS,[NP+dts+'index.d.ts']:BASE_TS.replace('Base {',"Base {"),'named.ts':traitSrc('Named'),'component.ts':comp("import { Base } from 'pkg';\nimport { Named } from './named.ts';",'typeof Named'),'main.ts':main('','x:1')}});
+const callJs={'dist/index.js':"const make = () => ['base'];\nexport class Base {\n  static names = make();\n}\n"};
+const T=(exports:any)=>{const t=types(exports,'dist/','types/');t.files[NP+'dist/index.js']=callJs['dist/index.js'];return t};
+Object.assign(cases,{
+ 'T1 types elsewhere, flat types and default':T({'.':{types:'./types/index.d.ts',default:'./dist/index.js'}}),
+ 'T2 types elsewhere, types and import':T({'.':{types:'./types/index.d.ts',import:'./dist/index.js'}}),
+ 'T3 types elsewhere, nested in import':T({'.':{import:{types:'./types/index.d.ts',default:'./dist/index.js'}}}),
+ 'T4 types elsewhere, the exports sugar':T({types:'./types/index.d.ts',default:'./dist/index.js'}),
+ 'T5 types elsewhere, wildcard':(()=>{const t=T({'./*':{types:'./types/*.d.ts',default:'./dist/*.js'}});t.files['component.ts']=t.files['component.ts'].replace("'pkg'","'pkg/index'");return t})(),
+ 'T6 types elsewhere, no exports, main and types':(()=>{const t=T({});t.files[NP+'package.json']=JSON.stringify({name:'pkg',version:'1.0.0',type:'module',main:'dist/index.js',types:'types/index.d.ts'});return t})(),
+ 'T7 an array target':T({'.':[{types:'./types/index.d.ts',default:'./dist/index.js'}]}),
+ 'T8 as T2, the .d.ts declares a tuple and the .js has an array':(()=>{const t=types({'.':{types:'./types/index.d.ts',import:'./dist/index.js'}},'dist/','types/');t.files[NP+'types/index.d.ts']="export declare class Base {\n  static readonly names: readonly [string];\n}\n";return t})(),
+ 'T9 as T8, with types and default':(()=>{const t=types({'.':{types:'./types/index.d.ts',default:'./dist/index.js'}},'dist/','types/');t.files[NP+'types/index.d.ts']="export declare class Base {\n  static readonly names: readonly [string];\n}\n";return t})(),
+ 'X8 as X7, the alias lists the trait by its specifier':(()=>{const P=(v:string,d:string)=>({[d+'package.json']:pj('dep',{...one,'./named.js':{types:'./named.d.ts',default:'./named.js'}},{version:v}),[d+'index.js']:'export {};\n',[d+'index.d.ts']:'export {};\n',[d+'named.js']:NAMED.replace('return 1','return '+v[0]).replace(/(["'])Named\1(?=[\],\s])/g,JSON.stringify('v'+v[0])),[d+'named.d.ts']:traitTypes('Named')});
+  return {files:{[NP+'package.json']:pj('pkg',one),[NP+'index.js']:'export {};\n',[NP+'index.d.ts']:"import type { Named } from 'dep/named.js';\nexport type List = readonly [typeof Named];\n",...P('2.0.0',NP+'node_modules/dep/'),...P('1.0.0','node_modules/dep/'),'component.ts':consumer,'main.ts':"import { C } from './component.ts';\n(globalThis as any).result = { nested: (new C() as any).hiNamed(), names: (C as any).names };\n"}}})(),
+ ...(()=>{const H=(v:string,d:string)=>({[d+'package.json']:pj('dep',one,{version:v}),[d+'index.js']:"export const help = () => 'v"+v[0]+"';\n",[d+'index.d.ts']:'export declare const help: () => string;\n'});
+  const T=NAMED.replace('return 1','return help()').replace(/^/,"import { help } from 'dep';\n");
+  const base=(p:string)=>({[p+'package.json']:pj('pkg',one),[p+'index.js']:T,[p+'index.d.ts']:traitTypes('Named')});
+  const page={'component.ts':comp("import { Named } from 'pkg';\nclass Base {}",'typeof Named'),'main.ts':"import { C } from './component.ts';\nimport { Named } from 'pkg';\n(globalThis as any).result = { copied: (new C() as any).hiNamed(), own: Named.prototype.hiNamed?.call({}) };\n"};
+  return {'X11 a trait of the package calls a function of its dependency, two versions':{files:{...base(NP),...H('2.0.0',NP+'node_modules/dep/'),...H('1.0.0','node_modules/dep/'),...page}},
+   'X12 as X11, strict layout, one version':{files:{...base('node_modules/.store/pkg@1/node_modules/pkg/'),...H('2.0.0','node_modules/.store/dep@2/node_modules/dep/'),...page},links:{'node_modules/pkg':'.store/pkg@1/node_modules/pkg','node_modules/.store/pkg@1/node_modules/dep':'../../dep@2/node_modules/dep'}}}})(),
+ 'X7 two versions of the package that holds the trait':(()=>{const P=(v:string,d:string)=>({[d+'package.json']:pj('dep',{...one,'./named.js':{types:'./named.d.ts',default:'./named.js'}},{version:v}),[d+'index.js']:'export {};\n',[d+'index.d.ts']:ALIAS.replace('List','DepList'),[d+'named.js']:NAMED.replace('return 1','return '+v[0]).replace(/(["'])Named\1(?=[\],\s])/g,JSON.stringify('v'+v[0])),[d+'named.d.ts']:traitTypes('Named')});
+  return {files:{[NP+'package.json']:pj('pkg',one),[NP+'index.js']:'export {};\n',[NP+'index.d.ts']:"import type { DepList } from 'dep';\nexport type List = readonly [...DepList];\n",...P('2.0.0',NP+'node_modules/dep/'),...P('1.0.0','node_modules/dep/'),'component.ts':consumer,'other.ts':comp("import type { DepList } from 'dep';\nclass Base {}",'...DepList'),'main.ts':"import { C } from './component.ts';\nimport { C as O } from './other.ts';\n(globalThis as any).result = { nested: (new C() as any).hiNamed(), names: (C as any).names, own: (new O() as any).hiNamed(), ownNames: (O as any).names };\n"}}})(),
+ 'X1 as E4, the page imports the trait by its exported subpath':alias(W,{'main.ts':main("import { Named } from 'pkg/named';\n",'inst: c instanceof Named')},'dist/named'),
+ 'X2 as E4, the page imports it on a click':{...alias(W,{'main.ts':"import { C } from './component.ts';\nconst c = new C();\n(globalThis as any).go = async () => { const { Named } = await import('pkg/named'); (globalThis as any).result = { inst: c instanceof Named }; };\n(globalThis as any).result = 'idle';\n"},'dist/named'),lazy:true},
+ 'X3 the exported subpath named.js is another file':alias({...one,'./named.js':'./other.js'},{[NP+'other.js']:'export const Named = 1;\n'}),
+ 'X4 as A1, the component imported on a click':{...alias(one,{[NP+'index.js']:"export * from './named.js';\n",[NP+'index.d.ts']:ALIAS+"export * from './named.js';\n",'main.ts':"import { Named } from 'pkg';\n(globalThis as any).go = async () => { const { C } = await import('./component.ts'); (globalThis as any).result = { inst: new C() instanceof Named }; };\n(globalThis as any).result = 'idle';\n"}),lazy:true},
+ 'X5 as A1, noDiscovery with include':{...alias(one,{[NP+'index.js']:"export * from './named.js';\n",[NP+'index.d.ts']:ALIAS+"export * from './named.js';\n",'main.ts':main("import { Named } from 'pkg';\n",'inst: c instanceof Named')}),config:{optimizeDeps:{noDiscovery:true,include:['pkg']}}},
+ 'X6 as A1, cacheDir outside node_modules':{...alias(one,{[NP+'index.js']:"export * from './named.js';\n",[NP+'index.d.ts']:ALIAS+"export * from './named.js';\n",'main.ts':main("import { Named } from 'pkg';\n",'inst: c instanceof Named')}),config:{cacheDir:'.cache/vite'}},
+});
+for(const n of ['A1','A2','A3']){const key=Object.keys(cases).find(k=>k.startsWith(n))!;cases['F'+n+' as '+n+', with an optimizer entry registered for the module']={...cases[key],plugins:[register]}}
+const browser=await chromium.launch();
+for(const[n,k]of Object.entries(cases))if(only.test(n))await run(n,k,browser);
+await browser.close();process.exit(0);

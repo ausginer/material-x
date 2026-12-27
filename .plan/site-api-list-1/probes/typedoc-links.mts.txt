@@ -1,0 +1,23 @@
+// Where does Typedoc show a link of its `navigationLinks` option, by width?
+// node typedoc-links.mts <playwright's index.mjs> <root that holds material-x/api/box-quad/> <directory for screenshots>
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+const { chromium } = await import(process.argv[2]);
+const root = process.argv[3];
+const TYPES = { html:'text/html', css:'text/css', js:'text/javascript', svg:'image/svg+xml' };
+const server = createServer(async (q, r) => { try { let p = new URL(q.url, 'http://x').pathname; if (p.endsWith('/')) p += 'index.html'; const b = await readFile(root + p); r.writeHead(200, {'content-type': TYPES[p.split('.').pop()] ?? 'application/octet-stream'}).end(b); } catch { r.writeHead(404).end(); } });
+await new Promise(d => server.listen(0, '127.0.0.1', d));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch();
+for (const width of [1280, 800, 600, 375]) for (const path of ['', 'functions/ancestry.html']) {
+  const page = await browser.newPage({ viewport: { width, height: 800 } });
+  await page.goto(origin + '/material-x/api/box-quad/' + path);
+  await page.waitForTimeout(700);
+  const read = () => page.locator('a[href="/material-x/api/"]').evaluateAll(l => l.map(a => { const b = a.getBoundingClientRect(); return (a.closest('[id]')?.id || a.parentElement.className) + ' ' + a.textContent + ' visible=' + a.checkVisibility({visibilityProperty:true}) + ' y=' + Math.round(b.y) + ' h=' + Math.round(b.height); }));
+  console.log(width, path || 'index', await read());
+  const menu = page.locator('#tsd-toolbar-menu-trigger');
+  if (await menu.isVisible()) { await menu.click(); await page.waitForTimeout(500); console.log('   menu open', await read()); if (path === '') await page.screenshot({ path: process.argv[4] + '/menu-' + width + '.png' }); }
+  else if (path === '') await page.screenshot({ path: process.argv[4] + '/wide-' + width + '.png' });
+  await page.close();
+}
+await browser.close(); server.close();

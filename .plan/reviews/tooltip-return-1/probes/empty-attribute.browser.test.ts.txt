@@ -1,0 +1,14 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/tooltip/tooltip.ts';
+const settle = () => new Promise<void>((r) => { requestAnimationFrame(() => { setTimeout(r); }); });
+it('probe', async () => {
+  const out: string[] = [];
+  const show = (e: Element) => JSON.stringify(e.getAttribute('aria-describedby')) + ' ' + (e.ariaDescribedByElements === null ? 'null' : 'list of ' + e.ariaDescribedByElements.length);
+  document.body.innerHTML = '<button aria-describedby="">S</button>'; out.push('plain button, empty attribute: ' + show(document.querySelector('button')!));
+  document.body.innerHTML = '<button aria-describedby="nothing">S</button>'; out.push('plain button, an id that names nothing: ' + show(document.querySelector('button')!));
+  const b = document.querySelector('button')!; b.ariaDescribedByElements = []; out.push('plain button, set to []: ' + show(b));
+  document.body.innerHTML = '<mx-tooltip><button aria-describedby="">S</button><span slot="supporting-text">Tip</span></mx-tooltip>'; await settle(); await settle(); out.push('in a tooltip, empty attribute in markup: ' + show(document.querySelector('button')!));
+  document.body.innerHTML = '<mx-tooltip><button>S</button><span slot="supporting-text">Tip</span></mx-tooltip>'; await settle(); await settle(); const c = document.querySelector('button')!; c.setAttribute('aria-describedby', ''); await settle(); out.push('in a tooltip, empty attribute over its list: ' + show(c));
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+});

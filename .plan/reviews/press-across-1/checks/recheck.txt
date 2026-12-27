@@ -1,0 +1,280 @@
+# The reviewer's readings for the recheck of #974 at bade2cff2, 2026-12-23, in slot q. Playwright's Chromium, Firefox and WebKit, one at a time.
+# Probe: ../probes/recheck.browser.test.ts.txt. "x hears click@y": a bubble listener on x heard a click whose target is y.
+# s is the component, w an element around it in actions, t the tooltip, p the tooltip's parent. "one" is the leading or primary button, "two" the trailing or remove button.
+# "the values above" are, for each click that a capture listener on the body heard: target, isTrusted, detail, button, clientX and clientY less the release's, pointerType, shiftKey, bubbles, composed, cancelable, view is the window.
+# "description" is what describes the leading and the trailing native button, before and after the press.
+
+#### At the head: chromium
+mx-list-button-item / split, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / split, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / chip, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / chip, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / split, selected item, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / split, selected item, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / chip, selected item, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / chip, selected item, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / split, disabled item, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / split, disabled item, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / chip, disabled item, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / chip, disabled item, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / remove-only chip, disabled item, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / remove-only chip, disabled item, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / disabled split, one to two: nothing | hash= focus=body
+mx-list-button-item / disabled split, two to one: nothing | hash= focus=body
+mx-list-button-item / disabled chip, one to two: nothing | hash= focus=body
+mx-list-button-item / disabled chip, two to one: nothing | hash= focus=body
+mx-list-button-item / disabled split, disabled item, one to two: nothing | hash= focus=body
+mx-list-button-item / disabled split, disabled item, two to one: nothing | hash= focus=body
+mx-list-button-item / split in a span, one to two: item hears click@w; list hears click@w | hash= focus=s
+mx-list-button-item / split in a span, two to one: item hears click@w; list hears click@w | hash= focus=s
+mx-list-button-item / split in a tooltip, one to two: item hears click@w; list hears click@w | hash= focus=s
+mx-list-button-item / split in a tooltip, two to one: item hears click@w; list hears click@w | hash= focus=s
+mx-list-button-item / split beside a chip, one to two: list hears click@list | hash= focus=s
+mx-list-button-item / split beside a chip, two to one: list hears click@list | hash= focus=s
+mx-list-button-item / the values above: s,true,1,0,0,0,mouse,false,true,true,true,true | item,false,1,0,0,0,mouse,false,true,true,true,true | list,false,1,0,0,0,mouse,false,true,true,true,true
+mx-list-button-item / mx-split-button, then the label: item hears click@item; list hears click@item | hash=
+mx-list-button-item / mx-split-button, then its first button: item hears click@s
+mx-list-button-item / mx-split-button, then its second button: item hears secondaryaction@s
+mx-list-button-item / mx-split-button, then Enter on the item: item hears click@item
+mx-list-button-item / mx-split-button, then Enter on its first button: item hears click@s
+mx-list-button-item / mx-input-chip, then the label: item hears click@item; list hears click@item | hash=
+mx-list-button-item / mx-input-chip, then its first button: item hears click@s
+mx-list-button-item / mx-input-chip, then its second button: item hears remove@s
+mx-list-button-item / mx-input-chip, then Enter on the item: item hears click@item
+mx-list-button-item / mx-input-chip, then Enter on its first button: item hears click@s
+mx-list-button-item / a child of a shadow root: root hears click@#root; shadowed hears click@shadowed
+mx-list-button-item / a capture listener above stops click@s: it hears s; nothing | errors=0
+mx-list-button-item / a capture listener above removes the item at click@s: it hears s; nothing | errors=0
+mx-list-button-item / a capture listener above stops click@item: it hears s, item; nothing | errors=0
+mx-list-button-item / a capture listener above removes the item at click@item: it hears s, item; nothing | errors=0
+mx-list-link-item / split, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / split, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / chip, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / chip, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / split, selected item, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / split, selected item, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / chip, selected item, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / chip, selected item, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / split, disabled item, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / split, disabled item, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / chip, disabled item, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / chip, disabled item, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / remove-only chip, disabled item, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / remove-only chip, disabled item, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / disabled split, one to two: nothing | hash= focus=body
+mx-list-link-item / disabled split, two to one: nothing | hash= focus=body
+mx-list-link-item / disabled chip, one to two: nothing | hash= focus=body
+mx-list-link-item / disabled chip, two to one: nothing | hash= focus=body
+mx-list-link-item / disabled split, disabled item, one to two: nothing | hash= focus=body
+mx-list-link-item / disabled split, disabled item, two to one: nothing | hash= focus=body
+mx-list-link-item / split in a span, one to two: item hears click@w; list hears click@w | hash= focus=s
+mx-list-link-item / split in a span, two to one: item hears click@w; list hears click@w | hash= focus=s
+mx-list-link-item / split in a tooltip, one to two: item hears click@w; list hears click@w | hash= focus=s
+mx-list-link-item / split in a tooltip, two to one: item hears click@w; list hears click@w | hash= focus=s
+mx-list-link-item / split beside a chip, one to two: list hears click@list | hash= focus=s
+mx-list-link-item / split beside a chip, two to one: list hears click@list | hash= focus=s
+mx-list-link-item / the values above: s,true,1,0,0,0,mouse,false,true,true,true,true | item,false,1,0,0,0,mouse,false,true,true,true,true | list,false,1,0,0,0,mouse,false,true,true,true,true
+mx-list-link-item / mx-split-button, then the label: item hears click@item; list hears click@item | hash=#went
+mx-list-link-item / mx-split-button, then its first button: item hears click@s
+mx-list-link-item / mx-split-button, then its second button: item hears secondaryaction@s
+mx-list-link-item / mx-split-button, then Enter on the item: item hears click@item
+mx-list-link-item / mx-split-button, then Enter on its first button: item hears click@s
+mx-list-link-item / mx-input-chip, then the label: item hears click@item; list hears click@item | hash=#went
+mx-list-link-item / mx-input-chip, then its first button: item hears click@s
+mx-list-link-item / mx-input-chip, then its second button: item hears remove@s
+mx-list-link-item / mx-input-chip, then Enter on the item: item hears click@item
+mx-list-link-item / mx-input-chip, then Enter on its first button: item hears click@s
+mx-list-link-item / a child of a shadow root: root hears click@#root; shadowed hears click@shadowed
+mx-list-link-item / a capture listener above stops click@s: it hears s; nothing | errors=0
+mx-list-link-item / a capture listener above removes the item at click@s: it hears s; nothing | errors=0
+mx-list-link-item / a capture listener above stops click@item: it hears s, item; nothing | errors=0
+mx-list-link-item / a capture listener above removes the item at click@item: it hears s, item; nothing | errors=0
+split in a tooltip, one to two: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a tooltip, two to one: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=true focus=s
+split in a tooltip, one to one: s hears click@s; t hears click@s; p hears click@s | description text/none -> text/none open=false focus=s
+split in a tooltip, two to two: s hears secondaryaction@s; t hears secondaryaction@s; p hears secondaryaction@s | description text/none -> text/none open=false focus=s
+split in a tooltip, gap to gap: s hears click@s; t hears click@s; p hears click@s | description text/none -> text/none open=false focus=body
+split in a rich tooltip, one to two: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a rich tooltip, two to one: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a rich tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a rich tooltip, one to one: s hears click@s; t hears click@s; p hears click@s | description text/none -> text/none open=false focus=s
+split in a rich tooltip, two to two: s hears secondaryaction@s; t hears secondaryaction@s; p hears secondaryaction@s | description text/none -> text/none open=false focus=s
+split in a rich tooltip, gap to gap: s hears click@s; t hears click@s; p hears click@s | description text/none -> text/none open=false focus=body
+split in a persistent rich tooltip, one to two: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a persistent rich tooltip, two to one: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a persistent rich tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+split in a persistent rich tooltip, one to one: s hears click@s; t hears click@s; p hears click@s | description text/none -> text/none open=true focus=s
+split in a persistent rich tooltip, two to two: s hears secondaryaction@s; t hears secondaryaction@s; p hears secondaryaction@s | description text/none -> text/none open=false focus=s
+split in a persistent rich tooltip, gap to gap: s hears click@s; t hears click@s; p hears click@s | description text/none -> text/none open=true focus=body
+
+#### At the head: firefox, the lines that differ from chromium's (- chromium, + firefox)
+- mx-list-button-item / disabled split, one to two: nothing | hash= focus=body
+- mx-list-button-item / disabled split, two to one: nothing | hash= focus=body
+- mx-list-button-item / disabled chip, one to two: nothing | hash= focus=body
+- mx-list-button-item / disabled chip, two to one: nothing | hash= focus=body
+- mx-list-link-item / disabled split, one to two: nothing | hash= focus=body
+- mx-list-link-item / disabled split, two to one: nothing | hash= focus=body
+- mx-list-link-item / disabled chip, one to two: nothing | hash= focus=body
+- mx-list-link-item / disabled chip, two to one: nothing | hash= focus=body
+- split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=true focus=s
++ mx-list-button-item / disabled split, one to two: nothing | hash= focus=item
++ mx-list-button-item / disabled split, two to one: nothing | hash= focus=item
++ mx-list-button-item / disabled chip, one to two: nothing | hash= focus=item
++ mx-list-button-item / disabled chip, two to one: nothing | hash= focus=item
++ mx-list-link-item / disabled split, one to two: nothing | hash= focus=item
++ mx-list-link-item / disabled split, two to one: nothing | hash= focus=item
++ mx-list-link-item / disabled chip, one to two: nothing | hash= focus=item
++ mx-list-link-item / disabled chip, two to one: nothing | hash= focus=item
++ split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+
+#### At the head: webkit, the lines that differ from chromium's (- chromium, + webkit)
+- split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=true focus=s
++ split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+
+# "split in a tooltip, one to gap": open=true or false is the 250 ms hover timer against the length of the press, and differs from run to run.
+
+#### Without the repair (usePressParts.ts and ListInteractiveItemCore.ts as at the merge 7e8d9a2fd): chromium, the lines that differ from the head's (- head, + without)
+- mx-list-button-item / split, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / split, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / chip, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / chip, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / split, selected item, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / split, selected item, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / chip, selected item, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / chip, selected item, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / split, disabled item, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / split, disabled item, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / chip, disabled item, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / chip, disabled item, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / remove-only chip, disabled item, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / remove-only chip, disabled item, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / split beside a chip, one to two: list hears click@list | hash= focus=s
+- mx-list-button-item / split beside a chip, two to one: list hears click@list | hash= focus=s
+- mx-list-button-item / the values above: s,true,1,0,0,0,mouse,false,true,true,true,true | item,false,1,0,0,0,mouse,false,true,true,true,true | list,false,1,0,0,0,mouse,false,true,true,true,true
+- mx-list-button-item / a child of a shadow root: root hears click@#root; shadowed hears click@shadowed
+- mx-list-button-item / a capture listener above removes the item at click@s: it hears s; nothing | errors=0
+- mx-list-button-item / a capture listener above removes the item at click@item: it hears s, item; nothing | errors=0
+- mx-list-link-item / split, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / split, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / chip, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / chip, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / split, selected item, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / split, selected item, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / chip, selected item, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / chip, selected item, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / split, disabled item, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / split, disabled item, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / chip, disabled item, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / chip, disabled item, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / remove-only chip, disabled item, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / remove-only chip, disabled item, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / split beside a chip, one to two: list hears click@list | hash= focus=s
+- mx-list-link-item / split beside a chip, two to one: list hears click@list | hash= focus=s
+- mx-list-link-item / the values above: s,true,1,0,0,0,mouse,false,true,true,true,true | item,false,1,0,0,0,mouse,false,true,true,true,true | list,false,1,0,0,0,mouse,false,true,true,true,true
+- mx-list-link-item / a child of a shadow root: root hears click@#root; shadowed hears click@shadowed
+- mx-list-link-item / a capture listener above removes the item at click@s: it hears s; nothing | errors=0
+- mx-list-link-item / a capture listener above removes the item at click@item: it hears s, item; nothing | errors=0
+- split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=true focus=s
++ mx-list-button-item / split, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / chip, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / chip, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split, selected item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split, selected item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / chip, selected item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / chip, selected item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split, disabled item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split, disabled item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / chip, disabled item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / chip, disabled item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / remove-only chip, disabled item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / remove-only chip, disabled item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split beside a chip, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / split beside a chip, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-button-item / the values above: s,true,1,0,0,0,mouse,false,true,true,true,true | item,false,1,0,0,0,mouse,false,true,true,true,true
++ mx-list-button-item / a child of a shadow root: item hears click@item; root hears click@item; shadowed hears click@shadowed
++ mx-list-button-item / a capture listener above removes the item at click@s: it hears s; item hears click@item | errors=0
++ mx-list-button-item / a capture listener above removes the item at click@item: it hears s, item; item hears click@item; list hears click@item | errors=0
++ mx-list-link-item / split, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / chip, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / chip, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split, selected item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split, selected item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / chip, selected item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / chip, selected item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split, disabled item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split, disabled item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / chip, disabled item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / chip, disabled item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / remove-only chip, disabled item, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / remove-only chip, disabled item, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split beside a chip, one to two: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / split beside a chip, two to one: item hears click@item; list hears click@item | hash= focus=s
++ mx-list-link-item / the values above: s,true,1,0,0,0,mouse,false,true,true,true,true | item,false,1,0,0,0,mouse,false,true,true,true,true
++ mx-list-link-item / a child of a shadow root: item hears click@item; root hears click@item; shadowed hears click@shadowed
++ mx-list-link-item / a capture listener above removes the item at click@s: it hears s; item hears click@item | errors=0
++ mx-list-link-item / a capture listener above removes the item at click@item: it hears s, item; item hears click@item; list hears click@item | errors=0
++ split in a tooltip, one to gap: t hears click@t; p hears click@t | description text/none -> text/none open=false focus=s
+
+#### Without the repair: firefox, the lines that differ from chromium's without it
+- mx-list-button-item / disabled split, one to two: nothing | hash= focus=body
+- mx-list-button-item / disabled split, two to one: nothing | hash= focus=body
+- mx-list-button-item / disabled chip, one to two: nothing | hash= focus=body
+- mx-list-button-item / disabled chip, two to one: nothing | hash= focus=body
+- mx-list-link-item / disabled split, one to two: nothing | hash= focus=body
+- mx-list-link-item / disabled split, two to one: nothing | hash= focus=body
+- mx-list-link-item / disabled chip, one to two: nothing | hash= focus=body
+- mx-list-link-item / disabled chip, two to one: nothing | hash= focus=body
++ mx-list-button-item / disabled split, one to two: nothing | hash= focus=item
++ mx-list-button-item / disabled split, two to one: nothing | hash= focus=item
++ mx-list-button-item / disabled chip, one to two: nothing | hash= focus=item
++ mx-list-button-item / disabled chip, two to one: nothing | hash= focus=item
++ mx-list-link-item / disabled split, one to two: nothing | hash= focus=item
++ mx-list-link-item / disabled split, two to one: nothing | hash= focus=item
++ mx-list-link-item / disabled chip, one to two: nothing | hash= focus=item
++ mx-list-link-item / disabled chip, two to one: nothing | hash= focus=item
+
+#### Without the repair: webkit, the lines that differ from chromium's without it
+none
+
+#### The architect's probe (.plan/press-across-1/probes/containers.browser.test.ts.txt) at the head
+chromium: all 53 lines are those of "the form: chromium" in .plan/press-across-1/checks/ruling-containers.txt.
+firefox and webkit: the one line that differs from chromium's is the one that differs there: "mx-list-link-item / split, the label to first: nothing", a link's own drag.
+
+#### A press on a disabled element in an item's actions, probe ../probes/recheck-disabled-action.browser.test.ts.txt
+FOCUS chromium press on a disabled native: focus=item
+FOCUS chromium press on a disabled icon: focus=body
+FOCUS firefox press on a disabled native: focus=item
+FOCUS firefox press on a disabled icon: focus=item
+FOCUS webkit press on a disabled native: focus=item
+FOCUS webkit press on a disabled icon: focus=body
+
+#### Unmutated, chromium: --project 'browser*' tests/list tests/chip tests/button tests/button-group tests/tooltip tests/card
+Test Files  35 passed (35), Tests  1702 passed | 2 skipped (1704)
+
+#### Mutations, each alone. Rows failed in chromium / firefox / webkit. The same rows fail in each engine unless a line says otherwise.
+# The first nine on tests/list/list-item-actions.browser.test.ts, the last three also on tests/chip/chip.browser.test.ts and tests/button/split-button.browser.test.ts.
+keep: the item keeps the given click: 10 / 10 / 10
+press-values: the item takes every script's click with a press's values: 4 / 4 / 4
+every: the item takes every click: 10 / 10 / 8
+no-parent: the item gives its parent no click for a given one: 12 / 12 / 12
+not-stopped: the item does not stop the given click: 10 / 10 / 10
+not-cancelable: no listener can cancel the item's click for a given one: 2 / 2 / 2
+not-cancelled-item: the item does not cancel the given click: 2 / 2 / 2
+disabled: a disabled item does not pass the given click on: 2 / 2 / 2
+no-space: the item passes on a given click whatever its target: 0 / 0 / 0
+not-cancelled: giveClickToParent does not cancel the click: 6 / 6 / 6
+no-click: giveClickToParent dispatches nothing: 38 / 38 / 38
+no-values: the copy has none of the values: 2 / 2 / 2
+# "every" in webkit: the two rows of the access key are skipped there.
+# "no-space" survives. With it, in chromium, a split button in a <span> or an mx-tooltip in actions: "list hears click@list", where the head has "item hears click@w; list hears click@w".
+
+#### Sizes, `just size` in packages/material-x, Brotli bytes
+                       main merged in (7e8d9a2fd): without -> with      ad9e21f96's src: without -> with
+button/split-button    11766 -> 11778 (+12)                                 11800 -> 11803 (+3)
+chip/input-chip        5763 -> 5769 (+6)                                    5763 -> 5769 (+6)
+list/list-button-item  7703 -> 7758 (+55)                                   7703 -> 7758 (+55)
+list/list-link-item    7936 -> 7972 (+36)                                   7936 -> 7972 (+36)
+complete               56626 -> 56671 (+45)                                 56585 -> 56565 (-20)

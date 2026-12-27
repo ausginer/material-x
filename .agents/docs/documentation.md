@@ -87,6 +87,8 @@ A rule can stay durable and correct while its illustration goes stale. A figure 
 - **Where a figure is the evidence, link it** rather than transcribing it.
 - **Anonymised is not the same as durable.** _One package carries…_ still goes stale; it just makes the staleness harder to find.
 
+**A list has an owner too.** A current-state document doesn't repeat a list that the repository, git or a command gives, such as the packages, the slots or the labels. It names the source, so an item can come and go without an edit here. A table that says what its source doesn't, such as what each role owns, isn't a copy.
+
 ---
 
 ## 5. Source comments
@@ -199,13 +201,13 @@ A convention with no instrument is a convention that decays, and the classes abo
 | `CLAUDE.md` | Operation — Claude Code overlay, imports the root; also prepended |
 | `CONTRIBUTING.md` | Convention and Policy — source shape and the size and ownership policy. Referenced, not resident: read whole by the roles that apply the whole rulebook and retrieved by section otherwise. Part II's sections are permanently numbered |
 | `.agents/docs/documentation.md` | Convention — this document |
-| `.agents/docs/review-findings.md`, `handoff.md` | Convention and Operation — routed chunks; each carries a retrieval header naming its trigger |
-| `.agents/docs/agent-workflow.md` | Operation — how the roles are arranged, how a unit is accepted and how a sweep is run. Coordinator and human documentation; no role reads it at runtime |
-| `.agents/docs/coordinator.md`, `coordinator-setup.md` | Operation — local Codex or Claude coordination, owner-relayed or directly sent handoffs and Claude role startup |
+| `.agents/docs/review-findings.md`, `answering-findings.md`, `handoff.md` | Convention and Operation — routed chunks; each carries a retrieval header naming its trigger |
+| `.agents/docs/agent-workflow.md` | Operation — how the roles are arranged, how a unit is accepted and how a sweep is run. Coordinator and human documentation; a role reads only the sections that its definition names |
+| `.agents/docs/coordinator.md`, `coordinator-setup.md` | Operation — how the coordinator works, how prompts and closing messages travel, and how sessions are started and reused |
 | `.agents/docs/work-queue.md` | Operation — the rules for the work queue on GitHub |
 | `.agents/docs/findings.md` | Operation — how an issue that is a finding is written, read, amended and closed |
 | GitHub Issues and the `Work queue` board | The work queue — what is next and whom it waits on, never a reason (`work-queue.md`), except an issue with a `tier:` label, whose body is its contract (`findings.md`) |
-| Other files under `.agents/docs/` | Convention, operation, design reference or retired measurement record — consulted, not resident |
+| Other files under `.agents/docs/` | Convention, operation or design reference — consulted, not resident |
 | `.claude/agents/` | Operation — the role definitions, and the store of `role → chunk` edges |
 | `.claude/skills/` | Operation — task-scoped procedure |
 | `packages/*/.plan/` | Record — that package's. A register's findings are frozen, and a new finding is an issue (`findings.md`) |
@@ -238,3 +240,6 @@ What this document used to say, and what changed it. Section numbers are permane
 | 2026-11-29 | §5.2 | **Changed:** the one bare pointer may be a finding's `(#228)`. It used to name only a record entry, `(D-74)`. Record: `repo:RD-56` |
 | 2026-11-29 | §6 | **Added:** _A finding is an issue_. Its body is current-state text, its amendments are append-only, and the record keeps decisions, plans, readings and evidence. No rule of §6 placed a finding outside the record before. Record: `repo:RD-56`, `repo:RD-63` |
 | 2026-11-29 | §8 | **Changed:** the `.plan/` and `packages/*/.plan/` rows say that the registers' findings are frozen and a new finding is an issue. The `.plan/` row used to say only that the findings and questions are in `.plan/00-index.md`. Record: `repo:RD-56` |
+| 2026-12-23 | §8 | **Added:** `answering-findings.md`, a routed chunk. **Corrected:** the `agent-workflow.md` row, which said that no role reads it at runtime, while role definitions name its sections. Record: `repo:RD-238` |
+| 2026-12-24 | §4 | **Added:** a list has an owner too, and a current-state document names its source. §4 named only numbers. Record: `repo:RD-241` |
+| 2026-12-24 | §8 | **Changed:** the coordination row no longer names Codex or a relay by the owner, and the row of the other files no longer names a retired measurement record, because the measurement brief moved to `.plan/`. Record: `repo:RD-241` |

@@ -21,7 +21,6 @@ const ListConstructor: Composed<ControlledElementConstructor, readonly []> =
  *
  * @slot - List item elements.
  *
- * @cssprop --md-list-container-color - Overrides the list container color.
  * @cssprop --md-list-container-shape - Overrides the list container shape.
  */
 export default class List extends ListConstructor {

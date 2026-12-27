@@ -1,0 +1,42 @@
+// Run in packages/site/tests/, on the composed docs in .docs.
+import { chromium } from 'playwright';
+import { readFileSync, readdirSync } from 'node:fs';
+import { serveSite } from './support/serve.ts';
+const root = process.argv[2]!;
+const cem = JSON.parse(readFileSync(process.argv[3]!, 'utf8'));
+const tags = cem.modules.flatMap((m: any) => m.declarations ?? []).filter((d: any) => d.tagName).map((d: any) => d.tagName as string);
+const index = JSON.parse(readFileSync(root + '/storybook/index.json', 'utf8'));
+const docs = Object.values(index.entries).filter((e: any) => e.type === 'docs') as any[];
+const server = await serveSite(root);
+const browser = await chromium.launch({ channel: 'chromium' });
+const where = new Map<string, string>();
+const TABLES = ['Attributes', 'Slots', 'CSS parts', 'CSS custom properties', 'Events'];
+const page = await browser.newPage();
+for (const entry of docs) {
+  await page.goto(server.url + 'storybook/iframe.html?viewMode=docs&id=' + entry.id);
+  await page.waitForFunction(() => document.querySelector('#storybook-docs h1, #storybook-docs h2'), undefined, { timeout: 60000 });
+  const found = await page.evaluate(() => [...document.querySelectorAll('#storybook-docs h3')].flatMap((h) => {
+    const tag = h.querySelector('code')?.textContent ?? '';
+    if (!/^mx-/.test(tag)) return [];
+    const heads: string[] = []; let missing = false;
+    for (let n = h.nextElementSibling; n && n.tagName !== 'H3' && n.tagName !== 'H2'; n = n.nextElementSibling) {
+      if (n.tagName === 'BLOCKQUOTE' && /Could not find/.test(n.textContent!)) missing = true;
+      if (n.tagName === 'H4') { let t = n.nextElementSibling; heads.push(n.textContent!.trim() + (t?.querySelector('table') || t?.tagName === 'TABLE' ? '' : '(no table)')); }
+    }
+    return [{ tag, heads, missing }];
+  }));
+  for (const { tag, heads, missing } of found) { if (missing || TABLES.some((t) => !heads.includes(t))) console.log('INCOMPLETE', entry.id, tag, heads.join('|'), missing); else where.set(tag, entry.id); }
+  if (entry.id.startsWith('reference-api')) console.log('REFERENCE', entry.id, (await page.locator('#storybook-docs').innerText()).replace(/\n+/g, ' / '), JSON.stringify(await page.locator('#storybook-docs a').evaluateAll((a) => a.map((x: any) => x.getAttribute('href')))));
+}
+console.log('docs entries', docs.length, '| elements', tags.length, '| with the five tables', tags.filter((t: string) => where.has(t)).length, '| without:', tags.filter((t: string) => !where.has(t)).join(' ') || 'none');
+const covered = new Set<string>();
+for (const name of readdirSync(root + '/components')) {
+  if (name.includes('.')) continue;
+  await page.goto(server.url + 'components/' + name + '/');
+  const r = await page.evaluate(() => ({ h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent!.trim()), sb: [...document.querySelectorAll('main [href*="storybook"]')].map((a) => a.getAttribute('href')!), playground: !!document.querySelector('main [class*=playground], main [id*=playground]'), tokens: !!document.querySelector('main #tokens, main [class*=token]'), text: document.querySelector('main')!.textContent! }));
+  const ids = r.sb.map((h) => /docs\/([^&#"]+)/.exec(h)?.[1]).filter(Boolean) as string[];
+  const elements = [...where].filter(([, id]) => ids.includes(id)).map(([t]) => t); elements.forEach((t) => covered.add(t));
+  console.log(name, '|', r.h2.join(', '), '| playground', r.playground, '| tokens', r.tokens, '|', r.sb.join(' '), '|', elements.join(' '));
+}
+console.log('elements whose tables no component page links directly:', tags.filter((t: string) => !covered.has(t)).join(' ') || 'none');
+await browser.close(); await server.close();

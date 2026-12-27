@@ -1,0 +1,38 @@
+// Whether "the last two moves alone" differs from property 10's mean of the last 50 ms.
+import { afterEach, expect, it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+import { boxOf, createSheet, finish, open, WINDOW, type Sheet } from './bottom-sheet.fixtures.ts';
+const X = WINDOW.width / 2;
+const say = (name: string, value: unknown) => console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); expect(1).toBe(1); });
+const pressAt = async (s: Sheet) => { const { top, height } = s.handle.getBoundingClientRect(); const y = top + height / 2; await commands.pointerPress(X, y); return y; };
+const result = async (s: Sheet) => { await finish(s); await nextFrame(); return { result: !s.host.open ? 'closed' : s.host.expanded ? 'expanded' : 'collapsed', events: s.events, cls: s.dialog.className }; };
+const drop = (s: Sheet) => { s.host.remove(); s.opener.remove(); };
+
+/** Moves with an exact time for each event: [distance, ms after the one before]. */
+async function timed(from: number, steps: readonly (readonly [number, number])[], rest = 8) {
+  const d = Object.getOwnPropertyDescriptor(Event.prototype, 'timeStamp')!;
+  let now = performance.now() + 1000; let y = from;
+  Object.defineProperty(Event.prototype, 'timeStamp', { ...d, get() { return now; } });
+  try {
+    for (const [dy, ms] of steps) { now += ms; y += dy; await commands.pointerMove(X, y, 1); }
+    now += rest; await commands.pointerRelease();
+  } finally { Object.defineProperty(Event.prototype, 'timeStamp', d); }
+}
+const repeat = (n: number, dy: number, ms: number) => Array.from({ length: n }, () => [dy, ms] as const);
+
+
+it('R uneven moves within 50 ms, exact times', async () => {
+  for (const [name, steps] of [
+    ['a flick at 1px/ms whose last move is 2px in 8 ms', [...repeat(5, 16, 16), [2, 8]]],
+    ['a slow drag at 0.2px/ms whose last move is 6px in 8 ms', [...repeat(10, 3.2, 16), [6, 8]]],
+  ] as [string, (readonly [number, number])[]][]) for (const dir of [-1, 1]) {
+    const s = await createSheet(); await open(s, true);
+    await timed(await pressAt(s), steps.map(([d, t]) => [d * dir, t] as const));
+    say(name, { dir: dir < 0 ? 'up' : 'down', ...await result(s) }); drop(s);
+  }
+}, 90_000);

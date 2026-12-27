@@ -1,0 +1,59 @@
+import { resolve } from 'node:path';
+import { chromium, firefox, type Page, type Locator } from 'playwright';
+import { PNG } from 'pngjs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { serveSite } from './tests/support/serve.ts';
+const [engine = 'chromium', dist = 'dist', out = 'shots'] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const browser = await (engine === 'firefox' ? firefox.launch() : chromium.launch({ channel: 'chromium' }));
+const server = await serveSite(resolve(dist));
+const SEEDS = ['63A002', '2F6BFF', 'F0553C', '8A4DFF'];
+const forced = (p: Page) => p.evaluate(() => matchMedia('(forced-colors: active)').matches);
+const shot = async (l: Locator) => PNG.sync.read(await l.screenshot({ animations: 'disabled' }));
+/** Counts of the exact colours in a drawing, most frequent first. */
+const hist = (i: PNG) => { const m = new Map<string, number>(); for (let a = 0; a < i.data.length; a += 4) { const k = [...i.data.subarray(a, a + 3)].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase(); m.set(k, (m.get(k) ?? 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => k + ':' + n).join(' '); };
+const diff = (a: PNG, b: PNG) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if ([0, 1, 2].some((c) => Math.abs(a.data[i + c]! - b.data[i + c]!) > 32)) n++; return n; };
+console.log('==', engine, browser.version(), dist);
+try {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    const context = await browser.newContext({ colorScheme, forcedColors: 'active', reducedMotion: 'reduce', deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } });
+    await context.route(({ hostname }) => hostname !== '127.0.0.1', (r) => r.abort());
+    const page = await context.newPage();
+    console.log('\n--', colorScheme);
+    await page.goto(server.url); await page.waitForTimeout(2000);
+    for (const root of ['.recolour', '#picker']) {
+      if (root === '#picker') { await page.evaluate(() => (document.querySelector('#picker') as HTMLElement).showPopover()); await page.waitForTimeout(700); }
+      const swatches = await page.locator(root + ' .swatch').all();
+      for (const [i] of SEEDS.entries()) {
+        await page.locator(root + ' .swatch input').nth(i).click(); await page.waitForTimeout(150);
+        await page.mouse.move(2, 2); await page.waitForTimeout(100);
+        const line: string[] = [];
+        for (const [j, s] of swatches.entries()) { const img = await shot(s); if (i === 1) writeFileSync(out + '/' + [engine, colorScheme, root.slice(1), j].join('-') + '.png', PNG.sync.write(img)); line.push('[' + SEEDS[j] + '] ' + hist(img)); }
+        console.log(root, 'chosen', SEEDS[i], '|', line.join(' | '), '| forced', await forced(page));
+      }
+    }
+    // The site's own dark switch against the emulated scheme.
+    const colours = () => page.evaluate(() => { const g = document.querySelector('.glyph'); return { rootScheme: getComputedStyle(document.documentElement).colorScheme, body: getComputedStyle(document.body).color, bg: getComputedStyle(document.body).backgroundColor, glyph: g && getComputedStyle(g).borderTopColor }; });
+    for (const path of ['', 'roadmap/', 'components/']) {
+      await page.goto(server.url + path); await page.waitForTimeout(1200);
+      console.log(path || 'home', 'as opened', JSON.stringify(await colours()));
+      const sel = await page.evaluate(() => { const o: Record<string, number> = {}; for (const g of document.querySelectorAll<HTMLElement>('.glyph')) { const c = getComputedStyle(g), t = getComputedStyle(g.closest('mx-card, li, div')!).color; const k = [g.dataset['status'], c.borderTopStyle, 'border ' + c.borderTopColor, 'bg ' + c.backgroundColor, c.backgroundImage.split('(')[0], 'text beside ' + t, c.width].join(' | '); o[k] = (o[k] ?? 0) + 1; } return o; });
+      console.log(JSON.stringify(sel, null, 1));
+      const g = page.locator(path === 'components/' ? '.tile-name .glyph' : 'li.glyph').first();
+      if (await g.count()) {
+        await g.scrollIntoViewIfNeeded(); const d: Array<[string, PNG]> = [];
+        const was = await g.getAttribute('data-status');
+        for (const s of ['available', 'in-progress', 'planned', 'not-started']) { await g.evaluate((e, n) => { (e as HTMLElement).dataset['status'] = n; }, s); d.push([s, await shot(g)]); }
+        await g.evaluate((e, n) => { (e as HTMLElement).dataset['status'] = n!; }, was);
+        console.log('pairs', d.flatMap(([a, x], i) => d.slice(i + 1).map(([b, y]) => a + '/' + b + ' ' + diff(x, y) + ' of ' + x.data.length / 4)).join(', '), 'forced', await forced(page));
+      }
+      const area = page.locator(path === 'components/' ? '.tile-name' : '.coverage-groups').first();
+      if (await area.count()) { await area.scrollIntoViewIfNeeded(); await page.screenshot({ path: out + '/' + [engine, colorScheme, path.replace('/', '') || 'home', 'view'].join('-') + '.png' }); }
+    }
+    await page.goto(server.url + 'roadmap/'); await page.waitForTimeout(1000);
+    await page.evaluate(() => (document.querySelector('#picker') as HTMLElement).showPopover()); await page.waitForTimeout(500);
+    const sw = page.locator('#picker mx-switch').first();
+    if (await sw.count()) { await sw.click(); await page.waitForTimeout(500); console.log('roadmap after the dark switch', JSON.stringify(await colours())); await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.locator('.coverage-groups').first().scrollIntoViewIfNeeded(); await page.screenshot({ path: out + '/' + [engine, colorScheme, 'switched-view'].join('-') + '.png' }); }
+    await context.close();
+  }
+} finally { await browser.close(); await server.close(); }

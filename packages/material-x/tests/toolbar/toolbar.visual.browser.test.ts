@@ -42,7 +42,9 @@ async function render(
   const toolbar = await renderToolbar(tag, content, attributes, width);
   toolbar.dataset['testid'] = 'toolbar';
   toolbar.style.setProperty('--md-icon-font', ICON_FAMILY);
-  // The frame gives the floating toolbar's elevation room in the shot.
+  // The frame gives the floating toolbar's elevation room in the shot. It leaves
+  // out the last 5px of the shadow under the container, which differ from the
+  // background by less than the comparator counts.
   toolbar.parentElement!.style.padding = '16px';
   toolbar.parentElement!.style.inlineSize ||= 'fit-content';
   toolbar.parentElement!.dataset['testid'] = 'frame';

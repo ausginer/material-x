@@ -66,13 +66,23 @@ export function svgOf(indicator: CircularProgressIndicator): SVGSVGElement {
   return indicator.shadowRoot!.querySelector('svg')!;
 }
 
-/** The `<animate>` toward the wave and the one toward the ring. */
+/**
+ * The `<animate>` toward the wave and the one toward the ring, by their ends:
+ * each change of the shape moves its own to the end of the arc.
+ */
 export function animatesOf(
   indicator: CircularProgressIndicator,
 ): readonly [grow: SVGAnimateElement, shrink: SVGAnimateElement] {
-  const [grow, shrink] = indicator.shadowRoot!.querySelectorAll('animate');
+  const root = indicator.shadowRoot!;
+  const ring = root.querySelector('.track')!.getAttribute('d');
+  const animates = [...root.querySelectorAll('animate')];
+  const towardRing = (animate: SVGAnimateElement) =>
+    animate.getAttribute('to') === ring;
 
-  return [grow!, shrink!];
+  return [
+    animates.find((animate) => !towardRing(animate))!,
+    animates.find(towardRing)!,
+  ];
 }
 
 /** Pauses every CSS animation and transition of the drawing at `time` ms. */

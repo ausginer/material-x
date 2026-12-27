@@ -1,0 +1,139 @@
+// What the site's seed swatches and status glyphs are drawn with, with forced
+// colours on and off (#1042). It reads the built site and changes nothing.
+//
+// Build the site, copy this file to `packages/site/forced-colors.ts`, and run it
+// there, one engine at a time:
+//
+//     node forced-colors.ts chromium [dist]
+//
+// Every reading is of computed values, before any screenshot: a full-page
+// screenshot turned the emulation off in Chromium. The comparison of the
+// glyphs' drawings takes screenshots of single glyphs, as the last step.
+import { resolve } from 'node:path';
+import { chromium, firefox, type Page } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from './tests/support/serve.ts';
+
+const [engine = 'chromium', dist = 'dist'] = process.argv.slice(2);
+const browser = await (engine === 'firefox'
+  ? firefox.launch()
+  : chromium.launch({ channel: 'chromium' }));
+const server = await serveSite(resolve(dist));
+
+const readSwatches = (page: Page, root: string) =>
+  page.locator(`${root} .swatch`).evaluateAll((swatches) =>
+    swatches.map((swatch) => {
+      const input = swatch.querySelector('input')!;
+      const tick = getComputedStyle(swatch.querySelector('mx-icon')!);
+
+      return [
+        input.ariaLabel,
+        getComputedStyle(swatch.querySelector('.shape')!).backgroundColor,
+        `tick ${tick.visibility} ${tick.color}`,
+        input.checked ? 'chosen' : '',
+      ].join(' | ');
+    }),
+  );
+
+const isForced = (page: Page) =>
+  page.evaluate(() => matchMedia('(forced-colors: active)').matches);
+
+try {
+  console.log(`== ${engine} ${browser.version()}`);
+
+  for (const forcedColors of ['active', 'none'] as const) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      const context = await browser.newContext({
+        colorScheme,
+        deviceScaleFactor: 1,
+        forcedColors,
+        viewport: { width: 1280, height: 900 },
+      });
+      await context.route(
+        ({ hostname }) => hostname !== '127.0.0.1',
+        (route) => route.abort(),
+      );
+      const page = await context.newPage();
+      const show = (name: string, value: unknown) =>
+        console.log(name, JSON.stringify(value, null, 1));
+
+      console.log(`\n-- forced colours ${forcedColors}, ${colorScheme}`);
+      await page.goto(server.url);
+      await page.waitForTimeout(1500);
+      show('page background', await page.evaluate(
+        () => getComputedStyle(document.body).backgroundColor,
+      ));
+      show('bar', await readSwatches(page, '.recolour'));
+      await page
+        .locator('mx-icon-button')
+        .filter({ hasText: 'palette' })
+        .first()
+        .click();
+      await page.waitForTimeout(700);
+      show('popover', await readSwatches(page, ':popover-open'));
+      show('still forced', await isForced(page));
+
+      await page.goto(`${server.url}roadmap/`);
+      await page.waitForTimeout(1500);
+      show('counts', await page.locator('.coverage-counts').innerText());
+      show('glyphs of the map', await page
+        .locator('li.glyph')
+        .evaluateAll((glyphs) => {
+          const counts: Record<string, number> = {};
+
+          for (const glyph of glyphs) {
+            const { borderTopStyle, backgroundColor, backgroundImage } =
+              getComputedStyle(glyph);
+            const key = [
+              (glyph as HTMLElement).dataset['status'],
+              borderTopStyle,
+              backgroundColor,
+              backgroundImage.split('(')[0],
+            ].join(' | ');
+            counts[key] = (counts[key] ?? 0) + 1;
+          }
+
+          return counts;
+        }));
+
+      // One glyph of the legend, drawn in each status in turn. Glyphs in
+      // different places can't be compared: they are at fractions of a pixel,
+      // so two equal rings differ in half of their pixels.
+      const glyph = page.locator('.coverage-legend .glyph').first();
+      const drawings: Array<readonly [string, PNG]> = [];
+
+      await glyph.scrollIntoViewIfNeeded();
+
+      for (const status of [
+        'available',
+        'in-progress',
+        'planned',
+        'not-started',
+      ]) {
+        await glyph.evaluate((element, name) => {
+          (element as HTMLElement).dataset['status'] = name;
+        }, status);
+        drawings.push([status, PNG.sync.read(await glyph.screenshot())]);
+      }
+
+      show('still forced', await isForced(page));
+      show('pixels that differ between two statuses', drawings.flatMap(([a, left], i) =>
+        drawings.slice(i + 1).map(([b, right]) => {
+          let pixels = 0;
+
+          for (let at = 0; at < left.data.length; at += 4) {
+            if ([0, 1, 2].some((c) =>
+              Math.abs(left.data[at + c]! - (right.data[at + c] ?? 0)) > 32)) {
+              pixels += 1;
+            }
+          }
+
+          return `${a} / ${b}: ${pixels} of ${left.data.length / 4}`;
+        })));
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}

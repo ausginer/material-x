@@ -1,0 +1,240 @@
+chromium
+  components/
+  now
+  320
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 256x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 209.7x100, area 256x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 196.5x60, area 256x136
+chromium
+  components/
+  now
+  360
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 296x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 209.7x100, area 296x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 196.5x60, area 296x136
+chromium
+  components/
+  now
+  600
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 206x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 190x124, area 206x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 190x84, area 206x136
+chromium
+  components/
+  now
+  840
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 208x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 192x124, area 208x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 192x84, area 208x136
+chromium
+  components/
+  now
+  1280
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 201.6x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 185.6x124, area 201.6x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 185.6x84, area 201.6x136
+chromium
+  components/
+  repaired
+  320
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 256x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 225.7x112, area 256x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 212.5x72, area 256x136
+chromium
+  components/
+  repaired
+  360
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 296x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 225.7x112, area 296x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 212.5x72, area 296x136
+chromium
+  components/
+  repaired
+  600
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 206x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 190x136, area 206x136, CUT
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 190x96, area 206x136
+chromium
+  components/
+  repaired
+  840
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 208x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 192x136, area 208x136, CUT
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 192x96, area 208x136
+chromium
+  components/
+  repaired
+  1280
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 201.6x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 185.6x136, area 201.6x136, CUT
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 185.6x96, area 201.6x136
+chromium
+  home
+  now
+  320
+chromium
+  home
+  now
+  360
+chromium
+  home
+  now
+  600
+chromium
+  home
+  now
+  840
+chromium
+  home
+  now
+  1280
+chromium
+  home
+  repaired
+  320
+chromium
+  home
+  repaired
+  360
+chromium
+  home
+  repaired
+  600
+chromium
+  home
+  repaired
+  840
+chromium
+  home
+  repaired
+  1280
+firefox
+  components/
+  now
+  320
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 256x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 209.6x100, area 256x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 196.4x60, area 256x136
+firefox
+  components/
+  now
+  360
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 296x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 209.6x100, area 296x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 196.4x60, area 296x136
+firefox
+  components/
+  now
+  600
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 206x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 190x124, area 206x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 190x84, area 206x136
+firefox
+  components/
+  now
+  840
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 208x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 192x124, area 208x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 192x84, area 208x136
+firefox
+  components/
+  now
+  1280
+  Cards: card padding 8px 8px 12px, color rgb(30, 32, 26), 132.5x100, area 201.6x136
+  Dialogs: card padding 8px 8px 12px, color rgb(30, 32, 26), 185.6x124, area 201.6x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot empty
+  Snackbar: card padding 8px 8px 12px, color rgb(30, 32, 26), 185.6x84, area 201.6x136
+firefox
+  components/
+  repaired
+  320
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 256x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 225.6x112, area 256x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 212.4x72, area 256x136
+firefox
+  components/
+  repaired
+  360
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 296x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 225.6x112, area 296x136
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 212.4x72, area 296x136
+firefox
+  components/
+  repaired
+  600
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 206x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 190x136, area 206x136, CUT
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 190x96, area 206x136
+firefox
+  components/
+  repaired
+  840
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 208x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 192x136, area 208x136, CUT
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 192x96, area 208x136
+firefox
+  components/
+  repaired
+  1280
+  Cards: card padding 16px, color rgb(18, 20, 14), 148.5x112, area 201.6x136
+  Dialogs: card padding 16px, color rgb(26, 28, 22), 185.6x136, area 201.6x136, CUT
+  Menus: field 111.3x56, text's centre 8 below the field's centre, label slot filled
+  Snackbar: card padding 16px, color rgb(26, 28, 22), 185.6x96, area 201.6x136
+firefox
+  home
+  now
+  320
+firefox
+  home
+  now
+  360
+firefox
+  home
+  now
+  600
+firefox
+  home
+  now
+  840
+firefox
+  home
+  now
+  1280
+firefox
+  home
+  repaired
+  320
+firefox
+  home
+  repaired
+  360
+firefox
+  home
+  repaired
+  600
+firefox
+  home
+  repaired
+  840
+firefox
+  home
+  repaired
+  1280

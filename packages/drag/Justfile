@@ -14,7 +14,7 @@ build: clean-build
 
 # Delete build artefacts
 clean-build:
-    node ../../.scripts/package-files.ts clean --package .
+    node ../../.scripts/build/package-files.ts clean --package .
 
 # Build TypeDoc API into the cache consumed by the Storybook dev server
 docs-api-prepare:

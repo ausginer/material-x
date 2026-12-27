@@ -1,0 +1,46 @@
+import { mkdtemp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { createServer } from 'vite';
+import { comp, HERE, one, pj, traitSrc, viteTraitsPlugin } from './lib.ts';
+
+// What changes in the project after `server.close()` has resolved, for the
+// project and the requests of the row "should place an error about a refused value in
+// the package's own file". Usage: node after-close.ts <plugin directory beside this file>
+const FILES = {
+  'package.json': '{"name":"x","version":"1.0.0","type":"module"}',
+  'index.html': '<script type="module" src="/main.ts"></script>',
+  'main.ts': "import './component.ts';\n",
+  'named.ts': traitSrc('Named'),
+  'component.ts': comp("import { Base } from 'pkg';\nimport { Named } from './named.ts';", 'typeof Named'),
+  'node_modules/pkg/package.json': pj('pkg', one),
+  'node_modules/pkg/index.js': 'export class Base {\n  static names = new Map();\n}\n',
+};
+const list = async (dir: string) => (await readdir(dir, { recursive: true })).sort();
+let later = 0;
+const added = new Set<string>();
+for (let round = 0; round < 40; round += 1) {
+  const dir = await mkdtemp(join(HERE, 'gen-'));
+  for (const [name, text] of Object.entries(FILES)) {
+    await mkdir(dirname(join(dir, name)), { recursive: true });
+    await writeFile(join(dir, name), text);
+  }
+  const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', cacheDir: '.cache/vite', plugins: [viteTraitsPlugin()], server: { host: '127.0.0.1', port: 0 } });
+  await server.listen();
+  for (const path of ['/', '/main.ts', '/component.ts']) {
+    await (await fetch(new URL(path, server.resolvedUrls!.local[0]), { headers: { accept: path === '/' ? 'text/html' : '*/*' } })).text();
+  }
+  await server.close();
+  const changes = new Set<string>();
+  let before = await list(dir).catch(() => [] as string[]);
+  for (const end = Date.now() + 300; Date.now() < end; ) {
+    const now = await list(dir).catch(() => before);
+    now.filter((name) => !before.includes(name)).forEach((name) => changes.add('+' + name));
+    before.filter((name) => !now.includes(name)).forEach((name) => changes.add('-' + name));
+    before = now;
+  }
+  later += changes.size > 0 ? 1 : 0;
+  changes.forEach((name) => added.add(name.replace(/_temp_\w+/u, '_temp_X')));
+  await rm(dir, { recursive: true, force: true });
+}
+console.log(`the project changes after close() in ${later} of 40 rounds:`, [...added].join(' '));
+process.exit(0);

@@ -1,0 +1,15 @@
+At eb0d69695, whose verify.yml has no windows job:
+full, windows success: exit 0, expected 0 |
+full, windows failure: exit 0, expected 1 |
+full, windows cancelled: exit 0, expected 1 |
+full, windows skipped: exit 0, expected 1 |
+reduced, windows skipped: exit 0, expected 0 |
+reduced, windows success: exit 0, expected 1 |
+
+With the job:
+full, windows success: exit 0, expected 0 | windows: success, expected success
+full, windows failure: exit 1, expected 1 | windows: failure, expected success
+full, windows cancelled: exit 1, expected 1 | windows: cancelled, expected success
+full, windows skipped: exit 1, expected 1 | windows: skipped, expected success
+reduced, windows skipped: exit 0, expected 0 | windows: skipped, expected skipped
+reduced, windows success: exit 1, expected 1 | windows: success, expected skipped

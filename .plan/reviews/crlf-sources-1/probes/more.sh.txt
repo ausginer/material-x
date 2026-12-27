@@ -1,0 +1,15 @@
+# Mutations and other clones: bash more.sh <work directory of review.sh> <repository>
+set -uo pipefail
+W="$(realpath "$1")"; REPO="$2"; export GIT_CONFIG_SYSTEM=/dev/null GIT_CONFIG_GLOBAL=/dev/null
+cd "$W/head-plain" || exit 1; git status --short | wc -l
+echo "paths:"; printf '%s\n' .plan/checks/a .plan/u/checks/a .plan/u/reviews/checks/d/a.png packages/x/.plan/checks/a packages/x/.plan/reviews/r/checks/a/b packages/x/src/checks/a .plan/u/checks.txt .plan/u/mychecks/a .plan/u/checks-old/a .plan/u/probes/a.txt checks/a a.plan/u/checks/a | git check-attr --stdin text eol whitespace | paste - - -
+printf '[core]\n\tautocrlf = true\n' > "$W/crlf.gitconfig"; export GIT_CONFIG_GLOBAL="$W/crlf.gitconfig"
+echo "eol=lf removed, committed, checked out with autocrlf=true:"
+git clone -q --no-local --no-checkout "$REPO" "$W/mut"; cd "$W/mut" || exit 1; git checkout -q --detach 3f4dca833
+sed -i 's/^\* text=auto eol=lf$/* text=auto/' .gitattributes; git -c user.name=p -c user.email=p@example.invalid commit -qam m --no-verify; h=$(git rev-parse HEAD); git checkout -q 866837044; git ls-files -z | xargs -0 rm -f; git checkout -q -f "$h"
+git ls-files --eol | awk '{print $1,$2}' | sort | uniq -c
+echo "a clone of the parent updated to the head, then rewritten:"
+cd "$W/parent-crlf" || exit 1; git log -1 --format=%h; git ls-files --eol | grep -cE '^i/lf +w/crlf'
+git rm -rq --cached . && git reset -q --hard; git ls-files --eol | grep -cE '^i/lf +w/crlf'; git status --short | wc -l; .scripts/entry.sh repo:RD-6 2>&1 | head -1 | cut -c1-60
+echo "core.eol=crlf in the user's settings:"; printf '[core]\n\teol = crlf\n' > "$W/eol.gitconfig"; export GIT_CONFIG_GLOBAL="$W/eol.gitconfig"
+git clone -q --no-local --no-checkout "$REPO" "$W/eol"; cd "$W/eol" || exit 1; git checkout -q --detach 3f4dca833; git ls-files --eol | grep -cE '^i/lf +w/crlf'; diff -rq --no-dereference -x .git "$W/head-plain" "$W/eol" | wc -l

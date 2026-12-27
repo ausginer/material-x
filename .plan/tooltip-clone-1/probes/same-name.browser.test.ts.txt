@@ -1,0 +1,34 @@
+// The architect's probe for a tooltip whose text is its anchor's name. Readings, no expectation.
+// Run: copy to packages/material-x/tests/tooltip/zz-same-name.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-same-name.browser.test.ts
+// Remove the copy afterwards. The accessibility tree is Chromium's alone.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/tooltip/tooltip.ts';
+import { findRole } from '../search/search.a11y.ts';
+
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(() => { requestAnimationFrame(() => { setTimeout(resolve); }); }); }); });
+const text = '<span slot="supporting-text">Settings</span>';
+const CASES: [string, string, string][] = [
+  ['mx-icon-button', '<mx-icon-button id="a" aria-label="Settings"><mx-icon>settings</mx-icon></mx-icon-button>', text],
+  ['mx-icon-button, aria-describedby="" in the markup', '<mx-icon-button id="a" aria-label="Settings" aria-describedby=""><mx-icon>settings</mx-icon></mx-icon-button>', text],
+  ['button', '<button id="a" aria-label="Settings">x</button>', text],
+  ['button, aria-describedby="" in the markup', '<button id="a" aria-label="Settings" aria-describedby="">x</button>', text],
+];
+it('probe', async () => {
+  const out: string[] = [];
+  for (const [what, anchor, tip] of CASES) {
+    document.body.innerHTML = '<div id="w" role="group" aria-label="W"><mx-tooltip id="t">' + anchor + tip + '</mx-tooltip></div>';
+    await settle();
+    const a = document.querySelector<HTMLElement>('#a')!;
+    const tree = async () => { if (server.browser !== 'chromium') return ''; const b = findRole(await commands.readAccessibilityTree('#w'), 'button')!; return ', name "' + b.name + '", description "' + b.description + '"'; };
+    const list = () => '[' + (a.ariaDescribedByElements ?? []).map((e) => e.textContent).join(' + ') + ']';
+    const first = list() + (await tree());
+    const next = document.createElement('span'); next.slot = 'supporting-text'; next.textContent = 'Preferences';
+    document.querySelector('#t > [slot]')!.replaceWith(next); await settle();
+    out.push(what + ': ' + first + ' -> the text replaced: ' + list() + (await tree()));
+  }
+  console.log('READ ' + server.browser + '\n' + out.join('\n') + '\nDONE');
+});

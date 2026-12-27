@@ -1,0 +1,268 @@
+# What the package's elements do with a forwarded slot, read at 343c4bd29 with the reviewer's probes
+# (probes/*.txt), in a copy of slot h. "base" is the four changed source files at 788327334.
+# Chromium, Firefox and WebKit give the same lines unless a section says otherwise.
+
+## 1. A field that is built with its forwarded slot before the slot is in a shadow tree (built-before)
+# The page gives the wrapper no content. "a task before": the field is built, 20ms pass, and then the field is put
+# into the shadow tree of the wrapper, which is in the document. Layout: line top / line left / field height, or the height alone.
+# "reached by": the nodes other than a forwarded slot that reach the slot. "slotchange": the events on the component's own slot.
+mx-text-field label | same task: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 0 after 1
+mx-text-field label | a task before, detached: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field label | a task before, in a fragment: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field label | a task before, inside a detached div: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field label | first in the document: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field label | whole wrapper a task before: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+mx-text-field lead | same task: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 0 after 1
+mx-text-field lead | a task before, detached: MARKED 16.0/28.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field lead | a task before, in a fragment: MARKED 16.0/28.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field lead | a task before, inside a detached div: MARKED 16.0/28.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field lead | first in the document: MARKED 16.0/28.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field lead | whole wrapper a task before: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+mx-text-field support | same task: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 0 after 1
+mx-text-field support | a task before, detached: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field support | a task before, in a fragment: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field support | a task before, inside a detached div: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field support | first in the document: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-text-field support | whole wrapper a task before: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+mx-multiline-text-field label | same task: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 0 after 1
+mx-multiline-text-field label | a task before, detached: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-multiline-text-field label | a task before, in a fragment: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-multiline-text-field label | a task before, inside a detached div: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-multiline-text-field label | first in the document: MARKED 24.0/16.0/h56.0 name=label desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-multiline-text-field label | whole wrapper a task before: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+mx-select label | same task: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 0 after 1
+mx-select label | a task before, detached: MARKED 24.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select label | a task before, in a fragment: MARKED 24.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select label | a task before, inside a detached div: MARKED 24.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select label | first in the document: MARKED 24.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select label | whole wrapper a task before: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+mx-select support | same task: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 0 after 1
+mx-select support | a task before, detached: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select support | a task before, in a fragment: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select support | a task before, inside a detached div: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select support | first in the document: MARKED 16.0/16.0/h60.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-select support | whole wrapper a task before: not marked 16.0/16.0/h56.0 name=null desc=null reached by 0 flat 0 slotchange before 1 after 0
+mx-list-button-item actions | same task: not marked 56.0h reached by 0 flat 0 slotchange before 0 after 1
+mx-list-button-item actions | a task before, detached: MARKED 56.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-list-button-item actions | a task before, in a fragment: MARKED 56.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-list-button-item actions | a task before, inside a detached div: MARKED 56.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-list-button-item actions | first in the document: MARKED 56.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-list-button-item actions | whole wrapper a task before: not marked 56.0h reached by 0 flat 0 slotchange before 1 after 0
+mx-assist-chip icon | same task: not marked 0.0h reached by 0 flat 0 slotchange before 0 after 1
+mx-assist-chip icon | a task before, detached: MARKED 0.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-assist-chip icon | a task before, in a fragment: MARKED 0.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-assist-chip icon | a task before, inside a detached div: MARKED 0.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-assist-chip icon | first in the document: MARKED 0.0h reached by 0 flat 0 slotchange before 1 after 0
+   after a reconnection true after content came and went false
+mx-assist-chip icon | whole wrapper a task before: not marked 0.0h reached by 0 flat 0 slotchange before 1 after 0
+
+## 2. The same through React 19.3.1, which renders the wrapper's shadow tree (react), Chromium and Firefox
+React mx-text-field label plain render alone: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-text-field label plain render with slow siblings: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-text-field label in a transition alone: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-text-field label in a transition with slow siblings: 24.0/16.0/h56.0 name=label desc=null marked true flat 0
+React mx-text-field lead plain render alone: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-text-field lead plain render with slow siblings: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-text-field lead in a transition alone: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-text-field lead in a transition with slow siblings: 16.0/28.0/h56.0 name=null desc=null marked true flat 0
+React mx-select label plain render alone: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-select label plain render with slow siblings: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-select label in a transition alone: 16.0/16.0/h56.0 name=null desc=null marked false flat 0
+React mx-select label in a transition with slow siblings: 24.0/16.0/h56.0 name=null desc=null marked true flat 0
+
+## 3. The browser's own :has-slotted on plain elements, Firefox (react). Chromium and WebKit don't support it.
+native :has-slotted, the wrapper has its shadow tree first: false flat 0
+  filled true emptied false
+native :has-slotted, the slot is assigned first: true flat 0
+  filled true emptied false
+
+## 4. A <slot> that the page writes outside any shadow tree (forwarded). Firefox, for its "native" column, which is
+# s.matches(':has-slotted') on the component's slot. The other lines are the same in the three engines.
+native :has-slotted true
+document mx-text-field label nothing: 16.0/16.0/h56.0 - name=null desc=null flat= native=false
+through a wrapper mx-text-field label nothing: 16.0/16.0/h56.0 - name=null desc=null flat= native=true
+document mx-text-field label empty page <slot>: 24.0/16.0/h56.0 label name=label desc=null flat=SLOT native=true
+through a wrapper mx-text-field label empty page <slot>: 24.0/16.0/h56.0 label name=label desc=null flat=SLOT native=true
+document mx-text-field label empty page <span>: 24.0/16.0/h56.0 label name=label desc=null flat=SPAN native=true
+through a wrapper mx-text-field label empty page <span>: 24.0/16.0/h56.0 label name=label desc=null flat=SPAN native=true
+document mx-text-field label page <slot> with text: 24.0/16.0/h56.0 label name=label desc=null flat=SLOT native=true
+through a wrapper mx-text-field label page <slot> with text: 24.0/16.0/h56.0 label name=label desc=null flat=SLOT native=true
+document mx-text-field label page <span> with text: 24.0/16.0/h56.0 label name=label desc=null flat=SPAN native=true
+through a wrapper mx-text-field label page <span> with text: 24.0/16.0/h56.0 label name=label desc=null flat=SPAN native=true
+document mx-select label nothing: 16.0/16.0/h56.0 - name=null desc=null flat= native=false
+through a wrapper mx-select label nothing: 16.0/16.0/h56.0 - name=null desc=null flat= native=true
+document mx-select label empty page <slot>: 24.0/16.0/h56.0 label name=slot desc=null flat=SLOT native=true
+through a wrapper mx-select label empty page <slot>: 24.0/16.0/h56.0 label name=slot desc=null flat=SLOT native=true
+document mx-select label empty page <span>: 24.0/16.0/h56.0 label name=span desc=null flat=SPAN native=true
+through a wrapper mx-select label empty page <span>: 24.0/16.0/h56.0 label name=slot desc=null flat=SPAN native=true
+document mx-select label page <slot> with text: 24.0/16.0/h56.0 label name=slot desc=null flat=SLOT native=true
+through a wrapper mx-select label page <slot> with text: 24.0/16.0/h56.0 label name=slot desc=null flat=SLOT native=true
+document mx-select label page <span> with text: 24.0/16.0/h56.0 label name=span desc=null flat=SPAN native=true
+through a wrapper mx-select label page <span> with text: 24.0/16.0/h56.0 label name=slot desc=null flat=SPAN native=true
+
+## 5. What counts (forwarded)
+mx-text-field empty: 16.0/16.0/h56.0 - name=null desc=null reached by 0
+mx-select empty: 16.0/16.0/h56.0 - name=null desc=null reached by 0
+mx-text-field newline: 24.0/16.0/h56.0 label name=label desc=null reached by 1
+mx-select newline: 24.0/16.0/h56.0 label name=slot desc=null reached by 1
+mx-text-field comment: 16.0/16.0/h56.0 - name=null desc=null reached by 0
+mx-select comment: 16.0/16.0/h56.0 - name=null desc=null reached by 0
+mx-text-field empty text node: 24.0/16.0/h56.0 label name=label desc=null reached by 1
+mx-select empty text node: 24.0/16.0/h56.0 label name=slot desc=null reached by 1
+mx-text-field nested empty slot: 16.0/16.0/h56.0 - name=null desc=null reached by 0
+mx-select nested empty slot: 16.0/16.0/h56.0 - name=null desc=null reached by 0
+mx-text-field nested slot with text: 24.0/16.0/h56.0 label name=label desc=null reached by 1
+mx-select nested slot with text: 24.0/16.0/h56.0 label name=slot desc=null reached by 1
+mx-text-field nested slot in a span: 24.0/16.0/h56.0 label name=label desc=null reached by 1
+mx-select nested slot in a span: 24.0/16.0/h56.0 label name=slot desc=null reached by 1
+
+## 6. Changes (forwarded): 37 steps on 6 elements, 1 to 3 wrappers, open and closed shadow roots.
+# Each step compares the state, the class, the line and the reference with the nodes that reach the slot.
+head: steps 1332 mismatches 0
+mx-text-field manual assignment: empty, assigned, empty: 16.0/16.0/h56.0 24.0/16.0/h56.0 16.0/16.0/h56.0
+mx-text-field declarative wrapper empty: 16.0/16.0/h56.0 - name=null desc=null
+mx-text-field upgraded with the slot in place empty: 16.0/16.0/h56.0 - name=null desc=null
+mx-text-field declarative wrapper filled: 24.0/16.0/h56.0 label name=label desc=null
+mx-text-field upgraded with the slot in place filled: 24.0/16.0/h56.0 label name=label desc=null
+mx-select manual assignment: empty, assigned, empty: 16.0/16.0/h56.0 24.0/16.0/h56.0 16.0/16.0/h56.0
+mx-select declarative wrapper empty: 16.0/16.0/h56.0 - name=null desc=null
+mx-select upgraded with the slot in place empty: 16.0/16.0/h56.0 - name=null desc=null
+mx-select declarative wrapper filled: 24.0/16.0/h56.0 label name=slot desc=null
+mx-select upgraded with the slot in place filled: 24.0/16.0/h56.0 label name=slot desc=null
+base: steps 1332 mismatches 504
+
+## 7. Drawing (forwarded): each of the 22 elements and each of its slots, filled and outlined for the fields.
+# The boxes and all computed styles of each element of the shadow tree, with an empty forwarded slot and without one.
+head: forwarded empty: same as without 102 different 0
+base: forwarded empty: same as without 37 different 65
+# With content in the forwarded slot, as an element and as fallback text: 102 pairs of readings, the same on the base and the head.
+# Differ on the base:
+mx-assist-chip {} icon
+mx-dialog {} icon
+mx-dialog {} headline
+mx-dialog {} actions
+mx-filter-chip {} icon
+mx-input-chip {} avatar
+mx-input-chip {} icon
+mx-link-tab {} badge
+mx-list-button-item {} lead
+mx-list-button-item {} overline
+mx-list-button-item {} support
+mx-list-button-item {} trail
+mx-list-button-item {} actions
+mx-list-item {} lead
+mx-list-item {} overline
+mx-list-item {} support
+mx-list-item {} trail
+mx-list-item {} actions
+mx-list-link-item {} lead
+mx-list-link-item {} overline
+mx-list-link-item {} support
+mx-list-link-item {} trail
+mx-list-link-item {} actions
+mx-multiline-text-field {} lead
+mx-multiline-text-field {} prefix
+mx-multiline-text-field {} label
+mx-multiline-text-field {} suffix
+mx-multiline-text-field {} trail
+mx-multiline-text-field {} support
+mx-multiline-text-field {} counter
+mx-multiline-text-field {"outlined":""} lead
+mx-multiline-text-field {"outlined":""} prefix
+mx-multiline-text-field {"outlined":""} label
+mx-multiline-text-field {"outlined":""} suffix
+mx-multiline-text-field {"outlined":""} trail
+mx-multiline-text-field {"outlined":""} support
+mx-multiline-text-field {"outlined":""} counter
+mx-navigation-rail {} menu
+mx-navigation-rail {} fab
+mx-rich-tooltip {} action
+mx-search-view {} lead
+mx-search-view {} trail
+mx-select {} lead
+mx-select {} label
+mx-select {} support
+mx-select {"outlined":""} lead
+mx-select {"outlined":""} label
+mx-select {"outlined":""} support
+mx-suggestion-chip {} icon
+mx-switch {} unselected-icon
+mx-tab {} badge
+mx-text-field {} lead
+mx-text-field {} prefix
+mx-text-field {} label
+mx-text-field {} suffix
+mx-text-field {} trail
+mx-text-field {} support
+mx-text-field {} counter
+mx-text-field {"outlined":""} lead
+mx-text-field {"outlined":""} prefix
+mx-text-field {"outlined":""} label
+mx-text-field {"outlined":""} suffix
+mx-text-field {"outlined":""} trail
+mx-text-field {"outlined":""} support
+mx-text-field {"outlined":""} counter
+
+## 8. The elements' own slots, and whether one has fallback content of its own (forwarded)
+mx-assist-chip default,icon own fallback: none
+mx-dialog actions,close,default,headline,icon own fallback: none
+mx-filter-chip default,icon own fallback: none
+mx-input-chip avatar,default,icon own fallback: none
+mx-link-tab badge,default,icon own fallback: none
+mx-list-button-item actions,default,lead,overline,support,trail own fallback: none
+mx-list-item actions,default,lead,overline,support,trail own fallback: none
+mx-list-link-item actions,default,lead,overline,support,trail own fallback: none
+mx-menu-item default,lead,support,trail own fallback: none
+mx-multiline-text-field counter,label,lead,prefix,suffix,support,trail own fallback: none
+mx-navigation-rail default,fab,menu own fallback: none
+mx-option default,lead,trail own fallback: none
+mx-rich-tooltip action,default,subhead,supporting-text own fallback: none
+mx-search-bar default,icon,trail own fallback: none
+mx-search-view default,lead,trail own fallback: none
+mx-select default,label,lead,support own fallback: none
+mx-snackbar action,close,default own fallback: none
+mx-suggestion-chip default,icon own fallback: none
+mx-switch selected-icon,unselected-icon own fallback: none
+mx-tab badge,default,icon own fallback: none
+mx-text-field counter,label,lead,prefix,suffix,support,trail own fallback: none
+mx-top-app-bar default,lead,trail own fallback: none
+
+## 9. Other reads, the same on the base and the head (forwarded)
+mx-badge direct empty: large false 6.0x6.0
+mx-badge forwarded empty: large false 6.0x6.0
+mx-badge direct full: large true 16.0x16.0
+mx-badge forwarded full: large false 6.0x6.0
+mx-badge direct white space: large false
+mx-select value text with an option whose text is direct: "Apple"
+mx-select value text with an option whose text is forwarded: ""

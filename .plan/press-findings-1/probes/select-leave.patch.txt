@@ -1,0 +1,31 @@
+diff --git a/packages/material-x/src/select/hooks/useListbox.ts b/packages/material-x/src/select/hooks/useListbox.ts
+index 9b7e3a348..a37e25c9b 100644
+--- a/packages/material-x/src/select/hooks/useListbox.ts
++++ b/packages/material-x/src/select/hooks/useListbox.ts
+@@ -82,17 +82,10 @@ export function useListbox(
+   host.addEventListener('pointerdown', (event) => {
+     wasOpen = isOpen();
+     hasBegun = event.composedPath()[0] !== host;
+-    // A press that ends outside sends the host nothing, and neither does the
+-    // start of the next one there, so only the document can tell that the next
+-    // press isn't this one. In the bubble phase, the listener would get this
+-    // `pointerdown` too.
+-    host.ownerDocument.addEventListener(
+-      'pointerdown',
+-      () => {
+-        hasBegun = false;
+-      },
+-      { capture: true, once: true },
+-    );
++  });
++  // A press that ends outside leaves the select first.
++  host.addEventListener('pointerleave', () => {
++    hasBegun = false;
+   });
+   host.addEventListener('pointerup', (event) => {
+     hasEnded = hasBegun && event.composedPath()[0] !== host;
+@@ -142,3 +135,4 @@ export function useListbox(
+ 
+   return { isOpen, open, choose };
+ }
++

@@ -1,0 +1,12 @@
+/*
+ * The dotted grid under a live element (`repo:RD-250` property 4), which a
+ * component page's playground and the code card's preview draw.
+ */
+
+.dot-grid {
+  background-image: radial-gradient(
+    var(--md-sys-color-outline-variant) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}

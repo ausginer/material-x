@@ -1,0 +1,94 @@
+$ node pages.ts <repo> <pinned> chromium <out>
+chromium  412 {"lines":"Material 3 | Expressive, | as web | components.","over":-130,"scroll":0,"height":163,"family":1} -> {"lines":"Material 3 | Expressive, | as web components.","over":-22,"scroll":0,"height":122,"family":1}
+chromium  440 {"lines":"Material 3 | Expressive, | as web | components.","over":-149,"scroll":0,"height":167,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-20,"scroll":0,"height":84,"family":1}
+chromium  600 {"lines":"Material 3 | Expressive, | as web | components.","over":-157,"scroll":0,"height":191,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-8,"scroll":0,"height":95,"family":1}
+chromium  700 {"lines":"Material 3 | Expressive, | as web components.","over":-36,"scroll":0,"height":154,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-71,"scroll":0,"height":103,"family":1}
+chromium components/ 320 {"lines":"Components","over":17,"scroll":0,"height":52,"family":1} -> {"lines":"Components","over":-11,"scroll":0,"height":52,"family":1}
+chromium roadmap/ 320 {"lines":"Roadmap","over":2,"scroll":0,"height":64,"family":1} -> {"lines":"Roadmap","over":-27,"scroll":0,"height":64,"family":1}
+chromium components/loading-indicator/ 600 {"lines":"Loading | indicator","over":-188,"scroll":0,"height":128,"family":1} -> {"lines":"Loading indicator","over":-11,"scroll":0,"height":64,"family":1}
+chromium 77 readings, 7 with other lines or an overflow
+
+$ node pages.ts <repo> <pinned> firefox <out>
+firefox  412 {"lines":"Material 3 | Expressive, | as web | components.","over":-125,"scroll":0,"height":163,"family":1} -> {"lines":"Material 3 | Expressive, | as web components.","over":-19,"scroll":0,"height":122,"family":1}
+firefox  440 {"lines":"Material 3 | Expressive, | as web | components.","over":-146,"scroll":0,"height":167,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-16,"scroll":0,"height":84,"family":1}
+firefox  600 {"lines":"Material 3 | Expressive, | as web | components.","over":-156,"scroll":0,"height":191,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-9,"scroll":0,"height":95,"family":1}
+firefox components/ 320 {"lines":"Components","over":16,"scroll":0,"height":52,"family":1} -> {"lines":"Components","over":-11,"scroll":0,"height":52,"family":1}
+firefox roadmap/ 320 {"lines":"Roadmap","over":2,"scroll":0,"height":64,"family":1} -> {"lines":"Roadmap","over":-26,"scroll":0,"height":64,"family":1}
+firefox components/loading-indicator/ 600 {"lines":"Loading | indicator","over":-189,"scroll":0,"height":128,"family":1} -> {"lines":"Loading indicator","over":-9,"scroll":0,"height":64,"family":1}
+firefox 77 readings, 6 with other lines or an overflow
+
+$ node pages.ts <repo> <pinned> webkit <out>
+webkit  412 {"lines":"Material 3 | Expressive, | as web | components.","over":-131,"scroll":0,"height":163,"family":1} -> {"lines":"Material 3 | Expressive, | as web components.","over":-19,"scroll":0,"height":122,"family":1}
+webkit  440 {"lines":"Material 3 | Expressive, | as web components.","over":-5,"scroll":0,"height":125,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-16,"scroll":0,"height":84,"family":1}
+webkit  600 {"lines":"Material 3 | Expressive, | as web | components.","over":-163,"scroll":0,"height":191,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-9,"scroll":0,"height":95,"family":1}
+webkit components/ 320 {"lines":"Components","over":10,"scroll":0,"height":52,"family":1} -> {"lines":"Components","over":-11,"scroll":0,"height":52,"family":1}
+webkit components/loading-indicator/ 600 {"lines":"Loading | indicator","over":-204,"scroll":0,"height":128,"family":1} -> {"lines":"Loading indicator","over":-9,"scroll":0,"height":64,"family":1}
+webkit 77 readings, 5 with other lines or an overflow
+
+$ node pages.ts <repo> <pinned> chromium <out> all
+chromium  320 {"lines":"Material 3 | Expressive, | as web | components.","over":-50,"scroll":2,"height":153,"family":1} -> {"lines":"Material 3 | Expressive, | as web | components.","over":-75,"scroll":2,"height":153,"family":1}
+chromium  412 {"lines":"Material 3 | Expressive, | as web | components.","over":-130,"scroll":0,"height":163,"family":1} -> {"lines":"Material 3 | Expressive, | as web components.","over":-22,"scroll":0,"height":122,"family":1}
+chromium  440 {"lines":"Material 3 | Expressive, | as web | components.","over":-149,"scroll":0,"height":167,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-20,"scroll":0,"height":84,"family":1}
+chromium  600 {"lines":"Material 3 | Expressive, | as web | components.","over":-157,"scroll":0,"height":191,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-8,"scroll":0,"height":95,"family":1}
+chromium  700 {"lines":"Material 3 | Expressive, | as web components.","over":-36,"scroll":0,"height":154,"family":1} -> {"lines":"Material 3 Expressive, | as web components.","over":-71,"scroll":0,"height":103,"family":1}
+chromium components/ 320 {"lines":"Components","over":17,"scroll":0,"height":52,"family":1} -> {"lines":"Components","over":-11,"scroll":0,"height":52,"family":1}
+chromium roadmap/ 320 {"lines":"Roadmap","over":2,"scroll":0,"height":64,"family":1} -> {"lines":"Roadmap","over":-27,"scroll":0,"height":64,"family":1}
+chromium components/button-groups/ 440 {"lines":"Button | groups","over":-185,"scroll":0,"height":128,"family":1} -> {"lines":"Button groups","over":-27,"scroll":0,"height":64,"family":1}
+chromium components/checkbox/ 320 {"lines":"Checkbox","over":17,"scroll":0,"height":64,"family":1} -> {"lines":"Checkbox","over":-16,"scroll":0,"height":64,"family":1}
+chromium components/extended-fab/ 440 {"lines":"Extended | FABs","over":-121,"scroll":0,"height":128,"family":1} -> {"lines":"Extended FABs","over":-14,"scroll":0,"height":64,"family":1}
+chromium components/extended-fab/ 840 {"lines":"Extended | FABs","over":-153,"scroll":0,"height":128,"family":1} -> {"lines":"Extended FABs","over":-46,"scroll":0,"height":64,"family":1}
+chromium components/icon-buttons/ 375 {"lines":"Icon | buttons","over":-99,"scroll":0,"height":128,"family":1} -> {"lines":"Icon buttons","over":-6,"scroll":0,"height":64,"family":1}
+chromium components/icon-buttons/ 412 {"lines":"Icon | buttons","over":-136,"scroll":0,"height":128,"family":1} -> {"lines":"Icon buttons","over":-43,"scroll":0,"height":64,"family":1}
+chromium components/loading-indicator/ 600 {"lines":"Loading | indicator","over":-188,"scroll":0,"height":128,"family":1} -> {"lines":"Loading indicator","over":-11,"scroll":0,"height":64,"family":1}
+chromium components/navigation-bar/ 320 {"lines":"Navigation | bar","over":43,"scroll":19,"height":128,"family":1} -> {"lines":"Navigation | bar","over":1,"scroll":0,"height":128,"family":1}
+chromium components/navigation-bar/ 360 {"lines":"Navigation | bar","over":3,"scroll":0,"height":128,"family":1} -> {"lines":"Navigation | bar","over":-39,"scroll":0,"height":128,"family":1}
+chromium components/navigation-bar/ 440 {"lines":"Navigation | bar","over":-77,"scroll":0,"height":128,"family":1} -> {"lines":"Navigation bar","over":-21,"scroll":0,"height":64,"family":1}
+chromium components/navigation-bar/ 840 {"lines":"Navigation | bar","over":-109,"scroll":0,"height":128,"family":1} -> {"lines":"Navigation bar","over":-53,"scroll":0,"height":64,"family":1}
+chromium components/navigation-rail/ 320 {"lines":"Navigation | rail","over":43,"scroll":19,"height":128,"family":1} -> {"lines":"Navigation | rail","over":1,"scroll":0,"height":128,"family":1}
+chromium components/navigation-rail/ 360 {"lines":"Navigation | rail","over":3,"scroll":0,"height":128,"family":1} -> {"lines":"Navigation | rail","over":-39,"scroll":0,"height":128,"family":1}
+chromium components/navigation-rail/ 440 {"lines":"Navigation | rail","over":-77,"scroll":0,"height":128,"family":1} -> {"lines":"Navigation rail","over":-27,"scroll":0,"height":64,"family":1}
+chromium components/navigation-rail/ 840 {"lines":"Navigation | rail","over":-109,"scroll":0,"height":128,"family":1} -> {"lines":"Navigation rail","over":-59,"scroll":0,"height":64,"family":1}
+chromium components/progress-indicators/ 320 {"lines":"Progress | indicators","over":30,"scroll":6,"height":128,"family":1} -> {"lines":"Progress | indicators","over":-14,"scroll":0,"height":128,"family":1}
+chromium components/progress-indicators/ 599 {"lines":"Progress | indicators","over":-249,"scroll":0,"height":128,"family":1} -> {"lines":"Progress indicators","over":-46,"scroll":0,"height":64,"family":1}
+chromium components/progress-indicators/ 700 {"lines":"Progress | indicators","over":-254,"scroll":0,"height":128,"family":1} -> {"lines":"Progress indicators","over":-51,"scroll":0,"height":64,"family":1}
+chromium components/radio-button/ 375 {"lines":"Radio | button","over":-132,"scroll":0,"height":128,"family":1} -> {"lines":"Radio button","over":-1,"scroll":0,"height":64,"family":1}
+chromium components/radio-button/ 412 {"lines":"Radio | button","over":-169,"scroll":0,"height":128,"family":1} -> {"lines":"Radio button","over":-38,"scroll":0,"height":64,"family":1}
+chromium components/snackbar/ 320 {"lines":"Snackbar","over":8,"scroll":0,"height":64,"family":1} -> {"lines":"Snackbar","over":-27,"scroll":0,"height":64,"family":1}
+chromium components/split-button/ 375 {"lines":"Split | buttons","over":-99,"scroll":0,"height":128,"family":1} -> {"lines":"Split buttons","over":-2,"scroll":0,"height":64,"family":1}
+chromium components/split-button/ 412 {"lines":"Split | buttons","over":-136,"scroll":0,"height":128,"family":1} -> {"lines":"Split buttons","over":-39,"scroll":0,"height":64,"family":1}
+chromium components/text-fields/ 320 {"lines":"Text | fields","over":-107,"scroll":0,"height":128,"family":1} -> {"lines":"Text fields","over":-13,"scroll":0,"height":64,"family":1}
+chromium spec/components/loading-indicator/ 320 {"lines":"Loading | indicator","over":-125,"scroll":0,"height":80,"family":1} -> {"lines":"Loading indicator","over":-22,"scroll":0,"height":40,"family":1}
+chromium spec/components/progress-indicators/ 360 {"lines":"Progress | indicators","over":-146,"scroll":0,"height":80,"family":1} -> {"lines":"Progress indicators","over":-29,"scroll":0,"height":40,"family":1}
+chromium spec/components/progress-indicators/ 600 {"lines":"Progress | indicators","over":-218,"scroll":0,"height":104,"family":1} -> {"lines":"Progress indicators","over":-57,"scroll":0,"height":52,"family":1}
+chromium spec/components/progress-indicators/ 840 {"lines":"Progress | indicators","over":-186,"scroll":0,"height":104,"family":1} -> {"lines":"Progress indicators","over":-25,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/customization/ 360 {"lines":"Customizing | Material","over":-109,"scroll":0,"height":80,"family":1} -> {"lines":"Customizing Material","over":-5,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/customization/ 375 {"lines":"Customizing | Material","over":-124,"scroll":0,"height":80,"family":1} -> {"lines":"Customizing Material","over":-20,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/customization/ 600 {"lines":"Customizing | Material","over":-167,"scroll":0,"height":104,"family":1} -> {"lines":"Customizing Material","over":-21,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/desktop/ 320 {"lines":"Design for | desktop","over":-105,"scroll":0,"height":80,"family":1} -> {"lines":"Design for desktop","over":-1,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/desktop/ 840 {"lines":"Design for | desktop","over":-188,"scroll":0,"height":104,"family":1} -> {"lines":"Design for desktop","over":-41,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/watches/ 360 {"lines":"Design for | watches","over":-145,"scroll":0,"height":80,"family":1} -> {"lines":"Design for watches","over":-34,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/watches/ 840 {"lines":"Design for | watches","over":-188,"scroll":0,"height":104,"family":1} -> {"lines":"Design for watches","over":-35,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/layout/bidirectionality-rtl/ 320 {"lines":"Bidirectionality | & RTL","over":-21,"scroll":0,"height":80,"family":1} -> {"lines":"Bidirectionality & | RTL","over":-29,"scroll":0,"height":80,"family":1}
+chromium spec/foundations/layout/bidirectionality-rtl/ 360 {"lines":"Bidirectionality & | RTL","over":-28,"scroll":0,"height":80,"family":1} -> {"lines":"Bidirectionality & RTL","over":-8,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/layout/bidirectionality-rtl/ 375 {"lines":"Bidirectionality & | RTL","over":-43,"scroll":0,"height":80,"family":1} -> {"lines":"Bidirectionality & RTL","over":-23,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/layout/bidirectionality-rtl/ 600 {"lines":"Bidirectionality & | RTL","over":-51,"scroll":0,"height":104,"family":1} -> {"lines":"Bidirectionality & RTL","over":-25,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/layout/canonical-examples/ 440 {"lines":"Canonical layout | examples","over":-120,"scroll":0,"height":80,"family":1} -> {"lines":"Canonical layout examples","over":-7,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/layout/canonical-examples/ 700 {"lines":"Canonical layout | examples","over":-167,"scroll":0,"height":104,"family":1} -> {"lines":"Canonical layout examples","over":-12,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/layout/canonical-examples/ 1000 {"lines":"Canonical layout | examples","over":-195,"scroll":0,"height":104,"family":1} -> {"lines":"Canonical layout examples","over":-40,"scroll":0,"height":52,"family":1}
+chromium spec/foundations/xr/design/ 360 {"lines":"Design for | immersive XR","over":-87,"scroll":0,"height":80,"family":1} -> {"lines":"Design for immersive | XR","over":-7,"scroll":0,"height":80,"family":1}
+chromium spec/foundations/xr/design/ 375 {"lines":"Design for | immersive XR","over":-102,"scroll":0,"height":80,"family":1} -> {"lines":"Design for immersive | XR","over":-22,"scroll":0,"height":80,"family":1}
+chromium spec/foundations/xr/design/ 412 {"lines":"Design for immersive | XR","over":-16,"scroll":0,"height":80,"family":1} -> {"lines":"Design for immersive XR","over":-13,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/xr/design/ 440 {"lines":"Design for immersive | XR","over":-44,"scroll":0,"height":80,"family":1} -> {"lines":"Design for immersive XR","over":-41,"scroll":0,"height":40,"family":1}
+chromium spec/foundations/xr/design/ 600 {"lines":"Design for | immersive XR","over":-141,"scroll":0,"height":104,"family":1} -> {"lines":"Design for immersive | XR","over":-28,"scroll":0,"height":104,"family":1}
+chromium spec/foundations/xr/design/ 700 {"lines":"Design for immersive | XR","over":-65,"scroll":0,"height":104,"family":1} -> {"lines":"Design for immersive XR","over":-63,"scroll":0,"height":52,"family":1}
+chromium spec/styles/color/advanced/ 440 {"lines":"Advanced | customizations","over":-141,"scroll":0,"height":80,"family":1} -> {"lines":"Advanced customizations","over":-21,"scroll":0,"height":40,"family":1}
+chromium spec/styles/color/advanced/ 700 {"lines":"Advanced | customizations","over":-197,"scroll":0,"height":104,"family":1} -> {"lines":"Advanced customizations","over":-32,"scroll":0,"height":52,"family":1}
+chromium spec/styles/color/advanced/ 1000 {"lines":"Advanced | customizations","over":-225,"scroll":0,"height":104,"family":1} -> {"lines":"Advanced customizations","over":-60,"scroll":0,"height":52,"family":1}
+chromium spec/styles/color/choosing-a-scheme/ 360 {"lines":"Choosing a | scheme","over":-131,"scroll":0,"height":80,"family":1} -> {"lines":"Choosing a scheme","over":-28,"scroll":0,"height":40,"family":1}
+chromium spec/styles/color/choosing-a-scheme/ 840 {"lines":"Choosing a | scheme","over":-165,"scroll":0,"height":104,"family":1} -> {"lines":"Choosing a scheme","over":-26,"scroll":0,"height":52,"family":1}
+chromium spec/styles/color/dynamic/ 412 {"lines":"Dynamic color | schemes","over":-129,"scroll":0,"height":80,"family":1} -> {"lines":"Dynamic color schemes","over":-18,"scroll":0,"height":40,"family":1}
+chromium spec/styles/color/static/ 360 {"lines":"Static color | schemes","over":-125,"scroll":0,"height":80,"family":1} -> {"lines":"Static color schemes","over":-8,"scroll":0,"height":40,"family":1}
+chromium spec/styles/color/static/ 375 {"lines":"Static color | schemes","over":-140,"scroll":0,"height":80,"family":1} -> {"lines":"Static color schemes","over":-23,"scroll":0,"height":40,"family":1}
+chromium spec/styles/color/static/ 600 {"lines":"Static color | schemes","over":-190,"scroll":0,"height":104,"family":1} -> {"lines":"Static color schemes","over":-29,"scroll":0,"height":52,"family":1}
+chromium spec/styles/motion/overview/ 412 {"lines":"Motion physics | system","over":-113,"scroll":0,"height":80,"family":1} -> {"lines":"Motion physics system","over":-29,"scroll":0,"height":40,"family":1}
+chromium 1232 readings, 65 with other lines or an overflow

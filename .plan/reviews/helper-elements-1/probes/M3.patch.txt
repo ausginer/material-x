@@ -1,0 +1,39 @@
+diff --git a/packages/material-x/src/chip/assist-chip.ts b/packages/material-x/src/chip/assist-chip.ts
+index 321abeba1..4ad2bf5ce 100644
+--- a/packages/material-x/src/chip/assist-chip.ts
++++ b/packages/material-x/src/chip/assist-chip.ts
+@@ -51,7 +51,7 @@ export default class AssistChip extends AssistChipConstructor {
+       this,
+       root.querySelector<HTMLButtonElement>('.host')!,
+       root.querySelector<HTMLElement>('.ripple')!,
+-      root.querySelector<HTMLSlotElement>('.icon')!,
++      root.querySelector<HTMLSlotElement>('.label')!,
+     );
+   }
+ }
+diff --git a/packages/material-x/src/chip/filter-chip.ts b/packages/material-x/src/chip/filter-chip.ts
+index a02fce472..02c215af0 100644
+--- a/packages/material-x/src/chip/filter-chip.ts
++++ b/packages/material-x/src/chip/filter-chip.ts
+@@ -80,7 +80,7 @@ export default class FilterChip extends FilterChipConstructor {
+       this,
+       target,
+       root.querySelector<HTMLElement>('.ripple')!,
+-      root.querySelector<HTMLSlotElement>('.icon')!,
++      root.querySelector<HTMLSlotElement>('.label')!,
+     );
+
+     const innards = internals(this);
+diff --git a/packages/material-x/src/chip/suggestion-chip.ts b/packages/material-x/src/chip/suggestion-chip.ts
+index 898ad1648..b05bc35e6 100644
+--- a/packages/material-x/src/chip/suggestion-chip.ts
++++ b/packages/material-x/src/chip/suggestion-chip.ts
+@@ -51,7 +51,7 @@ export default class SuggestionChip extends SuggestionChipConstructor {
+       this,
+       root.querySelector<HTMLButtonElement>('.host')!,
+       root.querySelector<HTMLElement>('.ripple')!,
+-      root.querySelector<HTMLSlotElement>('.icon')!,
++      root.querySelector<HTMLSlotElement>('.label')!,
+     );
+   }
+ }

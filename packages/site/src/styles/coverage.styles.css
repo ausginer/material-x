@@ -39,8 +39,9 @@
     margin-inline-end: 8px;
     font-family: var(--site-display-font);
     font-size: var(--md-sys-typescale-display-large-size);
-    font-weight: 1000;
+    font-weight: var(--site-display-weight);
     line-height: var(--md-sys-typescale-display-large-line-height);
+    letter-spacing: var(--site-display-tracking);
   }
 }
 

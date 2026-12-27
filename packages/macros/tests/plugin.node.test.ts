@@ -1,5 +1,6 @@
 import { readFile, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { decodedMappings, TraceMap } from '@jridgewell/trace-mapping';
 import { parseSync } from 'oxc-parser';
 import {
@@ -691,7 +692,9 @@ export class A {
         await server.transformRequest('/main.ts');
         const { file } =
           server.environments.client.depsOptimizer!.metadata.optimized['lib']!;
-        const code = (await server.transformRequest(`/@fs${file}`))?.code ?? '';
+        // Vite's address of a file starts with `/@fs/` before a drive too.
+        const url = posix.join('/@fs/', file);
+        const code = (await server.transformRequest(url))?.code ?? '';
 
         // The copy on disk imports `dec` from the shared chunk.
         const copy = await readFile(file, 'utf8');
@@ -749,7 +752,7 @@ export const mark = {
 function ranIn(dir: string): string[] {
   const run = (globalThis as { macroModulesRun?: string[] }).macroModulesRun;
 
-  return (run ?? []).filter((url) => url.includes(dir));
+  return (run ?? []).filter((url) => url.startsWith(pathToFileURL(dir).href));
 }
 
 /**
@@ -866,6 +869,124 @@ describe("a dependency's call macros", () => {
     ]);
   });
 });
+
+/** Each host's text of `main.ts` with the plugin. */
+const HOSTS: Readonly<
+  Record<string, (dir: string, plugins: PluginOption[]) => Promise<string>>
+> = {
+  "Vite's build": async (dir, plugins) =>
+    await buildWithVite(dir, 'main.ts', plugins),
+  async tsdown(dir, plugins) {
+    const read = await buildWithTsdown(dir, ['main.ts'], {
+      dts: false,
+      plugins: plugins as never,
+    });
+
+    return await read('main.js');
+  },
+  async "Vite's dev server"(dir, plugins) {
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins,
+      server: { middlewareMode: true, ws: false },
+    });
+
+    try {
+      return (await server.transformRequest('/main.ts'))?.code ?? '';
+    } finally {
+      await server.close();
+    }
+  },
+};
+
+/** `marks.js` in `dir`, with a macro module that records that it ran. */
+function marks(dir: string): Tree {
+  return {
+    [`${dir}/marks.js`]:
+      'export function decorated() {}\nexport function called() {}\n',
+    [`${dir}/marks.macro.js`]: `(globalThis.macroModulesRun ??= []).push(import.meta.url);
+export const decorated = {
+  decorator(context) {
+    context.insertAtBodyStart('\\n  origin = "expanded";');
+  },
+};
+export const called = {
+  call(context) {
+    context.replace('"expanded"');
+  },
+};
+`,
+  };
+}
+
+/** A use of each macro of `marks.js`, imported from a given specifier. */
+const USES: ReadonlyArray<readonly [string, (specifier: string) => string]> = [
+  [
+    'a decorator macro',
+    (specifier) => user(`${specifier}/marks.js`, 'decorated', '{ decorated }'),
+  ],
+  [
+    'a call macro',
+    (specifier) =>
+      `import { called } from '${specifier}/marks.js';\nexport const a = called();\n`,
+  ],
+];
+
+describe.each(Object.entries(HOSTS))(
+  'where a macro may come from, with %s (#979)',
+  (_, host) => {
+    describe.each(USES)('%s', (__, use) => {
+      const installed = (): Tree => ({
+        'node_modules/dependency/package.json': JSON.stringify({
+          name: 'dependency',
+          type: 'module',
+        }),
+        ...marks('node_modules/dependency'),
+        'main.ts': use('dependency'),
+      });
+
+      it("should be refused with the package's name, and not run, in a dependency that allow doesn't name", async () => {
+        const dir = await tree(installed());
+
+        await expect(failure(host(dir, [macros()]))).resolves.toMatch(
+          /\[macro-not-allowed\] macros of 'dependency'/u,
+        );
+        expect(ranIn(dir)).toEqual([]);
+      });
+
+      it('should expand in a dependency that allow names', async () => {
+        const dir = await tree(installed());
+
+        await expect(
+          host(dir, [macros({ allow: ['dependency'] })]),
+        ).resolves.toContain('"expanded"');
+        expect(ranIn(dir)).toHaveLength(1);
+      });
+
+      it('should expand in the own project with allow empty', async () => {
+        const dir = await tree({ ...marks('own'), 'main.ts': use('./own') });
+
+        await expect(host(dir, [macros()])).resolves.toContain('"expanded"');
+      });
+
+      it('should expand in a workspace package that node_modules links to with allow empty', async () => {
+        const dir = await tree({
+          'workspace/package.json': JSON.stringify({
+            name: 'workspace',
+            type: 'module',
+          }),
+          ...marks('workspace'),
+          'node_modules/workspace': { link: '../workspace' },
+          'main.ts': use('workspace'),
+        });
+
+        await expect(host(dir, [macros()])).resolves.toContain('"expanded"');
+      });
+    });
+  },
+);
 
 describe('the lookups', () => {
   it('should resolve each specifier and check its sibling once per module', async () => {

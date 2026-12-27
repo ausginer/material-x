@@ -1,0 +1,72 @@
+// Statics that merge with a method, an accessor or another kind of one key (#993), and declare and abstract fields over a trait (#992).
+// Run from packages/vite-traits-plugin at the commit to read: copy this file there as a .ts file, and run it with node.
+// `main` is the source of a worktree at c0c661a77, and `branch` the source beside the copy. The readings have f90bc34fb (#987) there.
+import { mkdtemp, readdir, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { viteTraitsPlugin as branch } from './src/plugin.ts';
+import { viteTraitsPlugin as main } from '/workspaces/material-x/packages/vite-traits-plugin/src/plugin.ts';
+const PLUGINS: any = { main, branch };
+const HEAD = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nclass Base {}\nconst Bound = bound<Base>();\n";
+const comp = (traits: string[], own = '', pre = '', abs = '') => HEAD + pre + traits.map((b, i) => '@trait\nclass T' + i + ' extends Bound {' + b + '}\n').join('') +
+  'const FooBase: Composed<typeof Base, [' + traits.map((_, i) => 'typeof T' + i).join(', ') + ']> = compose(Base);\nexport ' + abs + 'class Foo extends FooBase {' + own + '}\n';
+const m = (t: string) => "describe(): string { return '" + t + "'; }";
+const pair = (t: string) => "get label(): string { return '" + t + "'; } set label(_v: string) {}";
+const sm = (t: string) => "static make(): string { return '" + t + "'; }";
+const ss = (t: string) => "static make: string = '" + t + "';";
+const CASES: Record<string,string> = {"a declare static array over trait array": comp(["static make: readonly string[] = ['a'];"], "declare static make: readonly string[];"),
+"b declare static object over trait object": comp(["static make: Readonly<Record<string, string>> = { a: 'a' };"], "declare static make: Readonly<Record<string, string>>;"),
+"c declare static over simple": comp(["static make: string = 'a';"], "declare static make: string;"),
+"d declare static literal over simple": comp(["static make: string = 'a';"], "declare static make: 'a';"),
+"e array, own static getter": comp(["static make: readonly string[] = ['a'];"], "static get make(): readonly string[] { return ['own']; }"),
+"f array then trait static getter": comp(["static make: readonly string[] = ['a'];","static get make(): readonly string[] { return ['b']; }"], ""),
+"g trait static getter then array": comp(["static get make(): readonly string[] { return ['a']; }","static make: readonly string[] = ['b'];"], ""),
+"h object then static method": comp(["static make: Readonly<Record<string, string>> = { a: 'a' };","static make(): string { return 'b'; }"], ""),
+"i static method then object": comp(["static make(): string { return 'a'; }","static make: Readonly<Record<string, string>> = { b: 'b' };"], ""),
+"j array then simple": comp(["static make: readonly string[] = ['a'];","static make: string = 'b';"], ""),
+"k array, own simple": comp(["static make: readonly string[] = ['a'];"], "static make: string = 'own';"),
+"l array, own uninitialized array": comp(["static make: readonly string[] = ['a'];"], "static make: readonly string[];"),
+"m two methods, declare": comp(["describe(): string { return 'a'; }","describe(): string { return 'b'; }"], "declare describe: () => string;"),
+"n own object over trait array": comp(["static make: readonly string[] = ['a'];"], "static make: Readonly<Record<string, string>> = { own: 'own' };"),
+"o declare over getter-only": comp(["get label(): string { return 'a'; }"], "declare readonly label: string;"),
+"p object, own static method": comp(["static make: Readonly<Record<string, string>> = { a: 'a' };"], "static make(): string { return 'own'; }"),
+'q base array, trait static getter': comp(["static get make(): readonly string[] { return ['a']; }"]).replace('class Base {}', "class Base { static make: readonly string[] = ['base']; }"),
+'r base static getter, trait array': comp(["static make: readonly string[] = ['a'];"]).replace('class Base {}', "class Base { static get make(): readonly string[] { return ['base']; } }"),
+'abs': comp(["describe(): string { return 'a'; }"], 'abstract describe: () => string;', '', 'abstract ') + 'export class Sub extends Foo { describe = (): string => "sub"; }',
+};
+const EXT = [/^@ydinjs\//u];
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+let warns: string[] = [];
+const collector = () => ({ name: 'c', onLog(_l: any, log: any) { const t = /\((trait-member-conflict)\): (.*)/u.exec(log.message); if (t) warns.push(t[2]!); return false; } });
+const BUILDS: any = {
+  rolldown: async (input: string, out: string, plugins: any, extra: any) => { const b = await rolldown({ input, external: EXT, plugins, ...(extra ? { tsconfig: extra } : {}) }); await b.write({ dir: out, format: 'es' }); await b.close(); },
+  tsdown: async (input: string, out: string, plugins: any, extra: any) => tsdown({ config: false, entry: input, outDir: out, format: 'esm', platform: 'neutral', tsconfig: extra ?? join(import.meta.dirname, 'tsconfig.json'), dts: false, deps: { neverBundle: EXT }, plugins, failOnWarn: false, logLevel: 'warn' } as any),
+  vite: async (input: string, out: string, plugins: any) => vite({ configFile: false, root: dir, logLevel: 'silent', plugins, build: { outDir: out, minify: false, lib: { entry: input, formats: ['es'], fileName: 'foo' }, rolldownOptions: { external: EXT } } }),
+};
+let n = 0;
+async function one(plug: string, host: string, source: string, ext: string, extra?: string) {
+  const work = join(dir, 'w' + ++n); await mkdir(work); warns = [];
+  if (extra) { await writeFile(join(work, 'tsconfig.json'), extra); }
+  await writeFile(join(work, 'foo.' + ext), source);
+  try {
+    await BUILDS[host](join(work, 'foo.' + ext), join(work, 'out'), [PLUGINS[plug](), collector()], extra ? join(work, 'tsconfig.json') : undefined);
+    const [f] = (await readdir(join(work, 'out'))).filter((x) => /\.m?js$/u.test(x));
+    const mod: any = await import(pathToFileURL(join(work, 'out', f!)).href);
+    const C = mod.Sub ?? mod.Foo; const i = new C();
+    const call = (v: any) => typeof v === 'function' ? 'fn:' + v() : JSON.stringify(v);
+    let r: any = {}; for (const k of ['describe', 'label']) { if (k in i) { try { r[k] = typeof i[k] === 'function' ? 'fn:' + i[k]() : JSON.stringify(i[k]) ?? 'undefined'; } catch (e: any) { r[k] = 'throws'; } } }
+    if ('make' in C) r.make = call(C.make) ?? 'undefined';
+    return JSON.stringify(r) + (warns.length ? ' W:' + warns.join('|') : '');
+  } catch (e) { return 'FAIL ' + stripVTControlCharacters(String((e as any).message)).replace(/\/\S*\/(gen-)/gu,'$1').replace(/\s+/gu,' ').replace(/^Build failed with (\d) errors?: /u,'').slice(0,170); }
+}
+
+const run = async (host: string, src: string, name: string) => { const o: string[] = []; for (const p of ['main','branch']) o.push(await one(p, host, src, 'ts')); console.log('  ' + host.padEnd(9) + (o[0] === o[1] ? 'same   ' + o[0] : 'main   ' + o[0] + '\n            branch ' + o[1])); };
+try {
+  await writeFile(join(dir, 'package.json'), '{"name":"app","type":"module"}');
+  for (const [name, s] of Object.entries(CASES)) { console.log('## ' + name); for (const h of Object.keys(BUILDS)) await run(h, s, name); }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

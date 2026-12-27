@@ -1,0 +1,59 @@
+diff --git a/packages/vite-traits-plugin/tests/optimizer.node.test.ts b/packages/vite-traits-plugin/tests/optimizer.node.test.ts
+index 11b6fe2d3..a3ebedd0e 100644
+--- a/packages/vite-traits-plugin/tests/optimizer.node.test.ts
++++ b/packages/vite-traits-plugin/tests/optimizer.node.test.ts
+@@ -713,18 +713,36 @@ describe('a linked package that the optimizer includes', () => {
+   });
+ });
+ 
++describe('an import that an alias takes to another package', () => {
++  const aliased = async (pkg: string, other: string): Promise<string> =>
++    await project(OVER_PACKAGE_BASE, {
++      ...installed({ 'index.js': base("['pkg']"), 'index.d.ts': baseTypes(pkg) }),
++      ...packageAt('node_modules/other', { 'index.js': base("['other']"), 'index.d.ts': baseTypes(other) }),
++    });
++
++  it('should read the declarations of the package that the build takes', async () => {
++    const { statuses, code } = await serve(await aliased('readonly [string]', 'readonly string[]'), PAGE, { resolve: { alias: { pkg: 'other' } } });
++    expect([statuses, code.includes(MERGED)]).toEqual([[200, 200, 200], true]);
++  });
++
++  it('should refuse a tuple of it', async () => {
++    const { statuses } = await serve(await aliased('readonly string[]', 'readonly [string]'), PAGE, { resolve: { alias: { pkg: 'other' } } });
++    expect(statuses).toEqual([200, 200, 500]);
++  });
++});
++
+ describe("a null target in a package's exports", () => {
+   const nullFirst = async (): Promise<string> =>
+     await project(
+       OVER_PACKAGE_BASE,
+       installed(
+         {
+-          'index.js': base("['base']"),
+-          'index.d.ts': baseTypes('readonly string[]'),
++          'index.js': base("(() => ['base'])()"),
++          'types/index.d.ts': baseTypes('readonly string[]'),
+         },
+         {
+           './internal/*': null,
+-          '.': { types: './index.d.ts', default: './index.js' },
++          '.': { default: './index.js', types: './types/index.d.ts' },
+         },
+       ),
+     );
+diff --git a/packages/vite-traits-plugin/tests/package-types.node.test.ts b/packages/vite-traits-plugin/tests/package-types.node.test.ts
+index 904752d1f..52bcefb46 100644
+--- a/packages/vite-traits-plugin/tests/package-types.node.test.ts
++++ b/packages/vite-traits-plugin/tests/package-types.node.test.ts
+@@ -149,6 +149,10 @@ const FORMS: ReadonlyArray<
+     'a subpath that maps to null, first',
+     { exports: { './internal/*': null, '.': { types: TYPES, default: CODE } } },
+   ],
++  [
++    'types after default and a null target in an array of targets',
++    { exports: { '.': [null, { default: CODE, types: TYPES }] } },
++  ],
+   [
+     'a manifest in dist',
+     { exports: { '.': { types: TYPES, default: CODE } } },

@@ -1,0 +1,206 @@
+# Probe: ../probes/description-return.browser.test.ts.txt, for #981 and repo:RD-155's tenth amendment.
+# Playwright's Chromium 158, Firefox 159 and WebKit 27.2, one at a time, the architect, 2026-12-23, in slot h.
+# "main" is c0c661a77. "form" is the same tree with the source change at the end of this file. It isn't a required text.
+# [Tip] is the text of the elements in ariaDescribedByElements while the element has an aria-describedby, [] such a list without a text, and none
+# an element without an aria-describedby. "a -> b" are the readings before and after each step. Each is taken one task after the step, with no
+# frame awaited, unless the line has more than the anchor's two steps. For a component, host is the anchor, and control is the native button that
+# takes focus: in the split button, the leading one's.
+
+#### main: chromium
+chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-tooltip / native, the page's attribute, removed: [Tip] -> [Page] -> none
+mx-tooltip / native, the page's property, null: [Tip] -> [Page] -> none
+mx-tooltip / native, the tooltip's list, attribute removed: [Tip] -> none
+mx-tooltip / native, the tooltip's list, property null: [Tip] -> none
+mx-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> none
+mx-tooltip / native, an empty list, then null: [Tip] -> [] -> none
+mx-tooltip / native, an id that names nothing: [Tip] -> []
+mx-tooltip / mx-button, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-tooltip / mx-button, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-tooltip / mx-button, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host none control none
+mx-tooltip / mx-button, the tooltip's list, property null: host [Tip] control [Tip] -> host none control none
+mx-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-tooltip / mx-button, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-tooltip / mx-button, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+mx-tooltip / split, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-tooltip / split, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-tooltip / split, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host none control none
+mx-tooltip / split, the tooltip's list, property null: host [Tip] control [Tip] -> host none control none
+mx-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-tooltip / split, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-tooltip / split, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+mx-rich-tooltip / native, the page's attribute, removed: [Tip] -> [Page] -> none
+mx-rich-tooltip / native, the page's property, null: [Tip] -> [Page] -> none
+mx-rich-tooltip / native, the tooltip's list, attribute removed: [Tip] -> none
+mx-rich-tooltip / native, the tooltip's list, property null: [Tip] -> none
+mx-rich-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> none
+mx-rich-tooltip / native, an empty list, then null: [Tip] -> [] -> none
+mx-rich-tooltip / native, an id that names nothing: [Tip] -> []
+mx-rich-tooltip / mx-button, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-rich-tooltip / mx-button, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-rich-tooltip / mx-button, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host none control none
+mx-rich-tooltip / mx-button, the tooltip's list, property null: host [Tip] control [Tip] -> host none control none
+mx-rich-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-rich-tooltip / mx-button, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-rich-tooltip / mx-button, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+mx-rich-tooltip / split, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-rich-tooltip / split, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host none control none
+mx-rich-tooltip / split, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host none control none
+mx-rich-tooltip / split, the tooltip's list, property null: host [Tip] control [Tip] -> host none control none
+mx-rich-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-rich-tooltip / split, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host none control none
+mx-rich-tooltip / split, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+native, an empty attribute from the start: []
+native, writes of the attribute for the page's two: 2 -> none
+native, moved out, then the page's given and removed: none
+native, removed and moved out in one task: none
+native, removed and moved to a second tooltip in one task, removed again, moved back: [Second] -> none -> [Tip]
+native, removed while the tooltip is out of the document, then back: none -> [Tip]
+native, removed, then more text: none -> [Tip + More]
+native, removed in a tooltip without a text: none
+native, the second element of the slot, removed: none
+a text field defined after its tooltip, the page's given and removed: [Tip] -> host none field [Tip] -> host [Page] field [Page] -> host none field [Tip] -> 2 writes
+
+#### main: firefox, the lines that differ from chromium's
+none
+
+#### main: webkit, the lines that differ from chromium's (- chromium, + webkit)
+- mx-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> none
++ mx-tooltip / native, an empty attribute, then removed: [Tip] -> [Tip] -> none
+- mx-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
++ mx-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host none control none
+- mx-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
++ mx-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host none control none
+- mx-rich-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> none
++ mx-rich-tooltip / native, an empty attribute, then removed: [Tip] -> [Tip] -> none
+- mx-rich-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
++ mx-rich-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host none control none
+- mx-rich-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host none control none
++ mx-rich-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host none control none
+
+#### the form: chromium
+chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-tooltip / native, the page's attribute, removed: [Tip] -> [Page] -> [Tip]
+mx-tooltip / native, the page's property, null: [Tip] -> [Page] -> [Tip]
+mx-tooltip / native, the tooltip's list, attribute removed: [Tip] -> [Tip]
+mx-tooltip / native, the tooltip's list, property null: [Tip] -> [Tip]
+mx-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> [Tip]
+mx-tooltip / native, an empty list, then null: [Tip] -> [] -> [Tip]
+mx-tooltip / native, an id that names nothing: [Tip] -> []
+mx-tooltip / mx-button, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-tooltip / mx-button, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-tooltip / mx-button, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-tooltip / mx-button, the tooltip's list, property null: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-tooltip / mx-button, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-tooltip / mx-button, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+mx-tooltip / split, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-tooltip / split, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-tooltip / split, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-tooltip / split, the tooltip's list, property null: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-tooltip / split, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-tooltip / split, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+mx-rich-tooltip / native, the page's attribute, removed: [Tip] -> [Page] -> [Tip]
+mx-rich-tooltip / native, the page's property, null: [Tip] -> [Page] -> [Tip]
+mx-rich-tooltip / native, the tooltip's list, attribute removed: [Tip] -> [Tip]
+mx-rich-tooltip / native, the tooltip's list, property null: [Tip] -> [Tip]
+mx-rich-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> [Tip]
+mx-rich-tooltip / native, an empty list, then null: [Tip] -> [] -> [Tip]
+mx-rich-tooltip / native, an id that names nothing: [Tip] -> []
+mx-rich-tooltip / mx-button, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-rich-tooltip / mx-button, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-rich-tooltip / mx-button, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-rich-tooltip / mx-button, the tooltip's list, property null: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-rich-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-rich-tooltip / mx-button, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-rich-tooltip / mx-button, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+mx-rich-tooltip / split, the page's attribute, removed: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-rich-tooltip / split, the page's property, null: host [Tip] control [Tip] -> host [Page] control [Page] -> host [Tip] control [Tip]
+mx-rich-tooltip / split, the tooltip's list, attribute removed: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-rich-tooltip / split, the tooltip's list, property null: host [Tip] control [Tip] -> host [Tip] control [Tip]
+mx-rich-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-rich-tooltip / split, an empty list, then null: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
+mx-rich-tooltip / split, an id that names nothing: host [Tip] control [Tip] -> host [] control none
+native, an empty attribute from the start: []
+native, writes of the attribute for the page's two: 3 -> [Tip]
+native, moved out, then the page's given and removed: none
+native, removed and moved out in one task: none
+native, removed and moved to a second tooltip in one task, removed again, moved back: [Second] -> [Second] -> [Tip]
+native, removed while the tooltip is out of the document, then back: [Tip] -> [Tip]
+native, removed, then more text: [Tip] -> [Tip + More]
+native, removed in a tooltip without a text: none
+native, the second element of the slot, removed: none
+a text field defined after its tooltip, the page's given and removed: [Tip] -> host none field [Tip] -> host [Page] field [Page] -> host none field [Tip] -> 2 writes
+
+#### the form: firefox, the lines that differ from chromium's
+none
+
+#### the form: webkit, the lines that differ from chromium's (- chromium, + webkit)
+- mx-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> [Tip]
++ mx-tooltip / native, an empty attribute, then removed: [Tip] -> [Tip] -> [Tip]
+- mx-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
++ mx-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host [Tip] control [Tip]
+- mx-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
++ mx-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host [Tip] control [Tip]
+- mx-rich-tooltip / native, an empty attribute, then removed: [Tip] -> [] -> [Tip]
++ mx-rich-tooltip / native, an empty attribute, then removed: [Tip] -> [Tip] -> [Tip]
+- mx-rich-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
++ mx-rich-tooltip / mx-button, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host [Tip] control [Tip]
+- mx-rich-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [] control none -> host [Tip] control [Tip]
++ mx-rich-tooltip / split, an empty attribute, then removed: host [Tip] control [Tip] -> host [Tip] control [Tip] -> host [Tip] control [Tip]
+
+#### The rows with the form, unedited: tests/tooltip, tests/text-field, tests/select and tests/button/split-button.browser.test.ts
+chromium: 806 passed, 7 skipped (813), 11 files
+firefox: 740 passed, 73 skipped (813), 11 files
+webkit: 740 passed, 73 skipped (813), 11 files
+
+#### Sizes, `just size` in packages/material-x, Brotli bytes, main and the form. The other rows have the same size.
+tooltip/rich-tooltip: 3733 -> 3761 (+28)
+tooltip/tooltip: 3021 -> 3056 (+35)
+complete: 56559 -> 56576 (+17)
+
+#### The form. It also leaves out the `append` of #982.
+diff --git a/packages/material-x/src/tooltip/useTooltipBehavior.ts b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+index 54e747f96..90fe303e0 100644
+--- a/packages/material-x/src/tooltip/useTooltipBehavior.ts
++++ b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+@@ -143,8 +143,16 @@ export function useTooltipBehavior(
+     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+ 
+-    if (anchor && anchor !== next && isWritten(anchor)) {
+-      anchor.ariaDescribedByElements = null;
++    if (anchor !== next) {
++      lost.disconnect();
++
++      if (anchor && isWritten(anchor)) {
++        anchor.ariaDescribedByElements = null;
++      }
++
++      if (next) {
++        lost.observe(next, { attributeFilter: ['aria-describedby'] });
++      }
+     }
+ 
+     if (next && (!next.hasAttribute('aria-describedby') || isWritten(next))) {
+@@ -159,11 +167,18 @@ export function useTooltipBehavior(
+     anchor = next;
+   };
+ 
++  // The anchor that has lost its description has the text's again. A write of
++  // the tooltip's own leaves the attribute there, so it isn't answered.
++  const lost = new MutationObserver(() => {
++    if (anchor && !anchor.hasAttribute('aria-describedby')) {
++      describe();
++    }
++  });
++
+   // The read of the default slot runs `describe` at each change of the slot
+   // and at each connection of the tooltip.
+   const children = useChildren(host, anchorSlot, descriptionContext, {
+     update: describe,
+-    append: describe,
+   });
+ 
+   const endTouch = ({ pointerType }: PointerEvent) => {

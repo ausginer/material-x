@@ -1,0 +1,8 @@
+
+import {readFileSync,readdirSync} from 'node:fs';
+const [A,B]=process.argv.slice(2);const ls=d=>readdirSync(d,{recursive:true}).filter(f=>!f.startsWith('pagefind')&&/\.[a-z0-9]+$/i.test(f)).sort();
+const a=ls(A),b=ls(B);console.log('files',a.length,b.length,'only base',a.filter(f=>!b.includes(f)),'only head',b.filter(f=>!a.includes(f)));
+const norm=h=>h.replace(/<title>[^<]*<\/title>/,'<title/>').replace(/<meta (name="description"|property="og:[^"]*"|name="twitter:card")[^>]*>/g,'');
+let d=0,raw=0;for(const f of a.filter(f=>b.includes(f))){let x=readFileSync(A+'/'+f),y=readFileSync(B+'/'+f);if(x.equals(y))continue;raw++;if(!f.endsWith('.html')){console.log('differs',f);continue}
+ x=norm(x.toString());y=norm(y.toString());if(x!==y){d++;let i=0;while(x[i]===y[i])i++;console.log('BODY',f,JSON.stringify(x.slice(i-60,i+80)),'=>',JSON.stringify(y.slice(i-60,i+80)))}}
+console.log('raw differing',raw,'differing beside title and meta',d);

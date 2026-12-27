@@ -4,7 +4,7 @@ import '../../src/list/list.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/search/search-bar.ts';
 import '../../src/search/search-view.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
 
 /** The element of `host`'s shadow tree that `selector` names. */
 export function part(host: Element, selector: string): HTMLElement {
@@ -212,9 +212,13 @@ export async function createView({
   };
 }
 
-/** Opens the view from its opener, with the opener focused, as a click does. */
+/**
+ * Opens the view from its opener, with the opener focused, as a click does,
+ * and waits for the end of its motion.
+ */
 export async function open({ view, opener }: View): Promise<void> {
   opener.focus();
   view.showModal();
   await nextFrame();
+  await settleAnimations(view);
 }

@@ -1,0 +1,108 @@
+Readings of the recheck of unit 8, on 2026-12-25, at fff6648d7, in slot d. One engine at a time.
+Each mutation was made in the source and undone after it.
+
+1. Unmutated, in Chromium
+
+Core: useRovingTabindex and tests/utils, 325 rows in 7 files passed (191 are the controller's).
+material-x, projects browser and spec: roving-children, parent-child*, and the folders tabs,
+toolbar, chip, button-group and search, 1647 rows in 32 files passed.
+
+2. Mutations: the number of rows that failed in each engine, the same rows in each
+
+     mutation                                                     Chromium Firefox WebKit
+c1   a focusin's item comes from the event's target               3        3       3
+c2   as c1, for a key too                                         4        4       4
+c3   focusout ignored                                             4        4       4
+c4   focus events at the host, not at its root                    1        1       1
+x7   no look at an appended tab (tests/tabs)                      2        2       2
+x11  the search view ignores a change of its items (tests/search) 1        1       1
+
+c1 fails the rows on content that focus enters, from outside and from another item's
+content, and the one on Shift+Tab. c3 fails the row on focus that leaves the content.
+
+3. Between focusout and focusin (probes/unit-8-focus-between)
+
+Three items a, b, c, each <div tabindex=0> with a slot that shows a button of the page, pa,
+pb, pc, with tabindex=-1. The current item is a. [x,y,z] is the tabIndex of a, b and c.
+"within" is the item that matches :focus-within. "observer" is a MutationObserver of the
+items' tabindex. The listeners at the root run after the controller's.
+
+Chromium, items in the host's own shadow tree:
+  == script before ended [0,-1,-1]
+  target focus pb [0,-1,-1] within b
+  root focusin pb [-1,0,-1] within b
+  observer x3 [-1,0,-1]
+  == script: before to content b ended [-1,0,-1]
+  target blur pb [-1,0,-1] within -
+  root focusout pb [0,-1,-1] within -
+  target focus pc [0,-1,-1] within c
+  root focusin pc [-1,-1,0] within c
+  observer x6 [-1,-1,0]
+  == script: content b to content c ended [-1,-1,0]
+  target blur pc [-1,-1,0] within c
+  root focusout pc [-1,-1,0] within c
+  target focus c [-1,-1,0] within c
+  root focusin c [-1,-1,0] within c
+  observer x3 [-1,-1,0]
+  == script: content c to its item c ended [-1,-1,0]
+  target blur c [-1,-1,0] within c
+  root focusout c [0,-1,-1] within c
+  target focus pc [0,-1,-1] within c
+  root focusin pc [-1,-1,0] within c
+  observer x6 [-1,-1,0]
+  == script: item c to its content c ended [-1,-1,0]
+  target blur pc [-1,-1,0] within -
+  observer x3 [0,-1,-1]
+  root focusout pc [0,-1,-1] within -
+  target focus pb [0,-1,-1] within b
+  observer x3 [-1,0,-1]
+  root focusin pb [-1,0,-1] within b
+  == click: content c to content b ended [-1,0,-1]
+  target blur pb [-1,0,-1] within b
+  root focusout pb [-1,0,-1] within b
+  target focus b [-1,0,-1] within b
+  observer x3 [-1,0,-1]
+  root focusin b [-1,0,-1] within b
+  == Shift+Tab ended [-1,0,-1]
+  active  within b
+  target blur b [-1,0,-1] within -
+  observer x3 [0,-1,-1]
+  root focusout b [0,-1,-1] within -
+  == Shift+Tab ended [0,-1,-1]
+  active before within -
+
+Firefox and WebKit differ only in:
+  - "within" at blur and at focusout, when focus moves between an item and its own content:
+    WebKit has no item there, and Chromium and Firefox have the item;
+  - when the observer runs at a key, before or after the next listener.
+Every "ended" line is the same in the three engines.
+The light variant, where the items are the host's children in an outer component's shadow
+tree and their slots show the page's buttons, gives the same lines as the own variant.
+
+Calls of applyTabStop, + for the tab stop, the same in the three engines and both variants:
+  content b to content c    a+ b- c-  a- b- c+
+  content c to item c       a- b- c+
+  item c to item b          a- b+ c-
+
+4. The end state in other cases, both variants. b is where focus was, c's content gets it.
+
+                                                       tabIndex   focus is in
+  the content's focus listener focuses item b          -1,0,-1    b
+  the content's focus listener focuses an element
+    after the host                                     0,-1,-1    outside
+  the content's focus listener blurs the content       0,-1,-1    nowhere
+  c is disabled                                        0,-1,-1    c
+  the content is a button in a slotted span            -1,-1,0    c
+  ArrowRight from b's content                          -1,-1,0    c
+  no current item, and focus leaves b's content        -1,0,-1    outside
+  a page's listener stops the content's focusin        0,-1,-1    c
+  b's focused content is removed                       Chromium 0,-1,-1; Firefox and
+                                                       WebKit -1,0,-1, no focusout there
+With content that is in the Tab order (tabindex=0), Tab and Shift+Tab go through the item
+that has the tab stop and through each content, in order, the same in the three engines.
+
+5. Size, by size-limit, on a new build
+
+complete 57350, split-button 11681, connected-button-group 5701, chip-set 3817, search-view
+4674, tabs 3729, link-tabs 3311, docked-toolbar 2938, floating-toolbar 3339. All as in the
+implementer's section 4.

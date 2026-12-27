@@ -1,0 +1,28 @@
+#671, the rows "an element connected at a change of reduced motion" of
+packages/material-x/tests/reduced-motion-document.browser.test.ts, in WebKit. The scripts are in ../probes.
+
+## CI
+
+Run 51062068386, attempt 1, job 157660996125 (webkit), a push to main at 3148fad01:
+  mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the page's listener queues
+  AssertionError: expected 'spins' to be 'none' // Object.is equality
+  ❯ tests/reduced-motion-document.browser.test.ts:225:50
+  Tests  1 failed | 11784 passed | 739 skipped (12524)
+
+## Attempts to reproduce it, 2026-12-22, on a copy of 55f1570bb, in WebKit in the development container
+
+- The failing case (circular, reduce, microtask): 0 stale of 60 on two busy cores, 0 of 1050 in seven variants, 0 of 9740 with random timing.
+- All kinds and moments, with the row's hooks: 0 stale of 518, 126, 126 and, after the 25 files that CI ran before it, 240.
+
+The saved readings don't say which script made the first count, 0 of 60 on two busy cores. The seven variants are
+webkit-variants.browser.test.ts, the random timing is webkit-volume.browser.test.ts, and all kinds and moments are
+webkit-rows-repeated.browser.test.ts.
+
+## The witness of property 5, 2026-12-23, at c0c661a77, in Chromium
+
+On a scratch copy of the file. The page's listener sets `--_motion` on the document's root, to 1 under `reduce` and to 0
+without the preference, before it calls `onChange`, and removes it in the next frame. The copy's rows print the values.
+24 rows failed, those of the listener and of the microtask, and 18 passed. Two of the messages:
+  {"reading":"spins","at":{"q":true,"fresh":true,"root":"1","host":"1"},"later":{"q":true,"fresh":true,"root":"0","host":"0"},"again":"none"}
+  {"reading":"none","at":{"q":false,"fresh":false,"root":"0","host":"0"},"later":{"q":false,"fresh":false,"root":"","host":""},"again":"spins"}
+`q` is `matches` of the page's query, and `fresh` of one created then.

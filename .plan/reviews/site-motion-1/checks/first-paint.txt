@@ -1,0 +1,37 @@
+The first contentful paint in ms, scripts disabled and fonts held as in FN3, Chromium. base is main at 8bbc48fc7, head is d0d1e9253.
+The two builds are read in turn, by probes/first-paint.ts.txt.
+
+## One page at a time
+head / n 40 min 188 median 296 p90 464 max 704 over 1000: 0
+base / n 40 min 200 median 276 p90 380 max 396 over 1000: 0
+head /components/ n 40 min 220 median 300 p90 384 max 640 over 1000: 0
+base /components/ n 40 min 252 median 324 p90 508 max 708 over 1000: 0
+head /spec/ n 40 min 168 median 212 p90 316 max 420 over 1000: 0
+base /spec/ n 40 min 160 median 220 p90 316 max 368 over 1000: 0
+load [ 23.73, 29.87, 42.07 ]
+
+## 16 pages at once
+base /spec/ n 40 min 1264 median 1812 p90 2272 max 2668 over 1000: 40
+head /spec/ n 40 min 1280 median 1768 p90 2440 max 2612 over 1000: 40
+base / n 60 min 1396 median 1888 p90 2404 max 2628 over 1000: 60
+head / n 60 min 1280 median 1836 p90 2428 max 2740 over 1000: 60
+base /components/ n 60 min 1384 median 1852 p90 2336 max 2704 over 1000: 60
+head /components/ n 60 min 1192 median 1844 p90 2396 max 2728 over 1000: 60
+load [ 38.58, 33.46, 41.74 ]
+
+## The rows of FN3 themselves on each build
+## head
+load average: 16.33, 28.43, 27.44
+      Tests  12 passed | 29 skipped (41)
+## base
+load average: 22.31, 28.72, 27.57
+      Tests  12 passed | 29 skipped (41)
+## head
+load average: 21.11, 27.75, 27.28
+      Tests  12 passed | 29 skipped (41)
+## base
+load average: 19.11, 26.76, 26.96
+      Tests  12 passed | 29 skipped (41)
+
+## FN3 in the review's run of the six files at d0d1e9253, load 47 to 68
+3 failed of 12: /components/, /spec/ and /spec/components/navigation-rail/ with scripts disabled, each "expected Infinity to be less than 1000"

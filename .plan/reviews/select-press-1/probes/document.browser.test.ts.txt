@@ -1,0 +1,62 @@
+// Third recheck of #1020 at f7033d263: the listener on the document that forgets where a press began.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server, userEvent } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/document-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+const FOR = '<label for="s" id="l">Fruit</label>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+const ENDS: Array<[string, () => Promise<void>]> = [
+  ["a press on the label", async () => { await across(mid(q('#l')), mid(q('#l'))); }],
+  ["label.click()", async () => { q('#l').click(); await wait(20); }],
+];
+const run = async (title: string, html: string, act: () => Promise<unknown>) => { for (const [end, go] of ENDS) { await put(html); await act(); const before = state(); const ev = seen.splice(0); await go(); log('##', title, '|', before, ev, '| then', end + ':', state(), document.activeElement === sel() ? 'focused' : 'not focused'); await save(); } };
+
+const NONE = 'user-select:none;-webkit-user-select:none';
+const html = '<label id="l"><span id="t" style="' + NONE + '">Fruit</span>' + S() + '</label>';
+const keep = (e: Event) => e.preventDefault();
+const stop = (e: Event) => { if ((e.target as Element).id === 't') e.stopPropagation(); };
+it('document', { timeout: 200000 }, async () => {
+  const live = new Set<unknown>(); let peak = 0; const add = document.addEventListener.bind(document);
+  const restore = document.addEventListener; (document as any).addEventListener = (type: string, fn: any, o: any) => { if (type !== 'pointerdown' || !o?.once) { add(type, fn, o); return; } const w = (e: Event) => { live.delete(w); fn(e); }; live.add(w); peak = Math.max(peak, live.size); add(type, w, o); };
+  const go = async (title: string, act: () => Promise<unknown>) => { await act(); seen.splice(0); await across(mid(q('#t')), text()); log('## ' + title + ':', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); };
+  await put(html); q('#t').addEventListener('mousedown', keep); await go('two presses, then the label text to the field', async () => { await across(text(), text()); await wait(300); await across(text(), text()); });
+  await go('again, after a press on two parts and one that closes', async () => { await across(text(), arrow()); await wait(300); await across(arrow(), text()); });
+  await go('after a press of the right button', async () => { await commands.pointerPress(...text(), 'right'); await commands.pointerRelease('right'); });
+  await go('after a press on the label itself', async () => { await across(text(), OUT); await across(mid(q('#t')), mid(q('#t'))); });
+  await go('after a press elsewhere on the page', async () => { await across(text(), OUT); await across(OUT, OUT); });
+  await put(html); q('#t').addEventListener('mousedown', keep); q('#t').addEventListener('pointerdown', (e) => e.stopImmediatePropagation()); await go('the label stops its pointerdown', async () => { await across(text(), OUT); });
+  await put(html); q('#t').addEventListener('mousedown', keep); document.addEventListener('pointerdown', stop, true); await go('the page stops the pointerdown at the document, in capture', async () => { await across(text(), OUT); }); document.removeEventListener('pointerdown', stop, true);
+  await put(html); q('#t').addEventListener('mousedown', keep); window.addEventListener('pointerdown', stop, true); await go('the page stops the pointerdown at the window, in capture', async () => { await across(text(), OUT); }); window.removeEventListener('pointerdown', stop, true);
+  await put(html); q('#t').addEventListener('mousedown', keep); await go('the select was disabled and enabled after a press', async () => { await across(text(), OUT); sel().disabled = true; await wait(20); sel().disabled = false; await wait(20); });
+  await put(html); q('#t').addEventListener('mousedown', keep); await go('the select left the document and came back after a press', async () => { await across(text(), OUT); const s = sel(); s.remove(); q('#l').append(s); await wait(30); });
+  await put(html); await across(text(), arrow()); log('## a press on two parts still opens:', state()); await wait(300); await across(arrow(), text()); log('## and closes:', state());
+  await put(html); await commands.pointerPress(...text()); sel().disabled = true; await wait(20); sel().disabled = false; await wait(20); await commands.pointerMove(...arrow(), 2); await commands.pointerRelease(); await wait(30); log('## disabled and enabled while a press on two parts is held:', state(), seen.splice(0));
+  // Two selects: a press on one, then a press from the other to it.
+  await put(html); const two = document.createElement('div'); two.innerHTML = S().replace('id="s"', 'id="s2"'); document.body.firstElementChild!.append(two); await wait(60); const b = two.firstElementChild!; await across(text(), OUT); await across(mid(b), text()); log('## a press on one select, then a press from another to it:', state(), b.shadowRoot!.querySelector('.menu')!.matches(':popover-open'));
+  for (let k = 0; k < 30; k++) await across(k % 2 ? arrow() : text(), OUT); log('## listeners on the document at once, at most (two selects):', peak, 'left after a press elsewhere:', (await across(OUT, OUT), live.size));
+  (document as any).addEventListener = restore;
+  // In another shadow root, with the label.
+  document.body.innerHTML = '<div id="h" style="position:fixed;left:100px;top:100px"></div>'; const root = q('#h').attachShadow({ mode: 'open' }); root.innerHTML = html; await wait(80); const s = root.querySelector('mx-select')!; const t = root.querySelector('#t')!; t.addEventListener('mousedown', keep);
+  const inp = (): P => { const r = s.shadowRoot!.querySelector('.input')!.getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; }; await across(inp(), OUT); await across(mid(t), inp()); log('## the select and its label in a shadow root, a press that ended outside, then the label text to the field:', s.shadowRoot!.querySelector('.menu')!.matches(':popover-open') ? 'OPEN' : 'closed');
+  await save();
+});

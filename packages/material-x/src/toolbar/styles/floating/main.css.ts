@@ -1,4 +1,4 @@
-import { nativeElevationTokens } from '../../../core/styles/elevation/tokens.ts';
+import { elevationTokens } from '../../../core/styles/elevation/tokens.ts';
 import css from './main.styles.css';
 import {
   fabTokens,
@@ -12,7 +12,7 @@ const tokens = [
   fabTokens,
   standardColorTokens,
   vibrantColorTokens,
-  nativeElevationTokens,
+  elevationTokens,
 ]
   .map((pack) => pack.value.render())
   .join('\n\n');

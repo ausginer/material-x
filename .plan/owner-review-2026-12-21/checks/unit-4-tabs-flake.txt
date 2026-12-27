@@ -1,0 +1,10 @@
+packages/material-x/tests/tabs/tabs-reduced-motion.browser.test.ts, in
+Chromium, on 2026-12-22, one run of the file after another. p is 14 of 14 rows,
+and F is one failing row, the same in each: "secondary tabs in a primary tab's
+panel, during the motion > should draw the indicator in place when the primary
+tab is selected again".
+
+with packages/material-x/src of 0031746d6, before unit 4 (2 of 24 fail):
+  p p p p F p p F p p p p p p p p p p p p p p p p
+with unit 4's source (1 of 8 fails; the row also failed once in the whole run):
+  F p p p p p p p

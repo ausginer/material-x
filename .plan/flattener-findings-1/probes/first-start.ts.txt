@@ -1,0 +1,52 @@
+// Run from packages/vite-traits-plugin: copy this file there as probe.ts, then
+// `node probe.ts`. A page whose component has its base in a package under
+// node_modules, on a dev server with Vite's defaults, asked for over HTTP: on
+// the first start, with no optimizer cache, and on the next one. The control
+// has the same component over a base of its own project.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+
+const COMPOSITION = '@ydinjs/core/traits/composition.js';
+const FILES = {
+  'package.json': '{"name":"x","version":"1.0.0","type":"module"}',
+  'index.html': '<!doctype html><script type="module" src="/main.ts"></script>',
+  'main.ts': "import './consumer.ts';\n",
+  'named.ts': `import { bound, trait } from '${COMPOSITION}';\n@trait\nexport class Named extends bound<object>() {\n  static readonly names: readonly string[] = ['trait'];\n}\n`,
+  'own.ts': "export class Base {\n  static readonly names: readonly string[] = ['own'];\n}\n",
+  'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { '.': { types: './index.d.ts', default: './index.js' } } }),
+  'node_modules/pkg/index.js': "export class Base {\n  static names = ['pkg'];\n}\n",
+  'node_modules/pkg/index.d.ts': 'export declare class Base {\n  static readonly names: readonly string[];\n}\n',
+};
+const consumer = (from: string): string =>
+  `import { compose, type Composed } from '${COMPOSITION}';\nimport { Named } from './named.ts';\nimport { Base } from '${from}';\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n`;
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const put = async (path: string, text: string): Promise<void> => { await mkdir(dirname(join(dir, path)), { recursive: true }); await writeFile(join(dir, path), text); };
+try {
+  for (const [path, text] of Object.entries(FILES)) await put(path, text);
+  for (const from of ['./own.ts', 'pkg']) {
+    await put('consumer.ts', consumer(from));
+    for (let round = 1; round <= 3; round += 1) {
+      await rm(join(dir, 'node_modules/.vite'), { recursive: true, force: true });
+      for (const start of ['first start', 'next start']) {
+        const errors: string[] = [];
+        const customLogger: any = { info() {}, warn() {}, warnOnce() {}, clearScreen() {}, hasErrorLogged: () => false, hasWarned: false,
+          error: (message: string) => errors.push(stripVTControlCharacters(message).replaceAll(dir, '<dir>').split('\n')[0]!) };
+        const server = await createServer({ root: dir, configFile: false, customLogger, plugins: viteTraitsPlugin(), server: { host: '127.0.0.1', port: 0 } });
+        await server.listen();
+        const url = server.resolvedUrls!.local[0]!;
+        // As a page does: the document, the entry, then what it imports.
+        const statuses: string[] = [];
+        for (const path of ['', 'main.ts', 'consumer.ts']) statuses.push(`/${path} ${(await fetch(new URL(path, url), { headers: { accept: path ? '*/*' : 'text/html' } })).status}`);
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        const later = (await fetch(new URL('consumer.ts', url))).status;
+        console.log(`## base from ${from}, round ${round}, ${start}: ${statuses.join(', ')}; /consumer.ts 2 s later ${later}`);
+        for (const line of new Set(errors)) console.log(`  ${line}`);
+        await server.close();
+      }
+    }
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

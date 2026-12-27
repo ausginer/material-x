@@ -1,0 +1,46 @@
+probes/remaining-cases.ts.txt: main at c0c661a77, branch at f90bc34fb (#987). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, Node 26.13.1, 2026-12-23.
+The frame of each parse error is cut. A line "same" has one reading for both.
+
+declare over the pair of a trait that lost a key | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+declare over the pair of a trait that lost a key | rolldown | branch | FAIL [PARSE_ERROR] Identifier `label` has already been declared 
+declare over the pair of a trait that lost a key | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+declare over the pair of a trait that lost a key | tsdown | branch | FAIL [PARSE_ERROR] Identifier `label` has already been declared 
+declare over the pair of a trait that lost a key | vite | main | {"describe":"fn:b","label":"\"a\""} W:traits T0 and T1 both supply describe; T1's wins
+declare over the pair of a trait that lost a key | vite | branch | {"describe":"fn:b","label":"\"a\""} W:traits T0 and T1 both supply describe; T1's wins
+two traits, optional method with no body | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+two traits, optional method with no body | rolldown | branch | {"describe":"fn:b"}
+two traits, optional method with no body | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+two traits, optional method with no body | tsdown | branch | {"describe":"fn:b"}
+two traits, optional method with no body | vite | main | {"describe":"fn:b"}
+two traits, optional method with no body | vite | branch | {"describe":"fn:b"}
+two traits, abstract field | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+two traits, abstract field | rolldown | branch | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+two traits, abstract field | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+two traits, abstract field | tsdown | branch | FAIL [PARSE_ERROR] Identifier `describe` has already been declared 
+two traits, abstract field | vite | main | {"describe":"fn:sub"} W:traits T0 and T1 both supply describe; T1's wins
+two traits, abstract field | vite | branch | {"describe":"fn:sub"} W:traits T0 and T1 both supply describe; T1's wins
+Nameable, own static field | rolldown | ["name","label"]
+Nameable, own static field | tsdown | ["name","label"]
+Nameable, own static field | vite | ["name","label"]
+Nameable, own static setter | rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Identifier `observedAttributes` has already been declared 
+Nameable, own static setter | tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Identifier `observedAttributes` has already been declared 
+Nameable, own static setter | vite | ["name"]
+Nameable, own static accessor | rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Identifier `observedAttributes` has already been declared 
+Nameable, own static accessor | tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Identifier `observedAttributes` has already been declared 
+Nameable, own static accessor | vite | FAIL Unexpected identifier 'observedAttributes'
+not installed | FAIL Build failed with 1 error: [plugin trait-flattener] gen-SrHx2P/u/foo.ts:4:6 RolldownError: trait-flattener (trait-unresolved): trait X can't be resolved 2 | import type { X } from 'nope/x.js'; 3 | class Base {} 4 | const FooBase: 
+application | number built by rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | number built by tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | number built by vite | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | negative built by rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | negative built by tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | negative built by vite | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | boolean built by rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | boolean built by tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | boolean built by vite | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | null built by rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | null built by tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | null built by vite | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | template built by rolldown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | template built by tsdown | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' 
+application | template built by vite | FAIL Build failed with 1 error: [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'

@@ -28,6 +28,10 @@ export type {
  * `touch-action: none` for touch input, `user-select: none` for text, and
  * `draggable="false"` on a natively draggable element such as a link or an image.
  *
+ * The pointer sample that activates the operation reaches `start`, and each later
+ * sample reaches `move`. A behavior that draws only in `move` draws nothing for
+ * the first one.
+ *
  * The kernel calls `admit`, `command` and `activate` as methods of `behavior`, and
  * the later hooks as methods of the operation `activate` returned, each read when
  * it is called, so either may be a class instance. An event one controller admitted is

@@ -1,0 +1,51 @@
+The rows of packages/site/tests/rows/search.node.test.ts, 2026-12-25, in
+Playwright's Chromium 158, in the development container, on a machine under load.
+
+Each reading is on a site that "just build" wrote from the source named, apart
+from the first, whose site the package's own test run built. The rows ran with a
+scratch configuration that doesn't build the site again, with no other change.
+
+1. The listener of 8bbc48fc7, with no check for a composition
+
+ ✓ G10: Enter follows the first result > should load the first result on Enter in the field 4560ms
+ × G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 3300ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+ × G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 4306ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed | 13 skipped (16)
+
+2. With !event.isComposing alone
+
+ ✓ G10: Enter follows the first result > should load the first result on Enter in the field 3773ms
+ ✓ G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 2230ms
+ × G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 4152ms
+   → expected [ '/material-x/roadmap/' ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed | 13 skipped (16)
+
+3. As repaired, the whole file
+
+ ✓ G2: Pagefind's files > should not be requested before search first opens 1160ms
+ ✓ G8: open by shortcut > should open the view with focus in its field on Ctrl+K 1421ms
+ ✓ G8: open by shortcut > should open the view on ⌘K and not on Ctrl+K on Apple platforms 1000ms
+ ✓ G8: open by shortcut > should declare Control+K on the bar and the compact button on Linux x86_64 578ms
+ ✓ G8: open by shortcut > should declare Meta+K on the bar and the compact button on MacIntel 791ms
+ ✓ G8: open by shortcut > should close on Escape and return focus to the bar 1274ms
+ ✓ G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 3238ms
+ ✓ G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 2039ms
+ ✓ SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 1458ms
+ ✓ SR3: the words of Home and Get started > should find a word that is only in Home's Why band 2052ms
+ ✓ G10: Enter follows the first result > should load the first result on Enter in the field 2566ms
+ ✓ G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 2191ms
+ ✓ G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 2506ms
+ ✓ G11: docked and full-screen > should dock the view on the bar at 1280px 994ms
+ ✓ G11: docked and full-screen > should fill the window at 599px 662ms
+ ✓ G12: excerpt as text > should show markup in the content as text, with no element for it 1147ms
+      Tests  16 passed (16)
+
+The package's own run, "just test --project rows tests/rows/search.node.test.ts",
+ran once, on the listener of 8bbc48fc7: 14 rows passed and the two new ones
+failed. The first of the two failed before its Enter, because it waited for the
+results for 1 s only. It now waits as readResults() does, and reading 1 is after
+that change.

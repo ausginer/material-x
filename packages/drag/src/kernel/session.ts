@@ -175,6 +175,7 @@ export class Session<
     admission: Admission<State>,
     x: number,
     y: number,
+    timeStamp: number,
     pointerId: number = COMMAND_POINTER_ID,
   ) {
     this.#gesture = gesture;
@@ -190,6 +191,7 @@ export class Session<
       y,
       originX: x,
       originY: y,
+      timeStamp,
       signal: this.#presentation.signal,
       use: (dispose: DragDisposer) => {
         const run = () => {
@@ -377,6 +379,7 @@ export class Session<
 
     this.#drag.x = event.clientX;
     this.#drag.y = event.clientY;
+    this.#drag.timeStamp = event.timeStamp;
 
     // Motion is open only while pending or active, and the operation is held
     // exactly while active there.
@@ -421,6 +424,7 @@ export class Session<
 
     this.#drag.x = event.clientX;
     this.#drag.y = event.clientY;
+    this.#drag.timeStamp = event.timeStamp;
     this.#drop(this.#operation);
   }
 

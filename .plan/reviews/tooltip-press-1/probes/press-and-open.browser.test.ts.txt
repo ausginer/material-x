@@ -1,0 +1,193 @@
+/**
+ * Probe of the review of #1103: cases of `repo:RD-155` properties 4 and 18 that
+ * the unit's rows don't have.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+import {
+  anchorOf,
+  type AnyTooltip,
+  BUTTON,
+  centreOf,
+  click,
+  createRichTooltip,
+  createTooltip,
+  dispatchTouch,
+  dispatchTouchEnd,
+  hover,
+  HOVER_DELAY,
+  hoverAway,
+  ICON_BUTTON,
+  LONG_PRESS,
+  NATIVE_BUTTON,
+  tabOnto,
+} from './tooltip.fixtures.ts';
+
+const SELECT =
+  '<mx-select aria-label="Size"><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select>';
+const PARTS =
+  '<button style="padding: 0"><span id="a" style="display:inline-block;width:60px;height:40px">A</span><span id="b" style="display:inline-block;width:60px;height:40px">B</span></button>';
+
+class ProbeSurface extends HTMLElement {
+  readonly states = this.attachInternals().states;
+}
+customElements.define('probe-surface', ProbeSurface);
+
+const list = (host: AnyTooltip) => anchorOf(host).matches(':state(open)');
+const option = (host: AnyTooltip) =>
+  host.querySelector<HTMLElement>('mx-option[value="2"]')!;
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+});
+afterEach(async () => {
+  vi.useRealTimers();
+  await commands.pointerRelease().catch(() => {});
+  await hoverAway();
+  document.body.replaceChildren();
+});
+
+describe('press', () => {
+  it.each([
+    ['native', NATIVE_BUTTON],
+    ['mx-button', BUTTON],
+    ['mx-icon-button', ICON_BUTTON],
+  ])('P1 %s: press at 100 ms', async (_, markup) => {
+    const host = await createTooltip(markup);
+    await hover(anchorOf(host));
+    vi.advanceTimersByTime(100);
+    await click(anchorOf(host));
+    vi.advanceTimersByTime(2000);
+    expect(host.open).toBe(false);
+  });
+
+  it('P2 press on one part, then the pointer moves to another part of the anchor', async () => {
+    const host = await createTooltip(PARTS);
+    const seen: string[] = [];
+    host.addEventListener('pointerover', ({ target }) => {
+      seen.push((target as Element).id);
+    });
+    await hover(host.querySelector('#a')!);
+    vi.advanceTimersByTime(100);
+    await click(host.querySelector('#a')!);
+    await hover(host.querySelector('#b')!);
+    vi.advanceTimersByTime(2000);
+    expect([seen, host.open]).toEqual([['a', 'b'], false]);
+  });
+
+  it('P3 middle button', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    await hover(anchorOf(host));
+    vi.advanceTimersByTime(100);
+    await commands.pointerPress(...centreOf(anchorOf(host)), 'middle');
+    await commands.pointerRelease('middle');
+    vi.advanceTimersByTime(2000);
+    expect(host.open).toBe(false);
+  });
+
+  it('P4 two presses on one stay', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    await hover(anchorOf(host));
+    vi.advanceTimersByTime(100);
+    await click(anchorOf(host));
+    vi.advanceTimersByTime(100);
+    await click(anchorOf(host));
+    vi.advanceTimersByTime(2000);
+    expect(host.open).toBe(false);
+  });
+});
+
+describe('open surface', () => {
+  it('P5 the state comes on during a held touch', async () => {
+    const host = await createTooltip(
+      '<probe-surface style="display:inline-block">Page</probe-surface>',
+    );
+    const anchor = anchorOf(host) as ProbeSurface;
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(300);
+    anchor.states.add('open');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+    expect([host.open, dispatchTouchEnd(anchor)]).toEqual([false, false]);
+  });
+
+  it('P6 the state goes off during a held touch, and the touch is a long press', async () => {
+    const host = await createTooltip(
+      '<probe-surface style="display:inline-block">Page</probe-surface>',
+    );
+    const anchor = anchorOf(host) as ProbeSurface;
+    anchor.states.add('open');
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(300);
+    anchor.states.delete('open');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+    expect([host.open, dispatchTouchEnd(anchor)]).toEqual([true, true]);
+  });
+
+  it('P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape', async () => {
+    const host = await createRichTooltip({ anchor: SELECT });
+    await tabOnto(host);
+    await userEvent.keyboard('{Enter}');
+    await nextFrame();
+    await hover(option(host));
+    vi.advanceTimersByTime(HOVER_DELAY);
+    const hovered = [list(host), host.open];
+    await userEvent.keyboard('{Escape}');
+    expect([hovered, list(host)]).toEqual([[true, false], false]);
+  });
+
+  it('P8 the tooltip had shown before the press that opens the list', async () => {
+    const host = await createTooltip(SELECT);
+    await hover(anchorOf(host));
+    vi.advanceTimersByTime(HOVER_DELAY);
+    const before = host.open;
+    await click(anchorOf(host));
+    await hoverAway();
+    await hover(option(host));
+    vi.advanceTimersByTime(HOVER_DELAY);
+    expect([before, list(host), host.open]).toEqual([true, true, false]);
+  });
+
+  it('P9 the tooltip does not show by itself after the list has closed', async () => {
+    const host = await createTooltip(SELECT);
+    await click(anchorOf(host));
+    await hover(option(host));
+    vi.advanceTimersByTime(HOVER_DELAY);
+    await userEvent.keyboard('{Escape}');
+    await nextFrame();
+    const closed = !list(host);
+    vi.advanceTimersByTime(2000);
+    expect([closed, host.open]).toEqual([true, false]);
+  });
+});
+
+describe('FAB', () => {
+  it.each(['mx-fab', 'mx-link-fab'])('P10 %s: the states follow extended', async (tag) => {
+    const fab = document.createElement(tag);
+    document.body.append(fab);
+    const read = () =>
+      ['extended', 'expanded', 'open'].filter((s) => fab.matches(`:state(${s})`));
+    const seen: Array<readonly string[]> = [read()];
+    for (const value of ['open', 'closed', 'open', 'none']) {
+      fab.setAttribute('extended', value);
+      seen.push(read());
+    }
+    fab.setAttribute('extended', 'open');
+    fab.removeAttribute('extended');
+    seen.push(read());
+    expect(seen).toEqual([
+      [],
+      ['extended', 'expanded'],
+      ['extended'],
+      ['extended', 'expanded'],
+      [],
+      [],
+    ]);
+  });
+});

@@ -1,0 +1,38 @@
+import { files, run, err, say, ROOT, join, side, viteTraitsPlugin, readFile, readdir } from './harness.ts';
+import { createServer, build, preview } from 'vite';
+import { createRequire } from 'node:module';
+const require = createRequire('<worktree>/packages/material-x/package.json');
+const { chromium } = require('playwright');
+const CORE = '@ydinjs/core/traits/composition.js';
+const H = "import { bound, compose, trait, type Composed } from '" + CORE + "';\nimport { Nameable } from '@ydinjs/core/traits/nameable.js';\n";
+const T = './types/index.d.ts', J = './dist/index.js';
+const pkgTrait = "import { bound, trait } from '" + CORE + "';\nconst Bound = bound<object>();\n@trait\nexport class PA extends Bound {\n static make: string = 'pa';\n static n: number = 5;\n hello(): string { return 'hello'; }\n}\n";
+const APP: Record<string, string> = {
+  good: H + "import type { PA } from 'pkg';\nimport { PBase } from 'pbase';\nclass Base extends HTMLElement {}\nconst FooBase: Composed<typeof Base, [typeof Nameable, typeof PA]> = compose(Base);\nexport class Foo extends FooBase {\n static seen: unknown[] = [];\n static observedAttributes: readonly string[] = ['label'];\n declare static make: 'pa';\n declare hello: () => 'hello';\n attributeChangedCallback(n: string, _o: unknown, v: unknown) { Foo.seen.push([n, v]); }\n}\ncustomElements.define('x-foo', Foo);\nconst e = document.createElement('x-foo') as Foo; e.setAttribute('label', 'l'); e.name = 'n';\nconst Bound = bound<object>();\n@trait\nclass Named extends Bound {\n static readonly names: readonly string[] = ['named'];\n}\nconst BarBase: Composed<typeof PBase, [typeof Named]> = compose(PBase);\nclass Bar extends BarBase {}\n(globalThis as any).result = { make: Foo.make, n: (Foo as any).n, hello: e.hello(), oa: Foo.observedAttributes, seen: Foo.seen, names: Bar.names };\n",
+  getter: H + "class Base extends HTMLElement {}\nconst FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);\nexport class Foo extends FooBase {\n static get observedAttributes(): readonly string[] { return ['label']; }\n}\n(globalThis as any).result = Foo.observedAttributes;\n",
+  novalue: H + "class Base extends HTMLElement {}\nconst FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);\nexport class Foo extends FooBase {\n name!: 'a' | null;\n}\n(globalThis as any).result = Foo.observedAttributes;\n",
+};
+const browser = await chromium.launch();
+await files(ROOT, { 'package.json': '{"type":"module"}', 't/index.ts': pkgTrait });
+let built = '';
+await run('rolldown', join(ROOT, 't/index.ts'), join(ROOT, 't/out')); built = await readFile(join(ROOT, 't/out/index.js'), 'utf8');
+for (const [n, main] of Object.entries(APP)) {
+  const d = join(ROOT, n);
+  await files(d, { 'package.json': '{"type":"module"}', 'index.html': '<!doctype html><script type="module" src="/main.ts"></script>', 'main.ts': main,
+    'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { '.': { types: T, import: J } } }), 'node_modules/pkg/dist/index.js': built,
+    'node_modules/pkg/types/index.d.ts': "import type { Bound as B } from '" + CORE + "';\ndeclare const Bound: B<object>;\nexport declare class PA extends Bound { static make: string; static n: number; hello(): string; }\n",
+    'node_modules/pbase/package.json': JSON.stringify({ name: 'pbase', version: '1.0.0', type: 'module', exports: { '.': { types: T, import: J } } }), 'node_modules/pbase/dist/index.js': "const make = () => ['base'];\nexport class PBase { static names = make(); }\n", 'node_modules/pbase/types/index.d.ts': 'export declare class PBase { static readonly names: readonly string[]; }\n' });
+  const look = async (url: string, label: string) => {
+    const page = await browser.newPage(); const errors: string[] = []; page.on('pageerror', (e: any) => errors.push(e.message.split('\n')[0])); page.on('console', (m: any) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0].slice(0, 200)); });
+    await page.goto(url); await page.waitForTimeout(1500);
+    const overlay = await page.evaluate(() => (document.querySelector('vite-error-overlay')?.shadowRoot?.querySelector('.message')?.textContent ?? '').trim().slice(0, 300) + ' @ ' + (document.querySelector('vite-error-overlay')?.shadowRoot?.querySelector('.file')?.textContent ?? '').trim().split('/').at(-1)).catch(() => '');
+    say(side, label, n, '|', await page.evaluate(() => (globalThis as any).result ?? null), '| errors', errors, '| overlay', overlay); await page.close();
+  };
+  for (const exclude of [[], ['pkg', 'pbase']]) {
+    const s = await createServer({ configFile: false, root: d, cacheDir: join(d, '.cache' + exclude.length), logLevel: 'silent', plugins: [viteTraitsPlugin()], optimizeDeps: { exclude }, server: { port: 0, host: '127.0.0.1', fs: { strict: false }, watch: null } });
+    try { await s.listen(); const a = s.httpServer!.address() as any; await look('http://127.0.0.1:' + a.port + '/', 'DEV exclude=' + exclude.length); } catch (e) { say(side, 'DEV ERR', n, err(e)); } finally { await s.close(); }
+  }
+  try { await build({ configFile: false, root: d, logLevel: 'silent', plugins: [viteTraitsPlugin()], build: { outDir: join(d, 'dist-app') } }); const p = await preview({ configFile: false, root: d, build: { outDir: join(d, 'dist-app') }, preview: { port: 0, host: '127.0.0.1' }, logLevel: 'silent' }); const a = p.httpServer.address() as any; await look('http://127.0.0.1:' + a.port + '/', 'APP'); await p.close(); } catch (e) { say(side, 'APP ERR', n, err(e).split('\n')[0]!); }
+}
+await browser.close();
+process.exit(0);

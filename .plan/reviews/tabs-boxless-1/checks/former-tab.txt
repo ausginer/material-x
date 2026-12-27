@@ -1,0 +1,1713 @@
+Read 2026-12-23 at 1a92a4a6a, one engine at a time.
+probes/former-tab. NONE: the former tab left, or the set is not drawn. BOXED: the former tab has a box; left+width at 0, 60 and 175ms of the motion, then at its end.
+The number after "motion" is read after the end and says nothing. REDUCED: under reduced motion.
+
+## chromium, head
+NONE | tabs primary ltr scrollable | removed, same task | in place
+NONE | tabs primary ltr scrollable | removed, 3 frames | in place
+NONE | tabs primary ltr scrollable | display none, same task | in place
+NONE | tabs primary ltr scrollable | display none, 3 frames | in place
+NONE | tabs primary ltr scrollable | hidden attribute, same task | in place
+NONE | tabs primary ltr scrollable | slot that does not exist, same task | in place
+NONE | tabs primary ltr scrollable | moved into a display none element | in place
+NONE | tabs primary ltr scrollable | moved into a hidden set | in place
+NONE | tabs primary ltr scrollable | moved to another set, same task | in place
+NONE | tabs primary ltr scrollable | moved to another set, 3 frames | in place
+NONE | tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary ltr scrollable | set out of the document, selected, put back | in place
+NONE | tabs primary ltr scrollable | closed details, selected, opened | in place
+NONE | tabs primary ltr scrollable | closed details and former removed, opened | in place
+NONE | tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs primary ltr scrollable | until-found, selected, shown | in place
+NONE | tabs primary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary ltr scrollable | plain | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | plain, far | motion 0 381.3+43.4 289.5+40.6 233.2+38.9 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | former visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former opacity 0 | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former content-visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former hidden until-found | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former disabled by inert | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | another tab removed, same task | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former hidden and shown again before | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | the selection after an in-place one | motion 0 381.3+28.9 289.5+35.6 233.2+39.8 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 317.1+28.1 267.6+35.4 237.3+39.8 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | selected first, then former removed | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | selected first, then former hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former moved into a visible div, same task | motion 0 42.0+48.8 223.2+35.2 334.5+26.8 -> 317.1+28.1
+NONE | tabs primary ltr fixed | removed, same task | in place
+NONE | tabs primary ltr fixed | removed, 3 frames | in place
+NONE | tabs primary ltr fixed | display none, same task | in place
+NONE | tabs primary ltr fixed | display none, 3 frames | in place
+NONE | tabs primary ltr fixed | hidden attribute, same task | in place
+NONE | tabs primary ltr fixed | slot that does not exist, same task | in place
+NONE | tabs primary ltr fixed | moved into a display none element | in place
+NONE | tabs primary ltr fixed | moved into a hidden set | in place
+NONE | tabs primary ltr fixed | moved to another set, same task | in place
+NONE | tabs primary ltr fixed | moved to another set, 3 frames | in place
+NONE | tabs primary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs primary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary ltr fixed | set out of the document, selected, put back | in place
+NONE | tabs primary ltr fixed | closed details, selected, opened | in place
+NONE | tabs primary ltr fixed | closed details and former removed, opened | in place
+NONE | tabs primary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs primary ltr fixed | until-found, selected, shown | in place
+NONE | tabs primary ltr fixed | own motion held, former removed, selected again | in place
+NONE | tabs primary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary ltr fixed | plain | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | plain, far | motion 0 702.3+43.4 440.2+40.6 279.3+38.9 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | former visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former opacity 0 | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former content-visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former hidden until-found | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former disabled by inert | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | another tab removed, same task | motion 0 869.0+43.4 698.4+33.3 593.6+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | former hidden and shown again before | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | the selection after an in-place one | motion 0 776.2+28.9 465.5+35.6 274.6+39.8 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 374.6+35.4 291.4+39.8 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | selected first, then former removed | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | selected first, then former hidden | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | former moved into a visible div, same task | motion 0 42.0+48.8 416.1+35.2 645.8+26.8 -> 609.9+28.1
+NONE | tabs primary rtl scrollable | removed, same task | in place
+NONE | tabs primary rtl scrollable | removed, 3 frames | in place
+NONE | tabs primary rtl scrollable | display none, same task | in place
+NONE | tabs primary rtl scrollable | display none, 3 frames | in place
+NONE | tabs primary rtl scrollable | hidden attribute, same task | in place
+NONE | tabs primary rtl scrollable | slot that does not exist, same task | in place
+NONE | tabs primary rtl scrollable | moved into a display none element | in place
+NONE | tabs primary rtl scrollable | moved into a hidden set | in place
+NONE | tabs primary rtl scrollable | moved to another set, same task | in place
+NONE | tabs primary rtl scrollable | moved to another set, 3 frames | in place
+NONE | tabs primary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs primary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary rtl scrollable | set out of the document, selected, put back | in place
+NONE | tabs primary rtl scrollable | closed details, selected, opened | in place
+NONE | tabs primary rtl scrollable | closed details and former removed, opened | in place
+NONE | tabs primary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs primary rtl scrollable | until-found, selected, shown | in place
+NONE | tabs primary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | tabs primary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary rtl scrollable | plain | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | plain, far | motion 0 623.4+43.4 717.9+40.6 775.9+38.9 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | former visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former opacity 0 | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former content-visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former hidden until-found | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former disabled by inert | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | another tab removed, same task | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former hidden and shown again before | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | the selection after an in-place one | motion 0 637.8+28.9 722.8+35.6 775.0+39.8 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 702.7+28.1 745.0+35.4 770.9+39.8 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | selected first, then former removed | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | selected first, then former hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former moved into a visible div, same task | motion 0 42.0+48.8 477.2+35.2 744.5+26.8 -> 702.7+28.1
+NONE | tabs primary rtl fixed | removed, same task | in place
+NONE | tabs primary rtl fixed | removed, 3 frames | in place
+NONE | tabs primary rtl fixed | display none, same task | in place
+NONE | tabs primary rtl fixed | display none, 3 frames | in place
+NONE | tabs primary rtl fixed | hidden attribute, same task | in place
+NONE | tabs primary rtl fixed | slot that does not exist, same task | in place
+NONE | tabs primary rtl fixed | moved into a display none element | in place
+NONE | tabs primary rtl fixed | moved into a hidden set | in place
+NONE | tabs primary rtl fixed | moved to another set, same task | in place
+NONE | tabs primary rtl fixed | moved to another set, 3 frames | in place
+NONE | tabs primary rtl fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs primary rtl fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary rtl fixed | set out of the document, selected, put back | in place
+NONE | tabs primary rtl fixed | closed details, selected, opened | in place
+NONE | tabs primary rtl fixed | closed details and former removed, opened | in place
+NONE | tabs primary rtl fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs primary rtl fixed | until-found, selected, shown | in place
+NONE | tabs primary rtl fixed | own motion held, former removed, selected again | in place
+NONE | tabs primary rtl fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary rtl fixed | plain | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | plain, far | motion 0 302.3+43.4 567.2+40.6 729.8+38.9 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | former visibility hidden | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former opacity 0 | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former content-visibility hidden | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former hidden until-found | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former disabled by inert | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | another tab removed, same task | motion 0 135.7+43.4 316.3+33.3 427.3+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | former hidden and shown again before | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | the selection after an in-place one | motion 0 242.9+28.9 546.9+35.6 733.6+39.8 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 638.0+35.4 716.7+39.8 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | selected first, then former removed | motion 0 202.3+43.4 339.1+33.3 423.1+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | selected first, then former hidden | motion 0 202.3+43.4 339.1+33.3 423.1+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | former moved into a visible div, same task | motion 0 42.0+48.8 284.3+35.2 433.2+26.8 -> 409.9+28.1
+NONE | tabs secondary ltr scrollable | removed, same task | in place
+NONE | tabs secondary ltr scrollable | removed, 3 frames | in place
+NONE | tabs secondary ltr scrollable | display none, same task | in place
+NONE | tabs secondary ltr scrollable | display none, 3 frames | in place
+NONE | tabs secondary ltr scrollable | hidden attribute, same task | in place
+NONE | tabs secondary ltr scrollable | slot that does not exist, same task | in place
+NONE | tabs secondary ltr scrollable | moved into a display none element | in place
+NONE | tabs secondary ltr scrollable | moved into a hidden set | in place
+NONE | tabs secondary ltr scrollable | moved to another set, same task | in place
+NONE | tabs secondary ltr scrollable | moved to another set, 3 frames | in place
+NONE | tabs secondary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary ltr scrollable | set out of the document, selected, put back | in place
+NONE | tabs secondary ltr scrollable | closed details, selected, opened | in place
+NONE | tabs secondary ltr scrollable | closed details and former removed, opened | in place
+NONE | tabs secondary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary ltr scrollable | until-found, selected, shown | in place
+NONE | tabs secondary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | tabs secondary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary ltr scrollable | plain | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | plain, far | motion 0 363.3+79.4 271.5+76.6 215.2+74.9 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | former visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former opacity 0 | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former content-visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former hidden until-found | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former disabled by inert | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | another tab removed, same task | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former hidden and shown again before | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | the selection after an in-place one | motion 0 363.3+64.9 271.5+71.6 215.2+75.8 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 299.1+64.1 249.6+71.4 219.3+75.8 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | selected first, then former removed | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | selected first, then former hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former moved into a visible div, same task | motion 0 24.0+84.8 205.2+71.2 316.5+62.8 -> 299.1+64.1
+NONE | tabs secondary ltr fixed | removed, same task | in place
+NONE | tabs secondary ltr fixed | removed, 3 frames | in place
+NONE | tabs secondary ltr fixed | display none, same task | in place
+NONE | tabs secondary ltr fixed | display none, 3 frames | in place
+NONE | tabs secondary ltr fixed | hidden attribute, same task | in place
+NONE | tabs secondary ltr fixed | slot that does not exist, same task | in place
+NONE | tabs secondary ltr fixed | moved into a display none element | in place
+NONE | tabs secondary ltr fixed | moved into a hidden set | in place
+NONE | tabs secondary ltr fixed | moved to another set, same task | in place
+NONE | tabs secondary ltr fixed | moved to another set, 3 frames | in place
+NONE | tabs secondary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary ltr fixed | set out of the document, selected, put back | in place
+NONE | tabs secondary ltr fixed | closed details, selected, opened | in place
+NONE | tabs secondary ltr fixed | closed details and former removed, opened | in place
+NONE | tabs secondary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary ltr fixed | until-found, selected, shown | in place
+NONE | tabs secondary ltr fixed | own motion held, former removed, selected again | in place
+NONE | tabs secondary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary ltr fixed | plain | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | plain, far | motion 0 624.0+200.0 360.5+200.0 198.7+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | former visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former opacity 0 | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former content-visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former hidden until-found | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former disabled by inert | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | another tab removed, same task | motion 0 757.3+266.7 581.7+266.7 473.8+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | former hidden and shown again before | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | the selection after an in-place one | motion 0 690.7+200.0 383.3+200.0 194.5+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 292.3+200.0 211.4+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | selected first, then former removed | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | selected first, then former hidden | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | former moved into a visible div, same task | motion 0 24.0+84.8 331.4+204.6 520.1+278.2 -> 490.7+266.7
+NONE | tabs secondary rtl scrollable | removed, same task | in place
+NONE | tabs secondary rtl scrollable | removed, 3 frames | in place
+NONE | tabs secondary rtl scrollable | display none, same task | in place
+NONE | tabs secondary rtl scrollable | display none, 3 frames | in place
+NONE | tabs secondary rtl scrollable | hidden attribute, same task | in place
+NONE | tabs secondary rtl scrollable | slot that does not exist, same task | in place
+NONE | tabs secondary rtl scrollable | moved into a display none element | in place
+NONE | tabs secondary rtl scrollable | moved into a hidden set | in place
+NONE | tabs secondary rtl scrollable | moved to another set, same task | in place
+NONE | tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+NONE | tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+NONE | tabs secondary rtl scrollable | closed details, selected, opened | in place
+NONE | tabs secondary rtl scrollable | closed details and former removed, opened | in place
+NONE | tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary rtl scrollable | until-found, selected, shown | in place
+NONE | tabs secondary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary rtl scrollable | plain | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | plain, far | motion 0 605.4+79.4 699.9+76.6 757.9+74.9 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | former visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former opacity 0 | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former content-visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former hidden until-found | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former disabled by inert | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | another tab removed, same task | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former hidden and shown again before | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | the selection after an in-place one | motion 0 619.8+64.9 704.8+71.6 757.0+75.8 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 684.7+64.1 727.0+71.4 752.9+75.8 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | selected first, then former removed | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | selected first, then former hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former moved into a visible div, same task | motion 0 24.0+84.8 459.2+71.2 726.5+62.8 -> 684.7+64.1
+NONE | tabs secondary rtl fixed | removed, same task | in place
+NONE | tabs secondary rtl fixed | removed, 3 frames | in place
+NONE | tabs secondary rtl fixed | display none, same task | in place
+NONE | tabs secondary rtl fixed | display none, 3 frames | in place
+NONE | tabs secondary rtl fixed | hidden attribute, same task | in place
+NONE | tabs secondary rtl fixed | slot that does not exist, same task | in place
+NONE | tabs secondary rtl fixed | moved into a display none element | in place
+NONE | tabs secondary rtl fixed | moved into a hidden set | in place
+NONE | tabs secondary rtl fixed | moved to another set, same task | in place
+NONE | tabs secondary rtl fixed | moved to another set, 3 frames | in place
+NONE | tabs secondary rtl fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary rtl fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary rtl fixed | set out of the document, selected, put back | in place
+NONE | tabs secondary rtl fixed | closed details, selected, opened | in place
+NONE | tabs secondary rtl fixed | closed details and former removed, opened | in place
+NONE | tabs secondary rtl fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary rtl fixed | until-found, selected, shown | in place
+NONE | tabs secondary rtl fixed | own motion held, former removed, selected again | in place
+NONE | tabs secondary rtl fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary rtl fixed | plain | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | plain, far | motion 0 224.0+200.0 487.5+200.0 649.3+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | former visibility hidden | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former opacity 0 | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former content-visibility hidden | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former hidden until-found | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former disabled by inert | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | another tab removed, same task | motion 0 24.0+266.7 199.6+266.7 307.5+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | former hidden and shown again before | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | the selection after an in-place one | motion 0 157.3+200.0 464.7+200.0 653.5+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 555.7+200.0 636.6+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | selected first, then former removed | motion 0 90.7+266.7 222.4+266.7 303.3+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | selected first, then former hidden | motion 0 90.7+266.7 222.4+266.7 303.3+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | former moved into a visible div, same task | motion 0 24.0+84.8 199.6+204.6 307.5+278.2 -> 290.7+266.7
+NONE | link-tabs primary ltr scrollable | removed, same task | in place
+NONE | link-tabs primary ltr scrollable | removed, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | display none, same task | in place
+NONE | link-tabs primary ltr scrollable | display none, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | hidden attribute, same task | in place
+NONE | link-tabs primary ltr scrollable | slot that does not exist, same task | in place
+NONE | link-tabs primary ltr scrollable | moved into a display none element | in place
+NONE | link-tabs primary ltr scrollable | moved into a hidden set | in place
+NONE | link-tabs primary ltr scrollable | moved to another set, same task | in place
+NONE | link-tabs primary ltr scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary ltr scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs primary ltr scrollable | closed details, selected, opened | in place
+NONE | link-tabs primary ltr scrollable | closed details and former removed, opened | in place
+NONE | link-tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary ltr scrollable | until-found, selected, shown | in place
+NONE | link-tabs primary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary ltr scrollable | plain | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | plain, far | motion 0 381.3+43.4 289.5+40.6 233.2+38.9 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | former visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former opacity 0 | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former content-visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former hidden until-found | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former disabled by inert | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | another tab removed, same task | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former hidden and shown again before | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | the selection after an in-place one | motion 0 381.3+28.9 289.5+35.6 233.2+39.8 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 317.1+28.1 267.6+35.4 237.3+39.8 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | selected first, then former removed | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | selected first, then former hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former moved into a visible div, same task | motion 0 615.6+48.8 419.0+35.2 298.3+26.8 -> 317.1+28.1
+NONE | link-tabs primary ltr fixed | removed, same task | in place
+NONE | link-tabs primary ltr fixed | removed, 3 frames | in place
+NONE | link-tabs primary ltr fixed | display none, same task | in place
+NONE | link-tabs primary ltr fixed | display none, 3 frames | in place
+NONE | link-tabs primary ltr fixed | hidden attribute, same task | in place
+NONE | link-tabs primary ltr fixed | slot that does not exist, same task | in place
+NONE | link-tabs primary ltr fixed | moved into a display none element | in place
+NONE | link-tabs primary ltr fixed | moved into a hidden set | in place
+NONE | link-tabs primary ltr fixed | moved to another set, same task | in place
+NONE | link-tabs primary ltr fixed | moved to another set, 3 frames | in place
+NONE | link-tabs primary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary ltr fixed | set out of the document, selected, put back | in place
+NONE | link-tabs primary ltr fixed | closed details, selected, opened | in place
+NONE | link-tabs primary ltr fixed | closed details and former removed, opened | in place
+NONE | link-tabs primary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary ltr fixed | until-found, selected, shown | in place
+NONE | link-tabs primary ltr fixed | own motion held, former removed, selected again | in place
+NONE | link-tabs primary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary ltr fixed | plain | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | plain, far | motion 0 702.3+43.4 440.2+40.6 279.3+38.9 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | former visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former opacity 0 | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former content-visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former hidden until-found | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former disabled by inert | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | another tab removed, same task | motion 0 869.0+43.4 698.4+33.3 593.6+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | former hidden and shown again before | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | the selection after an in-place one | motion 0 776.2+28.9 465.5+35.6 274.6+39.8 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 374.6+35.4 291.4+39.8 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | selected first, then former removed | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | selected first, then former hidden | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | former moved into a visible div, same task | motion 0 615.6+48.8 611.9+35.2 609.6+26.8 -> 609.9+28.1
+NONE | link-tabs primary rtl scrollable | removed, same task | in place
+NONE | link-tabs primary rtl scrollable | removed, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | display none, same task | in place
+NONE | link-tabs primary rtl scrollable | display none, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | hidden attribute, same task | in place
+NONE | link-tabs primary rtl scrollable | slot that does not exist, same task | in place
+NONE | link-tabs primary rtl scrollable | moved into a display none element | in place
+NONE | link-tabs primary rtl scrollable | moved into a hidden set | in place
+NONE | link-tabs primary rtl scrollable | moved to another set, same task | in place
+NONE | link-tabs primary rtl scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary rtl scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs primary rtl scrollable | closed details, selected, opened | in place
+NONE | link-tabs primary rtl scrollable | closed details and former removed, opened | in place
+NONE | link-tabs primary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary rtl scrollable | until-found, selected, shown | in place
+NONE | link-tabs primary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs primary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary rtl scrollable | plain | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | plain, far | motion 0 623.4+43.4 717.9+40.6 775.9+38.9 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | former visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former opacity 0 | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former content-visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former hidden until-found | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former disabled by inert | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | another tab removed, same task | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former hidden and shown again before | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | the selection after an in-place one | motion 0 637.8+28.9 722.8+35.6 775.0+39.8 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 702.7+28.1 745.0+35.4 770.9+39.8 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | selected first, then former removed | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | selected first, then former hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former moved into a visible div, same task | motion 0 615.6+48.8 673.0+35.2 708.2+26.8 -> 702.7+28.1
+NONE | link-tabs secondary ltr scrollable | removed, same task | in place
+NONE | link-tabs secondary ltr scrollable | removed, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | display none, same task | in place
+NONE | link-tabs secondary ltr scrollable | display none, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | hidden attribute, same task | in place
+NONE | link-tabs secondary ltr scrollable | slot that does not exist, same task | in place
+NONE | link-tabs secondary ltr scrollable | moved into a display none element | in place
+NONE | link-tabs secondary ltr scrollable | moved into a hidden set | in place
+NONE | link-tabs secondary ltr scrollable | moved to another set, same task | in place
+NONE | link-tabs secondary ltr scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary ltr scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs secondary ltr scrollable | closed details, selected, opened | in place
+NONE | link-tabs secondary ltr scrollable | closed details and former removed, opened | in place
+NONE | link-tabs secondary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary ltr scrollable | until-found, selected, shown | in place
+NONE | link-tabs secondary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary ltr scrollable | plain | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | plain, far | motion 0 363.3+79.4 271.5+76.6 215.2+74.9 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | former visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former opacity 0 | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former content-visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former hidden until-found | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former disabled by inert | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | another tab removed, same task | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former hidden and shown again before | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | the selection after an in-place one | motion 0 363.3+64.9 271.5+71.6 215.2+75.8 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 299.1+64.1 249.6+71.4 219.3+75.8 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | selected first, then former removed | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | selected first, then former hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former moved into a visible div, same task | motion 0 24.0+1232.0 205.2+462.8 306.9+9.7 -> 299.1+64.1
+NONE | link-tabs secondary ltr fixed | removed, same task | in place
+NONE | link-tabs secondary ltr fixed | removed, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | display none, same task | in place
+NONE | link-tabs secondary ltr fixed | display none, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | hidden attribute, same task | in place
+NONE | link-tabs secondary ltr fixed | slot that does not exist, same task | in place
+NONE | link-tabs secondary ltr fixed | moved into a display none element | in place
+NONE | link-tabs secondary ltr fixed | moved into a hidden set | in place
+NONE | link-tabs secondary ltr fixed | moved to another set, same task | in place
+NONE | link-tabs secondary ltr fixed | moved to another set, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary ltr fixed | set out of the document, selected, put back | in place
+NONE | link-tabs secondary ltr fixed | closed details, selected, opened | in place
+NONE | link-tabs secondary ltr fixed | closed details and former removed, opened | in place
+NONE | link-tabs secondary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary ltr fixed | until-found, selected, shown | in place
+NONE | link-tabs secondary ltr fixed | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary ltr fixed | plain | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | plain, far | motion 0 624.0+200.0 360.5+200.0 198.7+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | former visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former opacity 0 | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former content-visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former hidden until-found | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former disabled by inert | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | another tab removed, same task | motion 0 757.3+266.7 581.7+266.7 473.8+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | former hidden and shown again before | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | the selection after an in-place one | motion 0 690.7+200.0 383.3+200.0 194.5+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 292.3+200.0 211.4+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | selected first, then former removed | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | selected first, then former hidden | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | former moved into a visible div, same task | motion 0 24.0+1232.0 331.4+596.2 520.1+205.7 -> 490.7+266.7
+NONE | link-tabs secondary rtl scrollable | removed, same task | in place
+NONE | link-tabs secondary rtl scrollable | removed, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | display none, same task | in place
+NONE | link-tabs secondary rtl scrollable | display none, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | hidden attribute, same task | in place
+NONE | link-tabs secondary rtl scrollable | slot that does not exist, same task | in place
+NONE | link-tabs secondary rtl scrollable | moved into a display none element | in place
+NONE | link-tabs secondary rtl scrollable | moved into a hidden set | in place
+NONE | link-tabs secondary rtl scrollable | moved to another set, same task | in place
+NONE | link-tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs secondary rtl scrollable | closed details, selected, opened | in place
+NONE | link-tabs secondary rtl scrollable | closed details and former removed, opened | in place
+NONE | link-tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary rtl scrollable | until-found, selected, shown | in place
+NONE | link-tabs secondary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary rtl scrollable | plain | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | plain, far | motion 0 605.4+79.4 699.9+76.6 757.9+74.9 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | former visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former opacity 0 | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former content-visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former hidden until-found | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former disabled by inert | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | another tab removed, same task | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former hidden and shown again before | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | the selection after an in-place one | motion 0 619.8+64.9 704.8+71.6 757.0+75.8 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 684.7+64.1 727.0+71.4 752.9+75.8 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | selected first, then former removed | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | selected first, then former hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former moved into a visible div, same task | motion 0 24.0+1232.0 459.2+462.8 716.8+9.7 -> 684.7+64.1
+REDUCED | tabs | removed, same task | in place
+REDUCED | tabs | removed, 3 frames | in place
+REDUCED | tabs | display none, same task | in place
+REDUCED | tabs | display none, 3 frames | in place
+REDUCED | tabs | hidden attribute, same task | in place
+REDUCED | tabs | slot that does not exist, same task | in place
+REDUCED | tabs | moved into a display none element | in place
+REDUCED | tabs | moved into a hidden set | in place
+REDUCED | tabs | moved to another set, same task | in place
+REDUCED | tabs | moved to another set, 3 frames | in place
+REDUCED | tabs | set hidden, selected, shown in the same task | in place
+REDUCED | tabs | set hidden, selected, shown 3 frames later | in place
+REDUCED | tabs | set out of the document, selected, put back | in place
+REDUCED | tabs | closed details, selected, opened | in place
+REDUCED | tabs | closed details and former removed, opened | in place
+REDUCED | tabs | content-visibility hidden, selected, shown | in place
+REDUCED | tabs | until-found, selected, shown | in place
+REDUCED | tabs | own motion held, former removed, selected again | n/a, nothing to hold
+REDUCED | tabs | own motion running 5 frames, former hidden, selected again | in place
+REDUCED | tabs | plain | in place
+REDUCED | tabs | plain, far | in place
+REDUCED | tabs | former visibility hidden | in place
+REDUCED | tabs | former opacity 0 | in place
+REDUCED | tabs | former content-visibility hidden | in place
+REDUCED | tabs | former hidden until-found | in place
+REDUCED | tabs | former disabled by inert | in place
+REDUCED | tabs | another tab removed, same task | in place
+REDUCED | tabs | former hidden and shown again before | in place
+REDUCED | tabs | the selection after an in-place one | in place
+REDUCED | tabs | selected in a hidden set, shown, next selected | in place
+REDUCED | tabs | selected first, then former removed | in place
+REDUCED | tabs | selected first, then former hidden | in place
+REDUCED | tabs | former moved into a visible div, same task | in place
+REDUCED | link-tabs | removed, same task | in place
+REDUCED | link-tabs | removed, 3 frames | in place
+REDUCED | link-tabs | display none, same task | in place
+REDUCED | link-tabs | display none, 3 frames | in place
+REDUCED | link-tabs | hidden attribute, same task | in place
+REDUCED | link-tabs | slot that does not exist, same task | in place
+REDUCED | link-tabs | moved into a display none element | in place
+REDUCED | link-tabs | moved into a hidden set | in place
+REDUCED | link-tabs | moved to another set, same task | in place
+REDUCED | link-tabs | moved to another set, 3 frames | in place
+REDUCED | link-tabs | set hidden, selected, shown in the same task | in place
+REDUCED | link-tabs | set hidden, selected, shown 3 frames later | in place
+REDUCED | link-tabs | set out of the document, selected, put back | in place
+REDUCED | link-tabs | closed details, selected, opened | in place
+REDUCED | link-tabs | closed details and former removed, opened | in place
+REDUCED | link-tabs | content-visibility hidden, selected, shown | in place
+REDUCED | link-tabs | until-found, selected, shown | in place
+REDUCED | link-tabs | own motion held, former removed, selected again | n/a, nothing to hold
+REDUCED | link-tabs | own motion running 5 frames, former hidden, selected again | in place
+REDUCED | link-tabs | plain | in place
+REDUCED | link-tabs | plain, far | in place
+REDUCED | link-tabs | former visibility hidden | in place
+REDUCED | link-tabs | former opacity 0 | in place
+REDUCED | link-tabs | former content-visibility hidden | in place
+REDUCED | link-tabs | former hidden until-found | in place
+REDUCED | link-tabs | former disabled by inert | in place
+REDUCED | link-tabs | another tab removed, same task | in place
+REDUCED | link-tabs | former hidden and shown again before | in place
+REDUCED | link-tabs | the selection after an in-place one | in place
+REDUCED | link-tabs | selected in a hidden set, shown, next selected | in place
+REDUCED | link-tabs | selected first, then former removed | in place
+REDUCED | link-tabs | selected first, then former hidden | in place
+REDUCED | link-tabs | former moved into a visible div, same task | in place
+
+## chromium, without the check: NONE in two combinations. BOXED equals the head in 196 of 196.
+tabs primary ltr scrollable | removed, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | removed, 3 frames | in place
+tabs primary ltr scrollable | display none, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | display none, 3 frames | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | hidden attribute, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | slot that does not exist, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | moved into a display none element | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | moved into a hidden set | in place
+tabs primary ltr scrollable | moved to another set, same task | in place
+tabs primary ltr scrollable | moved to another set, 3 frames | in place
+tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+tabs primary ltr scrollable | set out of the document, selected, put back | in place
+tabs primary ltr scrollable | closed details, selected, opened | in place
+tabs primary ltr scrollable | closed details and former removed, opened | in place
+tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+tabs primary ltr scrollable | until-found, selected, shown | in place
+tabs primary ltr scrollable | own motion held, former removed, selected again | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | MOVES 22 frames, first -317.1/-28.1 anim 1
+link-tabs secondary rtl scrollable | removed, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | removed, 3 frames | in place
+link-tabs secondary rtl scrollable | display none, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | display none, 3 frames | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | hidden attribute, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | slot that does not exist, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | moved into a display none element | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | moved into a hidden set | in place
+link-tabs secondary rtl scrollable | moved to another set, same task | in place
+link-tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+link-tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+link-tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+link-tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+link-tabs secondary rtl scrollable | closed details, selected, opened | in place
+link-tabs secondary rtl scrollable | closed details and former removed, opened | in place
+link-tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+link-tabs secondary rtl scrollable | until-found, selected, shown | in place
+link-tabs secondary rtl scrollable | own motion held, former removed, selected again | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | MOVES 21 frames, first -684.7/-64.1 anim 1
+
+## firefox, head
+NONE | tabs primary ltr scrollable | removed, same task | in place
+NONE | tabs primary ltr scrollable | removed, 3 frames | in place
+NONE | tabs primary ltr scrollable | display none, same task | in place
+NONE | tabs primary ltr scrollable | display none, 3 frames | in place
+NONE | tabs primary ltr scrollable | hidden attribute, same task | in place
+NONE | tabs primary ltr scrollable | slot that does not exist, same task | in place
+NONE | tabs primary ltr scrollable | moved into a display none element | in place
+NONE | tabs primary ltr scrollable | moved into a hidden set | in place
+NONE | tabs primary ltr scrollable | moved to another set, same task | in place
+NONE | tabs primary ltr scrollable | moved to another set, 3 frames | in place
+NONE | tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary ltr scrollable | set out of the document, selected, put back | in place
+NONE | tabs primary ltr scrollable | closed details, selected, opened | in place
+NONE | tabs primary ltr scrollable | closed details and former removed, opened | in place
+NONE | tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs primary ltr scrollable | until-found, selected, shown | in place
+NONE | tabs primary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary ltr scrollable | plain | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | plain, far | motion 0 381.3+43.4 289.5+40.6 233.2+38.9 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | former visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former opacity 0 | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former content-visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former hidden until-found | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former disabled by inert | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | another tab removed, same task | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former hidden and shown again before | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | the selection after an in-place one | motion 0 381.3+28.9 289.5+35.6 233.2+39.8 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 317.1+28.1 267.6+35.4 237.3+39.8 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | selected first, then former removed | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | selected first, then former hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former moved into a visible div, same task | motion 0 42.0+48.8 223.2+35.2 334.5+26.8 -> 317.1+28.1
+NONE | tabs primary ltr fixed | removed, same task | in place
+NONE | tabs primary ltr fixed | removed, 3 frames | in place
+NONE | tabs primary ltr fixed | display none, same task | in place
+NONE | tabs primary ltr fixed | display none, 3 frames | in place
+NONE | tabs primary ltr fixed | hidden attribute, same task | in place
+NONE | tabs primary ltr fixed | slot that does not exist, same task | in place
+NONE | tabs primary ltr fixed | moved into a display none element | in place
+NONE | tabs primary ltr fixed | moved into a hidden set | in place
+NONE | tabs primary ltr fixed | moved to another set, same task | in place
+NONE | tabs primary ltr fixed | moved to another set, 3 frames | in place
+NONE | tabs primary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs primary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary ltr fixed | set out of the document, selected, put back | in place
+NONE | tabs primary ltr fixed | closed details, selected, opened | in place
+NONE | tabs primary ltr fixed | closed details and former removed, opened | in place
+NONE | tabs primary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs primary ltr fixed | until-found, selected, shown | in place
+NONE | tabs primary ltr fixed | own motion held, former removed, selected again | in place
+NONE | tabs primary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary ltr fixed | plain | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | plain, far | motion 0 702.3+43.4 440.3+40.6 279.3+38.9 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | former visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former opacity 0 | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former content-visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former hidden until-found | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former disabled by inert | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | another tab removed, same task | motion 0 869.0+43.3 698.4+33.3 593.6+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | former hidden and shown again before | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | the selection after an in-place one | motion 0 776.2+28.9 465.5+35.7 274.6+39.8 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 374.6+35.4 291.5+39.8 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | selected first, then former removed | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | selected first, then former hidden | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | former moved into a visible div, same task | motion 0 42.0+48.8 416.1+35.2 645.8+26.8 -> 609.9+28.1
+NONE | tabs primary rtl scrollable | removed, same task | in place
+NONE | tabs primary rtl scrollable | removed, 3 frames | in place
+NONE | tabs primary rtl scrollable | display none, same task | in place
+NONE | tabs primary rtl scrollable | display none, 3 frames | in place
+NONE | tabs primary rtl scrollable | hidden attribute, same task | in place
+NONE | tabs primary rtl scrollable | slot that does not exist, same task | in place
+NONE | tabs primary rtl scrollable | moved into a display none element | in place
+NONE | tabs primary rtl scrollable | moved into a hidden set | in place
+NONE | tabs primary rtl scrollable | moved to another set, same task | in place
+NONE | tabs primary rtl scrollable | moved to another set, 3 frames | in place
+NONE | tabs primary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs primary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary rtl scrollable | set out of the document, selected, put back | in place
+NONE | tabs primary rtl scrollable | closed details, selected, opened | in place
+NONE | tabs primary rtl scrollable | closed details and former removed, opened | in place
+NONE | tabs primary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs primary rtl scrollable | until-found, selected, shown | in place
+NONE | tabs primary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | tabs primary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary rtl scrollable | plain | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | plain, far | motion 0 623.4+43.4 717.9+40.6 775.9+38.9 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | former visibility hidden | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former opacity 0 | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former content-visibility hidden | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former hidden until-found | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former disabled by inert | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | another tab removed, same task | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former hidden and shown again before | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | the selection after an in-place one | motion 0 637.8+28.9 722.8+35.6 775.0+39.8 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 702.7+28.1 745.0+35.4 770.9+39.8 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | selected first, then former removed | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | selected first, then former hidden | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former moved into a visible div, same task | motion 0 42.0+48.8 477.2+35.2 744.5+26.8 -> 702.7+28.1
+NONE | tabs primary rtl fixed | removed, same task | in place
+NONE | tabs primary rtl fixed | removed, 3 frames | in place
+NONE | tabs primary rtl fixed | display none, same task | in place
+NONE | tabs primary rtl fixed | display none, 3 frames | in place
+NONE | tabs primary rtl fixed | hidden attribute, same task | in place
+NONE | tabs primary rtl fixed | slot that does not exist, same task | in place
+NONE | tabs primary rtl fixed | moved into a display none element | in place
+NONE | tabs primary rtl fixed | moved into a hidden set | in place
+NONE | tabs primary rtl fixed | moved to another set, same task | in place
+NONE | tabs primary rtl fixed | moved to another set, 3 frames | in place
+NONE | tabs primary rtl fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs primary rtl fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary rtl fixed | set out of the document, selected, put back | in place
+NONE | tabs primary rtl fixed | closed details, selected, opened | in place
+NONE | tabs primary rtl fixed | closed details and former removed, opened | in place
+NONE | tabs primary rtl fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs primary rtl fixed | until-found, selected, shown | in place
+NONE | tabs primary rtl fixed | own motion held, former removed, selected again | in place
+NONE | tabs primary rtl fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary rtl fixed | plain | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | plain, far | motion 0 302.3+43.4 567.2+40.6 729.8+38.9 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | former visibility hidden | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former opacity 0 | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former content-visibility hidden | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former hidden until-found | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former disabled by inert | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | another tab removed, same task | motion 0 135.7+43.3 316.3+33.3 427.3+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | former hidden and shown again before | motion 0 302.3+43.4 439.1+33.3 523.0+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | the selection after an in-place one | motion 0 242.9+28.9 546.9+35.7 733.6+39.8 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 638.0+35.4 716.7+39.8 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | selected first, then former removed | motion 0 202.3+43.4 339.1+33.3 423.0+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | selected first, then former hidden | motion 0 202.3+43.4 339.1+33.3 423.0+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | former moved into a visible div, same task | motion 0 42.0+48.8 284.3+35.2 433.2+26.8 -> 409.9+28.1
+NONE | tabs secondary ltr scrollable | removed, same task | in place
+NONE | tabs secondary ltr scrollable | removed, 3 frames | in place
+NONE | tabs secondary ltr scrollable | display none, same task | in place
+NONE | tabs secondary ltr scrollable | display none, 3 frames | in place
+NONE | tabs secondary ltr scrollable | hidden attribute, same task | in place
+NONE | tabs secondary ltr scrollable | slot that does not exist, same task | in place
+NONE | tabs secondary ltr scrollable | moved into a display none element | in place
+NONE | tabs secondary ltr scrollable | moved into a hidden set | in place
+NONE | tabs secondary ltr scrollable | moved to another set, same task | in place
+NONE | tabs secondary ltr scrollable | moved to another set, 3 frames | in place
+NONE | tabs secondary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary ltr scrollable | set out of the document, selected, put back | in place
+NONE | tabs secondary ltr scrollable | closed details, selected, opened | in place
+NONE | tabs secondary ltr scrollable | closed details and former removed, opened | in place
+NONE | tabs secondary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary ltr scrollable | until-found, selected, shown | in place
+NONE | tabs secondary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | tabs secondary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary ltr scrollable | plain | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | plain, far | motion 0 363.3+79.4 271.5+76.6 215.2+74.9 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | former visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former opacity 0 | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former content-visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former hidden until-found | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former disabled by inert | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | another tab removed, same task | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former hidden and shown again before | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | the selection after an in-place one | motion 0 363.3+64.9 271.5+71.6 215.2+75.8 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 299.1+64.1 249.6+71.4 219.3+75.8 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | selected first, then former removed | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | selected first, then former hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former moved into a visible div, same task | motion 0 24.0+84.8 205.2+71.2 316.5+62.8 -> 299.1+64.1
+NONE | tabs secondary ltr fixed | removed, same task | in place
+NONE | tabs secondary ltr fixed | removed, 3 frames | in place
+NONE | tabs secondary ltr fixed | display none, same task | in place
+NONE | tabs secondary ltr fixed | display none, 3 frames | in place
+NONE | tabs secondary ltr fixed | hidden attribute, same task | in place
+NONE | tabs secondary ltr fixed | slot that does not exist, same task | in place
+NONE | tabs secondary ltr fixed | moved into a display none element | in place
+NONE | tabs secondary ltr fixed | moved into a hidden set | in place
+NONE | tabs secondary ltr fixed | moved to another set, same task | in place
+NONE | tabs secondary ltr fixed | moved to another set, 3 frames | in place
+NONE | tabs secondary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary ltr fixed | set out of the document, selected, put back | in place
+NONE | tabs secondary ltr fixed | closed details, selected, opened | in place
+NONE | tabs secondary ltr fixed | closed details and former removed, opened | in place
+NONE | tabs secondary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary ltr fixed | until-found, selected, shown | in place
+NONE | tabs secondary ltr fixed | own motion held, former removed, selected again | in place
+NONE | tabs secondary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary ltr fixed | plain | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | plain, far | motion 0 624.0+200.0 360.5+200.0 198.7+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | former visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former opacity 0 | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former content-visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former hidden until-found | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former disabled by inert | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | another tab removed, same task | motion 0 757.3+266.7 581.7+266.7 473.8+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | former hidden and shown again before | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | the selection after an in-place one | motion 0 690.7+200.0 383.3+200.0 194.5+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 292.3+200.0 211.4+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | selected first, then former removed | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | selected first, then former hidden | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | former moved into a visible div, same task | motion 0 24.0+84.8 331.4+204.6 520.2+278.2 -> 490.7+266.7
+NONE | tabs secondary rtl scrollable | removed, same task | in place
+NONE | tabs secondary rtl scrollable | removed, 3 frames | in place
+NONE | tabs secondary rtl scrollable | display none, same task | in place
+NONE | tabs secondary rtl scrollable | display none, 3 frames | in place
+NONE | tabs secondary rtl scrollable | hidden attribute, same task | in place
+NONE | tabs secondary rtl scrollable | slot that does not exist, same task | in place
+NONE | tabs secondary rtl scrollable | moved into a display none element | in place
+NONE | tabs secondary rtl scrollable | moved into a hidden set | in place
+NONE | tabs secondary rtl scrollable | moved to another set, same task | in place
+NONE | tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+NONE | tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+NONE | tabs secondary rtl scrollable | closed details, selected, opened | in place
+NONE | tabs secondary rtl scrollable | closed details and former removed, opened | in place
+NONE | tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary rtl scrollable | until-found, selected, shown | in place
+NONE | tabs secondary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary rtl scrollable | plain | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | plain, far | motion 0 605.4+79.4 699.9+76.6 757.9+74.9 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | former visibility hidden | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former opacity 0 | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former content-visibility hidden | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former hidden until-found | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former disabled by inert | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | another tab removed, same task | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former hidden and shown again before | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | the selection after an in-place one | motion 0 619.8+64.9 704.8+71.6 757.0+75.8 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 684.7+64.1 727.0+71.4 752.9+75.8 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | selected first, then former removed | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | selected first, then former hidden | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former moved into a visible div, same task | motion 0 24.0+84.8 459.2+71.2 726.5+62.8 -> 684.7+64.1
+NONE | tabs secondary rtl fixed | removed, same task | in place
+NONE | tabs secondary rtl fixed | removed, 3 frames | in place
+NONE | tabs secondary rtl fixed | display none, same task | in place
+NONE | tabs secondary rtl fixed | display none, 3 frames | in place
+NONE | tabs secondary rtl fixed | hidden attribute, same task | in place
+NONE | tabs secondary rtl fixed | slot that does not exist, same task | in place
+NONE | tabs secondary rtl fixed | moved into a display none element | in place
+NONE | tabs secondary rtl fixed | moved into a hidden set | in place
+NONE | tabs secondary rtl fixed | moved to another set, same task | in place
+NONE | tabs secondary rtl fixed | moved to another set, 3 frames | in place
+NONE | tabs secondary rtl fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary rtl fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary rtl fixed | set out of the document, selected, put back | in place
+NONE | tabs secondary rtl fixed | closed details, selected, opened | in place
+NONE | tabs secondary rtl fixed | closed details and former removed, opened | in place
+NONE | tabs secondary rtl fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary rtl fixed | until-found, selected, shown | in place
+NONE | tabs secondary rtl fixed | own motion held, former removed, selected again | in place
+NONE | tabs secondary rtl fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary rtl fixed | plain | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | plain, far | motion 0 224.0+200.0 487.5+200.0 649.3+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | former visibility hidden | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former opacity 0 | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former content-visibility hidden | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former hidden until-found | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former disabled by inert | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | another tab removed, same task | motion 0 24.0+266.7 199.6+266.7 307.5+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | former hidden and shown again before | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | the selection after an in-place one | motion 0 157.3+200.0 464.7+200.0 653.5+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 555.7+200.0 636.6+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | selected first, then former removed | motion 0 90.7+266.7 222.4+266.7 303.3+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | selected first, then former hidden | motion 0 90.7+266.7 222.4+266.7 303.3+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | former moved into a visible div, same task | motion 0 24.0+84.8 199.6+204.6 307.5+278.2 -> 290.7+266.7
+NONE | link-tabs primary ltr scrollable | removed, same task | in place
+NONE | link-tabs primary ltr scrollable | removed, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | display none, same task | in place
+NONE | link-tabs primary ltr scrollable | display none, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | hidden attribute, same task | in place
+NONE | link-tabs primary ltr scrollable | slot that does not exist, same task | in place
+NONE | link-tabs primary ltr scrollable | moved into a display none element | in place
+NONE | link-tabs primary ltr scrollable | moved into a hidden set | in place
+NONE | link-tabs primary ltr scrollable | moved to another set, same task | in place
+NONE | link-tabs primary ltr scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary ltr scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs primary ltr scrollable | closed details, selected, opened | in place
+NONE | link-tabs primary ltr scrollable | closed details and former removed, opened | in place
+NONE | link-tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary ltr scrollable | until-found, selected, shown | in place
+NONE | link-tabs primary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary ltr scrollable | plain | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | plain, far | motion 0 381.3+43.4 289.5+40.6 233.2+38.9 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | former visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former opacity 0 | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former content-visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former hidden until-found | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former disabled by inert | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | another tab removed, same task | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former hidden and shown again before | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | the selection after an in-place one | motion 0 381.3+28.9 289.5+35.6 233.2+39.8 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 317.1+28.1 267.6+35.4 237.3+39.8 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | selected first, then former removed | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | selected first, then former hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former moved into a visible div, same task | motion 0 615.6+48.8 419.0+35.2 298.3+26.8 -> 317.1+28.1
+NONE | link-tabs primary ltr fixed | removed, same task | in place
+NONE | link-tabs primary ltr fixed | removed, 3 frames | in place
+NONE | link-tabs primary ltr fixed | display none, same task | in place
+NONE | link-tabs primary ltr fixed | display none, 3 frames | in place
+NONE | link-tabs primary ltr fixed | hidden attribute, same task | in place
+NONE | link-tabs primary ltr fixed | slot that does not exist, same task | in place
+NONE | link-tabs primary ltr fixed | moved into a display none element | in place
+NONE | link-tabs primary ltr fixed | moved into a hidden set | in place
+NONE | link-tabs primary ltr fixed | moved to another set, same task | in place
+NONE | link-tabs primary ltr fixed | moved to another set, 3 frames | in place
+NONE | link-tabs primary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary ltr fixed | set out of the document, selected, put back | in place
+NONE | link-tabs primary ltr fixed | closed details, selected, opened | in place
+NONE | link-tabs primary ltr fixed | closed details and former removed, opened | in place
+NONE | link-tabs primary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary ltr fixed | until-found, selected, shown | in place
+NONE | link-tabs primary ltr fixed | own motion held, former removed, selected again | in place
+NONE | link-tabs primary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary ltr fixed | plain | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | plain, far | motion 0 702.3+43.4 440.3+40.6 279.3+38.9 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | former visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former opacity 0 | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former content-visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former hidden until-found | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former disabled by inert | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | another tab removed, same task | motion 0 869.0+43.3 698.4+33.3 593.6+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | former hidden and shown again before | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | the selection after an in-place one | motion 0 776.2+28.9 465.5+35.7 274.6+39.8 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 374.6+35.4 291.5+39.8 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | selected first, then former removed | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | selected first, then former hidden | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | former moved into a visible div, same task | motion 0 615.6+48.8 611.9+35.2 609.6+26.8 -> 609.9+28.1
+NONE | link-tabs primary rtl scrollable | removed, same task | in place
+NONE | link-tabs primary rtl scrollable | removed, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | display none, same task | in place
+NONE | link-tabs primary rtl scrollable | display none, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | hidden attribute, same task | in place
+NONE | link-tabs primary rtl scrollable | slot that does not exist, same task | in place
+NONE | link-tabs primary rtl scrollable | moved into a display none element | in place
+NONE | link-tabs primary rtl scrollable | moved into a hidden set | in place
+NONE | link-tabs primary rtl scrollable | moved to another set, same task | in place
+NONE | link-tabs primary rtl scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary rtl scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs primary rtl scrollable | closed details, selected, opened | in place
+NONE | link-tabs primary rtl scrollable | closed details and former removed, opened | in place
+NONE | link-tabs primary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary rtl scrollable | until-found, selected, shown | in place
+NONE | link-tabs primary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs primary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary rtl scrollable | plain | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | plain, far | motion 0 623.4+43.4 717.9+40.6 775.9+38.9 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | former visibility hidden | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former opacity 0 | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former content-visibility hidden | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former hidden until-found | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former disabled by inert | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | another tab removed, same task | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former hidden and shown again before | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | the selection after an in-place one | motion 0 637.8+28.9 722.8+35.6 775.0+39.8 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 702.7+28.1 745.0+35.4 770.9+39.8 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | selected first, then former removed | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | selected first, then former hidden | motion 0 623.4+43.4 675.7+33.3 707.8+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former moved into a visible div, same task | motion 0 615.6+48.8 673.0+35.2 708.2+26.8 -> 702.7+28.1
+NONE | link-tabs secondary ltr scrollable | removed, same task | in place
+NONE | link-tabs secondary ltr scrollable | removed, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | display none, same task | in place
+NONE | link-tabs secondary ltr scrollable | display none, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | hidden attribute, same task | in place
+NONE | link-tabs secondary ltr scrollable | slot that does not exist, same task | in place
+NONE | link-tabs secondary ltr scrollable | moved into a display none element | in place
+NONE | link-tabs secondary ltr scrollable | moved into a hidden set | in place
+NONE | link-tabs secondary ltr scrollable | moved to another set, same task | in place
+NONE | link-tabs secondary ltr scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary ltr scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs secondary ltr scrollable | closed details, selected, opened | in place
+NONE | link-tabs secondary ltr scrollable | closed details and former removed, opened | in place
+NONE | link-tabs secondary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary ltr scrollable | until-found, selected, shown | in place
+NONE | link-tabs secondary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary ltr scrollable | plain | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | plain, far | motion 0 363.3+79.4 271.5+76.6 215.2+74.9 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | former visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former opacity 0 | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former content-visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former hidden until-found | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former disabled by inert | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | another tab removed, same task | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former hidden and shown again before | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | the selection after an in-place one | motion 0 363.3+64.9 271.5+71.6 215.2+75.8 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 299.1+64.1 249.6+71.4 219.3+75.8 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | selected first, then former removed | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | selected first, then former hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former moved into a visible div, same task | motion 0 24.0+1232.0 205.2+462.8 306.9+9.7 -> 299.1+64.1
+NONE | link-tabs secondary ltr fixed | removed, same task | in place
+NONE | link-tabs secondary ltr fixed | removed, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | display none, same task | in place
+NONE | link-tabs secondary ltr fixed | display none, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | hidden attribute, same task | in place
+NONE | link-tabs secondary ltr fixed | slot that does not exist, same task | in place
+NONE | link-tabs secondary ltr fixed | moved into a display none element | in place
+NONE | link-tabs secondary ltr fixed | moved into a hidden set | in place
+NONE | link-tabs secondary ltr fixed | moved to another set, same task | in place
+NONE | link-tabs secondary ltr fixed | moved to another set, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary ltr fixed | set out of the document, selected, put back | in place
+NONE | link-tabs secondary ltr fixed | closed details, selected, opened | in place
+NONE | link-tabs secondary ltr fixed | closed details and former removed, opened | in place
+NONE | link-tabs secondary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary ltr fixed | until-found, selected, shown | in place
+NONE | link-tabs secondary ltr fixed | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary ltr fixed | plain | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | plain, far | motion 0 624.0+200.0 360.5+200.0 198.7+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | former visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former opacity 0 | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former content-visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former hidden until-found | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former disabled by inert | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | another tab removed, same task | motion 0 757.3+266.7 581.7+266.7 473.8+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | former hidden and shown again before | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | the selection after an in-place one | motion 0 690.7+200.0 383.3+200.0 194.5+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 292.3+200.0 211.4+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | selected first, then former removed | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | selected first, then former hidden | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | former moved into a visible div, same task | motion 0 24.0+1232.0 331.4+596.2 520.2+205.7 -> 490.7+266.7
+NONE | link-tabs secondary rtl scrollable | removed, same task | in place
+NONE | link-tabs secondary rtl scrollable | removed, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | display none, same task | in place
+NONE | link-tabs secondary rtl scrollable | display none, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | hidden attribute, same task | in place
+NONE | link-tabs secondary rtl scrollable | slot that does not exist, same task | in place
+NONE | link-tabs secondary rtl scrollable | moved into a display none element | in place
+NONE | link-tabs secondary rtl scrollable | moved into a hidden set | in place
+NONE | link-tabs secondary rtl scrollable | moved to another set, same task | in place
+NONE | link-tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs secondary rtl scrollable | closed details, selected, opened | in place
+NONE | link-tabs secondary rtl scrollable | closed details and former removed, opened | in place
+NONE | link-tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary rtl scrollable | until-found, selected, shown | in place
+NONE | link-tabs secondary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary rtl scrollable | plain | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | plain, far | motion 0 605.4+79.4 699.9+76.6 757.9+74.9 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | former visibility hidden | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former opacity 0 | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former content-visibility hidden | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former hidden until-found | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former disabled by inert | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | another tab removed, same task | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former hidden and shown again before | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | the selection after an in-place one | motion 0 619.8+64.9 704.8+71.6 757.0+75.8 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 684.7+64.1 727.0+71.4 752.9+75.8 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | selected first, then former removed | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | selected first, then former hidden | motion 0 605.4+79.4 657.7+69.3 689.8+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former moved into a visible div, same task | motion 0 24.0+1232.0 459.2+462.8 716.8+9.7 -> 684.7+64.1
+REDUCED | tabs | removed, same task | in place
+REDUCED | tabs | removed, 3 frames | in place
+REDUCED | tabs | display none, same task | in place
+REDUCED | tabs | display none, 3 frames | in place
+REDUCED | tabs | hidden attribute, same task | in place
+REDUCED | tabs | slot that does not exist, same task | in place
+REDUCED | tabs | moved into a display none element | in place
+REDUCED | tabs | moved into a hidden set | in place
+REDUCED | tabs | moved to another set, same task | in place
+REDUCED | tabs | moved to another set, 3 frames | in place
+REDUCED | tabs | set hidden, selected, shown in the same task | in place
+REDUCED | tabs | set hidden, selected, shown 3 frames later | in place
+REDUCED | tabs | set out of the document, selected, put back | in place
+REDUCED | tabs | closed details, selected, opened | in place
+REDUCED | tabs | closed details and former removed, opened | in place
+REDUCED | tabs | content-visibility hidden, selected, shown | in place
+REDUCED | tabs | until-found, selected, shown | in place
+REDUCED | tabs | own motion held, former removed, selected again | n/a, nothing to hold
+REDUCED | tabs | own motion running 5 frames, former hidden, selected again | in place
+REDUCED | tabs | plain | in place
+REDUCED | tabs | plain, far | in place
+REDUCED | tabs | former visibility hidden | in place
+REDUCED | tabs | former opacity 0 | in place
+REDUCED | tabs | former content-visibility hidden | in place
+REDUCED | tabs | former hidden until-found | in place
+REDUCED | tabs | former disabled by inert | in place
+REDUCED | tabs | another tab removed, same task | in place
+REDUCED | tabs | former hidden and shown again before | in place
+REDUCED | tabs | the selection after an in-place one | in place
+REDUCED | tabs | selected in a hidden set, shown, next selected | in place
+REDUCED | tabs | selected first, then former removed | in place
+REDUCED | tabs | selected first, then former hidden | in place
+REDUCED | tabs | former moved into a visible div, same task | in place
+REDUCED | link-tabs | removed, same task | in place
+REDUCED | link-tabs | removed, 3 frames | in place
+REDUCED | link-tabs | display none, same task | in place
+REDUCED | link-tabs | display none, 3 frames | in place
+REDUCED | link-tabs | hidden attribute, same task | in place
+REDUCED | link-tabs | slot that does not exist, same task | in place
+REDUCED | link-tabs | moved into a display none element | in place
+REDUCED | link-tabs | moved into a hidden set | in place
+REDUCED | link-tabs | moved to another set, same task | in place
+REDUCED | link-tabs | moved to another set, 3 frames | in place
+REDUCED | link-tabs | set hidden, selected, shown in the same task | in place
+REDUCED | link-tabs | set hidden, selected, shown 3 frames later | in place
+REDUCED | link-tabs | set out of the document, selected, put back | in place
+REDUCED | link-tabs | closed details, selected, opened | in place
+REDUCED | link-tabs | closed details and former removed, opened | in place
+REDUCED | link-tabs | content-visibility hidden, selected, shown | in place
+REDUCED | link-tabs | until-found, selected, shown | in place
+REDUCED | link-tabs | own motion held, former removed, selected again | n/a, nothing to hold
+REDUCED | link-tabs | own motion running 5 frames, former hidden, selected again | in place
+REDUCED | link-tabs | plain | in place
+REDUCED | link-tabs | plain, far | in place
+REDUCED | link-tabs | former visibility hidden | in place
+REDUCED | link-tabs | former opacity 0 | in place
+REDUCED | link-tabs | former content-visibility hidden | in place
+REDUCED | link-tabs | former hidden until-found | in place
+REDUCED | link-tabs | former disabled by inert | in place
+REDUCED | link-tabs | another tab removed, same task | in place
+REDUCED | link-tabs | former hidden and shown again before | in place
+REDUCED | link-tabs | the selection after an in-place one | in place
+REDUCED | link-tabs | selected in a hidden set, shown, next selected | in place
+REDUCED | link-tabs | selected first, then former removed | in place
+REDUCED | link-tabs | selected first, then former hidden | in place
+REDUCED | link-tabs | former moved into a visible div, same task | in place
+
+## firefox, without the check: NONE in two combinations. BOXED equals the head in 196 of 196.
+tabs primary ltr scrollable | removed, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | removed, 3 frames | in place
+tabs primary ltr scrollable | display none, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | display none, 3 frames | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | hidden attribute, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | slot that does not exist, same task | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | moved into a display none element | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | moved into a hidden set | in place
+tabs primary ltr scrollable | moved to another set, same task | in place
+tabs primary ltr scrollable | moved to another set, 3 frames | in place
+tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+tabs primary ltr scrollable | set out of the document, selected, put back | in place
+tabs primary ltr scrollable | closed details, selected, opened | in place
+tabs primary ltr scrollable | closed details and former removed, opened | in place
+tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+tabs primary ltr scrollable | until-found, selected, shown | in place
+tabs primary ltr scrollable | own motion held, former removed, selected again | MOVES 21 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | MOVES 21 frames, first -317.1/-28.1 anim 1
+link-tabs secondary rtl scrollable | removed, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | removed, 3 frames | in place
+link-tabs secondary rtl scrollable | display none, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | display none, 3 frames | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | hidden attribute, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | slot that does not exist, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | moved into a display none element | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | moved into a hidden set | in place
+link-tabs secondary rtl scrollable | moved to another set, same task | in place
+link-tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+link-tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+link-tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+link-tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+link-tabs secondary rtl scrollable | closed details, selected, opened | in place
+link-tabs secondary rtl scrollable | closed details and former removed, opened | in place
+link-tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+link-tabs secondary rtl scrollable | until-found, selected, shown | in place
+link-tabs secondary rtl scrollable | own motion held, former removed, selected again | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | MOVES 21 frames, first -684.7/-64.1 anim 1
+
+## webkit, head
+NONE | tabs primary ltr scrollable | removed, same task | in place
+NONE | tabs primary ltr scrollable | removed, 3 frames | in place
+NONE | tabs primary ltr scrollable | display none, same task | in place
+NONE | tabs primary ltr scrollable | display none, 3 frames | in place
+NONE | tabs primary ltr scrollable | hidden attribute, same task | in place
+NONE | tabs primary ltr scrollable | slot that does not exist, same task | in place
+NONE | tabs primary ltr scrollable | moved into a display none element | in place
+NONE | tabs primary ltr scrollable | moved into a hidden set | in place
+NONE | tabs primary ltr scrollable | moved to another set, same task | in place
+NONE | tabs primary ltr scrollable | moved to another set, 3 frames | in place
+NONE | tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary ltr scrollable | set out of the document, selected, put back | in place
+NONE | tabs primary ltr scrollable | closed details, selected, opened | in place
+NONE | tabs primary ltr scrollable | closed details and former removed, opened | in place
+NONE | tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs primary ltr scrollable | until-found, selected, shown | in place
+NONE | tabs primary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary ltr scrollable | plain | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | plain, far | motion 0 381.3+43.4 289.5+40.6 233.2+38.9 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | former visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former opacity 0 | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former content-visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former hidden until-found | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former disabled by inert | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | another tab removed, same task | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former hidden and shown again before | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | the selection after an in-place one | motion 0 381.3+28.9 289.5+35.6 233.2+39.8 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 317.1+28.1 267.6+35.4 237.3+39.8 -> 242.0+39.1
+BOXED | tabs primary ltr scrollable | selected first, then former removed | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | selected first, then former hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | tabs primary ltr scrollable | former moved into a visible div, same task | motion 0 42.0+48.8 223.2+35.2 334.5+26.8 -> 317.1+28.1
+NONE | tabs primary ltr fixed | removed, same task | in place
+NONE | tabs primary ltr fixed | removed, 3 frames | in place
+NONE | tabs primary ltr fixed | display none, same task | in place
+NONE | tabs primary ltr fixed | display none, 3 frames | in place
+NONE | tabs primary ltr fixed | hidden attribute, same task | in place
+NONE | tabs primary ltr fixed | slot that does not exist, same task | in place
+NONE | tabs primary ltr fixed | moved into a display none element | in place
+NONE | tabs primary ltr fixed | moved into a hidden set | in place
+NONE | tabs primary ltr fixed | moved to another set, same task | in place
+NONE | tabs primary ltr fixed | moved to another set, 3 frames | in place
+NONE | tabs primary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs primary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary ltr fixed | set out of the document, selected, put back | in place
+NONE | tabs primary ltr fixed | closed details, selected, opened | in place
+NONE | tabs primary ltr fixed | closed details and former removed, opened | in place
+NONE | tabs primary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs primary ltr fixed | until-found, selected, shown | in place
+NONE | tabs primary ltr fixed | own motion held, former removed, selected again | in place
+NONE | tabs primary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary ltr fixed | plain | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | plain, far | motion 0 702.3+43.4 440.2+40.6 279.3+38.9 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | former visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former opacity 0 | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former content-visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former hidden until-found | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | former disabled by inert | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | another tab removed, same task | motion 0 869.0+43.4 698.4+33.3 593.6+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | former hidden and shown again before | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | tabs primary ltr fixed | the selection after an in-place one | motion 0 776.2+28.9 465.5+35.6 274.6+39.8 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 374.6+35.4 291.4+39.8 -> 304.4+39.1
+BOXED | tabs primary ltr fixed | selected first, then former removed | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | selected first, then former hidden | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | tabs primary ltr fixed | former moved into a visible div, same task | motion 0 42.0+48.8 416.1+35.2 645.8+26.8 -> 609.9+28.1
+NONE | tabs primary rtl scrollable | removed, same task | in place
+NONE | tabs primary rtl scrollable | removed, 3 frames | in place
+NONE | tabs primary rtl scrollable | display none, same task | in place
+NONE | tabs primary rtl scrollable | display none, 3 frames | in place
+NONE | tabs primary rtl scrollable | hidden attribute, same task | in place
+NONE | tabs primary rtl scrollable | slot that does not exist, same task | in place
+NONE | tabs primary rtl scrollable | moved into a display none element | in place
+NONE | tabs primary rtl scrollable | moved into a hidden set | in place
+NONE | tabs primary rtl scrollable | moved to another set, same task | in place
+NONE | tabs primary rtl scrollable | moved to another set, 3 frames | in place
+NONE | tabs primary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs primary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary rtl scrollable | set out of the document, selected, put back | in place
+NONE | tabs primary rtl scrollable | closed details, selected, opened | in place
+NONE | tabs primary rtl scrollable | closed details and former removed, opened | in place
+NONE | tabs primary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs primary rtl scrollable | until-found, selected, shown | in place
+NONE | tabs primary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | tabs primary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary rtl scrollable | plain | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | plain, far | motion 0 623.4+43.4 717.9+40.6 775.9+38.9 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | former visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former opacity 0 | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former content-visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former hidden until-found | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former disabled by inert | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | another tab removed, same task | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former hidden and shown again before | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | the selection after an in-place one | motion 0 637.8+28.9 722.8+35.6 775.0+39.8 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 702.7+28.1 745.0+35.4 770.9+39.8 -> 766.9+39.1
+BOXED | tabs primary rtl scrollable | selected first, then former removed | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | selected first, then former hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | tabs primary rtl scrollable | former moved into a visible div, same task | motion 0 42.0+48.8 477.2+35.2 744.5+26.8 -> 702.7+28.1
+NONE | tabs primary rtl fixed | removed, same task | in place
+NONE | tabs primary rtl fixed | removed, 3 frames | in place
+NONE | tabs primary rtl fixed | display none, same task | in place
+NONE | tabs primary rtl fixed | display none, 3 frames | in place
+NONE | tabs primary rtl fixed | hidden attribute, same task | in place
+NONE | tabs primary rtl fixed | slot that does not exist, same task | in place
+NONE | tabs primary rtl fixed | moved into a display none element | in place
+NONE | tabs primary rtl fixed | moved into a hidden set | in place
+NONE | tabs primary rtl fixed | moved to another set, same task | in place
+NONE | tabs primary rtl fixed | moved to another set, 3 frames | in place
+NONE | tabs primary rtl fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs primary rtl fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs primary rtl fixed | set out of the document, selected, put back | in place
+NONE | tabs primary rtl fixed | closed details, selected, opened | in place
+NONE | tabs primary rtl fixed | closed details and former removed, opened | in place
+NONE | tabs primary rtl fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs primary rtl fixed | until-found, selected, shown | in place
+NONE | tabs primary rtl fixed | own motion held, former removed, selected again | in place
+NONE | tabs primary rtl fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs primary rtl fixed | plain | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | plain, far | motion 0 302.3+43.4 567.2+40.6 729.8+38.9 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | former visibility hidden | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former opacity 0 | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former content-visibility hidden | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former hidden until-found | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | former disabled by inert | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | another tab removed, same task | motion 0 135.7+43.4 316.3+33.3 427.3+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | former hidden and shown again before | motion 0 302.3+43.4 439.1+33.3 523.1+27.2 -> 509.9+28.1
+BOXED | tabs primary rtl fixed | the selection after an in-place one | motion 0 242.9+28.9 546.9+35.6 733.6+39.8 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 638.0+35.4 716.7+39.8 -> 704.4+39.1
+BOXED | tabs primary rtl fixed | selected first, then former removed | motion 0 202.3+43.4 339.1+33.3 423.1+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | selected first, then former hidden | motion 0 202.3+43.4 339.1+33.3 423.1+27.2 -> 409.9+28.1
+BOXED | tabs primary rtl fixed | former moved into a visible div, same task | motion 0 42.0+48.8 284.3+35.2 433.2+26.8 -> 409.9+28.1
+NONE | tabs secondary ltr scrollable | removed, same task | in place
+NONE | tabs secondary ltr scrollable | removed, 3 frames | in place
+NONE | tabs secondary ltr scrollable | display none, same task | in place
+NONE | tabs secondary ltr scrollable | display none, 3 frames | in place
+NONE | tabs secondary ltr scrollable | hidden attribute, same task | in place
+NONE | tabs secondary ltr scrollable | slot that does not exist, same task | in place
+NONE | tabs secondary ltr scrollable | moved into a display none element | in place
+NONE | tabs secondary ltr scrollable | moved into a hidden set | in place
+NONE | tabs secondary ltr scrollable | moved to another set, same task | in place
+NONE | tabs secondary ltr scrollable | moved to another set, 3 frames | in place
+NONE | tabs secondary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary ltr scrollable | set out of the document, selected, put back | in place
+NONE | tabs secondary ltr scrollable | closed details, selected, opened | in place
+NONE | tabs secondary ltr scrollable | closed details and former removed, opened | in place
+NONE | tabs secondary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary ltr scrollable | until-found, selected, shown | in place
+NONE | tabs secondary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | tabs secondary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary ltr scrollable | plain | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | plain, far | motion 0 363.3+79.4 271.5+76.6 215.2+74.9 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | former visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former opacity 0 | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former content-visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former hidden until-found | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former disabled by inert | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | another tab removed, same task | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former hidden and shown again before | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | the selection after an in-place one | motion 0 363.3+64.9 271.5+71.6 215.2+75.8 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 299.1+64.1 249.6+71.4 219.3+75.8 -> 224.0+75.1
+BOXED | tabs secondary ltr scrollable | selected first, then former removed | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | selected first, then former hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | tabs secondary ltr scrollable | former moved into a visible div, same task | motion 0 24.0+84.8 205.2+71.2 316.5+62.8 -> 299.1+64.1
+NONE | tabs secondary ltr fixed | removed, same task | in place
+NONE | tabs secondary ltr fixed | removed, 3 frames | in place
+NONE | tabs secondary ltr fixed | display none, same task | in place
+NONE | tabs secondary ltr fixed | display none, 3 frames | in place
+NONE | tabs secondary ltr fixed | hidden attribute, same task | in place
+NONE | tabs secondary ltr fixed | slot that does not exist, same task | in place
+NONE | tabs secondary ltr fixed | moved into a display none element | in place
+NONE | tabs secondary ltr fixed | moved into a hidden set | in place
+NONE | tabs secondary ltr fixed | moved to another set, same task | in place
+NONE | tabs secondary ltr fixed | moved to another set, 3 frames | in place
+NONE | tabs secondary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary ltr fixed | set out of the document, selected, put back | in place
+NONE | tabs secondary ltr fixed | closed details, selected, opened | in place
+NONE | tabs secondary ltr fixed | closed details and former removed, opened | in place
+NONE | tabs secondary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary ltr fixed | until-found, selected, shown | in place
+NONE | tabs secondary ltr fixed | own motion held, former removed, selected again | in place
+NONE | tabs secondary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary ltr fixed | plain | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | plain, far | motion 0 624.0+200.0 360.5+200.0 198.7+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | former visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former opacity 0 | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former content-visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former hidden until-found | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | former disabled by inert | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | another tab removed, same task | motion 0 757.3+266.7 581.7+266.7 473.8+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | former hidden and shown again before | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | tabs secondary ltr fixed | the selection after an in-place one | motion 0 690.7+200.0 383.3+200.0 194.5+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 292.3+200.0 211.4+200.0 -> 224.0+200.0
+BOXED | tabs secondary ltr fixed | selected first, then former removed | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | selected first, then former hidden | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | tabs secondary ltr fixed | former moved into a visible div, same task | motion 0 24.0+84.8 331.4+204.6 520.2+278.1 -> 490.7+266.7
+NONE | tabs secondary rtl scrollable | removed, same task | in place
+NONE | tabs secondary rtl scrollable | removed, 3 frames | in place
+NONE | tabs secondary rtl scrollable | display none, same task | in place
+NONE | tabs secondary rtl scrollable | display none, 3 frames | in place
+NONE | tabs secondary rtl scrollable | hidden attribute, same task | in place
+NONE | tabs secondary rtl scrollable | slot that does not exist, same task | in place
+NONE | tabs secondary rtl scrollable | moved into a display none element | in place
+NONE | tabs secondary rtl scrollable | moved into a hidden set | in place
+NONE | tabs secondary rtl scrollable | moved to another set, same task | in place
+NONE | tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+NONE | tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+NONE | tabs secondary rtl scrollable | closed details, selected, opened | in place
+NONE | tabs secondary rtl scrollable | closed details and former removed, opened | in place
+NONE | tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary rtl scrollable | until-found, selected, shown | in place
+NONE | tabs secondary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary rtl scrollable | plain | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | plain, far | motion 0 605.4+79.4 699.9+76.6 757.9+74.9 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | former visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former opacity 0 | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former content-visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former hidden until-found | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former disabled by inert | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | another tab removed, same task | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former hidden and shown again before | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | the selection after an in-place one | motion 0 619.8+64.9 704.8+71.6 757.0+75.8 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 684.7+64.1 727.0+71.4 752.9+75.8 -> 748.9+75.1
+BOXED | tabs secondary rtl scrollable | selected first, then former removed | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | selected first, then former hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | tabs secondary rtl scrollable | former moved into a visible div, same task | motion 0 24.0+84.8 459.2+71.2 726.5+62.8 -> 684.7+64.1
+NONE | tabs secondary rtl fixed | removed, same task | in place
+NONE | tabs secondary rtl fixed | removed, 3 frames | in place
+NONE | tabs secondary rtl fixed | display none, same task | in place
+NONE | tabs secondary rtl fixed | display none, 3 frames | in place
+NONE | tabs secondary rtl fixed | hidden attribute, same task | in place
+NONE | tabs secondary rtl fixed | slot that does not exist, same task | in place
+NONE | tabs secondary rtl fixed | moved into a display none element | in place
+NONE | tabs secondary rtl fixed | moved into a hidden set | in place
+NONE | tabs secondary rtl fixed | moved to another set, same task | in place
+NONE | tabs secondary rtl fixed | moved to another set, 3 frames | in place
+NONE | tabs secondary rtl fixed | set hidden, selected, shown in the same task | in place
+NONE | tabs secondary rtl fixed | set hidden, selected, shown 3 frames later | in place
+NONE | tabs secondary rtl fixed | set out of the document, selected, put back | in place
+NONE | tabs secondary rtl fixed | closed details, selected, opened | in place
+NONE | tabs secondary rtl fixed | closed details and former removed, opened | in place
+NONE | tabs secondary rtl fixed | content-visibility hidden, selected, shown | in place
+NONE | tabs secondary rtl fixed | until-found, selected, shown | in place
+NONE | tabs secondary rtl fixed | own motion held, former removed, selected again | in place
+NONE | tabs secondary rtl fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | tabs secondary rtl fixed | plain | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | plain, far | motion 0 224.0+200.0 487.5+200.0 649.3+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | former visibility hidden | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former opacity 0 | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former content-visibility hidden | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former hidden until-found | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | former disabled by inert | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | another tab removed, same task | motion 0 24.0+266.7 199.6+266.7 307.5+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | former hidden and shown again before | motion 0 224.0+200.0 355.7+200.0 436.6+200.0 -> 424.0+200.0
+BOXED | tabs secondary rtl fixed | the selection after an in-place one | motion 0 157.3+200.0 464.7+200.0 653.5+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 555.7+200.0 636.6+200.0 -> 624.0+200.0
+BOXED | tabs secondary rtl fixed | selected first, then former removed | motion 0 90.7+266.7 222.4+266.7 303.3+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | selected first, then former hidden | motion 0 90.7+266.7 222.4+266.7 303.3+266.7 -> 290.7+266.7
+BOXED | tabs secondary rtl fixed | former moved into a visible div, same task | motion 0 24.0+84.8 199.6+204.6 307.5+278.1 -> 290.7+266.7
+NONE | link-tabs primary ltr scrollable | removed, same task | in place
+NONE | link-tabs primary ltr scrollable | removed, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | display none, same task | in place
+NONE | link-tabs primary ltr scrollable | display none, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | hidden attribute, same task | in place
+NONE | link-tabs primary ltr scrollable | slot that does not exist, same task | in place
+NONE | link-tabs primary ltr scrollable | moved into a display none element | in place
+NONE | link-tabs primary ltr scrollable | moved into a hidden set | in place
+NONE | link-tabs primary ltr scrollable | moved to another set, same task | in place
+NONE | link-tabs primary ltr scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary ltr scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs primary ltr scrollable | closed details, selected, opened | in place
+NONE | link-tabs primary ltr scrollable | closed details and former removed, opened | in place
+NONE | link-tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary ltr scrollable | until-found, selected, shown | in place
+NONE | link-tabs primary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary ltr scrollable | plain | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | plain, far | motion 0 381.3+43.4 289.5+40.6 233.2+38.9 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | former visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former opacity 0 | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former content-visibility hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former hidden until-found | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former disabled by inert | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | another tab removed, same task | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former hidden and shown again before | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | the selection after an in-place one | motion 0 381.3+28.9 289.5+35.6 233.2+39.8 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 317.1+28.1 267.6+35.4 237.3+39.8 -> 242.0+39.1
+BOXED | link-tabs primary ltr scrollable | selected first, then former removed | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | selected first, then former hidden | motion 0 381.3+43.4 339.0+33.3 313.1+27.2 -> 317.1+28.1
+BOXED | link-tabs primary ltr scrollable | former moved into a visible div, same task | motion 0 615.6+48.8 419.0+35.2 298.3+26.8 -> 317.1+28.1
+NONE | link-tabs primary ltr fixed | removed, same task | in place
+NONE | link-tabs primary ltr fixed | removed, 3 frames | in place
+NONE | link-tabs primary ltr fixed | display none, same task | in place
+NONE | link-tabs primary ltr fixed | display none, 3 frames | in place
+NONE | link-tabs primary ltr fixed | hidden attribute, same task | in place
+NONE | link-tabs primary ltr fixed | slot that does not exist, same task | in place
+NONE | link-tabs primary ltr fixed | moved into a display none element | in place
+NONE | link-tabs primary ltr fixed | moved into a hidden set | in place
+NONE | link-tabs primary ltr fixed | moved to another set, same task | in place
+NONE | link-tabs primary ltr fixed | moved to another set, 3 frames | in place
+NONE | link-tabs primary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary ltr fixed | set out of the document, selected, put back | in place
+NONE | link-tabs primary ltr fixed | closed details, selected, opened | in place
+NONE | link-tabs primary ltr fixed | closed details and former removed, opened | in place
+NONE | link-tabs primary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary ltr fixed | until-found, selected, shown | in place
+NONE | link-tabs primary ltr fixed | own motion held, former removed, selected again | in place
+NONE | link-tabs primary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary ltr fixed | plain | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | plain, far | motion 0 702.3+43.4 440.2+40.6 279.3+38.9 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | former visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former opacity 0 | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former content-visibility hidden | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former hidden until-found | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | former disabled by inert | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | another tab removed, same task | motion 0 869.0+43.4 698.4+33.3 593.6+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | former hidden and shown again before | motion 0 702.3+43.4 575.6+33.3 497.8+27.2 -> 509.9+28.1
+BOXED | link-tabs primary ltr fixed | the selection after an in-place one | motion 0 776.2+28.9 465.5+35.6 274.6+39.8 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | selected in a hidden set, shown, next selected | motion 0 509.9+28.1 374.6+35.4 291.4+39.8 -> 304.4+39.1
+BOXED | link-tabs primary ltr fixed | selected first, then former removed | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | selected first, then former hidden | motion 0 802.3+43.4 675.6+33.3 597.8+27.2 -> 609.9+28.1
+BOXED | link-tabs primary ltr fixed | former moved into a visible div, same task | motion 0 615.6+48.8 611.9+35.2 609.6+26.8 -> 609.9+28.1
+NONE | link-tabs primary rtl scrollable | removed, same task | in place
+NONE | link-tabs primary rtl scrollable | removed, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | display none, same task | in place
+NONE | link-tabs primary rtl scrollable | display none, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | hidden attribute, same task | in place
+NONE | link-tabs primary rtl scrollable | slot that does not exist, same task | in place
+NONE | link-tabs primary rtl scrollable | moved into a display none element | in place
+NONE | link-tabs primary rtl scrollable | moved into a hidden set | in place
+NONE | link-tabs primary rtl scrollable | moved to another set, same task | in place
+NONE | link-tabs primary rtl scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs primary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs primary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs primary rtl scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs primary rtl scrollable | closed details, selected, opened | in place
+NONE | link-tabs primary rtl scrollable | closed details and former removed, opened | in place
+NONE | link-tabs primary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs primary rtl scrollable | until-found, selected, shown | in place
+NONE | link-tabs primary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs primary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs primary rtl scrollable | plain | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | plain, far | motion 0 623.4+43.4 717.9+40.6 775.9+38.9 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | former visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former opacity 0 | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former content-visibility hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former hidden until-found | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former disabled by inert | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | another tab removed, same task | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former hidden and shown again before | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | the selection after an in-place one | motion 0 637.8+28.9 722.8+35.6 775.0+39.8 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 702.7+28.1 745.0+35.4 770.9+39.8 -> 766.9+39.1
+BOXED | link-tabs primary rtl scrollable | selected first, then former removed | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | selected first, then former hidden | motion 0 623.4+43.4 675.6+33.3 707.7+27.2 -> 702.7+28.1
+BOXED | link-tabs primary rtl scrollable | former moved into a visible div, same task | motion 0 615.6+48.8 673.0+35.2 708.2+26.8 -> 702.7+28.1
+NONE | link-tabs secondary ltr scrollable | removed, same task | in place
+NONE | link-tabs secondary ltr scrollable | removed, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | display none, same task | in place
+NONE | link-tabs secondary ltr scrollable | display none, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | hidden attribute, same task | in place
+NONE | link-tabs secondary ltr scrollable | slot that does not exist, same task | in place
+NONE | link-tabs secondary ltr scrollable | moved into a display none element | in place
+NONE | link-tabs secondary ltr scrollable | moved into a hidden set | in place
+NONE | link-tabs secondary ltr scrollable | moved to another set, same task | in place
+NONE | link-tabs secondary ltr scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs secondary ltr scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary ltr scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs secondary ltr scrollable | closed details, selected, opened | in place
+NONE | link-tabs secondary ltr scrollable | closed details and former removed, opened | in place
+NONE | link-tabs secondary ltr scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary ltr scrollable | until-found, selected, shown | in place
+NONE | link-tabs secondary ltr scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary ltr scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary ltr scrollable | plain | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | plain, far | motion 0 363.3+79.4 271.5+76.6 215.2+74.9 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | former visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former opacity 0 | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former content-visibility hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former hidden until-found | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former disabled by inert | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | another tab removed, same task | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former hidden and shown again before | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | the selection after an in-place one | motion 0 363.3+64.9 271.5+71.6 215.2+75.8 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | selected in a hidden set, shown, next selected | motion 0 299.1+64.1 249.6+71.4 219.3+75.8 -> 224.0+75.1
+BOXED | link-tabs secondary ltr scrollable | selected first, then former removed | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | selected first, then former hidden | motion 0 363.3+79.4 321.0+69.3 295.1+63.2 -> 299.1+64.1
+BOXED | link-tabs secondary ltr scrollable | former moved into a visible div, same task | motion 0 24.0+1232.0 205.2+462.8 306.9+9.7 -> 299.1+64.1
+NONE | link-tabs secondary ltr fixed | removed, same task | in place
+NONE | link-tabs secondary ltr fixed | removed, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | display none, same task | in place
+NONE | link-tabs secondary ltr fixed | display none, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | hidden attribute, same task | in place
+NONE | link-tabs secondary ltr fixed | slot that does not exist, same task | in place
+NONE | link-tabs secondary ltr fixed | moved into a display none element | in place
+NONE | link-tabs secondary ltr fixed | moved into a hidden set | in place
+NONE | link-tabs secondary ltr fixed | moved to another set, same task | in place
+NONE | link-tabs secondary ltr fixed | moved to another set, 3 frames | in place
+NONE | link-tabs secondary ltr fixed | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary ltr fixed | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary ltr fixed | set out of the document, selected, put back | in place
+NONE | link-tabs secondary ltr fixed | closed details, selected, opened | in place
+NONE | link-tabs secondary ltr fixed | closed details and former removed, opened | in place
+NONE | link-tabs secondary ltr fixed | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary ltr fixed | until-found, selected, shown | in place
+NONE | link-tabs secondary ltr fixed | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary ltr fixed | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary ltr fixed | plain | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | plain, far | motion 0 624.0+200.0 360.5+200.0 198.7+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | former visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former opacity 0 | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former content-visibility hidden | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former hidden until-found | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | former disabled by inert | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | another tab removed, same task | motion 0 757.3+266.7 581.7+266.7 473.8+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | former hidden and shown again before | motion 0 624.0+200.0 492.3+200.0 411.4+200.0 -> 424.0+200.0
+BOXED | link-tabs secondary ltr fixed | the selection after an in-place one | motion 0 690.7+200.0 383.3+200.0 194.5+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | selected in a hidden set, shown, next selected | motion 0 424.0+200.0 292.3+200.0 211.4+200.0 -> 224.0+200.0
+BOXED | link-tabs secondary ltr fixed | selected first, then former removed | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | selected first, then former hidden | motion 0 690.7+266.7 558.9+266.7 478.0+266.7 -> 490.7+266.7
+BOXED | link-tabs secondary ltr fixed | former moved into a visible div, same task | motion 0 24.0+1232.0 331.4+596.2 520.2+205.7 -> 490.7+266.7
+NONE | link-tabs secondary rtl scrollable | removed, same task | in place
+NONE | link-tabs secondary rtl scrollable | removed, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | display none, same task | in place
+NONE | link-tabs secondary rtl scrollable | display none, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | hidden attribute, same task | in place
+NONE | link-tabs secondary rtl scrollable | slot that does not exist, same task | in place
+NONE | link-tabs secondary rtl scrollable | moved into a display none element | in place
+NONE | link-tabs secondary rtl scrollable | moved into a hidden set | in place
+NONE | link-tabs secondary rtl scrollable | moved to another set, same task | in place
+NONE | link-tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+NONE | link-tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+NONE | link-tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+NONE | link-tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+NONE | link-tabs secondary rtl scrollable | closed details, selected, opened | in place
+NONE | link-tabs secondary rtl scrollable | closed details and former removed, opened | in place
+NONE | link-tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+NONE | link-tabs secondary rtl scrollable | until-found, selected, shown | in place
+NONE | link-tabs secondary rtl scrollable | own motion held, former removed, selected again | in place
+NONE | link-tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | in place
+BOXED | link-tabs secondary rtl scrollable | plain | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | plain, far | motion 0 605.4+79.4 699.9+76.6 757.9+74.9 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | former visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former opacity 0 | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former content-visibility hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former hidden until-found | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former disabled by inert | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | another tab removed, same task | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former hidden and shown again before | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | the selection after an in-place one | motion 0 619.8+64.9 704.8+71.6 757.0+75.8 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | selected in a hidden set, shown, next selected | motion 0 684.7+64.1 727.0+71.4 752.9+75.8 -> 748.9+75.1
+BOXED | link-tabs secondary rtl scrollable | selected first, then former removed | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | selected first, then former hidden | motion 0 605.4+79.4 657.6+69.3 689.7+63.2 -> 684.7+64.1
+BOXED | link-tabs secondary rtl scrollable | former moved into a visible div, same task | motion 0 24.0+1232.0 459.2+462.8 716.8+9.7 -> 684.7+64.1
+REDUCED | tabs | removed, same task | in place
+REDUCED | tabs | removed, 3 frames | in place
+REDUCED | tabs | display none, same task | in place
+REDUCED | tabs | display none, 3 frames | in place
+REDUCED | tabs | hidden attribute, same task | in place
+REDUCED | tabs | slot that does not exist, same task | in place
+REDUCED | tabs | moved into a display none element | in place
+REDUCED | tabs | moved into a hidden set | in place
+REDUCED | tabs | moved to another set, same task | in place
+REDUCED | tabs | moved to another set, 3 frames | in place
+REDUCED | tabs | set hidden, selected, shown in the same task | in place
+REDUCED | tabs | set hidden, selected, shown 3 frames later | in place
+REDUCED | tabs | set out of the document, selected, put back | in place
+REDUCED | tabs | closed details, selected, opened | in place
+REDUCED | tabs | closed details and former removed, opened | in place
+REDUCED | tabs | content-visibility hidden, selected, shown | in place
+REDUCED | tabs | until-found, selected, shown | in place
+REDUCED | tabs | own motion held, former removed, selected again | n/a, nothing to hold
+REDUCED | tabs | own motion running 5 frames, former hidden, selected again | in place
+REDUCED | tabs | plain | in place
+REDUCED | tabs | plain, far | in place
+REDUCED | tabs | former visibility hidden | in place
+REDUCED | tabs | former opacity 0 | in place
+REDUCED | tabs | former content-visibility hidden | in place
+REDUCED | tabs | former hidden until-found | in place
+REDUCED | tabs | former disabled by inert | in place
+REDUCED | tabs | another tab removed, same task | in place
+REDUCED | tabs | former hidden and shown again before | in place
+REDUCED | tabs | the selection after an in-place one | in place
+REDUCED | tabs | selected in a hidden set, shown, next selected | in place
+REDUCED | tabs | selected first, then former removed | in place
+REDUCED | tabs | selected first, then former hidden | in place
+REDUCED | tabs | former moved into a visible div, same task | in place
+REDUCED | link-tabs | removed, same task | in place
+REDUCED | link-tabs | removed, 3 frames | in place
+REDUCED | link-tabs | display none, same task | in place
+REDUCED | link-tabs | display none, 3 frames | in place
+REDUCED | link-tabs | hidden attribute, same task | in place
+REDUCED | link-tabs | slot that does not exist, same task | in place
+REDUCED | link-tabs | moved into a display none element | in place
+REDUCED | link-tabs | moved into a hidden set | in place
+REDUCED | link-tabs | moved to another set, same task | in place
+REDUCED | link-tabs | moved to another set, 3 frames | in place
+REDUCED | link-tabs | set hidden, selected, shown in the same task | in place
+REDUCED | link-tabs | set hidden, selected, shown 3 frames later | in place
+REDUCED | link-tabs | set out of the document, selected, put back | in place
+REDUCED | link-tabs | closed details, selected, opened | in place
+REDUCED | link-tabs | closed details and former removed, opened | in place
+REDUCED | link-tabs | content-visibility hidden, selected, shown | in place
+REDUCED | link-tabs | until-found, selected, shown | in place
+REDUCED | link-tabs | own motion held, former removed, selected again | n/a, nothing to hold
+REDUCED | link-tabs | own motion running 5 frames, former hidden, selected again | in place
+REDUCED | link-tabs | plain | in place
+REDUCED | link-tabs | plain, far | in place
+REDUCED | link-tabs | former visibility hidden | in place
+REDUCED | link-tabs | former opacity 0 | in place
+REDUCED | link-tabs | former content-visibility hidden | in place
+REDUCED | link-tabs | former hidden until-found | in place
+REDUCED | link-tabs | former disabled by inert | in place
+REDUCED | link-tabs | another tab removed, same task | in place
+REDUCED | link-tabs | former hidden and shown again before | in place
+REDUCED | link-tabs | the selection after an in-place one | in place
+REDUCED | link-tabs | selected in a hidden set, shown, next selected | in place
+REDUCED | link-tabs | selected first, then former removed | in place
+REDUCED | link-tabs | selected first, then former hidden | in place
+REDUCED | link-tabs | former moved into a visible div, same task | in place
+
+## webkit, without the check: NONE in two combinations. BOXED equals the head in 196 of 196.
+tabs primary ltr scrollable | removed, same task | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | removed, 3 frames | in place
+tabs primary ltr scrollable | display none, same task | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | display none, 3 frames | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | hidden attribute, same task | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | slot that does not exist, same task | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | moved into a display none element | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | moved into a hidden set | in place
+tabs primary ltr scrollable | moved to another set, same task | in place
+tabs primary ltr scrollable | moved to another set, 3 frames | in place
+tabs primary ltr scrollable | set hidden, selected, shown in the same task | in place
+tabs primary ltr scrollable | set hidden, selected, shown 3 frames later | in place
+tabs primary ltr scrollable | set out of the document, selected, put back | in place
+tabs primary ltr scrollable | closed details, selected, opened | in place
+tabs primary ltr scrollable | closed details and former removed, opened | in place
+tabs primary ltr scrollable | content-visibility hidden, selected, shown | in place
+tabs primary ltr scrollable | until-found, selected, shown | in place
+tabs primary ltr scrollable | own motion held, former removed, selected again | MOVES 22 frames, first -317.1/-28.1 anim 1
+tabs primary ltr scrollable | own motion running 5 frames, former hidden, selected again | MOVES 22 frames, first -317.1/-28.1 anim 1
+link-tabs secondary rtl scrollable | removed, same task | MOVES 22 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | removed, 3 frames | in place
+link-tabs secondary rtl scrollable | display none, same task | MOVES 22 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | display none, 3 frames | MOVES 22 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | hidden attribute, same task | MOVES 22 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | slot that does not exist, same task | MOVES 21 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | moved into a display none element | MOVES 20 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | moved into a hidden set | in place
+link-tabs secondary rtl scrollable | moved to another set, same task | in place
+link-tabs secondary rtl scrollable | moved to another set, 3 frames | in place
+link-tabs secondary rtl scrollable | set hidden, selected, shown in the same task | in place
+link-tabs secondary rtl scrollable | set hidden, selected, shown 3 frames later | in place
+link-tabs secondary rtl scrollable | set out of the document, selected, put back | in place
+link-tabs secondary rtl scrollable | closed details, selected, opened | in place
+link-tabs secondary rtl scrollable | closed details and former removed, opened | in place
+link-tabs secondary rtl scrollable | content-visibility hidden, selected, shown | in place
+link-tabs secondary rtl scrollable | until-found, selected, shown | in place
+link-tabs secondary rtl scrollable | own motion held, former removed, selected again | MOVES 22 frames, first -684.7/-64.1 anim 1
+link-tabs secondary rtl scrollable | own motion running 5 frames, former hidden, selected again | MOVES 22 frames, first -684.7/-64.1 anim 1

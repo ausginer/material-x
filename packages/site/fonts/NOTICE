@@ -2,12 +2,16 @@ The fonts of the site's pages.
 
 `just fonts` in packages/site writes the font files and `fonts.json`, and only
 that recipe writes them. It asks Google Fonts (https://fonts.google.com) for
-them, and takes the icon font with the icons that the pages name alone.
+them, and takes the icon font with the icons that the pages name alone. It
+changes the files of Roboto Flex, and no other font's.
 
 - Roboto, `roboto-*.woff2`, under the SIL Open Font License 1.1:
   `LICENSE-roboto.txt`.
 - Roboto Flex, `roboto-flex-*.woff2`, under the SIL Open Font License 1.1:
-  `LICENSE-roboto-flex.txt`.
+  `LICENSE-roboto-flex.txt`. These are modified versions of Google's files:
+  the recipe pins their variation axes to weight 680, width 112 and optical size
+  72 with `subset-font`, so each file holds that one instance and no axis. It
+  removes no character.
 - Roboto Mono, `roboto-mono-*.woff2`, under the SIL Open Font License 1.1:
   `LICENSE-roboto-mono.txt`.
 - Material Symbols Outlined, `material-symbols-outlined.woff2`, under the

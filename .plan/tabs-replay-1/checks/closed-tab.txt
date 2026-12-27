@@ -1,0 +1,9 @@
+Read 2026-12-22 in Chromium with probes/closed-tab.browser.test.ts.txt: the left edge and the width of the new tab's indicator in px, in the selection's task and on each next frame. The tabs start at 200px from the window's edge at least.
+
+branch, 26c764ef9
+remove: left/width 0/0 45/24 145/79 259/141 362/197 442/240 496/269 ... 491/267
+hide: left/width 0/0 45/24 145/79 259/141 362/197 442/240 496/269 ... 491/267
+
+main, 55f1570bb
+remove: left/width 0/0 45/24 145/79 259/141 362/197 442/240 496/269 ... 491/267
+hide: left/width 0/0 45/24 145/79 259/141 362/197 442/240 496/270 ... 491/267

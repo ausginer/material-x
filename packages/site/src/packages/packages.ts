@@ -39,7 +39,7 @@ const SUMMARIES: ReadonlyArray<readonly [directory: string, summary: string]> =
     ['material-x', 'Material 3 Expressive as custom elements.'],
     ['core', 'Controllers and traits for custom elements.'],
     ['box-quad', 'Border-box quads of transformed elements.'],
-    ['drag', 'Drag, sort and custom drag behaviours.'],
+    ['drag', 'Drag, sort and custom drag behaviors.'],
   ];
 
 /** Whether `changelog` has a section headed by `version`. */

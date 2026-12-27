@@ -1,0 +1,70 @@
+// Probe for #945: what a mouse press fires that starts on one of a component's two buttons and ends on the other. Readings:
+// ../checks/press-across.txt.
+// Run: copy to packages/material-x/tests/press-across.browser.test.ts, build core, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/press-across.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/chip/input-chip.ts';
+import '../src/button/split-button.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+type P = readonly [number, number];
+const mid = (e: Element, dx = 0.5): P => { const b = (e.shadowRoot?.querySelector('.host') ?? e).getBoundingClientRect(); return [b.left + b.width * dx, b.top + b.height / 2]; };
+const FORMS: Record<string, string> = {
+  'input chip': '<mx-input-chip id="host" removelabel="Remove">Some label</mx-input-chip>',
+  'input chip rtl': '<mx-input-chip dir="rtl" id="host" removelabel="Remove">Some label</mx-input-chip>',
+  'remove-only chip': '<mx-input-chip removeonly id="host" removelabel="Remove">Some label</mx-input-chip>',
+  'disabled chip': '<mx-input-chip disabled id="host" removelabel="Remove">Some label</mx-input-chip>',
+  'split button': '<mx-split-button id="host" secondarylabel="More">Some label</mx-split-button>',
+  'native pair': '<div id="host" style="display:inline-block"><button id="one">Some label</button><button id="two">Two</button></div>',
+};
+const partsOf = (form: string, host: HTMLElement): [Element, Element] => {
+  if (form === 'native pair') return [host.children[0]!, host.children[1]!];
+  if (form === 'split button') return [host.shadowRoot!.querySelector('.lead')!, host.shadowRoot!.querySelector('.tail')!];
+  return [host.shadowRoot!.querySelector('.primary')!, host.shadowRoot!.querySelector('.remove')!];
+};
+async function make(form: string) {
+  await commands.pointerMove(5, 500, 1);
+  document.body.innerHTML = '<input id="before"><div id="page" style="padding:40px">' + FORMS[form] + '</div>';
+  await nextFrame(); await nextFrame();
+  const host = document.querySelector<HTMLElement>('#host')!;
+  const [first, second] = partsOf(form, host);
+  const ev: string[] = [];
+  const say = (e: Event) => e.type + (e.isTrusted ? '' : ' untrusted') + (e.type === 'click' ? ' detail=' + (e as MouseEvent).detail : '') + ' target=' + ((e.target as Element).id || (e.target as Element).localName);
+  document.querySelector('#page')!.addEventListener('click', (e) => ev.push('above-capture:' + say(e)), true);
+  for (const t of ['click', 'remove', 'secondaryaction']) host.addEventListener(t, (e) => ev.push('host:' + say(e)));
+  document.querySelector<HTMLElement>('#before')!.focus();
+  return { host, first, second, ev };
+}
+const act = () => { const a = document.activeElement!; return a.id + (a.shadowRoot?.activeElement ? '>' + (a.shadowRoot.activeElement.className || a.shadowRoot.activeElement.localName) : ''); };
+
+it('probe', { timeout: 240000 }, async () => {
+  for (const form of Object.keys(FORMS)) {
+    for (const [from, to] of [['first', 'first'], ['second', 'second'], ['first', 'second'], ['second', 'first'], ['first', 'outside'], ['second', 'outside'], ['outside', 'first']] as const) {
+      const { first, second, ev } = await make(form);
+      const at = { first: mid(first, 0.4), second: mid(second), outside: [600, 400] as P };
+      await commands.pointerPress(...at[from]);
+      await commands.pointerMove(...at[to], 5);
+      await commands.pointerRelease();
+      await nextFrame(); await nextFrame();
+      rows.push('S ' + form + ', ' + from + ' to ' + to + ': [' + ev.join(', ') + '] active=' + act());
+    }
+    if (form === 'native pair') continue;
+    // The places of the host's box that neither button takes.
+    const { host, first, second } = await make(form);
+    const b = host.getBoundingClientRect().width ? host.getBoundingClientRect() : (host.shadowRoot!.querySelector('.host') ?? first).getBoundingClientRect();
+    let total = 0; const none: string[] = []; const seen: Record<string, number> = {};
+    for (let x = b.left + 0.25; x < b.right; x += 0.5) for (let y = b.top + 0.25; y < b.bottom; y += 0.5) {
+      total += 1;
+      const hit = host.shadowRoot!.elementFromPoint(x, y);
+      const outer = document.elementFromPoint(x, y);
+      const who = outer !== host && !host.contains(outer) ? 'page' : hit && first.contains(hit) ? 'first' : hit && second.contains(hit) ? 'second' : (hit === null || hit === host) ? 'host' : host.contains(hit) ? 'host(light)' : hit.localName;
+      seen[who] = (seen[who] ?? 0) + 1;
+      if (who !== 'first' && who !== 'second' && none.length < 6) none.push(who + '@' + (x - b.left).toFixed(2) + ',' + (y - b.top).toFixed(2));
+    }
+    rows.push('B ' + form + ' box ' + b.width.toFixed(1) + 'x' + b.height.toFixed(1) + ' points ' + total + ' ' + JSON.stringify(seen) + ' e.g. ' + none.join(' '));
+  }
+  console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n') + '\nEND');
+});

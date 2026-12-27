@@ -1,0 +1,67 @@
+Which cases TypeScript accepts: tsrs over probes/types.ts.txt at f90bc34fb, with tsconfig.base.json and noImplicitOverride and isolatedDeclarations off.
+A file with no error is accepted.
+
+t01.ts a declare static array over trait array
+t02.ts b declare static object over trait object
+t03.ts c declare static over simple
+t04.ts d declare static literal over simple
+t05.ts e array, own static getter
+t06.ts f array then trait static getter
+t07.ts g trait static getter then array
+t08.ts h object then static method
+t09.ts i static method then object
+t10.ts j array then simple
+t11.ts k array, own simple
+t12.ts l array, own uninitialized array
+t13.ts m two methods, declare
+t14.ts n own object over trait array
+t15.ts o declare over getter-only
+t16.ts p object, own static method
+t17.ts el getter
+t18.ts el override getter
+t19.ts el declare
+t20.ts field with no value over simple static
+t21.ts field with no value over array static
+t22.ts field with no value over object static
+t23.ts field with no value over optional field over method
+t24.ts field with no value over pair of a trait that lost a key
+t25.ts abstract field over method
+t26.ts declare field over the pair of a trait that lost a key
+t27.ts declare field over static method
+t28.ts field with no value over method
+t29.ts field with no value over static method
+t30.ts declare field over method
+
+useDefineForClassFields true
+ty/t11.ts(7,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<{}, OwnStatics<typeof T0>>'.
+    Types of property 'make' are incompatible.
+      Type 'string' is not assignable to type 'readonly string[]'.
+ty/t14.ts(7,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<{}, OwnStatics<typeof T0>>'.
+    Types of property 'make' are incompatible.
+      Type 'Readonly<Record<string, string>>' is missing the following properties from type 'readonly string[]': length, concat, join, slice, and 26 more.
+ty/t15.ts(7,52): error TS2610: 'label' is defined as an accessor in class 'Base & T0', but is overridden here in 'Foo' as an instance property.
+ty/t16.ts(7,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<{}, OwnStatics<typeof T0>>'.
+    Types of property 'make' are incompatible.
+      Type '() => string' is not assignable to type 'Readonly<Record<string, string>>'.
+        Index signature for type 'string' is missing in type '() => string'.
+ty/t18.ts(5,56): error TS4113: This member cannot have an 'override' modifier because it is not declared in the base class 'Base & Nameable'.
+
+useDefineForClassFields false
+ty/t11.ts(7,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<{}, OwnStatics<typeof T0>>'.
+    Types of property 'make' are incompatible.
+      Type 'string' is not assignable to type 'readonly string[]'.
+ty/t14.ts(7,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<{}, OwnStatics<typeof T0>>'.
+    Types of property 'make' are incompatible.
+      Type 'Readonly<Record<string, string>>' is missing the following properties from type 'readonly string[]': length, concat, join, slice, and 26 more.
+ty/t15.ts(7,52): error TS2610: 'label' is defined as an accessor in class 'Base & T0', but is overridden here in 'Foo' as an instance property.
+ty/t16.ts(7,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<{}, OwnStatics<typeof T0>>'.
+    Types of property 'make' are incompatible.
+      Type '() => string' is not assignable to type 'Readonly<Record<string, string>>'.
+        Index signature for type 'string' is missing in type '() => string'.
+ty/t18.ts(5,56): error TS4113: This member cannot have an 'override' modifier because it is not declared in the base class 'Base & Nameable'.

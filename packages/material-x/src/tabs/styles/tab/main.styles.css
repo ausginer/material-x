@@ -191,39 +191,17 @@
   border-start-end-radius: var(--_active-indicator-shape);
   background-color: var(--_active-indicator-color);
   visibility: hidden;
-  /* The motion scales the indicator from its left edge. */
+  /*
+   * When the page selects the tab after another, the tab's script draws the
+   * indicator at the other's place and width, and the transition moves it to
+   * its own, scaled from its left edge.
+   */
   transform-origin: left;
+  transition: transform var(--_indicator-duration) var(--_indicator-easing);
 }
 
 :host(:state(selected)) .indicator {
   visibility: visible;
-}
-
-/*
- * When the page selects the tab after another, the indicator moves from the
- * other's place and width to its own. The keyframes start where the tab's
- * script measured the other indicator.
- */
-:host(:state(indicator-motion)) .indicator {
-  animation: indicator-motion var(--_indicator-duration)
-    var(--_indicator-easing);
-}
-
-:host(:state(indicator-motion-again)) .indicator {
-  animation: indicator-motion-again var(--_indicator-duration)
-    var(--_indicator-easing);
-}
-
-@keyframes indicator-motion {
-  from {
-    transform: translateX(var(--_from-x)) scaleX(var(--_from-scale));
-  }
-}
-
-@keyframes indicator-motion-again {
-  from {
-    transform: translateX(var(--_from-x)) scaleX(var(--_from-scale));
-  }
 }
 
 /*
@@ -316,8 +294,6 @@
     --_focus-indicator-color: initial;
     --_focus-indicator-outline-offset: initial;
     --_focus-indicator-thickness: initial;
-    --_from-scale: initial;
-    --_from-x: initial;
     --_icon-and-label-container-height: initial;
     --_icon-size: initial;
     --_inactive-focus-icon-color: initial;

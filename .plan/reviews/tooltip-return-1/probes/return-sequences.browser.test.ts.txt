@@ -1,0 +1,150 @@
+// The reviewer's probe for #991: sequences around an anchor whose description the page takes back, beside the rows of the unit.
+// Run: copy to packages/material-x/tests/tooltip/zz-return-sequences.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-return-sequences.browser.test.ts
+// Remove the copy afterwards.
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { findRole } from '../search/search.a11y.ts';
+
+// Counts the callbacks of each observer of aria-describedby that is constructed while a tooltip is, before the tooltip's module loads.
+const calls: { target: Node; attribute: boolean }[] = [];
+const Native = window.MutationObserver;
+let recording = false;
+window.MutationObserver = class extends Native {
+  constructor(callback: MutationCallback) {
+    super((records, observer) => {
+      if (recording) for (const { target } of records) calls.push({ target, attribute: (target as Element).hasAttribute('aria-describedby') });
+      callback(records, observer);
+    });
+  }
+};
+await import('../../src/tooltip/rich-tooltip.ts');
+await import('../../src/tooltip/tooltip.ts');
+
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const task = () => new Promise<void>((resolve) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = () => { port1.close(); resolve(); }; port2.postMessage(0); });
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+const texts = (e: Element) => (e.hasAttribute('aria-describedby') ? (e.ariaDescribedByElements ?? []).map((x) => x.textContent) : null);
+const TEXT = '<span slot="supporting-text">Tip</span>';
+async function put(html: string) { document.body.innerHTML = '<p id="p">Page</p><p id="q">Other</p><div id="w">' + html + '</div>'; await settle(); await settle(); }
+// A field's list has its slots, whose textContent is empty, before the tooltip's text.
+const field = () => texts($('#a').shadowRoot!.querySelector('.input')!);
+
+afterEach(() => { recording = false; document.body.replaceChildren(); });
+
+describe.each(['mx-tooltip', 'mx-rich-tooltip'])('%s', (tag) => {
+  const tip = (inner: string, text = TEXT, id = 't') => `<${tag} id="${id}">${inner}${text}</${tag}>`;
+  const BUTTON = '<button id="a">Save</button>';
+
+  it('a link', async () => {
+    await put(tip('<a id="a" href="#x">Go</a>'));
+    $('#a').setAttribute('aria-describedby', 'p'); await task();
+    expect(texts($('#a'))).toEqual(['Page']);
+    $('#a').removeAttribute('aria-describedby'); await task();
+    expect(texts($('#a'))).toEqual(['Tip']);
+  });
+  it('a new anchor that replaces the first is followed', async () => {
+    await put(tip(BUTTON));
+    $('#a').remove();
+    const b = document.createElement('button'); b.id = 'b';
+    b.setAttribute('aria-describedby', 'p');
+    $('#t').prepend(b); await settle();
+    expect(texts(b)).toEqual(['Page']);
+    b.removeAttribute('aria-describedby'); await task();
+    expect(texts(b)).toEqual(['Tip']);
+  });
+  it('an element inserted before the anchor takes its place, and the former anchor is left', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a');
+    const b = document.createElement('button'); $('#t').prepend(b); await settle();
+    expect([texts(a), texts(b)]).toEqual([null, ['Tip']]);
+    a.setAttribute('aria-describedby', 'p'); await task(); a.removeAttribute('aria-describedby'); await task();
+    expect([texts(a), texts(b)]).toEqual([null, ['Tip']]);
+    b.remove(); await settle();
+    expect(texts(a)).toEqual(['Tip']);
+    a.ariaDescribedByElements = [$('#p')]; await task(); a.ariaDescribedByElements = null; await task();
+    expect(texts(a)).toEqual(['Tip']);
+  });
+  it('an anchor that leaves and returns is followed again', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a');
+    $('#w').append(a); await settle(); $('#t').prepend(a); await settle();
+    a.setAttribute('aria-describedby', 'p'); await task(); a.removeAttribute('aria-describedby'); await task();
+    expect(texts(a)).toEqual(['Tip']);
+  });
+  it('many removals', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a');
+    for (let i = 0; i < 20; i++) { a.setAttribute('aria-describedby', i % 2 ? 'p' : 'q'); await task(); a.removeAttribute('aria-describedby'); await task(); expect(texts(a)).toEqual(['Tip']); }
+  });
+  it('a removal and a new description in one task keep the new one', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a');
+    a.setAttribute('aria-describedby', 'p'); await task();
+    a.removeAttribute('aria-describedby'); a.setAttribute('aria-describedby', 'q'); await settle();
+    expect(texts(a)).toEqual(['Other']);
+    a.ariaDescribedByElements = null; a.ariaDescribedByElements = [$('#p')]; await settle();
+    expect(texts(a)).toEqual(['Page']);
+  });
+  it('no list, by the property, stays through a change of the text and a new connection', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a'); const t = $('#t');
+    a.ariaDescribedByElements = []; await task();
+    const more = document.createElement('span'); more.slot = 'supporting-text'; more.textContent = 'More'; t.append(more); await settle();
+    expect(texts(a)).toEqual([]);
+    t.remove(); $('#w').append(t); await settle();
+    expect(texts(a)).toEqual([]);
+    a.ariaDescribedByElements = null; await task();
+    expect(texts(a)).toEqual(['Tip', 'More']);
+  });
+  it.each(['mx-text-field', 'mx-multiline-text-field'])('an empty list on %s takes every text off, and null returns them', async (name) => {
+    await put(tip(`<${name} id="a" aria-label="L"><span slot="support">Own</span></${name}>`));
+    expect(field()).toEqual(['', 'Tip']);
+    $('#a').ariaDescribedByElements = []; await task();
+    expect(field() ?? []).toEqual([]);
+    $('#a').ariaDescribedByElements = null; await task();
+    expect(field()).toEqual(['', 'Tip']);
+  });
+  it('the tooltip writes once for a removal', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a'); a.setAttribute('aria-describedby', 'p'); await task();
+    const records: MutationRecord[] = []; const o = new Native((l) => { records.push(...l); }); o.observe(a, { attributeFilter: ['aria-describedby'] });
+    a.removeAttribute('aria-describedby'); await settle(); o.disconnect();
+    expect(records.length).toBe(2);
+  });
+  it('OBSERVER: no callback runs for a former anchor', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a'); $('#w').append(a); await settle();
+    calls.length = 0; recording = true;
+    a.setAttribute('aria-describedby', 'p'); await task(); a.removeAttribute('aria-describedby'); await task();
+    recording = false;
+    expect(calls.length).toBe(0);
+  });
+  it('a former anchor beside a new one: what the page can read', async () => {
+    await put(tip(BUTTON));
+    const a = $('#a'); $('#w').append(a);
+    const b = document.createElement('button'); $('#t').prepend(b); await settle();
+    const records: MutationRecord[] = []; const o = new Native((l) => { records.push(...l); }); o.observe(document.body, { subtree: true, attributes: true, childList: true });
+    a.setAttribute('aria-describedby', 'p'); await task(); a.removeAttribute('aria-describedby'); await task(); await settle(); o.disconnect();
+    expect([records.length, texts(a), texts(b)]).toEqual([2, null, ['Tip']]);
+  });
+  it.runIf(server.browser === 'chromium').each([
+    ['native', '<button id="a">Save</button>'], ['mx-button', '<mx-button id="a">Save</mx-button>'], ['mx-icon-button', '<mx-icon-button id="a" aria-label="Save"></mx-icon-button>'],
+    ['split', '<mx-split-button id="a" secondarylabel="More">Save</mx-split-button>'],
+  ])("Chromium's tree: %s", async (_, html) => {
+    await put(tip(html));
+    const read = async () => { await settle(); return findRole(await commands.readAccessibilityTree('#w'), 'button')!.description; };
+    const a = $('#a'); const seen = [await read()];
+    a.setAttribute('aria-describedby', 'p'); seen.push(await read());
+    a.removeAttribute('aria-describedby'); seen.push(await read());
+    a.ariaDescribedByElements = []; seen.push(await read());
+    a.ariaDescribedByElements = null; seen.push(await read());
+    expect(seen).toEqual(['Tip', 'Page', 'Tip', '', 'Tip']);
+  });
+});

@@ -7,11 +7,13 @@
  * elements, `mx-card` and `mx-icon` among them.
  */
 import '@ydinjs/material-x/badge/badge.js';
+import '@ydinjs/material-x/bottom-sheet/bottom-sheet.js';
 import '@ydinjs/material-x/button-group/button-group.js';
 import '@ydinjs/material-x/button-group/connected-button-group.js';
 import '@ydinjs/material-x/button/button.js';
 import '@ydinjs/material-x/button/split-button.js';
 import '@ydinjs/material-x/button/switch-button.js';
+import '@ydinjs/material-x/button/switch-icon-button.js';
 import '@ydinjs/material-x/card/link-card.js';
 import '@ydinjs/material-x/checkbox/checkbox.js';
 import '@ydinjs/material-x/chip/assist-chip.js';
@@ -21,6 +23,7 @@ import '@ydinjs/material-x/dialog/dialog.js';
 import '@ydinjs/material-x/divider/divider.js';
 import '@ydinjs/material-x/fab/fab.js';
 import '@ydinjs/material-x/list/list.js';
+import '@ydinjs/material-x/list/list-button-item.js';
 import '@ydinjs/material-x/list/list-item.js';
 import '@ydinjs/material-x/loading-indicator/loading-indicator.js';
 import '@ydinjs/material-x/menu/menu.js';

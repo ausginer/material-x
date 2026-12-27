@@ -1,0 +1,17 @@
+import {createRequire} from 'node:module';import {writeFileSync,readFileSync,readdirSync,mkdirSync} from 'node:fs';import zlib from 'node:zlib';
+const W='<worktree>';const req=createRequire(W+'/packages/size-limit-preset-rolldown/package.json');
+const {rolldown}=await import(req.resolve('rolldown'));
+const files=JSON.parse(readFileSync(W+'/packages/material-x/files.json','utf8'));
+const name=process.argv[2];const dir='<scratch>/size/'+name;mkdirSync(dir,{recursive:true});
+const entry=W+'/packages/material-x/node_modules/.cache/size-limit/complete.js';
+mkdirSync(W+'/packages/material-x/node_modules/.cache/size-limit',{recursive:true});
+writeFileSync(entry,files.runtime.map(e=>'import '+JSON.stringify(W+'/packages/material-x/'+e+'.js')+';\n').join(''));
+const br=(b,o={})=>zlib.brotliCompressSync(b,{params:o}).length;
+for(const [k,min] of [['min',true],['plain',false]]){
+ const b=await rolldown({input:[entry],platform:'neutral'});
+ const {output}=await b.write({dir:dir+'/'+k,format:'es',minify:min});await b.close();
+ const all=Buffer.concat(output.filter(c=>c.type==='chunk').map(c=>Buffer.from(c.code)));
+ writeFileSync(dir+'/'+k+'.js',all);
+ const C=zlib.constants;
+ console.log(name,k,output.length,'raw',all.length,'br',br(all),'br-w24',br(all,{[C.BROTLI_PARAM_LGWIN]:24}),'br-text',br(all,{[C.BROTLI_PARAM_MODE]:1}),'q10',br(all,{[C.BROTLI_PARAM_QUALITY]:10}),'q9',br(all,{[C.BROTLI_PARAM_QUALITY]:9}),'q6',br(all,{[C.BROTLI_PARAM_QUALITY]:6}),'gz',zlib.gzipSync(all,{level:9}).length,'zstd',zlib.zstdCompressSync?zlib.zstdCompressSync(all,{params:{[C.ZSTD_c_compressionLevel]:19}}).length:'-');
+}

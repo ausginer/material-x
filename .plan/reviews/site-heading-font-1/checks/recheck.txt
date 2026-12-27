@@ -1,0 +1,169 @@
+The reviewer's runs of 2026-12-25 at e9500e2fc, one engine at a time. Other sessions used the machine.
+The mutations ran without the setup's builds: one build of the site, then the rows.
+
+=== fonts, descriptions and home, unmutated, in Chromium, with the setup's builds
+ Test Files  3 passed (3)
+      Tests  173 passed (173)
+
+=== F the family removed in the four places, and the picture without the tracking
+ packages/site/src/preview/integration.ts        | 1 -
+ packages/site/src/styles/chrome.styles.css      | 2 +-
+ packages/site/src/styles/coverage.styles.css    | 2 +-
+ packages/site/src/styles/get-started.styles.css | 2 +-
+ packages/site/src/styles/home.styles.css        | 2 +-
+ 5 files changed, 4 insertions(+), 5 deletions(-)
+--- a/packages/site/src/preview/integration.ts
++++ b/packages/site/src/preview/integration.ts
+-    letter-spacing: ${TRACKING};
+--- a/packages/site/src/styles/chrome.styles.css
++++ b/packages/site/src/styles/chrome.styles.css
+-  font-family: var(--site-display-font);
++  
+--- a/packages/site/src/styles/coverage.styles.css
++++ b/packages/site/src/styles/coverage.styles.css
+-    font-family: var(--site-display-font);
++    
+--- a/packages/site/src/styles/get-started.styles.css
++++ b/packages/site/src/styles/get-started.styles.css
+-      font-family: var(--site-display-font);
++      
+--- a/packages/site/src/styles/home.styles.css
++++ b/packages/site/src/styles/home.styles.css
+-    font-family: var(--site-display-font);
++build exit 0
+chromium exit 1
+      1       Tests  9 failed | 2 passed | 53 skipped (64)
+      1      × should draw the heading with the letters of the pages' display text 180ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 946ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1084ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 924ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1206ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1127ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1346ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1098ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 755ms
+      1  Test Files  2 failed (2)
+      2 AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      2 AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: 510px: expected 17 to be less than or equal to 3
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯firefox exit 1
+      1       Tests  8 failed | 41 skipped (49)
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 2562ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 2606ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 2006ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1752ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 2639ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 4990ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1079ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1380ms
+      1  Test Files  1 failed (1)
+      2 AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯webkit exit 1
+      1       Tests  8 failed | 41 skipped (49)
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1026ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1105ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 972ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 987ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1125ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1151ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1050ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 1058ms
+      1  Test Files  1 failed (1)
+      2 AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+=== G the definition with Roboto first, and the picture in Arial
+ packages/site/src/preview/integration.ts   | 2 +-
+ packages/site/src/styles/chrome.styles.css | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+--- a/packages/site/src/preview/integration.ts
++++ b/packages/site/src/preview/integration.ts
+-    font: ${FONT};
++    font: 680 84px Arial;
+--- a/packages/site/src/styles/chrome.styles.css
++++ b/packages/site/src/styles/chrome.styles.css
+-  --site-display-font: 'Roboto Flex', 'Roboto', Arial, Helvetica, sans-serif;
++  --site-display-font: 'Roboto', 'Roboto Flex', Arial, Helvetica, sans-serif;build exit 0
+chromium exit 1
+      1       Tests  9 failed | 2 passed | 53 skipped (64)
+      1      × should draw the heading with the letters of the pages' display text 188ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 597ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 572ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 726ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 910ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 619ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 874ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 361ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 506ms
+      1  Test Files  2 failed (2)
+      2 AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: 497px: expected 4 to be less than or equal to 3
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯firefox exit 1
+      1       Tests  8 failed | 41 skipped (49)
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 977ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 761ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 807ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 861ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 1426ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 3133ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 707ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 707ms
+      1  Test Files  1 failed (1)
+      2 AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯webkit exit 1
+      1       Tests  8 failed | 41 skipped (49)
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 503ms
+      1      × should give Home's figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 485ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 500ms
+      1      × should give the coverage figures Roboto Flex at weight 680 with a tracking of -0.02em at 360px 484ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 485ms
+      1      × should give the page titles Roboto Flex at weight 680 with a tracking of -0.02em at 360px 563ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 1280px 493ms
+      1      × should give the step numbers Roboto Flex at weight 680 with a tracking of -0.02em at 360px 459ms
+      1  Test Files  1 failed (1)
+      1 AssertionError: /: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 AssertionError: /get-started/: expected 'Roboto' to be 'Roboto Flex' // Object.is equality
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+=== the link preview's heading against the pages' own h1 (picture-letters.ts)
+the picture 1200x630 69373 bytes
+the pages' letters | "Roboto Flex" 680 -1.68px 84px | picture {"l":74,"r":567,"t":201,"b":546} | page {"l":74,"r":567,"t":202,"b":547} | 0 px differ, most 0
+control: no tracking | "Roboto Flex" 680 normal 84px | picture {"l":74,"r":567,"t":201,"b":546} | page {"l":74,"r":584,"t":202,"b":547} | 31641 px differ, most 223
+control: Roboto | Roboto 680 -1.68px 84px | picture {"l":74,"r":567,"t":201,"b":546} | page {"l":74,"r":541,"t":200,"b":546} | 41810 px differ, most 223
+control: -0.015em | "Roboto Flex" 680 -1.26px 84px | picture {"l":74,"r":567,"t":201,"b":546} | page {"l":74,"r":571,"t":202,"b":547} | 12506 px differ, most 223
+
+=== the picture with each weight in the code: the start of the file's SHA-256 (weights.mjs)
+100 381ef61573212fa9
+400 381ef61573212fa9
+680 381ef61573212fa9
+1000 381ef61573212fa9
+
+=== fonts, descriptions and home, unmutated, in Firefox, without the setup's builds
+      Tests  6 failed | 167 passed (173)
+The six read the output of a build that the setup makes and this run left out. They pass in CI's firefox job:
+2026-12-25T14:58:41.3592425Z  ✓  rows/site/firefox  tests/rows/home.node.test.ts (109 tests) 70225ms
+2026-12-25T15:00:31.4876429Z  ✓  rows/site/firefox  tests/rows/fonts.node.test.ts (49 tests) 109592ms
+2026-12-25T15:03:40.7348587Z  ✓  rows/site/firefox  tests/rows/descriptions.node.test.ts (15 tests) 469ms
+
+=== every built page, in Chromium (letters.ts)
+chromium 158.0.8127.18 pages 113 widths 360,1280 readings 252 icons 3116
+kinds [["h1",226],["step",10],["span in h1",4],["figure",4],["coverage",8]]
+platform fonts [["Roboto Flex custom RobotoFlex-Regular",2503]]
+characters  "&(),-./03567ABCDEFGILMNOPRSTUWXZabcdefghiklmnoprstuvwxyz
+cmap sizes {"roboto-flex-cyrillic-ext":59,"roboto-flex-cyrillic":104,"roboto-flex-greek":81,"roboto-flex-latin-ext":236,"roboto-flex-latin":234,"roboto-flex-vietnamese":114}
+faults 0 
+
+icons as wide as text 6 components/index.html home 15.59375/24; components/index.html inbox 15.59375/24; components/index.html edit 15.59375/24; components/index.html share 15.59375/24; components/index.html bookmark 15.59375/24; components/index.html add 15.59375/24
+pages that scroll sideways 0
+
+=== what moves when fonts come late (the implementer's moves-one-font.ts)
+chromium / | all text fonts late | 375: 1, 440: 1, 700: 5, 1000: 28 | Roboto Flex alone late | 375: 39, 440: 0, 700: 0, 1000: 0
+chromium /get-started/ | all text fonts late | 375: 1, 440: 24, 700: 49, 1000: 1 | Roboto Flex alone late | 375: 0, 440: 0, 700: 0, 1000: 0
+firefox / | all text fonts late | 375: 0, 440: 0, 700: 5, 1000: 28 | Roboto Flex alone late | 375: 39, 440: 0, 700: 0, 1000: 0
+firefox /get-started/ | all text fonts late | 375: 24, 440: 0, 700: 24, 1000: 9 | Roboto Flex alone late | 375: 0, 440: 0, 700: 0, 1000: 0
+webkit / | all text fonts late | 375: 1, 440: 1, 700: 5, 1000: 28 | Roboto Flex alone late | 375: 39, 440: 0, 700: 0, 1000: 0
+webkit /get-started/ | all text fonts late | 375: 24, 440: 1, 700: 25, 1000: 1 | Roboto Flex alone late | 375: 0, 440: 0, 700: 0, 1000: 0

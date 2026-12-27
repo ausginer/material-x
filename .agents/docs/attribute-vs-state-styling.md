@@ -62,7 +62,7 @@ Custom states are the component's internal, resolved styling model. They are set
 - Represents the effective condition rather than only the authored attribute.
 - Lets CSS ignore where a state came from: own attribute, parent group, default, controller, or future context.
 - Keeps generated token selectors smaller and more uniform.
-- Gives parent components a clean way to project context into children without mutating public attributes.
+- Shows what a parent gives a child, such as a group's `size`, without a change of the child's attributes. The parent gives the value, and the child alone writes the state.
 - Supports private/derived states that should not become public API, such as `has-lead`, `group-start`, or `pressed`.
 
 ### Disadvantages

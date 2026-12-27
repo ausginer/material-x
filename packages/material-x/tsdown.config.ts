@@ -3,8 +3,8 @@ import { defineConfig, type UserConfig } from 'tsdown';
 import {
   packageFilesToCustomExports,
   packageFilesToTsdownEntries,
-} from '../../.scripts/package-files.ts';
-import { constructComponentTsdownPlugins } from '../../.scripts/tsdown-component.ts';
+} from '../../.scripts/build/package-files.ts';
+import { constructComponentTsdownPlugins } from '../../.scripts/build/tsdown-component.ts';
 import files from './files.json' with { type: 'json' };
 
 const config: UserConfig = defineConfig({

@@ -1,0 +1,34 @@
+The recheck at 2ceb32232, one engine at a time. order.browser.test.ts reads which animation of a property is on top.
+
+== chromium, spring.browser.test.ts unmutated
+      Tests  69 passed (69)
+
+== chromium, order.browser.test.ts
+      Tests  8 passed (8)
+
+== chromium, R1: every covered call makes an Animation, by spring.browser.test.ts
+  × should make one animation for all the calls of a spring
+      Tests  1 failed | 68 passed (69)
+AssertionError: expected "Animation" to be called 1 times, but got 3 times
+
+== firefox, spring.browser.test.ts unmutated
+      Tests  68 passed | 1 skipped (69)
+
+== firefox, order.browser.test.ts
+      Tests  8 passed (8)
+
+== firefox, R1: every covered call makes an Animation, by spring.browser.test.ts
+  × should make one animation for all the calls of a spring
+      Tests  1 failed | 67 passed | 1 skipped (69)
+AssertionError: expected "Animation" to be called 1 times, but got 3 times
+
+== webkit, spring.browser.test.ts unmutated
+      Tests  68 passed | 1 skipped (69)
+
+== webkit, order.browser.test.ts
+      Tests  8 passed (8)
+
+== webkit, R1: every covered call makes an Animation, by spring.browser.test.ts
+  × should make one animation for all the calls of a spring
+      Tests  1 failed | 67 passed | 1 skipped (69)
+AssertionError: expected "Animation" to be called 1 times, but got 3 times

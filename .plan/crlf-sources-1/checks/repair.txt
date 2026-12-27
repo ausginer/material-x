@@ -1,0 +1,36 @@
+$ bash probes/repair.sh.txt <repository> 866837044 db5c29d02   (on Linux, 2026-12-23)
+
+tracked files at the repair: 11623, of them binary for git: 483
+no setting, the parent against the repair
+  files that differ: 1
+    Files parent/.gitattributes and repair/.gitattributes differ
+  modes and types that differ: 0
+  changed for git status: 0
+  the same after git reads each file again: 0
+core.autocrlf=true, the parent
+  files with i/lf and w/crlf: 11127
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: env: ‘sh\r’: No such file or directory
+  tproc's token store: Token store file doesn't match the manifest: /packages/tproc/tokens/context.json
+  oxfmt --check packages/core/src: Format issues found in above 31 files. Run without `--check` to fix.
+core.autocrlf=true, the repair
+  files with i/lf and w/crlf: 0
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+core.autocrlf=true, the repair against no setting, the repair
+  files that differ: 0
+  modes and types that differ: 0
+core.eol=crlf, the repair
+  files with i/lf and w/crlf: 0
+  changed for git status: 0
+  .scripts/entry.sh repo:RD-6: #### RD-6 — One workflow verifies every push to `main` and
+  tproc's token store: loads
+  oxfmt --check packages/core/src: All matched files use the correct format.
+core.eol=crlf, the repair against no setting, the repair
+  files that differ: 0
+  modes and types that differ: 0
+a new file with CRLF, added in the repair with no setting
+  i/crlf w/crlf attr/-text .plan/crlf-sources-1/checks/new.txt
+  i/lf w/crlf attr/text=auto eol=lf .scripts/new.sh

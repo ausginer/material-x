@@ -1,0 +1,6 @@
+
+## light: {"keyword":"#724a9b","name":"#2460a8","attribute":"#8e4e00","string":"#24732c","constant":"#9b3a4f"}
+lowest contrast 5.31, string on surface-container-low in green/tonal-spot; closest pair 10.5, attribute/constant in green/tonal-spot
+
+## dark: {"keyword":"#d3b4f9","name":"#9dc7fe","attribute":"#f4b581","string":"#9bd69c","constant":"#fda9b5"}
+lowest contrast 9.37, constant on surface-container-low in violet/tonal-spot; closest pair 6.3, attribute/comment in coral/expressive

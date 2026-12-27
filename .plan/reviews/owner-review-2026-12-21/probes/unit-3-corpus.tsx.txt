@@ -1,0 +1,5 @@
+declare const node: Element;
+export const x = <div onClick={() => node.append('a')}>{node.cloneNode(true)}</div>;
+class A { m(this: void): number; m(): number { return 0; } }
+node.innerHTML = 'x';
+export { A };

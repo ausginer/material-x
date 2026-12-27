@@ -1,0 +1,125 @@
+== firefox 159.0
+
+-- forced colours active, light
+page background "rgb(255, 255, 255)"
+bar [
+ "Green seed #63A002 | rgb(255, 255, 255) | tick visible rgb(0, 0, 0) | chosen",
+ "Blue seed #2F6BFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Coral seed #F0553C | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Violet seed #8A4DFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | "
+]
+popover [
+ "Green seed #63A002 | rgb(255, 255, 255) | tick visible rgb(0, 0, 0) | chosen",
+ "Blue seed #2F6BFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Coral seed #F0553C | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Violet seed #8A4DFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | "
+]
+still forced true
+counts "30/36available\n0in progress"
+glyphs of the map {
+ "available | solid | rgb(255, 255, 255) | none": 30,
+ "not-started | dotted | rgba(0, 0, 0, 0) | none": 5,
+ "planned | dashed | rgba(0, 0, 0, 0) | none": 1
+}
+still forced true
+pixels that differ between two statuses [
+ "available / in-progress: 0 of 400",
+ "available / planned: 87 of 400",
+ "available / not-started: 118 of 400",
+ "in-progress / planned: 87 of 400",
+ "in-progress / not-started: 118 of 400",
+ "planned / not-started: 99 of 400"
+]
+
+-- forced colours active, dark
+page background "rgb(255, 255, 255)"
+bar [
+ "Green seed #63A002 | rgb(255, 255, 255) | tick visible rgb(0, 0, 0) | chosen",
+ "Blue seed #2F6BFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Coral seed #F0553C | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Violet seed #8A4DFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | "
+]
+popover [
+ "Green seed #63A002 | rgb(255, 255, 255) | tick visible rgb(0, 0, 0) | chosen",
+ "Blue seed #2F6BFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Coral seed #F0553C | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | ",
+ "Violet seed #8A4DFF | rgb(255, 255, 255) | tick hidden rgb(0, 0, 0) | "
+]
+still forced true
+counts "30/36available\n0in progress"
+glyphs of the map {
+ "available | solid | rgb(255, 255, 255) | none": 30,
+ "not-started | dotted | rgba(0, 0, 0, 0) | none": 5,
+ "planned | dashed | rgba(0, 0, 0, 0) | none": 1
+}
+still forced true
+pixels that differ between two statuses [
+ "available / in-progress: 0 of 400",
+ "available / planned: 87 of 400",
+ "available / not-started: 118 of 400",
+ "in-progress / planned: 87 of 400",
+ "in-progress / not-started: 118 of 400",
+ "planned / not-started: 99 of 400"
+]
+
+-- forced colours none, light
+page background "rgb(249, 250, 239)"
+bar [
+ "Green seed #63A002 | rgb(99, 160, 2) | tick visible rgb(255, 255, 255) | chosen",
+ "Blue seed #2F6BFF | rgb(47, 107, 255) | tick hidden rgb(255, 255, 255) | ",
+ "Coral seed #F0553C | rgb(240, 85, 60) | tick hidden rgb(255, 255, 255) | ",
+ "Violet seed #8A4DFF | rgb(138, 77, 255) | tick hidden rgb(255, 255, 255) | "
+]
+popover [
+ "Green seed #63A002 | rgb(99, 160, 2) | tick visible rgb(255, 255, 255) | chosen",
+ "Blue seed #2F6BFF | rgb(47, 107, 255) | tick hidden rgb(255, 255, 255) | ",
+ "Coral seed #F0553C | rgb(240, 85, 60) | tick hidden rgb(255, 255, 255) | ",
+ "Violet seed #8A4DFF | rgb(138, 77, 255) | tick hidden rgb(255, 255, 255) | "
+]
+still forced false
+counts "30/36available\n0in progress"
+glyphs of the map {
+ "available | solid | rgb(76, 102, 43) | none": 30,
+ "not-started | dotted | rgba(0, 0, 0, 0) | none": 5,
+ "planned | dashed | rgba(0, 0, 0, 0) | radial-gradient": 1
+}
+still forced false
+pixels that differ between two statuses [
+ "available / in-progress: 104 of 400",
+ "available / planned: 244 of 400",
+ "available / not-started: 332 of 400",
+ "in-progress / planned: 178 of 400",
+ "in-progress / not-started: 240 of 400",
+ "planned / not-started: 130 of 400"
+]
+
+-- forced colours none, dark
+page background "rgb(18, 20, 14)"
+bar [
+ "Green seed #63A002 | rgb(99, 160, 2) | tick visible rgb(255, 255, 255) | chosen",
+ "Blue seed #2F6BFF | rgb(47, 107, 255) | tick hidden rgb(255, 255, 255) | ",
+ "Coral seed #F0553C | rgb(240, 85, 60) | tick hidden rgb(255, 255, 255) | ",
+ "Violet seed #8A4DFF | rgb(138, 77, 255) | tick hidden rgb(255, 255, 255) | "
+]
+popover [
+ "Green seed #63A002 | rgb(99, 160, 2) | tick visible rgb(255, 255, 255) | chosen",
+ "Blue seed #2F6BFF | rgb(47, 107, 255) | tick hidden rgb(255, 255, 255) | ",
+ "Coral seed #F0553C | rgb(240, 85, 60) | tick hidden rgb(255, 255, 255) | ",
+ "Violet seed #8A4DFF | rgb(138, 77, 255) | tick hidden rgb(255, 255, 255) | "
+]
+still forced false
+counts "30/36available\n0in progress"
+glyphs of the map {
+ "available | solid | rgb(177, 209, 138) | none": 30,
+ "not-started | dotted | rgba(0, 0, 0, 0) | none": 5,
+ "planned | dashed | rgba(0, 0, 0, 0) | radial-gradient": 1
+}
+still forced false
+pixels that differ between two statuses [
+ "available / in-progress: 104 of 400",
+ "available / planned: 244 of 400",
+ "available / not-started: 332 of 400",
+ "in-progress / planned: 177 of 400",
+ "in-progress / not-started: 239 of 400",
+ "planned / not-started: 130 of 400"
+]

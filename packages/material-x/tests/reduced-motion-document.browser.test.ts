@@ -14,10 +14,13 @@
  * sheets at the change (#655), or kept, so its root is alive and disconnected
  * at the change (#401). The row then changes the setting, connects an element
  * where its title says, and reads it there.
+ *
+ * #671 property 5: the message of a wrong reading says what had the old setting,
+ * the engine's queries or only the style.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { commands } from 'vitest/browser';
-import { nextFrame, setReducedMotion } from './browser.ts';
+import { nextFrame, nextPaint, setReducedMotion } from './browser.ts';
 
 // The page adopts a sheet of its own by assignment before any material-x
 // module is evaluated, as a page that styles its root does (#671 property 2).
@@ -26,9 +29,12 @@ pageSheet.replaceSync(':root { --page-mark: page; }');
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, pageSheet];
 const pageSheets = [...document.adoptedStyleSheets];
 
-const query = matchMedia('(prefers-reduced-motion: reduce)');
+const REDUCE = '(prefers-reduced-motion: reduce)';
+const query = matchMedia(REDUCE);
 let onChange: (() => void) | undefined;
+let listenerRuns = 0;
 query.addEventListener('change', () => {
+  listenerRuns += 1;
   onChange?.();
 });
 
@@ -134,15 +140,44 @@ async function drawAndRemove(kind: Kind): Promise<HTMLElement> {
   return element;
 }
 
+/** The setting that the queries, the document's root and `element` have now. */
+function settingNow(element: HTMLElement): string {
+  const motion = (target: Element) =>
+    getComputedStyle(target).getPropertyValue('--_motion');
+
+  return JSON.stringify({
+    'matches of the page’s query': query.matches,
+    'matches of a new query': matchMedia(REDUCE).matches,
+    '--_motion on the root': motion(document.documentElement),
+    '--_motion on the element': motion(element),
+  });
+}
+
+/** The setting at the call, and once the page has painted a frame since it. */
+async function settingNowAndLater(element: HTMLElement): Promise<string> {
+  const now = settingNow(element);
+  await nextPaint();
+
+  return `at the reading ${now}, a frame later ${settingNow(element)}`;
+}
+
+type Result = Readonly<{
+  /** Absent when the page's listener didn't run to take it. */
+  reading: string | undefined;
+  /** What had which setting, when the reading isn't the expected one. */
+  message: string | undefined;
+}>;
+
 /**
  * Reads an element of `kind` connected at `moment`, after a change of the
- * setting to `reduced`.
+ * setting to `reduced`, where `expected` is the right reading.
  */
 async function readAt(
   kind: Kind,
   moment: Moment,
   reduced: boolean,
-): Promise<string | undefined> {
+  expected: string,
+): Promise<Result> {
   await setReducedMotion(!reduced);
   let element: HTMLElement;
 
@@ -158,9 +193,18 @@ async function readAt(
   }
 
   let reading: string | undefined;
+  let setting: Promise<string> | undefined;
+  const read = () => {
+    reading = kind.read(element);
+
+    // After the reading, so that these reads can't change it.
+    if (reading !== expected) {
+      setting = settingNowAndLater(element);
+    }
+  };
   const connectAndRead = () => {
     document.body.append(element);
-    reading = kind.read(element);
+    read();
   };
 
   if (moment.when === 'listener') {
@@ -173,16 +217,25 @@ async function readAt(
 
   // The page's listener and its microtask run before `setReducedMotion`'s
   // listener, whose query was created after the page's.
+  const runsBefore = listenerRuns;
   await setReducedMotion(reduced);
   onChange = undefined;
+  const missed =
+    listenerRuns === runsBefore ? 'the page’s listener didn’t run; ' : '';
 
   if (moment.when === 'after') {
     document.body.append(element);
     await nextFrame();
-    reading = kind.read(element);
+    read();
   }
 
-  return reading;
+  return {
+    reading,
+    message:
+      reading === expected
+        ? undefined
+        : `${missed}${(await setting) ?? 'no reading was taken'}`,
+  };
 }
 
 describe('#671 the document sheet beside the page’s adopted sheets', () => {
@@ -222,13 +275,27 @@ describe(
   () => {
     describe.each(KINDS)('$name', (kind) => {
       it.for(MOMENTS)('should follow reduce for $name', async (moment) => {
-        expect(await readAt(kind, moment, true)).toBe(kind.reduced);
+        const { reading, message } = await readAt(
+          kind,
+          moment,
+          true,
+          kind.reduced,
+        );
+
+        expect(reading, message).toBe(kind.reduced);
       });
 
       it.for(MOMENTS)(
         'should follow no preference for $name',
         async (moment) => {
-          expect(await readAt(kind, moment, false)).toBe(kind.plain);
+          const { reading, message } = await readAt(
+            kind,
+            moment,
+            false,
+            kind.plain,
+          );
+
+          expect(reading, message).toBe(kind.plain);
         },
       );
     });

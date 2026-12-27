@@ -1,0 +1,67 @@
+// #979. The macros' allow list, with paths in the forms that Windows has. Not a run on
+// Windows. Copy to a .ts file and run `node <file>.ts <checkout>`, on Linux; the
+// checkout has its dependencies installed. The plugin gets Node's Windows path
+// functions and a file system that reads `C:\x\y` as `/x/y` and gives a real
+// path with `\`, as Node does on Windows.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const root = resolve(process.argv[2]!);
+const shim = (text: string): string => `data:text/javascript,${encodeURIComponent(text)}`;
+const BACK = "const back = (file) => file.replace(/^C:/, '').replaceAll('\\\\', '/');";
+const SHIMS: Record<string, string> = {
+  'node:path': shim("import { win32 } from 'node:path'; export const { dirname, extname, isAbsolute, join, resolve } = win32;"),
+  'node:fs/promises': shim(`import * as fs from 'node:fs/promises'; ${BACK}
+export const readFile = (file, encoding) => fs.readFile(back(file), encoding);
+export const stat = (file) => fs.stat(back(file));
+export const realpath = async (file) => 'C:' + (await fs.realpath(back(file))).replaceAll('/', '\\\\');`),
+  'node:url': shim(`import * as url from 'node:url'; ${BACK} export const pathToFileURL = (file) => url.pathToFileURL(back(file));`),
+};
+let windows = false;
+registerHooks({
+  resolve(specifier, context, next) {
+    // A query gives the plugin a second copy, which gets the shims.
+    const parent = context.parentURL ?? '';
+    return windows && parent.endsWith('/packages/macros/src/vite.ts?windows') && SHIMS[specifier]
+      ? { url: SHIMS[specifier], shortCircuit: true }
+      : next(specifier, context);
+  },
+});
+const plugin = `${root}/packages/macros/src/vite.ts`;
+const posix = await import(plugin);
+windows = true;
+const win = await import(`${plugin}?windows`);
+
+const dir = await mkdtemp(join(tmpdir(), 'windows-macros-'));
+const dependency = join(dir, 'node_modules/dependency');
+await mkdir(dependency, { recursive: true });
+await writeFile(join(dependency, 'package.json'), '{"name":"dependency","type":"module"}');
+await writeFile(join(dependency, 'tools.js'), 'export function mark() {}\n');
+await writeFile(join(dependency, 'tools.macro.js'), "export const mark = { call(context) { globalThis.macroRan = true; context.replace('\"marked\"'); } };\n");
+const source = "import { mark } from 'dependency/tools.js';\nexport const a = mark();\n";
+
+const FORMS: Record<string, [module: any, to: (path: string) => string]> = {
+  '/x/y (control)': [posix, (path) => path],
+  'C:/x/y': [win, (path) => `C:${path}`],
+  'C:\\x\\y': [win, (path) => `C:${path.replaceAll('/', '\\')}`],
+};
+for (const [form, [{ macros }, to]] of Object.entries(FORMS)) {
+  console.log(`## paths as ${form}`);
+  for (const allow of [[], ['dependency']]) {
+    const context = {
+      resolve: async () => ({ id: to(join(dependency, 'tools.js')), external: false }),
+      addWatchFile() {},
+      error(e: string | Error): never { throw new Error(typeof e === 'string' ? e : e.message); },
+    };
+    (globalThis as any).macroRan = false;
+    let result: string;
+    try {
+      const { code } = await macros({ allow })[0].transform.handler.call(context, source, to(join(dir, 'main.ts')));
+      result = `expands to ${JSON.stringify(code)}`;
+    } catch (error) { result = `FAILS: ${(error as Error).message}`; }
+    console.log(`  allow: ${JSON.stringify(allow).padEnd(15)} ${result}; the macro ${(globalThis as any).macroRan ? 'RAN' : "didn't run"}`);
+  }
+}
+await rm(dir, { recursive: true, force: true });

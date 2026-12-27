@@ -1,0 +1,57 @@
+// Which file TypeScript and rolldown's resolver find for an import that a project's `paths` map to another package (#1002, fp-7).
+// Run from the repository's root: copy this file there as a .ts file, and run it with node.
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { ResolverFactory } from 'rolldown/experimental';
+
+const D = 'export declare class Base { static readonly names: readonly string[]; }\n';
+const J = "export class Base { static names = ['base']; }\n";
+const pkg = (name: string): Record<string, string> => ({
+  [`node_modules/${name}/package.json`]: JSON.stringify({ name, version: '1.0.0', type: 'module', exports: { '.': { types: './index.d.ts', default: './index.js' } } }),
+  [`node_modules/${name}/index.js`]: J,
+  [`node_modules/${name}/index.d.ts`]: D,
+});
+const O = { module: 'esnext', moduleResolution: 'bundler', target: 'esnext', strict: true, noEmit: true, types: [] };
+const P = { pkg: ['./node_modules/other'] };
+const conf = (x: object): string => JSON.stringify({ compilerOptions: O, include: ['src'], ...x });
+const both = { ...pkg('pkg'), ...pkg('other') };
+type Case = { files: Record<string, string>; s?: string; p?: string; importer?: string };
+const cases: Record<string, Case> = {
+  'no paths': { files: { ...both, 'tsconfig.json': conf({}) } },
+  'paths': { files: { ...both, 'tsconfig.json': conf({ compilerOptions: { ...O, paths: P } }) } },
+  'paths, pkg not installed': { files: { ...pkg('other'), 'tsconfig.json': conf({ compilerOptions: { ...O, paths: P } }) } },
+  'paths in an extended file': { files: { ...both, 'tsconfig.json': conf({ extends: './base.json' }), 'base.json': JSON.stringify({ compilerOptions: { paths: P } }) } },
+  'paths in a referenced project': { p: 'tsconfig.app.json', files: { ...both, 'tsconfig.json': '{"files":[],"references":[{"path":"./tsconfig.app.json"}]}', 'tsconfig.app.json': conf({ compilerOptions: { ...O, composite: true, paths: P } }) } },
+  'paths to a declaration file': { files: { ...both, 'tsconfig.json': conf({ compilerOptions: { ...O, paths: { pkg: ['./types/pkg.d.ts'] } } }), 'types/pkg.d.ts': D } },
+  'paths to a source': { files: { ...both, 'tsconfig.json': conf({ compilerOptions: { ...O, paths: { '@/*': ['./lib/*'] } } }), 'lib/x.ts': 'export class Base { static names: readonly string[] = []; }\n' }, s: '@/x' },
+  'paths, first target missing': { files: { ...both, 'tsconfig.json': conf({ compilerOptions: { ...O, paths: { pkg: ['./gone', './node_modules/other'] } } }) } },
+  'extends a missing file': { files: { ...both, 'tsconfig.json': conf({ extends: './gone.json' }) } },
+  'paths only in tsconfig.build.json': { p: 'tsconfig.build.json', files: { ...both, 'tsconfig.build.json': conf({ compilerOptions: { ...O, paths: P } }) } },
+  'no tsconfig': { files: both },
+};
+
+for (const [name, { files, s = 'pkg', p = '.' }] of Object.entries(cases)) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'paths-'));
+  for (const [path, text] of Object.entries({ ...files, 'src/a.ts': `import { Base } from '${s}';\nexport const ok: readonly string[] = Base.names;\n` })) {
+    await mkdir(dirname(join(dir, path)), { recursive: true });
+    await writeFile(join(dir, path), text);
+  }
+  let out = '';
+  try {
+    out = execFileSync(join(import.meta.dirname, 'node_modules/.bin/tsc'), ['-p', p, '--traceResolution'], { cwd: dir, encoding: 'utf8' });
+  } catch (error) {
+    out = (error as { stdout: string }).stdout;
+  }
+  const tsc = /Module name '[^']*' was successfully resolved to '([^']*)'/.exec(out)?.[1]?.replace(dir, '') ?? 'none';
+  const read = async (options: object): Promise<string> => {
+    try {
+      const { path, error } = await new ResolverFactory({ conditionNames: ['types', 'import'], ...options }).resolveDtsAsync(join(dir, 'src/a.ts'), s);
+      return path?.replace(dir, '') ?? `error: ${error?.replaceAll(dir, '')}`;
+    } catch (error) {
+      return `throws: ${String(error).replaceAll(dir, '')}`;
+    }
+  };
+  console.log(`${name}\n  TypeScript    ${tsc}\n  as it is      ${await read({})}\n  tsconfig auto ${await read({ tsconfig: 'auto' })}`);
+  await rm(dir, { recursive: true, force: true });
+}

@@ -1,0 +1,88 @@
+Each mutation of the source at 71c53a2c7, a build, and descriptions.node.test.ts with SITE_ENGINE set to each engine.
+P1 to P4 and P7: MX_SNAPSHOT=off, with the built picture put in place. P5 and P6: the build draws the picture, and the snapshot is left out.
+Only the baseline and P2 build the fixture copy again. The last of P2 left out the full stop, so in every later block the SD3 failure
+"should be the text of a sentence with Markdown, with a full stop" comes from that old fixture build, and not from the block's mutation.
+
+## baseline (27 s)
+   chromium: Tests  13 passed (13) 
+   firefox: Tests  13 passed (13) 
+   webkit: Tests  13 passed (13) 
+## P1 /roadmap/ gives null (19 s)
+   chromium: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD1 should name a picture that the build holds; SD3 should have no Markdown
+   firefox: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD1 should name a picture that the build holds; SD3 should have no Markdown
+   webkit: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD1 should name a picture that the build holds; SD3 should have no Markdown
+## P2 component page: title for summary (22 s)
+   chromium: Tests  1 failed | 12 passed (13) SD3 should be the summary on each component’s page
+   firefox: Tests  1 failed | 12 passed (13) SD3 should be the summary on each component’s page
+   webkit: Tests  1 failed | 12 passed (13) SD3 should be the summary on each component’s page
+## P2 the opening text is not read (20 s)
+   chromium: Tests  2 failed | 11 passed (13) SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  2 failed | 11 passed (13) SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  2 failed | 11 passed (13) SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the text of a sentence with Markdown, with a full stop
+## P2 the Components page is not read (19 s)
+   chromium: Tests  1 failed | 12 passed (13) SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/
+   firefox: Tests  1 failed | 12 passed (13) SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/
+   webkit: Tests  1 failed | 12 passed (13) SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/
+## P2 no title when there is no sentence (24 s)
+   chromium: Tests  1 failed | 12 passed (13) SD3 should be the title, and the notice, on /spec/components/scroll-fields/
+   firefox: Tests  1 failed | 12 passed (13) SD3 should be the title, and the notice, on /spec/components/scroll-fields/
+   webkit: Tests  1 failed | 12 passed (13) SD3 should be the title, and the notice, on /spec/components/scroll-fields/
+## P2 the list of left-out parts is not skipped (29 s)
+   chromium: Tests  3 failed | 10 passed (13) SD2 should give no two pages one description; SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  3 failed | 10 passed (13) SD2 should give no two pages one description; SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  3 failed | 10 passed (13) SD2 should give no two pages one description; SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text of a sentence with Markdown, with a full stop
+## P2 no notice (48 s)
+   chromium: Tests  6 failed | 7 passed (13) SD2 should give no two pages one description; SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the title, and the notice, on /spec/components/scroll-fields/; SD3 should end each page of the copy’s with the notice; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  6 failed | 7 passed (13) SD2 should give no two pages one description; SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the title, and the notice, on /spec/components/scroll-fields/; SD3 should end each page of the copy’s with the notice; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  6 failed | 7 passed (13) SD2 should give no two pages one description; SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the title, and the notice, on /spec/components/scroll-fields/; SD3 should end each page of the copy’s with the notice; SD3 should be the text of a sentence with Markdown, with a full stop
+## P2 no full stop (35 s)
+   chromium: Tests  5 failed | 8 passed (13) SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the title, and the notice, on /spec/components/scroll-fields/; SD3 should end each page of the copy’s with the notice; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  5 failed | 8 passed (13) SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the title, and the notice, on /spec/components/scroll-fields/; SD3 should end each page of the copy’s with the notice; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  5 failed | 8 passed (13) SD3 should be the sentence of the _Components_ page, and the notice, on /spec/components/buttons/; SD3 should be the text that the page opens with, and the notice, on /spec/styles/elevation/; SD3 should be the title, and the notice, on /spec/components/scroll-fields/; SD3 should end each page of the copy’s with the notice; SD3 should be the text of a sentence with Markdown, with a full stop
+## P3 Spec not in the title (29 s)
+   chromium: Tests  2 failed | 11 passed (13) SD2 should give no two pages one title; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  2 failed | 11 passed (13) SD2 should give no two pages one title; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  2 failed | 11 passed (13) SD2 should give no two pages one title; SD3 should be the text of a sentence with Markdown, with a full stop
+## P4 og:url without the base (15 s)
+   chromium: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+## P4 og:title without the site name (13 s)
+   chromium: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+## P4 no twitter:card (13 s)
+   chromium: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  2 failed | 11 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop
+## P5 picture address relative (13 s)
+   chromium: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD1 should name a picture that the build holds; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD1 should name a picture that the build holds; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD1 should name a picture that the build holds; SD3 should be the text of a sentence with Markdown, with a full stop
+## P7 data on 404.html (11 s)
+   chromium: Tests  2 failed | 11 passed (13) SD1 should not be on 404.html; SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  2 failed | 11 passed (13) SD1 should not be on 404.html; SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  2 failed | 11 passed (13) SD1 should not be on 404.html; SD3 should be the text of a sentence with Markdown, with a full stop
+## P5 height 600 (18 s)
+   chromium: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+   firefox: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+   webkit: Tests  3 failed | 10 passed (13) SD1 should be each item once, with the page’s own title, description and address; SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+## P5 dark scheme (15 s)
+   chromium: Tests  2 failed | 11 passed (13) SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+   firefox: Tests  2 failed | 11 passed (13) SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+   webkit: Tests  2 failed | 11 passed (13) SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+## P6 the build draws nothing (15 s)
+   chromium: Tests  3 failed | 10 passed (13) SD1 should name a picture that the build holds; SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+   firefox: Tests  3 failed | 10 passed (13) SD1 should name a picture that the build holds; SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+   webkit: Tests  3 failed | 10 passed (13) SD1 should name a picture that the build holds; SD3 should be the text of a sentence with Markdown, with a full stop; SD4 should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme
+## P5 doubt: no heading, name or mark (17 s)
+   chromium: Tests  1 failed | 12 passed (13) SD3 should be the text of a sentence with Markdown, with a full stop
+   firefox: Tests  1 failed | 12 passed (13) SD3 should be the text of a sentence with Markdown, with a full stop
+   webkit: Tests  1 failed | 12 passed (13) SD3 should be the text of a sentence with Markdown, with a full stop
+## P6 font file missing
+   BUILD FAILED 1: 15:13:19 [ERROR] [site-link-preview] An unhandled error occurred while running the "astro:build:done" hook | ENOENT: no such file or directory, open '/workspaces/worktrees/p/packages/site/fonts/missing.woff2'
+## P6 font file is no font
+   BUILD FAILED 1: 15:13:27 [ERROR] [site-link-preview] An unhandled error occurred while running the "astro:build:done" hook | page.evaluate: NetworkError: A network error occurred. |     /workspaces/worktrees/p/packages/site/src/preview/integration.ts:99:28 |     at drawPicture (/workspaces/worktrees/p/packages/site/src/preview/integration.ts:99:28)
+## P6 another family declared
+   BUILD FAILED 1: 15:13:36 [ERROR] [site-link-preview] An unhandled error occurred while running the "astro:build:done" hook | the link preview's picture has no font for 1000 84px "Roboto Flex" |     /workspaces/worktrees/p/packages/site/src/preview/integration.ts:101:10 |     at drawPicture (/workspaces/worktrees/p/packages/site/src/preview/integration.ts:101:10)
+DONE

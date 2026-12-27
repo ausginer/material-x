@@ -1,0 +1,30 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync, copyFileSync, rmSync, existsSync } from 'node:fs';
+const px='<worktree>/packages/material-x', S='<scratch>';
+const UH=px+'/src/bottom-sheet/hooks/useHeights.ts';
+const uh=readFileSync(UH,'utf8');
+const rep=(s,pairs)=>{for(const [a,b] of pairs){if(s.split(a).length!==2)throw new Error('no single match: '+a);s=s.replace(a,()=>b);}return s;};
+const drag='tests/bottom-sheet/bottom-sheet-drag.browser';
+const M=[
+ ['control',uh],
+ ['a mean of the last 50 ms alone, as at 02ee2a5e5',rep(uh,[['          moves.length > 2 &&\n','']])],
+ ['at least the last three moves',rep(uh,[['moves.length > 2','moves.length > 3']])],
+ ['a mean that keeps the moves before the last 50 ms',rep(uh,[['drag.timeStamp - moves[0]!.time > SPEED_WINDOW','drag.timeStamp - moves[0]!.time > Infinity']])],
+ ['the last two moves alone',rep(uh,[[' &&\n          drag.timeStamp - moves[0]!.time > SPEED_WINDOW','']])],
+ ['one move with no check',rep(uh,[['isReleased && elapsed > 0 &&','isReleased &&']])],
+ ['the speed at 0',rep(uh,[['? (last.y - moves[0]!.y) / elapsed','? 0']])],
+];
+const strip=s=>s.replace(/\x1b\[[0-9;]*m/g,'');
+const run=(engine,files,extra)=>{const project=engine==='chromium'?'browser':'browser/'+engine;
+ const r=spawnSync('aube',['exec','vitest','run','-c','vitest.config.ts',...files,'--project',project,...extra],{cwd:px,env:{...process.env,MX_TEST_ENGINES:engine},encoding:'utf8',maxBuffer:1<<28});return strip(r.stdout+r.stderr);};
+const out=S+'/mut2.txt';writeFileSync(out,'');
+const T=px+'/tests/bottom-sheet/speed.browser.test.ts';
+for(const engine of ['chromium','firefox','webkit']){
+ copyFileSync(S+'/speed.browser.test.ts',T);
+ try{writeFileSync(S+'/speed-'+engine+'.txt',run(engine,['tests/bottom-sheet/speed'],['--reporter=default','--silent=false']));}finally{rmSync(T);}
+ for(const [name,text] of M){writeFileSync(UH,text);let t='';try{t=run(engine,[drag],[]);}finally{writeFileSync(UH,uh);}
+  writeFileSync(S+'/m2-'+engine+'-'+name.replaceAll(' ','-')+'.txt',t);
+  const fails=[...new Set(t.split('\n').filter(l=>/ FAIL /.test(l)).map(l=>l.replace(/^.*?tests\//,'')))];
+  appendFileSync(out,'\n## '+engine+': '+name+'\n'+(t.match(/^ +Tests .*$/m)?.[0].trim()??'NO TOTAL')+'\n'+fails.map(l=>'  - '+l+'\n').join(''));}
+}
+appendFileSync(out,'\nDONE\n');

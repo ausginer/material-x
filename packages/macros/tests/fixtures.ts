@@ -23,8 +23,8 @@ export const PACKAGE: string = resolve(import.meta.dirname, '..');
 const ROOT = join(PACKAGE, 'tests/.fixtures');
 
 /**
- * A directory of files, by path. A value `{ link }` is a symbolic link to
- * `link`, relative to its own directory, and a value `{ copy }` copies a file.
+ * A directory of files, by path. A value `{ link }` is a symbolic link to the
+ * directory `link`, relative to its own directory, and a value `{ copy }` copies a file.
  */
 export type Tree = Readonly<
   Record<
@@ -58,7 +58,7 @@ export async function writeTree(tree: Tree): Promise<string> {
       if (typeof content === 'string') {
         await writeFile(file, content);
       } else if ('link' in content) {
-        await symlink(content.link, file);
+        await symlink(content.link, file, 'dir');
       } else {
         await cp(content.copy, file);
       }

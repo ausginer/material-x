@@ -1,0 +1,104 @@
+What the row "FN7: the typefaces > should load the six faces of /, …" and its wait, waitForFonts, read.
+Read on 2026-12-23 in the development container (12 cores, shared with other sessions), at ed73d0c24 of main, on a build of its site, in Playwright's WebKit 27.2, Firefox 159.0 and Chromium 158.0.8127.18.
+The probes are in ../probes. held-html.mjs changes only what the site's test server sends, never the row.
+
+======================================================================
+1. The failure in CI, and the search for others
+======================================================================
+Run 51331236730, merge_group, a5d860f15, job webkit (158579145792). The row is the one failed row of the job, and it ended after 281 ms.
+
+ FAIL   rows/site/webkit  tests/rows/fonts.node.test.ts > FN7: the typefaces > should load the six faces of /, and draw a line in each text font as wide as that font does
+AssertionError: expected [] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+- [
+-   "Material Symbols Outlined 400",
+-   "Roboto 400",
+-   "Roboto 500",
+-   "Roboto 700",
+-   "Roboto Flex 1000",
+-   "Roboto Mono 400",
+- ]
++ []
+
+ ❯ tests/rows/fonts.node.test.ts:740:8
+    738|             .sort(),
+    739|         ),
+    740|       ).resolves.toEqual([
+       |        ^
+    741|         'Material Symbols Outlined 400',
+    742|         'Roboto 400',
+ ❯ withPage tests/rows/fonts.node.test.ts:200:5
+ ❯ tests/rows/fonts.node.test.ts:727:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+Search: each run of verify created from 2026-12-16 to 2026-12-23 13:01 UTC, with each attempt that didn't pass: 218 attempts, and the logs of the 74 failed jobs and of each cancelled job that has a log (485 jobs that didn't pass, 178 of them without a log).
+The row failed in no other job. 39 of those jobs passed it, in 363 to 1244 ms, so 281 ms is the shortest.
+The two other failures in fonts.node.test.ts are of #895's row on its own branch (jobs 156349319752 and 156349319762).
+Since the row reached main (340be3173, 2026-12-20 13:19 UTC), 189 webkit, 199 firefox and 191 chromium jobs passed.
+
+======================================================================
+2. The unmodified row, with the page's HTML in two parts
+======================================================================
+BYTES of the page go out at once and the rest HOLD ms later (500 unless given). CSS and ICONS are the delays of the style sheets and of the icon font, in ms.
+In the built page, the preloads are before byte 760, the rules of the text fonts start at 761, the head's script at 19198, and the head ends at 32924. The page has 783696 bytes.
+
+  BYTES=16 | webkit | passes
+  BYTES=16 | firefox | passes
+  BYTES=16 | chromium | fails: Error: page.evaluate: TypeError: Cannot read properties of null (reading 'hasAttribute')
+  BYTES=760 | webkit | fails: AssertionError: expected [] to deeply equal [ …(6) ]
+  BYTES=760 | firefox | fails: AssertionError: expected [] to deeply equal [ …(6) ]
+  BYTES=760 | chromium | fails: AssertionError: expected [] to deeply equal [ …(6) ]
+  BYTES=19200 | webkit | fails: AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(1) ] to deeply equal [ …(6) ]
+  BYTES=19200 | firefox | fails: AssertionError: expected [] to deeply equal [ …(6) ]
+  BYTES=19200 | chromium | fails: AssertionError: expected [] to deeply equal [ …(6) ]
+  BYTES=33000 | webkit | passes
+  BYTES=33000 | firefox | passes
+  BYTES=33000 | chromium | fails: AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ]
+  BYTES=33000 CSS=700 | webkit | passes
+  BYTES=33000 CSS=700 | firefox | passes
+  BYTES=33000 CSS=700 | chromium | fails: AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ]
+  BYTES=33000 HOLD=0 CSS=700 ICONS=1200 | webkit | fails: AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ]
+  BYTES=33000 HOLD=0 CSS=700 ICONS=1200 | firefox | passes
+  BYTES=33000 HOLD=0 CSS=700 ICONS=1200 | chromium | passes
+
+At 200 bytes, before the preloads, the row fails with [] in Firefox and Chromium, and passes in WebKit. At 1100 and 5000 bytes it fails with [] in the three engines.
+
+======================================================================
+3. Nothing held: is the state there by itself?
+======================================================================
+wait-state.mjs, SAMPLE=1. A timer in the page reads whether the wait would pass with fewer than six loaded faces.
+  webkit    60 loads   in 1: "loading, 0 of 0", the rules' style element in the page (this run read only once that element was there)
+  webkit   150 loads   in 1: "loading, with the rules, 0 of 0"
+  firefox   30 and 50 loads   in none
+  chromium  30 and 50 loads   in none
+In no load of the three engines was the list short after the document had been parsed.
+
+The row's own first read, from Node, didn't meet the state:
+  the loads above: 0 of 210 in webkit, 0 of 80 in firefox, 0 of 80 in chromium
+  webkit, Node and the browser on 2 cores with 12 busy loops: 0 of 120
+  webkit, the browser alone on 2 cores with 6 busy loops: 0 of 60
+  webkit, the browser alone on 1 core with 4 busy loops: 0 of 60
+
+======================================================================
+4. Candidate repairs
+======================================================================
+In the 18 cases of part 2, each of these passes in all:
+  interactive   waitForFonts also asks that document.readyState isn't "loading"
+  complete      waitForFonts also asks that document.readyState is "complete"
+  row load      the row waits for the load event before waitForFonts
+  recommended   "complete", and the row polls its list until it has the six faces (repair-copy.diff)
+
+The recommended one with one font's connection cut (MISSING=roboto-mono-latin, MISSING=material-symbols): the row fails in the three engines, with five faces.
+
+An open point. The whole file fonts.node.test.ts in webkit with "interactive", nothing held, on a busy machine:
+  10 runs. FN7 failed in the first, after 1358 ms, and passed in the other 9. The error's text wasn't kept, so whether the list or a line's width was wrong isn't known.
+  FN7 alone with "interactive" passed 40 repeats, and 25 more on 2 cores with 8 busy loops.
+  FN7 alone with "complete" passed 25 repeats on 2 cores with 8 busy loops.
+  With FN5, FN8 and FN9 beside it, it passed in 6 runs of 6 before a repair and with each of the first three.
+  The whole file with the recommended repair: FN7 passed in 5 runs of 5, at a load average of about 55, and so did each row but FN6 and FN10.
+  The whole file wasn't run with "complete" alone.
+In each of these runs, FN6 and FN10 fail because row.config.mjs leaves out the global setup that they read. In one, FN3's row of / without scripts missed its limit of 1 s, with the machine's load average over 50.

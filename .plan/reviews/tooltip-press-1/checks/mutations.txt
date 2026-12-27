@@ -1,0 +1,350 @@
+Readings of the review of #1103 at e0ddfcc2a, 2026-12-25, in a worktree of its own, one engine at a time.
+Other sessions ran tests in the container at the same time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' <files> --maxWorkers=1
+
+M1 to M12 are the implementer's mutations, written again from his descriptions, and R1 to R7 are the review's.
+Each is alone, over the head, with tooltip-press, tooltip-open-anchor and review-probe, which is
+probes/press-and-open.browser.test.ts.txt. M12 also has link-fab.browser, and R7 the FABs' spec and transition files.
+
+"unmutated affected" is tests/tooltip, tests/fab, tests/select and tests/button/split-button*, 23 files without the visual
+ones, and review-probe with its 13 rows. In WebKit it also had review-moved, probes/moved.browser.test.ts.txt, which
+prints a reading by failing.
+"unmutated others" is axe, default-keywords, forced-colors.spec, reduced-motion, core/elevation.spec, core/hover-layer,
+navigation-rail, toolbar, icon and traits-baseline. Five of its files didn't load there, because the worktree had no build of
+@ydinjs/drag. With that build, the five pass: 501 rows.
+
+In WebKit, "a page's own element with the state open should stay closed on a hover" fails in every mutated run. No mutation
+causes it: it fails on the unmutated head too (own-element.txt).
+
+== chromium 2026-12-25T15:27:19.959Z
+unmutated affected  0 fail, 1416 pass, 5 skipped, 24 files
+unmutated others  0 fail, 498 pass, 164 skipped, 15 files
+M1 the press leaves the hover time running  16 fail, 27 pass, 0 skipped, 3 files
+      review-probe > press P1 native: press at 100 ms
+      review-probe > press P1 mx-button: press at 100 ms
+      review-probe > press P1 mx-icon-button: press at 100 ms
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      review-probe > press P3 middle button
+      review-probe > press P4 two presses on one stay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+M2 the hover does not read the state  7 fail, 36 pass, 0 skipped, 3 files
+      review-probe > open surface P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape
+      review-probe > open surface P8 the tooltip had shown before the press that opens the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M3 the focus does not read the state  1 fail, 42 pass, 0 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+M4 the focus that waits for a task does not  1 fail, 42 pass, 0 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M5 the long press does not read the state  3 fail, 40 pass, 0 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should let a long real touch on an option choose it
+M6 the touchend is cancelled over an open surface  3 fail, 40 pass, 0 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should let a long real touch on an option choose it
+M7 the hover reads the state at the entry  1 fail, 42 pass, 0 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+M8 the check is in show()  1 fail, 42 pass, 0 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should open on show()
+M9 the press is kept past the leaving  2 fail, 41 pass, 0 skipped, 3 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should show on the next hover, once the pointer has left and come back
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should show on the next hover, once the pointer has left and come back
+M10 the press also stops the focus  2 fail, 41 pass, 0 skipped, 3 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should show on a visible focus while the pointer is still on the anchor
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should show on a visible focus while the pointer is still on the anchor
+M11 the tooltip keeps the state it has read  2 fail, 41 pass, 0 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select whose list has closed should show on a new hover
+      tooltip-open-anchor > mx-tooltip around an mx-select whose list has closed should show on a new visible focus
+M12 the FABs keep the state open  5 fail, 63 pass, 0 skipped, 4 files
+      link-fab > mx-link-fab custom states should have the state that mx-fab has for { extended: 'open' }: expanded
+      review-probe > FAB P10 mx-fab: the states follow extended
+      review-probe > FAB P10 mx-link-fab: the states follow extended
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should show on a hover of an open extended mx-fab
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should show on a hover of an open extended mx-link-fab
+R1 the long press reads the state at the pointerdown  2 fail, 41 pass, 0 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      review-probe > open surface P6 the state goes off during a held touch, and the touch is a long press
+R2 the press ends the hovering, so the next pointerover inside starts it again  1 fail, 42 pass, 0 skipped, 3 files
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+R3 only the main button ends the hover  3 fail, 40 pass, 0 skipped, 3 files
+      review-probe > press P3 middle button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+R4 the end of the press starts the hover again  14 fail, 29 pass, 0 skipped, 3 files
+      review-probe > press P1 native: press at 100 ms
+      review-probe > press P1 mx-button: press at 100 ms
+      review-probe > press P1 mx-icon-button: press at 100 ms
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      review-probe > press P3 middle button
+      review-probe > press P4 two presses on one stay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+R5 the select has no state open  9 fail, 34 pass, 0 skipped, 3 files
+      review-probe > open surface P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape
+      review-probe > open surface P8 the tooltip had shown before the press that opens the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a press opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should let a long real touch on an option choose it
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should open on show()
+R6 the split button has no state open  1 fail, 42 pass, 0 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+R7 the CSS keeps :state(open)  13 fail, 137 pass, 0 skipped, 6 files
+      fab-extended-transition > extended mx-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+      fab-extended-transition > extended mx-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+      fab-extended-transition > extended mx-link-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+      fab-extended-transition > extended mx-link-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+      fab.spec > mx-fab default size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab medium size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab large size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab default extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-fab medium extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-fab large extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab default extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab medium extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab large extended box should space the open icon and label by its size's leading and trailing space
+== firefox 2026-12-25T15:37:35.425Z
+unmutated affected  0 fail, 1308 pass, 113 skipped, 24 files
+M1 the press leaves the hover time running  14 fail, 26 pass, 3 skipped, 3 files
+      review-probe > press P1 native: press at 100 ms
+      review-probe > press P1 mx-button: press at 100 ms
+      review-probe > press P1 mx-icon-button: press at 100 ms
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      review-probe > press P3 middle button
+      review-probe > press P4 two presses on one stay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+M2 the hover does not read the state  7 fail, 33 pass, 3 skipped, 3 files
+      review-probe > open surface P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape
+      review-probe > open surface P8 the tooltip had shown before the press that opens the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M3 the focus does not read the state  1 fail, 39 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+M4 the focus that waits for a task does not  1 fail, 39 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M5 the long press does not read the state  2 fail, 38 pass, 3 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+M6 the touchend is cancelled over an open surface  2 fail, 38 pass, 3 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+M7 the hover reads the state at the entry  1 fail, 39 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+M8 the check is in show()  1 fail, 39 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should open on show()
+M9 the press is kept past the leaving  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should show on the next hover, once the pointer has left and come back
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should show on the next hover, once the pointer has left and come back
+M10 the press also stops the focus  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should show on a visible focus while the pointer is still on the anchor
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should show on a visible focus while the pointer is still on the anchor
+M11 the tooltip keeps the state it has read  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select whose list has closed should show on a new hover
+      tooltip-open-anchor > mx-tooltip around an mx-select whose list has closed should show on a new visible focus
+M12 the FABs keep the state open  5 fail, 57 pass, 6 skipped, 4 files
+      link-fab > mx-link-fab custom states should have the state that mx-fab has for { extended: 'open' }: expanded
+      review-probe > FAB P10 mx-fab: the states follow extended
+      review-probe > FAB P10 mx-link-fab: the states follow extended
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should show on a hover of an open extended mx-fab
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should show on a hover of an open extended mx-link-fab
+R1 the long press reads the state at the pointerdown  2 fail, 38 pass, 3 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      review-probe > open surface P6 the state goes off during a held touch, and the touch is a long press
+R2 the press ends the hovering, so the next pointerover inside starts it again  1 fail, 39 pass, 3 skipped, 3 files
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+R3 only the main button ends the hover  3 fail, 37 pass, 3 skipped, 3 files
+      review-probe > press P3 middle button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+R4 the end of the press starts the hover again  12 fail, 28 pass, 3 skipped, 3 files
+      review-probe > press P1 native: press at 100 ms
+      review-probe > press P1 mx-button: press at 100 ms
+      review-probe > press P1 mx-icon-button: press at 100 ms
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      review-probe > press P3 middle button
+      review-probe > press P4 two presses on one stay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+R5 the select has no state open  8 fail, 32 pass, 3 skipped, 3 files
+      review-probe > open surface P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape
+      review-probe > open surface P8 the tooltip had shown before the press that opens the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a press opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should open on show()
+R6 the split button has no state open  1 fail, 39 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+R7 the CSS keeps :state(open)  13 fail, 134 pass, 3 skipped, 6 files
+      fab-extended-transition > extended mx-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+      fab-extended-transition > extended mx-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+      fab-extended-transition > extended mx-link-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+      fab-extended-transition > extended mx-link-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+      fab.spec > mx-fab default size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab medium size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab large size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab default extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-fab medium extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-fab large extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab default extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab medium extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab large extended box should space the open icon and label by its size's leading and trailing space
+== webkit 2026-12-25T15:49:34.647Z
+unmutated affected  1 fail, 1338 pass, 83 skipped, 25 files
+      review-moved > P11 a select moved while its list is open, then a new hover
+M1 the press leaves the hover time running  15 fail, 25 pass, 3 skipped, 3 files
+      review-probe > press P1 native: press at 100 ms
+      review-probe > press P1 mx-button: press at 100 ms
+      review-probe > press P1 mx-icon-button: press at 100 ms
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      review-probe > press P3 middle button
+      review-probe > press P4 two presses on one stay
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+M2 the hover does not read the state  7 fail, 33 pass, 3 skipped, 3 files
+      review-probe > open surface P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape
+      review-probe > open surface P8 the tooltip had shown before the press that opens the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M3 the focus does not read the state  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+M4 the focus that waits for a task does not  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M5 the long press does not read the state  3 fail, 37 pass, 3 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M6 the touchend is cancelled over an open surface  3 fail, 37 pass, 3 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M7 the hover reads the state at the entry  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M8 the check is in show()  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should open on show()
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M9 the press is kept past the leaving  3 fail, 37 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-press > mx-tooltip on a press within the delay of the hover should show on the next hover, once the pointer has left and come back
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should show on the next hover, once the pointer has left and come back
+M10 the press also stops the focus  3 fail, 37 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-press > mx-tooltip on a press within the delay of the hover should show on a visible focus while the pointer is still on the anchor
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should show on a visible focus while the pointer is still on the anchor
+M11 the tooltip keeps the state it has read  3 fail, 37 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around an mx-select whose list has closed should show on a new hover
+      tooltip-open-anchor > mx-tooltip around an mx-select whose list has closed should show on a new visible focus
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M12 the FABs keep the state open  6 fail, 56 pass, 6 skipped, 4 files
+      link-fab > mx-link-fab custom states should have the state that mx-fab has for { extended: 'open' }: expanded
+      review-probe > FAB P10 mx-fab: the states follow extended
+      review-probe > FAB P10 mx-link-fab: the states follow extended
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should show on a hover of an open extended mx-fab
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should show on a hover of an open extended mx-link-fab
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+R1 the long press reads the state at the pointerdown  3 fail, 37 pass, 3 skipped, 3 files
+      review-probe > open surface P5 the state comes on during a held touch
+      review-probe > open surface P6 the state goes off during a held touch, and the touch is a long press
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+R2 the press ends the hovering, so the next pointerover inside starts it again  2 fail, 38 pass, 3 skipped, 3 files
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+R3 only the main button ends the hover  4 fail, 36 pass, 3 skipped, 3 files
+      review-probe > press P3 middle button
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+R4 the end of the press starts the hover again  13 fail, 27 pass, 3 skipped, 3 files
+      review-probe > press P1 native: press at 100 ms
+      review-probe > press P1 mx-button: press at 100 ms
+      review-probe > press P1 mx-icon-button: press at 100 ms
+      review-probe > press P2 press on one part, then the pointer moves to another part of the anchor
+      review-probe > press P3 middle button
+      review-probe > press P4 two presses on one stay
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+R5 the select has no state open  9 fail, 31 pass, 3 skipped, 3 files
+      review-probe > open surface P7 mx-rich-tooltip: a key opens the list, an option is hovered, one Escape
+      review-probe > open surface P8 the tooltip had shown before the press that opens the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a press opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should open on show()
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+R6 the split button has no state open  2 fail, 38 pass, 3 skipped, 3 files
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+R7 the CSS keeps :state(open)  14 fail, 133 pass, 3 skipped, 6 files
+      fab-extended-transition > extended mx-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+      fab-extended-transition > extended mx-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+      fab-extended-transition > extended mx-link-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+      fab-extended-transition > extended mx-link-fab transitions should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      fab.spec > mx-fab default size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab medium size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab large size contract should render the tokenized icon-to-label space
+      fab.spec > mx-fab default extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-fab medium extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-fab large extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab default extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab medium extended box should space the open icon and label by its size's leading and trailing space
+      fab.spec > mx-link-fab large extended box should space the open icon and label by its size's leading and trailing space
+DONE chromium,firefox,webkit

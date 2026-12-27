@@ -1,0 +1,10 @@
+The build of d836adf3f, 2026-12-25. The most that an element in the first 900px moves, in px, by the window's width.
+Scripts are off, as in moves.ts.
+
+$ node moves-one-font.ts <repo> <repo>/packages/site/fonts/roboto-flex-latin.woff2
+chromium / | all text fonts late | 375: 1, 440: 1, 700: 5, 1000: 28 | Roboto Flex alone late | 375: 39, 440: 0, 700: 0, 1000: 0
+chromium /get-started/ | all text fonts late | 375: 1, 440: 24, 700: 49, 1000: 1 | Roboto Flex alone late | 375: 0, 440: 0, 700: 0, 1000: 0
+firefox / | all text fonts late | 375: 0, 440: 0, 700: 5, 1000: 28 | Roboto Flex alone late | 375: 39, 440: 0, 700: 0, 1000: 0
+firefox /get-started/ | all text fonts late | 375: 24, 440: 0, 700: 24, 1000: 9 | Roboto Flex alone late | 375: 0, 440: 0, 700: 0, 1000: 0
+webkit / | all text fonts late | 375: 1, 440: 1, 700: 5, 1000: 28 | Roboto Flex alone late | 375: 39, 440: 0, 700: 0, 1000: 0
+webkit /get-started/ | all text fonts late | 375: 24, 440: 1, 700: 25, 1000: 1 | Roboto Flex alone late | 375: 0, 440: 0, 700: 0, 1000: 0

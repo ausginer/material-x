@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# The witnesses of #1011: bash repair.sh <repository> <parent> <repair>
+# It works in clones in a new temporary directory, prints it, and deletes nothing.
+set -euo pipefail
+REPO="$(realpath "${1:?}")"; PARENT="${2:?}"; REPAIR="${3:?}"; W="$(mktemp -d)"; echo "work directory: $W" >&2
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+load='import(process.cwd()+"/packages/tproc/src/store/Store.ts").then((m)=>m.loadStore(new URL("file://"+process.cwd()+"/packages/tproc/tokens/"))).then(()=>console.log("loads"),(e)=>console.log(e.message.replace(process.cwd(),"")))'
+# checkout <name> <commit> [git clone option]...
+checkout() { local name="$1" at="$2"; shift 2; git clone -q --shared --no-checkout "$@" "$REPO" "$W/$name"; git -C "$W/$name" checkout -q "$at"; }
+# witnesses <name>: property 1
+witnesses() { (cd "$W/$1"
+  echo "  files with i/lf and w/crlf: $(git ls-files --eol | grep -cE '^i/lf +w/crlf' || true)"
+  echo "  changed for git status: $(git status --short | wc -l)"
+  echo "  .scripts/entry.sh repo:RD-6: $( (.scripts/entry.sh repo:RD-6 2>&1 || true) | head -1 | cut -c1-60)"
+  echo "  tproc's token store: $(node -e "$load")"
+  echo "  oxfmt --check packages/core/src: $( ("$REPO/node_modules/.bin/oxfmt" -c .oxfmtrc.json --check packages/core/src 2>&1 || true) | grep -E 'issues|correct' | head -1)"); }
+# same <a> <b>: the paths, the bytes, the modes and the links of two checkouts
+same() { local out="$( (diff -rq --no-dereference -x .git "$W/$1" "$W/$2" || true) | sed "s#$W/##g")"
+  echo "  files that differ: $(printf '%s' "$out" | grep -c . || true)"; printf '%s' "$out" | head -5 | sed 's/^/    /;$a\'
+  echo "  modes and types that differ: $(diff <(cd "$W/$1"; find . -path ./.git -prune -o -printf '%P %M\n' | sort) <(cd "$W/$2"; find . -path ./.git -prune -o -printf '%P %M\n' | sort) | grep -c '^[<>]' || true)"; }
+checkout parent "$PARENT"; checkout repair "$REPAIR"
+echo "tracked files at the repair: $(git -C "$W/repair" ls-files | wc -l), of them binary for git: $(git -C "$W/repair" ls-files --eol | grep -c '^i/-text')"
+echo "no setting, the parent against the repair"; same parent repair
+echo "  changed for git status: $(git -C "$W/repair" status --short | wc -l)"
+find "$W/repair" -path "$W/repair/.git" -prune -o -type f -exec touch {} +
+echo "  the same after git reads each file again: $(git -C "$W/repair" status --short | wc -l)"
+checkout parent-crlf "$PARENT" -c core.autocrlf=true; echo "core.autocrlf=true, the parent"; witnesses parent-crlf
+for s in core.autocrlf=true core.eol=crlf; do n="repair-${s/=/-}"; checkout "$n" "$REPAIR" -c "$s"
+  echo "$s, the repair"; witnesses "$n"; echo "$s, the repair against no setting, the repair"; same repair "$n"; done
+echo "a new file with CRLF, added in the repair with no setting"
+for f in .plan/crlf-sources-1/checks/new.txt .scripts/new.sh; do printf 'a\r\nb\r\n' > "$W/repair/$f"; git -C "$W/repair" add "$f" 2>/dev/null; echo "  $(git -C "$W/repair" ls-files --eol "$f" | tr -s ' \t' ' ')"; done

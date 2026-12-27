@@ -3,15 +3,18 @@
  * Home (`repo:RD-173` properties 1 to 9). The build reads each figure, and no
  * figure is written here.
  */
+// The layout comes first, so that its styles come before the page's own.
+import Page from '../layouts/Page.astro';
 import CodeCard from '../code/CodeCard.astro';
+import { highlight } from '../code/highlight.ts';
 import { HERO_SNIPPETS } from '../code/snippets.ts';
 import ComponentTile from '../components/ComponentTile.astro';
 import { formatSize } from '../components/sizes.ts';
 import { readThirdPartyImports } from '../home/dependencies.ts';
 import { readExcerpt } from '../home/excerpt.ts';
+import { HEADING } from '../home/heading.ts';
 import { readHomeSizes } from '../home/sizes.ts';
 import { readHomeTiles } from '../home/tiles.ts';
-import Page from '../layouts/Page.astro';
 import { readMaterialX, readPackages } from '../packages/packages.ts';
 import { readPreReleaseCopy } from '../packages/pre-release.ts';
 import { showPageSelection } from '../picker/show-page-selection.ts';
@@ -22,11 +25,16 @@ import { GET_STARTED, REPOSITORY_URL, url } from '../site.ts';
 import { MARKER } from '../snapshot/page.ts';
 import { pagePath, releaseDay } from '../spec/copy.ts';
 import { SEEDS, VARIANTS } from '../theme/seeds.ts';
+import '@ydinjs/material-x/shape/clover-4-leaf.css';
 import '@ydinjs/material-x/shape/cookie-4-sided.css';
 import '@ydinjs/material-x/shape/cookie-6-sided.css';
 import '@ydinjs/material-x/shape/cookie-9-sided.css';
+import '@ydinjs/material-x/shape/flower.css';
+import '@ydinjs/material-x/shape/pentagon.css';
+import '@ydinjs/material-x/shape/puffy-diamond.css';
 import '@ydinjs/material-x/shape/sunny.css';
 import '../picker/controls.styles.css';
+import '../styles/code.styles.css';
 import '../styles/links.styles.css';
 import '../styles/home.styles.css';
 
@@ -56,6 +64,7 @@ const reach =
   thirdParty.size === 0
     ? 'Works in any framework, with no third-party runtime dependencies.'
     : 'Works in any framework.';
+const lead = `Generated from Material's own token database, so it keeps up with the spec. ${reach}`;
 const largest = Math.max(...sizes.elements.map(({ size }) => size));
 const selectionScript = `(${showPageSelection.toString()})(${[
   MARKER,
@@ -65,6 +74,18 @@ const selectionScript = `(${showPageSelection.toString()})(${[
   .map((value) => JSON.stringify(value))
   .join()})`;
 
+/**
+ * The shape row's shapes, each with its color role (`repo:RD-237`). A narrow
+ * window shows the first ones.
+ */
+const SHAPES = [
+  ['flower', 'var(--md-sys-color-primary)'],
+  ['clover-4-leaf', 'var(--md-sys-color-tertiary-container)'],
+  ['sunny', 'var(--md-sys-color-primary-container)'],
+  ['pentagon', 'var(--md-sys-color-tertiary)'],
+  ['cookie-4-sided', 'var(--md-sys-color-secondary-container)'],
+  ['puffy-diamond', 'var(--md-sys-color-secondary)'],
+] as const;
 const REASONS = [
   {
     icon: 'database',
@@ -81,14 +102,14 @@ const REASONS = [
   {
     icon: 'speed',
     shape: 'sunny',
-    title: 'Small and fast by construction.',
+    title: 'Built to be small and fast.',
     text: 'No Lit and no runtime framework. Traits are flattened at build time. Component CSS is prebuilt, with its custom properties mangled.',
   },
   {
     icon: 'extension',
     shape: 'cookie-6-sided',
     title: 'A different element model.',
-    text: 'Controllers compose lifecycle and behaviour, much like hooks in React. Traits compose attribute-backed properties.',
+    text: 'Controllers compose lifecycle and behavior, much like hooks in React. Traits compose attribute-backed properties.',
   },
 ];
 const SPEC_POINTS = [
@@ -98,7 +119,7 @@ const SPEC_POINTS = [
   },
   { icon: 'content_copy', text: 'Copy as Markdown, one click' },
   { icon: 'smart_toy', text: '/llms.txt indexes the whole spec' },
-  { icon: 'verified', text: 'Release stamps on pages and on tokens' },
+  { icon: 'verified', text: 'The release of each page and of its tokens' },
 ];
 const TEASER: ReadonlyArray<readonly [Column, string]> = [
   ['now', 'Now'],
@@ -107,7 +128,12 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
 ];
 ---
 
-<Page title="Material X" section="home" mainClass="home">
+<Page
+  title="Material X"
+  description={[...HEADING, lead].join(' ')}
+  section="home"
+  mainClass="home"
+>
   <p slot="lead" class="home-eyebrow">
     <span>
       <strong>Material X</strong> · by ydinjs
@@ -117,14 +143,10 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
     </a>
   </p>
   <h1 slot="heading" data-pagefind-meta="title:Material X">
-    <span>Material 3 Expressive,</span>{' '}
-    <span class="home-accent">as web components.</span>
+    <span>{HEADING[0]}</span> <span class="home-accent">{HEADING[1]}</span>
   </h1>
   <div class="home-hero">
-    <p class="home-lead">
-      Generated from Material's own token database, so it keeps up with the
-      spec. {reach}
-    </p>
+    <p class="home-lead">{lead}</p>
     <div class="home-buttons">
       <mx-link-button size="medium" href={url(GET_STARTED.path)}>
         Get started
@@ -140,15 +162,20 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
     </p>
   </div>
   <CodeCard label="Framework" snippets={HERO_SNIPPETS} />
-  <section class="recolour" aria-labelledby="recolour">
-    <p id="recolour" class="recolour-label">
-      Recolour this page
+  <section class="recolor" aria-labelledby="recolor">
+    <p id="recolor" class="recolor-label">
+      Recolor this page
     </p>
     <ThemeControls name="bar-seed" />
   </section>
   <script is:inline set:html={selectionScript} />
-  {/* The room of the hero's shape row (`repo:RD-108` property 5). */}
-  <div class="home-shapes" aria-hidden="true"></div>
+  <div class="home-shapes" aria-hidden="true">
+    {SHAPES.map(([shape, color]) => (
+      <span
+        style={`clip-path: var(--md-shape-${shape}); background-color: ${color}`}
+      />
+    ))}
+  </div>
 
   <section class="home-band home-why" aria-labelledby="why">
     <h2 id="why">Why Material X.</h2>
@@ -192,8 +219,8 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
   <section class="home-coverage" aria-labelledby="coverage">
     <h2 id="coverage">Material 3, component by component.</h2>
     <p>
-      Every component page of the Material 3 specification, and where Material X
-      stands on it. Generated at build time.
+      Every component page of the Material 3 specification, with the component's
+      status in Material X. Generated at build time.
     </p>
     <div class="coverage">
       <CoverageGlyphs />
@@ -247,13 +274,13 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
           Page release {releaseDay(excerpt.page.release)}
         </span>
       </p>
-      <pre tabindex="0"><code>{excerpt.text}</code></pre>
+      <pre tabindex="0"><code set:html={await highlight(excerpt.text, 'markdown')} /></pre>
     </div>
   </section>
 
   <section class="home-teaser" aria-labelledby="teaser">
     <div>
-      <h2 id="teaser">What lands next.</h2>
+      <h2 id="teaser">What comes next.</h2>
       <p>
         From the project's roadmap, read at build time. Now and Next are also
         marked on the map.
@@ -294,10 +321,10 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
   </section>
 
   <section class="home-packages" aria-labelledby="packages">
-    <h2 id="packages">Four packages, one core.</h2>
+    <h2 id="packages">Four packages.</h2>
     <p>
-      Each stands on its own. Material X is built on core, and its sortable list
-      on drag.
+      Material X is built on core, its sortable list on drag, and drag on
+      box-quad. You can use those three without Material X.
     </p>
     {/* The roles keep the table a table where CSS lays its rows out as
     grids. */}

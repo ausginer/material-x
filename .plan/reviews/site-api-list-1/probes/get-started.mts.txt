@@ -1,0 +1,6 @@
+// Run in packages/site/tests/, whose support files it imports.
+import { chromium } from 'playwright'; import { serveSite } from './support/serve.ts'; import { PNG } from 'pngjs';
+const b = await chromium.launch({channel:'chromium'}); const shots:any = {};
+for (const root of [process.argv[2]!, process.argv[3]!]) { const s = await serveSite(root); for (const width of [320,600,840,1280]) for (const scheme of ['light','dark'] as const) { const c=await b.newContext({viewport:{width,height:900},colorScheme:scheme,reducedMotion:'reduce'}); const p=await c.newPage(); await p.goto(s.url+'get-started/'); await p.waitForFunction(()=>document.readyState==='complete'&&!document.documentElement.hasAttribute('data-fonts')&&document.fonts.status==='loaded'); await p.waitForTimeout(800); (shots[width+scheme]??=[]).push(PNG.sync.read(await p.screenshot({fullPage:true}))); await c.close(); } await s.close(); }
+for (const [k,[a,d]] of Object.entries(shots) as any) { let n=0; if(a.width!==d.width||a.height!==d.height) n=-1; else for(let i=0;i<a.data.length;i+=4) if(a.data[i]!==d.data[i]||a.data[i+1]!==d.data[i+1]||a.data[i+2]!==d.data[i+2]) n++; console.log(k, a.width+'x'+a.height, d.width+'x'+d.height, 'different pixels', n); }
+await b.close();

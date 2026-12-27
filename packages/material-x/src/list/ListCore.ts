@@ -3,7 +3,6 @@ import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 
 export type ListCoreCSSProperties = Readonly<{
-  '--md-list-container-color'?: string;
   '--md-list-container-shape'?: string;
 }>;
 

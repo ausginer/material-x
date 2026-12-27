@@ -1,0 +1,16 @@
+The Extended FABs page at #variants, 2026-12-25. head is 2d4de74a2, no-min-block-size the same without the repair of #1088.
+
+The HTML held at each tag's end in the row Directions, one load for each, and laid out while it is held (probes/parts.ts.txt):
+chromium, head: held at each of 148 boundaries, wrong 0; laid out at all of them in one load: right; instance boxes [[176,72],[176,72],[72,176]]
+firefox, head: held at each of 148 boundaries, wrong 0; laid out at all of them in one load: right; instance boxes [[176,72],[176,72],[72,176]]
+webkit, head: held at each of 148 boundaries, wrong 0; laid out at all of them in one load: right; instance boxes [[176,72],[176,72],[72,176]]
+chromium, no-min-block-size: held at each of 148 boundaries, wrong 33 (102:176/176/16 103:176/176/16 104:176/176/16 105:176/176/16 106:176/176/16 107:176/176/16 108:176/176/16 109:176/176/16 110:176/176/16 111:176/176/16 112:176/176/16 113:176/176/16 114:176/176/16 115:176/176/16 116:176/176/16 117:176/176/16 118:176/176/16 119:176/176/16 120:176/176/16 121:176/176/16 122:176/176/16 123:176/176/48 124:176/176/48 125:176/176/48 126:176/176/48 127:176/176/48 128:176/176/48 129:176/176/48 130:176/176/48 131:176/176/48 132:176/176/48 133:176/176/48 134:176/176/48); laid out at all of them in one load: wrong; instance boxes [[176,72],[176,72],[72,176]] [[176,72],[176,72],[16,176]] [[176,72],[176,72],[48,176]]
+
+Loads with nothing held (probes/loads.ts.txt):
+chromium, head: 400 loads, 4 at a time: narrow Down 0, any other box than 176, 176, 72 0
+chromium, no-min-block-size: 400 loads, 4 at a time: narrow Down 5, any other box than 176, 176, 72 5
+
+Rows of components.node.test.ts, each run a Vitest run of its own, in Chromium (probes/repeat.sh.txt):
+head, '#1088': 20 runs passed, 0 failed, load now 24.14
+no-min-block-size, '#1088': 0 runs passed, 10 failed, load now 36.04
+head, 'pen that can't hover': 20 runs passed, 0 failed, load now 32.40

@@ -1,0 +1,22 @@
+What a covered call reads when another Spring moves what it reads, in the same startTogether.
+The class of #1030's unit at 7051f05ba, read by first-call.mjs.
+
+== chromium 158.0.8127.18, headless
+another Spring of the property: set(0.5), then the first to(1)
+  one after another at 0, 20 and 60ms: 0.500 0.563 0.829; duration 348ms
+  together          at 0, 20 and 60ms: 0.000 0.126 0.659; duration 348ms
+another Spring of the property at 60ms: to(0), then the first to(1)
+  one after another at 0, 20 and 60ms: 0.659 0.702 0.884; duration 348ms
+  together          at 0, 20 and 60ms: 0.659 0.702 0.884; duration 348ms
+the parent's Spring of the inherited property: set(0.5), then the child's first to(1)
+  one after another at 0, 20 and 60ms: 0.500 0.563 0.829; duration 348ms
+  together          at 0, 20 and 60ms: 0.000 0.126 0.659; duration 348ms
+a Spring of a property that the value is computed from: set(0.5), then the first to(2)
+  one after another at 0, 20 and 60ms: 1.000 1.126 1.659; duration 348ms
+  together          at 0, 20 and 60ms: 0.000 0.252 1.317; duration 348ms
+a Spring of the stiffness: set(200), then to(1) of a Spring that had a call
+  one after another at 0, 20 and 60ms: 0.000 0.036 0.250; duration 696ms
+  together          at 0, 20 and 60ms: 0.000 0.126 0.659; duration 348ms
+the same value given to the second Spring: set(0.5) on both, then to(1)
+  one after another at 0, 20 and 60ms: 0.500 0.563 0.829; duration 348ms
+  together          at 0, 20 and 60ms: 0.500 0.563 0.829; duration 348ms

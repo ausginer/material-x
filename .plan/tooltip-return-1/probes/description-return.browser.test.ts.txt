@@ -1,0 +1,99 @@
+// The architect's probe for #981 (repo:RD-155's tenth amendment): the description of an anchor that a tooltip writes on, after the page gives
+// one of its own, takes it back, or takes the tooltip's. Readings: ../checks/description-return.txt.
+// Run: copy to packages/material-x/tests/tooltip/zz-description-return.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-description-return.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import TextField from '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+
+const out: string[] = [];
+const ANCHORS = {
+  native: '<button id="a">Save</button>',
+  'mx-button': '<mx-button id="a">Save</mx-button>',
+  split: '<mx-split-button id="a" secondarylabel="More">Save</mx-split-button>',
+};
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+/** A task after the current one's microtasks, with no frame awaited. */
+const task = () => new Promise<void>((resolve) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = () => { port1.close(); resolve(); }; port2.postMessage(0); });
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+const texts = (e: Element) => e.hasAttribute('aria-describedby') ? '[' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none';
+/** The element whose description a user meets: the anchor, or the native button of the package's. */
+function control(a: Element): Element {
+  if (a.localName === 'mx-split-button') return control(a.shadowRoot!.querySelector('mx-button')!);
+  return a.shadowRoot?.querySelector('.host') ?? a;
+}
+const read = (a = $('#a')) => (control(a) === a ? texts(a) : 'host ' + texts(a) + ' control ' + texts(control(a)));
+const tip = (tag: string, inner: string, id = 't', text = 'Tip') => '<' + tag + ' id="' + id + '">' + inner + '<span slot="supporting-text">' + text + '</span></' + tag + '>';
+async function put(html: string) { document.body.innerHTML = '<p id="p">Page</p><div id="w">' + html + '</div>'; await settle(); await settle(); }
+const say = (what: string, ...values: string[]) => { out.push(what + ': ' + values.join(' -> ')); };
+
+it('probe', async () => {
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip'])
+    for (const [name, html] of Object.entries(ANCHORS)) {
+      const at = tag + ' / ' + name + ', ';
+      const steps: Record<string, readonly ((a: HTMLElement) => void)[]> = {
+        "the page's attribute, removed": [(a) => a.setAttribute('aria-describedby', 'p'), (a) => a.removeAttribute('aria-describedby')],
+        "the page's property, null": [(a) => { a.ariaDescribedByElements = [$('#p')]; }, (a) => { a.ariaDescribedByElements = null; }],
+        "the tooltip's list, attribute removed": [(a) => a.removeAttribute('aria-describedby')],
+        "the tooltip's list, property null": [(a) => { a.ariaDescribedByElements = null; }],
+        'an empty attribute, then removed': [(a) => a.setAttribute('aria-describedby', ''), (a) => a.removeAttribute('aria-describedby')],
+        'an empty list, then null': [(a) => { a.ariaDescribedByElements = []; }, (a) => { a.ariaDescribedByElements = null; }],
+        'an id that names nothing': [(a) => a.setAttribute('aria-describedby', 'nothing')],
+      };
+      for (const [what, acts] of Object.entries(steps)) {
+        await put(tip(tag, html));
+        const values = [read()];
+        for (const act of acts) { act($('#a')); await task(); values.push(read()); }
+        say(at + what, ...values);
+      }
+    }
+
+  const native = ANCHORS.native;
+  await put(tip('mx-tooltip', '<button id="a" aria-describedby="">Save</button>'));
+  say('native, an empty attribute from the start', read());
+
+  await put(tip('mx-tooltip', native));
+  {
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((list) => { records.push(...list); });
+    observer.observe($('#a'), { attributeFilter: ['aria-describedby'] });
+    $('#a').setAttribute('aria-describedby', 'p'); await task();
+    $('#a').removeAttribute('aria-describedby'); await task(); await settle();
+    say('native, writes of the attribute for the page\'s two', String(records.length), read());
+    observer.disconnect();
+  }
+
+  await put(tip('mx-tooltip', native));
+  { const a = $('#a'); $('#w').append(a); a.setAttribute('aria-describedby', 'p'); await settle(); a.removeAttribute('aria-describedby'); await settle(); say('native, moved out, then the page\'s given and removed', read()); }
+
+  await put(tip('mx-tooltip', '<button id="a" aria-describedby="p">Save</button>'));
+  { const a = $('#a'); a.removeAttribute('aria-describedby'); $('#w').append(a); await settle(); say('native, removed and moved out in one task', read()); }
+
+  await put(tip('mx-tooltip', '<button id="a" aria-describedby="p">Save</button>') + tip('mx-tooltip', '', 'u', 'Second'));
+  { const a = $('#a'); a.removeAttribute('aria-describedby'); $('#u').prepend(a); await settle(); const first = read(); a.removeAttribute('aria-describedby'); await task(); const second = read(); $('#t').prepend(a); await settle(); say('native, removed and moved to a second tooltip in one task, removed again, moved back', first, second, read()); }
+
+  await put(tip('mx-tooltip', '<button id="a" aria-describedby="p">Save</button>'));
+  { const t = $('#t'); const a = $('#a'); t.remove(); a.removeAttribute('aria-describedby'); await settle(); const off = read(a); $('#w').append(t); await settle(); say('native, removed while the tooltip is out of the document, then back', off, read()); }
+
+  await put(tip('mx-tooltip', '<button id="a" aria-describedby="p">Save</button>'));
+  { $('#a').removeAttribute('aria-describedby'); await task(); const first = read(); const more = document.createElement('span'); more.slot = 'supporting-text'; more.textContent = 'More'; $('#t').append(more); await settle(); say('native, removed, then more text', first, read()); }
+
+  await put('<mx-tooltip id="t"><button id="a" aria-describedby="p">Save</button></mx-tooltip>');
+  { $('#a').removeAttribute('aria-describedby'); await settle(); say('native, removed in a tooltip without a text', read()); }
+
+  await put(tip('mx-tooltip', '<button id="b">First</button>' + '<button id="a" aria-describedby="p">Save</button>'));
+  { $('#a').removeAttribute('aria-describedby'); await settle(); say('native, the second element of the slot, removed', read()); }
+
+  await put(tip('mx-tooltip', '<late-field id="a"></late-field>'));
+  { const before = texts($('#a')); customElements.define('late-field', class extends TextField {}); await settle(); const records: MutationRecord[] = []; const observer = new MutationObserver((list) => { records.push(...list); }); observer.observe($('#a'), { attributeFilter: ['aria-describedby'] }); await settle();
+    const input = () => { const i = $('#a').shadowRoot!.querySelector('.input')!; return 'host ' + texts($('#a')) + ' field ' + texts(i); };
+    const defined = input(); $('#a').setAttribute('aria-describedby', 'p'); await task(); const page = input(); $('#a').removeAttribute('aria-describedby'); await task(); say('a text field defined after its tooltip, the page\'s given and removed', before, defined, page, input(), records.length + ' writes'); observer.disconnect(); }
+
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n') + '\nEND');
+}, 200000);

@@ -1,0 +1,70 @@
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/g/packages/site/tests/support/serve.ts';
+const require = createRequire('/workspaces/worktrees/g/packages/site/package.json');
+const { chromium } = require('playwright');
+const OUT = '/tmp/claude-1000/s/976675475542/scratchpad/shots';
+const P='var(--md-sys-color-', roles:any = {
+  strong: ['primary','tertiary','secondary','primary','tertiary','secondary'],
+  final: ['primary','tertiary-container','primary-container','tertiary','secondary-container','secondary'],
+  mixed: ['primary','tertiary-container','secondary','primary-container','tertiary','secondary-container'],
+};
+const sets:any = {
+  f: ['flower','clover-4-leaf','sunny','pentagon','cookie-4-sided','puffy-diamond'],
+  a: ['sunny','cookie-4-sided','clover-8-leaf','pentagon','flower','cookie-6-sided'],
+  b: ['soft-burst','clover-4-leaf','gem','cookie-12-sided','puffy-diamond','flower'],
+  c: ['clover-4-leaf','sunny','arch','flower','pentagon','cookie-4-sided'],
+};
+const css = (extra='') => `
+.home-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(var(--least),(100% - 40px)/6),1fr));grid-template-rows:100%;gap:8px;place-items:center;overflow:clip;--least:140px}
+.home-shapes>span{inline-size:min(100%,200px);aspect-ratio:1;forced-color-adjust:none;background-color:var(--c);clip-path:var(--s)}
+@media (width<600px){.home-shapes{--least:min(100px,(100% - 16px)/3)}.home-shapes>span{inline-size:min(100%,112px)}}`;
+export async function inject(page:any,set:string,role:string){
+  const shapes=sets[set]; const defs=(await Promise.all(shapes.map((s:string)=>readFile('/workspaces/worktrees/g/packages/material-x/shape/'+s+'.css','utf8')))).join('\n');
+  await page.addStyleTag({content:defs+css()});
+  await page.evaluate(([shapes,rs]:any)=>{document.querySelector('.home-shapes')!.innerHTML=shapes.map((s:string,i:number)=>`<span style="--s:var(--md-shape-${s});--c:var(--md-sys-color-${rs[i]})"></span>`).join('')},[shapes,roles[role]]);
+}
+const server = await serveSite('/workspaces/worktrees/g/packages/site/dist');
+const browser = await chromium.launch({channel:'chromium'});
+const mode = process.argv[2];
+const open = async (w:number,h:number,scheme:string,extra:any={})=>{const c=await browser.newContext({viewport:{width:w,height:h},colorScheme:scheme,...extra});await c.route((u:any)=>u.hostname!=='127.0.0.1',(r:any)=>r.abort());const p=await c.newPage();await p.goto(server.url);await p.waitForTimeout(1200);return p};
+try {
+ if(mode==='shots'){
+  for (const [set,role] of [['a','strong'],['b','mixed'],['c','mixed'],['c','strong']]) for (const [w,h] of [[1440,900],[400,860]]) for (const s of ['light','dark']) {
+   if (w===400 && set!=='c') continue;
+   const p=await open(w,h,s); await inject(p,set,role); await p.screenshot({path:`${OUT}/${set}-${role}-${w}-${s}.png`}); await p.context().close();
+  }
+ }
+
+ if(mode==='final'){
+  for (const [w,h] of [[1440,1000],[840,1100],[400,860],[320,860]]) for (const s of ['light','dark']) {
+   const p=await open(w,h,s); await inject(p,'f','final'); await p.screenshot({path:`${OUT}/final-${w}-${s}.png`}); await p.context().close();
+  }
+  // recolour: blue, vibrant
+  const p=await open(1440,1000,'light'); await inject(p,'f','final');
+  const cols=()=>p.evaluate(()=>[...document.querySelectorAll('.home-shapes>span')].map(e=>getComputedStyle(e).backgroundColor));
+  const before=await cols(); await p.locator('.recolour input[type=radio]').nth(1).check({force:true}); await p.waitForTimeout(800); const after=await cols();
+  await p.getByText('Vibrant').first().click(); await p.waitForTimeout(800); const vib=await cols();
+  await p.screenshot({path:OUT+'/final-blue-vibrant.png'}); console.log('recolour',JSON.stringify({before,after,vib})); await p.context().close();
+  const f=await open(1440,1000,'light',{forcedColors:'active'}); await inject(f,'f','final'); await f.screenshot({path:OUT+'/final-forced.png'});
+  console.log('forced',JSON.stringify(await f.evaluate(()=>[...document.querySelectorAll('.home-shapes>span,.recolour .swatch .shape')].map(e=>e.className+getComputedStyle(e).backgroundColor)))); await f.context().close();
+ }
+ if(mode==='forced')for(const s of ['light','dark']){const f=await open(1440,1000,s,{forcedColors:'active'});await inject(f,'f','final');await f.screenshot({path:OUT+'/forced-'+s+'.png'});console.log(s,JSON.stringify(await f.evaluate(()=>[getComputedStyle(document.body).backgroundColor,...[...document.querySelectorAll('.home-shapes>span')].map(e=>getComputedStyle(e).backgroundColor),'swatches',...[...document.querySelectorAll('.recolour .swatch .shape')].map(e=>getComputedStyle(e).backgroundColor)])));await f.context().close();}
+ if(mode==='shots412'){for(const s of ['light','dark']){const p=await open(412,915,s);await inject(p,'f','final');await p.screenshot({path:OUT+'/final-412-'+s+'.png'});await p.context().close();}}
+ if(mode==='measure'){
+  const p=await open(320,900,'light');
+  const places=()=>p.evaluate(()=>[...document.querySelectorAll('main>:not(script)')].map(e=>{const r=e.getBoundingClientRect();return [r.top,r.height].map(n=>Math.round(n*10)/10).join('/')}).join(' '));
+  const widths=[320,360,400,412,430,455,456,480,560,599,600,640,720,768,839,840,900,1000,1024,1100,1199,1200,1280,1440,1920]; const empty:any={};
+  for(const w of widths){await p.setViewportSize({width:w,height:900});await p.waitForTimeout(80);empty[w]=await places();}
+  await inject(p,'f','final');
+  for(const w of widths){await p.setViewportSize({width:w,height:900});await p.waitForTimeout(80);
+   const same=await places()===empty[w];
+   const r=await p.evaluate(()=>{const b=document.querySelector('.home-shapes')!.getBoundingClientRect();const s=[...document.querySelectorAll('.home-shapes>span')].map(e=>e.getBoundingClientRect());
+    const whole=s.filter(r=>r.top>=b.top-.5&&r.bottom<=b.bottom+.5&&r.left>=b.left-.5&&r.right<=b.right+.5);const cut=s.filter(r=>r.top<b.bottom-.5&&r.bottom>b.bottom+.5);
+    return {room:[b.width,b.height],shown:whole.length,cut:cut.length,size:+whole[0]!.width.toFixed(1),gap:whole[1]?+(whole[1].left-whole[0]!.right).toFixed(1):null,side:+(whole[0]!.left-b.left).toFixed(1),scrollW:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+   console.log(w,JSON.stringify(r),'sectionsUnmoved',same);}
+  console.log('focusable',await p.evaluate(()=>document.querySelectorAll('.home-shapes [tabindex],.home-shapes a,.home-shapes button').length),'animations',await p.evaluate(()=>document.querySelector('.home-shapes')!.getAnimations({subtree:true}).length));
+  await p.context().close();
+ }
+} finally { await browser.close(); await server.close(); }

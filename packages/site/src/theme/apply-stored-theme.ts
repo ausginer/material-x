@@ -9,7 +9,7 @@
  * The site's origin is shared with every GitHub Pages site of the account, so
  * the entry is checked before anything is written: its version is the build's,
  * its names are the build's roles, one role per name and in order, and each role
- * is a pair of `#rrggbb` colours.
+ * is a pair of `#rrggbb` colors.
  * Otherwise the entry is removed whole and the page has the default theme.
  * Each role is an inline style of the root, which outranks `theme.css`, and
  * is a `light-dark()`, so the scheme choice works on it unchanged. Without
@@ -44,7 +44,7 @@ export function applyStoredTheme(
       if (text !== null) {
         try {
           entry = JSON.parse(text);
-          // Throws for an entry without colours, which is removed.
+          // Throws for an entry without colors, which is removed.
           const colors = entry!.colors!;
           const names = Object.keys(colors);
 
@@ -68,7 +68,7 @@ export function applyStoredTheme(
                   typeof color === 'string' && /^#[\da-f]{6}$/u.test(color),
               )
             ) {
-              throw new Error('not a colour');
+              throw new Error('not a color');
             }
 
             return `light-dark(${pair[0]}, ${pair[1]})`;

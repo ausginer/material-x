@@ -1,0 +1,45 @@
+// The architect's probe for the repair of the feature proof's reviewer-1. Run from
+// packages/vite-traits-plugin, in that directory: node <this file>
+// It reads the host's combined source map where the flattener's transform runs, and
+// compares the place that it gives of MARK with MARK's place in the written text.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { SourceMap } from 'node:module';
+import { join } from 'node:path';
+import { rolldown } from 'rolldown';
+import { createServer, build as viteBuild } from 'vite';
+import { macros } from '../macros/src/vite.ts';
+import { viteTraitsPlugin } from './src/plugin.ts';
+const LB = "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n";
+const cases = {
+  plain: "export class Base {\n  /* a */ x = MARK;\n}\n",
+  stage: LB + "/** Doc. */\n@trait\nexport class T extends AnyElement {\n  run(): void {}\n}\nexport const y: string = 'MARK';\n",
+  accessor: LB + "@trait\nexport class T extends AnyElement {\n  @attribute(Bool) accessor open!: boolean; }  export const y: string = 'MARK';\n",
+  'stage+accessor+macro': LB + "import { long } from './long.ts';\n/** Doc. */\n@trait\nexport class T extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n  size(): number { return long(); } }  export const y: string = 'MARK';\n",
+};
+const LONG = {
+  'long.ts': "export function long(): number {\n  throw new Error('unexpanded');\n}\n",
+  'long.macro.ts': "export const long = {\n  call(context) {\n    context.replace('[\\n1,\\n2,\\n].length');\n  },\n};\n",
+};
+const at=(t,p)=>{const l=t.slice(0,p).split('\n');return [l.length-1,l.at(-1).length]};
+const root = await mkdtemp(join(import.meta.dirname, 'gen-'));
+let host='';
+const spy = (written) => ({ name:'spy', enforce:'pre', transform(code,id){ if(!/consumer\.ts$|virtual/.test(id)) return null;
+  let m; try{ m=this.getCombinedSourcemap(); }catch(e){ console.log(host,'THROWS',e.message); return null; }
+  const pos=code.indexOf('MARK'); const [l,c]=at(code,pos); const e=new SourceMap(m).findEntry(l,c);
+  console.log(host, 'changed', code!==written, 'sources', JSON.stringify(m.sources?.map(s=>s?.replace(root,'<r>'))), 'content', m.sourcesContent?.[0]===written ? 'written' : m.sourcesContent?.map(x=>x?.slice(0,60)), 'gen',l,c,'->',e.originalLine,e.originalColumn,'want',...at(written,written.indexOf('MARK'))); return null; } });
+try{
+ for (const [name,text] of Object.entries(cases)) {
+  const dir = await mkdtemp(join(root,'c-'));
+  for (const [f,t] of Object.entries({...LONG,'consumer.ts':text})) await writeFile(join(dir,f),t);
+  console.log('## '+name);
+  for (const [o,plugins] of Object.entries({mf:()=>[macros(),viteTraitsPlugin(),spy(text)], fm:()=>[viteTraitsPlugin(),macros(),spy(text)]})) {
+   host='rolldown '+o; const b=await rolldown({input:join(dir,'consumer.ts'),plugins:plugins(),external:[/^@ydinjs\//u],logLevel:'silent'}); await b.generate({}).catch(e=>console.log(e.message.slice(0,300)));
+   host='vite build '+o; await viteBuild({root:dir,configFile:false,logLevel:'silent',plugins:plugins(),build:{write:false,lib:{entry:join(dir,'consumer.ts'),formats:['es']},rolldownOptions:{external:[/^@ydinjs\//u]}}}).catch(e=>console.log(e.message.slice(0,300)));
+   host='dev '+o; const s=await createServer({root:dir,configFile:false,logLevel:'silent',plugins:plugins(),server:{middlewareMode:true}}); await s.environments.client.transformRequest('/consumer.ts').catch(e=>console.log(e.message.slice(0,300))); await s.close();
+  }
+ }
+ const vt=cases.accessor; host='rolldown virtual';
+ const v={name:'v',resolveId:(s)=>s==='virtual.ts'?'\0virtual.ts':null,load:(i)=>i==='\0virtual.ts'?{code:vt,moduleType:'ts'}:null};
+ const b=await rolldown({input:'virtual.ts',plugins:[v,viteTraitsPlugin(),spy(vt)],external:[/^@ydinjs\//u],logLevel:'silent'}); await b.generate({}).catch(e=>console.log(e.message.slice(0,300)));
+}finally{await rm(root,{recursive:true,force:true});}
+process.exit(0);

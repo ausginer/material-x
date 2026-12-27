@@ -1,0 +1,71 @@
+// Copy to packages/vite-traits-plugin/tests/gen-chain.ts and run it with node.
+// The merge of main (#1024) and this unit: a chain of three traits, C composes B and B composes A, in a built package whose manifest
+// gives the declarations in each form that #1024 reads. The component lists C alone.
+import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const HEAD = "import { compose, bound, trait, type Bound, type Composed } from '" + C + "';\nconst TBase: Bound<object> = bound();\n";
+const body = (m: string) => " { static readonly names: readonly string[] = ['" + m + "']; #c = '" + m + "'; " + m + "(): string { return this.#c; } }\n";
+const sources = (alias: boolean): Record<string, string> => ({
+  a: HEAD + '@trait\nexport class A extends TBase' + body('a') + 'export type ListA = readonly [typeof A];\n',
+  b: HEAD + "import type { A, ListA } from './a.ts';\nconst TB: Composed<typeof TBase, " + (alias ? 'ListA' : '[typeof A]') + '> = compose(TBase);\n@trait\nexport class B extends TB' + body('b') + 'export type ListB = readonly [typeof B];\n',
+  c: HEAD + "import type { B, ListB } from './b.ts';\nconst TC: Composed<typeof TBase, " + (alias ? 'ListB' : '[typeof B]') + '> = compose(TBase);\n@trait\nexport class C extends TC' + body('c'),
+});
+// The declarations as tsc writes them, one file for each module. tsdown puts those of A in a file that has no module, which is #1033's form (TSDOWN=1).
+const DHEAD = "import type { Bound, Composed } from '" + C + "';\ndeclare const TBase: Bound<object>;\n";
+const dbody = (m: string) => ' { #private; static readonly names: readonly string[]; ' + m + '(): string; }\n';
+const types = (alias: boolean): Record<string, string> => ({
+  a: DHEAD + 'export declare class A extends TBase' + dbody('a') + 'export type ListA = readonly [typeof A];\n',
+  b: DHEAD + "import type { A, ListA } from './a.js';\ndeclare const TB: Composed<typeof TBase, " + (alias ? 'ListA' : '[typeof A]') + '>;\nexport declare class B extends TB' + dbody('b') + 'export type ListB = readonly [typeof B];\n',
+  c: DHEAD + "import type { B, ListB } from './b.js';\ndeclare const TC: Composed<typeof TBase, " + (alias ? 'ListB' : '[typeof B]') + '>;\nexport declare class C extends TC' + dbody('c'),
+});
+const N = ['a', 'b', 'c'];
+const map = (f: (n: string) => unknown) => Object.fromEntries(N.map((n) => ['./' + n + '.js', f(n)]));
+// A wrong file: C there composes nothing that can be read.
+const WRONG = 'export declare class C { wrong(): void; }\n';
+type Form = { js?: string; types?: string; manifest: object; c?: string; extra?: Record<string, string> };
+const forms: Record<string, Form> = {
+  'beside, exports': { manifest: { exports: map((n) => ({ types: './' + n + '.d.ts', default: './' + n + '.js' })) } },
+  'types/, main and types': { types: 'types', c: 'published', manifest: { main: './c.js', types: './types/c.d.ts' } },
+  'types/, types after default': { types: 'types', manifest: { exports: map((n) => ({ default: './' + n + '.js', types: './types/' + n + '.d.ts' })) } },
+  'dist/ and types/, a pattern': { js: 'dist', types: 'types', manifest: { exports: { './*.js': { types: './types/*.d.ts', default: './dist/*.js' } } } },
+  'dist/ and types/, a pattern, types after default': { js: 'dist', types: 'types', manifest: { exports: { './*.js': { default: './dist/*.js', types: './types/*.d.ts' } } } },
+  'a named manifest in dist/, types after default': { js: 'dist', types: 'types', manifest: { exports: map((n) => ({ default: './dist/' + n + '.js', types: './types/' + n + '.d.ts' })) }, extra: { 'dist/package.json': '{"name":"published-esm","type":"module"}' } },
+  'an array of targets with null': { types: 'types', manifest: { exports: { ...map((n) => [{ browser: null, default: './' + n + '.js', types: './types/' + n + '.d.ts' }]), './internal/*': null } } },
+  'require gives another file first (the conditions that count)': { types: 'types', manifest: { exports: map((n) => ({ require: { types: './wrong.d.ts', default: './' + n + '.cjs' }, default: './' + n + '.js', types: './types/' + n + '.d.ts' })) }, extra: { 'wrong.d.ts': WRONG } },
+  'a pattern beside an exact subpath (the exact one counts)': { types: 'types', manifest: { exports: { './*.js': { default: './*.js', types: './wrong/*.d.ts' }, ...map((n) => ({ default: './' + n + '.js', types: './types/' + n + '.d.ts' })) } }, extra: Object.fromEntries(N.map((n) => ['wrong/' + n + '.d.ts', WRONG])) },
+  'no declarations': { types: '-', manifest: { exports: map((n) => './' + n + '.js') } },
+};
+for (const alias of [false, true]) for (const [form, f] of Object.entries(forms)) for (const mode of ['bundled', 'external']) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-chain-'));
+  const pkg = join(dir, 'node_modules/published');
+  let line = '';
+  try {
+    await mkdir(pkg, { recursive: true });
+    await writeFile(join(dir, 'package.json'), '{"name":"own","version":"1.0.0","type":"module"}');
+    for (const [n, t] of Object.entries(sources(alias))) await writeFile(join(dir, n + '.ts'), t);
+    await writeFile(join(pkg, 'package.json'), '{"name":"published","type":"module"}');
+    await tsdown({ config: false, cwd: dir, entry: N.map((n) => join(dir, n + '.ts')), outDir: pkg, clean: false, format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: process.env.TSDOWN === '1', deps: { neverBundle: [/^@ydinjs\//u] }, plugins: viteTraitsPlugin(), logLevel: 'silent' } as any);
+    if (process.env.TSDOWN !== '1') for (const [n, t] of Object.entries(types(alias))) await writeFile(join(pkg, n + '.d.ts'), t);
+    for (const n of N) {
+      if (f.js) { await mkdir(join(pkg, f.js), { recursive: true }); await rename(join(pkg, n + '.js'), join(pkg, f.js, n + '.js')); }
+      if (f.types === '-') await rm(join(pkg, n + '.d.ts'));
+      else if (f.types) { await mkdir(join(pkg, f.types), { recursive: true }); await rename(join(pkg, n + '.d.ts'), join(pkg, f.types, n + '.d.ts')); }
+    }
+    for (const [p, t] of Object.entries(f.extra ?? {})) { await mkdir(join(pkg, p, '..'), { recursive: true }); await writeFile(join(pkg, p), t); }
+    await writeFile(join(pkg, 'package.json'), JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', ...f.manifest }));
+    await writeFile(join(dir, 'component.ts'), "import { compose, type Composed } from '" + C + "';\nimport { C } from '" + (f.c ?? 'published/c.js') + "';\nclass Base {}\nconst K: Composed<typeof Base, [typeof C]> = compose(Base);\nexport class Component extends K {}\n");
+    const b = await rolldown({ input: join(dir, 'component.ts'), external: [/^@ydinjs\//u, ...(mode === 'external' ? [/^published(?:\/|$)/u] : [])], plugins: viteTraitsPlugin(), logLevel: 'silent' });
+    await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close();
+    const { Component } = await import(pathToFileURL(join(dir, 'out/component.js')).href);
+    const i = new Component();
+    line = Object.getOwnPropertyNames(Component.prototype).filter((k) => k !== 'constructor').map((k) => k + '=' + i[k]()).join(' ') + ' names=' + JSON.stringify(Component.names);
+  } catch (e: any) { line = 'FAILS ' + (/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0, 400)).replaceAll(dir, '<dir>'); }
+  finally { await rm(dir, { recursive: true, force: true }); }
+  console.log((alias ? 'alias' : 'tuple') + ' | ' + form + ' | ' + mode + ' | ' + line);
+}

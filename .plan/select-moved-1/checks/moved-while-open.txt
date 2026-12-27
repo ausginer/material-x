@@ -1,0 +1,79 @@
+Readings of a select, and of the package's other components with a popover or a
+dialog, that a page removes or moves while they are open. By the architect on
+2026-12-23, at 235c847b7 (material-x/select-hooks-1), in Playwright's Chromium
+158, Firefox 159 and WebKit 27.2, one engine at a time.
+
+Probe: probes/moved-while-open.browser.test.ts.txt, run as a file of
+packages/material-x/tests/select/. 27 rows, which assert nothing and write what
+they read. WebKit 27.2 has no moveBefore().
+
+1. mx-select, opened, then moved
+
+"stale" is: the menu is closed, aria-expanded is "true", :state(open) matches,
+the active descendant is "Apple", and "Apple" has :state(active).
+"closed" is: the menu is closed, aria-expanded is "false", no :state(open), no
+active descendant, no active option.
+"open" is: the menu is open, and the select says so.
+Each is the same right after the call and 100 ms later, and also while the
+select is out of the document.
+
+"focused": opened by ArrowDown. "without focus": opened by a press, on a page
+whose mousedown listener on the select prevents the default, so the focus stays
+where it was.
+
+                                       Chromium   Firefox   WebKit
+focused,       select.remove()         closed     stale     stale
+focused,       its parent removed      closed     stale     stale
+focused,       appended elsewhere      closed     stale     stale
+focused,       its parent appended     closed     stale     stale
+focused,       moveBefore()            open       stale     -
+without focus, select.remove()         stale      stale     stale
+without focus, its parent removed      stale      stale     stale
+without focus, appended elsewhere      stale      stale     stale
+without focus, its parent appended     stale      stale     stale
+without focus, moveBefore()            open       stale     -
+
+A focused select that is moved loses the focus. In Chromium it gets a focusout,
+which closes the menu before the removal. moveBefore() keeps the focus.
+In every row that reads it, the select put back opens on ArrowDown and says so,
+and Escape closes it and leaves it "closed".
+A select that is removed and put back with its menu closed is "closed".
+
+2. The same with a form of the repair: probes/moved-while-open.patch.txt
+
+At its host's disconnection, the select says that the menu is closed when the
+menu isn't open. It is a form that was read, not a required text.
+  Every "stale" above is "closed", in the three engines. moveBefore() in
+  Chromium stays "open".
+  tests/select and tests/menu, the browser project, Chromium: 8 files, 352 rows
+  passed, 5 skipped.
+Without the condition, so that every disconnection says "closed", read in
+Chromium alone:
+  moveBefore(): the menu is open, aria-expanded is "false", no :state(open), no
+  active descendant.
+
+3. mx-split-button with an mx-menu, by the documentation's listeners
+
+The menu's toggle sets the split button's open. The element around both is moved
+while the menu is open. The menu's events are the same in each row:
+"beforetoggle open", "toggle open", and none for the closing.
+                     Chromium            Firefox             WebKit
+parent appended      menu closed,        the same            the same
+                     aria-expanded
+                     "true", :state(open)
+moveBefore()         menu open,          the same            -
+                     expanded
+
+4. The other components: none says that it is open while it is closed
+
+mx-tooltip, mx-rich-tooltip, mx-rich-tooltip persistent, mx-snackbar: appended
+elsewhere while open, the popover is closed, "open" is false, no "close" fires,
+and show() opens it. With moveBefore(), Chromium keeps it open and "open" is
+true. Firefox closes it and "open" is false.
+
+mx-dialog, mx-search-view and a native <dialog>, opened by showModal() and
+appended elsewhere: the dialog stays open and drawn, and is no longer modal, in
+the three engines. mx-dialog's "open" is true. A second showModal() does nothing
+on mx-dialog, and throws an InvalidStateError on mx-search-view and on the
+native one. moveBefore() keeps all three modal in Chromium. In Firefox it keeps
+the native one modal, and the two components' dialogs are no longer modal.

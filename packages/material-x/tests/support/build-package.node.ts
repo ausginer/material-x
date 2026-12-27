@@ -60,7 +60,10 @@ function run(command: readonly string[]): Promise<string | null> {
 
 /** Runs the build, and resolves with its failure, or `null` when it succeeds. */
 async function build(): Promise<string | null> {
-  const failure = await run(['node', '../../.scripts/css/collect-props.ts']);
+  const failure = await run([
+    'node',
+    '../../.scripts/build/css/collect-props.ts',
+  ]);
 
   if (failure) {
     return failure;

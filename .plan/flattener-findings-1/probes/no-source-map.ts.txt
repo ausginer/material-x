@@ -1,0 +1,50 @@
+// Run from packages/vite-traits-plugin: copy this file there as probe.ts, then
+// `PLUGIN=./src/plugin.ts node probe.ts`. Where an error about a static of the
+// component's own module is after an earlier plugin that adds three lines and
+// gives no map, in each form that means it, and where the host's own error is.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build, createServer } from 'vite';
+
+const { viteTraitsPlugin } = await import(process.env.PLUGIN ?? './src/plugin.ts');
+const HEAD = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\n@trait\nclass Named extends bound<object>() {\n  static readonly names: readonly string[] = ['trait'];\n}\n";
+const TAIL = 'const B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n';
+const REFUSED = `${HEAD}class Base {\n  static readonly names: readonly ['a'] = ['a'];\n}\n${TAIL}`;
+const BROKEN = `${HEAD}class Base {\n  static names = ;\n}\n`;
+const RESULTS: Record<string, (code: string) => unknown> = {
+  'no plugin before': () => null,
+  'map omitted, the text unchanged': (code) => ({ code }),
+  'map omitted': (code) => ({ code: `// 1\n// 2\n// 3\n${code}` }),
+  'map: null': (code) => ({ code: `// 1\n// 2\n// 3\n${code}`, map: null }),
+  "map: { mappings: '' }": (code) => ({ code: `// 1\n// 2\n// 3\n${code}`, map: { mappings: '' } }),
+};
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const place = (error: any): string => {
+  const own = error.errors?.[0] ?? error;
+  const { loc, frame, message } = own;
+  return `${loc ? `${loc.line}:${loc.column}` : 'no position'}${frame ? `, frame: ${stripVTControlCharacters(frame).split('\n').find((l: string, i: number, all: string[]) => /^\s*\|?\s*\|?\s*\^/u.test(all[i + 1] ?? ''))?.trim()}` : ''} — ${stripVTControlCharacters(message).split('\n').map((l: string) => l.trim()).filter(Boolean).slice(0, 2).join(' ').slice(0, 130)}`;
+};
+try {
+  await writeFile(join(dir, 'package.json'), '{"name":"x","version":"1.0.0","type":"module"}');
+  for (const [kind, source] of [['the flattener\'s error, written at 7:3', REFUSED], ["the host's own parse error, written at 7:18", BROKEN]] as const) {
+    await writeFile(join(dir, 'consumer.ts'), source);
+    console.log(`# ${kind}`);
+    for (const [name, transform] of Object.entries(RESULTS)) {
+      const before = { name: 'before', enforce: 'pre' as const, transform: (code: string, id: string) => (id.endsWith('consumer.ts') ? transform(code) : null) };
+      const plugins = kind.startsWith('the host') ? [before] : [before, ...viteTraitsPlugin()];
+      const run = async (host: string, work: () => Promise<unknown>): Promise<void> => {
+        try { await work(); console.log(`  ${host}: succeeded`); } catch (error) { console.log(`  ${host}: ${place(error)}`); }
+      };
+      console.log(`## ${name}`);
+      await run('rolldown', async () => (await rolldown({ input: join(dir, 'consumer.ts'), external: [/^@ydinjs/u], plugins: plugins as any, logLevel: 'silent' })).generate({ format: 'es' }));
+      await run('vite build', async () => build({ root: dir, configFile: false, logLevel: 'silent', plugins: plugins as any, build: { write: false, lib: { entry: 'consumer.ts', formats: ['es'] }, rolldownOptions: { external: [/^@ydinjs/u] } } }));
+      await run('dev', async () => {
+        const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: plugins as any, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, ws: false } });
+        try { await server.environments.client.transformRequest('/consumer.ts'); } finally { await server.close(); }
+      });
+    }
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

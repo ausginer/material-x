@@ -3,9 +3,8 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
+import { useImplicitSubmission } from '@ydinjs/core/controllers/useImplicitSubmission.js';
 import '../icon/icon.ts';
-import { withParts } from '@ydinjs/core/parts.js';
-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
 
@@ -22,10 +21,22 @@ export type {
  * rather than `aria-invalid` and `aria-required` on the host. Put the error
  * message in the `support` slot.
  *
+ * **Description.** The `support` slot and then the `counter` slot describe the field, and the text of a
+ * tooltip around it comes after. An `aria-describedby` or
+ * `ariaDescribedByElements` on the host replaces them all.
+ *
  * **Prerendering.** A value that the user typed in a prerendered field before
  * its script ran is kept with its selection, as the user's value, and no
  * `input` or `change` fires for it. Read `value` when the page's own script
  * starts.
+ *
+ * **Enter in a form.** Enter clicks the form's first submit button, a native one
+ * or an `mx-button` or `mx-icon-button` whose `type` isn't `button` or `reset`,
+ * and submits nothing when that button is disabled. In a form without a submit
+ * button, Enter submits the form when it has no other single-line text field.
+ * `preventDefault()` on the `keydown` or the `keypress` stops it. Prevent the
+ * key's default in a listener that submits the form itself, or the form is
+ * submitted twice.
  *
  * @tag mx-text-field
  *
@@ -36,6 +47,9 @@ export type {
  * sanitization of the text, and doesn't validate.
  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
  * Virtual keyboard hint.
+ * @attr {"enter"|"done"|"go"|"next"|"previous"|"search"|"send"} enterkeyhint -
+ * What the Enter key of an on-screen keyboard shows. It doesn't change what
+ * Enter does, so `next` doesn't move the focus.
  * @attr {boolean} outlined - Enables outlined style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.
@@ -81,7 +95,7 @@ export type {
  * @cssprop --md-text-field-trailing-icon-size - Overrides trailing icon size.
  * @cssprop --md-text-field-focus-duration - Overrides focus transition
  * duration. Under `prefers-reduced-motion: reduce`, the label moves and the
- * prefix and the suffix appear at once, and the label's colour keeps this
+ * prefix and the suffix appear at once, and the label's color keeps this
  * duration.
  * @cssprop --md-text-field-focus-easing - Overrides focus transition easing.
  * @cssprop --md-text-field-prefix-gap - Overrides gap after prefix content.
@@ -94,7 +108,6 @@ export type {
  * @event input - Fired when the input value changes.
  * @event change - Fired when value is committed.
  */
-@withParts($notchedOutline)
 export default class TextField extends TextFieldCore {
   static override formAssociated = true;
 
@@ -104,6 +117,7 @@ export default class TextField extends TextFieldCore {
     useAttributes(this, {
       type: transfer(input(this), 'type'),
     });
+    useImplicitSubmission(this, input(this));
   }
 }
 

@@ -1,0 +1,50 @@
+# Readings of the feature proof of #1061 r1 at cfa9da99e, 2026-12-25. Condensed from the runs' output.
+
+# 1. Builds of packages/site
+#   MX_STAR_COUNT=1 MX_SNAPSHOT=off SITE_ROADMAP=<dir> astro build --outDir <out>
+# <dir> is written by probes/states.mjs.txt. "Before" has src/fonts and fonts of 2a3017fbd,
+# the merge without the repair. "-" is a build that wasn't run.
+reading                                              before                                     after
+committed                                            exit 0                                     exit 0
+#659 open, In progress                               exit 1, web_asset                          exit 0
+#521 open, Not urgent                                exit 1, view_sidebar                       exit 0
+#669 open, In progress                               exit 1, feedback                           exit 0
+every entry In progress                              exit 1, feedback, view_sidebar, web_asset  exit 0
+every entry Queued                                   -                                          exit 0
+every entry Not urgent                               -                                          exit 0
+every entry closed as not planned                    -                                          exit 0
+#530 #521 #659 #669 #533 #534 shipped last           -                                          exit 0
+#521 closed as not planned, its icon paragliding     exit 0                                     exit 1, paragliding
+every entry In progress, MX_SNAPSHOT=on              -                                          exit 0
+The builds with the snapshot off took 6 to 12 s, at a load near 10.
+
+The repair's src/fonts with the old fonts, committed reading: exit 1, feedback, view_sidebar, web_asset
+
+# 2. The icon page's build with the new fixture
+#   SITE_ICON_PAGE=tests/fixture/icon-page.astro SITE_ROADMAP=tests/fixture/roadmap-icon MX_SNAPSHOT=off astro build
+after:  The icon font doesn't hold kayaking, paragliding, rowing, sailing, surfing, and the content var(--icon)
+before: The icon font doesn't hold kayaking, rowing, sailing, surfing, and the content var(--icon)
+
+# 3. just fonts, from the fonts directory of 2a3017fbd and the source of cfa9da99e
+22 files and 89 icons written. git diff HEAD: empty.
+
+# 4. The two builds of the committed reading, before and after
+342 files each, the same list but for the icon font's file name. 114 files differ, and none
+once that name is replaced.
+
+# 5. The glyphs in Chromium, probes/glyphs.mjs.txt
+86 icons in the old font, 89 in the new. Added: feedback, view_sidebar, web_asset. Removed: none.
+The 86 at 96px, FILL 0 and FILL 1: the same image from both fonts, each 96px wide.
+Width at 96px   old   new
+feedback        768    96
+web_asset       864    96
+view_sidebar   1152    96
+paragliding    1056  1056   (the control, which neither font holds)
+
+# 6. The mutation: the line "...entries.flatMap(({ icon }) => icon ?? [])," removed from icons.ts
+#   MX_TEST_ENGINES=chromium,firefox,webkit just test tests/rows/fonts.node.test.ts -t FN6
+3 failed, 6 passed: the #1061 row fails in chromium, firefox and webkit ("expected '' to contain").
+
+# 7. Rows, unmutated, Chromium
+fonts.node.test.ts and roadmap.node.test.ts: 90 of 90, 294 s
+components.node.test.ts and five more files that the command's words matched: 368 of 368, 459 s

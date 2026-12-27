@@ -1,0 +1,56 @@
+// The second recheck's probe for #942 r3: a component imported with a query, and maps of
+// several sources by the texts they have. Run from packages/vite-traits-plugin.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { GenMapping, addMapping, setSourceContent, toEncodedMap } from '@jridgewell/gen-mapping';
+import { rolldown } from 'rolldown';
+import { build as viteBuild, createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+const NAMED = "import { trait } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\n";
+const MEMBER = "static readonly names: readonly ['a'] = ['a'];";
+const plain = "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { Named } from './named.ts';\nclass Base {\n  " + MEMBER + "\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n// end\n";
+const lowered = "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n@trait\nexport class Open extends AnyElement { @attribute(Bool) accessor open!: boolean; }\n" + plain;
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const file = join(dir, 'consumer.ts');
+const want = (t: string) => { const l = t.slice(0, t.indexOf(MEMBER)).split('\n'); return l.length + ':' + l.at(-1)!.length; };
+const marked = (frame: string) => { const l = frame.split('\n'); const i = l.findIndex((x) => /^\s*\|\s*\^/.test(x)); return i < 1 ? 'no mark: ' + frame : l[i - 1]; };
+const show = (e: any) => String(e.message).split('\n')[0]!.replaceAll(dir, '<dir>').replace("is declared as a tuple, which doesn't merge", '…') + ' | pos ' + e.pos + ', loc ' + (e.loc ? String(e.loc.file).replace(dir, '<dir>') + ':' + e.loc.line + ':' + e.loc.column : e.loc) + ', frame ' + (e.frame === undefined ? 'none' : JSON.stringify(marked(e.frame)));
+const run = async (input: string, before: any[] = []) => {
+  try { const b = await rolldown({ input, plugins: [...before, viteTraitsPlugin()] as any, external: [/^@ydinjs/], logLevel: 'silent' }); await b.generate({}); console.log('  rolldown: succeeded'); } catch (e: any) { console.log('  rolldown: ' + show(e.errors?.[0] ?? e)); }
+  try { await viteBuild({ root: dir, configFile: false, logLevel: 'silent', plugins: [...before, viteTraitsPlugin()] as any, build: { write: false, rolldownOptions: { input, external: [/^@ydinjs/] } } }); console.log('  vite build: succeeded'); } catch (e: any) { console.log('  vite build: ' + show(e.errors?.[0] ?? e)); }
+};
+const dev = async (url: string, before: any[] = []) => {
+  const s = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: [...before, viteTraitsPlugin()] as any, server: { middlewareMode: true } });
+  try { await s.environments.client.transformRequest(url); console.log('  dev: succeeded'); } catch (e) { console.log('  dev: ' + show(e)); }
+  await s.close();
+};
+const PARTIAL = '//\n'.repeat(100);
+const several = (inPartial: boolean, partialFirst: boolean, own: string | null | undefined, partial: string | null | undefined, name = '') => ({ name: 'several', enforce: 'pre', transform(code: string, id: string) {
+  if (!id.endsWith('consumer.ts')) return null;
+  const p = join(dir, 'partial.ts'); const o = name || id;
+  const map = new GenMapping();
+  const put = (s: string, c: any) => setSourceContent(map, s, c === 'text' ? (s === p ? PARTIAL + code : code) : c ?? null);
+  if (partialFirst) { put(p, partial); put(o, own); } else { put(o, own); put(p, partial); }
+  addMapping(map, { generated: { line: 1, column: 0 }, source: inPartial ? o : p, original: { line: 1, column: 0 } });
+  code.split('\n').forEach((l, i) => { for (let c = 0; c <= l.length; c++) addMapping(map, { generated: { line: i + 2, column: c }, source: inPartial ? p : o, original: { line: i + (inPartial ? 101 : 1), column: c } }); });
+  return { code: '/* banner */\n' + code, map: toEncodedMap(map) };
+} });
+try {
+  await writeFile(join(dir, 'named.ts'), NAMED);
+  for (const [name, text] of [['plain', plain], ['after an accessor', lowered]] as const) {
+    await writeFile(file, text);
+    for (const query of ['', '?x', '?v=1']) {
+      console.log('## ' + name + ', imported as consumer.ts' + query + ', want ' + want(text));
+      await writeFile(join(dir, 'entry.ts'), "export * from './consumer.ts" + query + "';\n");
+      await run(join(dir, 'entry.ts'));
+      await dev('/consumer.ts' + query);
+    }
+  }
+  await writeFile(file, plain);
+  for (const inPartial of [false, true]) for (const first of [false, true]) for (const own of ['text', null]) for (const partial of ['text', null]) {
+    console.log('## two sources, the static in ' + (inPartial ? 'partial.ts, want partial.ts:' + (want(plain).split(':')[0]! as any * 1 + 100) : 'its own, want ' + want(plain)) + '; ' + (first ? 'partial.ts' : 'its own') + ' first; text of its own ' + own + ', of partial.ts ' + partial);
+    try { const b = await rolldown({ input: file, plugins: [several(inPartial, first, own, partial), viteTraitsPlugin()] as any, external: [/^@ydinjs/], logLevel: 'silent' }); await b.generate({}); console.log('  rolldown: succeeded'); } catch (e: any) { console.log('  rolldown: ' + show(e.errors?.[0] ?? e)); }
+    await dev('/consumer.ts', [several(inPartial, first, own, partial)]);
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

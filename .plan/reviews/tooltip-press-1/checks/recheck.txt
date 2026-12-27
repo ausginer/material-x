@@ -1,0 +1,258 @@
+Readings of the recheck of #1103 at 10594dc7f, 2026-12-25, in slot q, one engine at a time, by probes/recheck-run.mjs.txt,
+which joins the two scripts that ran: section 1's and section 2's.
+Other sessions ran tests in the container at the same time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' <files> --maxWorkers=1 [-t <row>]
+
+Each mutation changes useTooltipBehavior.ts alone, over the head, and was restored after its run. BASE is that file as it was at
+8bbc48fc7, without the repairs of #1014 and #1021. The mutated runs have tooltip-open-anchor and tooltip-press.
+In Firefox, "pass" counts the 11 rows of tests/tooltip that are expected to fail there.
+
+1. The files and the mutations
+== chromium 2026-12-25T16:37:18.824Z
+unmutated open-anchor alone, run 1  0 fail, 17 pass, 0 skipped, 1 files
+unmutated press alone, run 1  0 fail, 16 pass, 0 skipped, 1 files
+unmutated open-anchor alone, run 2  0 fail, 17 pass, 0 skipped, 1 files
+unmutated press alone, run 2  0 fail, 16 pass, 0 skipped, 1 files
+unmutated open-anchor alone, run 3  0 fail, 17 pass, 0 skipped, 1 files
+unmutated press alone, run 3  0 fail, 16 pass, 0 skipped, 1 files
+unmutated open-anchor alone, run 4  0 fail, 17 pass, 0 skipped, 1 files
+unmutated press alone, run 4  0 fail, 16 pass, 0 skipped, 1 files
+unmutated own-element block alone  0 fail, 4 pass, 13 skipped, 1 files
+unmutated tests/tooltip without visual  0 fail, 340 pass, 2 skipped, 8 files
+M1 the press leaves the hover time running  12 fail, 21 pass, 0 skipped, 2 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+M2 the hover does not read the state  5 fail, 28 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M3 the focus does not read the state  1 fail, 32 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+M4 the focus that waits for a task does not  1 fail, 32 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M5 the long press does not read the state  3 fail, 30 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should let a long real touch on an option choose it
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+M6 the touchend is cancelled over an open surface  3 fail, 30 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should let a long real touch on an option choose it
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+R1 the long press reads the state at the pointerdown  1 fail, 32 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+R2 the press forgets the hover  2 fail, 31 pass, 0 skipped, 2 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+BASE the hook at 8bbc48fc7  23 fail, 10 pass, 0 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a press opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should let a long real touch on an option choose it
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of a pen
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+== firefox 2026-12-25T16:45:31.453Z
+unmutated open-anchor alone, run 1  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 1  0 fail, 14 pass, 2 skipped, 1 files
+unmutated open-anchor alone, run 2  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 2  0 fail, 14 pass, 2 skipped, 1 files
+unmutated open-anchor alone, run 3  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 3  0 fail, 14 pass, 2 skipped, 1 files
+unmutated open-anchor alone, run 4  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 4  0 fail, 14 pass, 2 skipped, 1 files
+unmutated own-element block alone  0 fail, 4 pass, 13 skipped, 1 files
+unmutated tests/tooltip without visual  0 fail, 300 pass, 42 skipped, 8 files
+M1 the press leaves the hover time running  10 fail, 20 pass, 3 skipped, 2 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+M2 the hover does not read the state  5 fail, 25 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M3 the focus does not read the state  1 fail, 29 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+M4 the focus that waits for a task does not  1 fail, 29 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M5 the long press does not read the state  2 fail, 28 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+M6 the touchend is cancelled over an open surface  2 fail, 28 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+R1 the long press reads the state at the pointerdown  1 fail, 29 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+R2 the press forgets the hover  2 fail, 28 pass, 3 skipped, 2 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+BASE the hook at 8bbc48fc7  20 fail, 10 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a press opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+== webkit 2026-12-25T16:57:49.400Z
+unmutated open-anchor alone, run 1  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 1  0 fail, 14 pass, 2 skipped, 1 files
+unmutated open-anchor alone, run 2  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 2  0 fail, 14 pass, 2 skipped, 1 files
+unmutated open-anchor alone, run 3  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 3  0 fail, 14 pass, 2 skipped, 1 files
+unmutated open-anchor alone, run 4  0 fail, 16 pass, 1 skipped, 1 files
+unmutated press alone, run 4  0 fail, 14 pass, 2 skipped, 1 files
+unmutated own-element block alone  0 fail, 4 pass, 13 skipped, 1 files
+unmutated tests/tooltip without visual  0 fail, 298 pass, 44 skipped, 8 files
+M1 the press leaves the hover time running  10 fail, 20 pass, 3 skipped, 2 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+M2 the hover does not read the state  5 fail, 25 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+M3 the focus does not read the state  1 fail, 29 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+M4 the focus that waits for a task does not  1 fail, 29 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M5 the long press does not read the state  2 fail, 28 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+M6 the touchend is cancelled over an open surface  2 fail, 28 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+R1 the long press reads the state at the pointerdown  1 fail, 29 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+R2 the press forgets the hover  2 fail, 28 pass, 3 skipped, 2 files
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+BASE the hook at 8bbc48fc7  20 fail, 10 pass, 3 skipped, 2 files
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a hover of an option of a list that a key opened, and one Escape should close the list
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a press opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when a key opens the list within the delay of the hover
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed when the pointer leaves the select and comes back to an option
+      tooltip-open-anchor > mx-tooltip around an mx-select with its list open should stay closed on a long touch on an option, and leave the default of its touchend, on the pointer events
+      tooltip-open-anchor > mx-tooltip around other anchors with an open form should stay closed on a hover of an mx-split-button with open
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the left button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed after a press of the right button
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the press is held past the delay
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed when the pointer moves to another element of the anchor after the press
+      tooltip-press > mx-rich-tooltip on a press within the delay of the hover should stay closed while the menu that the press opened is open
+
+2. Each row of the page's own element alone, in a document in which no other row ran. A first series of these runs had a filter
+   that selected no row, so it read nothing and is left out.
+== chromium 2026-12-25T17:06:18.206Z
+unmutated row alone: own element with the state open.*should stay closed on a hover$  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed on a visible focus$  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed on a long touch when it opens  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed when it opens between the focus  0 fail, 1 pass, 16 skipped, 1 files
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a hover$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a visible focus$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a long touch when it opens  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed when it opens between the focus  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M2 the hover does not read the state, row alone: own element with the state open.*should stay closed on a hover$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+== firefox 2026-12-25T17:07:49.873Z
+unmutated row alone: own element with the state open.*should stay closed on a hover$  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed on a visible focus$  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed on a long touch when it opens  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed when it opens between the focus  0 fail, 1 pass, 16 skipped, 1 files
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a hover$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a visible focus$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a long touch when it opens  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed when it opens between the focus  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M2 the hover does not read the state, row alone: own element with the state open.*should stay closed on a hover$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+== webkit 2026-12-25T17:10:09.837Z
+unmutated row alone: own element with the state open.*should stay closed on a hover$  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed on a visible focus$  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed on a long touch when it opens  0 fail, 1 pass, 16 skipped, 1 files
+unmutated row alone: own element with the state open.*should stay closed when it opens between the focus  0 fail, 1 pass, 16 skipped, 1 files
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a hover$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a visible focus$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a visible focus
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed on a long touch when it opens  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a long touch when it opens during the touch, and leave the default of its touchend
+BASE the hook at 8bbc48fc7, row alone: own element with the state open.*should stay closed when it opens between the focus  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed when it opens between the focus that a popover gives it and the task that would show the tooltip
+M2 the hover does not read the state, row alone: own element with the state open.*should stay closed on a hover$  1 fail, 0 pass, 16 skipped, 1 files
+      tooltip-open-anchor > mx-tooltip around a page's own element with the state open should stay closed on a hover

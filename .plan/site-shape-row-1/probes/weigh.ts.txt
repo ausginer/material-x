@@ -1,0 +1,20 @@
+
+import { readFile } from 'node:fs/promises'; import { readdirSync } from 'node:fs'; import { brotliCompressSync as b, gzipSync as g } from 'node:zlib';
+const R='/workspaces/worktrees/g/packages/';
+const html=await readFile(R+'site/dist/index.html','utf8');
+const sheet=readdirSync(R+'site/dist/_astro').find(f=>/^index\..*css$/.test(f))!; const css=await readFile(R+'site/dist/_astro/'+sheet,'utf8');
+console.log('home links the sheet',html.includes(sheet)||'inlined?', 'has sunny in sheet',css.includes('--md-shape-sunny'),'in html',html.includes('--md-shape-sunny:'));
+const NEW=['flower','clover-4-leaf','pentagon','puffy-diamond'];
+let add='';for(const n of NEW)add+=(await readFile(R+'material-x/shape/'+n+'.css','utf8')).replace(/\/\*[^]*?\*\//g,'').trim();
+const rule=`.home-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(var(--least),(100% - 40px)/6),1fr));grid-template-rows:100%;gap:8px;place-items:center;overflow:clip;--least:140px}.home-shapes>span{inline-size:min(100%,200px);aspect-ratio:1;forced-color-adjust:none}`;
+const mark=['flower','clover-4-leaf','sunny','pentagon','cookie-4-sided','puffy-diamond'].map((n,i)=>`<span style="clip-path:var(--md-shape-${n});background-color:var(--md-sys-color-${['primary','tertiary-container','primary-container','tertiary','secondary-container','secondary'][i]})"></span>`).join('');
+const base=html.includes('--md-shape-sunny:')?html:css;
+const d=(f:any,a:string,x:string)=>f(a+x).length-f(a).length;
+console.log('css bytes',add.length+rule.length,'gzip',d(g,base,add+rule),'brotli',d(b,base,add+rule),'| markup bytes',mark.length,'gzip',d(g,html,mark),'brotli',d(b,html,mark));
+const sc=JSON.parse(await readFile(R+'site/dist/schemes.json','utf8')); console.log(Object.keys(sc));
+
+const lum=(h:string)=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]!+.7152*v[1]!+.0722*v[2]!};
+const names=['primary','tertiary-container','primary-container','tertiary','secondary-container','secondary'];
+console.log('contrast with the surface, and count of distinct colours of the six; columns:',names.join(' '));
+for(const k in sc.schemes) for(const m of [0,1]){const at=(r:string)=>sc.schemes[k][sc.roles.indexOf(r)][m] as string;const z=lum(at('surface'));
+ console.log(k,m?'dark':'light',names.map(n=>{const a=lum(at(n));return ((Math.max(a,z)+.05)/(Math.min(a,z)+.05)).toFixed(2)}).join(' '),'distinct',new Set(names.map(at)).size);}

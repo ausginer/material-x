@@ -1,0 +1,56 @@
+# Probe: ../probes/disabled-action.browser.test.ts.txt, for the architect's ruling on a press on a disabled element in a list item's actions (#989).
+# Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-23, in slot q at 93c68df0b, whose sources are those of
+# bade2cff2. Vitest's own lines are left out.
+# Before each press, a text field of the page has the focus. "item hears e@x": a capture listener on the item heard the event e with the target x.
+# a is the element that is pressed, item the list item. active: the element that has the focus afterwards. "then Enter": what Enter does then.
+
+#### chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-list-button-item / native button: item hears pointerdown@a mousedown@a click@a | active=a | then Enter: item hears click@a hash=
+mx-list-button-item / native button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / native button, disabled, in a span: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / icon button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-button-item / split button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-button-item / input chip, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-button-item / text in a span: item hears pointerdown@a mousedown@a click@a | active=item | then Enter: item hears click@item hash=
+mx-list-link-item / native button: item hears pointerdown@a mousedown@a click@a | active=a | then Enter: item hears click@a hash=
+mx-list-link-item / native button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / native button, disabled, in a span: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / icon button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-link-item / split button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-link-item / input chip, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-link-item / text in a span: item hears pointerdown@a mousedown@a click@a | active=item | then Enter: item hears click@item hash=#went
+
+#### firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mx-list-button-item / native button: item hears pointerdown@a mousedown@a click@a | active=a | then Enter: item hears click@a hash=
+mx-list-button-item / native button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / native button, disabled, in a span: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / icon button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / split button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / input chip, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / text in a span: item hears pointerdown@a mousedown@a click@a | active=item | then Enter: item hears click@item hash=
+mx-list-link-item / native button: item hears pointerdown@a mousedown@a click@a | active=a | then Enter: item hears click@a hash=
+mx-list-link-item / native button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / native button, disabled, in a span: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / icon button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / split button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / input chip, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / text in a span: item hears pointerdown@a mousedown@a click@a | active=item | then Enter: item hears click@item hash=#went
+
+#### webkit
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mx-list-button-item / native button: item hears pointerdown@a mousedown@a click@a | active=a | then Enter: item hears click@a hash=
+mx-list-button-item / native button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / native button, disabled, in a span: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=
+mx-list-button-item / icon button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-button-item / split button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-button-item / input chip, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-button-item / text in a span: item hears pointerdown@a mousedown@a click@a | active=item | then Enter: item hears click@item hash=
+mx-list-link-item / native button: item hears pointerdown@a mousedown@a click@a | active=a | then Enter: item hears click@a hash=
+mx-list-link-item / native button, disabled: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / native button, disabled, in a span: item hears pointerdown@a | active=item | then Enter: item hears click@item hash=#went
+mx-list-link-item / icon button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-link-item / split button, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-link-item / input chip, disabled: item hears pointerdown@a | active=body | then Enter: item hears nothing hash=
+mx-list-link-item / text in a span: item hears pointerdown@a mousedown@a click@a | active=item | then Enter: item hears click@item hash=#went

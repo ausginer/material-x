@@ -1,0 +1,12 @@
+Run 51379947461 of verify, on 846c54ef4, read 2026-12-23: https://github.com/ausginer/material-x/actions/runs/51379947461
+
+chromium (job 158750747030), success: Test Files 403 passed; Tests 15404 passed | 36 skipped
+  tests/rows/home.node.test.ts (109 tests), tests/rows/picker.node.test.ts (58), tests/rows/output.node.test.ts (2), tests/gates.node.test.ts (5), tests/theme.node.test.ts (1): pass
+firefox (job 158750746986), failure: Test Files 1 failed | 286 passed | 3 skipped; Tests 1 failed | 12206 passed | 12 expected fail | 543 skipped
+  tests/rows/picker.node.test.ts (58 tests), tests/rows/output.node.test.ts (2): pass
+  tests/rows/home.node.test.ts (109 tests | 1 failed)
+  FAIL rows/site/firefox tests/rows/home.node.test.ts > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+  AssertionError: expected [ 'rgb(76, 102, 43)', …(5) ] to deeply equal [ 'rgb(177, 209, 138)', …(5) ], home.node.test.ts:1230:26
+webkit (job 158750747003), success: Test Files 286 passed | 4 skipped; Tests 11990 passed | 772 skipped
+  tests/rows/home.node.test.ts (109 tests | 2 skipped), tests/rows/picker.node.test.ts (58), tests/rows/output.node.test.ts (2): pass
+static, docs, measurements, scope: success

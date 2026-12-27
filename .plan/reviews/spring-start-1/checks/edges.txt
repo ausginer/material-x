@@ -1,0 +1,221 @@
+# probes/edges.browser.test.ts.txt: Spring of main (be900149d) and of the head (d3fd5d19a) in the same run.
+# "same" means that both read the same.
+
+## chromium
+interrupted: x,v / shown / shown after 2nd / got / want
+  main [0.34120848788814695,-12.482464013143654,0,0,[443374000000000,351365000000000,267241000000000,123645000000000,-118681000000000,-124396000000000],[0.3412,0.2855,0.2424,0.1894,0.2113,0.4239]]
+  head [0.34120848788814695,-12.482464013143654,0.3412,0.3412,[0.3412,0.2856,0.2425,0.1896,0.2113,0.4237],[0.3412,0.2855,0.2424,0.1894,0.2113,0.4239]]
+explicit velocity 0
+  main [[-2253230,-2231180,-2172010,-1968830,-1065450,23583.8],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+  head [[1,0.9902,0.964,0.8738,0.4729,-0.0105],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+set over a pending one
+  main ["0.4","0",[0.4,0.4059,0.4216,0.4757,0.7163,1.0063]]
+  head ["0.4","0.4",[0.4,0.4059,0.4216,0.4757,0.7163,1.0063]]
+same task
+  same [[0,0.0098,0.036,0.1262,0.5271,1.0105]]
+second spring: at its call / before its start / curve
+  main ["0","0",[0,0.002,0.0072,0.0252,0.1054,0.2021]]
+  head ["1","1",[1,0.9922,0.9712,0.899,0.5783,0.1916]]
+second spring same task: before start / after both
+  same ["1",[1,0.9922,0.9712,0.899,0.5783,0.1916],2]
+older anim: set / to; newer / its cancel / add on top
+  main ["0.5","0.5","0.7","0.5","0.6"]
+  head ["1","1","0.7","1","1.1"]
+style changed / important / curve under important / child
+  main ["0.3","0.3",[0.3,0.3,0.3,0.3,0.3,0.3],"-2.98859e+06"]
+  head ["1","0.3",[0.3,0.3,0.3,0.3,0.3,0.3],"1"]
+transition: set / to / events / count
+  main ["0","0",["transitionrun","transitionstart"],2]
+  head ["1","1",[],1]
+reduced: now / before start, twice; then motion
+  main ["1","0","0.5","0",[0.5,0.5049,0.518,0.5631,0.7636,1.0052]]
+  head ["1","1","0.5","0.5",[0.5,0.5049,0.518,0.5631,0.7636,1.0052]]
+unregistered: set, before start, to before start, again
+  main ["1","0","0","0"]
+  head ["1","1","1","1"]
+type opacity: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type flex-grow: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type line-height: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["16px","0px","8px","0px","0px",0,41]
+  head ["16px","16px","8px","0px","16px",0,41]
+type z-index: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0","0","0",0,41]
+  head ["1","1","0","0","1",0,41]
+type order: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0","0","0",0,41]
+  head ["1","1","0","0","1",0,41]
+type --rv-length: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["7px","7px","7px","0px","7px",0,41]
+type --rv-integer: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","7","7","0","7",0,41]
+  head ["1","1","7","0","1",0,41]
+type width: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["1280px","1280px","1280px","0px","1280px",0,41]
+type scale: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type fill-opacity: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type zoom: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["1","1","0.5","1","1",1,41]
+zero-length: duration / shown / next curve / from rest
+  main [0,"0",[0,0,0,0,0,0],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+  head [0,"1",[1,1.0357,1.0473,1.0114,0.6437,0.0516],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+cancelled / reconnected / display none
+  same [[1,[1,0.9951,0.982,0.9369,0.7364,0.4948]],"0.3","1","1"]
+after finish: value / count / state / replaceState
+  same ["1",1,"finished","active","finished"]
+after a finished newer: value / count / replaceState
+  same ["0.2",1,"removed"]
+
+## firefox
+interrupted: x,v / shown / shown after 2nd / got / want
+  main [0.34120848788814695,-12.482464013143654,0,0,[443374000000000,351365000000000,267241000000000,123645000000000,-118681000000000,-124396000000000],[0.3412,0.2855,0.2424,0.1894,0.2113,0.4239]]
+  head [0.34120848788814695,-12.482464013143654,0.3412,0.3412,[0.3412,0.2856,0.2425,0.1896,0.2113,0.4237],[0.3412,0.2855,0.2424,0.1894,0.2113,0.4239]]
+explicit velocity 0
+  main [[-2253230,-2231180,-2172010,-1968830,-1065450,23583.9],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+  head [[1,0.9902,0.964,0.8738,0.4729,-0.0105],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+set over a pending one
+  main ["0.4","0",[0.4,0.4059,0.4216,0.4757,0.7163,1.0063]]
+  head ["0.4","0.4",[0.4,0.4059,0.4216,0.4757,0.7163,1.0063]]
+same task
+  same [[0,0.0098,0.036,0.1262,0.5271,1.0105]]
+second spring: at its call / before its start / curve
+  main ["0","0",[0,0.002,0.0072,0.0252,0.1054,0.2021]]
+  head ["1","1",[1,0.9922,0.9712,0.899,0.5783,0.1916]]
+second spring same task: before start / after both
+  main ["0.908664",[1,0.9922,0.9712,0.899,0.5783,0.1916],2]
+  head ["1",[1,0.9922,0.9712,0.899,0.5783,0.1916],2]
+older anim: set / to; newer / its cancel / add on top
+  main ["0.500002","0.500003","0.7","0.500003","0.600003"]
+  head ["1","1","0.7","1","1.1"]
+style changed / important / curve under important / child
+  main ["0.3","0.3",[0.3,0.3,0.3,0.3,0.3,0.3],"-2988590"]
+  head ["1","0.3",[0.3,0.3,0.3,0.3,0.3,0.3],"1"]
+transition: set / to / events / count
+  main ["0","0.9",["transitionrun","transitionstart"],2]
+  head ["1","1",[],1]
+reduced: now / before start, twice; then motion
+  main ["1","0","0.5","0",[0.5,0.5049,0.518,0.5631,0.7636,1.0052]]
+  head ["1","1","0.5","0.5",[0.5,0.5049,0.518,0.5631,0.7636,1.0052]]
+unregistered: set, before start, to before start, again
+  main ["1","0","0","0"]
+  head ["1","1","1","1"]
+type opacity: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type flex-grow: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type line-height: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["16px","0px","8px","0px","0px",0,41]
+  head ["16px","16px","8px","0px","16px",0,41]
+type z-index: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0","0","0",0,41]
+  head ["1","1","0","0","1",0,41]
+type order: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0","0","0",0,41]
+  head ["1","1","0","0","1",0,41]
+type --rv-length: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["7px","7px","7px","0px","7px",0,41]
+type --rv-integer: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","7","7","0","7",0,41]
+  head ["1","1","7","0","1",0,41]
+type width: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["1280px","1280px","1280px","0px","1280px",0,41]
+type scale: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type fill-opacity: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type zoom: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["1","1","0.5","1","1",1,41]
+zero-length: duration / shown / next curve / from rest
+  main [0,"0",[0,0,0,0,0,0],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+  head [0,"1",[1,1.0357,1.0473,1.0114,0.6437,0.0516],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+cancelled / reconnected / display none
+  same [[1,[1,0.9951,0.982,0.9369,0.7364,0.4948]],"0.3","1","1"]
+after finish: value / count / state / replaceState
+  same ["1",1,"finished","active","finished"]
+after a finished newer: value / count / replaceState
+  same ["0.2",1,"removed"]
+
+## webkit
+interrupted: x,v / shown / shown after 2nd / got / want
+  main [0.34120848788814695,-12.482464013143654,0,0,[443374266187277.5,351365418577010.1,267240634744559.75,123644996246055.28,-118681334787316.12,-124395691834277.86],[0.3412,0.2855,0.2424,0.1894,0.2113,0.4239]]
+  head [0.34120848788814695,-12.482464013143654,0.3412,0.3412,[0.3412,0.2856,0.2425,0.1896,0.2113,0.4237],[0.3412,0.2855,0.2424,0.1894,0.2113,0.4239]]
+explicit velocity 0
+  main [[-2253227.507,-2231183.7125,-2172006.6135,-1968834.4904,-1065446.8869,23583.85],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+  head [[1,0.9902,0.964,0.8738,0.4729,-0.0105],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+set over a pending one
+  main ["0.4","0",[0.4,0.4059,0.4216,0.4757,0.7163,1.0063]]
+  head ["0.4","0.4",[0.4,0.4059,0.4216,0.4757,0.7163,1.0063]]
+same task
+  same [[0,0.0098,0.036,0.1262,0.5271,1.0105]]
+second spring: at its call / before its start / curve
+  main ["0","0",[0,0.002,0.0072,0.0252,0.1054,0.2021]]
+  head ["1","1",[1,0.9922,0.9712,0.899,0.5783,0.1916]]
+second spring same task: before start / after both
+  main ["0.895075",[1,0.9922,0.9712,0.899,0.5783,0.1916],2]
+  head ["1",[1,0.9922,0.9712,0.899,0.5783,0.1916],2]
+older anim: set / to; newer / its cancel / add on top
+  main ["0.500001","0.500003","0.7","0.500003","0.600003"]
+  head ["1","1","0.7","1","1.1"]
+style changed / important / curve under important / child
+  main ["0.3","0.3",[0.3,0.3,0.3,0.3,0.3,0.3],"-2988589.119545"]
+  head ["1","0.3",[0.3,0.3,0.3,0.3,0.3,0.3],"1"]
+transition: set / to / events / count
+  main ["0","0.9",[],1]
+  head ["1","1",[],1]
+reduced: now / before start, twice; then motion
+  main ["1","0","0.5","0",[0.5,0.5049,0.518,0.5631,0.7636,1.0052]]
+  head ["1","1","0.5","0.5",[0.5,0.5049,0.518,0.5631,0.7636,1.0052]]
+unregistered: set, before start, to before start, again
+  main ["1","0","0","0"]
+  head ["1","1","1","1"]
+type opacity: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type flex-grow: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type line-height: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["16px","0px","8px","0px","0px",0,41]
+  head ["16px","16px","8px","0px","16px",0,41]
+type z-index: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0","0","0",0,41]
+  head ["1","1","0","0","1",0,41]
+type order: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0","0","0",0,41]
+  head ["1","1","0","0","1",0,41]
+type --rv-length: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["7px","7px","7px","0px","7px",0,41]
+type --rv-integer: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","7","7","0","7",0,41]
+  head ["1","1","7","0","1",0,41]
+type width: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1px","1280px","0.5px","0px","1280px",0,41]
+  head ["1px","1px","0.5px","0px","1px",0,41]
+type scale: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type fill-opacity: set 1 / before start / set .5 / set 0 / to before start / end
+  main ["1","0","0.5","0","0",0,41]
+  head ["1","1","0.5","0","1",0,41]
+type zoom: set 1 / before start / set .5 / set 0 / to before start / end
+  same ["1","1","0.5","1","1",1,41]
+zero-length: duration / shown / next curve / from rest
+  main [0,"0",[0,0,0,0,0,0],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+  head [0,"1",[1,1.0357,1.0473,1.0114,0.6437,0.0516],[1,0.9906,0.9644,0.8741,0.4726,-0.0111]]
+cancelled / reconnected / display none
+  same [[1,[1,0.9951,0.982,0.9369,0.7364,0.4948]],"0.3","0","1"]
+after finish: value / count / state / replaceState
+  same ["1",1,"finished","active","finished"]
+after a finished newer: value / count / replaceState
+  same ["0.2",1,"removed"]

@@ -4,7 +4,6 @@ import type { StorybookConfig } from '@storybook/react-vite';
 
 const root = new URL('../', import.meta.url);
 const apiStaticDir = process.env['MATERIAL_X_API_STATIC_DIR'];
-const videosDir = fileURLToPath(new URL('.docs/videos', root));
 
 // Demos live beside the package they exercise; the root Storybook aggregates
 // every package's stories so all demos share one place. Each package that has a
@@ -29,10 +28,7 @@ const stories: StorybookConfig['stories'] = readdirSync(
 
 const config: StorybookConfig = {
   stories,
-  staticDirs: [
-    ...(existsSync(videosDir) ? [{ from: videosDir, to: '/videos' }] : []),
-    ...(apiStaticDir ? [{ from: apiStaticDir, to: '/api' }] : []),
-  ],
+  staticDirs: apiStaticDir ? [{ from: apiStaticDir, to: '/api' }] : [],
   addons: ['@storybook/addon-docs', '@storybook/addon-links'],
   // No story names a React `component`, so nothing reads the prop tables
   // react-docgen attaches. Its parser also rejects decorators placed before
@@ -56,7 +52,7 @@ const config: StorybookConfig = {
   },
   viteFinal(viteConfig, { configType }) {
     if (configType === 'PRODUCTION') {
-      viteConfig.base = '/material-x/';
+      viteConfig.base = '/material-x/storybook/';
     }
 
     // The Vite config is rooted in `packages/material-x`, but stories in other

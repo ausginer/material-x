@@ -1,0 +1,384 @@
+# The mutations of the feature proof of #991 at 902b4f708, the reviewer, 2026-12-23, in slot h, one engine at a time.
+# Each ran rich-tooltip, tooltip-description and text-field.browser.test.ts, and the reviewer's ../probes/return-sequences.browser.test.ts.txt.
+# The row "should add nothing to an anchor with an empty aria-describedby in its markup" fails in Firefox without a mutation too (finding feature-1). It is left out below where a mutation has no other effect on it.
+
+#### No mutation, firefox: rich-tooltip and tooltip-description
+FAIL  |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:663 > mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+AssertionError: expected null to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+null
+
+ ❯ tests/tooltip/rich-tooltip.browser.test.ts:668:52
+    666|     );
+    667|
+    668|     expect(anchorOf(host).ariaDescribedByElements).toEqual([]);
+       |                                                    ^
+    669|   });
+    670|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      50ms  tests/support/browser-setup.ts:77:19
+
+#### The value that each engine gives: ../probes/empty-attribute.browser.test.ts.txt
+chromium
+plain button, empty attribute: "" list of 0
+plain button, an id that names nothing: "nothing" list of 0
+plain button, set to []: "" list of 0
+in a tooltip, empty attribute in markup: "" list of 0
+in a tooltip, empty attribute over its list: "" list of 0
+
+firefox
+plain button, empty attribute: "" null
+plain button, an id that names nothing: "nothing" list of 0
+plain button, set to []: "" list of 0
+in a tooltip, empty attribute in markup: "" null
+in a tooltip, empty attribute over its list: "" null
+
+webkit
+plain button, empty attribute: "" list of 0
+plain button, an id that names nothing: "nothing" list of 0
+plain button, set to []: "" list of 0
+in a tooltip, empty attribute in markup: "" list of 0
+in a tooltip, empty attribute over its list: "" list of 1
+
+#### M1 unrepaired (186742d09)
+chromium: 4 of the package's rows, 22 of the probe's
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+  mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+  mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+  probe: mx-tooltip > a link
+  probe: mx-rich-tooltip > a link
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-rich-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-tooltip > many removals
+  probe: mx-rich-tooltip > many removals
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > the tooltip writes once for a removal
+  probe: mx-rich-tooltip > the tooltip writes once for a removal
+  probe: mx-tooltip > Chromium's tree: native
+  probe: mx-tooltip > Chromium's tree: mx-button
+  probe: mx-tooltip > Chromium's tree: mx-icon-button
+  probe: mx-tooltip > Chromium's tree: split
+  probe: mx-rich-tooltip > Chromium's tree: native
+  probe: mx-rich-tooltip > Chromium's tree: mx-button
+  probe: mx-rich-tooltip > Chromium's tree: mx-icon-button
+  probe: mx-rich-tooltip > Chromium's tree: split
+firefox: 4 of the package's rows, 14 of the probe's
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+  mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+  mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+  probe: mx-tooltip > a link
+  probe: mx-rich-tooltip > a link
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-rich-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-tooltip > many removals
+  probe: mx-rich-tooltip > many removals
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > the tooltip writes once for a removal
+  probe: mx-rich-tooltip > the tooltip writes once for a removal
+webkit: 4 of the package's rows, 14 of the probe's
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+  mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+  mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+  probe: mx-tooltip > a link
+  probe: mx-rich-tooltip > a link
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-rich-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-tooltip > many removals
+  probe: mx-rich-tooltip > many removals
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > the tooltip writes once for a removal
+  probe: mx-rich-tooltip > the tooltip writes once for a removal
+
+#### M2 observer never observes
+@@ -152,7 +152,6 @@
+       }
+ 
+       if (next) {
+-        anchorObserver.observe(next, { attributeFilter: ['aria-describedby'] });
+       }
+     }
+chromium: 4 of the package's rows, 22 of the probe's
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+  mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+  mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+  probe: mx-tooltip > a link
+  probe: mx-rich-tooltip > a link
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-rich-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-tooltip > many removals
+  probe: mx-rich-tooltip > many removals
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > the tooltip writes once for a removal
+  probe: mx-rich-tooltip > the tooltip writes once for a removal
+  probe: mx-tooltip > Chromium's tree: native
+  probe: mx-tooltip > Chromium's tree: mx-button
+  probe: mx-tooltip > Chromium's tree: mx-icon-button
+  probe: mx-tooltip > Chromium's tree: split
+  probe: mx-rich-tooltip > Chromium's tree: native
+  probe: mx-rich-tooltip > Chromium's tree: mx-button
+  probe: mx-rich-tooltip > Chromium's tree: mx-icon-button
+  probe: mx-rich-tooltip > Chromium's tree: split
+firefox: 4 of the package's rows, 14 of the probe's
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+  mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+  mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+  probe: mx-tooltip > a link
+  probe: mx-rich-tooltip > a link
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-rich-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-tooltip > many removals
+  probe: mx-rich-tooltip > many removals
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > the tooltip writes once for a removal
+  probe: mx-rich-tooltip > the tooltip writes once for a removal
+webkit: 4 of the package's rows, 14 of the probe's
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+  mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+  mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+  mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+  probe: mx-tooltip > a link
+  probe: mx-rich-tooltip > a link
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-rich-tooltip > an anchor that leaves and returns is followed again
+  probe: mx-tooltip > many removals
+  probe: mx-rich-tooltip > many removals
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > the tooltip writes once for a removal
+  probe: mx-rich-tooltip > the tooltip writes once for a removal
+
+#### M3 an empty description counts as none
+@@ -156,7 +156,7 @@
+       }
+     }
+ 
+-    if (next && (!next.hasAttribute('aria-describedby') || isWritten(next))) {
++    if (next && (!next.ariaDescribedByElements?.length || isWritten(next))) {
+       written = descriptionContext.has(next) ? [] : text;
+       next.ariaDescribedByElements = written.length ? written : null;
+     }
+@@ -171,7 +171,7 @@
+   // The tooltip's own list leaves the attribute on the anchor, so writing the
+   // list doesn't run `describe` again.
+   const anchorObserver = new MutationObserver(() => {
+-    if (!anchor?.hasAttribute('aria-describedby')) {
++    if (!anchor?.ariaDescribedByElements?.length) {
+       describe();
+     }
+   });
+chromium: 3 of the package's rows, 14 of the probe's
+  mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+  mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+  mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > an empty list on mx-text-field takes every text off, and null returns them
+  probe: mx-tooltip > an empty list on mx-multiline-text-field takes every text off, and null returns them
+  probe: mx-rich-tooltip > an empty list on mx-text-field takes every text off, and null returns them
+  probe: mx-rich-tooltip > an empty list on mx-multiline-text-field takes every text off, and null returns them
+  probe: mx-tooltip > Chromium's tree: native
+  probe: mx-tooltip > Chromium's tree: mx-button
+  probe: mx-tooltip > Chromium's tree: mx-icon-button
+  probe: mx-tooltip > Chromium's tree: split
+  probe: mx-rich-tooltip > Chromium's tree: native
+  probe: mx-rich-tooltip > Chromium's tree: mx-button
+  probe: mx-rich-tooltip > Chromium's tree: mx-icon-button
+  probe: mx-rich-tooltip > Chromium's tree: split
+firefox: 3 of the package's rows, 6 of the probe's
+  mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+  mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+  mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > an empty list on mx-text-field takes every text off, and null returns them
+  probe: mx-tooltip > an empty list on mx-multiline-text-field takes every text off, and null returns them
+  probe: mx-rich-tooltip > an empty list on mx-text-field takes every text off, and null returns them
+  probe: mx-rich-tooltip > an empty list on mx-multiline-text-field takes every text off, and null returns them
+webkit: 3 of the package's rows, 6 of the probe's
+  mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+  mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+  mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  probe: mx-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-rich-tooltip > no list, by the property, stays through a change of the text and a new connection
+  probe: mx-tooltip > an empty list on mx-text-field takes every text off, and null returns them
+  probe: mx-tooltip > an empty list on mx-multiline-text-field takes every text off, and null returns them
+  probe: mx-rich-tooltip > an empty list on mx-text-field takes every text off, and null returns them
+  probe: mx-rich-tooltip > an empty list on mx-multiline-text-field takes every text off, and null returns them
+
+#### M4 no disconnect
+@@ -145,7 +145,6 @@
+     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+ 
+     if (anchor !== next) {
+-      anchorObserver.disconnect();
+ 
+       if (anchor && isWritten(anchor)) {
+         anchor.ariaDescribedByElements = null;
+chromium: 0 of the package's rows, 2 of the probe's
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+firefox: 0 of the package's rows, 2 of the probe's
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+webkit: 0 of the package's rows, 2 of the probe's
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+
+#### M5 no disconnect, writes on the observed element
+@@ -145,7 +145,6 @@
+     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+ 
+     if (anchor !== next) {
+-      anchorObserver.disconnect();
+ 
+       if (anchor && isWritten(anchor)) {
+         anchor.ariaDescribedByElements = null;
+@@ -170,7 +169,12 @@
+ 
+   // The tooltip's own list leaves the attribute on the anchor, so writing the
+   // list doesn't run `describe` again.
+-  const anchorObserver = new MutationObserver(() => {
++  const anchorObserver = new MutationObserver(([record]) => {
++    const observed = record!.target as HTMLElement;
++    if (observed !== anchor && !observed.hasAttribute('aria-describedby')) {
++      observed.ariaDescribedByElements = text;
++    }
++
+     if (!anchor?.hasAttribute('aria-describedby')) {
+       describe();
+     }
+chromium: 2 of the package's rows, 6 of the probe's
+  mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+  mx-tooltip describes its anchor (T19) > should add nothing to a button moved out of the tooltip when it loses the page's description
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-tooltip > a former anchor beside a new one: what the page can read
+  probe: mx-rich-tooltip > a former anchor beside a new one: what the page can read
+firefox: 2 of the package's rows, 6 of the probe's
+  mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+  mx-tooltip describes its anchor (T19) > should add nothing to a button moved out of the tooltip when it loses the page's description
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-tooltip > a former anchor beside a new one: what the page can read
+  probe: mx-rich-tooltip > a former anchor beside a new one: what the page can read
+webkit: 2 of the package's rows, 6 of the probe's
+  mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+  mx-tooltip describes its anchor (T19) > should add nothing to a button moved out of the tooltip when it loses the page's description
+  probe: mx-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-rich-tooltip > an element inserted before the anchor takes its place, and the former anchor is left
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-tooltip > a former anchor beside a new one: what the page can read
+  probe: mx-rich-tooltip > a former anchor beside a new one: what the page can read
+
+#### M6 only the first anchor is observed
+@@ -62,6 +62,7 @@
+   isPersistent: () => boolean = () => false,
+ ): TooltipControl {
+   let anchor: HTMLElement | undefined;
++  let observedOnce = false;
+   // The elements of the text slots, in order.
+   let text: readonly Element[] = [];
+   // The list that the tooltip wrote on an anchor's host.
+@@ -145,13 +146,13 @@
+     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+ 
+     if (anchor !== next) {
+-      anchorObserver.disconnect();
+ 
+       if (anchor && isWritten(anchor)) {
+         anchor.ariaDescribedByElements = null;
+       }
+ 
+-      if (next) {
++      if (next && !observedOnce) {
++        observedOnce = true;
+         anchorObserver.observe(next, { attributeFilter: ['aria-describedby'] });
+       }
+     }
+chromium: 0 of the package's rows, 4 of the probe's
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+firefox: 0 of the package's rows, 4 of the probe's
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+webkit: 0 of the package's rows, 4 of the probe's
+  probe: mx-tooltip > a new anchor that replaces the first is followed
+  probe: mx-rich-tooltip > a new anchor that replaces the first is followed
+  probe: mx-tooltip > OBSERVER: no callback runs for a former anchor
+  probe: mx-rich-tooltip > OBSERVER: no callback runs for a former anchor
+
+#### M7 no description on connection (TextFieldCore)
+@@ -185,7 +185,6 @@
+   }
+ 
+   // Both run after `useARIA`'s, which clear the description.
+-  useConnected(host, describe);
+   useMutationObserver(host, describe, {
+     attributeFilter: ['aria-describedby'],
+   });
+chromium: 4 of the package's rows, 0 of the probe's
+  mx-text-field > should restore support and counter fallback after aria-describedby is removed while disconnected
+  mx-multiline-text-field > should restore support and counter fallback after aria-describedby is removed while disconnected
+  the ariaDescribedByElements of mx-text-field > should be the element that the host's aria-describedby names after the host is removed and inserted again
+  the ariaDescribedByElements of mx-multiline-text-field > should be the element that the host's aria-describedby names after the host is removed and inserted again
+firefox: 4 of the package's rows, 0 of the probe's
+  mx-text-field > should restore support and counter fallback after aria-describedby is removed while disconnected
+  mx-multiline-text-field > should restore support and counter fallback after aria-describedby is removed while disconnected
+  the ariaDescribedByElements of mx-text-field > should be the element that the host's aria-describedby names after the host is removed and inserted again
+  the ariaDescribedByElements of mx-multiline-text-field > should be the element that the host's aria-describedby names after the host is removed and inserted again
+webkit: 4 of the package's rows, 0 of the probe's
+  mx-text-field > should restore support and counter fallback after aria-describedby is removed while disconnected
+  mx-multiline-text-field > should restore support and counter fallback after aria-describedby is removed while disconnected
+  the ariaDescribedByElements of mx-text-field > should be the element that the host's aria-describedby names after the host is removed and inserted again
+  the ariaDescribedByElements of mx-multiline-text-field > should be the element that the host's aria-describedby names after the host is removed and inserted again
+

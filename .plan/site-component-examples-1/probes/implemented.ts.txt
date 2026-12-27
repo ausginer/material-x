@@ -1,0 +1,96 @@
+// Reads the built site after the repairs of #1086 and #1088, in one engine at a
+// time: the four tiles, and previous and next. With a directory for images, it also
+// draws them and the accessibility notes of Switch, Radio button and Sliders.
+// To run it, copy it to packages/site/implemented.ts, build the site, and run,
+// from packages/site: node implemented.ts [directory for images]
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+
+const images = process.argv[2];
+const site = await serveSite('dist');
+const paths = ['menus', 'snackbar', 'dialogs', 'cards'];
+
+for (const type of [chromium, firefox, webkit]) {
+  const browser = await type.launch(type === chromium ? { channel: 'chromium' } : {});
+
+  for (const [state, options] of [
+    ['dark', { colorScheme: 'dark' }],
+    ['light', { colorScheme: 'light' }],
+    ['scripts disabled', { colorScheme: 'dark', javaScriptEnabled: false }],
+    ['forced colors', { colorScheme: 'dark', forcedColors: 'active' }],
+  ] as const) {
+    const page = await (await browser.newContext(options)).newPage();
+    for (const width of state === 'dark' ? [320, 360, 412, 599, 600, 680, 840, 1024, 1280, 1600] : [360, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${site.url}components/`);
+      await page.waitForTimeout(700);
+      for (const name of paths) {
+        const tile = page.locator(`.tile[href$="/components/${name}/"]`);
+        const read = await tile.evaluate((element) => {
+          const preview = element.querySelector('.tile-preview')!;
+          const area = preview.getBoundingClientRect();
+          const example = preview.firstElementChild!;
+          const drawn = example.shadowRoot!.querySelector('[part=impl]') ?? example;
+          const box = drawn.getBoundingClientRect();
+          const round = (value: number) => Math.round(value * 10) / 10;
+          const isCut = box.left < area.left || box.right > area.right || box.top < area.top || box.bottom > area.bottom;
+          return `${example.localName} ${round(box.width)}x${round(box.height)} in ${round(area.width)}x${round(area.height)}, padding ${getComputedStyle(drawn).padding}, color ${getComputedStyle(drawn).backgroundColor}${isCut ? ', CUT' : ''}`;
+        });
+        console.log(`${type.name()}, ${state}, ${width}: ${read}`);
+        if (images && (width === 360 || width === 1280)) {
+          await tile.screenshot({ path: `${images}/${name}-${type.name()}-${state.replace(' ', '-')}-${width}.png` });
+        }
+      }
+    }
+    await page.context().close();
+  }
+
+  const page = await (await browser.newContext({ colorScheme: 'dark' })).newPage();
+  await page.goto(`${site.url}components/`);
+  const pages = await page.evaluate(() => [...new Set([...document.querySelectorAll('.tile')].map((tile) => tile.getAttribute('href')!).filter((href) => !href.includes('/spec/')))]);
+  for (const width of [320, 360, 412, 599, 600, 840, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const heights: number[] = [];
+    const wrong: string[] = [];
+    for (const path of pages) {
+      await page.goto(new URL(path, site.url).href);
+      await page.evaluate(() => document.fonts.ready);
+      const { tops, widths, past, height, sideways } = await page.evaluate(() => {
+        const nav = document.querySelector('.neighbours')!;
+        const cards = [...nav.querySelectorAll('mx-link-card')];
+        const boxes = cards.map((card) => card.shadowRoot!.querySelector('a')!.getBoundingClientRect());
+        return {
+          tops: boxes.map(({ top }) => top),
+          widths: boxes.map((box) => box.width),
+          height: Math.round(nav.getBoundingClientRect().height),
+          sideways: document.documentElement.scrollWidth > innerWidth,
+          past: cards.flatMap((card, index) => {
+            const range = document.createRange();
+            range.selectNodeContents(card.querySelector('.neighbour-title')!);
+            const text = range.getBoundingClientRect();
+            return text.left < boxes[index]!.left + 15.5 || text.right > boxes[index]!.right - 15.5 ? [range.toString()] : [];
+          }),
+        };
+      });
+      heights.push(height);
+      if (tops[0] !== tops[1] || Math.abs(widths[0]! - widths[1]!) > 0.5 || past.length > 0 || sideways) {
+        wrong.push(`${path} ${past.join(', ')}${sideways ? ' sideways' : ''}`);
+      }
+      if (images && width === 360 && /(button-groups|extended-fab|icon-buttons|tooltips)\/$/u.test(path)) {
+        await page.locator('.neighbours').screenshot({ path: `${images}/links-${path.split('/').at(-2)}-${type.name()}-360.png` });
+      }
+    }
+    console.log(`${type.name()}, previous and next, ${width}: ${pages.length} pages, height ${Math.min(...heights)}-${Math.max(...heights)}, wrong: ${wrong.join('; ') || 'none'}`);
+  }
+  if (images) {
+    await page.setViewportSize({ width: 360, height: 900 });
+    for (const name of ['switch', 'radio-button', 'sliders']) {
+      await page.goto(`${site.url}components/${name}/#accessibility`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(500);
+      await page.locator('#accessibility').screenshot({ path: `${images}/note-${name}-${type.name()}-360.png` });
+    }
+  }
+  await browser.close();
+}
+await site.close();

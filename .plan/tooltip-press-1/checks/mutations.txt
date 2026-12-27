@@ -1,0 +1,60 @@
+Mutations of the repair of #1014 and #1021, 2026-12-25, in Chromium, each alone, over 8bbc48fc7 with the repair.
+  cd packages/material-x
+  MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' tests/tooltip/tooltip-press.browser.test.ts tests/tooltip/tooltip-open-anchor.browser.test.ts --maxWorkers=1
+
+30 rows. With the repair, 30 pass. "press" is tooltip-press.browser.test.ts, whose
+rows run for each of the two tooltips, and "open" is tooltip-open-anchor.browser.test.ts.
+
+The hook at 8bbc48fc7, with the FABs' new state: 20 fail, 10 pass.
+  press: the left button, the right button, the pen, the held press, the menu, each twice
+  open: the list opened by a key, by a press within the delay, by a key within the delay;
+        the pointer that comes back; the long touch, by events and by real input;
+        the split button with open; the page's element on a hover, on a focus,
+        and on a focus that a popover gives
+
+The hook with #1021's repair alone: 9 fail, the "open" rows above without the press within the delay.
+
+M1  the press leaves the time of the hover running            10  press: the 10 above
+M2  the hover doesn't read the state                           5  open: a key, a key within the delay, the pointer that
+                                                                  comes back, the split button, the page's element on a hover
+M3  the focus doesn't read the state                           1  open: the page's element on a focus
+M4  the focus that waits for a task doesn't read the state     1  open: the page's element on a focus that a popover gives
+M5  the long press doesn't read the state                      2  open: the long touch, by events and by real input
+M6  the long press cancels the touchend over an open surface   2  open: the same two
+M7  the state is read at the pointer's entry                   1  open: a key within the delay
+M8  the check is in show()                                     1  open: show()
+M9  the press is kept past the pointer's leaving               2  press: the next hover, twice
+M10 the press also stops the focus                             2  press: the visible focus, twice
+M11 the tooltip keeps the state that it has read               2  open: after the list, a new hover and a new focus
+M12 the FABs keep the state open                               3  open: the two extended FABs;
+                                                                  tests/fab/link-fab.browser.test.ts: the state expanded
+
+Two rows changed between the runs. At first M4 survived, because the page's element was
+open before the focus, so the first check already kept the tooltip closed. The row now
+opens the element after the focus. The pen row at first compared every pointerover, and
+failed at random in M9, M10 and M11: Chromium at times sends a mouse pointerover of its
+own after the pen's press. In 24 repeats with the repair, the tooltip was closed in each,
+and 6 had that event. The row now reads the pointer type of the press. M4, M9, M10, M11
+and the hook at 8bbc48fc7 are read with the final rows, and the others with the first ones.
+
+After the feature proof, 2026-12-25: 33 rows, over 522984f58, one engine at a time. Of the mutations above, M2 and M4 were
+run again. The other counts are of the 30 rows. R1 and R2 are the feature proof's.
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' --project 'spec*' <files> --maxWorkers=1
+
+                                                               Chromium            Firefox             WebKit
+Unmutated, passed
+  tooltip-open-anchor alone                                    17                  16, 1 skipped       16, 1 skipped
+  tooltip-press alone                                          16                  14, 2 skipped       14, 2 skipped
+  -t "own element with the state open"                         4                   4                   4
+  each of these 4 rows alone                                   passes              passes              passes
+  tests/tooltip, without the visual rows                       340, 2 skipped      289, 42 skipped,    298, 44 skipped
+                                                                                   11 expected to fail
+Mutated, failed rows of the two files
+  R1  the long press reads the state at the pointerdown        1                   1                   1
+  R2  the press forgets the hover                              2                   2                   2
+  M2  the hover doesn't read the state                         5                   5                   5
+  M4  the focus that waits for a task doesn't read the state   1                   1                   1
+  the hook at 8bbc48fc7                                        23                  20                  20
+
+R1 fails the page's element that opens during a long touch. R2 fails the pointer that moves to another element of the
+anchor, for each of the two tooltips. M2 fails the page's element on a hover in each engine.

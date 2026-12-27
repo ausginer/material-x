@@ -1,0 +1,64 @@
+chromium | frames dark/null | ["light_mode"]
+chromium | frames light/dark | ["light_mode"]
+chromium | frames dark/light | ["dark_mode"]
+chromium | Tab from the palette icon | [null,"Switch to dark theme","scheme",null]
+chromium | Enter | ["dark","Switch to light theme","scheme","dark"]
+chromium | Space | [null,"Switch to dark theme","scheme",null]
+chromium | opening animations | [["opacity",138],["scale",348]]
+chromium | easing is tproc's | ["linear(00,0.00210.781,0.00811.563,0.0174","linear(0,0.00210.781,0.00811.563,0.01742","linear(00,0.00290.781,0.01111.563,0.0242","linear(0,0.00290.781,0.01111.563,0.02422"]
+chromium | samples | [[0,0,"1 0.8",64],[86,0.61,"1 0.858922",64],[186,1,"1 1.01865",64],[286,1,"1 1.00042",64],[386,1,"1 0.999521",64],[486,1,"none",64],[586,1,"none",64],[685,1,"none",64]]
+chromium | Escape | {"open":false,"exp":"true","focus":"palette","anim":4}
+chromium | reopen at once | {"open":true,"exp":"true","focus":"input","anim":2}
+chromium | reopen settled | {"open":true,"exp":"true","focus":"input","anim":0}
+chromium | scheme press while open | [{"open":false,"exp":"false","focus":"scheme","anim":4},["dark","Switch to light theme","scheme","dark"]]
+chromium | settled | {"open":false,"exp":"false","focus":"scheme","anim":0}
+chromium | palette press closes | {"open":false,"exp":"false","focus":"palette","anim":4}
+chromium | settled | {"open":false,"exp":"false","focus":"palette","anim":0}
+chromium | after 7 quick presses (expected open) | {"open":true,"exp":"true","focus":"input","anim":0}
+chromium | reduce close | {"open":false,"exp":"false","focus":"palette","anim":0}
+chromium | pages with the switch icon button | ["components/toolbars/index.html"]
+chromium | components/toolbars/index.html | []
+firefox | frames dark/null | ["light_mode"]
+firefox | frames light/dark | ["light_mode"]
+firefox | frames dark/light | ["dark_mode"]
+firefox | Tab from the palette icon | [null,"Switch to dark theme","scheme",null]
+firefox | Enter | ["dark","Switch to light theme","scheme","dark"]
+firefox | Space | [null,"Switch to dark theme","scheme",null]
+firefox | opening animations | [["opacity",138],["scale",348]]
+firefox | easing is tproc's | ["linear(00,0.00210.781,0.00811.563,0.0174","linear(0,0.00210.781,0.00811.563,0.01742","linear(00,0.00290.781,0.01111.563,0.0242","linear(0,0.00290.781,0.01111.563,0.02422"]
+firefox | samples | [[0,0,"1 0.8",64],[78,0.96,"1 0.980409",64],[177,1,"1 1.01051",64],[277,1,"1 0.998221",64],[378,1,"none",64],[477,1,"none",64],[576,1,"none",64],[677,1,"none",64]]
+firefox | Escape | {"open":false,"exp":"false","focus":"palette","anim":0}
+firefox | reopen at once | {"open":true,"exp":"true","focus":"input","anim":2}
+firefox | reopen settled | {"open":true,"exp":"true","focus":"input","anim":0}
+firefox | scheme press while open | [{"open":false,"exp":"false","focus":"scheme","anim":0},["dark","Switch to light theme","scheme","dark"]]
+firefox | settled | {"open":false,"exp":"false","focus":"scheme","anim":0}
+firefox | palette press closes | {"open":false,"exp":"false","focus":"palette","anim":0}
+firefox | settled | {"open":false,"exp":"false","focus":"palette","anim":0}
+firefox | after 7 quick presses (expected open) | {"open":true,"exp":"true","focus":"input","anim":0}
+firefox | reduce close | {"open":false,"exp":"false","focus":"palette","anim":0}
+webkit | frames dark/null | ["light_mode"]
+webkit | frames light/dark | ["light_mode"]
+webkit | frames dark/light | ["dark_mode"]
+webkit | Tab from the palette icon | [null,"Switch to dark theme","scheme",null]
+webkit | Enter | ["dark","Switch to light theme","scheme","dark"]
+webkit | Space | [null,"Switch to dark theme","scheme",null]
+webkit | opening animations | [["opacity",138],["scale",348]]
+webkit | easing is tproc's | ["linear(0.000,0.000.781,0.011.563,0.022.3","linear(0,0.00210.781,0.00811.563,0.01742","linear(0.000,0.000.781,0.011.563,0.022.3","linear(0,0.00290.781,0.01111.563,0.02422"]
+webkit | samples | [[5,0,"1 0.8",64],[142,1,"1 1.0189",64],[239,1,"1 1.000125",64],[335,1,"1 0.999445",64],[431,1,"none",64],[528,1,"none",64],[624,1,"none",64]]
+webkit | Escape | {"open":false,"exp":"false","focus":"palette","anim":0}
+webkit | reopen at once | {"open":true,"exp":"true","focus":"input","anim":2}
+webkit | reopen settled | {"open":true,"exp":"true","focus":"input","anim":0}
+webkit | scheme press while open | [{"open":false,"exp":"false","focus":"scheme","anim":0},["dark","Switch to light theme","scheme","dark"]]
+webkit | settled | {"open":false,"exp":"false","focus":"scheme","anim":0}
+webkit | palette press closes | {"open":false,"exp":"false","focus":"palette","anim":0}
+webkit | settled | {"open":false,"exp":"false","focus":"palette","anim":0}
+webkit | after 7 quick presses (expected open) | {"open":true,"exp":"true","focus":"input","anim":0}
+webkit | reduce close | {"open":false,"exp":"false","focus":"palette","anim":0}
+
+## probes/expanded.ts.txt: from the opening to aria-expanded="true". X4 is the mutation of that name.
+chromium head aria-expanded after 10 ms 2 animations running
+chromium X4_lateExpanded aria-expanded after 389 ms 0 animations running
+firefox head aria-expanded after 23 ms 2 animations running
+firefox X4_lateExpanded aria-expanded after 360 ms 0 animations running
+webkit head aria-expanded after 49 ms 2 animations running
+webkit X4_lateExpanded aria-expanded after 265 ms 0 animations running

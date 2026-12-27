@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import { expectedColor, nextFrame, paintedColor, pixels } from '../browser.ts';
 import { expectedLayers, renderedLayers } from '../support/elevation-layers.ts';
@@ -53,7 +53,7 @@ const FAB =
   '<mx-fab slot="fab" aria-label="Add"><mx-icon slot="icon">add</mx-icon></mx-fab>';
 
 function container(toolbar: Element): HTMLElement {
-  return toolbar.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  return toolbar.shadowRoot!.querySelector<HTMLElement>('[part=container]')!;
 }
 
 function layoutAttributes(layout: Layout, dir = 'ltr'): string {
@@ -186,12 +186,50 @@ describe('mx-floating-toolbar container', () => {
     );
   });
 
-  it("should draw the set's container elevation", async () => {
-    const values = await resolve('toolbar.floating', ['container.elevation']);
+  it.each(['horizontal', 'vertical'] as const)(
+    "should draw the set's container elevation (%s)",
+    async (layout) => {
+      const values = await resolve('toolbar.floating', ['container.elevation']);
+      const toolbar = await renderToolbar(
+        'mx-floating-toolbar',
+        THREE,
+        layoutAttributes(layout),
+      );
+
+      expect(renderedLayers(container(toolbar))).toEqual(
+        expectedLayers(values['container.elevation']!, await shadowColor()),
+      );
+    },
+  );
+
+  it("should draw no layer of its elevation with the documentation's rule for a toolbar without a shadow", async () => {
+    const style = document.createElement('style');
+    style.textContent =
+      'mx-floating-toolbar::part(container) { box-shadow: none; }';
+    document.head.append(style);
+    onTestFinished(() => style.remove());
     const toolbar = await renderToolbar('mx-floating-toolbar', THREE);
 
-    expect(renderedLayers(container(toolbar))).toEqual(
-      expectedLayers(values['container.elevation']!, await shadowColor()),
+    expect(renderedLayers(container(toolbar))).toEqual({
+      penumbra: 'none',
+      umbra: 'none',
+      ambient: 'none',
+    });
+  });
+
+  it("should be over the item that follows the toolbar in a page's flex container", async () => {
+    const toolbar = await renderToolbar('mx-floating-toolbar', THREE);
+    const { height } = container(toolbar).getBoundingClientRect();
+    const next = document.createElement('div');
+    next.style.cssText = `block-size: ${height}px; margin-block-start: ${-height / 2}px; background: white;`;
+    toolbar.parentElement!.style.cssText =
+      'display: flex; flex-direction: column;';
+    toolbar.after(next);
+    const { left, bottom, width } = container(toolbar).getBoundingClientRect();
+
+    // A point of the container under its buttons, which the item overlaps.
+    expect(document.elementFromPoint(left + width / 2, bottom - 1)).toBe(
+      toolbar,
     );
   });
 

@@ -1,0 +1,57 @@
+Mutations of packages/vite-traits-plugin/src, each with `vitest run` of the package's suite.
+
+At 644 rows:
+a declare or abstract element counts as a definition: Tests  49 failed | 595 passed (644)
+a types-only element stays in the class: Tests  27 failed | 617 passed (644)
+a types-only element is removed with no semicolon: Tests  1 failed | 643 passed (644)
+a field with no value is accepted: Tests  49 failed | 595 passed (644)
+an abstract accessor counts as defined: Tests  3 failed | 641 passed (644)
+the merged statics aren't checked: Tests  39 failed | 605 passed (644)
+a built static's export isn't read: Tests  36 failed | 608 passed (644)
+the import isn't resolved for its types: Tests  6 failed | 638 passed (644)
+no second resolution: Tests  3 failed | 641 passed (644)
+
+At 647 rows, tests/package-types.node.test.ts alone:
+exports isn't read for a relative import: Tests  6 failed | 45 passed (51)
+
+#987's source (08b89c9c9) with this unit's rows, and src/types-resolver.ts kept, because the tests' loader imports it:
+tests/shared-key.node.test.ts: 120 failed | 57 passed (177)
+tests/built-static.node.test.ts: 36 failed | 6 passed (42)
+tests/package-types.node.test.ts: 42 failed | 9 passed (51)
+
+After the repair of fp-1 to fp-3 (23df14ebb), each with the files that it names. "No second resolution" above has no counterpart: that code is gone.
+checkMergedStatics runs after checkLayers: Tests  3 failed | 180 passed (183)
+the import's own subpath doesn't come first: Tests  3 failed | 75 passed (78)
+exports isn't read: Tests  33 failed | 45 passed (78)
+the import isn't resolved: Tests  6 failed | 72 passed (78)
+the constant isn't exported under its own name: Tests  1 failed | 111 passed (112)
+the constant's declaration isn't read: Tests  43 failed | 69 passed (112)
+the constant's export name isn't read: Tests  1 failed | 111 passed (112)
+the declarations beside a path of exports aren't tried, with a row added for it: Tests  3 failed | 78 passed (81)
+
+3157b554c's source with the rows of the repair:
+tests/shared-key.node.test.ts: Tests  15 failed | 168 passed (183)
+tests/built-static.node.test.ts: Tests  36 failed | 48 passed (84)
+tests/trait-module.node.test.ts: Tests  1 failed | 27 passed (28)
+tests/package-types.node.test.ts:  24 failed | 57 passed (81)
+
+After the merge of main at 29c2de1b7 and the repair of fp-6 and fp-7, each with tests/package-types.node.test.ts and tests/optimizer.node.test.ts (137 rows):
+fp-7's repair removed: what the types' resolver finds always counts: Tests  18 failed | 119 passed (137)
+the package of the declarations is compared, not the one that the import names: Tests  3 failed | 134 passed (137)
+the declarations don't count when the resolver finds no module for the import: Tests  3 failed | 134 passed (137)
+the packages' directories aren't made real paths: Tests  1 failed | 136 passed (137)
+the types' resolver doesn't read a manifest's module: Tests  3 failed | 134 passed (137)
+no guard for null in pathsOf: Tests  9 failed | 128 passed (137), of which 5 are fp-6's, and 4 are the rows of paths, whose manifest has no exports
+no guard for null in triedPaths: Tests  3 failed | 134 passed (137), which are fp-6's array of targets in the three builds
+
+71293140d's source with these rows:
+Tests  18 failed | 119 passed (137), the same as with fp-7's repair removed
+
+After the repair of fp-8 and the rows of fp-9, each with all 899 rows:
+the installed directory isn't read first: Tests  16 failed | 883 passed (899), the same as with packageOf of a3dd7cc40
+the first node_modules in place of the last: Tests  6 failed | 893 passed (899), 3 of package-types.node.test.ts and 3 of external.node.test.ts
+the scope left out: Tests  3 failed | 896 passed (899)
+a directory of node_modules without a named manifest gives no package: Tests  3 failed | 896 passed (899)
+a listed trait has no origin: Tests  6 failed | 893 passed (899)
+a trait that the alias's module declares doesn't take the alias's origin: Tests  3 failed | 896 passed (899)
+Not mutated: the two separators. On Linux no path has a \, so only the windows job can fail there.

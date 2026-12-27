@@ -1,0 +1,38 @@
+/**
+ * By how much <main>'s elements in the first 900px move when the fonts come
+ * late, with the pinned font and the new tracking: the places in the fallback
+ * against the places in the fonts. The rows FN2 (every text font late) and FN5
+ * (Roboto Flex missing, the others late) need widths where this is over 8px.
+ * Usage: node moves.ts <repo> <pinned file>
+ */
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , repo, pinned] = process.argv;
+const pw = createRequire(repo + '/packages/site/package.json')('playwright');
+const dist = repo + '/packages/site/dist';
+const STYLE = '<style>main h1{font-weight:680!important;letter-spacing:-0.02em!important}.why strong,.coverage strong,.steps>li::before{font-weight:680!important;letter-spacing:-0.02em!important}</style>';
+const types: any = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml' };
+const WIDTHS = [320, 360, 375, 412, 440, 500, 600, 700, 840, 1000, 1280];
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await pw[engine].launch();
+  const read = async (path: string, missing: RegExp | null) => {
+    const context = await browser.newContext({ javaScriptEnabled: false }); const page = await context.newPage();
+    await page.route('**/*', async (route: any) => {
+      const url = new URL(route.request().url()); if (url.host !== 'site.test' || missing?.test(url.pathname)) return route.abort();
+      let file = url.pathname.replace('/material-x/', ''); if (file === '' || file.endsWith('/')) file += 'index.html';
+      try { let body: any = await readFile(file.includes('roboto-flex-latin.') ? pinned : dist + '/' + file);
+        if (file.endsWith('.html')) body = body.toString().replace('</head>', () => STYLE + '</head>');
+        await route.fulfill({ body, contentType: types[file.split('.').at(-1)!] ?? 'application/octet-stream' }); } catch { await route.fulfill({ status: 404, body: '' }); }
+    });
+    await page.goto('http://site.test/material-x/' + path); const out: number[][] = [];
+    for (const width of WIDTHS) { await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(60);
+      while (await page.evaluate(() => document.fonts.status !== 'loaded')) await page.waitForTimeout(20);
+      out.push(await page.evaluate(() => [...document.querySelectorAll('main, main *')].map((e) => { const { top, width, height } = e.getBoundingClientRect(); return width > 0 && height > 0 && top < 900 ? top : NaN; }))); }
+    await context.close(); return out;
+  };
+  const most = (a: number[][], b: number[][]) => WIDTHS.map((w, i) => w + ': ' + Math.round(Math.max(0, ...a[i]!.map((t, j) => Math.abs(b[i]![j]! - t)).filter((d) => !Number.isNaN(d))))).join(', ');
+  const none = /roboto(?:-flex|-mono)?-latin\./, flex = /roboto-flex-latin\./;
+  for (const path of ['', 'get-started/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/']) console.log(engine, 'FN2 /' + path, most(await read(path, none), await read(path, null)));
+  console.log(engine, 'FN5 /', most(await read('', none), await read('', flex)));
+  await browser.close();
+}

@@ -7,7 +7,7 @@ import type { EmptyObject } from 'type-fest';
 import template from './link-tabs.tpl.html' with { type: 'html' };
 import type { TabsLike } from './tabs-like.ts';
 import { useTabsBehavior, useTabsCore } from './TabsCore.ts';
-import { linkTabParts } from './utils.ts';
+import { linkTabContext } from './utils.ts';
 
 export type { TabsLayout, TabsVariant } from './tabs-like.ts';
 export type { TabsLikeProps as LinkTabsProperties } from './tabs-like.ts';
@@ -56,7 +56,7 @@ export default class LinkTabs extends LinkTabsConstructor {
       this,
       root.querySelector<HTMLElement>('.bar')!,
       root.querySelector('.bar > slot')!,
-      linkTabParts,
+      linkTabContext,
     );
   }
 }

@@ -1,0 +1,34 @@
+---
+/** A few links to parts of the site or of the docs, each as a card. */
+import { url } from '../site.ts';
+import '../styles/link-cards.styles.css';
+
+type LinkCard = Readonly<{
+  /** A Material Symbols icon, by its name. */
+  icon: string;
+  title: string;
+  text: string;
+  /** The path under the base. */
+  path: string;
+}>;
+
+type Props = {
+  cards: readonly LinkCard[];
+  /** The level of the titles in the page's outline. */
+  heading: 'h2' | 'h3';
+};
+
+const { cards, heading: Heading } = Astro.props;
+---
+
+<ul class="link-cards">
+  {cards.map(({ icon, title, text, path }) => (
+    <li>
+      <mx-link-card href={url(path)}>
+        <mx-icon>{icon}</mx-icon>
+        <Heading>{title}</Heading>
+        <p>{text}</p>
+      </mx-link-card>
+    </li>
+  ))}
+</ul>

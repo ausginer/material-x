@@ -8,7 +8,7 @@
  */
 import { beforeEach, onTestFinished, TestRunner } from 'vitest';
 import { commands, server } from 'vitest/browser';
-import { setReducedMotion } from '../browser.ts';
+import { resolveComputed, setReducedMotion } from '../browser.ts';
 
 const playwright = { ...commands };
 
@@ -52,6 +52,11 @@ commands.emulateReducedMotion = async (reduced) => {
     });
   }
 
+  // When WebKit frees memory, it drops the document's style resolver, and until
+  // the next style computation it misses a change of the setting: the root keeps
+  // its old style (#671). A style that is up to date isn't computed again, so
+  // this reads the one of a new element.
+  resolveComputed('color', 'red');
   await playwright.emulateReducedMotion(reduced);
 };
 

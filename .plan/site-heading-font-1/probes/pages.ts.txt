@@ -1,0 +1,59 @@
+/**
+ * The lines of each page's <h1> and the page's overflow, as built and with the
+ * pinned font and the new tracking, with scripts disabled, in one engine.
+ * Usage: node pages.ts <repo> <pinned file> <engine> <out> [all]
+ */
+import { readFile, readdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , repo, pinned, engine, out, all] = process.argv;
+const pw = createRequire(repo + '/packages/site/package.json')('playwright');
+const dist = repo + '/packages/site/dist';
+const every = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('index.html')).map((f) => f.slice(0, -10));
+const paths = all ? every : ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/', 'components/loading-indicator/'].filter((p) => every.includes(p));
+const types: any = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml' };
+const STYLE = '<style>main h1{font-weight:680!important;letter-spacing:-0.02em!important}.why strong,.coverage strong,.steps>li::before{font-weight:680!important;letter-spacing:-0.02em!important}</style>';
+const browser = await pw[engine].launch();
+const read = async (isNew: boolean) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.route('**/*', async (route: any) => {
+    const url = new URL(route.request().url());
+    if (url.host !== 'site.test') return route.abort();
+    let file = url.pathname.replace('/material-x/', ''); if (file === '' || file.endsWith('/')) file += 'index.html';
+    try {
+      let body: any = await readFile(isNew && file.includes('roboto-flex-latin.') ? pinned : dist + '/' + file);
+      if (isNew && file.endsWith('.html')) body = body.toString().replace('</head>', () => STYLE + '</head>');
+      await route.fulfill({ body, contentType: types[file.split('.').at(-1)!] ?? 'application/octet-stream' });
+    } catch { await route.fulfill({ status: 404, body: '' }); }
+  });
+  const result = new Map<string, any>();
+  for (const path of paths) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('http://site.test/material-x/' + path);
+    // Neither `document.fonts.ready` nor a load event of a new style settles in a page without scripts.
+    while (await page.evaluate(() => document.fonts.status !== 'loaded')) await page.waitForTimeout(20);
+    for (const width of [320, 360, 375, 412, 440, 599, 600, 700, 840, 1000, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      result.set(path + ' ' + width, await page.evaluate(() => {
+        const h1 = document.querySelector('main h1')!; const range = document.createRange(); const lines: [number, number, string][] = [];
+        const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) for (const m of n.textContent!.matchAll(/\S+/g)) {
+          range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length); const r = range.getBoundingClientRect(); if (!r.width) continue;
+          const last = lines.at(-1); if (last && Math.abs(last[0] - r.top) < 4) { last[1] = r.right; last[2] += ' ' + m[0]; } else lines.push([r.top, r.right, m[0]]);
+        }
+        const box = h1.getBoundingClientRect();
+        return { lines: lines.map((l) => l[2]).join(' | '), over: Math.round(Math.max(...lines.map((l) => l[1])) - box.right), scroll: document.documentElement.scrollWidth - innerWidth, height: Math.round(box.height), family: [...document.fonts].filter((f) => f.status === 'loaded' && f.family.includes('Flex')).length };
+      }));
+      if (engine === 'chromium' && !all && ['', 'spec/', 'get-started/'].includes(path) && [360, 1280].includes(width)) await page.screenshot({ path: `${out}/page-${path.replaceAll('/', '') || 'home'}-${width}-${isNew ? 'new' : 'now'}.png` });
+    }
+  }
+  await context.close(); return result;
+};
+const [now, next] = [await read(false), await read(true)];
+let changed = 0;
+for (const [key, a] of now) {
+  const b = next.get(key);
+  if (a.lines !== b.lines || a.over > 0 || b.over > 0 || b.scroll > 0 || b.family !== 1) { changed++; console.log(engine, key, JSON.stringify(a), '->', JSON.stringify(b)); }
+}
+console.log(engine, now.size, 'readings,', changed, 'with other lines or an overflow');
+await browser.close();

@@ -1,0 +1,34 @@
+// Shared by the probes beside it. They run with node from packages/vite-traits-plugin/probe/, with core built, the
+// plugin source of main in ../src-base, and SIDE=head or SIDE=base.
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const SIDE = process.env.SIDE ?? 'head';
+export const side = SIDE;
+export const { viteTraitsPlugin } = await import(SIDE === 'base' ? '../src-base/plugin.ts' : '../src/plugin.ts');
+export const ROOT = join(import.meta.dirname, 'gen-' + SIDE + '-' + process.argv[1]!.replace(/.*\//, ''));
+await rm(ROOT, { recursive: true, force: true });
+const EXTERNAL = [/^@ydinjs\//u];
+export const TSCONFIG = join(import.meta.dirname, '../tsconfig.json');
+export type Host = 'rolldown' | 'tsdown' | 'vite';
+export async function files(dir: string, fs: Record<string, string>) {
+  for (const [p, t] of Object.entries(fs)) { await mkdir(dirname(join(dir, p)), { recursive: true }); await writeFile(join(dir, p), t); }
+}
+export async function run(host: Host, input: string | Record<string,string>, outDir: string, opts: { dts?: boolean; minify?: boolean; plugin?: any; ext?: any[] } = {}) {
+  const warnings: string[] = [];
+  const collector = { name: 'c', onLog(_l: string, m: any) { warnings.push(m.message.split('\n')[0]); return false; } };
+  const plugins = [opts.plugin ?? viteTraitsPlugin(), collector];
+  const external = opts.ext ?? EXTERNAL;
+  if (host === 'rolldown') { const b = await rolldown({ input, external, plugins, logLevel: 'warn' }); await b.write({ dir: outDir, format: 'es', minify: opts.minify ?? false }); await b.close(); }
+  else if (host === 'tsdown') await tsdown({ config: false, entry: input as any, outDir, format: 'esm', platform: 'neutral', tsconfig: TSCONFIG, dts: opts.dts ?? false, minify: opts.minify ?? false, deps: { neverBundle: external }, inputOptions: { resolve: { mainFields: ['main'] } }, plugins, failOnWarn: false, logLevel: 'warn' } as any);
+  else await vite({ configFile: false, root: typeof input === 'string' ? dirname(input) : ROOT, logLevel: 'silent', plugins, build: { outDir, minify: opts.minify ?? false, lib: { entry: input as any, formats: ['es'], ...(typeof input === 'string' ? { fileName: 'foo' } : {}) }, rolldownOptions: { external } } } as any);
+  return warnings;
+}
+export const js = async (d: string) => { const f = (await readdir(d)).filter((x) => /\.m?js$/.test(x)); return join(d, f.find(x=>/^(foo|index)/.test(x)) ?? f[0]!); };
+export const load = async (d: string) => await import(pathToFileURL(await js(d)).href + '?' + Math.random());
+export const err = (e: any) => String(e?.errors?.[0]?.message ?? e?.message ?? e).split('\n').filter((l: string) => l.trim() && !/^\s+at /.test(l)).slice(0, 9).join('\n     ');
+export const say = (...a: unknown[]) => process.stdout.write(a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' ') + '\n');
+export { readFile, join, readdir };

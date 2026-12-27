@@ -1,0 +1,113 @@
+# A provisional change of the plugin's source at b12929e29, which shows that #1003's properties hold together. It isn't the code to write.
+# It resolves every import of a trait's module, so the dev server's optimizer also gets an entry for one that the component doesn't read (property 4).
+# It reaches a trait that is relative in an external package by its file, so the library gets a copy (property 6: "lib Y1 dep external").
+diff -u -r now/src/composition/annotation.ts var/src/composition/annotation.ts
+--- now/src/composition/annotation.ts
++++ var/src/composition/annotation.ts
+@@ -34,6 +34,7 @@
+ import { kindOfType, kindOfValue } from './statics.ts';
+ import {
+   consumerSpecifier,
++  reach,
+   declaresClass,
+   findTrait,
+   loadCtx,
+@@ -319,7 +320,9 @@
+   x.out.push({
+     name: className,
+     ctx,
+-    specifier: consumerSpecifier(x.r, ctx.id, rawSpecifier),
++    specifier: rawSpecifier && !rawSpecifier.startsWith('.') && scope.moduleId !== x.r.consumerId
++      ? ((await reach(x.r, ctx.id, scope.moduleId, rawSpecifier)) ?? fail(CODE.TRAIT_UNRESOLVED, `${name} is imported from ${rawSpecifier} by ${scope.moduleId}, which the component can't reach`, x.pos))
++      : consumerSpecifier(x.r, ctx.id, rawSpecifier),
+     install: found.install,
+     cls: found.cls,
+   });
+diff -u -r now/src/composition/trait-class.ts var/src/composition/trait-class.ts
+--- now/src/composition/trait-class.ts
++++ var/src/composition/trait-class.ts
+@@ -185,6 +185,25 @@
+   if (!id) {
+     return null;
+   }
++  return await reach(r, id, originId, specifier.startsWith('.') ? await rebaseName(r, id) : specifier);
++}
++
++export async function reach(r: Resolver, id: string, writerId: string, candidate: string | null): Promise<string | null> {
++  if (id === r.consumerId) return '';
++  if (writerId === r.consumerId || candidate?.startsWith('.')) return candidate;
++  const bundled = r.loader.bundledSpecifier(id);
++  if (bundled) return bundled;
++  if (candidate) {
++    let seen: string | null = null;
++    try { seen = await r.loader.resolve(candidate, r.consumerId); } catch {}
++    if (seen === id) return candidate;
++  }
++  if ((r.loader as any).isExternal?.(id) || (r.loader as any).isExternal?.(writerId)) return null;
++  const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
++  return path.startsWith('.') ? path : './' + path;
++}
++
++async function rebaseName(r: Resolver, id: string): Promise<string | null> {
+   for (let dir = dirname(id); ; dir = dirname(dir)) {
+     let name: string | undefined;
+     try {
+@@ -221,8 +240,7 @@
+   }
+   const specifiers = new Set(
+     [...ctx.imports.values()]
+-      .map(({ specifier }) => specifier)
+-      .filter((specifier) => specifier.startsWith('.')),
++      .map(({ specifier }) => specifier),
+   );
+   const map = new Map(
+     await Promise.all(
+@@ -266,9 +284,7 @@
+     }
+     const imported = ctx.imports.get(name);
+     if (imported) {
+-      const target = imported.specifier.startsWith('.')
+-        ? rebased.get(imported.specifier)
+-        : imported.specifier;
++      const target = rebased.get(imported.specifier);
+       if (!target) {
+         return fail(
+           CODE.TRAIT_UNRESOLVED,
+diff -u -r now/src/plugin.ts var/src/plugin.ts
+--- now/src/plugin.ts
++++ var/src/plugin.ts
+@@ -1,3 +1,4 @@
++import { createRequire } from 'node:module';
+ import { readFile } from 'node:fs/promises';
+ import {
+   SourceMap,
+@@ -397,6 +398,7 @@
+   const optimizer = optimizerOf(context);
+   // The package files that the dev server serves from the optimizer's copies.
+   const bundled = new Set<string>();
++  const externals = new Set<string>();
+ 
+   return {
+     resolve: async (specifier, importer) => {
+@@ -442,6 +444,13 @@
+       // A workspace package is external to a consumer's build, so the bundler
+       // gives no file to read. Its built modules are on disk, and Node finds
+       // them.
++      if (resolved?.external) {
++        try {
++          const found = createRequire(importer).resolve(specifier);
++          externals.add(found);
++          return found;
++        } catch {}
++      }
+       if (specifier.startsWith('@ydinjs/')) {
+         try {
+           return fileURLToPath(import.meta.resolve(specifier));
+@@ -451,6 +460,7 @@
+       }
+       return null;
+     },
++    isExternal: (id: string) => externals.has(id),
+     load: async (id) => {
+       const code = await readFile(id, 'utf8');
+       const expansion = await macros?.expand(context, code, id);

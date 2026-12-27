@@ -23,7 +23,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 | Unit | Branch | What it does | After |
 | --- | --- | --- | --- |
 | 1 | `material-x/owner-review-1` | RD-203, except the button group's use of the registry. It repairs #902 | #884, #896, #897 |
-| 2 | `repo/template-include-1` | RD-208 | 1 |
+| 2 | `repo/template-include-1` | RD-208. It repairs #931 | 1 |
 | 3 | `repo/oxlint-plugin-1` | RD-209 properties 1, 3, 4 and 6, with every rule of property 2 written, tested and off | 1 |
 | 4 | `material-x/child-context-1` | RD-204. Turns on the rule on the first argument | 1, 2, 3 |
 | 5 | `contributing/owner-review-rules-1` | [`contributing-text.md`](contributing-text.md), a documentation unit that the owner merges | 2, 4 |
@@ -59,9 +59,29 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 **What changes.** The three parts are the ripple, the notched outline and the live region, in 26 templates and 27 classes. The Explainer's prototype is [`prototypes/html-include/`](prototypes/html-include/html.ts.txt). It has every property of RD-208 except property 4's last error, a comment that isn't a well-formed include, and it doesn't touch the tests.
 
-**Rows owed:** in `vite-custom-element-assets`, an include, a nested one, a file that two templates include, each error of property 4 with the names that it gives, and a rebuild after an included file changes, on the dev server and in watch mode. The tests of the parts go. `macros/tests/builds.node.test.ts` uses a part in its fixture and takes an include or another decorator.
+**Rows owed:** in `vite-custom-element-assets`, an include, a nested one, a file that two templates include, each error of property 4 with the names that it gives, and a rebuild after an included file changes, on the dev server and in watch mode. The tests of the parts go. The rows of `macros/tests/builds.node.test.ts` change as [the next section](#unit-2-an-error-about-a-trait-in-another-module) says.
 
-**Measurement:** the built entries compared byte for byte with the parent commit's (property 6).
+**Documentation:** `.agents/docs/trait-flattener-plugin.md` describes the parts under _What the plugin does_, and loses them, with a row in its change record.
+
+**Measurement:** the built package compared with the parent commit's (property 6). The implementer's trial meets it, as the architect read on 2026-12-22 ([reading](checks/unit-2-built-package.txt), [probe](probes/compare-builds.mjs.txt)). Of 660 built files, no entry's `.js` or `.d.ts` differs. 26 templates differ in the first line's comment alone, and 29 source maps in `sourcesContent` and `mappings` alone. The unit repeats the comparison on its final commit.
+
+### Unit 2: an error about a trait in another module
+
+**Ruled 2026-12-22 by the architect.** This plan said that the fixture of a row in `builds.node.test.ts` "takes an include or another decorator". That was wrong: the row reads the place of a flattener error in another module than the one that is built, which neither gives. The implementer found that only a part's error has such a place, and asked whether the mapping goes with the parts or trait errors start to use it.
+
+**The mapping stays, and an error about a trait of another module uses it.** This repairs a defect, #931, and adds no behaviour that isn't already required: `RD-157` property 9 puts every flattener diagnostic at its place in the file as written. An error about a trait isn't without a place today. It has the trait's offset with the component's id, so Vite's dev server shows `consumer.ts:5:25` for a member at `refused.ts:6:3`.
+
+- **The readings** are in [`checks/trait-place.txt`](checks/trait-place.txt), with the probes for [the builds](probes/trait-place.mjs.txt) and [the dev server](probes/trait-place-dev.mjs.txt). Their third part has a trial edit that gives the error the trait's module. Every message then names the member's place as written, through a macro's expansion and the lowering of `@attribute`, and the plugin's 314 rows pass.
+- **#931 is repaired in this unit,** in the same pull request, so the mapping is never in the source without a user or a witness.
+- **What stays:** `FlattenerError.id`, `place()`, `originalPlace()` and the stored expansions. Which function gives the error its module is the implementer's choice. The trial's edit isn't the required form.
+- **What goes:** every error of the parts, `mayReadDescriptors`, the descriptors' index, and the comments that name a part as the example.
+
+**Rows owed:**
+
+- **The place in the file as written.** The row _"should be at the place in the file as written"_ keeps its title and takes a trait in place of the part, as #931's witness says, with Vite and with tsdown.
+- **The dev server,** #931's property 1.
+- **The lowering alone,** in `packages/vite-traits-plugin/tests/`. #592's three rows go with `parts.node.test.ts`, and a trait takes their place: a refused member after a line with `@attribute` accessors, and one on the same line as an accessor. The mutations m1 and m2 of [#592's report](../part-error-place-1/part-error-place-report.md) each fail a row, and so does leaving out the expansion's mapping.
+- **A module that is read only for what it declares.** The rows of `shape-reader.ts` go, in the builds and on the dev server, because only the parts' check read that module. The rows of `alias-consumer.ts` stay as they are, and are the witness of `RD-157` property 9's first item.
 
 ## Unit 3: the lint plugin
 
@@ -75,6 +95,8 @@ Each unit is one branch and one pull request. All of them come after the site's 
 - An editor's oxlint loads a TypeScript plugin.
 
 **Witness of the move:** each of the two rules reports the same places before and after, on a scratch file with every method of RD-136 property 11 and with RD-150's cases.
+
+**Ruling on the [feature proof](../reviews/owner-review-2026-12-21/feature-proof-unit-3-claude.md), 2026-12-22.** The repository doesn't refuse `for…in` ([`repo:RD-216`](../decisions/RD-216.md)), so the unit adds no rule and no row for it. `reviewer-1`'s comment in `eslint.config.ts` says that `for…in` is allowed, naming `repo:RD-216`, and that oxlint's `no-labels` and `no-with` refuse labels and `with`.
 
 ## Unit 4: `ChildContext`
 
@@ -108,7 +130,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 ## Unit 5: the rules
 
-It applies [`contributing-text.md`](contributing-text.md) to `CONTRIBUTING.md` as `main` has it, with its Change record rows.
+It applies [`contributing-text.md`](contributing-text.md) to `CONTRIBUTING.md` as `main` has it, with its Change record rows. It also changes the one sentence of `.agents/docs/attribute-vs-state-styling.md` that let a parent write a child's states.
 
 ## Unit 6: the select, the dialog and the shared hooks
 
@@ -135,6 +157,8 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 
 **Rows owed:** `aria-label`, `aria-labelledby` and `aria-describedby` set and then removed on a rendered select, each read on the element that takes the name; the same change while the select is disconnected, read before it connects again; no `aria-*` attribute in `custom-elements.json`; core's browser test of `useFormStateRestore`. The `traits-baseline` snapshot changes by the added names alone.
 
+**A test title** (added 2026-12-22): in `packages/material-x/tests/parent-child.node.test.ts`, `describe('no context links a parent and its children')` becomes `describe('no child looks its parent up through a context')`. Every link is a `ChildContext` now, and the row excludes only core's former `useContext` and its emitter. The row itself doesn't change.
+
 ## Unit 7: the other components
 
 | Where at `2174350cd` | The hook |
@@ -147,19 +171,62 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 | `list/ListItemCore.ts:102`, `core/utils/useConnectionAnnouncement.ts:21` | `useConnected` |
 | the constructors of the slider, the search view, the input chip, the menu and the connected button group | each behaviour that RD-205 property 1 names |
 | `button/useGroupMember.ts`, `list/useSortable.ts`, `tooltip/useTooltipBehavior.ts` | moved to `hooks/` |
+| `text-field/TextFieldCore.ts:146`, `useTextFieldARIA` (added 2026-12-22) | moved to `text-field/hooks/`, because it isn't one of a shared core's two functions |
+| the constructors of the chip set, the navigation rail and the two link buttons (added 2026-12-23) | each behaviour that RD-205 property 1 names, as the implementer found |
+| `dialog/dialog.ts`, the listeners of `cancel` and `close` (added 2026-12-23) | the dialog's events at the host, [below](#unit-7-after-the-feature-proof) |
+
+**What stays where it is** (RD-205 property 4, amended 2026-12-22): the two functions of each shared core, such as `ButtonCore.ts`'s, each trait's hook in the trait's module, and the hooks in the folders of `src/core/`, such as the ripple's.
 
 **The names** (RD-206), in every file of `core` and `material-x`. The [readings](checks/lint.txt) list the shapes that the rule reports: `dialog.ts`, `search-view.ts`, `slider.ts`, `TextFieldCore.ts` and `snackbar.ts`, whose change the owner made himself in the main checkout ([patch](prototypes/snackbar/snackbar.patch.txt)). It isn't there any more, and the unit makes it again, with `close()`'s `popover` and the `from` of the `focusin` listener. `returnTo` in `snackbar.ts`, `held` in `Holder.ts` and `previous` in `ActiveDescendant.ts` stay, each with its reason, because the field is written after the read. The event fields:
 
 - in the parameter: `chip/chip-set.ts:62`, `core/animations/ripple/ripple.ts:105`;
-- read in place: `menu/menu.ts:216`, `chip/input-chip.ts:182`, `core/animations/press/press.ts:137`, and core's `useRovingTabindex.ts:448`.
+- read in place: `menu/menu.ts:216`, `chip/input-chip.ts:182`, and core's `useRovingTabindex.ts:448`. This list also named `core/animations/press/press.ts:137` until 2026-12-23, which was wrong ([below](#unit-7-after-the-feature-proof));
+- no second name for `event.target` (added 2026-12-22, read at `55f1570bb`): `chip` in `chip/chip-set.ts:95` and `child` in `core/utils/useChildren.ts:143`. No lint rule reports these two.
+
+**A lint message** (added 2026-12-22): `ydin/no-alias`'s message for a parameter offers reading in place only when the function also uses the parameter whole. RD-206 property 4 allows it for any parameter that isn't an event, and the unit changes the message to say so.
+
+**The same rule's message for a private field** (added 2026-12-23) names one kept variable, the one that keeps its earlier state. RD-206 property 1 now also allows a read taken out of a hot loop, whose suppression names the loop. The unit changes the messages for a private field and for a parameter to say so.
 
 `accessibility.md` names `src/list/useSortable.ts`, whose path changes with the move.
 
 The implementer also reads the 24 variables that no rule reports, which the same file lists, and gives the kept ones their comments.
 
-**Rows owed:** none new. The behaviour doesn't change, and every existing row passes in the three engines. **Measurement:** `just size`, reported.
+**Rows owed:** the ones [below](#unit-7-after-the-feature-proof). Until 2026-12-23 this said _"none new"_, because the behaviour doesn't change. Every existing row passes in the three engines. **Measurement:** `just size`, reported.
 
 If the diff is too large for one review, the unit splits in two: the hooks, and then the names. The rule on aliases then goes on with the second.
+
+### Unit 7: after the feature proof
+
+Decided 2026-12-23 by the architect, on the coordinator's task, on [`reviewer-3`](../reviews/owner-review-2026-12-21/feature-proof-unit-7-claude.md) and the review's two points for the architect, read at `b8d246696`. My own readings are in [`checks/unit-7-rulings.txt`](checks/unit-7-rulings.txt).
+
+**The rows go with this unit.** The unit wrote each of these behaviours again in a new place, so its rows are what holds them, as with the five rows of the select from unit 6's review. The probes for them exist, and a later unit would have to read the same code again.
+
+| The row | Its contract | It fails when |
+| --- | --- | --- |
+| In a chip set, the first ArrowLeft after an ArrowRight enters an input chip at its remove button, and the first ArrowRight after an ArrowLeft enters it at its primary button | [`repo:RD-154`](../decisions/RD-154.md) property 8 | `useBackwardKey` is called after `useRovingTabindex` (`x1`) |
+| An input chip whose own `remove` listener removes it gives its focus to the chip that takes its place | RD-154 property 10 | `useRemovedFocus` hears `remove` in the bubble phase (`m6`) |
+| Tab enters a chip set at the remove button of a remove-only chip that is its tab stop | RD-154 property 15 | `removeonly` doesn't move the chip's own tab stop (`m8`) |
+| `focus()` on a disabled link button in a toolbar focuses nothing | [`repo:RD-124`](../decisions/RD-124.md) property 1 | the disabled anchor gets the toolbar's `tabindex` (`m11`) |
+| A connected group, and `mx-tabs`, still have one tab stop after a child joins by the removal of its `slot` attribute | [`repo:RD-144`](../decisions/RD-144.md) property 1 | the parent doesn't choose its tab stop again after a read (`m12`, and the same in `TabsCore.ts`) |
+| A page that cancels ArrowDown in the search view's field keeps focus in the field | [`repo:RD-113`](../decisions/RD-113.md) property 9 | `useResultsKeyboard` doesn't read `defaultPrevented` (`m17`) |
+
+- **The chip set needs no row for `x3`.** _should have the values of the parent it is assigned to in the chip set and its chips_, in `parent-child-sequences.browser.test.ts`, fails with it, and so do the toolbars' rows with the same mutation. The review ran `x3` against `chip-set.browser.test.ts` alone.
+- **The tabs are in the fifth row** because no row fails there either, and unit 8 changes how both parents hear of their children.
+- **The fourth row reads the host's `focus()`,** which a page calls, and not the anchor's.
+- **The order.** The six rows are committed before `main` is merged into the branch, so they pass on the unit's own code first and again after the merge. The chips' three go in `chip-set.browser.test.ts`, which #974 doesn't change.
+- **In that merge,** #974's `usePressParts(this, [remove])` stays before `useChipActions` in `input-chip.ts`. Both hear the host's `click` in the capture phase, and `useChipActions` would otherwise activate the primary button for a press that slid from one button to the other. The implementer checks that one of #974's rows fails with the other order.
+
+**`press.ts` follows RD-206 property 4.** The `pointerdown` listener uses only the event's fields, as they are at the call, so it takes them in the parameter. The plan was wrong to name it under _read in place_. The inner listener has a `pointerId` too, so one of the two gets another name in its parameter, as `key` has in the same file. The `dragstart` listener stays: it reads `defaultPrevented` in a later task, as RD-206's reading of property 4 says. I searched `core` and `material-x` for an arrow function whose parameter `event` is used for its fields alone, and these two are the only ones left.
+
+**The dialog's `cancel` and `close` are one behaviour, and it is a hook.** They fire the dialog's own events at the host, with two listeners, which is RD-205 property 1's condition.
+
+- It is in `dialog/hooks/`, because one component uses it. It takes the host and the native dialog, and returns nothing.
+- The `scroll` listener stays in the constructor: it is one listener without state.
+- `mx-search-view` keeps its one `close` listener, for the same reason. It fires no `cancel`.
+- It is done here and not with #682, whose sheet fires the same two events. If the sheet uses the hook, #682 moves it to `core/utils/`, by RD-205 property 4.
+- It owes no new row when each of its two listeners, removed, fails an existing row of the dialog. Otherwise the unit adds the row.
+
+**The other constructors with two or more listeners keep them:** the menu's `click` and `toggle`, the snackbar's `focusin` and `keydown`, and the text fields' `input` and `change`. In each, the listeners are separate behaviours of one listener, and the state that one writes is a private field, because a method or an accessor of the class uses it too. This is by reading.
 
 ## Unit 8: the observers of the light DOM
 
@@ -167,7 +234,9 @@ If the diff is too large for one review, the unit splits in two: the hooks, and 
 
 **What moves** (RD-207 property 4): `connected-button-group.ts:160` (`hidden`), `useSortable.ts:133` (`disabled`), and `useRovingTabindex.ts:347` for the tabs, the chip set, the connected group and the toolbars. The item of a sortable list already follows its own `disabled`, and a plain list's items carry no sortable code (RD-126 property 8), so the item reports the change and the list acts on it.
 
-**What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, and `useMutationObserver.ts:21`, which is the hook itself.
+**The design is [`repo:RD-230`](../decisions/RD-230.md), and the unit's [plan](unit-8-plan.md) governs it** (added 2026-12-23). They replace what this section says otherwise.
+
+**What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, `useTooltipBehavior.ts`'s observer of the anchor, which #991 added (RD-207's amendment of 2026-12-23), and `useMutationObserver.ts:21`, which is the hook itself.
 
 ## What a user of the package sees
 
@@ -175,10 +244,12 @@ In this order:
 
 1. **Unit 1:** a tooltip opens by keyboard around the cards, the chips, the interactive list items, the slider, the tabs, the text fields and the split button. A page can style `:state(focus-visible)` on every component that takes focus through a control of its shadow tree. `focus()` on a split button focuses its leading button.
 2. **Unit 2:** `@ydinjs/core/parts.js` goes. Core is unreleased.
-3. **Unit 4:** an item that leaves a sortable list during a drag no longer looks dragged outside it.
+3. **Unit 4:** an item that leaves a sortable list during a drag no longer looks dragged outside it. A button that is already pressed when it joins a standard button group narrows its neighbours until its release. Two cases are known: the group is defined while a button in it is held, and a change of a held button's `slot` attribute takes it out of the group and back.
 4. **Unit 6:** `@ydinjs/core` has `useFormStateRestore`. The name and the description of a select and a dialog are also right while it is out of the document.
 
 The rest has no effect on a page.
+
+**What unit 4 changed in this text.** The architect added the pressed button that joins on 2026-12-22, after the [recheck](../reviews/owner-review-2026-12-21/feature-proof-unit-4-recheck-claude.md#the-second-case-of-a-pressed-button-that-joins) of the unit at `b34a2d2de`. The behaviour stands. [`repo:RD-204`](../decisions/RD-204.md) property 8 has the group tell each member whether its neighbours _are_ pressed, and not whether a press started in the group. A pressed button in a standard group widens on each side that has a neighbour, however it joined. While its neighbours stayed at rest, the whole group grew by that width, as the stylesheets say; it wasn't measured. Now they give up the space, as in any other press. To keep the old result, the group would have to ignore a press that it can read, for no gain to a page.
 
 ## Open work that this touches
 
@@ -186,6 +257,7 @@ The rest has no effect on a page.
 - **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan says it in [FM-D4](https://github.com/ausginer/material-x/blob/170ecc058/.plan/fab-menu-1/fab-menu-plan.md#fm-d4--what-the-owners-review-changes-in-the-prototypes-code). The FAB menu has one form, and its item is always a button ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/170ecc058/.plan/decisions/RD-196.md) properties 1 and 9). The FAB menu gives its items no value, so the two need no `ChildContext`.
 - **#418, the select on a native input:** takes the select after unit 6.
 - **Issues whose text changes:** #257, the slider's press, is done by unit 7. #581, the documentation of the parts, has no subject after unit 2, and core's release then waits for nothing of #584. #567 lists `@withParts` in the macros' iteration 4, and it goes from there.
+- **The packages other than `core`, `material-x` and `@ydinjs/drag`:** the variables from before the rule stay ([`repo:RD-206`](../decisions/RD-206.md) property 6). The owner answered that decision's Q1 on 2026-12-22: a read taken out of a hot loop is a third case. `@ydinjs/drag` then gets [a unit of its own](../decisions/RD-206.md#what-the-unit-in-ydinjsdrag-changes), and no unit here waits on it. _(Amended 2026-12-23. This item said that drag's variables stay too, and that the question was the owner's.)_
 
 ## The owner's question
 
@@ -206,4 +278,5 @@ The rest has no effect on a page.
 - [`checks/split-button.txt`](checks/split-button.txt), by [its probe](probes/split-button.browser.test.ts.txt).
 - [`checks/split-button-press.txt`](checks/split-button-press.txt), by [its probe](probes/split-button-press.browser.test.ts.txt): the split button's presses in four forms, for the [ruling](unit-1-ruling.md) on unit 1's feature proof.
 - [`checks/lint.txt`](checks/lint.txt), by [the trial plugin](probes/lint-plugin.ts.txt) and [its configuration](probes/lint-oxlintrc.json.txt).
+- [`checks/unit-7-rulings.txt`](checks/unit-7-rulings.txt), by [its probe](probes/unit-7-rulings.browser.test.ts.txt): which rows fail when a parent doesn't choose its tab stop again, for the [rulings](#unit-7-after-the-feature-proof) after unit 7's feature proof.
 - [`prototypes/`](prototypes/): the Explainer's three prototypes and the owner's edit of the snackbar, against `86a197412`. They are evidence and a starting point, not code to merge. The architect read them and didn't run them again, so their sizes and test results are the Explainer's.

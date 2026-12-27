@@ -1,0 +1,399 @@
+# Probe: ../probes/same-list.browser.test.ts.txt, for the thirteenth amendment of repo:RD-155 and #1007.
+# Playwright's Chromium, Firefox and WebKit, one at a time, the architect, 2026-12-23, in slot h, while other sessions ran tests in the container.
+# "head" is 87e4dad69. "form" is 87e4dad69 with the source change at the end of this file. It isn't a required text.
+# [Tip] is the text of the elements in the anchor's ariaDescribedByElements while it has an aria-describedby, [] such a list without an element, and none
+# an anchor without an aria-describedby. "a -> b" are the readings before and after each step.
+
+#### head: chromium
+native, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+native, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+native, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+native, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+native, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+native, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, the same elements and the text replaced in one task: [Tip] -> []
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+mx-button, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+mx-button, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, the same elements and the text replaced in one task: [Tip] -> []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### head: firefox
+native, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+native, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+native, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+native, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+native, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+native, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, the same elements and the text replaced in one task: [Tip] -> []
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+mx-button, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+mx-button, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, the same elements and the text replaced in one task: [Tip] -> []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### head: webkit
+native, empty attribute, the text replaced, the anchor moved out: [Tip] -> [Tip] -> [] -> []
+native, empty attribute, the anchor removed, later inserted outside: [Tip] -> [Tip] -> [] -> [Tip]
+native, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [Tip] -> [] -> [Tip]
+native, empty attribute twice, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip]
+native, empty attribute, then an empty list, the text replaced: [Tip] -> [Tip] -> [] -> []
+native, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> [Tip]
+native, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+native, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [Tip] -> [Tip]
+native, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, the same elements and the text replaced in one task: [Tip] -> []
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, empty attribute, the text replaced, the anchor moved out: [Tip] -> [Tip] -> [] -> []
+mx-button, empty attribute, the anchor removed, later inserted outside: [Tip] -> [Tip] -> [] -> [Tip]
+mx-button, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [Tip] -> [] -> [Tip]
+mx-button, empty attribute twice, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> [Tip]
+mx-button, empty attribute, then an empty list, the text replaced: [Tip] -> [Tip] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> [Tip]
+mx-button, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+mx-button, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [Tip] -> [Tip]
+mx-button, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, the same elements and the text replaced in one task: [Tip] -> []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### form: chromium
+native, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+native, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+native, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+native, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+native, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+native, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, the same elements and the text replaced in one task: [Tip] -> []
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+mx-button, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+mx-button, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, the same elements and the text replaced in one task: [Tip] -> []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### form: firefox
+native, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+native, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+native, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+native, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+native, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+native, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+native, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+native, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, the same elements and the text replaced in one task: [Tip] -> []
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, empty attribute, the text replaced, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later inserted outside: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [] -> [] -> []
+mx-button, empty attribute twice, the anchor moved out: [Tip] -> [] -> [] -> []
+mx-button, empty attribute, then an empty list, the text replaced: [Tip] -> [] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> []
+mx-button, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [] -> []
+mx-button, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, the same elements and the text replaced in one task: [Tip] -> []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### form: webkit
+native, empty attribute, the text replaced, the anchor moved out: [Tip] -> [Tip] -> [New] -> none
+native, empty attribute, the anchor removed, later inserted outside: [Tip] -> [Tip] -> none -> none
+native, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [Tip] -> none -> [Tip 2]
+native, empty attribute twice, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+native, empty attribute, then an empty list, the text replaced: [Tip] -> [Tip] -> [] -> []
+native, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> [Tip]
+native, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+native, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [Tip] -> [Tip]
+native, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+native, the same elements and the text replaced in one task: [Tip] -> []
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, empty attribute, the text replaced, the anchor moved out: [Tip] -> [Tip] -> [New] -> none
+mx-button, empty attribute, the anchor removed, later inserted outside: [Tip] -> [Tip] -> none -> none
+mx-button, empty attribute, the anchor removed, later into the second tooltip: [Tip] -> [Tip] -> none -> [Tip 2]
+mx-button, empty attribute twice, the anchor moved out: [Tip] -> [Tip] -> [Tip] -> none
+mx-button, empty attribute, then an empty list, the text replaced: [Tip] -> [Tip] -> [] -> []
+mx-button, empty attribute and the anchor removed in one task, later inserted outside: [Tip] -> [] -> [Tip]
+mx-button, empty attribute and the anchor removed in one task, later into the second tooltip: [Tip] -> [] -> [Tip]
+mx-button, empty attribute and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, empty attribute and the text removed in one task, the text back: [Tip] -> [] -> [Tip] -> [Tip]
+mx-button, empty list and the text replaced in one task, the anchor moved out: [Tip] -> [] -> []
+mx-button, the same elements and the text replaced in one task: [Tip] -> []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### The reviewer's probe, ../../reviews/tooltip-own-list-1/probes/own-writes.browser.test.ts.txt
+# The head gives his readings in each engine. The lines that the form changes:
+
+## chromium
+head native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+   form native, the same elements, then the text replaced: [Tip] -> [Tip] -> [New]
+head native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+head mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+   form mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> [New]
+head mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+
+## firefox
+head native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+   form native, the same elements, then the text replaced: [Tip] -> [Tip] -> [New]
+head native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+head mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+   form mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> [New]
+head mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+
+## webkit
+head native, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+   form native, the same elements, then the text replaced: [Tip] -> [Tip] -> [New]
+head native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form native, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+head native, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip]
+   form native, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip + More]
+head native, empty attribute, text replaced: [Tip] -> [Tip] -> []
+   form native, empty attribute, text replaced: [Tip] -> [Tip] -> [New]
+head native, empty attribute, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form native, empty attribute, the anchor moved out: [Tip] -> [Tip] -> none
+head native, empty attribute and the anchor moved out, one task: [Tip] -> [Tip]
+   form native, empty attribute and the anchor moved out, one task: [Tip] -> none
+head native, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip]
+   form native, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip 2]
+head mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> []
+   form mx-button, the same elements, then the text replaced: [Tip] -> [Tip] -> [New]
+head mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form mx-button, the same elements, then the anchor moved out: [Tip] -> [Tip] -> none
+head mx-button, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip]
+   form mx-button, empty attribute, a second text added: [Tip] -> [Tip] -> [Tip + More]
+head mx-button, empty attribute, text replaced: [Tip] -> [Tip] -> []
+   form mx-button, empty attribute, text replaced: [Tip] -> [Tip] -> [New]
+head mx-button, empty attribute, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+   form mx-button, empty attribute, the anchor moved out: [Tip] -> [Tip] -> none
+head mx-button, empty attribute and the anchor moved out, one task: [Tip] -> [Tip]
+   form mx-button, empty attribute and the anchor moved out, one task: [Tip] -> none
+head mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip]
+   form mx-button, empty attribute, the anchor into the second tooltip: [Tip] -> [Tip] -> [Tip 2]
+
+#### The observer stays on a former anchor: `anchorObserver.disconnect()` removed from `describe`
+
+## head: chromium
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: []
+
+## head: firefox
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: []
+
+## head: webkit
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: []
+
+## form: chromium
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+## form: firefox
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+## form: webkit
+native, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+native, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+mx-button, the anchor replaced, later the page writes on the former one and replaces the text in one task: [Tip] -> none -> [Page]
+  the new anchor: []
+mx-button, the anchor replaced, later the page writes on the former one, later replaces the text: [Tip] -> none -> [Page] -> [Page]
+  the new anchor: [New]
+
+#### The package's rows with the form: rich-tooltip.browser.test.ts and tooltip-description.browser.test.ts
+chromium: 132 passed
+firefox: 96 passed, 36 skipped
+webkit: 96 passed, 36 skipped
+
+#### The form
+diff --git a/packages/material-x/src/tooltip/useTooltipBehavior.ts b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+index fde3d9d59..a230a8afb 100644
+--- a/packages/material-x/src/tooltip/useTooltipBehavior.ts
++++ b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+@@ -69,8 +69,9 @@ export function useTooltipBehavior(
+   // The anchor, unless it takes the text as a value: the element on which the
+   // tooltip writes its list.
+   let described: HTMLElement | undefined;
+-  // Whether the list of `described` is the tooltip's.
+-  let owned = false;
++  // The list that the tooltip wrote on `described`, unless the page has
++  // changed it since.
++  let written: readonly Element[] | undefined;
+   let showTimer: ReturnType<typeof setTimeout> | undefined;
+   let hideTimer: ReturnType<typeof setTimeout> | undefined;
+   // The input that keeps an open transient tooltip open.
+@@ -132,6 +133,19 @@ export function useTooltipBehavior(
+     }
+   };
+ 
++  // A write that leaves the list as it was, such as an empty attribute in
++  // WebKit, doesn't make it the page's.
++  const readWrite = () => {
++    const list = described?.ariaDescribedByElements;
++
++    if (
++      list?.length !== written?.length ||
++      !list?.every((item, index) => item === written?.[index])
++    ) {
++      written = undefined;
++    }
++  };
++
+   // The anchor is the default slot's first element. One that takes the text as
+   // a value can be defined after the tooltip wrote the list on its host, and
+   // the list is then removed.
+@@ -140,19 +154,18 @@ export function useTooltipBehavior(
+     anchor = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+     const next = anchor && descriptionContext.has(anchor) ? undefined : anchor;
+ 
+-    // A write since the tooltip's own is the page's.
+     if (anchorObserver.takeRecords().length) {
+-      owned = false;
++      readWrite();
+     }
+ 
+     if (described !== next) {
+       anchorObserver.disconnect();
+ 
+-      if (described && owned) {
++      if (described && written) {
+         described.ariaDescribedByElements = null;
+       }
+ 
+-      owned = false;
++      written = undefined;
+       described = next;
+ 
+       if (described) {
+@@ -162,9 +175,9 @@ export function useTooltipBehavior(
+       }
+     }
+ 
+-    if (described && (owned || !described.hasAttribute('aria-describedby'))) {
+-      owned = text.length > 0;
+-      described.ariaDescribedByElements = owned ? text : null;
++    if (described && (written || !described.hasAttribute('aria-describedby'))) {
++      written = text.length ? text : undefined;
++      described.ariaDescribedByElements = written ?? null;
+       anchorObserver.takeRecords();
+     }
+ 
+@@ -178,7 +191,7 @@ export function useTooltipBehavior(
+   // `repo:RD-155` property 14). `describe` takes the records of the tooltip's
+   // own writes, so each record that arrives here is of a write of the page's.
+   const anchorObserver = new MutationObserver(() => {
+-    owned = false;
++    readWrite();
+     describe();
+   });

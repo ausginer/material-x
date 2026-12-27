@@ -1,0 +1,65 @@
+# node sizes.ts: the build of origin/main at 3ba4feb34 against the branch at fb6256b29. Each pair is bytes, bytes with gzip.
+all but pagefind [ 257, 58620988, 6322860 ] [ 336, 61552537, 6875701 ] highlighted [ 79, 2855238, 533833 ] md [ 79, 2286958, 514664 ]
+[
+  [ 'get-started/index.html', 4952, 448 ],
+  [ 'index.html', 1325, 241 ],
+  [ 'spec/components/bottom-sheets/index.html', 592, 223 ],
+  [ 'spec/foundations/interaction/states/index.html', 598, 211 ],
+  [ 'spec/styles/shape/index.html', 580, 204 ],
+  [ 'components/toolbars/index.html', 1651, 200 ]
+] [
+  [ 'spec/components/menus/index.html', 584, 150 ],
+  [ 'spec/index.html', 500, 143 ],
+  [ 'components/divider/index.html', 647, 137 ],
+  [ '404.html', 0, 0 ],
+  [ 'components/index.html', 0, 0 ],
+  [ 'roadmap/index.html', 0, 0 ]
+]
+component pages 28 median 164 min 137 max 200
+spec pages 79 median 168 min 150 max 223
+index.html [ 783655, 65365 ] [ 784980, 65606 ]
+get-started/index.html [ 536764, 43054 ] [ 541716, 43502 ]
+spec/index.html [ 272573, 26852 ] [ 273073, 26995 ]
+changed before [
+  [
+    '_astro/_...address_.astro_astro_type_script_index_0_lang.DZg5ZCWc.js',
+    [ 33, 53 ]
+  ],
+  [
+    '_astro/_name_.astro_astro_type_script_index_0_lang.BmTLuu_m.js',
+    [ 39, 59 ]
+  ],
+  [ '_astro/components-entry.D6ms-Uzf.js', [ 122318, 25985 ] ],
+  [
+    '_astro/index.astro_astro_type_script_index_0_lang.BmTLuu_m.js',
+    [ 39, 59 ]
+  ],
+  [
+    '_astro/index.astro_astro_type_script_index_0_lang.DZg5ZCWc.js',
+    [ 33, 53 ]
+  ],
+  [ '_astro/spec-entry.CFpMt0d4.js', [ 7953, 2535 ] ]
+]
+changed after [
+  [
+    '_astro/_...address_.astro_astro_type_script_index_0_lang.BMfzz6Cn.js',
+    [ 33, 53 ]
+  ],
+  [
+    '_astro/_name_.astro_astro_type_script_index_0_lang.B40c9y6-.js',
+    [ 39, 59 ]
+  ],
+  [ '_astro/components-entry.BbmZ49YO.js', [ 122508, 26083 ] ],
+  [
+    '_astro/index.astro_astro_type_script_index_0_lang.B40c9y6-.js',
+    [ 39, 59 ]
+  ],
+  [
+    '_astro/index.astro_astro_type_script_index_0_lang.BMfzz6Cn.js',
+    [ 33, 53 ]
+  ],
+  [ '_astro/spec-entry.DkeUARXH.js', [ 7997, 2564 ] ]
+]
+styles/typography [ 90555, 17719 ] [ 120453, 18398 ]
+components/buttons [ 66813, 11505 ] [ 87873, 12147 ]
+md growth median [ 215, 'spec/foundations/xr/design.highlighted.txt', 7893 ] max [ 679, 'spec/styles/typography.highlighted.txt', 18398 ] largest [ 679, 'spec/styles/typography.highlighted.txt', 18398 ]

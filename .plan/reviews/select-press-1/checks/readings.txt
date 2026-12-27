@@ -1,0 +1,1054 @@
+Readings of the feature proof of #1020 r1 at 6a9c36994, 2026-12-23. One engine at a time, one worker, beside other sessions.
+"base" in a probe is the reviewed source with the press of the base put back by a sheet in the shadow root.
+"head" is the reviewed source. The points are x = 1.5 6 14 24 40 46 60 90 120 160 196 204 216 226 234 238.5
+and y = 1.5 4 14 28 42 52 54.5 in a field of 240px by 56px, and # is a press that opens the list.
+
+################ 1. the affected files and the mutations ################
+base-css        the select's style sheet of 235c847b7, with the new rows
+outline-off     the outline's box takes no pointer again
+arrow-takes     the arrow takes the pointer again
+sections-take   the outline's sections take the pointer too
+any-click       the listener takes a click whose innermost target is the host
+no-was-open     the listener doesn't read that the menu was open at the press
+In "chromium probe" the pixels row reached its time limit of 15 s. It ran again with a longer one: section 3.
+
+### chromium affected
+ Test Files  22 passed (22)
+      Tests  1634 passed | 14 skipped (1648)
+### chromium base-css
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the inline-start edge of a filled select
+     × should open on a press at the inline-end edge of a filled select
+     × should open on a press at the top edge of a filled select
+     × should open on a press at the bottom edge of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should open on a press at the inline-start edge of an outlined select
+     × should open on a press at the inline-end edge of an outlined select
+     × should open on a press at the top edge of an outlined select
+     × should open on a press at the bottom edge of an outlined select
+     × should open on a press at the gap after the leading icon of a filled select
+     × should open on a press at the gap after the leading icon of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+     × should open on a touch on the arrow and close on a second one
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  28 failed | 188 passed | 3 skipped (219)
+### chromium outline-off
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the inline-start edge of a filled select
+     × should open on a press at the inline-end edge of a filled select
+     × should open on a press at the top edge of a filled select
+     × should open on a press at the bottom edge of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should open on a press at the inline-start edge of an outlined select
+     × should open on a press at the inline-end edge of an outlined select
+     × should open on a press at the top edge of an outlined select
+     × should open on a press at the bottom edge of an outlined select
+     × should open on a press at the gap after the leading icon of a filled select
+     × should open on a press at the gap after the leading icon of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+     × should open on a touch on the arrow and close on a second one
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  28 failed | 188 passed | 3 skipped (219)
+### chromium arrow-takes
+ 1 file changed, 1 deletion(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+     × should open on a touch on the arrow and close on a second one
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  8 failed | 208 passed | 3 skipped (219)
+### chromium sections-take
+ 1 file changed, 1 deletion(-)
+     × should leave a press on a button in the lead slot to the button
+ Test Files  1 failed (1)
+      Tests  1 failed | 215 passed | 3 skipped (219)
+### chromium any-click
+ 1 file changed, 1 deletion(-)
+       × should focus the select and leave it closed on a press on the label’s text
+     × should focus the select and leave it closed on a label’s activation
+ Test Files  1 failed (1)
+      Tests  2 failed | 214 passed | 3 skipped (219)
+### chromium no-was-open
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should close on a press on the field of an open menu and stay closed
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a touch on the arrow and close on a second one
+ Test Files  1 failed (1)
+      Tests  14 failed | 202 passed | 3 skipped (219)
+### chromium probe
+   × pixels
+Error: Test timed out in 15000ms.
+      Tests  1 failed | 5 passed (6)
+### the base sheet itself, chromium
+### firefox probe
+      Tests  6 passed (6)
+### firefox base-css
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the inline-start edge of a filled select
+     × should open on a press at the inline-end edge of a filled select
+     × should open on a press at the top edge of a filled select
+     × should open on a press at the bottom edge of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should open on a press at the inline-start edge of an outlined select
+     × should open on a press at the inline-end edge of an outlined select
+     × should open on a press at the top edge of an outlined select
+     × should open on a press at the bottom edge of an outlined select
+     × should open on a press at the gap after the leading icon of a filled select
+     × should open on a press at the gap after the leading icon of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  27 failed | 188 passed | 4 skipped (219)
+### firefox outline-off
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the inline-start edge of a filled select
+     × should open on a press at the inline-end edge of a filled select
+     × should open on a press at the top edge of a filled select
+     × should open on a press at the bottom edge of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should open on a press at the inline-start edge of an outlined select
+     × should open on a press at the inline-end edge of an outlined select
+     × should open on a press at the top edge of an outlined select
+     × should open on a press at the bottom edge of an outlined select
+     × should open on a press at the gap after the leading icon of a filled select
+     × should open on a press at the gap after the leading icon of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  27 failed | 188 passed | 4 skipped (219)
+### firefox arrow-takes
+ 1 file changed, 1 deletion(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  7 failed | 208 passed | 4 skipped (219)
+### firefox sections-take
+ 1 file changed, 1 deletion(-)
+     × should leave a press on a button in the lead slot to the button
+ Test Files  1 failed (1)
+      Tests  1 failed | 214 passed | 4 skipped (219)
+### firefox any-click
+ 1 file changed, 1 deletion(-)
+       × should focus the select and leave it closed on a press on the label’s text
+     × should focus the select and leave it closed on a label’s activation
+ Test Files  1 failed (1)
+      Tests  2 failed | 213 passed | 4 skipped (219)
+### firefox no-was-open
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should close on a press on the field of an open menu and stay closed
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+ Test Files  1 failed (1)
+      Tests  13 failed | 202 passed | 4 skipped (219)
+### webkit probe
+      Tests  6 passed (6)
+### webkit base-css
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the inline-start edge of a filled select
+     × should open on a press at the inline-end edge of a filled select
+     × should open on a press at the top edge of a filled select
+     × should open on a press at the bottom edge of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should open on a press at the inline-start edge of an outlined select
+     × should open on a press at the inline-end edge of an outlined select
+     × should open on a press at the top edge of an outlined select
+     × should open on a press at the bottom edge of an outlined select
+     × should open on a press at the gap after the leading icon of a filled select
+     × should open on a press at the gap after the leading icon of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  27 failed | 188 passed | 4 skipped (219)
+### webkit outline-off
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the inline-start edge of a filled select
+     × should open on a press at the inline-end edge of a filled select
+     × should open on a press at the top edge of a filled select
+     × should open on a press at the bottom edge of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should open on a press at the inline-start edge of an outlined select
+     × should open on a press at the inline-end edge of an outlined select
+     × should open on a press at the top edge of an outlined select
+     × should open on a press at the bottom edge of an outlined select
+     × should open on a press at the gap after the leading icon of a filled select
+     × should open on a press at the gap after the leading icon of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  27 failed | 188 passed | 4 skipped (219)
+### webkit arrow-takes
+ 1 file changed, 1 deletion(-)
+     × should open on a press at the arrow of a filled select
+     × should open on a press at the arrow of an outlined select
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should open on a press on the arrow of a filled select in right-to-left text
+     × should open on a press on the arrow of an outlined select in right-to-left text
+       × should open and stay open on a press on the arrow
+ Test Files  1 failed (1)
+      Tests  7 failed | 208 passed | 4 skipped (219)
+### webkit sections-take
+ 1 file changed, 1 deletion(-)
+     × should leave a press on a button in the lead slot to the button
+ Test Files  1 failed (1)
+      Tests  1 failed | 214 passed | 4 skipped (219)
+### webkit any-click
+ 1 file changed, 1 deletion(-)
+       × should focus the select and leave it closed on a press on the label’s text
+     × should focus the select and leave it closed on a label’s activation
+ Test Files  1 failed (1)
+      Tests  2 failed | 213 passed | 4 skipped (219)
+### webkit no-was-open
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should close on a press on the field of an open menu and stay closed
+     × should close on a second press at the arrow of a filled select and stay closed
+     × should close on a second press at the inline-start edge of a filled select and stay closed
+     × should close on a second press at the inline-end edge of a filled select and stay closed
+     × should close on a second press at the top edge of a filled select and stay closed
+     × should close on a second press at the bottom edge of a filled select and stay closed
+     × should close on a second press at the arrow of an outlined select and stay closed
+     × should close on a second press at the inline-start edge of an outlined select and stay closed
+     × should close on a second press at the inline-end edge of an outlined select and stay closed
+     × should close on a second press at the top edge of an outlined select and stay closed
+     × should close on a second press at the bottom edge of an outlined select and stay closed
+     × should close on a second press at the gap after the leading icon of a filled select and stay closed
+     × should close on a second press at the gap after the leading icon of an outlined select and stay closed
+ Test Files  1 failed (1)
+      Tests  13 failed | 202 passed | 4 skipped (219)
+
+################ 2. the probe, each engine, with touch on ################
+===== chromium =====
+## points ltr filled plain base 15/112 support row [] 
+   ................
+   ................
+   ...#............
+   ...#######......
+   ...#######......
+   ................
+   ................
+## points ltr filled plain head 112/112 support row [] 
+## points ltr filled icon+support base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ......#.........
+   ..##..####......
+   ......####......
+   ................
+   ................
+## points ltr filled icon+support head 112/112 support row ["......","######"] 
+## points ltr filled error base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ......#.........
+   ..##..####......
+   ......####......
+   ................
+   ................
+## points ltr filled error head 112/112 support row ["......","######"] 
+## points ltr filled disabled base 0/112 support row ["......","......"] 
+## points ltr filled disabled head 0/112 support row ["......","......"] 
+## points ltr outlined plain base 11/112 support row [] 
+   ...##...........
+   ...##...........
+   ................
+   ...#######......
+   ................
+   ................
+   ................
+## points ltr outlined plain head 112/112 support row [] 
+## points ltr outlined icon+support base 8/112 support row ["......","######"] 
+   ...#............
+   ...#............
+   ................
+   ..##..####......
+   ................
+   ................
+   ................
+## points ltr outlined icon+support head 112/112 support row ["......","######"] 
+## points ltr outlined error base 8/112 support row ["......","######"] 
+   ...#............
+   ...#............
+   ................
+   ..##..####......
+   ................
+   ................
+   ................
+## points ltr outlined error head 112/112 support row ["......","######"] 
+## points ltr outlined disabled base 0/112 support row ["......","......"] 
+## points ltr outlined disabled head 0/112 support row ["......","......"] 
+## points rtl filled plain base 16/112 support row [] 
+   ................
+   ................
+   ...........##...
+   ......#######...
+   ......#######...
+   ................
+   ................
+## points rtl filled plain head 112/112 support row [] 
+## points rtl filled icon+support base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ................
+   ......####.###..
+   ......####......
+   ................
+   ................
+## points rtl filled icon+support head 112/112 support row ["......","######"] 
+## points rtl filled error base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ................
+   ......####.###..
+   ......####......
+   ................
+   ................
+## points rtl filled error head 112/112 support row ["......","######"] 
+## points rtl filled disabled base 0/112 support row ["......","......"] 
+## points rtl filled disabled head 0/112 support row ["......","......"] 
+## points rtl outlined plain base 13/112 support row [] 
+   ..........###...
+   ..........###...
+   ................
+   ......#######...
+   ................
+   ................
+   ................
+## points rtl outlined plain head 112/112 support row [] 
+## points rtl outlined icon+support base 11/112 support row ["......","######"] 
+   ...........##...
+   ...........##...
+   ................
+   ......####.###..
+   ................
+   ................
+   ................
+## points rtl outlined icon+support head 112/112 support row ["......","######"] 
+## points rtl outlined error base 11/112 support row ["......","######"] 
+   ...........##...
+   ...........##...
+   ................
+   ......####.###..
+   ................
+   ................
+   ................
+## points rtl outlined error head 112/112 support row ["......","######"] 
+## points rtl outlined disabled base 0/112 support row ["......","......"] 
+## points rtl outlined disabled head 0/112 support row ["......","......"] 
+## pointer-events:none on the select base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## pointer-events:none on the select head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## pointer-events:none on its ancestor base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## pointer-events:none on its ancestor head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## the same, outlined base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## the same, outlined head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## inert ancestor base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## inert ancestor head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## disabled fieldset base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true
+## disabled fieldset head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true
+## moves filled base within the text, 3px OPEN
+## moves filled base text to the room below, 3px closed
+## moves filled base the room below to text, 3px closed
+## moves filled base text to the arrow gap, 3px closed
+## moves filled base the arrow gap to text, 3px closed
+## moves filled base within the arrow, 3px closed
+## moves filled head within the text, 3px OPEN
+## moves filled head text to the room below, 3px closed
+## moves filled head the room below to text, 3px closed
+## moves filled head text to the arrow gap, 3px closed
+## moves filled head the arrow gap to text, 3px closed
+## moves filled head within the arrow, 3px OPEN
+## moves outlined base within the text, 3px OPEN
+## moves outlined base text to the room below, 3px closed
+## moves outlined base the room below to text, 3px closed
+## moves outlined base text to the arrow gap, 3px closed
+## moves outlined base the arrow gap to text, 3px closed
+## moves outlined base within the arrow, 3px closed
+## moves outlined head within the text, 3px OPEN
+## moves outlined head text to the room below, 3px closed
+## moves outlined head the room below to text, 3px closed
+## moves outlined head text to the arrow gap, 3px closed
+## moves outlined head the arrow gap to text, 3px closed
+## moves outlined head within the arrow, 3px OPEN
+## label for: its text closed focused focus-visible false ["HOST"]
+## label for: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: its text again closed focused focus-visible false ["HOST"]
+## label for: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around: its text closed focused focus-visible false ["HOST"]
+## label around: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label around: second closed focused focus-visible false ["div.notched-outline"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label around: second closed focused focus-visible false ["div.notched-outline"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label around: second closed focused focus-visible false ["div.notched-outline"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around: its text again closed focused focus-visible false ["HOST"]
+## label around: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: its text closed focused focus-visible false ["HOST"]
+## label around, outlined: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: its text again closed focused focus-visible false ["HOST"]
+## label around, outlined: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## arrow OPEN focused focus-visible false ["div.notched-outline"]
+## then ArrowDown Enter closed focused focus-visible true []
+## Space OPEN focused focus-visible true []
+## Escape closed focused focus-visible true []
+## ArrowDown OPEN focused focus-visible true []
+## press on the arrow while open by a key closed focused focus-visible true ["div.notched-outline"]
+## and again OPEN focused focus-visible true ["div.notched-outline"]
+## slot filled head b hit points 36 clicks 1 OPEN
+## slot filled head a hit points 32 clicks 1 OPEN
+## slot filled base b hit points 36 clicks 1 OPEN
+## slot filled base a hit points 32 clicks 1 OPEN
+## slot outlined head b hit points 36 clicks 1 OPEN
+## slot outlined head a hit points 32 clicks 1 OPEN
+## slot outlined base b hit points 36 clicks 1 OPEN
+## slot outlined base a hit points 32 clicks 1 OPEN
+## tap ltr filled ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap ltr outlined ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap rtl filled ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap rtl outlined ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## a touch that moves 3px base ["text to the room below OPEN","the room below to text closed"]
+## a touch that moves 3px head ["text to the room below OPEN","the room below to text OPEN"]
+## pen at the arrow, twice [true,false]
+
+===== firefox =====
+## points ltr filled plain base 15/112 support row [] 
+   ................
+   ................
+   ...#............
+   ...#######......
+   ...#######......
+   ................
+   ................
+## points ltr filled plain head 111/112 support row [] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points ltr filled icon+support base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ......#.........
+   ..##..####......
+   ......####......
+   ................
+   ................
+## points ltr filled icon+support head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points ltr filled error base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ......#.........
+   ..##..####......
+   ......####......
+   ................
+   ................
+## points ltr filled error head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points ltr filled disabled base 0/112 support row ["......","......"] 
+## points ltr filled disabled head 0/112 support row ["......","......"] 
+## points ltr outlined plain base 11/112 support row [] 
+   ...##...........
+   ...##...........
+   ................
+   ...#######......
+   ................
+   ................
+   ................
+## points ltr outlined plain head 111/112 support row [] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points ltr outlined icon+support base 8/112 support row ["......","######"] 
+   ...#............
+   ...#............
+   ................
+   ..##..####......
+   ................
+   ................
+   ................
+## points ltr outlined icon+support head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points ltr outlined error base 8/112 support row ["......","######"] 
+   ...#............
+   ...#............
+   ................
+   ..##..####......
+   ................
+   ................
+   ................
+## points ltr outlined error head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points ltr outlined disabled base 0/112 support row ["......","......"] 
+## points ltr outlined disabled head 0/112 support row ["......","......"] 
+## points rtl filled plain base 16/112 support row [] 
+   ................
+   ................
+   ...........##...
+   ......#######...
+   ......#######...
+   ................
+   ................
+## points rtl filled plain head 111/112 support row [] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points rtl filled icon+support base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ................
+   ......####.###..
+   ......####......
+   ................
+   ................
+## points rtl filled icon+support head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points rtl filled error base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ................
+   ......####.###..
+   ......####......
+   ................
+   ................
+## points rtl filled error head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points rtl filled disabled base 0/112 support row ["......","......"] 
+## points rtl filled disabled head 0/112 support row ["......","......"] 
+## points rtl outlined plain base 11/112 support row [] 
+   ...........##...
+   ...........##...
+   ................
+   ......#######...
+   ................
+   ................
+   ................
+## points rtl outlined plain head 111/112 support row [] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points rtl outlined icon+support base 11/112 support row ["......","######"] 
+   ...........##...
+   ...........##...
+   ................
+   ......####.###..
+   ................
+   ................
+   ................
+## points rtl outlined icon+support head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points rtl outlined error base 11/112 support row ["......","######"] 
+   ...........##...
+   ...........##...
+   ................
+   ......####.###..
+   ................
+   ................
+   ................
+## points rtl outlined error head 111/112 support row ["......","######"] 
+   .###############
+   ################
+   ################
+   ################
+   ################
+   ################
+   ################
+## points rtl outlined disabled base 0/112 support row ["......","......"] 
+## points rtl outlined disabled head 0/112 support row ["......","......"] 
+## pointer-events:none on the select base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## pointer-events:none on the select head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## pointer-events:none on its ancestor base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## pointer-events:none on its ancestor head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## the same, outlined base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## the same, outlined head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## inert ancestor base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## inert ancestor head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## disabled fieldset base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true
+## disabled fieldset head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true
+## moves filled base within the text, 3px OPEN
+## moves filled base text to the room below, 3px closed
+## moves filled base the room below to text, 3px closed
+## moves filled base text to the arrow gap, 3px closed
+## moves filled base the arrow gap to text, 3px closed
+## moves filled base within the arrow, 3px closed
+## moves filled head within the text, 3px OPEN
+## moves filled head text to the room below, 3px closed
+## moves filled head the room below to text, 3px closed
+## moves filled head text to the arrow gap, 3px closed
+## moves filled head the arrow gap to text, 3px closed
+## moves filled head within the arrow, 3px OPEN
+## moves outlined base within the text, 3px OPEN
+## moves outlined base text to the room below, 3px closed
+## moves outlined base the room below to text, 3px closed
+## moves outlined base text to the arrow gap, 3px closed
+## moves outlined base the arrow gap to text, 3px closed
+## moves outlined base within the arrow, 3px closed
+## moves outlined head within the text, 3px OPEN
+## moves outlined head text to the room below, 3px closed
+## moves outlined head the room below to text, 3px closed
+## moves outlined head text to the arrow gap, 3px closed
+## moves outlined head the arrow gap to text, 3px closed
+## moves outlined head within the arrow, 3px OPEN
+## label for: its text closed focused focus-visible false ["HOST"]
+## label for: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: its text again closed focused focus-visible false ["HOST"]
+## label for: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around: its text closed focused focus-visible false ["HOST"]
+## label around: press at 216 OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around: second closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around: press at 4 OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around: second closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around: press at 120 OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around: second closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around: its text again closed focused focus-visible false ["HOST"]
+## label around: its text while open closed focused focus-visible false ["div.notched-outline","HOST","HOST"]
+## label around, outlined: its text closed focused focus-visible false ["HOST"]
+## label around, outlined: press at 216 OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: press at 4 OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: press at 120 OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: its text again closed focused focus-visible false ["HOST"]
+## label around, outlined: its text while open closed focused focus-visible false ["div.notched-outline","HOST","HOST"]
+## arrow OPEN focused focus-visible false ["div.notched-outline"]
+## then ArrowDown Enter closed focused focus-visible false []
+## Space OPEN focused focus-visible false []
+## Escape closed focused focus-visible false []
+## ArrowDown OPEN focused focus-visible false []
+## press on the arrow while open by a key closed focused focus-visible false ["div.notched-outline"]
+## and again OPEN focused focus-visible false ["div.notched-outline"]
+## slot filled head b hit points 36 clicks 1 OPEN
+## slot filled head a hit points 32 clicks 1 OPEN
+## slot filled base b hit points 36 clicks 1 OPEN
+## slot filled base a hit points 32 clicks 1 OPEN
+## slot outlined head b hit points 36 clicks 1 OPEN
+## slot outlined head a hit points 32 clicks 1 OPEN
+## slot outlined base b hit points 36 clicks 1 OPEN
+## slot outlined base a hit points 32 clicks 1 OPEN
+## tap ltr filled ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap ltr outlined ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap rtl filled ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap rtl outlined ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+
+===== webkit =====
+## points ltr filled plain base 15/112 support row [] 
+   ................
+   ................
+   ...#............
+   ...#######......
+   ...#######......
+   ................
+   ................
+## points ltr filled plain head 112/112 support row [] 
+## points ltr filled icon+support base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ......#.........
+   ..##..####......
+   ......####......
+   ................
+   ................
+## points ltr filled icon+support head 112/112 support row ["......","######"] 
+## points ltr filled error base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ......#.........
+   ..##..####......
+   ......####......
+   ................
+   ................
+## points ltr filled error head 112/112 support row ["......","######"] 
+## points ltr filled disabled base 0/112 support row ["......","......"] 
+## points ltr filled disabled head 0/112 support row ["......","......"] 
+## points ltr outlined plain base 11/112 support row [] 
+   ...##...........
+   ...##...........
+   ................
+   ...#######......
+   ................
+   ................
+   ................
+## points ltr outlined plain head 112/112 support row [] 
+## points ltr outlined icon+support base 8/112 support row ["......","######"] 
+   ...#............
+   ...#............
+   ................
+   ..##..####......
+   ................
+   ................
+   ................
+## points ltr outlined icon+support head 112/112 support row ["......","######"] 
+## points ltr outlined error base 8/112 support row ["......","######"] 
+   ...#............
+   ...#............
+   ................
+   ..##..####......
+   ................
+   ................
+   ................
+## points ltr outlined error head 112/112 support row ["......","######"] 
+## points ltr outlined disabled base 0/112 support row ["......","......"] 
+## points ltr outlined disabled head 0/112 support row ["......","......"] 
+## points rtl filled plain base 16/112 support row [] 
+   ................
+   ................
+   ...........##...
+   ......#######...
+   ......#######...
+   ................
+   ................
+## points rtl filled plain head 112/112 support row [] 
+## points rtl filled icon+support base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ................
+   ......####.###..
+   ......####......
+   ................
+   ................
+## points rtl filled icon+support head 112/112 support row ["......","######"] 
+## points rtl filled error base 11/112 support row ["......","######"] 
+   ................
+   ................
+   ................
+   ......####.###..
+   ......####......
+   ................
+   ................
+## points rtl filled error head 112/112 support row ["......","######"] 
+## points rtl filled disabled base 0/112 support row ["......","......"] 
+## points rtl filled disabled head 0/112 support row ["......","......"] 
+## points rtl outlined plain base 13/112 support row [] 
+   ..........###...
+   ..........###...
+   ................
+   ......#######...
+   ................
+   ................
+   ................
+## points rtl outlined plain head 112/112 support row [] 
+## points rtl outlined icon+support base 11/112 support row ["......","######"] 
+   ...........##...
+   ...........##...
+   ................
+   ......####.###..
+   ................
+   ................
+   ................
+## points rtl outlined icon+support head 112/112 support row ["......","######"] 
+## points rtl outlined error base 11/112 support row ["......","######"] 
+   ...........##...
+   ...........##...
+   ................
+   ......####.###..
+   ................
+   ................
+   ................
+## points rtl outlined error head 112/112 support row ["......","######"] 
+## points rtl outlined disabled base 0/112 support row ["......","......"] 
+## points rtl outlined disabled head 0/112 support row ["......","......"] 
+## pointer-events:none on the select base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## pointer-events:none on the select head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## pointer-events:none on its ancestor base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## pointer-events:none on its ancestor head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## the same, outlined base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover false
+## the same, outlined head {"start":["OPEN","focused"],"text":["OPEN","focused"],"middle":["OPEN","focused"],"arrow":["OPEN","focused"]} elementFromPoint at the arrow mx-select hover true
+## inert ancestor base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## inert ancestor head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## disabled fieldset base {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true
+## disabled fieldset head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true
+## moves filled base within the text, 3px OPEN
+## moves filled base text to the room below, 3px closed
+## moves filled base the room below to text, 3px closed
+## moves filled base text to the arrow gap, 3px closed
+## moves filled base the arrow gap to text, 3px closed
+## moves filled base within the arrow, 3px closed
+## moves filled head within the text, 3px OPEN
+## moves filled head text to the room below, 3px closed
+## moves filled head the room below to text, 3px closed
+## moves filled head text to the arrow gap, 3px closed
+## moves filled head the arrow gap to text, 3px closed
+## moves filled head within the arrow, 3px OPEN
+## moves outlined base within the text, 3px OPEN
+## moves outlined base text to the room below, 3px closed
+## moves outlined base the room below to text, 3px closed
+## moves outlined base text to the arrow gap, 3px closed
+## moves outlined base the arrow gap to text, 3px closed
+## moves outlined base within the arrow, 3px closed
+## moves outlined head within the text, 3px OPEN
+## moves outlined head text to the room below, 3px closed
+## moves outlined head the room below to text, 3px closed
+## moves outlined head text to the arrow gap, 3px closed
+## moves outlined head the arrow gap to text, 3px closed
+## moves outlined head within the arrow, 3px OPEN
+## label for: its text closed focused focus-visible false ["HOST"]
+## label for: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label for: second closed focused focus-visible false ["div.notched-outline"]
+## label for: third OPEN focused focus-visible false ["div.notched-outline"]
+## label for: its text again closed focused focus-visible false ["HOST"]
+## label for: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around: its text closed focused focus-visible false ["HOST"]
+## label around: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label around: second closed focused focus-visible false ["div.notched-outline"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label around: second closed focused focus-visible false ["div.notched-outline"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label around: second closed focused focus-visible false ["div.notched-outline"]
+## label around: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around: its text again closed focused focus-visible false ["HOST"]
+## label around: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## label around, outlined: its text closed focused focus-visible false ["HOST"]
+## label around, outlined: press at 216 OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: press at 4 OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: press at 120 OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: second closed focused focus-visible false ["div.notched-outline"]
+## label around, outlined: third OPEN focused focus-visible false ["div.notched-outline"]
+## label around, outlined: its text again closed focused focus-visible false ["HOST"]
+## label around, outlined: its text while open closed focused focus-visible false ["div.notched-outline","HOST"]
+## arrow OPEN focused focus-visible false ["div.notched-outline"]
+## then ArrowDown Enter closed focused focus-visible true []
+## Space OPEN focused focus-visible true []
+## Escape closed focused focus-visible true []
+## ArrowDown OPEN focused focus-visible true []
+## press on the arrow while open by a key closed focused focus-visible true ["div.notched-outline"]
+## and again OPEN focused focus-visible true ["div.notched-outline"]
+## slot filled head b hit points 36 clicks 1 OPEN
+## slot filled head a hit points 32 clicks 1 OPEN
+## slot filled base b hit points 36 clicks 1 OPEN
+## slot filled base a hit points 32 clicks 1 OPEN
+## slot outlined head b hit points 36 clicks 1 OPEN
+## slot outlined head a hit points 32 clicks 1 OPEN
+## slot outlined base b hit points 36 clicks 1 OPEN
+## slot outlined base a hit points 32 clicks 1 OPEN
+## tap ltr filled ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap ltr outlined ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap rtl filled ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+## tap rtl outlined ["touch"] ["216,28:true/false","4,28:true/false","236,28:true/false","24,28:true/false","44,28:true/false","120,4:true/false","120,52:true/false"]
+
+################ 3. the pixels, Chromium ################
+===== chromium =====
+## pixels: pairs 60 different 0 (forced colors off and on, filled and outlined, plain/error/disabled, 5 states)
+
+################ 4. the same page with the base's own style sheet, Chromium ################
+Here "head" is the style sheet of 235c847b7 itself, not the reviewed one.
+## pointer-events:none on the select head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## pointer-events:none on its ancestor head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## the same, outlined head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## inert ancestor head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow div hover false
+## disabled fieldset head {"start":["closed","not focused"],"text":["closed","not focused"],"middle":["closed","not focused"],"arrow":["closed","not focused"]} elementFromPoint at the arrow mx-select hover true

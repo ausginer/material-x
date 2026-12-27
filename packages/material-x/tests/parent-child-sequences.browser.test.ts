@@ -1,12 +1,18 @@
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
 import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
 import '../src/list/list-item.ts';
 import '../src/list/sortable-list.ts';
 import '../src/navigation/navigation-bar.ts';
 import '../src/navigation/navigation-item.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/tab-panel.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/select/option.ts';
@@ -56,6 +62,8 @@ type Link = Readonly<{
   parents: Readonly<Record<ParentName, string>>;
   /** N's content. */
   n: string;
+  /** The slot of the parent that takes the children, or the default one. */
+  slot?: string;
   /** What a child shows of its parent's values. */
   observe: (child: HTMLElement) => unknown;
   /** What X should show, held by `holder` or by none. */
@@ -120,6 +128,67 @@ const LINKS: readonly Link[] = [
     },
   },
   {
+    name: 'the link tabs and their tabs',
+    parents: {
+      A: '<mx-link-tabs variant="secondary"><mx-link-tab href="#x">X</mx-link-tab><mx-link-tab href="#a">A</mx-link-tab></mx-link-tabs>',
+      B: '<mx-link-tabs variant="secondary"><mx-link-tab href="#b">B</mx-link-tab></mx-link-tabs>',
+      C: '<mx-link-tabs><mx-link-tab href="#c">C</mx-link-tab></mx-link-tabs>',
+    },
+    n: '<mx-link-tab href="#n">N</mx-link-tab>',
+    observe: (child) => child.matches(':state(tabs-secondary)'),
+    change(parent) {
+      if (parent.hasAttribute('variant')) {
+        parent.removeAttribute('variant');
+      } else {
+        parent.setAttribute('variant', 'secondary');
+      }
+    },
+  },
+  {
+    name: 'the tabs and their panels',
+    parents: {
+      A: '<mx-tabs><mx-tab-panel slot="panel">X</mx-tab-panel><mx-tab-panel slot="panel">A</mx-tab-panel><mx-tab selected>A1</mx-tab><mx-tab>A2</mx-tab></mx-tabs>',
+      B: '<mx-tabs><mx-tab-panel slot="panel">B</mx-tab-panel><mx-tab>B1</mx-tab><mx-tab selected>B2</mx-tab></mx-tabs>',
+      C: '<mx-tabs><mx-tab-panel slot="panel">C</mx-tab-panel><mx-tab selected>C1</mx-tab></mx-tabs>',
+    },
+    n: '<mx-tab-panel slot="panel">N</mx-tab-panel>',
+    slot: 'panel',
+    observe: (child) => [
+      child.matches(':state(tab-selected)'),
+      internals(child as ControlledElement).ariaLabelledByElements?.map(
+        (tab) => tab.textContent,
+      ) ?? [],
+    ],
+    // A panel's tab is the one of the same position.
+    expected({ parents, x }, holder) {
+      const children = holder ? [...parents[holder].children] : [];
+      const index = children
+        .filter((element) => element.slot === 'panel')
+        .indexOf(x);
+      const tab = children.filter(({ localName }) => localName === 'mx-tab')[
+        index
+      ];
+
+      return [!!tab?.hasAttribute('selected'), tab ? [tab.textContent] : []];
+    },
+    change(parent) {
+      for (const tab of parent.querySelectorAll('mx-tab')) {
+        tab.toggleAttribute('selected');
+      }
+    },
+  },
+  {
+    name: 'the chip set and its chips',
+    parents: {
+      A: '<mx-chip-set><mx-filter-chip>X</mx-filter-chip><mx-filter-chip>A</mx-filter-chip></mx-chip-set>',
+      B: '<mx-chip-set><mx-filter-chip>B</mx-filter-chip></mx-chip-set>',
+      C: '<mx-chip-set><mx-filter-chip>C</mx-filter-chip></mx-chip-set>',
+    },
+    n: '<mx-filter-chip>N</mx-filter-chip>',
+    observe: tabIndexOf,
+    expected: expectedTabIndex,
+  },
+  {
     name: 'the sortable list and its items',
     parents: {
       A: '<mx-sortable-list><mx-list-item>X</mx-list-item><mx-list-item>A</mx-list-item></mx-sortable-list>',
@@ -155,24 +224,32 @@ const LINKS: readonly Link[] = [
       },
       n: '<mx-icon-button aria-label="N"></mx-icon-button>',
       observe: tabIndexOf,
-      // A held button is its toolbar's one tab stop when no other button of
-      // the toolbar is one, and a button that no toolbar holds is its own.
-      expected: ({ parents, x }, holder) => {
-        if (holder === null) {
-          return null;
-        }
-
-        const others = [...parents[holder].children].filter(
-          (element) => element !== x && tabIndexOf(element) === null,
-        );
-
-        return others.length > 0 ? '-1' : null;
-      },
+      expected: expectedTabIndex,
     }),
   ),
 ];
 
-/** The tab index attribute of a button's control. */
+/**
+ * The tab index attribute of X's control. A held child is its parent's one tab
+ * stop when no other child of the parent is one, and a child that no parent
+ * holds is its own.
+ */
+function expectedTabIndex(
+  { parents, x }: Fixture,
+  holder: ParentName | null,
+): string | null {
+  if (holder === null) {
+    return null;
+  }
+
+  const others = [...parents[holder].children].filter(
+    (element) => element !== x && tabIndexOf(element) === null,
+  );
+
+  return others.length > 0 ? '-1' : null;
+}
+
+/** The tab index attribute of a button's or a chip's control. */
 function tabIndexOf(button: Element): string | null {
   return button.shadowRoot!.querySelector('.host')!.getAttribute('tabindex');
 }
@@ -281,7 +358,7 @@ function build(link: Link, root: HTMLElement): Fixture {
         },
         'slot on': () => {
           slotted = true;
-          x.removeAttribute('slot');
+          x.slot = link.slot ?? '';
         },
         'B into the document': () => {
           root.append(parents.B);

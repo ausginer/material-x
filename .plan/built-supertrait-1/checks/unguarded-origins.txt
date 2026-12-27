@@ -1,0 +1,42 @@
+# The architect, 2026-12-25, at 6a3f7d294 in a separate worktree, on Linux, in Node. rolldown 1.3.2, Vitest 5.1.0.
+# The probe is ../probes/unguarded-origins.test.ts.txt.
+
+## A3: annotation.ts, addTrait, the import of a listed trait starts at scope.moduleId in place of scope.file (#1107)
+the plugin's rows with the change | 926 of 926 pass
+[unchanged]
+A3 bundled chain constructor,a,b,c ["a"]
+A3 bundled tuple static ERR (static-kind): A.names is declared as a tuple, which doesn't merge, at /bundledtuplestatic/node_modules/published/a.js:10:2
+A3 external chain constructor,a,b,c ["a"]
+A3 external tuple static ERR (static-kind): A.names is declared as a tuple, which doesn't merge, at /externaltuplestatic/node_modules/published/a.js:10:2
+[with the change]
+A3 bundled chain ERR (trait-list): B composes other traits, and the declarations of /bundledchain/node_modules/published/b.js don't give their list
+A3 bundled tuple static constructor,a,c ["a"]
+A3 external chain ERR (trait-list): B composes other traits, and the declarations of /externalchain/node_modules/published/b.js don't give their list
+A3 external tuple static constructor,a,c ["a"]
+
+## D3: declarations.ts, subpathsTo, a pattern counts also for a subpath that another key names in full (#1032 property 2)
+the plugin's rows with the change | 926 of 926 pass
+[unchanged]
+D3 rolldown pattern first exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /rolldown-true-false/node_modules/pkg/types/index.d.ts:2:3
+D3 rolldown pattern last exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /rolldown-false-false/node_modules/pkg/types/index.d.ts:2:3
+D3 tsdown pattern first exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /tsdown-true-false/node_modules/pkg/types/index.d.ts:2:3
+D3 tsdown pattern last exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /tsdown-false-false/node_modules/pkg/types/index.d.ts:2:3
+D3 vite pattern first exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /vite-true-false/node_modules/pkg/types/index.d.ts:2:3
+D3 vite pattern last exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /vite-false-false/node_modules/pkg/types/index.d.ts:2:3
+[with the change]
+D3 rolldown pattern first exact array, pattern tuple: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /rolldown-true-true/node_modules/pkg/types/wide/index.d.ts:2:3 | exact tuple, pattern array: ["base","named"]
+D3 rolldown pattern last exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /rolldown-false-false/node_modules/pkg/types/index.d.ts:2:3
+D3 tsdown pattern first exact array, pattern tuple: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /tsdown-true-true/node_modules/pkg/types/wide/index.d.ts:2:3 | exact tuple, pattern array: ["base","named"]
+D3 tsdown pattern last exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /tsdown-false-false/node_modules/pkg/types/index.d.ts:2:3
+D3 vite pattern first exact array, pattern tuple: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /vite-true-true/node_modules/pkg/types/wide/index.d.ts:2:3 | exact tuple, pattern array: ["base","named"]
+D3 vite pattern last exact array, pattern tuple: ["base","named"] | exact tuple, pattern array: ERR (static-kind): Base.names is declared as a tuple, which doesn't merge, at /vite-false-false/node_modules/pkg/types/index.d.ts:2:3
+[TypeScript, tsrs 7.1.0-beta.tsrs8, --traceResolution, for pkg/index]
+pattern first | types/index.d.ts
+pattern last | types/index.d.ts
+
+## The two rows on one instance in optimizer.node.test.ts (#1023), without a repair
+# slow-copy.config.ts and take-port.mjs are in .plan/prebundled-base-1/probes/.
+the trait's copy takes 300 ms to transform, 40 runs, four at once | main's row fails in 8, this unit's row in 8, one of the two in 13
+the message | expected [Function Named] to be [Function Named]
+?second after the URL of the trait's copy in this unit's row | the row fails with both cacheDirs, with the same message
+each port that is bound by its number is taken first, the whole file | 35 of 36 rows fail

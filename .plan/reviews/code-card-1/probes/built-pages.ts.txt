@@ -1,0 +1,11 @@
+
+import { readFile } from 'node:fs/promises';
+const n = (t: string) => t.replace(/\.[\w-]{8}\.(js|css)/g, '.H.$1').replace(/(star<\/mx-icon>GitHub) \d+/g, '$1');
+const STYLE = '<style>.dot-grid{background-image:radial-gradient(var(--md-sys-color-outline-variant) 1px, transparent 1px);background-size:16px 16px}\n</style>';
+for (const p of ['components/index.html', 'roadmap/index.html', 'components/buttons/index.html']) {
+  const a = n(await readFile('$S/base-dist/' + p, 'utf8')), b = n(await readFile('$S/unit-dist/' + p, 'utf8'));
+  console.log(p, 'equal:', a === b, '| equal without the grid\'s style and class:', a === b.replace(STYLE, '').replace('playground-instance dot-grid', 'playground-instance'));
+}
+const css = async (d: string, f: string) => await readFile('$S/' + d + '/_astro/' + f, 'utf8');
+const x = await css('base-dist', 'components.DTk_xYa4.css'), y = await css('unit-dist', 'components.BCYG2afS.css');
+console.log('sheet equal without the grid\'s declarations:', y === x.replace(/(\.playground-instance\{)([^}]*)\}/, (_, h, r) => h + r.split(';').filter((q: string) => !q.startsWith('background')).join(';') + '}'), x.match(/\.playground-instance\{[^}]*\}/)?.[0]);

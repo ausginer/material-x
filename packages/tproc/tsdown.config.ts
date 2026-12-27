@@ -4,8 +4,8 @@ import { defineConfig, type Rolldown, type UserConfig } from 'tsdown';
 import {
   packageFilesToCustomExports,
   packageFilesToTsdownEntries,
-} from '../../.scripts/package-files.ts';
-import { constructLibraryTsdownPlugins } from '../../.scripts/tsdown-library.ts';
+} from '../../.scripts/build/package-files.ts';
+import { constructLibraryTsdownPlugins } from '../../.scripts/build/tsdown-library.ts';
 import files from './files.json' with { type: 'json' };
 
 /**

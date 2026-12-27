@@ -40,7 +40,7 @@
   }
 }
 
-:host(:state(open)) {
+:host(:state(expanded)) {
   .host {
     grid-template-columns: var(--md-fab-icon-size, var(--_icon-size)) 1fr;
     gap: var(--md-fab-icon-label-space, var(--_icon-label-space));

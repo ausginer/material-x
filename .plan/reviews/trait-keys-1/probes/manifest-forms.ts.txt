@@ -1,0 +1,49 @@
+import { files, run, load, err, say, ROOT, join, side, viteTraitsPlugin, type Host } from './harness.ts';
+const CORE = '@ydinjs/core/traits/composition.js';
+const H = "import { bound, compose, trait, type Composed } from '" + CORE + "';\n";
+const comp = (imp = "import { Base } from 'pkg';") => H + imp + "\nconst Bound = bound<object>();\n@trait\nclass Named extends Bound {\n static readonly names: readonly string[] = ['named'];\n #s = 1;\n s() { return this.#s; }\n}\nconst FooBase: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class Foo extends FooBase {}\n";
+const man = (f: object) => JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', ...f });
+const J = './dist/index.js', T = './types/index.d.ts';
+const js = "const make = () => ['base'];\nexport class Base { static names = make(); }\n", dts = 'export declare class Base { static readonly names: readonly string[]; }\n';
+const tup = 'export declare class Base { static readonly names: readonly [string]; }\n', jsArr = "export class Base { static names = ['base']; }\n";
+const forms: Array<[string, Record<string, string>, string?]> = [
+  ['T6 main+types', { 'package.json': man({ main: J, types: T }), 'dist/index.js': js, 'types/index.d.ts': dts }],
+  ['main+types, chain relative', { 'package.json': man({ main: J, types: T }), 'dist/index.js': "import { Base as R } from './root.js';\nexport class Base extends R {}\n", 'dist/root.js': js, 'types/index.d.ts': "import { Base as R } from './root.js';\nexport declare class Base extends R {}\n", 'types/root.d.ts': dts }],
+  ['main+types, chain relative, d.ts drops the import', { 'package.json': man({ main: J, types: T }), 'dist/index.js': "import { Base as R } from './root.js';\nexport class Base extends R {}\n", 'dist/root.js': js, 'types/index.d.ts': "export declare class Base {}\n", 'types/root.d.ts': dts }],
+  ['bundled js, unbundled types', { 'package.json': man({ exports: { '.': { types: T, default: J } } }), 'dist/index.js': js, 'types/index.d.ts': "export { Base } from './base.js';\n", 'types/base.d.ts': dts }],
+  ['bundled js, types export *', { 'package.json': man({ exports: { '.': { types: T, default: J } } }), 'dist/index.js': js, 'types/index.d.ts': "export * from './base.js';\n", 'types/base.d.ts': dts }],
+  ['sibling d.ts of another kind than exports types', { 'package.json': man({ exports: { '.': { types: T, import: J } } }), 'dist/index.js': jsArr, 'dist/index.d.ts': tup, 'types/index.d.ts': dts }],
+  ['versioned only', { 'package.json': man({ exports: { '.': { 'types@>=5': T, default: J } } }), 'dist/index.js': js, 'types/index.d.ts': dts }],
+  ['versioned only, tuple passes', { 'package.json': man({ exports: { '.': { 'types@>=5': T, default: J } } }), 'dist/index.js': jsArr, 'types/index.d.ts': tup }],
+  ['versioned, then a plain types of another kind', { 'package.json': man({ exports: { '.': { 'types@>=5': T, types: './types/old.d.ts', default: J } } }), 'dist/index.js': jsArr, 'types/index.d.ts': dts, 'types/old.d.ts': tup }],
+  ['types after default', { 'package.json': man({ exports: { '.': { default: J, types: T } } }), 'dist/index.js': js, 'types/index.d.ts': dts }],
+  ['types after default, sibling', { 'package.json': man({ exports: { '.': { default: J, types: T } } }), 'dist/index.js': js, 'dist/index.d.ts': dts }],
+  ['mjs with d.mts', { 'package.json': man({ exports: { '.': { types: './types/index.d.mts', import: './dist/index.mjs' } } }), 'dist/index.mjs': js, 'types/index.d.mts': dts }],
+  ['import and require of two types', { 'package.json': man({ exports: { '.': { require: { types: './types/bad.d.ts', default: './dist/i.cjs' }, import: { types: T, default: J } } } }), 'dist/index.js': js, 'types/index.d.ts': dts, 'types/bad.d.ts': tup, 'dist/i.cjs': '' }],
+  ['#imports in the package', { 'package.json': man({ imports: { '#root': { types: './types/root.d.ts', default: './dist/root.js' } }, exports: { '.': { types: T, default: J } } }), 'dist/index.js': "import { Base as R } from '#root';\nexport class Base extends R {}\n", 'dist/root.js': js, 'types/index.d.ts': 'export declare class Base {}\n', 'types/root.d.ts': dts }],
+  ['scoped @types', { 'package.json': man({ main: J }), 'dist/index.js': js, '../@types/pkg/package.json': JSON.stringify({ name: '@types/pkg', version: '1.0.0', types: 'index.d.ts' }), '../@types/pkg/index.d.ts': dts }],
+];
+for (const host of ['rolldown', 'vite'] as Host[]) for (const [n, fs, src] of forms) {
+  const d = join(ROOT, host + n.replaceAll(/\W+/g, '-'));
+  await files(d, { 'package.json': '{"type":"module"}', 'foo.ts': src ?? comp() }); await files(join(d, 'node_modules/pkg'), fs);
+  try { const w = await run(host, join(d, 'foo.ts'), join(d, 'out')); say(side, host, '|', n, '| OK', (await load(join(d, 'out'))).Foo.names, w); } catch (e) { say(side, host, '|', n, '| ERR', err(e).split('\n')[0]!); }
+}
+// one plugin instance across rebuilds, as in watch mode and on the dev server
+for (const [n, before, after] of [
+  ['declarations appear', { 'package.json': man({ exports: { '.': { types: T, default: J } } }), 'dist/index.js': js }, { 'types/index.d.ts': dts }],
+  ['manifest gains types', { 'package.json': man({ exports: { '.': { import: J } } }), 'dist/index.js': js, 'types/index.d.ts': dts }, { 'package.json': man({ exports: { '.': { types: T, import: J } } }) }],
+  ['manifest moves types', { 'package.json': man({ exports: { '.': { types: T, default: J } } }), 'dist/index.js': jsArr, 'types/index.d.ts': tup, 'types/new.d.ts': dts }, { 'package.json': man({ exports: { '.': { types: './types/new.d.ts', default: J } } }) }],
+] as Array<[string, Record<string, string>, Record<string, string>]>) {
+  const d = join(ROOT, 'w' + n.replaceAll(/\W+/g, '-')); const plugin = viteTraitsPlugin();
+  await files(d, { 'package.json': '{"type":"module"}', 'foo.ts': comp() }); await files(join(d, 'node_modules/pkg'), before);
+  const go = async (o: string, p: any) => { try { await run('rolldown', join(d, 'foo.ts'), join(d, o), { plugin: p }); return ['OK', (await load(join(d, o))).Foo.names]; } catch (e) { return ['ERR', err(e).split('\n')[0]!.slice(0, 130)]; } };
+  const a = await go('o1', plugin); await files(join(d, 'node_modules/pkg'), after); const b = await go('o2', plugin); const c = await go('o3', viteTraitsPlugin());
+  say(side, 'REBUILD', n, '| first', a, '| same plugin', b, '| new plugin', c);
+}
+// a barrel-built trait that a consumer does not compose
+{
+  const d = join(ROOT, 'barrel');
+  await files(d, { 'package.json': '{"type":"module"}', 't/pa.ts': "import { bound, trait } from '" + CORE + "';\nconst Bound = bound<object>();\n@trait\nexport class PA extends Bound {\n static make: string = 'pa';\n}\n", 't/index.ts': "import { PA } from './pa.ts';\nexport const isPA = (x: unknown) => x instanceof PA;\nexport { PA };\n" });
+  await run('rolldown', join(d, 't/index.ts'), join(d, 'node_modules/pkg')); await files(d, { 'node_modules/pkg/package.json': man({ exports: './index.js' }), 'l/foo.ts': "// @ts-nocheck\nexport { isPA as Foo } from 'pkg';\n" });
+  try { await run('rolldown', join(d, 'l/foo.ts'), join(d, 'l/out')); say(side, 'BARREL OK', (await load(join(d, 'l/out'))).Foo({})); } catch (e) { say(side, 'BARREL ERR', err(e).split('\n')[0]!); }
+}

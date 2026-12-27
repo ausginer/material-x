@@ -1,0 +1,20 @@
+// A component's module binds a name that only a trait's left out member reads (reviewer-1).
+// Copy this file to packages/vite-traits-plugin/tests/ as a .node.test.ts file, with core and the plugins built, and run it there with
+// `aube exec just test <file>`.
+import { mkdtemp, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { buildAndImport, BUILDS, writeFiles } from './builds.ts';
+import { FIXTURES } from './helpers.ts';
+it.each(Object.entries(BUILDS))('%s', async (host, build) => {
+  const dir = await mkdtemp(join(fileURLToPath(FIXTURES), 'gen-'));
+  try {
+    await writeFiles(dir, {
+      'package.json': '{"type":"module"}',
+      't.ts': "import { bound, trait } from '@ydinjs/core/traits/composition.js';\nconst Bound = bound<object>();\n@trait\nexport class T extends Bound { make(): unknown { return new Map(); } }\n",
+      'foo.ts': "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { T } from './t.ts';\nclass Base {}\nclass Map {}\nconst B: Composed<typeof Base, [typeof T]> = compose(Base);\nexport class Foo extends B { make(): unknown { return new Map(); } }\n",
+    });
+    await expect(buildAndImport(build, join(dir, 'foo.ts'))).rejects.toThrow(/trait-binding-shadowed/u);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

@@ -1,0 +1,54 @@
+== chromium 158.0.8127.18, headless
+1 element, one spring
+  main     forced styles in 6 starts: 1 1 1 1 1 1; median time 0.60ms
+  repaired forced styles in 6 starts: 1 1 1 1 1 1; median time 0.60ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 0.60ms
+3 elements, a spring each
+  main     forced styles in 6 starts: 3 3 3 3 3 3; median time 2.20ms
+  repaired forced styles in 6 starts: 3 3 3 3 3 3; median time 2.00ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 1.50ms
+10 elements, a spring each
+  main     forced styles in 6 starts: 10 10 10 10 10 10; median time 6.60ms
+  repaired forced styles in 6 starts: 10 10 10 10 10 10; median time 6.50ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 8.50ms
+1 element, two springs, each set and then moved
+  main     forced styles in 6 starts: 2 2 2 2 2 2; median time 1.60ms
+  repaired forced styles in 6 starts: 2 2 2 2 2 2; median time 1.40ms
+  together forced styles in 6 starts: 1 1 1 1 1 1; median time 0.90ms
+values one after another and together: 60 read, greatest difference 0, range 0.000 to 1.020
+== firefox 159.0, headless
+1 element, one spring
+  main     median time 0.84ms
+  repaired median time 0.96ms
+  together median time 0.92ms
+3 elements, a spring each
+  main     median time 2.12ms
+  repaired median time 2.16ms
+  together median time 1.92ms
+10 elements, a spring each
+  main     median time 7.78ms
+  repaired median time 7.90ms
+  together median time 5.60ms
+1 element, two springs, each set and then moved
+  main     median time 1.68ms
+  repaired median time 1.48ms
+  together median time 1.12ms
+values one after another and together: 60 read, greatest difference 0, range 0.000 to 1.020
+== webkit 27.2, headless
+1 element, one spring
+  main     median time 1.00ms
+  repaired median time 1.00ms
+  together median time 1.00ms
+3 elements, a spring each
+  main     median time 2.00ms
+  repaired median time 2.00ms
+  together median time 2.00ms
+10 elements, a spring each
+  main     median time 5.00ms
+  repaired median time 5.00ms
+  together median time 5.00ms
+1 element, two springs, each set and then moved
+  main     median time 3.00ms
+  repaired median time 3.00ms
+  together median time 1.00ms
+values one after another and together: 60 read, greatest difference 0, range 0.000 to 1.020

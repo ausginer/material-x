@@ -1,0 +1,8 @@
+// Run in packages/site/tests/, whose support files it imports.
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './support/serve.ts';
+const server = await serveSite(process.argv[2]!);
+for (const [n,t] of Object.entries({chromium,firefox,webkit}) as any) { const b = await t.launch(n==='chromium'?{channel:'chromium'}:{}); for (const rule of ['as built','rule removed']) for (const width of [320,360,375,599]) { const p = await b.newPage({viewport:{width,height:800}}); await p.goto(server.url+'api/'); await p.waitForFunction(()=>document.readyState==='complete'&&!document.documentElement.hasAttribute('data-fonts')&&document.fonts.status==='loaded'); await p.waitForTimeout(500);
+ if(rule!=='as built') await p.evaluate(()=>{const h=document.querySelector('main h1') as HTMLElement; h.style.fontSize='var(--md-sys-typescale-display-large-size)'; h.style.lineHeight='var(--md-sys-typescale-display-large-line-height)';});
+ console.log(n, rule, width, JSON.stringify(await p.evaluate(()=>{const h=document.querySelector('main h1')!; const r=document.createRange(); const x=h.firstChild as Text; const i=x.data.indexOf('reference'); r.setStart(x,i); r.setEnd(x,i+9); const q=r.getBoundingClientRect(); const c=h.getBoundingClientRect(); return {font:getComputedStyle(h).fontSize, word:Math.round(q.width), wordRight:Math.round(q.right), boxRight:Math.round(c.right), scrollW:document.documentElement.scrollWidth}}))); await p.close(); } await b.close(); }
+await server.close();

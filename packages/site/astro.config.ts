@@ -2,7 +2,10 @@ import { satteri } from '@astrojs/markdown-satteri';
 import type { AstroUserConfig } from 'astro';
 import { defineConfig } from 'astro/config';
 import { iconCheckIntegration } from './src/fonts/icon-check.ts';
-import { fontLicencesIntegration } from './src/fonts/licences.ts';
+import { fontLicensesIntegration } from './src/fonts/licenses.ts';
+import { renderPickerMotion } from './src/picker/motion.ts';
+import { previewIntegration } from './src/preview/integration.ts';
+import { sitemapIntegration } from './src/sitemap.ts';
 import { snapshotIntegration } from './src/snapshot/integration.ts';
 import { specHastPlugins, specMdastPlugins } from './src/spec/markdown.ts';
 
@@ -22,7 +25,9 @@ const config: AstroUserConfig = defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     iconCheckIntegration(),
-    fontLicencesIntegration(),
+    fontLicensesIntegration(),
+    previewIntegration(),
+    sitemapIntegration(),
     snapshotIntegration(),
   ],
   // The site's transforms of the spec copy's pages (`repo:RD-162` property 3).
@@ -35,8 +40,10 @@ const config: AstroUserConfig = defineConfig({
     }),
   },
   vite: {
+    // The one text of tproc's springs that a page's script holds.
+    define: { PICKER_MOTION_CSS: JSON.stringify(renderPickerMotion()) },
     // tproc's store reads its files beside its own module, so the build
-    // imports it from the package rather than bundling it. The colour library
+    // imports it from the package rather than bundling it. The color library
     // imports a module without its extension, which Node refuses, so the
     // build bundles it (`repo:RD-170` property 2).
     environments: {

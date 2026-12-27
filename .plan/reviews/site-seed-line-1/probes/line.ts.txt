@@ -1,0 +1,79 @@
+// Run from packages/site after `just build`, as a .ts file there:
+// SITE_ENGINE=<engine> [VW=<widths of Home's window>] [EXTRA=<a style to add>] node line.ts <directory for pictures> <modes>
+// The modes: widths (the line at other windows and on a component page), shift (the seed's place, with the base's turns and with
+// the head's), low (1x, 1.5x and 2x), turn (during the turn), ring (the focus ring against the base), forced (forced colors).
+import { writeFileSync } from 'node:fs';
+import { PNG } from 'pngjs';
+import type { Locator, Page } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, openPicker, waitForChrome } from './tests/support/site.ts';
+import { contrast } from './tests/support/contrast.ts';
+const out = process.argv[2]!;
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const BASE = '.swatch::before{content:none !important}.swatch .shape{rotate:none !important}.swatch :checked + .shape{rotate:40deg !important}*{transition:none !important}';
+const rgb = (c: string) => c.match(/[\d.]+/gu)!.slice(0,3).map(Number);
+const settle = async (page: Page) => { await page.waitForTimeout(100); await page.waitForFunction(() => document.getAnimations().filter((a)=>a.effect && (a.effect.getComputedTiming().iterations!==Infinity)).length===0); };
+async function shot(page: Page, s: Locator, SCALE: number) {
+  const { x, y, width: box } = (await s.boundingBox())!;
+  const clip = { x: Math.floor(x)-4, y: Math.floor(y)-4, width: 57, height: 57 };
+  const png = PNG.sync.read(await page.screenshot({ clip }));
+  return { png, x, y, box, cx: x-clip.x+box/2, cy: y-clip.y+box/2, SCALE };
+}
+type Shot = Awaited<ReturnType<typeof shot>>;
+const at = ({png}: Shot, l: number, t: number) => { const i=(t*png.width+l)*4; return [...png.data.subarray(i,i+3)]; };
+const d = (a: number[], b: number[]) => Math.hypot(...a.map((c,i)=>c-b[i]!));
+function read(s: Shot, container: number[], outline: number[]) {
+  const { SCALE, cx, cy, box } = s; const fill = at(s, Math.floor((cx-10)*SCALE), Math.floor((cy-10)*SCALE));
+  const near = (c: number[], t: number[]) => [container,outline,fill].every((o)=>d(c,t)<=d(c,o));
+  const widths: number[]=[]; const line = new Set<string>(), beside=new Set<string>(); 
+  for (let g=0; g<360; g++) { const a=g*Math.PI/180; const p=(r:number)=>[Math.floor(cx*SCALE+r*Math.cos(a)),Math.floor(cy*SCALE+r*Math.sin(a))] as const;
+    let r=(box/2+1)*SCALE; while (r>0 && near(at(s,...p(r-1)),container)) r-=1;
+    const [l,t]=p(r); let n=Infinity, m=at(s,l,t);
+    for (let v=-3*SCALE; v<=3*SCALE; v++) for (let h=-3*SCALE; h<=3*SCALE; h++) { const k=Math.hypot(h,v); if (k<n && near(at(s,l+h,t+v),fill)) { n=k; m=at(s,Math.round(l+h/2),Math.round(t+v/2)); } }
+    beside.add(at(s,...p(r+2)).join()); line.add(m.join()); widths.push((n-1)/SCALE); }
+  return { ok: line.size===1 && [...line][0]===outline.join() && [...beside].join('|')===container.join() && Math.min(...widths)>=1 && Math.max(...widths)<=2, lines: line.size, w: [Math.min(...widths).toFixed(2), Math.max(...widths).toFixed(2)] };
+}
+// how much of each pixel is the seed: centroid, area and bounds of the fill
+function fillOf(s: Shot, bg: number[], seed: number[]) { let A=0,X=0,Y=0,l=1e9,r=-1,t=1e9,b=-1;
+  for (let y=0;y<s.png.height;y++) for (let x=0;x<s.png.width;x++) { const c=at(s,x,y); const f=d(c,seed)<d(c,bg)?1:0; if(f){A++;X+=x+.5;Y+=y+.5;l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1);} }
+  const k=s.SCALE; return { area:A/k/k, x:X/A/k-s.cx, y:Y/A/k-s.cy, l:l/k-s.cx, r:r/k-s.cx, t:t/k-s.cy, b:b/k-s.cy }; }
+const colorsOf = (page: Page, root: string) => page.evaluate((sel) => { const e=document.createElement('i'); document.querySelector(sel)!.append(e); const g=(v:string)=>{e.style.color='var(--md-sys-color-'+v+')'; return getComputedStyle(e).color;}; const r=[g('surface-container-high'),g('outline')]; e.remove(); return r; }, root);
+const norm = (c: string) => { if (c.startsWith('rgb')) return rgb(c); throw new Error(c); };
+const modes = process.argv[3]!.split(',');
+try {
+ if (modes.includes('widths')) for (const [path, vw] of (process.env['VW'] ? process.env['VW'].split(',').map((q)=>['',Number(q)] as const) : [['',320],['',360],['',599],['',777],['',1000],['',1281],['',1367],['',1920],['components/buttons/',1280],['components/buttons/',777],['components/buttons/',390]] as const)) for (const colorScheme of ['light','dark'] as const) {
+  const page = await openPage(browser, { viewport:{width:vw,height:800}, colorScheme, deviceScaleFactor:4 }); await page.goto(server.url+path); await waitForChrome(page); if (process.env['EXTRA']) await page.addStyleTag({content:process.env['EXTRA']});
+  for (const root of path ? ['#picker'] : ['.recolour','#picker']) { if (root==='#picker') { if (!(await page.locator('mx-icon-button.palette').isVisible())) { console.log(ENGINE,path,vw,'no palette'); continue; } await openPicker(page); } await page.mouse.move(2,2);
+   const all = await page.locator(root+' .swatch').all(); await all[0]!.evaluate((e)=>e.scrollIntoView({block:'center',behavior:'instant'})); await settle(page); await page.waitForTimeout(300);
+   const [c,o]=(await colorsOf(page,root)).map(norm); const res=[]; for (const s of all) { const h=await shot(page,s,4); res.push({frac:[(h.x%1).toFixed(3),(h.y%1).toFixed(3)],...read(h,c!,o!)}); }
+   console.log(res.every((r)=>r.ok)?'OK ':'BAD', ENGINE, path||'home', vw, root, colorScheme, contrast('rgb('+c!.join(', ')+')','rgb('+o!.join(', ')+')').toFixed(2), JSON.stringify(res.map((r)=>[r.frac.join(),r.lines,r.w.join('-')])));
+  } await page.context().close(); }
+ if (modes.includes('shift')) for (const k of [4,1]) for (const vw of [1280,1281]) {
+  const page = await openPage(browser, { viewport:{width:vw,height:800}, colorScheme:'light', deviceScaleFactor:k, reducedMotion:'reduce' }); await page.goto(server.url); await waitForChrome(page);
+  for (const root of ['.recolour','#picker']) { if (root==='#picker') await openPicker(page); await page.mouse.move(2,2); await settle(page); await page.waitForTimeout(500);
+   const [c]=(await colorsOf(page,root)).map(norm); 
+   for (const [i,s] of (await page.locator(root+' .swatch').all()).entries()) { if (i>1) continue; const seed=await s.locator('.shape').evaluate((e)=>getComputedStyle(e).backgroundColor).then(norm);
+    const st1=await page.addStyleTag({content:'.swatch::before{content:none !important}.swatch mx-icon{display:none!important}'}); const h=await shot(page,s,k); const head=fillOf(h,c!,seed);
+    const st2=await page.addStyleTag({content:BASE}); await page.waitForTimeout(100); const b=await shot(page,s,k); const base=fillOf(b,c!,seed);
+    let diff=0; for (let q=0;q<h.png.data.length;q+=4) if (d([...h.png.data.subarray(q,q+3)],[...b.png.data.subarray(q,q+3)])>30) diff++;
+    await st1.evaluate((e)=>e.remove()); await st2.evaluate((e)=>e.remove());
+    const f=(o: object)=>Object.entries(o).map(([n,v])=>n+' '+(v as number).toFixed(2)).join(' ');
+    console.log(ENGINE,'x'+k,vw,root,i?'unchosen':'chosen','| base',f(base),'| head',f(head),'| moved',Math.hypot(head.x-base.x,head.y-base.y).toFixed(2),'px, pixels that differ',diff); } }
+  await page.context().close(); }
+ if (modes.includes('low')) for (const k of [1,1.5,2]) for (const colorScheme of ['light','dark'] as const) {
+  const page = await openPage(browser, { viewport:{width:1280,height:800}, colorScheme, deviceScaleFactor:k }); await page.goto(server.url); await waitForChrome(page);
+  for (const root of ['.recolour','#picker']) { if (root==='#picker') await openPicker(page); await page.mouse.move(2,2); await settle(page); await page.waitForTimeout(400); const [c]=(await colorsOf(page,root)).map(norm); const R=[];
+   for (const s of await page.locator(root+' .swatch').all()) { const h=await shot(page,s,k); const best:number[]=[]; for (let g=0;g<360;g+=3){const a=g*Math.PI/180;let m=0;for(let r=19*k;r<=24.5*k;r+=.25){const p=at(h,Math.floor(h.cx*k+r*Math.cos(a)),Math.floor(h.cy*k+r*Math.sin(a)));m=Math.max(m,contrast('rgb('+p.join(', ')+')','rgb('+c!.join(', ')+')'));}best.push(m);} best.sort((x,y)=>x-y); R.push(best[0]!.toFixed(2)+'/'+best[60]!.toFixed(2)); }
+   console.log(ENGINE,'x'+k,colorScheme,root,'greatest contrast from 19 to 24.5px, least/median over the angles',R.join('  '));
+   await page.screenshot({path:out+'/'+ENGINE+'-x'+k+'-'+colorScheme+root.replace(/[.#]/,'-')+'.png',clip:{...(await page.locator(root+' .seeds').boundingBox())!}}); } await page.context().close(); }
+ if (modes.includes('turn')) { const page = await openPage(browser, { viewport:{width:1280,height:800}, colorScheme:'light', deviceScaleFactor:4 }); await page.goto(server.url); await waitForChrome(page);
+  const second=page.locator('.recolour .swatch').nth(1); await second.locator('input').evaluate((e)=>(e as HTMLInputElement).click()); 
+  const n=await page.evaluate(()=>{const a=document.querySelector('.recolour')!.getAnimations({subtree:true}).filter((x)=>(x as CSSTransition).transitionProperty==='rotate'); a.forEach((x)=>{x.pause();x.currentTime=60;}); return a.map((x)=>[(x.effect as KeyframeEffect).pseudoElement,(x.effect as KeyframeEffect).target!.className,JSON.stringify((x.effect as KeyframeEffect).getKeyframes().map((q)=>q['rotate']))].join(' '));}); await page.waitForTimeout(500);
+  const [c,o]=(await colorsOf(page,'.recolour')).map(norm); for (const i of [0,1]) console.log(ENGINE,'turning',i,JSON.stringify(read(await shot(page,page.locator('.recolour .swatch').nth(i),4),c!,o!))); console.log(n.join(' ; ')); await page.context().close(); }
+ if (modes.includes('ring')) for (const colorScheme of ['light','dark'] as const) { const page = await openPage(browser, { viewport:{width:1280,height:800}, colorScheme, deviceScaleFactor:4, reducedMotion:'reduce' }); await page.goto(server.url); await waitForChrome(page);
+  for (const root of ['.recolour','#picker']) { if (root==='#picker') await openPicker(page); await page.mouse.move(2,2); const r=page.locator(root+' .swatch input').nth(1); await r.focus(); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500); const s=page.locator(root+' .swatch').nth(1); const b0=(await s.boundingBox())!;
+   const grab=async()=>PNG.sync.read(await page.screenshot({clip:{x:Math.floor(b0.x)-8,y:Math.floor(b0.y)-8,width:66,height:66}})); const h=await grab(); const st=await page.addStyleTag({content:BASE}); await page.waitForTimeout(200); const b=await grab(); await st.evaluate((e)=>e.remove());
+   const ring=await s.evaluate((e)=>getComputedStyle(e).outline+' '+getComputedStyle(e).outlineOffset); let out=0,inn=0; const where: number[]=[]; const c=[(b0.x%1+8+24)*4,(b0.y%1+8+24)*4]; for (let y=0;y<h.height;y++) for (let x=0;x<h.width;x++){const q=(y*h.width+x)*4; if (h.data[q]!==b.data[q]||h.data[q+1]!==b.data[q+1]||h.data[q+2]!==b.data[q+2]) Math.hypot(x+.5-c[0]!,y+.5-c[1]!)>25*4?(out++,where.push(x/4-8-(b0.x%1))):inn++;}
+   console.log(ENGINE,'ring',colorScheme,root,ring,'| pixels that differ from the base: beyond 25px of the center',out,', within it',inn,'| x from the box of 48px, least and greatest',Math.min(...where).toFixed(2),Math.max(...where).toFixed(2)); } await page.context().close(); }
+ if (modes.includes('forced')) for (const colorScheme of ['light','dark'] as const) { const page = await openPage(browser, { viewport:{width:1280,height:800}, colorScheme, forcedColors:'active', deviceScaleFactor:2 }); await page.goto(server.url); await waitForChrome(page); await page.waitForTimeout(500); const b=(await page.locator('.recolour .seeds').boundingBox())!; await page.screenshot({path:out+'/'+ENGINE+'-forced-'+colorScheme+'.png',clip:{x:b.x-8,y:b.y-8,width:b.width+16,height:b.height+16}}); console.log(ENGINE,'forced',colorScheme,await page.locator('.recolour .swatch').first().evaluate((e)=>getComputedStyle(e,'::before').backgroundColor+' in '+getComputedStyle(e.closest('.recolour')!).backgroundColor)); await page.context().close(); }
+} finally { await browser.close(); await server.close(); }

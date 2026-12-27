@@ -1,5 +1,6 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
 import files from '../../files.json' with { type: 'json' };
+import BottomSheet from '../../src/bottom-sheet/bottom-sheet.ts';
 import Dialog from '../../src/dialog/dialog.ts';
 import SearchView from '../../src/search/search-view.ts';
 import Snackbar from '../../src/snackbar/snackbar.ts';
@@ -43,9 +44,13 @@ async function create(
     element.showPopover();
   }
 
-  // A closed view or dialog has no box either. `hidden` doesn't close an
+  // A closed view, dialog or bottom sheet has no box either. `hidden` doesn't close an
   // open one.
-  if (element instanceof SearchView || element instanceof Dialog) {
+  if (
+    element instanceof SearchView ||
+    element instanceof Dialog ||
+    element instanceof BottomSheet
+  ) {
     element.showModal();
   }
 

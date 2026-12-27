@@ -1,0 +1,4 @@
+// Preloaded: node:fs/promises reads DIST_DIR in place of the site's dist.
+import fs from 'node:fs'; import { syncBuiltinESMExports } from 'node:module';
+const from = '/workspaces/worktrees/d/packages/site/dist', to = process.env.DIST_DIR;
+if (to) { const p = fs.promises; for (const n of ['readFile', 'readdir', 'stat', 'access']) { const f = p[n]; p[n] = (path, ...rest) => f.call(p, typeof path === 'string' && (path === from || path.startsWith(from + '/')) ? to + path.slice(from.length) : path, ...rest); } syncBuiltinESMExports(); }

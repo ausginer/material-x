@@ -1,0 +1,102 @@
+Read at 51348fb870f25f3df242152aef0b5db1da93a25f on 2026-12-25, on a fresh docs-build.
+
+== docs-smoke, Chromium
+API sections linked from api/index.html: api/core/, api/box-quad/
+409 of 409 pages passed at http://mx-docs.test:39137/material-x/ in 355.1 s
+
+== The head of /api/
+<title>API reference · Material X</title>
+<meta name="description" content="The TypeScript reference of the ydinjs packages, generated from their source.">
+<meta property="og:title" content="API reference · Material X">
+<meta property="og:description" content="The TypeScript reference of the ydinjs packages, generated from their source.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Material X">
+<meta property="og:url" content="https://ausginer.github.io/material-x/api/">
+<meta property="og:image" content="https://ausginer.github.io/material-x/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name ydinjs, the heading “Material 3 Expressive, as web components.” and the ydinjs mark, nested rounded squares around a dot, on a rounded plate">
+<meta name="twitter:card" content="summary_large_image">
+
+== Storybook's tables for each element, and what each component page has (storybook-tables.mts, Chromium)
+The three INCOMPLETE lines are other headings that name an element. The same elements' API sections have the five tables.
+INCOMPLETE interactive-card--docs mx-link-card  false
+INCOMPLETE interactive-card--docs mx-button-card  false
+INCOMPLETE menu--docs mx-button  false
+REFERENCE reference-api--docs API reference / This docs site separates component guides from package-level API reference. / Packages / @ydinjs/core Typedoc / @ydinjs/box-quad Typedoc / @ydinjs/material-x component pages / How to use this section / Use the component pages for a live playground of each component of @ydinjs/material-x, and for its variants, tokens and accessibility notes. / Use Storybook pages for component behavior, examples, accessibility notes, and the tables of each element's attributes, slots, CSS parts, CSS custom properties and events. / Use package API docs when you want the exported TypeScript surface and symbol-level reference. ["#api-reference","#packages","/material-x/api/core/index.html","/material-x/api/box-quad/index.html","/material-x/components/","#how-to-use-this-section"]
+docs entries 48 | elements 57 | with the five tables 57 | without: none
+app-bars | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/top-app-bar--docs | mx-top-app-bar
+badges | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/badge--docs | mx-badge
+button-groups | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/button-group-standard--docs | mx-button-group
+buttons | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/button-regular--docs | mx-button
+cards | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/card--docs | mx-card
+checkbox | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/checkbox--docs | mx-checkbox
+chips | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/chip-assist--docs | mx-assist-chip
+dialogs | Playground, Discard draft?, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/dialog--docs | mx-dialog
+divider | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/divider--docs | mx-divider
+extended-fab | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/fab-regular--docs | mx-fab
+floating-action-button | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/fab-regular--docs | mx-fab
+icon-buttons | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/button-icon--docs | mx-icon-button
+lists | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/list--docs | mx-list mx-sortable-list mx-list-item mx-list-button-item mx-list-link-item
+loading-indicator | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/loading-indicator--docs | mx-loading-indicator
+menus | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/menu--docs | mx-menu mx-menu-item
+navigation-bar | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/navigation-bar--docs | mx-navigation-bar mx-navigation-item
+navigation-rail | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/navigation-rail--docs | mx-navigation-rail
+progress-indicators | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/linear-progress-indicator--docs | mx-linear-progress-indicator
+radio-button | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/radio--docs | mx-radio
+search | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/search--docs | mx-search-bar mx-search-view
+sliders | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/slider--docs | mx-slider
+snackbar | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/snackbar--docs | mx-snackbar
+split-button | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/button-split--docs | mx-split-button
+switch | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/switch--docs | mx-switch
+tabs | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/tabs--docs | mx-tabs mx-tab mx-tab-panel mx-link-tabs mx-link-tab
+text-fields | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/text-field-regular--docs | mx-text-field
+toolbars | Playground, Variants, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/docked-toolbar--docs | mx-docked-toolbar
+tooltips | Playground, Tokens, Accessibility | playground true | tokens true | /material-x/storybook/?path=/docs/tooltip--docs | mx-tooltip
+elements whose tables no component page links directly: mx-link-button mx-link-icon-button mx-switch-button mx-switch-icon-button mx-connected-button-group mx-link-card mx-button-card mx-chip-set mx-filter-chip mx-input-chip mx-suggestion-chip mx-link-fab mx-icon mx-circular-progress-indicator mx-option mx-select mx-multiline-text-field mx-floating-toolbar mx-rich-tooltip
+
+== The heading's word by engine (heading.mts)
+chromium as built 320 {"font":"45px","word":220,"wordRight":244,"boxRight":296,"scrollW":320}
+chromium as built 360 {"font":"45px","word":220,"wordRight":335,"boxRight":336,"scrollW":360}
+chromium as built 375 {"font":"45px","word":220,"wordRight":335,"boxRight":351,"scrollW":375}
+chromium as built 599 {"font":"45px","word":220,"wordRight":335,"boxRight":575,"scrollW":599}
+chromium rule removed 320 {"font":"57px","word":283,"wordRight":307,"boxRight":296,"scrollW":320}
+chromium rule removed 360 {"font":"57px","word":283,"wordRight":307,"boxRight":336,"scrollW":360}
+chromium rule removed 375 {"font":"57px","word":283,"wordRight":307,"boxRight":351,"scrollW":375}
+chromium rule removed 599 {"font":"57px","word":283,"wordRight":422,"boxRight":575,"scrollW":599}
+firefox as built 320 {"font":"45px","word":220,"wordRight":244,"boxRight":296,"scrollW":320}
+firefox as built 360 {"font":"45px","word":220,"wordRight":335,"boxRight":336,"scrollW":360}
+firefox as built 375 {"font":"45px","word":220,"wordRight":335,"boxRight":351,"scrollW":375}
+firefox as built 599 {"font":"45px","word":220,"wordRight":335,"boxRight":575,"scrollW":599}
+firefox rule removed 320 {"font":"57px","word":283,"wordRight":307,"boxRight":296,"scrollW":320}
+firefox rule removed 360 {"font":"57px","word":283,"wordRight":307,"boxRight":336,"scrollW":360}
+firefox rule removed 375 {"font":"57px","word":283,"wordRight":307,"boxRight":351,"scrollW":375}
+firefox rule removed 599 {"font":"57px","word":283,"wordRight":422,"boxRight":575,"scrollW":599}
+webkit as built 320 {"font":"45px","word":207,"wordRight":231,"boxRight":296,"scrollW":320}
+webkit as built 360 {"font":"45px","word":208,"wordRight":319,"boxRight":336,"scrollW":360}
+webkit as built 375 {"font":"45px","word":208,"wordRight":319,"boxRight":351,"scrollW":375}
+webkit as built 599 {"font":"45px","word":208,"wordRight":319,"boxRight":575,"scrollW":599}
+webkit rule removed 320 {"font":"57px","word":263,"wordRight":287,"boxRight":296,"scrollW":320}
+webkit rule removed 360 {"font":"57px","word":263,"wordRight":287,"boxRight":336,"scrollW":360}
+webkit rule removed 375 {"font":"57px","word":263,"wordRight":287,"boxRight":351,"scrollW":375}
+webkit rule removed 599 {"font":"57px","word":263,"wordRight":398,"boxRight":575,"scrollW":599}
+
+== The site's rows in Chromium: api descriptions output chrome search home components publish
+FAIL  |rows| tests/rows/components.node.test.ts:3609 > CG2: search > should find /components/buttons/ by a word of its summary, in the section Components
+Caused by: AssertionError: expected '' to match /result/u
+Caused by: Error: Matcher did not succeed in time.
+ FAIL  |rows| tests/rows/components.node.test.ts:3618 > CG2: search > should find no component page by a word of its code or its token tables
+Caused by: Error: Matcher did not succeed in time.
+ FAIL  |rows| tests/rows/search.node.test.ts:192 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt
+Caused by: Error: Matcher did not succeed in time.
+ Test Files  2 failed | 6 passed (8)
+      Tests  3 failed | 445 passed (448)
+
+== The three rows again, on a fresh build of the head, load average 44
+Time from the last key to the result count, and the count:
+shipped 606ms 1 result
+shipped 663ms 1 result
+box-quad 542ms 2 results
+morph 693ms 14 results
+With the rows' own wait of 1 s: 1 failed (CG2, a word of the summary), 3 passed
+With a wait of 20 s: 4 passed

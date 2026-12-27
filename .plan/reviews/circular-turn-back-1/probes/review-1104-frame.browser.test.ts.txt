@@ -1,0 +1,55 @@
+// Copy to packages/material-x/tests/progress-indicator/review-1104-frame.browser.test.ts. Each test ends in an error, whose message is the reading.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { animatesOf, createIndicator, pauseAt, read, SIZE, svgOf } from './circle.ts';
+type I = ReturnType<typeof createIndicator>;
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+const seek = (i: I, ms: number) => { const s = svgOf(i); s.pauseAnimations(); s.setCurrentTime(s.getCurrentTime() + ms / 1000); };
+async function troughs(i: I): Promise<string> {
+  pauseAt(i, 2000);
+  const c = await read(i);
+  return (((c.centre('active', 20) ?? NaN) + (c.centre('active', 60) ?? NaN)) / 2 / (SIZE / 48)).toFixed(2);
+}
+const geometry = (i: I) => { const a = i.shadowRoot!.querySelector<SVGPathElement>('.arc')!; return (a.getPointAtLength(a.getTotalLength() / 2).y - 24).toFixed(2); };
+// At rest on the running clock, then two or three changes with a gap between them. The shape on the screen barely moves in the gap.
+it('changes in one frame', { timeout: 200000 }, async () => {
+  const out: string[] = [];
+  for (const [first, rest, values, due] of [
+    ['0.05', '0.5', ['1', '0.2'], '18.80'],
+    ['0.5', '0.97', ['0.5', '0.97'], '22.00'],
+    ['0.5', '0.5', ['1', '0.2'], '18.80'],
+    ['0.05', '0.05', ['0.2', '1'], '22.00'],
+    ['0.05', '0.5', ['1', '0.2', '1'], '18.80'],
+  ] as const)
+    for (const gap of ['none', 'microtask', 'timer 0', 'animation frame'] as const) {
+      const i = createIndicator({ value: first, wavy: '' });
+      await wait(100);
+      if (rest !== first) { i.setAttribute('value', rest); await wait(700); }
+      for (const [k, v] of values.entries()) {
+        if (k && gap === 'microtask') await Promise.resolve();
+        if (k && gap === 'timer 0') await wait(0);
+        if (k && gap === 'animation frame') await nextFrame();
+        i.setAttribute('value', v);
+      }
+      seek(i, 1); const at1 = await troughs(i); seek(i, 99); const at100 = await troughs(i); seek(i, 500);
+      out.push('connected at ' + first + ', at rest at ' + rest + ', then ' + values.join(', ') + ', gap ' + gap + ': 1 ms ' + at1 + ' due ' + due + '; 100 ms ' + at100 + '; end ' + (await troughs(i)));
+      i.parentElement!.remove();
+    }
+  throw new Error('READS\n' + out.join('\n') + '\nEND');
+});
+// The path's own geometry between the steps of a change, made by hand at the wave's rest of an indicator that is connected flat.
+it('steps', async () => {
+  const i = createIndicator({ value: '0.05', wavy: '' });
+  await wait(100); i.setAttribute('value', '0.5'); await wait(700);
+  const out = ['at rest ' + geometry(i)];
+  const [grow, shrink] = animatesOf(i);
+  const arc = i.shadowRoot!.querySelector('.arc')!;
+  shrink.setAttribute('from', grow.getAttribute('to')!); out.push('from set ' + geometry(i));
+  arc.append(shrink); out.push('appended ' + geometry(i));
+  shrink.beginElement(); out.push('begun ' + geometry(i));
+  await Promise.resolve(); out.push('microtask ' + geometry(i));
+  await wait(0); out.push('timer 0 ' + geometry(i));
+  await nextFrame(); out.push('frame ' + geometry(i));
+  await nextFrame(); out.push('frame ' + geometry(i));
+  throw new Error('READS steps\n' + out.join('\n') + '\nEND');
+});

@@ -1,0 +1,36 @@
+.plan/flattener-findings-1/probes/duplicate-member.ts.txt on repo/duplicate-member-1, from c0c661a77, Node 26.13.1, 2026-12-23
+
+## control, one trait, .ts
+  rolldown  builds, gives {"describe":"first"}
+  vite      builds, gives {"describe":"first"}
+  tsdown    builds, gives {"describe":"first"}
+  dev       serves it
+## two traits, a method, .ts
+  rolldown  builds, gives {"describe":"second"}, and warns
+  vite      builds, gives {"describe":"second"}, and warns
+  tsdown    builds, gives {"describe":"second"}, and warns
+  dev       serves it
+## two traits, an accessor pair, .ts
+  rolldown  builds, gives {"label":"second"}, and warns
+  vite      builds, gives {"label":"second"}, and warns
+  tsdown    builds, gives {"label":"second"}, and warns
+  dev       serves it
+## two traits, a static method, .ts
+  rolldown  builds, gives {"make":"second"}, and warns
+  vite      builds, gives {"make":"second"}, and warns
+  tsdown    builds, gives {"make":"second"}, and warns
+  dev       serves it
+## a trait and the component, a method, .ts
+  rolldown  builds, gives {"describe":"own"}
+  vite      builds, gives {"describe":"own"}
+  tsdown    builds, gives {"describe":"own"}
+  dev       serves it
+## a trait and the component, an accessor pair, .ts
+  rolldown  builds, gives {"label":"own"}
+  vite      builds, gives {"label":"own"}
+  tsdown    builds, gives {"label":"own"}
+  dev       serves it
+## no plugin, a class written with the method twice, .ts
+  rolldown  FAILS: [PARSE_ERROR] Identifier `describe` has already been declared | │       ╰───── `describe` has already been declared here
+## no plugin, a class written with the method twice, .js
+  rolldown  builds, gives {"describe":"second"}

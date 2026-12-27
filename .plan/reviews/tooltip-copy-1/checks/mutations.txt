@@ -1,0 +1,59 @@
+Mutations at ddd3ef210, 2026-12-25, by the reviewer, each alone, one engine at a time, in Chromium, Firefox and WebKit.
+
+The hook, with the 10 rows of tests/tooltip/tooltip-copy.browser.test.ts. Each engine fails the same rows.
+
+The hook of a33cc48d2: 4 fail
+  should have the copied tooltip's text in its list
+  should have a second tooltip's text in its list once it replaces that tooltip's button
+  should be on the button in the tooltip, and leave it with aria-describedby once the button moves out
+  should stay on a button that replaces the button of a second tooltip in one task with the removal of its own
+
+M1  the mark alone decides: 3 fail
+  should keep the id that the page gives it before the insertion, without the mark
+  should keep an id that names no element yet
+  should keep the element that the page gives it before the insertion, after the element leaves the document for a time
+
+M2  the value of aria-describedby isn't read: 1 fail
+  should keep an id that names no element yet
+
+M3  the list isn't read: 1 fail
+  should keep the element that the page gives it before the insertion, after the element leaves the document for a time
+
+M4+M7  a write of the page's leaves the mark, and so does a copy that the page described: 5 fail
+  should have no element in its list when the page had set an empty list on the button
+  should keep the id that the page gives it before the insertion, without the mark
+  should keep the element that the page gives it before the insertion, after the element leaves the document for a time
+  should not be on the button of a tooltip without a text
+  should leave a button that the page describes and moves out in one task
+
+M4  a write of the page's leaves the mark: 2 fail
+  should have no element in its list when the page had set an empty list on the button
+  should leave a button that the page describes and moves out in one task
+
+M5  the mark stays on an anchor that leaves: 1 fail
+  should be on the button in the tooltip, and leave it with aria-describedby once the button moves out
+
+M6  the mark isn't observed: 1 fail
+  should stay on a button that replaces the button of a second tooltip in one task with the removal of its own
+
+M7  the mark stays on a copy that the page described: 3 fail
+  should keep the id that the page gives it before the insertion, without the mark
+  should keep the element that the page gives it before the insertion, after the element leaves the document for a time
+  should not be on the button of a tooltip without a text
+
+M8  the mark also without a text: 1 fail
+  should not be on the button of a tooltip without a text
+
+The site.
+
+S1  the entry data-mx-described removed from findChanges, in Chromium, tests/snapshot.node.test.ts: the fixture's build fails, and no row runs
+  tooltip/index.html: html > body > mx-tooltip > button: added data-mx-described=""
+
+S2  the mark exempted without a reference, in Chromium, the same file: 1 fails
+  should name mark/index.html
+
+S3  the playground's entry without aria-describedby="", tests/rows/components.node.test.ts, in the three engines: 2 fail
+  should not describe the playground's anchor with the tooltip's text, which is its name (#1028)
+  should have an empty aria-describedby on the anchor, in the HTML and in the code (#1028)
+
+In Chromium, S2 and S3 ran together, and in Firefox and WebKit S3 ran alone. With S3 the site builds with a described playground button.

@@ -1,0 +1,54 @@
+/**
+ * Pictures of the code card's preview on the built site: each page's window with
+ * the card in it, in both schemes at three widths, a sheet of the cards for each
+ * page, and the cards in forced colors.
+ * node pictures.mts <output directory>
+ */
+import { mkdir, readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, join } from 'node:path';
+import * as pw from '/workspaces/worktrees/o/node_modules/playwright/index.mjs';
+const [out] = process.argv.slice(2) as [string];
+const root = '/workspaces/worktrees/o/packages/site/dist';
+const types: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
+const base = /href="(\/[^"]*?)_astro/.exec(await readFile(root + '/index.html', 'utf8'))?.[1] ?? '/';
+const server = createServer(async (q, r) => {
+  let u = decodeURIComponent(q.url!.split('?')[0]!);
+  if (u.startsWith(base)) u = '/' + u.slice(base.length);
+  if (u.endsWith('/')) u += 'index.html';
+  try { const d = await readFile(join(root, u)); r.writeHead(200, { 'content-type': types[extname(u)] ?? 'application/octet-stream' }); r.end(d); }
+  catch { r.writeHead(404); r.end(); }
+}).listen(0);
+await new Promise((r) => server.once('listening', r));
+const port = (server.address() as { port: number }).port;
+
+await mkdir(out, { recursive: true });
+const browser = await (pw as any).chromium.launch({ channel: 'chromium' });
+const cards: Record<string, [string, string][]> = { home: [], 'get-started': [], forced: [] };
+const shoot = async (page: string, path: string, width: number, colorScheme: string, engine = browser, name = '', forced = false) => {
+  const c = await engine.newContext({ viewport: { width, height: width === 320 ? 640 : 800 }, deviceScaleFactor: width === 320 ? 2 : 1, colorScheme, ...(forced && { forcedColors: 'active' }) });
+  await c.route((u: URL) => u.hostname !== '127.0.0.1', (r: any) => r.abort());
+  const p = await c.newPage();
+  await p.goto('http://127.0.0.1:' + port + base + path);
+  await p.waitForFunction(() => customElements.get('mx-button') && customElements.get('mx-tabs') && !document.documentElement.hasAttribute('data-fonts') && document.fonts.status === 'loaded');
+  if (width === 320 || path) await p.evaluate(() => document.querySelector('.code-card:has(.code-preview)')!.scrollIntoView({ block: 'center' }));
+  await p.waitForTimeout(700);
+  if (!forced) await p.screenshot({ path: `${out}/${page}-${width}-${colorScheme}.png` });
+  const card = await p.locator('.code-card:has(.code-preview)').screenshot();
+  cards[forced ? 'forced' : page]!.push([forced ? name : `${width}px, ${colorScheme}`, card.toString('base64')]);
+  await c.close();
+};
+for (const [page, path] of [['home', ''], ['get-started', 'get-started/']] as const)
+  for (const scheme of ['light', 'dark']) for (const width of [320, 840, 1280]) await shoot(page, path, width, scheme);
+const firefox = await (pw as any).firefox.launch();
+for (const [engine, name] of [[browser, 'Chromium'], [firefox, 'Firefox']]) for (const scheme of ['light', 'dark'])
+  await shoot('get-started', 'get-started/', 320, scheme, engine, name + ', ' + scheme, true);
+for (const [page, list] of Object.entries(cards)) {
+  const c = await browser.newContext({ viewport: { width: page === 'forced' ? 1280 : 1500, height: 600 } });
+  const p = await c.newPage();
+  await p.setContent('<body style="margin:0;padding:16px;background:#777;color:#fff;display:grid;align-items:start;grid-template-columns:repeat(' + (page === 'forced' ? 4 : '3,auto').toString().replace(/^4$/, '4,auto') + ');gap:16px;font:600 14px sans-serif">' +
+    list.map(([n, d]) => '<div>' + n + '<br><img style="' + (n.startsWith('320') || page === 'forced' ? 'width:288px' : '') + ';max-width:560px" src="data:image/png;base64,' + d + '"></div>').join(''));
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: out + '/sheet-' + page + '.png', fullPage: true });
+}
+await browser.close(); await firefox.close(); server.close();

@@ -1,0 +1,59 @@
+// Copy to packages/vite-traits-plugin/tests/gen-rev.ts and run it with node.
+// Package forms that the unit's rows do not have. SHOW=1 prints the built package.
+import { mkdir, mkdtemp, readFile, rm, writeFile, readdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const HEAD = "import { compose, bound, trait, type Bound, type Composed } from '" + C + "';\n";
+const TB = "const TBase: Bound<object> = bound();\n";
+const tr = (n: string, m: string, dflt = '') => HEAD + TB + "@trait\nexport " + dflt + "class " + n + " extends TBase { static readonly names: readonly string[] = ['" + m + "']; #c = '" + m + "'; " + m + "(): string { return this.#c; } }\n";
+const co = (n: string, m: string, imp: string, list: string, dflt = '') => HEAD + imp + TB + "const TOver: Composed<typeof TBase, " + list + "> = compose(TBase);\n@trait\nexport " + dflt + "class " + n + " extends TOver { static readonly names: readonly string[] = ['" + m + "']; #c = '" + m + "'; " + m + "(): string { return this.#c; } }\n";
+type F = { files: Record<string,string>; entries: string[]; imports: (at:(n:string)=>string)=>string; list: string; host?: string; dts?: any; base?: string };
+const forms: Record<string, F> = {
+  'three levels and a diamond': { files: { 'a.ts': tr('A','a'), 'b.ts': co('B','b',"import type { A } from './a.ts';\n",'[typeof A]'), 'c.ts': co('C','c',"import type { A } from './a.ts';\n",'[typeof A]'), 'd.ts': co('D','d',"import type { B } from './b.ts'; import type { C } from './c.ts';\n",'[typeof C, typeof B]') }, entries: ['a','b','c','d'], imports: at => "import { D } from '"+at('d')+"';", list: 'typeof D' },
+  'the same, one index module': { files: { 'a.ts': tr('A','a'), 'b.ts': co('B','b',"import type { A } from './a.ts';\n",'[typeof A]'), 'c.ts': co('C','c',"import type { A } from './a.ts';\n",'[typeof A]'), 'd.ts': co('D','d',"import type { B } from './b.ts'; import type { C } from './c.ts';\n",'[typeof C, typeof B]'), 'index.ts': "export * from './a.ts'; export * from './b.ts'; export * from './c.ts'; export * from './d.ts';" }, entries: ['index'], imports: at => "import { D } from '"+at('index')+"';", list: 'typeof D' },
+  'default exports': { files: { 'a.ts': tr('A','a','default '), 'b.ts': co('B','b',"import type A from './a.ts';\n",'[typeof A]','default ') }, entries: ['a','b'], imports: at => "import B from '"+at('b')+"';", list: 'typeof B' },
+  'an import renamed in the list': { files: { 'a.ts': tr('A','a'), 'b.ts': co('B','b',"import type { A as Renamed } from './a.ts';\n",'[typeof Renamed]') }, entries: ['a','b'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B' },
+  'the composed trait in the same source module': { files: { 'b.ts': HEAD+TB+"@trait\nexport class A extends TBase { a(): string { return 'a'; } }\nconst TOver: Composed<typeof TBase, [typeof A]> = compose(TBase);\n@trait\nexport class B extends TOver { b(): string { return 'b'; } }\n" }, entries: ['b'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B' },
+  'the same, composed trait private': { files: { 'b.ts': HEAD+TB+"@trait\nclass A extends TBase { a(): string { return 'a'; } }\nconst TOver: Composed<typeof TBase, [typeof A]> = compose(TBase);\n@trait\nexport class B extends TOver { b(): string { return 'b'; } }\n" }, entries: ['b'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B' },
+  'the trait listed twice, by component and by trait': { files: { 'a.ts': tr('A','a'), 'b.ts': co('B','b',"import type { A } from './a.ts';\n",'[typeof A]') }, entries: ['a','b'], imports: at => "import { B } from '"+at('b')+"'; import { A } from '"+at('a')+"';", list: 'typeof B, typeof A' },
+  'an empty list': { files: { 'b.ts': co('B','b','','[]') }, entries: ['b'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B' },
+  'Vite library, bound with two arguments that composes': { host: 'vite', files: { 'a.ts': tr('A','a'), 'b.ts': (HEAD+"import type { A } from './a.ts';\nconst TBase: Bound<object, Readonly<{ kind: string }>> = bound();\nconst TOver: Composed<typeof TBase, [typeof A]> = compose(TBase);\n@trait\nexport class B extends TOver { b(): string { return 'b'; } }\n") }, entries: ['a','b'], imports: at => "import { B } from '"+at('b')+"';", list: 'typeof B', base: "class Base { static readonly kind: string = 'k'; }" },
+  'two traits of one name in one index, the composed one exported first': { files: { 'a.ts': tr('Named','a'), 'x.ts': tr('Named','x'), 'b.ts': co('B','b',"import type { Named } from './a.ts';\n",'[typeof Named]'), 'index.ts': "export { Named } from './a.ts'; export { Named as Other } from './x.ts'; export { B } from './b.ts';" }, entries: ['index'], imports: at => "import { B } from '"+at('index')+"';", list: 'typeof B' },
+  'two traits of one name in one index, the other exported first': { files: { 'a.ts': tr('Named','a'), 'x.ts': tr('Named','x'), 'b.ts': co('B','b',"import type { Named } from './a.ts';\n",'[typeof Named]'), 'index.ts': "export { Named as Other } from './x.ts'; export { B } from './b.ts'; export { Named } from './a.ts';" }, entries: ['index'], imports: at => "import { B } from '"+at('index')+"';", list: 'typeof B' },
+  'the same, B exported first': { files: { 'a.ts': tr('Named','a'), 'x.ts': tr('Named','x'), 'b.ts': co('B','b',"import type { Named } from './a.ts';\n",'[typeof Named]'), 'index.ts': "export { B } from './b.ts'; export { Named as Other } from './x.ts'; export { Named } from './a.ts';" }, entries: ['index'], imports: at => "import { B } from '"+at('index')+"';", list: 'typeof B' },
+  'the composed module also bundles a private trait of the same name': { files: { 'a.ts': tr('Named','a'), 'x.ts': tr('Named','x'), 'z.ts': co('Z','z',"import type { Named } from './x.ts';\n",'[typeof Named]'), 'b.ts': co('B','b',"import type { Named } from './a.ts';\n",'[typeof Named]'), 'index.ts': "export { Named as Other } from './x.ts'; export { B } from './b.ts';" }, entries: ['a','index'], imports: at => "import { B } from '"+at('index')+"';", list: 'typeof B' },
+};
+const only = process.argv[2];
+for (const [form, f] of Object.entries(forms)) { if (only && !form.includes(only)) continue;
+ for (const mode of ['source','bundled','external']) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-rev-'));
+  const pkg = join(dir, 'node_modules/published');
+  let line = '';
+  try {
+    await mkdir(pkg, { recursive: true });
+    const out = (p: string, t: string) => writeFile(join(dir, p), t);
+    await out('package.json', '{"name":"own","version":"1.0.0","type":"module"}');
+    for (const [n, t] of Object.entries(f.files)) await out(n, t);
+    await writeFile(join(pkg,'package.json'), JSON.stringify({ name:'published', version:'1.0.0', type:'module', exports: Object.fromEntries(f.entries.map(n => ['./'+n+'.js', { types:'./'+n+'.d.ts', default:'./'+n+'.js' }])) }));
+    if (mode !== 'source') {
+      await tsdown({ config:false, cwd:dir, entry: f.entries.map(n => join(dir, n+'.ts')), outDir: pkg, clean:false, format:'esm', fixedExtension:false, platform:'neutral', tsconfig:TSCONFIG, dts:true, deps:{ neverBundle:[/^@ydinjs\//u] }, plugins: viteTraitsPlugin(), logLevel:'silent' } as any);
+      if (f.host === 'vite') await vite({ root:dir, configFile:false, logLevel:'silent', plugins: viteTraitsPlugin(), build:{ outDir: pkg, emptyOutDir:false, lib:{ entry: Object.fromEntries(f.entries.map(n=>[n, join(dir,n+'.ts')])), formats:['es'] }, rolldownOptions:{ external:[/^@ydinjs\//u], output:{ entryFileNames:'[name].js' } } } } as any);
+      if (process.env.SHOW && mode==='bundled') for (const n of (await readdir(pkg)).filter(n=>/\.(js|d\.ts)$/.test(n))) console.log('--- '+n+'\n'+await readFile(join(pkg,n),'utf8'));
+    }
+    const at = (n:string) => mode==='source' ? './'+n+'.ts' : 'published/'+n+'.js';
+    await out('component.ts', "import { compose, type Composed } from '"+C+"';\n"+f.imports(at)+"\n"+(f.base ?? 'class Base {}')+"\nconst K: Composed<typeof Base, ["+f.list+"]> = compose(Base);\nexport class Component extends K {}\n");
+    const b = await rolldown({ input: join(dir,'component.ts'), external: [/^@ydinjs\//u, ...(mode==='external'?[/^published\//u]:[])], plugins: viteTraitsPlugin(), logLevel:'silent' });
+    await b.write({ dir: join(dir,'out'), format:'es' }); await b.close();
+    const { Component } = await import(pathToFileURL(join(dir,'out/component.js')).href);
+    const i = new Component();
+    line = Object.getOwnPropertyNames(Component.prototype).filter(k=>k!=='constructor').map(k => k+'='+i[k]()).join(' ') + ' names=' + JSON.stringify(Component.names) + ' brands=' + Object.getOwnPropertySymbols(Component.prototype).concat(Object.getOwnPropertySymbols(i)).map(s=>s.description).join(',');
+  } catch (e: any) { line = 'FAILS ' + (/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0,400)).replaceAll(dir,'<dir>'); }
+  finally { await rm(dir, { recursive:true, force:true }); }
+  console.log(form+' | '+mode+' | '+line);
+ } }

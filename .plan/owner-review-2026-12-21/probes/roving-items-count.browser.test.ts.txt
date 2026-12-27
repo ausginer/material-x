@@ -1,0 +1,39 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/button/icon-button.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/switch-button.ts';
+
+const frame = () => new Promise((r) => { requestAnimationFrame(() => { requestAnimationFrame(r); }); });
+afterEach(() => { document.body.replaceChildren(); });
+
+async function build(parent: string, child: string, n: number, sheet = '') {
+  const p = document.createElement(parent);
+  for (let i = 0; i < n; i++) { const c = document.createElement(child); c.textContent = 'Item ' + i; p.append(c); }
+  document.body.append(p);
+  await document.fonts.ready; await frame();
+  return p;
+}
+const median = (a: number[]) => a.toSorted((x, y) => x - y)[a.length >> 1]!;
+const stops = (p: Element) => [...p.children].map((c, i) => { const t = c.shadowRoot!.querySelector('button')!; return t.getAttribute('tabindex') === null ? i : -1; }).filter((i) => i >= 0);
+
+it('count', async () => {
+  const out: string[] = [];
+  for (const [parent, child] of [['mx-chip-set', 'mx-filter-chip'], ['mx-docked-toolbar', 'mx-icon-button'], ['mx-connected-button-group', 'mx-switch-button']] as const) for (const n of [10, 50, 200]) for (const attr of ['hidden', 'disabled']) {
+    const p = await build(parent, child, n);
+    const real = window.getComputedStyle; let count = 0;
+    window.getComputedStyle = (...a) => { count++; return real.apply(window, a); };
+    for (let i = 0; i < n; i += 2) p.children[i]!.toggleAttribute(attr, true);
+    const inTask = count;
+    await frame();
+    window.getComputedStyle = real;
+    expect(stops(p)).toEqual([1]);
+    out.push(parent + ' ' + attr + ' ' + n / 2 + '/' + n + ': ' + inTask + ' in the task, ' + count + ' in all');
+    p.remove();
+  }
+  throw new Error('READ COUNT ' + out.join(' | '));
+});

@@ -3,13 +3,17 @@
  * they meant once they are joined in one class body, and the conflict
  * warning.
  *
- * The flattened class holds every trait's members in list order, before the
- * component's own, and its `super` is the base. A key that two traits supply
- * takes the later trait's member, as object assignment does; the warning
- * names the pair unless the component declares the key itself.
+ * The flattened class holds the traits' members in list order, before the
+ * component's own, and its `super` is the base. Each key has one source: the
+ * component when it defines the key, and otherwise the last trait that
+ * supplies it, as object assignment does. The members that lose are left out,
+ * and so is a component's element that exists only in the types, because
+ * rolldown refuses a TypeScript class that has one key twice. The warning names
+ * two traits that supply one key, unless the component defines the key itself.
  */
 import type {
   Class,
+  ClassElement,
   MethodDefinition,
   Node,
   Program,
@@ -24,7 +28,7 @@ import type {
   StaticKind,
   TraitIR,
 } from '../ir.ts';
-import { staticKeyName, unwrapTS, walk } from '../syntax.ts';
+import { staticKeyName, unwrapTS, walk, type Span } from '../syntax.ts';
 import { canCopy } from './copy.ts';
 import { linkLocal, type ConstructorSite } from './lower.ts';
 import type { ModuleCtx, TraitRef } from './trait-class.ts';
@@ -64,36 +68,70 @@ function layer(
   return keys;
 }
 
-/** The members and static fields the component declares itself. */
-export function componentLayer(consumer: Class): Readonly<{
+/** A class element with a key. */
+type KeyedElement = Extract<ClassElement, { key: unknown }>;
+
+/**
+ * Whether `element` exists only in the types: an `abstract` member, a method
+ * with no body or a `declare` field.
+ */
+function isTypesOnly(element: KeyedElement): boolean {
+  return (
+    element.type.startsWith('TSAbstract') ||
+    (element.type === 'MethodDefinition' && !element.value.body) ||
+    (element.type === 'PropertyDefinition' && element.declare === true)
+  );
+}
+
+/** The component's own elements with a public key that can be read. */
+function publicElements(
+  consumer: Class,
+): ReadonlyArray<Readonly<{ element: KeyedElement; key: string }>> {
+  return consumer.body.body.flatMap((element) => {
+    if (!('key' in element) || element.key.type === 'PrivateIdentifier') {
+      return [];
+    }
+    const key = staticKeyName(element.key, element.computed);
+
+    return key === undefined ? [] : [{ element, key }];
+  });
+}
+
+/** What the component does with each key of its own, by slot key. */
+function componentLayer(consumer: Class): Readonly<{
   members: ReadonlyArray<Pick<MemberIR, 'key' | 'kind' | 'static'>>;
-  /** Slot keys of every member and field. */
-  declared: ReadonlySet<string>;
+  /** The keys that the component defines at runtime. */
+  defined: ReadonlySet<string>;
+  /** The elements that exist only in the types. */
+  typesOnly: ReadonlyArray<readonly [slot: string, element: KeyedElement]>;
+  /**
+   * The fields with no value. `useDefineForClassFields` decides whether one
+   * defines its key, and only the host reads that option.
+   */
+  noValue: ReadonlyArray<readonly [slot: string, element: KeyedElement]>;
 }> {
   const members: Array<Pick<MemberIR, 'key' | 'kind' | 'static'>> = [];
-  const declared = new Set<string>();
-  for (const element of consumer.body.body) {
-    if (
-      element.type !== 'MethodDefinition' &&
-      element.type !== 'PropertyDefinition' &&
-      element.type !== 'AccessorProperty'
-    ) {
-      continue;
-    }
-    const key =
-      element.key.type === 'PrivateIdentifier'
-        ? undefined
-        : staticKeyName(element.key, element.computed);
-    if (key === undefined) {
-      continue;
-    }
-    declared.add(slotKey({ key, static: element.static }));
-    if (element.type === 'MethodDefinition' && element.kind !== 'constructor') {
-      members.push({ key, kind: element.kind, static: element.static });
+  const defined = new Set<string>();
+  const typesOnly: Array<readonly [string, KeyedElement]> = [];
+  const noValue: Array<readonly [string, KeyedElement]> = [];
+  for (const { element, key } of publicElements(consumer)) {
+    const slot = slotKey({ key, static: element.static });
+    if (isTypesOnly(element)) {
+      typesOnly.push([slot, element]);
+    } else if (element.type === 'PropertyDefinition' && !element.value) {
+      noValue.push([slot, element]);
+    } else {
+      defined.add(slot);
+      if (
+        element.type === 'MethodDefinition' &&
+        element.kind !== 'constructor'
+      ) {
+        members.push({ key, kind: element.kind, static: element.static });
+      }
     }
   }
 
-  return { members, declared };
+  return { members, defined, typesOnly, noValue };
 }
 
 /** A trait's members with a public key: a renamed private name never conflicts. */
@@ -124,23 +162,54 @@ function conflict(
   };
 }
 
+/** A composition's traits without what loses its key, and the warnings. */
+export type ResolvedLayers = Readonly<{
+  /**
+   * The traits in list order, each with only the public members and simple
+   * statics that the component takes from it.
+   */
+  traits: readonly TraitIR[];
+  /**
+   * The component's elements that exist only in the types, over a key that a
+   * trait supplies.
+   */
+  typesOnly: readonly Span[];
+  warnings: readonly FlattenerWarning[];
+}>;
+
 /**
- * Applies the layer rules to a composition and returns its conflict warnings.
- * A lone getter or setter over an earlier layer's pair is an error, because
- * it would join halves from two layers.
+ * Applies the layer rules to a composition and gives each key its one source.
+ * A lone getter or setter over an earlier layer's accessor is an error, because
+ * it would join halves from two layers. So is a component's field with no value
+ * over a trait's key, because the host decides what it defines.
  */
 export function checkLayers(
   consumer: Class,
   traits: readonly TraitIR[],
   pos: number,
-): FlattenerWarning[] {
+): ResolvedLayers {
   const warnings: FlattenerWarning[] = [];
   const own = componentLayer(consumer);
-  const supplied = new Map<string, Readonly<{ slot: Slot; trait: string }>>();
+  // The last trait that supplies each key.
+  const supplied = new Map<string, Readonly<{ slot: Slot; trait: TraitIR }>>();
+
+  const supply = (
+    slot: string,
+    key: string,
+    kind: Slot,
+    trait: TraitIR,
+    merges = false,
+  ): void => {
+    const earlier = supplied.get(slot);
+    if (earlier && !merges && !own.defined.has(slot)) {
+      warnings.push(conflict(earlier.trait.name, trait.name, key, pos));
+    }
+    supplied.set(slot, { slot: kind, trait });
+  };
 
   const enter = (
     keys: ReturnType<typeof layer>,
-    trait: string | null,
+    trait: TraitIR | null,
   ): void => {
     for (const [slot, entry] of keys) {
       const earlier = supplied.get(slot);
@@ -148,36 +217,39 @@ export function checkLayers(
       if (half && earlier?.slot === 'accessor') {
         fail(
           trait === null ? CODE.CLASS_ACCESSOR_HALF : CODE.TRAIT_ACCESSOR_HALF,
-          `${trait === null ? 'the component' : `trait ${trait}`} declares one half of ${entry.key}, which trait ${earlier.trait} supplies as an accessor`,
+          `${trait === null ? 'the component' : `trait ${trait.name}`} declares one half of ${entry.key}, which trait ${earlier.trait.name} supplies as an accessor`,
           pos,
         );
       }
-      if (trait === null) {
-        continue;
+      if (trait) {
+        supply(slot, entry.key, entry.method ? 'method' : 'accessor', trait);
       }
-      if (earlier && !own.declared.has(slot)) {
-        warnings.push(conflict(earlier.trait, trait, entry.key, pos));
-      }
-      supplied.set(slot, { slot: entry.method ? 'method' : 'accessor', trait });
     }
   };
 
-  const simple = new Map<string, string>();
   for (const trait of traits) {
-    enter(layer(publicMembers(trait)), trait.name);
-    for (const value of trait.statics) {
-      const slot = slotKey({ key: value.key, static: true });
-      if (value.kind !== 'simple') {
-        continue;
-      }
-      const earlier = simple.get(slot) ?? supplied.get(slot)?.trait;
-      if (earlier !== undefined && !own.declared.has(slot)) {
-        warnings.push(conflict(earlier, trait.name, value.key, pos));
-      }
-      simple.set(slot, trait.name);
+    enter(layer(publicMembers(trait)), trait);
+    for (const { key, kind } of trait.statics) {
+      supply(
+        slotKey({ key, static: true }),
+        key,
+        'value',
+        trait,
+        kind !== 'simple',
+      );
     }
   }
   enter(layer(own.members), null);
+  for (const [slot, element] of own.noValue) {
+    const supplier = supplied.get(slot);
+    if (supplier) {
+      fail(
+        CODE.COMPONENT_FIELD,
+        `the component's field ${slot} has no value, and trait ${supplier.trait.name} supplies the key; write declare to change only its type, or give the field a value`,
+        element.start,
+      );
+    }
+  }
 
   const traitKeys = new Set(
     traits.flatMap((trait) => [
@@ -206,7 +278,84 @@ export function checkLayers(
     }
   });
 
-  return warnings;
+  const wins = (trait: TraitIR, slot: string): boolean =>
+    !own.defined.has(slot) && supplied.get(slot)!.trait === trait;
+
+  return {
+    traits: traits.map((trait) => ({
+      ...trait,
+      members: trait.members.filter(
+        (member) => member.private || wins(trait, slotKey(member)),
+      ),
+      statics: trait.statics.filter(
+        ({ key, kind }) =>
+          kind !== 'simple' || wins(trait, slotKey({ key, static: true })),
+      ),
+    })),
+    typesOnly: own.typesOnly
+      .filter(([slot]) => supplied.has(slot) && !own.defined.has(slot))
+      .map(([, { start, end }]) => [start, end]),
+    warnings,
+  };
+}
+
+/** How a diagnostic names a static method or accessor. */
+const STATIC_MEMBER = {
+  method: 'a static method',
+  get: 'a static getter',
+  set: 'a static setter',
+} as const;
+
+/**
+ * Fails when a key that one trait supplies as an array or object static is a
+ * static method or accessor of another trait, in either order, or of the
+ * component. A method or accessor has no value that merges, and the class can
+ * hold only one of the two, so the other's would be lost.
+ */
+export function checkMergedStatics(
+  consumer: Class,
+  traits: readonly TraitIR[],
+  pos: number,
+): void {
+  const merged = new Map<string, string>();
+  for (const trait of traits) {
+    for (const { key, kind } of trait.statics) {
+      if (kind !== 'simple') {
+        merged.set(key, `${kind} in ${trait.name}`);
+      }
+    }
+  }
+  for (const trait of traits) {
+    for (const member of publicMembers(trait)) {
+      const other = member.static ? merged.get(member.key) : undefined;
+      if (other !== undefined) {
+        fail(
+          CODE.STATIC_KIND_MISMATCH,
+          `${member.key} is ${other} and ${STATIC_MEMBER[member.kind]} in ${trait.name}, which doesn't merge`,
+          pos,
+        );
+      }
+    }
+  }
+  for (const { element, key } of publicElements(consumer)) {
+    const other = element.static ? merged.get(key) : undefined;
+    if (
+      other === undefined ||
+      isTypesOnly(element) ||
+      element.type === 'PropertyDefinition'
+    ) {
+      continue;
+    }
+    const form =
+      element.type === 'MethodDefinition' && element.kind !== 'constructor'
+        ? STATIC_MEMBER[element.kind]
+        : 'a static accessor field';
+    fail(
+      CODE.STATIC_KIND_MISMATCH,
+      `${key} is ${other} and ${form} in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's`,
+      element.start,
+    );
+  }
 }
 
 /**

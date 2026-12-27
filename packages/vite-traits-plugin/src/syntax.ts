@@ -13,6 +13,7 @@ import type {
 } from '@oxc-project/types';
 import { parseSync } from 'oxc-parser';
 import type { RolldownMagicString } from 'rolldown';
+import { addPatternNames } from './free-references.ts';
 
 /** Range in a module's source, as `[start, end)` offsets. */
 export type Span = readonly [number, number];
@@ -493,12 +494,8 @@ export function collectTopClasses(program: Program): Map<string, TopClass> {
  */
 export function collectTopLevelNames(program: Program): Set<string> {
   const names = new Set<string>();
-  const addPattern = (pattern: Node): void => {
-    walk(pattern, (node) => {
-      if (node.type === 'Identifier') {
-        names.add(node.name);
-      }
-    });
+  const refuse = (): never => {
+    throw new Error('unreachable');
   };
 
   for (const node of program.body) {
@@ -511,7 +508,7 @@ export function collectTopLevelNames(program: Program): Set<string> {
   for (const [declaration] of topDeclarations(program)) {
     if (declaration.type === 'VariableDeclaration') {
       for (const declarator of declaration.declarations ?? []) {
-        addPattern(declarator.id);
+        addPatternNames(declarator.id, names, refuse);
       }
       continue;
     }
@@ -570,13 +567,74 @@ export interface ModuleLoader {
   resolve(specifier: string, importer: string): Promise<string | null>;
   /**
    * Loads a module's source text for its code, as the analysis reads it: a
-   * trait, a class or composition, a `converters` trait or a part.
+   * trait, a class or composition, or a `converters` trait.
    */
   load(id: string): Promise<string>;
   /**
    * Loads a module's source text as written, for what it declares: its
-   * types, and which of its exports are part descriptors. The host may never
-   * load such a module, as the target of a type-only import.
+   * types. The host may never load such a module, as the target of a type-only
+   * import.
    */
   loadDeclared(id: string): Promise<string>;
+  /**
+   * The file that TypeScript reads the types of `specifier` from, imported in
+   * the file `importer`, which the build takes to module `id`. `null` when it
+   * finds JavaScript alone, or nothing, and when `id` is in another package than
+   * the one that `specifier` names, as by an alias.
+   */
+  resolveTypes(
+    specifier: string,
+    importer: string,
+    id: string,
+  ): Promise<string | null>;
+  /**
+   * The specifier that reaches module `id` in the host's bundled copy of its
+   * package, where the module's path would give a second instance. `null` for a
+   * module that the host serves from its own file.
+   */
+  bundledSpecifier(id: string): string | null;
+  /**
+   * The module that {@link resolve} gives, when it is a file as it is on disk.
+   * `null` for a built-in, for a module that a plugin of the project makes,
+   * whatever its id is, and for none.
+   */
+  fileOf(specifier: string, importer: string): Promise<string | null>;
+  /**
+   * Whether `candidate` gives module `consumer` the same module, from outside
+   * the build or bundled, as `specifier` gives module `writer`. It is for a
+   * module that {@link fileOf} gives no file for, and never makes a dev server
+   * bundle one.
+   */
+  givesSame(
+    candidate: string,
+    consumer: string,
+    specifier: string,
+    writer: string,
+  ): Promise<boolean>;
+  /**
+   * Whether `specifier` in module `importer` gives module `id` as the build has
+   * it: from outside the build when the build leaves `id` external, and
+   * otherwise bundled. On a dev server's page, `false` for a module that the
+   * host can bundle, because the host would bundle what the specifier gives.
+   */
+  gives(specifier: string, id: string, importer: string): Promise<boolean>;
+  /**
+   * Whether the build leaves module `id` external, or reaches it only through a
+   * module that it leaves external. The path of such a module would bundle a
+   * second instance of it.
+   */
+  isExternal(id: string): boolean;
+  /**
+   * Whether module `id` is of an installed package and a server runs the
+   * modules of the dev server. Vite's module runner leaves to the server's own
+   * loader only what an import names by its package, so the path of such a
+   * module can give a second instance of it.
+   */
+  isServerLoaded(id: string): boolean;
+  /**
+   * A specifier of module `id`'s package that {@link gives} it in module
+   * `importer`, or another one that the loader resolved to it. `null` when none
+   * does.
+   */
+  packageSpecifier(id: string, importer: string): Promise<string | null>;
 }

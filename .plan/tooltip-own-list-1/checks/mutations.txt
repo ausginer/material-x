@@ -1,0 +1,118 @@
+# The rows and the mutations of #1007's repair, the implementer, 2026-12-23, in slot h, one engine at a time.
+# Playwright's Chromium, Firefox and WebKit. "r-good" ran rich-tooltip and tooltip-description.browser.test.ts, each other "r-" run rich-tooltip alone.
+# r-good: no mutation. r-base: useTooltipBehavior.ts as at 9f932ee32. r-noTakeBefore: describe takes no records before it compares.
+# r-emptyIsOwn: every list without an element is the tooltip's. r-firstOnly: only the first anchor is observed.
+# "m-" runs: both files, before the last row and the second tooltip's own text were added. m-noTakeAfter: describe doesn't take the record of its own write.
+# m-keepOwned: a new anchor inherits "owned" from the former one.
+
+#### r-good chromium
+Tests 132 passed (132)
+#### r-base chromium
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:712 > mx-tooltip describes its anchor (T19) > should set a second tooltip's list on an anchor that leaves the document and enters it
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+Tests 5 failed | 79 passed (84)
+#### r-noTakeBefore chromium
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+Tests 1 failed | 83 passed (84)
+#### r-emptyIsOwn chromium
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:582 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:672 > mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:736 > mx-tooltip describes its anchor (T19) > should keep the page's empty ariaDescribedByElements when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:772 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:782 > mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+Tests 6 failed | 78 passed (84)
+#### r-firstOnly chromium
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should set the list again on an anchor that replaced the first when it loses the page's description
+Tests 1 failed | 83 passed (84)
+#### m-noTakeAfter chromium
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:537 > mx-tooltip describes its anchor (T19) > should change the list when the slotted text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:593 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+FAIL |browser (chromium)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-multiline-text-field defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+FAIL |browser (chromium)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-select defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+FAIL |browser (chromium)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-text-field defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+Tests 9 failed | 122 passed (131)
+#### m-keepOwned chromium
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+Tests 1 failed | 130 passed (131)
+#### r-good firefox
+Tests 96 passed | 36 skipped (132)
+#### r-base firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:712 > mx-tooltip describes its anchor (T19) > should set a second tooltip's list on an anchor that leaves the document and enters it
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+Tests 5 failed | 71 passed | 8 skipped (84)
+#### r-noTakeBefore firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+Tests 1 failed | 75 passed | 8 skipped (84)
+#### r-emptyIsOwn firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:582 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:672 > mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:736 > mx-tooltip describes its anchor (T19) > should keep the page's empty ariaDescribedByElements when the page replaces the text
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:772 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:782 > mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+Tests 6 failed | 70 passed | 8 skipped (84)
+#### r-firstOnly firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should set the list again on an anchor that replaced the first when it loses the page's description
+Tests 1 failed | 75 passed | 8 skipped (84)
+#### m-noTakeAfter firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:537 > mx-tooltip describes its anchor (T19) > should change the list when the slotted text changes
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:593 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+FAIL |browser/firefox (firefox)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-multiline-text-field defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+FAIL |browser/firefox (firefox)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-select defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+FAIL |browser/firefox (firefox)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-text-field defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+Tests 9 failed | 86 passed | 36 skipped (131)
+#### m-keepOwned firefox
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+Tests 1 failed | 94 passed | 36 skipped (131)
+#### r-good webkit
+Tests 96 passed | 36 skipped (132)
+#### r-base webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:712 > mx-tooltip describes its anchor (T19) > should set a second tooltip's list on an anchor that leaves the document and enters it
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+Tests 5 failed | 71 passed | 8 skipped (84)
+#### r-noTakeBefore webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+Tests 1 failed | 75 passed | 8 skipped (84)
+#### r-emptyIsOwn webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:582 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:672 > mx-tooltip describes its anchor (T19) > should add nothing to an anchor with an empty aria-describedby in its markup
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:736 > mx-tooltip describes its anchor (T19) > should keep the page's empty ariaDescribedByElements when the page replaces the text
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:772 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:782 > mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+Tests 6 failed | 70 passed | 8 skipped (84)
+#### r-firstOnly webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should set the list again on an anchor that replaced the first when it loses the page's description
+Tests 1 failed | 75 passed | 8 skipped (84)
+#### m-noTakeAfter webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:537 > mx-tooltip describes its anchor (T19) > should change the list when the slotted text changes
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:593 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+FAIL |browser/webkit (webkit)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-multiline-text-field defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+FAIL |browser/webkit (webkit)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-select defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+FAIL |browser/webkit (webkit)| tests/tooltip/tooltip-description.browser.test.ts:268 > mx-text-field defined after its tooltip > should have both texts, and no aria-describedby on its host, after the tooltip's text
+Tests 9 failed | 86 passed | 36 skipped (131)
+#### m-keepOwned webkit
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:762 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+Tests 1 failed | 94 passed | 36 skipped (131)

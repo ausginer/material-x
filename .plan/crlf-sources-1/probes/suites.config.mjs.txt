@@ -1,0 +1,17 @@
+// A package's own Vitest configuration, with CRLF_MODE=write: what the tests write has CRLF;
+// or CRLF_MODE=diff: each call of a plugin's function also runs with CRLF, and suites-diff.mjs compares.
+import {mergeConfig} from 'vitest/config'; import {readFileSync} from 'node:fs';
+const mode=process.env.CRLF_MODE;
+const base=(await import(process.cwd()+'/vitest.config.ts')).default; const c=typeof base==='function'?await base({mode:'test',command:'serve'}):base;
+const W=process.env.PROBES+'/suites-diff.mjs';
+const wrap={name:'crlf-differential',enforce:'pre',transform(code,id){ id=id.split('?')[0]; if(!id.includes('/packages/')||!id.includes('/src/'))return; let t=code;
+ const r=(re,name)=>{ t=t.replace(re,(m)=>m.replace('export ','').replace(name+'(',name+'$0(')); if(t!==code||true) t+='\nimport {diff as diff$'+name+'} from '+JSON.stringify(W)+';\nexport const '+name+' = (...a) => diff$'+name+'('+JSON.stringify(name)+','+name+'$0,a);\n'; };
+ if(id.endsWith('macros/src/expand.ts')) r(/export async function expandModule\(/,'expandModule');
+ if(id.endsWith('traits-plugin/src/plugin.ts')) r(/export async function flattenModule\(/,'flattenModule');
+ if(id.endsWith('traits-plugin/src/attributes/lower.ts')) r(/export function lowerAttributes\(/,'lowerAttributes');
+ if(id.endsWith('traits-plugin/src/declaration-doc.ts')) r(/export function moveExportBeforeDecorators\(/,'moveExportBeforeDecorators');
+ if(id.endsWith('assets/src/html.ts')) {r(/export async function includeHTML\(/,'includeHTML'); r(/export async function compileHTML\(/,'compileHTML');}
+ if(id.endsWith('assets/src/css/css.ts')) r(/export async function compileCSS\(/,'compileCSS');
+ if(t!==code) return {code:t,map:null}; }};
+c.test.projects=c.test.projects.map(p=>mergeConfig(p,mode==='diff'?{plugins:[wrap],server:{fs:{strict:false}}}:mode==='write'?{test:{setupFiles:[process.env.PROBES+'/suites-setup.mjs']}}:{}));
+export default c;

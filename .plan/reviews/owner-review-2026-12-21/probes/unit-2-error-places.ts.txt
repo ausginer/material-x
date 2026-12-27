@@ -1,0 +1,68 @@
+// Run from packages/vite-traits-plugin, in a directory beside src: node <this file> head
+// "base" reads a copy of the plugin's source at cd8ac593c in ./base/src.
+// The other sets of cases, each run in place of `cases`, are at the end.
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { createServer } from 'vite';
+const which = process.argv[2]!;
+const { viteTraitsPlugin } = await import(which === 'base' ? './base/src/plugin.ts' : '../src/plugin.ts');
+const H = "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool, Str } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n";
+const T = (b: string, pre = '') => H + pre + "\n@trait\nexport class Refused extends AnyElement {\n  " + b + "\n}\n";
+const consumer = (base = 'class Base {}') => "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { Refused } from './refused.ts';\n" + base + "\n\nconst B: Composed<typeof Base, [typeof Refused]> = compose(Base);\nexport class C extends B {}\n";
+const OK = T('run(): void {}');
+const STAT = T("static readonly names: readonly string[] = ['a'];");
+const cases: Record<string, Record<string, string>> = {
+  'control: static block': { 'refused.ts': T('static {}'), 'consumer.ts': consumer() },
+  'attribute-accessor: accessor without @attribute': { 'refused.ts': T('@attribute(Bool) accessor open!: boolean;\n  accessor label!: string;'), 'consumer.ts': consumer() },
+  'attribute-accessor: accessor with an initializer': { 'refused.ts': T('@attribute(Bool) accessor open: boolean = true;'), 'consumer.ts': consumer() },
+  'attribute-decorator: converter is a call': { 'refused.ts': T('@attribute(make()) accessor open!: boolean;'), 'consumer.ts': consumer() },
+  'attribute-decorator: on a method': { 'refused.ts': T('@attribute(Bool) run(): void {}'), 'consumer.ts': consumer() },
+  'trait-decorator: @trait()': { 'refused.ts': H + '\n@trait()\nexport class Refused extends AnyElement {}\n', 'consumer.ts': consumer() },
+  'only accessor, no attribute import': { 'refused.ts': T('accessor x = 1;').replace(', attribute }', ' }'), 'consumer.ts': consumer() },
+  'syntax error in the trait': { 'refused.ts': T('run( {'), 'consumer.ts': consumer() },
+  'base static, declared type, same module': { 'refused.ts': STAT, 'consumer.ts': consumer("class Base {\n  static readonly names: readonly ['a'] = ['a'];\n}") },
+  'base static, value, same module': { 'refused.ts': STAT, 'consumer.ts': consumer("class Base {\n  static readonly names = new Map();\n}") },
+  'base static, declared type, other module': { 'refused.ts': STAT, 'base.ts': "export class Base {\n  static readonly names: readonly ['a'] = ['a'];\n}\n", 'consumer.ts': consumer("import { Base } from './base.ts';") },
+  'base static, value, other module': { 'refused.ts': STAT, 'base.ts': "export class Base {\n  static readonly names = new Map();\n}\n", 'consumer.ts': consumer("import { Base } from './base.ts';") },
+  'base chain unreadable': { 'refused.ts': STAT, 'consumer.ts': consumer("const Base = (globalThis as any).X;") },
+  'after an astral character on the line': { 'refused.ts': T('/* \u{1F600}\u{1F600} é */ @attribute(Bool) accessor open!: boolean; static {}'), 'consumer.ts': consumer() },
+  'CRLF': { 'refused.ts': T('@attribute(Bool) accessor open!: boolean;\n  static {}').replaceAll('\n', '\r\n'), 'consumer.ts': consumer() },
+  'trait and component in one module': { 'consumer.ts': H + "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nclass Base {}\n@trait\nclass Refused extends AnyElement {\n  @attribute(Bool) accessor open!: boolean; static {}\n}\nconst B: Composed<typeof Base, [typeof Refused]> = compose(Base);\nexport class C extends B {}\n" },
+};
+const root = await mkdtemp(join(import.meta.dirname, 'gen-'));
+for (const [name, files] of Object.entries(cases)) {
+  const dir = await mkdtemp(join(root, 'c-'));
+  for (const [f, t] of Object.entries(files)) await writeFile(join(dir, f), t);
+  const clean = (x: unknown) => stripVTControlCharacters(String(x)).replaceAll(dir, '<t>').split('\n').filter((l) => !/^\s+at /.test(l)).join('\n');
+  console.log('\n## ' + name);
+  const show = (kind: string, e: any) => console.log(kind + ':', clean(e.message), '| id', clean(e.id), 'pos', e.pos, 'loc', clean(JSON.stringify(e.loc)), e.frame ? '\n' + clean(e.frame) : '');
+  try {
+    const b = await rolldown({ input: join(dir, 'consumer.ts'), plugins: viteTraitsPlugin(), external: [/^@ydinjs\//u], logLevel: 'silent' });
+    await b.generate({}); console.log('build: succeeded');
+  } catch (e: any) { show('build', e.errors?.[0] ?? e); console.log('printed:', clean(e.message).slice(0, 900)); }
+  const s = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: [viteTraitsPlugin()], server: { middlewareMode: true } });
+  try { await s.environments.client.transformRequest('/consumer.ts'); console.log('dev: succeeded'); } catch (e: any) { show('dev', e); }
+  await s.close();
+}
+await rm(root, { recursive: true, force: true });
+process.exit(0);
+
+/*
+const PAD = "// a comment of the component\n".repeat(20);
+const cases: Record<string, Record<string, string>> = {
+  "LONG accessor without @attribute": { "refused.ts": T("@attribute(Bool) accessor open!: boolean;\n  accessor label!: string;"), "consumer.ts": consumer() + PAD },
+  "LONG converter is a call": { "refused.ts": T("@attribute(make()) accessor open!: boolean;"), "consumer.ts": consumer() + PAD },
+  "LONG converters(Trait) reader": { "refused.ts": T("@attribute(make()) accessor open!: boolean;"), "consumer.ts": "import { converters } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Refused } from './refused.ts';\nexport const t = converters(Refused);\n" + PAD },
+  "LONG control static block": { "refused.ts": T("static {}"), "consumer.ts": consumer() + PAD },
+};
+
+const cases: Record<string, Record<string, string>> = {
+  "a base class in another module, whose own file has a refused @attribute": { "refused.ts": STAT, "base.ts": H + "@trait\nexport class Other extends AnyElement {\n  @attribute(make()) accessor open!: boolean;\n}\nexport class Base {}\n", "consumer.ts": consumer("import { Base } from './base.ts';") + "// a comment of the component\n".repeat(20) },
+};
+
+const cases: Record<string, Record<string, string>> = {
+  "the static is declared by a superclass of the base, in a third module": { "refused.ts": STAT, "root.ts": "export class Root {\n  static readonly names: readonly ['a'] = ['a'];\n}\n", "base.ts": "import { Root } from './root.ts';\nexport class Base extends Root {}\n", "consumer.ts": consumer("import { Base } from './base.ts';") },
+};
+*/

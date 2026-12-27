@@ -1,0 +1,60 @@
+webkit head run 1: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 27.30
+webkit head run 2: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 27.30
+webkit head run 3: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.23
+webkit head run 4: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 25.01
+webkit head run 5: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 24.69
+webkit head run 6: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 25.68
+webkit head run 7: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 24.74
+webkit head run 8: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.28
+webkit head run 9: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.32
+webkit head run 10: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 28.14
+webkit head run 11: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 29.49
+webkit head run 12: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 28.01
+webkit head run 13: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.25
+webkit head run 14: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.07
+webkit head run 15: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 25.98
+webkit head run 16: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.86
+webkit head run 17: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 27.20
+webkit head run 18: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.94
+webkit head run 19: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.30
+webkit head run 20: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.78
+webkit oldMoves run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 1 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 26.40
+webkit oldMoves run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 1 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 25.32
+webkit oldMoves run 3: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 1, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 25.54
+webkit oldMoves run 4: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 1, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 25.89
+webkit oldMoves run 5: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  1 /tests/hot-path.browser.test.ts; | load 28.13
+webkit oldMoves run 6: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 28.28
+webkit oldMoves run 7: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 30.10
+webkit oldMoves run 8: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /tests/hot-path.browser.test.ts; | load 30.17
+webkit M2 run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 28.80
+webkit M2 run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 28.51
+webkit M1 run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: +0, many: +0 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 28.31
+webkit M1 run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: +0, many: +0 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 28.52
+webkit oneEvent run 1: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  2 /tests/hot-path.browser.test.ts; | load 29.20
+webkit oneEvent run 2: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  2 /tests/hot-path.browser.test.ts; | load 30.23
+webkit oneEventNoSecond run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  2 /tests/hot-path.browser.test.ts; | load 30.21
+webkit oneEventNoSecond run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  2 /tests/hot-path.browser.test.ts; | load 29.95
+webkit head whole-file run 1: exit 0 |  Tests 7 passed | 2 skipped (9) |  | edits  | load 30.31
+chromium head run 1: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 31.73
+chromium head run 2: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 29.56
+chromium head run 3: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 29.04
+chromium M2 run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 28.55
+chromium M2 run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 30.19
+chromium M1 run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: +0, many: +0 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 29.61
+chromium M1 run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: +0, many: +0 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 29.51
+chromium oneEvent run 1: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  2 /tests/hot-path.browser.test.ts; | load 27.78
+chromium oneEvent run 2: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  2 /tests/hot-path.browser.test.ts; | load 28.84
+chromium oneEventNoSecond run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  2 /tests/hot-path.browser.test.ts; | load 29.34
+chromium oneEventNoSecond run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  2 /tests/hot-path.browser.test.ts; | load 27.87
+firefox head run 1: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 26.07
+firefox head run 2: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 25.50
+firefox head run 3: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  | load 25.15
+firefox M2 run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 26.40
+firefox M2 run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 23.36
+firefox M1 run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: +0, many: +0 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 22.77
+firefox M1 run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: +0, many: +0 } to deeply equal { few: 1, many: 1 }; | edits  1 /src/sortable/operation.ts; | load 22.65
+firefox oneEvent run 1: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  2 /tests/hot-path.browser.test.ts; | load 24.42
+firefox oneEvent run 2: exit 0 |  Tests 1 passed | 8 skipped (9) |  | edits  2 /tests/hot-path.browser.test.ts; | load 24.14
+firefox oneEventNoSecond run 1: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  2 /tests/hot-path.browser.test.ts; | load 22.95
+firefox oneEventNoSecond run 2: exit 1 |  Tests 1 failed | 8 skipped (9) | AssertionError: expected { few: 2, many: 2 } to deeply equal { few: 1, many: 1 }; | edits  2 /tests/hot-path.browser.test.ts; | load 21.62
+chromium head whole-file run 1: exit 0 |  Tests 9 passed (9) |  | edits  | load 20.72

@@ -11,7 +11,7 @@ const entry: ContentEntry = {
   Wi-Fi
 </label>`,
   },
-  omitted: ['required'],
+  omitted: ['required', 'error'],
   tokenSets: ['md.comp.switch'],
   accessibility: [
     {
@@ -28,6 +28,11 @@ const entry: ContentEntry = {
       icon: 'touch_app',
       title: '48px target',
       text: 'The switch takes presses 8px above and below its 52 × 32px box, without changing the layout.',
+    },
+    {
+      icon: 'flag',
+      title: 'Invalid',
+      text: 'error marks the switch as invalid for assistive technology, and draws nothing.',
     },
   ],
 };

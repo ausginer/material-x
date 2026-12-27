@@ -24,6 +24,12 @@ export type Drag<Operation = unknown> = Readonly<{
   y: number;
   originX: number;
   originY: number;
+  /**
+   * The `timeStamp` of the event that last wrote `x` and `y`: the press, a
+   * pointer sample or the release. For an operation `command` admitted, the
+   * key's.
+   */
+  timeStamp: number;
   /** Aborts when the operation releases its presentation. */
   signal: AbortSignal;
   /**

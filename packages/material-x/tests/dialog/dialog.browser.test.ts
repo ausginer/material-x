@@ -2,10 +2,29 @@
  * `repo:RD-151`: `mx-dialog`'s behaviour, rows D4, D5's clicks, D10 to D17 and
  * D20 of `.plan/dialog-1/dialog-plan.md`.
  */
-import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+  type Mock,
+} from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, nextPaint } from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import {
+  CLOSED,
+  keepsModal,
+  LAYOUT_READING_MOVE,
+  moveBefore,
+  MOVES,
+  OPEN,
+  openAndMove,
+  readDialog,
+  recordClosing,
+} from '../moved-dialog.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   createDialog,
@@ -242,6 +261,24 @@ describe('mx-dialog closing (D13)', () => {
       closed.mock.calls.length,
     ]).toEqual([false, false, false, 1]);
   });
+
+  it.each(['cancel', 'close'])(
+    'should fire no %s of its own for one that bubbles from a slotted element, and stay open',
+    async (type) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      const dialog = await createDialog({ content: input });
+      const targets: unknown[] = [];
+      dialog.host.addEventListener(type, ({ target }) => {
+        targets.push(target);
+      });
+      await open(dialog);
+      // A file input fires such a `cancel` when the user dismisses its picker.
+      input.dispatchEvent(new Event(type, { bubbles: true }));
+
+      expect([dialog.host.open, targets]).toEqual([true, [input]]);
+    },
+  );
 
   it('should return focus to the element that had it when the dialog opened', async () => {
     const dialog = await createDialog();
@@ -614,6 +651,41 @@ describe('mx-dialog role and name (D16)', () => {
     ]).toEqual(['Confirm', false]);
   });
 
+  it('should name the dialog by the headline slot again without the host’s aria-label', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
+  it('should drop the headline’s name at once for an aria-label set while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.remove();
+
+    dialog.host.setAttribute('aria-label', 'Confirm');
+
+    expect(dialog.dialog.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('should give the dialog the headline’s name again at once for an aria-label removed while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    dialog.host.remove();
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
   it('should give the dialog no role of its own, and alertdialog with alert', async () => {
     const dialog = await createDialog();
     const roles = [dialog.dialog.getAttribute('role')];
@@ -706,3 +778,105 @@ describe('mx-dialog hidden (D17)', () => {
     ]);
   });
 });
+
+describe.each([
+  ['basic', undefined],
+  ['full-screen', 'full-screen'],
+] as const)(
+  'mx-dialog moved or removed while open, %s layout (#1045)',
+  (_, layout) => {
+    describe.each(MOVES)('when it is appended elsewhere $way', (move) => {
+      it('should be closed with no box as the call returns', async () => {
+        const dialog = await createDialog({ layout });
+        await openAndMove(dialog.host, move);
+
+        expect(readDialog(dialog.dialog)).toEqual(CLOSED);
+      });
+
+      it('should fire one close at the host, and no cancel', async () => {
+        const dialog = await createDialog({ layout });
+        const events = recordClosing(dialog.host);
+        await openAndMove(dialog.host, move);
+        await nextPaint();
+
+        expect(events).toEqual(['close']);
+      });
+
+      it('should open as a modal dialog again on showModal()', async () => {
+        const dialog = await createDialog({ layout });
+        await openAndMove(dialog.host, move);
+        dialog.host.showModal();
+
+        expect(readDialog(dialog.dialog)).toEqual(OPEN);
+      });
+    });
+
+    it('should be closed as remove() returns, and fire one close', async () => {
+      const dialog = await createDialog({ layout });
+      const events = recordClosing(dialog.host);
+      await open(dialog);
+      dialog.host.remove();
+      const removed = readDialog(dialog.dialog);
+      await nextPaint();
+
+      expect([removed, events]).toEqual([CLOSED, ['close']]);
+    });
+
+    it('should fire one close and return the focus when the page closes it before the removal', async () => {
+      const dialog = await createDialog({ layout });
+      const events = recordClosing(dialog.host);
+      await open(dialog);
+      dialog.host.close();
+      dialog.host.remove();
+      await nextPaint();
+
+      expect([events, document.activeElement]).toEqual([
+        ['close'],
+        dialog.opener,
+      ]);
+    });
+
+    // The browsers differ: Chromium keeps the dialog modal, and Firefox doesn't.
+    it.runIf('moveBefore' in Element.prototype)(
+      'should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close',
+      async () => {
+        const kept = keepsModal();
+        const dialog = await createDialog({ layout });
+        const events = recordClosing(dialog.host);
+        await open(dialog);
+        moveBefore(dialog.host);
+        const moved = readDialog(dialog.dialog);
+        await nextPaint();
+        const fired = [...events];
+        dialog.host.showModal();
+
+        expect([moved, fired, readDialog(dialog.dialog)]).toEqual([
+          kept ? OPEN : CLOSED,
+          kept ? [] : ['close'],
+          OPEN,
+        ]);
+      },
+    );
+
+    it('should throw nothing when it moves with an infinite animation of the page on its part', async () => {
+      const dialog = await createDialog({ layout });
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes page-pulse { to { outline-color: red; } }
+        mx-dialog::part(impl) { animation: page-pulse 1s infinite; }
+      `;
+      document.body.append(style);
+      const failed: Mock<(event: ErrorEvent) => void> = vi.fn(
+        (event: ErrorEvent) => event.preventDefault(),
+      );
+      window.addEventListener('error', failed);
+      onTestFinished(() => window.removeEventListener('error', failed));
+      await openAndMove(dialog.host, LAYOUT_READING_MOVE);
+
+      expect([failed.mock.calls.length, readDialog(dialog.dialog)]).toEqual([
+        0,
+        CLOSED,
+      ]);
+    });
+  },
+);

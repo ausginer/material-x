@@ -1,0 +1,94 @@
+import { it } from 'vitest';
+import { nextFrame, setReducedMotion } from '../browser.ts';
+import { createTabs, indicatorOf, select, type TabsOptions } from './tabs.fixtures.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type Fx = { tabs: HTMLElement; items: readonly HTMLElement[]; other: Awaited<ReturnType<typeof createTabs>>; host: HTMLElement; details: HTMLDetailsElement };
+const frames = async (n: number) => { for (let i = 0; i < n; i++) await nextFrame(); };
+const anims = (x: HTMLElement) => x.shadowRoot!.getAnimations().filter((a) => (a.effect as KeyframeEffect).target === indicatorOf(x));
+const box = (x: HTMLElement) => indicatorOf(x).getBoundingClientRect();
+async function setup(o: TabsOptions, wrap?: 'details' | 'div'): Promise<Fx> {
+  document.body.replaceChildren(); window.scrollTo(0, 0);
+  const other = await createTabs({ ...o, labels: ['Alpha', 'Beta'], selected: 0 });
+  other.tabs.style.marginInlineStart = '300px';
+  const { tabs, items } = await createTabs({ ...o, width: 800, selected: 2 });
+  tabs.style.marginInlineStart = '200px';
+  const host = document.createElement('div'); document.body.append(host);
+  const details = document.createElement('details'); details.open = true; document.body.append(details);
+  if (wrap === 'details') details.append(tabs); if (wrap === 'div') host.append(tabs);
+  await frames(3);
+  return { tabs, items, other, host, details };
+}
+// Per frame: shift and width difference from the place at the end, and animations.
+async function trace(x: HTMLElement): Promise<string> {
+  const raw: [number, number, number][] = [];
+  const read = () => { const b = box(x); raw.push([b.left, b.width, anims(x).length]); };
+  read(); const end = performance.now() + 450; do { await nextFrame(); read(); } while (performance.now() < end);
+  await wait(50); const r = box(x);
+  const bad = raw.filter(([l, w, a]) => Math.abs(l - r.left) > 0.01 || Math.abs(w - r.width) > 0.01 || a > 0);
+  const [l, w, a] = raw[0]!;
+  return bad.length === 0 ? 'in place' : 'MOVES ' + bad.length + ' frames, first ' + (l - r.left).toFixed(1) + '/' + (w - r.width).toFixed(1) + ' anim ' + a;
+}
+type Case = [string, (f: Fx) => Promise<void> | void, ('details' | 'div')?];
+const pick = ({ items }: Fx, i = 1) => select(items, items[i]!);
+const NONE: Case[] = [
+  ['removed, same task', (f) => { f.items[2]!.remove(); pick(f); }],
+  ['removed, 3 frames', async (f) => { f.items[2]!.remove(); await frames(3); pick(f); }],
+  ['display none, same task', (f) => { f.items[2]!.style.display = 'none'; pick(f); }],
+  ['display none, 3 frames', async (f) => { f.items[2]!.style.display = 'none'; await frames(3); pick(f); }],
+  ['hidden attribute, same task', (f) => { f.items[2]!.hidden = true; pick(f); }],
+  ['slot that does not exist, same task', (f) => { f.items[2]!.slot = 'nowhere'; pick(f); }],
+  ['moved into a display none element', (f) => { f.host.style.display = 'none'; f.host.append(f.items[2]!); pick(f); }],
+  ['moved into a hidden set', (f) => { f.other.tabs.style.display = 'none'; f.other.tabs.append(f.items[2]!); pick(f); }],
+  ['moved to another set, same task', (f) => { f.other.tabs.append(f.items[2]!); pick(f); }],
+  ['moved to another set, 3 frames', async (f) => { f.other.tabs.append(f.items[2]!); await frames(3); pick(f); }],
+  ['set hidden, selected, shown in the same task', (f) => { f.tabs.style.display = 'none'; pick(f); f.tabs.style.display = ''; }],
+  ['set hidden, selected, shown 3 frames later', async (f) => { f.tabs.style.display = 'none'; await frames(2); pick(f); await frames(3); f.tabs.style.display = ''; }],
+  ['set out of the document, selected, put back', (f) => { const p = f.tabs.parentNode!; f.tabs.remove(); pick(f); p.append(f.tabs); }],
+  ['closed details, selected, opened', async (f) => { f.details.open = false; await frames(2); pick(f); await nextFrame(); f.details.open = true; }, 'details'],
+  ['closed details and former removed, opened', async (f) => { f.details.open = false; await frames(2); f.items[2]!.remove(); pick(f); await nextFrame(); f.details.open = true; }, 'details'],
+  ['content-visibility hidden, selected, shown', async (f) => { f.host.style.contentVisibility = 'hidden'; await frames(2); pick(f); await nextFrame(); f.host.style.contentVisibility = ''; }, 'div'],
+  ['until-found, selected, shown', async (f) => { f.host.setAttribute('hidden', 'until-found'); await frames(2); pick(f); await nextFrame(); f.host.removeAttribute('hidden'); }, 'div'],
+  ['own motion held, former removed, selected again', (f) => { pick(f); const [a] = anims(f.items[1]!); a!.pause(); a!.currentTime = 150; pick(f, 2); f.items[2]!.remove(); pick(f); }],
+  ['own motion running 5 frames, former hidden, selected again', async (f) => { pick(f); await frames(5); pick(f, 2); f.items[2]!.style.display = 'none'; pick(f); }],
+];
+const BOXED: Case[] = [
+  ['plain', (f) => pick(f)],
+  ['plain, far', (f) => pick(f, 0)],
+  ['former visibility hidden', (f) => { f.items[2]!.style.visibility = 'hidden'; pick(f); }],
+  ['former opacity 0', (f) => { f.items[2]!.style.opacity = '0'; pick(f); }],
+  ['former content-visibility hidden', async (f) => { f.items[2]!.style.contentVisibility = 'hidden'; await frames(2); pick(f); }],
+  ['former hidden until-found', async (f) => { f.items[2]!.setAttribute('hidden', 'until-found'); await frames(2); pick(f); }],
+  ['former disabled by inert', (f) => { f.items[2]!.inert = true; pick(f); }],
+  ['another tab removed, same task', (f) => { f.items[3]!.remove(); pick(f); }],
+  ['former hidden and shown again before', async (f) => { f.items[2]!.style.display = 'none'; await frames(2); f.items[2]!.style.display = ''; pick(f); }],
+  ['the selection after an in-place one', (f) => { f.items[3]!.style.display = 'none'; pick(f, 3); f.items[3]!.style.display = ''; f.items[2]!.style.display = 'none'; pick(f, 1); f.items[2]!.style.display = ''; pick(f, 0); }],
+  ['selected in a hidden set, shown, next selected', async (f) => { f.tabs.style.display = 'none'; pick(f, 1); f.tabs.style.display = ''; await frames(2); pick(f, 0); }],
+  ['selected first, then former removed', (f) => { pick(f); f.items[2]!.remove(); }],
+  ['selected first, then former hidden', (f) => { pick(f); f.items[2]!.style.display = 'none'; }],
+  ['former moved into a visible div, same task', (f) => { f.host.append(f.items[2]!); pick(f); }],
+];
+const target = (name: string) => name.includes('far') || name.includes('next selected') || name.includes('in-place one') ? 0 : 1;
+it('probe', { timeout: 500_000, tags: ['playwright'] }, async () => {
+  const out: string[] = [];
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const variant of [undefined, 'secondary'] as const) for (const dir of ['ltr', 'rtl'] as const) for (const layout of ['scrollable', undefined] as const) {
+    if (layout === undefined && dir === 'rtl' && kind === 'link-tabs') continue;
+    const tag = [kind, variant ?? 'primary', dir, layout ?? 'fixed'].join(' ');
+    for (const [group, list] of [['NONE', NONE], ['BOXED', BOXED]] as const) for (const [name, run, wrap] of list) {
+      const f = await setup({ kind, variant, dir, layout } as TabsOptions, wrap); await run(f);
+      const i = target(name);
+      let shape = '';
+      if (group === 'BOXED') {
+        const [a] = anims(f.items[i]!);
+        if (a) { a.pause(); shape = [0, 60, 175].map((t) => { a.currentTime = t; const b = box(f.items[i]!); return b.left.toFixed(1) + '+' + b.width.toFixed(1); }).join(' '); a.finish(); await nextFrame(); const b = box(f.items[i]!); shape += ' -> ' + b.left.toFixed(1) + '+' + b.width.toFixed(1); }
+        out.push([group, tag, name, a ? 'motion ' + anims(f.items[i]!).length + ' ' + shape : 'no motion'].join(' | '));
+      } else out.push([group, tag, name, await trace(f.items[i]!)].join(' | '));
+    }
+  }
+  await setReducedMotion(true);
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const [name, run, wrap] of [...NONE, ...BOXED]) {
+    const f = await setup({ kind, layout: 'scrollable' }, wrap); try { await run(f); } catch (e) { out.push('REDUCED | ' + kind + ' | ' + name + ' | n/a, nothing to hold'); continue; }
+    out.push(['REDUCED', kind, name, await trace(f.items[target(name)]!)].join(' | '));
+  }
+  await setReducedMotion(false);
+  const e = new Error('PROBE'); e.stack = 'PROBE\n' + out.join('\n') + '\nEND'; throw e;
+});

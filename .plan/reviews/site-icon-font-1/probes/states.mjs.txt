@@ -1,0 +1,12 @@
+// Writes the readings of checks/readings.txt, part 1. Run as: node states.mjs <packages/site> <out>
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+const [,, site, out]=process.argv;
+const e=JSON.parse(readFileSync(site+'/roadmap.json')), r=JSON.parse(readFileSync(site+'/roadmap-reading.json'));
+const open=(s)=>({status:s,state:'open',stateReason:null,closedAt:null});
+const put=(n,f,entries=e)=>{mkdirSync(out+'/'+n,{recursive:true});writeFileSync(out+'/'+n+'/roadmap.json',JSON.stringify(entries));writeFileSync(out+'/'+n+'/roadmap-reading.json',JSON.stringify({date:r.date,issues:r.issues.map(i=>({...i,...f(i)}))}));};
+put('committed',()=>({}));
+for(const [n,s] of [['659','In progress'],['521','Not urgent'],['669','In progress']]) put('open-'+n,i=>i.issue==n?open(s):{});
+put('all-now',()=>open('In progress'));put('all-next',()=>open('Queued'));put('all-later',()=>open('Not urgent'));
+put('all-hidden',()=>({status:'Done',state:'closed',stateReason:'not_planned',closedAt:'2026-12-01T00:00:00Z'}));
+put('old-six',i=>['530','521','659','669','533','534'].includes(String(i.issue))?{closedAt:'2026-12-24T0'+(i.issue%9)+':00:00Z'}:{});
+put('new-hidden-icon',i=>i.issue==521?{stateReason:'not_planned'}:{},e.map(x=>x.issue==521?{...x,icon:'paragliding'}:x));

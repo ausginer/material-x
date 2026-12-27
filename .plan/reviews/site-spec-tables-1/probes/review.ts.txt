@@ -1,0 +1,158 @@
+// Reads a build of the site for #1079's properties on every page, not only the
+// rows' pages: each alt text's contrast with its surface in both schemes, the
+// wrapping of each table cell and the line of each token's name, and what the
+// color popup and a component page's styles change in each other.
+// To run it, copy it to review.ts beside this file. Then, from the repository's
+// root: node .plan/reviews/site-spec-tables-1/probes/review.ts <engine> <dist> [one component page]
+import { readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { contrast } from '../../../../packages/site/tests/support/contrast.ts';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+
+const [engine, dist, only] = process.argv.slice(2) as ['chromium' | 'firefox' | 'webkit', string, string?];
+const server = await serveSite(resolve(dist));
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+console.log(engine, browser.version());
+
+async function openPage(options: playwright.BrowserContextOptions) {
+  const context = await browser.newContext({ deviceScaleFactor: 1, ...options });
+  await context.route(({ hostname }) => hostname !== '127.0.0.1', (route) => route.abort('blockedbyclient'));
+  return await context.newPage();
+}
+const settle = (page: playwright.Page) =>
+  page.waitForFunction(() =>
+    document.readyState === 'complete' && document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts'));
+const pagesOf = async (folder: string) =>
+  (await readdir(resolve(dist, folder), { recursive: true }))
+    .filter((path) => path.endsWith('/index.html'))
+    .map((path) => folder + '/' + path.slice(0, -'index.html'.length))
+    .sort();
+const openPicker = async (page: playwright.Page) => {
+  await page.locator('mx-icon-button.palette').click();
+  await page.locator('#picker:popover-open .swatch').first().waitFor();
+};
+
+const specPages = only ? [] : await pagesOf('spec');
+const componentPages = (await pagesOf('components')).filter((path) => !only || path.includes(only));
+
+// Property 2 on each image of each spec page.
+for (const colorScheme of ['light', 'dark'] as const) {
+  const page = await openPage({ viewport: { width: 1280, height: 900 }, colorScheme });
+  let images = 0, withAlt = 0, outside = 0;
+  const pairs = new Map<string, number>();
+  for (const path of specPages) {
+    await page.goto(server.url + path);
+    const read = await page.evaluate(() => [...document.querySelectorAll('main img')].map((image) => {
+      const { color, backgroundColor } = getComputedStyle(image);
+      return { alt: image.getAttribute('alt') !== '' && image.hasAttribute('alt'), inside: !!image.closest('.spec-article .spec-image'), color, backgroundColor };
+    }));
+    images += read.length;
+    for (const { alt, inside, color, backgroundColor } of read) {
+      withAlt += Number(alt);
+      outside += Number(!inside);
+      const key = color + ' on ' + backgroundColor + ', ' + contrast(color, backgroundColor).toFixed(2);
+      pairs.set(key, (pairs.get(key) ?? 0) + 1);
+    }
+  }
+  console.log('images,', colorScheme, { images, withAlt, outside }, Object.fromEntries(pairs));
+  await page.context().close();
+}
+
+// Property 1 on each cell of each table of each spec page.
+{
+  const page = await openPage({ viewport: { width: 1280, height: 900 } });
+  const total = { cells: 0, names: 0, notFirst: 0, moreThanAName: [] as string[], unwrapped: [] as string[], broken: [] as string[] };
+  for (const path of specPages) {
+    await page.goto(server.url + path);
+    await settle(page);
+    for (const width of [360, 840, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const read = await page.evaluate(() => {
+        const cells = [...document.querySelectorAll<HTMLElement>('.spec-article :is(td, th)')];
+        const names = cells.filter((cell) => cell.querySelector('.copy-token'));
+        return {
+          cells: cells.length,
+          names: names.length,
+          notFirst: names.filter((cell) => cell.previousElementSibling).length,
+          moreThanAName: names.filter((cell) => cell.textContent.trim() !== cell.querySelector<HTMLElement>('.copy-token')!.dataset['token']).map((cell) => cell.textContent.trim()),
+          unwrapped: cells.filter((cell) => !names.includes(cell) && getComputedStyle(cell).whiteSpace !== 'normal').map((cell) => cell.textContent.trim()),
+          broken: names.filter((cell) => {
+            const button = cell.querySelector('.copy-token')!;
+            const box = button.getBoundingClientRect();
+            const middle = (box.top + box.bottom) / 2;
+            const range = document.createRange();
+            range.selectNodeContents(cell);
+            range.setEndBefore(button);
+            return [...range.getClientRects()].some((line) => line.top > middle || line.bottom < middle);
+          }).map((cell) => cell.textContent.trim()),
+        };
+      });
+      total.cells += read.cells; total.names += read.names; total.notFirst += read.notFirst;
+      for (const key of ['moreThanAName', 'unwrapped', 'broken'] as const) total[key].push(...read[key].map((text) => path + ' ' + width + ': ' + text.slice(0, 120)));
+    }
+  }
+  console.log('tables, at 360px, 840px and 1280px together', { ...total, moreThanAName: total.moreThanAName.length, unwrapped: total.unwrapped.length, broken: total.broken.length });
+  console.log(total.moreThanAName.slice(0, 20), total.unwrapped.slice(0, 20), total.broken.slice(0, 20));
+  await page.context().close();
+}
+
+// Properties 3 and 4 on each component page.
+/** The computed style of each element under `root`, outside the popup. */
+const readStyles = (page: playwright.Page, root: string) =>
+  page.evaluate((selector) => {
+    const top = document.querySelector(selector)!;
+    return [top, ...top.querySelectorAll('*')]
+      .filter((element) => selector === '#picker' || !element.closest('#picker'))
+      .map((element) => {
+        const style = getComputedStyle(element);
+        const values: Record<string, string> = {};
+        for (const name of style) if (!name.startsWith('--')) values[name] = style.getPropertyValue(name);
+        return { name: element.localName + '.' + (element.getAttribute('class') ?? ''), values };
+      });
+  }, root);
+type Styles = Awaited<ReturnType<typeof readStyles>>;
+const compare = (first: Styles, second: Styles): string[] => {
+  if (first.length !== second.length) return ['a different number of elements: ' + first.length + ' and ' + second.length];
+  return first.flatMap(({ name, values }, index) =>
+    Object.keys(values).filter((key) => values[key] !== second[index]!.values[key])
+      .map((key) => name + ' ' + key + ': ' + values[key] + ' / ' + second[index]!.values[key]));
+};
+const tally = (values: readonly string[]) => Object.fromEntries([...Map.groupBy(values, (value) => value)].map(([value, all]) => [value, all.length]));
+
+const reference = await openPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+await reference.goto(server.url + 'spec/components/loading-indicator/');
+await settle(reference);
+await openPicker(reference);
+const popup = await readStyles(reference, '#picker');
+await reference.context().close();
+
+for (const width of [360, 1280]) {
+  const samples: string[] = [];
+  const popupDifferences: string[] = [];
+  const pageDifferences: string[] = [];
+  let tables = 0;
+  for (const path of componentPages) {
+    const page = await openPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    await page.goto(server.url + path + '#tokens');
+    await settle(page);
+    if (!(await page.locator('#tokens').count())) { await page.context().close(); continue; }
+    tables += await page.locator('.token-table').count();
+    const readSamples = () => page.locator('.color-sample').evaluateAll((all) => all.map((sample) => {
+      const { width, height } = sample.getBoundingClientRect();
+      return width.toFixed(2) + 'x' + height.toFixed(2) + ', ' + getComputedStyle(sample).borderRadius;
+    }));
+    samples.push(...(await readSamples()));
+    const before = await readStyles(page, '#tokens');
+    await openPicker(page);
+    samples.push(...(await readSamples()));
+    pageDifferences.push(...compare(before, await readStyles(page, '#tokens')));
+    if (width === 1280) popupDifferences.push(...compare(popup, await readStyles(page, '#picker')));
+    await page.context().close();
+  }
+  console.log('component pages at ' + width + 'px', { tables, samples: tally(samples) });
+  console.log('the tokens section, before the popup / after', tally(pageDifferences));
+  if (width === 1280) console.log("the popup, a spec page's / a component page's", tally(popupDifferences));
+}
+await browser.close();
+await server.close();

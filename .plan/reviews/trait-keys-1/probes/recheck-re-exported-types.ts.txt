@@ -1,0 +1,14 @@
+// Run with node from a directory that has a link to the repository's node_modules, and main's plugin in packages/vite-traits-plugin/src.
+import { rolldown } from 'rolldown';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+const now = (await import('<worktree>/packages/vite-traits-plugin/src/plugin.ts')).viteTraitsPlugin;
+const main = (await import('./packages/vite-traits-plugin/src/plugin.ts')).viteTraitsPlugin;
+const H = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { Base } from 'pkg';\nconst B = bound<object>();\n@trait\nclass Named extends B { static readonly names: readonly string[] = ['named']; }\nconst X: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends X {}\n";
+const J = './dist/index.js', T = './types/index.d.ts'; let i = 0;
+for (const [o, e] of Object.entries({ 'types first': { types: T, default: J }, 'default first': { default: J, types: T } })) for (const re of ["export { Base } from './base.js';", "export * from './base.js';"]) for (const [k, ty, v] of [['array/call', 'readonly string[]', 'make()'], ['tuple/array', 'readonly [string]', "['base']"]]) {
+  const d = join(import.meta.dirname, 'r' + i++); const put = (p: string, t: string) => { mkdirSync(dirname(join(d, p)), { recursive: true }); writeFileSync(join(d, p), t); };
+  put('package.json', '{"type":"module"}'); put('c.ts', H); const m = 'node_modules/pkg/';
+  put(m + 'package.json', JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { '.': e } })); put(m + 'dist/index.js', "const make = () => ['base'];\nexport class Base { static names = " + v + '; }\n'); put(m + 'types/index.d.ts', re + '\n'); put(m + 'types/base.d.ts', 'export declare class Base { static readonly names: ' + ty + '; }\n');
+  for (const [n, p] of [['main', main], ['now', now]] as const) { let r; try { const b = await rolldown({ input: join(d, 'c.ts'), external: [/^@ydinjs\//], plugins: [p()], logLevel: 'silent' }); await b.generate({}); r = 'builds'; } catch (x: any) { r = 'FAILS ' + /\(([a-z-]+)\): ([^\n]*)/.exec(x.message)?.slice(1).join(' ').replace(d, ''); } console.log(o, '|', re, '|', k, '|', n, r); }
+}

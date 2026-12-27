@@ -2,13 +2,13 @@ import type { ContentEntry } from '../content.ts';
 
 const entry: ContentEntry = {
   summary:
-    'Icon buttons start an action with a single icon, in four colours, five sizes and two widths.',
-  preview: `<mx-icon-button aria-label="Favourite"><mx-icon>favorite</mx-icon></mx-icon-button>
+    'Icon buttons start an action with a single icon, in four colors, five sizes and two widths.',
+  preview: `<mx-icon-button aria-label="Favorite"><mx-icon>favorite</mx-icon></mx-icon-button>
 <mx-icon-button color="tonal" aria-label="Bookmark"><mx-icon>bookmark</mx-icon></mx-icon-button>
 <mx-icon-button color="outlined" aria-label="Share"><mx-icon>share</mx-icon></mx-icon-button>`,
   playground: {
     subject: 'mx-icon-button',
-    markup: `<mx-icon-button aria-label="Favourite">
+    markup: `<mx-icon-button aria-label="Favorite">
   <mx-icon>favorite</mx-icon>
 </mx-icon-button>`,
   },
@@ -28,7 +28,7 @@ const entry: ContentEntry = {
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Tab reaches the button, and Enter or Space activates it, as a native button.',
+      text: 'Tab reaches the button, and Enter or Space activates it, as on a native button.',
     },
     {
       icon: 'touch_app',

@@ -1,0 +1,83 @@
+// Reads, on the published site, each tile whose preview draws a card or a
+// select: its padding, and where its text stands. Then reads it with the two
+// repairs that the plan compares: the tile's card properties kept from its
+// preview, and the select given its label.
+// To run it, copy it to tiles.ts beside this file. Then, from the repository's
+// root: node .plan/site-component-examples-1/probes/tiles.ts [base] [directory for images]
+import { chromium, firefox } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+const images = process.argv[3];
+
+for (const type of [chromium, firefox]) {
+  const browser = await type.launch(type === chromium ? { channel: 'chromium' } : {});
+  const page = await (await browser.newContext({ colorScheme: 'dark' })).newPage();
+  const read = () =>
+    page.evaluate(() => {
+      const round = (value: number) => Math.round(value * 10) / 10;
+      return [...document.querySelectorAll<HTMLElement>('.tile-preview')].flatMap((area) => {
+        const name = area.parentElement!.querySelector('.tile-name')!.textContent!.trim();
+        const box = area.getBoundingClientRect();
+        const cut = [...area.children].some((child) => {
+          // An element with `display: contents` has no box, so its native one is read.
+          const drawn = getComputedStyle(child).display === 'contents' ? (child.shadowRoot!.querySelector('.host') ?? child) : child;
+          const each = drawn.getBoundingClientRect();
+          return (
+            each.top < box.top - 0.5 || each.bottom > box.bottom + 0.5 ||
+            each.left < box.left - 0.5 || each.right > box.right + 0.5
+          );
+        });
+        const card = area.querySelector('mx-card');
+        const select = area.querySelector('mx-select');
+        const rows: string[] = [];
+        if (card) {
+          const style = getComputedStyle(card);
+          const each = card.getBoundingClientRect();
+          rows.push(`${name}: card padding ${style.padding}, color ${style.backgroundColor}, ${round(each.width)}x${round(each.height)}, area ${round(box.width)}x${round(box.height)}${cut ? ', CUT' : ''}`);
+        }
+        if (select) {
+          const field = select.getBoundingClientRect();
+          const input = select.shadowRoot!.querySelector('.input')!.getBoundingClientRect();
+          rows.push(`${name}: field ${round(field.width)}x${round(field.height)}, text's centre ${round(input.top + input.height / 2 - field.top - field.height / 2)} below the field's centre, label slot ${select.querySelector('[slot=label]') ? 'filled' : 'empty'}${cut ? ', CUT' : ''}`);
+        }
+        if (!card && !select && cut) {
+          rows.push(`${name}: CUT`);
+        }
+        return rows;
+      });
+    });
+
+  for (const path of ['components/', '']) {
+    await page.goto(BASE + path);
+    await page.evaluate(() => document.fonts.ready);
+    const print = async (label: string) => {
+      for (const width of [320, 360, 600, 840, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        console.log([type.name(), path || 'home', label, width, ...(await read())].join('\n  '));
+      }
+    };
+    await print('now');
+    await page.addStyleTag({
+      content:
+        '.tile-preview { --md-card-container-color: initial; --md-card-padding-block: initial; --md-card-padding-inline: initial; }',
+    });
+    await page.evaluate(() => {
+      for (const select of document.querySelectorAll('.tile-preview mx-select')) {
+        const label = document.createElement('span');
+        label.slot = 'label';
+        label.textContent = 'Fruit';
+        select.prepend(label);
+        select.removeAttribute('aria-label');
+      }
+    });
+    await print('repaired');
+    if (path && images) {
+      await page.setViewportSize({ width: 360, height: 900 });
+      for (const name of ['Menus', 'Snackbar', 'Cards', 'Dialogs']) {
+        await page.locator('mx-link-card.tile', { hasText: name }).first()
+          .screenshot({ path: `${images}/${type.name()}-${name}.png` });
+      }
+    }
+  }
+  await browser.close();
+}

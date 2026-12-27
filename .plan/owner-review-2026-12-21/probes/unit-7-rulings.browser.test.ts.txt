@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/button/button.ts';
+import '../src/button/link-button.ts';
+import { nextFrame, slotChanged } from './browser.ts';
+
+async function mount(html: string): Promise<HTMLElement> {
+  const f = document.createElement('div'); f.innerHTML = html; document.body.append(f);
+  await slotChanged(); await nextFrame(); return f;
+}
+const stop = (e: Element) => e.shadowRoot!.querySelector('.host')!.getAttribute('tabindex');
+describe('arch probe', () => {
+  it('toolbar join by slot', async () => {
+    const f = await mount('<mx-docked-toolbar aria-label="T"><mx-button>A</mx-button><mx-button slot="none">B</mx-button></mx-docked-toolbar>');
+    const g = f.firstElementChild!;
+    g.lastElementChild!.removeAttribute('slot');
+    await slotChanged(); await nextFrame();
+    expect([...g.children].map(stop)).toEqual([null, '-1']);
+  });
+  it('tabs join by slot', async () => {
+    const f = await mount('<mx-tabs><mx-tab selected>A</mx-tab><mx-tab slot="none">B</mx-tab></mx-tabs>');
+    const g = f.firstElementChild!;
+    g.lastElementChild!.removeAttribute('slot');
+    await slotChanged(); await nextFrame();
+    expect([...g.children].map((e) => e.shadowRoot!.querySelector('button')!.getAttribute('tabindex'))).toEqual([null, '-1']);
+  });
+  it('host.focus() on a disabled link in a toolbar', async () => {
+    const f = await mount('<mx-docked-toolbar aria-label="T"><mx-link-button href="#a">A</mx-link-button><mx-link-button href="#b" disabled>B</mx-link-button></mx-docked-toolbar>');
+    const link = f.querySelectorAll('mx-link-button')[1]! as HTMLElement;
+    link.focus();
+    expect(document.activeElement).toBe(document.body);
+  });
+});

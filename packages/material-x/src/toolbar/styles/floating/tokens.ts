@@ -94,7 +94,7 @@ export const fabTokens: ReadonlySignal<TokenPackage> = computed(() =>
  * on the container, which holds the default slot, so they don't reach the
  * `fab` slot, which takes the FAB set (`repo:RD-199` properties 3 and 4).
  */
-const colorTokens = createColorTokens('.host');
+const colorTokens = createColorTokens('.container');
 
 /** The standard color set, on the host and the container. */
 export const standardColorTokens: ReadonlySignal<TokenPackage> = colorTokens[0];

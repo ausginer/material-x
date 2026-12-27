@@ -1,1 +1,3 @@
-{ "runtime": ["index.js", "parts.js"] }
+{
+  "runtime": ["index.js"]
+}

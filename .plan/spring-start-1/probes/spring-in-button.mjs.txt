@@ -1,0 +1,56 @@
+// Does a real button show its rest shape for a frame when its press ends? Each Animation that
+// core's Spring makes is read in each frame after the release. ROOT is the repository's root,
+// and its Storybook is on port 6012: node spring-in-button.mjs <engine>
+import { createRequire } from 'node:module';
+const root = process.env.ROOT;
+const [engine] = process.argv.slice(2);
+const playwright = createRequire(root + '/packages/material-x/package.json')('playwright');
+const browser = await playwright[engine].launch();
+console.log('== ' + engine + ' ' + browser.version() + ', headless');
+for (const scrolls of [true, false]) {
+  const page = await browser.newPage({ viewport: { width: 720, height: 400 } });
+  await page.addInitScript(() => {
+    window.made = [];
+    window.Animation = class extends Animation {
+      constructor(...args) { super(...args); made.push(this); }
+    };
+  });
+  await page.goto('http://127.0.0.1:6012/iframe.html?id=button-regular--playground&viewMode=story');
+  await page.waitForSelector('mx-button');
+  await page.waitForTimeout(1200);
+  // Something else on the page scrolls all the time, by smooth scrolls.
+  if (scrolls)
+    await page.evaluate(() => {
+      const c = document.createElement('div');
+      c.style.cssText = 'position: fixed; inset: auto 0 0 0; height: 60px; overflow: auto';
+      c.innerHTML = '<div style="width: 400000px; height: 40px; background: linear-gradient(90deg, #ccc, #333) 0 / 200px"></div>';
+      document.body.append(c);
+      let to = 0;
+      setInterval(() => c.scrollTo({ left: (to += 150), behavior: 'smooth' }), 120);
+    });
+  const box = await page.locator('mx-button button').first().boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  let wrong = 0, negative = 0, read = 0;
+  for (let run = 0; run < 60; run++) {
+    await page.mouse.down();
+    await page.waitForTimeout(400 + run);
+    await page.evaluate(() => {
+      window.track = []; made.length = 0; let n = 0;
+      const { port1, port2 } = new MessageChannel();
+      port1.onmessage = () => { const a = made.at(-1); if (a) track.push([+getComputedStyle(a.effect.target).getPropertyValue('--_press'), a.currentTime]); };
+      const tick = () => { port2.postMessage(0); if (n++ < 30) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    await page.mouse.up();
+    await page.waitForTimeout(700);
+    const track = await page.evaluate(() => window.track);
+    const isWrong = track.some(([x], i) => x === 0 && track.slice(i + 1).some(([y]) => y > 0.2));
+    if (isWrong && wrong < 2) console.log('  press value and current time: ' + track.slice(0, 5).map(([x, t]) => x.toFixed(2) + ' ' + t + 'ms').join(', '));
+    if (track.length) read++;
+    if (track.some(([x], i) => x === 0 && track.slice(i + 1).some(([y]) => y > 0.2))) wrong++;
+    if (track.some(([, t]) => t < 0)) negative++;
+  }
+  console.log((scrolls ? 'while another element scrolls' : 'without a scroll') + ': of ' + read + ' releases, ' + wrong + ' show the shape at rest for a frame, and ' + negative + ' have a current time below 0');
+  await page.close();
+}
+await browser.close();

@@ -7,7 +7,7 @@ import {
 } from '../theme/seeds.ts';
 
 /*
- * The picker's controls, which the popover and Home's recolour bar hold
+ * The picker's controls, which the popover and Home's recolor bar hold
  * (`repo:RD-170` property 8). At rest they show the starting selection.
  */
 
@@ -29,7 +29,7 @@ const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
 ---
 
 <div class="controls">
-  <div class="seeds" role="radiogroup" aria-label="Seed colour">
+  <div class="seeds" role="radiogroup" aria-label="Seed color">
     {SEEDS.map(({ id, name, hex }) => (
       <label class="swatch" style={`--seed: ${hex}`}>
         <input

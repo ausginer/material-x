@@ -1,0 +1,121 @@
+material-x as built at cd8ac593c, against the implementer's uncommitted trial of
+unit 2 in his slot, built on 2026-12-22 at 06:53. Compared by the architect with
+../probes/compare-builds.mjs.txt: every built .js, .d.ts, .map, .css and .json.
+
+counts 660 660 only base [] only trial []
+groups [
+  [ 'runtime', 57 ],
+  [ 'typeOnly', 1 ],
+  [ 'clean', { extras: [Array] } ]
+]
+{
+ "entry js.map": [
+  "button/button.js.map",
+  "button/icon-button.js.map",
+  "button/link-button.js.map",
+  "button/link-icon-button.js.map",
+  "button/switch-button.js.map",
+  "button/switch-icon-button.js.map",
+  "card/button-card.js.map",
+  "card/link-card.js.map",
+  "checkbox/checkbox.js.map",
+  "chip/assist-chip.js.map",
+  "chip/filter-chip.js.map",
+  "chip/input-chip.js.map",
+  "chip/suggestion-chip.js.map",
+  "fab/fab.js.map",
+  "fab/link-fab.js.map",
+  "list/list-button-item.js.map",
+  "list/list-link-item.js.map",
+  "list/sortable-list.js.map",
+  "navigation/navigation-item.js.map",
+  "radio/radio.js.map",
+  "search/search-bar.js.map",
+  "select/select.js.map",
+  "switch/switch.js.map",
+  "tabs/link-tab.js.map",
+  "tabs/tab.js.map",
+  "text-field/multiline-text-field.js.map",
+  "text-field/text-field.js.map"
+ ],
+ "other js": [
+  "button/button.tpl.html.js",
+  "button/icon-button.tpl.html.js",
+  "button/link-button.tpl.html.js",
+  "button/link-icon-button.tpl.html.js",
+  "button/switch-button.tpl.html.js",
+  "button/switch-icon-button.tpl.html.js",
+  "card/button-card.tpl.html.js",
+  "card/link-card.tpl.html.js",
+  "checkbox/checkbox.tpl.html.js",
+  "chip/chip.tpl.html.js",
+  "chip/filter-chip.tpl.html.js",
+  "chip/input-chip.tpl.html.js",
+  "fab/fab.tpl.html.js",
+  "fab/link-fab.tpl.html.js",
+  "list/list-button-item.tpl.html.js",
+  "list/list-link-item.tpl.html.js",
+  "list/sortable-list.tpl.html.js",
+  "navigation/navigation-item.tpl.html.js",
+  "radio/radio.tpl.html.js",
+  "search/search-bar.tpl.html.js",
+  "select/select.tpl.html.js",
+  "switch/switch.tpl.html.js",
+  "tabs/link-tab.tpl.html.js",
+  "tabs/tab.tpl.html.js",
+  "text-field/multiline-text-field.tpl.html.js",
+  "text-field/text-field.tpl.html.js"
+ ],
+ "other js.map": [
+  "core/animations/ripple/ripple.js.map",
+  "core/polyfills/aria-notify/aria-notify.js.map"
+ ]
+}
+fab/fab.tpl.html.js [
+  [
+    '// src/fab/fab.tpl.html?parts=ripple@..%2Fcore%2Fanimations%2Fripple%2Fripple.tpl.html&raw',
+    '// src/fab/fab.tpl.html?raw',
+    0
+  ]
+]
+fab/link-fab.tpl.html.js [
+  [
+    '// src/fab/link-fab.tpl.html?parts=ripple@..%2Fcore%2Fanimations%2Fripple%2Fripple.tpl.html&raw',
+    '// src/fab/link-fab.tpl.html?raw',
+    0
+  ]
+]
+js differing only in // lines 26
+{
+ "sourcesContent+mappings": [
+  "button/button.js.map",
+  "button/icon-button.js.map",
+  "button/link-button.js.map",
+  "button/link-icon-button.js.map",
+  "button/switch-button.js.map",
+  "button/switch-icon-button.js.map",
+  "card/button-card.js.map",
+  "card/link-card.js.map",
+  "checkbox/checkbox.js.map",
+  "chip/assist-chip.js.map",
+  "chip/filter-chip.js.map",
+  "chip/input-chip.js.map",
+  "chip/suggestion-chip.js.map",
+  "fab/fab.js.map",
+  "fab/link-fab.js.map",
+  "list/list-button-item.js.map",
+  "list/list-link-item.js.map",
+  "list/sortable-list.js.map",
+  "navigation/navigation-item.js.map",
+  "radio/radio.js.map",
+  "search/search-bar.js.map",
+  "select/select.js.map",
+  "switch/switch.js.map",
+  "tabs/link-tab.js.map",
+  "tabs/tab.js.map",
+  "text-field/multiline-text-field.js.map",
+  "text-field/text-field.js.map",
+  "core/animations/ripple/ripple.js.map",
+  "core/polyfills/aria-notify/aria-notify.js.map"
+ ]
+}

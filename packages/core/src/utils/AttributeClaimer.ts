@@ -30,6 +30,7 @@ export class AttributeClaimer {
    */
   constructor(element: Element) {
     this.#element = element;
+    // oxlint-disable-next-line ydin/no-mutation-observer -- it tells the consumer's writes from the instance's own
     this.#observer = new MutationObserver((records) => {
       this.#disown(records);
     });

@@ -1,0 +1,107 @@
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/fab/fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+
+// Reads whether a tooltip shows while its anchor has a surface of its own open.
+const out: string[] = ['===== ' + server.browser + ' ====='];
+const log = (...a: unknown[]) => out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const save = () => commands.writeFile('__probe__/' + server.browser + '.txt', out.join('\n') + '\n');
+const AWAY = '<button id="away" style="position:fixed;left:0;top:0">away</button>';
+const SELECT = '<mx-select style="inline-size:240px"><span slot="label">Size</span><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option></mx-select>';
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+
+function render(anchor: string, tag = 'mx-tooltip', attrs = '', extra = '') {
+  document.body.innerHTML = AWAY + '<' + tag + ' ' + attrs + ' style="position:fixed;left:150px;top:300px">' + anchor + '<span slot="supporting-text">Tip text of it</span></' + tag + '>' + extra;
+  const host = $(tag);
+  const popover = host.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+  const changes: string[] = [];
+  host.addEventListener('change', (e) => changes.push((e.target as HTMLElement).getAttribute('value') ?? '?'));
+  return { host, changes, tip: () => popover.matches(':popover-open') };
+}
+const listOpen = () => $('mx-select').matches(':state(open)');
+const reset = async () => { await userEvent.hover($('#away')); await userEvent.keyboard('{Escape}{Escape}'); await wait(1700); };
+
+it('1 a key opens the list, and the pointer enters an option', async () => {
+  const x = render(SELECT); await userEvent.hover($('#away')); await nextFrame();
+  $('#away').focus(); await userEvent.keyboard('{Tab}'); await wait(150); log('## 1 Tab: tip', x.tip());
+  await userEvent.keyboard('{Enter}'); await wait(500); log('Enter: list', listOpen(), 'tip', x.tip());
+  await userEvent.hover($('mx-option[value="2"]')); await wait(500); log('pointer on an option: list', listOpen(), 'tip', x.tip());
+  await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: list', listOpen(), 'tip', x.tip());
+  await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 2: list', listOpen(), 'tip', x.tip());
+  await wait(1700); log('1.7 s later: tip', x.tip()); await reset(); await save();
+});
+it('2 a press on the field before the delay of the hover', async () => {
+  const x = render(SELECT); await userEvent.hover($('#away')); await nextFrame();
+  await userEvent.click($('mx-select')); log('## 2 pressed at once: list', listOpen(), 'tip', x.tip());
+  await wait(500); log('500 ms later: list', listOpen(), 'tip', x.tip());
+  await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: list', listOpen(), 'tip', x.tip()); await reset(); await save();
+});
+it('3 the tooltip shows on the hover, a press opens the list, the pointer leaves and comes back to an option', async () => {
+  const x = render(SELECT); await userEvent.hover($('mx-select')); await wait(500); log('## 3 hover: tip', x.tip());
+  await userEvent.click($('mx-select')); await wait(400); log('press: list', listOpen(), 'tip', x.tip());
+  await userEvent.hover($('mx-option[value="2"]')); await wait(500); log('to an option: list', listOpen(), 'tip', x.tip());
+  await userEvent.hover($('#away')); await wait(100); await userEvent.hover($('mx-option[value="2"]')); await wait(500); log('away and back: list', listOpen(), 'tip', x.tip());
+  await userEvent.click($('mx-option[value="2"]')); await wait(100); log('press on the option: list', listOpen(), 'tip', x.tip(), 'changes', x.changes);
+  await wait(600); log('600 ms later: tip', x.tip()); await reset(); await save();
+});
+it('4 after the list has closed, a new hover and a new focus show it', async () => {
+  const x = render(SELECT); await userEvent.hover($('#away')); await nextFrame();
+  $('#away').focus(); await userEvent.keyboard('{Tab}{Enter}'); await wait(400); await userEvent.hover($('mx-option[value="2"]')); await wait(500);
+  await userEvent.keyboard('{Escape}{Escape}'); await wait(1700); log('## 4 closed, the pointer unmoved: list', listOpen(), 'tip', x.tip());
+  await userEvent.hover($('#away')); await wait(100); await userEvent.hover($('mx-select')); await wait(500); log('new hover: tip', x.tip());
+  await reset(); $('#away').focus(); await userEvent.keyboard('{Tab}'); await wait(200); log('new focus: tip', x.tip()); await reset(); await save();
+});
+it.runIf(server.browser === 'chromium')('5 a long touch on an option', async () => {
+  const x = render(SELECT); $('#away').focus(); await userEvent.keyboard('{Tab}{Enter}'); await wait(1900);
+  const r = $('mx-option[value="2"]').getBoundingClientRect(); log('## 5 list', listOpen(), 'tip', x.tip());
+  await commands.touch('touchStart', [r.x + 20, r.y + r.height / 2]); await wait(700); log('held 700 ms: list', listOpen(), 'tip', x.tip());
+  await commands.touch('touchEnd'); await wait(300); log('released: list', listOpen(), 'tip', x.tip(), 'changes', x.changes); await reset(); await save();
+});
+it('6 show() of the page while the list is open', async () => {
+  const x = render(SELECT); $('#away').focus(); await userEvent.keyboard('{Tab}{Enter}'); await wait(400);
+  ($('mx-tooltip') as HTMLElementTagNameMap['mx-tooltip']).show(); await wait(50); log('## 6 list', listOpen(), 'tip', x.tip()); await reset(); await save();
+});
+it('7 a persistent rich tooltip around a select', async () => {
+  const x = render(SELECT, 'mx-rich-tooltip', 'persistent'); await userEvent.hover($('#away')); await nextFrame();
+  await userEvent.click($('mx-select')); await wait(400); log('## 7 press: list', listOpen(), 'tip', x.tip());
+  await userEvent.click($('mx-select')); await wait(400); log('second press: list', listOpen(), 'tip', x.tip()); await reset(); await save();
+});
+it('8 anchors with the state open and no list of their own', async () => {
+  for (const [name, anchor] of [
+    ['extended FAB, open', '<mx-fab extended="open">Create</mx-fab>'],
+    ['extended FAB, closed', '<mx-fab extended="closed" aria-label="Create">Create</mx-fab>'],
+    ['split button, open', '<mx-split-button open secondarylabel="More">Save</mx-split-button>'],
+    ['split button, closed', '<mx-split-button secondarylabel="More">Save</mx-split-button>'],
+  ] as const) {
+    const x = render(anchor); await userEvent.hover($('#away')); await nextFrame();
+    await userEvent.hover($('mx-tooltip').firstElementChild as HTMLElement); await wait(500);
+    log('## 8', name, 'state open', $('mx-tooltip').firstElementChild!.matches(':state(open)'), 'hover: tip', x.tip()); await reset();
+  }
+  await save();
+});
+it('10 a press on parts of a select of 240px, without a tooltip', async () => {
+  for (const value of ['', ' value="1"']) for (const [name, dx] of [['the field', 120], ['the arrow', 240 - 24], ['the start padding', 6]] as const) {
+    document.body.innerHTML = AWAY + SELECT.replace('<mx-select', '<mx-select' + value); await userEvent.hover($('#away')); await nextFrame();
+    let path = ''; $('mx-select').addEventListener('click', (e) => { path = (e.composedPath()[0] as Element).localName + '.' + (e.composedPath()[0] as Element).className; }, { capture: true });
+    await userEvent.click($('mx-select'), { position: { x: dx, y: 28 } }); await wait(200); log('## 10 press on', name, value ? 'with a value' : 'without a value', 'list', listOpen(), 'innermost element', path);
+    await userEvent.keyboard('{Escape}'); await wait(200);
+  }
+  await save();
+});
+it('9 a page menu that a press on a native button opens before the delay of the hover', async () => {
+  const x = render('<button id="b" popovertarget="m">Actions</button>', 'mx-tooltip', '', '<mx-menu id="m"><mx-menu-item>Edit</mx-menu-item><mx-menu-item>Share</mx-menu-item></mx-menu>');
+  await userEvent.hover($('#away')); await nextFrame(); await userEvent.click($('#b')); await wait(500);
+  log('## 9 menu', $('#m').matches(':popover-open'), 'tip', x.tip()); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: menu', $('#m').matches(':popover-open'), 'tip', x.tip());
+  await reset(); await save(); expect(out.length).toBeGreaterThan(5);
+});

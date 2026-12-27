@@ -39,14 +39,17 @@ export async function readPreReleaseCopy(): Promise<PreReleaseCopy> {
 
   return {
     note: `Pre-release, not on npm yet. Watch the repository for ${release}.`,
-    closing: `Ready when ${release} is. Start reading now.`,
+    closing: `Start reading now, before ${release} is released.`,
     banner:
       "Material X isn't on npm yet. Step 1 builds it from the repository with aube, the repository's package manager. The other tabs are the commands from the first release.",
     install: {
       text: `Until ${release}, build it from the repository, with Node 24 or later and aube. Until then, a TypeScript project with React also maps react to its own types in tsconfig.json: "paths": { "react": ["./node_modules/@types/react"] }. From ${release}, it comes from npm, and the other tabs have those commands.`,
       snippet: {
         label: 'From the repository',
-        code: `git clone ${REPOSITORY_URL}.git
+        code: [
+          {
+            language: 'shellscript',
+            text: `git clone ${REPOSITORY_URL}.git
 cd material-x
 aube install
 aube exec nx build @ydinjs/material-x
@@ -55,6 +58,8 @@ cd ..
 mkdir my-app
 cd my-app
 aube add ../material-x/packages/core ../material-x/packages/material-x`,
+          },
+        ],
       },
     },
   };

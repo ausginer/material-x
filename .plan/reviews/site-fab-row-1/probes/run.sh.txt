@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# run.sh <engine> <file> <name filter> <label> [VAR=value…]: one run, its output in out/<label>.txt
+set -u
+S=/tmp/claude-1000/s/052257194217/scratchpad/fp; R=/workspaces/worktrees/r
+engine=$1; f=$2; t=$3; label=$4; shift 4
+mkdir -p "$S/out"
+cd "$R/packages/site"
+P="$R/.plan/site-fab-row-1/probes"
+cp "$P/late-frames.mjs.txt" "$S/late-frames.mjs"; cp "$P/row.config.mjs.txt" "$S/row.config.mjs"
+env SITE="$R/packages/site" ENGINE="$engine" FILE="tests/rows/$f.node.test.ts" "$@" NODE_OPTIONS="--import $S/late-frames.mjs --import $S/mut.mjs" "$R/node_modules/.bin/vitest" run -c "$S/row.config.mjs" -t "$t" > "$S/out/$label.txt" 2>&1
+echo "== $label: exit $?"
+sed 's/\x1b\[[0-9;]*m//g' "$S/out/$label.txt" | grep -E "^ +[✓×]|^ +→|^[-+] +\"|Tests  |Error:" | cut -c1-330

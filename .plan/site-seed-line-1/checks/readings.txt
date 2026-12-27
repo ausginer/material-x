@@ -1,0 +1,343 @@
+Every reading of the rows named #1071 for the line, 2026-12-25, one engine at a time, from a build of this branch.
+Each has the place, the scheme, the swatch and its state, the color in the middle of the line, the color beside it,
+their contrast, and the least and greatest width of the line around the shape, measured to a quarter of a CSS pixel.
+
+== chromium
+Home's bar | light | green, chosen, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, focus | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | blue, not chosen beside green, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, not chosen beside green, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, not chosen beside green, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, chosen, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, focus | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | coral, not chosen beside blue, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, not chosen beside blue, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, not chosen beside blue, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, chosen, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, focus | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, not chosen beside coral, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, not chosen beside coral, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, not chosen beside coral, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, chosen, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, focus | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | green, not chosen beside violet, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | green, not chosen beside violet, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | green, not chosen beside violet, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, chosen, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | green, chosen, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | green, chosen, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | green, chosen, focus | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | blue, not chosen beside green, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, not chosen beside green, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, not chosen beside green, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, chosen, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | blue, chosen, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | blue, chosen, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | blue, chosen, focus | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | coral, not chosen beside blue, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, not chosen beside blue, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, not chosen beside blue, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, chosen, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | coral, chosen, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | coral, chosen, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | coral, chosen, focus | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, not chosen beside coral, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, not chosen beside coral, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, not chosen beside coral, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, chosen, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, chosen, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, chosen, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, chosen, focus | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | green, not chosen beside violet, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, not chosen beside violet, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, not chosen beside violet, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | dark | green, chosen, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, focus | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | blue, not chosen beside green, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, not chosen beside green, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, not chosen beside green, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, chosen, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, focus | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | coral, not chosen beside blue, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, not chosen beside blue, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, not chosen beside blue, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, chosen, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, focus | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | violet, not chosen beside coral, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, not chosen beside coral, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, not chosen beside coral, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, chosen, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, focus | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | green, not chosen beside violet, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+Home's bar | dark | green, not chosen beside violet, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+Home's bar | dark | green, not chosen beside violet, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, chosen, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | green, chosen, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | green, chosen, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | green, chosen, focus | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | blue, not chosen beside green, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, not chosen beside green, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, not chosen beside green, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, chosen, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | blue, chosen, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | blue, chosen, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | blue, chosen, focus | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | coral, not chosen beside blue, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, not chosen beside blue, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, not chosen beside blue, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, chosen, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | coral, chosen, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | coral, chosen, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | coral, chosen, focus | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | violet, not chosen beside coral, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, not chosen beside coral, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, not chosen beside coral, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, chosen, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | violet, chosen, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | violet, chosen, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | violet, chosen, focus | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | green, not chosen beside violet, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, not chosen beside violet, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, not chosen beside violet, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+== firefox
+Home's bar | light | green, chosen, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.02 to 1.75px
+Home's bar | light | green, chosen, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.02 to 1.75px
+Home's bar | light | green, chosen, focus | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.02 to 1.75px
+Home's bar | light | blue, not chosen beside green, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, not chosen beside green, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, not chosen beside green, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, chosen, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.02 to 1.75px
+Home's bar | light | blue, chosen, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.02 to 1.75px
+Home's bar | light | blue, chosen, focus | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.02 to 1.75px
+Home's bar | light | coral, not chosen beside blue, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, not chosen beside blue, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, not chosen beside blue, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, chosen, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.02 to 1.75px
+Home's bar | light | coral, chosen, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.02 to 1.75px
+Home's bar | light | coral, chosen, focus | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.02 to 1.75px
+Home's bar | light | violet, not chosen beside coral, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, not chosen beside coral, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, not chosen beside coral, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, chosen, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.02 to 1.75px
+Home's bar | light | violet, chosen, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.02 to 1.75px
+Home's bar | light | violet, chosen, focus | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.02 to 1.75px
+Home's bar | light | green, not chosen beside violet, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | green, not chosen beside violet, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | green, not chosen beside violet, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, chosen, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | green, chosen, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | green, chosen, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | green, chosen, focus | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, not chosen beside green, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.02 to 1.65px
+the popover | light | blue, not chosen beside green, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.02 to 1.65px
+the popover | light | blue, not chosen beside green, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.02 to 1.65px
+the popover | light | blue, chosen, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | blue, chosen, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | blue, chosen, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | blue, chosen, focus | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, not chosen beside blue, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.02 to 1.65px
+the popover | light | coral, not chosen beside blue, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.02 to 1.65px
+the popover | light | coral, not chosen beside blue, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.02 to 1.65px
+the popover | light | coral, chosen, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | coral, chosen, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | coral, chosen, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | coral, chosen, focus | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, not chosen beside coral, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.02 to 1.65px
+the popover | light | violet, not chosen beside coral, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.02 to 1.65px
+the popover | light | violet, not chosen beside coral, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.02 to 1.65px
+the popover | light | violet, chosen, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, chosen, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, chosen, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, chosen, focus | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, not chosen beside violet, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.02 to 1.65px
+the popover | light | green, not chosen beside violet, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.02 to 1.65px
+the popover | light | green, not chosen beside violet, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.02 to 1.65px
+Home's bar | dark | green, chosen, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.02 to 1.75px
+Home's bar | dark | green, chosen, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.02 to 1.75px
+Home's bar | dark | green, chosen, focus | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.02 to 1.75px
+Home's bar | dark | blue, not chosen beside green, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, not chosen beside green, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, not chosen beside green, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, chosen, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.02 to 1.75px
+Home's bar | dark | blue, chosen, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.02 to 1.75px
+Home's bar | dark | blue, chosen, focus | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.02 to 1.75px
+Home's bar | dark | coral, not chosen beside blue, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, not chosen beside blue, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, not chosen beside blue, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, chosen, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.02 to 1.75px
+Home's bar | dark | coral, chosen, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.02 to 1.75px
+Home's bar | dark | coral, chosen, focus | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.02 to 1.75px
+Home's bar | dark | violet, not chosen beside coral, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, not chosen beside coral, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, not chosen beside coral, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, chosen, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.02 to 1.75px
+Home's bar | dark | violet, chosen, focus | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.02 to 1.75px
+Home's bar | dark | green, not chosen beside violet, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+Home's bar | dark | green, not chosen beside violet, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+Home's bar | dark | green, not chosen beside violet, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, chosen, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | green, chosen, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | green, chosen, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | green, chosen, focus | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, not chosen beside green, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.02 to 1.65px
+the popover | dark | blue, not chosen beside green, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.02 to 1.65px
+the popover | dark | blue, not chosen beside green, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.02 to 1.65px
+the popover | dark | blue, chosen, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | blue, chosen, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | blue, chosen, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | blue, chosen, focus | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, not chosen beside blue, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.02 to 1.65px
+the popover | dark | coral, not chosen beside blue, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.02 to 1.65px
+the popover | dark | coral, not chosen beside blue, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.02 to 1.65px
+the popover | dark | coral, chosen, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | coral, chosen, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | coral, chosen, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | coral, chosen, focus | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, not chosen beside coral, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.02 to 1.65px
+the popover | dark | violet, not chosen beside coral, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.02 to 1.65px
+the popover | dark | violet, not chosen beside coral, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.02 to 1.65px
+the popover | dark | violet, chosen, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | violet, chosen, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | violet, chosen, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | violet, chosen, focus | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, not chosen beside violet, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.02 to 1.65px
+the popover | dark | green, not chosen beside violet, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.02 to 1.65px
+the popover | dark | green, not chosen beside violet, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.02 to 1.65px
+== webkit
+Home's bar | light | green, chosen, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | green, chosen, focus | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+Home's bar | light | blue, not chosen beside green, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, not chosen beside green, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, not chosen beside green, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+Home's bar | light | blue, chosen, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | blue, chosen, focus | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+Home's bar | light | coral, not chosen beside blue, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, not chosen beside blue, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, not chosen beside blue, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+Home's bar | light | coral, chosen, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | coral, chosen, focus | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, not chosen beside coral, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, not chosen beside coral, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, not chosen beside coral, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | violet, chosen, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | violet, chosen, focus | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+Home's bar | light | green, not chosen beside violet, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | green, not chosen beside violet, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | light | green, not chosen beside violet, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, chosen, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | green, chosen, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | green, chosen, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | green, chosen, focus | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.75px
+the popover | light | blue, not chosen beside green, rest | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, not chosen beside green, hover | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, not chosen beside green, pressed | rgb(117, 121, 108) beside rgb(232, 233, 222) | 3.64:1 | 1.10 to 1.70px
+the popover | light | blue, chosen, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | blue, chosen, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | blue, chosen, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | blue, chosen, focus | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.75px
+the popover | light | coral, not chosen beside blue, rest | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, not chosen beside blue, hover | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, not chosen beside blue, pressed | rgb(118, 118, 128) beside rgb(233, 231, 239) | 3.67:1 | 1.10 to 1.70px
+the popover | light | coral, chosen, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | coral, chosen, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | coral, chosen, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | coral, chosen, focus | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, not chosen beside coral, rest | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, not chosen beside coral, hover | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, not chosen beside coral, pressed | rgb(133, 115, 112) beside rgb(247, 228, 225) | 3.66:1 | 1.10 to 1.70px
+the popover | light | violet, chosen, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, chosen, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, chosen, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | violet, chosen, focus | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.75px
+the popover | light | green, not chosen beside violet, rest | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, not chosen beside violet, hover | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+the popover | light | green, not chosen beside violet, pressed | rgb(122, 117, 127) beside rgb(236, 230, 238) | 3.66:1 | 1.10 to 1.70px
+Home's bar | dark | green, chosen, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | green, chosen, focus | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+Home's bar | dark | blue, not chosen beside green, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, not chosen beside green, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, not chosen beside green, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+Home's bar | dark | blue, chosen, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | blue, chosen, focus | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+Home's bar | dark | coral, not chosen beside blue, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, not chosen beside blue, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, not chosen beside blue, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+Home's bar | dark | coral, chosen, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | coral, chosen, focus | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+Home's bar | dark | violet, not chosen beside coral, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, not chosen beside coral, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, not chosen beside coral, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+Home's bar | dark | violet, chosen, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | violet, chosen, focus | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+Home's bar | dark | green, not chosen beside violet, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+Home's bar | dark | green, not chosen beside violet, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+Home's bar | dark | green, not chosen beside violet, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, chosen, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | green, chosen, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | green, chosen, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | green, chosen, focus | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.75px
+the popover | dark | blue, not chosen beside green, rest | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, not chosen beside green, hover | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, not chosen beside green, pressed | rgb(143, 146, 133) beside rgb(40, 43, 36) | 4.53:1 | 1.10 to 1.70px
+the popover | dark | blue, chosen, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | blue, chosen, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | blue, chosen, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | blue, chosen, focus | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.75px
+the popover | dark | coral, not chosen beside blue, rest | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, not chosen beside blue, hover | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, not chosen beside blue, pressed | rgb(143, 144, 154) beside rgb(41, 42, 47) | 4.52:1 | 1.10 to 1.70px
+the popover | dark | coral, chosen, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | coral, chosen, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | coral, chosen, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | coral, chosen, focus | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.75px
+the popover | dark | violet, not chosen beside coral, rest | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, not chosen beside coral, hover | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, not chosen beside coral, pressed | rgb(160, 140, 137) beside rgb(50, 40, 38) | 4.50:1 | 1.10 to 1.70px
+the popover | dark | violet, chosen, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | violet, chosen, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | violet, chosen, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | violet, chosen, focus | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.75px
+the popover | dark | green, not chosen beside violet, rest | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, not chosen beside violet, hover | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px
+the popover | dark | green, not chosen beside violet, pressed | rgb(148, 143, 153) beside rgb(43, 41, 47) | 4.55:1 | 1.10 to 1.70px

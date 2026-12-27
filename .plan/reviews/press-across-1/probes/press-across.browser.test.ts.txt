@@ -1,0 +1,87 @@
+// Probe for the feature proof of #974: a press across the two buttons of a split button or an input chip in a list item's `actions`, in a page's
+// <label>, and on a split button that is disabled after an earlier press. Readings: ../checks/press-across.txt.
+// Run: copy to packages/material-x/tests/zz-fp-press-across.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-fp-press-across.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { centreOf, nextFrame } from './browser.ts';
+
+const SPLIT = '<mx-split-button id="s" secondarylabel="More">Go</mx-split-button>';
+const CHIP = '<mx-input-chip id="s" removelabel="Remove">Chip</mx-input-chip>';
+const WIDE = '<mx-input-chip id="s" removelabel="Remove" style="border-width: 14px; block-size: 80px">Chip</mx-input-chip>';
+const NATIVE = '<button id="one">one</button><button id="two">two</button>';
+type P = readonly [number, number];
+const native = (host: Element, sel: string) => host.shadowRoot!.querySelector(sel)!.shadowRoot!.querySelector('.host')!;
+function points(): { a: P; b: P } {
+  const s = document.querySelector('#s');
+  if (!s) return { a: centreOf(document.querySelector('#two')!), b: centreOf(document.querySelector('#one')!) };
+  if (s.localName === 'mx-split-button') return { a: centreOf(native(s, 'mx-icon-button')), b: centreOf(native(s, 'mx-button')) };
+  const r = s.shadowRoot!.querySelector('.primary')!.getBoundingClientRect();
+  return { a: centreOf(s.shadowRoot!.querySelector('.remove')!), b: [r.left + 16, r.top + r.height / 2] };
+}
+async function slide(a: P, b: P) {
+  await commands.pointerPress(...a);
+  await commands.pointerMove(...b, 4);
+  await commands.pointerRelease();
+  await nextFrame();
+}
+const out: string[] = [];
+const name = (t: EventTarget | null) => (t as Element).id || (t as Element).localName;
+function listen(ids: string[]) {
+  const ev: string[] = [];
+  for (const id of ids) {
+    const el = document.querySelector('#' + id);
+    for (const type of ['click', 'secondaryaction', 'remove']) el?.addEventListener(type, (e) => ev.push(id + ' hears ' + type + '@' + name(e.target) + (e.isTrusted ? '' : ' (script)')));
+  }
+  return ev;
+}
+it('probe', async () => {
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item'])
+    for (const [label, inner] of [['split', SPLIT], ['chip', CHIP], ['native', NATIVE], ['native in span', '<span id="w">' + NATIVE + '</span>'], ['split in span', '<span id="w">' + SPLIT + '</span>']] as const) {
+      location.hash = '';
+      const body = label.startsWith('native') && !label.includes('span') ? inner.replaceAll('<button', '<button slot="actions"') : inner.replace(/^<([\w-]+)/, '<$1 slot="actions"');
+      document.body.innerHTML = '<mx-list id="list" style="inline-size: 600px"><' + tag + ' id="item"' + (tag.includes('link') ? ' href="#went"' : '') + '>Item' + body + '</' + tag + '></mx-list>';
+      await nextFrame(); await nextFrame();
+      const { a, b } = points();
+      const ev = listen(['s', 'item', 'list']);
+      await slide(a, b);
+      out.push(tag + ' / ' + label + ': ' + (ev.join('; ') || 'nothing') + ' | hash=' + location.hash);
+    }
+  // A split button disabled by a fieldset, by its attribute, and not at all.
+  for (const how of ['nothing', 'fieldset', 'attribute'])
+    for (const first of ['none', 'trailing to outside', 'leading to outside', 'across'])
+      for (const second of ['leading to side', 'trailing to side', 'side to side', 'leading to gap', 'gap to gap']) {
+        document.body.innerHTML = '<fieldset id="f"><div id="p" style="padding: 20px; inline-size: 500px">' + SPLIT + '</div></fieldset>';
+        await nextFrame(); await nextFrame();
+        const { a, b } = points();
+        const side: P = [a[0] + 60, a[1]];
+        const gap: P = [(native(document.querySelector('#s')!, 'mx-button').getBoundingClientRect().right + native(document.querySelector('#s')!, 'mx-icon-button').getBoundingClientRect().left) / 2, a[1]];
+        const outside: P = [a[0], a[1] + 200];
+        if (first === 'trailing to outside') await slide(a, outside);
+        if (first === 'leading to outside') await slide(b, outside);
+        if (first === 'across') await slide(a, b);
+        if (how !== 'nothing') (document.querySelector(how === 'fieldset' ? '#f' : '#s') as HTMLElement).toggleAttribute('disabled', true);
+        await nextFrame();
+        const ev = listen(['s', 'p']);
+        await slide(second.startsWith('lead') ? b : second.startsWith('trail') ? a : second.startsWith('gap') ? gap : side, second.endsWith('gap') ? gap : second === 'side to side' ? [side[0] + 10, side[1]] : side);
+        out.push('disabled by ' + how + ', first ' + first + ', then ' + second + ': ' + (ev.join('; ') || 'nothing'));
+      }
+  // In a label, with nothing else and with an input.
+  for (const [label, inner] of [['split', SPLIT], ['chip', CHIP], ['native', '<span id="s0">' + NATIVE + '</span>'], ['chip and input', CHIP + '<input id="i">'], ['input and split', '<input id="i">' + SPLIT]] as const)
+    for (const dir of ['a to b', 'b to a']) {
+      document.body.innerHTML = '<div id="p"><label id="l">' + inner + '</label></div>';
+      await nextFrame(); await nextFrame();
+      const { a, b } = points();
+      const ev = listen(['s', 'one', 'two', 'i', 'l']);
+      await slide(...(dir === 'a to b' ? [a, b] as const : [b, a] as const));
+      out.push('label / ' + label + ' ' + dir + ': ' + (ev.join('; ') || 'nothing') + ' | focus=' + name(document.activeElement));
+    }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 200000);

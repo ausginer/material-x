@@ -1,0 +1,99 @@
+== The affected files at 71c53a2c7, Chromium, from packages/site (load average 21 to 25)
+vitest run -c vitest.config.ts descriptions output home roadmap spec-files spec-page spec-rendering components chrome fonts
+ RUN  v5.1.0 /workspaces/worktrees/p/packages/site
+ ❯ |rows| tests/rows/fonts.node.test.ts (41 tests | 1 failed) 101868ms
+   ❯ FN3: the text without an answer (12)
+     × should draw /components/'s text within 1 s with scripts disabled 1509ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/fonts.node.test.ts:466 > FN3: the text without an answer > should draw /components/'s text within 1 s with scripts disabled
+AssertionError: expected 1048 to be less than 1000
+ ❯ tests/rows/fonts.node.test.ts:479:45
+    477|             );
+    478|
+    479|           await expect.poll(readFirstPaint).toBeLessThan(1000);
+       |                                             ^
+    480|           // Firefox counts a paint as the first contentful one a litt…
+    481|           // before it draws the heading, whose font is held. A headin…
+ ❯ withPage tests/rows/fonts.node.test.ts:200:11
+ ❯ tests/rows/fonts.node.test.ts:467:7
+Caused by: Error: Matcher did not succeed in time.
+ ❯ tests/rows/fonts.node.test.ts:479:11
+ ❯ withPage tests/rows/fonts.node.test.ts:200:5
+ ❯ tests/rows/fonts.node.test.ts:467:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 536 passed (537)
+   Start at  14:51:49
+   Duration  808.34s (tests 97%, import 3%)
+error: recipe `test` failed on line 44 with exit code 1
+exit 1
+== fonts and descriptions again, the same head, from packages/site (load average 7 to 15)
+vitest run -c vitest.config.ts fonts descriptions
+ RUN  v5.1.0 /workspaces/worktrees/p/packages/site
+ Test Files  2 passed (2)
+      Tests  54 passed (54)
+   Start at  15:28:31
+   Duration  257.64s (tests 94%, import 6%)
+exit 0
+== descriptions from the repository's root, as CI runs it: MX_TEST_ENGINES=chromium,firefox,webkit vitest run --project 'rows/site*' packages/site/tests/rows/descriptions.node.test.ts
+       |                  ^
+    100|
+    101|   return new Map(
+ ❯ tests/rows/descriptions.node.test.ts:128:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ FAIL  |rows/site/webkit| tests/rows/descriptions.node.test.ts:127 > SD3: where a description comes from > should be the summary on each component’s page
+Error: ENOENT: no such file or directory, scandir '/workspaces/worktrees/p/src/components/content'
+ ❯ readContentEntries src/components/content.ts:99:18
+     97| ): Promise<ReadonlyMap<string, ContentFile>> {
+     98|   const root = resolve(process.cwd(), dir);
+     99|   const names = (await readdir(root)).filter((name) => name.endsWith('…
+       |                  ^
+    100|
+    101|   return new Map(
+ ❯ tests/rows/descriptions.node.test.ts:128:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  |rows/site| tests/rows/descriptions.node.test.ts:127 > SD3: where a description comes from > should be the summary on each component’s page
+Error: ENOENT: no such file or directory, scandir '/workspaces/worktrees/p/src/components/content'
+ ❯ readContentEntries src/components/content.ts:99:18
+     97| ): Promise<ReadonlyMap<string, ContentFile>> {
+     98|   const root = resolve(process.cwd(), dir);
+     99|   const names = (await readdir(root)).filter((name) => name.endsWith('…
+       |                  ^
+    100|
+    101|   return new Map(
+ ❯ tests/rows/descriptions.node.test.ts:128:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  3 failed (3)
+      Tests  3 failed | 36 passed (39)
+   Start at  15:33:41
+   Duration  159.35s (import 96%, tests 3%, transform 1%)
+exit 1
+== The merge with #1054 (d31ef73e2), astro.config.ts resolved with both integrations: descriptions, publish and output, Chromium
+vitest run -c vitest.config.ts descriptions publish output
+ RUN  v5.1.0 /workspaces/worktrees/p/packages/site
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  15:25:01
+   Duration  201.39s (tests 67%, import 31%, transform 2%)
+exit 0
+sitemap.xml: 112 addresses. Pages whose og:url isn't their address there, or whose og:image isn't https://ausginer.github.io/material-x/link-preview.png: 0
+
+== probes/descriptions-against-copy.mjs on the build of 71c53a2c7
+copy pages 79 { lead: 44, index: 34, title: 1 } differ 0
+page-texts rows 113 html files 113 differ 0
+description lengths 50 to 289, 112 pages
+
+== probes/pages-against-main.mjs: the source of 4e34f649e against 71c53a2c7, MX_SNAPSHOT=off
+files 256 256, only in one: none
+raw differing 112 (every page but 404.html), differing beside the title and the new meta elements 2:
+  spec/index.html: "Design 3's" is written "Design 3&#39;s" (the same text)
+  index.html: the order of the stylesheets. In two builds of each source, the same each time:
+    main: an inline style with the code card and chrome.styles.css, then /_astro/index.D-VOMxnL.css (home.styles.css)
+    head: an inline style with the code card, then /_astro/index.D-VOMxnL.css, then an inline style with chrome.styles.css
+Computed styles and boxes of Home's 506 elements and pseudo-elements in Chromium, at 360, 700, 1000 and 1280px, light and dark:
+  1 difference in each, the rotation of the loading indicator, which two builds of main also have
+
+== verify, run 51608316887 on 71c53a2c7: failure
+chromium, firefox and webkit: 1 failed test in each, the same one:
+  descriptions.node.test.ts > SD3 > should be the summary on each component's page
+  ENOENT: scandir '/home/runner/work/material-x/material-x/src/components/content'

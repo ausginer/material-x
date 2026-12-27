@@ -1,0 +1,144 @@
+Mutations of unit 4, run on 2026-12-22 in Chromium, each alone, on the unit's
+source before its commit. Each ran the files that its line names. Failing rows
+are listed, and a list ends after 1500 characters.
+
+m1 the release withdraws nothing
+  source: src/core/utils/useChildContext.ts
+  files: tests/core/utils/useChildContext.browser.test.ts tests/parent-child.browser.test.ts
+  Tests  19 failed | 36 passed (55)
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:156 > useChildContext > should withdraw every value that the parent gave, and no other, when the child leaves
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:168 > useChildContext > should withdraw the values of the first parent before the second gives its own
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:118 > a child that leaves its parent > should lose the selected state of a select it leaves
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:133 > a child that leaves its parent > should lose a sortable list's semantics when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:151 > a child that leaves its parent > should lose a navigation bar's layout when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:169 > a child that leaves its parent > should lose the tabs' variant, layout and panel when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:210 > a child that leaves its parent and what only that parent gave > should lose the active and the selected state of an open select
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:234 > a child that leaves its parent and what only that parent gave > should lose the tabs' tab when a panel's slot attribute unassigns it
+  F
+
+m2 an unchanged value is delivered again
+  source: src/core/utils/useChildContext.ts
+  files: tests/core/utils/useChildContext.browser.test.ts
+  Tests  1 failed | 10 passed (11)
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:101 > useChildContext > should not run a handler again for a value that did not change
+
+m3 a value goes to an element that the parent does not hold
+  source: src/core/utils/useChildren.ts
+  files: tests/core/utils/useChildContext.browser.test.ts
+  Tests  2 failed | 9 passed (11)
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:135 > useChildContext > should give nothing to an element that the parent does not hold
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:145 > useChildContext > should give nothing to a child that another parent holds since
+
+m4 a later child gets no shared values
+  source: src/core/utils/useChildren.ts
+  files: tests/core/utils/useChildContext.browser.test.ts tests/parent-child.browser.test.ts
+  Tests  16 failed | 39 passed (55)
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:113 > useChildContext > should give a child that joins later the values that all children have
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:168 > useChildContext > should withdraw the values of the first parent before the second gives its own
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:133 > a child that leaves its parent > should lose a sortable list's semantics when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:151 > a child that leaves its parent > should lose a navigation bar's layout when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:169 > a child that leaves its parent > should lose the tabs' variant, layout and panel when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:196 > a child that leaves its parent and what only that parent gave > should keep the checked state that a button group's value gave
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:255 > a child that leaves its parent and what only that parent gave > should lose the link tabs' variant, layout and tab stop
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:347 > a child moved into a parent that connects in the same task > should take the button group's values
+  FAIL  |browser (c
+
+m5 a released child still reports to its last parent
+  source: src/core/utils/useChildContext.ts
+  files: tests/core/utils/useChildContext.browser.test.ts
+  Tests  1 failed | 10 passed (11)
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:184 > useChildContext > should report a change to the parent that holds the child, and to no other
+
+m6 another parent's join doesn't withdraw
+  source: src/core/utils/useChildren.ts
+  files: tests/core/utils/useChildContext.browser.test.ts tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts
+  Tests  9 failed | 56 passed (65)
+  FAIL  |browser (chromium)| tests/core/utils/useChildContext.browser.test.ts:168 > useChildContext > should withdraw the values of the first parent before the second gives its own
+  FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:437 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the button groups and their members
+  FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:437 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the link tabs and their tabs
+  FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:437 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the navigation bar and its items
+  FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:437 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the tabs and their tabs
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:490 > a child moved to a parent of another kind in the same task > should go from a connected group to a standard group with the values of the second alone
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:490 > a child moved to a parent of another kind
+
+m7 a member that leaves settles by its spring
+  source: src/button/useGroupMember.ts
+  files: tests/button-group/button-group.browser.test.ts
+  Tests  1 failed | 41 passed (42)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:689 > the neighbours of a pressed member of mx-button-group > should be at rest at once when one leaves the group
+
+m8 the group ignores a member's report
+  source: src/button-group/button-group.ts
+  files: tests/button-group/button-group.browser.test.ts
+  Tests  3 failed | 39 passed (42)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:191 > mx-button-group with whitespace between its buttons > should narrow the neighbours of the pressed button
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:689 > the neighbours of a pressed member of mx-button-group > should be at rest at once when one leaves the group
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:724 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+
+m9 a returning item doesn't get its drag state again
+  source: src/list/useSortable.ts
+  files: tests/list/sortable-list.browser.test.ts
+  Tests  1 failed | 238 passed (239)
+  FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:2715 > an item that leaves mx-sortable-list while its drag waits for the commit > should have no drag state out of the list, and have it again after its return
+
+m10 an item keeps its drag state on leaving
+  source: src/list/ListItemCore.ts
+  files: tests/list/sortable-list.browser.test.ts
+  Tests  3 failed | 236 passed (239)
+  FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:2553 > mx-sortable-list announcement > should announce nothing when the consumer removes the item
+  FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:2715 > an item that leaves mx-sortable-list while its drag waits for the commit > should have no drag state out of the list, and have it again after its return
+  FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:2734 > an item that leaves mx-sortable-list while its drag waits for the commit > should have no drag state in another list
+
+m11 a button keeps its tab stop value on leaving
+  source: src/button/useGroupMember.ts
+  files: tests/parent-child.browser.test.ts
+  Tests  4 failed | 40 passed (44)
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:301 > a button that leaves mx-docked-toolbar > should have its own tab stop back when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:301 > a button that leaves mx-floating-toolbar > should have its own tab stop back when its slot attribute unassigns it
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:490 > a child moved to a parent of another kind in the same task > should go from a connected group to a standard group with the values of the second alone
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:490 > a child moved to a parent of another kind in the same task > should go from a toolbar to a standard group with the values of the second alone
+
+m12 a chip keeps its tab stop value on leaving
+  source: src/chip/ChipCore.ts
+  files: tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts
+  Tests  1 failed | 53 passed (54)
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:281 > a child that leaves its parent and what only that parent gave > should have the tab stops of mx-filter-chip's own buttons back
+
+m13 a panel keeps its tab on leaving
+  source: src/tabs/tab-panel.ts
+  files: tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts
+  Tests  2 failed | 52 passed (54)
+  FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:437 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the tabs and their panels
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:234 > a child that leaves its parent and what only that parent gave > should lose the tabs' tab when a panel's slot attribute unassigns it
+
+m14 the connected group takes every button
+  source: src/button-group/connected-button-group.ts
+  files: tests/button-group/button-group.browser.test.ts tests/parent-child.browser.test.ts
+  Tests  86 passed (86)
+  It survived, so the row below was added. With it, the button group's file:
+  Tests  1 failed | 42 passed (43)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:651 > mx-connected-button-group with a button that takes no value > should leave that button out of its keys and its tab stop
+
+m15 the group's value ends when a member leaves
+  source: src/button/useGroupMember.ts
+  files: tests/parent-child.browser.test.ts
+  Tests  1 failed | 43 passed (44)
+  FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:196 > a child that leaves its parent and what only that parent gave > should keep the checked state that a button group's value gave
+
+After the feature proof, on the source of 54203f358 with the rows added, each
+with tests/button-group/button-group.browser.test.ts. Unmutated: 45 passed.
+
+m16 pressedBefore outlives the membership (the proof's x5)
+  source: src/button/useGroupMember.ts
+  Tests  1 failed | 44 passed (45)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:713 > the neighbours of a pressed member of mx-button-group > should be at rest at once when the one after it leaves the group
+
+m17 pressedAfter outlives the membership
+  source: src/button/useGroupMember.ts
+  Tests  1 failed | 44 passed (45)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:713 > the neighbours of a pressed member of mx-button-group > should be at rest at once when the one before it leaves the group
+
+m18 a press from before the join is not told (the proof's x6)
+  source: src/button-group/button-group.ts
+  Tests  1 failed | 44 passed (45)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:726 > the neighbours of a pressed member of mx-button-group > should be narrowed when it joins the group while it is pressed

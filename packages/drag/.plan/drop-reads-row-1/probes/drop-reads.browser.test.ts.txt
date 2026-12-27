@@ -1,0 +1,67 @@
+// To run: copy to `packages/drag/tests/drop-reads.browser.test.ts`, with the
+// configuration beside it as `packages/drag/drop-reads.vitest.config.ts`, and from
+// `packages/drag`: MX_TEST_ENGINES=webkit aube exec -- vitest run
+// -c drop-reads.vitest.config.ts --silent=false --project 'shipped*'
+// tests/drop-reads.browser.test.ts
+import { it } from 'vitest';
+import { basicSortable, commands, engine, frames, makeList, press, log } from './support/harness.ts';
+
+type Mode = 'row' | 'oneMove' | 'frameBetween';
+const label = (e: Element): string => e.hasAttribute('data-drag-placeholder') ? 'PH' : e.id || e.tagName;
+
+async function drop(count: number, mode: Mode) {
+  const list = makeList(count);
+  const controller = basicSortable(list);
+  const start = await press('#r0');
+  await commands.pointerMove(start.x, start.y + 20, 2);
+  await frames();
+  const trace: string[] = [];
+  let on = true;
+  const original = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function (this: Element) {
+    trace.push('read ' + label(this));
+    return original.call(this);
+  };
+  const tick = (): void => { if (on) { trace.push('frame'); requestAnimationFrame(tick); } };
+  requestAnimationFrame(tick);
+  const onMove = (e: PointerEvent): void => { trace.push('move ' + e.clientY); };
+  const onUp = (): void => { trace.push('UP'); };
+  const onScroll = (): void => { trace.push('SCROLL'); };
+  addEventListener('pointermove', onMove, true);
+  addEventListener('pointerup', onUp, true);
+  addEventListener('scroll', onScroll, true);
+  if (mode === 'row') {
+    await commands.pointerMove(start.x, start.y + 50, 3);
+    await frames();
+  } else if (mode === 'oneMove') {
+    await commands.pointerMove(start.x, start.y + 50);
+    await frames();
+  } else {
+    await commands.pointerMove(start.x, start.y + 30);
+    await frames();
+    await commands.pointerMove(start.x, start.y + 50);
+    await frames();
+  }
+  const mark = trace.length;
+  await commands.pointerUp();
+  await frames();
+  on = false;
+  removeEventListener('pointermove', onMove, true);
+  removeEventListener('pointerup', onUp, true);
+  removeEventListener('scroll', onScroll, true);
+  Element.prototype.getBoundingClientRect = original;
+  await controller.requestDestroy();
+  list.remove();
+  const after = trace.slice(mark);
+  return { reads: after.filter((t) => t.startsWith('read')).map((t) => t.slice(5)), before: trace.slice(0, mark).join(' | '), after: after.join(' | ') };
+}
+
+for (const mode of ['row', 'oneMove', 'frameBetween'] as const) {
+  it('probe ' + mode, { timeout: 300_000, retry: 0 }, async () => {
+    for (let i = 0; i < 25; i += 1) {
+      const few = await drop(20, mode);
+      const many = await drop(400, mode);
+      console.log('PROBE ' + JSON.stringify({ engine, mode, few, many, end: log.at(-1) }));
+    }
+  });
+}

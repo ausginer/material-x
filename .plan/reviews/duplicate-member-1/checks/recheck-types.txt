@@ -1,0 +1,132 @@
+tsrs with vite-traits-plugin's configuration, noImplicitOverride and isolatedDeclarations off, at f90bc34fb.
+A case that no error names is accepted.
+
+## r1_method_simple_declare
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {declare static make: string;}
+
+## r2_method_simple_novalue
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {static make: string;}
+
+## r3_pair_simple_declare
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static get make(): string { return 'a'; } static set make(_v: string) {}}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {declare static make: string;}
+
+## r4_pair_simple_novalue
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static get make(): string { return 'a'; } static set make(_v: string) {}}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {static make: string;}
+
+## r5_method_simple_none
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+export const x: string = Foo.make;
+
+## r6_pair_simple_none
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static get make(): string { return 'a'; } static set make(_v: string) {}}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {}
+export const x: string = Foo.make;
+
+## r7_method_simple_bodiless
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {static make?(): string;}
+
+## r8_pair_simple_declare_literal
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {static get make(): string { return 'a'; } static set make(_v: string) {}}
+@trait
+class T1 extends Bound {static make: string = 'b';}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export class Foo extends FooBase {declare static make: 'b';}
+
+## r9_abstract_accessor_over_pair
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {get label(): string { return 'a'; } set label(_v: string) {}}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export abstract class Foo extends FooBase {abstract accessor label: string;}
+
+## r10_abstract_accessor_over_trimmed_pair
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; } get label(): string { return 'a'; } set label(_v: string) {}}
+@trait
+class T1 extends Bound {describe(): string { return 'b'; }}
+const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+export abstract class Foo extends FooBase {abstract accessor label: string;}
+
+useDefineForClassFields true, every case:
+recheck-types/r7_method_simple_bodiless.ts(9,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<MergeStatics<{}, OwnStatics<typeof T0>>, OwnStatics<typeof T1>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<MergeStatics<{}, OwnStatics<typeof T0>>, OwnStatics<typeof T1>>'.
+    Types of property 'make' are incompatible.
+      Type '(() => string) | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+[exit 2]
+useDefineForClassFields true, without r7:
+accepted
+
+useDefineForClassFields false, every case:
+recheck-types/r7_method_simple_bodiless.ts(9,14): error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<MergeStatics<{}, OwnStatics<typeof T0>>, OwnStatics<typeof T1>>'.
+  Type 'typeof Foo' is not assignable to type 'MergeStatics<MergeStatics<{}, OwnStatics<typeof T0>>, OwnStatics<typeof T1>>'.
+    Types of property 'make' are incompatible.
+      Type '(() => string) | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+[exit 2]
+useDefineForClassFields false, without r7:
+accepted

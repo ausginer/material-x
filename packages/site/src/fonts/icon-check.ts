@@ -1,8 +1,9 @@
 /**
- * The Astro integration that fails the build when its pages name an icon that
- * the committed icon font doesn't hold (`repo:RD-183` property 3). It reads
- * the pages and style sheets that Astro wrote, before the snapshot, and the
- * style sheets that the build wrote into its scripts.
+ * The Astro integration that fails the build when its pages or the roadmap's
+ * entries, shown or not, name an icon that the committed icon font doesn't hold
+ * (`repo:RD-183` property 3). It reads the pages and style sheets that Astro
+ * wrote, before the snapshot, the style sheets that the build wrote into its
+ * scripts, and `roadmap.json`.
  *
  * `SITE_ICON_PAGE` names an `.astro` file that the build adds at `/icon-page/`,
  * so a row can build the site with a page of its own. `SITE_ICON_READING`

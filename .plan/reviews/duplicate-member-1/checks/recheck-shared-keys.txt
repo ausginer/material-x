@@ -1,0 +1,239 @@
+probes/shared-keys.ts.txt at the repair: main is c0c661a77, branch is f90bc34fb. Node, 2026-12-23.
+
+## own method over trait
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## two traits method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+## two traits static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"fn:b"} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"fn:b"} W:traits T0 and T1 both supply make; T1's wins
+  vite     same   {"make":"fn:b"} W:traits T0 and T1 both supply make; T1's wins
+## two traits pair
+  rolldown same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+  tsdown   same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+  vite     same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+## own OPTIONAL bodiless method over trait method
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## own OPTIONAL bodiless method over optional trait method
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## own bodiless STATIC optional over static method
+  rolldown same   {"make":"fn:a"}
+  tsdown   same   {"make":"fn:a"}
+  vite     same   {"make":"fn:a"}
+## own overloads+impl over trait
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## own declare field over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"fn:a"}
+## own declare field over trait pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"\"a\""}
+## own declare field over two traits method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"fn:b"}
+## own abstract method over trait
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## own abstract field over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"fn:a"}
+## own uninitialized field over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"undefined"}
+## own accessor over trait pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  vite     same   FAIL Unexpected identifier 'label'
+## own accessor over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL Unexpected identifier 'describe'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL Unexpected identifier 'describe'
+  vite     same   FAIL Unexpected identifier 'describe'
+## own getter over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## own static method over trait simple static
+  rolldown same   {"make":"fn:own"}
+  tsdown   same   {"make":"fn:own"}
+  vite     same   {"make":"fn:own"}
+## own simple static over trait static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"own\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"own\""}
+  vite     same   {"make":"\"own\""}
+## own declare static over trait simple static
+  rolldown same   {}
+  tsdown   same   {}
+  vite     same   {}
+## own declare static over trait static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"fn:a"}
+## own static uninitialized over trait simple static
+  rolldown same   {"make":"undefined"}
+  tsdown   same   {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## array static then static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"[\"a\"]"}
+## static method then array static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"[\"b\"]"}
+## array static, own static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"[\"a\"]"}
+## simple, method, simple
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"c\""} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"c\""} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  vite     main   {"make":"\"c\""} W:traits T0 and T2 both supply make; T2's wins
+            branch {"make":"\"c\""} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+## method, simple, method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"fn:c"} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"fn:c"} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  vite     main   {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins|traits T0 and T2 both supply make; T2's wins
+            branch {"make":"fn:c"} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+## simple static then static pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  vite     main   {"make":"\"a\""}
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+## static pair then simple static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  vite     same   {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+## static pair, simple, own static getter
+  rolldown main   FAIL [plugin trait-flattener] gen/w/foo.ts:8:6 RolldownError: trait-flattener (class-accessor-half): the component declares one half of make, which trait T0 supplies
+            branch {"make":"\"own\""}
+  tsdown   main   FAIL [plugin trait-flattener] gen/w/foo.ts:8:6 RolldownError: trait-flattener (class-accessor-half): the component declares one half of make, which trait T0 supplies
+            branch {"make":"\"own\""}
+  vite     main   FAIL [plugin trait-flattener] gen/w/foo.ts:8:6 RolldownError: trait-flattener (class-accessor-half): the component declares one half of make, which trait T0 supplies
+            branch {"make":"\"own\""}
+## getter then method then own getter
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## method then getter
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+## instance and static of one key
+  rolldown same   {"describe":"fn:x","make":"fn:b"}
+  tsdown   same   {"describe":"fn:x","make":"fn:b"}
+  vite     same   {"describe":"fn:x","make":"fn:b"}
+## quoted key
+  rolldown main   FAIL [PARSE_ERROR] Identifier `'describe'` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `'describe'` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## computed own literal key
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## computed own const key
+  rolldown same   {"describe":"fn:own"}
+  tsdown   same   {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## loser reads a global the module binds
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## loser calls private, winner other
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own","label":"\"a\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own","label":"\"a\""}
+  vite     same   {"describe":"fn:own","label":"\"a\""}
+## sibling of the trait calls the overridden method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own","label":"\"own\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own","label":"\"own\""}
+  vite     same   {"describe":"fn:own","label":"\"own\""}
+## loser super-chain: subclass
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b-sub"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b-sub"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b-sub"} W:traits T0 and T1 both supply describe; T1's wins
+## expression class field arrow own
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## useDefineForClassFields false, target es2020, own uninitialized field over trait method
+  rolldown main FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  rolldown branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     main {"describe":"fn:a"}
+  vite     branch {"describe":"fn:a"}

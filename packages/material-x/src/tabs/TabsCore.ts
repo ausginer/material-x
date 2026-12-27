@@ -3,12 +3,11 @@ import {
   type RovingTabStopUpdate,
   useRovingTabindex,
 } from '@ydinjs/core/controllers/useRovingTabindex.js';
-import { internals, type ControlledElement } from '@ydinjs/core/element.js';
-import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { useChildren } from '../core/utils/useChildren.ts';
+import type { ControlledElement } from '@ydinjs/core/element.js';
+import { type Children, useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import barStyles from './styles/bar/main.css.ts' with { type: 'css' };
-import { SCROLLABLE_STATE, SECONDARY_STATE, type TabPart } from './utils.ts';
+import type { TabActions, TabContext, TabValues } from './utils.ts';
 
 /** An item of a tabs container: an `mx-tab` or an `mx-link-tab`. */
 export type TabItem = ControlledElement & Readonly<{ selected: boolean }>;
@@ -27,47 +26,57 @@ export function useTabsCore(
 
 /** What a container does when its items or their selection change. */
 export type TabsCallbacks = Readonly<{
-  /** Runs after each read of the items, and each change of a selection. */
+  /**
+   * Runs after each read of the items, and each time an item reports a change
+   * of its `selected` or its `hidden`.
+   */
   update?: (items: readonly TabItem[]) => void;
 }>;
 
 /**
  * What a tabs container does with `bar` and `slot`, the default slot that the
- * bar holds: it joins its items, the elements assigned to `slot` that `parts`
- * holds, gives each its variant and layout as custom states, and makes them
+ * bar holds: it joins its items, the elements assigned to `slot` that `context`
+ * holds, gives each its variant and layout, and makes them
  * one tab stop, the selected item while focus is outside them. When the page
  * selects an item, the item's indicator moves from the place of the item that
  * was selected before it, and a scrollable bar brings the item into view.
  *
- * @returns The container's items, in the slot's order.
+ * @returns The container's items.
  */
 export function useTabsBehavior(
   host: ControlledElement,
   bar: HTMLElement,
   slot: HTMLSlotElement,
-  parts: WeakMap<Element, TabPart>,
+  context: TabContext,
   { update }: TabsCallbacks = {},
-): () => readonly TabItem[] {
-  let items: readonly TabItem[] = [];
-  let secondary = false;
+): Children<TabValues, TabActions, TabItem> {
   let scrollable = false;
   // The item whose indicator was drawn last, while it is an item: the place
   // that the next selected item's indicator moves from.
   let shown: TabItem | undefined;
+  // The items that were selected when the container last looked at them. An item
+  // reports its `hidden` too, and only this tells that from a new selection.
+  const selected = new WeakSet<TabItem>();
 
-  const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(host, {
-    slot: '.bar > slot',
-    isItem: (element): element is TabItem => parts.has(element),
-    getCurrent: (current) => current.find((item) => item.selected),
-    getAxis: () => 'horizontal',
-    // The controller reads the slot apart from the container, so an item may
-    // not be joined yet, or be held by another container since.
-    applyTabStop(item, isTabStop) {
-      if (items.includes(item)) {
-        parts.get(item)!.setTabStop(isTabStop);
-      }
+  const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(
+    host,
+    () => items.get(),
+    {
+      getCurrent: (current) => current.find((item) => item.selected),
+      getAxis: () => 'horizontal',
+      applyTabStop(item, tabStop) {
+        items.giveTo(item, { tabStop });
+      },
     },
-  });
+  );
+
+  const look = (item: TabItem) => {
+    if (item.selected) {
+      selected.add(item);
+    } else {
+      selected.delete(item);
+    }
+  };
 
   // Scrolls the bar along its inline axis, and nothing else, until the item
   // is wholly in view. Chromium and WebKit round a scroll position to whole
@@ -79,7 +88,7 @@ export function useTabsBehavior(
     }
 
     const view = bar.getBoundingClientRect();
-    const { left, right } = parts.get(item)!.getBox();
+    const { left, right } = items.actionsOf(item).getBox();
 
     if (left < view.left) {
       bar.scrollLeft += Math.floor(left - view.left);
@@ -90,66 +99,52 @@ export function useTabsBehavior(
     }
   };
 
-  const onSelectedChange = (item: TabItem) => {
-    if (item.selected) {
+  const change = (item: TabItem) => {
+    if (item.selected && !selected.has(item)) {
       if (shown && shown !== item) {
-        parts.get(item)!.moveIndicatorFrom(parts.get(shown)!.getIndicatorBox());
+        items
+          .actionsOf(item)
+          .moveIndicatorFrom(items.actionsOf(shown).getIndicatorBox());
       }
 
       shown = item;
       reveal(item);
     }
 
+    look(item);
     updateTabStop();
-    update?.(items);
+    update?.(items.get());
   };
 
-  const getItems = useChildren<TabPart, TabItem>(host, slot, parts, {
-    join(item, part) {
-      const innards = internals(item);
-      toggleState(innards, SECONDARY_STATE, secondary);
-      toggleState(innards, SCROLLABLE_STATE, scrollable);
-      part.onSelectedChange = () => {
-        onSelectedChange(item);
-      };
-    },
-    leave(item, part) {
-      const innards = internals(item);
-      toggleState(innards, SECONDARY_STATE, false);
-      toggleState(innards, SCROLLABLE_STATE, false);
-      part.onSelectedChange = undefined;
-      part.setPanel?.(null);
-      // A tab outside a container is in the tab order.
-      part.setTabStop(true);
-    },
-    update(current) {
-      items = current;
+  const items = useChildren<TabValues, TabActions, TabItem>(
+    host,
+    slot,
+    context,
+    {
+      change,
+      append: look,
+      update(current) {
+        current.forEach(look);
 
-      if (!shown || !items.includes(shown)) {
-        shown = items.find((item) => item.selected);
-      }
+        if (!shown || !current.includes(shown)) {
+          shown = current.find((item) => item.selected);
+        }
 
-      updateTabStop();
-      update?.(items);
+        updateTabStop();
+        update?.(current);
+      },
     },
-  });
-
-  const setState = (state: string, value: boolean) => {
-    for (const item of getItems()) {
-      toggleState(internals(item), state, value);
-    }
-  };
+  );
 
   useAttributes(host, {
     variant(_, value) {
-      secondary = value === 'secondary';
-      setState(SECONDARY_STATE, secondary);
+      items.give({ secondary: value === 'secondary' });
     },
     layout(_, value) {
       scrollable = value === 'scrollable';
-      setState(SCROLLABLE_STATE, scrollable);
+      items.give({ scrollable });
     },
   });
 
-  return getItems;
+  return items;
 }

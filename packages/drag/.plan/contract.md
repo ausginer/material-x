@@ -85,6 +85,7 @@ type Drag<Operation> = Readonly<{
   y: number;
   originX: number;
   originY: number; // Viewport.
+  timeStamp: number; // Of the event that last wrote `x` and `y`, or of a command's key.
   signal: AbortSignal; // Aborts when the operation releases its presentation.
   outcome?: Outcome<unknown> | null; // Written at release, before `signal` aborts. `null`: destruction released this operation.
   use(dispose: (this: void) => void): void; // Each call is its own registration.
@@ -140,7 +141,7 @@ interface Landing {
 
 **Type requirement:** `Drag`, `Behavior`, `BehaviorOperation` and `Admission` name no lift member, and `draggable` has one signature. Declaration tests assert that a `Drag` has no `lift`, `visual`, `translate` or `state`, that an admission has no `visual` or `box`, and that a behavior has no `start`, `move`, `drop`, `settle` or `end`. The mechanism is the implementer's.
 
-**The behavior and its operation.** The kernel builds a `Drag` when the operation opens, and writes only its `x` and `y` afterwards. It carries the admission's `state` to `activate` and never reads or writes it. It keeps the operation `activate` returns until the operation ends, and reads only its hooks. A step receives that operation. No kernel module names the lift, the landing or a behavior's resources (`DRD-27`, `DRD-30`). Each resource of an operation is released by a `use` disposer registered when it is acquired, by `activate` or by the operation, so a declined or failed activation is restored at release.
+**The behavior and its operation.** The kernel builds a `Drag` when the operation opens, and until release writes only its `x`, `y` and `timeStamp` afterwards, together. `timeStamp` is the `timeStamp` of the event that last wrote `x` and `y`: the press, then each pointer sample, then the release. For a command it is the key's. The sample that activates reaches `start`, and each later sample `move` (`DRD-83`). It carries the admission's `state` to `activate` and never reads or writes it. It keeps the operation `activate` returns until the operation ends, and reads only its hooks. A step receives that operation. No kernel module names the lift, the landing or a behavior's resources (`DRD-27`, `DRD-30`). Each resource of an operation is released by a `use` disposer registered when it is acquired, by `activate` or by the operation, so a declined or failed activation is restored at release.
 
 **Composing the lift.** A behavior that lifts creates one `Lifter` with its controller, and passes `() => lifter.cancelLanding()` to the controller's `use`. In `activate` it calls `acquire` before any other `drag.use`, and the operation it returns keeps the `Lift`. `acquire` registers the lift's release with `drag.use` before it writes anything. So the release runs after every disposer that the behavior adds later, and it also restores a failed acquisition. `land` from the operation's `settle` names the landing with a `Landing`, and the lift calls its `start` right after its release. Without `land`, nothing lands, and a lift composed without a landing carries no animation code. The next `acquire` cancels a running landing after it has measured, and so does `cancelLanding`.
 
@@ -318,7 +319,7 @@ Every coordinate conversion in this package and its examples uses `@ydinjs/box-q
 
 #### DRI-17 — Hot path
 
-The kernel allocates nothing per pointer sample. The lift's `translate` allocates only the CSS string it writes. A sample reads no layout. The spatial search is coalesced to a frame. No consumer callback runs per sample unless a behavior makes one. `sortable` measures a landing target only when a landing is composed. It measures rows for a command's drop and for a return only when a displacement is composed: before and after the placeholder's write, the rows that the write crosses with `y()`, and every row with `xy()`. A composition without one reads, copies and measures nothing for it. **A capability** called on a sample reads no layout and allocates nothing, and coalesces any spatial search to a frame.
+The kernel allocates nothing per pointer sample. **An allocation here is an object, an array, a function or a string that the code creates.** The numbers that the kernel reads from the sample's event, its coordinates and its `timeStamp`, aren't counted, whatever memory an engine takes for them, and the kernel keeps no event. The lift's `translate` allocates only the CSS string it writes. A sample reads no layout. The spatial search is coalesced to a frame. No consumer callback runs per sample unless a behavior makes one. `sortable` measures a landing target only when a landing is composed. It measures rows for a command's drop and for a return only when a displacement is composed: before and after the placeholder's write, the rows that the write crosses with `y()`, and every row with `xy()`. A composition without one reads, copies and measures nothing for it. **A capability** called on a sample reads no layout and allocates nothing, and coalesces any spatial search to a frame.
 
 #### DRI-18 — Custom behaviors get the same guarantees
 
@@ -367,6 +368,8 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
+| 2026-12-23 | `DRI-17` | **Added:** what an allocation is, that the numbers read from a sample's event aren't counted, and that the kernel keeps no event. It said only that the kernel allocates nothing per pointer sample, which was already false for a coordinate with a fraction. `DRD-83`, amended the same day |
+| 2026-12-23 | Public surface | **Added:** `Drag.timeStamp`, the `timeStamp` of the event that last wrote `x` and `y`, and which hook a pointer sample reaches. A `Drag` carried no time, and the contract said nothing of the hook. `DRD-83` |
 | 2026-12-09 | Public surface, `DRI-9`, `DRI-10` | **Changed:** a `Drag` disposer takes no argument. **Added:** `drag.outcome`, written at release before `drag.signal` aborts: the outcome, or `null` if destruction released the operation. A disposer used to receive that value as its argument. `DRD-79`, `DRO-23` |
 | 2026-12-09 | Public surface | **Changed:** the step and the disposer that `requestStep` and `use` take, on the controller and on a `Drag`, declare `this: void`, so a function that declares another `this` fails typecheck. They declared no `this` parameter after the row of 2026-12-08, and `this: undefined` before it. `DRD-77` property 1 |
 | 2026-12-08 | Public surface, `DRI-8`, `DRI-9`, `DRI-10` | **Changed:** `requestStep` and `use`, on the controller and on a `Drag`, take a function and nothing else, and call it with no receiver. A step coalesces with the same function. The composition passes `() => lifter.cancelLanding()` to the controller's `use`. They used to take an optional receiver, coalesce a step by step and receiver, and call each disposer on its receiver, and `cancelLanding` was passed with the lifter as its receiver. `DRD-77`, `DRO-22` |

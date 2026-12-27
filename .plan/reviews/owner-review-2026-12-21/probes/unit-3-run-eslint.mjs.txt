@@ -1,0 +1,17 @@
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const [cwd, mode, ...files] = process.argv.slice(2);
+process.chdir(cwd);
+const req = createRequire(cwd + '/eslint.config.ts');
+const { ESLint } = req('eslint');
+const eslint = new ESLint({ cwd, overrideConfigFile: 'eslint.config.ts', flags: ['unstable_native_nodejs_ts_config'] });
+if (mode === 'lint') {
+  const out = [];
+  for (const r of await eslint.lintFiles(files)) for (const m of r.messages) if (m.ruleId === 'no-restricted-syntax' || m.fatal) out.push({ file: r.filePath, line: m.line, column: m.column, endLine: m.endLine, endColumn: m.endColumn, message: m.message, fatal: m.fatal });
+  console.log(JSON.stringify(out));
+} else {
+  const list = JSON.parse((await import('node:fs')).readFileSync(files[0], 'utf8'));
+  const out = {};
+  for (const f of list) { if (await eslint.isPathIgnored(f)) continue; const c = await eslint.calculateConfigForFile(f); if (!c) continue; const r = c.rules?.['no-restricted-syntax']; out[f] = !r || r[0] === 0 ? [] : r.slice(1).map((o) => typeof o === 'string' ? o : o.selector.includes('SEmptyBody') ? 'bind' : o.selector.includes('createElement') ? 'add' : o.selector.includes('innerHTML') ? 'html' : o.selector); }
+  console.log(JSON.stringify(out));
+}

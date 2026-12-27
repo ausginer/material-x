@@ -46,7 +46,7 @@ const TEXT_OBSERVER_OPTIONS: MutationObserverInit = {
  * text. A small badge announces nothing without `label`: Material's
  * announcement for it is "New notification", in the page's language.
  *
- * The default colours keep a 3:1 contrast with their surroundings, as Material
+ * The default colors keep a 3:1 contrast with their surroundings, as Material
  * asks of a badge. A page that changes them keeps that contrast.
  *
  * @tag mx-badge
@@ -76,6 +76,7 @@ export default class Badge extends BadgeConstructor {
     const updateVariant = () => {
       toggleState(innards, 'large', this.textContent.trim() !== '');
     };
+    // oxlint-disable-next-line ydin/no-mutation-observer -- a text that changes in place dispatches no `slotchange`
     useMutationObserver(this, updateVariant, TEXT_OBSERVER_OPTIONS);
     // The observer runs only while the badge is connected, and an element that
     // upgrades after its markup already has its text.

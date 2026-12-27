@@ -1,0 +1,121 @@
+# The reviewer's readings for the recheck of RD-234 at 6cf5f6d39, 2026-12-24, in slot n. Playwright's Chromium, Firefox and WebKit, one at a time.
+# Probe: ../probes/recheck.browser.test.ts.txt. Partial: the container was restarted before the mutations ended.
+# Each line: the item, or "outside" for the same element outside a list | the case | with ListInteractiveItemCore.ts of 46a493889 ==> of 83cd254fd ==> of 6cf5f6d39.
+# Each reading: the focus after the press ; what the next Enter clicks ; for a case where the item had the focus, the focus events with their related target.
+# "item" is mx-list-button-item. mx-list-link-item gave the same lines in each engine. One reading for a line means that the engines agree.
+# A text field, "field", has the focus before each press unless the case says otherwise. "item>host" is the item's native element, "mx-test-body" is no element.
+
+#### a mouse, the three engines
+item | mx-icon-button in a disabled mx-button-group | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | the same, the group is the element in actions | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-button in a disabled mx-button-group | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-switch-icon-button in a disabled mx-connected-button-group | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-link-icon-button in a disabled mx-button-group | chromium mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-icon-button, itself disabled, in a disabled mx-button-group | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | mx-icon-button in an enabled mx-button-group | a>host ; Enter: a ==> a>host ; Enter: a ==> a>host ; Enter: a
+item | mx-icon-button in a disabled fieldset | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | mx-fab in a disabled fieldset | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | mx-input-chip in a disabled fieldset | a>primary ; Enter: a ==> a>primary ; Enter: a ==> a>primary ; Enter: a
+item | disabled mx-link-button | chromium mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | disabled mx-link-icon-button | chromium mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click || firefox item>host ; Enter: item ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click || webkit mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | disabled mx-switch-button | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-assist-chip | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-filter-chip in an mx-chip-set | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-fab | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-radio | item>host ; Enter: item ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | disabled mx-multiline-text-field | chromium mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled button in a link with a disabled attribute | w ; Enter: w ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled button in a disabled fieldset with a tabindex | chromium w ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click || firefox item>host ; Enter: item ==> field ; Enter: no click ==> field ; Enter: no click || webkit w ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled button in a focusable span with tabindex=-1 | w ; Enter: no click ==> field ; Enter: no click ==> w ; Enter: no click
+item | disabled button in an enabled mx-tooltip in a focusable span | w ; Enter: no click ==> field ; Enter: no click ==> w ; Enter: no click
+item | item has the focus, enabled button | a ; Enter: a ; focusout@item(a) focusin@a(item) ==> a ; Enter: a ; focusout@item(a) focusin@a(item) ==> a ; Enter: a ; focusout@item(a) focusin@a(item)
+item | item has the focus, enabled mx-icon-button | a>host ; Enter: a ; focusout@item(a) focusin@a(item) ==> a>host ; Enter: a ; focusout@item(a) focusin@a(item) ==> a>host ; Enter: a ; focusout@item(a) focusin@a(item)
+item | item has the focus, disabled button | item>host ; Enter: item ==> item>host ; Enter: item ==> item>host ; Enter: item
+item | item has the focus, disabled button in a focusable span | w ; Enter: no click ; focusout@item(w) focusin@w(item) ==> item>host ; Enter: item ==> w ; Enter: no click ; focusout@item(w) focusin@w(item)
+outside | mx-icon-button in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | the same, the group is the element in actions | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-button in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-switch-icon-button in a disabled mx-connected-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-link-icon-button in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-icon-button, itself disabled, in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-icon-button in an enabled mx-button-group | a>host ==> a>host ==> a>host
+outside | mx-icon-button in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-fab in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-input-chip in a disabled fieldset | a>primary ==> a>primary ==> a>primary
+outside | disabled mx-link-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-link-icon-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-switch-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-assist-chip | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-filter-chip in an mx-chip-set | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-fab | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-radio | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-multiline-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a link with a disabled attribute | w ==> w ==> w
+outside | disabled button in a disabled fieldset with a tabindex | chromium w ==> w ==> w || firefox mx-test-body ==> mx-test-body ==> mx-test-body || webkit w ==> w ==> w
+outside | disabled button in a focusable span with tabindex=-1 | w ==> w ==> w
+outside | disabled button in an enabled mx-tooltip in a focusable span | w ==> w ==> w
+
+#### a touch, Chromium, a tap by the DevTools protocol
+item | mx-icon-button in a disabled mx-button-group | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | the same, the group is the element in actions | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-button in a disabled mx-button-group | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-switch-icon-button in a disabled mx-connected-button-group | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-link-icon-button in a disabled mx-button-group | mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | mx-icon-button, itself disabled, in a disabled mx-button-group | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | mx-icon-button in an enabled mx-button-group | a>host ; Enter: a ==> a>host ; Enter: a ==> a>host ; Enter: a
+item | mx-icon-button in a disabled fieldset | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | mx-fab in a disabled fieldset | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | mx-input-chip in a disabled fieldset | a>primary ; Enter: a ==> a>primary ; Enter: a ==> a>primary ; Enter: a
+item | disabled mx-link-button | mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | disabled mx-link-icon-button | mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | disabled mx-switch-button | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-assist-chip | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-filter-chip in an mx-chip-set | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-fab | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled mx-radio | item>host ; Enter: item ==> mx-test-body ; Enter: no click ==> mx-test-body ; Enter: no click
+item | disabled mx-multiline-text-field | mx-test-body ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled button in a link with a disabled attribute | w ; Enter: w ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled button in a disabled fieldset with a tabindex | w ; Enter: no click ==> field ; Enter: no click ==> field ; Enter: no click
+item | disabled button in a focusable span with tabindex=-1 | w ; Enter: no click ==> field ; Enter: no click ==> w ; Enter: no click
+item | disabled button in an enabled mx-tooltip in a focusable span | w ; Enter: no click ==> field ; Enter: no click ==> w ; Enter: no click
+item | item has the focus, enabled button | a ; Enter: a ; focusout@item(a) focusin@a(item) ==> a ; Enter: a ; focusout@item(a) focusin@a(item) ==> a ; Enter: a ; focusout@item(a) focusin@a(item)
+item | item has the focus, enabled mx-icon-button | a>host ; Enter: a ; focusout@item(a) focusin@a(item) ==> a>host ; Enter: a ; focusout@item(a) focusin@a(item) ==> a>host ; Enter: a ; focusout@item(a) focusin@a(item)
+item | item has the focus, disabled button | item>host ; Enter: item ==> item>host ; Enter: item ==> item>host ; Enter: item
+item | item has the focus, disabled button in a focusable span | w ; Enter: no click ; focusout@item(w) focusin@w(item) ==> item>host ; Enter: item ==> w ; Enter: no click ; focusout@item(null) focusin@w(null)
+outside | mx-icon-button in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | the same, the group is the element in actions | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-button in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-switch-icon-button in a disabled mx-connected-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-link-icon-button in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-icon-button, itself disabled, in a disabled mx-button-group | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-icon-button in an enabled mx-button-group | a>host ==> a>host ==> a>host
+outside | mx-icon-button in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-fab in a disabled fieldset | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | mx-input-chip in a disabled fieldset | a>primary ==> a>primary ==> a>primary
+outside | disabled mx-link-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-link-icon-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-switch-button | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-assist-chip | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-filter-chip in an mx-chip-set | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-fab | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-radio | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled mx-multiline-text-field | mx-test-body ==> mx-test-body ==> mx-test-body
+outside | disabled button in a link with a disabled attribute | w ==> w ==> w
+outside | disabled button in a disabled fieldset with a tabindex | w ==> w ==> w
+outside | disabled button in a focusable span with tabindex=-1 | w ==> w ==> w
+outside | disabled button in an enabled mx-tooltip in a focusable span | w ==> w ==> w
+
+#### mutations, Chromium, list-item-actions.browser.test.ts, all 108 rows, each change alone: ../probes/recheck-mutations.txt
+cancelled whatever takes focus there: 10 failed | should leave the focus to a button in trail of a disabled mx-text-field; should leave the focus to a link in a disabled form-associated element; should leave the focus to a checkbox in a disabled form-associated element
+list without a[href]: 1 failed | should leave the focus to a link in a disabled form-associated element
+list without button: 1 failed | should leave the focus to a button in trail of a disabled mx-text-field
+list without input: 1 failed | should leave the focus to a checkbox in a disabled form-associated element
+list without select: 1 failed | should leave the focus to a select drawn as a list, on its disabled option
+list without textarea: 1 failed | should leave the focus to a read-only textarea in a disabled form-associated element
+list without summary: 1 failed | should leave the focus to a summary in a disabled form-associated element
+list without [tabindex]: 2 failed | should leave the focus to an element with tabindex="-1" in a disabled form-associated element; should leave the focus to a focusable span around a disabled button
+list without :read-write: 1 failed | should leave the focus to an editable element in a disabled form-associated element
+list without a root that delegates focus: 1 failed | should leave the focus to an mx-text-field with a disabled button in trail
+native element not inert in the pointerdown branch: 1 failed | should not have the focus after a press on a disabled button in a span whose tabindex is empty
+# No reading: the unmutated run and "only the disabled attribute read" reached the limit of 240 s, and "disabled attribute not read" ended after 68 rows.
+# Not run: the other 13 in Chromium, and all 26 in Firefox and WebKit.

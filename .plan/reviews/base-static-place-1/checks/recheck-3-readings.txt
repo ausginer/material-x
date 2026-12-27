@@ -1,0 +1,336 @@
+# The third recheck of #962 at e7b27a307, slot n, 2026-12-22, Node v26.13.1.
+
+# 1. Rows
+vite-traits-plugin 384 pass, macros 280 pass with the plugin rebuilt. Typecheck, lint and format of vite-traits-plugin pass.
+With plugin.ts of 859666eed, 20 of the 384 rows fail.
+
+# 2. Random maps, each output against the plugin of 6a73c437c
+
+## The implementer's probe (.plan/base-static-place-1/probes/map-random.ts.txt), 1500 maps for each kind, seed 977
+{
+  'error: reported': 1431,
+  'warning: reported': 1444,
+  'warning: the host refuses the map, at the other commit too': 56,
+  'error: the host refuses the map, at the other commit too': 69
+}
+
+## probes/recheck-3-random.ts.txt, 1500 maps for each kind, seed 41
+{
+  'error, rolldown: reported': 919,
+  'warning, vite: the host refuses the map, with the same message': 276,
+  'warning, rolldown: reported': 963,
+  'warning, rolldown: the output is the same': 963,
+  'warning, vite: reported': 199,
+  'warning, vite: the output is the same': 199,
+  'error, rolldown: the host refuses the map, with the same message': 61,
+  'warning, rolldown: the host refuses the map, with the same message': 62,
+  'error, vite: reported': 515,
+  'error, vite: the host refuses the map, with the same message': 5
+}
+
+## probes/recheck-3-random.ts.txt, 1500 maps for each kind, seed 90210
+{
+  'error, vite: reported': 476,
+  'warning, rolldown: the host refuses the map, with the same message': 45,
+  'error, rolldown: reported': 966,
+  'warning, rolldown: reported': 980,
+  'warning, rolldown: the output is the same': 980,
+  'warning, vite: the host refuses the map, with the same message': 252,
+  'warning, vite: reported': 223,
+  'warning, vite: the output is the same': 223,
+  'error, rolldown: the host refuses the map, with the same message': 46,
+  'error, vite: the host refuses the map, with the same message': 12
+}
+
+## probes/recheck-3-random.ts.txt, 1500 maps for each kind, seed 5150
+{
+  'error, vite: reported': 508,
+  'warning, rolldown: reported': 941,
+  'warning, rolldown: the output is the same': 941,
+  'error, rolldown: reported': 923,
+  'warning, vite: reported': 232,
+  'warning, vite: the output is the same': 232,
+  'error, rolldown: the host refuses the map, with the same message': 61,
+  'warning, vite: the host refuses the map, with the same message': 277,
+  'warning, rolldown: the host refuses the map, with the same message': 50,
+  'error, vite: the host refuses the map, with the same message': 8
+}
+
+# 3. probes/recheck-3-ids.ts.txt, by the plugin's commit
+
+## plugin of e7b27a307
+- a file on the disk
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/consumer.ts:8:6, frame
+- a file whose directory has a space, # and %
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/a #b%20c/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/a #b%20c/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/a #b%20c/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/a #b%20c/consumer.ts:8:6, frame
+- a file whose name is not ASCII
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/où.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/où.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/où.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/où.ts:8:6, frame
+- virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual:consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual:consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual:consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual:consumer.ts:8:6, frame
+- virtual:My Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual:My Consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual:My Consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual:My Consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual:My Consumer.ts:8:6, frame
+- \0virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names …, at virtual:consumer.ts:8:3 | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names …, at virtual:consumer.ts:8:3 | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): …, at virtual:consumer.ts:8:7 | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): …, at virtual:consumer.ts:8:7 | no loc, no frame
+- \0consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names …, at <cwd>/\0consumer.ts:8:3 | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names …, at <cwd>/\0consumer.ts:8:3 | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): …, at <cwd>/\0consumer.ts:8:7 | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): …, at <cwd>/\0consumer.ts:8:7 | no loc, no frame
+- consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names …, at <cwd>/consumer.ts:8:3 | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names …, at <cwd>/consumer.ts:8:3 | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): …, at <cwd>/consumer.ts:8:7 | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): …, at <cwd>/consumer.ts:8:7 | no loc, no frame
+- virtual/consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names …, at <cwd>/virtual/virtual/consumer.ts:8:3 | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names …, at <cwd>/virtual/virtual/consumer.ts:8:3 | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): …, at <cwd>/virtual/virtual/consumer.ts:8:7 | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): …, at <cwd>/virtual/virtual/consumer.ts:8:7 | no loc, no frame
+- /virtual/../consumer.ts, not normalised
+  error, rolldown: failed; trait-flattener (static-kind): Base.names …, at /consumer.ts:8:3 | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names …, at /consumer.ts:8:3 | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): …, at /consumer.ts:8:7 | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): …, at /consumer.ts:8:7 | no loc, no frame
+- https://x.y/Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | https://x.y/Consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | https://x.y/Consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | https://x.y/Consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | https://x.y/Consumer.ts:8:6, frame
+- file: URL
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | file://<dir>/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | file://<dir>/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | file://<dir>/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | file://<dir>/consumer.ts:8:6, frame
+
+## plugin of 859666eed
+- a file on the disk
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/consumer.ts:8:6, frame
+- a file whose directory has a space, # and %
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/a #b%20c/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/a #b%20c/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/a #b%20c/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/a #b%20c/consumer.ts:8:6, frame
+- a file whose name is not ASCII
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/où.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/où.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/où.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/où.ts:8:6, frame
+- virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual:consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual:consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual:consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual:consumer.ts:8:6, frame
+- virtual:My Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual:My Consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual:My Consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual:My Consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual:My Consumer.ts:8:6, frame
+- \0virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | \0virtual:consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | \0virtual:consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | \0virtual:consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | \0virtual:consumer.ts:8:6, frame
+- \0consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | \0consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | \0consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | \0consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | \0consumer.ts:8:6, frame
+- consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | consumer.ts:8:6, frame
+- virtual/consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual/consumer.ts:8:6, frame
+- /virtual/../consumer.ts, not normalised
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | /virtual/../consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | /virtual/../consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | /virtual/../consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | /virtual/../consumer.ts:8:6, frame
+- https://x.y/Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | https://x.y/Consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | https://x.y/Consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | https://x.y/Consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | https://x.y/Consumer.ts:8:6, frame
+- file: URL
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | file://<dir>/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | file://<dir>/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | file://<dir>/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | file://<dir>/consumer.ts:8:6, frame
+
+## plugin of 6a73c437c
+- a file on the disk
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- a file whose directory has a space, # and %
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- a file whose name is not ASCII
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- virtual:My Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- \0virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- \0consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- virtual/consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- /virtual/../consumer.ts, not normalised
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- https://x.y/Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+- file: URL
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | no loc, no frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | no loc, no frame
+
+# 4. sourceFile of plugin.ts with node:path.win32 and pathToFileURL for Windows, the source named by the module's own id
+"C:/w/src/consumer.ts" source named by the id itself -> "C:\\w\\src\\consumer.ts" the module itself: false
+"C:\\w\\src\\consumer.ts" source named by the id itself -> "C:\\w\\src\\consumer.ts" the module itself: true
+
+# 5. probes/recheck-3-source-names.ts.txt: the host's sources, texts and mappings
+transform: only the other file | [["<dir>/consumer.ts"],["export const a = 1;\n"],"AAAA"]
+transform: the other file and the module, using the other file | [["<dir>/other.tpl"],["export const a = 1;\n"],"AAAA"]
+transform: the module and the other file, using the other file | [["<dir>/other.tpl"],null,"AAAA"]
+transform: the same, with both texts | [["<dir>/other.tpl"],["o"],"AAAA"]
+transform: only the other file, then a map of the module | [["<dir>/consumer.ts"],["export const a = 1;\n"],"AAAA"]
+transform: a map of the module, then only the other file | [["<dir>/consumer.ts"],["export const a = 1;\n"],"AAAA"]
+load: only the other file | [["<dir>/other.tpl"],null,"AAAA"]
+load: only the other file, then a map of the module | [["<dir>/other.tpl"],null,"AAAA"]
+load: a map of the module, then only the other file | [["<dir>/consumer.ts"],null,"AAAA"]
+
+# 6. The probes of the second recheck at e7b27a307
+
+## recheck-2-builds.ts.txt
+- the error, no other plugin
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:8:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, a banner from license.txt with its text, then the module with no text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:8:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, the module from 100 lines down in template.txt, with no text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, the module from 100 lines down in template.txt, with its text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:108:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the error, the module with a text that is too short, which is wrong
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+- the warning, no other plugin
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, a banner from license.txt with its text, then the module with no text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, the module from 100 lines down in template.txt, with no text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, the module from 100 lines down in template.txt, with its text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+- the warning, the module with a text that is too short, which is wrong
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+
+## recheck-2-one-source.ts.txt
+- transform, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- transform, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- transform, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:104:2, frame "104 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- transform, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:6:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:6:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:104:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- load, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:104:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+
+## recheck-2-sources.ts.txt, the modules with a query
+- plain, imported as consumer.ts?x, want 4:2
+  rolldown: [UNLOADABLE_DEPENDENCY] Could not load gen-gChm4X/consumer.ts?x | pos 14, loc gen-gChm4X/entry.ts:1:14, frame "no mark: 1: export * from './consumer.ts?x';\n                 ^"
+  vite build: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+- after an accessor, imported as consumer.ts?x, want 9:2
+  rolldown: [UNLOADABLE_DEPENDENCY] Could not load gen-gChm4X/consumer.ts?x | pos 14, loc gen-gChm4X/entry.ts:1:14, frame "no mark: 1: export * from './consumer.ts?x';\n                 ^"
+  vite build: trait-flattener (static-kind): Base.names … | pos 414, loc <dir>/consumer.ts:9:2, frame " 9 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 685, loc <dir>/consumer.ts:9:2, frame "13 |    static readonly names: readonly ['a'] = ['a'];"
+
+# 7. The diagnostics suite through a real host, as in the second recheck
+build | cases 113 | no position 0 | frame not at the code 0 | wrong file 0 | offset not at the line and column 0
+vite | cases 113 | no position 0 | frame not at the code 0 | wrong file 0 | offset not at the line and column 0
+dev | cases 113 | no position 0 | frame not at the code 0 | wrong file 0
+
+# 8. probes/recheck-maps.ts.txt
+Each line is the same as at 859666eed.
+
+# 9. Built files of core and material-x with the plugin of 6a73c437c and of e7b27a307
+752 lines of hashes, 0 differ.

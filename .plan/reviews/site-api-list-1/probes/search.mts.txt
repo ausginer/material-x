@@ -1,0 +1,7 @@
+// Run in packages/site/tests/, whose support files it imports.
+import { chromium } from 'playwright'; import { serveSite } from './support/serve.ts';
+const b = await chromium.launch({channel:'chromium'});
+for (const [name, root] of [['with the names', process.argv[2]!], ['without the names', process.argv[3]!]]) { const s = await serveSite(root!); const p = await b.newPage(); await p.goto(s.url+'api/');
+ for (const t of ['box-quad','box quad','core','material-x','@ydinjs/box-quad','@ydinjs/core','typescript','api','reference','quads']) { const r = await p.evaluate(async (t:string)=>{ const pf = await import('/material-x/pagefind/pagefind.js' as any); const x = await pf.search(t); const ds = await Promise.all(x.results.map((y:any)=>y.data())); const i = ds.findIndex((d:any)=>d.url.endsWith('/api/')); return [ds.length, i+1, ds[i]?.excerpt]; }, t); console.log(name, '|', t, '| results', r[0], '| place of /api/', r[1] || 'none', '|', r[2] ?? ''); }
+ await s.close(); }
+await b.close();

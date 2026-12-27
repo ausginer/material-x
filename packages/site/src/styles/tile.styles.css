@@ -17,6 +17,11 @@
 }
 
 .tile-preview {
+  /* The tile's own values, which a card in the preview would inherit. */
+  --md-card-container-color: initial;
+  --md-card-padding-block: initial;
+  --md-card-padding-inline: initial;
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -44,6 +49,22 @@
 /* Elements that take their width from their container. */
 .tile-preview > :is(mx-linear-progress-indicator, mx-slider, mx-tabs) {
   inline-size: 100%;
+}
+
+/*
+ * A closed snackbar, drawn as an open one: a box in the area, in place of a
+ * hidden popover at the window's bottom.
+ */
+.tile-preview > mx-snackbar {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+
+  &::part(impl) {
+    display: flex;
+    position: static;
+    opacity: 1;
+  }
 }
 
 /* A component without a preview: its icon in a dashed outline. */

@@ -1,0 +1,42 @@
+// The reviewer's probe for #991: the elements of a tooltip's text leave the document while the anchor has the tooltip's list. Readings, no expectation.
+// Run as return-sequences.browser.test.ts.txt says, by the name zz-text-replaced.browser.test.ts.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { findRole } from '../search/search.a11y.ts';
+
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+const own = (e: Element) => (e.hasAttribute('aria-describedby') ? '[' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none');
+const control = (a: Element): Element => a.localName === 'mx-split-button' ? control(a.shadowRoot!.querySelector('mx-button')!) : (a.shadowRoot?.querySelector('.host, .input') ?? a);
+const out: string[] = [];
+const span = (text: string, slot = 'supporting-text') => { const e = document.createElement('span'); e.slot = slot; e.textContent = text; return e; };
+const ANCHORS = { native: '<button id="a">Save</button>', 'mx-button': '<mx-button id="a">Save</mx-button>', split: '<mx-split-button id="a" secondarylabel="More">Save</mx-split-button>', field: '<mx-text-field id="a" aria-label="L"></mx-text-field>' };
+
+it('probe', async () => {
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) for (const [name, html] of Object.entries(ANCHORS)) {
+    const start = async () => { document.body.innerHTML = '<p id="p">Page</p><div id="w"><' + tag + ' id="t">' + html + '<span slot="supporting-text">Tip</span></' + tag + '></div>'; await settle(); await settle(); };
+    const read = async () => {
+      await settle(); await settle();
+      const a = $('#a'); let s = own(a) + (control(a) === a ? '' : ' control ' + own(control(a)));
+      if (server.browser === 'chromium') { const t = await commands.readAccessibilityTree('#w'); s += ' tree "' + (findRole(t, 'button') ?? findRole(t, 'textbox'))!.description + '"'; }
+      return s;
+    };
+    const say = (what: string, ...v: string[]) => out.push(tag + ' / ' + name + ', ' + what + ': ' + v.join(' -> '));
+    const text = () => $('#t > [slot="supporting-text"]');
+
+    await start(); { const v = [await read()]; text().replaceWith(span('New')); v.push(await read()); say('replaced in one task', ...v); }
+    await start(); { const v = [await read()]; text().remove(); v.push(await read()); $('#t').append(span('New')); v.push(await read()); say('removed, then a new one', ...v); }
+    await start(); { const v = [await read()]; const e = text(); e.remove(); v.push(await read()); $('#t').append(e); v.push(await read()); say('removed, then the same', ...v); }
+    await start(); { const v = [await read()]; const e = text(); $('#t').append(span('Second')); v.push(await read()); e.remove(); v.push(await read()); $('#t').append(span('Third')); v.push(await read()); say('a second, the first removed, a third', ...v); }
+    await start(); { const v = [await read()]; text().textContent = 'Changed'; v.push(await read()); say('its text changed', ...v); }
+    await start(); { const v = [await read()]; text().replaceWith(span('New')); await read(); const t = $('#t'); t.remove(); $('#w').append(t); v.push(await read()); $('#a').setAttribute('aria-describedby', 'p'); v.push(await read()); $('#a').removeAttribute('aria-describedby'); v.push(await read()); say("replaced, then connected again, then the page's given and removed", ...v); }
+    await start(); { const a = $('#a'); const v = [await read()]; text().remove(); $('#w').append(a); await settle(); await settle(); v.push(own(a)); say('the text removed and the anchor moved out in one task', ...v); }
+    if (tag === 'mx-rich-tooltip') { await start(); $('#t').append(span('Head', 'subhead')); const v = [await read()]; $('#t > [slot="subhead"]').remove(); v.push(await read()); $('#t').append(span('Head 2', 'subhead')); v.push(await read()); say('the subhead removed, then a new one', ...v); }
+  }
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 200000);

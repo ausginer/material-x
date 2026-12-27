@@ -65,22 +65,37 @@ export function expectedLayers(
 }
 
 /**
- * The three shadows `box` draws: on a `.host`, its own, and its `::before` and
- * `::after`. On a host that is its box, the three in its one list, in order.
+ * The `box-shadow` that a pseudo-element of `box` draws. A pseudo-element with
+ * no `content` isn't generated and draws nothing, although its `box-shadow`
+ * computes.
+ */
+export function pseudoElementShadow(
+  box: Element,
+  pseudo: '::before' | '::after',
+): string {
+  const { boxShadow, content } = getComputedStyle(box, pseudo);
+
+  return content === 'none' ? 'none' : boxShadow;
+}
+
+/**
+ * The three shadows `box` draws: the three in its one list, in order, on a host
+ * that is its box and on a part that draws them itself, and otherwise its own,
+ * and its `::before`'s and `::after`'s.
  */
 export function renderedLayers(box: Element): ElevationLayers {
   const { boxShadow } = getComputedStyle(box);
+  // A comma inside a colour function doesn't separate two shadows.
+  const layers = boxShadow.split(/, (?![^(]*\))/u);
 
-  if (!box.shadowRoot) {
+  if (!box.shadowRoot && layers.length === 1) {
     return {
       penumbra: boxShadow,
-      umbra: getComputedStyle(box, '::before').boxShadow,
-      ambient: getComputedStyle(box, '::after').boxShadow,
+      umbra: pseudoElementShadow(box, '::before'),
+      ambient: pseudoElementShadow(box, '::after'),
     };
   }
 
-  // A comma inside a colour function doesn't separate two shadows.
-  const layers = boxShadow.split(/, (?![^(]*\))/u);
   expect(layers).toHaveLength(3);
   const [umbra, penumbra, ambient] = layers;
 

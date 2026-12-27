@@ -1,0 +1,68 @@
+// Run as packages/material-x/tests/search/<name>.browser.test.ts, with MX_TEST_ENGINES=<engine>.
+// Each reading is the message of a failure on purpose, so every row fails. Vitest groups equal
+// failures, so run one row at a time with -t to see its message.
+
+import { afterEach, expect, it } from 'vitest';
+import { page, server } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import { createView } from './search.fixtures.ts';
+let lines: string[] = [];
+const out = (k: string, v: unknown) => lines.push('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; };
+afterEach(async () => { const l = lines; lines = []; try { if (l.length) throw new Error(l.join('\n')); } finally { document.documentElement.style.removeProperty('zoom'); await page.viewport(1280, 720); } });
+
+it('dialog scrim fades', async () => {
+  const host = document.createElement('mx-dialog') as any;
+  host.innerHTML = '<p>text</p>';
+  document.body.append(host);
+  await nextFrame();
+  const dialog = host.shadowRoot.querySelector('dialog');
+  host.showModal();
+  const seen = new Set<Animation>();
+  const samples: any[] = [];
+  const start = performance.now();
+  while (performance.now() - start < 1200) {
+    for (const a of host.shadowRoot.getAnimations()) {
+      const e = a.effect as KeyframeEffect;
+      if (e.pseudoElement != null) seen.add(a);
+    }
+    samples.push([Math.round(performance.now() - start), Number(Number(getComputedStyle(dialog, '::backdrop').opacity).toFixed(2))]);
+    await nextFrame();
+  }
+  out('dialog-backdrop-animations', seen.size);
+  out('dialog-backdrop-opacity', samples.filter((_, i) => i % 3 === 0));
+  host.close(); host.remove();
+});
+
+for (const layout of ['docked', undefined] as const) {
+  it('hidden while open, then closed ' + layout, async () => {
+    const view = await createView({ layout, results: 3 });
+    view.view.showModal();
+    await nextPaint();
+    await settleAnimations(view.view);
+    const openInset = [getComputedStyle(view.dialog).top, getComputedStyle(view.dialog).width];
+    view.view.hidden = true;
+    await nextPaint();
+    view.view.close();
+    const s = view.dialog.style;
+    out('hidden-close ' + layout, { openInset, inset: s.getPropertyValue('--_closing-inset'), w: s.getPropertyValue('--_closing-width'), h: s.getPropertyValue('--_closing-height') });
+    view.view.hidden = false;
+    await nextFrame();
+    out('hidden-close shown ' + layout, { visible: view.dialog.checkVisibility(), box: box(view.dialog) });
+  });
+  for (const mode of ['zoom-root', 'zoom-view', 'rtl', 'transform'] as const) {
+    it('kept box ' + layout + ' ' + mode, async () => {
+      const view = await createView({ layout, results: 3, anchorWidth: 500, dir: mode === 'rtl' ? 'rtl' : 'ltr' } as any);
+      if (mode === 'zoom-root') document.documentElement.style.zoom = '1.5';
+      if (mode === 'zoom-view') view.view.style.zoom = '1.5';
+      if (mode === 'transform') view.view.parentElement!.style.transform = 'translate(10px, 10px)';
+      view.view.showModal();
+      await nextPaint();
+      await settleAnimations(view.view);
+      const open = box(view.dialog);
+      view.view.close();
+      out('kept ' + layout + ' ' + mode, { drawn: view.dialog.checkVisibility(), open, closing: box(view.dialog) });
+    });
+  }
+}

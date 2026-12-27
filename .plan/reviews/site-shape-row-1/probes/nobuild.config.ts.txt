@@ -1,0 +1,4 @@
+import { createSiteTestConfig } from '<root>/.scripts/vitest-config.ts';
+const config: any = createSiteTestConfig(new URL('file://<root>/packages/site/'));
+for (const project of config.test.projects) project.test.globalSetup = ['<S>/nobuild-setup.ts'];
+export default config;

@@ -1,0 +1,139 @@
+# code-card.node.test.ts, rows "#1131", CC3 and "the well" (13), against edited copies of the built pages
+chromium | none | replaced - | pass 13, fail 0
+
+chromium | P2 example at start | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 88.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 108.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 214.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 133.9453125 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 213.9453125 to be less than or equal to 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+chromium | P2 example at end | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 88.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 108.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 214.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 133.9453125 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 213.9453125 to be less than or equal to 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+chromium | P3 label at end | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 212 to be close to 24, received difference is 188, but expected 0.5
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 252 to be close to 24, received difference is 228, but expected 0.5
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 464 to be close to 24, received difference is 440, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 212 to be close to 24, received difference is 188, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 524 to be close to 24, received difference is 500, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 684 to be close to 24, received difference is 660, but expected 0.5
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 169.515625 to be close to 24, received difference is 145.515625, but expected 0.5
+chromium | P4 card without grid | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { backgroundImage: 'none', …(1) } to deeply equal { …(2) }
+chromium | P4 another size | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { …(2) } to deeply equal { …(2) }
+chromium | P4 square corners | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { card: [ '28px', '28px' ], …(1) } to deeply equal { card: [ '28px', '28px' ], …(1) }
+chromium | P1 Renders | replaced 1,1,1,1 | pass 11, fail 2
+    should have the label Preview and no other text beside the example on / :: AssertionError: expected 'RendersSave' to be 'PreviewSave' // Object.is equality
+    should have the label Preview and no other text beside the example on /get-started/ :: AssertionError: expected 'RendersSave Cancel Notifications' to be 'PreviewSave Cancel Notifications' // Object.is equality
+chromium | P5 another example | replaced 1,1 | pass 11, fail 2
+    should render the markup of the card's HTML snippet on / :: AssertionError: expected [ '<mx-button>Store</mx-button>' ] to deeply equal [ '<mx-button>Save</mx-button>' ]
+    should render the markup of the card's HTML snippet on /get-started/ :: AssertionError: expected [ Array(3) ] to deeply equal [ '<mx-button>Save</mx-button>', …(2) ]
+firefox | none | replaced - | pass 13, fail 0
+
+firefox | P2 example at start | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 88.65833282470703 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 108.65833282470703 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 214.65833282470703 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 42.93333435058594 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 133.9499969482422 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 213.9499969482422 to be less than or equal to 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 42.93333435058594 to be less than or equal to 1
+firefox | P2 example at end | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 88.65833282470703 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 108.65831756591797 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 214.65831756591797 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 42.93333435058594 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 133.94998931884766 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 213.95000457763672 to be less than or equal to 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 42.93333435058594 to be less than or equal to 1
+firefox | P3 label at end | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 212.01666259765625 to be close to 24, received difference is 188.01666259765625, but expected 0.5
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 252.01666259765625 to be close to 24, received difference is 228.01666259765625, but expected 0.5
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 464.0166015625 to be close to 24, received difference is 440.0166015625, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 212.01666259765625 to be close to 24, received difference is 188.01666259765625, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 524.0166625976562 to be close to 24, received difference is 500.01666259765625, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 684.0166625976562 to be close to 24, received difference is 660.0166625976562, but expected 0.5
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 169.53334045410156 to be close to 24, received difference is 145.53334045410156, but expected 0.5
+firefox | P4 card without grid | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { backgroundImage: 'none', …(1) } to deeply equal { …(2) }
+firefox | P4 another size | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { …(2) } to deeply equal { …(2) }
+firefox | P4 square corners | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { card: [ '28px', '28px' ], …(1) } to deeply equal { card: [ '28px', '28px' ], …(1) }
+firefox | P1 Renders | replaced 1,1,1,1 | pass 11, fail 2
+    should have the label Preview and no other text beside the example on / :: AssertionError: expected 'RendersSave' to be 'PreviewSave' // Object.is equality
+    should have the label Preview and no other text beside the example on /get-started/ :: AssertionError: expected 'RendersSave Cancel Notifications' to be 'PreviewSave Cancel Notifications' // Object.is equality
+firefox | P5 another example | replaced 1,1 | pass 11, fail 2
+    should render the markup of the card's HTML snippet on / :: AssertionError: expected [ '<mx-button>Store</mx-button>' ] to deeply equal [ '<mx-button>Save</mx-button>' ]
+    should render the markup of the card's HTML snippet on /get-started/ :: AssertionError: expected [ Array(3) ] to deeply equal [ '<mx-button>Save</mx-button>', …(2) ]
+webkit | none | replaced - | pass 13, fail 0
+
+webkit | P2 example at start | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 88.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 108.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 214.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 133.9453125 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 213.9453125 to be less than or equal to 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+webkit | P2 example at end | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 88.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 108.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 214.65625 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 133.9453125 to be less than or equal to 1
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 213.9453125 to be less than or equal to 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 42.921875 to be less than or equal to 1
+webkit | P3 label at end | replaced 1,1 | pass 6, fail 7
+    should have each line of the example in the middle, under the label, on / at 320px :: AssertionError: expected 212 to be close to 24, received difference is 188, but expected 0.5
+    should have each line of the example in the middle, under the label, on / at 840px :: AssertionError: expected 252 to be close to 24, received difference is 228, but expected 0.5
+    should have each line of the example in the middle, under the label, on / at 1280px :: AssertionError: expected 464 to be close to 24, received difference is 440, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: AssertionError: expected 212 to be close to 24, received difference is 188, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: AssertionError: expected 524 to be close to 24, received difference is 500, but expected 0.5
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: AssertionError: expected 684 to be close to 24, received difference is 660, but expected 0.5
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 169.515625 to be close to 24, received difference is 145.515625, but expected 0.5
+webkit | P4 card without grid | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { backgroundImage: 'none', …(1) } to deeply equal { …(2) }
+webkit | P4 another size | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { …(2) } to deeply equal { …(2) }
+webkit | P4 square corners | replaced 1,1 | pass 12, fail 1
+    should draw the playground's grid, inside the card's corners :: Error: expected { card: [ '28px', '28px' ], …(1) } to deeply equal { card: [ '28px', '28px' ], …(1) }
+webkit | P1 Renders | replaced 1,1,1,1 | pass 11, fail 2
+    should have the label Preview and no other text beside the example on / :: AssertionError: expected 'RendersSave' to be 'PreviewSave' // Object.is equality
+    should have the label Preview and no other text beside the example on /get-started/ :: AssertionError: expected 'RendersSave Cancel Notifications' to be 'PreviewSave Cancel Notifications' // Object.is equality
+webkit | P5 another example | replaced 1,1 | pass 11, fail 2
+    should render the markup of the card's HTML snippet on / :: AssertionError: expected [ '<mx-button>Store</mx-button>' ] to deeply equal [ '<mx-button>Save</mx-button>' ]
+    should render the markup of the card's HTML snippet on /get-started/ :: AssertionError: expected [ Array(3) ] to deeply equal [ '<mx-button>Save</mx-button>', …(2) ]
+
+# The label laid over the example, with the geometry of pictures/choice.png (label at 10px, padding 40px 24px 32px); the 10 rows of "#1131"
+chromium | pass 9, fail 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 0 to be greater than 0
+firefox | pass 9, fail 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected -0.5 to be greater than 0
+webkit | pass 9, fail 1
+    should keep the label above the example with the label's text at 200% at 320px :: AssertionError: expected 0 to be greater than 0
+
+# The same label over a preview padded by 44px: it covers nothing with its text at 200%, and the 13 rows pass in the three engines
+chromium | pass 13, fail 0
+firefox | pass 13, fail 0
+webkit | pass 13, fail 0
+
+# Before the change: dist/ built at 8e055f61b, Chromium. The two rows of the label read the other build, which stayed the unit's
+pass 2, fail 8
+    should have each line of the example in the middle, under the label, on / at 320px :: Error: Test timed out in 30000ms.
+    should have each line of the example in the middle, under the label, on / at 840px :: Error: Test timed out in 30000ms.
+    should have each line of the example in the middle, under the label, on / at 1280px :: Error: Test timed out in 30000ms.
+    should have each line of the example in the middle, under the label, on /get-started/ at 320px :: Error: Test timed out in 30000ms.
+    should have each line of the example in the middle, under the label, on /get-started/ at 840px :: Error: Test timed out in 30000ms.
+    should have each line of the example in the middle, under the label, on /get-started/ at 1280px :: Error: Test timed out in 30000ms.
+    should keep the label above the example with the label's text at 200% at 320px :: Error: Test timed out in 30000ms.
+    should draw the playground's grid, inside the card's corners :: Error: Test timed out in 30000ms.

@@ -1,0 +1,21 @@
+// held-html.mjs of .plan/site-fonts-row-1/probes, with two more settings:
+// TEXT=<ms>: each text font's file goes out that much later. WHOLE=1: the page isn't split.
+import { ServerResponse } from 'node:http';
+const { BYTES = '16', HOLD = '500', ICONS, CSS, TEXT, MISSING } = process.env;
+const { end } = ServerResponse.prototype;
+ServerResponse.prototype.end = function (body, ...rest) {
+  if (MISSING && this.req.url.includes(MISSING)) {
+    this.socket.destroy();
+    return this;
+  }
+  const late = this.req.url.includes('material-symbols') ? ICONS : this.req.url.endsWith('.css') ? CSS : /roboto.*woff2/.test(this.req.url) ? TEXT : undefined;
+  if (late && Buffer.isBuffer(body)) {
+    setTimeout(() => end.call(this, body, ...rest), Number(late));
+    return this;
+  }
+  if (process.env.WHOLE || !Buffer.isBuffer(body) || !body.subarray(0, 15).toString().toLowerCase().startsWith('<!doctype html>')) return end.call(this, body, ...rest);
+  this.socket?.setNoDelay(true);
+  this.write(body.subarray(0, Number(BYTES)));
+  setTimeout(() => end.call(this, body.subarray(Number(BYTES))), Number(HOLD));
+  return this;
+};

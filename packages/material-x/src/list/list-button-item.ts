@@ -2,10 +2,8 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './list-button-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
@@ -55,6 +53,21 @@ const ListButtonItemConstructor: Composed<
  *
  * @csspart impl - Internal native button element.
  *
+ * @cssprop --md-list-item-container-color - Overrides the container color, a
+ *   selected item's included.
+ * @cssprop --md-list-item-container-height - Overrides the container's minimum
+ *   height, whether the item has one, two or three lines.
+ * @cssprop --md-list-item-container-shape - Overrides the container corner
+ *   radius, at rest and pressed. One radius, for all the corners.
+ * @cssprop --md-list-item-leading-space - Overrides the space between the
+ *   container's leading edge and the content.
+ * @cssprop --md-list-item-trailing-space - Overrides the space between the
+ *   content and the container's trailing edge.
+ * @cssprop --md-list-item-leading-icon-size - Overrides the size of an icon in
+ *   `lead`.
+ * @cssprop --md-list-item-trailing-icon-size - Overrides the size of an icon in
+ *   `trail`.
+ *
  * @cssstate focus-visible - The native button matches `:focus-visible`, which the
  * element itself never does.
  *
@@ -63,14 +76,13 @@ const ListButtonItemConstructor: Composed<
  *   pressed. A `click` on an element of `actions` bubbles through the item too,
  *   with that element as its target: tell them apart by the target.
  */
-@withParts($ripple)
 export default class ListButtonItem extends ListButtonItemConstructor {
   constructor() {
     super();
     const root = useInteractiveListItemCore(this, template);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
     const actions = root.querySelector<HTMLSlotElement>('.actions')!;
-    useListItemBehavior(
+    const updateSortable = useListItemBehavior(
       this,
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
@@ -84,6 +96,7 @@ export default class ListButtonItem extends ListButtonItemConstructor {
       root.querySelector<HTMLElement>('.ripple')!,
       actions,
       'true',
+      updateSortable,
     );
   }
 }

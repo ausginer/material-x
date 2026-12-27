@@ -1,0 +1,63 @@
+// #1020 with the select's own pointerleave: a press that leaves the select and comes back, and a press that the page hides from the document.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/leave-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerleave', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+
+const LABEL = '<label id="l"><span id="t" style="user-select:none;-webkit-user-select:none">Fruit</span>' + S() + '</label>';
+const keep = (e: Event) => e.preventDefault();
+const stop = (e: Event) => { if ((e.target as Element).id === 't') e.stopImmediatePropagation(); };
+const label = (): P => mid(q('#t'));
+/** Presses at the first point, moves through the others with the button held, and releases at the last. */
+const via = async (...points: P[]) => { const [from, ...rest] = points; await commands.pointerPress(...from!); for (const p of rest) await commands.pointerMove(...p, 2); await commands.pointerRelease(); await wait(20); };
+const report = async (title: string) => { log('## ' + title + ':', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); await save(); };
+it('leave', { timeout: 200000 }, async () => {
+  for (const [name, html] of [['alone', S()], ['outlined', S('outlined')], ['in a label', LABEL]] as const) {
+    await put(html); await via(text(), OUT, text()); await report(name + ', the text, outside, the text');
+    await put(html); await via(text(), OUT, arrow()); await report(name + ', the text, outside, the arrow');
+    await put(html); await via(arrow(), OUT, text()); await report(name + ', the arrow, outside, the text');
+    await put(html); await via(text(), arrow(), text()); await report(name + ', the text, the arrow, the text, never outside');
+    await put(html); await via(text(), arrow()); await report(name + ', the text, the arrow, never outside');
+  }
+  await put(LABEL); await via(text(), label(), arrow()); await report('in a label, the text, the label text, the arrow');
+  for (const [name, target, type] of [['stops the pointerdown at the window', window, 'pointerdown']] as const) {
+    for (const [before, act] of [
+      ['a press that ended outside', async () => { await via(text(), OUT); }],
+      ['a press that left, came back and ended on another part', async () => { await via(text(), OUT, arrow()); }],
+      ['two presses on the text', async () => { await via(text(), text()); await wait(300); await via(text(), text()); }],
+      ['a press on two parts, and one that closes', async () => { await via(text(), arrow()); await wait(300); await via(arrow(), text()); }],
+      ['a press of the right button', async () => { await commands.pointerPress(...text(), 'right'); await commands.pointerRelease('right'); }],
+    ] as const) {
+      await put(LABEL); q('#t').addEventListener('mousedown', keep); await act(); if (isOpen()) part('.menu').hidePopover();
+      seen.splice(0); target.addEventListener(type, stop, true); await via(label(), text()); target.removeEventListener(type, stop, true);
+      await report('the page ' + name + ', after ' + before + ', the label text to the text');
+    }
+  }
+  for (const during of [false, true]) {
+    await put(LABEL); q('#t').addEventListener('mousedown', keep); if (!during) sel().disabled = true;
+    await commands.pointerPress(...text()); sel().disabled = true; await wait(20); await commands.pointerMove(...OUT, 2); await commands.pointerRelease(); await wait(20); log('## disabled ' + (during ? 'while a press is held' : 'before a press') + ', which ends outside:', seen.splice(0));
+    sel().disabled = false; await wait(20); await via(label(), text()); await report('then enabled, the label text to the text');
+  }
+  await put(LABEL); q('#t').addEventListener('mousedown', keep); await via(text(), text()); if (isOpen()) part('.menu').hidePopover(); q('#l').style.marginBlockStart = '200px'; await wait(100); seen.splice(0); await via(label(), text()); await report('the select moves from under a pointer that rests, then the label text to the text');
+});

@@ -1,0 +1,83 @@
+// The architect's rows for the fifteenth amendment of repo:RD-155 (#1007 r2): an aria-describedby that names an id is the page's.
+// Run: copy to packages/material-x/tests/tooltip/zz-named-ids.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-named-ids.browser.test.ts
+// Remove the copy afterwards.
+import { afterEach, describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/tooltip/tooltip.ts';
+
+const settle = async () => {
+  for (let i = 0; i < 2; i += 1) {
+    await new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+  }
+};
+const span = (text: string, id = '') => { const e = document.createElement('span'); e.slot = 'supporting-text'; e.textContent = text; if (id) e.id = id; return e; };
+const paragraph = (id: string) => { const e = document.createElement('p'); e.id = id; e.textContent = id; return e; };
+const make = async () => {
+  const host = document.createElement('mx-tooltip');
+  const anchor = document.createElement('button');
+  const text = span('Tip', 'help');
+  host.append(anchor, text);
+  document.body.append(host);
+  await settle();
+  expect(anchor.ariaDescribedByElements).toEqual([text]);
+  return { host, anchor, text };
+};
+const names = (a: Element) => (a.hasAttribute('aria-describedby') ? JSON.stringify(a.getAttribute('aria-describedby')) + ' [' + (a.ariaDescribedByElements ?? []).map((e) => e.textContent).join(' + ') + ']' : 'none');
+
+afterEach(() => { document.body.replaceChildren(); });
+
+describe('witnesses', () => {
+  it('W11 the ids of the text and of an element that comes later', async () => {
+    const { anchor, text } = await make();
+    anchor.setAttribute('aria-describedby', 'help note');
+    await settle();
+    const note = paragraph('note');
+    document.body.append(note);
+    await settle();
+    expect(anchor.ariaDescribedByElements).toEqual([text, note]);
+  });
+  it('W12 the id of the text alone, and the button leaves', async () => {
+    const { anchor } = await make();
+    anchor.setAttribute('aria-describedby', 'help');
+    await settle();
+    document.body.append(anchor);
+    await settle();
+    expect(anchor.getAttribute('aria-describedby')).toBe('help');
+  });
+  it('W13 the same elements in another order, and the button leaves', async () => {
+    const { host, anchor, text } = await make();
+    const more = span('More');
+    host.append(more);
+    await settle();
+    expect(anchor.ariaDescribedByElements).toEqual([text, more]);
+    anchor.ariaDescribedByElements = [more, text];
+    await settle();
+    document.body.append(anchor);
+    await settle();
+    expect(anchor.ariaDescribedByElements).toEqual([more, text]);
+  });
+});
+
+it('readings', async () => {
+  const out: string[] = [];
+  const read = async (what: string, steps: (m: Awaited<ReturnType<typeof make>>) => (() => void)[]) => {
+    const m = await make();
+    const v = [names(m.anchor)];
+    for (const step of steps(m)) { step(); await settle(); v.push(names(m.anchor)); }
+    out.push(what + ': ' + v.join(' -> '));
+    document.body.replaceChildren();
+  };
+  await read('ids, then the attribute removed, the text replaced', ({ anchor, text }) => [() => anchor.setAttribute('aria-describedby', 'help note'), () => anchor.removeAttribute('aria-describedby'), () => text.replaceWith(span('New'))]);
+  await read('ids, then null, the button moved out', ({ anchor }) => [() => anchor.setAttribute('aria-describedby', 'help note'), () => { anchor.ariaDescribedByElements = null; }, () => document.body.append(anchor)]);
+  await read('ids and the tooltip moved in one task, the note later', ({ host, anchor }) => [() => { anchor.setAttribute('aria-describedby', 'help note'); document.body.append(host); }, () => document.body.append(paragraph('note'))]);
+  await read('ids and the button removed in one task, later outside', ({ anchor }) => [() => { anchor.setAttribute('aria-describedby', 'help'); anchor.remove(); }, () => document.body.append(anchor)]);
+  await read('ids, then an empty attribute in one task, the text replaced', ({ anchor, text }) => [() => { anchor.setAttribute('aria-describedby', 'help'); anchor.setAttribute('aria-describedby', ''); }, () => text.replaceWith(span('New'))]);
+  await read('ids, later an empty attribute, the button moved out', ({ anchor }) => [() => anchor.setAttribute('aria-describedby', 'help'), () => anchor.setAttribute('aria-describedby', ''), () => document.body.append(anchor)]);
+  await read('a space, the text replaced', ({ anchor, text }) => [() => anchor.setAttribute('aria-describedby', ' '), () => text.replaceWith(span('New'))]);
+  await read('the id of an element that never comes, the button moved out', ({ anchor }) => [() => anchor.setAttribute('aria-describedby', 'nothing'), () => document.body.append(anchor)]);
+  await read('the id of the text, the text replaced by one without it', ({ anchor, text }) => [() => anchor.setAttribute('aria-describedby', 'help'), () => text.replaceWith(span('New'))]);
+  await read('elements: the text and a note, the note later', ({ anchor, text }) => { const n = paragraph('note'); return [() => { anchor.ariaDescribedByElements = [text, n]; }, () => document.body.append(n)]; });
+  await read('elements: the text and a note, both there, the text replaced', ({ anchor, text }) => { const n = paragraph('note'); return [() => { document.body.append(n); anchor.ariaDescribedByElements = [text, n]; }, () => text.replaceWith(span('New'))]; });
+  console.log('READ ' + server.browser + '\n' + out.join('\n') + '\nDONE');
+}, 60000);

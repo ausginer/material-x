@@ -1,0 +1,14 @@
+Readings of 2026-12-24, after the repair of reviewer-1: HM13 alone, one engine at a time, with --testTimeout=180000, on a full build of the site.
+The mutation removes "forced-color-adjust: none" from the built stylesheet, which was put back.
+
+== unmutated [chromium] exit 0; Tests  7 passed | 102 skipped (109)
+== unmutated [firefox] exit 0; Tests  7 passed | 102 skipped (109)
+== the forced-colours rule removed [chromium] exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(255, 255, 255)', …(5) ] to not include 'rgb(255, 255, 255)'
+  AssertionError: expected [ Array(6) ] to not include 'rgb(0, 0, 0)'
+== the forced-colours rule removed [firefox] exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(255, 255, 255)', …(5) ] to not include 'rgb(255, 255, 255)'

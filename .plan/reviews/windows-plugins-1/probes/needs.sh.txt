@@ -1,0 +1,15 @@
+set -u
+# Run from the root: bash <this file>. Every job of `verify`'s `needs` with every
+# result, in each mode. It prints the cases that the step's script accepts.
+script="$(mktemp)"
+awk '/MODE: \$\{\{ needs.scope.outputs.mode \}\}/{s=1;next} s&&/run: \|/{on=1;next} on&&/^          /{print substr($0,11);next} on{exit}' .github/workflows/verify.yml > $script
+wc -l $script
+jobs="$(node -e '
+const t=require("fs").readFileSync(".github/workflows/verify.yml","utf8");
+const v=t.slice(t.indexOf("\n  verify:\n")); console.log(/needs:\s*\[([^\]]*)\]/.exec(v)[1].replace(/[\s,]+/g," ").trim())')"
+echo "needs: $jobs"
+for mode in full reduced ""; do for job in $jobs none; do for res in success failure cancelled skipped; do
+ needs=$(for j in $jobs; do if [ "$j" = "$job" ]; then r=$res; elif [ "$j" = scope ]; then r=success; elif [ "$j" = records ]; then [ "$mode" = reduced ] && r=success || r=skipped; else [ "$mode" = reduced ] && r=skipped || r=success; fi; echo "$j $r"; done | jq -Rnc '[inputs|split(" ")|{(.[0]):{result:.[1],outputs:{}}}]|add')
+ NEEDS="$needs" MODE="$mode" bash -e $script >/dev/null 2>&1 && echo "pass: mode=$mode $job=$res"
+done; done; done
+echo missing-windows: ; NEEDS='{"scope":{"result":"success"}}' MODE=full bash -e $script; echo "exit $?"

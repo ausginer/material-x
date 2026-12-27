@@ -1,0 +1,104 @@
+// The recheck at f90bc34fb: the forms of a type-only member that the proof and the repair don't name.
+// Run from packages/vite-traits-plugin: copy this file there as a .ts file. `main` is
+// the source of a worktree at c0c661a77.
+import { mkdtemp, readdir, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { viteTraitsPlugin as branch } from './src/plugin.ts';
+import { viteTraitsPlugin as main } from '/workspaces/material-x/packages/vite-traits-plugin/src/plugin.ts';
+const PLUGINS: any = { main, branch };
+const HEAD = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nclass Base {}\nconst Bound = bound<Base>();\n";
+const comp = (traits: string[], own = '', pre = '', abs = '') => HEAD + pre + traits.map((b, i) => '@trait\nclass T' + i + ' extends Bound {' + b + '}\n').join('') +
+  'const FooBase: Composed<typeof Base, [' + traits.map((_, i) => 'typeof T' + i).join(', ') + ']> = compose(Base);\nexport ' + abs + 'class Foo extends FooBase {' + own + '}\n';
+const m = (t: string) => "describe(): string { return '" + t + "'; }";
+const pair = (t: string) => "get label(): string { return '" + t + "'; } set label(_v: string) {}";
+const sm = (t: string) => "static make(): string { return '" + t + "'; }";
+const ss = (t: string) => "static make: string = '" + t + "';";
+const sp = (t: string) => "static get make(): string { return '" + t + "'; } static set make(_v: string) {}";
+const CASES: Record<string, string> = {
+  'static method, later simple static, own bodiless static': comp([sm('a'), ss('b')], 'static make?(): string;'),
+  'static method, later simple static, own declare static': comp([sm('a'), ss('b')], 'declare static make: never;'),
+  'static method, later simple static, own static with no value': comp([sm('a'), ss('b')], 'static make: never;'),
+  'static pair, later simple static, own declare static': comp([sp('a'), ss('b')], 'declare static make: string;'),
+  'static pair, later simple static, own static with no value': comp([sp('a'), ss('b')], 'static make: string;'),
+  'simple static, later static method, own bodiless static': comp([ss('a'), sm('b')], 'static make?(): string;'),
+  'simple static, later static pair, own static with no value': comp([ss('a'), sp('b')], 'static make: string;'),
+  'two simple statics, own static with no value': comp([ss('a'), ss('b')], 'static make: string;'),
+  'simple static, own bodiless static': comp([ss('a')], 'static make?(): string;'),
+  'two traits, own bodiless': comp([m('a'), m('b')], 'describe?(): string;'),
+  'two traits, own field with no value': comp([m('a'), m('b')], 'describe!: () => string;'),
+  'two traits pair, own field with no value': comp([pair('a'), pair('b')], 'label!: string;'),
+  'optional field with no value': comp([m('a')], 'describe?: () => string;'),
+  'readonly field with no value over pair': comp([pair('a')], 'readonly label!: string;'),
+  'quoted bodiless': comp([m('a')], "'describe'?(): string;"),
+  'computed literal bodiless': comp([m('a')], "['describe']?(): string;"),
+  'computed const bodiless': comp([m('a')], "[KEY]?(): string;", "const KEY = 'describe';\n"),
+  'overload signatures alone, two of them': comp([m('a')], "describe?(): string; describe?(x: string): string;"),
+  'getter with no body, abstract': comp([pair('a')], 'abstract get label(): string;', '', 'abstract '),
+  'abstract accessor': comp([pair('a')], 'abstract accessor label: string;', '', 'abstract '),
+  'abstract field over pair': comp([pair('a')], 'abstract label: string;', '', 'abstract '),
+  'index signature': comp([m('a')], '[key: string]: unknown;'),
+  'merged interface': comp([m('a')]) + 'export interface Foo { describe(): string }\n',
+  'parameter property': comp([m('a')], "constructor(public describe: () => string = () => 'own') { super(); }"),
+  'accessor with no value over pair': comp([pair('a')], 'accessor label!: string;'),
+  'decorated field with no value': comp([m('a')], '@dec describe!: () => string;', 'const dec = (_v: unknown, _c: unknown): void => {};\n'),
+  'field with undefined': comp([m('a')], 'describe = undefined;'),
+  'bodiless generator-like trait: later trait bodiless': comp([m('a'), 'describe?(): string;']),
+  'later trait declare field': comp([m('a'), 'declare describe: () => string;']),
+  'later trait abstract method': comp([m('a')]).replace('const FooBase', "@trait\nabstract class T1 extends Bound { abstract describe(): string; }\nconst FooBase").replace('[typeof T0]', '[typeof T0, typeof T1]'),
+  'later trait static with no value': comp([sm('a'), 'static make: () => string;']),
+};
+const EXT = [/^@ydinjs\//u];
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+let warns: string[] = [];
+const collector = () => ({ name: 'c', onLog(_l: any, log: any) { const t = /\((trait-member-conflict)\): (.*)/u.exec(log.message); if (t) warns.push(t[2]!); return false; } });
+const BUILDS: any = {
+  rolldown: async (input: string, out: string, plugins: any, extra: any) => { const b = await rolldown({ input, external: EXT, plugins, ...(extra ? { tsconfig: extra } : {}) }); await b.write({ dir: out, format: 'es' }); await b.close(); },
+  tsdown: async (input: string, out: string, plugins: any, extra: any) => tsdown({ config: false, entry: input, outDir: out, format: 'esm', platform: 'neutral', tsconfig: extra ?? join(import.meta.dirname, 'tsconfig.json'), dts: false, deps: { neverBundle: EXT }, plugins, failOnWarn: false, logLevel: 'warn' } as any),
+  vite: async (input: string, out: string, plugins: any) => vite({ configFile: false, root: dir, logLevel: 'silent', plugins, build: { outDir: out, minify: false, lib: { entry: input, formats: ['es'], fileName: 'foo' }, rolldownOptions: { external: EXT } } }),
+};
+let n = 0;
+async function one(plug: string, host: string, source: string, ext: string, extra?: string) {
+  const work = join(dir, 'w' + ++n); await mkdir(work); warns = [];
+  if (extra) { await writeFile(join(work, 'tsconfig.json'), extra); }
+  await writeFile(join(work, 'foo.' + ext), source);
+  try {
+    await BUILDS[host](join(work, 'foo.' + ext), join(work, 'out'), [PLUGINS[plug](), collector()], extra ? join(work, 'tsconfig.json') : undefined);
+    const [f] = (await readdir(join(work, 'out'))).filter((x) => /\.m?js$/u.test(x));
+    const mod: any = await import(pathToFileURL(join(work, 'out', f!)).href);
+    const C = mod.Sub ?? mod.Foo; const i = new C();
+    const call = (v: any) => typeof v === 'function' ? 'fn:' + v() : JSON.stringify(v);
+    let r: any = {}; for (const k of ['describe', 'label']) { if (k in i) { try { r[k] = typeof i[k] === 'function' ? 'fn:' + i[k]() : JSON.stringify(i[k]) ?? 'undefined'; } catch (e: any) { r[k] = 'throws'; } } }
+    if ('make' in C) r.make = call(C.make) ?? 'undefined';
+    return JSON.stringify(r) + (warns.length ? ' W:' + warns.join('|') : '');
+  } catch (e) { return 'FAIL ' + stripVTControlCharacters(String((e as any).message)).replace(/\/\S*\/(gen-)/gu,'$1').replace(/\s+/gu,' ').replace(/^Build failed with (\d) errors?: /u,'').slice(0,170); }
+}
+try {
+  await writeFile(join(dir, 'package.json'), '{"type":"module"}');
+  const only = process.argv[2];
+  for (const [name, source] of Object.entries(CASES)) {
+    if (only && !new RegExp(only, 'u').test(name)) continue;
+    console.log('## ' + name);
+    for (const host of Object.keys(BUILDS)) {
+      const a = await one('main', host, source, 'ts'); const b = await one('branch', host, source, 'ts');
+      console.log('  ' + host.padEnd(9) + (a === b ? 'same   ' + a : 'main   ' + a + '\n            branch ' + b));
+    }
+  }
+  for (const d of [true, false]) {
+    const cfg = JSON.stringify({ compilerOptions: { module: 'nodenext', target: 'esnext', useDefineForClassFields: d, skipLibCheck: true } });
+    console.log('\n#### useDefineForClassFields ' + d);
+    for (const [name, source] of Object.entries(CASES)) {
+      if (!/no value/u.test(name)) continue;
+      console.log('## ' + name);
+      for (const host of Object.keys(BUILDS)) {
+        const a = await one('main', host, source, 'ts', cfg); const b = await one('branch', host, source, 'ts', cfg);
+        console.log('  ' + host.padEnd(9) + (a === b ? 'same   ' + a : 'main   ' + a + '\n            branch ' + b));
+      }
+    }
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

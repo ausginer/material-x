@@ -30,7 +30,7 @@ function kebabCase(name: string): string {
 }
 
 /**
- * Each colour role of the export's light and dark schemes, as one
+ * Each color role of the export's light and dark schemes, as one
  * `light-dark()` value, so the root's `color-scheme` selects the scheme
  * (`repo:RD-48` property 2). The contrast schemes aren't used.
  */
@@ -70,7 +70,7 @@ function renderTypescale(): string {
   ).join('\n');
 }
 
-/** The theme's stylesheet: the colour roles and the type scale. */
+/** The theme's stylesheet: the color roles and the type scale. */
 export function renderTheme(): string {
   return `:root {
 ${renderColors()}

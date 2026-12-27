@@ -1,0 +1,106 @@
+Each mutation alone, with a fresh `astro build` and Pagefind index, in a copy of the worktree at 1a0582f72.
+api.node.test.ts in each engine; for the third and sixth also chrome.node.test.ts.
+
+== core's card removed
+build 0
+chromium
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows| tests/rows/api.node.test.ts:43 > AL1: the list > should link each package, with its name, its line and its address, with scripts disabled
+firefox
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows/firefox| tests/rows/api.node.test.ts:43 > AL1: the list > should link each package, with its name, its line and its address, with scripts disabled
+webkit
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows/webkit| tests/rows/api.node.test.ts:43 > AL1: the list > should link each package, with its name, its line and its address, with scripts disabled
+
+== core's card leads to /api/box-quad/
+build 0
+chromium
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows| tests/rows/api.node.test.ts:43 > AL1: the list > should link each package, with its name, its line and its address, with scripts disabled
+firefox
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows/firefox| tests/rows/api.node.test.ts:43 > AL1: the list > should link each package, with its name, its line and its address, with scripts disabled
+webkit
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows/webkit| tests/rows/api.node.test.ts:43 > AL1: the list > should link each package, with its name, its line and its address, with scripts disabled
+
+== The page without its section
+build 0
+chromium
+      Tests  1 failed | 92 passed (93)
+ FAIL  |rows| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+firefox
+      Tests  1 failed | 92 passed (93)
+ FAIL  |rows/firefox| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+webkit
+      Tests  1 failed | 92 passed (93)
+ FAIL  |rows/webkit| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+
+== data-pagefind-index-attrs removed
+build 0
+chromium
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+firefox
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows/firefox| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+webkit
+      Tests  1 failed | 7 passed (8)
+ FAIL  |rows/webkit| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+
+== api.styles.css without the heading's rule under 600px
+build 0
+chromium
+      Tests  8 passed (8)
+firefox
+      Tests  8 passed (8)
+webkit
+      Tests  8 passed (8)
+
+== The page in the section `components`
+build 0
+chromium
+      Tests  3 failed | 90 passed (93)
+ FAIL  |rows| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+ FAIL  |rows| tests/rows/chrome.node.test.ts:250 > G4: selected destination > should select no item in the HTML of /api/
+ FAIL  |rows| tests/rows/chrome.node.test.ts:273 > G4: selected destination > should draw no item selected on /api/ once defined
+firefox
+      Tests  3 failed | 90 passed (93)
+ FAIL  |rows/firefox| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+ FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:250 > G4: selected destination > should select no item in the HTML of /api/
+ FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:273 > G4: selected destination > should draw no item selected on /api/ once defined
+webkit
+      Tests  3 failed | 90 passed (93)
+ FAIL  |rows/webkit| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+ FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:250 > G4: selected destination > should select no item in the HTML of /api/
+ FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:273 > G4: selected destination > should draw no item selected on /api/ once defined
+
+== docs-smoke, unmutated
+API sections linked from api/index.html: api/core/, api/box-quad/
+409 of 409 pages passed at http://mx-docs.test:44255/material-x/ in 72.4 s
+
+== docs-smoke, S1-old-pattern
+throw new Error('.docs/api/index.html links no section of the API reference');
+        ^
+Error: .docs/api/index.html links no section of the API reference
+    at file://<copy>/.scripts/docs/docs-smoke.ts:140:9
+
+== docs-smoke, S2-box-quad-not-built
+API sections linked from api/index.html: api/core/, api/box-quad/
+FAIL api/
+  dead link: http://mx-docs.test:40811/material-x/api/box-quad/ (.docs holds no file for it)
+FAIL docs reference-api--docs
+  dead link: http://mx-docs.test:40811/material-x/api/box-quad/index.html (.docs holds no file for it)
+FAIL api/box-quad/
+  HTTP 404: http://mx-docs.test:40811/material-x/api/box-quad/
+  console error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://mx-docs.test:40811/material-x/api/box-quad/:0)
+  no link to /material-x/api/
+406 of 409 pages passed at http://mx-docs.test:40811/material-x/ in 72.8 s
+
+== docs-smoke, S3-no-navigationLinks
+API sections linked from api/index.html: api/core/, api/box-quad/
+FAIL api/box-quad/
+  no link to /material-x/api/
+408 of 409 pages passed at http://mx-docs.test:33075/material-x/ in 74.7 s
+

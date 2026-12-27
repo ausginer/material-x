@@ -1,0 +1,72 @@
+// Copy to packages/vite-traits-plugin/tests/gen-forms.ts and run it with node.
+// A trait of a built package that composes another trait: what a component gets,
+// by the form of the package and by the build of the component.
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite, createServer } from 'vite';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const T = `import { bound, trait, type Bound } from '${C}';
+const TBase: Bound<object> = bound();
+@trait
+export class Described extends TBase {
+  static readonly names: readonly string[] = ['described'];
+  #count = 1;
+  constructor() { super(); this.#count += 1; }
+  describe(): string { return 'described' + this.#count; }
+}
+`;
+const O = `import { compose, bound, trait, type Bound, type Composed } from '${C}';
+import type { Described } from './traits.ts';
+const TBase: Bound<object> = bound();
+const TOver: Composed<typeof TBase, [typeof Described]> = compose(TBase);
+@trait
+export class Over extends TOver { over(): string { return 'over'; } }
+`;
+const CORE = /^@ydinjs\//u;
+const forms: Record<string, any> = {
+  'core external': { deps: { neverBundle: [CORE] } },
+  'core bundled (the probe of the finding)': {},
+  'one index module': { deps: { neverBundle: [CORE] }, index: true },
+  'minified, core external': { deps: { neverBundle: [CORE] }, minify: true },
+  'no .d.ts': { deps: { neverBundle: [CORE] }, dts: false },
+};
+const hosts: Record<string, (dir: string, external: any[]) => Promise<unknown>> = {
+  rolldown: async (dir, external) => { const b = await rolldown({ input: join(dir, 'component.ts'), external, plugins: viteTraitsPlugin(), logLevel: 'silent' }); await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close(); },
+  'tsdown': (dir, external) => tsdown({ config: false, cwd: dir, entry: join(dir, 'component.ts'), outDir: join(dir, 'out'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: false, deps: { neverBundle: external, onlyBundle: false }, plugins: viteTraitsPlugin(), logLevel: 'silent' } as any),
+  'Vite library': (dir, external) => vite({ root: dir, configFile: false, logLevel: 'silent', plugins: viteTraitsPlugin(), build: { outDir: join(dir, 'out'), minify: false, lib: { entry: join(dir, 'component.ts'), formats: ['es'], fileName: 'component' }, rolldownOptions: { external } } }),
+  'Vite application': (dir, external) => vite({ root: dir, configFile: false, logLevel: 'silent', plugins: viteTraitsPlugin(), build: { outDir: join(dir, 'out'), minify: false, rolldownOptions: { input: join(dir, 'component.ts'), preserveEntrySignatures: 'strict', external, output: { entryFileNames: 'component.js' } } } }),
+};
+for (const [form, { index, ...opts }] of Object.entries(forms)) for (const [host, run] of Object.entries(hosts)) for (const left of [false, true]) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'fixtures/gen-forms-'));
+  const names = index ? ['index'] : ['traits', 'composed'];
+  const pkg = join(dir, 'node_modules/published');
+  try {
+    await mkdir(pkg, { recursive: true });
+    await writeFile(join(dir, 'package.json'), JSON.stringify({ name: 'library', version: '1.0.0', type: 'module' }));
+    await writeFile(join(pkg, 'package.json'), JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', exports: Object.fromEntries(names.map((n) => ['./' + n + '.js', { types: './' + n + '.d.ts', default: './' + n + '.js' }])) }));
+    await writeFile(join(dir, 'traits.ts'), T); await writeFile(join(dir, 'composed.ts'), O);
+    await writeFile(join(dir, 'index.ts'), "export * from './traits.ts';\nexport * from './composed.ts';\n");
+    await tsdown({ config: false, cwd: dir, entry: names.map((n) => join(dir, n + '.ts')), outDir: pkg, clean: false, format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: true, plugins: viteTraitsPlugin(), logLevel: 'silent', ...opts } as any);
+    const at = (n: string) => 'published/' + (index ? 'index' : n) + '.js';
+    await writeFile(join(dir, 'component.ts'), `import { compose, type Composed } from '${C}';
+import { Over } from '${at('composed')}'; import { Described } from '${at('traits')}';
+export { Over, Described };
+class Base {}
+const B: Composed<typeof Base, [typeof Over]> = compose(Base);
+export class Component extends B {}
+`);
+    let line: string;
+    try {
+      await run(dir, [CORE, ...(left ? [/^published\//u] : [])]);
+      const m = await import(pathToFileURL(join(dir, 'out/component.js')).href);
+      const i = new m.Component();
+      line = `over ${i.over?.()}, describe ${i.describe?.()}, names ${JSON.stringify(m.Component.names)}, instanceof ${i instanceof m.Over} ${i instanceof m.Described}`;
+    } catch (e: any) { line = 'fails: ' + (/trait-flattener \([^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0, 300)).replaceAll(dir, '<dir>'); }
+    console.log(`${form} | ${host} | ${left ? 'external' : 'bundled'} | ${line}`);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}

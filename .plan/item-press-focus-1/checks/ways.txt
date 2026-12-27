@@ -1,0 +1,310 @@
+# Probes: ../probes/ways.browser.test.ts.txt and ../probes/effects.browser.test.ts.txt, for RD-234 (#989).
+# Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-23, in slot n at 46a493889. Vitest's own lines are left out.
+# A text field has the focus before each press. active: the element that has the focus afterwards, through the shadow roots; item>host is the
+# item's native element, and mx-test-body is the body. Then what Enter clicks, and then the events of the press, as a capture listener on
+# window hears them. The lines of mx-list-link-item are the same but for the navigation, so they are left out.
+# base: the item as it is. cancelPointerdown: the pointerdown on anything outside the native element is cancelled. inert: the native element is
+# inert from that pointerdown to the next task. sink: the actions slot has tabindex="-1". sinkBlur: and gives up the focus when it gets it.
+# touch: a tap by the DevTools protocol, in Chromium alone. A tap on the gap lands on the leading button, by the engine's touch adjustment.
+
+#### chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mouse | base | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | native disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | native disabled in span | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | native disabled with a child | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | base | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | base | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | base | button-item | text in span | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | base | button-item | split gap | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | base | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | cancelPointerdown | button-item | native | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | text in span | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | split gap | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | split first | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | icon enabled | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | space | active=field | Enter: nothing | pointerdown@item click@item click@list
+mouse | inert | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | inert | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | inert | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | sink | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | native disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | native disabled in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | native disabled with a child | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sink | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sink | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sink | button-item | text in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | sink | button-item | split gap | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | sink | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | sinkBlur | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sinkBlur | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sinkBlur | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sinkBlur | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+mouse | sinkBlur | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+mouse | sinkBlur | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+touch | base | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | base | button-item | native disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+touch | base | button-item | native disabled in span | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+touch | base | button-item | native disabled with a child | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+touch | base | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | base | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | base | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | base | button-item | text in span | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+touch | base | button-item | split gap | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | base | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | base | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | base | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+touch | cancelPointerdown | button-item | native | active=field | Enter: nothing | pointerdown@a click@a
+touch | cancelPointerdown | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+touch | cancelPointerdown | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+touch | cancelPointerdown | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+touch | cancelPointerdown | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+touch | cancelPointerdown | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+touch | cancelPointerdown | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+touch | cancelPointerdown | button-item | text in span | active=field | Enter: nothing | pointerdown@a click@a
+touch | cancelPointerdown | button-item | split gap | active=field | Enter: nothing | pointerdown@a click@a
+touch | cancelPointerdown | button-item | split first | active=field | Enter: nothing | pointerdown@a click@a
+touch | cancelPointerdown | button-item | icon enabled | active=field | Enter: nothing | pointerdown@a click@a
+touch | cancelPointerdown | button-item | space | active=field | Enter: nothing | pointerdown@item click@item click@list
+touch | inert | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | inert | button-item | native disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+touch | inert | button-item | native disabled in span | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+touch | inert | button-item | native disabled with a child | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+touch | inert | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | inert | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | inert | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | inert | button-item | text in span | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+touch | inert | button-item | split gap | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | inert | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | inert | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | inert | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+touch | sink | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sink | button-item | native disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+touch | sink | button-item | native disabled in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+touch | sink | button-item | native disabled with a child | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+touch | sink | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | sink | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | sink | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | sink | button-item | text in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+touch | sink | button-item | split gap | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sink | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sink | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sink | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+touch | sinkBlur | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sinkBlur | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+touch | sinkBlur | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+touch | sinkBlur | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+touch | sinkBlur | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | sinkBlur | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | sinkBlur | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+touch | sinkBlur | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+touch | sinkBlur | button-item | split gap | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sinkBlur | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sinkBlur | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+touch | sinkBlur | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+
+#### firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mouse | base | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | native disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | native disabled in span | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | native disabled with a child | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | icon disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | split disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | chip disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | text in span | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | base | button-item | split gap | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | base | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | cancelPointerdown | button-item | native | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | text in span | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | split gap | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | split first | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | icon enabled | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | space | active=field | Enter: nothing | pointerdown@item click@item click@list
+mouse | inert | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | inert | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | inert | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | sink | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | native disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | native disabled in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | native disabled with a child | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | icon disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | split disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | chip disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | text in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | sink | button-item | split gap | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | sink | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | sinkBlur | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+mouse | sinkBlur | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+mouse | sinkBlur | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+
+#### webkit
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mouse | base | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | native disabled | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | native disabled in span | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | native disabled with a child | active=item>host | Enter: click@item | pointerdown@a blur@field focusout@field focusin@item
+mouse | base | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | base | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | base | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | base | button-item | text in span | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | base | button-item | split gap | active=item>host | Enter: click@item | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | base | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | base | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | cancelPointerdown | button-item | native | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | native disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | native disabled in span | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | native disabled with a child | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | icon disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | split disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | chip disabled | active=field | Enter: nothing | pointerdown@a
+mouse | cancelPointerdown | button-item | text in span | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | split gap | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | split first | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | icon enabled | active=field | Enter: nothing | pointerdown@a click@a
+mouse | cancelPointerdown | button-item | space | active=field | Enter: nothing | pointerdown@item click@item click@list
+mouse | inert | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | inert | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | inert | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field mouseup@a click@a
+mouse | inert | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | inert | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | sink | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | native disabled | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | native disabled in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | native disabled with a child | active=item>actions has-slotted | Enter: nothing | pointerdown@a blur@field focusout@field focusin@item
+mouse | sink | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sink | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sink | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sink | button-item | text in span | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | sink | button-item | split gap | active=item>actions has-slotted | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field focusin@item mouseup@a click@a
+mouse | sink | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sink | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+mouse | sinkBlur | button-item | native | active=a | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | native disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | native disabled in span | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | native disabled with a child | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field blur@item focusout@item
+mouse | sinkBlur | button-item | icon disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sinkBlur | button-item | split disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sinkBlur | button-item | chip disabled | active=mx-test-body | Enter: nothing | pointerdown@a blur@field focusout@field
+mouse | sinkBlur | button-item | text in span | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+mouse | sinkBlur | button-item | split gap | active=mx-test-body | Enter: nothing | pointerdown@a mousedown@a blur@field focusout@field blur@item focusout@item mouseup@a click@a
+mouse | sinkBlur | button-item | split first | active=a>tail>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | icon enabled | active=a>host | Enter: click@a | pointerdown@a mousedown@a blur@field focusout@field focusin@a mouseup@a click@a
+mouse | sinkBlur | button-item | space | active=field | Enter: nothing | pointerdown@item mousedown@item mouseup@item click@item click@list
+
+#### effects of the sink, chromium
+# "outside" is the same press outside an item. The focusable slot takes the actions out of the order of Tab, and the selection is lost.
+# The sink here gives up the focus, and has no tabindex in a disabled item.
+outside | native disabled | active=mx-test-body
+outside | icon disabled | active=mx-test-body
+outside | text | active=mx-test-body
+base | mx-list-button-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+base | mx-list-button-item | after press on disabled | item>host | Tab | a1 | Shift+Tab | field
+base | mx-list-button-item | item had focus, press disabled | item>host
+base | mx-list-button-item | Space after press | item
+base | mx-list-button-item | [href="#x"] focus() | item>host
+base | mx-list-button-item | [href="#x" disabled] focus() | field
+base | mx-list-button-item | [] focus() | item>host
+base | mx-list-button-item | dialog [href="#x"] | item>host
+base | mx-list-button-item | dialog [href="#x" disabled] | a1
+base | mx-list-button-item | dialog autofocus | first
+base | mx-list-button-item | selection | "selectable text" | item>host
+base | mx-list-button-item | closed root | a
+base | mx-list-button-item | disabled to enabled | item>host
+base | mx-list-button-item | disabled item, disabled action | mx-test-body
+base | mx-list-button-item | events | field blur(related item) focus(related field) focusin(related field) | focus-visible=false
+base | mx-list-link-item | tab | item>host a1 a2>host after | back | a2>host a1 item>host field
+base | mx-list-link-item | after press on disabled | item>host | Tab | a1 | Shift+Tab | field
+base | mx-list-link-item | item had focus, press disabled | item>host
+base | mx-list-link-item | Space after press | nothing
+base | mx-list-link-item | [href="#x"] focus() | item>host
+base | mx-list-link-item | [href="#x" disabled] focus() | field
+base | mx-list-link-item | [] focus() | field
+base | mx-list-link-item | dialog [href="#x"] | item>host
+base | mx-list-link-item | dialog [href="#x" disabled] | a1
+base | mx-list-link-item | dialog autofocus | first
+base | mx-list-link-item | selection | "selectable text" | item>host
+base | mx-list-link-item | closed root | a
+base | mx-list-link-item | disabled to enabled | item>host
+base | mx-list-link-item | disabled item, disabled action | mx-test-body
+base | mx-list-link-item | events | field blur(related item) focus(related field) focusin(related field) | focus-visible=false
+sink | mx-list-button-item | tab | item>host after mx-test-body field | back | after item>host field mx-test-body
+sink | mx-list-button-item | after press on disabled | mx-test-body | Tab | after | Shift+Tab | item>host
+sink | mx-list-button-item | item had focus, press disabled | mx-test-body
+sink | mx-list-button-item | Space after press | nothing
+sink | mx-list-button-item | [href="#x"] focus() | item>host
+sink | mx-list-button-item | [href="#x" disabled] focus() | field
+sink | mx-list-button-item | [] focus() | item>host
+sink | mx-list-button-item | dialog [href="#x"] | item>host
+sink | mx-list-button-item | dialog [href="#x" disabled] | a1
+sink | mx-list-button-item | dialog autofocus | first
+sink | mx-list-button-item | selection | "" | mx-test-body
+sink | mx-list-button-item | closed root | a
+sink | mx-list-button-item | disabled to enabled | mx-test-body
+sink | mx-list-button-item | disabled item, disabled action | mx-test-body
+sink | mx-list-button-item | events | field blur(related item) blur(related null) focusout(related null) focus(related field) | focus-visible=false
+sink | mx-list-link-item | [] focus() | mx-test-body

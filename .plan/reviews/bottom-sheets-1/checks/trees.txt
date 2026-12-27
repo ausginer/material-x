@@ -1,0 +1,38 @@
+# chromium 158.0.8127.18
+  modal, aria-label, handle: dialog            {"role":"dialog","name":"Share"}
+  modal, aria-label, handle: handle            {"role":"button","name":"Resize"}
+  standard, aria-label, handle: dialog         {"role":"dialog","name":"Share"}
+  standard, aria-label, handle: handle         {"role":"button","name":"Resize"}
+  modal, aria-labelledby a slotted heading: dialog {"role":"dialog","name":"Places"}
+  modal, aria-labelledby a slotted heading: handle {"role":"button","name":"Resize"}
+  standard, aria-labelledby a slotted heading: dialog {"role":"dialog","name":"Places"}
+  standard, aria-labelledby a slotted heading: handle {"role":"button","name":"Resize"}
+  no handle: dialog                            {"role":"dialog","name":"Share"}
+  no handle: handle                            {"ignored":true}
+  closing, modal (inert): dialog               {"ignored":true}
+  closing, modal (inert): handle               {"ignored":true}
+  closing, standard (inert): dialog            {"ignored":true}
+  closing, standard (inert): handle            {"ignored":true}
+# firefox 159.0
+  modal, aria-label, handle                    [{"role":"dialog","xmlRoles":null,"name":"Share","description":""},{"role":"pushbutton","xmlRoles":null,"name":"Resize","description":""},{"role":"pushbutton","xmlRoles":null,"name":"First","description":""}]
+  standard, aria-label, handle                 [{"role":"pushbutton","xmlRoles":null,"name":"Open","description":""},{"role":"dialog","xmlRoles":null,"name":"Share","description":""},{"role":"pushbutton","xmlRoles":null,"name":"Resize","description":""},{"role":"pushbutton","xmlRoles":null,"name":"First","description":""}]
+  modal, aria-labelledby a slotted heading     [{"role":"dialog","xmlRoles":null,"name":"Places","description":""},{"role":"pushbutton","xmlRoles":null,"name":"Resize","description":""},{"role":"heading","xmlRoles":null,"name":"Places","description":""},{"role":"pushbutton","xmlRoles":null,"name":"First","description":""}]
+  standard, aria-labelledby a slotted heading  [{"role":"pushbutton","xmlRoles":null,"name":"Open","description":""},{"role":"dialog","xmlRoles":null,"name":"Places","description":""},{"role":"pushbutton","xmlRoles":null,"name":"Resize","description":""},{"role":"heading","xmlRoles":null,"name":"Places","description":""},{"role":"pushbutton","xmlRoles":null,"name":"First","description":""}]
+  no handle                                    [{"role":"dialog","xmlRoles":null,"name":"Share","description":""},{"role":"pushbutton","xmlRoles":null,"name":"First","description":""}]
+  closing, modal (inert)                       [{"role":"pushbutton","xmlRoles":null,"name":"Open","description":""}]
+  closing, standard (inert)                    [{"role":"pushbutton","xmlRoles":null,"name":"Open","description":""}]
+# webkit 27.2
+  modal, aria-label, handle: dialog            {"role":"dialog","name":"Share"}
+  modal, aria-label, handle: handle            {"role":"button","name":"Resize"}
+  standard, aria-label, handle: dialog         {"role":"dialog","name":"Share"}
+  standard, aria-label, handle: handle         {"role":"button","name":"Resize"}
+  modal, aria-labelledby a slotted heading: dialog {"role":"dialog","name":"Places"}
+  modal, aria-labelledby a slotted heading: handle {"role":"button","name":"Resize"}
+  standard, aria-labelledby a slotted heading: dialog {"role":"dialog","name":"Places"}
+  standard, aria-labelledby a slotted heading: handle {"role":"button","name":"Resize"}
+  no handle: dialog                            {"role":"dialog","name":"Share"}
+  no handle: handle                            {"ignored":true}
+  closing, modal (inert): dialog               {"ignored":true}
+  closing, modal (inert): handle               {"ignored":true}
+  closing, standard (inert): dialog            {"ignored":true}
+  closing, standard (inert): handle            {"ignored":true}

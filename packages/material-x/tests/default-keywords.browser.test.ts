@@ -27,6 +27,7 @@ import '../src/tabs/tabs.ts';
 import '../src/toolbar/docked-toolbar.ts';
 import '../src/toolbar/floating-toolbar.ts';
 import { nextFrame, settleAnimations, slotChanged } from './browser.ts';
+import { pseudoElementShadow } from './support/elevation-layers.ts';
 
 // The default look or layout of every component's enumerated attribute but the
 // button family's has a keyword, which draws what the attribute's absence
@@ -56,13 +57,12 @@ function boxOf(element: Element): readonly number[] {
   return [left, top, width, height].map(Math.round);
 }
 
-/** The computed values of `properties` on `element`, or on its pseudo-element. */
+/** The computed values of `properties` on `element`. */
 function readStyle(
   element: Element,
   properties: readonly string[],
-  pseudo?: string,
 ): Readonly<Record<string, string>> {
-  const style = getComputedStyle(element, pseudo);
+  const style = getComputedStyle(element);
 
   return Object.fromEntries(
     properties.map((property) => [property, style.getPropertyValue(property)]),
@@ -123,8 +123,8 @@ async function readCard(element: HTMLElement): Promise<unknown> {
 
   return await Promise.resolve([
     readStyle(container, ['background-color', 'box-shadow', ...BORDER]),
-    readStyle(container, ['box-shadow'], '::before'),
-    readStyle(container, ['box-shadow'], '::after'),
+    pseudoElementShadow(container, '::before'),
+    pseudoElementShadow(container, '::after'),
     outline && readStyle(outline, BORDER),
   ]);
 }
@@ -514,7 +514,7 @@ const CASES: readonly Case[] = [
     content: TOOLBAR_CONTENT,
     async read(element) {
       return await Promise.resolve(
-        readToolbarColor(element, part(element, '.host')),
+        readToolbarColor(element, part(element, '[part=container]')),
       );
     },
   },
@@ -527,7 +527,7 @@ const CASES: readonly Case[] = [
     content: TOOLBAR_CONTENT,
     async read(element) {
       return await Promise.resolve(
-        readToolbarLayout(element, part(element, '.host')),
+        readToolbarLayout(element, part(element, '[part=container]')),
       );
     },
   },

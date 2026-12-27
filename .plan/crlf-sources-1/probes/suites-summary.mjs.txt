@@ -1,0 +1,6 @@
+// Sums the log of suites-diff.mjs: node suites-summary.mjs <log>
+import {readFileSync} from 'node:fs'; const g={}; const inc=(k,n=1)=>{g[k]=(g[k]??0)+n};
+for(const l of readFileSync(process.argv[2],'utf8').trim().split('\n')){ const r=JSON.parse(l); const m=r.map;
+  const text=!r.same&&m&&m!=='text'?`text, ${m.empty} empty line(s) more with CRLF`:`${r.kind} ${r.same?'same':'DIFFERENT'}`; inc(`${r.fn}: ${text}`);
+  if(m&&m!=='text'){ inc(`${r.fn}: characters mapped to the same place`,m.eq); inc(`${r.fn}: characters mapped to ANOTHER place`,m.other.length+m.end); } }
+for(const [k,n] of Object.entries(g).sort()) console.log(String(n).padStart(8),k);

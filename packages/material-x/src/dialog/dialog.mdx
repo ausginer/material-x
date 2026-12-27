@@ -99,7 +99,7 @@ export const placeSnippet = `#details::part(impl) {
 
 <SummaryOrWarning summary={summary} tag={TAG} />
 
-`mx-dialog` is a modal dialog with two layouts. A basic dialog is centred in the window, over a scrim: an optional icon, a headline, the content, and the actions. A full-screen dialog fills the window: a header with a close button, the headline and the actions, above the content.
+`mx-dialog` is a modal dialog with two layouts. A basic dialog is centered in the window, over a scrim: an optional icon, a headline, the content, and the actions. A full-screen dialog fills the window: a header with a close button, the headline and the actions, above the content.
 
 ## Quick start
 
@@ -146,7 +146,7 @@ The page opens the dialog with `showModal()`, and each action closes it with its
 ## Layouts
 
 - Omitted, `layout` gives a basic dialog, between 280px and 560px wide, and at least 56px from the window's edges. Its content scrolls between the headline and the actions.
-- `layout="full-screen"` fills the window. The `close` slot takes the header's close button, and the content scrolls under the header, which takes its on-scroll colour while the content is scrolled.
+- `layout="full-screen"` fills the window. The `close` slot takes the header's close button, and the content scrolls under the header, which takes its on-scroll color while the content is scrolled.
 - The `icon` slot is drawn only in a basic dialog, and the `close` slot only in a full-screen one.
 
 <Source code={fullScreenSnippet} language="html" />
@@ -168,7 +168,9 @@ The dialog states no breakpoint. The page chooses the layout by its window size 
 
 - Escape and `requestClose(value)` are close requests: the dialog fires `cancel`, which the page may prevent to keep it open, and then closes. `close(value)` closes it at once, without `cancel`.
 - The browser can close the dialog on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then false. The page can prevent the `cancel` of `requestClose()` each time.
+- A file input in the dialog fires a `cancel` of its own when the user dismisses its picker. It bubbles to the dialog and closes nothing, so check that the event's `target` is the dialog.
 - Each time it closes, focus returns to the element that had it when the dialog opened, and the dialog fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` after Escape or a close without one.
+- A dialog that the page moves or removes while it is open, alone or with an element around it, closes and fires `close`. Focus may then not return to the element that had it, so a page that needs it back calls `close()` first. A dialog that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does.
 - A `<form method="dialog">` in the dialog doesn't close it. Its buttons call `close(value)`.
 - **Safari before 27.3:** Escape in an open menu or an open select in the dialog closes the dialog too.
 
@@ -192,7 +194,7 @@ A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a cl
 
 ## Placement
 
-A basic dialog is centred. A page places it elsewhere by the `inset` and `margin` of its `impl` part, respecting the window's margins:
+A basic dialog is centered. A page places it elsewhere by the `inset` and `margin` of its `impl` part, respecting the window's margins:
 
 <Source code={placeSnippet} language="css" />
 
@@ -206,7 +208,7 @@ A basic dialog is centred. A page places it elsewhere by the `inset` and `margin
 ## Anatomy
 
 - `close` slot: the full-screen dialog's close button.
-- `icon` slot: the basic dialog's icon, above the headline, which it centres.
+- `icon` slot: the basic dialog's icon, above the headline, which it centers.
 - `headline` slot: the headline.
 - Default slot: the content, which scrolls.
 - `actions` slot: the buttons, at the end.

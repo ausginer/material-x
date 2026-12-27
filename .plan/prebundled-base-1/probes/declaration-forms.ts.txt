@@ -1,0 +1,37 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+
+// Whether TypeScript finds the declarations of each package form that
+// trait-modules.ts.txt builds. Line 3 is the control: its error shows that the
+// declarations were read. Usage: node declaration-forms.ts <path to tsc>
+const forms: Record<string, object> = {
+  'T1 types, default': { exports: { '.': { types: './types/index.d.ts', default: './dist/index.js' } } },
+  'T2 types, import': { exports: { '.': { types: './types/index.d.ts', import: './dist/index.js' } } },
+  'T3 nested in import': { exports: { '.': { import: { types: './types/index.d.ts', default: './dist/index.js' } } } },
+  'T4 exports sugar': { exports: { types: './types/index.d.ts', default: './dist/index.js' } },
+  'T5 wildcard': { exports: { './*': { types: './types/*.d.ts', default: './dist/*.js' } } },
+  'T6 main and types': { main: 'dist/index.js', types: 'types/index.d.ts' },
+  'T7 array': { exports: { '.': [{ types: './types/index.d.ts', default: './dist/index.js' }] } },
+  'E1 null first': { exports: { './internal/*': null, '.': { types: './types/index.d.ts', default: './dist/index.js' } } },
+};
+for (const [name, fields] of Object.entries(forms)) {
+  const dir = await mkdtemp(join(import.meta.dirname, 'types-'));
+  const put = async (path: string, text: string) => {
+    await mkdir(dirname(join(dir, path)), { recursive: true });
+    await writeFile(join(dir, path), text);
+  };
+  await put('node_modules/pkg/package.json', JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', ...fields }));
+  await put('node_modules/pkg/dist/index.js', 'export class Base { static names = [String(1)]; }\n');
+  await put('node_modules/pkg/types/index.d.ts', 'export declare class Base {\n  static readonly names: readonly string[];\n}\n');
+  await put('a.ts', `import { Base } from '${name.startsWith('T5') ? 'pkg/index' : 'pkg'}';\nexport const ok: readonly string[] = Base.names;\nexport const control: number = Base.names;\n`);
+  await put('tsconfig.json', JSON.stringify({ compilerOptions: { module: 'esnext', moduleResolution: 'bundler', target: 'esnext', strict: true, noEmit: true, types: [] }, files: ['a.ts'] }));
+  let out = 'no error';
+  try {
+    execFileSync(process.argv[2]!, ['-p', '.'], { cwd: dir, encoding: 'utf8' });
+  } catch (error) {
+    out = (error as { stdout: string }).stdout.trim();
+  }
+  console.log(`${name}: ${out}`);
+  await rm(dir, { recursive: true, force: true });
+}

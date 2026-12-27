@@ -1,0 +1,60 @@
+// The file that the plugin takes a base's declarations from, beside TypeScript's. Every declaration has a tuple, so the
+// error names the file. "none" is a build with no error: no declaration was read. main is ed73d0c24, proof 3157b554c.
+import { files, ROOT, join } from './harness.ts'; // SIDE=prev reads the plugin of 3157b554c in ../src-prev; TSC is the path of tsc
+import { rolldown } from 'rolldown';
+import { execFileSync } from 'node:child_process';
+const sides: Record<string, any> = {};
+for (const [n, d] of [['main', 'src-base'], ['proof', 'src-prev'], ['now', 'src']]) sides[n!] = (await import('../' + d + '/plugin.ts')).viteTraitsPlugin;
+const H = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\n";
+const comp = (s: string) => H + "import { Base } from '" + s + "';\nconst B = bound<object>();\n@trait\nclass Named extends B { static readonly names: readonly string[] = ['named']; }\nconst X: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends X {}\n";
+const D = 'export declare class Base { static readonly names: readonly [string]; }\n';
+const S = "export class Base { static names = ['base']; }\n";
+const C = "import { Base as R } from './SUB.js';\nexport class Base extends R {}\n";
+const J = './dist/index.js', T = './types/index.d.ts';
+const reach = (sub: string) => ({ 'dist/child.js': C.replace('SUB', sub), 'types/child.d.ts': 'export declare class Base {}\n' });
+type F = { e?: any; m?: object; s?: string; js?: string[]; d: string[]; x?: Record<string, string>; ts?: string; top?: Record<string, string>; dir?: string };
+const forms: Record<string, F> = {
+  'default, types': { e: { '.': { default: J, types: T } }, d: [T] },
+  'two patterns, the narrow one last, default first': { e: { './*': { default: './dist/*.js', types: './types/*.d.ts' }, './sub/*': { default: './dist/sub/*.js', types: './subtypes/*.d.ts' } }, s: 'pkg/sub/x', js: ['dist/sub/x.js'], d: ['types/sub/x.d.ts', 'subtypes/x.d.ts'] },
+  'two patterns, the narrow one last, types first': { e: { './*': { types: './types/*.d.ts', default: './dist/*.js' }, './sub/*': { types: './subtypes/*.d.ts', default: './dist/sub/*.js' } }, s: 'pkg/sub/x', js: ['dist/sub/x.js'], d: ['types/sub/x.d.ts', 'subtypes/x.d.ts'] },
+  'two patterns, types first, reached relatively': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' }, './*': { types: './types/*.d.ts', default: './dist/*.js' }, './sub/*': { types: './subtypes/*.d.ts', default: './dist/sub/*.js' } }, ts: 'pkg/sub/x', x: reach('sub/x'), js: ['dist/sub/x.js'], d: ['types/sub/x.d.ts', 'subtypes/x.d.ts'] },
+  'two patterns, only the wide one has the file, types first, relative': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' }, './*': { types: './types/*.d.ts', default: './dist/*.js' }, './sub/*': { types: './subtypes/*.d.ts', default: './dist/sub/*.js' } }, ts: 'pkg/sub/x', x: reach('sub/x'), js: ['dist/sub/x.js'], d: ['types/sub/x.d.ts', 'dist/sub/x.d.ts'] },
+  'a pattern and a null one, reached relatively': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' }, './*': { types: './types/*.d.ts', default: './dist/*.js' }, './sub/*': null }, ts: 'pkg/sub/x', x: reach('sub/x'), js: ['dist/sub/x.js'], d: ['types/sub/x.d.ts'] },
+  'imports of the package, types after import': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' } }, m: { imports: { '#root': { import: J, types: T } } }, x: { 'dist/child.js': "import { Base as R } from '#root';\nexport class Base extends R {}\n", 'types/child.d.ts': "import { Base as R } from '#root';\nexport declare class Base extends R {}\n" }, ts: 'pkg', d: [T] },
+  'imports of the package, types after default': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' } }, m: { imports: { '#root': { default: J, types: T } } }, x: { 'dist/child.js': "import { Base as R } from '#root';\nexport class Base extends R {}\n", 'types/child.d.ts': "import { Base as R } from '#root';\nexport declare class Base extends R {}\n" }, ts: 'pkg', d: [T] },
+  'imports of the package, types first': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' } }, m: { imports: { '#root': { types: T, default: J } } }, x: { 'dist/child.js': "import { Base as R } from '#root';\nexport class Base extends R {}\n", 'types/child.d.ts': "import { Base as R } from '#root';\nexport declare class Base extends R {}\n" }, ts: 'pkg', d: [T] },
+  'another name than the directory, two subpaths, default first': { dir: 'alias', s: 'alias/b', e: { './a': { default: J, types: './types/a.d.ts' }, './b': { default: J, types: './types/b.d.ts' } }, d: ['types/a.d.ts', 'types/b.d.ts'] },
+  'another name than the directory, two subpaths, import first': { dir: 'alias', s: 'alias/b', e: { './a': { import: J, types: './types/a.d.ts' }, './b': { import: J, types: './types/b.d.ts' } }, d: ['types/a.d.ts', 'types/b.d.ts'] },
+  'another name than the directory, one subpath, default first': { dir: 'alias', s: 'alias', e: { '.': { default: J, types: T } }, d: [T] },
+  'a .ts beside, default first': { e: { '.': { default: J, types: T } }, d: [T], x: { 'dist/index.ts': "export class Base { static readonly names: readonly [string] = ['base']; }\n" } },
+  'a .ts beside, reached relatively, types after default': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' }, './root': { default: J, types: T } }, ts: 'pkg/root', d: [T], x: { ...reach('index'), 'dist/index.ts': "export class Base { static readonly names: readonly [string] = ['base']; }\n" } },
+  'types that has no file, after default': { e: { '.': { default: J, types: './types/none.d.ts' } }, d: [T] },
+  'types that names a .js': { e: { '.': { default: J, types: './types/index.js' } }, d: [T] },
+  'null, then types after default, in an array': { e: { '.': [null, { default: J, types: T }] }, d: [T] },
+  'default null, types': { e: { '.': { import: J, default: null, types: T } }, d: [T] },
+  'mjs, .d.mts after default': { e: { '.': { default: './dist/index.mjs', types: './types/index.d.mts' } }, js: ['dist/index.mjs'], d: ['types/index.d.mts'] },
+  'require first, with other types': { e: { '.': { require: { default: './dist/i.cjs', types: './types/bad.d.ts' }, default: J, types: T } }, d: [T, 'types/bad.d.ts'], x: { 'dist/i.cjs': '' } },
+  'node first': { e: { '.': { node: { types: './types/node.d.ts', default: J }, default: J, types: T } }, d: [T, 'types/node.d.ts'] },
+  'browser alone, types last': { e: { '.': { browser: J, default: J, types: T } }, d: [T] },
+  'main and types': { m: { main: J, types: T }, d: [T] },
+  'typesVersions': { m: { main: J, typesVersions: { '*': { '*': ['./types/*'] } } }, d: [T] },
+  'types re-exports, after default': { e: { '.': { default: J, types: T } }, d: ['types/base.d.ts'], x: { 'types/index.d.ts': "export { Base } from './base.js';\n" } },
+  'nothing but the one beside': { e: { '.': { default: J } }, d: ['dist/index.d.ts'] },
+};
+let i = 0;
+for (const [name, f] of Object.entries(forms)) {
+  const dir = join(ROOT, String(i++)), at = 'node_modules/' + (f.dir ?? 'pkg') + '/', s = f.s ?? 'pkg';
+  const manifest: any = { name: f.dir ? 'real' : 'pkg', version: '1.0.0', type: 'module', ...f.m }; if (f.e !== undefined) manifest.exports = f.e;
+  await files(dir, { 'package.json': '{"name":"project","type":"module"}', 'c.ts': comp(s), 't.ts': "import { Base } from '" + (f.ts ?? s) + "';\nexport const x = Base;\n", [at + 'package.json']: JSON.stringify(manifest),
+    ...Object.fromEntries((f.js ?? ['dist/index.js']).map((p) => [at + p, S])), ...Object.fromEntries(f.d.map((p) => [at + p, D])), ...Object.fromEntries(Object.entries(f.x ?? {}).map(([p, t]) => [at + p, t])),
+    'tsconfig.json': JSON.stringify({ compilerOptions: { module: 'esnext', moduleResolution: 'bundler', target: 'esnext', strict: true, noEmit: true, skipLibCheck: true, types: [] }, files: ['t.ts'] }) });
+  let ts = ''; try { ts = execFileSync(process.execPath, [process.env.TSC!, '-p', '.', '--traceResolution'], { cwd: dir, encoding: 'utf8' }); } catch (x: any) { ts = x.stdout; }
+  const found = [...ts.matchAll(/Module name '([^']*)' was successfully resolved to '([^']*)'/g)].map((m) => m[2]!.split(at)[1]);
+  const row = ['tsc ' + (found.join(', ') || 'none')];
+  for (const [n, plugin] of Object.entries(sides)) {
+    let r; try { const b = await rolldown({ input: join(dir, 'c.ts'), external: [/^@ydinjs\//], plugins: [plugin()], logLevel: 'silent' }); await b.generate({}); r = 'none'; }
+    catch (x: any) { r = (/declared as a tuple.*? at \S*?(?:pkg|alias)\/(\S+?):/.exec(x.message)?.[1] ?? 'ERROR ' + x.message.split('\n').find((l: string) => /Error:/.test(l))?.slice(0, 160)); }
+    row.push(n + ' ' + r);
+  }
+  console.log(name + '\n    ' + row.join(' | '));
+}

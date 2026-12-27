@@ -1,0 +1,109 @@
+// What each host gives the flattener of a source map that an earlier plugin made, by the form of the map, and
+// what the flattener reports then: an error, and the conflict warning, which must not fail a build.
+// Run from packages/vite-traits-plugin: node <this file> [<path of the plugin's source>].
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { createServer } from 'vite';
+
+const { viteTraitsPlugin } = await import(pathToFileURL(resolve(process.argv[2] ?? 'src/plugin.ts')).href);
+const HEAD = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n";
+const MEMBER = "static readonly names: readonly ['a'] = ['a'];";
+const ERROR = HEAD + "@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\nclass Base extends HTMLElement {\n  " + MEMBER + "\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n";
+const WARNING = HEAD + "@trait\nexport class First extends AnyElement { static readonly variant: string = 'a'; }\n@trait\nexport class Second extends AnyElement { static readonly variant: string = 'b'; }\nclass Base extends HTMLElement {}\nconst B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);\nexport class C extends B {}\n";
+
+const root = await mkdtemp(join(process.cwd(), 'gen-forms-'));
+const file = join(root, 'consumer.ts');
+const other = join(root, 'other.tpl');
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const vlq = (n: number) => { let v = n < 0 ? (-n << 1) | 1 : n << 1; let s = ''; do { let d = v & 31; v >>>= 5; if (v) d |= 32; s += CHARS[d]; } while (v); return s; };
+// A segment per character of the code, or per line, at its line plus 'down' of source 'index', and its column plus 'right'.
+const to = (code: string, index: number, down = 0, right = 0, perLine = false) => {
+  let src = 0, line = 0, col = 0;
+  return code.split('\n').map((l, i) => {
+    let gen = 0; const out: string[] = [];
+    for (let c = 0; c <= (perLine ? 0 : l.length); c++) { out.push(vlq(c - gen) + vlq(index - src) + vlq(i + down - line) + vlq(c + right - col)); gen = c; src = index; line = i + down; col = c + right; }
+    return out.join(',');
+  }).join(';');
+};
+const one = (code: string, map: object) => ({ code, map: { version: 3, names: [], sources: [file], mappings: to(code, 0), ...map } });
+// A line from other.tpl, then the component's.
+const two = (code: string, map: object, index = 1, down = 0) => ({ code: '/* banner */\n' + code, map: { version: 3, names: [], sources: [other, file], sourcesContent: ['banner', code], mappings: 'AAAA;' + to(code, index, down), ...map } });
+
+const FORMS: Record<string, (code: string) => any> = {
+  'V  no other plugin': () => undefined,
+  'V  one source, its text null': (c) => one(c, { sourcesContent: [null] }),
+  'V  one source, its name null': (c) => one(c, { sources: [null] }),
+  'V  one source, its name null, with its text': (c) => one(c, { sources: [null], sourcesContent: [c] }),
+  'V  one source, a segment per line': (c) => one(c, { sourcesContent: [c], mappings: to(c, 0, 0, 0, true) }),
+  'V  one source, only the first line mapped': (c) => one(c, { sourcesContent: [c], mappings: 'AAAA' }),
+  'V  one source, segments with no source': (c) => one(c, { sourcesContent: [c], mappings: c.split('\n').map(() => 'A').join(';') }),
+  'V  no source, no mappings': (c) => one(c, { sources: [], mappings: '' }),
+  'V  one source, another file with no text, 100 lines down': (c) => one(c, { sources: [other], mappings: to(c, 0, 100) }),
+  'V  one source, another file with no text, 2 lines down': (c) => one(c, { sources: [other], mappings: to(c, 0, 2) }),
+  'V  one source, another file with no text, 100 columns right': (c) => one(c, { sources: [other], mappings: to(c, 0, 0, 100) }),
+  'V  one source, another file with its text, 100 lines down': (c) => one(c, { sources: [other], sourcesContent: ['//\n'.repeat(100) + c], mappings: to(c, 0, 100) }),
+  'V  one source, sections': (c) => ({ code: c, map: { version: 3, sections: [{ offset: { line: 0, column: 0 }, map: { version: 3, names: [], sources: [file], sourcesContent: [c], mappings: to(c, 0) } }] } }),
+  'V  two sources, both texts': (c) => two(c, {}),
+  'V  two sources, the text of the module null': (c) => two(c, { sourcesContent: ['banner', null] }),
+  'V  two sources, the texts shorter than the sources': (c) => two(c, { sourcesContent: ['banner'] }),
+  'V  two sources, no texts': (c) => two(c, { sourcesContent: undefined }),
+  'V  two sources, both texts null': (c) => two(c, { sourcesContent: [null, null] }),
+  'V  two sources, the name of the module null': (c) => two(c, { sources: [other, null] }),
+  'V  two sources, the module by its name in its directory': (c) => two(c, { sources: ['other.tpl', 'consumer.ts'] }),
+  'V  two sources, the module as a file: URL': (c) => two(c, { sources: [other, pathToFileURL(file).href] }),
+  'V  two sources, the names under a sourceRoot': (c) => two(c, { sourceRoot: root, sources: ['other.tpl', 'consumer.ts'] }),
+  'V  two sources, the names under a sourceRoot of another directory': (c) => two(c, { sourceRoot: '..', sources: [root.split('/').at(-1) + '/other.tpl', root.split('/').at(-1) + '/consumer.ts'] }),
+  'V  two sources, the module with a query': (c) => two(c, { sources: [other, file + '?x'] }),
+  'V  two sources, a place in the other as a file: URL': (c) => two(c, { sources: [pathToFileURL(other).href, file], mappings: ';' + to(c, 0, 100) + ',' + 'ACAA' }),
+  'V  two sources, a place in the other as a webpack: URL': (c) => two(c, { sources: ['webpack:///./other.tpl', file], mappings: ';' + to(c, 0, 100) + ',' + 'ACAA' }),
+  'V  two sources, a place in the other under a sourceRoot': (c) => two(c, { sourceRoot: root + '/sub', sources: ['other.tpl', '../consumer.ts'], mappings: ';' + to(c, 0, 100) + ',' + 'ACAA' }),
+  'V  two sources, a place in the other with a query': (c) => two(c, { sources: [other + '?raw', file], mappings: ';' + to(c, 0, 100) + ',' + 'ACAA' }),
+  'X  one source, a text that is too short': (c) => one(c, { sourcesContent: ['x'] }),
+  'X  one source, a text that is empty': (c) => one(c, { sourcesContent: [''] }),
+  'X  two sources, a text of the module that is too short': (c) => two(c, { sourcesContent: ['banner', 'x'] }),
+  'X  two sources, a text of the module with short lines': (c) => two(c, { sourcesContent: ['banner', '\n'.repeat(50)] }),
+  'X  a source index past the sources': (c) => one(c, { sourcesContent: [c], mappings: to(c, 3) }),
+  'X  a negative line': (c) => one(c, { sourcesContent: [c], mappings: to(c, 0, -50) }),
+  'X  a negative column': (c) => one(c, { sourcesContent: [c], mappings: to(c, 0, 0, -50) }),
+  'X  mappings that are no VLQ': (c) => one(c, { sourcesContent: [c], mappings: '!!!!' }),
+  'X  mappings cut in a segment': (c) => one(c, { sourcesContent: [c], mappings: to(c, 0).slice(0, 40) + 'g' }),
+  'X  no sources member': (c) => one(c, { sources: undefined }),
+  'X  a map that is no JSON': (c) => ({ code: c, map: 'no map' }),
+};
+const clean = (s: unknown) => String(s).trim().replaceAll(root, '<dir>').replaceAll(root.split('/').at(-1)!, '<dir>');
+const marked = (frame: string) => { const l = frame.split('\n'); const i = l.findIndex((x) => /^\s*\|\s*\^/.test(x)); return i < 1 ? 'no mark' : l[i - 1]!.trim(); };
+const show = (e: any) => clean(String(e.message).trim().split('\n').filter(Boolean)[0]).replace("trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge", 'REPORT').replace(/trait-flattener \(trait-member-conflict\): .*?Second's wins/, 'REPORT') + ' | ' + (e.pos === undefined ? 'no pos' : 'pos ' + e.pos) + ', ' + (e.loc ? clean(e.loc.file) + ':' + e.loc.line + ':' + e.loc.column : 'no loc') + ', ' + (e.frame ? JSON.stringify(marked(e.frame)) : 'no frame');
+
+try {
+  for (const [form, change] of Object.entries(FORMS)) {
+    console.log('## ' + form);
+    for (const hook of ['transform', 'load'] as const) for (const [kind, code] of [['error', ERROR], ['warning', WARNING]] as const) {
+      if (hook === 'load' && !change(code)) { continue; }
+      await writeFile(file, code);
+      const before = hook === 'load'
+        ? { name: 'before', enforce: 'pre', load: (id: string) => id === file ? change(code) : undefined }
+        : { name: 'before', enforce: 'pre', transform: (c: string, id: string) => id === file ? change(c) : undefined };
+      const spy = { name: 'spy', enforce: 'pre', transform(this: any, _: string, id: string) {
+        if (id !== file || kind !== 'error') { return; }
+        try { const m = this.getCombinedSourcemap(); console.log('  ' + hook + ', host map: sources ' + clean(JSON.stringify(m.sources)) + (m.sourceRoot === undefined ? '' : ', root ' + clean(m.sourceRoot)) + ', texts ' + JSON.stringify(m.sourcesContent?.map((t: any) => typeof t === 'string' ? t.length : t)) + ', mappings ' + m.mappings.length); } catch (e: any) { console.log('  ' + hook + ', host map: throws ' + clean(e.message).split('\n')[0]); }
+      } };
+      const plugins = [before, spy, viteTraitsPlugin()] as any;
+      const logs: any[] = [];
+      let end = 'succeeded';
+      try { const b = await rolldown({ input: file, plugins, external: [/^@ydinjs/], onLog: (l: string, x: any) => { if (l === 'warn') { logs.push(x); } } }); await b.generate({ sourcemap: true }); } catch (e: any) { end = 'FAILED ' + show(e.errors?.[0] ?? e); }
+      console.log('  ' + hook + ', ' + kind + ', rolldown: ' + end + logs.map((x) => '; warned ' + show(x)).join(''));
+      if (process.argv[3] !== 'rolldown') {
+        const server = await createServer({ root, configFile: false, logLevel: 'silent', plugins: [before, viteTraitsPlugin()] as any, server: { middlewareMode: true } });
+        const warned: string[] = [];
+        server.config.logger.warn = (m: string) => { warned.push(clean(m).split('\n')[0]!.slice(0, 90)); };
+        end = 'succeeded';
+        try { await server.environments.client.transformRequest('/consumer.ts'); } catch (e) { end = 'FAILED ' + show(e); }
+        await server.close();
+        console.log('  ' + hook + ', ' + kind + ', dev server: ' + end + (warned.length ? '; warned ' + warned.length : ''));
+      }
+    }
+  }
+} finally { await rm(root, { recursive: true, force: true }); }
+process.exit(0);

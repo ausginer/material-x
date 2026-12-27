@@ -1,0 +1,57 @@
+
+import {readFileSync,writeFileSync,copyFileSync,existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+const P='/workspaces/worktrees/p/packages/site/', S='/tmp/claude-1000/s/004444440880/scratchpad/';
+const out=[]; const log=s=>{console.log(s)};
+const sh=(c,env={})=>spawnSync('bash',['-c',c],{cwd:P,encoding:'utf8',env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',MX_STAR_COUNT:'5',...env}});
+const FIX='SITE_SPEC_COPY=tests/fixture/spec-copy SITE_ROADMAP=tests/fixture/roadmap-empty SITE_COMPONENT_CONTENT=tests/fixture/content-none SITE_COMPONENT_ICONS=tests/fixture/spec-copy-icons.ts SITE_HOME_COMPONENTS=tests/fixture/home-components-none.ts';
+const noSnap=['astro.config.ts','    snapshotIntegration(),\n',''];
+const M=[
+ ['baseline',[],0],
+ ['P1 /roadmap/ gives null',[['src/pages/roadmap/index.astro','description={SUBJECT}','description={null}']],0],
+ ['P2 component page: title for summary',[['src/pages/components/[name].astro','description={entry.summary}','description={page.spec.title + " component."}']],0],
+ ['P2 the opening text is not read',[['src/spec/copy.ts','readOpening(texts[index]!) ?? listed','listed']],0],
+ ['P2 the Components page is not read',[['src/spec/copy.ts','listed.get(address)?.sentence ?? title','title']],0],
+ ['P2 no title when there is no sentence',[['src/spec/copy.ts','?.sentence ?? title','?.sentence ?? ""']],0],
+ ['P2 the list of left-out parts is not skipped',[['src/spec/sentence.ts','paragraphText(rest[0]) === LEFT_OUT ? rest[2] : rest[0]','rest[0]']],0],
+ ['P2 no notice',[['src/spec/description.ts(return)','','']],0],
+ ['P2 no full stop',[['src/spec/description.ts',"'.'","''"]],0],
+ ['P3 Spec not in the title',[['src/pages/spec/[...address].astro','  isSectionInTitle\n','']],0],
+ ['P4 og:url without the base',[['src/layouts/Page.astro','Astro.url.pathname, Astro.site','Astro.url.pathname.replace("/material-x", ""), Astro.site']],0],
+ ['P4 og:title without the site name',[['src/layouts/Page.astro',"'og:title': documentTitle","'og:title': title"]],0],
+ ['P4 no twitter:card',[['src/layouts/Page.astro','<meta name="twitter:card" content="summary_large_image" />','']],0],
+ ['P5 picture address relative',[['src/layouts/Page.astro','absoluteURL(Astro.site, PICTURE.path)','url(PICTURE.path)']],0],
+ ['P7 data on 404.html',[['src/pages/404.astro','description={null}','description="There is no page at this address."']],0],
+ ['P5 height 600',[['src/preview/picture.ts','height: 630','height: 600'],noSnap],1],
+ ['P5 dark scheme',[['src/preview/integration.ts','const { light } = theme.schemes','const { dark: light } = theme.schemes'],noSnap],1],
+ ['P6 the build draws nothing',[['astro.config.ts','    previewIntegration(),\n',''],noSnap],1],
+ ['P5 doubt: no heading, name or mark',[['src/preview/integration.ts',"await page.setContent(html);","await page.setContent(html); await page.evaluate(() => { document.querySelectorAll('body > div').forEach((d) => { d.style.visibility = 'hidden'; }); });"],noSnap],1],
+ ['P6 font file missing',[['src/preview/integration.ts','resolve(process.cwd(), FONTS_DIR, file)',"resolve(process.cwd(), FONTS_DIR, 'missing.woff2')"],noSnap],1],
+ ['P6 font file is no font',[['src/preview/integration.ts','resolve(process.cwd(), FONTS_DIR, file)',"resolve(process.cwd(), 'package.json')"],noSnap],1],
+ ['P6 another family declared',[['src/preview/integration.ts','font-family: "${family}"','font-family: "Other"'],noSnap],1],
+];
+const only=process.argv.slice(2);
+for(const [name,edits,draw] of M){
+  if(only.length&&!only.some(o=>name.includes(o)))continue;
+  const saved=new Map();
+  try{
+    for(let [f,a,b] of edits){
+      if(f.endsWith('(return)')){f='src/spec/description.ts';const t=readFileSync(P+f,'utf8');saved.set(f,t);const n=t.replace(' ${NOTICE}','');if(n===t)throw new Error('no match '+f);writeFileSync(P+f,n);continue}
+      const t=readFileSync(P+f,'utf8'); if(!saved.has(f))saved.set(f,t); if(!t.includes(a))throw new Error('no match '+f+': '+a); writeFileSync(P+f,t.replace(a,()=>b));
+    }
+    const t0=Date.now();
+    const b=sh('aube exec -- astro build',draw?{}:{MX_SNAPSHOT:'off'});
+    if(b.status!==0){log('## '+name+'\n   BUILD FAILED '+b.status+': '+(b.stdout+b.stderr).split('\n').filter(l=>/error|ENOENT|font|preview/i.test(l)).slice(-5).join(' | ').slice(0,500));continue}
+    if(!draw)copyFileSync(S+'picture.png',P+'dist/link-preview.png');
+    if(name!=='baseline'&&!name.startsWith('P2'));else{const f=sh(FIX+' MX_SNAPSHOT=off aube exec -- astro build --outDir tests/fixture/dist/spec-copy');if(f.status!==0)log('fixture build failed '+f.stdout.slice(-400))}
+    const lines=[];
+    for(const e of ['chromium','firefox','webkit']){
+      const r=sh('aube exec -- vitest run -c sd-review.config.ts descriptions',{SITE_ENGINE:e});
+      const o=(r.stdout+r.stderr).replace(/\x1b\[[0-9;]*m/g,'');
+      lines.push(e+': '+(/Tests .*/.exec(o)?.[0]??o.slice(-300))+' '+[...new Set([...o.matchAll(/FAIL .*?> (SD\d)[^>]*> (.*)/g)].map(m=>m[1]+' '+m[2]))].join('; '));
+    }
+    log('## '+name+' ('+Math.round((Date.now()-t0)/1000)+' s)\n   '+lines.join('\n   '));
+  }catch(e){log('## '+name+' ERROR '+e.message)}
+  finally{for(const [f,t] of saved)writeFileSync(P+f,t)}
+}
+log('DONE');

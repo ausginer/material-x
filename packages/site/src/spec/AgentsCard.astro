@@ -3,7 +3,9 @@
  * The _For agents_ card (`repo:RD-162` property 4): each page is Markdown at
  * a stable address, and the start of `/llms.txt` shows where to begin.
  */
+import { highlight } from '../code/highlight.ts';
 import { url } from '../site.ts';
+import '../styles/code.styles.css';
 import { llmsText } from './llms.ts';
 
 /** The lines of `/llms.txt` that the card shows. */
@@ -19,7 +21,7 @@ const start = [...lines.slice(0, SHOWN_LINES), '…'].join('\n');
     Every page is plain Markdown at a stable address. Start from{' '}
     <a href={url('llms.txt')}>llms.txt</a>.
   </p>
-  <pre><code>{start}</code></pre>
+  <pre><code set:html={await highlight(start, 'markdown')} /></pre>
   <p class="agents-format">
     <a href="https://llmstxt.org/">llms.txt format: proposal</a>
   </p>

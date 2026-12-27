@@ -1,0 +1,27 @@
+import '../../src/icon/icon.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server } from 'vitest/browser';
+const commands = c as any; const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sel = () => document.querySelector('mx-select') as HTMLElement;
+const S = '<mx-select id="s" value="1" style="inline-size:240px"><span slot="label">Size</span><mx-option value="1">One</mx-option></mx-select>';
+it('events', async () => {
+  for (const [t, html] of [['for', '<label for="s"><span id="t">Fruit</span></label>' + S], ['around', '<label><span id="t">Fruit</span>' + S + '</label>']] as const) {
+    document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start">' + html + '</div>'; await wait(80);
+    const ev: unknown[] = [];
+    for (const n of ['pointerdown', 'pointerup', 'pointercancel', 'click']) sel().addEventListener(n, (e: any) => { ev.push([n, e.composedPath()[0] === sel() ? 'HOST' : 'inner', e.constructor.name, 'detail ' + e.detail, 'type ' + e.pointerType, 'id ' + e.pointerId, Math.round(e.clientX) + ',' + Math.round(e.clientY), 'trusted ' + e.isTrusted]); }, { capture: true });
+    const b = sel().shadowRoot!.querySelector('.notched-outline')!.getBoundingClientRect(); const i = sel().shadowRoot!.querySelector('.input')!.getBoundingClientRect(); const y = (i.top + i.bottom) / 2; const r = document.querySelector('#t')!.getBoundingClientRect();
+    const say = async (n: string) => { await wait(350); log('## ' + t + ', ' + n + '\n   ' + ev.splice(0).map((x) => JSON.stringify(x)).join('\n   ')); };
+    log('field', [b.left, b.top, b.right, b.bottom].map(Math.round));
+    await commands.pointerPress(r.left + 5, r.top + 5); await commands.pointerRelease(); await say('a press on the label');
+    await commands.pointerPress(i.left + 20, y); await commands.pointerMove(b.left + 216, y, 2); await commands.pointerRelease(); await say('text to arrow');
+    await commands.pointerPress(b.left + 216, y); await commands.pointerRelease(); await say('arrow');
+    sel().click(); await say('click()');
+    (document.querySelector('label') as HTMLElement).click(); await say('label.click()');
+  }
+  await commands.writeFile('__probe__/events-' + E + '.txt', out.join('\n') + '\n');
+}, 60000);

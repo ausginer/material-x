@@ -1,0 +1,23 @@
+Read by the architect on 2026-12-23 at be900149d, on Linux:
+bash .plan/windows-plugins-1/probes/unrepaired-traits.sh.txt
+
+conditions changed: 2
+
+== core, built by the changed plugin
+the build succeeds
+files compared: 64
+Files linux/traits/checkable.d.ts and windows/traits/checkable.d.ts differ
+Files linux/traits/disableable.d.ts and windows/traits/disableable.d.ts differ
+Files linux/traits/linkable.d.ts and windows/traits/linkable.d.ts differ
+Files linux/traits/nameable.d.ts and windows/traits/nameable.d.ts differ
+Files linux/traits/selectable.d.ts and windows/traits/selectable.d.ts differ
+Files linux/traits/typeable.d.ts and windows/traits/typeable.d.ts differ
+Files linux/traits/validatable.d.ts and windows/traits/validatable.d.ts differ
+Files linux/traits/valuable.d.ts and windows/traits/valuable.d.ts differ
+
+== the macros' tests, with the changed plugin, by file
+builds.node.test.ts: 92 of 104 fail
+call.node.test.ts: 0 of 67 fail
+expand.node.test.ts: 0 of 64 fail
+package.node.test.ts: 0 of 4 fail
+plugin.node.test.ts: 0 of 41 fail

@@ -1,0 +1,106 @@
+Each mutation of the description of src/pages/api/index.astro alone, with a fresh `astro build` and Pagefind index, at 51348fb87.
+descriptions.node.test.ts and api.node.test.ts in each engine, one engine at a time. The load average was between 44 and 70.
+
+== description={null}
+build 0
+[exit 1] No matches found
+chromium
+      Tests  3 failed | 19 passed (22)
+ FAIL  |rows| tests/rows/descriptions.node.test.ts:181 > SD3: where a description comes from > should have no Markdown
+ FAIL  |rows| tests/rows/descriptions.node.test.ts:72 > SD1: the data of each page > should be each item once, with the page’s own title, description and address
+ FAIL  |rows| tests/rows/descriptions.node.test.ts:96 > SD1: the data of each page > should name a picture that the build holds
+ Test Files  1 failed | 1 passed (2)
+TypeError: .toMatch() expects to receive a string, but got undefined
+TypeError: Cannot read properties of undefined (reading '0')
+firefox
+      Tests  4 failed | 18 passed (22)
+ FAIL  |rows/firefox| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API
+ FAIL  |rows/firefox| tests/rows/descriptions.node.test.ts:181 > SD3: where a description comes from > should have no Markdown
+ FAIL  |rows/firefox| tests/rows/descriptions.node.test.ts:72 > SD1: the data of each page > should be each item once, with the page’s own title, description and address
+ FAIL  |rows/firefox| tests/rows/descriptions.node.test.ts:96 > SD1: the data of each page > should name a picture that the build holds
+ Test Files  2 failed (2)
++ Received
++ []
+-   "API",
+- Expected
+- [
+- ]
+AssertionError: expected [] to deeply equal [ 'API' ]
+Caused by: Error: Matcher did not succeed in time.
+TypeError: .toMatch() expects to receive a string, but got undefined
+TypeError: Cannot read properties of undefined (reading '0')
+webkit
+      Tests  3 failed | 19 passed (22)
+ FAIL  |rows/webkit| tests/rows/descriptions.node.test.ts:181 > SD3: where a description comes from > should have no Markdown
+ FAIL  |rows/webkit| tests/rows/descriptions.node.test.ts:72 > SD1: the data of each page > should be each item once, with the page’s own title, description and address
+ FAIL  |rows/webkit| tests/rows/descriptions.node.test.ts:96 > SD1: the data of each page > should name a picture that the build holds
+ Test Files  1 failed | 1 passed (2)
+TypeError: .toMatch() expects to receive a string, but got undefined
+TypeError: Cannot read properties of undefined (reading '0')
+
+== the description of /components/
+build 0
+<meta name="description" content="The Material 3 components that Material X offers as web components, with live playgrounds, token tables and accessibility notes.">
+chromium
+      Tests  1 failed | 21 passed (22)
+ FAIL  |rows| tests/rows/descriptions.node.test.ts:117 > SD2: pages that a link tells apart > should give no two pages one description
+ Test Files  1 failed | 1 passed (2)
++   "The Material 3 components that Material X offers as web components, with live playgrounds, token tables and accessibility notes.",
++ Received
++ [
++ ]
+- Expected
+- []
+AssertionError: expected [ Array(1) ] to deeply equal []
+firefox
+      Tests  1 failed | 21 passed (22)
+ FAIL  |rows/firefox| tests/rows/descriptions.node.test.ts:117 > SD2: pages that a link tells apart > should give no two pages one description
+ Test Files  1 failed | 1 passed (2)
++   "The Material 3 components that Material X offers as web components, with live playgrounds, token tables and accessibility notes.",
++ Received
++ [
++ ]
+- Expected
+- []
+AssertionError: expected [ Array(1) ] to deeply equal []
+webkit
+      Tests  1 failed | 21 passed (22)
+ FAIL  |rows/webkit| tests/rows/descriptions.node.test.ts:117 > SD2: pages that a link tells apart > should give no two pages one description
+ Test Files  1 failed | 1 passed (2)
++   "The Material 3 components that Material X offers as web components, with live playgrounds, token tables and accessibility notes.",
++ Received
++ [
++ ]
+- Expected
+- []
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+== a sentence that the page does not have
+build 0
+<meta name="description" content="The packages of ydinjs.">
+chromium
+      Tests  22 passed (22)
+ Test Files  2 passed (2)
+firefox
+      Tests  22 passed (22)
+ Test Files  2 passed (2)
+webkit
+      Tests  22 passed (22)
+ Test Files  2 passed (2)
+
+== description not given: typecheck
+14:32:32 [content] Synced content
+14:32:32 [types] Generated 1.38s
+14:32:32 [check] Getting diagnostics for Astro files in /workspaces/worktrees/f/packages/site...
+src/pages/api/index.astro:44:2 - error ts(2322): Type '{ children: any[]; title: string; section: "api"; mainClass: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
+  Property 'description' is missing in type '{ children: any[]; title: string; section: "api"; mainClass: string; }' but required in type 'Props'.
+
+44 <Page
+    ~~~~
+
+Result (195 files): 
+- 1 error
+- 0 warnings
+- 0 hints
+
+error: recipe `typecheck` failed on line 49 with exit code 1

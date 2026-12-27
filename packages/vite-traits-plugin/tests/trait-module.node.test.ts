@@ -65,6 +65,41 @@ describe('transformTraitModule', () => {
     ]).toEqual([true, true]);
   });
 
+  it("should export a built module's constant under its own name when a shared chunk shortens it", () => {
+    const name = staticValueName('Made', 'make');
+    const built = `const $made = Symbol("Made");
+const ${name} = "pa";
+var Made = class {
+  static [Symbol.hasInstance](o) {
+    return o != null && o[$made] === true;
+  }
+  static make = "pa";
+};
+
+export { Made as n, ${name} as r, $made as t };
+`;
+
+    expect(transformTrait('chunk.js', built)).toBe(
+      `${built}\nexport { $made, ${name} };\n`,
+    );
+  });
+
+  it('should change nothing in a built module that renames the constant and exports it under its own name', () => {
+    const built = `const $made = Symbol("Made");
+const a = "pa";
+var Made = class {
+  static [Symbol.hasInstance](o) {
+    return o != null && o[$made] === true;
+  }
+  static make = "pa";
+};
+
+export { Made, a as ${staticValueName('Made', 'make')}, $made };
+`;
+
+    expect(transformTrait('built.js', built)).toBe(built);
+  });
+
   it('should export a private binding a member reads under its build-only name', () => {
     expect(transformTrait('counted.ts', SOURCE)).toMatch(
       /export \{ [^}]*targets as __mxflat_targets_\w+, targets/u,

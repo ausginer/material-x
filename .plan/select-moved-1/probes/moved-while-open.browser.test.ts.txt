@@ -1,0 +1,160 @@
+import { internals } from '@ydinjs/core/element.js';
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/select.ts';
+import type Select from '../../src/select/select.ts';
+import '../../src/snackbar/snackbar.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+
+// Reads what each component with a popover or a dialog says of itself after a
+// page takes it out of the document, or moves it, while it is open.
+const lines: string[] = [];
+const say = (...parts: unknown[]): void => {
+  lines.push(parts.map((p) => typeof p === 'string' ? p : JSON.stringify(p)).join(' | '));
+};
+const settle = () => new Promise((resolve) => { requestAnimationFrame(() => setTimeout(resolve, 100)); });
+const root = (e: Element) => internals(e as Select).shadowRoot!;
+
+type Move = (element: Element, to: Element) => void;
+const MOVES: Record<string, Move> = {
+  'remove': (e) => { e.remove(); },
+  'remove the parent': (e) => { e.parentElement!.remove(); },
+  'append elsewhere': (e, to) => { to.append(e); },
+  'append the parent': (e, to) => { to.append(e.parentElement!); },
+  'moveBefore': (e, to) => { (to as unknown as { moveBefore: (n: Node, c: null) => void }).moveBefore(e, null); },
+};
+const hasMove = (name: string) => name !== 'moveBefore' || 'moveBefore' in Element.prototype;
+
+function page(html: string): Element {
+  document.body.innerHTML = '<div id="b"></div><div id="a">' + html + '</div><button id="other">Other</button>';
+  return document.querySelector('#a')!.firstElementChild!;
+}
+const target = () => document.querySelector('#b')!;
+
+const read = (select: Select) => [
+  root(select).querySelector('.menu')!.matches(':popover-open') ? 'menu open' : 'menu closed',
+  'expanded ' + internals(select).ariaExpanded,
+  select.matches(':state(open)') ? 'state open' : 'no state',
+  'descendant ' + (internals(select).ariaActiveDescendantElement?.textContent ?? 'none'),
+  'active ' + ([...select.querySelectorAll('mx-option')].filter((o) => o.matches(':state(active)')).map((o) => o.textContent).join() || 'none'),
+].join(', ');
+
+afterEach(async () => {
+  document.body.replaceChildren();
+  await commands.writeFile('./zz-moved-while-open-' + server.browser + '.txt', lines.join('\n'));
+});
+
+const SELECT = '<mx-select><span slot="label">Fruit</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>';
+
+for (const [name, move] of Object.entries(MOVES)) {
+  for (const focus of ['focused', 'without focus']) {
+    it('select ' + name + ' ' + focus, async () => {
+      if (!hasMove(name)) { say('select', focus, name, 'no moveBefore'); return; }
+      const select = page(SELECT) as Select;
+      await settle();
+      if (focus === 'focused') {
+        select.focus();
+        await userEvent.keyboard('{ArrowDown}');
+      } else {
+        // A page that keeps the focus where it is on a press.
+        select.addEventListener('mousedown', (event) => { event.preventDefault(); });
+        await userEvent.click(root(select).querySelector('.input')!);
+      }
+      await settle();
+      const before = read(select);
+      const to = target();
+      move(select, to);
+      const at = read(select);
+      await settle();
+      say('select', focus, name, 'before: ' + before, 'at once: ' + at, 'later: ' + read(select), 'focus ' + document.activeElement!.localName);
+      if (select.isConnected) {
+        select.focus();
+        await userEvent.keyboard('{ArrowDown}');
+        const reopened = read(select);
+        await userEvent.keyboard('{Escape}');
+        say('select', focus, name, 'opened again: ' + reopened, 'closed again: ' + read(select));
+      }
+    });
+  }
+}
+
+it('select, closed, removed and put back', async () => {
+  const select = page(SELECT) as Select;
+  await settle();
+  select.remove();
+  target().append(select);
+  await settle();
+  say('select closed', read(select));
+});
+
+for (const name of ['append the parent', 'moveBefore']) {
+  it('split button ' + name, async () => {
+    if (!hasMove(name)) { return; }
+    const wrap = page('<div><mx-split-button secondarylabel="More">Save</mx-split-button><mx-menu><mx-menu-item>One</mx-menu-item></mx-menu></div>');
+    const split = wrap.querySelector('mx-split-button')!;
+    const menu = wrap.querySelector('mx-menu')!;
+    const events: string[] = [];
+    menu.addEventListener('beforetoggle', (e) => events.push('beforetoggle ' + e.newState));
+    menu.addEventListener('toggle', (e) => { events.push('toggle ' + e.newState); split.open = e.newState === 'open'; });
+    split.addEventListener('secondaryaction', () => { menu.togglePopover({ source: split }); });
+    await userEvent.click(root(root(split).querySelector('mx-icon-button')!).querySelector('button')!);
+    await settle();
+    const state = () => [menu.matches(':popover-open') ? 'menu open' : 'menu closed', 'expanded ' + root(split).querySelector('mx-icon-button')!.getAttribute('aria-expanded'), split.matches(':state(open)') ? 'state open' : 'no state'].join(', ');
+    const before = state();
+    if (name === 'moveBefore') { MOVES[name]!(wrap, target()); } else { target().append(wrap); }
+    await settle();
+    say('split button with its page menu', name, 'before: ' + before, 'later: ' + state(), events);
+  });
+}
+
+for (const tag of ['mx-tooltip', 'mx-rich-tooltip', 'mx-rich-tooltip persistent', 'mx-snackbar']) {
+  for (const name of ['append elsewhere', 'moveBefore']) {
+    it(tag + name, async () => {
+      if (!hasMove(name)) { return; }
+      const el = page('<' + tag + '><button>Anchor</button><span slot="supporting-text">Text</span></' + tag.split(' ')[0] + '>') as Element & { open: boolean; show: () => void; close: () => void };
+      const events: string[] = [];
+      el.addEventListener('close', () => events.push('close'));
+      await settle();
+      el.show();
+      await settle();
+      const popover = root(el).querySelector('[popover]')!;
+      const state = () => [popover.matches(':popover-open') ? 'popover open' : 'popover closed', 'open ' + el.open, 'states ' + [...internals(el as unknown as Select).states].join()].join(', ');
+      const before = state();
+      MOVES[name]!(el, target());
+      await settle();
+      const later = state();
+      let again = '';
+      try { el.show(); again = state(); } catch (error) { again = String(error); }
+      say(tag, name, 'before: ' + before, 'later: ' + later, events, 'show again: ' + again);
+    });
+  }
+}
+
+for (const tag of ['mx-dialog', 'mx-search-view', 'dialog']) {
+  for (const name of ['append elsewhere', 'moveBefore']) {
+    it(tag + name, async () => {
+      if (!hasMove(name)) { return; }
+      const el = page('<' + tag + '><button>In it</button></' + tag + '>') as HTMLDialogElement;
+      await settle();
+      const events: string[] = [];
+      el.addEventListener('close', () => events.push('close'));
+      el.showModal();
+      await settle();
+      const dialog = (tag === 'dialog' ? el : root(el).querySelector('dialog')!) as HTMLDialogElement;
+      const state = () => ['open attribute ' + dialog.open, 'host open ' + el.open, dialog.matches(':modal') ? 'modal' : 'not modal', dialog.checkVisibility() ? 'drawn' : 'not drawn'].join(', ');
+      const before = state();
+      MOVES[name]!(el, target());
+      await settle();
+      const later = state();
+      let again = '';
+      try { el.showModal(); again = state(); } catch (error) { again = String(error); }
+      say(tag, name, 'before: ' + before, 'later: ' + later, events, 'showModal again: ' + again);
+      el.close();
+    });
+  }
+}

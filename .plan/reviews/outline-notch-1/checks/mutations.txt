@@ -1,0 +1,289 @@
+# field-outline, text-field and select .browser.test.ts at 0a4e16704, one mutation at a time (probes/mutate.mjs.txt), one engine at a time.
+# The failed rows are the same in the three engines.
+
+## base
+chromium: 81 failed | 573 passed | 5 skipped (659)
+firefox: 81 failed | 569 passed | 9 skipped (659)
+webkit: 81 failed | 569 passed | 9 skipped (659)
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+
+## rule-never
+chromium: 14 failed | 640 passed | 5 skipped (659)
+firefox: 14 failed | 636 passed | 9 skipped (659)
+webkit: 14 failed | 636 passed | 9 skipped (659)
+- tests/select/select.browser.test.ts > mx-select outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+- tests/select/select.browser.test.ts > mx-select outlined label and notch (#748) > should place the value where the filled select does when its notch ends past its edge
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should fit the notch to the drawn label of a populated field
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should fit the notch to the drawn label of a populated field
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+
+## padding-always
+chromium: 81 failed | 573 passed | 5 skipped (659)
+firefox: 81 failed | 569 passed | 9 skipped (659)
+webkit: 81 failed | 569 passed | 9 skipped (659)
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+
+## anchor-always
+chromium: 3 failed | 651 passed | 5 skipped (659)
+firefox: 3 failed | 647 passed | 9 skipped (659)
+webkit: 3 failed | 647 passed | 9 skipped (659)
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have no gap in its top edge when a page gives the label part a padding
+
+## rule-for-lead
+chromium: 50 failed | 604 passed | 5 skipped (659)
+firefox: 50 failed | 600 passed | 9 skipped (659)
+webkit: 50 failed | 600 passed | 9 skipped (659)
+- tests/select/select.browser.test.ts > mx-select outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+- tests/select/select.browser.test.ts > mx-select outlined label and notch (#748) > should place the value where the filled select does when its notch ends past its edge
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in left-to-right text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge disabled with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge focused with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error and focused
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge in error with a value
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > in right-to-left text with a leading icon > should have no gap in its top edge with a value
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should fit the notch to the drawn label of a populated field
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should fit the notch to the drawn label of a populated field
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+
+## padding-only
+chromium: 14 failed | 640 passed | 5 skipped (659)
+firefox: 14 failed | 636 passed | 9 skipped (659)
+webkit: 14 failed | 636 passed | 9 skipped (659)
+- tests/select/select.browser.test.ts > mx-select outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+- tests/select/select.browser.test.ts > mx-select outlined label and notch (#748) > should place the value where the filled select does when its notch ends past its edge
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should fit the notch to the drawn label of a populated field
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should fit the notch to the drawn label of a populated field
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+- tests/text-field/text-field.browser.test.ts > mx-text-field outlined label and notch (#748) > should fit the notch to the label after the label's text changes
+
+## label-sticks
+chromium: 9 failed | 645 passed | 5 skipped (659)
+firefox: 9 failed | 641 passed | 9 skipped (659)
+webkit: 9 failed | 641 passed | 9 skipped (659)
+- tests/select/select.browser.test.ts > mx-select container height (#795) > without a label (#1087) > should move the value's line of a filled select when a label is added and removed
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-multiline-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-select outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap focused exactly while it has a label
+- tests/text-field/field-outline.browser.test.ts > mx-text-field outlined without a label (#1109) > should have the gap with a value exactly while it has a label
+- tests/text-field/text-field.browser.test.ts > mx-multiline-text-field without a label (#1087) > should move the value's line of a filled field when a label is added and removed
+- tests/text-field/text-field.browser.test.ts > mx-text-field without a label (#1087) > should move the value's line of a filled field when a label is added and removed

@@ -1,0 +1,40 @@
+The probe probes/view-events.browser.test.ts.txt, at 7058128d7 and with the two source files of 4e6cd36db.
+Playwright's Chromium, Firefox and WebKit, one at a time, 2026-12-26.
+Firefox and WebKit give the same lines as Chromium, without the lines about a CDP composition.
+
+== Head, Chromium
+close that bubbles, slot default: seen, view open, seen after close() | [["close@element bubbles"],true,["close@element bubbles","close@view"]]
+close that bubbles, slot lead: seen, view open, seen after close() | [["close@element bubbles"],true,["close@element bubbles","close@view"]]
+close that bubbles, slot trail: seen, view open, seen after close() | [["close@element bubbles"],true,["close@element bubbles","close@view"]]
+close that bubbles in a view that is closed | ["close@element bubbles"]
+close that bubbles, composed, from the shadow tree of the slotted element | [["close@element bubbles composed"],true]
+native dialog in the view closes | [[],true]
+close() and showModal() in one task | [["close@view"],true]
+close() twice | ["close@view"]
+removed from the page while open | []
+element, close(), element in one task | ["close@element bubbles","close@element bubbles","close@view"]
+Escape | [["close@view"],false]
+ArrowDown, plain: focus, prevented, prevented at the host | ["first result",true,true]
+ArrowDown, isComposing: focus, prevented, prevented at the host | ["field",false,false]
+ArrowDown, isComposing and 229: focus, prevented, prevented at the host | ["field",false,false]
+ArrowDown, 229 alone: focus, prevented, prevented at the host | ["first result",true,true]
+ArrowDown, Process, 229: focus, prevented, prevented at the host | ["field",false,false]
+ArrowDown, isComposing and shift: focus, prevented, prevented at the host | ["field",false,false]
+CDP composition: after two ArrowDown and more text | ["field","にほん",["compositionstart","input","input"]]
+CDP composition: after its commit | ["field","日本",["compositionstart","input","input","input","compositionend"]]
+CDP: ArrowDown after the commit | "first result"
+snippet | "view.addEventListener('input', () => {\n  const results = search(view.value); // the page's own index\n  list.replaceChildren(...results.map(toListLinkItem));\n  status.textContent = `${results.length} results`;\n});\nview.addEventListener('keydown', (event) => {\n  // An Enter that confirms an input method's word executes no search. Safari\n  // marks it only with the key code 229, and not with `isComposing`.\n  if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {\n    // Execute the search, such as by following the first result.\n  }\n});"
+snippet: searches executed for Enter | {"plain (keyCode 13)":1,"isComposing (keyCode 13)":0,"isComposing and 229 (keyCode 229)":0,"229 alone (keyCode 229)":0,"a pressed Enter":1}
+snippet: executed for Enter in a CDP composition, and in all after its commit and one more Enter | [0,1]
+
+== Base, Chromium: the lines that differ from the head
+close that bubbles, slot default: seen, view open, seen after close() | [["close@view","close@element bubbles"],true,["close@view","close@element bubbles","close@view"]]
+close that bubbles, slot lead: seen, view open, seen after close() | [["close@view","close@element bubbles"],true,["close@view","close@element bubbles","close@view"]]
+close that bubbles, slot trail: seen, view open, seen after close() | [["close@view","close@element bubbles"],true,["close@view","close@element bubbles","close@view"]]
+close that bubbles in a view that is closed | ["close@view","close@element bubbles"]
+close that bubbles, composed, from the shadow tree of the slotted element | [["close@view","close@element bubbles composed"],true]
+element, close(), element in one task | ["close@view","close@element bubbles","close@view","close@element bubbles","close@view"]
+ArrowDown, isComposing: focus, prevented, prevented at the host | ["first result",true,true]
+ArrowDown, isComposing and 229: focus, prevented, prevented at the host | ["first result",true,true]
+CDP composition: after two ArrowDown and more text | ["field","ににほん",["compositionstart","input","compositionend","input"]]
+CDP composition: after its commit | ["field","に日本",["compositionstart","input","compositionend","input","input","compositionend"]]

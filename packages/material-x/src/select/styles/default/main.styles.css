@@ -35,11 +35,27 @@
   padding-inline: var(--_supporting-text-padding-inline);
 }
 
+/* The field takes a press at every point of its container. A label's activation
+ * has the host as its innermost target, so the container is what tells a press
+ * on the field's empty room and on the arrow from it. The value is the host's,
+ * so that a page's `none` on the select or around it stops the press. The
+ * outline's positioned sections would cover the field's parts, and take no
+ * pointer. */
+:host .notched-outline {
+  pointer-events: inherit;
+
+  > * {
+    pointer-events: none;
+  }
+}
+
 /* The dropdown arrow: Material's `arrow_drop_down`, drawn in the trailing
  * column with the trailing icon's color, and turned over while the menu is
- * open. */
+ * open. It is the host's own box, so it leaves a press to the container under
+ * it. */
 :host::after {
   content: '';
+  pointer-events: none;
   grid-area: T;
   inline-size: var(
     --md-text-field-trailing-icon-size,

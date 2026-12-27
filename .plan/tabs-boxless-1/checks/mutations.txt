@@ -1,0 +1,47 @@
+Read 2026-12-23, one engine at a time: tests/tabs/tabs-reduced-motion.browser.test.ts, 31 rows.
+The failed rows for each source. Each mutation is alone. WebKit skips the 5 rows of forced colors.
+
+chromium, head: Tests  31 passed (31)
+
+chromium, no from.width check (b6add72fc): Tests  5 failed | 26 passed (31)
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was removed 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was hidden 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was hidden 3 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-link-tabs in place when the former tab was removed 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+chromium, the check in TabsCore.ts, as a skipped call: Tests  1 failed | 30 passed (31)
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+chromium, checkVisibility() without contentVisibilityAuto: Tests  1 failed | 30 passed (31)
+   mx-tabs indicator motion > should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs
+
+firefox, head: Tests  31 passed (31)
+
+firefox, no from.width check (b6add72fc): Tests  5 failed | 26 passed (31)
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was removed 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was hidden 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was hidden 3 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-link-tabs in place when the former tab was removed 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+firefox, the check in TabsCore.ts, as a skipped call: Tests  1 failed | 30 passed (31)
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+firefox, checkVisibility() without contentVisibilityAuto: Tests  1 failed | 30 passed (31)
+   mx-tabs indicator motion > should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs
+
+webkit, head: Tests  26 passed | 5 skipped (31)
+
+webkit, no from.width check (b6add72fc): Tests  5 failed | 21 passed | 5 skipped (31)
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was removed 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was hidden 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-tabs in place when the former tab was hidden 3 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator of mx-link-tabs in place when the former tab was removed 0 frames before the selection
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+webkit, the check in TabsCore.ts, as a skipped call: Tests  1 failed | 25 passed | 5 skipped (31)
+   mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+webkit, checkVisibility() without contentVisibilityAuto: Tests  1 failed | 25 passed | 5 skipped (31)
+   mx-tabs indicator motion > should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs

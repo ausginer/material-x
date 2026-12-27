@@ -1,0 +1,176 @@
+// Copy to packages/material-x/tests/select/review-1105.browser.test.ts, and run in packages/material-x:
+//   MX_TEST_ENGINES=firefox aube exec just test tests/select/review-1105.browser.test.ts
+// It asserts nothing. It writes its readings to zz-review-1105-<engine>.txt beside it.
+import { internals } from '@ydinjs/core/element.js';
+import { createElement } from 'react';
+import { flushSync } from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import { afterAll, afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import type Select from '../../src/select/select.ts';
+
+const lines: string[] = [];
+const say = (...parts: unknown[]) => { lines.push('READ ' + server.browser + ' | ' + parts.map((p) => typeof p === 'string' ? p : JSON.stringify(p)).join(' | ')); };
+const settle = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 80)); });
+const rootOf = (e: Element) => internals(e as Select).shadowRoot!;
+const canMove = 'moveBefore' in Element.prototype;
+type Mover = { moveBefore: (n: Node, c: Node | null) => void };
+const mv = (to: Element, n: Node, c: Node | null = null) => { (to as unknown as Mover).moveBefore(n, c); };
+
+/** "open" or "closed" when all of the select's parts agree, else each part. */
+function read(s: Select): string {
+  const i = internals(s);
+  const menu = rootOf(s).querySelector('.menu')!.matches(':popover-open');
+  const act = [...s.querySelectorAll('mx-option')].filter((o) => o.matches(':state(active)'));
+  const d = i.ariaActiveDescendantElement;
+  const st = s.matches(':state(open)');
+  if (menu && i.ariaExpanded === 'true' && st && act.length === 1 && d === act[0]) return 'open(' + d!.textContent + ')';
+  if (!menu && i.ariaExpanded === 'false' && !st && !act.length && !d) return 'closed';
+  return 'DISAGREES menu=' + menu + ' expanded=' + i.ariaExpanded + ' state=' + st + ' active=' + act.length + ' descendant=' + (d?.textContent ?? 'none');
+}
+const SELECT = '<mx-select><span slot="label">Fruit</span><mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option><mx-option value="c">Cherry</mx-option></mx-select>';
+afterEach(() => { document.body.replaceChildren(); });
+afterAll(async () => { await commands.writeFile('./zz-review-1105-' + server.browser + '.txt', lines.join('\n')); });
+
+type Ctx = { s: Select; p: Element; q: Element };
+const OPS: Record<string, (c: Ctx) => void> = {
+  'remove': ({ s }) => s.remove(),
+  'parent remove': ({ p }) => p.remove(),
+  'append to the same parent': ({ s, p }) => p.append(s),
+  'append elsewhere': ({ s, q }) => q.append(s),
+  'append the parent': ({ p, q }) => q.append(p),
+  'append twice': ({ s, p, q }) => { q.append(s); p.append(s); },
+  'replaceWith': ({ s }) => s.replaceWith('x'),
+  'innerHTML of the parent': ({ p }) => { p.innerHTML = ''; },
+  'Range.extractContents': ({ p }) => { const r = document.createRange(); r.selectNodeContents(p); r.extractContents(); },
+  'Range.surroundContents': ({ s }) => { const r = document.createRange(); r.selectNode(s); r.surroundContents(document.createElement('section')); },
+  'adoptNode': ({ s }) => { document.implementation.createHTMLDocument().adoptNode(s); },
+  'append to an iframe': ({ s, q }) => { const f = document.createElement('iframe'); q.append(f); f.contentDocument!.body.append(s); },
+  'attachShadow slotless': ({ s, p }) => { const h = document.createElement('div'); p.append(h); h.attachShadow({ mode: 'open' }).append(s); },
+  ...(canMove ? {
+    'moveBefore': ({ s, q }: Ctx) => mv(q, s),
+    'moveBefore, the same parent': ({ s, p }: Ctx) => mv(p, s),
+    'moveBefore of the parent': ({ p, q }: Ctx) => mv(q, p),
+    'moveBefore twice': ({ s, p, q }: Ctx) => { mv(q, s); mv(p, s); },
+    'moveBefore, then remove': ({ s, q }: Ctx) => { mv(q, s); s.remove(); },
+  } : {}),
+};
+for (const where of ['page', 'shadow root']) for (const focus of ['focused', 'unfocused']) for (const [name, op] of Object.entries(OPS)) {
+  it([where, focus, name].join(), async () => {
+    document.body.innerHTML = '<div id="q"></div><div id="host"></div><button>x</button>';
+    const p = document.createElement('div'); p.id = 'p';
+    p.innerHTML = SELECT + '<i>after</i>';
+    const host = document.querySelector('#host')!;
+    (where === 'page' ? host : host.attachShadow({ mode: 'open' })).append(p);
+    const s = p.querySelector('mx-select')! as Select;
+    const errors: string[] = [];
+    const onError = (e: ErrorEvent) => { errors.push(e.message); };
+    addEventListener('error', onError);
+    await settle();
+    if (focus === 'focused') { s.focus(); await userEvent.keyboard('{ArrowDown}{ArrowDown}'); }
+    else { s.addEventListener('mousedown', (e) => e.preventDefault()); await userEvent.click(rootOf(s).querySelector('.input')!); }
+    const before = read(s);
+    op({ s, p, q: document.querySelector('#q')! });
+    const at = read(s);
+    await settle();
+    const later = read(s);
+    if (s.ownerDocument !== document || !s.isConnected) {
+      document.querySelector('#q')!.append(s);
+    }
+    const back = read(s);
+    // The keys: the menu is open here only after moveBefore() in Chromium.
+    s.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const key = read(s);
+    await settle();
+    const chosen: string[] = [];
+    s.addEventListener('change', (e) => { chosen.push((e.target as Element).textContent!); });
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    const enter = read(s);
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Escape}');
+    const esc = read(s);
+    removeEventListener('error', onError);
+    say('select', where, focus, name, before, 'at ' + at, 'later ' + later, 'back ' + back, 'ArrowDown ' + key, 'Enter ' + enter + ' ' + chosen.join(), 'Escape ' + esc, errors.length ? errors : '');
+  });
+}
+
+for (const focus of ['focused', 'unfocused']) it('react ' + focus, async () => {
+  const at = document.createElement('div'); document.body.append(at);
+  const root = createRoot(at);
+  const item = (k: string) => createElement('mx-select', { key: k, id: k },
+    createElement('mx-option', { value: 'a' }, 'Apple'), createElement('mx-option', { value: 'b' }, 'Banana'));
+  const draw = (keys: string[]) => { flushSync(() => root.render(createElement('div', null, keys.map(item)))); };
+  for (const [from, to, id] of [['abc', 'bca', 'a'], ['abc', 'cab', 'a'], ['abc', 'cba', 'b'], ['abc', 'bc', 'a']] as const) {
+    draw([...from]);
+    await settle();
+    const s = document.getElementById(id) as unknown as Select;
+    const quiet = (e: Event) => e.preventDefault();
+    if (focus === 'focused') { s.focus(); await userEvent.keyboard('{ArrowDown}'); }
+    else { s.addEventListener('mousedown', quiet); await userEvent.click(rootOf(s).querySelector('.input')!); }
+    const before = read(s);
+    draw([...to]);
+    const now = read(s);
+    await settle();
+    say('react', focus, from + '->' + to + ' open ' + id, before, 'at ' + now, 'later ' + read(s), 'focus on ' + (document.activeElement!.id || document.activeElement!.localName));
+    s.removeEventListener('mousedown', quiet);
+    if (s.isConnected) { s.focus(); await userEvent.keyboard('{Escape}'); }
+  }
+  root.unmount();
+});
+
+type M = { menu: HTMLElement; wrap: Element; q: Element; host: Element };
+const MOPS: Record<string, (c: M) => void> = {
+  'menu.remove()': ({ menu }) => menu.remove(),
+  'wrap.remove()': ({ wrap }) => wrap.remove(),
+  'append the menu': ({ menu, q }) => q.append(menu),
+  'append the wrap': ({ wrap, q }) => q.append(wrap),
+  ...(canMove ? {
+    'moveBefore the menu': ({ menu, q }: M) => mv(q, menu),
+    'moveBefore the wrap': ({ wrap, q }: M) => mv(q, wrap),
+    'moveBefore the host': ({ host, q }: M) => mv(q, host),
+  } : {}),
+};
+for (const tag of ['mx-menu', 'div']) for (const where of ['page', 'shadow root']) for (const [name, op] of Object.entries(MOPS)) for (const when of ['settled', 'same task']) {
+  it(['menu', tag, where, name, when].join(), async () => {
+    document.body.innerHTML = '<div id="q"></div><div id="host"></div>';
+    const host = document.querySelector('#host')!;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = '<button>o</button><' + tag + ' popover id="m">' + (tag === 'div' ? '<button>One</button>' : '<mx-menu-item>One</mx-menu-item>') + '</' + tag + '>';
+    (where === 'page' ? host : host.attachShadow({ mode: 'open' })).append(wrap);
+    await settle();
+    const menu = wrap.querySelector<HTMLElement>('#m')!;
+    const ev: string[] = [];
+    menu.addEventListener('beforetoggle', (e) => ev.push('before:' + e.newState));
+    menu.addEventListener('toggle', (e) => ev.push('toggle:' + e.newState));
+    menu.showPopover();
+    if (when === 'settled') { await settle(); ev.length = 0; }
+    op({ menu, wrap, host, q: document.querySelector('#q')! });
+    const at = menu.matches(':popover-open') ? 'open' : 'closed';
+    await settle();
+    say('menu', tag, where, when, name, at, 'later ' + (menu.matches(':popover-open') ? 'open' : 'closed'), 'events ' + (ev.join() || 'none'));
+  });
+}
+
+it('split button by its page', async () => {
+  document.body.innerHTML = '<div id="q"></div><div id="w"><mx-split-button secondarylabel="More">Save</mx-split-button><mx-menu><mx-menu-item>One</mx-menu-item></mx-menu></div>';
+  const split = document.querySelector('mx-split-button')!;
+  const menu = document.querySelector('mx-menu')!;
+  menu.addEventListener('toggle', (e) => { split.open = e.newState === 'open'; });
+  split.addEventListener('secondaryaction', () => { menu.togglePopover({ source: split }); });
+  const trailing = () => rootOf(rootOf(split).querySelector('mx-icon-button')!).querySelector('button')!;
+  const st = () => (menu.matches(':popover-open') ? 'menu open' : 'menu closed') + ', open=' + split.open + ', expanded=' + rootOf(split).querySelector('mx-icon-button')!.getAttribute('aria-expanded');
+  await settle();
+  await userEvent.click(trailing()); await settle();
+  const a = st();
+  document.querySelector('#q')!.append(document.querySelector('#w')!); await settle();
+  const b = st();
+  split.open = false; const c = st();
+  await userEvent.click(trailing()); await settle();
+  const d = st();
+  await userEvent.keyboard('{Escape}'); await settle();
+  say('split button', a, 'moved: ' + b, 'open=false: ' + c, 'pressed: ' + d, 'Escape: ' + st());
+});

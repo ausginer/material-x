@@ -97,6 +97,19 @@ function centreOf(element: Element): number {
   return left + width / 2;
 }
 
+/**
+ * The top and the center of the open view's header at the end of its motion,
+ * which it ends at once. While the header widens, its center is a rounding
+ * error away from its place in Firefox.
+ */
+function placeOf({ view, header }: View): readonly number[] {
+  for (const animation of view.shadowRoot!.getAnimations()) {
+    animation.finish();
+  }
+
+  return [boxOf(header)['top']!, centreOf(header)];
+}
+
 afterEach(async () => {
   document.documentElement.removeAttribute('dir');
   document.documentElement.style.removeProperty('zoom');
@@ -241,13 +254,13 @@ describe('mx-search-view docked while the page scrolls', () => {
 
 describe('mx-search-view docked again while it is open', () => {
   it('should centre the header on its anchor after the window narrows', async () => {
-    const { header, opener } = await openPlaced({
+    const view = await openPlaced({
       anchor: 'top: 100px; left: calc(50% - 200px)',
     });
     await page.viewport(900, 720);
     await nextPaint();
 
-    expect(centreOf(header)).toBe(centreOf(opener));
+    expect(placeOf(view)[1]).toBe(centreOf(view.opener));
   });
 
   it('should be whole in the window when layout docks a full-screen view', async () => {
@@ -273,7 +286,7 @@ describe('mx-search-view docked again while it is open', () => {
   });
 
   it('should cover the anchor’s new place when the window narrows after the page scrolled', async () => {
-    const { header, opener } = await openPlaced({
+    const view = await openPlaced({
       anchor: 'top: 400px; left: calc(50% - 200px)',
     });
     scrollTo(0, 250);
@@ -281,25 +294,19 @@ describe('mx-search-view docked again while it is open', () => {
     await page.viewport(900, 720);
     await nextPaint();
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      150,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
   });
 
   it('should cover the anchor’s new place when layout docks it after the page scrolled', async () => {
-    const { view, header, opener } = await openFullScreen({
+    const view = await openFullScreen({
       anchor: 'top: 400px; left: 400px',
     });
     scrollTo(0, 250);
     await nextPaint();
-    view.setAttribute('layout', 'docked');
+    view.view.setAttribute('layout', 'docked');
     await nextPaint();
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      150,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
   });
 
   // The row reads the header before any frame, because the view reads its place
@@ -309,32 +316,26 @@ describe('mx-search-view docked again while it is open', () => {
   // element's styles, and WebKit then takes the anchor's new place for the box
   // that it has kept.
   it('should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page', async () => {
-    const { view, header, opener } = await openPlaced({
+    const view = await openPlaced({
       anchor: 'top: 400px; left: 400px',
     });
     scrollTo(0, 250);
-    view.removeAttribute('layout');
-    view.setAttribute('layout', 'docked');
+    view.view.removeAttribute('layout');
+    view.view.setAttribute('layout', 'docked');
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      150,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
   });
 
   it('should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled', async () => {
-    const { view, header, opener } = await openPlaced({
+    const view = await openPlaced({
       anchor: 'top: 400px; left: 400px',
     });
-    view.close();
+    view.view.close();
     scrollTo(0, 250);
     await nextPaint();
-    view.showModal();
+    view.view.showModal();
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      150,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
   });
 
   it('should take its place at a resize after it shows, when it opened hidden', async () => {
@@ -348,7 +349,7 @@ describe('mx-search-view docked again while it is open', () => {
     await page.viewport(900, 720);
     await nextPaint();
 
-    expect([pastWindow(view), centreOf(view.header)]).toEqual([
+    expect([pastWindow(view), placeOf(view)[1]]).toEqual([
       WHOLE,
       centreOf(view.opener),
     ]);
@@ -400,13 +401,10 @@ describe('mx-search-view docked on an anchor that the page moves in the same cha
     opener.style.left = '100px';
   }
 
-  async function expectOnAnchor({ header, opener }: View): Promise<void> {
+  async function expectOnAnchor(view: View): Promise<void> {
     await nextPaint();
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      200,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([200, centreOf(view.opener)]);
   }
 
   it('should cover the place that a later resize listener of the page gives it', async () => {
@@ -469,46 +467,36 @@ describe('mx-search-view docked under the page’s effects on its dialog', () =>
     async (_, transform) => {
       // The view's reads run in the animation's first frames, so the animation
       // is long and the row ends it.
-      const { dialog, header, opener } = await openStyled(
+      const view = await openStyled(
         'animation: search-view-in 60s linear;',
         `@keyframes search-view-in { from { transform: ${transform}; } }`,
       );
-      const animations = dialog.getAnimations();
+      const animations = view.dialog.getAnimations();
       animations.forEach((animation) => animation.finish());
       await nextPaint();
 
-      expect([
-        animations.length,
-        boxOf(header)['top'],
-        centreOf(header),
-      ]).toEqual([1, 100, centreOf(opener)]);
+      expect([animations.length, ...placeOf(view)]).toEqual([
+        1,
+        100,
+        centreOf(view.opener),
+      ]);
     },
   );
 
   it('should cover the anchor’s top, centred on it, with a filter', async () => {
-    const { header, opener } = await openStyled(
-      'filter: drop-shadow(0 2px 4px black);',
-    );
+    const view = await openStyled('filter: drop-shadow(0 2px 4px black);');
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      100,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([100, centreOf(view.opener)]);
   });
 
   it('should cover the anchor’s new place after a resize with a filter', async () => {
-    const { header, opener } = await openStyled(
-      'filter: drop-shadow(0 2px 4px black);',
-    );
-    opener.style.top = '200px';
-    opener.style.left = '100px';
+    const view = await openStyled('filter: drop-shadow(0 2px 4px black);');
+    view.opener.style.top = '200px';
+    view.opener.style.left = '100px';
     dispatchEvent(new Event('resize'));
     await nextPaint();
 
-    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
-      200,
-      centreOf(opener),
-    ]);
+    expect(placeOf(view)).toEqual([200, centreOf(view.opener)]);
   });
 });
 
@@ -538,10 +526,6 @@ describe('mx-search-view docked while a popover of the page opens or closes', ()
   function actAsPopoverOpens(popover: HTMLElement, act: () => void): void {
     popover.addEventListener('beforetoggle', act, { once: true });
     popover.showPopover();
-  }
-
-  function placeOf({ header }: View): readonly number[] {
-    return [boxOf(header)['top']!, centreOf(header)];
   }
 
   // An error of `showModal()` ends the listener, and the row then has no place.
@@ -645,10 +629,6 @@ describe('mx-search-view docked in a modal dialog that the page opens later', ()
     return [view, surface];
   }
 
-  function placeOf({ header }: View): readonly number[] {
-    return [boxOf(header)['top']!, centreOf(header)];
-  }
-
   it('should cover the anchor’s top, centred on it', async () => {
     const [view, surface] = await createSurface();
     surface.showModal();
@@ -692,12 +672,14 @@ describe('mx-search-view docked under a CSS zoom', () => {
   it.each(['root', 'view'] as const)(
     'should cover the anchor’s top, centred on it, with a zoom on the %s',
     async (zoomed) => {
-      const { header, opener } = await openZoomed(zoomed, '1.5', {
+      const view = await openZoomed(zoomed, '1.5', {
         anchor: 'top: 100px; left: 200px',
       });
 
-      expect(boxOf(header)['top']).toBeCloseTo(boxOf(opener)['top']!, 1);
-      expect(centreOf(header)).toBeCloseTo(centreOf(opener), 1);
+      const [top, center] = placeOf(view);
+
+      expect(top).toBeCloseTo(boxOf(view.opener)['top']!, 1);
+      expect(center).toBeCloseTo(centreOf(view.opener), 1);
     },
   );
 

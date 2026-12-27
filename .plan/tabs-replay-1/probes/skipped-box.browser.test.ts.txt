@@ -1,0 +1,61 @@
+/**
+ * Probe for the answer to #973's feature proof, reviewer-1: the active
+ * indicator of tabs in a box that skips its content, closed after a selection.
+ * Each reading is the shift from the indicator's place in px, as before/after:
+ * in the callback of the frame, and in the first task after that frame's
+ * rendering. It always fails: the readings are in the message.
+ */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const afterPaint = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
+const BOXES = ['details', 'until-found', 'content-visibility hidden', 'content-visibility auto, scrolled away'] as const;
+it('probe', { timeout: 300_000 }, async () => {
+  const out: string[] = [];
+  for (const box of BOXES) for (const moment of ['same task', 'one frame after the start', 'closed before the selection'] as const) for (const away of [100, 1000]) { const early = true;
+    const runs: string[] = [];
+    for (let n = 0; n < 2; n++) {
+      document.body.replaceChildren();
+      const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+      const d = document.createElement(box === 'details' ? 'details' : 'div');
+      document.body.append(d); d.append(tabs);
+      if (box.includes('auto')) { d.style.contentVisibility = 'auto'; const s = document.createElement('div'); s.style.blockSize = '20000px'; document.body.append(s); }
+      const set = (open: boolean) => {
+        if (box === 'details') (d as HTMLDetailsElement).open = open;
+        else if (box === 'until-found') { if (open) d.removeAttribute('hidden'); else d.setAttribute('hidden', 'until-found'); }
+        else if (box.includes('auto')) window.scrollTo(0, open ? 0 : 15000);
+        else d.style.contentVisibility = open ? '' : 'hidden';
+      };
+      set(true); await wait(100); await nextFrame();
+      const item = items[3]!, indicator = indicatorOf(item), rest = indicator.getBoundingClientRect().left;
+      if (moment.startsWith('closed before')) { set(false); await wait(100); }
+      select(items, item);
+      if (moment === 'one frame after the start') { await nextFrame(); await nextFrame(); }
+      if (!moment.startsWith('closed before')) set(false);
+      await wait(away); set(true);
+      const at: string[] = [];
+      const read = () => String(Math.round(indicator.getBoundingClientRect().left - rest));
+      for (let i = 0; i < 24; i++) {
+        await nextFrame(); const a = early ? read() : '-'; await afterPaint(); at.push(a + '/' + read());
+      }
+      runs.push(at.slice(0, 7).join(' '));
+    }
+    out.push(box + ', ' + moment + ', open after ' + away + 'ms: ' + runs.join(' | '));
+  }
+  // A plain element's own transition, in a <details> that closes in the task that starts it.
+  for (const away of [100, 1000]) {
+    document.body.replaceChildren();
+    const d = document.createElement('details'), e = document.createElement('div');
+    d.open = true; e.style.cssText = 'inline-size: 50px; block-size: 50px; transition: transform 350ms';
+    d.append(e); document.body.append(d); await nextFrame(); await nextFrame();
+    const rest = e.getBoundingClientRect().left;
+    e.style.transform = 'translateX(600px)'; e.getBoundingClientRect(); d.open = false;
+    await wait(away); d.open = true;
+    const at: string[] = [];
+    const read = () => String(Math.round(e.getBoundingClientRect().left - rest - 600));
+    for (let i = 0; i < 7; i++) { await nextFrame(); const a = read(); await afterPaint(); at.push(a + '/' + read()); }
+    out.push('a plain element in details, open after ' + away + 'ms: ' + at.join(' '));
+  }
+  expect.fail('PROBE\n' + out.join('\n') + '\nEND');
+});

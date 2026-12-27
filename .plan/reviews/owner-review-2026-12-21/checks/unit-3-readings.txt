@@ -1,0 +1,195 @@
+The feature proof's readings of #932 at 4e22ba920 against cd8ac593c, 2026-12-22.
+oxlint 1.93.0, ESLint 10.14.0. Both commits were read from scratch copies
+(git archive) with slot o's node_modules.
+
+== 1. The reviewer's own corpus: ESLint's no-restricted-syntax at the base, the plugin at the head
+
+probes/unit-3-corpus.ts.txt and unit-3-corpus.tsx.txt, copied to the paths
+below. A report is compared by file, line, column and message.
+The .cts copies leave out the line with import.meta.
+
+ESLint plugin  file
+    13     13  .scripts/zz.cts
+    13     13  .scripts/zz.mts
+    13     13  .scripts/zz.ts
+    13     13  .scripts/zz2.ts
+    13     13  packages/box-quad/src/zz.ts
+    13     13  packages/core/src/zz.stories.ts
+    13     13  packages/core/src/zz.ts
+    13     13  packages/core/tests/zz.browser.test.ts
+    13     13  packages/drag/src/zz.ts
+    13     13  packages/drag/tests/zz.browser.test.ts
+    13     13  packages/macros/example/src/zz.ts
+    13     13  packages/macros/src/zz.ts
+    13     13  packages/material-x/src/button/styles/tokens.ts
+    33     33  packages/material-x/src/button/styles/zz/other.ts
+    13     13  packages/material-x/src/button/styles/zz/tokens.ts
+    33     33  packages/material-x/src/button/tokens.ts
+     1      1  packages/material-x/src/button/zx.stories.tsx
+     4      4  packages/material-x/src/button/zx.tsx
+    13     13  packages/material-x/src/button/zz.cts
+    13     13  packages/material-x/src/button/zz.mts
+    13     13  packages/material-x/src/button/zz.stories.ts
+    33     33  packages/material-x/src/button/zz.ts
+    13     13  packages/material-x/src/styles/tokens.ts
+    13     13  packages/material-x/tests/button/zz.browser.test.ts
+    13     13  packages/mutator/src/zz.ts
+     1      1  packages/site/src/zx.tsx
+    13     13  packages/site/src/zz.ts
+    13     13  packages/site/tests/zz.node.test.ts
+    13     13  packages/size-limit-preset-rolldown/src/zz.ts
+    13     13  packages/tproc/scripts/zz.ts
+    13     13  packages/tproc/src/zz.ts
+    13     13  packages/vite-custom-element-assets/src/zz.ts
+    13     13  packages/vite-traits-plugin/src/zz.ts
+     0     13  packages/vite-traits-plugin/tests/fixtures/zz.ts
+   456    469  total
+
+Only in the plugin: the 13 of vite-traits-plugin/tests/fixtures, which its
+ESLint configuration ignores. Only in ESLint: none.
+
+What is reported in material-x/src/button/zz.ts, by both:
+5:1    no-added-nodes  node!.append('a');
+6:1    no-added-nodes  (node as Element).append('a');
+7:2    no-added-nodes  (node.append)('a');
+9:1    no-added-nodes  node?.append?.('a');
+15:1   no-added-nodes  node.append<string>('a');
+20:1   no-added-nodes  (node as any).innerHTML = 'a';
+21:1   no-added-nodes  node!.innerHTML = 'a';
+22:1   no-added-nodes  node.innerHTML ??= 'a';
+23:1   no-added-nodes  node.innerHTML ||= 'a';
+26:1   no-added-nodes  node.innerHTML = node.outerHTML = 'x';
+26:18  no-added-nodes  node.innerHTML = node.outerHTML = 'x';
+30:22  no-added-nodes  queueMicrotask(() => node.before(node.cloneNode(true)));
+30:34  no-added-nodes  queueMicrotask(() => node.before(node.cloneNode(true)));
+31:48  no-added-nodes  class P { #append() {} #innerHTML = ''; go() { this.#append(); this.#innerHTML = 'a'; super.toString(); } }
+31:64  no-added-nodes  class P { #append() {} #innerHTML = ''; go() { this.#append(); this.#innerHTML = 'a'; super.toString(); } }
+32:48  no-added-nodes  class Q extends HTMLElement { append(): void { super.append('a'); } set x(v: string) { super.innerHTML = v; } }
+32:88  no-added-nodes  class Q extends HTMLElement { append(): void { super.append('a'); } set x(v: string) { super.innerHTML = v; } }
+33:1   no-added-nodes  import.meta.hot?.after('a');
+34:25  no-added-nodes  import('x').then((m) => m.prepend());
+37:3   bind-overload   static a(): number { return 0; }
+41:3   bind-overload   private c(): number { return 0; }
+43:3   bind-overload   'd'(): number { return 0; }
+45:3   bind-overload   ['e'](): number { return 0; }
+47:3   bind-overload   async f(): Promise<number> { return 0; }
+51:3   bind-overload   @bind() h(): number { return 0; }
+53:3   bind-overload   i(x: string): number;
+63:3   bind-overload   @mod.bind l(): number { return 0; }
+78:3   bind-overload   s(): number { return 0; }
+82:42  bind-overload   const C = class { u(this: void): number; u(): number { return 0; } };
+83:65  bind-overload   declare class D { v(this: void): number; w(this: void): number; x(): number; }
+85:35  bind-overload   class E { z?(this: void): number; z(): number { return 1; } }
+87:93  bind-overload   class Outer { m(this: void): number; @bind m(): any { return class { n(this: void): number; n(): number { return 0; } }; } }
+94:1   no-added-nodes  node.append('after');
+
+Not in the corpus, because oxc refuses the file with a parse error before any
+rule runs: an overload with another member, a field or a static block between
+it and its implementation, one with no implementation, and a constructor with
+a this parameter. oxlint fails on each such file.
+
+== 2. The scope over every tracked file
+
+The plugin with both rules replaced by a report of Program, against ESLint's
+calculateConfigForFile at the base.
+
+                         ESLint  plugin
+the overload rule        1154    1181
+the added-nodes rule     228     228
+
+Only in the plugin: the 13 files of packages/oxlint-plugin and the 15 of
+vite-traits-plugin/tests/fixtures. Only in ESLint:
+packages/material-x/tests/core/shadow-tree-lint.node.test.ts, which the unit
+deletes.
+
+== 3. ESLint's whole configuration, base against head
+
+Over the 2016 code files that both commits have, each package's and the root's
+configuration: no-restricted-syntax goes from error to off on 1153 files (925
+with the overload entry alone, 228 with material-x's list). No other rule, no
+linter option and no ignored file differs.
+
+== 4. for...in, labels and with
+
+A file of drag's src with one for...in and one label:
+
+b09ec0236^ (before #653)  ESLint: no-restricted-syntax on both
+cd8ac593c  (the base)     oxlint: no-labels on the label. for...in passes
+4e22ba920  (the head)     the same as the base
+
+.oxlintrc.migrated.json sets no-labels and no-with to error.
+Statements of the three kinds in the files that the overload rule reads, at
+the head: 0.
+
+== 5. RD-150's witness, in packages/drag/src/kernel/gesture.ts
+
+                          ESLint at the base   ydin/bind-overload at the head
+@bind removed             196:3                196:3
+@bind replaced by @once   195:3                195:3
+
+== 6. The rules that are off, turned on in a copy, in core and material-x
+
+host-first 21, no-use-this 7, no-mutation-observer 11, no-alias 24, all in src.
+None is in a story or a test.
+
+== 7. Mutations, each alone, with the package's 27 rows
+
+unmutated: 27/27
+plugin not loaded by root: 17/27
+    bind-overload should be on in .
+    bind-overload should be on in packages/core
+    bind-overload should be on in packages/drag
+    bind-overload should be on in packages/material-x
+    bind-overload should be on in a story and a test
+    no-added-nodes should be on in material-x's source
+    no-added-nodes should be off in material-x's src/button/button.stories.tsx
+    no-added-nodes should be off in material-x's src/button/styles/default/tokens.ts
+    no-added-nodes should be off in material-x's tests/button/button.browser.test.ts
+    no-added-nodes should be off in core's source
+bind-overload off in root: 22/27
+    bind-overload should be on in .
+    bind-overload should be on in packages/core
+    bind-overload should be on in packages/drag
+    bind-overload should be on in packages/material-x
+    bind-overload should be on in a story and a test
+bind-overload: d.ts not excluded: 27/27
+bind-overload: tsx only dropped: 26/27
+    bind-overload should be on in a story and a test
+bind-overload: mts,cts dropped: 27/27
+no-added-nodes off in mx: 26/27
+    no-added-nodes should be on in material-x's source
+tokens.ts not excluded: 26/27
+    no-added-nodes should be off in material-x's src/button/styles/default/tokens.ts
+stories not excluded (added nodes): 26/27
+    no-added-nodes should be off in material-x's src/button/button.stories.tsx
+bind: direct-child decorator loosened/removed: 21/27
+    bind-overload should be on in .
+    bind-overload should be on in packages/core
+    bind-overload should be on in packages/drag
+    bind-overload should be on in packages/material-x
+    bind-overload should be on in a story and a test
+    bind-overload should report a `this: void` overload without `@bind` right below it
+bind: overload chain not allowed: 25/27
+    bind-overload should report a `this: void` overload without `@bind` right below it
+    bind-overload should accept `@bind` right below the `this: void` overloads
+added: importNode dropped: 26/27
+    no-added-nodes should report each adding call and assignment
+added: outerHTML dropped: 26/27
+    no-added-nodes should report each adding call and assignment
+host-first: host not accepted: 26/27
+    host-first should accept `this`, `host` and a call of another name
+host-first: internals dropped: 25/27
+    host-first should report a call on anything but the component's own host
+    a suppression should accept the next line alone, with its reason
+no-use-this: any arg: 26/27
+    no-use-this should accept `use` on a hook's host and a named hook on `this`
+no-mutation-observer: hook dropped: 26/27
+    no-mutation-observer should report the constructor and the hook
+no-alias: assign from parameter: 26/27
+    no-alias should accept a private field assigned from a call, a parameter or a module's constant
+no-alias: let counts: 26/27
+    no-alias should accept a `let`, a public member and a call on a private field
+
+The configuration rows need tsgolint on the PATH, which "aube exec" gives. A
+vitest that is called by its path fails those 10 rows with "Failed to find
+type-aware linter executable".

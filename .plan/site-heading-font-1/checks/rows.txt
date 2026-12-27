@@ -1,0 +1,10 @@
+$ node rows.ts <repo> <the pinned latin file>
+chromium {"680 100px \"Roboto Flex\"":1649,"1000 100px \"Roboto Flex\"":1649,"680 100px Arial, Helvetica, sans-serif":1667.34375,"1000 100px Arial, Helvetica, sans-serif":1667.34375}
+firefox {"680 100px \"Roboto Flex\"":1650.13330078125,"1000 100px \"Roboto Flex\"":1650.13330078125,"680 100px Arial, Helvetica, sans-serif":1667.3499755859375,"1000 100px Arial, Helvetica, sans-serif":1667.3499755859375}
+webkit {"680 100px \"Roboto Flex\"":1650.109375,"1000 100px \"Roboto Flex\"":1650.109375,"680 100px Arial, Helvetica, sans-serif":1667.34375,"1000 100px Arial, Helvetica, sans-serif":1667.34375}
+
+$ node rows.ts <repo> <Google's variable latin file>
+chromium {"680 100px \"Roboto Flex\"":1643,"1000 100px \"Roboto Flex\"":1643,"680 100px Arial, Helvetica, sans-serif":1667.34375,"1000 100px Arial, Helvetica, sans-serif":1667.34375}
+firefox {"680 100px \"Roboto Flex\"":1644.6500244140625,"1000 100px \"Roboto Flex\"":1644.6500244140625,"680 100px Arial, Helvetica, sans-serif":1667.3499755859375,"1000 100px Arial, Helvetica, sans-serif":1667.3499755859375}
+webkit {"680 100px \"Roboto Flex\"":1686.765625,"1000 100px \"Roboto Flex\"":1686.765625,"680 100px Arial, Helvetica, sans-serif":1667.34375,"1000 100px Arial, Helvetica, sans-serif":1667.34375}
+

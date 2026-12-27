@@ -1,0 +1,50 @@
+// Loaded by NODE_OPTIONS=--import before Vitest. It changes only the pages that Playwright opens. SITE is the site's directory.
+// MUT names one fault of the page, below. SEL is the Directions row's FABs.
+import { createRequire } from 'node:module';
+const { MUT, SITE } = process.env;
+const playwright = createRequire(SITE + '/package.json')('playwright');
+const SEL = '.entry-row mx-fab';
+const OPEN = SEL + '[extended="open"]';
+const css = {
+  // Right opens to the left and Left to the right.
+  side: '.entry-row [dir="ltr"] { direction: rtl; } .entry-row [dir="rtl"] { direction: ltr; }',
+  // Down opens to the right.
+  sideDown: '.entry-row [style*="vertical-rl"] { writing-mode: horizontal-tb !important; }',
+  // The open box is 8px to the left of the closed one.
+  boxShift: OPEN + '::part(impl) { translate: -8px 0; }',
+  // The icon ends 3px off, at once.
+  icon: OPEN + ' mx-icon { translate: 3px 0; }',
+  // The icon goes 8px away and returns while the FAB opens.
+  iconPasses: '@keyframes away { 50% { translate: 8px 0; } } ' + OPEN + ' mx-icon { animation: away 150ms; }',
+  // The label of the FAB's own item moves down 6px, at once.
+  other: 'li:has(> * mx-fab[extended="open"]) .variant-label, li:has(mx-fab[extended="open"]) .variant-label { translate: 0 6px; }',
+  // The same, by a transition of 600 ms, which is not in the FAB's shadow root.
+  otherSlow: '.entry-row .variant-label { transition: translate 600ms linear; } li:has(mx-fab[extended="open"]) .variant-label { translate: 0 6px; }',
+  // The same, 600 ms after the FAB opens.
+  otherLate: '.entry-row .variant-label { transition: translate 1ms 600ms; } li:has(mx-fab[extended="open"]) .variant-label { translate: 0 6px; }',
+  // The icon moves 3px, 600 ms after the FAB opens.
+  iconLate: SEL + ' mx-icon { transition: translate 1ms 600ms; } ' + OPEN + ' mx-icon { translate: 3px 0; }',
+  // The box doesn't grow, though `extended` is open.
+  noGrow: SEL + ' { --md-fab-unfold-duration: 999999s; }',
+}[MUT];
+// The FAB closes by itself 500 ms after it opens, or opens again 500 ms after it closes.
+const timed = { closesItself: 'open', opensAgain: 'closed' }[MUT];
+// Each change of `extended` comes 1.5 s late. The page isn't at fault, so a row passes.
+const late = MUT === 'late';
+if (MUT && !css && !timed && !late) throw new Error('unknown MUT ' + MUT);
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const type = playwright[name];
+  const launch = type.launch.bind(type);
+  type.launch = async (options) => {
+    const browser = await launch(options);
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = async (settings) => {
+      const context = await newContext(settings);
+      if (css) await context.addInitScript((text) => { addEventListener('DOMContentLoaded', () => { const style = document.createElement('style'); style.textContent = text; document.head.append(style); }); }, css);
+      if (timed) await context.addInitScript(([sel, from]) => { addEventListener('DOMContentLoaded', () => { for (const fab of document.querySelectorAll(sel)) { let own = false; new MutationObserver(([r]) => { const now = fab.getAttribute('extended'); if (own) { own = false; return; } if (now === from && r.oldValue !== now) setTimeout(() => { if (fab.getAttribute('extended') === from) { own = true; fab.setAttribute('extended', from === 'open' ? 'closed' : 'open'); } }, 500); }).observe(fab, { attributeFilter: ['extended'], attributeOldValue: true }); } }); }, [SEL, timed]);
+      if (late) await context.addInitScript((sel) => { const { setAttribute } = Element.prototype; Element.prototype.setAttribute = function (name, value) { if (name === 'extended' && this.matches(sel)) setTimeout(() => setAttribute.call(this, name, value), 1500); else setAttribute.call(this, name, value); }; }, SEL);
+      return context;
+    };
+    return browser;
+  };
+}

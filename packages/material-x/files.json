@@ -1,6 +1,7 @@
 {
   "runtime": [
     "badge/badge",
+    "bottom-sheet/bottom-sheet",
     "button/button",
     "button/icon-button",
     "button/link-button",

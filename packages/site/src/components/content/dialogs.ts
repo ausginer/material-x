@@ -5,7 +5,7 @@ const entry: ContentEntry = {
     'Dialogs ask people to confirm an action or give information, in front of the page.',
   preview: `<mx-card variant="elevated">
   <strong>Discard draft?</strong>
-  <p>Your changes will be lost.</p>
+  <p>It will be deleted.</p>
 </mx-card>`,
   playground: {
     subject: 'mx-dialog',

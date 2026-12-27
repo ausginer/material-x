@@ -2,11 +2,8 @@ import { Bool } from '@ydinjs/core/attribute.js';
 import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
-import {
-  internals,
-  use,
-  type ControlledElement,
-} from '@ydinjs/core/element.js';
+import { useFormStateRestore } from '@ydinjs/core/controllers/useFormStateRestore.js';
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import type {
   Checkable,
   CheckableProps,
@@ -79,7 +76,7 @@ export function useSwitchBehavior(
   // A restore after a navigation may write another element's state into the
   // form value, so the form value is written again from the state, which only
   // the consumer changes (#214).
-  use(host, { formStateRestore: writeFormValue });
+  useFormStateRestore(host, writeFormValue);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {

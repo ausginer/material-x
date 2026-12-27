@@ -1,0 +1,71 @@
+Mutations of the review of 207d8616b, 2026-12-22. One engine at a time.
+
+# T: every include comment removed from the 26 templates of material-x
+Files: tests/core/animations tests/chip tests/tabs tests/select/select* tests/text-field
+tests/list/sortable-list*. Failed rows / rows, by file:
+
+chromium: 467 failed, 1605 passed
+  1/109  tests/chip/chip.browser.test.ts
+  33/237  tests/list/sortable-list.browser.test.ts
+  40/187  tests/select/select.browser.test.ts
+  12/274  tests/text-field/text-field.browser.test.ts
+  17/17  tests/core/animations/ripple-wiring.browser.test.ts
+  27/30  tests/core/animations/ripple.browser.test.ts
+  27/250  tests/chip/chip.spec.browser.test.ts
+  6/41  tests/list/sortable-list.spec.browser.test.ts
+  36/214  tests/select/select.spec.browser.test.ts
+  114/114  tests/text-field/field-rtl.spec.browser.test.ts
+  142/390  tests/text-field/text-field.spec.browser.test.ts
+  12/67  tests/tabs/tabs.spec.browser.test.ts
+
+firefox: 467 failed, 1554 passed
+  1/109  tests/chip/chip.browser.test.ts
+  33/237  tests/list/sortable-list.browser.test.ts
+  40/187  tests/select/select.browser.test.ts
+  12/274  tests/text-field/text-field.browser.test.ts
+  17/17  tests/core/animations/ripple-wiring.browser.test.ts
+  27/30  tests/core/animations/ripple.browser.test.ts
+  27/250  tests/chip/chip.spec.browser.test.ts
+  6/41  tests/list/sortable-list.spec.browser.test.ts
+  36/214  tests/select/select.spec.browser.test.ts
+  114/114  tests/text-field/field-rtl.spec.browser.test.ts
+  142/390  tests/text-field/text-field.spec.browser.test.ts
+  12/67  tests/tabs/tabs.spec.browser.test.ts
+
+webkit: 469 failed, 1529 passed
+  1/109  tests/chip/chip.browser.test.ts
+  33/237  tests/list/sortable-list.browser.test.ts
+  41/187  tests/select/select.browser.test.ts
+  12/274  tests/text-field/text-field.browser.test.ts
+  17/17  tests/core/animations/ripple-wiring.browser.test.ts
+  27/30  tests/core/animations/ripple.browser.test.ts
+  27/250  tests/chip/chip.spec.browser.test.ts
+  7/41  tests/list/sortable-list.spec.browser.test.ts
+  36/214  tests/select/select.spec.browser.test.ts
+  12/67  tests/tabs/tabs.spec.browser.test.ts
+  114/114  tests/text-field/field-rtl.spec.browser.test.ts
+  142/390  tests/text-field/text-field.spec.browser.test.ts
+
+The failing rows of ripple-wiring name 17 elements. Those of chip.spec name the
+assist, suggestion, filter and input chips, and those of tabs.spec name mx-tabs.
+
+# T2: the include removed from link-tab.tpl.html alone
+tests/tabs/link-tabs.browser, tests/core/utils/useFocusVisible: no row fails in any
+engine. Each run exits 1 with 4 unhandled errors, such as Chromium's
+  TypeError: Cannot read properties of null (reading 'animate')
+    startAnimation src/core/animations/ripple/ripple.ts:243:36
+
+# Node, which has no engine
+A  html.ts: the includes are removed and not replaced
+   vite-custom-element-assets: 8 failed, 49 passed
+B  plugin.ts: an error of another module is reported at the component
+   vite-traits-plugin: 11 failed, 280 passed. macros, plugin rebuilt: 12 failed, 226 passed
+C  plugin.ts: no mapping through the lowering of @attribute
+   vite-traits-plugin: 4 failed, 287 passed. macros, plugin rebuilt: 12 failed, 226 passed
+D  plugin.ts: no mapping through the macros' expansion
+   vite-traits-plugin: 291 passed. macros, plugin rebuilt: 12 failed, 226 passed
+E  plugin.ts: the column arithmetic that the unit removed from originalPlace
+   vite-traits-plugin: 1 failed, 290 passed. macros not run with a rebuilt plugin
+
+The rows of macros read the built plugin, so they see a mutation of its source only
+after a build. The unmutated suites, after the last restore and build: 57, 291, 238.

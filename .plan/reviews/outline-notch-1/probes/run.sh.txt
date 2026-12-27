@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -uo pipefail
+S=/tmp/claude-1000/s/624843451452/scratchpad; H=/workspaces/worktrees/review-1117; P="$H/packages/material-x"
+CSS=packages/material-x/src/core/styles/field/outlined.styles.css; POLY=packages/material-x/src/core/polyfills/has-slotted.ts
+restore() { git -C "$H" checkout -q -- "$CSS" "$POLY"; }
+cd "$P" || exit 1
+t() { MX_TEST_ENGINES="$1" timeout 580 aube exec just test "${@:3}" > "$S/logs/$2.txt" 2>&1; echo "$2 exit $? $(grep -aE '^ +Tests ' "$S/logs/$2.txt")"; }
+restore
+case "$1" in
+probe) for e in $2; do for v in head base; do restore; [ "$v" = base ] && cp "$S/base.css" "$H/$CSS"
+  sed "s/NAME/$v-$e/g" "$S/probe.ts" > tests/text-field/zz-probe.browser.test.ts
+  t $e probe-$v-$e tests/text-field/zz-probe.browser.test.ts; done; done; rm -f tests/text-field/zz-probe.browser.test.ts; mkdir -p "$S/out"; cp zz-out/* "$S/out/"; rm -rf zz-out;;
+affected) t chromium affected-chromium tests/text-field tests/select tests/forced-colors/forced-colors.spec tests/slotted-content tests/private-properties tests/core/polyfills tests/closing-place tests/dialog/dialog.spec;;
+mutate) for m in $3; do restore; node "$S/mutate.mjs" "$H" $m "$S/base.css" || exit 1; t $2 mut-$m-$2 tests/text-field/field-outline tests/text-field/text-field.browser.test.ts tests/select/select.browser.test.ts; done;;
+esac
+restore

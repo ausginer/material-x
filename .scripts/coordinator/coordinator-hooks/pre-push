@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# The hook of `coordinator.sh push`. It stops the push unless the branch on
+# `origin` is still at the head whose `verify` the command read. Git gives the
+# head that this connection found, and `origin` refuses the update when the
+# branch moves after that.
+expected=$(git config coordinator.head) || exit 1
+while read -r _ _ _ head; do
+  [ "$head" = "$expected" ] || exit 1
+done

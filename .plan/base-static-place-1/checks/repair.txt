@@ -1,0 +1,91 @@
+# The repair of the feature proof's findings, slot n, 2026-12-22, Node v26.13.1.
+
+# 1. The rows with src/plugin.ts and src/declaration-doc.ts of 4e7c1928b:
+vite-traits-plugin: 24 of 343 rows fail
+macros: 12 of 268 rows fail
+
+# 2. Mutations of the repaired source, each alone. m1 to m9 are those of
+# mutations.txt, run again. The counts of m1 to m18 are over 342 and 268 rows,
+# before the row that m19 fails.
+m1 the refusal without the offset and the file | plugin: 33 rows fail | macros: 22 rows fail
+m2 the refusal without the file | plugin: 18 rows fail | macros: 10 rows fail
+m3 the refusal with the component's module | plugin: 18 rows fail | macros: 10 rows fail
+m4 the message with compose's argument | plugin: 6 rows fail | macros: none fails
+m5 a refused type at the .js field | plugin: 4 rows fail | macros: none fails
+m6 a refused type in the .js file, at the offset in the .d.ts | plugin: 4 rows fail | macros: none fails
+m7 no map through the lowering | plugin: 8 rows fail | macros: 22 rows fail
+m8 no map through the expansion | plugin: none fails | macros: 22 rows fail
+m9 the unreadable chain at the base's own module | plugin: 2 rows fail | macros: not run
+m10 the component's module without the host's map | plugin: 17 rows fail | macros: 12 rows fail
+m11 a build's diagnostic without the line and column | plugin: 16 rows fail | macros: 8 rows fail
+m12 the dev server's diagnostic without the frame | plugin: 6 rows fail | macros: 4 rows fail
+m13 a build's diagnostic without the frame | plugin: 13 rows fail | macros: 8 rows fail
+m14 the dev server's line as written, which Vite maps again | plugin: 2 rows fail | macros: 4 rows fail
+m15 a build's offset in the flattener's text | plugin: 7 rows fail | macros: none fails
+m16 the text's own place when the map has nothing | plugin: 1 rows fail | macros: none fails
+m17 a refused value in the .d.ts when there is one (reviewer-3) | plugin: 2 rows fail | macros: none fails
+m18 an unreadable chain named after the class where the reading stops (reviewer-3) | plugin: 2 rows fail | macros: none fails
+m19 the first source's text, whatever source the place is in | plugin: 1 row fails | macros: not run
+
+# 3. The built files of core and material-x with the plugin of 6a73c437c and with
+# the repaired one, by sha256sum: 748 files, no difference.
+
+# 4. The feature proof's probe of the command lines
+# (.plan/reviews/base-static-place-1/probes/command-lines.ts.txt):
+## vite build, own module
+vite v8.4.0-beta.1 building client environment for production...
+transforming...
+✓ 1 modules transformed.
+✗ Build failed in 14ms
+error during build:
+Build failed with 1 error:
+[plugin trait-flattener] <dir>/consumer.ts:4:2
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+2 | import type { Named } from './named.ts';
+3 | class Base {
+4 |   static readonly names: readonly ['a'] = ['a'];
+  |   ^
+5 | }
+6 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+  errors: [Getter/Setter]
+}
+## tsdown, own module
+ℹ tsdown v0.23.7 powered by rolldown v1.3.2
+ℹ config file: <dir>/tsdown.config.ts 
+ℹ entry: consumer.ts
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ ERROR  Error: Build failed with 1 error:
+[plugin trait-flattener] <dir>/consumer.ts:4:2
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+2 | import type { Named } from './named.ts';
+3 | class Base {
+4 |   static readonly names: readonly ['a'] = ['a'];
+  |   ^
+5 | }
+6 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+## dev, pre-bundled package, refused type in the .d.ts: succeeded
+## dev, pre-bundled package, refused value: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:3:2
+
+# 5. The feature proof's probe of the places, its cases in the component's module
+# (.plan/reviews/base-static-place-1/probes/places.ts.txt). A loc's column is
+# from 1 here:
+## own module, plain
+  expected consumer.ts:4:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 140 = 4:3 as written, loc 4:3
+  vite build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 140 = 4:3 as written, loc 4:3
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc 4:3
+## own module, after an accessor only
+  expected consumer.ts:10:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 363 = 10:3 as written, loc 10:3
+  vite build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 363 = 10:3 as written, loc 10:3
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc 10:3
+## own module, after a macro only
+  expected consumer.ts:6:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos 210 = 6:3 as written, loc 6:3
+  vite build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos 210 = 6:3 as written, loc 6:3
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc 6:3
+## cycle: Root in the component module
+  expected consumer.ts:5:3
+  build: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge | pos 181 = 5:3 as written, loc 5:3
+  dev: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge | pos undefined, loc 5:3

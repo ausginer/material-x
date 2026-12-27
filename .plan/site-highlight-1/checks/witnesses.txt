@@ -1,0 +1,36 @@
+# Each mutation, built, and the tests of tests/rows/highlight.node.test.ts that failed. Chromium.
+
+## Build A
+SH1, one card drawn from its plain text (CodeCard.astro, a card without tabs)
+  failed: SH1 "each code block ... parts of the six kinds": get-started/index.html, three blocks; SH3 HTML, JavaScript, CSS
+SH2, the highlighter imported by playground.ts
+  failed: SH2 "no script that holds Shiki or a grammar": 249 scripts
+SH5, the highlighted file requested when the page loads (view.ts)
+  failed: SH5 "should request the highlighted file when Markdown is first chosen, once"
+SH6, the start tag written as text
+  failed: SH6 on each of the 23 pages whose code a control or a press changes
+SH7, the light string color #3d8c46 for #24732c
+  failed: SH7 "4.5:1 with each surface"; "each kind in its color", light
+
+## Build B
+SH3, the Vue example as one vue text
+  failed: SH3 "the Vue example's two files": no part before the comment of the second file is a vite.config.js part
+SH3, the Angular example as ts
+  failed: SH3 Angular: "    <mx-switch" is a string
+SH4, the first line break before each part lost (highlight.ts)
+  failed: SH4 snippets, playgrounds, excerpt and llms.txt; SH5's texts
+SH7, the keyword's color replaced by the role primary
+  failed: SH7 "4.5:1 ..." (four colors read and not five); "each kind in its color", light and dark
+
+(The lost line break also fails SH6's pages, so the mutation of the quotes has a build of its own.)
+
+## Build D
+SH6, a value without its quotes colored (start-tag.ts)
+  failed: SH6 on 21 pages: each whose code a control or a press changes, but chips and text-fields; "each value of an attribute"
+
+## Build C
+SH5, the text not escaped (highlight.ts)
+  failed: SH5 "once", "each page's Markdown as its file's text", "the raw HTML of a page as text"
+
+## The repair of the excerpt's comment
+SH7 on Home, before the repair: rgb(31, 78, 75) for rgb(68, 72, 61) in light, rgb(188, 236, 231) for rgb(197, 200, 186) in dark

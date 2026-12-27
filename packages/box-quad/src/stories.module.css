@@ -1,4 +1,4 @@
-/* Colours come from the preview's theme tokens, so each story reads in the light and the dark theme. */
+/* Colors come from the preview's theme tokens, so each story reads in the light and the dark theme. */
 .story {
   display: flex;
   flex-direction: column;

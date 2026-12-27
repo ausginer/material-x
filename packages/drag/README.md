@@ -142,11 +142,13 @@ The mark follows the pointer at most once per frame, and the targets are measure
 | `admit(event)` | A primary press on the root | Return `{ item, handle?, state? }`, or `null` to decline |
 | `command(event)` | A key on the root | An admission runs one complete operation with no pointer. `pointerId` is `-1` |
 | `activate(drag, state)` | The pointer crossed the threshold | Receives the admission's `state`. Set up everything that can fail, and return the operation. Return `null` to decline quietly. A throw is a fault. Neither gets `start` or `end`. An item disconnected by then declines with no hook at all |
-| `operation.start()` | After `activate` | From here `end` is guaranteed, unless destruction is applied first |
-| `operation.move()` | Each pointer sample | Read no layout here. Coalesce expensive work to a frame |
+| `operation.start()` | After `activate` | The pointer sample that activated reaches this hook and not `move`, so draw it here. From here `end` is guaranteed, unless destruction is applied first |
+| `operation.move()` | Each later pointer sample | Read no layout here. Coalesce expensive work to a frame |
 | `operation.drop()` | The pointer was released | Return `(signal) => verdict`, or `null` to skip it |
 | `operation.settle(outcome)` | The outcome is decided, and `drag.signal` has not aborted | A lifted behavior names its landing here with `lift.land` |
 | `operation.end(outcome)` | After release, in the same task | A landing starts at release and does not delay it. Focus returns after it, so a reorder here keeps focus |
+
+`drag.timeStamp` is the `timeStamp` of the event that last wrote `drag.x` and `drag.y`, or of the key for a command. Read the pointer's speed from it and not from the clock in a hook, which runs later than the input.
 
 The kernel calls each hook as a method, read when it is called, so a behavior and its operation may be class instances. An operation's resources are released with `drag.use`, registered when each is acquired, in `activate` or in the operation's constructor. The operation has no release hook.
 

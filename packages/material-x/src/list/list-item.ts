@@ -42,6 +42,20 @@ const ListItemConstructor: Composed<
  * @slot actions - Secondary actions and controls, after `trail`, as in the
  *   interactive items. They take at most half of the item, or more for a
  *   control that can't get narrower, such as an `mx-button` with a label.
+ *
+ * @cssprop --md-list-item-container-color - Overrides the container color.
+ * @cssprop --md-list-item-container-height - Overrides the container's minimum
+ *   height, whether the item has one, two or three lines.
+ * @cssprop --md-list-item-container-shape - Overrides the container corner
+ *   radius.
+ * @cssprop --md-list-item-leading-space - Overrides the space between the
+ *   container's leading edge and the content.
+ * @cssprop --md-list-item-trailing-space - Overrides the space between the
+ *   content and the container's trailing edge.
+ * @cssprop --md-list-item-leading-icon-size - Overrides the size of an icon in
+ *   `lead`.
+ * @cssprop --md-list-item-trailing-icon-size - Overrides the size of an icon in
+ *   `trail`.
  */
 export default class ListItem extends ListItemConstructor {
   constructor() {

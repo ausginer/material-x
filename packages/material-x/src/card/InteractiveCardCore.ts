@@ -8,10 +8,6 @@ import { useRipple } from '../core/animations/ripple/ripple.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
 import {
-  useFocusForwarding,
-  type FocusForwarding,
-} from '../core/traits/focus-forwarding.ts';
-import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
@@ -24,10 +20,7 @@ export type InteractiveCardCoreProperties = Readonly<CardLikeProps>;
 export type InteractiveCardCoreEvents = EmptyObject;
 export type InteractiveCardCoreCSSProperties = CardCSSProperties;
 
-export type InteractiveCardCoreTraits = readonly [
-  typeof CardLike,
-  typeof FocusForwarding,
-];
+export type InteractiveCardCoreTraits = readonly [typeof CardLike];
 
 export type InteractiveCardCore = InstanceType<
   Composed<typeof ControlledElement, InteractiveCardCoreTraits>
@@ -50,8 +43,8 @@ export function useInteractiveCardCore(
 /**
  * Attaches an interactive card's behavior to its target, the template's
  * `.host`, which is the card's box, and to its `.ripple` element, both of which
- * the component finds and passes: the host's `aria-*` attributes, its focus,
- * its ripple and its `variant`.
+ * the component finds and passes: the host's `aria-*` attributes, its ripple
+ * and its `variant`.
  */
 export function useInteractiveCardBehavior(
   host: InteractiveCardCore,
@@ -60,7 +53,6 @@ export function useInteractiveCardBehavior(
 ): void {
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
-  useFocusForwarding(host, target);
   useRipple(host, ripple, target);
 
   const innards = internals(host);

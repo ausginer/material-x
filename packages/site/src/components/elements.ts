@@ -33,6 +33,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   // which has mostly the same functionality of the navigation drawer and adapts
   // better across breakpoints".
   'components/navigation-drawer': ['mx-navigation-rail', 'mx-navigation-item'],
+  'components/bottom-sheets': ['mx-bottom-sheet'],
   'components/app-bars': ['mx-top-app-bar'],
   'components/badges': ['mx-badge'],
   'components/cards': ['mx-card', 'mx-link-card', 'mx-button-card'],

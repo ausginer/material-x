@@ -1,0 +1,8 @@
+The changes of checks/recheck-3-mutations.txt, in packages/material-x/src/bottom-sheet/hooks/useHeights.ts.
+
+the last two moves alone, whatever their time
+  removed: " && drag.timeStamp - moves[0]!.time > SPEED_WINDOW" from the loop's condition
+a window of 31, 32, 79 or 100 ms
+  "const SPEED_WINDOW = 50;" with that number
+
+Each run: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/bottom-sheet/bottom-sheet-drag.browser --project <browser, browser/firefox or browser/webkit>

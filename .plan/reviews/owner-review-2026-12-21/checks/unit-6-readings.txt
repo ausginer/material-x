@@ -1,0 +1,86 @@
+Readings of the feature proof of unit 6, on 2026-12-23, at d80bf83bd, in slot k.
+main is be900149d. Each mutation was made in the source and undone after it.
+
+1. Unmutated
+
+Chromium: 85 files, 4444 rows passed, 9 skipped. tests/select, dialog, menu,
+  checkbox, radio, switch, core, button, tooltip without the visual rows, and
+  the files of tests/ that test the changed source, in the browser, spec and
+  node projects. tabs-reduced-motion is among them, and passed.
+Firefox:  10 files, 497 rows passed, 60 skipped.
+WebKit:   10 files, 498 rows passed, 59 skipped.
+
+2. Mutations: the number of rows that failed in each engine
+
+m is the implementer's and x is the reviewer's. "-" is not run. 0 is a
+mutation that every row passed. In Firefox and WebKit, m1 to m5 ran
+select-a11y, and the x ran select.browser, select-a11y and form-state-restore.
+The rows of Chromium's accessibility tree run in Chromium alone, which is the
+difference in m4, m5 and m7. A first series in WebKit overlapped with another
+one, so it was discarded, and this is the second.
+
+     mutation                                                          Chromium  Firefox  WebKit
+m1   useSelection keeps the active option that left                    1         1        1
+m2   the select observes no aria-label                                 4         4        4
+m3   the select observes no aria-labelledby                            4         4        4
+m4   the select observes no aria-describedby                           5         4        4
+m5   the select observes none of the three                             13        12       12
+m7   the dialog observes no aria-label                                 5         4        4
+m8   useDefaultAttributes writes nothing (rows named "tabindex" only)  4         4        4
+x1   Alt+Space does nothing in the open menu                           0         0        0
+x2   the select's useFormStateRestore is gone                          0         0        0
+x3   CheckableCore's useFormStateRestore is gone                       3         -        -
+x4   SwitchCore's useFormStateRestore is gone                          2         -        -
+x5   a tooltip's text doesn't update the description                   3         -        -
+x6   the loss of focus closes nothing                                  1         -        -
+x7   a press on the field of an open menu opens it again               1         -        -
+x8   a disabled select stays open                                      0         2        2
+x9   the label slot's slotchange is ignored                            0         0        0
+x10  the support slot's slotchange is ignored                          2         -        -
+x11  no name or description is written at the connection               0         0        0
+x12  a key with Ctrl is handled                                        1         -        -
+x13  a key with Meta is handled                                        0         0        0
+x14  Tab's default action is prevented                                 2         -        -
+x15  a space inside a typed string chooses                             1         -        -
+x16  closed: Alt with Home, End or a character opens                   0         0        0
+x17  open: Alt with a move key or a character moves                    0         0        0
+x18  the checkables get no default tabindex                            34        -        -
+x19  the menu gets no default popover                                  8         -        -
+x20  the dialog's constructor sets no aria-labelledby                  3         -        -
+x21  the selected option fires events when it is chosen again          1         -        -
+x22  closing keeps the active option                                   2         -        -
+
+m6, cem.config.ts without NO_ARIA_ATTRIBUTES, in Node: 1 row fails, "should
+list no aria-* attribute, which every element has (repo:RD-207)".
+
+3. The comparison with main's source, the same in the three engines
+
+unit-6-compare: main's select.ts, select/utils.ts, dialog.ts, menu/,
+CheckableCore.ts and SwitchCore.ts in place of the unit's, then the unit's.
+
+select, 400 sequences of 50 actions, 20000 states read after the microtasks:
+  in the document:       0 differ
+  out of the document: 774 differ: the description alone in 389, the name
+                       alone in 327, both in 58
+  the unit with x1, in Chromium: states in the document differ too
+
+dialog, 100 sequences of 30 actions, read after the microtasks:
+  in the document:     0 differ
+  out of the document: aria-labelledby alone differs
+  read in the same task as the action, aria-labelledby alone differs, in the
+  document too: main writes it in a microtask
+
+unit-6-cases, with real keys, the same for main and for the unit:
+  Alt+Space in the open menu, "Banana" active: the menu closes, "change" fires
+  at "Banana", the default action is prevented. The three engines.
+  A focused select with its menu open is appended to another parent:
+             menu    aria-expanded  :state(open)  active descendant
+  Chromium   closed  false          no            none
+  Firefox    closed  true           yes           "Apple"
+  WebKit     closed  true           yes           "Apple"
+  After it is opened and closed again: false, no and none in each.
+
+4. The manifest
+
+custom-elements.json from main's select/, dialog/ and cem.config.ts, and from
+the unit's: no line differs.
