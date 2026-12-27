@@ -83,6 +83,36 @@ No visual row forwards an element, so no baseline is expected to change. **A fea
 
 - **#1142 isn't split.** Its parts share one read, one set of amendments and one proof.- **#1139 stays a unit of its own.** It changes `useSliderARIA.ts` and asks whether a slot has content, which is #1138's question and not this unit's. The two share no file and can run at the same time. Taken in here, the slider's name would wait for the larger review.
 
+## The repairs after the feature proof
+
+**Written 2026-12-27,** on the [feature proof](../reviews/forwarded-parts-2/feature-proof-claude.md) at `e13d683e0`. The four findings are accepted, and one implementer repairs them in this unit. Where this section and an earlier one differ, this one applies. The new readings are in [`closed-wrapper.txt`](checks/closed-wrapper.txt), from two probes: [the platform](probes/closed-wrapper.mjs.txt) and [a slot that is hidden later](probes/slot-hidden-later.browser.test.ts.txt).
+
+- **`reviewer-1`, the `<svg>` handle:** the code is wrong and the plan right. A handle is any element with `data-handle`, as [`repo:RD-146`](../decisions/RD-146.md) property 7 has it.
+- **`reviewer-2`, forwarded plain text:** the contract was wrong. [`repo:RD-155`](../decisions/RD-155.md) property 7 now names the slot of such a text, and property 12 has the limits.
+  - **The slot that the text itself is assigned to, and no slot further in.** It is the outermost of the slots on the way, so it can describe the anchor whenever one of them can (reading D).
+  - **Elements stay in the list as they are.** A list of forwarded slots alone would be one rule for all. But WebKit's source, read on 2026-12-27 in `AccessibilityNodeObject.cpp`, takes only one level of slots for a name, and leaves out assigned elements that it takes for hidden, which can be those of a closed popover. An element in the list doesn't meet either. No engine but Chromium shows its description to a probe.
+  - **No observer.** The browser reads the slot's text when it needs it, so a text that changes in place needs none.
+  - **An abbreviation as plain text no longer opens the tooltip on a hover, and that stays.** The pages say that the anchor is an element, and the same text without a wrapper never opened one.
+- **`reviewer-3`, a hidden slot of a closed wrapper:** the code is wrong, and it is repaired and not made a limit, because Tab would skip a whole component.
+  - **From the component's own slot down, each slot is found,** also through closed roots (reading A). From the item up, `assignedSlot` is `null` there. The controller has the host, and the wrapper's slot is in the host's light tree, so no public signature has to change.
+  - **A second case, which the review doesn't have:** when the wrapper hides the slot after the page is drawn, Tab skips the toolbar with an open root too. So the parent follows `hidden` on the forwarded slots, by an exception in [`repo:RD-207`](../decisions/RD-207.md) property 5. A component without a wrapper has nothing to observe there, and shouldn't pay for it at run time.
+- **`reviewer-4`:** the row that the finding's property 1 now names.
+- **The snackbar with a slot inside an element of the wrapper,** which the review leaves to the architect, is repaired here. It is the fault that property 6 is about, the unit already changes that check, and two wrapped buttons in one `<div slot="action">` are correct use. A `focusout` in the snackbar names the element that the next `focusin` has as `relatedTarget` when focus came from inside, in the three engines and with a closed root (reading B). That needs no tree and no list of elements.
+
+| Where | What changes |
+| --- | --- |
+| `list/hooks/useSortable.ts` | The kind of element that a handle can be |
+| `tooltip/hooks/useTooltipBehavior.ts` | The text's list, and its documentation |
+| `core/controllers/useRovingTabindex.ts` | The way between an item and the host, and its documentation |
+| `core/utils/useChildren.ts` or the parents with a tab stop, and core's `slottedItems.ts` | What follows `hidden` on the forwarded slots. Only the tab stops need it |
+| `snackbar/snackbar.ts` | How it knows that focus came from inside |
+| `tooltip.mdx`, `rich-tooltip.mdx` | The sentence of the finding's property 8 on a text in an element |
+| [The report](forwarded-parts-report.md) | The limit of a text in no element in its text for `accessibility.md`, its paragraph on closed roots, the count of the badge's mutation, which is 2 and not 3, and the sizes |
+
+**Mutations owed:** the list without the slot of a plain text; the list with the elements beside a plain text for a forwarded anchor; `assignedSlot` in the walk of the tab stop; no observation of a slot's `hidden`; the snackbar's check by its slots' elements; a handle that has to be an `HTMLElement`; and `assignedSlot` in place of the event's path in `useChildren`, for a child that is defined later.
+
+**A recheck by the same reviewer is asked for,** of the four findings, the snackbar and the slot that is hidden later.
+
 ## Outside the unit
 
 The limits of `RD-126` property 12 and `RD-155` property 12, and what the finding lists as not read. The squeeze of a standard button group's end member is one of them, by the source alone.
