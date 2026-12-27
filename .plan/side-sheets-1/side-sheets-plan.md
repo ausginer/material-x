@@ -2,7 +2,7 @@
 
 **Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with [the owner's answers](#the-owners-answers-2026-12-22) to its four questions.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. **Checked against `main` at `a07c4ddc2` on 2026-12-26** ([what changed](#what-main-changed-by-2026-12-26)). Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the feature proof of #1164, which [implements](implementation-report.md) this plan. No prototype came first ([why](#no-prototype)), and no question is open.
+**What comes next:** the repair of the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md)'s eight findings on #1164, which [implements](implementation-report.md) this plan. [Three of them](#answers-to-the-feature-proof) changed `RD-221` and this plan on 2026-12-27. No prototype came first ([why](#no-prototype)), and no question is open.
 
 ## What a page and its users see
 
@@ -120,7 +120,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | S5 | **The standard sheet** (4). A page button takes a real click, no scrim is drawn and `:modal` doesn't match. Escape inside it and on the page, and a real click outside it, leave it open and fire nothing. With `pointer-events: none` that the page sets on the sheet, a real click at the sheet's place doesn't reach the sheet. | Browser rows with real input. The last one fails with `pointer-events: auto` on the dialog. |
 | S6 | **The modal sheet** (5). `:modal` matches, the page can't take focus, and the scrim is `md.sys.color.scrim` at 0.32, or the page's `--md-sys-color-scrim` at 0.32 when the page sets it on the sheet. Escape and a real click on the scrim fire `cancel`, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A click on the sheet's own box doesn't close it. With the page's `pointer-events: none` on the sheet, the dialog computes to `none`. | A spec row on the scrim, and browser rows with real input. |
 | S7 | **Close reasons** (3). `close('ok')` and `requestClose('x')` as `mx-dialog`'s rows have them, per variant. The host fires `close` once per closing. A standard sheet that closes while focus is on the page leaves it there. A `cancel` and a `close` that bubble from a slotted element leave the sheet open, and the page's listener on the host gets that event alone, with that element as its `target`. | Browser rows. |
-| S8 | **The change of variant** (7), in both directions. A field of a slotted form with focus and its caret at 2, in view, in content scrolled by 120px: after the other method, the sheet is open in the other variant, focus, caret and scroll position are the same, the host has fired nothing, `returnValue` has its value, and no animation runs, the scrim's included. With focus on the page, `showModal()` moves it into the sheet. A later close returns focus as property 7 says, and fires one `close`, also when the page calls `close()` in the same task as the change. | A browser row per direction and per place of focus. |
+| S8 | **The change of variant** (7), in both directions. A field of a slotted form with focus and its caret at 2, in view, in content scrolled by 120px: after the other method, the sheet is open in the other variant, focus, caret and scroll position are the same, the host has fired nothing, `returnValue` has its value, and no animation runs, the scrim's included. With focus on the page, `showModal()` moves it into the sheet. A later close returns focus as property 7 says, and fires one `close`, also when the page calls `close()` in the same task as the change. | A browser row per direction and per place of focus. S22 has the focus inside a slotted element. |
 | S9 | **Focus** (8). The initial focus per case of `RD-151` property 5, per variant. Of the sheet's controls, Tab reaches back, close, the content's and the actions in that order. Before the first, only the dialog itself may take focus, and before the content's, only the scroller. | Browser rows with real keys, which list each stop. |
 | S10 | **Role and name** (8). `dialog`, named by the headline, and by a host `aria-label` instead. | In Chromium's tree, the role and the name. In every engine, a row on its mechanism. |
 | S11 | **`initial`** (6). `show({ initial: true })` leaves focus where it is, and no animation runs. A later close has its motion. | A browser row. |
@@ -134,6 +134,8 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | S19 | **An opening inside another popover's change** (5). In the `beforetoggle` of a popover that closes, `showModal()` throws `InvalidStateError`: a closed sheet stays closed, a standard one stays open as it was, and a call after the event opens the modal sheet. | A browser row. |
 | S20 | **A long text from the keyboard** (9). The sheet has a close button and one slotted text, taller than the sheet, in which nothing takes focus. Tab from the close button focuses the scroller, and End scrolls it to its end. With `tabindex="0"` on the text, Tab focuses the text, and End scrolls the content to its end. | Browser rows with real input, per variant. The first does the same with a plain scrolling `<div>` of the page that holds such a text, and is skipped where Tab doesn't stop at that one. The second runs everywhere. |
 | S21 | **A move or a removal of an open sheet** (12). **Standard:** appended to another layout, and removed and connected again a frame later, it is open, at its full width in the first frame, with no animation running, and the host has fired nothing. A later `close()` has its motion, fires one `close` and returns focus to the opener. **Modal:** in both cases it is closed, the host has fired one `close` and no `cancel`, it has no box, and `showModal()` opens it as a modal dialog. **`moveBefore()`:** the standard sheet stays open. The modal one stays open and modal when the browser keeps a plain element's layer shown through the same move, and is otherwise closed as above. | Browser rows. The last is skipped where the browser has no `moveBefore()`, as `useDialogLayer`'s row is. |
+| S22 | **Focus inside a slotted element, at a change** (7), in both directions. **Typing:** in an `mx-text-field` and an `mx-multiline-text-field`, a person types `abcdef` and moves the caret to 3. After the change, the next key inserts at 3. **Another control of the same element:** focus on the remove button of an `mx-input-chip`, and on the second field of an element with an open shadow tree, with and without `delegatesFocus`, reached from its first field, stays there. **The sheet in a closed shadow tree** of a page's element: a native field in it keeps focus and caret. **A field in an `<iframe>`,** focused by a real click: the frame is the active element after the change, and at a change to modal the next key inserts at the field's caret. **The sheet's scroller,** reached by Tab: it has focus after the change, `PageDown` scrolls it, and Tab from the close button still stops at it. | Browser rows with real input, per direction. The scroller's is skipped where S20's first row is. |
+| S23 | **A change with the page's dialog open over the sheet** (12). An `mx-text-field` in the standard sheet has its caret at 3, and a native modal dialog of the page is open. **The order:** after `showModal()`, the sheet is at the dialog's place in a hit test. **The documented way:** with `showModal()` called in the dialog's `close` event, a real click at the dialog's button closes it, the sheet is then modal, and the next key inserts at 3. | Browser rows with real input. |
 
 **Witnesses for the implementer's report:**
 
@@ -152,9 +154,13 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - the standard sheet closed at each disconnection, as the shared hook does at `46b437bc2`: S21's standard rows fail;
 - the opening's motion left to run after a move: S21's standard rows fail;
 - a modal sheet left open after a move: S21's modal rows fail;
-- the scrim's fade left to run at the change to the modal sheet: S8 fails.
+- the scrim's fade left to run at the change to the modal sheet: S8 fails;
+- focus put back on the slotted element that has the shadow tree: S22's rows on another control fail in every engine, and its row on `mx-text-field` in Chromium;
+- focus in the sheet told by `:focus-within` alone: S22's frame rows fail;
+- the active element searched from the document inwards: S22's row in a closed shadow tree fails;
+- the scroller focused as it is, with nothing that makes it focusable: S22's scroller row fails in Firefox.
 
-**Engines.** The closing, the initial focus, the change of variant and a move differ between engines, so the unit asks for a feature proof. It runs the affected files in the three engines and reads Firefox's and WebKit's accessibility trees for S10 with a probe. The implementer runs Chromium, and the pull request's `verify` does too (`repo:RD-248`). The first witness is the one that needs Firefox and WebKit from him.
+**Engines.** The closing, the initial focus, the change of variant and a move differ between engines, so the unit asks for a feature proof. It runs the affected files in the three engines and reads Firefox's and WebKit's accessibility trees for S10 with a probe. The implementer runs Chromium, and the pull request's `verify` does too (`repo:RD-248`). The first witness and S22's last are the ones that need another engine from him.
 
 ## Visual rows
 
@@ -172,7 +178,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The sheet's package registered from its `styles/tokens.ts` |
 | spec | `tests/side-sheet/side-sheet.spec.browser.test.ts` | S1 to S4, S6's scrim and `pointer-events`, S17 |
-| browser | `tests/side-sheet/side-sheet.browser.test.ts`, `side-sheet-motion.browser.test.ts` | S2's wheel, S5 to S11, S16, S19 to S21; S12 to S15, S18 |
+| browser | `tests/side-sheet/side-sheet.browser.test.ts`, `side-sheet-motion.browser.test.ts` | S2's wheel, S5 to S11, S16, S19 to S23; S12 to S15, S18 |
 | browser | `tests/core/utils/useDialogLayer.browser.test.ts` | Its rows pass unchanged, and what the shared hook gains for the standard form has rows there |
 | visual | `tests/side-sheet/side-sheet.visual.browser.test.ts` | V1 to V5 |
 | suites that list elements | `axe` (both variants, open), `hidden`, `reduced-motion`, `traits-baseline`, `preflight-restore`, `package-entries`, `manifest-exports`, and `forwarded-slots` once #1138 has merged | The element, as each suite lists the others |
@@ -188,7 +194,9 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - a sheet that is open when the page loads: `initial`, and focus that the page moves itself when that sheet closes, because nothing had it before;
 - a modal sheet with a back button and actions;
 - the close button, which Material requires, and naming;
-- unsaved input: the page prevents `cancel`;
+- the change of variant: focus, the caret and the scroll position stay, with property 7's three limits, each with what the page can do: a frame may lose the focus of its field at a change to the standard sheet; an element with a closed shadow tree decides itself what its `focus()` does; and a scroller of the page's own needs `tabindex="0"`;
+- **a change to the modal sheet covers what is open over the sheet,** such as a dialog or a snackbar. The example that follows the window's width says so and links to the next one. The class's JSDoc and `showModal()`'s say it too;
+- unsaved input: the page prevents `cancel`. The section also has the code of a page that does both, asks in a dialog and follows the window's width: the listener on the width changes the sheet only while the dialog is closed, and the dialog's `close` event makes the change that was left out. Neither changes a closed sheet;
 - content that reaches the sheet's edges, such as a list: a negative inline margin of 24px on the slotted element;
 - a list in the sheet lies on the sheet's color, by `--md-list-item-container-color: transparent` on its items that aren't selected. `mx-bottom-sheet`'s page has the rule, by the owner's answer of 2026-12-25, and each list in a sheet of the examples has it;
 - a long text in which nothing takes focus: the page gives it `tabindex="0"`, because the keyboard doesn't reach it in Safari's engine without it;
@@ -251,9 +259,9 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 
 The implementer stops and returns to the architect if any of these happen:
 
-- a row needs an engine condition, other than S10's Chromium tree row, S17 in WebKit and the two rows that a plain element of the page decides, S20's first and S21's on `moveBefore()`;
+- a row needs an engine condition, other than S10's Chromium tree row, S17 in WebKit and the three rows that a plain element of the page decides, S20's first, S21's on `moveBefore()` and S22's on the scroller;
 - the closing can't be drawn to its end for one of the ways of closing, the modal sheet can't stay above the page while it closes, or what was opened above it can't stay above it;
-- the change of variant loses focus or the caret, or shows a frame without the sheet;
+- the change of variant loses focus or the caret outside property 7's three limits, or shows a frame without the sheet;
 - the shared code would change what `mx-dialog` or `mx-bottom-sheet` does;
 - a size limit above is passed.
 
@@ -347,6 +355,29 @@ A documentation unit of its own brings these to `main` after this unit's merge, 
 - **`accessibility.md`,** a section _Side sheet_. _Fulfilled:_ the role `dialog` in both variants, named by the headline or the host's `aria-label`; the initial focus and its return, and focus and caret that stay through a change of variant; the inert page behind the modal sheet; nothing of a closing sheet in the accessibility tree; reduced motion and forced colors. _Missing, `[Docs]`:_ the page gives the sheet its close button and a name, focuses something itself when a sheet closes that was open from the load, gives a long text `tabindex="0"`, and closes a modal sheet before it removes it.
 
 **What the plan said before 2026-12-26.** _What comes next_ and _Work_ waited for #900's units 1 to 7, #682 and #883. Properties S20 and S21, six witnesses, the site's page, [what the shared layer lacks](#what-the-shared-layer-lacks) and this section didn't exist. S14 had the removal of a closing sheet alone, S9 named no stops of the browser's own, and _Engines_ didn't name `RD-248`. _Work_ was a list of five without steps.
+
+## Answers to the feature proof
+
+By the architect, 2026-12-27, on the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md) at `8e305c76b`, for the three findings that it gives to the architect. I read its probes and their output and didn't run them again. My [probe](probes/focus-at-change.ts), with its [output](checks/focus-at-change.txt), reads the ways to repair them in the three engines, on a dialog that changes its variant in the production hook's order.
+
+| Finding | Answer |
+| --- | --- |
+| `reviewer-1` | **Accepted, tier A.** The plan was wrong: the `focus()` of an event's target can't keep this caret. `RD-221` property 7, S22 |
+| `reviewer-2` | **Accepted, tier A.** The property holds for the element that has focus, and not for its outermost host. Property 7 names three limits. S22 |
+| `reviewer-3` | **Accepted, tier A, as a defect of the documentation.** The element keeps its behavior, which property 12's fifth item now states, and the documentation's code waits for the dialog. S23 |
+
+**`reviewer-1` and `reviewer-2` have one cause and one repair.** Focus goes back to the element that has it, found through the active element of each open shadow root. What the probe shows for the code:
+
+- **Focus in a frame gives the sheet no sign:** no `focusin`, and no match of `:focus-within`, in any engine. At a change to the modal sheet, the hook then takes focus for the page's and moves it to the sheet's first control.
+- **The frame's own `focus()` can cost its field the focus** in Chromium and WebKit. At a change to the modal sheet, focus never left the frame there, and the field keeps it when the sheet calls nothing. In Firefox the frame needs the call.
+- **The search starts in the sheet's own tree and goes outwards** until a tree has an active element. It then follows that element inwards. A slot that a wrapper forwards needs the step outwards, and a closed tree around the sheet needs the start inside.
+- **Firefox refuses `focus()` on a scroller that only Tab reaches.** For the sheet's own scroller, a `tabindex="-1"` during the call alone was enough, and Tab stops at the scroller afterwards as before. A lasting `tabindex` would change the browser's stops, which property 8 leaves alone.
+
+**`reviewer-3`:** a page can also change to the standard sheet while its dialog is open over the modal one. The documentation's code waits in both directions, and `reviewer-4`'s property still holds for a page that doesn't wait.
+
+**The implementer has `reviewer-4` to `reviewer-8`** as the review states them.
+
+**What the plan said before 2026-12-27.** _What comes next_ was the feature proof. S22, S23, the last four witnesses, the documentation's bullets on the change of variant and on what it covers, and this section didn't exist. The bullet on unsaved input ended at _"prevents `cancel`"_, _Engines_ named the first witness alone, and the stopping boundary had two rows that a plain element decides and no limits for focus.
 
 ## Not read
 

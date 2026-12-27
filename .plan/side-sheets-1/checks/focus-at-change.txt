@@ -1,0 +1,104 @@
+$ node .plan/side-sheets-1/probes/focus-at-change.ts, once for each engine
+chromium 158.0.8127.18
+  focus x-field, host: to modal focus b, b X; to standard focus b, b X
+  focus x-field, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-plain, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-plain, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-delegating, host: to modal focus a, b abcdef; to standard focus a, b abcdef
+  focus x-delegating, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-nested, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-nested, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-closed, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-closed, deepest: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  events iframe, same origin, focused by a click: [], active f, :focus-within false
+  focus iframe, same origin, host: to modal focus f > x true, x abcXdef; to standard focus body > body false, x abcdef
+  focus iframe, same origin, deepest: to modal focus f > body true, x abcdef; to standard focus f > body true, x abcdef
+  focus iframe, same origin, window: to modal focus f > x true, x abcXdef; to standard focus f > body true, x abcdef
+  events iframe, other origin, focused by a click: [], active f, :focus-within false
+  focus iframe, other origin, host: to modal focus f > x true, x abcXdef; to standard focus body > body false, x abcdef
+  focus iframe, other origin, deepest: to modal focus f > body true, x abcdef; to standard focus f > body true, x abcdef
+  focus iframe, other origin, window: to modal focus f > x true, x abcXdef; to standard focus f > body true, x abcdef
+  tree x-around-open, host: to modal kept at 0 to 6; to standard kept at 0 to 6
+  tree x-around-open, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-open, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-closed, host: to modal kept at 0 to 6; to standard kept at 0 to 6
+  tree x-around-closed, document: to modal lost at 3 to 3; to standard lost at 3 to 3
+  tree x-around-closed, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, host: to modal kept at 0 to 6; to standard kept at 0 to 6
+  tree x-forwards-open, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, host: to modal kept at 0 to 6; to standard kept at 0 to 6
+  tree x-forwards-closed, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  scroll deepest: to modal scroller > scroller, PageDown scrolls true, Tab again scroller; to standard scroller > scroller, PageDown scrolls true, Tab again scroller
+  scroll tabindex: to modal scroller > scroller, PageDown scrolls true, Tab again scroller; to standard scroller > scroller, PageDown scrolls true, Tab again scroller
+  dialog, change while open: the click hits s, dialog open true, sheet modal true, focus dialog, b abcdef
+  dialog, change in its close: the click hits yes, dialog open false, sheet modal true, focus b, b abcXdeffirefox 159.0
+  focus x-field, host: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-field, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-plain, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-plain, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-delegating, host: to modal focus a, b abcdef; to standard focus a, b abcdef
+  focus x-delegating, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-nested, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-nested, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-closed, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-closed, deepest: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  events iframe, same origin, focused by a click: [], active f, :focus-within false
+  focus iframe, same origin, host: to modal focus body > x false, x abcdef; to standard focus opener > x false, x abcdef
+  focus iframe, same origin, deepest: to modal focus f > x true, x abcXdef; to standard focus f > x true, x abcXdef
+  focus iframe, same origin, window: to modal focus f > x true, x abcXdef; to standard focus f > x true, x abcXdef
+  events iframe, other origin, focused by a click: [], active f, :focus-within false
+  focus iframe, other origin, host: to modal focus body > x false, x abcdef; to standard focus opener > x false, x abcdef
+  focus iframe, other origin, deepest: to modal focus f > x true, x abcXdef; to standard focus f > x true, x abcXdef
+  focus iframe, other origin, window: to modal focus f > x true, x abcXdef; to standard focus f > x true, x abcXdef
+  tree x-around-open, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-open, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-open, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-closed, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-closed, document: to modal lost at 3 to 3; to standard lost at 3 to 3
+  tree x-around-closed, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  scroll deepest: to modal scroller > body, PageDown scrolls false, Tab again scroller; to standard scroller > opener, PageDown scrolls false, Tab again scroller
+  scroll tabindex: to modal scroller > scroller, PageDown scrolls true, Tab again scroller; to standard scroller > scroller, PageDown scrolls true, Tab again scroller
+  dialog, change while open: the click hits s, dialog open true, sheet modal true, focus dialog, b abcdef
+  dialog, change in its close: the click hits yes, dialog open false, sheet modal true, focus b, b abcXdefwebkit 27.2
+  focus x-field, host: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-field, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-plain, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-plain, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-delegating, host: to modal focus a, b abcdef; to standard focus a, b abcdef
+  focus x-delegating, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-nested, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-nested, deepest: to modal focus b, b abcXdef; to standard focus b, b abcXdef
+  focus x-closed, host: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  focus x-closed, deepest: to modal focus not in it, b abcdef; to standard focus not in it, b abcdef
+  events iframe, same origin, focused by a click: [], active f, :focus-within false
+  focus iframe, same origin, host: to modal focus f > x true, x abcXdef; to standard focus opener > body false, x abcdef
+  focus iframe, same origin, deepest: to modal focus f > body true, x abcXdef; to standard focus f > body true, x abcXdef
+  focus iframe, same origin, window: to modal focus f > x true, x abcXdef; to standard focus f > body true, x abcXdef
+  events iframe, other origin, focused by a click: [], active f, :focus-within false
+  focus iframe, other origin, host: to modal focus f > x true, x abcXdef; to standard focus opener > body false, x abcdef
+  focus iframe, other origin, deepest: to modal focus f > body true, x abcXdef; to standard focus f > body true, x abcXdef
+  focus iframe, other origin, window: to modal focus f > x true, x abcXdef; to standard focus f > body true, x abcXdef
+  tree x-around-open, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-open, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-open, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-closed, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-around-closed, document: to modal lost at 3 to 3; to standard lost at 3 to 3
+  tree x-around-closed, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-open, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, host: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, document: to modal kept at 3 to 3; to standard kept at 3 to 3
+  tree x-forwards-closed, deepest: to modal kept at 3 to 3; to standard kept at 3 to 3
+  scroll deepest: to modal body > body, PageDown scrolls false, Tab again body; to standard body > opener, PageDown scrolls false, Tab again body
+  scroll tabindex: to modal body > body, PageDown scrolls false, Tab again body; to standard body > opener, PageDown scrolls false, Tab again body
+  dialog, change while open: the click hits s, dialog open true, sheet modal true, focus dialog, b abcdef
+  dialog, change in its close: the click hits yes, dialog open false, sheet modal true, focus b, b abcXdef
