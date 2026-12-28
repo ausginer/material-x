@@ -1,0 +1,36 @@
+Read 2026-12-28 at a9e32a744 by probes/feature-proof-answers.browser.test.ts.txt, in Playwright's Chromium,
+Firefox and WebKit, at a load of about 20. The source was changed only where a line says so, and restored.
+
+S  scrollBy() by three items, instant and smooth alike, the same in the three engines: the items passed at rest
+     hero, center-aligned-hero, full-screen                                 1
+     the same with scroll-snap-stop: normal on the items                    3
+     multi-browse, which has no scroll-snap-stop                            3
+
+W  two wheels of 300px at the carousel's end, inside a scroller: how far that scroller moves
+                                              Chromium   Firefox   WebKit
+     multi-browse, along the inline axis          0        300        0
+     uncontained, along the inline axis           0        300        0
+     full-screen, along the block axis            0        300        0
+     the same with overscroll-behavior: auto   300-311     300      300
+   So Firefox can't show the property with Playwright's wheel, as dialog.browser.test.ts already says.
+
+R  End under reduced motion, from the first of ten items; the last stop is at 1552
+     the source as it is, in the three engines: 1552 in the first frame after the key
+     with the scroll smooth (Chromium): 0 in that frame, 1552 after 60 frames
+
+P  the second item, a button item among plain ones, held by a pointer, hidden and shown again
+   boxes are [index, start, width] in the room, once the springs are at rest
+     the source as it is, in the three engines
+       held      [0,0,182] [1,194,186] [2,198,118] [3,324,56]    the host's tabindex "0"
+       released  [0,0,186] [1,194,186] [2,194,122] [3,324,56]
+     with the repair tried, in the three engines
+       held      [0,0,182] [1,190,130] [2,328,52]                no tabindex
+       released  [0,0,186] [1,194,122] [2,324,56]
+   Forced styles in the task that shows it, in Chromium: 1 as it is, 2 with the repair tried,
+   and 3 with a repair that tells the neighbors of the press at once and then arranges the items.
+   The repair tried: followPress takes a report for a press only of an item that was shown when the neighbors were
+   told last. With it, all 207 rows of tests/carousel/ pass in Chromium. It isn't committed.
+
+C4's mutation of witnesses.mjs, in tests/carousel/carousel-layout.browser.test.ts: the failing rows
+     Chromium and WebKit, 3: one of C21 and two of C22, all of uncontained. The row of C4 passes.
+     Firefox, 11: the row of C4, those three, one more of C22, two of C3, one of C13, two of C24 and one of C8

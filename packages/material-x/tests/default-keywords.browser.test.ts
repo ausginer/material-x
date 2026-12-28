@@ -6,6 +6,8 @@ import '../src/button/switch-icon-button.ts';
 import '../src/card/button-card.ts';
 import '../src/card/card.ts';
 import '../src/card/link-card.ts';
+import '../src/carousel/carousel-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/dialog/dialog.ts';
 import '../src/divider/divider.ts';
 import '../src/fab/fab.ts';
@@ -328,6 +330,30 @@ const CASES: readonly Case[] = [
     attributes: { href: '#card' },
     content: 'Card',
     read: readCard,
+  },
+  {
+    elements: ['mx-carousel'],
+    attr: 'layout',
+    keyword: 'multi-browse',
+    reads: "each item's box in the window",
+    attributes: {
+      'aria-label': 'Places',
+      style: 'block-size: 200px; inline-size: 412px',
+    },
+    content: '<mx-carousel-item></mx-carousel-item>'.repeat(5),
+    async read(element) {
+      await nextFrame();
+      await nextFrame();
+
+      return [...element.children].map((item) => {
+        const { left, width, height } = part(
+          item,
+          '.host',
+        ).getBoundingClientRect();
+
+        return [left, width, height].map(Math.round);
+      });
+    },
   },
   {
     elements: ['mx-fab', 'mx-link-fab'],

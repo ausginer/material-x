@@ -15,6 +15,7 @@ import { chipContext } from '../ChipCore.ts';
  */
 export function useTabStops(
   host: ControlledElement,
+  root: ShadowRoot,
   primary: HTMLButtonElement,
   remove: HTMLButtonElement,
 ): void {
@@ -53,6 +54,7 @@ export function useTabStops(
       focusLast() {
         remove.focus();
       },
+      hasFocus: () => !!root.activeElement,
     },
   );
 

@@ -1,0 +1,12 @@
+== chromium
+reduced motion multi-browse 0+186 194+186 388+186 582+186 | end: last item 194+186 of 380
+reduced motion hero 0+316 324+316 648+316 972+316 | end: last item 64+316 of 380
+the preference changes while open [316,56,56]
+== firefox
+reduced motion multi-browse 0+186 194+186 388+186 582+186 | end: last item 194+186 of 380
+reduced motion hero 0+316 324+316 648+316 972+316 | end: last item 64+316 of 380
+the preference changes while open [316,56,56]
+== webkit
+reduced motion multi-browse 0+186 194+186 388+186 582+186 | end: last item 194+186 of 380
+reduced motion hero 0+316 324+316 648+316 972+316 | end: last item 64+316 of 380
+the preference changes while open [316,56,56]

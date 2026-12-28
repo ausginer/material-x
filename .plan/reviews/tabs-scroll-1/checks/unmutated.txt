@@ -1,0 +1,35 @@
+The affected files, unmutated, at 508dbd585, one engine at a time.
+
+#### material-x: tests/tabs, forwarded-children, forwarded-slots, roving-children
+== chromium
+ Test Files  8 passed (8)
+      Tests  489 passed (489)
+== firefox
+ Test Files  8 passed (8)
+      Tests  476 passed | 13 skipped (489)
+== webkit
+ Test Files  8 passed (8)
+      Tests  471 passed | 18 skipped (489)
+
+#### the site: snapshot-fixture and components; in Chromium snapshot too
+== chromium
+ Test Files  3 passed (3)
+      Tests  362 passed (362)
+== firefox
+ Test Files  2 passed (2)
+      Tests  290 passed | 4 skipped (294)
+== webkit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:3170 > CC13: opening and closing > should open the mx-bottom-sheet by Show, close it by each of its buttons and open it again, by touch
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 289 passed | 4 skipped (294)
+== webkit, the rows "CC13: opening and closing" again, three runs
+ Test Files  1 passed (1)
+      Tests  16 passed | 218 skipped (234)
+ Test Files  1 passed (1)
+      Tests  16 passed | 218 skipped (234)
+ Test Files  1 passed (1)
+      Tests  16 passed | 218 skipped (234)
+== the rows of #1173 and #1174, in the three engines, after the mutations
+ Test Files  6 passed (6)
+      Tests  21 passed | 861 skipped (882)

@@ -1,0 +1,78 @@
+// The readings for the answers to the feature proof's findings (carousel-plan.md, "The feature proof's
+// findings"). Copy it into packages/material-x/tests/carousel/ as a `.browser.test.ts` and run that file.
+// Each row throws its reading.
+// S: what `scrollBy()` by three items does. W: two wheels at the carousel's end, inside a scroller.
+// R: `End` under reduced motion. P: a held item that is hidden and shown again.
+import { it, afterEach, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, nextFrame, settleAnimations, setReducedMotion } from '../browser.ts';
+import { trace } from '../support/style-trace.ts';
+import { arranged, boxOf, createCarousel, finishMotion, shownOf } from './carousel.fixtures.ts';
+const say = (name: string, out: unknown) => { throw new Error('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(out)); };
+const r = (s: any) => s.map((a: any) => a.map((n: number) => Math.round(n * 10) / 10));
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+async function countInTask(carousel: HTMLElement, change: () => void) {
+  const events = await trace(async () => { carousel.getBoundingClientRect(); performance.mark('from-x'); change(); for (let t = 0; t < 20; t++) await Promise.resolve(); performance.mark('until-x'); });
+  const at = (m: string) => events.find(({ name }) => name === m)!.ts; const s = at('from-x'); const e = at('until-x');
+  const inside = events.filter(({ ts }) => ts >= s && ts <= e); const layouts = inside.filter(({ name }) => name === 'Layout');
+  return inside.filter(({ name, ts }) => name === 'UpdateLayoutTree' && !layouts.some((l) => ts >= l.ts && ts <= l.ts + (l.dur ?? 0))).length;
+}
+const frames = async (n: number) => { for (let i = 0; i < n; i++) await nextFrame(); };
+const rest = async (c: HTMLElement, k: 'scrollLeft' | 'scrollTop') => { let last = NaN; let same = 0; for (let i = 0; i < 400 && same < 15; i++) { await nextFrame(); same = c[k] === last ? same + 1 : 0; last = c[k]; } return Math.round(last * 10) / 10; };
+it('S scrollBy', async () => {
+  const out: any = {};
+  for (const layout of ['multi-browse', 'hero', 'center-aligned-hero', 'full-screen'] as const)
+    for (const behavior of ['instant', 'smooth'] as const)
+      for (const stop of ['', 'normal']) {
+        const { carousel, items } = await createCarousel({ layout });
+        for (const i of items) i.style.scrollSnapStop = stop;
+        await arranged();
+        const full = layout === 'full-screen'; const k = full ? 'scrollTop' : 'scrollLeft';
+        const pitch = full ? items[1]!.getBoundingClientRect().top - items[0]!.getBoundingClientRect().top : items[1]!.getBoundingClientRect().left - items[0]!.getBoundingClientRect().left;
+        carousel.scrollBy({ [full ? 'top' : 'left']: 3 * pitch, behavior });
+        out[layout + ' ' + behavior + ' ' + (stop || 'always')] = [Math.round((await rest(carousel, k)) / pitch * 100) / 100, getComputedStyle(items[0]!).scrollSnapStop];
+        carousel.remove();
+      }
+  say('S', out);
+}, 120000);
+it('W wheel at the end', async () => {
+  const out: any = {};
+  for (const layout of ['multi-browse', 'uncontained', 'full-screen'] as const)
+    for (const over of ['', 'auto']) {
+      const { carousel } = await createCarousel({ layout });
+      const full = layout === 'full-screen';
+      const outer = document.createElement('div');
+      outer.style.cssText = 'inline-size: 500px; block-size: 300px; overflow: auto;';
+      const wide = document.createElement('div'); wide.style.cssText = 'inline-size: 2000px; block-size: 2000px;';
+      outer.append(wide); document.body.append(outer); wide.append(carousel);
+      carousel.style.overscrollBehavior = over;
+      await arranged();
+      carousel.scrollTo({ left: 1e5, top: 1e5, behavior: 'instant' }); await arranged(); await frames(10);
+      const at = full ? carousel.scrollTop : carousel.scrollLeft;
+      for (let i = 0; i < 2; i++) { await userEvent.wheel(carousel, { delta: full ? { y: 300 } : { x: 300 } }); await frames(20); }
+      out[layout + ' ' + (over || 'contain')] = [outer.scrollLeft, outer.scrollTop, at, full ? carousel.scrollTop : carousel.scrollLeft];
+      outer.remove();
+    }
+  say('W', out);
+}, 120000);
+it('R reduced End', { tags: ['playwright'] }, async () => {
+  await setReducedMotion(true); onTestFinished(async () => { await setReducedMotion(false); });
+  const { carousel, items } = await createCarousel();
+  items[0]!.focus(); let atKey = -1; 
+  carousel.addEventListener('keydown', () => { requestAnimationFrame(() => { atKey = carousel.scrollLeft; }); });
+  await userEvent.keyboard('{End}'); const soon = carousel.scrollLeft; await frames(60);
+  say('R', { atKey, soon, end: carousel.scrollLeft });
+});
+it('P held, hidden, shown', async () => {
+  const { carousel, items } = await createCarousel({ tags: ['mx-carousel-item','mx-carousel-button-item','mx-carousel-item','mx-carousel-item','mx-carousel-item'] });
+  await commands.pointerPress(...centreOf(boxOf(items[1]!))); await settleAnimations(carousel); await arranged();
+  items[1]!.hidden = true; await arranged(); await finishMotion(carousel); await settleAnimations(carousel); await arranged();
+  const t0 = carousel.getAttribute('tabindex'); 
+  let updates: any = 'n/a';
+  if (server.browser === 'chromium') updates = await countInTask(carousel, () => { items[1]!.hidden = false; });
+  else items[1]!.hidden = false;
+  await arranged(); await finishMotion(carousel); await settleAnimations(carousel); await arranged();
+  const shown = r(shownOf(carousel)); const t1 = carousel.getAttribute('tabindex');
+  await commands.pointerRelease(); await arranged(); await settleAnimations(carousel); await arranged();
+  say('P', { t0, t1, shown, released: r(shownOf(carousel)), updates });
+});

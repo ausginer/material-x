@@ -161,7 +161,7 @@ describe('repo:RD-153 the sources', () => {
     expect(files).toEqual(['core/styles/document/document.styles.css']);
   });
 
-  it('should name the multiplier in no source sheet but the document sheet and the indicators’ sheets', async () => {
+  it('should name the multiplier in no source sheet but the document sheet, the carousel’s and the indicators’ sheets', async () => {
     const files: string[] = [];
 
     for await (const file of glob(['**/*.css', '**/*.css.ts'], { cwd: SRC })) {
@@ -171,6 +171,7 @@ describe('repo:RD-153 the sources', () => {
     }
 
     expect(files.toSorted()).toEqual([
+      'carousel/styles/default/main.styles.css',
       'core/styles/document/document.styles.css',
       'loading-indicator/styles/default/main.styles.css',
       'progress-indicator/styles/circular/main.styles.css',

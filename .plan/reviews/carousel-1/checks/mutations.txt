@@ -1,0 +1,69 @@
+The mutations of the carousel's plan, repeated 2026-12-28 at 2e3ce025a in a copy of the tree without git,
+with .plan/carousel-1/probes/witnesses.mjs, which was given the engine as an argument and the
+mutations R0 to R6. One mutation at a time, each reverted. Failing rows, of the rows of the file.
+
+     Chromium  Firefox   WebKit    rows  file and change
+R0   0         0         0         207   carousel/carousel: control, nothing changed
+C1   16        16        16        93    carousel/carousel-layout: the end keeps the first arrangement
+C2   6         6         6         93    carousel/carousel-layout: the width and the place use different timings
+C3   2         2         2         93    carousel/carousel-layout: the arrangement counts places without items
+C4   3         11        3         93    carousel/carousel-layout: the cells and the padding have no size before the first arrangement
+C5   1         1         1         93    carousel/carousel-layout: the scroll position is kept in pixels
+C6   4         4         4         20    carousel/carousel-focus: focus() alone brings the item into view
+C7a  6         6         6         20    carousel/carousel-focus: the host has -1 beside interactive items
+C7b  4         2         4         20    carousel/carousel-focus: the host has 0 beside interactive items
+C7c  2         2         2         20    carousel/carousel-focus: the component knows its own value by comparing it
+C8a  5         5         5         93    carousel/carousel-layout: the animation ignores the preference
+C8b  4         4         4         93    carousel/carousel-layout: the places leave out the end space
+C9   1         not run   not run   20    carousel/carousel-focus: the label leaves the tree when it fades
+C10  2         2         2         16    carousel/carousel.spec: the cut has no room for the indicator
+C11  70        70        70        93    carousel/carousel-layout: the box is placed inside its cell
+C12  2         2         2         93    carousel/carousel-layout: far items stand at the carousel's edge
+C13  2         2         2         93    carousel/carousel-layout: the arrangement doesn't run at its change
+C14  1         1         1         70    private-properties: the carousel reads a private property that its host doesn't declare
+C15a 0         10        0         15    carousel/carousel-press: the keyframes read the press value
+C15b 2         2         2         15    carousel/carousel-press: items without keyframes don't widen
+C16  1         1         1         15    carousel/carousel-press: the content keeps the large width
+C17  1         1         1         15    carousel/carousel-press: the press value ignores the preference
+C18a 17        17        17        45    carousel/carousel-rearrangement: the motion starts at the new places
+C18b 1         1         1         45    carousel/carousel-rearrangement: a second motion starts from rest
+C18c 11        11        8         45    carousel/carousel-rearrangement: the cells move with the drawing
+C19a 2         2         2         45    carousel/carousel-rearrangement: every arrangement starts the springs
+C19b 1         1         1         45    carousel/carousel-rearrangement: a change that replaces every item starts the springs
+C20a 4         0         0         18    carousel/carousel-styles: a neighbor's spring starts apart from the rearrangement's
+C20b 16        0         0         18    carousel/carousel-styles: the springs start one after another
+C20c 13        0         0         18    carousel/carousel-styles: getAnimations() is read
+C20d 1         1         1         18    carousel/carousel-styles: the tab stop is chosen twice
+C20e 2         1         1         18    carousel/carousel-styles: a change of the layout chooses the tab stop
+C21a 6         6         6         93    carousel/carousel-layout: the host has no snapping
+C21b 1         1         1         93    carousel/carousel-layout: the page's own doesn't replace it
+C22a 3         3         3         93    carousel/carousel-layout: the arrangement's cells stay in uncontained
+C22b 1         1         1         20    carousel/carousel-focus: the arrangement's axis stays in full-screen
+C23a 1         1         1         93    carousel/carousel-layout: the label's widths don't follow the arrangement
+C23b 68        68        68        93    carousel/carousel-layout: the cut doesn't follow the arrangement
+C24a 6         6         6         93    carousel/carousel-layout: the place goes when the animation starts
+C24b 2         2         2         93    carousel/carousel-layout: the place keeps the first arrangement
+C25  10        8         8         158   core/utils/useFocusVisible: the item doesn't connect the hook
+C31a 0         0         4         45    carousel/carousel-rearrangement: the keyframes of the placed box have the numbers of the motion
+C31b 4         4         4         45    carousel/carousel-rearrangement: the items' part in the motion doesn't follow the scroll
+R1   0         0         0         207   carousel/carousel: no scroll-snap-stop
+R2   0         0         0         207   carousel/carousel: the scroll passes its end to the page
+R3   0         0         0         207   carousel/carousel: the scroll to a focused item is smooth under reduced motion
+R4   1         not run   not run   207   carousel/carousel: the arrow keys wrap
+R5   0         not run   not run   207   carousel/carousel: a width change in a motion keeps its old shifts
+R6   18        not run   not run   207   carousel/carousel: a cell takes the pointer
+
+The rows C30 and PL-4 of packages/site/tests/rows/snapshot.node.test.ts, 21 rows, each with a new build
+of material-x and of the site:
+
+C29  4         4         4         the carousel arranges one frame after its observer
+C30a 0         6         10        the position is not read before the root is replaced
+C30b 8         10        10        the position is set before the first arrangement
+
+The edits of R1 to R6
+R1  styles/default/main.styles.css: scroll-snap-stop: always is removed
+R2  styles/default/main.styles.css: overscroll-behavior-inline and -block: contain are removed
+R3  hooks/useItemFocus.ts: the scroll to the focused item is smooth under reduced motion too
+R4  hooks/useItemFocus.ts: stopAtEnds is false
+R5  hooks/useArrangement.ts: rearrangement.redirect(change) is removed
+R6  styles/item/main.styles.css: pointer-events: none of the cell is removed

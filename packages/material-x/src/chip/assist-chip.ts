@@ -49,6 +49,7 @@ export default class AssistChip extends AssistChipConstructor {
     const root = useChipCore(this, chipTemplate, [assistStyles]);
     useChipBehavior(
       this,
+      root,
       root.querySelector<HTMLButtonElement>('.host')!,
       root.querySelector<HTMLElement>('.ripple')!,
       root.querySelector<HTMLSlotElement>('.icon')!,

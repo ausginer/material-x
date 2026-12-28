@@ -1,0 +1,79 @@
+A chip's removal while another window has focus, with the final code of #1210: readings by the implementer, 2026-12-28
+
+The page is ../probes/chip-document-window.ts.txt, with one more step before END:
+
+  await chips('both asked before, then two removals while away', ['ask C', 'key Delete', 'away', 'remove', 'remove C', 'back']);
+
+The browsers ran without automation on Xvfb, with no window manager: Chromium 158 and WebKit 27.2 (GTK) of Playwright, and Mozilla's own Firefox
+162.0. After "->" is document.activeElement. Last come the set's events. In WebKit, focus() gave the chip in another site's iframe no focus,
+so the two "other site" steps aren't read there.
+
+=== chromium ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on opener
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  chips | blur() in an earlier task, then the removal while away | hasFocus true | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after while away, then the removal | hasFocus true | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  chips | the page focuses #after and removes in one task while away | hasFocus true | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  chips | two removals while away | hasFocus true | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  chips | the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+  chips | the page draws the chips again from HTML text while away | hasFocus true | key Delete -> B; away -> B; draw again -> C; back -> C | focusin B, focusout B, focusin C
+  chips | another chip leaves while away, then the removal | hasFocus true | key Delete -> B; away -> B; remove A -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  iframe | same origin, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | same origin, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  iframe | other site, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | other site, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  chips | lost while away, then ArrowRight, then Tab | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C; key ArrowRight -> C; key Tab -> after | focusin B, focusout B, focusin C, focusout C
+  chips | lost while away, then Shift+Tab | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C; key Shift+Tab -> before | focusin B, focusout B, focusin C, focusout C
+  chips | both asked before, then two removals while away | hasFocus true | ask C -> B; key Delete -> B; away -> B; remove -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+END
+=== firefox ===
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on opener
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusin C
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  chips | blur() in an earlier task, then the removal while away | hasFocus true | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after while away, then the removal | hasFocus true | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  chips | the page focuses #after and removes in one task while away | hasFocus true | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  chips | two removals while away | hasFocus true | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  chips | the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+  chips | the page draws the chips again from HTML text while away | hasFocus true | key Delete -> B; away -> B; draw again -> C; back -> C | focusin B, focusout B, focusin C
+  chips | another chip leaves while away, then the removal | hasFocus true | key Delete -> B; away -> B; remove A -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  iframe | same origin, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | same origin, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  iframe | other site, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | other site, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  chips | lost while away, then ArrowRight, then Tab | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C; key ArrowRight -> C; key Tab -> after | focusin B, focusout B, focusin C, focusout C
+  chips | lost while away, then Shift+Tab | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C; key Shift+Tab -> before | focusin B, focusout B, focusin C, focusout C
+  chips | both asked before, then two removals while away | hasFocus true | ask C -> B; key Delete -> B; away -> B; remove -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+END
+=== webkit ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on opener
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusin C
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  chips | blur() in an earlier task, then the removal while away | hasFocus true | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after while away, then the removal | hasFocus true | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  chips | the page focuses #after and removes in one task while away | hasFocus true | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  chips | two removals while away | hasFocus true | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusin C, focusin D
+  chips | the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusin C
+  chips | the page draws the chips again from HTML text while away | hasFocus true | key Delete -> B; away -> B; draw again -> C; back -> C | focusin B, focusin C
+  chips | another chip leaves while away, then the removal | hasFocus true | key Delete -> B; away -> B; remove A -> B; remove -> C; back -> C | focusin B, focusin C
+  iframe | same origin, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | same origin, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  iframe | other site, focus stays in the frame | focus B -> outer frame, inner body, removes 0, inner hasFocus true; Delete -> outer frame, inner body, removes 0, inner hasFocus true; remove B -> outer frame, inner body, removes 0, inner hasFocus true; Backspace -> outer frame, inner body, removes 0, inner hasFocus true
+  iframe | other site, focus in the outer field | focus B -> outer frame, inner body, removes 0, inner hasFocus true; Delete -> outer frame, inner body, removes 0, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 0, inner hasFocus false; remove B -> outer text, inner body, removes 0, inner hasFocus false; Backspace -> outer text, inner body, removes 0, inner hasFocus false
+  chips | lost while away, then ArrowRight, then Tab | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C; key ArrowRight -> C; key Tab -> after | focusin B, focusin C, focusout C
+  chips | lost while away, then Shift+Tab | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C; key Shift+Tab -> before | focusin B, focusin C, focusout C
+  chips | both asked before, then two removals while away | hasFocus true | ask C -> B; key Delete -> B; away -> B; remove -> C; remove C -> D; back -> D | focusin B, focusin C, focusin D
+END

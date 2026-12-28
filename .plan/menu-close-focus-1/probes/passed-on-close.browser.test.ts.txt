@@ -1,0 +1,35 @@
+import { it, onTestFinished } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/select/select.ts'; import '../src/select/option.ts';
+import { nextFrame } from './browser.ts';
+/* Where the focus is after mx-menu closes, by who wrote its items: the page in the menu, a page's own element that passes them on, or that element's fallback content. */
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const deep = () => { let e: Element | null = document.activeElement; while (e?.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="c">Two</mx-menu-item>';
+const KINDS = ['own', 'passed on, button inside', 'passed on, button outside', 'fallback', 'own, in a page element'];
+function build(kind: string) {
+  const host = document.createElement('div'); document.body.append(host); onTestFinished(() => { host.remove(); });
+  const button = '<button id="b" popovertarget="m">b</button>'; const menu = (items: string) => '<mx-menu id="m">' + items + '</mx-menu>';
+  if (kind === 'own') { host.innerHTML = button + menu(ITEMS); return { root: host as ParentNode, items: host as ParentNode, b: host.querySelector<HTMLElement>('#b')!, host }; }
+  const light = kind.startsWith('passed on'); const outside = kind.endsWith('outside');
+  host.innerHTML = (outside ? '<button id="b">b</button>' : '') + '<x-w>' + (light ? ITEMS : '') + '</x-w>'; const w = host.querySelector('x-w')!; const root = w.attachShadow({ mode: 'open' });
+  root.innerHTML = (outside ? '' : button) + menu(kind.startsWith('own') ? ITEMS : '<slot>' + (light ? '' : ITEMS) + '</slot>');
+  const b = (outside ? host : root).querySelector<HTMLElement>('#b')!; if (outside) b.addEventListener('click', () => root.querySelector<HTMLElement>('#m')!.togglePopover());
+  return { root: root as ParentNode, items: (light ? w : root) as ParentNode, b, host };
+}
+it('J1 the menu closes', async () => {
+  for (const kind of KINDS) for (const how of ['Escape', 'hidePopover()', 'Enter on an item', 'a press on an item', 'Tab']) for (const by of ['a press', 'Enter']) {
+    const s = build(kind); await nextFrame(); await nextFrame(); const m = s.root.querySelector<HTMLElement>('#m')!; const a = s.items.querySelector<HTMLElement>('#a')!;
+    s.b.focus(); if (by === 'Enter') await userEvent.keyboard('{Enter}'); else await userEvent.click(s.b); await wait(400); const during = deep();
+    if (how === 'Escape') await userEvent.keyboard('{Escape}'); else if (how === 'Tab') await userEvent.keyboard('{Tab}'); else if (how === 'hidePopover()') m.hidePopover(); else if (how.startsWith('Enter')) await userEvent.keyboard('{Enter}'); else await userEvent.click(a);
+    await wait(400); out('J1 ' + kind + ', opened by ' + by + ', closed by ' + how, { during, open: m.matches(':popover-open'), focus: deep() }); s.host.remove();
+  }
+}, 300000);
+it('J2 a select', async () => {
+  for (const kind of ['own', 'passed on', 'fallback']) for (const how of ['Escape', 'Enter']) {
+    const host = document.createElement('div'); document.body.append(host); onTestFinished(() => { host.remove(); }); const o = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option>';
+    let root: ParentNode = host; if (kind === 'own') host.innerHTML = '<mx-select id="s">' + o + '</mx-select>'; else { host.innerHTML = '<x-w>' + (kind === 'passed on' ? o : '') + '</x-w>'; const r = host.querySelector('x-w')!.attachShadow({ mode: 'open' }); r.innerHTML = '<mx-select id="s"><slot>' + (kind === 'fallback' ? o : '') + '</slot></mx-select>'; root = r; }
+    await nextFrame(); await nextFrame(); const s = root.querySelector<HTMLElement>('#s')!; s.focus(); await userEvent.keyboard('{Enter}'); await wait(400); const during = deep(); await userEvent.keyboard(how === 'Escape' ? '{Escape}' : '{Enter}'); await wait(400); out('J2 select ' + kind + ', closed by ' + how, { during, focus: deep() }); host.remove();
+  }
+}, 300000);

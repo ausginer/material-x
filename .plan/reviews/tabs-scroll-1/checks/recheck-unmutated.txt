@@ -1,0 +1,16 @@
+The affected files, unmutated, at 7b0b65931, one engine at a time.
+
+#### material-x: tests/tabs, forwarded-children, forwarded-slots, roving-children
+== chromium
+ Test Files  8 passed (8)
+      Tests  496 passed (496)
+== firefox
+ Test Files  8 passed (8)
+      Tests  483 passed | 13 skipped (496)
+== webkit
+ Test Files  8 passed (8)
+      Tests  478 passed | 18 skipped (496)
+
+#### the site: "#1173|#1174|section bar" in snapshot-fixture and components, in the three engines, one build
+ Test Files  6 passed (6)
+      Tests  207 passed | 684 skipped (891)
