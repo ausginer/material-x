@@ -1,6 +1,6 @@
 # In WebKit, an opening of `mx-bottom-sheet` scrolls the page to a selection that is still below the window (#1230)
 
-Contract: #1230, revision 1. The base is `2fff6f9a6`. **No source has changed:** each repair that was tried costs another behavior of the opening, so the choice is a [question](#question). The numbers are in the [readings](checks/readings.txt).
+Contract: #1230, revision 1. The base is `2fff6f9a6`. **At this reading no source had changed:** each repair that was tried costs another behavior of the opening, so the choice is a [question](#question). The numbers are in the [readings](checks/readings.txt).
 
 ## The cause
 
@@ -57,3 +57,20 @@ The repair, its two witness rows and the pull request wait for the answer.
 ## Not read
 
 Safari itself, a page inside an `<iframe>`, a touch keyboard, and whether typing brings the caret into view after A.
+
+## State of the repair
+
+**Unfinished.** The work paused on 2026-12-28, on the coordinator's message. The [ruling](bottom-sheet-scroll-ruling.md) and [`repo:RD-273`](../decisions/RD-273.md) answered the question above.
+
+**Done:**
+
+- The source: `focusDialog` has a third parameter, `slidesIn`, which `mx-bottom-sheet` sets, and `mx-side-sheet` for its modal opening.
+- The six rows of #1230, revision 2. Each fails under its mutation: the three of the page's position in WebKit, the two of the button in Chromium and Firefox, and the one of `mx-dialog` in the three engines ([readings](checks/repair.txt)). In WebKit the rows of the button pass without `scrollIntoView()`.
+- The text in `bottom-sheet.mdx`.
+- Format, lint and the root typecheck. The three behavior files pass in the three engines, and the wider set of 29 files in Chromium and WebKit.
+
+**Next:**
+
+1. The wider set in Firefox, which was stopped before its end.
+2. The scan for legacy patterns and the size rows. Neither has run.
+3. The pull request with `Closes #1230`, and then `RD-273`'s status sentence, which names it.

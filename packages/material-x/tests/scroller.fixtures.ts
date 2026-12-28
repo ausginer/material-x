@@ -1,4 +1,6 @@
+import { onTestFinished } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
 import { TAB } from './focus-indicator.ts';
 
 /** A text taller than every window of a row, in which nothing takes focus. */
@@ -17,6 +19,63 @@ export function isAtEnd({
   clientHeight,
 }: Element): boolean {
   return scrollTop > 0 && Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
+}
+
+/** Resolves once the page has kept its scroll position: WebKit scrolls late. */
+export async function scrollSettled(): Promise<void> {
+  let x = window.scrollX;
+  let y = window.scrollY;
+
+  for (let still = 0; still < 10; still += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+    await nextFrame();
+
+    if (window.scrollX !== x || window.scrollY !== y) {
+      x = window.scrollX;
+      y = window.scrollY;
+      still = 0;
+    }
+  }
+}
+
+/** Makes the page longer and wider than every window of a row, at its start. */
+export function enlargePage(): void {
+  const block = document.createElement('div');
+  block.style.cssText = 'inline-size: 3000px; block-size: 3000px;';
+  document.body.append(block);
+  window.scrollTo(0, 0);
+  onTestFinished(() => {
+    block.remove();
+    window.scrollTo(0, 0);
+  });
+}
+
+/** A field in which the page has selected a part of the text. */
+export function createSelectedInput(): HTMLInputElement {
+  const input = document.createElement('input');
+  input.value = 'abcdef';
+  input.setSelectionRange(1, 3);
+
+  return input;
+}
+
+/** A button between two long texts, which are all of a sheet's content. */
+export function createDeepButton(): readonly [
+  content: readonly HTMLElement[],
+  button: HTMLButtonElement,
+] {
+  const button = document.createElement('button');
+  button.textContent = 'Accept';
+
+  return [[createLongText(), button, createLongText()], button];
+}
+
+/** Whether `element` is wholly in the view of `scroller`, but for rounding. */
+export function isInView(element: Element, scroller: Element): boolean {
+  const { top, bottom } = element.getBoundingClientRect();
+  const view = scroller.getBoundingClientRect();
+
+  return top >= view.top - 1 && bottom <= view.bottom + 1;
 }
 
 /** Whether the browser makes a plain scroller of the page a Tab stop. */

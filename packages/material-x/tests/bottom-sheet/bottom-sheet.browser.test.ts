@@ -12,8 +12,13 @@ import {
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
+  createDeepButton,
   createLongText,
+  createSelectedInput,
+  enlargePage,
   isAtEnd,
+  isInView,
+  scrollSettled,
   stopsAtScroller,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
@@ -737,6 +742,48 @@ describe('mx-bottom-sheet initial focus (B11)', () => {
           (animation as CSSTransition).transitionProperty === 'translate',
       ),
     ).toBe(true);
+  });
+});
+
+// The opening's motion runs meanwhile, because WebKit scrolls during it.
+describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
+  it.each(VARIANTS)(
+    'should keep the page where it is when a field with a selection gets the focus in a %s sheet (#1230)',
+    async (_variant, modal) => {
+      const input = createSelectedInput();
+      const sheet = await createSheet({ content: [input] });
+      enlargePage();
+
+      if (modal) {
+        sheet.host.showModal();
+      } else {
+        sheet.host.show();
+      }
+
+      await scrollSettled();
+
+      expect([window.scrollX, window.scrollY, document.activeElement]).toEqual([
+        0,
+        0,
+        input,
+      ]);
+    },
+  );
+
+  it('should bring a button far below into the content’s view, and keep the page where it is (#1230)', async () => {
+    const [content, button] = createDeepButton();
+    const sheet = await createSheet({ content });
+    enlargePage();
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([
+      window.scrollX,
+      window.scrollY,
+      document.activeElement,
+      isInView(button, sheet.content),
+    ]).toEqual([0, 0, button, true]);
   });
 });
 

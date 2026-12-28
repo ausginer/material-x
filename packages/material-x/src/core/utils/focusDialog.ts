@@ -1,9 +1,10 @@
 /**
- * Focuses `element`, and tells whether it took focus. It asks the element's
- * tree, because an `<iframe>` that has the focus doesn't match `:focus`.
+ * Focuses `element`, with the browser's own scroll or without it, and tells
+ * whether it took focus. It asks the element's tree, because an `<iframe>` that
+ * has the focus doesn't match `:focus`.
  */
-function focuses(element: HTMLElement): boolean {
-  element.focus();
+function focuses(element: HTMLElement, preventScroll: boolean): boolean {
+  element.focus({ preventScroll });
 
   return (
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -57,18 +58,33 @@ export function openDialog(
  * opened: to the first element assigned to `slots` that has `autofocus`, else
  * to the first one that takes focus, else to the dialog. The browser scrolls to
  * a slotted element that is out of view, and not to the dialog.
+ *
+ * With `slidesIn`, for a dialog that is fixed to the window and starts its
+ * motion outside it, the browser doesn't scroll for the focus. WebKit would
+ * scroll the page towards the text that is selected in a field, about two frames
+ * later, while the field is still outside the window. The element is scrolled
+ * into the dialog's view instead, by the least amount. A long text in a field
+ * can then have its caret out of view, so another dialog keeps the browser's
+ * own scroll.
  */
 export function focusDialog(
   dialog: HTMLDialogElement,
   slots: readonly HTMLSlotElement[],
+  slidesIn = false,
 ): void {
   const elements = slots.flatMap(
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     (slot) => slot.assignedElements({ flatten: true }) as HTMLElement[],
   );
   const marked = elements.find((element) => element.hasAttribute('autofocus'));
+  const focused =
+    marked && focuses(marked, slidesIn)
+      ? marked
+      : elements.find((element) => focuses(element, slidesIn));
 
-  if (!(marked && focuses(marked)) && !elements.some(focuses)) {
+  if (!focused) {
     dialog.focus({ preventScroll: true });
+  } else if (slidesIn) {
+    focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 }
