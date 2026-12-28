@@ -11,10 +11,10 @@ import {
   resolveComputed,
   srgb,
 } from '../browser.ts';
+import { createLongText } from '../scroller.fixtures.ts';
 import {
   boxOf,
   createButton,
-  createLongText,
   createSheet,
   deepActiveElement,
   hasBox,

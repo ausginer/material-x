@@ -10,14 +10,13 @@ import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
 import { clickCentre, nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import { createLongText, stopsAtScroller } from '../scroller.fixtures.ts';
 import {
   createButton,
-  createLongText,
   createSheet,
   deepActiveElement,
   open,
   start,
-  stopsAtScroller,
   stopsFrom,
   VARIANTS,
   type Sheet,

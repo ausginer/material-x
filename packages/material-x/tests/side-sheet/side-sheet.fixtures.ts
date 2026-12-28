@@ -104,15 +104,6 @@ export function createIconButton(label: string, slot: string): HTMLElement {
   return button;
 }
 
-/** A text taller than any sheet, in which nothing takes focus. */
-export function createLongText(): HTMLElement {
-  const text = document.createElement('div');
-  text.textContent = 'Terms';
-  text.style.blockSize = `${LONG}px`;
-
-  return text;
-}
-
 function createBlock(blockSize: number): HTMLElement {
   const block = document.createElement('div');
   block.style.blockSize = `${blockSize}px`;
@@ -328,22 +319,6 @@ export async function stopsFrom(
         : active,
     );
   }
-
-  return stops;
-}
-
-/** Whether the browser makes a plain scroller of the page a Tab stop. */
-export async function stopsAtScroller(): Promise<boolean> {
-  const before = createButton('Before');
-  const scroller = document.createElement('div');
-  scroller.style.cssText = 'overflow: auto; block-size: 100px;';
-  scroller.append(createLongText());
-  document.body.append(before, scroller);
-  before.focus();
-  await userEvent.keyboard(TAB);
-  const stops = deepActiveElement() === scroller;
-  before.remove();
-  scroller.remove();
 
   return stops;
 }

@@ -6,19 +6,22 @@ import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import {
+  createLongText,
+  isAtEnd,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   animations,
   boxOf,
   createButton,
-  createLongText,
   createSheet,
   deepActiveElement,
   finish,
   hasBox,
   open,
   start,
-  stopsAtScroller,
   stopsFrom,
   VARIANTS,
   WIDTH,
@@ -684,9 +687,6 @@ describe('mx-side-sheet opening inside another popover’s change (S19)', () => 
 });
 
 describe('mx-side-sheet long text (S20)', () => {
-  const isAtEnd = ({ scrollTop, scrollHeight, clientHeight }: Element) =>
-    scrollTop > 0 && Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
-
   describe.each(VARIANTS)('a %s sheet', (_variant, modal) => {
     it('should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller', async ({
       skip,
