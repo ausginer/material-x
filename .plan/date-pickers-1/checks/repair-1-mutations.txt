@@ -1,0 +1,278 @@
+The mutations of the repair of unit 1, 2026-12-28. Each was made alone in packages/material-x/src and restored. The rows were filtered by the words in brackets, in the three files of tests/date-picker that the repair changed.
+
+DP-57 a: the buttons’ boxes of 40 side by side [DP-57|Modal calendar], chromium: 9 of 11 rows fail
+  - should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - should place the month’s buttons and the actions (Modal calendar)
+  - should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - should center the previous and the next button over the last two columns, with the header beside (DP-57)
+  - should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - should center the previous and the next button over the last two columns, with the header beside (DP-57)
+
+DP-57 b: the switch 12px from the end [DP-57|Modal header], chromium: 3 of 11 rows fail
+  - should place the header’s texts and the switch (Modal header)
+  - should center the switch over the last column in both views (DP-57)
+  - should center the switch over the last column in both views (DP-57)
+
+DP-58 a: the confirm action disabled only without a selection [DP-58], chromium: 7 of 7 rows fail
+  - should stay selected and not be confirmed after a write of min, until the page enables it
+  - should stay selected and not be confirmed after a write of max, until the page enables it
+  - should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - should give the focus of the confirm action to the month’s button at a write of min
+  - should give the focus of the confirm action to the month’s button at a write of max
+  - should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+  - should not confirm a value outside the bounds, until another day is selected
+
+DP-58 b: Enter on the selected day without a look at the bounds [DP-58], chromium: 3 of 7 rows fail
+  - should stay selected and not be confirmed after a write of min, until the page enables it
+  - should stay selected and not be confirmed after a write of max, until the page enables it
+  - should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58 c: the selection dropped when the page disables it [DP-58], chromium: 3 of 7 rows fail
+  - should stay selected and not be confirmed after a write of min, until the page enables it
+  - should stay selected and not be confirmed after a write of max, until the page enables it
+  - should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58 d: the focus stays on the disabled confirm action [DP-58], chromium: 3 of 7 rows fail
+  - should give the focus of the confirm action to the month’s button at a write of min
+  - should give the focus of the confirm action to the month’s button at a write of max
+  - should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+
+DP-58 d: the focus stays on the disabled confirm action [DP-58], firefox: 3 of 7 rows fail
+  - should give the focus of the confirm action to the month’s button at a write of min
+  - should give the focus of the confirm action to the month’s button at a write of max
+  - should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+
+DP-59: the calendar widened by the value alone [DP-59], chromium: 2 of 2 rows fail
+  - should show 01/15/1850 in the calendar and in the years after the switch, and confirm it
+  - should show 06/20/2150 in the calendar and in the years after the switch, and confirm it
+
+DP-11: the first day from the resolved locale [DP-11], chromium: 2 of 5 rows fail
+  - should start the week of en-US-u-fw-mon on Monday (DP-11)
+  - should start the week of de-u-fw-sun on Sonntag (DP-11)
+
+Reduced motion: a smooth step under reduced motion [reduced motion], chromium: 1 of 1 rows fail
+  - should change the month at once under reduced motion
+
+Reduced motion: a smooth step under reduced motion [reduced motion], firefox: 1 of 1 rows fail
+  - should change the month at once under reduced motion
+
+DP-49: no reaction to a disconnection [DP-49], chromium: 2 of 3 rows fail
+  - should close and drop the selection when the page removes it, and open with the value
+  - should close and drop the selection when the page removes an element around it, and open with the value
+
+DP-49: no reaction to a disconnection [DP-49], firefox: 3 of 3 rows fail
+  - should close and drop the selection when the page removes it, and open with the value
+  - should close and drop the selection when the page removes an element around it, and open with the value
+  - should stay as it is through a moveBefore() that keeps it shown, and close otherwise
+
+DP-60: the edge drawn whatever has the focus [DP-60], chromium: 1 of 1 rows fail
+  - should draw the browser’s focus ring in place of its edge while it has the focus (DP-60)
+
+DP-60: the edge drawn whatever has the focus [DP-60], firefox: 1 of 1 rows fail
+  - should draw the browser’s focus ring in place of its edge while it has the focus (DP-60)
+
+Header a: the label 20px from the start [measurements], chromium: 1 of 10 rows fail
+  - should place the header’s texts and the switch (Modal header)
+
+Header b: the label 20px below the top [measurements], chromium: 1 of 10 rows fail
+  - should place the header’s texts and the switch (Modal header)
+
+Header c: 8px below the headline [measurements], chromium: 1 of 10 rows fail
+  - should place the header’s texts and the switch (Modal header)
+
+Header d: the headline 20px from the start [measurements], chromium: 1 of 10 rows fail
+  - should place the header’s texts and the switch (Modal header)
+
+Calendar a: the month button 36px high [measurements], chromium: 1 of 10 rows fail
+  - should place the month’s buttons and the actions (Modal calendar)
+
+Calendar b: the month button 8px from the start [measurements], chromium: 1 of 10 rows fail
+  - should place the month’s buttons and the actions (Modal calendar)
+
+Calendar c: the actions 4px apart [measurements], chromium: 1 of 10 rows fail
+  - should place the month’s buttons and the actions (Modal calendar)
+
+Calendar d: 4px above the actions [measurements], chromium: 2 of 10 rows fail
+  - should place the month’s buttons and the actions (Modal calendar)
+  - should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+Calendar e: 8px beside and below the actions [measurements], chromium: 1 of 10 rows fail
+  - should place the month’s buttons and the actions (Modal calendar)
+
+Years a: the years 288px high [measurements], chromium: 1 of 10 rows fail
+  - should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+Years b: no divider [measurements], chromium: 1 of 10 rows fail
+  - should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+Years c: four columns [measurements], chromium: 1 of 10 rows fail
+  - should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+Input: 20px beside the text field [measurements], chromium: 1 of 10 rows fail
+  - should place its one text field between the sides (Input view)
+
+DP-37 a: the scroll runs on after a new size [DP-37], chromium: 4 of 5 rows fail
+  - should show the month that the button named, and no other, when it turns on its side
+  - should show the month that the button named, and no other, when it turns upright
+  - should show that month alone when the window turns on its side in two steps
+  - should show that month alone when the window turns upright in two steps
+
+DP-37 a: the scroll runs on after a new size [DP-37], firefox: 4 of 5 rows fail
+  - should show the month that the button named, and no other, when it turns on its side
+  - should show the month that the button named, and no other, when it turns upright
+  - should show that month alone when the window turns on its side in two steps
+  - should show that month alone when the window turns upright in two steps
+
+DP-37 a: the scroll runs on after a new size [DP-37], webkit: 4 of 5 rows fail
+  - should show the month that the button named, and no other, when it turns on its side
+  - should show the month that the button named, and no other, when it turns upright
+  - should show that month alone when the window turns on its side in two steps
+  - should show that month alone when the window turns upright in two steps
+
+DP-37 b: a new size ends only the scroll of a button [DP-37], chromium: 0 of 5 rows fail
+
+DP-37 b: a new size ends only the scroll of a button [DP-37], firefox: 1 of 5 rows fail
+  - should show that month alone when the window turns on its side in two steps
+
+DP-37 b: a new size ends only the scroll of a button [DP-37], webkit: 0 of 5 rows fail
+
+The changes:
+
+DP-57 a
+  styles/main.styles.css
+    -   column-gap: 8px;\n  block-size: 48px;\n  padding-inline: 12px 16px;
+    +   block-size: 48px;\n  padding-inline: 12px;
+  styles/main.styles.css
+    - padding-inline: 0 4px;
+    + padding-inline: 0;
+
+DP-57 b
+  styles/main.styles.css
+    - margin-inline-end: 16px;
+    + margin-inline-end: 12px;
+
+DP-58 a
+  hooks/useDateDialog.ts
+    - !(state.selected && isSelectable(host, state.selected))
+    + !state.selected
+
+DP-58 b
+  hooks/useMonthGrid.ts
+    - !event.repeat && isSelectable(host, date)
+    + !event.repeat && (isSameDate(state.selected, date) || isSelectable(host, date))
+
+DP-58 c
+  hooks/useDateDialog.ts
+    - refresh(state.selected, state.cursor);
+    + refresh(state.selected && isSelectable(host, state.selected) ? state.selected : null, state.cursor);
+
+DP-58 d
+  hooks/useDateDialog.ts
+    - isRefused && confirmButton.matches(':focus-within')
+    + isRefused && !confirmButton
+
+DP-59
+  hooks/useDateDialog.ts
+    - Object.assign(state, getReach(host, state.selected));
+    + 
+
+DP-11
+  getDateLocale.ts
+    - new Intl.Locale(supported).getWeekInfo()
+    + new Intl.Locale(locale).getWeekInfo()
+
+DP-37 a
+  hooks/useScrollPool.ts
+    - scrollTo(target ?? shown, 'instant');
+    + 
+
+DP-37 b
+  hooks/useScrollPool.ts
+    - scrollTo(target ?? shown, 'instant');
+    + if (target !== null) {scrollTo(target, 'instant');}
+
+Reduced motion
+  hooks/useScrollPool.ts
+    - !REDUCED_MOTION.matches &&
+    + 
+
+DP-49
+  ../core/utils/useDialogLayer.ts
+    - if (!isShown()) {\n        dialog.close();
+    + if (isShown() && !host) {\n        dialog.close();
+
+DP-60
+  styles/main.styles.css
+    - &:not(:focus-visible) {\n      outline
+    + & {\n      outline
+
+Header a
+  styles/main.styles.css
+    -   align-self: end;\n  padding-inline: 24px;
+    +   align-self: end;\n  padding-inline: 20px;
+
+Header b
+  styles/main.styles.css
+    - 'label label' 36px
+    + 'label label' 40px
+  styles/main.styles.css
+    - height) - 36px
+    + height) - 40px
+
+Header c
+  styles/main.styles.css
+    - padding-block-end: 12px;
+    + padding-block-end: 8px;
+
+Header d
+  styles/main.styles.css
+    - padding-inline-start: 24px;
+    + padding-inline-start: 20px;
+
+Calendar a
+  styles/main.styles.css
+    -   block-size: 40px;\n  border-radius: 20px;
+    +   block-size: 36px;\n  border-radius: 20px;
+
+Calendar b
+  styles/main.styles.css
+    - padding-inline: 12px 16px;
+    + padding-inline: 8px 16px;
+
+Calendar c
+  styles/main.styles.css
+    - column-gap: 8px;\n  padding: 8px 12px 12px;
+    + column-gap: 4px;\n  padding: 8px 12px 12px;
+
+Calendar d
+  styles/main.styles.css
+    - padding: 8px 12px 12px;
+    + padding: 4px 12px 12px;
+
+Calendar e
+  styles/main.styles.css
+    - padding: 8px 12px 12px;
+    + padding: 8px 8px 8px;
+
+Years a
+  styles/main.styles.css
+    -   box-sizing: border-box;\n  block-size: var(--_month-size);\n  overflow: hidden auto;
+    +   box-sizing: border-box;\n  block-size: 288px;\n  overflow: hidden auto;
+
+Years b
+  styles/main.styles.css
+    -   border-block-end: 1px solid var(--_divider-color);\n
+    + 
+
+Years c
+  hooks/useYearList.ts
+    - const COLUMNS = 3;
+    + const COLUMNS = 4;
+
+Input
+  styles/main.styles.css
+    - padding: 24px 24px 16px;
+    + padding: 24px 20px 16px;
