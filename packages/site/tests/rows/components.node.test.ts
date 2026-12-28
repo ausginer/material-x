@@ -2842,9 +2842,9 @@ describe('RC4: the text on a component that Material 3 replaced', () => {
         around.push(node);
       }
 
-      expect(
-        attribute(siblings[siblings.indexOf(paragraph) - 1]!, 'class'),
-      ).toBe('component-summary');
+      expect(siblings.indexOf(paragraph)).toBe(
+        siblings.indexOf(byClass(body, 'component-summary')[0]!) + 1,
+      );
       expect(text(paragraph).toLowerCase()).toContain(title.toLowerCase());
       expect(attribute(body, 'data-pagefind-body')).toBeDefined();
       expect(
