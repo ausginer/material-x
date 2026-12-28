@@ -47,3 +47,28 @@ The [patch](probes/one-corner.patch.txt) is a probe that gave the readings, and 
 - **Run:** the three probes of this answer, in the three engines, and the present rows of the list with the patch, in Chromium.
 - **Read only:** the reviewer's frames and matrices. My probe of the head gives the same jumps.
 - **Not read:** the size of the form, and the visual rows with it.
+
+## The answers to the recheck
+
+The architect's answers of 2026-12-28 to the [recheck](../reviews/zoom-lengths-1/feature-proof-recheck-claude.md) of `86014300b`, on the branch at `7c93051be`. **Closure is refused at `7c93051be`.** Both new findings go into #1204 now. Each is a few lines on a branch that is still open, and an issue of its own would cost more than the change itself. The acceptance follows a short recheck of the changed code.
+
+| Finding | Answer |
+| --- | --- |
+| `reviewer-5`, tier C | Accepted. `RD-268` has a dated correction with the error, the rounding and the limit, each with its reason. Its properties don't change. The two comments are the implementer's |
+| `reviewer-6`, tier C | Accepted. The implementer's |
+
+**#1201 is amended to revision 5.** The recheck found its witness text wrong in one place: at `e37bc4131`, with content in `actions`, a shape that changes during a press also fails in Chromium, and not in WebKit alone ([part 5](../reviews/zoom-lengths-1/checks/recheck-motion.txt)). Nothing else in the body changes.
+
+### The work for the implementer
+
+1. **The comments in `button/styles/default/main.styles.css` and `list/styles/item/interactive-box.styles.css`** give an error of Firefox's arctangent that holds for each length that a page can set, and not _"up to 0.0002 off"_. They say what the rounding makes exact. `RD-268` has the readings.
+2. **The row on a long shape in `list-item-press.spec`** also reads the corner at a press value, for both elements. It then fails in Firefox when the limit is gone from either the resting or the pressed number. The two mutations, run in Firefox, are the witness, because only Firefox has the fault.
+3. **Stop and report** when a visual row changes, or when the row can't fail for the pressed number alone.
+
+### For the recheck
+
+The diff from `7c93051be`, the two mutations of item 2 in Firefox, and `verify` on the new head. The rest of the recheck of `86014300b` stands, because no other code changes.
+
+### Outside the unit
+
+`material-x/fab-menu-1` (#1157) adds a rule in `CONTRIBUTING.md` Part I, _CSS_, which says that the button family, the interactive list items and `mx-switch` _"don't follow the rule yet (#1201)"_. Whichever of #1157 and #1204 merges second removes that sentence.
