@@ -1,6 +1,6 @@
 # One set of component categories for the site and Storybook
 
-**Status: decided as [`repo:RD-258`](../decisions/RD-258.md), and built in #1180 with [the amendment of 2026-12-27](#the-amendment-of-2026-12-27). Its feature proof proved it, and [the closure](#the-closure-2026-12-28) accepts it. One row of CG5 is owed before the merge. No question is open.** Written by the architect on 2026-12-26, on the coordinator's task for #1163, on `repo/site-categories-1` from `origin/main` at `8c5457c5d`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1163`.
+**Status: decided as [`repo:RD-258`](../decisions/RD-258.md), and built in #1180 with [the amendment of 2026-12-27](#the-amendment-of-2026-12-27). Its feature proof proved it, and [the closure](#the-closure-2026-12-28) accepts it. The row that the closure asked for in CG5 was added at `964c8538e`, and a recheck of it closes `reviewer-1`. No question is open.** Written by the architect on 2026-12-26, on the coordinator's task for #1163, on `repo/site-categories-1` from `origin/main` at `8c5457c5d`. The implementer continues on this branch, and the plan and its implementation share one pull request, with `Closes #1163`.
 
 ## What a visitor sees change
 
@@ -88,6 +88,8 @@ By another architect session than those that wrote `RD-258` and its amendment, o
 - **What the row needs:** story files of its own, which the build's own search reads. It needs no further build of the site, and no change of the code.
 - **What the implementer records:** the row and both mutations in the report, whose _No row holds the second_ is then no longer true.
 - **What closes the finding:** a recheck of this row alone, with both mutations. The acceptance above stands when the commits after it change only this row and records, or merge `main` without a conflict.
+
+**The row at `964c8538e` is the one that this closure asked for, and the acceptance stands there,** read by the same architect on 2026-12-28. Its two tests give `readStories`, the build's own search, a story file without a title and one whose title is a variable, and each expects the error that names the file. By the [report](site-categories-report.md), each of the two mutations fails both tests in the three engines. The commits after `9b4998aa2` change only this row, its two files and records. The architect ran no test.
 
 **A limit that stays:** the build takes the first `title: '…'` of a file's text. It reads the wrong one when a comment above the title has one, or when the title is a variable and a story has a `title` of its own. No story file has either, and the build read titles this way before this unit.
 

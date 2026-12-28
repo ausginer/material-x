@@ -54,3 +54,23 @@ astro build with the check as it is, 2026-12-28. Both exit with 1:
 components/cards is in Containment, and packages/material-x/src/card/interactive-card.stories.tsx is in Actions: change the title of the stories, or the category in packages/site/src/components/categories.ts
 - its title a variable, which the build can't read:
 material-x's src/card/interactive-card.stories.tsx has no title
+
+Vitest in Chromium, Firefox and WebKit, 2026-12-28, on b63ece60c with the row for a title that the build can't read: components.node.test.ts with the filter "1163", one worker. Each run has one mutation, in readStories of src/components/stories.ts.
+
+Without a mutation: 27 passed | 672 skipped (699)
+
+Run D, a file whose title can't be read taken as one in Actions (the throw replaced by `return { file, title: 'Actions' }`): 6 failures, the same two in rows, rows/firefox and rows/webkit
+
+     × should refuse a story file without a title, naming the file
+     × should refuse a story file whose title is a variable, naming the file
+AssertionError: promise resolved "Map{ 'src/untitled' => [ { …(2) } ] }" instead of rejecting
+AssertionError: promise resolved "Map{ 'src/variable' => [ { …(2) } ] }" instead of rejecting
+      Tests  6 failed | 21 passed | 672 skipped (699)
+
+Run E, the same file left out of the result: 6 failures, the same two in rows, rows/firefox and rows/webkit
+
+     × should refuse a story file without a title, naming the file
+     × should refuse a story file whose title is a variable, naming the file
+AssertionError: promise resolved "Map{ 'src/untitled' => [] }" instead of rejecting
+AssertionError: promise resolved "Map{ 'src/variable' => [] }" instead of rejecting
+      Tests  6 failed | 21 passed | 672 skipped (699)

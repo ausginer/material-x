@@ -28,7 +28,7 @@ The pictures: [the Components page](screenshots/components-1280.png), [Storybook
 | CG2 | CC9, CC10 and a row of #1163 there |
 | CG3 | RM5 in `roadmap.node.test.ts`, and HM3 in `home.node.test.ts`, which compares Home's map with the Roadmap page's |
 | CG4 | SP12 in `spec-page.node.test.ts` |
-| CG5 | Six rows of #1163 in `components.node.test.ts`. Two read one real build that fails: for Navigation drawer, which has no page, and for `interactive-card.stories.tsx`, which is named after no element |
+| CG5 | Eight rows of #1163 in `components.node.test.ts`. Two read one real build that fails: for Navigation drawer, which has no page, and for `interactive-card.stories.tsx`, which is named after no element. Two give the build's search the story files in `tests/fixture/stories/`: one without a title, and one whose title is a variable |
 | CG6 | `just docs-smoke` |
 
 - **The rows read the pages against a copy of `RD-258`'s table,** in `tests/support/categories.ts`, and not against the site's own module.
@@ -44,9 +44,19 @@ The pictures: [the Components page](screenshots/components-1280.png), [Storybook
 - **The check reads 45 files,** and all of them pass.
 - **The links to Storybook are the same** for all 31 components that have elements, compared before and after the change.
 - **The new row fails** when the build finds the files by the elements' names, with the title of `interactive-card.stories.tsx` in Actions. The mutations for the first element and for the components with a page were made in the same run, on the new code, and exactly the three rows fail.
-- **With the check as it is,** the same title fails the site's build, and so does a title that the build can't read. Each failure names the file. No row holds the second ([output](checks/witnesses.txt)).
+- **With the check as it is,** the same title fails the site's build, and so does a title that the build can't read. Each failure names the file ([output](checks/witnesses.txt)). A row holds each of the two, the second since [the closure's addition](#the-row-that-the-closure-owes-read-on-2026-12-28).
 - **`components.node.test.ts` in Chromium:** 231 of 231 tests. The other files of the site's suite weren't run again.
 - **The site's `typecheck`,** and `fmt` and `lint` on the changed files, pass. The scan for legacy patterns has no finding.
+
+## The row that the closure owes, read on 2026-12-28
+
+For `reviewer-1` of the [feature proof](../reviews/site-categories-1/feature-proof-claude.md), on `b63ece60c`. No code of the site changes.
+
+- **The row** has two tests, one for each story file in `tests/fixture/stories/`. Each calls the build's `readStories` on the file's directory, and reads that it throws and names the file. It adds no build of the site.
+- **Without a mutation,** the nine tests of #1163 pass in Chromium, Firefox and WebKit.
+- **Each of the plan's two mutations fails both tests in each engine,** and no other test of #1163: a file whose title can't be read taken as one in Actions, and the same file left out ([output](checks/witnesses.txt)). The two were made in separate runs.
+- **The rest of `components.node.test.ts`** and the site's other files weren't run again.
+- **The site's `typecheck`,** and `fmt` and `lint` on the changed files, pass.
 
 ## What the plan didn't foresee
 
@@ -55,6 +65,6 @@ The pictures: [the Components page](screenshots/components-1280.png), [Storybook
 
 ## Not checked
 
-- Firefox and WebKit. CI reads the rows there.
+- Firefox and WebKit, apart from the rows of #1163. The feature proof read the others there.
 - The deployed site. Every reading is of a local build.
 - Dark theme: the unit changes no color.

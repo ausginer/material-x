@@ -2698,6 +2698,22 @@ describe('#1163: the build refuses other sections in Storybook', async () => {
     );
   });
 
+  // The build's own search reads the fixture's files, so the row fails when it
+  // leaves such a file out or gives it a title.
+  it.each([
+    ['without a title', 'untitled'],
+    ['whose title is a variable', 'variable'],
+  ])('should refuse a story file %s, naming the file', async (_, name) => {
+    await expect(
+      readStories(
+        [{ path: `src/${name}/${name}.ts`, attributes: [] }],
+        resolve(SITE, 'tests/fixture/stories'),
+      ),
+    ).rejects.toThrow(
+      `material-x's src/${name}/${name}.stories.tsx has no title`,
+    );
+  });
+
   it('should fail the build for a component without a page', () => {
     expect(inject('categoriesFailOutput')).toContain(
       'components/navigation-drawer is in Containment, and packages/material-x/src/navigation/navigation-rail.stories.tsx is in Navigation:',
