@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/menu/menu.ts';
 import '../../src/menu/menu-item.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
 import {
   clickTargetOf,
   PRESSABLE,
@@ -442,6 +442,31 @@ describe('mx-tooltip open state (T13)', () => {
     await queuedTogglesFired();
 
     expect([host.open, closes.count]).toEqual([false, 0]);
+  });
+});
+
+describe.each([
+  ['mx-tooltip', createTooltip],
+  ['mx-rich-tooltip', async () => await createRichTooltip()],
+] as const)('%s that a dialog closes (#1169)', (_, create) => {
+  it('should fire one close', async () => {
+    const host = await create();
+    const closes = countCloses(host);
+    const dialog = document.createElement('dialog');
+    document.body.append(dialog);
+    host.show();
+    await queuedTogglesFired();
+    dialog.showModal();
+
+    await expect.poll(() => closes.count).toBe(1);
+
+    // A second `close` would come with the end of the popover's motion.
+    await settleAnimations(popoverOf(host));
+    dialog.close();
+    await nextPaint();
+    await queuedTogglesFired();
+
+    expect([host.open, closes.count]).toEqual([false, 1]);
   });
 });
 
