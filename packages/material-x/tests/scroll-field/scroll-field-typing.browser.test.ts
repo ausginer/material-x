@@ -205,6 +205,23 @@ describe('A typed text', () => {
   });
 });
 
+describe('A field in a dialog that showModal() opens', () => {
+  it('should have its whole number selected, and a digit replaces it', async () => {
+    const dialog = document.createElement('dialog');
+    document.body.append(dialog);
+    onTestFinished(() => dialog.remove());
+    const field = await createField({ value: '72', mode: 'input' }, dialog);
+
+    dialog.showModal();
+    await nextFrame();
+    const { selectionStart, selectionEnd } = getText(field);
+    await userEvent.keyboard('5');
+
+    expect([selectionStart, selectionEnd]).toStrictEqual([0, 2]);
+    expect(read(field)).toStrictEqual(['5', 5]);
+  });
+});
+
 describe('A typing that a key opens', () => {
   it.each(['{Enter}', ' '])(
     'should open at "%s" and end at Enter, with the focus on the range again',

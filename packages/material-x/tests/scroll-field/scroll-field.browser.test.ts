@@ -432,6 +432,23 @@ describe('The accessible control', () => {
     },
   );
 
+  it('should take its name at the focus from an element that the page adds after it', async () => {
+    const field = await createField({ 'aria-labelledby': 'late' });
+    const late = document.createElement('span');
+    late.id = 'late';
+    late.textContent = 'Late';
+    document.body.append(late);
+    onTestFinished(() => late.remove());
+
+    field.focus();
+
+    expect(
+      getRange(field).ariaLabelledByElements?.map(
+        ({ textContent }) => textContent,
+      ),
+    ).toStrictEqual(['Late']);
+  });
+
   it('should have the description of the host in both modes', async () => {
     addNames();
     const field = await createField({ 'aria-describedby': 'reference' });

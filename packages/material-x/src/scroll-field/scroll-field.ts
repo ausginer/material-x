@@ -297,8 +297,7 @@ export default class ScrollField extends ScrollFieldConstructor {
       this.#typing.close();
       this.#range.disabled = isDisabled;
       this.#text.disabled = isDisabled;
-      // The root delegates the focus to the scroll container otherwise.
-      this.#scroller.inert = isDisabled;
+      this.#scrolling.setDisabled(isDisabled);
     });
     useValueRestore(
       this,

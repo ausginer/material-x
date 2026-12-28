@@ -26,6 +26,8 @@ export type Scrolling = Readonly<{
   move(delta: number): void;
   /** Goes to the row at `index` for the user. */
   goTo(index: number): void;
+  /** Stops a movement on the row that it chose last, and allows no other. */
+  setDisabled(isDisabled: boolean): void;
 }>;
 
 /** What the wheel asked for since the field last went to a row or rested. */
@@ -38,7 +40,15 @@ type Turn = Readonly<{
   delta: number;
   /** Whether the browser may still be on the field's own way. */
   isOnOwnWay: boolean;
+  /** Whether a step came during the field's own way. */
+  isFromOwnWay: boolean;
 }>;
+
+/**
+ * The CSS zoom of an element. The DOM types don't state that an engine can lack
+ * it.
+ */
+type Zoomed = Readonly<{ currentCSSZoom?: number }>;
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -72,6 +82,15 @@ const GLIDE_END = 6;
  */
 const MAX_PLACES = 20_000;
 
+/**
+ * The box whose size changes with a CSS `zoom` too. WebKit doesn't have it, and
+ * keeps the scroll position through such a change.
+ */
+const OBSERVED_BOX: ResizeObserverBoxOptions =
+  'devicePixelContentBoxSize' in ResizeObserverEntry.prototype
+    ? 'device-pixel-content-box'
+    : 'content-box';
+
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
@@ -102,6 +121,18 @@ export function useScrolling(
   let destination: number | null = null;
   let nearest = 0;
   let turn: Turn | undefined;
+  // The last event of the wheel, with what it replaced.
+  let step:
+    | Readonly<{
+        event: WheelEvent;
+        turn: Turn | undefined;
+        destination: number | null;
+      }>
+    | undefined;
+  // The CSS zoom that the scroll position belongs to.
+  let zoom = 1;
+  // What the last press was released on.
+  let pressed: EventTarget | null = null;
   // Whether the scroll position is the field's. It isn't without a box, and it
   // is lost when the element moves in the document.
   let isPlaced = false;
@@ -117,10 +148,16 @@ export function useScrolling(
 
   const indexAt = (place: number) =>
     rows.isLooping ? modulo(base + place, rows.count) : base + place;
-  const { reach, rowHeight, draw, redraw } = createCells(scroller, (place) =>
-    place < 0 || place >= places ? null : rows.text(indexAt(place)),
+  const { reach, rowHeight, placeOf, draw, redraw } = createCells(
+    scroller,
+    (place) =>
+      place < 0 || place >= places ? null : rows.text(indexAt(place)),
   );
   const hasPosition = () => isPlaced && scroller.clientHeight > 0;
+  // `?? 1` may be removed once `currentCSSZoom` is widely available. WebKit
+  // doesn't have it.
+  const readZoom = ({ currentCSSZoom }: Zoomed = scroller) =>
+    currentCSSZoom ?? 1;
   /** The place at a distance from the middle of the scroll container. */
   const placeAt = (distance: number) =>
     clamp(
@@ -171,6 +208,8 @@ export function useScrolling(
     rested = middle;
     destination = null;
     turn = undefined;
+    step = undefined;
+    zoom = readZoom();
     isPlaced = true;
     clearTimeout(rest);
     scrollTo(middle, 'instant');
@@ -183,6 +222,40 @@ export function useScrolling(
     for (const animation of scroller.getAnimations({ subtree: true })) {
       animation.finish();
     }
+  };
+
+  /**
+   * Puts the number back in the middle when the CSS zoom has changed, and tells
+   * whether it did. Firefox scales the scroll position then. A movement ends on
+   * the row that it has reached.
+   *
+   * The observer comes after the frame's other work, and doesn't see each small
+   * step of a transition. So each use of the scroll position calls this first,
+   * and so does each frame until the zoom stands still.
+   */
+  const followZoom = () => {
+    if (!hasPosition() || readZoom() === zoom) {
+      return false;
+    }
+
+    present();
+    wait();
+    requestAnimationFrame(() => {
+      followZoom();
+    });
+
+    return true;
+  };
+  /**
+   * Forgets the last step of the wheel if the page prevented it, which is known
+   * only after the event's other listeners. The browser goes on with what it did.
+   */
+  const dropPrevented = () => {
+    if (step?.event.defaultPrevented) {
+      ({ turn, destination } = step);
+    }
+
+    step = undefined;
   };
 
   /** Scrolls to a place and chooses its row. */
@@ -212,19 +285,26 @@ export function useScrolling(
     isNotch(current) &&
     !isLeap(current) &&
     Math.abs(top - current.asked) < rowHeight();
-  /** The place that the user's scrolling ends at. */
-  const aim = () => {
+  /**
+   * The place that the user's scrolling ends at. After the field has stood
+   * still, that follows from where the browser scrolled to, and not from what
+   * the notches asked for, unless one came during the field's own way: Firefox
+   * can drop the glide of such a notch.
+   */
+  const aim = (isStill: boolean) => {
     const closest = placeAt(0);
 
     if (!turn) {
       return closest;
     }
 
-    const { start, asked, delta } = turn;
+    const { start, delta } = turn;
 
     if (isNotch(turn)) {
       // The first row that isn't before the position asked for, nor behind the
       // one that is reached. An engine can round either by a pixel.
+      const asked =
+        isStill && !turn.isFromOwnWay ? scroller.scrollTop : turn.asked;
       const next =
         delta > 0
           ? Math.ceil((Math.max(asked, scroller.scrollTop) - 1) / rowHeight())
@@ -233,19 +313,21 @@ export function useScrolling(
       return clamp(next, 0, places - 1);
     }
 
-    // No step is without an effect.
-    return closest === start
+    // No step that the browser scrolled by is without an effect.
+    return closest === start && distanceTo(start) >= 1
       ? clamp(start + Math.sign(delta), 0, places - 1)
       : closest;
   };
   /** Goes to a row, or ends the movement on the one in the middle. */
   const end = () => {
-    if (!hasPosition() || isTouched) {
+    if (!hasPosition() || isTouched || followZoom()) {
       return;
     }
 
-    if (destination === null) {
-      const next = aim();
+    dropPrevented();
+
+    if (destination === null && !scroller.inert) {
+      const next = aim(true);
 
       if (next !== middle || distanceTo(next) >= 1) {
         travel(next);
@@ -274,7 +356,12 @@ export function useScrolling(
   };
 
   /** The place that the next step starts from. */
-  const current = () => destination ?? placeAt(0);
+  const current = () => {
+    followZoom();
+    dropPrevented();
+
+    return destination ?? placeAt(0);
+  };
   /** Goes `delta` rows further for the user. */
   const go = (delta: number) => {
     if (!delta) {
@@ -299,7 +386,8 @@ export function useScrolling(
     isPlaced = false;
   });
   // The observer runs after each connection, when the field gets a box or loses
-  // it, and when its size changes. The position holds for each height.
+  // it, and when its size or its zoom changes. The position holds for each
+  // height.
   useResizeObserver(
     host,
     () => {
@@ -309,16 +397,29 @@ export function useScrolling(
       } else if (!isPlaced) {
         present();
         report();
+      } else {
+        followZoom();
       }
     },
-    {},
+    { box: OBSERVED_BOX },
     [scroller],
   );
 
   scroller.addEventListener('scroll', () => {
-    if (!hasPosition()) {
+    if (!hasPosition() || followZoom()) {
       return;
     }
+
+    // The browser can go on for some frames after the field is disabled.
+    if (scroller.inert) {
+      if (distanceTo(middle) >= 1) {
+        scrollTo(middle, 'instant');
+      }
+
+      return;
+    }
+
+    dropPrevented();
 
     const now = performance.now();
     const previous = way;
@@ -361,10 +462,12 @@ export function useScrolling(
       isGlideNearEnd(turn) &&
       (Math.abs(top - turn.asked) < 2 || (way <= GLIDE_END && way < previous))
     ) {
-      travel(aim());
+      travel(aim(false));
     }
   });
   scroller.addEventListener('scrollend', () => {
+    dropPrevented();
+
     if (!hasPosition() || isTouched || destination !== null) {
       return;
     }
@@ -374,7 +477,7 @@ export function useScrolling(
       // it, and the field waits. At the end of the field's own way, the glide
       // of the notch that interrupted it is still to come.
       if (isGlideNearEnd(turn)) {
-        travel(aim());
+        travel(aim(false));
       }
     } else if (speed <= RUN_OUT_SPEED && distanceTo(placeAt(0)) >= 1) {
       travel(placeAt(0));
@@ -383,12 +486,18 @@ export function useScrolling(
 
   scroller.addEventListener(
     'wheel',
-    ({ ctrlKey, deltaY }) => {
-      // With the control key, the wheel zooms the page.
-      if (ctrlKey || !deltaY) {
+    (event) => {
+      // With the control key, the wheel zooms the page. With Shift, it scrolls
+      // sideways, and where it doesn't the field follows the scroll itself.
+      if (event.ctrlKey || event.shiftKey || !event.deltaY) {
         return;
       }
 
+      dropPrevented();
+      step = { event, turn, destination };
+
+      // Firefox multiplies it by the zoom, which the scroll position isn't.
+      const delta = event.deltaY / readZoom();
       const height = rowHeight();
       let start = turn?.start ?? destination ?? rested;
       let from = turn?.asked ?? start * height;
@@ -398,7 +507,7 @@ export function useScrolling(
       if (
         !turn &&
         destination === null &&
-        distanceTo(start) > Math.abs(deltaY)
+        distanceTo(start) > Math.abs(delta)
       ) {
         start = placeAt(0);
         from = scroller.scrollTop;
@@ -406,9 +515,10 @@ export function useScrolling(
 
       turn = {
         start,
-        asked: clamp(from + deltaY, 0, (places - 1) * height),
-        delta: deltaY,
+        asked: clamp(from + delta, 0, (places - 1) * height),
+        delta,
         isOnOwnWay: destination !== null || turn?.isOnOwnWay === true,
+        isFromOwnWay: destination !== null || turn?.isFromOwnWay === true,
       };
       // The wheel takes over from the field's own way. A scroll to end that way
       // makes Firefox drop the glide.
@@ -422,6 +532,7 @@ export function useScrolling(
   scroller.addEventListener(
     'touchstart',
     () => {
+      dropPrevented();
       isTouched = true;
       turn = undefined;
       clearTimeout(rest);
@@ -447,11 +558,28 @@ export function useScrolling(
       event.preventDefault();
       control.focus({ preventScroll: true });
     });
-    area.addEventListener('click', ({ clientY }) => {
-      const box = scroller.getBoundingClientRect();
-      go(placeAt(clientY - box.top - box.height / 2) - current());
-    });
   }
+
+  // The rows can move during a press, whose `click` then has the scroll
+  // container as its target.
+  scroller.addEventListener('mouseup', (event) => {
+    pressed = event.target;
+  });
+  scroller.addEventListener('click', () => {
+    const from = current();
+    const next = placeOf(pressed);
+
+    if (next !== undefined) {
+      go(next - from);
+    }
+  });
+  target.addEventListener('click', ({ offsetY }) => {
+    const from = current();
+    // The area begins at the middle of the field, and its pseudo-element reaches
+    // the other way. A zoom scales `offsetY` and doesn't change its sign.
+    const edge = Math.sign(offsetY || 1) * (scroller.clientHeight / 2 - 1);
+    go(placeAt(edge) - from);
+  });
 
   return {
     show(nextRows, nextIndex) {
@@ -476,6 +604,16 @@ export function useScrolling(
     },
     goTo(next) {
       go(next - indexAt(current()));
+    },
+    setDisabled(isDisabled) {
+      // The root delegates the focus to the scroll container otherwise.
+      scroller.inert = isDisabled;
+
+      if (isDisabled && hasPosition()) {
+        isTouched = false;
+        present();
+        wait();
+      }
     },
   };
 }

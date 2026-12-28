@@ -31,6 +31,34 @@ export async function createField(
   return field;
 }
 
+/** Adds an element with a style, for the current test. */
+export function createBox(
+  css: string,
+  container: Element = document.body,
+): HTMLElement {
+  const box = document.createElement('div');
+  box.style.cssText = css;
+  container.append(box);
+  onTestFinished(() => box.remove());
+
+  return box;
+}
+
+/** A scroll container of the field's height without its code. */
+export async function createPlainScroller(
+  container?: Element,
+): Promise<HTMLElement> {
+  const plain = createBox(
+    'inline-size: 80px; block-size: 120px; overflow: hidden scroll; overscroll-behavior: contain; font-size: 16px;',
+    container,
+  );
+  createBox(`block-size: ${2000 * ROW}px;`, plain);
+  plain.scrollTo({ top: 40 * ROW, behavior: 'instant' });
+  await nextFrame();
+
+  return plain;
+}
+
 export function getScroller(field: ScrollField): HTMLElement {
   return field.shadowRoot!.querySelector<HTMLElement>('.scroller')!;
 }

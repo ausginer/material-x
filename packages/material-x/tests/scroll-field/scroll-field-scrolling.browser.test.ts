@@ -5,6 +5,7 @@ import { centreOf, nextFrame, setReducedMotion } from '../browser.ts';
 import {
   countChanges,
   createField,
+  createPlainScroller,
   getRange,
   getScroller,
   readMiddle,
@@ -350,8 +351,8 @@ describe('One element for a number', () => {
         requestAnimationFrame(tick);
       }
     };
-    await act(field);
     tick();
+    await act(field);
     await whenRested(field);
     await whenRested(field);
     isOver = true;
@@ -402,6 +403,8 @@ describe('One element for a number', () => {
       const shrinks = sizes.filter(
         (size, frame) => frame > 0 && size < sizes[frame - 1]! - 0.5,
       );
+      // A number that isn't chosen has 45px.
+      expect(sizes[0]).toBeLessThan(52);
       expect(sizes.at(-1)).toBe(57);
       expect(Math.max(...sizes) - 57).toBeLessThan(2);
       expect(shrinks.every((size) => size > 56)).toBe(true);
@@ -677,6 +680,214 @@ describe('A notch of the wheel', { tags: ['playwright'] }, () => {
     expect({ value: field.value, log }).toStrictEqual({ value: 40, log: [] });
   });
 });
+
+describe(
+  'A wheel by which the browser does not scroll',
+  { tags: ['playwright'] },
+  () => {
+    /** Prevents every wheel on an element, for the current test. */
+    function preventWheel(element: HTMLElement): void {
+      const controller = new AbortController();
+      element.addEventListener('wheel', (event) => event.preventDefault(), {
+        passive: false,
+        signal: controller.signal,
+      });
+      onTestFinished(() => controller.abort());
+    }
+
+    it.each([
+      { on: 'the field', deltaY: NOTCH },
+      { on: 'the field', deltaY: 3 },
+      { on: 'an ancestor', deltaY: NOTCH },
+      { on: 'an ancestor', deltaY: 3 },
+    ])(
+      'should change and fire nothing at $deltaY pixels that the page prevents on $on',
+      async ({ on, deltaY }) => {
+        const field = await createField({ value: '40' });
+        const log = recordEvents(field);
+        preventWheel(on === 'the field' ? field : document.body);
+
+        await turnWheel(field, deltaY);
+
+        expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+          middle: '40',
+          log: [],
+        });
+      },
+    );
+
+    it.each([
+      { name: 'one notch', count: 1 },
+      { name: 'two notches', count: 2 },
+    ])(
+      "should add no event at $name that the page prevents during the field's own way",
+      async ({ count }) => {
+        const field = await createField({ value: '40' });
+        const log = recordEvents(field);
+        const scroller = getScroller(field);
+        preventWheel(field);
+        // The test sends the event at the first step of the way, because an input
+        // command can come after its end. The browser scrolls by neither.
+        scroller.addEventListener(
+          'scroll',
+          () => {
+            for (let notch = 0; notch < count; notch += 1) {
+              scroller.dispatchEvent(
+                new WheelEvent('wheel', {
+                  deltaY: NOTCH,
+                  bubbles: true,
+                  cancelable: true,
+                  composed: true,
+                }),
+              );
+            }
+          },
+          { once: true },
+        );
+        field.focus();
+
+        await userEvent.keyboard('{ArrowDown}');
+        await whenRested(field);
+
+        expect({ middle: readMiddle(field), log }).toStrictEqual({
+          middle: { text: '41', offset: 0, fontSize: 57 },
+          log: ['input 41', 'change 41'],
+        });
+      },
+    );
+
+    it('should go as far as without a notch that the page prevents after another', async () => {
+      const field = await createField({ value: '40' });
+      let count = 0;
+      field.addEventListener(
+        'wheel',
+        (event) => {
+          count += 1;
+
+          if (count === 2) {
+            event.preventDefault();
+          }
+        },
+        { passive: false },
+      );
+
+      await turnWheel(field, NOTCH, 2, 60);
+
+      expect([count, field.value]).toStrictEqual([2, 43]);
+    });
+
+    it.each([
+      { name: 'at rest', keys: '', value: 40, events: [] },
+      {
+        name: 'after a key',
+        keys: '{ArrowDown}',
+        value: 41,
+        events: ['input 41', 'change 41'],
+      },
+    ])(
+      'should move with Shift $name only where a plain scroll container does',
+      async ({ keys, value, events }) => {
+        const plain = await createPlainScroller();
+        const field = await createField({ value: '40' });
+        const log = recordEvents(field);
+        field.focus();
+        await userEvent.keyboard('{Shift>}');
+        onTestFinished(async () => {
+          await userEvent.keyboard('{/Shift}');
+        });
+        await commands.wheel(...centreOf(plain), NOTCH);
+        await whenStill(plain);
+        const isPlainMoved = plain.scrollTop !== 40 * ROW;
+
+        if (keys) {
+          await userEvent.keyboard(keys);
+        }
+
+        await turnWheel(field, NOTCH);
+
+        if (isPlainMoved) {
+          expect(field.value).toBeGreaterThan(value);
+        } else {
+          expect({ value: field.value, log }).toStrictEqual({
+            value,
+            log: events,
+          });
+        }
+
+        expect(readMiddle(field).offset).toBe(0);
+      },
+    );
+  },
+);
+
+describe(
+  'A field that gets disabled during a movement',
+  { tags: ['playwright'] },
+  () => {
+    type Move = (field: ScrollField) => Promise<void>;
+
+    const MOVES: ReadonlyArray<readonly [string, Move]> = [
+      [
+        'three notches',
+        async (field) => {
+          await commands.wheel(...centreOf(field), NOTCH, 3, 40);
+        },
+      ],
+      [
+        'a key',
+        async (field) => {
+          field.focus();
+          await userEvent.keyboard('{ArrowDown}');
+        },
+      ],
+      ...(hasTouch
+        ? [
+            [
+              'a finger that goes on',
+              async (field: ScrollField) => await swipe(field, -200, 400),
+            ] as const,
+          ]
+        : []),
+    ];
+
+    it.each(
+      MOVES.flatMap(([name, move]) =>
+        ['the field', 'its fieldset'].map((lock) => ({ name, move, lock })),
+      ),
+    )(
+      'should stay on the number of the first input of $name, which disables $lock',
+      async ({ move, lock }) => {
+        const fieldset = document.createElement('fieldset');
+        document.body.append(fieldset);
+        onTestFinished(() => fieldset.remove());
+        const field = await createField({ value: '40' }, fieldset);
+        const seen: unknown[] = [];
+        field.addEventListener(
+          'input',
+          () => {
+            (lock === 'the field' ? field : fieldset).disabled = true;
+            seen.push(readMiddle(field));
+          },
+          { once: true },
+        );
+        // Its listeners come after the one that disables the field.
+        const log = recordEvents(field);
+
+        await move(field);
+        await whenRested(field);
+
+        const { value } = field;
+        const middle = { text: String(value), offset: 0, fontSize: 57 };
+        expect(value).toBeGreaterThan(40);
+        expect({ seen, middle: readMiddle(field), log }).toStrictEqual({
+          seen: [middle],
+          middle,
+          log: [`input ${value}`, `change ${value}`],
+        });
+      },
+    );
+  },
+);
 
 describe('The glide of a notch', () => {
   /**

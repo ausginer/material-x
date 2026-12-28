@@ -1,5 +1,6 @@
+import robotoUrl from '@fontsource/roboto/files/roboto-latin-400-normal.woff2?url';
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import {
@@ -119,6 +120,36 @@ describe('mx-scroll-field container contract', () => {
         Math.max(pixels(tokens[token]), width + 2 * PADDING[digits]),
         0,
       );
+    },
+  );
+});
+
+describe('mx-scroll-field container contract in a narrow font', () => {
+  /** Draws the numbers at half the width of the tests' font. */
+  async function useNarrowFont(): Promise<void> {
+    const style = document.createElement('style');
+    style.textContent = `
+      @font-face { font-family: Narrow; src: url(${robotoUrl}); size-adjust: 50%; }
+      :root:root { --md-ref-typeface-plain: Narrow; --md-ref-typeface-brand: Narrow; }
+    `;
+    document.head.append(style);
+    onTestFinished(() => style.remove());
+    await document.fonts.load('16px Narrow');
+  }
+
+  it.each([
+    ['99', 'container-2-digits.min-width'],
+    ['999', 'container-3-digits.min-width'],
+    ['9999', 'container-4-digits.min-width'],
+  ] as const)(
+    'should be as wide with a list to %s as its token',
+    async (max, token) => {
+      await useNarrowFont();
+      const tokens = await resolveTokens(token);
+
+      const field = await createField({ max });
+
+      expect(field.getBoundingClientRect().width).toBe(pixels(tokens[token]));
     },
   );
 });

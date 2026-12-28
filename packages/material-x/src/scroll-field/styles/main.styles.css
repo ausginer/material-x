@@ -137,16 +137,21 @@
 }
 
 /* Outside the container, the first and the last number that it draws take a
- * press up to 48px from their edge in it. */
+ * press up to 48px from their edge in it. The area is the half below the middle,
+ * and its pseudo-element the half above, so `offsetY` tells the two apart. */
 .target {
   position: absolute;
-  inset-block: min(
-    0px,
-    mod(50% - var(--_row-height) / 2, var(--_row-height)) - 48px
-  );
+  inset-block: 50%
+    min(0px, mod(50% - var(--_row-height) / 2, var(--_row-height)) - 48px);
   inset-inline: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -100% 0 100%;
+  }
 }
 
 .range,

@@ -11,7 +11,13 @@ export type Rows = Readonly<{
 export type Cells = Readonly<{
   /** How many rows are drawn on each side of the middle. */
   reach: number;
+  /**
+   * The height of a row in the pixels of `scrollTop`. The sheet gives a whole
+   * number, and an engine rounds the drawn height differently at each zoom.
+   */
   rowHeight(): number;
+  /** The place that a cell draws, if the target is a cell. */
+  placeOf(target: EventTarget | null): number | undefined;
   /**
    * Gives the cells to the rows around the place `middle`. A row keeps its
    * cell for as long as it is drawn, so a size that is in transition goes on.
@@ -73,7 +79,9 @@ export function createCells(
 
   return {
     reach,
-    rowHeight: () => chosen!.offsetHeight,
+    rowHeight: () =>
+      Math.round(Number.parseFloat(getComputedStyle(chosen!).height)),
+    placeOf: (target) => drawn[Array.prototype.indexOf.call(cells, target)],
     draw,
     redraw(middle) {
       origin += middle - center;
