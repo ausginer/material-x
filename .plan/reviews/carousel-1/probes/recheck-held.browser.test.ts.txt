@@ -1,0 +1,42 @@
+import { it, afterEach } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, settleAnimations, setReducedMotion } from '../browser.ts';
+import { arranged, boxOf, createCarousel, createItem, finishMotion, placeBoxOf, shownOf, type CarouselFixture } from './carousel.fixtures.ts';
+const r = (s: any) => JSON.stringify(s.map((a: any) => a.map((n: number) => Math.round(n * 10) / 10)));
+const rest = async (c: HTMLElement) => { await arranged(); await finishMotion(c); await settleAnimations(c); await arranged(); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+const press = (i: HTMLElement) => commands.pointerPress(...centreOf(boxOf(i)));
+const P = 'mx-carousel-item' as const; const B = 'mx-carousel-button-item' as const; const L = 'mx-carousel-link-item' as const;
+it('held', { tags: ['playwright'] }, async () => {
+  const lines: string[] = [];
+  const run = async (name: string, options: any, steps: (f: CarouselFixture, say: (at: string) => void) => Promise<void>) => {
+    const f = await createCarousel(options); const parts: string[] = [];
+    try { await steps(f, (at) => { parts.push(at + ' ' + r(shownOf(f.carousel)) + ' tab ' + f.carousel.getAttribute('tabindex')); }); } catch (e) { parts.push('ERROR ' + String(e)); }
+    await commands.pointerRelease().catch(() => {}); f.carousel.remove(); lines.push(name + ': ' + parts.join(' | '));
+  };
+  const cycle = (k: number) => async ({ carousel, items }: CarouselFixture, say: (s: string) => void) => {
+    say('before'); await press(items[k]!); await rest(carousel); say('held');
+    items[k]!.hidden = true; await rest(carousel); say('hidden');
+    items[k]!.hidden = false; await rest(carousel); say('shown');
+    await commands.pointerRelease(); await rest(carousel); say('released');
+    lines.push('  animations of the item: ' + placeBoxOf(items[k]!).getAnimations().length);
+  };
+  await run('second, button', {}, cycle(1));
+  await run('first, button', {}, cycle(0));
+  await run('third, link', { tags: [L, L, L, L, L] }, cycle(2));
+  await run('only button', { tags: [P, B, P, P, P] }, cycle(1));
+  await run('hero first', { layout: 'hero' }, cycle(0));
+  await run('centered second', { layout: 'center-aligned-hero' }, cycle(1));
+  await run('right to left', { dir: 'rtl' }, cycle(1));
+  await run('uncontained', { layout: 'uncontained', tags: [P, B, P] }, cycle(1));
+  await run('hidden and shown in one task', { tags: [P, B, P, P, P] }, async ({ carousel, items }, say) => { await press(items[1]!); await rest(carousel); items[1]!.hidden = true; items[1]!.hidden = false; await rest(carousel); say('shown'); await commands.pointerRelease(); await rest(carousel); say('released'); });
+  await run('released while hidden', { tags: [P, B, P, P, P] }, async ({ carousel, items }, say) => { await press(items[1]!); await rest(carousel); items[1]!.hidden = true; await rest(carousel); await commands.pointerRelease(); await rest(carousel); say('hidden'); items[1]!.hidden = false; await rest(carousel); say('shown'); await press(items[1]!); await rest(carousel); say('held again'); await commands.pointerRelease(); await rest(carousel); say('released'); });
+  await run('removed and put back, held', { tags: [P, B, P, P, P] }, async ({ carousel, items }, say) => { await press(items[1]!); await rest(carousel); items[1]!.remove(); await rest(carousel); say('removed'); items[0]!.after(items[1]!); await rest(carousel); say('back'); await commands.pointerRelease(); await rest(carousel); say('released'); });
+  await run('disabled while held, then hidden and shown', { tags: [P, B, P, P, P] }, async ({ carousel, items }, say) => { await press(items[1]!); await rest(carousel); items[1]!.toggleAttribute('disabled', true); await rest(carousel); say('disabled'); items[1]!.hidden = true; await rest(carousel); items[1]!.hidden = false; await rest(carousel); say('shown'); items[1]!.toggleAttribute('disabled', false); await rest(carousel); say('enabled'); });
+  await run('a neighbor hidden and shown beside a held one', {}, async ({ carousel, items }, say) => { await press(items[1]!); await rest(carousel); items[0]!.hidden = true; await rest(carousel); say('hidden'); items[0]!.hidden = false; await rest(carousel); say('shown'); await commands.pointerRelease(); await rest(carousel); say('released'); });
+  await run('Space held, hidden and shown', {}, async ({ carousel, items }, say) => { items[1]!.focus(); await userEvent.keyboard('[Space>]'); await rest(carousel); items[1]!.hidden = true; await rest(carousel); say('hidden'); items[1]!.hidden = false; await rest(carousel); say('shown'); await userEvent.keyboard('[/Space]'); await rest(carousel); say('released'); });
+  await setReducedMotion(true);
+  await run('reduced motion, second', {}, cycle(1));
+  await setReducedMotion(false);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 240_000);
