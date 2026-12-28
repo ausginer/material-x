@@ -32,7 +32,7 @@
 
 **Revised a fifteenth time 2026-12-28 by the architect,** on recheck-8 of the [fourth recheck](../reviews/carousel-1/feature-proof-recheck-4-claude.md), read at `4cceff039` and relayed by the coordinator. [The answer and what the implementer owes](#the-fourth-rechecks-finding) are new, and `RD-222` property 4 is amended in its words alone. No row changes.
 
-**What comes next:** the implementer corrects [two texts](#the-fourth-rechecks-finding). It waits for nothing, and no question of the owner's is open for it.
+**What comes next:** the merge of #1181. [The closure](#the-closure-of-the-units-findings) is accepted, and says what is owed afterwards. No question of the owner's is open.
 
 ## Inputs
 
@@ -416,6 +416,39 @@ He runs `tests/carousel/` in Chromium. **The recheck** reads C38 with its mutati
 2. **The [report](implementation-report.md),** in a line, and the checks of a unit's end for the two files. No test, mutation or image is owed, because no behavior changes.
 
 **The recheck** reads the two texts against `RD-222` property 4 and confirms that the diff since `f7e7c6bc5` has nothing else outside `.plan/`. It runs no engine. `verify` passes on the new head before the merge.
+
+### The closure of the unit's findings
+
+**Accepted 2026-12-28 at `b79b99bda`,** the last commit that changes more than records, on the coordinator's task, by an architect who answered none of the unit's reviews. The head was then `a8bcdb264`, which adds the fifth recheck. The contract is `RD-222` with its amendments up to the second of 2026-12-28, [`repo:RD-256`](../decisions/RD-256.md), [`repo:RD-257`](../decisions/RD-257.md) and this plan, as they are at that commit. #938 has no `tier:` label, so no _Accepted for closure_ comment is due on it ([findings.md](../../.agents/docs/findings.md#closing)), and #1181's `Closes #938` closes it.
+
+| Finding | Tier | Closed, by the review that read it |
+| --- | --- | --- |
+| `proof-1` | A | The [recheck](../reviews/carousel-1/feature-proof-recheck-claude.md) |
+| `proof-2`, `proof-3` | B | The same |
+| `proof-4` | C | The same |
+| `recheck-1`, `recheck-2` | A | The [second recheck](../reviews/carousel-1/feature-proof-recheck-2-claude.md). [`repo:RD-267`](../decisions/RD-267.md) has the one case that stays |
+| `recheck-3` | A | The [third recheck](../reviews/carousel-1/feature-proof-recheck-3-claude.md) |
+| `recheck-4` | B | The same |
+| `recheck-5` | C | The same |
+| `recheck-6` | A | The [fourth recheck](../reviews/carousel-1/feature-proof-recheck-4-claude.md) |
+| `recheck-7` | C | Not this unit's: the code is on `main`, and #1218 has it |
+| `recheck-8` | B | The [fifth recheck](../reviews/carousel-1/feature-proof-recheck-5-claude.md) |
+
+**What it rests on:**
+
+- **The reviews.** The fifth recheck has no finding. The feature proof read each property of `RD-222`, and the rechecks read what changed after it.
+- **`verify`.** Run [52323531804](https://github.com/ausginer/material-x/actions/runs/52323531804) passes on `b79b99bda`, with the 13 images of #1182. Its browser is Chromium alone. Firefox and WebKit rest on the reviewers' own runs, the last of them on `f7e7c6bc5`, and only two texts changed after it.
+- **The architect's own reading,** with no browser. `measure()` of `Arrangement.ts`, computed at each half pixel from 173 to 1300 with 13 limits and 10 numbers of items, keeps property 4: the large items are the widest, the room is filled, and the number of large items never falls. A large item over a limit of 64 or more is at most 93 wide. The numbers of reading 2 and the examples of property 4 come out the same. The two texts on `largemaxwidth` agree with property 4, and each property that the carousel registers is a `<number>`, as `repo:RD-265` asks.
+- **`main` at `1e7e0e20a`,** which is newer than the branch's last merge. Git merges the two without a conflict.
+
+**Not covered,** as the reviews say: a screen reader, Safari itself, touch on a real device, and a real contrast theme of Windows. The merge queue is the first to run Firefox and WebKit with `main`'s changes after `d9f161b2d`, #1204 among them.
+
+**Owed after the merge,** and no reason to hold it:
+
+- **The [texts for the project's documents](#texts-for-the-projects-documents),** in a unit of their own. `RD-267` property 2 says that the documentation names the page's way out, and that holds only with them.
+- **The links** in #1173, #1174 and #1218 to this unit's files on `material-x/carousel-1`. The architect amends those of each finding that is still open to `main` ([findings.md](../../.agents/docs/findings.md#links)). A link breaks if the branch is deleted first.
+
+Before the acceptance, _What comes next_ said: _"the implementer corrects two texts. It waits for nothing, and no question of the owner's is open for it."_
 
 ### The lists that take the elements
 
