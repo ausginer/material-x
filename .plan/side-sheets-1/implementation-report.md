@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #937, by the steps of the [plan](side-sheets-plan.md#work), under [`repo:RD-221`](../decisions/RD-221.md). The pull request is #1164.
 
-**Status: implemented, and the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md)'s eight findings are [repaired](#the-repair-of-the-feature-proofs-findings).** A recheck in the three engines follows. No size limit is passed. [Two cases](#for-the-architect) of focus in a frame are outside property 7's text, and the architect has them. The sections before the repair are of the head that the proof read.
+**Status: implemented, and the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md)'s eight findings are [repaired](#the-repair-of-the-feature-proofs-findings).** A recheck in the three engines follows. No size limit is passed. The architect [answered](side-sheets-plan.md#answers-to-the-implementers-points) the [three points](#for-the-architect) that the repair left, and the documentation page names the four limits. The sections before the repair are of the head that the proof read.
 
 ## What there is
 
@@ -150,7 +150,9 @@ The Firefox and WebKit runs read the change's focus, whose code depends on the e
 
 ### For the architect
 
-Two cases of a frame in the sheet differ from property 7's first limit. The repair covers neither, and the documentation page names the first.
+**Answered on 2026-12-28:** the two cases are limits, and the call on the opener is right. `RD-221` property 7 now says so. _Focus at a change of variant_ in the documentation page names both, with what a page can do about them, and Firefox's case after `Tab`, which the architect's [probe](checks/frame-cases.txt) found. No code and no row changed. The points as they were sent:
+
+Two cases of a frame in the sheet differ from property 7's first limit, and the repair covers neither.
 
 - **Chromium, when the page's script focused the frame:** after `frame.focus()` and a click in its field, a change to the modal sheet takes the focus from the field too. The frame keeps it. The limit says that the field keeps it at a change to the modal sheet. I read this in the element, with a temporary row in the three engines: Firefox and WebKit keep the field. I found no repair, because the sheet can't see the field.
 - **A frame that a page component forwards from outside its closed shadow tree into the sheet:** the sheet doesn't recognize that focus as its own, and a change to the modal sheet moves it to the first control. `assignedSlot` is `null` for a slot in a closed tree, and `:focus-within` doesn't match for a frame. A temporary row read it in Chromium, and with an open tree the field keeps its focus and caret there.
