@@ -1,5 +1,7 @@
 # The keys while an element has the focus for a click: work list
 
+**Replaced 2026-12-28** by the [work list on the kept focus](kept-focus-work-list.md).
+
 By the architect on 2026-12-28, for the implementer of [#1170](https://github.com/ausginer/material-x/issues/1170) r6, on `material-x/focus-and-state-1`. The properties are in [`repo:RD-155`](../decisions/RD-155.md) property 8, as amended a twenty-fourth time, and in [`repo:RD-263`](../decisions/RD-263.md) property 2, as amended a second time. The witnesses are in #1170. This list restates neither.
 
 **The approach:** the tooltip keeps the keys from its anchor while the anchor has the focus for a `click`. The menu gives the focus back when the `click()` that it makes for a key returns. The [form](probes/lent-focus.patch.txt) does both and passes the suites of the tooltips and the menu in the three engines ([readings](checks/lent-focus.txt)). It is one form that works, not a draft of the code.
