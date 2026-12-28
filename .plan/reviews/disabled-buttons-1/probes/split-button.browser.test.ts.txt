@@ -1,0 +1,11 @@
+// A review probe, run as packages/material-x/tests/button/<name>.browser.test.ts and then removed.
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import '../../src/icon/icon.ts';
+import { settleAnimations, nextFrame } from '../browser.ts';
+it('shot', async () => {
+  document.body.innerHTML = '<div id="f" style="display:inline-grid;gap:16px;padding:16px;background:#fff">' + ['outlined','tonal'].map((c) => '<div>' + ['', 'disabled'].map((d) => '<mx-split-button secondarylabel="More" color="' + c + '" ' + d + '><mx-icon slot="icon">star</mx-icon>Save</mx-split-button> ').join('&nbsp; ') + '</div>').join('') + '</div>';
+  await nextFrame(); await settleAnimations(document.body); await nextFrame();
+  await page.screenshot({ element: document.querySelector('#f')!, path: './zz-split-NAME.png' });
+});

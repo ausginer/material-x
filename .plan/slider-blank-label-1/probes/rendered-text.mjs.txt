@@ -1,0 +1,53 @@
+// Whether `checkVisibility()` tells a label that the page hides from a label in a
+// part of the page that isn't shown yet, whether anything reports that either is
+// shown later, and what `textContent` gives for a filled slot's fallback text.
+// Run from the repository's root, as a copy named .mjs there: node rendered-text.mjs
+import { chromium, firefox, webkit } from 'playwright';
+
+const own = (content = 'Own', attrs = '') =>
+  `<x-s><span slot="label" ${attrs}>${content}</span></x-s>`;
+
+for (const engine of [chromium, firefox, webkit]) {
+  const browser = await engine.launch();
+  const page = await browser.newPage();
+  await page.setContent(
+    `<div hidden>${own()}</div>${own('Own', 'hidden')}${own('<i hidden>Own</i>')}${own('Own', 'style="visibility: hidden"')}<x-w><b></b></x-w>`,
+  );
+  console.log(`# ${engine.name()} ${browser.version()}`);
+  const readings = await page.evaluate(async () => {
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 100));
+    const hosts = [...document.querySelectorAll('x-s')];
+    let changes = 0;
+    for (const host of hosts) {
+      host.attachShadow({ mode: 'open' }).innerHTML =
+        '<label><slot name="label"></slot></label>';
+      host.shadowRoot.querySelector('slot').addEventListener('slotchange', () => {
+        changes += 1;
+      });
+    }
+    await wait();
+    changes = 0;
+    const read = (n) => hosts[n].firstElementChild.checkVisibility();
+    const out = {
+      'rendered, in a part of the page that is hidden': read(0),
+      'rendered, a hidden label': read(1),
+      'rendered, a label with a hidden element inside': read(2),
+      'rendered, a label with visibility: hidden': read(3),
+    };
+    document.querySelector('div').hidden = false;
+    hosts[1].firstElementChild.hidden = false;
+    await wait();
+    out['rendered, once the part of the page is shown'] = read(0);
+    out['slotchange events after both are shown'] = changes;
+    const wrapper = document.querySelector('x-w');
+    wrapper.attachShadow({ mode: 'open' }).innerHTML =
+      '<span><slot>Fallback</slot></span>';
+    out['text of an element whose slot an empty element fills'] =
+      wrapper.shadowRoot.firstElementChild.textContent;
+    return out;
+  });
+  for (const [name, reading] of Object.entries(readings)) {
+    console.log(`${name.padEnd(56)} ${JSON.stringify(reading)}`);
+  }
+  await browser.close();
+}
