@@ -24,6 +24,8 @@
 
 **Amended an eleventh time 2026-12-28 by the architect,** on the coordinator's task, on the implementer's stop at `5b105b163`, with `RD-218`'s eleventh amendment. [_A picker that WebKit moves at rest_](#a-picker-that-webkit-moves-at-rest) decides the case as a known limit, replaces the stopping rule, and lists what is left of the unit. The row DP-69 is new. No question is open.
 
+**Amended a twelfth time 2026-12-28 by the architect,** on the coordinator's task, on the [fourth feature proof](../reviews/date-pickers-1/feature-proof-4-claude.md) of unit 1, with `RD-218`'s twelfth amendment. The stopping rule applied, so the unit waits for the owner. [_What moves the months at rest_](#what-moves-the-months-at-rest) answers the seven findings and corrects the eleventh amendment: the cause in WebKit is the picker's own sheet. The row DP-70 is new, and DP-67's witness changes. **One question is open:** [Q6](#q6--does-the-calendar-keep-the-swipe-between-months).
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -286,9 +288,10 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-64 | `RD-218` 10 | A wheel that turns downward over the days right after a press on _next_, and 100ms after it: the calendar ends in its place at the month that the button named. A finger that rests on the months for 300ms during that scroll and leaves: it ends in its place at one of the two months | Wait for `scrollend` alone; let every wheel take the scroll over, which fails for the wheel right after the press: left to right in 4 of 4 tries, right to left in 1 of 4 |
 | DP-65 | `RD-218` 10 | The row turns the container's snapping off itself, so it needs no moment of a browser's. A wheel across by 3px, by 0.4 and by 0.7 of a month, in both directions of the text: the calendar ends less than 1px from its place, at the month before the scroll or the one after it, which the header names. With the snapping on, a wheel of 0.4 and a wheel downward 2 and 5 frames later end so too, in several tries | Watch only a scroll that a button or a key started, which fails in every engine; count 0.01 of a month as being in place, which fails the 3px |
 | DP-66 | `RD-218` 10, 11 | The page writes a date in March 2027, and one frame later the row moves the container back by a month. Shift+PageDown from 17 August 2025, and the row then moves the container back to the old place. Each time the calendar ends at the new date's month, in its place and named by the header, in both directions of the text, and after the key 17 August 2026 has the focus. In Chromium, the same date written 1 and 5 frames after a wheel of 0.4 and after a fast swipe stays shown too | Forget the month once it is placed, which fails in every engine; leave the focus where the redrawn days put it |
-| DP-67 | `RD-218` 17 | The page gives the host of an open picker `display: none` and takes it away 300ms later: at rest, during the scroll of _next_, and right after a wheel of 0.4 of a month. The month is in its place and the header names it: August, September, and one of the two. A date that the page writes while the picker is hidden is shown in its place too | Place no month at the return: at rest it fails in WebKit, and with _next_ and the date in every engine |
+| DP-67 | `RD-218` 17 | The page gives the host of an open picker `display: none` and takes it away 300ms later: at rest, during the scroll of _next_, and right after a wheel of 0.4 of a month. The month is in its place and the header names it: August, September, and one of the two. A date that the page writes while the picker is hidden is shown in its place too | Place no month at the return: at rest it fails in WebKit, and with _next_ in every engine. The date fails under another change: a jump forgets its month once it is placed |
 | DP-68 | `RD-218` 19 | A mouse press on a day draws a wave inside its circle that starts at the press, and it fades after the release, also when the press selected the day. The same on a year and on the button for the years, in their shapes. A press on a disabled day draws none, and neither does a swipe that starts on a day | Draw the wave on a disabled day; let the selection's redraw remove it; start it at the `pointerdown` of a touch |
 | DP-69 | `RD-218` 10 | The calendar has been at rest for half a second, and the row scrolls the container on by a month with `scrollBy()`, smoothly, in both directions of the text. A second later the next month is in its place, and the header names it | Let the month at rest hold until a wheel or a finger, which fails in every engine |
+| DP-70 | `RD-218` 10, 17 | In an element with `zoom: 1.25` and in one with `zoom: 0.8`, in both directions of the text: the shown month is as wide as its calendar, each of its days is inside the calendar, and no day of the month beside it is over them. The row needs WebKit, because the other engines are right with the fault too | Size the month by `100cqi` |
 
 **Engines** (`repo:RD-248`). The rows name no engine but where one alone has what they need, as Chromium's `moveBefore()` in DP-49. DP-56 passes without the rule in Firefox and WebKit, so its witnesses fail in Chromium alone. The implementer runs the unit's rows and their witnesses in Chromium, and the pull request's `verify` does the same. The feature proof runs the unit's files in Chromium, Firefox and WebKit. **DP-60 has no reading in WebKit,** which doesn't emulate forced colors. **Three witnesses fail in another engine and not in Chromium,** so the implementer runs them there: DP-18's `click` in WebKit, DP-48 in Firefox and WebKit, and DP-51 in WebKit, and for a dialog that is connected again in Firefox too.
 
@@ -306,7 +309,7 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | 2. The field | Put a date field into a form, as a text field | Unit 1 and #1144 |
 | 3. The range dialog | Ask for a first and a last date | Unit 1. It can go before unit 2 if the owner wants it |
 
-1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view, the low window and the layer. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41, DP-46 to DP-51 and DP-56 to DP-69. **It starts after #1155 is on `main`** (#1148's unit), which passes `enterkeyhint` to the text field's native field. It needs nothing of #1144, because a dialog submits no form.
+1. **The one-date dialog,** `mx-modal-date-picker`, with `RD-217` properties 1 to 6, 9 and 10, core's wider types, the shared month grid, the locale's formats, the typed date, the scroll container of months, the grid of years, the input view, the low window and the layer. **It comes first because the field is built from it.** Its rows: DP-1 to DP-5, DP-7, DP-9 to DP-12, DP-14 to DP-17, DP-20 to DP-22, DP-25, DP-31, DP-32, DP-35 to DP-41, DP-46 to DP-51 and DP-56 to DP-70. **It starts after #1155 is on `main`** (#1148's unit), which passes `enterkeyhint` to the text field's native field. It needs nothing of #1144, because a dialog submits no form.
 2. **The field,** `mx-date-picker`, with the docked calendar, its lists, the form and `layout`. Its rows: DP-6, DP-8, DP-13, DP-18, DP-19, DP-26 to DP-30, DP-33, DP-34, DP-42 to DP-45 and DP-52 to DP-55. **It starts after #1144 is on `main`** (#1135's unit), which gives core the hook for Enter. DP-13 and DP-55 need #1138's reading of a forwarded slot. If that isn't on `main` when the unit starts, the unit returns those two cases and doesn't write its own.
 3. **The range dialog,** with the vertical months and the two fields. Its rows: DP-23 and DP-24.
 
@@ -430,6 +433,8 @@ A new feature proof follows. It also repeats the witnesses of DP-37 and DP-61 to
 
 ### A picker that WebKit moves at rest
 
+_(Corrected on 2026-12-28 by the [section below](#what-moves-the-months-at-rest): the cause isn't WebKit's scroll alone, and the case isn't a limit that has to stay. What follows is what was known at `5b105b163`.)_
+
 The answer to the implementer's stop ([report](implementation-report.md#one-end-for-every-scroll), [readings](checks/repair-5-hide.txt)), and the implementer's next task. **He was right to stop:** a month that the page named was lost without a scroll of the user's.
 
 **The decision: it is a known limit, and the code stays as it is at `5b105b163`.** `RD-218`'s known limits say what a page does to meet it and what a user sees.
@@ -459,6 +464,37 @@ A new feature proof follows. **The stopping rule is now this one, and it replace
 - the months leave their place at rest without a scroll of the user's, in another way than the known limit's.
 
 **Then the unit goes to the owner and not to another repair of the scroll:** the question is whether a swipe between months is worth its cost, because a calendar that changes its month in place, by its buttons and keys, has no scroll to lose.
+
+### What moves the months at rest
+
+The answer to the [fourth feature proof](../reviews/date-pickers-1/feature-proof-4-claude.md). All seven findings are accepted. **Nothing here is an implementer's task yet:** the stopping rule sends the unit to the owner, and [Q6](#q6--does-the-calendar-keep-the-swipe-between-months) is the question.
+
+**The premise of the eleventh amendment was wrong.** It said that WebKit moves the months at rest and that no form of the approach closes it. On a plain page, WebKit keeps a snapped month through a page zoom, a change of an ancestor's `display` and a hiding in one task ([output](checks/repair-7-place.txt)). The picker's sheet makes the difference: it sizes the months and their track by container units, `100cqi`. With percentages in their place, WebKit keeps the month in every one of those cases ([output](checks/repair-7-picker.txt), part 2). How the units lead WebKit to another month wasn't traced.
+
+| Finding | Answer |
+| --- | --- |
+| proof-19, a page zoom in WebKit; proof-20, an ancestor's `display` in WebKit; and the known limit, a picker hidden and shown in one task | **One cause: the container units.** Three lines of the sheet end all three |
+| proof-21, a change of `dir` | The engine's: a plain page has it too, in Firefox and WebKit. Without the container units, Chromium keeps the month. For the other two the code can compare the direction at a scroll |
+| proof-22, a second finger | The code counts every finger on the screen. It has to count those on the months |
+| proof-23, `content-visibility: hidden` during a scroll | The rule for the end of a scroll stops while the months have no size, and nothing starts it again. It can wait on |
+| proof-24, a CSS `zoom` in WebKit | **The same container units. It is this unit's, whatever the owner answers,** because #1178 brings the code. Row DP-70 |
+| proof-25, the records | Accepted. `RD-218`'s limit and this plan are corrected, and DP-67's witness too. **The element's page** loses its item on hiding an open picker, whichever option the owner chooses, in the commit that ends the case |
+
+**The readings,** with a provisional form of all of it ([form](probes/repair-7/form.patch.txt)), which isn't in the source:
+
+- **None of 74 kinds of case is bad** in the three engines, 4 tries each: the acts of the proof at rest and during _next_, with page zooms of 0.8 to 1.5 in WebKit ([probe](probes/repair-7/picker.mjs.txt), [output](checks/repair-7-picker.txt), part 3).
+- **The review's own probes and the picker's rows** ([output](checks/repair-7-rows.txt)): the seven files pass in the three engines with no row changed. In the probe of 220 kinds of scroll in Chromium, one fast swipe of the user's ended three months further than the probe allows, in its place.
+- **Not read:** Safari itself, a zoom by a pinch, a real phone, and the images.
+
+**proof-24 beyond the picker.** The [reading](checks/repair-7-units.txt) that the review asks for is done, and both elements have the fault in WebKit under a CSS `zoom`: `mx-linear-progress-indicator` draws a wrong progress, and `mx-carousel` fades its labels at a wrong width. They are on `main`, so they are a finding of their own, [#1236](https://github.com/ausginer/material-x/issues/1236), and not this unit's. A page zoom of the user's doesn't cause it.
+
+**The range dialog isn't in question.** Material scrolls its months downward, and a list that doesn't snap kept its place in each case, in the three engines ([output](checks/repair-7-place.txt)). Unit 3 sizes nothing by container units either.
+
+**What each answer to Q6 makes of this unit.** The architect amends `RD-218` properties 10 and 17 and this plan after the answer, and gives the rows then:
+
+- **(a)** The form above, written anew, with DP-70 and a row for each of proof-19 to proof-23. The `display` of an ancestor stands for the page zoom, which has the same cause and needs the engine's own protocol. The witnesses of the rows on the scroll run again. The 22 images stay approved if they don't change.
+- **(b)** The scroll container of the months goes, with its rows (DP-37's scrolls, DP-62 to DP-67 and DP-69), and the calendar shows one month as the docked one does. The list of years keeps the container.
+- **(c)** As (b), and then a swipe on `draggable`, as `repo:RD-210` has it, with a prototype for the owner's phone and rows of its own.
 
 ### The prototype's code on `main`
 
@@ -571,6 +607,8 @@ Read on 2026-12-26.
 
 **What the plan said before the fifth amendment:** production waited for #682 and #883, the prototype's code wasn't merged, and the implementer was to find the way for the selection in progress or return. DP-4 was a Node row for each entry and `complete`, which can't run, because Node doesn't evaluate a module that defines a custom element. DP-13, DP-20 and DP-41 were shorter. Each unit changed `architecture.md`, and the first added the date's exception to its paragraph on controlled components. Reading 21, the traps, the engines, the lists, the site's page and this section didn't exist.
 
+**What the plan said before the twelfth amendment:** DP-70 didn't exist. DP-67's witness said of a return that places no month: _"at rest it fails in WebKit, and with *next* and the date in every engine"_. [_A picker that WebKit moves at rest_](#a-picker-that-webkit-moves-at-rest) stands as it was written, with a note.
+
 **What the plan said before the eleventh amendment:** DP-69 didn't exist. The stopping rule was: _"**It stops and returns** if the months of a drawn calendar, with no finger on them, stand still off their place for more than a second, or if a month that a button, a key or the page named is lost without a scroll of the user's. Then the one rule has failed. The next step is `RD-218`'s rejected snapping by the element alone, and no condition is added."_ It stands in its section as it was written.
 
 **What the plan said before the tenth amendment:** DP-65 to DP-68 didn't exist. The next task was [_The months at fixed places_](#the-months-at-fixed-places), whose stopping rule was: _"**It stops and returns** if a turn, a width or a scroll ends off its month with the fixed distance: then the approach is wrong, and no condition is added for the case."_
@@ -610,6 +648,31 @@ Read on 2026-12-26.
 
 - **(a) Yes. Recommended.** `mx-text-field` and `mx-multiline-text-field` get the attribute `enterkeyhint`, which reaches the native field as `inputmode` does, and the dialogs' text fields set `done`. The key then has a tick or the word _Done_, as the keyboard draws it. **The cost:** one more public attribute on two elements, a few lines, a row and a line of documentation, in a small unit of its own before unit 1. Any page can then name its key, such as _search_, which it can't today. By the browsers' sources, Firefox and Chromium still send Enter with it. It wasn't tried on a phone.
 - **(b) No.** Enter confirms all the same, and the user finds it out.
+
+### Q6 — Does the calendar keep the swipe between months?
+
+**Asked on 2026-12-28, and open.** Today the months of the one-date dialog lie side by side, and the browser scrolls them. That gives the swipe that you tried in P1 and P2, and Material's page asks for it: _"To navigate across months, swipe horizontally"_. It has cost four rounds of review. In each, the calendar ended at a wrong month or between two months in some new case. The last round found five, and the plan's rule says to ask you before another repair.
+
+**What goes wrong today, and how much:** a user of Safari who enlarges the page while the calendar is open sees September in place of August. The calendar's header names the month, and the date that was chosen stays. Someone who doesn't look at the header could press a day of the wrong month, and the headline then shows it before _OK_. The other cases are rarer: a page that changes its layout around the open calendar, or its direction, and a second finger on the screen.
+
+**What is new since the rule was written:** the cause in Safari is known. Three lines of our own style sheet lead Safari to the wrong month, and without them it keeps the right one. A trial repair ends all five cases in the three engines.
+
+- **(a) Keep the swipe as it is, and repair the five cases. Recommended,** with a limit: if the next review finds one more way in which the calendar loses its month without the user, the swipe is rebuilt as (c), and the browser's scroll isn't repaired again.
+  - **For users:** the swipe follows the finger as everywhere on the phone, and a trackpad and a wheel turned sideways work too. No case of the review is left as a limit. A few small ones that you have in the record stay, such as fingers that rest on a trackpad with the calendar between two months.
+  - **Settles:** proof-19 to proof-24. **Stays:** the risk that a browser moves the months in a way that nobody has tried.
+  - **Cost:** the smallest. This unit gets a few lines, about six rows and one more review. Unit 2 changes nothing, because the field uses this dialog.
+- **(b) No swipe. The month changes in place,** by the two buttons, the keys and the list of years, as the calendar below the field already does.
+  - **For users:** on a phone, each month is a press on a small arrow, and Material's gesture is missing. Nothing slides.
+  - **Settles:** proof-19 to proof-24 for good, and the limits of the scroll, because there is no scroll that could be lost.
+  - **Cost:** this unit's calendar is partly written again, about nine of its rows change or go, and it needs a whole review. Unit 2 can share the code with its own calendar. A swipe can be added later.
+- **(c) The month changes in place, and a swipe is added with our own `@ydinjs/drag`,** as in the bottom sheet.
+  - **For users:** a finger moves the month and leaves it at the next one. A trackpad and a wheel don't. A trial on plain boxes kept its month in every case above, in the three engines. How it feels on a phone, nobody has tried.
+  - **Settles:** the same as (b). The calendar below the field could get the swipe too.
+  - **Cost:** the largest. All of (b), then the gesture with a prototype for your phone and its own rows and review. The dialog gets at most about 1.9 kB larger, from 20.9 kB.
+
+**Why (a):** the reason for the question was that the browser loses the month and we can't prevent it. That was wrong. (b) takes away what Material asks for and what you accepted, and (c) costs more and is worse on a trackpad. The limit in (a) keeps this from going on for another four rounds.
+
+**What your answer doesn't change:** in the range dialog (unit 3) the months scroll downward, as Material has it. That list doesn't snap to a month, and it kept its place in every case that was read. proof-24, the lost column of days on an enlarged part of a page in Safari, is repaired in this unit with each option.
 
 ## The owner's answers
 
