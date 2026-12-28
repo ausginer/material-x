@@ -5,6 +5,10 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
@@ -27,6 +31,7 @@ import {
   VARIANTS,
   WIDTH,
   type Sheet,
+  type SheetOptions,
 } from './side-sheet.fixtures.ts';
 
 afterEach(async () => {
@@ -463,6 +468,23 @@ describe('mx-side-sheet focus (S9)', () => {
       },
     );
 
+    it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+      const { content, target, loaded } = create();
+      const sheet = await createSheet({ content, close: false });
+      await loaded;
+      await open(sheet, modal);
+
+      expect(deepActiveElement()).toBe(target ?? sheet.dialog);
+    });
+
+    it('should focus a text field with no blur event on it', async () => {
+      const { content, field, events } = createTextFieldCase();
+      const sheet = await createSheet({ content, close: false });
+      await open(sheet, modal);
+
+      expect([document.activeElement, events]).toEqual([field, ['focus']]);
+    });
+
     it('should focus the first slotted element that takes focus, in the template’s order', async () => {
       const sheet = await createSheet({ back: true });
       await open(sheet, modal);
@@ -529,6 +551,80 @@ describe('mx-side-sheet focus (S9)', () => {
         ),
       );
     });
+  });
+});
+
+/**
+ * A closed sheet in a sticky column as tall as the window, below a header of the
+ * page. So the column reaches below the window while the page is at its start.
+ */
+async function createSheetBelowHeader(options: SheetOptions): Promise<Sheet> {
+  const sheet = await createSheet({ ...options, layout: 'sticky' });
+  const header = document.createElement('header');
+  header.style.blockSize = '64px';
+  sheet.row.before(header);
+  onTestFinished(() => header.remove());
+  window.scrollTo(0, 0);
+  await scrollSettled();
+
+  return sheet;
+}
+
+/** Resolves once the page has kept its scroll position: WebKit scrolls late. */
+async function scrollSettled(): Promise<void> {
+  for (let still = 0, last = window.scrollY; still < 10; still += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+    await nextFrame();
+
+    if (window.scrollY !== last) {
+      last = window.scrollY;
+      still = 0;
+    }
+  }
+}
+
+describe('mx-side-sheet scroll position at an opening (repo:RD-271)', () => {
+  it.each([
+    ['a sticky column', 'none'],
+    ['a sticky column with a transform', 'translateX(0)'],
+  ])(
+    'should keep the page where it is when the close button in view gets the focus, in %s',
+    async (_name, transform) => {
+      const sheet = await createSheetBelowHeader({});
+      sheet.host.parentElement!.style.transform = transform;
+      await open(sheet, false);
+      await scrollSettled();
+
+      expect([window.scrollY, document.activeElement]).toEqual([
+        0,
+        sheet.host.querySelector('[slot=close]'),
+      ]);
+    },
+  );
+
+  it('should keep the page where it is when the sheet itself gets the focus', async () => {
+    const sheet = await createSheetBelowHeader({
+      close: false,
+      content: [document.createElement('p')],
+    });
+    await open(sheet, false);
+    await scrollSettled();
+
+    expect([window.scrollY, deepActiveElement()]).toEqual([0, sheet.dialog]);
+  });
+
+  it('should bring an action with autofocus below the window’s edge into view', async () => {
+    const sheet = await createSheetBelowHeader({ actions: ['Save'] });
+    const action = sheet.host.querySelector<HTMLElement>('[slot=actions]')!;
+    action.toggleAttribute('autofocus', true);
+    await open(sheet, false);
+    await scrollSettled();
+    const { top, bottom } = action.getBoundingClientRect();
+
+    expect(document.activeElement).toBe(action);
+    expect(window.scrollY).toBeGreaterThan(0);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(bottom).toBeLessThanOrEqual(window.innerHeight);
   });
 });
 

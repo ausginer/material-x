@@ -70,9 +70,6 @@ export const FRAME_CASES: ReadonlyArray<
     () => createFrameCase({ attributes: ['autofocus', 'sandbox'] }),
   ],
   [
-    // Chromium's native opening focuses the button in `mx-dialog` and
-    // `mx-side-sheet`, so there only `mx-bottom-sheet`, whose handle comes
-    // first, shows a frame that is wrongly taken for focused.
     'the button before a hidden frame with autofocus',
     () =>
       createFrameCase({
