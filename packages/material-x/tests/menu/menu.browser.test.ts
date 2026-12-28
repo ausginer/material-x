@@ -439,6 +439,144 @@ describe('mx-menu activation and closing', () => {
   });
 });
 
+describe("mx-menu focus at an item's click (#1170)", () => {
+  /** A menu, a modal dialog and a field of the page. */
+  const setUp = () => {
+    const fixture = createMenu();
+    const dialog = document.createElement('dialog');
+    const field = document.createElement('input');
+    dialog.innerHTML = '<button>OK</button>';
+    document.body.append(dialog, field);
+
+    return { ...fixture, dialog, field };
+  };
+
+  const byEnter = async () => {
+    await userEvent.keyboard('{Enter}');
+  };
+
+  /** Waits for the dialog, and closes it by `Escape`. */
+  const closeDialog = async (dialog: HTMLDialogElement) => {
+    await expect.poll(() => dialog.open).toBe(true);
+    // The tasks after the `click` end.
+    await frameAndTask();
+    await frameAndTask();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => dialog.open).toBe(false);
+  };
+
+  it.each([
+    ['Enter', 'the listener', byEnter, (show: () => void) => show()],
+    ['a press', 'the listener', press, (show: () => void) => show()],
+    [
+      'Enter',
+      'a task',
+      byEnter,
+      (show: () => void) => {
+        setTimeout(show);
+      },
+    ],
+  ] as const)(
+    'should return focus to the button after a dialog that %s opened in %s',
+    async (_, _where, activate, run) => {
+      const { button, menu, items, dialog } = setUp();
+      items[0]!.addEventListener('click', () => {
+        run(() => dialog.showModal());
+      });
+      await openByKey(button, menu);
+      await activate(items[0]!);
+      await closeDialog(dialog);
+
+      expect([isOpen(menu), document.activeElement]).toEqual([false, button]);
+    },
+  );
+
+  it('should return focus to the button when the page focused an item right after showPopover()', async () => {
+    const { button, menu, items, dialog } = setUp();
+    items[0]!.addEventListener('click', () => dialog.showModal());
+    button.focus();
+    await openBy(async () => {
+      menu.showPopover();
+      items[1]!.focus();
+      await Promise.resolve();
+    }, menu);
+    items[0]!.focus();
+    await byEnter();
+    await closeDialog(dialog);
+
+    expect(document.activeElement).toBe(button);
+  });
+
+  it.each(['preventDefault', 'stopPropagation'] as const)(
+    'should have focus on the item, with the menu open, after a click on which a listener called %s()',
+    async (method) => {
+      const { button, menu, items } = setUp();
+      const during: Array<Element | null> = [];
+      items[0]!.addEventListener('click', (event) => {
+        during.push(document.activeElement);
+        event[method]();
+      });
+      await openByKey(button, menu);
+      await byEnter();
+      await frameAndTask();
+      await frameAndTask();
+
+      expect([isOpen(menu), during, document.activeElement]).toEqual([
+        true,
+        [button],
+        items[0],
+      ]);
+    },
+  );
+
+  it('should leave focus on a field that the listener of a canceled click focused', async () => {
+    const { button, menu, items, field } = setUp();
+    items[0]!.addEventListener('click', (event) => {
+      event.preventDefault();
+      field.focus();
+    });
+    await openByKey(button, menu);
+    await byEnter();
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, field]);
+  });
+
+  it('should leave focus on a field at a click() of an item by a script', async () => {
+    const { button, menu, items, field } = setUp();
+    const blur = vi.fn<EventListener>();
+    await openByKey(button, menu);
+    field.focus();
+    field.addEventListener('blur', blur);
+    items[0]!.click();
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([document.activeElement, blur.mock.calls.length]).toEqual([
+      field,
+      0,
+    ]);
+  });
+
+  it('should not focus the button of an earlier opening after a dialog, when nothing had focus at this one', async () => {
+    const { button, menu, items, dialog } = setUp();
+    items[0]!.addEventListener('click', () => dialog.showModal());
+    await openByKey(button, menu);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => isOpen(menu)).toBe(false);
+    button.blur();
+    await openBy(async () => {
+      menu.showPopover();
+      await Promise.resolve();
+    }, menu);
+    await byEnter();
+    await closeDialog(dialog);
+
+    expect(document.activeElement).not.toBe(button);
+  });
+});
+
 describe('mx-menu and a second press on its button (#786)', () => {
   it.each(['popovertarget', 'commandfor'] as const)(
     'should close on a second press on its %s button, and open on a third',

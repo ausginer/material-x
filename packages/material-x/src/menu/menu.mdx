@@ -133,6 +133,10 @@ Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When t
 
 <Source code={clickSnippet} language="js" />
 
+**An item can open a modal dialog.** When the dialog closes, focus returns to the element that had it when the menu opened, such as the menu's button. For that, the menu focuses that element before the page's listeners on the item run, so a `click` listener finds the focus there and not on the item. If the menu stays open, the item has the focus again afterwards.
+
+A button in the shadow tree of a page's own component gets the focus back only if that component's shadow root has `delegatesFocus`.
+
 ## Supporting text
 
 Put supporting text in an item's `support` slot, below its label.
