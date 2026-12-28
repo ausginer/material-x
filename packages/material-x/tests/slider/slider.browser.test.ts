@@ -1543,6 +1543,15 @@ describe('mx-slider name', () => {
     expect(inputName(slider)).toBe('L');
   });
 
+  it('should refer to the slot alone when it has text beside an empty element', async () => {
+    const slider = await createNamedSlider(['label']);
+    addLabelContent(slider, '');
+    addLabelContent(slider, NAMES.slot);
+    await nextFrame();
+
+    expect(inputName(slider).trim()).toBe('S');
+  });
+
   it('should follow slot text that changes in place when it takes focus', async () => {
     const slider = await createNamedSlider(['label']);
     const text = document.createTextNode('');

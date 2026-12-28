@@ -71,13 +71,15 @@ const SliderConstructor: Composed<
  * `aria-labelledby` or a host `aria-label`. If several are present, the order
  * is `aria-labelledby`, the slot, `aria-label`, `<label>`. A slot with nothing
  * to read, such as white space or an empty element, counts as empty. Text in
- * the slot that isn't rendered, such as that of a `hidden` element, still
- * counts as a label and gives no name, so leave the element out instead of
- * hiding it. A `<label>` or a referenced element that appears after the slider
- * is read when the slider takes focus, and so is a change of the slot's text in
- * place between empty and not empty. A host `aria-label` also names the host's
- * own accessible node, so prefer the slot or a `<label>`, and don't use
- * `aria-label` with either.
+ * the slot that isn't rendered, such as that of a `hidden` element, or that is
+ * hidden from assistive technology, such as that of an `mx-icon`, still counts
+ * as a label and gives no name. Leave the element out, or give the icon a
+ * meaning by `role="img"` and `aria-label`. A `<label>` or a referenced element
+ * that appears after the slider is read when the slider takes focus, and so is
+ * a change of the slot's text in place between empty and not empty. A host
+ * `aria-label` also names the host's own accessible node, so prefer the slot or
+ * a `<label>`, and don't use `aria-label` with either: a no-break space in the
+ * slot takes the `aria-label`'s name away.
  *
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Set

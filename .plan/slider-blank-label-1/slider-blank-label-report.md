@@ -1,6 +1,6 @@
 # A slider keeps its `<label>`'s name while its label slot has nothing to read (#1184)
 
-Contract: #1184, revision 3. Base: `24ce67d9d`.
+Contract: #1184, revision 4. Base: `24ce67d9d`.
 
 ## The repair
 
@@ -28,17 +28,18 @@ In [`slider.browser.test.ts`](../../packages/material-x/tests/slider/slider.brow
 | 1 | the references with forwarded white space, in `forwarded-slots.browser.test.ts`, in the three engines | fails |
 | 2 | a name that starts with the slot's, for an image with an `alt` and for text in the element's own shadow tree | both pass |
 | 2 | the slot's name alone before an `aria-label`, for the same two | both pass |
+| 2 | the slot's text alone with an empty element and an element with text, by the references, under _mx-slider name_, in the three engines | passes |
 | 3 | the text that an empty text node gets, without a focus | passes |
 | 4 | both changes in place, each after a focus | fails |
 | 4 | the same by the references, under _mx-slider name_, in the three engines | fails |
 
-Text beside a `<label>`, the first half of property 2, has rows from before this unit.
+Text alone beside a `<label>` has rows from before this unit.
 
 **Two rows of #1139 change, as #1184 says:** the one with forwarded white space, and _"should be named by a page's own empty slot outside a shadow tree"_. Such a slot counts as any other element, so it is blank while it is empty, and the `<label>` now names the slider there.
 
 ## Mutations
 
-In Chromium, over the `mx-slider` rows of the two files, 322 rows, which all pass with the repair:
+In Chromium, at `d93f3a0b1`, over the `mx-slider` rows of the two files, 322 rows, which all pass with the repair. The row for text beside an empty element came later and isn't in these counts:
 
 | Mutation                                    | Rows that fail |
 | ------------------------------------------- | -------------- |
@@ -53,11 +54,13 @@ In Chromium, over the `mx-slider` rows of the two files, 322 rows, which all pas
 | no read at the focus                        | 3              |
 | forwarded content not flattened             | 8              |
 
-None makes the row of property 3 fail. Without a `<label>` and without a reference, the container is still the input's own native `<label for>`, so the text names it either way.
+**The feature proof's mutation `every-node`,** where content has text only when each of its nodes has some, was run over `slider.browser.test.ts` with the row for text beside an empty element. That row alone fails, with "S L" in place of "S", in Chromium, Firefox and WebKit. Without the mutation, the file's `mx-slider` rows pass in the three engines.
+
+None of the mutations in the table makes the row of property 3 fail. Without a `<label>` and without a reference, the container is still the input's own native `<label for>`, so the text names it either way.
 
 ## Engines
 
-- The two files whole: Firefox 376 rows and WebKit 385 rows pass, and the others are skipped there.
+- The two files whole, at `d93f3a0b1`: Firefox 376 rows and WebKit 385 rows pass, and the others are skipped there.
 - [Each engine's own accessibility tree](checks/names.txt), with [the probe](probes/blank-names.ts.txt), before and after the repair: Chromium, Firefox and WebKit agree in each of the 42 cases. Each blank case beside a `<label>` reads the `<label>`, and no name before the repair.
 
 ## Size
@@ -76,6 +79,14 @@ Both are beside a `<label>`, and the three engines agree. The architect [ruled](
 1. **Text that isn't rendered,** as in `<span slot="label" hidden>Own</span>`: the control has no name, as before the repair. Such text is text, so the content isn't blank. It is a documented limit: `slider.mdx` and the JSDoc tell the page to leave the element out.
 2. **A filled slot inside an assigned element,** as in `<span slot="label"><slot></slot></span>` in a wrapper: the name is now "Own Page", and was "Own". It is accepted, as content without text of its own.
 
+## What the feature proof added
+
+The architect [ruled](slider-blank-label-ruling.md#ruling-on-the-feature-proof) on its findings, and the slider's code stays as it is.
+
+- **Text that is hidden from assistive technology,** such as that of an `mx-icon`, is a documented limit, beside the text that isn't rendered. `slider.mdx` and the JSDoc have it.
+- **A no-break space in the slot of a slider with an `aria-label`** is a documented limit. `slider.mdx` and the JSDoc have it at the rule against using the two together.
+- **A `<label>` around the slider** may give the content's name twice, as in "Own Page Own". It is accepted.
+
 ## The text for `accessibility.md`
 
 Project documentation has a pull request of its own, so this unit doesn't change `.agents/docs/accessibility.md`. A pull request of project documentation brings this text into its section _Slider_:
@@ -90,7 +101,11 @@ Project documentation has a pull request of its own, so this unit doesn't change
 
 - In the same list, a new item:
 
-  > Text in the `label` slot that isn't rendered, such as that of a `hidden` element, still counts as a label and gives no name, also beside a `<label>`. A page leaves the element out instead of hiding it. `[Docs]`
+  > Text in the `label` slot that isn't rendered, such as that of a `hidden` element, or that is hidden from assistive technology, such as that of an `mx-icon`, still counts as a label and gives no name, also beside a `<label>`. A page leaves the element out, or gives the icon a meaning by `role="img"` and `aria-label`. `[Docs]`
+
+- In the same list, in the item on an `aria-label` or an `aria-labelledby` on the host, after "The `label` slot and a `<label>` don't.":
+
+  > A page doesn't use an `aria-label` with either: a no-break space in the `label` slot takes the `aria-label`'s name away.
 
 ## Not checked
 
