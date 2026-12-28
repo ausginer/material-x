@@ -1,0 +1,86 @@
+// A review probe, run as packages/material-x/tests/button/<name>.browser.test.ts and then removed.
+// The run for forced colors read the scheme "forced", through commands.emulateForcedColors(true), in a row tagged "playwright".
+import { it } from 'vitest';
+import { server, commands } from 'vitest/browser';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-icon-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/toolbar/floating-toolbar.ts';
+import '../../src/toolbar/docked-toolbar.ts';
+import '../../src/icon/icon.ts';
+import { settleAnimations, nextFrame } from '../browser.ts';
+
+const DARK = { 'on-surface': '#e6e1e5', 'on-surface-variant': '#cac4d0', surface: '#141218', 'surface-container': '#211f26', 'surface-container-low': '#1d1b20', primary: '#d0bcff', 'on-primary': '#381e72', secondary: '#ccc2dc', 'on-secondary': '#332d41', 'secondary-container': '#4a4458', 'on-secondary-container': '#e8def8', 'inverse-surface': '#e6e0e9', 'inverse-on-surface': '#322f35', 'outline-variant': '#49454f', outline: '#938f99' };
+const TAGS = ['mx-button','mx-link-button','mx-icon-button','mx-link-icon-button','mx-switch-button','mx-switch-icon-button','mx-split-button'];
+const COLORS = ['', 'filled','tonal','elevated','outlined','text','standard'];
+const PROPS = ['background-color','color','border-inline-start-color','border-inline-start-width','border-start-start-radius','border-end-end-radius','padding-inline-start','padding-inline-end','width','height','box-shadow','outline-style','cursor','opacity','background-image','font-weight'];
+
+function hash(s: string): string { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+
+function read(el: HTMLElement): Record<string,string> {
+  const host = el.shadowRoot!.querySelector('.host')!;
+  const cs = getComputedStyle(host);
+  const out: Record<string,string> = {};
+  for (const p of PROPS) out[p] = cs.getPropertyValue(p);
+  let rest = '';
+  for (const p of cs) if (!p.startsWith('--') && !PROPS.includes(p) && !/color|inline-size|block-size/.test(p)) rest += p + ':' + cs.getPropertyValue(p) + ';';
+  out['rest'] = hash(rest);
+  for (const ps of ['::before','::after']) {
+    const b = getComputedStyle(host, ps);
+    out[ps] = [b.content, b.boxShadow, b.backgroundColor, b.opacity].join('|');
+  }
+  const ripple = el.shadowRoot!.querySelector('.ripple');
+  if (ripple) for (const ps of ['::before','::after']) { const b = getComputedStyle(ripple, ps); out['ripple'+ps] = [b.content, b.opacity, b.display].join('|'); }
+  const icon = el.querySelector('mx-icon') ?? el.shadowRoot!.querySelector('mx-icon');
+  if (icon) out['icon'] = getComputedStyle(icon).color;
+  return out;
+}
+
+it('reads', async () => {
+  const lines: string[] = [];
+  for (const scheme of ['light','dark']) {
+    document.documentElement.style.colorScheme = scheme;
+    if (scheme === 'dark') for (const [k, v] of Object.entries(DARK)) document.documentElement.style.setProperty('--md-sys-color-' + k, v);
+    for (const tag of TAGS) for (const color of COLORS) {
+      const isIcon = tag.includes('icon-button');
+      const cells: string[] = []; const keys: string[] = [];
+      for (const size of ['', 'medium']) for (const shape of ['', 'square']) for (const width of isIcon ? ['', 'wide'] : [''])
+      for (const checked of tag.includes('switch') ? ['', 'checked'] : [''])
+      for (const by of ['', 'own', 'group', 'connected', 'toolbar', 'toolbar-on', 'toolbar-docked', 'toolbar-vibrant', 'toolbar-fieldset', 'fieldset']) {
+        const content = isIcon ? '<mx-icon>star</mx-icon>' : '<mx-icon slot="icon">star</mx-icon>Button';
+        const c = color ? `color="${color}"` : '';
+        const attrs = [size && `size="${size}"`, shape && `shape="${shape}"`, width && `width="${width}"`, checked, tag.includes('link') ? 'href="#x"' : ''].join(' ');
+        const own = by === 'group' || by === 'connected' ? '' : c;
+        const btn = `<${tag} secondarylabel="M" aria-label="B" ${attrs} ${own} ${['own', 'toolbar', 'toolbar-docked', 'toolbar-vibrant'].includes(by) ? 'disabled' : ''}>${content}</${tag}>`;
+        const html = by === 'group' ? `<mx-button-group disabled ${c}>${btn}</mx-button-group>`
+          : by === 'connected' ? `<mx-connected-button-group disabled ${c}>${btn}</mx-connected-button-group>`
+          : by === 'toolbar-docked' ? `<mx-docked-toolbar aria-label="T">${btn}</mx-docked-toolbar>`
+          : by === 'toolbar-vibrant' ? `<mx-floating-toolbar color="vibrant" aria-label="T">${btn}</mx-floating-toolbar>`
+          : by === 'toolbar-fieldset' ? `<fieldset disabled><mx-docked-toolbar aria-label="T">${btn}</mx-docked-toolbar></fieldset>`
+          : by.startsWith('toolbar') ? `<mx-floating-toolbar aria-label="T">${btn}</mx-floating-toolbar>`
+          : by === 'fieldset' ? `<fieldset disabled>${btn}</fieldset>` : btn;
+        cells.push('<div class="cell">' + html + '</div>');
+        keys.push([scheme, tag, color || '-', size || '-', shape || '-', width || '-', checked || '-', by || 'enabled'].join('/'));
+      }
+      document.body.innerHTML = cells.join('');
+      await nextFrame();
+      await settleAnimations(document.body);
+      await nextFrame();
+      [...document.querySelectorAll('.cell')].forEach((cell, i) => {
+        const el = cell.querySelector<HTMLElement>(tag)!;
+        if (tag === 'mx-split-button') {
+          lines.push(JSON.stringify([keys[i] + '/lead', read(el.shadowRoot!.querySelector('mx-button')!)]));
+          lines.push(JSON.stringify([keys[i] + '/tail', read(el.shadowRoot!.querySelector('mx-icon-button')!)]));
+        } else lines.push(JSON.stringify([keys[i], read(el)]));
+      });
+    }
+  }
+  for (const k of Object.keys(DARK)) document.documentElement.style.removeProperty('--md-sys-color-' + k);
+  await (commands as any).writeFile('./zz-out-' + server.browser + '.txt', lines.join('\n'));
+}, 300000);

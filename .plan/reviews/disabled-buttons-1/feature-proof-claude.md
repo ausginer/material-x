@@ -4,7 +4,8 @@ By the reviewer, on the coordinator's task, 2026-12-28.
 
 - **Read at** `5a498845d`. The base is `main` at `58ebc6642`.
 - **Contract:** #1185 r1 and #1188 r2, and the [plan](../../disabled-buttons-1/disabled-buttons-plan.md).
-- **Outcome: not ready to accept, for one finding of tier A.** The unit does what both issues ask, in the three engines. It also changes a disabled outlined split button, which neither the issues nor the plan names, and draws its two halves differently. The architect rules on it.
+- **Outcome after the [recheck](#recheck-at-2ed06be76): the unit is proved.** `reviewer-1` is repaired. The rest of this part, down to the recheck, is the first reading.
+- **First outcome: not ready to accept, for one finding of tier A.** The unit does what both issues ask, in the three engines. It also changes a disabled outlined split button, which neither the issues nor the plan names, and draws its two halves differently. The architect rules on it.
 
 ## Finding
 
@@ -65,3 +66,45 @@ Apart from `reviewer-1`, I found nothing wrong in it. The cause that it gives fo
 - **Images:** the unit has no baselines proposal, and `verify` passed without one. No inspection is owed.
 - **Other sessions used the machine at the same time.** No run failed for that reason.
 - **Not covered:** Safari itself, the visual rows outside CI, the stories, and the size readings beyond the `measurements` job, which passed.
+
+## Recheck at 2ed06be76
+
+By the reviewer, on the coordinator's task, 2026-12-28, for the repair of `reviewer-1`.
+
+- **Read:** `31a2470e1..2ed06be76`, against #1185 r2, #1188 r2 and the plan's [ruling](../../disabled-buttons-1/disabled-buttons-plan.md#the-split-button).
+- **Outcome: `reviewer-1` is repaired, with no new finding. The unit is proved.**
+
+### What holds now
+
+- **#1185 property 3, both halves.** With `filled`, `elevated`, `tonal`, `outlined` and `text`, and without a color, both halves of a disabled split button have `on-surface` at 0.1. It is the same when the split button is disabled by itself or by a fieldset, in the three engines, light and dark, small and medium, round and square.
+
+  ![Each color of the split button, enabled and then disabled: both halves of each disabled one are gray.](checks/split-button-2ed06be76.png)
+
+  From the top: `filled`, `elevated`, `tonal`, `outlined` and `text`, each enabled and then disabled, in Chromium.
+
+- **#1185 property 3, in a toolbar.** Without a color, neither half has a container, in a docked, a floating and a vibrant floating toolbar, and in a docked one inside a disabled fieldset. With a color, both halves have the gray one.
+- **No other button changed.** I compared 7840 readings at the base, `58ebc6642`, and at this head, in each engine ([readings](checks/recheck.txt)). The differences are those of the first reading, and the disabled outlined split button is no longer among them. No enabled button differs.
+- **Forced colors,** in Chromium: a disabled split button is the same as at the base in each color.
+- **The ruling's sources** say what the plan quotes from the split button's and the buttons' pages.
+
+**A split button with `color="standard"`** still has two different halves when it is disabled. They differ when it is enabled too, at the base as well. The element doesn't document that color, and property 3 doesn't name it, so I report no finding.
+
+### What ran for the recheck
+
+- **CI:** `verify` [52212594314](https://github.com/ausginer/material-x/actions/runs/52212594314) passed on this head, with Chromium alone.
+- **The same 38 files, unmutated, one engine at a time:**
+
+  | Engine   | Passed | Failed | Skipped |
+  | -------- | ------ | ------ | ------- |
+  | Chromium | 1953   | 0      | 0       |
+  | Firefox  | 1936   | 0      | 17      |
+  | WebKit   | 1721   | 0      | 232     |
+
+- **The new file against the base's sources:** 24 of its 48 rows fail in each engine, and the six rows of the split button pass, as property 3 says.
+- **Mutations repeated in the three engines** ([readings](checks/recheck.txt), [script](probes/recheck-mutations.mjs.txt)): S1 to S3, M3, M6 and M7 of the author's record, and two of mine, S4 and S5. All but S5 fail, with the same rows in each engine and with the author's counts.
+- **S5 survives, and is equivalent.** It takes `:state(disabled)` from the split button's selector. Only the sheet of the disabled buttons reads the container's opacity, so an enabled button draws the same.
+- **Mutations read from the author's record for this head:** M1, M2, M4, M5, M8 and M9. The repair doesn't touch what they change, and I ran them in the three engines at `5a498845d`.
+- **My probes:** the [readings](probes/recheck-readings.browser.test.ts.txt) in the three engines, and [forced colors](probes/recheck-forced-colors.browser.test.ts.txt) in Chromium.
+- **Images:** there is no baselines proposal, and `verify` passed without one. No inspection is owed.
+- **Other sessions used the machine at the same time.** I stopped one Firefox run of the 38 files before it ended and ran it again. No run failed for that reason.
+- **Not covered:** Safari itself, and the visual rows outside CI.
