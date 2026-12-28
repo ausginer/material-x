@@ -1,6 +1,6 @@
 # A slider keeps its `<label>`'s name while its label slot has nothing to read (#1184)
 
-Contract: #1184, revision 1. Base: `24ce67d9d`.
+Contract: #1184, revision 3. Base: `24ce67d9d`.
 
 ## The repair
 
@@ -15,7 +15,7 @@ Contract: #1184, revision 1. Base: `24ce67d9d`.
 
 The component can't tell an image with an `alt` from an empty element without reading what the browser reads. So it doesn't decide: it gives the browser both references, and an empty container adds nothing to the name. The same reference gives a slider without a `<label>` its text when the text comes later in place. The read at the focus was there already, and no observer is added.
 
-The documentation says it in `slider.mdx`, in the element's JSDoc and in `accessibility.md`.
+The documentation says it in `slider.mdx` and in the element's JSDoc.
 
 ## Rows
 
@@ -34,7 +34,7 @@ In [`slider.browser.test.ts`](../../packages/material-x/tests/slider/slider.brow
 
 Text beside a `<label>`, the first half of property 2, has rows from before this unit.
 
-**A second row of #1139 changes, which #1184 doesn't name:** _"should be named by a page's own empty slot outside a shadow tree"_. #1139 says that such a slot counts as any other element, so while it is empty it is an empty element, which #1184 calls blank. The `<label>` now names the slider there.
+**Two rows of #1139 change, as #1184 says:** the one with forwarded white space, and _"should be named by a page's own empty slot outside a shadow tree"_. Such a slot counts as any other element, so it is blank while it is empty, and the `<label>` now names the slider there.
 
 ## Mutations
 
@@ -69,12 +69,28 @@ Brotli bytes, from `just size-reading`. No other row changes.
 | slider/slider | 4693   | 4710  | +17    |
 | complete      | 59929  | 59981 | +52    |
 
-## Two cases that the contract doesn't name
+## Two cases that revision 1 didn't name
 
-Both are beside a `<label>`, and the three engines agree.
+Both are beside a `<label>`, and the three engines agree. The architect [ruled](slider-blank-label-ruling.md) that the code stays as it is.
 
-1. **Text that isn't rendered,** as in `<span slot="label" hidden>Own</span>`: the control has no name, as before the repair. The content has text, so it isn't blank by the definition's second half, and it gives no name, so it is blank by the first. To tell the two apart, the slider would read whether each assigned element is rendered.
-2. **A filled slot inside an assigned element,** as in `<span slot="label"><slot></slot></span>` in a wrapper: the name is now "Own Page", and was "Own". The assigned element has no text of its own, and property 2 lets the `<label>`'s text follow such content. To keep "Own", the slider would walk the descendants of the assigned element and their slots.
+1. **Text that isn't rendered,** as in `<span slot="label" hidden>Own</span>`: the control has no name, as before the repair. Such text is text, so the content isn't blank. It is a documented limit: `slider.mdx` and the JSDoc tell the page to leave the element out.
+2. **A filled slot inside an assigned element,** as in `<span slot="label"><slot></slot></span>` in a wrapper: the name is now "Own Page", and was "Own". It is accepted, as content without text of its own.
+
+## The text for `accessibility.md`
+
+Project documentation has a pull request of its own, so this unit doesn't change `.agents/docs/accessibility.md`. A pull request of project documentation brings this text into its section _Slider_:
+
+- In _Fulfilled requirements_, in place of "An empty `aria-label` isn't a source.":
+
+  > An empty `aria-label` isn't a source, and neither is a `label` slot with nothing to read, such as white space or an empty element.
+
+- In _Missing requirements_, after "A `<label>` or a referenced element that the page adds after the slider names it once the slider takes focus.":
+
+  > A change of the `label` slot's text in place between empty and not empty is read then too.
+
+- In the same list, a new item:
+
+  > Text in the `label` slot that isn't rendered, such as that of a `hidden` element, still counts as a label and gives no name, also beside a `<label>`. A page leaves the element out instead of hiding it. `[Docs]`
 
 ## Not checked
 

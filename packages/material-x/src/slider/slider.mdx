@@ -121,6 +121,7 @@ Use the live example below to inspect interaction states:
 ## Accessibility
 
 - **Name:** Use the `label` slot or a `<label>`. If several sources are present, the order is a host `aria-labelledby`, the slot, a host `aria-label`, a `<label>`. A `label` slot with nothing to read, such as white space or an empty element, counts as empty.
+- **Hidden text in the `label` slot,** or any text there that isn't rendered, such as that of a `hidden` element, still counts as a label and gives no name. Leave the element out instead of hiding it.
 - **`aria-label` on the host** also names the host's own accessible node, so some assistive technology may meet the name twice. Don't use it with the slot or a `<label>`.
 - **A late `<label>`:** A `<label>` or a referenced element that appears after the slider is read when the slider takes focus. So is a change of the slot's text in place between empty and not empty.
 - **Keyboard:** The native range's keys. In WebKit the horizontal arrow keys don't mirror from right to left: `ArrowRight` increases the value there.
