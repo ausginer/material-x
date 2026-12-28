@@ -1,0 +1,51 @@
+/**
+ * Probe of the recheck of #1223: what an opening of the standard side sheet moves, in cases that no row has.
+ * Every reading is the change of scrollX,scrollY of the page and of scrollLeft,scrollTop of the row around the
+ * sheet, of the native dialog and of its content, the largest at any frame, then the active element.
+ * "closing" is an opening while the closing runs, and "variant" one that changes the modal sheet.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/side-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/side-sheet/side-sheet.ts';
+afterEach(() => { document.body.replaceChildren(); document.body.removeAttribute('style'); document.documentElement.removeAttribute('dir'); window.scrollTo(0, 0); });
+customElements.define('plain-holder', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<button>in</button>'; } });
+const CONTENTS: Record<string, string> = {
+  close: '<button id="x" slot="close">X</button><p>text</p>',
+  text: '<p>text</p>',
+  'plain element, close': '<plain-holder slot="back"></plain-holder><button id="x" slot="close">X</button><p>text</p>',
+  'plain element alone': '<plain-holder></plain-holder>',
+  'below the edge': '<div style="block-size:20px"></div><button id="x" slot="actions">Save</button>',
+};
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const name = (e: any) => (e ? e.id || e.localName : 'null');
+for (const dir of ['ltr', 'rtl']) for (const place of ['under a header', 'wholly below the window']) for (const detached of [false, true]) for (const [key, html] of Object.entries(CONTENTS)) it([dir, place, detached ? 'detached' : 'docked', key].join(' | '), async () => {
+  await page.viewport(1000, 600);
+  document.documentElement.dir = dir; document.body.style.margin = '0';
+  document.body.innerHTML = '<button id="o" style="position:fixed;inset:0 auto auto 0">Open</button><header style="block-size:' + (place === 'under a header' ? 64 : 900) + 'px"></header><div id="r" style="display:flex;align-items:flex-start"><main style="flex:1;min-inline-size:0"><div style="block-size:3000px"></div></main><div style="position:sticky;inset-block-start:0;block-size:100vh;display:flex"><mx-side-sheet' + (detached ? ' detached' : '') + '>' + html + '</mx-side-sheet></div></div>';
+  const row = document.querySelector('#r') as HTMLElement;
+  const host = document.querySelector('mx-side-sheet') as any; const opener = document.querySelector('#o') as HTMLElement;
+  const dialog = host.shadowRoot.querySelector('dialog'); const content = host.shadowRoot.querySelector('.content');
+  await wait(50);
+  const at = () => [window.scrollX, window.scrollY, row.scrollLeft, row.scrollTop, dialog.scrollLeft, dialog.scrollTop, content.scrollLeft, content.scrollTop].map(Math.round);
+  const one = async (act: () => unknown) => {
+    window.scrollTo(0, 0); opener.focus({ preventScroll: true }); await wait(30);
+    const max = at().map(() => 0);
+    act(); for (let i = 0; i < 30; i += 1) { await new Promise((r) => requestAnimationFrame(r)); at().forEach((v, j) => { if (Math.abs(v) > Math.abs(max[j]!)) max[j] = v; }); }
+    const a: any = document.activeElement; const deep = a.shadowRoot?.activeElement ?? a; const b = deep.getBoundingClientRect();
+    return max.join(',') + ' ' + name(deep) + (b.top >= 0 && b.bottom <= innerHeight ? ' in view' : ' out of view');
+  };
+  const first = await one(() => host.show());
+  host.close(); await wait(20);
+  const closing = await one(() => host.show());
+  host.close(); await wait(500); const closed = name(document.activeElement);
+  host.showModal(); await wait(400);
+  const variant = await one(() => host.show());
+  host.close(); await wait(500);
+  const s = 'first ' + first + ' ; closing ' + (closing === first ? 'same' : closing) + ' closed=' + closed + ' ; variant ' + variant + ' closed=' + name(document.activeElement);
+  const error = new Error(s); error.stack = s; throw error;
+});

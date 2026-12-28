@@ -1,0 +1,32 @@
+Step 5's witnesses, 2026-12-28. Each change was made alone and restored, and run in Chromium, Firefox and WebKit, unless
+a line says otherwise. The rows were run by their names in tests/fab-menu/fab-menu.browser.test.ts.
+
+Change                                                        Rows that fail
+FM-T22      the size and the corners by registered lengths,   Firefox: 8 of 8. Chromium and WebKit: 0 of 8.
+            the sheet and the runtime module of 69eed367f     The first form of the row on the opening passed in Firefox,
+                                                              where the end size was inside its limits. They are narrower
+                                                              now, and the 8 are of the present form, run in Firefox.
+reviewer-3  no transition of the button on an opening         each engine: "should open again", 56 wide where at least
+                                                              70.2 to 71.7 is right
+reviewer-3  no transition of the button on a closing          each engine: "should close", 96 wide where at most
+                                                              69.8 to 81.9 is right
+reviewer-5  no z-index of the button                          each engine: 2, regular and large
+reviewer-6  no transform-origin for a right-to-left page      each engine: 1, rtl, 57px from the edge
+            the left origin in a left-to-right page           each engine: 1, ltr, 57px from the edge
+reviewer-6  no position-visibility                            Chromium and WebKit: 1. Firefox: 0, because it draws the
+                                                              part without the property too
+
+=== reviewer-3 in Firefox
+The rows of "during closing", 12 runs with other sessions' tests on the machine: 12 pass.
+Where the reading after the click is, by a probe of 10 clicks in Firefox: 7 to 19px from the drawn frame. Four of the
+ten had 40ms of work of the page before the click, and those are 14 to 19px from it. The new motion starts where the
+first one is at the time of the click, and not at the drawn frame. In Chromium and WebKit the two are the same.
+
+=== reviewer-2, in Chromium: the button's color in the six open images, 10px inside its edge
+                                              tertiary  primary   secondary
+the closed FAB's color (the second proof)     #386663   #4c662b   #586249
+with the wait                                 #386663   #4c662b   #586249
+with the wait, a wave of at least 2s          #386663   #4c662b   #586249
+without the wait, a wave of at least 2s       #4c7572   #5e7540   #69725b
+without the wait, on this machine             #386663   #4c662b   #586249   (slow enough for the wave to end)
+Both directions give the same colors. The wave of 2s is MINIMUM_PRESS_MS in ripple.ts, changed for the reading alone.

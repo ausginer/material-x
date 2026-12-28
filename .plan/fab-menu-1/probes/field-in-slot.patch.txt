@@ -1,0 +1,24 @@
+diff --git a/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts b/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
+index 131f31fae..53cd6b918 100644
+--- a/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
++++ b/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
+@@ -19,14 +19,15 @@ export function useItemClickFocus(
+       const items = getItems();
+       const clicked = items.find((item) => event.composedPath().includes(item));
+ 
+-      if (!clicked || !list.matches(':focus-within')) {
++      const focused =
++        items.find((item) => item.matches(':focus-within')) ??
++        (list.matches(':focus') ? clicked : undefined);
++
++      if (!clicked || !focused) {
+         return;
+       }
+ 
+       // A press gives a button no focus in Safari, and the list has it there.
+-      const focused =
+-        items.find((item) => item.matches(':focus-within')) ?? clicked;
+-
+       fab.focus({ preventScroll: true });
+ 
+       // The close on an item's `click` comes in a task that a later listener

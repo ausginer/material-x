@@ -1,0 +1,33 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTab, createTabs, implOf, indicatorOf } from './tabs.fixtures.ts';
+
+// Reads an appended tab in the task that appends it, and after a frame. It fails
+// on purpose: the error's message has the readings, with how often each came.
+it('reads an appended tab', async () => {
+  const out: Record<string, number> = {};
+  for (let round = 0; round < 40; round++) {
+    for (const kind of ['tabs', 'link-tabs'] as const) {
+      for (const moment of ['same task', 'a frame later'] as const) {
+        document.body.replaceChildren();
+        const added = createTab(kind, 'Added');
+        added.toggleAttribute('selected', true);
+        const { tabs, items } = await createTabs({ kind, selected: 0, width: 800 });
+        items[0]!.toggleAttribute('selected', false);
+        tabs.append(added);
+        if (moment === 'a frame later') await nextFrame();
+        // The box comes first, as the container reads it.
+        const { width } = indicatorOf(added).getBoundingClientRect();
+        const { display } = getComputedStyle(implOf(added));
+        const reading = [
+          kind,
+          moment,
+          `indicator ${Math.round(width)}px wide`,
+          `display ${display}`,
+        ].join(', ');
+        out[reading] = (out[reading] ?? 0) + 1;
+      }
+    }
+  }
+  throw new Error('PROBE ' + Object.entries(out).map(([k, v]) => '\n' + v + ' x ' + k).join('') + '\nEND');
+}, 120_000);

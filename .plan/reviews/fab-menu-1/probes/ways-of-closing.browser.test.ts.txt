@@ -1,0 +1,66 @@
+import { it } from 'vitest';
+import { page, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import { clickCentre, nextFrame, centreOf } from '../browser.ts';
+import { deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, markup, open, render, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const act = () => { const e = deepActiveElement() as HTMLElement | null; return e ? e.localName + '.' + e.className + '#' + e.id : null; };
+const state = (p: FABMenuParts) => ({ popover: isOpen(p), layer: p.layer.matches(':popover-open'), st: p.menu.matches(':state(open)'), exp: p.fab.getAttribute('aria-expanded'), fabVis: getComputedStyle(p.fab).visibility, closeDrawn: p.close.checkVisibility() && getComputedStyle(p.close).opacity, inert: p.popover.inert, hit: p.menu.shadowRoot!.elementFromPoint(...centreOf(p.close))?.className ?? null });
+const PAGE = '<dialog id="d"><button id="ok">OK</button></dialog><mx-dialog id="md"><span slot="headline">Rename</span><button id="ok2">OK</button></mx-dialog>';
+const WAYS: Record<string, (p: FABMenuParts) => void> = {
+  'dialog.showModal': () => document.querySelector('dialog')!.showModal(),
+  'dialog.show': () => document.querySelector('dialog')!.show(),
+  'mx-dialog.showModal': () => document.querySelector('mx-dialog')!.showModal(),
+};
+for (const [name, way] of Object.entries(WAYS)) {
+it('S ' + name, async () => {
+  const parts = await render(markup() + PAGE);
+  const ev: string[] = [];
+  for (const t of ['beforetoggle', 'toggle']) parts.popover.addEventListener(t, (e) => ev.push(t + ':' + (e as ToggleEvent).newState));
+  parts.items[0]!.addEventListener('click', () => way(parts));
+  await open(parts);
+  await clickCentre(parts.buttons[0]!);
+  await wait(900);
+  const under = state(parts);
+  if (name === 'mx-dialog.showModal') await page.screenshot({ path: './shot-' + server.browser + '-under.png' });
+  if (name === 'dialog.show') document.querySelector('dialog')!.close(); else await userEvent.keyboard('{Escape}');
+  await wait(900);
+  const after = { ...state(parts), act: act() };
+  if (name === 'mx-dialog.showModal') await page.screenshot({ path: './shot-' + server.browser + '-after.png' });
+  await clickCentre(parts.close); await wait(700);
+  const press = state(parts);
+  await userEvent.keyboard('{Escape}'); await wait(700);
+  const esc = state(parts);
+  out('S ' + name, { ev, under, after, press, esc });
+}, 30000);
+}
+it('T control: a native popover that a dialog hides', async () => {
+  document.body.innerHTML = '<div id="p" popover>p</div><dialog>d</dialog>';
+  const p = document.querySelector<HTMLElement>('#p')!; const ev: string[] = [];
+  for (const t of ['beforetoggle', 'toggle']) p.addEventListener(t, (e) => ev.push(t + ':' + (e as ToggleEvent).newState));
+  p.showPopover(); await wait(50); document.querySelector('dialog')!.showModal(); await wait(50);
+  out('T', { ev, open: p.matches(':popover-open') });
+});
+it('U other ways that hide it', async () => {
+  const ways: Array<[string, string, (p: FABMenuParts) => void]> = [
+    ['another auto popover', '<div id="o" popover>o</div>', () => document.querySelector<HTMLElement>('#o')!.showPopover()],
+    ['an mx-menu', '<mx-menu id="o"><mx-menu-item>a</mx-menu-item></mx-menu>', () => document.querySelector<HTMLElement>('#o')!.showPopover()],
+  ];
+  for (const [n, html, w] of ways) {
+    const parts = await render(markup() + html); await open(parts); w(parts); await wait(700); out('U ' + n, state(parts));
+  }
+  const parts = await render('<div id="o" popover style="width:300px;height:300px">' + markup('style="position:absolute;right:8px;bottom:8px"') + '</div>');
+  const o = document.querySelector<HTMLElement>('#o')!; o.showPopover(); await open(parts); o.hidePopover(); await wait(700); const hid = state(parts); o.showPopover(); await wait(100); out('U outer hides', { hid, shown: state(parts) });
+  const p2 = await render('<dialog style="width:300px;height:300px">' + markup('style="position:absolute;right:8px;bottom:8px"') + '</dialog>');
+  const d = document.querySelector('dialog')!; d.showModal(); await open(p2); d.close(); await wait(700); const c = state(p2); d.showModal(); await wait(100); out('U dialog around closes', { c, shown: state(p2) });
+}, 30000);
+it('V fullscreen', async () => {
+  const parts = await render(markup() + '<div id="fs">fs</div>'); await open(parts);
+  parts.items[0]!.addEventListener('click', () => { document.querySelector('#fs')!.requestFullscreen().catch((e) => out('V err', String(e))); });
+  await clickCentre(parts.buttons[0]!); await wait(900); const s = state(parts); if (document.fullscreenElement) await document.exitFullscreen(); await wait(300); out('V', { s, e: state(parts) });
+});

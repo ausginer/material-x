@@ -1,0 +1,49 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+import '../../src/toolbar/floating-toolbar.ts';
+for (const from of SIZES) for (const to of SIZES) if (from !== to) for (const when of ['closed', 'open', 'opening', 'closing']) it(['size', from, to, when].join(' '), async () => {
+  const p = await render(markup('size="' + from + '" style="' + CORNER + '"'));
+  if (when === 'open' || when === 'closing') await open(p);
+  if (when === 'opening' || when === 'closing') { p.fab.click(); stopAt(p, 60); }
+  const b = read(p, 1); p.menu.setAttribute('size', to); await nextFrame(); const a = read(p, 1); const run = p.fab.getAnimations().map((x) => (x as CSSTransition).transitionProperty).sort().join();
+  await settle(p); const s = read(p, 1); const m = p.menu.getBoundingClientRect();
+  await clickCentre(p.fab); await settle(p); const f = read(p, 1);
+  out(['size', from, to, when].join(' '), { before: flat(b), after: flat(a), off: a.off, run, rest: flat(s), host: r(m.width), toggled: flat(f), offs: Math.max(s.off, f.off), open: isOpen(p) });
+});
+for (const dir of ['ltr', 'rtl']) for (const size of SIZES) it("reduced " + size + dir, { tags: ["playwright"] }, async () => {
+  await setReducedMotion(true); onTestFinished(async () => { await setReducedMotion(false); });
+  const p = await render('<div dir="' + dir + '">' + markup('size="' + size + '" style="position: fixed; left: 500px; top: 400px"') + '</div>');
+  const go = async () => { const w = new Set<string>(); let min = 9; let off = 0; p.fab.click(); const t = performance.now(); w.add(flat(read(p, 1))); while (performance.now() - t < 600) { await nextFrame(); const f = read(p, 1, dir === 'rtl'); w.add(flat(f)); off = Math.max(off, f.off); min = Math.min(min, Math.max(Number(getComputedStyle(p.icon).opacity), Number(getComputedStyle(p.glyph).opacity))); } return { sizes: [...w], min: r(min), off, layer: p.layer.matches(':popover-open') }; };
+  const o = await go(); const c = await go(); out('reduced ' + size + ' ' + dir, { o, c });
+});
+for (const z of [1, 1.5]) for (const size of SIZES) it('toolbar ' + z + size, async () => {
+  const p = await render('<div style="zoom:' + z + ';position:fixed;left:200px;top:260px"><mx-floating-toolbar aria-label="T"><mx-icon>add</mx-icon>' + markup('slot="fab" size="' + size + '"') + '</mx-floating-toolbar></div>');
+  const c = read(p, z); const cl = getComputedStyle(p.fab).getPropertyValue('--_level') + ' ' + getComputedStyle(p.fab).backgroundColor; await open(p); const o = read(p, z); const ol = getComputedStyle(p.fab).getPropertyValue('--_level') + ' ' + getComputedStyle(p.fab).backgroundColor; p.fab.click(); await settle(p);
+  out('toolbar ' + z + ' ' + size, { closed: flat(c), cl, open: flat(o), ol, again: flat(read(p, z)), off: Math.max(c.off, o.off) });
+});
+for (const css of ['--md-fab-container-width: 5em; --md-fab-container-height: 5em; font-size: 20px', '--md-fab-container-width: 120px', '--md-fab-container-height: 6rem', '--md-fab-container-width: calc(3rem + 20px); --md-fab-container-height: 10vh', '--md-fab-icon-size: 36px']) it('css ' + css, async () => {
+  const p = await render(markup('size="large" style="' + CORNER + css + '"')); const c = read(p, 1); await open(p); const o = read(p, 1); p.fab.click(); const m = [40, 100].map((t) => { stopAt(p, t); return flat(read(p, 1)); }); await settle(p); const h = p.menu.getBoundingClientRect();
+  out('css ' + css, { closed: flat(c), host: [r(h.width), r(h.height)], open: flat(o), m, again: flat(read(p, 1)), off: Math.max(c.off, o.off) });
+});
+for (const how of ['showModal', 'show'] as const) for (const fix of [false, true]) it('dialog ' + how + fix, async () => {
+  const p = await render(markup() + '<dialog><button id="ok">OK</button></dialog>'); const d = document.querySelector('dialog')!; if (fix) d.addEventListener('close', () => { p.menu.focus(); });
+  await open(p); await userEvent.keyboard(TAB); const f0 = document.activeElement!.localName; p.menu.focus(); const f1 = document.activeElement!.localName; await userEvent.keyboard(TAB); d[how](); await wait(600); d.close(); await wait(50);
+  out('dialog ' + how + ' ' + (fix ? 'documented' : 'bare'), { f0, focusCall: f1, after: document.activeElement!.localName, deep: (deepActiveElement() as Element | null)?.localName });
+});

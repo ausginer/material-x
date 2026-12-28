@@ -83,6 +83,9 @@ export function useTabBehavior(
     {
       getBox: () => target.getBoundingClientRect(),
       getIndicatorBox: () => indicator.getBoundingClientRect(),
+      observeIndicator(observer) {
+        observer.observe(indicator);
+      },
       moveIndicatorFrom(from) {
         // Ends a motion that still runs, so that `to` is the indicator's own
         // place and not one on its way there.

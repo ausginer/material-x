@@ -1,0 +1,92 @@
+import { it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import { centreOf, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { createTooltip, deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, SIX_LABELS, markup, partsOf, render as render0, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const act = () => { let e = document.activeElement; const p: string[] = []; while (e) { p.push(e.localName + (e.id ? '#' + e.id : '')); e = e.shadowRoot?.activeElement ?? null; } const d = deepActiveElement(); const it = (d?.getRootNode() as ShadowRoot)?.host; return p.join('>') + (it?.localName === 'mx-fab-menu-item' ? ':' + it.textContent : ''); };
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(r1); };
+type P = FABMenuParts & { icon: HTMLElement; glyph: HTMLElement; fabEl: HTMLElement; items2: HTMLElement };
+const more = (p: FABMenuParts): P => { const root = p.menu.shadowRoot!; return { ...p, icon: root.querySelector<HTMLElement>('.icon')!, glyph: root.querySelector<HTMLElement>('.glyph')!, fabEl: root.querySelector<HTMLElement>('.fab')!, items2: root.querySelector<HTMLElement>('.items')! }; };
+const render = async (html?: string) => more(await render0(html));
+const st = (p: P) => ({ pop: p.popover.matches(':popover-open'), layer: p.layer.matches(':popover-open'), open: p.menu.matches(':state(open)'), exp: p.fab.getAttribute('aria-expanded') });
+const look = (p: P) => { const c = getComputedStyle(p.fab); const b = p.fab.getBoundingClientRect(); const m = p.menu.getBoundingClientRect(); return { w: r1(b.width), h: r1(b.height), dt: r1(b.top - m.top), dr: r1(m.right - b.right), dl: r1(b.left - m.left), rad: c.borderTopLeftRadius, bg: c.backgroundColor, ic: r1(Number(getComputedStyle(p.icon).opacity)), gl: r1(Number(getComputedStyle(p.glyph).opacity)), hov: getComputedStyle(p.fab.querySelector('.ripple')!, '::before').opacity, sh: c.boxShadow.length, lay: p.layer.matches(':popover-open'), last: r1(Number(getComputedStyle(p.buttons.at(-1)!).opacity)) }; };
+const trace = async (p: P, go: () => void, ms = 700) => { const t0 = performance.now(); const l: any[] = []; go(); while (performance.now() - t0 < ms) { l.push([Math.round(performance.now() - t0), look(p)]); await nextFrame(); } return l; };
+const short = (l: any[]) => l.map(([t, x]) => [t, x.w, x.h, x.dt, x.dr, x.rad, x.bg.replace(/[^0-9,.]/g, ''), x.ic, x.gl, x.hov, x.lay ? 1 : 0, x.last].join(' '));
+
+for (const size of ['regular', 'medium', 'large']) for (const tonal of ['', 'tonal']) for (const dir of ['ltr', 'rtl']) {
+  if (tonal && dir === 'rtl') continue;
+  it('A ' + size + tonal + dir, async () => {
+    const place = dir === 'rtl' ? 'position:fixed;left:16px;bottom:16px' : CORNER;
+    const p = await render('<div dir="' + dir + '">' + markup('style="' + place + '" size="' + size + '" ' + tonal) + '</div>');
+    const closed = look(p); const host = box(p.menu);
+    await clickCentre(p.fab); await wait(700);
+    const o = look(p); const gap = r1(p.fab.getBoundingClientRect().top - p.buttons.at(-1)!.getBoundingClientRect().bottom);
+    const al = p.buttons.map((b) => r1(dir === 'rtl' ? b.getBoundingClientRect().left - p.fab.getBoundingClientRect().left : p.fab.getBoundingClientRect().right - b.getBoundingClientRect().right));
+    const listEnd = r1(p.items2.getBoundingClientRect().bottom - p.menu.getBoundingClientRect().bottom);
+    const l = await trace(p, () => p.fab.click());
+    const end = look(p);
+    out('A ' + size + tonal + dir, { closed, o, hostSame: JSON.stringify(host) === JSON.stringify(box(p.menu)), gap, al, listEnd, endSame: JSON.stringify(end) === JSON.stringify(closed) });
+    const corner = l.every(([, x]) => Math.abs(x.dt) < 0.6 && Math.abs(dir === 'rtl' ? x.dl : x.dr) < 0.6);
+    const jumps = l.slice(1).map(([, x], i) => Math.abs(x.w - l[i][1].w));
+    out('A frames ' + size + tonal + dir, { n: l.length, corner, maxStep: Math.max(...jumps), lastStep: jumps.slice(-6), f: size === 'large' ? short(l).filter((_, i) => i < 30) : 0 });
+  }, 30000);
+}
+it('B press sequences', async () => {
+  const p = await render(markup('style="' + CORNER + '" size="large"'));
+  const res: any = {};
+  await clickCentre(p.fab); await wait(700); res.open = st(p); res.act = act(); res.fv = p.menu.matches(':state(focus-visible)');
+  await clickCentre(p.fab); await wait(20); res.closing = st(p); await wait(700); res.closed = st(p); res.act2 = act();
+  await clickCentre(p.fab); await wait(700);
+  await clickCentre(p.fab); await wait(80); const a = look(p); await clickCentre(p.fab); const b = look(p); res.reopen = [a.w, b.w, a.gl, b.gl]; await wait(700); res.reopened = { ...st(p), w: look(p).w, act: act(), end: r1(p.items2.scrollHeight - p.items2.clientHeight - p.items2.scrollTop) };
+  await clickCentre(p.fab); await wait(700);
+  await clickCentre(p.fab); await wait(80); const c = look(p); await clickCentre(p.fab); const d = look(p); res.closeDuringOpen = [c.w, d.w]; await wait(800); res.final = { ...st(p), w: look(p).w };
+  out('B', res);
+}, 30000);
+it('C focus', async () => {
+  const p = await render('<button id="before">b</button>' + markup() + '<button id="after">a</button>');
+  const res: any = {};
+  for (const key of ['{Enter}', ' ']) { p.fab.focus(); await userEvent.keyboard(key); await wait(60); res['open' + key] = [st(p).open, act()]; await userEvent.keyboard('{Escape}'); await wait(600); res['esc' + key] = [st(p).open, act(), p.menu.matches(':state(focus-visible)')]; }
+  p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(600); const seq = [act()];
+  for (let i = 0; i < 4; i++) { await userEvent.keyboard(TAB); await wait(30); seq.push(act() + ' ' + st(p).open); } res.tab = seq; await wait(600);
+  p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(600); await userEvent.keyboard(TAB); await wait(30);
+  const sh = SHIFT_TAB; await userEvent.keyboard(sh); await wait(30); const s1 = act() + ' ' + st(p).open; await userEvent.keyboard(sh); await wait(30); res.shift = [s1, act() + ' ' + st(p).open]; await wait(600);
+  p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(600); await userEvent.keyboard(TAB); await userEvent.keyboard('{Escape}'); await wait(30); res.escItem = [act(), st(p).open, p.menu.matches(':state(focus-visible)')]; await wait(600);
+  p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(600); await clickCentre(p.buttons[1]!); await wait(50); res.item = [act(), st(p).open]; await wait(600);
+  await clickCentre(p.fab); await wait(600); await clickCentre(document.querySelector('#before')!); await wait(50); res.outside = [act(), st(p)]; await wait(600); res.outside2 = st(p);
+  p.menu.focus(); res.hostFocus = act(); await clickCentre(p.fab); await wait(500); (document.activeElement as HTMLElement).blur(); p.menu.focus(); res.hostFocusOpen = act();
+  out('C', res);
+}, 40000);
+it('D low window', async () => {
+  await setWindow(300, 260);
+  for (const size of ['regular', 'medium', 'large']) {
+    const p = await render(markup('style="' + CORNER + '" size="' + size + '"', SIX_LABELS));
+    await clickCentre(p.fab); await wait(700);
+    const hit = (y: number) => { p.items2.scrollTop = y; const [x, yy] = centreOf(p.fab); const e = document.elementFromPoint(x, yy); const under = p.buttons.some((b) => { const r = b.getBoundingClientRect(); return r.top < yy && r.bottom > yy; }); return [e === p.menu, under, p.menu.shadowRoot!.elementFromPoint(x, yy)?.className]; };
+    const max = p.items2.scrollHeight - p.items2.clientHeight; const start = r1(max - p.items2.scrollTop); const gap = r1(box(p.fab)[1]! - box(p.buttons.at(-1)!)[3]!);
+    const hits = [0, max / 3, max / 2].map(hit); p.items2.scrollTop = max;
+    p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(600); await userEvent.keyboard('{Enter}'); await wait(600);
+    const tabs: any[] = []; for (let i = 0; i < 6; i++) { await userEvent.keyboard(TAB); await wait(60); const b = p.buttons[i]!.getBoundingClientRect(); tabs.push([r1(b.top - p.items2.getBoundingClientRect().top), r1(p.fab.getBoundingClientRect().top - b.bottom)]); }
+    out('D ' + size, { start, gap, hits, tabs });
+    if (size === 'large') await page.screenshot({ path: './zz-low-' + server.browser + '.png' });
+  }
+}, 40000);
+it('E tooltip', async () => {
+  const wrap = document.createElement('div'); document.body.replaceChildren(wrap);
+  const host = await createTooltip(markup(), 'Acts on the message', wrap); const p = more(partsOf(host.querySelector('mx-fab-menu')!));
+  const tip = () => host.shadowRoot!.querySelector('[popover]')!.matches(':popover-open');
+  const res: any = {}; p.fab.focus(); await userEvent.keyboard(SHIFT_TAB); await userEvent.keyboard(TAB); await wait(100); res.focus = [act(), tip()];
+  p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(50); res.opened = [tip(), st(p).open]; await wait(700); res.openedLater = tip();
+  res.desc = [p.fab.ariaDescribedByElements?.map((e) => e.textContent), p.fab.getAttribute('aria-label')];
+  const [x, y] = centreOf(p.buttons[1]!); await commands.pointerMove(x, y, 2); await wait(500); res.hoverItem = tip();
+  await userEvent.keyboard('{Escape}'); await wait(50); res.esc1 = [tip(), st(p).open]; await wait(900); res.afterEsc = tip();
+  await commands.pointerMove(5, 5, 2); await wait(1800); res.gone = tip();
+  await userEvent.keyboard('{Enter}'); await wait(600); await userEvent.keyboard(TAB); await userEvent.keyboard('{Escape}'); await wait(100); res.itemEsc = [tip(), act()];
+  await userEvent.keyboard('{Escape}'); await wait(100); (document.activeElement as HTMLElement).blur(); await wait(100);
+  await clickCentre(p.fab); await wait(900); res.pressOpen = tip(); await clickCentre(p.fab); await wait(900); res.pressClose = [tip(), st(p).open];
+  out('E', res);
+}, 40000);

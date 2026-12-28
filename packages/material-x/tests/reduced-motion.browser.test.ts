@@ -27,6 +27,7 @@ import '../src/dialog/dialog.ts';
 import '../src/side-sheet/side-sheet.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/fab/fab.ts';
+import '../src/fab-menu/fab-menu.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
 import '../src/list/list.ts';
@@ -53,7 +54,8 @@ import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import type Checkbox from '../src/checkbox/checkbox.ts';
-import { nextFrame, setReducedMotion } from './browser.ts';
+import { nextFrame, setReducedMotion, settleAnimations } from './browser.ts';
+import { partsOf, readFrames } from './fab-menu/fab-menu.fixtures.ts';
 
 /** The properties whose time is kept, by `repo:RD-148` property 3. */
 const KEEPS_TIME = new Set([
@@ -210,6 +212,35 @@ async function openSheet(element: HTMLElement): Promise<void> {
   await nextFrame();
 }
 
+const FAB_MENU =
+  '<mx-fab-menu size="large" tonal aria-label="Actions"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>A</mx-fab-menu-item><mx-fab-menu-item>B</mx-fab-menu-item></mx-fab-menu>';
+
+const fabMenuParts = (element: Element) =>
+  partsOf(element.closest('mx-fab-menu')!);
+
+/** Opens the FAB menu of `element`, which starts its motion and its items'. */
+async function openFABMenu(element: HTMLElement): Promise<void> {
+  fabMenuParts(element).fab.click();
+
+  return await Promise.resolve();
+}
+
+/**
+ * Closes the FAB menu of `element` once its opening has ended. A click on the
+ * FAB would start its ripple, whose size follows the button's.
+ */
+async function closeFABMenu(element: HTMLElement): Promise<void> {
+  const { menu, fab, popover } = fabMenuParts(element);
+  fab.click();
+  await settleAnimations(menu);
+  await nextFrame();
+  popover.hidePopover();
+}
+
+/** The first item of the FAB menu `menu`. */
+const firstMenuItem = (menu: HTMLElement): HTMLElement =>
+  menu.querySelector('mx-fab-menu-item')!;
+
 /** Opens a search view, which starts its motion. */
 async function openSearchView(element: HTMLElement): Promise<void> {
   (element as HTMLElementTagNameMap['mx-search-view']).showModal();
@@ -318,6 +349,26 @@ const CASES: readonly Case[] = [
     act: hover,
     expects: '--_level',
   },
+  // The FAB moves to the close button's size and shape, and back.
+  ...(
+    [
+      ['opening', openFABMenu],
+      ['closing', closeFABMenu],
+    ] as const
+  ).flatMap(([name, act]): Case[] => [
+    {
+      name: `mx-fab-menu, ${name}`,
+      mount: () => mount(FAB_MENU),
+      act,
+      expects: '--_fab-menu-button-open',
+    },
+    {
+      name: `mx-fab-menu-item, ${name}`,
+      mount: () => firstMenuItem(mount(FAB_MENU)),
+      act,
+      expects: 'scale',
+    },
+  ]),
   {
     name: 'mx-fab extended, open',
     mount: () => mount('<mx-fab extended="open">Label</mx-fab>'),
@@ -703,6 +754,26 @@ const INTERACTIONS: readonly Interaction[] = [
     act: hover,
     properties: ['--_level'],
   },
+  ...(
+    [
+      ['opens', openFABMenu],
+      ['closes', closeFABMenu],
+    ] as const
+  ).flatMap(([verb, act]): Interaction[] => [
+    {
+      name: `${verb} a FAB menu`,
+      mount: () => mount(FAB_MENU),
+      act,
+      properties: ['padding-top', 'padding-left', 'border-radius', 'rotate'],
+    },
+    {
+      name: `${verb} a FAB menu, on its item`,
+      mount: () => mount(FAB_MENU),
+      act,
+      target: firstMenuItem,
+      properties: ['scale', 'translate'],
+    },
+  ]),
   {
     name: 'focuses a text field',
     mount: () => mount(`<mx-text-field>${TEXT_FIELD}</mx-text-field>`),
@@ -1000,6 +1071,36 @@ describe('#183 reduced motion', { tags: ['playwright'] }, () => {
       resting,
     );
   });
+
+  // `repo:RD-196` properties 11.2 and 11.3.
+  it.each([
+    ['opening', openFABMenu, 56],
+    ['closing', closeFABMenu, 96],
+  ] as const)(
+    'should give a FAB menu its size at once in its %s under reduced motion, and fade its icons and items',
+    async (_, act, size) => {
+      await setReducedMotion(true);
+      const element = mount(FAB_MENU);
+      await nextFrame();
+      const parts = fabMenuParts(element);
+      await act(element);
+      const frames = readFrames(parts, () => ({
+        width: parts.fab.offsetWidth,
+        icons: [parts.icon, parts.glyph].map((icon) =>
+          Number(getComputedStyle(icon).opacity),
+        ),
+        item: Number(getComputedStyle(parts.buttons[0]!).opacity),
+      }));
+
+      expect({
+        sizes: [...new Set(frames.map(({ width }) => width))],
+        hasIcon: frames.every(
+          ({ icons: [own, close] }) => Math.abs(own! + close! - 1) <= 0.1,
+        ),
+        isFading: frames.some(({ item }) => item > 0 && item < 1),
+      }).toEqual({ sizes: [size], hasIcon: true, isFading: true });
+    },
+  );
 
   describe('property 3: a change of the preference', () => {
     it.for(CHANGES)(

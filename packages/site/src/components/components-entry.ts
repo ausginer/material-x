@@ -25,6 +25,7 @@ import '@ydinjs/material-x/date-picker/modal-date-picker.js';
 import '@ydinjs/material-x/dialog/dialog.js';
 import '@ydinjs/material-x/divider/divider.js';
 import '@ydinjs/material-x/fab/fab.js';
+import '@ydinjs/material-x/fab-menu/fab-menu.js';
 import '@ydinjs/material-x/list/list.js';
 import '@ydinjs/material-x/list/list-button-item.js';
 import '@ydinjs/material-x/list/list-item.js';

@@ -1,0 +1,53 @@
+The recheck's mutations, 2026-12-28, at 585bae549. Each change was made alone in src/fab-menu/hooks/useItemClickFocus.ts and restored.
+Each ran the whole of tests/fab-menu/fab-menu.browser.test.ts, 203 rows, in Playwright's Chromium, Firefox and WebKit on Linux, one engine
+at a time. The script is probes/recheck-mutations.mjs.txt. The names of the rows that fail are the same in the three engines, compared by
+script, so each is listed once.
+
+  never-end           the time never ends (the author's)
+  end-early           it ends in the first of the two tasks (the author's)
+  no-keyup            keyup isn't canceled (the author's)
+  no-keydown          keydown isn't canceled (the author's)
+  no-keypress         keypress isn't canceled
+  no-rule             no key is canceled
+  escape-too          Escape is canceled too
+  enter-space-only    only Enter and Space are canceled
+  end-only-when-open  the time ends only when the FAB menu is still open
+  end-late            the time ends 1 s after the second task
+
+Rows that fail, by engine, then their names:
+
+never-end | chromium 4, firefox 4, webkit 4
+    mx-fab-menu closing should close by Enter at the FAB after the tasks of an item's canceled click
+    mx-fab-menu closing should close by Space at the FAB after the tasks of an item's canceled click
+    mx-fab-menu closing should open by Enter at the FAB after the tasks of an item's click that closed it
+    mx-fab-menu closing should open by Space at the FAB after the tasks of an item's click that closed it
+end-early | chromium 1, firefox 1, webkit 1
+    mx-fab-menu closing should stay open by Enter between the two tasks of an item's canceled click
+no-keyup | chromium 1, firefox 1, webkit 1
+    mx-fab-menu closing should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click
+no-keydown | chromium 1, firefox 1, webkit 1
+    mx-fab-menu closing should keep focus on the FAB by Tab before the tasks of an item's canceled click
+no-keypress | chromium 1, firefox 1, webkit 1
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+no-rule | chromium 8, firefox 8, webkit 8
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+    mx-fab-menu closing should stay open by Enter between the two tasks of an item's canceled click
+    mx-fab-menu closing should keep focus on the FAB by Tab before the tasks of an item's canceled click
+    mx-fab-menu closing should stay open by the release of a held Space whose keydown a listener of the page stops and turns into an item's canceled click
+escape-too | chromium 2, firefox 2, webkit 2
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is stopped at the item
+enter-space-only | chromium 1, firefox 1, webkit 1
+    mx-fab-menu closing should keep focus on the FAB by Tab before the tasks of an item's canceled click
+end-only-when-open | chromium 2, firefox 2, webkit 2
+    mx-fab-menu closing should open by Enter at the FAB after the tasks of an item's click that closed it
+    mx-fab-menu closing should open by Space at the FAB after the tasks of an item's click that closed it
+end-late | chromium 4, firefox 4, webkit 4
+    mx-fab-menu closing should close by Enter at the FAB after the tasks of an item's canceled click
+    mx-fab-menu closing should close by Space at the FAB after the tasks of an item's canceled click
+    mx-fab-menu closing should open by Enter at the FAB after the tasks of an item's click that closed it
+    mx-fab-menu closing should open by Space at the FAB after the tasks of an item's click that closed it

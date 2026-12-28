@@ -1,0 +1,52 @@
+/**
+ * Probe of the feature proof of #1223: how far the opening of a standard side sheet scrolls the page.
+ * A header of 64px or 300px is above the layout. The window is 1000 by 600. The first element of the sheet
+ * is a close button at its top, which is in the window before the opening. The reading is scrollY before
+ * and after each show(), and the largest scrollY in between.
+ *
+ * "documented" is the sticky column of the element's documentation, "window" a flex row as tall as the
+ * window, "short" a flex row of 400px, and "scroller" the documented column in an element that scrolls.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/side-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import '../../src/side-sheet/side-sheet.ts';
+afterEach(() => { document.body.replaceChildren(); document.body.removeAttribute('style'); window.scrollTo(0, 0); });
+const COLUMN = 'position:sticky;inset-block-start:0;block-size:100dvh;display:flex';
+for (const header of [64, 300]) for (const layout of ['documented', 'window', 'short', 'scroller']) for (const from of [0, 30]) for (const content of ['close button', 'text alone']) it([header, layout, 'from ' + from, content].join(' | '), async () => {
+  await page.viewport(1000, 600);
+  document.body.style.margin = '0';
+  const sheet = '<mx-side-sheet>' + (content === 'close button' ? '<h2 slot="headline">Filters</h2><button id="x" slot="close">X</button>' : '') + '<p>text</p></mx-side-sheet>';
+  const main = '<main style="flex:1;min-inline-size:0"><button id="o">Open</button><div style="block-size:3000px"></div></main>';
+  const small = '<main style="flex:1;min-inline-size:0;overflow:auto"><button id="o">Open</button><div style="block-size:3000px"></div></main>';
+  const head = '<header style="block-size:' + header + 'px"></header>';
+  const rows: Record<string, string> = {
+    documented: head + '<div style="display:flex;align-items:flex-start">' + main + '<div style="' + COLUMN + '">' + sheet + '</div></div>',
+    window: head + '<div style="display:flex;block-size:100dvh">' + small + sheet + '</div>',
+    short: head + '<div style="display:flex;block-size:400px">' + small + sheet + '</div><div style="block-size:2000px"></div>',
+    scroller: '<div id="s" style="block-size:600px;overflow:auto">' + head + '<div style="display:flex;align-items:flex-start">' + main + '<div style="' + COLUMN + '">' + sheet + '</div></div></div>',
+  };
+  document.body.innerHTML = rows[layout]!;
+  const host = document.querySelector('mx-side-sheet') as any;
+  const opener = document.querySelector('#o') as HTMLElement;
+  const scroller: any = document.querySelector('#s') ?? document.scrollingElement;
+  opener.addEventListener('click', () => host.show());
+  await new Promise((r) => setTimeout(r, 50));
+  const one = async () => {
+    scroller.scrollTop = from; await new Promise((r) => setTimeout(r, 50));
+    const before = Math.round(scroller.scrollTop); let max = before;
+    const track = () => { max = Math.max(max, Math.round(scroller.scrollTop)); }; (document.querySelector('#s') ?? document).addEventListener('scroll', track);
+    const box = opener.getBoundingClientRect();
+    await commands.pointerPress(box.x + 5, box.y + 5); await commands.pointerRelease();
+    await new Promise((r) => setTimeout(r, 500));
+    const a: any = document.activeElement;
+    const s = before + '->' + Math.round(scroller.scrollTop) + ' max ' + max + ' ' + (a.id || a.localName);
+    host.close(); await new Promise((r) => setTimeout(r, 500)); return s + ' closed ' + Math.round(scroller.scrollTop);
+  };
+  const s = await one() + ' ; again ' + await one();
+  const error = new Error(s); error.stack = s; throw error;
+});

@@ -221,7 +221,7 @@ By the implementer, 2026-12-28, by the plan's [section of that name](date-picker
 
 **The merge of `main`** had two conflicts, in `default-keywords.browser.test.ts` and `visual-contracts.node.ts`, where both elements stay. `traits-baseline.json` got five lines, the date picker's trait for the carousel's four elements and the carousel's for the picker. The count of components with a page, in CC1, is 32.
 
-**The site's row RM5** is built as its [plan](../site-roadmap-1/site-roadmap-plan.md#rm5-without-a-component-that-has-no-elements) rules, with the fixture's one change. Each of its witnesses fails its row but one: with _in progress_ before _available_, the site's build fails before a row runs. Read directly, the statuses then differ from what the row expects.
+**The site's row RM5** is the one that #1157 built and merged first. This unit's own form of it left with the merge of `main` on 2026-12-28.
 
 **The runs,** over the merged code unless the line says otherwise:
 

@@ -1,0 +1,37 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+const D = (p: FABMenuParts) => { const c = getComputedStyle(p.fab); return [Number(c.getPropertyValue('--_level')).toFixed(2), c.backgroundColor.replaceAll(' ', ''), p.fab.getBoundingClientRect().width.toFixed(0)].join('/'); };
+for (const hold of [true, false]) for (const size of SIZES) for (const way of ['opening', 'closing']) for (const order of ['rest', 'arrive', 'leave', 'key']) it(['C', hold, size, way, order].join(' '), async () => {
+  const all: string[] = [];
+  for (let k = 0; k < 6; k += 1) {
+    await hoverAway(); const p = await render(markup('size="' + size + '" tonal style="' + CORNER + '"'));
+    if (way === 'closing') await open(p); const { right, top } = p.menu.getBoundingClientRect(); const at = [right - 20, top + 20] as const;
+    if (order === 'arrive' || order === 'key') await hoverAway(); else await commands.pointerMove(...at, 1);
+    if (order === 'key' && way === 'opening') await userEvent.keyboard(TAB);
+    await wait(400); await settle(p); const f: string[] = [D(p)]; let on = !hold; let t0 = 0;
+    p.fab.addEventListener('click', () => { t0 = performance.now(); f.push('|'); });
+    if (hold) p.fab.addEventListener('transitionrun', () => { stopAt(p, 0); });
+    const loop = (async () => { while (on) { await nextFrame(); f.push((t0 ? Math.round(performance.now() - t0) : '-') + ':' + D(p)); } })();
+    if (order === 'key') { if (way === 'closing') p.fab.focus(); await userEvent.keyboard('{Enter}'); } else { if (order === 'arrive') await commands.pointerMove(...at, 1); await commands.pointerPress(...at); await commands.pointerRelease(); if (order === 'leave') await hoverAway(); }
+    if (hold) { await nextFrame(); await nextFrame(); await nextFrame(); for (const t of [0, 34, 84, 150]) { stopAt(p, t); await nextFrame(); f.push(t + ':' + D(p)); } } else { await wait(350); on = false; await loop; }
+    all.push(f.filter((v, i) => i === 0 || v === '|' || v.split(':')[1] !== (f[i - 1] ?? '').split(':')[1]).join(' '));
+  }
+  out(['C', hold ? 'held' : 'real', size, way, order].join('_'), all);
+});

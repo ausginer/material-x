@@ -426,6 +426,41 @@ describe.each(['tabs', 'link-tabs'] as const)(
       expect(cutOf(tabs, added)).toEqual([0, 0]);
     });
 
+    it('should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task', async () => {
+      const { tabs, items } = await createBar({
+        layout: undefined,
+        selected: 0,
+      });
+      // The fixture is ready in a frame's callback, and WebKit can draw a tab
+      // that joins there without its sheet (#1234). So the page changes the bar
+      // in a later task.
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+
+      items[0]!.toggleAttribute('selected', false);
+      tabs.append(added);
+      tabs.setAttribute('layout', 'scrollable');
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, added)).toEqual([0, 0]);
+    });
+
+    it('should stay at its start once a fixed layout becomes scrollable, when the page deselected its last tab', async () => {
+      const { tabs, items } = await createBar({ layout: undefined });
+      await nextFrame();
+      items[19]!.toggleAttribute('selected', false);
+
+      tabs.setAttribute('layout', 'scrollable');
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, items[0]!)).toEqual([0, 0]);
+    });
+
     it("should show the whole selected tab at once where the page's part bar scrolls smoothly", async () => {
       const style = document.createElement('style');
       style.textContent = '::part(bar) { scroll-behavior: smooth; }';

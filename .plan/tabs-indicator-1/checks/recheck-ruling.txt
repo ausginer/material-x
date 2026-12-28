@@ -1,0 +1,293 @@
+The architect's readings for the ruling on the recheck of #1228, 2026-12-28, at 232be1f6a, whose source is 4bd0af7a1's.
+Playwright's engines, one at a time. Each probe reading is a file and a page of its own. "main" is src/tabs/ of 6e7add69e.
+Each state was reverted. The trials are described in ../recheck-ruling.md, and none is proposed as the code.
+
+# 1. recheck-3: the bar's first position
+
+== the reviewer's probe, and probes/recheck-ruling-new-bar.browser.test.ts.txt | webkit, head
+10 x link-tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+10 x link-tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+10 x link-tabs | a tab added to a bar without a selected one | in a frame callback | first frame: shown | later: shown
+10 x link-tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+10 x link-tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+10 x link-tabs | joins in a task | first frame: shown | later: shown
+10 x tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+10 x tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+10 x tabs | a tab added to a bar without a selected one | in a frame callback | first frame: shown | later: shown
+10 x tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+10 x tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+10 x tabs | joins in a task | first frame: shown | later: shown
+
+== the same | webkit, main
+10 x link-tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+10 x link-tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+10 x link-tabs | a tab added to a bar without a selected one | in a frame callback | first frame: shown | later: shown
+10 x link-tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+8 x link-tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+2 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+10 x link-tabs | joins in a task | first frame: shown | later: shown
+10 x tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+10 x tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+10 x tabs | a tab added to a bar without a selected one | in a frame callback | first frame: shown | later: shown
+10 x tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+10 x tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+10 x tabs | joins in a task | first frame: shown | later: shown
+
+== the same | chromium, head
+1 x tabs | joins in a frame callback | first frame: shown | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+1 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+1 x tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+1 x tabs | a tab added to a bar without a selected one | in a frame callback | first frame: shown | later: shown
+1 x tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+1 x link-tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+1 x link-tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+1 x link-tabs | a tab added to a bar without a selected one | in a frame callback | first frame: shown | later: shown
+1 x link-tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+
+== the same | firefox, head. In a frame callback the first reading can come before the bar's own observer
+1 x tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+1 x tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+1 x tabs | a tab added to a bar without a selected one | in a frame callback | first frame: cut off | later: shown
+1 x tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+1 x link-tabs | a new bar with a selected tab | in a frame callback | first frame: shown | later: shown
+1 x link-tabs | a new bar with a selected tab | in a task | first frame: shown | later: shown
+1 x link-tabs | a tab added to a bar without a selected one | in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | a tab added to a bar without a selected one | in a task | first frame: shown | later: shown
+
+== probes/recheck-ruling-first-position.browser.test.ts.txt, which condition brings it | webkit, head
+8 x link-tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+8 x link-tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+8 x link-tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+8 x link-tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+4 x link-tabs | created before | scrollable from the start | a former tab | first frame (no indicator box, 46px wide) | later: cut off by 27px of 73
+4 x link-tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+3 x link-tabs | created before | scrollable from the start | no former tab | first frame (no indicator box, 46px wide) | later: cut off by 27px of 73
+5 x link-tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+5 x link-tabs | created before | scrollable with the append | a former tab | first frame (no indicator box, 46px wide) | later: cut off by 27px of 73
+3 x link-tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+5 x link-tabs | created before | scrollable with the append | no former tab | first frame (no indicator box, 46px wide) | later: cut off by 27px of 73
+3 x link-tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+8 x tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+8 x tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+8 x tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+8 x tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+3 x tabs | created before | scrollable from the start | a former tab | first frame (no indicator box, 59px wide) | later: cut off by 13px of 73
+5 x tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+5 x tabs | created before | scrollable from the start | no former tab | first frame (no indicator box, 59px wide) | later: cut off by 13px of 73
+3 x tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+6 x tabs | created before | scrollable with the append | a former tab | first frame (no indicator box, 59px wide) | later: cut off by 13px of 73
+2 x tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+6 x tabs | created before | scrollable with the append | no former tab | first frame (no indicator box, 59px wide) | later: cut off by 13px of 73
+2 x tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+
+== the same | webkit, the trial for recheck-3
+8 x link-tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+8 x link-tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+8 x link-tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+8 x link-tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+4 x link-tabs | created before | scrollable from the start | a former tab | first frame (no indicator box, 46px wide) | later: shown
+4 x link-tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+7 x link-tabs | created before | scrollable from the start | no former tab | first frame (no indicator box, 46px wide) | later: shown
+1 x link-tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+4 x link-tabs | created before | scrollable with the append | a former tab | first frame (no indicator box, 46px wide) | later: shown
+4 x link-tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+7 x link-tabs | created before | scrollable with the append | no former tab | first frame (no indicator box, 46px wide) | later: shown
+1 x link-tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+8 x tabs | created after | scrollable from the start | a former tab | first frame | later: shown
+8 x tabs | created after | scrollable from the start | no former tab | first frame | later: shown
+8 x tabs | created after | scrollable with the append | a former tab | first frame | later: shown
+8 x tabs | created after | scrollable with the append | no former tab | first frame | later: shown
+6 x tabs | created before | scrollable from the start | a former tab | first frame (no indicator box, 59px wide) | later: shown
+2 x tabs | created before | scrollable from the start | a former tab | first frame | later: shown
+4 x tabs | created before | scrollable from the start | no former tab | first frame (no indicator box, 59px wide) | later: shown
+4 x tabs | created before | scrollable from the start | no former tab | first frame | later: shown
+5 x tabs | created before | scrollable with the append | a former tab | first frame (no indicator box, 59px wide) | later: shown
+3 x tabs | created before | scrollable with the append | a former tab | first frame | later: shown
+4 x tabs | created before | scrollable with the append | no former tab | first frame (no indicator box, 59px wide) | later: shown
+4 x tabs | created before | scrollable with the append | no former tab | first frame | later: shown
+
+== the three behavior files of the tabs, the trial for recheck-3
+webkit: Test Files 3 passed (3) Tests 129 passed | 12 skipped (141)
+chromium: Test Files 3 passed (3) Tests 141 passed (141)
+
+# 2. recheck-3's witness, probes/recheck-ruling-sheet-later.browser.test.ts.txt: the added tab has no sheet for a frame.
+# recheck-1: probes/recheck-ruling-first-selection.browser.test.ts.txt, and probes/recheck-ruling-prerendered.browser.test.ts.txt
+
+== head | chromium
+1 x link-tabs | declarative root | after two frames | starts at first
+1 x link-tabs | declarative root | in a microtask | starts at first
+1 x link-tabs | declarative root | in the next frame callback | starts at first
+1 x link-tabs | declarative root | in the same task | starts at first
+2 x link-tabs | first frame, no indicator box: shown | later: cut off by 27px
+2 x link-tabs | none selected, the first and then the third in one task | starts at first
+1 x tabs | declarative root | after two frames | starts at first
+1 x tabs | declarative root | in a microtask | starts at first
+1 x tabs | declarative root | in the next frame callback | starts at first
+1 x tabs | declarative root | in the same task | starts at first
+2 x tabs | first frame, no indicator box: shown | later: cut off by 18px
+2 x tabs | none selected, the first and then the third in one task | starts at first
+
+== head | firefox
+1 x link-tabs | declarative root | after two frames | starts at first
+1 x link-tabs | declarative root | in a microtask | starts at first
+1 x link-tabs | declarative root | in the next frame callback | starts at first
+1 x link-tabs | declarative root | in the same task | starts at first
+2 x link-tabs | first frame, no indicator box: shown | later: cut off by 26px
+2 x link-tabs | none selected, the first and then the third in one task | starts at first
+1 x tabs | declarative root | after two frames | starts at first
+1 x tabs | declarative root | in a microtask | starts at first
+1 x tabs | declarative root | in the next frame callback | starts at first
+1 x tabs | declarative root | in the same task | starts at first
+2 x tabs | first frame, no indicator box: shown | later: cut off by 24px
+2 x tabs | none selected, the first and then the third in one task | starts at first
+
+== head | webkit
+4 x link-tabs | declarative root | after two frames | starts at first
+4 x link-tabs | declarative root | in a microtask | starts at first
+4 x link-tabs | declarative root | in the next frame callback | starts at first
+4 x link-tabs | declarative root | in the same task | starts at first
+2 x link-tabs | first frame, no indicator box: shown | later: cut off by 27px
+2 x link-tabs | none selected, the first and then the third in one task | starts at first
+4 x tabs | declarative root | after two frames | starts at first
+4 x tabs | declarative root | in a microtask | starts at first
+4 x tabs | declarative root | in the next frame callback | starts at first
+4 x tabs | declarative root | in the same task | starts at first
+2 x tabs | first frame, no indicator box: shown | later: cut off by 13px
+2 x tabs | none selected, the first and then the third in one task | starts at first
+
+== the trial for recheck-3 | chromium
+2 x link-tabs | first frame, no indicator box: cut off | later: shown
+2 x link-tabs | none selected, the first and then the third in one task | starts at first
+2 x tabs | first frame, no indicator box: cut off | later: shown
+2 x tabs | none selected, the first and then the third in one task | starts at first
+
+== the trial for recheck-3 | firefox
+2 x link-tabs | first frame, no indicator box: cut off | later: shown
+2 x link-tabs | none selected, the first and then the third in one task | starts at first
+2 x tabs | first frame, no indicator box: cut off | later: shown
+2 x tabs | none selected, the first and then the third in one task | starts at first
+
+== the trial for recheck-3 | webkit
+2 x link-tabs | first frame, no indicator box: cut off | later: shown
+2 x link-tabs | none selected, the first and then the third in one task | starts at first
+2 x tabs | first frame, no indicator box: cut off | later: shown
+2 x tabs | none selected, the first and then the third in one task | starts at first
+
+== the trial for recheck-1 | chromium
+1 x link-tabs | first frame, no indicator box: shown | later: cut off by 27px
+1 x link-tabs | none selected, the first and then the third in one task | no motion
+1 x tabs | first frame, no indicator box: shown | later: cut off by 18px
+1 x tabs | none selected, the first and then the third in one task | no motion
+
+# 3. recheck-1: the trial, in which a bar without a drawn tab has no former one
+
+== the reviewer's probe recheck-first-in-page, and the prerendered probe | chromium
+1 x link-tabs | container without display, then shown and drawn | starts at added
+2 x link-tabs | declarative root | after two frames | starts at first
+2 x link-tabs | declarative root | in a microtask | no motion
+2 x link-tabs | declarative root | in the next frame callback | starts at first
+2 x link-tabs | declarative root | in the same task | no motion
+1 x link-tabs | drawn, then deselected for two frames | starts at added
+1 x link-tabs | hidden, then shown and drawn | starts at added
+1 x link-tabs | hidden: deselect, append hidden | starts at first
+1 x link-tabs | late: deselect, two frames, append, drawn | starts at added
+1 x link-tabs | new container, undrawn: microtask | no motion
+1 x link-tabs | new container, undrawn: next frame callback | no motion
+1 x link-tabs | new container: drawn | starts at first
+1 x link-tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x link-tabs | r3 drawn: deselect, append | starts at added
+1 x link-tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x link-tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x link-tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x link-tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x link-tabs | removed first, undrawn: microtask | no motion
+1 x link-tabs | removed first, undrawn: next frame callback | no motion
+1 x link-tabs | removed first, undrawn: one task | no motion
+1 x tabs | container without display, then shown and drawn | starts at added
+2 x tabs | declarative root | after two frames | starts at first
+2 x tabs | declarative root | in a microtask | no motion
+2 x tabs | declarative root | in the next frame callback | starts at first
+2 x tabs | declarative root | in the same task | no motion
+1 x tabs | drawn, then deselected for two frames | starts at added
+1 x tabs | hidden, then shown and drawn | starts at added
+1 x tabs | hidden: deselect, append hidden | starts at first
+1 x tabs | late: deselect, two frames, append, drawn | starts at added
+1 x tabs | new container, undrawn: microtask | no motion
+1 x tabs | new container, undrawn: next frame callback | no motion
+1 x tabs | new container: drawn | starts at first
+1 x tabs | r3 drawn: append, deselect a frame later | starts at added
+1 x tabs | r3 drawn: deselect, append | starts at added
+1 x tabs | r3 drawn: deselect, append, back to the first | starts at added
+1 x tabs | r3 undrawn: append, deselect, one task | starts at first
+1 x tabs | r3 undrawn: deselect, append, next frame callback | starts at first
+1 x tabs | r3 undrawn: deselect, append, one task | starts at first
+1 x tabs | r3 undrawn: deselect, prepend, one task | starts at first
+1 x tabs | removed first, undrawn: microtask | no motion
+1 x tabs | removed first, undrawn: next frame callback | no motion
+1 x tabs | removed first, undrawn: one task | no motion
+
+== the three behavior files of the tabs | chromium
+Test Files 1 failed | 2 passed (3) Tests 13 failed | 128 passed (141)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:133 > mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:168 > mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:360 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:360 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:371 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:371 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:545 > mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+== tabs-reduced-motion.browser.test.ts, whose 13 rows fail above, with one more frame at the end of createTabs() | chromium
+Test Files 1 passed (1) Tests 57 passed (57)
+
+# 4. recheck-2: a trial of the owed row, for both elements, in tabs.browser.test.ts, 76 rows with it
+
+== main | webkit
+Test Files 1 passed (1) Tests 71 passed | 5 skipped (76)
+
+== main | chromium
+Test Files 1 passed (1) Tests 76 passed (76)
+
+== main | firefox
+Test Files 1 passed (1) Tests 71 passed | 5 skipped (76)
+
+== head | webkit
+Test Files 1 passed (1) Tests 71 passed | 5 skipped (76)
+
+== head | chromium
+Test Files 1 passed (1) Tests 76 passed (76)
+
+== head | firefox
+Test Files 1 passed (1) Tests 71 passed | 5 skipped (76)
+
+== without the search | webkit
+Test Files 1 failed (1) Tests 2 failed | 69 passed | 5 skipped (76)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page does it all in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page does it all in one task
+
+== without the search | chromium
+Test Files 1 passed (1) Tests 76 passed (76)
+
+== without the search | firefox
+Test Files 1 passed (1) Tests 71 passed | 5 skipped (76)
+
+== without the search | webkit again
+Test Files 1 failed (1) Tests 2 failed | 69 passed | 5 skipped (76)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page does it all in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page does it all in one task
+
+== head | webkit again
+Test Files 1 passed (1) Tests 71 passed | 5 skipped (76)

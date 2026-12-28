@@ -12,6 +12,7 @@ import '../../src/card/card.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/fab/fab.ts';
 import '../../src/fab/link-fab.ts';
+import '../../src/fab-menu/fab-menu.ts';
 import '../../src/icon/icon.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -309,6 +310,57 @@ describe.skipIf(server.browser === 'webkit')(
         await force(part);
 
         expect(getComputedStyle(part).outlineStyle).toBe('none');
+      });
+    });
+
+    describe('a FAB menu', () => {
+      /** Opens the FAB menu, and returns its button. */
+      const openMenu = (element: HTMLElement): HTMLElement => {
+        const fab = host(element.shadowRoot!.querySelector('mx-fab')!);
+        fab.click();
+        // The focus indicator would replace the edge.
+        fab.blur();
+
+        return fab;
+      };
+      const html = `<mx-fab-menu aria-label="Actions" style="position: fixed; right: 16px; bottom: 16px">${ICON}<mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>`;
+
+      it.each([
+        {
+          name: "mx-fab-menu's closed button",
+          html,
+          part: (element) => host(element.shadowRoot!.querySelector('mx-fab')!),
+        },
+        { name: "mx-fab-menu's open button", html, part: openMenu },
+        {
+          name: 'mx-fab-menu-item',
+          html,
+          part(element) {
+            openMenu(element);
+
+            return host(element.querySelector('mx-fab-menu-item')!);
+          },
+        },
+      ] satisfies Case[])(
+        'should give $name a 1px CanvasText edge inset by 1px',
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
+
+          expect([
+            ...readEdge(part),
+            getComputedStyle(part).outlineOffset,
+          ]).toEqual([...edge('CanvasText'), '-1px']);
+        },
+      );
+
+      it("should draw mx-fab-menu's close icon in the text color of its button", async () => {
+        const element = await mount(html);
+        await force(openMenu(element));
+
+        expect(
+          getComputedStyle(element.shadowRoot!.querySelector('.glyph')!).fill,
+        ).toBe(resolveComputed('color', 'ButtonText'));
       });
     });
 

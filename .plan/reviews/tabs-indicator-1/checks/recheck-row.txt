@@ -1,0 +1,21 @@
+The row of #1220 r5 for the bar's first position, at 59d93edd2, 2026-12-28, Playwright's engines, one at a time.
+"three files" are tabs, link-tabs and tabs-reduced-motion .browser.test.ts, and "one file" is tabs.browser.test.ts.
+"without the search": the scroll reads `shown` alone, when it is selected. "main" is TabsCore.ts of 6e7add69e.
+Each line is one run: passed / failed / skipped, then the row for mx-tabs and for mx-link-tabs. No other row failed.
+
+chromium, head, three files: 143 / 0 / 0; passed, passed
+firefox, head, three files: 136 / 0 / 7; passed, passed
+webkit, head, three files: 131 / 0 / 12; passed, passed
+chromium, without the search, one file: 76 / 0 / 0; passed, passed
+firefox, without the search, one file: 71 / 0 / 5; passed, passed
+webkit, without the search, one file: 69 / 2 / 5; failed, failed
+webkit, without the search, one file: 69 / 2 / 5; failed, failed
+webkit, without the search, one file: 69 / 2 / 5; failed, failed
+webkit, head, one file: 71 / 0 / 5; passed, passed
+webkit, head, one file: 71 / 0 / 5; passed, passed
+webkit, head, one file: 71 / 0 / 5; passed, passed
+webkit, head, one file: 71 / 0 / 5; passed, passed
+webkit, head, one file: 71 / 0 / 5; passed, passed
+chromium, main, one file: 76 / 0 / 0; passed, passed
+firefox, main, one file: 71 / 0 / 5; passed, passed
+webkit, main, one file: 71 / 0 / 5; passed, passed

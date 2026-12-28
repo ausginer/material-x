@@ -1,0 +1,28 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { isOpen, markup, open, render } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+for (const kind of ['dialog', 'none', 'popover', 'show'] as const) {
+it('R ' + kind, async () => {
+  const parts = await render(markup() + '<dialog id="d"><button id="ok">OK</button></dialog><div id="p" popover="manual">p</div>');
+  const d = document.querySelector('dialog')!; const p = document.querySelector<HTMLElement>('#p')!;
+  parts.items[0]!.addEventListener('click', () => { if (kind === 'dialog') d.showModal(); if (kind === 'popover') p.showPopover(); if (kind === 'show') d.show(); });
+  const log: unknown[] = [];
+  parts.popover.addEventListener('beforetoggle', (e) => { queueMicrotask(() => { log.push([(e as ToggleEvent).newState, parts.close.getAnimations().map((a) => (a as CSSTransition).transitionProperty + ':' + a.playState)]); }); });
+  await open(parts);
+  await clickCentre(parts.buttons[0]!);
+  const read = () => ({ layer: parts.layer.matches(':popover-open'), an: parts.close.getAnimations().map((a) => (a as CSSTransition).transitionProperty + ':' + a.playState + ':' + String(a.currentTime)), op: getComputedStyle(parts.close).opacity, fab: getComputedStyle(parts.fab).filter, it: parts.buttons.map((b) => getComputedStyle(b).opacity), fan: parts.fab.getAnimations().map((a) => a.playState + String(a.currentTime)) });
+  await wait(100); const t100 = read();
+  await wait(1000); const t1100 = read();
+  await wait(2000); const t3100 = read();
+  d.close(); p.hidePopover(); await wait(700); const closed = read();
+  await open(parts); const re = isOpen(parts);
+  parts.close.click(); await wait(900);
+  out('R ' + kind, { log, t100, t1100, t3100, closed, re, end: read() });
+}, 30000);
+}

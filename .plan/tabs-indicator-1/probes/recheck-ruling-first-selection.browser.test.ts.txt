@@ -1,0 +1,26 @@
+import { expect, it } from 'vitest';
+import { nextPaint } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The architect's probe for recheck-1 of #1228: a drawn container without a
+// selected tab, whose page selects the first and then the third. It fails on
+// purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+
+it('reads the start of the next motion', async () => {
+  const { items } = await createTabs({ kind: KIND, labels: ['Fl', 'Trips and more', 'Explore', 'M'], width: 800 });
+  await nextPaint();
+  await new Promise((resolve) => { setTimeout(resolve); });
+  select(items, items[0]!);
+  const first = indicatorOf(items[0]!).getBoundingClientRect().left;
+  select(items, items[2]!);
+  const target = indicatorOf(items[2]!);
+  const motion = items[2]!.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === target);
+  let reading = 'no motion';
+  if (motion) {
+    motion.pause();
+    motion.currentTime = 0;
+    reading = Math.abs(target.getBoundingClientRect().left - first) < 1 ? 'starts at first' : 'starts elsewhere';
+  }
+  expect.fail('READING #%N% ' + KIND + ' | none selected, the first and then the third in one task | ' + reading + ' ENDR');
+});

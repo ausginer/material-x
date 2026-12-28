@@ -27,6 +27,8 @@ const DISABLEABLE = COMPONENTS.filter(
   ([tag]) =>
     ![
       'mx-link-fab',
+      'mx-fab-menu',
+      'mx-fab-menu-item',
       'mx-navigation-item',
       'mx-search-bar',
       'mx-button-card',
