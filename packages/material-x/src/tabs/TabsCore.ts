@@ -82,9 +82,16 @@ export function useTabsBehavior(
     }
   };
 
-  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () =>
-    shown?.selected ? items.actionsOf(shown).getBox() : undefined,
-  );
+  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () => {
+    // `shown` stays the former item when the page deselects it, and another
+    // item can be selected by then. While two are, `shown` is the one that the
+    // page selected last.
+    const target = shown?.selected
+      ? shown
+      : items.get().find((item) => item.selected);
+
+    return target && items.actionsOf(target).getBox();
+  });
 
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {

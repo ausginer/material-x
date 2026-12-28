@@ -279,6 +279,8 @@ describe.each(['tabs', 'link-tabs'] as const)(
 
     it('should stay where it is when the page appends a selected hidden tab and shows it in the same task', async () => {
       const { tabs, bar, items } = await createBar(0);
+      // Until a frame has drawn the bar, it still takes its first position.
+      await nextFrame();
       const added = createTab(kind, 'Added');
       added.toggleAttribute('selected', true);
       added.hidden = true;
@@ -287,8 +289,22 @@ describe.each(['tabs', 'link-tabs'] as const)(
       tabs.append(added);
       added.hidden = false;
       await nextFrame();
+      await resizeObserved();
 
       expect(bar.scrollLeft).toBe(0);
+    });
+
+    it('should bring a tab into view that the page selects before it deselects the former one', async () => {
+      const { tabs, items } = await createBar(0);
+      // Until a frame has drawn the bar, it still takes its first position.
+      await nextFrame();
+
+      items[15]!.toggleAttribute('selected', true);
+      items[0]!.toggleAttribute('selected', false);
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, items[15]!)).toEqual([0, 0]);
     });
 
     it('should bring a tab into view that the page selects again', async () => {
@@ -388,6 +404,26 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await resizeObserved();
 
       expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
+    });
+
+    it('should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append', async () => {
+      const { tabs, items } = await createBar({
+        layout: undefined,
+        selected: 0,
+      });
+      await nextFrame();
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+      tabs.append(added);
+      await nextFrame();
+      items[0]!.toggleAttribute('selected', false);
+      await nextFrame();
+
+      tabs.setAttribute('layout', 'scrollable');
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, added)).toEqual([0, 0]);
     });
 
     it("should show the whole selected tab at once where the page's part bar scrolls smoothly", async () => {
