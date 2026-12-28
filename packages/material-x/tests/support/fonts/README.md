@@ -44,7 +44,7 @@ The glyphs `edit`, `menu` and `menu_open` of the shared subset's family and axes
 
 ## `date-picker-icons.ttf`
 
-The glyphs `arrow_drop_down`, `calendar_today`, `chevron_left`, `chevron_right` and `edit` of the shared subset's family and axes, under the same license. Retrieved on 2026-12-26 as above, with `icon_names=arrow_drop_down,calendar_today,chevron_left,chevron_right,edit`. Only `tests/date-picker/modal-date-picker.visual.browser.test.ts` loads it, as the family `Date Picker Icons`, for the icons that the dialog draws itself. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
+The glyphs `arrow_drop_down`, `calendar_today`, `chevron_left`, `chevron_right` and `edit` of the shared subset's family and axes, under the same license. Retrieved on 2026-12-26 as above, with `icon_names=arrow_drop_down,calendar_today,chevron_left,chevron_right,edit`. `tests/date-picker/modal-date-picker.visual.browser.test.ts` and `tests/axe.browser.test.ts` load it, as the family `Date Picker Icons`, for the icons that the dialog draws itself. Without it, axe reports in `axe.browser` that the names of the dialog's icon buttons don't contain the icons' names, as it does for the split button's. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
 
 ## Missing glyphs
 

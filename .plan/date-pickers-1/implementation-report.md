@@ -59,6 +59,17 @@ Brotli, by the package's size rows, with `main` at `58ebc6642` merged: `date-pic
 - **By a script with pictures, in Chromium:** each story, and the documentation page.
 - **Visual rows:** 22, seen here as pictures and then deleted. Their baselines are CI's to record.
 
+## The repair of the axe rows
+
+`verify` at `aee73fc10` (run 52013804975) failed the row _open, with the text field_ of `tests/axe.browser.test.ts`: `label-content-name-mismatch` at the switch button, whose name is _Show the calendar_. **The name is right, and the row was wrong in two ways.** Nothing under `src` changes, and no exception is listed.
+
+- **The font.** The page's test font has none of the dialog's icons, so each icon renders its own name, such as `calendar_today`, as text, and axe compares that text with the button's name. It is the split button's artifact from the [axe plan](../axe-checks-1/axe-checks-plan.md#readings). The date picker's rows now use `date-picker-icons.ttf`, which the visual rows already use.
+- **The time of the reading.** The row read one frame after `showModal()`, when the dialog can still have `opacity: 0`, and axe leaves out what has no opacity. So the rows could pass without reading the dialog. Each row that changes its fixture, in every component, now ends the motion first, with `settleAnimations`. No other component's row reports anything new.
+
+In Chromium, the whole file passes, 170 rows. With the wait and without the font, all four of the picker's rows fail. With both, another icon or a plain text in the switch button fails the row. The [readings](checks/axe-rows.txt) are saved.
+
+The 22 images of #1179 don't change: no source, style, font file or visual row does.
+
 ## Not checked
 
 - A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
