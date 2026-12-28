@@ -129,3 +129,40 @@ After the merge:
 **The scan of `repo:RD-247`** has the two findings of step 4, and neither is a defect.
 
 **Not run:** the whole suites, the site's rows, the Storybook build, Safari and a screen reader.
+
+## Step 6
+
+By the plan's [sixth step](fab-menu-plan.md#the-sixth-step). **Status: implemented,** with `main` merged at `994d493ea`, which has #1200, #1175 and #1180. The code is at `39111a538`.
+
+**The merge** had one conflict, in `CONTRIBUTING.md`'s list of changes, and both sides' rows stay. #1204 isn't on `main`, so the sentence on the button family, the list items and the switch stays too.
+
+**The keys at an item's `click`** (`RD-196` property 7.2): `useItemClickFocus` cancels each `keydown`, `keypress` and `keyup` at the FAB but `Escape`'s, from the `click` that moves the focus there until its two tasks have run. FM-T24 has 7 rows.
+
+**An item of a page's own element** (property 15): the item's own sheet has its press and the default for its place in the order, and the two `::slotted()` rules of the FAB menu are gone. The press is on the item's host, so a page's `pointer-events` on an item still applies. FM-T23 has 4 rows. **One effect to know:** an element in the default slot that isn't an item takes no press any more, because only the `::slotted()` rule gave it one. The slot is for items alone.
+
+**The rows of [#1176](https://github.com/ausginer/material-x/issues/1176):**
+
+- **The spec file** compares the close button's focused state layer and pressed elevation with its set, in each color. Both parts now have the same states, so the table no longer lists them.
+- **The elevation while the pointer arrives and the press follows** (FM-T10): the row waits until the press has lowered the level, and holds only the motions that the release starts. The level then rises with the size, in the three engines.
+- **The state layer by the keyboard** (FM-T21): the row reaches the button by `Tab`, because Firefox doesn't match `:focus-visible` there after a script's `focus()` that follows the mouse. No frame is outside the hovered and the focused opacity, and once the layer has the focused one, it keeps it.
+
+**The other items:** the link to the menu's page has `kind="Selection/Menu"`. The comment that the third feature proof noted now says where WebKit starts the new motion.
+
+[`step-6-witnesses.txt`](checks/step-6-witnesses.txt) has each witness.
+
+### Size
+
+Brotli bytes, with `main` merged at `994d493ea`: `fab-menu/fab-menu` 7792, where it was 7705, `fab-menu/fab-menu-item` 3941, where it was 3933, and `complete` 62154, where it was 61709. The three have `main`'s changes too, and I didn't measure the step's part alone.
+
+### Checks
+
+After the merge, one engine at a time:
+
+- **Chromium:** `tests/fab`, `tests/fab-menu`, `tests/menu`, `tests/forced-colors` and every file directly in `tests/`, the sweeps and `forwarded-children` among them: 2691 pass and 13 are skipped.
+- **Firefox and WebKit:** `tests/fab`, `tests/fab-menu`, `tests/forced-colors`, `forwarded-children`, `axe`, `reduced-motion`, `private-properties` and `first-paint`: 1157 pass and 208 are skipped in Firefox, and 970 pass and 395 are skipped in WebKit.
+- **The site's rows:** 1133 of 1135 pass. The two others, on the time to draw a text and on the search field, ran out of time on a loaded machine. Their two files, run again alone, pass.
+- Format, lint and typecheck pass on the changed files.
+
+**The scan of `repo:RD-247`** has the two findings of step 4, and neither is a defect.
+
+**Not run:** the whole suites, the Storybook build, `docs-smoke`, Safari and a screen reader. The visual rows run on GitHub alone.
