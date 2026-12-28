@@ -1,0 +1,34 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import { userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt } from './fab-menu.fixtures.ts';
+const FORM = '__FORM__';
+const r = (v: number) => Math.round(v * 100) / 100;
+const out = (id: string, v: unknown) => console.log('PROBE ' + FORM + ' ' + server.browser + ' ' + id + ' ' + JSON.stringify(v));
+const drawn = (e: Element, z: number) => { const b = e.getBoundingClientRect(); return [r(b.width / z), r(b.height / z), r(parseFloat(getComputedStyle(e).borderTopLeftRadius))].join('/'); };
+const ends = (e: Element) => { const b = e.getBoundingClientRect(); return [r(b.right), r(b.top)].join('/'); };
+for (const z of [0.75, 1, 1.5, 2]) for (const size of ['regular', 'medium', 'large']) it('rest', async () => {
+  const p = await render('<div style="zoom:' + z + '">' + markup('size="' + size + '" style="' + CORNER + '"') + '<mx-fab size="' + size + '" aria-label="a"><mx-icon slot="icon">add</mx-icon></mx-fab></div>');
+  const closed = drawn(p.fab, z), at = ends(p.fab);
+  await open(p);
+  out('rest zoom ' + z + ' ' + size, { fab: drawn(document.querySelector('div > mx-fab')!.shadowRoot!.querySelector('button')!, z), closed, open: drawn(p.fab, z), cornerStays: at === ends(p.fab) });
+});
+for (const z of [1, 1.5]) for (const size of ['medium', 'large']) for (const level of [false, true]) it('motion', async () => {
+  const p = await render('<div style="zoom:' + z + '">' + markup('size="' + size + '" style="' + CORNER + '"') + '</div>');
+  const times = [0, 20, 60, 100, 160, 240, 320];
+  const read = () => times.map((t) => { stopAt(p, t); return drawn(p.fab, z); });
+  const act = async () => { if (level) (p.menu as HTMLElement).style.setProperty('--md-fab-level', String(Number((p.menu as HTMLElement).style.getPropertyValue('--md-fab-level') || 3) + 1)); p.fab.click(); getComputedStyle(p.fab).width; };
+  await act(); const opening = read(); await settle(p); const openW = drawn(p.fab, z);
+  await act(); const closing = read(); 
+  stopAt(p, 100); const before = drawn(p.fab, z); p.fab.click(); getComputedStyle(p.fab).width; stopAt(p, 0); const reopened = drawn(p.fab, z);
+  out('motion zoom ' + z + ' ' + size + (level ? ' level moves' : ''), { opening, open: openW, closing, before, reopened });
+});
+for (const how of ['showModal', 'show'] as const) for (const first of [false, true]) it('dialog', async () => {
+  const p = await render(markup() + '<dialog id="d"><button id="ok">OK</button></dialog>');
+  const d = document.querySelector('dialog')!; await open(p); p.items[0]!.focus();
+  const deep = () => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a?.localName; };
+  if (first) p.menu.focus(); d[how](); await new Promise((q) => setTimeout(q, 700)); const o = isOpen(p); d.close(); await nextFrame(); await nextFrame();
+  out('dialog by a script, ' + how + (first ? ', after focus() on the FAB menu' : ''), { open: o, focusAfterClose: deep() + (document.activeElement === p.menu ? ' of the FAB menu' : '') });
+});

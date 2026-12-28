@@ -1,0 +1,88 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame, settleAnimations } from '../browser.ts';
+import { TAB, SHIFT_TAB } from '../focus-indicator.ts';
+import { CORNER, markup, open, partsOf, readFrames, render, resume, settle, setWindow, SIX_LABELS, stopAt, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const out: string[] = [];
+const log = (...a: unknown[]) => { out.push(a.join(' ')); };
+const save = () => commands.writeFile('__probe__/out-' + server.browser + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+const ONE = ':host(:not(:state(open))) .glyph { rotate: none; opacity: 1; }';
+const TWO = '.layer:popover-open > .popover { bottom: anchor(bottom); } .close { inset-block-start: calc(100% - var(--_fab-container-height)); } .items { padding-block-end: calc(var(--_fab-container-height) + var(--_close-button-between-space)); scroll-padding-block-end: calc(var(--_fab-container-height) + var(--_close-button-between-space)); }';
+
+async function make(size: string, extra = '', change = true): Promise<FABMenuParts> {
+  const x = await render(markup('size="' + size + '" ' + extra + ' style="' + CORNER + '"', SIX_LABELS));
+  if (change) {
+    const sheet = new CSSStyleSheet(); sheet.replaceSync(ONE + TWO); x.menu.shadowRoot!.adoptedStyleSheets.push(sheet);
+    // Runs after the FAB menu's own listener, which has shown the popover.
+    x.menu.shadowRoot!.querySelector('.fab')!.addEventListener('click', () => { x.list.scrollTop = x.list.scrollHeight; });
+  }
+  return x;
+}
+const pos = (x: FABMenuParts) => { const l = x.list.getBoundingClientRect(), f = x.fab.getBoundingClientRect(), c = x.close.getBoundingClientRect(), last = x.buttons.at(-1)!.getBoundingClientRect(); return 'scroll ' + r1(x.list.scrollTop) + '/' + (x.list.scrollHeight - x.list.clientHeight) + ' area-FAB bottom ' + r1(l.bottom - f.bottom) + ' close-FAB top ' + r1(c.top - f.top) + ' right ' + r1(c.right - f.right) + ' last to close ' + r1(c.top - last.bottom); };
+/** The focused item, and how far it is clear of the close button and of the area's top. */
+const clear = (x: FABMenuParts) => { const i = x.items.findIndex((e) => e.matches(':focus-within') || e === document.activeElement); if (i < 0) return 'none'; const b = x.buttons[i]!.getBoundingClientRect(), c = x.close.getBoundingClientRect(), l = x.list.getBoundingClientRect(); return 'item' + (i + 1) + ' above close ' + r1(c.top - b.bottom) + ' below area top ' + r1(b.top - l.top); };
+
+it('A placement and start, B Tab', { timeout: 60000 }, async () => {
+  await setWindow(300, 260);
+  for (const change of [false, true]) for (const size of ['regular', 'medium', 'large']) {
+    const x = await make(size, '', change); log('## A', change ? 'changed' : 'now', size); await open(x); log(' opened', pos(x));
+    const seq: string[] = [];
+    for (let n = 0; n < 6; n++) { await userEvent.keyboard(TAB); await nextFrame(); seq.push(clear(x)); }
+    log(' B tab', seq.join(' | '));
+    const back: string[] = [];
+    for (let n = 0; n < 5; n++) { await userEvent.keyboard(SHIFT_TAB); await nextFrame(); back.push(clear(x)); }
+    log(' B shift-tab', back.join(' | '));
+    x.list.scrollTop = 0; await nextFrame(); await userEvent.keyboard('{Escape}'); await settle(x); await wait(100);
+    await open(x); log(' opened again after scroll to 0', pos(x));
+    x.list.scrollTop = 0; await nextFrame(); await userEvent.keyboard('{Escape}'); await settle(x); await wait(100);
+    x.fab.focus(); await userEvent.keyboard('{Enter}'); await settle(x); log(' opened again by Enter', pos(x));
+    await save();
+  }
+});
+it('C Tab during the opening', { timeout: 60000 }, async () => {
+  await setWindow(300, 260);
+  for (const size of ['regular', 'large']) for (const delay of [0, 60, 120, 200, 300]) {
+    const x = await make(size); x.fab.focus(); await userEvent.keyboard('{Enter}'); if (delay) await wait(delay);
+    await userEvent.keyboard(TAB); const at = clear(x); await wait(900); log('## C', size, 'Tab after', delay, 'at', at, '| rest', clear(x)); await save();
+  }
+});
+it('C2 Tab at a held time', { timeout: 60000 }, async () => {
+  await setWindow(300, 260);
+  for (const time of [0, 100, 200, 300]) {
+    const x = await make('large'); x.fab.focus(); x.fab.click(); stopAt(x, time); await userEvent.keyboard(TAB); const at = clear(x); resume(x); await settleAnimations(x.menu); await wait(700); log('## C2 large held at', time, 'at', at, '| rest', clear(x), pos(x)); await save();
+  }
+});
+it('D closing frames', { timeout: 60000 }, async () => {
+  for (const change of [false, true]) for (const [size, extra] of [['regular', ''], ['medium', ''], ['large', ''], ['large', 'tonal']] as const) {
+    const x = await make(size, extra, change); await open(x); x.close.click();
+    const glyph = x.close.querySelector('.glyph')!;
+    const f = readFrames(x, () => { const g = getComputedStyle(glyph), c = getComputedStyle(x.close); return { g: Number(g.opacity), r: g.rotate, c: Number(c.opacity), i: getComputedStyle(x.fab).filter }; });
+    const drawn = f.map(({ g, c, i }) => Math.max(g * c, i === 'opacity(0)' ? 0 : 1 - c));
+    log('## D', change ? 'changed' : 'now', size, extra, 'frames', f.length, 'min icon ink', Math.min(...drawn).toFixed(2), 'glyph opacity min', Math.min(...f.map((v) => v.g)).toFixed(2), 'rotations', [...new Set(f.map((v) => v.r))].length, 'fade starts at frame', f.findIndex((v) => v.c < 1)); await save();
+  }
+});
+it('E opening during closing', { timeout: 60000 }, async () => {
+  await setWindow(300, 260);
+  for (const target of [80, 200, 330]) {
+    const x = await make('large'); await open(x); x.list.scrollTop = 0; await nextFrame(); const glyph = x.close.querySelector('.glyph')!;
+    const read = () => 'close ' + Number(getComputedStyle(x.close).opacity).toFixed(2) + ' glyph ' + Number(getComputedStyle(glyph).opacity).toFixed(2) + ' ' + getComputedStyle(glyph).rotate + ' items ' + x.buttons.map((b) => Number(getComputedStyle(b).opacity).toFixed(2)).join(',') + ' scroll ' + r1(x.list.scrollTop);
+    x.close.click(); await wait(target); const before = read(); x.fab.click(); const after = read(); await nextFrame(); const next = read(); await wait(900);
+    log('## E at', target, '\n  before', before, '\n  after ', after, '\n  next  ', next, '\n  rest  ', read(), pos(x)); await save();
+  }
+});
+it('W witnesses', { timeout: 60000 }, async () => {
+  await setWindow(300, 260);
+  const PAD = '.items { scroll-padding-block-end: calc(var(--_close-button-container-height) + var(--_close-button-between-space)) !important; }';
+  const NOPAD = '.items { scroll-padding-block-end: 0 !important; }';
+  for (const size of ['regular', 'large']) for (const [name, css, hook] of [['changed', '', true], ['close-height scroll padding', PAD, true], ['no hook', '', false], ['no hook, no padding', NOPAD, false]] as const) {
+    const x = await make(size); const s = new CSSStyleSheet(); s.replaceSync(css); x.menu.shadowRoot!.adoptedStyleSheets.push(s);
+    const stop = (e: Event) => e.stopImmediatePropagation(); if (!hook) window.addEventListener('focusin', stop, true);
+    await open(x); const seq: string[] = [];
+    for (let n = 0; n < 6; n++) { await userEvent.keyboard(TAB); await nextFrame(); seq.push(clear(x)); }
+    window.removeEventListener('focusin', stop, true); log(size, name, '|', seq.join(' | ')); await save();
+  }
+});

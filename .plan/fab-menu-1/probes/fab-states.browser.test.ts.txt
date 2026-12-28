@@ -1,0 +1,24 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/card/button-card.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import '../src/icon/icon.ts';
+import { centreOf } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const I = '<mx-icon slot="icon">add</mx-icon>';
+const CASES: Record<string, string> = Object.fromEntries([...['tertiary', 'primary', 'secondary'].flatMap((c) => ['', ' tonal'].flatMap((t) => ['', ' extended="open"'].map((x) => ['mx-fab ' + c + t + x, '<mx-fab data-x color="' + c + '"' + t + x + '>' + I + 'Go</mx-fab>']))), ['mx-link-fab', '<mx-link-fab data-x href="#">' + I + 'Go</mx-link-fab>'], ['mx-fab in a toolbar', '<mx-floating-toolbar aria-label="t"><mx-fab data-x slot="fab">' + I + 'Go</mx-fab></mx-floating-toolbar>'], ['mx-button', '<mx-button data-x>Go</mx-button>'], ['mx-button elevated', '<mx-button data-x color="elevated">Go</mx-button>'], ['mx-button-card', '<mx-button-card data-x>Go</mx-button-card>'], ['mx-button-card elevated', '<mx-button-card data-x color="elevated">Go</mx-button-card>'], ['mx-button-card variant', '<mx-button-card data-x variant="elevated">Go</mx-button-card>'], ['mx-assist-chip', '<mx-assist-chip data-x>Go</mx-assist-chip>'], ['mx-assist-chip elevated', '<mx-assist-chip data-x elevated>Go</mx-assist-chip>']]);
+it('states', async () => {
+  for (const [name, html] of Object.entries(CASES)) {
+    await commands.pointerMove(0, 0, 1); document.body.innerHTML = '<div style="padding:40px">' + html + '</div>'; await wait(60);
+    const h = document.querySelector('[data-x]')!; const b = h.shadowRoot!.querySelector<HTMLElement>('.host')!; const rp = b.querySelector('.ripple') ?? h.shadowRoot!.querySelector('.ripple')!;
+    const read = () => { const l = getComputedStyle(rp, '::before'); return 'level ' + Number(Number(getComputedStyle(b).getPropertyValue('--_level')).toFixed(2)) + ', layer ' + l.opacity; };
+    const r: Record<string, string> = { rest: read() }; await userEvent.keyboard(TAB); await wait(500); r['focused'] = read() + (b.matches(':focus-visible') ? '' : ' (no focus-visible)'); (document.activeElement as HTMLElement)?.blur();
+    await commands.pointerMove(...centreOf(b), 1); await wait(500); r['hovered'] = read(); await commands.pointerPress(...centreOf(b)); await wait(500); r['pressed'] = read(); await commands.pointerRelease(); await wait(30); out(name, r);
+  }
+}, 60000);

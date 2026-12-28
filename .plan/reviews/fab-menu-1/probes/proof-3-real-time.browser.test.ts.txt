@@ -1,0 +1,31 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+const at0 = (p: FABMenuParts) => { const b = p.fab.getBoundingClientRect(); const m = p.menu.getBoundingClientRect(); return [b.width, r(Math.max(Math.abs(b.right - m.right), Math.abs(b.top - m.top)))] as const; };
+for (const z of [1, 1.5]) for (const size of ['large', 'medium'] as const) for (const first of ['opening', 'closing'] as const) for (const cut of [0, 50, 90]) for (let k = 0; k < 3; k += 1) it(['T', z, size, first, cut, k].join(' '), async () => {
+  const p = await render('<div style="zoom:' + z + '">' + markup('size="' + size + '" style="' + CORNER + '"') + '</div>');
+  if (first === 'closing') await open(p);
+  await wait(300);
+  const f: string[] = []; let off = 0; let gap = 0; let last = 0;
+  const t0 = performance.now(); p.fab.click(); let around: number[] = [];
+  if (cut) setTimeout(() => { const a = at0(p)[0] / z; p.fab.click(); around = [r(a), r(at0(p)[0] / z), Math.round(performance.now() - t0)]; f.push('|'); }, cut);
+  while (performance.now() - t0 < 600) { await nextFrame(); const t = performance.now() - t0; gap = Math.max(gap, last ? t - last : 0); last = t; const [w, o] = at0(p); off = Math.max(off, o); f.push(Math.round(t) + ':' + r(w / z)); }
+  const g = f.filter((v, i) => v === '|' || i === 0 || v.split(':')[1] !== f[i - 1]!.split(':')[1]);
+  out(['T', z, size, first, cut].join(' '), { around, off, gap: Math.round(gap), f: g.join(' ') });
+});

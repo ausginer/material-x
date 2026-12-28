@@ -10,13 +10,16 @@ import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
   nextFrame,
+  nextPaint,
   resolveComputed,
   setReducedMotion,
   settleAnimations,
+  slotChanged,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import {
   barOf,
+  createTab,
   createTabs,
   implOf,
   indicatorOf,
@@ -71,6 +74,24 @@ async function readOutOfPlace(
   } while (performance.now() < end);
 
   return outOfPlace;
+}
+
+/**
+ * Resolves in the frame after the first one that draws the indicator of `item`,
+ * from the call on. WebKit can draw a tab that joined without its sheet in its
+ * first frame, and so without an indicator.
+ */
+async function indicatorDrawn(item: HTMLElement): Promise<void> {
+  await new Promise<void>((resolve) => {
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry!.contentRect.width > 0) {
+        observer.disconnect();
+        resolve();
+      }
+    });
+    observer.observe(indicatorOf(item));
+  });
+  await nextFrame();
 }
 
 /** Resolves when the indicator's next motion starts. */
@@ -179,6 +200,185 @@ describe('mx-tabs indicator motion', () => {
       0,
     );
   });
+
+  describe.each(['tabs', 'link-tabs'] as const)(
+    'mx-%s whose page adds a tab',
+    (kind) => {
+      type Change = (fixture: Fixture) => Promise<void> | void;
+
+      /** Four tabs, whose first is selected, and one that isn't in the page. */
+      type Fixture = TabsFixture & Readonly<{ added: HTMLElement }>;
+
+      async function createFixture(isAddedSelected: boolean): Promise<Fixture> {
+        const added = createTab(kind, 'Added');
+        added.toggleAttribute('selected', isAddedSelected);
+
+        return {
+          ...(await createTabs({ kind, selected: 0, width: 800 })),
+          added,
+        };
+      }
+
+      const deselectThenAppend = ({ tabs, items, added }: Fixture): void => {
+        items[0]!.toggleAttribute('selected', false);
+        tabs.append(added);
+      };
+
+      const deselectThenAppendLater: Change = async ({
+        tabs,
+        items,
+        added,
+      }) => {
+        items[0]!.toggleAttribute('selected', false);
+        await nextPaint();
+        tabs.append(added);
+      };
+
+      const appendThenDeselect: Change = async ({ tabs, items, added }) => {
+        tabs.append(added);
+        await nextFrame();
+        items[0]!.toggleAttribute('selected', false);
+      };
+
+      /**
+       * Selects the tab at `next`, and reads where its motion starts and where
+       * the indicators of the first and the added tab were before it.
+       */
+      function readStart({ items, added }: Fixture, next: number) {
+        const first = indicatorOf(items[0]!).getBoundingClientRect().left;
+        const addedLeft = indicatorOf(added).getBoundingClientRect().left;
+
+        select([...items, added], items[next]!);
+        holdMotion(items[next]!, 0);
+
+        return {
+          first,
+          addedLeft,
+          start: indicatorOf(items[next]!).getBoundingClientRect().left,
+        };
+      }
+
+      it.each<readonly [name: string, change: Change, next: number]>([
+        ['selects a third tab', deselectThenAppend, 2],
+        [
+          'deselects the first tab a frame later and selects a third',
+          appendThenDeselect,
+          2,
+        ],
+        [
+          'deselects the first tab two frames before the append and selects a third',
+          deselectThenAppendLater,
+          2,
+        ],
+        ['selects the first tab again', deselectThenAppend, 0],
+      ])(
+        'should move the indicator from the appended, selected tab when the page %s',
+        async (_, change, next) => {
+          const fixture = await createFixture(true);
+          await change(fixture);
+          await indicatorDrawn(fixture.added);
+
+          const { addedLeft, start } = readStart(fixture, next);
+
+          expect(start).toBeCloseTo(addedLeft, 0);
+        },
+      );
+
+      it.each<readonly [name: string, change: Change]>([
+        [
+          'deselects the first tab, appends a selected one and selects a third in one task',
+          deselectThenAppend,
+        ],
+        [
+          'appends a selected tab, deselects the first and selects a third in one task',
+          ({ tabs, items, added }) => {
+            tabs.append(added);
+            items[0]!.toggleAttribute('selected', false);
+          },
+        ],
+        [
+          'deselects the first tab, inserts a selected one before the others and selects a third in one task',
+          ({ tabs, items, added }) => {
+            items[0]!.toggleAttribute('selected', false);
+            tabs.prepend(added);
+          },
+        ],
+        [
+          'deselects the first tab and appends a selected one, and selects a third before a frame is drawn',
+          async (fixture) => {
+            // The fixture is ready in a frame's callback. That frame would draw
+            // a tab that is added there, so the page adds it in a later task.
+            await new Promise((resolve) => {
+              setTimeout(resolve);
+            });
+            deselectThenAppend(fixture);
+            // The container has read the added tab, and the next frame's callbacks
+            // run before the frame is drawn.
+            await slotChanged();
+            await nextFrame();
+          },
+        ],
+      ])(
+        'should move the indicator from the first tab when the page %s',
+        async (_, change) => {
+          const fixture = await createFixture(true);
+          // Only a change that waits is awaited: the others are one task.
+          const changed = change(fixture);
+
+          if (changed) {
+            await changed;
+          }
+
+          const { first, start } = readStart(fixture, 2);
+
+          expect(start).toBeCloseTo(first, 0);
+        },
+      );
+
+      it('should move the indicator from a selected tab that the page inserts before the others', async () => {
+        const fixture = await createFixture(true);
+        fixture.items[0]!.toggleAttribute('selected', false);
+        fixture.tabs.prepend(fixture.added);
+        await indicatorDrawn(fixture.added);
+
+        const { addedLeft, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(addedLeft, 0);
+      });
+
+      it('should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it', async () => {
+        const fixture = await createFixture(true);
+        fixture.items[0]!.remove();
+        fixture.tabs.append(fixture.added);
+        await indicatorDrawn(fixture.added);
+
+        const { addedLeft, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(addedLeft, 0);
+      });
+
+      it('should move the indicator from the first tab when the appended, selected tab is hidden', async () => {
+        const fixture = await createFixture(true);
+        fixture.added.hidden = true;
+        deselectThenAppend(fixture);
+        await nextPaint();
+
+        const { first, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(first, 0);
+      });
+
+      it('should move the indicator from the first tab when the appended tab is unselected', async () => {
+        const fixture = await createFixture(false);
+        deselectThenAppend(fixture);
+        await indicatorDrawn(fixture.added);
+
+        const { first, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(first, 0);
+      });
+    },
+  );
 
   it('should start no motion when the page hides and shows the selected tab', async () => {
     const { items } = await createTabs({ selected: 0, width: 800 });

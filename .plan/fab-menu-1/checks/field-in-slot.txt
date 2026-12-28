@@ -1,0 +1,63 @@
+A field in the default slot of mx-fab-menu, and an item's click: readings by the architect, 2026-12-28
+
+At 0b6c8e11f, in Playwright's Chromium, Firefox and WebKit. The probe is probes/field-in-slot.browser.test.ts.txt.
+The field stands before the items and has the focus. "press": a press on an item whose mousedown the page cancels.
+"key": the field's keydown listener calls the item's click() at Enter. "canceled": a listener on the item cancels
+the click. "closes": nothing does. "dialog": the listener opens a modal dialog, which Escape closes afterwards.
+"at the click" is where the item's own listener finds the focus.
+
+=== As the unit is
+
+chromium
+  READ press, canceled: before input#field, at the click mx-fab#, after mx-fab-menu-item#b, open true
+  READ press, closes: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ press, dialog: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, canceled: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, closes: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, dialog: before input#field, at the click mx-fab#, after mx-fab#, open false
+firefox
+  READ press, canceled: before input#field, at the click mx-fab#, after mx-fab-menu-item#b, open true
+  READ press, closes: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ press, dialog: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, canceled: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, closes: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, dialog: before input#field, at the click mx-fab#, after mx-fab#, open false
+webkit
+  READ press, canceled: before input#field, at the click mx-fab#, after mx-fab-menu-item#b, open true
+  READ press, closes: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ press, dialog: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, canceled: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, closes: before input#field, at the click mx-fab#, after mx-fab#, open false
+  READ key, dialog: before input#field, at the click mx-fab#, after mx-fab#, open false
+
+In "key, canceled" the canceled click doesn't keep the FAB menu open. The likely cause, which wasn't tested by a
+change: the FAB has the focus before the browser acts on the Enter, so the key presses the FAB.
+
+=== With probes/field-in-slot.patch.txt, which acts only when an item or the list itself has the focus
+
+chromium
+  READ press, canceled: before input#field, at the click input#field, after input#field, open true
+  READ press, closes: before input#field, at the click input#field, after mx-fab#, open false
+  READ press, dialog: before input#field, at the click input#field, after body#, open false
+  READ key, canceled: before input#field, at the click input#field, after input#field, open true
+  READ key, closes: before input#field, at the click input#field, after mx-fab#, open false
+  READ key, dialog: before input#field, at the click input#field, after body#, open false
+firefox
+  READ press, canceled: before input#field, at the click input#field, after input#field, open true
+  READ press, closes: before input#field, at the click input#field, after mx-fab#, open false
+  READ press, dialog: before input#field, at the click input#field, after body#, open false
+  READ key, canceled: before input#field, at the click input#field, after input#field, open true
+  READ key, closes: before input#field, at the click input#field, after mx-fab#, open false
+  READ key, dialog: before input#field, at the click input#field, after body#, open false
+webkit
+  READ press, canceled: before input#field, at the click input#field, after input#field, open true
+  READ press, closes: before input#field, at the click input#field, after mx-fab#, open false
+  READ press, dialog: before input#field, at the click input#field, after body#, open false
+  READ key, canceled: before input#field, at the click input#field, after input#field, open true
+  READ key, closes: before input#field, at the click input#field, after mx-fab#, open false
+  READ key, dialog: before input#field, at the click input#field, after body#, open false
+
+A field in the slot keeps its focus at a canceled click, and loses it to <body> after a dialog.
+
+Not read: Safari, where a press on an item is said to leave the focus on the list. No engine here shows that, so
+nothing here tests the half of the patch that is for it.

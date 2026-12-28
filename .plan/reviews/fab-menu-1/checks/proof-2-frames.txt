@@ -1,0 +1,13 @@
+Held frames in Chromium and Firefox, 2026-12-28: 9bd77541d against fab-menu.ts, main.styles.css and tokens.ts of 4d485035f.
+Each of regular, medium and large, solid and tonal, opening and closing, with a pointer that rests, arrives with the press or leaves
+after it, at 12 times from 0 to 400ms. A frame is time/width/height/corner/elevation/hash of a screenshot.
+
+The head against itself, two runs: 864 frames, none differs.
+The head against 4d485035f: 864 frames, none differs in a value, and 6 in the screenshot. Head first:
+  chromium medium - closing rest 84/69.22/69.22/23.59/8.00/6cbded83 84/69.22/69.22/23.59/8.00/9b633163
+  chromium medium - closing arrive 84/69.22/69.22/23.59/7.93/a452a0b9 84/69.22/69.22/23.59/7.93/55fe9463
+  chromium medium - closing leave 84/69.22/69.22/23.59/6.07/2e1f1e8e 84/69.22/69.22/23.59/6.07/177a57d5
+  chromium medium tonal closing rest 84/69.22/69.22/23.59/8.00/32772fd2 84/69.22/69.22/23.59/8.00/1e9c56dd
+  chromium medium tonal closing arrive 84/69.22/69.22/23.59/7.93/1db32fea 84/69.22/69.22/23.59/7.93/4e8ede78
+  chromium medium tonal closing leave 84/69.22/69.22/23.59/6.07/5c8e68fe 84/69.22/69.22/23.59/6.07/1ab317ba
+The first of the six (medium, closing, 84ms), pixel by pixel in a picture of its own: 6 pixels differ, by at most 2 of 255.

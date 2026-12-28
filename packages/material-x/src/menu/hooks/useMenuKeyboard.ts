@@ -6,7 +6,7 @@ import { isCharacter, menuItemLabels } from '../utils.ts';
 
 /**
  * Handles the menu's keys: they move focus between the items that `getItems`
- * returns, activate the focused one, and close the menu on Tab.
+ * returns, and activate the focused one.
  *
  * @param slot - The menu's slot, which is its scroll container.
  */
@@ -20,29 +20,6 @@ export function useMenuKeyboard(
   );
 
   host.addEventListener('keydown', (event) => {
-    // Tab pressed in the menu closes it when, once the key's task has ended,
-    // no element of the menu's flat tree has focus and nobody cancelled the
-    // key (RD-188). That task holds the browser's move of focus and every
-    // listener's move in it, wherever the listener is, and a microtask would
-    // run before the browser's move. The menu reads its own `:focus-within`
-    // and not the focus events that reached it, because their order depends
-    // on where the page's listeners are. No other move of focus closes the
-    // menu: the popover's light dismiss closes it on a press outside, and
-    // spares the button that names it, whose `click` would open a closed
-    // menu again. Before the check of the modifiers, because Safari moves
-    // focus with Alt+Tab.
-    if (event.key === 'Tab') {
-      setTimeout(() => {
-        if (
-          !event.defaultPrevented &&
-          !host.matches(':focus-within') &&
-          host.matches(':popover-open')
-        ) {
-          host.hidePopover();
-        }
-      });
-    }
-
     if (event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }

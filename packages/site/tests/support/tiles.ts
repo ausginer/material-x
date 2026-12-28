@@ -24,14 +24,16 @@ export function readTiles(
     const status = byClass(tile, 'tile-status')[0]!;
     const [code] = byTag(status, 'code');
     const tag = code ? plainText(code) : null;
+    const name = byClass(tile, 'tile-name')[0]!;
 
     return {
-      name: plainText(byClass(tile, 'tile-name')[0]!),
+      name: plainText(name),
       status: plainText(status)
         .slice(0, tag ? -tag.length : undefined)
         .trim(),
       tag,
-      glyph: attribute(byClass(tile, 'glyph')[0]!, 'data-status'),
+      // The preview comes first, and its elements can have a `glyph` too.
+      glyph: attribute(byClass(name, 'glyph')[0]!, 'data-status'),
       href: attribute(tile, 'href'),
       preview: byClass(tile, 'tile-preview')[0]!,
     };

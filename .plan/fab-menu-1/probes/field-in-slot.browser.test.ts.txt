@@ -1,0 +1,55 @@
+import { afterAll, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { clickCentre } from '../browser.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, open, render } from './fab-menu.fixtures.ts';
+
+const HTML = `<mx-fab-menu aria-label="Actions" style="${CORNER}"><mx-icon slot="icon">add</mx-icon><input id="field"><mx-fab-menu-item id="a">A</mx-fab-menu-item><mx-fab-menu-item id="b">B</mx-fab-menu-item></mx-fab-menu><dialog><button>In</button></dialog>`;
+
+const name = () => {
+  const element = deepActiveElement();
+  const root = element?.getRootNode();
+  return root instanceof ShadowRoot ? `${root.host.localName}#${root.host.id}` : `${element?.localName}#${element?.id}`;
+};
+
+const readings: string[] = [];
+
+type Act = 'press' | 'key';
+type End = 'canceled' | 'closes' | 'dialog';
+
+for (const act of ['press', 'key'] as Act[]) {
+  for (const end of ['canceled', 'closes', 'dialog'] as End[]) {
+    it(`${act}, ${end}`, async () => {
+      const parts = await render(HTML);
+      const field = document.querySelector<HTMLInputElement>('#field')!;
+      const dialog = document.querySelector('dialog')!;
+      const item = parts.items[1]!;
+      let atClick = '';
+      item.addEventListener('mousedown', (event) => event.preventDefault());
+      field.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') item.click();
+      });
+      item.addEventListener('click', (event) => {
+        atClick = name();
+        if (end === 'canceled') event.preventDefault();
+        if (end === 'dialog') dialog.showModal();
+      });
+      await open(parts);
+      field.focus();
+      const before = name();
+      if (act === 'press') await clickCentre(parts.buttons[1]!);
+      else await userEvent.keyboard('{Enter}');
+      await frameAndTask();
+      await frameAndTask();
+      if (end === 'dialog') {
+        await userEvent.keyboard('{Escape}');
+        await frameAndTask();
+      }
+      readings.push(`READ ${act}, ${end}: before ${before}, at the click ${atClick}, after ${name()}, open ${isOpen(parts)}`);
+    });
+  }
+}
+
+afterAll(() => {
+  throw new Error(`\n${readings.join('\n')}`);
+});

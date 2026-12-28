@@ -28,7 +28,7 @@ import {
   type Entry,
   type Reading,
 } from '../../src/roadmap/roadmap.ts';
-import { readComponents } from '../../src/spec/copy.ts';
+import { readCopy } from '../../src/spec/copy.ts';
 import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -39,12 +39,12 @@ import {
 } from '../support/snapshot.ts';
 import {
   attribute,
+  COPY,
   type Element,
   find,
   findAll,
   hasClass,
   PAGES,
-  readCopyPage,
   textOf,
 } from '../support/spec.ts';
 
@@ -71,15 +71,27 @@ async function readRoadmapPage(dist: string): Promise<Document5> {
   return parse(await readFile(resolve(dist, 'roadmap/index.html'), 'utf8'));
 }
 
-const [built, fixture, entries, reading, fixtureEntries, components] =
-  await Promise.all([
-    readRoadmapPage(DIST),
-    readRoadmapPage(FIXTURE_DIST),
-    readEntries(SITE),
-    readReading(SITE),
-    readEntries(FIXTURE),
-    readCopyPage('components').then(readComponents),
-  ]);
+const [
+  built,
+  fixture,
+  entries,
+  reading,
+  fixtureEntries,
+  fixtureReading,
+  specCopy,
+] = await Promise.all([
+  readRoadmapPage(DIST),
+  readRoadmapPage(FIXTURE_DIST),
+  readEntries(SITE),
+  readReading(SITE),
+  readEntries(FIXTURE),
+  readReading(FIXTURE),
+  // The run's directory is the repository's root or the site's.
+  readCopy(COPY),
+]);
+
+/** The addresses of the spec copy's pages. */
+const copy = new Set(PAGES.map(({ address }) => address));
 
 const text = (node: Element) => textOf(node).replaceAll(/\s+/gu, ' ').trim();
 
@@ -232,7 +244,6 @@ describe("RM3: the reading's date", () => {
 });
 
 describe('RM4: the build refuses a mismatch', () => {
-  const copy = new Set(PAGES.map(({ address }) => address));
   const one: Entry = { issue: 1, title: 'One', summary: 'One.' };
   const readingOf = (...issues: number[]): Reading => ({
     date: '2025-03-04',
@@ -327,7 +338,9 @@ function readMap(document: Document5) {
 }
 
 describe("RM5: the components' status", () => {
-  it("should draw each of the 37 components in its category's row, by title, with the categories in order", () => {
+  const fixtureRoadmap = joinRoadmap(fixtureEntries, fixtureReading, copy);
+
+  it("should draw each of the copy's 37 components in its category's row, by title, with the categories in order", () => {
     const { rows } = readMap(built);
 
     expect(rows.flatMap(({ glyphs }) => glyphs)).toHaveLength(37);
@@ -338,23 +351,43 @@ describe("RM5: the components' status", () => {
       ]),
     ).toEqual(CATEGORIES);
     expect(
-      components.filter(({ held }) => !held).map(({ title }) => title),
+      specCopy.components.filter(({ held }) => !held).map(({ title }) => title),
     ).toEqual(['Segmented buttons', 'Navigation drawer']);
   });
 
-  it('should give the fixture components the statuses of their entries', () => {
-    const glyphs = readMap(fixture).rows.flatMap(({ glyphs: list }) => list);
+  // The mapping is the row's own, so a unit that gives a component elements
+  // changes none of these statuses.
+  it("should give a component with elements available, and the others their entries' statuses", () => {
+    const states = readStatuses(
+      specCopy,
+      fixtureRoadmap,
+      new Set(['mx-button']),
+      { 'components/buttons': ['mx-button'] },
+    );
 
     expect(
-      glyphs.filter((glyph) =>
-        /^(?:Buttons|Date pickers|FAB menu|Time pickers):/u.test(glyph),
+      Object.fromEntries(
+        states.map(({ address, status }) => [address, status]),
       ),
-    ).toEqual([
-      'Buttons: available',
-      'FAB menu: planned',
-      'Date pickers: in progress',
-      'Time pickers: not started',
-    ]);
+    ).toMatchObject({
+      'components/buttons': 'available',
+      'components/time-pickers': 'in-progress',
+      'components/fab-menu': 'planned',
+      'components/date-pickers': 'not-started',
+    });
+  });
+
+  it("should draw each component of the fixture's page with the status that the site's mapping gives it", async () => {
+    const states = readStatuses(
+      specCopy,
+      fixtureRoadmap,
+      await readDeclaredElements(MANIFEST),
+    );
+
+    expect(states).toHaveLength(37);
+    expect(readMap(fixture).rows.flatMap(({ glyphs }) => glyphs)).toEqual(
+      states.map(({ title, status }) => `${title}: ${STATUS_LABELS[status]}`),
+    );
   });
 
   it('should count the available components over 37, and those in progress', () => {
@@ -369,8 +402,6 @@ describe("RM5: the components' status", () => {
         String(count('in progress')),
       ]);
     }
-
-    expect(readMap(fixture).inProgress).toBe('1');
   });
 });
 

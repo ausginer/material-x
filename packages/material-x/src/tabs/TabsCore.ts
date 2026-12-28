@@ -82,15 +82,40 @@ export function useTabsBehavior(
     }
   };
 
-  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () => {
-    // `shown` stays the former item when the page deselects it, and another
-    // item can be selected by then. While two are, `shown` is the one that the
-    // page selected last.
-    const target = shown?.selected
-      ? shown
-      : items.get().find((item) => item.selected);
+  // `shown` stays the former item when the page deselects it, and another item
+  // can be selected by then. While two are, `shown` is the one that the page
+  // selected last.
+  const getSelected = () =>
+    shown?.selected ? shown : items.get().find((item) => item.selected);
 
-    return target && items.actionsOf(target).getBox();
+  // An item that joined selected becomes `shown` once a frame draws its
+  // indicator, because until then the visitor sees the line at `shown`. The
+  // callback runs after a frame's layout and before the frame is drawn.
+  const observer = new ResizeObserver(() => {
+    const item = getSelected();
+
+    // A hidden item has no box, and WebKit can draw an item without its sheet
+    // in the first frame after it joined. The first report can come without a
+    // box, and another comes once there is one.
+    if (item && items.actionsOf(item).getIndicatorBox().width > 0) {
+      observer.disconnect();
+      shown = item;
+    }
+  });
+
+  // Runs after each change of the items or of their selection.
+  const observeSelected = () => {
+    const item = getSelected();
+
+    if (item && item !== shown) {
+      items.actionsOf(item).observeIndicator(observer);
+    }
+  };
+
+  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () => {
+    const item = getSelected();
+
+    return item && items.actionsOf(item).getBox();
   });
 
   const change = (item: TabItem) => {
@@ -107,6 +132,7 @@ export function useTabsBehavior(
     }
 
     look(item);
+    observeSelected();
     updateTabStop();
     update?.(items.get());
   };
@@ -125,6 +151,7 @@ export function useTabsBehavior(
           shown = current.find((item) => item.selected);
         }
 
+        observeSelected();
         start();
         updateTabStop();
         update?.(current);

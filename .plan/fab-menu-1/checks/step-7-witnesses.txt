@@ -1,0 +1,14 @@
+Step 7's witnesses, 2026-12-28, for the rows that FM-T24 gained, at the rows' commit e60d863df. Each change was made alone
+in useItemClickFocus.ts and restored, one after the other. Each ran the whole of tests/fab-menu/fab-menu.browser.test.ts,
+203 rows, in Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time. The rows that fail are the same in
+the three engines, and no other row of the file fails.
+
+Change                                                      Rows that fail
+The time never ends: no hasBorrowedFocus = false            4: Enter and Space at the FAB after the tasks of a canceled
+                                                            click, and after those of a click that closed the FAB menu
+The time ends in the first of the two tasks                 1: Enter between the two tasks of a canceled click
+No listener for keyup                                       1: the release of a held Space whose keydown a listener of
+                                                            the page stops and turns into an item's canceled click
+No listener for keydown                                     1: Tab before the tasks of a canceled click
+
+Without a change, the 203 rows pass in each engine.

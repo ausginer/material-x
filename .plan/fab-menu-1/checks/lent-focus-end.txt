@@ -1,0 +1,237 @@
+mx-fab-menu against proof-6, proof-7 and proof-8 of #1189's second recheck: readings by the architect, 2026-12-28, for
+repo:RD-196 property 7.2
+
+In Playwright's Chromium (C), Firefox (F) and WebKit (W) on Linux, one engine at a time, with items that the page writes in
+the FAB menu. The probe is probes/lent-focus-end.browser.test.ts.txt, with probes/click-keys-config.ts.txt.
+  head  e3aeb3884
+  none  head without the call of useItemClickFocus in fab-menu.ts, so without the move of focus
+
+"item" and "fab" count the clicks, and "fabKeys" the keydown events at the FAB. "held" is a press, 15 repeats 33 ms apart
+after 500 ms, and a release. "twice" are two presses 300 ms apart. "busy" is the time in ms that the item's listener takes.
+
+proof-6: H1, H2. It is there, when a listener cancels the click and removes the item, hides it or makes it inert.
+proof-7: H3. It isn't there: the FAB is no field, and no key acts at it.
+proof-8: H4. A page that calls focus() on the FAB menu in a canceled click, itself or in a task of 0 ms, finds the focus on the item afterwards. In C and F
+         it is there without the move of focus too, because focus() on the host leaves it in the item (property 2). In W
+         the FAB would keep it.
+H5: after a dialog, the FAB has the focus in each case, also when the item is gone.
+
+# head
+H1 the item stays, click canceled, Enter held, busy 0
+  CFW: {item:16,fab:0,fabKeys:0,open:true,focus:item0}
+H1 the item stays, click canceled, Enter held, busy 50
+  CFW: {item:9,fab:0,fabKeys:7,open:true,focus:item0}
+H1 the item stays, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H1 the item stays, click canceled, Enter twice, busy 0
+  CFW: {item:2,fab:0,fabKeys:0,open:true,focus:item0}
+H1 the item stays, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H1 the item is removed, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is removed, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is removed, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is removed, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:1,fabKeys:1,open:false,focus:fab}
+H1 the item is removed, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is hidden, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is hidden, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is hidden, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is hidden, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:1,fabKeys:1,open:false,focus:fab}
+H1 the item is hidden, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is inert, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is inert, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is inert, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is inert, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:1,fabKeys:1,open:false,focus:fab}
+H1 the item is inert, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is removed in a task, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is removed in a task, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:15,fabKeys:15,open:false,focus:fab}
+H1 the item is removed in a task, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is removed in a task, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:1,fabKeys:1,open:false,focus:fab}
+H1 the item is removed in a task, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H1 the item is removed after 100 ms, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed after 100 ms, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed after 100 ms, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed after 100 ms, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed after 100 ms, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H2 the item stays, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:item0},then:{item:2,fab:0,fabKeys:0,open:true,focus:item0}}
+H2 the item is removed, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:fab},then:{item:1,fab:1,fabKeys:1,open:false,focus:fab}}
+H2 the item is hidden, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:fab},then:{item:1,fab:1,fabKeys:1,open:false,focus:fab}}
+H2 the item is inert, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:fab},then:{item:1,fab:1,fabKeys:1,open:false,focus:fab}}
+H2 the item is removed in a task, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:fab},then:{item:1,fab:1,fabKeys:1,open:false,focus:fab}}
+H2 the item is removed after 100 ms, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:body},then:{item:1,fab:0,fabKeys:0,open:true,focus:body}}
+H3 a keydown listener clicks the item at Backspace
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H3 a keydown listener clicks the item at Delete
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H3 a keydown listener clicks the item at ArrowLeft
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H3 a keydown listener clicks the item at a
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H4 the page focuses the FAB menu itself, click canceled, by Enter
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H4 the page focuses the FAB menu itself, click plain, by Enter
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H4 the page focuses the FAB menu itself, click canceled, by press
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H4 the page focuses the FAB menu itself, click plain, by press
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H4 the page focuses the FAB menu in a task, click canceled, by Enter
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H4 the page focuses the FAB menu in a task, click plain, by Enter
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H4 the page focuses the FAB menu in a task, click canceled, by press
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+H4 the page focuses the FAB menu in a task, click plain, by press
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H4 the page focuses the FAB menu in a task after 20 ms, click canceled, by Enter
+  CF: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+  W: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H4 the page focuses the FAB menu in a task after 20 ms, click plain, by Enter
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H4 the page focuses the FAB menu in a task after 20 ms, click canceled, by press
+  CF: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+  W: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H4 the page focuses the FAB menu in a task after 20 ms, click plain, by press
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item stays, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item stays, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is removed, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is removed, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is hidden, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is hidden, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is inert, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is inert, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is removed in a task, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is removed in a task, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is removed after 100 ms, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+H5 a dialog, and the item is removed after 100 ms, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:fab}
+
+# none, where it differs from head
+H1 the item stays, click canceled, Enter held, busy 50
+  CFW: {item:16,fab:0,fabKeys:0,open:true,focus:item0}
+H1 the item is removed, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is hidden, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is hidden, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is hidden, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is hidden, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is hidden, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is inert, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is inert, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is inert, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is inert, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is inert, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed in a task, click canceled, Enter held, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed in a task, click canceled, Enter held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed in a task, click canceled, Space held, busy 50
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed in a task, click canceled, Enter twice, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H1 the item is removed in a task, click canceled, Enter once, busy 0
+  CFW: {item:1,fab:0,fabKeys:0,open:true,focus:body}
+H2 the item is removed, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:body},then:{item:1,fab:0,fabKeys:0,open:true,focus:body}}
+H2 the item is hidden, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:body},then:{item:1,fab:0,fabKeys:0,open:true,focus:body}}
+H2 the item is inert, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:body},then:{item:1,fab:0,fabKeys:0,open:true,focus:body}}
+H2 the item is removed in a task, click canceled, by a press, then Enter
+  CFW: {after:{item:1,fab:0,fabKeys:0,open:true,focus:body},then:{item:1,fab:0,fabKeys:0,open:true,focus:body}}
+H4 the page focuses the FAB menu itself, click canceled, by Enter
+  CF: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+  W: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H4 the page focuses the FAB menu itself, click canceled, by press
+  CF: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+  W: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H4 the page focuses the FAB menu in a task, click canceled, by Enter
+  CF: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+  W: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H4 the page focuses the FAB menu in a task, click canceled, by press
+  CF: {item:1,fab:0,fabKeys:0,open:true,focus:item0}
+  W: {item:1,fab:0,fabKeys:0,open:true,focus:fab}
+H5 a dialog, and the item stays, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item stays, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is removed, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is removed, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is hidden, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is hidden, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is inert, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is inert, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is removed in a task, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is removed in a task, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is removed after 100 ms, click canceled
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}
+H5 a dialog, and the item is removed after 100 ms, click plain
+  CFW: {item:1,fab:0,fabKeys:0,open:false,focus:body}

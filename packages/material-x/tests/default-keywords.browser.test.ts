@@ -12,6 +12,7 @@ import '../src/dialog/dialog.ts';
 import '../src/divider/divider.ts';
 import '../src/fab/fab.ts';
 import '../src/fab/link-fab.ts';
+import '../src/fab-menu/fab-menu.ts';
 import '../src/icon/icon.ts';
 import '../src/menu/menu-item.ts';
 import '../src/menu/menu.ts';
@@ -138,6 +139,32 @@ function readFABColor(element: HTMLElement): unknown {
     readStyle(part(element, '.host'), ['background-color']),
     readStyle(element.querySelector('mx-icon')!, ['color']),
   ];
+}
+
+/**
+ * What a FAB menu's `size` and `color` change: the FAB's box and colors, closed
+ * and open, and the colors of an item.
+ */
+async function readFABMenu(element: HTMLElement): Promise<unknown> {
+  const fab = part(part(element, '.fab'), '.host');
+  const colors = ['background-color', 'color'];
+  const closed = [sizeOf(fab), readStyle(fab, colors)];
+  element.focus();
+  await userEvent.keyboard('{Enter}');
+  await settleAnimations(element);
+  const look = [
+    closed,
+    sizeOf(fab),
+    readStyle(fab, colors),
+    readStyle(
+      part(element.querySelector('mx-fab-menu-item')!, '.host'),
+      colors,
+    ),
+  ];
+  await userEvent.keyboard('{Escape}');
+  await settleAnimations(element);
+
+  return look;
 }
 
 const FAB_CONTENT = '<mx-icon slot="icon">add</mx-icon>';
@@ -389,6 +416,21 @@ const CASES: readonly Case[] = [
       return await Promise.resolve(readFABColor(element));
     },
   },
+  ...(
+    [
+      ['size', 'regular'],
+      ['color', 'tertiary'],
+    ] as const
+  ).map(([attr, keyword]): Case => ({
+    elements: ['mx-fab-menu'],
+    attr,
+    keyword,
+    reads:
+      "the FAB's box and colors, closed and open, and the colors of an item",
+    attributes: { 'aria-label': 'Actions' },
+    content: `${FAB_CONTENT}<mx-fab-menu-item>Edit</mx-fab-menu-item>`,
+    read: readFABMenu,
+  })),
   {
     elements: ['mx-fab', 'mx-link-fab'],
     attr: 'extended',

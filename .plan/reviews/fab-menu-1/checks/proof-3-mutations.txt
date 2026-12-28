@@ -1,0 +1,86 @@
+Mutations of the third feature proof, 2026-12-28, on 9c8ee1d3c. Each was made alone in the source, run in each engine and restored.
+The numbers are failing rows of the rows run.
+
+registeredLengths chromium 0/8      firefox 8/8       webkit 0/8        the sheet and the runtime module of 9bd77541d
+noMoveOpening     chromium 2/2      firefox 2/2       webkit 2/2        no transition of the button while open
+noMoveClosing     chromium 2/2      firefox 2/2       webkit 2/2        no transition of the button while closing
+startsAtEnd2      chromium 2/2      firefox 2/2       webkit 2/2        the button's motion is finished at the press, so the next one starts from its end
+noZ               chromium 2/2      firefox 2/2       webkit 2/2        no z-index of the button
+originRTL         chromium 1/2      firefox 1/2       webkit 1/2        no transform-origin for right to left
+originLTR         chromium 1/2      firefox 1/2       webkit 1/2        transform-origin: bottom left for both
+posVisibility     chromium 1/1      firefox 0/1       webkit 1/1        no position-visibility
+noButtonMove      chromium 41/246   firefox 42/246    webkit 41/246     no transition of the number
+paddingMoves      chromium 0/8      firefox 0/8       webkit 8/8        transitions of padding and border-radius in place of the number
+cornerJumps       chromium 6/82     firefox 6/82      webkit 6/82       border-radius: the close button's, without the number
+heightStays       chromium 2/189    firefox 2/189     webkit 2/189      the height is the closed FAB's, without the number
+noInitial         chromium 1/2      firefox 1/2       webkit 1/2        no --_fab-menu-button-open: initial on the host
+effectsSpring     chromium 2/2      firefox 2/2       webkit 2/2        the number moves on the effects spring
+
+registeredLengths, paddingMoves and posVisibility fail in the engines that have the fault alone.
+noButtonMove fails one row more in Firefox, "should move the elevation when the pointer leaves the open button": 5 of 5 runs with the mutation, 0 of 10
+without it. The other 41 rows are the same in each engine.
+
+Rows that fail, in Chromium unless a line names an engine:
+registeredLengths (firefox)
+    mx-fab-menu under a CSS zoom > should have the closed button as large and as round as an mx-fab with size="regular"
+    mx-fab-menu under a CSS zoom > should have the closed button as large and as round as an mx-fab with size="medium"
+    mx-fab-menu under a CSS zoom > should have the closed button as large and as round as an mx-fab with size="large"
+    mx-fab-menu under a CSS zoom > should have the open button at the zoomed size of the close button, with its corner in place, with size="regular"
+    mx-fab-menu under a CSS zoom > should have the open button at the zoomed size of the close button, with its corner in place, with size="medium"
+    mx-fab-menu under a CSS zoom > should have the open button at the zoomed size of the close button, with its corner in place, with size="large"
+    mx-fab-menu under a CSS zoom > should have a size between the two during the opening of a large one
+    mx-fab-menu under a CSS zoom > should have a size between the two during the closing of a large one
+noMoveOpening (chromium)
+    mx-fab-menu during closing > should open again from the size that the button has during its closing
+    mx-fab-menu during closing > should close from the size that the button has during its opening
+noMoveClosing (chromium)
+    mx-fab-menu during closing > should open again from the size that the button has during its closing
+    mx-fab-menu during closing > should close from the size that the button has during its opening
+startsAtEnd2 (chromium)
+    mx-fab-menu during closing > should open again from the size that the button has during its closing
+    mx-fab-menu during closing > should close from the size that the button has during its opening
+noZ (chromium)
+    mx-fab-menu scrolling with size="regular" > should have the button above an item that is behind it, and take its press
+    mx-fab-menu scrolling with size="large" > should have the button above an item that is behind it, and take its press
+originRTL (chromium)
+    mx-fab-menu motion > should grow each item from the FAB's trailing edge in rtl
+originLTR (chromium)
+    mx-fab-menu motion > should grow each item from the FAB's trailing edge in ltr
+posVisibility (chromium)
+    mx-fab-menu layering > should stay drawn when a box of the page scrolls the FAB's place out of its view
+noButtonMove (chromium)
+    #183 reduced motion > property 1: the computed durations > should take no time for mx-fab-menu, opening’s motion, and keep its colour’s
+    #183 reduced motion > property 1: the computed durations > should take no time for mx-fab-menu, closing’s motion, and keep its colour’s
+    mx-fab-menu under a CSS zoom > should have a size between the two during the opening of a large one
+    mx-fab-menu under a CSS zoom > should have a size between the two during the closing of a large one
+    mx-fab-menu motion > with size="large" > should move the button between its two sizes with its corner at the FAB's, and fade the items, by opening by a press on the button
+    mx-fab-menu motion > with size="large" tonal > should move the button between its two sizes with its corner at the FAB's, and fade the items, by opening by a press on the button
+    mx-fab-menu motion > with size="large" > should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by a press on the button
+    mx-fab-menu motion > with size="large" > should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by Escape
+    and 33 more
+paddingMoves (webkit)
+    mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press
+cornerJumps (chromium)
+    mx-fab-menu under a CSS zoom > should have the closed button as large and as round as an mx-fab with size="regular"
+    mx-fab-menu under a CSS zoom > should have the closed button as large and as round as an mx-fab with size="medium"
+    mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press
+heightStays (chromium)
+    mx-fab-menu under a CSS zoom > should have the open button at the zoomed size of the close button, with its corner in place, with size="medium"
+    mx-fab-menu under a CSS zoom > should have the open button at the zoomed size of the close button, with its corner in place, with size="large"
+noInitial (chromium)
+    private custom properties (#217) > should declare on the host of mx-fab-menu every private custom property that its stylesheets read, unconditionally
+effectsSpring (chromium)
+    mx-fab-menu motion contract > should open on the springs of its motion
+    mx-fab-menu motion contract > should close on the same springs
+
+The unmutated rows of reviewer-3 in Firefox, 12 runs at a load of 17 to 23 on 12 processors: 12 pass.

@@ -1,0 +1,63 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+const FAB = (size: string) => '<mx-fab size="' + size + '" aria-label="a"><mx-icon slot="icon">add</mx-icon></mx-fab>';
+const twin = (size: string) => { const f = document.querySelector('mx-fab[aria-label=a]')!.shadowRoot!.querySelector('button')!; const b = f.getBoundingClientRect(); return [b.width, b.height, parseFloat(getComputedStyle(f).borderTopLeftRadius)]; };
+const page = (where: string, z: number, size: string, dir: string) => {
+  const m = (s: string) => markup('size="' + size + '" style="' + (dir === 'rtl' ? 'position: fixed; left: 16px; bottom: 16px;' : CORNER) + s + '"');
+  if (where === 'ancestor') return '<div dir="' + dir + '" style="zoom:' + z + '">' + m('') + FAB(size) + '</div>';
+  if (where === 'host') return '<div dir="' + dir + '">' + m('zoom:' + z) + '<div style="zoom:' + z + '">' + FAB(size) + '</div></div>';
+  return '<div dir="' + dir + '" style="zoom:' + Math.sqrt(z) + '"><div style="zoom:' + Math.sqrt(z) + '">' + m('') + FAB(size) + '</div></div>';
+};
+for (const where of ['ancestor', 'host', 'nested']) for (const z of [0.75, 1, 1.1, 1.5, 2]) for (const size of SIZES) for (const dir of ['ltr', 'rtl']) it(['rest', where, z, size, dir].join(' '), async () => {
+  const p = await render(page(where, z, size, dir));
+  const t = twin(size); const closed = read(p, z, dir === 'rtl');
+  await open(p); const opened = read(p, z, dir === 'rtl');
+  await clickCentre(p.fab); await settle(p); const again = read(p, z, dir === 'rtl');
+  out(['rest', where, z, size, dir].join(' '), { twin: t.map((v, i) => r(i < 2 ? v / z : v)).join('/'), closed: flat(closed), open: flat(opened), again: flat(again), off: Math.max(closed.off, opened.off, again.off) });
+});
+it('rest html', async () => {
+  onTestFinished(() => { document.documentElement.style.zoom = ''; });
+  for (const z of [0.75, 1.5, 2]) { document.documentElement.style.zoom = String(z); const p = await render(markup('size="large" style="' + CORNER + '"')); const a = read(p, z); await open(p); out('html ' + z, { closed: flat(a), open: flat(read(p, z)) }); }
+});
+for (const z of [0.75, 1, 1.5, 2]) for (const size of SIZES) for (const level of [false, true]) for (const dir of ['ltr', 'rtl']) it(['held', z, size, level, dir].join(' '), async () => {
+  const p = await render(page('ancestor', z, size, dir));
+  const go = () => { if (level) p.menu.style.setProperty('--md-fab-level', String(Number(p.menu.style.getPropertyValue('--md-fab-level') || 3) + 1)); p.fab.click(); getComputedStyle(p.fab).width; };
+  const frames = () => [0, 17, 50, 84, 117, 150, 200, 300].map((t) => { stopAt(p, t); return read(p, z, dir === 'rtl'); });
+  go(); const o = frames(); await settle(p); go(); const c = frames(); await settle(p);
+  out(['held', z, size, level ? 'level' : 'still', dir].join(' '), { o: o.map(flat).join(' '), c: c.map(flat).join(' '), off: Math.max(...[...o, ...c].map((f) => f.off)), miss: Math.max(...[...o, ...c].map((f) => miss(f, size))) });
+});
+for (const z of [0.75, 1, 1.5, 2]) for (const size of SIZES) for (const first of ['opening', 'closing']) for (const at of [0.2, 0.7]) it(['cut', z, size, first, at].join(' '), async () => {
+  const p = await render(page('ancestor', z, size, 'ltr'));
+  if (first === 'closing') await open(p);
+  const s = read(p, z).n; const fr: R[] = [];
+  p.fab.click();
+  while (Math.abs(read(p, z).n - s) < at) { await nextFrame(); fr.push(read(p, z)); }
+  const before = read(p, z); p.fab.click(); const right = read(p, z); fr.push(right);
+  for (let i = 0; i < 40; i += 1) { await nextFrame(); fr.push(read(p, z)); }
+  await settle(p); const end = read(p, z);
+  const steps = fr.slice(1).map((f, i) => Math.abs(f.n - fr[i]!.n));
+  out(['cut', z, size, first, at].join(' '), { before: r(before.n), right: r(right.n), maxStep: r(Math.max(...steps)), miss: Math.max(...fr.map((f) => miss(f, size))), off: Math.max(...fr.map((f) => f.off)), over: [r(Math.min(...fr.map((f) => f.n))), r(Math.max(...fr.map((f) => f.n)))], end: flat(end), endOpen: isOpen(p) });
+});
+it('zoom changes', async () => {
+  const p = await render(page('ancestor', 1, 'large', 'ltr')); const d = document.querySelector<HTMLElement>('body > div')!;
+  await open(p); d.style.zoom = '1.5'; await nextFrame(); const o = read(p, 1.5); await clickCentre(p.fab); await settle(p); const c = read(p, 1.5); d.style.zoom = '0.75'; await nextFrame(); const c2 = read(p, 0.75);
+  p.fab.click(); await nextFrame(); await nextFrame(); d.style.zoom = '2'; await nextFrame(); const m = read(p, 2); await settle(p);
+  out('zoom changes', { open: flat(o), closed: flat(c), closed075: flat(c2), midMiss: miss(m, 'large'), open2: flat(read(p, 2)), off: Math.max(o.off, c.off, c2.off, m.off) });
+});

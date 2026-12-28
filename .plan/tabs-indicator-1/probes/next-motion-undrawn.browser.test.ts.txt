@@ -1,0 +1,65 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTab, createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The architect's probe for proof-1 of #1228: where the next motion starts when
+// the page selects a tab that no frame has drawn as the selected one, and then
+// another. It fails on purpose: the error's message has the readings.
+const ROUNDS = 6;
+type Kind = 'tabs' | 'link-tabs';
+
+function start(all: HTMLElement[], item: HTMLElement, places: Record<string, HTMLElement>, first: DOMRect): string {
+  const boxes = Object.entries(places).map(([name, each]) => [name, indicatorOf(each).getBoundingClientRect()] as const);
+  const empty = boxes.filter(([, box]) => box.width === 0).map(([name]) => name);
+  select(all, item);
+  const motion = item.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+  const note = empty.length ? ' (no box: ' + empty.join() + ')' : '';
+  if (!motion) return 'no motion' + note;
+  motion.pause();
+  motion.currentTime = 0;
+  const from = indicatorOf(item).getBoundingClientRect();
+  const hit = [['seen place', first] as const, ...boxes].filter(([, box]) => Math.abs(box.left - from.left) < 1 && Math.abs(box.width - from.width) < 1);
+  return (hit.length ? 'starts at ' + hit.map(([name]) => name).join('+') : 'starts elsewhere') + note;
+}
+
+async function fixture(kind: Kind) {
+  document.body.replaceChildren();
+  const added = createTab(kind, 'Added, wider');
+  added.toggleAttribute('selected', true);
+  const { tabs, items } = await createTabs({ kind, labels: ['Fl', 'Trips and more', 'Explore', 'M'], selected: 0, width: 800 });
+  return { tabs, items: [...items], added, off: () => items[0]!.toggleAttribute('selected', false) };
+}
+
+const WAITS = {
+  'same task': () => undefined,
+  microtask: () => Promise.resolve().then(() => undefined),
+  frame: () => nextFrame(),
+} as const;
+
+it('reads the start of the next motion', async () => {
+  const out: Record<string, number> = {};
+  const add = (key: string) => { out[key] = (out[key] ?? 0) + 1; };
+  for (let round = 0; round < ROUNDS; round++) {
+    for (const kind of ['tabs', 'link-tabs'] as const) {
+      for (const [when, wait] of Object.entries(WAITS)) {
+        for (const how of ['append', 'prepend'] as const) {
+          const { tabs, items, added, off } = await fixture(kind);
+          off();
+          // An appended tab stands after the panels in the tree only for mx-tabs.
+          if (how === 'append') items[3]!.after(added); else tabs.prepend(added);
+          const w = wait(); if (w) await w;
+          // The former tab's box is read now, in the bar's new layout.
+          const seen = indicatorOf(items[0]!).getBoundingClientRect();
+          add(`${how} a selected tab, ${when}, select third | ${kind} | ` + start([...items, added], items[2]!, { added }, seen));
+        }
+        const { items } = await fixture(kind);
+        const seen = indicatorOf(items[0]!).getBoundingClientRect();
+        select(items, items[1]!);
+        const w = wait(); if (w) await w;
+        const drawnAt = indicatorOf(items[1]!).getBoundingClientRect().left;
+        add(`select second, ${when}, select third | ${kind} | second drawn ${Math.abs(drawnAt - seen.left) < 1 ? 'at first' : 'on its way'}, ` + start(items, items[2]!, {}, seen));
+      }
+    }
+  }
+  throw new Error('PROBE' + Object.entries(out).sort().map(([k, v]) => '\n' + v + ' x ' + k).join('') + '\nEND');
+}, 180_000);

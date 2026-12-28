@@ -1,0 +1,33 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+for (const size of SIZES) for (const color of ['tertiary', 'primary', 'secondary']) for (const tonal of ['', 'tonal']) for (const dir of color === 'tertiary' ? ['ltr', 'rtl'] : ['ltr']) it(['S', size, color, tonal, dir].join(' '), async () => {
+  document.documentElement.dir = dir; onTestFinished(() => { document.documentElement.dir = ''; });
+  await hoverAway();
+  const p = await render('<div id="shot" style="position:fixed;inset:auto 0 0 auto;width:260px;height:340px;background:#fff"></div>' + markup('size="' + size + '" color="' + color + '" ' + tonal + ' style="' + CORNER + '"'));
+  const shot = document.querySelector<HTMLElement>('#shot')!; const o: Record<string, string> = {};
+  const snap = async (n: string) => { await wait(420); await settle(p); for (const e of [p.fab, ...p.buttons]) for (const a of e.querySelector('.ripple')!.getAnimations({ subtree: true })) a.cancel(); await nextFrame(); o[n] = hash((await capture(shot)).data) + ',' + Number(getComputedStyle(p.fab).getPropertyValue('--_level')).toFixed(1) + ',' + getComputedStyle(p.fab.querySelector('.ripple')!, '::before').opacity; };
+  const c = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2] as const; };
+  const round = async (n: string, e: HTMLElement) => { await hoverAway(); await snap(n + ' rest'); await commands.pointerMove(...c(e), 1); await snap(n + ' hover'); await hoverAway(); };
+  await round('closed', p.fab); await userEvent.keyboard(TAB); await snap('closed focus'); (document.activeElement as HTMLElement).blur();
+  await open(p); await round('open', p.fab); await round('item', p.buttons[1]!); await userEvent.keyboard(TAB); await snap('item focus');
+  await userEvent.keyboard('{Shift>}' + TAB + '{/Shift}'); await snap('open focus');
+  out(['S', size, color, tonal || '-', dir].join('_'), o);
+});

@@ -1,0 +1,102 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTab, createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The feature proof's probe. It reads where the next motion starts, in cases
+// beside #1220's. It fails on purpose: the error's message has the readings.
+const ROUNDS = 40;
+type Kind = 'tabs' | 'link-tabs';
+type Case = (kind: Kind) => Promise<string>;
+
+function start(item: HTMLElement, places: Record<string, HTMLElement>): string {
+  const boxes = Object.entries(places).map(([name, each]) => [name, indicatorOf(each).getBoundingClientRect()] as const);
+  const all = [...item.parentElement!.children].filter((e) => /tab$/u.test(e.localName)) as HTMLElement[];
+  select([...new Set([...all, ...Object.values(places)])], item);
+  const motion = item.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+  if (!motion) return 'no motion';
+  motion.pause();
+  motion.currentTime = 0;
+  const from = indicatorOf(item).getBoundingClientRect();
+  const hit = boxes.filter(([, box]) => Math.abs(box.left - from.left) < 0.5 && Math.abs(box.width - from.width) < 0.5);
+  return hit.length > 0 ? 'starts at ' + hit.map(([name]) => name).join('+') : 'starts elsewhere: ' + Math.round(from.left) + 'px';
+}
+
+async function fixture(kind: Kind) {
+  document.body.replaceChildren();
+  const added = createTab(kind, 'Added, wider');
+  added.toggleAttribute('selected', true);
+  const { tabs, items } = await createTabs({ kind, selected: 0, width: 800 });
+  return { tabs, items, added, off: () => items[0]!.toggleAttribute('selected', false) };
+}
+
+const CASES: Record<string, Case> = {
+  'same task: deselect first, append, select third': async (kind) => {
+    const { tabs, items, added, off } = await fixture(kind);
+    off(); tabs.append(added);
+    return start(items[2]!, { first: items[0]!, added });
+  },
+  'same task: append, deselect first, select third': async (kind) => {
+    const { tabs, items, added, off } = await fixture(kind);
+    tabs.append(added); off();
+    return start(items[2]!, { first: items[0]!, added });
+  },
+  'same task: deselect first, prepend, select third': async (kind) => {
+    const { tabs, items, added, off } = await fixture(kind);
+    off(); tabs.prepend(added);
+    return start(items[2]!, { first: items[0]!, added });
+  },
+  'same task: remove first, append, select third': async (kind) => {
+    const { tabs, items, added } = await fixture(kind);
+    items[0]!.remove(); tabs.append(added);
+    return start(items[2]!, { added });
+  },
+  'frame later: deselect first, append, select third': async (kind) => {
+    const { tabs, items, added, off } = await fixture(kind);
+    off(); tabs.append(added); await nextFrame();
+    return start(items[2]!, { first: items[0]!, added });
+  },
+  'frame later: append, deselect first, select third': async (kind) => {
+    const { tabs, items, added, off } = await fixture(kind);
+    tabs.append(added); off(); await nextFrame();
+    return start(items[2]!, { first: items[0]!, added });
+  },
+  'frame later: inserted as HTML by the parser': async (kind) => {
+    const { tabs, items, off } = await fixture(kind);
+    off();
+    items[3]!.insertAdjacentHTML('afterend', '<mx-' + kind.slice(0, -1) + ' selected>Added, wider</mx-' + kind.slice(0, -1) + '>');
+    const added = items[3]!.nextElementSibling as HTMLElement;
+    await nextFrame();
+    return start(items[2]!, { first: items[0]!, added });
+  },
+  'frame later: the selected first tab moves to the end': async (kind) => {
+    const { tabs, items } = await fixture(kind);
+    items[3]!.after(items[0]!); await nextFrame();
+    return start(items[2]!, { first: items[0]!, last: items[3]! });
+  },
+  'frame later: the tabs are passed on by a page element': async (kind) => {
+    const { tabs, items, added, off } = await fixture(kind);
+    const wrapper = document.createElement('div');
+    const inner = document.createElement('mx-' + kind);
+    inner.style.inlineSize = '800px';
+    inner.append(document.createElement('slot'));
+    wrapper.attachShadow({ mode: 'open' }).append(inner);
+    document.body.replaceChildren(wrapper);
+    wrapper.append(...items);
+    await nextFrame(); await nextFrame();
+    off(); wrapper.append(added); await nextFrame();
+    return start(items[2]!, { first: items[0]!, added });
+  },
+};
+
+it('reads the start of the next motion', async () => {
+  const out: Record<string, number> = {};
+  for (let round = 0; round < ROUNDS; round++) {
+    for (const [name, run] of Object.entries(CASES)) {
+      for (const kind of ['tabs', 'link-tabs'] as const) {
+        const reading = name + ' | ' + kind + ' | ' + (await run(kind));
+        out[reading] = (out[reading] ?? 0) + 1;
+      }
+    }
+  }
+  throw new Error('PROBE' + Object.entries(out).sort().map(([k, v]) => '\n' + v + ' x ' + k).join('') + '\nEND');
+}, 180_000);
