@@ -29,7 +29,8 @@ export type RovingEnd = 'first' | 'last';
 export interface RovingTabindexOptions<T extends HTMLElement> {
   /**
    * Returns the component's current item, such as its selected one, or nothing.
-   * It is called with the items each time the tab stop is chosen.
+   * It is called with the items each time the tab stop is chosen, except while
+   * the tab stop goes to an item that has focus and can take it.
    */
   readonly getCurrent?: (items: readonly T[]) => T | null | undefined;
   /**

@@ -527,6 +527,55 @@ describe('mx-chip-set focus after a removal', () => {
     expect([b!.isConnected, focused()]).toEqual([false, pageButton('after')]);
   });
 
+  it.each<{ when: string; answer: (remove: () => void) => void }>([
+    {
+      when: 'before it removes the chip',
+      answer: (remove) => {
+        pageButton('after').focus();
+        remove();
+      },
+    },
+    {
+      when: 'after it sets a 0 ms timeout for the removal',
+      answer: (remove) => {
+        setTimeout(remove, 0);
+        pageButton('after').focus();
+      },
+    },
+  ])(
+    'should leave focus on the element that the page focuses $when',
+    async ({ answer }) => {
+      const set = await createSet(INPUT_CHIPS);
+      const [a] = [...set.children];
+      removeOnRemove(set, answer);
+
+      buttonOf(a!).focus();
+      await userEvent.keyboard('{Delete}');
+      await afterTimeout(20);
+
+      expect([a!.isConnected, focused()]).toEqual([false, pageButton('after')]);
+    },
+  );
+
+  it("should leave focus on the element that the page focuses in the next chip's focus listener", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [a, b] = [...set.children];
+    removeOnRemove(set);
+    b!.addEventListener(
+      'focus',
+      () => {
+        pageButton('after').focus();
+      },
+      { signal: listeners.signal },
+    );
+
+    buttonOf(a!).focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([a!.isConnected, focused()]).toEqual([false, pageButton('after')]);
+  });
+
   it('should leave focus where the platform puts it after the removal of the only chip', async () => {
     const set = await createSet(
       '<mx-input-chip removelabel="Remove A">A</mx-input-chip>',
