@@ -20,6 +20,6 @@ div.t{height:10px;position:absolute}
 #chain{--l:100px;--x:var(--l);width:var(--x)}
 #pad{--l:50px;padding-inline:var(--l)} #unl{--l:100px;width:calc(var(--l)*1)}
 </style><section style="zoom:ZZ"><div class=t id=lit></div><div class=t id=l></div><div class=t id=lp></div><div class=t id=lpc></div><div class=t id=n></div><div class=t id=nx></div><div class=t id=em></div><div class=t id=div></div><div class=t id=at></div><div class=t id=divrem></div><div class=t id=atrem></div><div class=t id=chain></div><div class=t id=pad></div><div class=t id=unl></div><div style="--li:100px"><div class=t id=inh style="width:var(--li)"></div></div></section>`;
-for (const e of ['chromium','firefox','webkit']) { const b = await pw[e].launch(); const p = await b.newPage(); 
+for (const e of ['chromium','firefox','webkit']) { const b = await pw[e].launch(); const p = await b.newPage();
  for (const z of [1,1.5]) { await p.setContent(html.replace('ZZ',z)); console.log(e, b.version(), 'zoom', z, 'the computed value of the registered 100px:', await p.evaluate(() => getComputedStyle(document.querySelector('#l')).getPropertyValue('--l')), JSON.stringify(await p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.t')].map(x=>[x.id,+x.getBoundingClientRect().width.toFixed(2)]))))); }
  await b.close(); }
