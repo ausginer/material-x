@@ -117,7 +117,7 @@ menu.addEventListener('toggle', (event) => {
 
 <Canvas of={Stories.Default} />
 
-The FAB menu holds its own FAB. `size`, `color` and `tonal` are the FAB's, and `color` also gives the close button and the items their colors. `tonal` changes the FAB alone.
+The FAB menu holds its own FAB, which turns into the close button while the FAB menu is open. `size`, `color` and `tonal` are the FAB's, and `color` also gives the items their colors. `tonal` changes the closed FAB alone.
 
 ## Placement
 
@@ -125,24 +125,27 @@ The page places the FAB menu where it would place a FAB, usually at the window's
 
 <Source code={placeSnippet} language="css" />
 
-- **The close button** takes the FAB's place at its top trailing corner, and stays there in each `size`.
-- **The items** are above the close button, each as wide as its content. They never open below it, so leave room above the FAB.
-- **In a window too short for the items,** they scroll behind the close button. Each opening starts at the items next to it.
+- **The FAB** turns into the close button with its top trailing corner in place, in each `size`.
+- **The items** are above the FAB, each as wide as its content, with their trailing edges on the FAB's. They never move to another side of it. So the FAB menu needs room above the FAB, and beside it toward the window's leading edge, and it belongs at the window's trailing edge.
+- **A long label** goes on to more lines, and its item stays 16px from the window's leading edge.
+- **In a window too short for the items,** they scroll behind the FAB. Each opening starts at the items next to it.
 - **The open FAB menu is in the top layer,** so no ancestor clips it, and the page's own content doesn't cover it.
 
 ## Opening and closing
 
-A press on the FAB opens the FAB menu. The close button, `Escape`, a press outside, `Tab` out of the FAB menu and an item's `click` close it. Focus that was in it returns to the FAB.
+A press on the FAB opens the FAB menu, and a second press closes it. `Escape`, a press outside, `Tab` out of the FAB menu and an item's `click` close it too. Focus that was in an item returns to the FAB.
 
 No attribute, property, method or event of the element opens the FAB menu, closes it or reports that it did. The custom state `open` matches while it is open: `mx-fab-menu:state(open)`.
 
-A FAB menu that is removed from the document while it is open is closed when it comes back.
+A FAB menu that is removed from the document while it is open is closed when it comes back. A dialog that opens over an open FAB menu closes it.
 
 ## Activation
 
-Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When the `click` reaches the FAB menu, the FAB menu closes. Cancel the `click` to keep it open. A listener that stops the `click` before it reaches the FAB menu keeps it open too. The FAB and the close button fire a `click` at the FAB menu itself, so a listener there looks for an item:
+Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When the `click` reaches the FAB menu, the FAB menu closes. Cancel the `click` to keep it open. A listener that stops the `click` before it reaches the FAB menu keeps it open too. The FAB fires a `click` at the FAB menu itself, open or closed, so a listener there looks for an item:
 
 <Source code={clickSnippet} language="js" />
+
+A page can open a modal dialog in an item's `click` listener. When the dialog closes, focus returns to the FAB.
 
 ## A FAB with a menu
 
@@ -162,21 +165,20 @@ The listeners open the menu, close it on a second press, and keep the FAB's `ari
 
 ## Accessibility
 
-- **Name:** Set `aria-label` or `aria-labelledby` on the FAB menu, with a name that describes its actions. The FAB and the close button both have it. The icons aren't part of a name.
-- **Description:** `aria-describedby` and the text of a tooltip around the FAB menu describe both buttons too.
-- **Role and state:** The FAB is a collapsed button, and the close button an expanded one. One of the two is announced at a time. Each item is a button that its label names, and not a menu item.
-- **Keyboard:** Opening focuses the close button. `Tab` then moves through the items from the top. `Enter` and `Space` activate the focused button, and `Escape` closes the FAB menu. The arrow keys move no focus.
+- **Name:** Set `aria-label` or `aria-labelledby` on the FAB menu, with a name that describes its actions. The FAB has it, open and closed. The icons aren't part of a name.
+- **Description:** `aria-describedby` and the text of a tooltip around the FAB menu describe the FAB too.
+- **Role and state:** The FAB is one button, which is collapsed or expanded. Each item is a button that its label names, and not a menu item.
+- **Keyboard:** Opening keeps focus on the FAB. `Tab` then moves through the items from the top. `Enter` and `Space` activate the focused button, and `Escape` closes the FAB menu. The arrow keys move no focus.
 - **Reduced motion:** nothing moves or changes its size, and the FAB menu still fades.
 
 ## Anatomy
 
-- The FAB, with the `icon` slot. The CSS part `fab` is the `mx-fab`.
-- The close button, whose icon is the element's own.
+- The FAB, which is also the close button. It has two icons: the page's, in the `icon` slot, and the element's own close icon, which shows while the FAB menu is open. The CSS part `fab` is the `mx-fab`.
 - Default slot: the `mx-fab-menu-item` elements. An item has an `icon` slot, and the default slot for its label.
 
 ## Theming
 
-- The FAB is drawn by the FAB's tokens, and the close button and the items by the FAB menu's.
+- The FAB has the colors and the elevation of the FAB's tokens, open and closed. The open FAB's size and shape and the items are drawn by the FAB menu's tokens.
 - Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 
 ## API reference

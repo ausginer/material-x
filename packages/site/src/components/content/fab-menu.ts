@@ -14,7 +14,7 @@ const MARKUP = `<mx-fab-menu aria-label="Message actions">
 
 const entry: ContentEntry = {
   summary:
-    'A FAB menu opens from a FAB to show two to six related actions, with a close button in the place of the FAB.',
+    'A FAB menu opens from a FAB to show two to six related actions. The FAB turns into the button that closes it.',
   preview: MARKUP,
   playground: { subject: 'mx-fab-menu', markup: MARKUP },
   defaults: { size: 'regular', color: 'tertiary' },
@@ -23,17 +23,17 @@ const entry: ContentEntry = {
     {
       icon: 'label',
       title: 'Name',
-      text: 'Name the FAB menu with an aria-label that describes its actions. The FAB and the close button both have it.',
+      text: 'Name the FAB menu with an aria-label that describes its actions. The FAB has it, open and closed.',
     },
     {
       icon: 'unfold_more',
       title: 'State',
-      text: 'The FAB is announced as collapsed, and the close button as expanded. Each item is a button that its label names.',
+      text: 'The FAB is one button, which is announced as collapsed or expanded. Each item is a button that its label names.',
     },
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Opening focuses the close button, and Tab moves on through the items from the top. Escape closes the FAB menu and returns focus to the FAB.',
+      text: 'Opening keeps focus on the FAB, and Tab moves on through the items from the top. Escape closes the FAB menu, and focus that was in an item returns to the FAB.',
     },
   ],
 };

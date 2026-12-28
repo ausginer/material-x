@@ -399,7 +399,7 @@ const CASES: readonly Case[] = [
     attr,
     keyword,
     reads:
-      "the FAB's box, the close button's place, and the colors of both and of an item",
+      "the FAB's box and colors, closed and open, and the colors of an item",
     attributes: { 'aria-label': 'Actions' },
     content: `${FAB_CONTENT}<mx-fab-menu-item>Edit</mx-fab-menu-item>`,
     read: readFABMenu,
