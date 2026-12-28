@@ -28,7 +28,9 @@
 
 **Revised a thirteenth time 2026-12-28 by the architect,** on the three findings of the [second recheck](../reviews/carousel-1/feature-proof-recheck-2-claude.md), read at `63d351c36` and relayed by the coordinator. Row C40 is new, and so are [the answers and what the implementer owes](#the-second-rechecks-findings). No decision changes.
 
-**What comes next:** the implementer does [what those answers ask for](#what-the-implementer-owes-after-the-second-recheck). It waits for nothing, and no question of the owner's is open for it.
+**Revised a fourteenth time 2026-12-28 by the architect,** on the two findings of the [third recheck](../reviews/carousel-1/feature-proof-recheck-3-claude.md), read at `2c51e7859` and relayed by the coordinator. Row C41 is new, and so are [the answers and what the implementer owes](#the-third-rechecks-findings). `RD-222` property 4 is amended.
+
+**What comes next:** the implementer does [what those answers ask for](#what-the-implementer-owes-after-the-third-recheck). It waits for nothing, and no question of the owner's is open for it.
 
 ## Inputs
 
@@ -269,6 +271,7 @@ The names are examples of what to look for. `mx-list` and `mx-tabs` are the clos
 | C38 | A key moves the focus on, and a second key moves it back before the page has seen the carousel scroll. The carousel comes to rest at the stop of the focused item, in both directions, by an arrow key and by `Home` | the scroll to a focused item is smooth also when the page reads the carousel at that item's stop |
 | C39 | In forced colors, the label of a disabled item is painted in `GrayText`, in a button item and in a link item, disabled before and after it is drawn. The row reads the pixels, and the page gives the label no color (`repo:RD-267`) | the forced color is on the item's edge alone, on a button item's text alone, or on a link item's text alone, each a mutation of its own |
 | C40 | In forced colors, the label at the medium width is opaque, at the default widths and with `largemaxwidth="70"`, and the label's place in the item is the same as without forced colors. The item's edge is painted over a picture that fills the item, in `CanvasText`, or in `GrayText` when it is disabled, in an arranged layout and in `full-screen`. The row reads the edge from the pixels | the edge is a border of the item's box, or an outline inside it, each a mutation of its own |
+| C41 | With `largemaxwidth="70"`, in `multi-browse`, `hero` and `center-aligned-hero`, at each width of the carousel from 400 to 440: each large item is wider than each shown item that isn't large, its label is opaque at rest, and the number of large items doesn't fall from one width to the next. At 412px the three layouts have the same places without the attribute as before | the number of large items comes from the limit alone; the number comes from a comparison of the rounded widths |
 
 **Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only: C15's by the keyframes, which Chromium doesn't show, and C4's, whose own row Chromium passes. C30's run in WebKit, that file only: Chromium finds its position again by snapping, and Firefox loses it in the arranged layouts alone. C31's by the keyframes also runs in WebKit, that file only, which alone shows it. C36's, C37's and C38's run in Firefox, that file only, which alone shows them. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21, C33 to C35, C38), the animation (C2, C11, C15, C18, C24, C31, C36, C37), the pointer (C32), forced colors (C39, C40), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
 
@@ -372,6 +375,31 @@ He runs `tests/carousel/` in Chromium. **The recheck** reads C38 with its mutati
 **The recheck** reads C40 with its mutations in Chromium and Firefox, W5 and W6 and the two changed files in the three engines, and `tests/carousel/` in the three engines. It inspects the new `carousel-forced-colors` and confirms that the other 12 are the same files.
 
 **It returns to the architect** when no form of the edge passes C40 in both engines, when another image changes, or when the carousel's row still takes more than 30 seconds in WebKit at a load of about 20.
+
+### The third recheck's findings
+
+**Answered 2026-12-28 by the architect,** on the [third recheck](../reviews/carousel-1/feature-proof-recheck-3-claude.md) of `5848d465d`. Both findings are accepted. This unit repairs recheck-6, and recheck-7 is an issue.
+
+- **recheck-6: repaired here, with row C41.** `RD-222` property 4 is amended, because the source does what it said.
+  - **Why here and not in an issue:** no version with `largemaxwidth` is on `main`. After the merge, a repair would change the widths of pages that already set it. It is a few lines in one function, and the branch owes a merge of `main` and a run of `verify` in any case.
+  - **The fault is wider than the review read.** It named 90 and 96 as limits from which the order holds. They hold up to the widths that it read, and in a wider carousel neither does ([output](checks/large-count.txt), [probe](probes/large-count.mjs)). So no smallest value can be documented.
+  - **A rule that does it:** the number of large items that the limit gives, and then fewer, until the large width before its rounding is wider than the next item with all that the rounding can leave. In the probe, _steady_, the order then holds at each width from 173 to 4000, the number never falls, and nothing changes at the default limits. Another rule is welcome if it keeps property 4.
+- **recheck-7: not this unit's.** The line is on `main` in a file that this unit doesn't change. An issue has it, and the reading in Firefox and WebKit is [here](checks/release-update.txt).
+
+#### What the implementer owes after the third recheck
+
+1. **The rule of property 4,** in `Arrangement.ts`. Nothing else in the component's behavior changes.
+2. **Row C41, with its two mutations,** `C41a` for the limit alone, which is the source as it was, and `C41b` for the comparison of the rounded widths, in [`witnesses.mjs`](probes/witnesses.mjs) with their output. Both run in Chromium, and each fails the row in the three layouts.
+3. **C40's case with `largemaxwidth="70"`** follows the new arrangement: by the probe, the medium item is the fourth, at 67px. `C40a` runs again and still fails it.
+4. **One sentence in the documentation,** in the JSDoc of `largemaxwidth` and in `carousel.mdx` where it names the attribute: a large item is wider than the limit where it would otherwise not be wider than the items beside it. The generated files follow.
+5. **The merge of `main`.** At `d9f161b2d` it conflicts in `tests/axe.browser.test.ts`, in `tests/support/visual-contracts.node.ts` and in the site's `roadmap.node.test.ts`.
+6. **The [report](implementation-report.md),** the pull request's description with the size, `RD-222`'s status sentence, and the checks of a unit's end. He runs `tests/carousel/` in Chromium.
+
+**The images don't change:** no visual row sets `largemaxwidth`. He compares the 13 before and after, and sets no label when they are the same files. #1182 doesn't wait for this repair.
+
+**The recheck** reads only what changed after `5848d465d`: C41 with its two mutations and C40 in Chromium, `tests/carousel/` in the three engines, and the review's own [probe](../reviews/carousel-1/probes/recheck-3-narrow-large.spec.browser.test.ts.txt) again in Chromium, in which no large label is hidden or partly transparent at any of its widths and limits. It also reads how the conflicts with `main` were resolved.
+
+**It returns to the architect** when no rule keeps the order and the number that never falls together, when a width changes at a default limit, or when an image changes.
 
 ### The lists that take the elements
 

@@ -1,0 +1,109 @@
+Computed 2026-12-28 by probes/large-count.mjs, with the formulas of Arrangement.ts at 5848d465d. No browser is opened.
+
+Every width of the carousel from 173 to 4000. "Not wider": the large item is no wider than the next one. "Falls": the carousel gets 1px wider and shows fewer large items. "Differs": the number of large items isn't that of the source. The greatest large width is for a carousel up to 1300, and up to 4000.
+
+multi-browse, now
+  limit  40: not wider 3828 (first at 173), falls 0, differs 0, greatest 40 and 40
+  limit  64: not wider 3277 (first at 205), falls 0, differs 0, greatest 64 and 64
+  limit  70: not wider 2751 (first at 214), falls 0, differs 0, greatest 70 and 70
+  limit  80: not wider 1781 (first at 429), falls 0, differs 0, greatest 80 and 80
+  limit  96: not wider 675 (first at 1852), falls 0, differs 0, greatest 96 and 96
+  limit 120: not wider 2 (first at 3901), falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+multi-browse, rounded
+  limit  40: not wider 0, falls 635, differs 3828, greatest 85 and 104
+  limit  64: not wider 0, falls 530, differs 3277, greatest 85 and 104
+  limit  70: not wider 0, falls 400, differs 2751, greatest 85 and 104
+  limit  80: not wider 0, falls 228, differs 1781, greatest 87 and 104
+  limit  96: not wider 0, falls 96, differs 675, greatest 96 and 108
+  limit 120: not wider 0, falls 2, differs 2, greatest 120 and 121
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+multi-browse, steady
+  limit  40: not wider 0, falls 0, differs 3828, greatest 89 and 122
+  limit  64: not wider 0, falls 0, differs 3679, greatest 89 and 122
+  limit  70: not wider 0, falls 0, differs 3596, greatest 89 and 122
+  limit  80: not wider 0, falls 0, differs 3202, greatest 89 and 122
+  limit  96: not wider 0, falls 0, differs 2058, greatest 96 and 122
+  limit 120: not wider 0, falls 0, differs 75, greatest 120 and 122
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+hero, now
+  limit  40: not wider 3828 (first at 173), falls 0, differs 0, greatest 40 and 40
+  limit  64: not wider 2831 (first at 217), falls 0, differs 0, greatest 64 and 64
+  limit  70: not wider 1912 (first at 400), falls 0, differs 0, greatest 70 and 70
+  limit  80: not wider 707 (first at 1767), falls 0, differs 0, greatest 80 and 80
+  limit  96: not wider 1 (first at 3963), falls 0, differs 0, greatest 96 and 96
+  limit 120: not wider 0, falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+hero, rounded
+  limit  40: not wider 0, falls 467, differs 3828, greatest 78 and 83
+  limit  64: not wider 0, falls 318, differs 2831, greatest 78 and 83
+  limit  70: not wider 0, falls 218, differs 1912, greatest 78 and 84
+  limit  80: not wider 0, falls 78, differs 707, greatest 80 and 88
+  limit  96: not wider 0, falls 1, differs 1, greatest 96 and 96
+  limit 120: not wider 0, falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+hero, steady
+  limit  40: not wider 0, falls 0, differs 3828, greatest 93 and 97
+  limit  64: not wider 0, falls 0, differs 3623, greatest 93 and 97
+  limit  70: not wider 0, falls 0, differs 3329, greatest 93 and 97
+  limit  80: not wider 0, falls 0, differs 2124, greatest 93 and 97
+  limit  96: not wider 0, falls 0, differs 93, greatest 96 and 97
+  limit 120: not wider 0, falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+center-aligned-hero, now
+  limit  40: not wider 3828 (first at 173), falls 0, differs 0, greatest 40 and 40
+  limit  64: not wider 2160 (first at 193), falls 0, differs 0, greatest 64 and 64
+  limit  70: not wider 808 (first at 199), falls 0, differs 0, greatest 70 and 70
+  limit  80: not wider 10 (first at 209), falls 0, differs 0, greatest 80 and 80
+  limit  96: not wider 0, falls 0, differs 0, greatest 96 and 96
+  limit 120: not wider 0, falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+center-aligned-hero, rounded
+  limit  40: not wider 0, falls 326, differs 3828, greatest 89 and 89
+  limit  64: not wider 0, falls 201, differs 2160, greatest 89 and 89
+  limit  70: not wider 0, falls 99, differs 808, greatest 89 and 89
+  limit  80: not wider 0, falls 0, differs 10, greatest 89 and 89
+  limit  96: not wider 0, falls 0, differs 0, greatest 96 and 96
+  limit 120: not wider 0, falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+center-aligned-hero, steady
+  limit  40: not wider 0, falls 0, differs 3828, greatest 91 and 91
+  limit  64: not wider 0, falls 0, differs 3481, greatest 91 and 91
+  limit  70: not wider 0, falls 0, differs 2272, greatest 91 and 91
+  limit  80: not wider 0, falls 0, differs 83, greatest 91 and 91
+  limit  96: not wider 0, falls 0, differs 0, greatest 96 and 96
+  limit 120: not wider 0, falls 0, differs 0, greatest 120 and 120
+  limit 200: not wider 0, falls 0, differs 0, greatest 200 and 200
+  limit 560: not wider 0, falls 0, differs 0, greatest 560 and 560
+
+With one large item, the widest carousel whose large item is no wider than the next one:
+  multi-browse: 172
+  hero: 120
+  center-aligned-hero: 168
+
+multi-browse, as large items x width / medium / small:
+  400px, limit 70: now 4 x 54 / 56.8 / 55.2; rounded 3 x 72 / 64.8 / 55.2; steady 3 x 72 / 64.8 / 55.2
+  412px, limit 70: now 4 x 56 / 60.0 / 56.0; rounded 3 x 75 / 67.0 / 56.0; steady 3 x 75 / 67.0 / 56.0
+  412px, limit 80: now 3 x 75 / 67.0 / 56.0; rounded 3 x 75 / 67.0 / 56.0; steady 3 x 75 / 67.0 / 56.0
+  412px, limit 120: now 2 x 108 / 84.0 / 56.0; rounded 2 x 108 / 84.0 / 56.0; steady 2 x 108 / 84.0 / 56.0
+  412px, limit 200: now 1 x 186 / 122.0 / 56.0; rounded 1 x 186 / 122.0 / 56.0; steady 1 x 186 / 122.0 / 56.0
+  1080px, limit 75: now 12 x 68 / 72.0 / 56.0; rounded 11 x 75 / 71.0 / 56.0; steady 10 x 83 / 74.0 / 56.0
+  1240px, limit 80: now 13 x 74 / 78.0 / 56.0; rounded 12 x 81 / 76.0 / 56.0; steady 11 x 89 / 77.0 / 56.0
+  1280px, limit 84: now 13 x 77 / 79.0 / 56.0; rounded 12 x 84 / 80.0 / 56.0; steady 12 x 84 / 80.0 / 56.0
+  3932px, limit 121: now 30 x 116 / 116.0 / 56.0; rounded 29 x 121 / 95.0 / 56.0; steady 29 x 121 / 95.0 / 56.0
