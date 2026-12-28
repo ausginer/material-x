@@ -1,13 +1,25 @@
 /**
  * Each component's one status (`repo:RD-169` property 5), which the Roadmap
- * page draws and the Components page and Home read. The components are the
- * spec copy's _Components_ page's, and an element is declared when
- * material-x's build declares it in its custom elements manifest.
+ * page draws and the Components page and Home read, with its category
+ * (`repo:RD-258`). The components are the spec copy's _Components_ page's, and
+ * an element is declared when material-x's build declares it in its custom
+ * elements manifest.
+ *
+ * `SITE_COMPONENT_CATEGORIES` names the module that exports the categories as
+ * `COMPONENT_CATEGORIES`, relative to the site's root, and is
+ * `src/components/categories.ts` by default. The site's rows build fixture
+ * categories through it.
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { readRoadmap, type Roadmap } from '../roadmap/roadmap.ts';
 import { readSpecCopy, type CopyComponent } from '../spec/copy.ts';
+import {
+  CATEGORIES,
+  COMPONENT_CATEGORIES,
+  type Category,
+} from './categories.ts';
 import { COMPONENT_ELEMENTS } from './elements.ts';
 
 export type ComponentStatus =
@@ -25,6 +37,7 @@ export const STATUS_LABELS: Readonly<Record<ComponentStatus, string>> = {
 
 export type ComponentState = CopyComponent &
   Readonly<{
+    category: Category;
     status: ComponentStatus;
     /** The component's elements that the manifest declares. */
     elements: readonly string[];
@@ -41,6 +54,10 @@ export const MANIFEST_FILE: string = resolve(
   process.cwd(),
   '../material-x/custom-elements.json',
 );
+
+/** The module of the categories, relative to the site's root. */
+const CATEGORIES_FILE =
+  process.env['SITE_COMPONENT_CATEGORIES'] ?? 'src/components/categories.ts';
 
 /** The tag names that material-x's custom elements manifest declares. */
 export async function readDeclaredElements(
@@ -77,13 +94,17 @@ export function checkMapping(
 /**
  * Gives each component its status: available when the manifest declares one
  * of its elements, otherwise in progress or planned when an entry in _Now_
- * or _Next_ names its page, otherwise not started.
+ * or _Next_ names its page, otherwise not started. The components are in the
+ * order of their categories, and those of one category in the alphabetical
+ * order of their titles. Throws, naming the component, when one has no
+ * category.
  */
 export function readStatuses(
   components: readonly CopyComponent[],
   { columns }: Roadmap,
   declared: ReadonlySet<string>,
   mapping: Readonly<Record<string, readonly string[]>> = COMPONENT_ELEMENTS,
+  categories: Readonly<Record<string, Category>> = COMPONENT_CATEGORIES,
 ): ComponentState[] {
   checkMapping(mapping, declared);
 
@@ -92,13 +113,22 @@ export function readStatuses(
   const now = pages(columns.now);
   const next = pages(columns.next);
 
-  return components.map((component) => {
+  const unordered = components.map((component): ComponentState => {
+    const category = categories[component.address];
+
+    if (!category) {
+      throw new Error(
+        `${component.address} has no category: add it in packages/site/${CATEGORIES_FILE}`,
+      );
+    }
+
     const elements = (mapping[component.address] ?? []).filter((element) =>
       declared.has(element),
     );
 
     return {
       ...component,
+      category,
       elements,
       status:
         elements.length > 0
@@ -110,6 +140,12 @@ export function readStatuses(
               : 'not-started',
     };
   });
+
+  return unordered.toSorted(
+    (a, b) =>
+      CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) ||
+      a.title.localeCompare(b.title, 'en'),
+  );
 }
 
 let states: Promise<readonly ComponentState[]> | undefined;
@@ -120,8 +156,20 @@ export function readComponentStates(): Promise<readonly ComponentState[]> {
     readSpecCopy(),
     readRoadmap(),
     readDeclaredElements(),
-  ]).then(([{ components }, roadmap, declared]) =>
-    readStatuses(components, roadmap, declared),
+    import(
+      /* @vite-ignore */ pathToFileURL(resolve(process.cwd(), CATEGORIES_FILE))
+        .href
+    ) as Promise<{
+      COMPONENT_CATEGORIES: Readonly<Record<string, Category>>;
+    }>,
+  ]).then(([{ components }, roadmap, declared, module]) =>
+    readStatuses(
+      components,
+      roadmap,
+      declared,
+      COMPONENT_ELEMENTS,
+      module.COMPONENT_CATEGORIES,
+    ),
   );
 
   return states;

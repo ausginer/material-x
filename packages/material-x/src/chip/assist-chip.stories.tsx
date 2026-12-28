@@ -9,7 +9,7 @@ import './assist-chip.ts';
 import './chip-set.ts';
 
 const meta: Meta = {
-  title: 'Chip/Assist',
+  title: 'Selection/Chip/Assist',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

@@ -1,0 +1,74 @@
+Read at bf46c4fcb on 2026-12-28, for reviewer-1. The row is at 964c8538e.
+From packages/site, with one mutation in src/components/stories.ts for each run, and the file restored after it:
+MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/rows/components.node.test.ts -t 1163 --maxWorkers=1
+One worker, so one engine ran at a time. "rows" is Chromium's project. Other sessions ran beside (load average 12 to 27).
+
+UNMUTATED: 27 passed | 672 skipped (699), 9 in each of rows, rows/firefox and rows/webkit
+
+D, the plan's: a file whose title can't be read taken as one in Actions. 6 failed | 21 passed | 672 skipped (699)
+  × should refuse a story file without a title, naming the file  [3 engines]
+  × should refuse a story file whose title is a variable, naming the file  [3 engines]
+AssertionError: promise resolved "Map{ 'src/untitled' => [ { …(2) } ] }" instead of rejecting
+AssertionError: promise resolved "Map{ 'src/variable' => [ { …(2) } ] }" instead of rejecting
+
+E, the plan's: the same file left out. 6 failed | 21 passed | 672 skipped (699)
+  × should refuse a story file without a title, naming the file  [3 engines]
+  × should refuse a story file whose title is a variable, naming the file  [3 engines]
+AssertionError: promise resolved "Map{ 'src/untitled' => [] }" instead of rejecting
+AssertionError: promise resolved "Map{ 'src/variable' => [] }" instead of rejecting
+
+F, the reviewer's: the name of a variable read as the title. 3 failed | 24 passed | 672 skipped (699)
+  × should refuse a story file whose title is a variable, naming the file  [3 engines]
+AssertionError: promise resolved "Map{ 'src/variable' => [ { …(2) } ] }" instead of rejecting
+
+THE MUTATIONS
+
+D
+diff --git a/packages/site/src/components/stories.ts b/packages/site/src/components/stories.ts
+index 2bad0366b..1e34874c9 100644
+--- a/packages/site/src/components/stories.ts
++++ b/packages/site/src/components/stories.ts
+@@ -51,7 +51,7 @@ export async function readStories(
+                 )?.groups?.['title'];
+ 
+                 if (!title) {
+-                  throw new Error(`material-x's ${file} has no title`);
++                  return { file, title: 'Actions' };
+                 }
+ 
+                 return { file, title };
+
+E
+diff --git a/packages/site/src/components/stories.ts b/packages/site/src/components/stories.ts
+index 2bad0366b..3413e9749 100644
+--- a/packages/site/src/components/stories.ts
++++ b/packages/site/src/components/stories.ts
+@@ -51,12 +51,12 @@ export async function readStories(
+                 )?.groups?.['title'];
+ 
+                 if (!title) {
+-                  throw new Error(`material-x's ${file} has no title`);
++                  return null as unknown as Stories;
+                 }
+ 
+                 return { file, title };
+               }),
+-          ),
++          ).then((all) => all.filter((each) => each !== null)),
+         ] as const;
+       }),
+     ),
+
+F
+diff --git a/packages/site/src/components/stories.ts b/packages/site/src/components/stories.ts
+index 2bad0366b..1413a4e2d 100644
+--- a/packages/site/src/components/stories.ts
++++ b/packages/site/src/components/stories.ts
+@@ -46,7 +46,7 @@ export async function readStories(
+               .filter((name) => name.endsWith('.stories.tsx'))
+               .map(async (name): Promise<Stories> => {
+                 const file = `${dir}/${name}`;
+-                const title = /\btitle:\s*['"](?<title>[^'"]+)['"]/u.exec(
++                const title = /\btitle:\s*['"]?(?<title>[^'",]+)['"]?,/u.exec(
+                   await readFile(resolve(root, file), 'utf8'),
+                 )?.groups?.['title'];

@@ -2,11 +2,12 @@
 /**
  * The coverage map's content (`repo:RD-169` property 6): the count of available
  * components over the count of components, the count in progress, and a row
- * of glyphs for each group of the spec copy's _Components_ page. The site
- * draws the glyphs (`repo:RD-110` property 5). Each status differs from
- * the others in its border's style or its fill's shape, not only in color,
- * and each glyph gives its component and status as text.
+ * of glyphs for each category (`repo:RD-258`). The site draws the glyphs
+ * (`repo:RD-110` property 5). Each status differs from the others in its
+ * border's style or its fill's shape, not only in color, and each glyph gives
+ * its component and status as text.
  */
+import type { Category } from '../components/categories.ts';
 import {
   readComponentStates,
   STATUS_LABELS,
@@ -17,7 +18,7 @@ import '../styles/coverage.styles.css';
 import '../styles/glyph.styles.css';
 
 const states = await readComponentStates();
-const groups = Map.groupBy(states, ({ group }) => group);
+const categories = Map.groupBy(states, ({ category }) => category);
 const count = (status: ComponentStatus) =>
   states.filter((state) => state.status === status).length;
 const statuses = Object.keys(STATUS_LABELS) as ComponentStatus[];
@@ -44,10 +45,10 @@ const statuses = Object.keys(STATUS_LABELS) as ComponentStatus[];
   ))}
 </ul>
 <div class="coverage-groups">
-  {[...groups].map(([group, members]: [string, ComponentState[]]) => (
+  {[...categories].map(([category, members]: [Category, ComponentState[]]) => (
     <div class="coverage-group">
-      <h3>{group}</h3>
-      <ul class="glyphs" aria-label={group}>
+      <h3>{category}</h3>
+      <ul class="glyphs" aria-label={category}>
         {members.map(({ title, status }) => (
           <li class="glyph" data-status={status}>
             <span class="glyph-text">

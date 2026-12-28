@@ -8,7 +8,7 @@ import './menu.ts';
 import type { MenuColor } from './menu.ts';
 
 const meta: Meta = {
-  title: 'Menu',
+  title: 'Selection/Menu',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>

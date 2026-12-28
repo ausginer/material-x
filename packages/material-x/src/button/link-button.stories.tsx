@@ -6,7 +6,7 @@ import type { ButtonColor, ButtonShape, ButtonSize } from './ButtonCore.ts';
 import './link-button.ts';
 
 const meta: Meta = {
-  title: 'Button/Link',
+  title: 'Actions/Button/Link',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>
