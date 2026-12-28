@@ -1,0 +1,4 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/switch/switch.ts';
+it('switch', async () => { for (const z of [1, 0.75, 1.5, 2]) for (const c of ['', 'checked']) { document.body.innerHTML = '<div style="zoom:' + z + '"><mx-switch ' + c + ' aria-label="a"></mx-switch></div>'; await new Promise((q) => setTimeout(q, 600)); const o: string[] = []; for (const e of document.querySelector('mx-switch')!.shadowRoot!.querySelectorAll('*')) for (const p of ['::before', '::after', null]) { const s = getComputedStyle(e, p); if (p && s.content === 'none') continue; o.push(e.localName + '.' + e.className + (p ?? '') + ' ' + s.width + ' ' + s.height); } console.log('PROBE main ' + server.browser + ' zoom ' + z + ' mx-switch ' + (c || 'unchecked') + ' ' + o.join('; ')); } });
