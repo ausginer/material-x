@@ -688,14 +688,15 @@ describe('mx-rich-tooltip focus after a dialog and at a click (#1170)', () => {
       '<input value="Album">',
       createOwnAction(),
     );
+    const input = host.querySelector('input')!;
     const clicks = countClicks(action);
+    // Not every browser puts the caret after the text.
+    input.setSelectionRange(input.value.length, input.value.length);
+    action.focus();
     await userEvent.keyboard('{Backspace}');
     await frameAndTask();
 
-    expect([clicks.count, host.querySelector('input')!.value]).toEqual([
-      1,
-      'Album',
-    ]);
+    expect([clicks.count, input.value]).toEqual([1, 'Album']);
   });
 
   it('should not click a submit button that is the anchor at a repeat of the Enter on the action', async () => {
