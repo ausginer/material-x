@@ -79,6 +79,9 @@ const RichTooltipConstructor: Composed<
  * The actions take focus after the anchor, and focus in them keeps the tooltip
  * open. When Escape or `close()` closes the tooltip with focus in it, the
  * tooltip focuses the anchor. A press outside leaves focus where it put it.
+ * When a `keydown` listener on an action closes the tooltip, the tooltip
+ * cancels that `keydown`, so the key doesn't also press the anchor or type in
+ * it.
  *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
