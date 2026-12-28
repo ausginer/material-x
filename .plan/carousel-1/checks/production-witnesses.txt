@@ -5,6 +5,7 @@ C1 to C25 and C31: node .plan/carousel-1/probes/witnesses.mjs, in a copy of the 
 C2, C18 to C25 and C31 ran on 769f78f4a, the others on the same source before the repair of C31.
 C26 to C30: the site's rows, with a new build of the site, and of material-x where it changed.
 C26a and C26b need no build. C27a, C27c, C28 and C29 ran in the copy.
+C20f and C32 to C35, 2026-12-28, are at the end: witnesses.mjs on 53a888569, in the three engines.
 
 C1 chromium: the end keeps the first arrangement
   16 of 92 rows of tests/carousel/carousel-layout fail
@@ -398,3 +399,108 @@ C27c: the build opens the page on screen
    Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
 ✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
    Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+C20f and C32 to C35, 2026-12-28, on 53a888569. C20 counts style updates, which only Chromium has.
+
+C20f chromium: the neighbors are told of a returned press apart from the arrangement
+  4 of 19 rows of tests/carousel/carousel-styles fail
+  - style updates (C20) with the second item pressed: true should be few when the third item is hidden
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be few when the third and the fourth item are hidden
+    AssertionError: expected 4 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be at most two when an item is shown
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) should be at most two when a pressed item is shown again
+    AssertionError: expected 3 to be less than or equal to 2
+C32 chromium: the return of a held item is taken for a press alone
+  3 of 18 rows of tests/carousel/carousel-press fail
+  - a held item that is hidden and shown again (C32) should have the places of a held item
+    AssertionError: expected [ [ +0, +0, 182 ], …(3) ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - a held item that is hidden and shown again (C32) should have its place at rest after the release
+    AssertionError: expected [ [ +0, +0, 186 ], …(3) ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - a held item that is hidden and shown again (C32) should take the tab stop back from the host
+    AssertionError: expected [ '0', '0' ] to deeply equal [ '0', null ]
+C33 chromium: the items have no scroll-snap-stop
+  3 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll by three items (C33) should rest in hero after 1 of them
+    AssertionError: expected 972 to be close to 324, received difference is 648, but expected 0.5
+  - a scroll by three items (C33) should rest in center-aligned-hero after 1 of them
+    AssertionError: expected 780 to be close to 260, received difference is 520, but expected 0.5
+  - a scroll by three items (C33) should rest in full-screen after one of them
+    AssertionError: expected 648 to be close to 216, received difference is 432, but expected 0.5
+C34a chromium: the inline axis has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around multi-browse where it is
+    AssertionError: expected [ 311, +0 ] to deeply equal [ +0, +0 ]
+  - a scroll at the carousel’s end (C34) should be contained along the axis of multi-browse
+    AssertionError: expected 'auto' to be 'contain' // Object.is equality
+C34b chromium: the block axis of full-screen has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around full-screen where it is
+    AssertionError: expected [ +0, 300 ] to deeply equal [ +0, +0 ]
+  - a scroll at the carousel’s end (C34) should be contained along the axis of full-screen
+    AssertionError: expected 'auto' to be 'contain' // Object.is equality
+C35 chromium: the scroll to a focused item is smooth under reduced motion
+  1 of 21 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    AssertionError: expected +0 to be close to 1552, received difference is 1552, but expected 0.5
+C32 firefox: the return of a held item is taken for a press alone
+  3 of 18 rows of tests/carousel/carousel-press fail
+  - a held item that is hidden and shown again (C32) should have the places of a held item
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798432052764:168:29
+  - a held item that is hidden and shown again (C32) should have its place at rest after the release
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798432052764:174:29
+  - a held item that is hidden and shown again (C32) should take the tab stop back from the host
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798432052764:178:68
+C33 firefox: the items have no scroll-snap-stop
+  3 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll by three items (C33) should rest in hero after 1 of them
+    @http://127.0.0.1:23320/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432071975:517:31
+  - a scroll by three items (C33) should rest in center-aligned-hero after 1 of them
+    @http://127.0.0.1:23320/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432071975:517:31
+  - a scroll by three items (C33) should rest in full-screen after one of them
+    @http://127.0.0.1:23320/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432071975:526:30
+C34a firefox: the inline axis has no overscroll-behavior
+  1 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should be contained along the axis of multi-browse
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432105626:559:48
+C34b firefox: the block axis of full-screen has no overscroll-behavior
+  1 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should be contained along the axis of full-screen
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432137084:559:48
+C35 firefox: the scroll to a focused item is smooth under reduced motion
+  1 of 21 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    @http://127.0.0.1:23321/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798432174715:155:29
+C32 webkit: the return of a held item is taken for a press alone
+  3 of 18 rows of tests/carousel/carousel-press fail
+  - a held item that is hidden and shown again (C32) should have the places of a held item
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts:168:36
+  - a held item that is hidden and shown again (C32) should have its place at rest after the release
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts:174:36
+  - a held item that is hidden and shown again (C32) should take the tab stop back from the host
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts:178:75
+C33 webkit: the items have no scroll-snap-stop
+  3 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll by three items (C33) should rest in hero after 1 of them
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:517:42
+  - a scroll by three items (C33) should rest in center-aligned-hero after 1 of them
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:517:42
+  - a scroll by three items (C33) should rest in full-screen after one of them
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:526:41
+C34a webkit: the inline axis has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around multi-browse where it is
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:555:60
+  - a scroll at the carousel’s end (C34) should be contained along the axis of multi-browse
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:559:52
+C34b webkit: the block axis of full-screen has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around full-screen where it is
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:555:60
+  - a scroll at the carousel’s end (C34) should be contained along the axis of full-screen
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:559:52
+C35 webkit: the scroll to a focused item is smooth under reduced motion
+  1 of 21 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    @[native code]

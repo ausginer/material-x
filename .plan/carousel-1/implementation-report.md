@@ -12,9 +12,18 @@ By the implementer, on the coordinator's task for #938, by the [plan](carousel-p
 
 In WebKit the items stood still while they moved to new places, and then jumped. Now `.place` has the keyframes of the places alone, and the numbers of a motion have an animation of the same scroll timeline on the visible box inside it. Row C31 fails in WebKit without this, 4 of its 4 rows, and passes in the three engines with it.
 
+## The repairs after the feature proof
+
+On the [findings](../reviews/carousel-1/feature-proof-claude.md) and the architect's [answers](carousel-plan.md#the-feature-proofs-findings):
+
+- **proof-1:** an item that is hidden and shown again while a pointer holds it is arranged. `createPressedNeighbors` now remembers which items were shown when it told the neighbors last. The report of any other item is never taken for a press alone, so the carousel arranges its items, tells the neighbors in the same start of the springs and chooses the tab stop. Rows C32 read it. It forces style at most twice, by C20's new case. Nothing else in the component's source changes.
+- **proof-2:** every row of `carousel.visual.browser.test.ts` allows animations, and `full-screen` has a row at the start. I took the 13 images in this container and looked at each: each shows the position that its row sets, and no two files are the same. A second run compared equal. These images aren't kept, because CI records the baselines.
+- **proof-3:** rows C33, C34 and C35. In Firefox, C34 has the computed style alone.
+- **The documentation** says how far `scrollBy()` goes.
+
 ## Rows and witnesses
 
-**Every mutation that the plan names for C1 to C31 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit.
+**Every mutation that the plan names for C1 to C35 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C35 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. C1 to C31 weren't run again after the repair, but for C20's new one.
 
 Three rows didn't fail at first, and I changed the rows:
 
