@@ -75,3 +75,23 @@ M9 selected.disabled has no outline: 4 of 42 fail
   a button disabled by its group > should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
   a button disabled by its own attribute > should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
   a button disabled by its group > should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+
+
+After the feature proof, at 6b13d3208, with 48 rows: readings by the architect in Chromium, Firefox and WebKit, 2026-12-28
+
+The twelve mutations fail the same rows in each engine. M1 to M9 fail the rows above, and two of them fail one more row, of the split button. The script is the review's, with S1 to S3 added.
+
+S1 the split button's sheet has no rule: 1 of 48 fails
+  a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+S2 the split button's rule names no color: 1 of 48 fails
+  a disabled split button should draw no container in either half in a toolbar, without a color (#1185)
+
+S3 the split button's rule names :disabled in place of the state: 1 of 48 fails
+  a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+M6 also fails
+  a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+M7 also fails
+  a disabled split button should draw the disabled container in both halves with color=filled (#1185)
