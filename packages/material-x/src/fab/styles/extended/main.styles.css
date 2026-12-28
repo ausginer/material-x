@@ -1,7 +1,9 @@
 :host(:state(extended)) {
   .host {
     display: inline-grid;
-    grid-template-columns: var(--md-fab-icon-size, var(--_icon-size)) 0;
+    /* `0fr` and not `0`: a length has no value between it and the open
+     * column's `1fr`, so the column would jump at half of the transition. */
+    grid-template-columns: var(--md-fab-icon-size, var(--_icon-size)) 0fr;
     justify-content: start;
     align-items: center;
     color: var(--_label-text-color);
