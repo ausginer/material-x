@@ -1,7 +1,8 @@
 /**
- * The witnesses of rows C1 to C25 and C31 to C35 of the carousel's plan, and of
- * its rows without a number: each mutation of the production source, applied
- * alone, and the rows that then fail.
+ * The witnesses of rows C1 to C25 and C31 to C39 of the carousel's plan: each
+ * mutation of the production source, applied alone, and the rows that then
+ * fail. C36's serves C37 too. C38's can pass by chance, so run it up to three
+ * times.
  *
  * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…] [<engine>]
  *
@@ -492,7 +493,7 @@ const MUTATIONS = [
     [[PLACEMENT, 'shifts: shiftKeyframes,', 'shifts: undefined,']],
   ],
   [
-    'RD-265',
+    'C36',
     'the shifts are registered as lengths',
     MOTION,
     [
@@ -546,16 +547,29 @@ const MUTATIONS = [
     'C35',
     'the scroll to a focused item is smooth under reduced motion',
     FOCUS,
-    [[FOCUSING, "REDUCED_MOTION.matches ? 'instant' : 'smooth'", "'smooth'"]],
+    [
+      [
+        FOCUSING,
+        "isAtStop || REDUCED_MOTION.matches ? 'instant' : 'smooth'",
+        "isAtStop ? 'instant' : 'smooth'",
+      ],
+    ],
   ],
   [
-    'GrayText-a',
+    'C38',
+    "the scroll is smooth also when the page reads the carousel at the item's stop",
+    FOCUS,
+    [[FOCUSING, 'isAtStop || REDUCED_MOTION', 'REDUCED_MOTION']],
+    'firefox',
+  ],
+  [
+    'C39a',
     'the forced color of a disabled item is on its edge alone',
     SPEC,
     [[ITEM_CSS, '    color: GrayText;\n', '']],
   ],
   [
-    'GrayText-b',
+    'C39b',
     'only a button item has the forced color on its text',
     SPEC,
     [
@@ -567,7 +581,7 @@ const MUTATIONS = [
     ],
   ],
   [
-    'GrayText-c',
+    'C39c',
     'only a link item has the forced color on its text',
     SPEC,
     [

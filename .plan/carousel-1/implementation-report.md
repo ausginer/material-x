@@ -31,14 +31,14 @@ On the coordinator's task, by `repo:RD-265`: Firefox applies a `zoom` twice to a
 | Firefox, before | the same | off by up to 57, 163 and 390px at the three zooms |
 | Firefox, after | the same | up to 1.6px |
 
-The four are numbers of pixels now, and the item's sheet multiplies them by `1px`, which is the decision's third property. `RD-222`'s contract doesn't change. Six rows in `carousel-rearrangement.browser.test.ts` read it, two at each zoom, and all six fail in Firefox without it. They have no number in the plan's table.
+The four are numbers of pixels now, and the item's sheet multiplies them by `1px`, which is the decision's third property. `RD-222`'s contract doesn't change. Six rows in `carousel-rearrangement.browser.test.ts` read it, two at each zoom, and all six fail in Firefox without it. They are the plan's rows C36 and C37.
 
 ## The label of a disabled item in forced colors
 
 On recheck-1 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude.md), by `repo:RD-123` property 5. The item's sheet gave `GrayText` to the edge alone. It now gives the same color to the text of the visible box, one declaration, and the label and the visual inherit it.
 
-- **Four rows in `carousel.spec.browser.test.ts`** read the painted pixels of the label, in a button item and in a link item, disabled before and after it is drawn. They read no computed color, because Chromium's was right while it kept the old text. They have no number in the plan's table.
-- **Three mutations** ([output](checks/production-witnesses.txt), `GrayText-a` to `c`), in both engines:
+- **Four rows in `carousel.spec.browser.test.ts`** read the painted pixels of the label, in a button item and in a link item, disabled before and after it is drawn. They read no computed color, because Chromium's was right while it kept the old text. They are the plan's row C39.
+- **Three mutations** ([output](checks/production-witnesses.txt), `GrayText-a` to `c`, now `C39a` to `C39c` in the script), in both engines:
 
   | The forced color is | Rows that fail in Chromium | In Firefox |
   | --- | --- | --- |
@@ -47,11 +47,18 @@ On recheck-1 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude
   | on the text of a link item alone | the button item disabled later | both of the button item |
 
 - **The images,** taken here before and after the repair: `carousel-forced-colors` differs, and the other 12 are the same files. In the new one the label and the edge of the disabled item are `GrayText`, and the focused item and the third are as before. CI records the baseline.
-- **One case stays: a link item in Chromium whose label the page colors itself** is drawn in `CanvasText` when it is disabled. Chromium replaces the page's color with one of its own there, and not with the box's. `mx-link-button` does the same, and Firefox draws both in `GrayText` ([reading](checks/forced-label.txt), [probe](probes/forced-label.browser.test.ts.txt)). Of three rules for the page's element that I tried, only an `!important` color changes it, which the owner's answer to `repo:RD-127` Q1 rules out for a selected part. So I left it, and no row reads it.
+- **One case stays: a link item in Chromium whose label the page colors itself** is drawn in `CanvasText` when it is disabled. Chromium replaces the page's color with one of its own there, and not with the box's. `mx-link-button` does the same, and Firefox draws both in `GrayText` ([reading](checks/forced-label.txt), [probe](probes/forced-label.browser.test.ts.txt)). Of three rules for the page's element that I tried, only an `!important` color changes it, which the owner's answer to `repo:RD-127` Q1 rules out for a selected part. `repo:RD-267` accepts the case, and no row reads it.
+
+## A second key soon after the first
+
+On recheck-2 of the recheck, by the [plan's ruling](carousel-plan.md#a-second-key-soon-after-the-first). When the page reads the carousel at the stop of the item to bring into view, `useItemFocus` scrolls there at once and not smoothly, so Firefox no longer ends an earlier scroll between two stops. _At the stop_ is within a pixel, because the browser rounds the position that is read and a stop can be a fraction.
+
+- **Row C38** in `carousel-focus.browser.test.ts` has twelve carousels at once, as the plan asks. It reads each position once it has been the same for twenty frames. It passes in the three engines, and its mutation failed it in Firefox in 3 of 3 runs ([output](checks/production-witnesses.txt)).
+- **C10's two rows on the indicator** wait until the carousel is at rest at the second item's stop, and press the key then. The second key soon after the first is most likely why one of them failed once: the recheck stopped the same steps halfway in 2 of 68 runs.
 
 ## Rows and witnesses
 
-**Every mutation that the plan names for C1 to C35 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C35 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again.
+**Every mutation that the plan names for C1 to C39 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C39 the [script](probes/witnesses.mjs). C4's, C15a's, C36's and C38's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again. After the repair of recheck-2, C35's ran again in Chromium, because it changes the same line.
 
 Three rows didn't fail at first, and I changed the rows:
 
@@ -99,6 +106,11 @@ _Now_ was read after the repairs, and Size Limit prints it to 10 bytes. I didn't
 
 ## Checks
 
+After the repair of recheck-2, on the same `main`:
+
+- **`tests/carousel/`** without the visual rows passes in Chromium (231 rows), Firefox (211, 20 skipped) and WebKit (206, 25 skipped). Its files with C10, C38 and C39 passed in five more Firefox runs.
+- Format, lint and typecheck of material-x, and the scan for legacy patterns, which finds nothing.
+
 After the repair in forced colors, with `main` at `4a8230012` merged:
 
 - **`tests/carousel/`, `tests/forced-colors/`** and the suites of the private properties, of parents and children and of roving focus pass in Chromium (623 rows), Firefox (603, 20 skipped) and WebKit (383, 240 skipped, among them every row in forced colors).
@@ -107,7 +119,7 @@ After the repair in forced colors, with `main` at `4a8230012` merged:
 After the repairs of 2026-12-28 before it, with `main` merged:
 
 - **`tests/carousel/`** passes in Chromium (226 rows), Firefox (206, 20 skipped) and WebKit (205, 21 skipped), on `1078780a1`.
-- **One Firefox row failed once** and I don't know why: _the focus indicator should be drawn whole beside the first item_ found the item at 13px and not 16, after 4 seconds, with a load of about 45 and a second Vitest run of mine beside it. The next run of all the files passed, and so did four of that file alone, at the same load.
+- **One Firefox row failed once,** most likely by [a second key soon after the first](#a-second-key-soon-after-the-first): _the focus indicator should be drawn whole beside the first item_ found the item at 13px and not 16, after 4 seconds, with a load of about 45 and a second Vitest run of mine beside it. The next run of all the files passed, and so did four of that file alone, at the same load.
 - **material-x,** every project in Chromium, before the repair for a `zoom`: 11841 rows pass, 26 are skipped. After it, `tests/carousel/` and the suites of the private properties, of `settleAnimations()` and of parents and children ran.
 - **The site's** `components`, `snapshot` and `snapshot-rest` files in Chromium, 320 rows, on a build from before the repair for a `zoom`. They weren't run again: that repair changes nothing that is drawn at rest, and `verify` runs them.
 - **The 13 images** taken here are the same files before and after that repair.

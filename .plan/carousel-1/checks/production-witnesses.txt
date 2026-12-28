@@ -621,3 +621,53 @@ GrayText-c firefox: only a link item has the forced color on its text
     @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440183863:239:6
   - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
     @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440183863:239:6
+
+Names since 2026-12-28: RD-265 above is C36 in the plan and in witnesses.mjs, and GrayText-a to GrayText-c are C39a to C39c.
+
+C35, C36, C38 and C39, 2026-12-28: witnesses.mjs on 3af549052 with the repair of a second key (C38).
+C38 was run three times, and failed its row in each.
+
+C38 firefox: the scroll is smooth also when the page reads the carousel at the item's stop
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at its stop when a second key soon after the first moves the focus back (C38)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798441025968:189:21
+C38 firefox: the scroll is smooth also when the page reads the carousel at the item's stop
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at its stop when a second key soon after the first moves the focus back (C38)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798441049143:189:21
+C38 firefox: the scroll is smooth also when the page reads the carousel at the item's stop
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at its stop when a second key soon after the first moves the focus back (C38)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798441069595:189:21
+C35 chromium: the scroll to a focused item is smooth under reduced motion
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    AssertionError: expected +0 to be close to 1552, received difference is 1552, but expected 0.5
+C36 firefox: the shifts are registered as lengths
+  6 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a motion under a zoom of 0.75 should start each item where it does without the zoom (C36)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 0.75 should move the items on from a speed as it does without the zoom (C37)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should start each item where it does without the zoom (C36)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should move the items on from a speed as it does without the zoom (C37)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+C39a chromium: the forced color of a disabled item is on its edge alone
+  3 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39b chromium: only a button item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39c chromium: only a link item has the forced color on its text
+  1 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
