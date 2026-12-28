@@ -78,7 +78,7 @@ describe('mx-fab-menu visual regression', () => {
   });
 
   describe.each(DIRECTIONS)('%s', (dir) => {
-    it('should match the closed FAB menu in each color, size and tonal style', async () => {
+    it('should match the closed FAB menu in each color, regular and medium with tonal', async () => {
       await renderFrame(
         dir,
         COLORS.flatMap((color) =>
