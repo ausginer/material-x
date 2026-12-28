@@ -201,3 +201,37 @@ After the merge, one engine at a time:
 **The scan of `repo:RD-247`** has the two findings of step 4, and neither is a defect.
 
 **Not run:** the whole suites, the site's other rows, the Storybook build, `docs-smoke`, Safari and a screen reader. The visual rows run on GitHub alone.
+
+## Step 8
+
+The merge of `main` that the [recheck of step 7](../reviews/fab-menu-1/recheck-claude.md#the-next-merge) asks for, by the architect's [ruling on RM5](../site-roadmap-1/site-roadmap-plan.md#what-each-merge-does). **Status: implemented,** with `main` merged at `6e7add69e`, which has the carousel (#1181), in `4db8afef5`. A second merge, at `47bb695bf`, brings the ruling itself (#1229), which changes only the plan. No source file of `src/fab-menu/` changes.
+
+**The three conflicts:**
+
+- **`forwarded-children.browser.test.ts` and `tests/support/visual-contracts.node.ts`:** both sides stay. In the second, the carousel's entry is before the FAB menu's, in the names and in the imports.
+- **`roadmap.node.test.ts`:** RM5 is as ruled. One row reads the rule with a mapping of its own, one compares the fixture's page with the site's mapping, and the row on the counts no longer names a number.
+
+**The three files that merge without a conflict and are then wrong:**
+
+- **The roadmap's fixture** is `main`'s, with the time pickers in issue 2 and the date pickers in issue 5.
+- **The number of components with a page** is 32.
+- **The snapshot of the runtime shapes** gains six lines, by the row's own update: `FABMenuLike` for the four elements of the carousel and `CarouselLike` for the two of the FAB menu. Each is `false`.
+
+A comparison of the lines that both sides added to one file finds no other number.
+
+[`step-8-witnesses.txt`](checks/step-8-witnesses.txt) has RM5's witnesses. **One differs from the ruling:** with _in progress_ before _available_, the site's build fails before any row runs, because a component in progress has no page and the bottom sheets have a content entry. Against pages built without the change, the row on the rule fails, as the ruling says.
+
+### Size
+
+Brotli bytes, with `main` merged at `6e7add69e`: `fab-menu/fab-menu` 7795, where it was 7811, `fab-menu/fab-menu-item` 3939, where it was 3940, and `complete` 68010, where it was 63380. The step changes no source, so the differences come from the merge.
+
+### Checks
+
+On `4db8afef5`, one engine at a time:
+
+- **Chromium:** `tests/fab-menu`, `tests/fab`, `tests/carousel`, `tests/support`, `tests/forced-colors`, `ripple-wiring`, `useARIAReferences` and every file directly in `tests/`: 3241 pass and 11 are skipped.
+- **Firefox and WebKit:** `tests/fab-menu`, `tests/fab`, `tests/carousel`, `tests/forced-colors`, `ripple-wiring`, `useARIAReferences`, `forwarded-children`, `axe`, `reduced-motion`, `private-properties`, `first-paint`, `traits-baseline`, `default-keywords` and `preflight-restore`: 1676 pass and 244 are skipped in Firefox, and 1475 pass and 445 are skipped in WebKit.
+- **The site's rows** `roadmap`, `components` and `home`, in Chromium, before the commit on the same files: 391 pass.
+- The whole typecheck passes, and format and lint pass on the changed files.
+
+**Not run:** the whole suites, the site's other rows, the Storybook build, `docs-smoke`, Safari and a screen reader. The visual rows run on GitHub alone.
