@@ -293,7 +293,7 @@ describe('RM4: the build refuses a mismatch', () => {
     };
 
     expect(() =>
-      readStatuses([], roadmap, declared, {
+      readStatuses({ components: [], pages: [] }, roadmap, declared, {
         'components/tabs': ['mx-not-an-element'],
       }),
     ).toThrow(
@@ -327,10 +327,10 @@ function readMap(document: Document5) {
 }
 
 describe("RM5: the components' status", () => {
-  it("should draw each of the copy's 36 components in its category's row, by title, with the categories in order", () => {
+  it("should draw each of the 37 components in its category's row, by title, with the categories in order", () => {
     const { rows } = readMap(built);
 
-    expect(components).toHaveLength(36);
+    expect(rows.flatMap(({ glyphs }) => glyphs)).toHaveLength(37);
     expect(
       rows.map(({ category, glyphs }) => [
         category,
@@ -357,7 +357,7 @@ describe("RM5: the components' status", () => {
     ]);
   });
 
-  it('should count the available components over 36, and those in progress', () => {
+  it('should count the available components over 37, and those in progress', () => {
     for (const document of [built, fixture]) {
       const { rows, available, inProgress } = readMap(document);
       const glyphs = rows.flatMap(({ glyphs: list }) => list);
@@ -365,7 +365,7 @@ describe("RM5: the components' status", () => {
         glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
 
       expect([available, inProgress]).toEqual([
-        `${count('available')}/36`,
+        `${count('available')}/37`,
         String(count('in progress')),
       ]);
     }
@@ -416,7 +416,7 @@ describe('RM7: the map without color', () => {
       const snapshot = await page.locator('.coverage-groups').ariaSnapshot();
       const glyphs = readMap(built).rows.flatMap(({ glyphs: list }) => list);
 
-      expect(glyphs).toHaveLength(36);
+      expect(glyphs).toHaveLength(37);
       expect(
         glyphs.filter((glyph) => !snapshot.includes(`- listitem: "${glyph}"`)),
       ).toEqual([]);

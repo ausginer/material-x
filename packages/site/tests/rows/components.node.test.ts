@@ -5,7 +5,10 @@
  * site, from the site built with the roadmap's fixture and from functions of
  * the build, in the engine of the project. CP1, CP4, CC9 and CC10 also hold
  * CG1 and CG2 of `.plan/site-categories-1/site-categories-plan.md`
- * (`repo:RD-258`), and the rows of #1163 the rest of CG2 and CG5.
+ * (`repo:RD-258`), and the rows of #1163 the rest of CG2 and CG5. The rows
+ * S19 to S21 of `.plan/scroll-field-1/scroll-field-plan.md` (`repo:RD-262`) are
+ * here too: CP1 and CG1 hold them with the rows of #956, and `/roadmap/`'s RM5
+ * and the spec pages' SP12 hold the rest of S19.
  */
 import { execFileSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
@@ -58,7 +61,11 @@ import {
   openPicker,
   waitForFonts,
 } from '../support/site.ts';
-import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  compareWithUpgraded,
+  type LoadState,
+  openState,
+} from '../support/snapshot.ts';
 import {
   attribute,
   COPY,
@@ -81,6 +88,7 @@ const FIXTURE_DIST = resolve(SITE, 'tests/fixture/dist/roadmap');
 const REPOSITORY = 'https://github.com/ausginer/material-x';
 const BASE = '/material-x/';
 const BUTTONS = 'components/buttons';
+const SCROLL_FIELDS = 'components/scroll-fields';
 
 /** One frame of a component page's tabs, as `openWithScripts` records it. */
 type TabFrame = Readonly<{
@@ -141,7 +149,7 @@ const entries = new Map(
     { file: relative(SITE, resolve(file)), entry },
   ]),
 );
-const states = readStatuses(copy.components, roadmap, declared);
+const states = readStatuses(copy, roadmap, declared);
 const withPage = states.filter(hasPage);
 /** The components with a page by category, in `repo:RD-258`'s order. */
 const withPageByCategory = CATEGORIES.map(
@@ -199,8 +207,8 @@ describe('CP1: tiles', () => {
     );
   });
 
-  it('should draw a tile for each of the 36 components, with its glyph, name, status and first element', () => {
-    expect(states).toHaveLength(36);
+  it('should draw a tile for each of the 37 components, with its glyph, name, status and first element', () => {
+    expect(states).toHaveLength(37);
     expect(
       readTiles(index).map(({ name, status, tag, glyph }) => ({
         name,
@@ -529,7 +537,7 @@ describe('CP4: the filter', () => {
       expect(choices).toEqual({
         value: 'all',
         counts: [
-          ['all', 36],
+          ['all', 37],
           ...Object.keys(STATUS_TITLES).map((status) => [
             status,
             count(status),
@@ -838,12 +846,12 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(29);
+    expect(withPage).toHaveLength(30);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
     const { [BUTTONS]: _, ...mapping } = COMPONENT_ELEMENTS;
-    const fixture = readStatuses(copy.components, roadmap, declared, mapping);
+    const fixture = readStatuses(copy, roadmap, declared, mapping);
     const fixtureButtons = fixture.find(({ address }) => address === BUTTONS)!;
 
     expect(hasPage(fixtureButtons)).toBe(false);
@@ -2071,6 +2079,13 @@ describe('CC5: controls from the manifest', () => {
         notes: [],
       })),
     ]);
+    expect(read('scroll-fields')).toEqual({
+      name: 'scroll-fields',
+      hasControl: true,
+      notes: [
+        'error marks the field as invalid for assistive technology, and draws the error colors only while the number is typed.',
+      ],
+    });
   });
 });
 
@@ -2693,17 +2708,80 @@ describe('#1163: the build refuses other sections in Storybook', async () => {
     const { 'components/carousel': _, ...categories } = COMPONENT_CATEGORIES;
 
     expect(() =>
-      readStatuses(
-        copy.components,
-        roadmap,
-        declared,
-        COMPONENT_ELEMENTS,
-        categories,
-      ),
+      readStatuses(copy, roadmap, declared, COMPONENT_ELEMENTS, categories),
     ).toThrow(
       'components/carousel has no category: add it in packages/site/src/components/categories.ts',
     );
   });
+});
+
+describe('#956: a component page that the _Components_ page leaves out', () => {
+  const ALL_BUTTONS = 'components/all-buttons';
+
+  it('should be a component of the site when it has a category', () => {
+    const tiles = readTiles(index);
+    const at = tiles.findIndex(({ name }) => name === 'Scroll fields');
+    const document = pages.get(SCROLL_FIELDS)!;
+
+    expect(copy.components.map(({ address }) => address)).not.toContain(
+      SCROLL_FIELDS,
+    );
+    expect(tiles.slice(at - 1, at + 2).map(({ name }) => name)).toEqual([
+      'Radio button',
+      'Scroll fields',
+      'Sliders',
+    ]);
+    expect(tiles[at]).toMatchObject({
+      status: 'Available',
+      tag: 'mx-scroll-field',
+      href: `${BASE}components/scroll-fields/`,
+    });
+    expect(
+      ['previous', 'next'].map((name) =>
+        attribute(byClass(document, name)[0]!, 'href'),
+      ),
+    ).toEqual([
+      `${BASE}components/radio-button/`,
+      `${BASE}components/sliders/`,
+    ]);
+    expect(readHeader(document).links['storybook-link']).toBe(
+      `${BASE}storybook/?path=/docs/selection-scroll-field--docs`,
+    );
+  });
+
+  it('should be none without a category, and All buttons is the only such page', () => {
+    const addresses = new Set(states.map(({ address }) => address));
+
+    expect(
+      copy.pages
+        .map(({ address }) => address)
+        .filter(
+          (address) =>
+            address.startsWith('components/') && !addresses.has(address),
+        ),
+      'Give a new component a category in packages/site/src/components/categories.ts',
+    ).toEqual([ALL_BUTTONS]);
+    expect(readTiles(index).map(({ name }) => name)).not.toContain(
+      'All buttons',
+    );
+  });
+
+  it.each(['components/not-a-page', 'styles/typography'])(
+    'should be refused when the copy has no component page %s',
+    (address) => {
+      expect(copy.pages.some((page) => page.address === address)).toBe(
+        address === 'styles/typography',
+      );
+      expect(() =>
+        readStatuses(copy, roadmap, declared, COMPONENT_ELEMENTS, {
+          ...COMPONENT_CATEGORIES,
+          [address]: 'Actions',
+        }),
+      ).toThrow(
+        `${address} has a category, and the spec copy holds no component page of that address: remove it from packages/site/src/components/categories.ts`,
+      );
+    },
+  );
 });
 
 describe('CC11: the build refuses a mismatch', () => {
@@ -3291,6 +3369,23 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
       ],
     },
   ],
+  // The number that a visitor chooses is the field's own, and no attribute.
+  'scroll-fields': [
+    {
+      press: async (page) => {
+        const field = page.locator('.playground-instance mx-scroll-field');
+        await field.press('ArrowDown');
+        await expect
+          .poll(() =>
+            field.evaluate(
+              (element: Element & { value?: number }) => element.value,
+            ),
+          )
+          .toBe(41);
+      },
+      changes: [],
+    },
+  ],
   'navigation-bar': navigation,
   'navigation-rail': navigation,
 };
@@ -3644,6 +3739,16 @@ describe('CS1: the status fact', () => {
     ]);
   });
 
+  it("should say available on Scroll fields' spec page and link its component page, and give All buttons' no fact (#956)", async () => {
+    await expect(readFact(SCROLL_FIELDS)).resolves.toEqual([
+      'Available',
+      `${BASE}components/scroll-fields/`,
+    ]);
+    expect(
+      byClass(await readPage('spec/components/all-buttons'), 'fact-status'),
+    ).toEqual([]);
+  });
+
   it("should give Carousel's status as text with no link", async () => {
     const carousel = states.find(
       ({ address }) => address === 'components/carousel',
@@ -3719,7 +3824,7 @@ describe('CG1: no jump, no flash, no runtime', () => {
     };
   }
 
-  for (const path of ['components/', `${BUTTONS}/`]) {
+  for (const path of ['components/', `${BUTTONS}/`, `${SCROLL_FIELDS}/`]) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
         it(`should draw /${path} at ${width}px, ${state}, as upgraded`, async () => {
@@ -3730,6 +3835,70 @@ describe('CG1: no jump, no flash, no runtime', () => {
           });
         }, 180_000);
       }
+    }
+  }
+
+  /** `/<path>` in `state`, with every section of a component page shown. */
+  function openSections(path: string, state: LoadState): Promise<Page> {
+    return openState(
+      browser,
+      `${server.url}${path}`,
+      state,
+      { width: 1280, height: 900 },
+      { style: EVERY_SECTION },
+    );
+  }
+
+  /**
+   * What each scroll field of `page` draws: its mode, its number and, for a
+   * scrolled one, how far the number is from the field's middle.
+   */
+  function readFields(page: Page): Promise<string[]> {
+    return page.evaluate(() => {
+      const middle = (element: Element) => {
+        const { top, bottom } = element.getBoundingClientRect();
+
+        return (top + bottom) / 2;
+      };
+
+      return Array.from(
+        document.querySelectorAll('mx-scroll-field'),
+        ({ shadowRoot }) => {
+          const text = shadowRoot!.querySelector<HTMLInputElement>('.text')!;
+
+          if (text.checkVisibility()) {
+            return `input: ${text.value}`;
+          }
+
+          const scroller = shadowRoot!.querySelector('.scroller')!;
+          const chosen = scroller.querySelector('.chosen')!;
+          const number = getComputedStyle(chosen, '::before').content;
+
+          return `scroll: ${number} at ${Math.round(Math.abs(middle(chosen) - middle(scroller)))}`;
+        },
+      );
+    });
+  }
+
+  // The comparison above passes on a field that is empty in both states.
+  for (const [path, fields] of [
+    ['components/', ['scroll: "40" at 0']],
+    [
+      `${SCROLL_FIELDS}/`,
+      ['scroll: "40" at 0', 'scroll: "40" at 0', 'input: 40'],
+    ],
+  ] as const) {
+    for (const state of ['off', 'held', 'on'] as const) {
+      it(`should draw the number of each scroll field on /${path} in its middle, ${state}`, async () => {
+        const page = await openSections(path, state);
+
+        try {
+          // An upgraded field goes to its number once its section has a box.
+          await expect.poll(() => readFields(page)).toEqual(fields);
+        } finally {
+          await page.context().close();
+        }
+      });
     }
   }
 

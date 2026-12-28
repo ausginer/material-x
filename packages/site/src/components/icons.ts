@@ -1,7 +1,7 @@
 /**
- * The icon of each component of the spec copy's _Components_ page, by the
- * component's address, which a tile without a preview draws as its
- * placeholder (`repo:RD-172` properties 5 and 12). Each is a Material
+ * The icon of each component, by the component's address in the spec copy,
+ * which a tile without a preview draws as its placeholder (`repo:RD-172`
+ * properties 5 and 12). Each is a Material
  * Symbols icon, by its name.
  */
 export const COMPONENT_ICONS: Readonly<Record<string, string>> = {
@@ -33,6 +33,7 @@ export const COMPONENT_ICONS: Readonly<Record<string, string>> = {
   'components/lists': 'list',
   'components/menus': 'menu',
   'components/radio-button': 'radio_button_checked',
+  'components/scroll-fields': 'unfold_more',
   'components/search': 'search',
   'components/sliders': 'tune',
   'components/snackbar': 'feedback',

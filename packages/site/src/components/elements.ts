@@ -1,6 +1,6 @@
 /**
- * Which material-x elements belong to which component of the spec copy's
- * _Components_ page, by the component's address (`repo:RD-169` property 5).
+ * Which material-x elements belong to which component, by the component's
+ * address in the spec copy (`repo:RD-169` property 5).
  * This is the only place that says so. An element may belong to more than one
  * component, as `mx-navigation-item` belongs to the bar and the rail. A
  * component that no entry names has no elements yet.
@@ -57,6 +57,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   // Material's select is a menu that a field opens.
   'components/menus': ['mx-menu', 'mx-menu-item', 'mx-select', 'mx-option'],
   'components/radio-button': ['mx-radio'],
+  'components/scroll-fields': ['mx-scroll-field'],
   'components/search': ['mx-search-bar', 'mx-search-view'],
   'components/sliders': ['mx-slider'],
   'components/snackbar': ['mx-snackbar'],

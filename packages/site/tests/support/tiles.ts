@@ -46,6 +46,24 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
   return page.evaluate((selector) => {
     const found: string[] = [];
 
+    /** Whether `element` paints nothing itself, such as a press target. */
+    const isUnpainted = (element: Element) => {
+      const { backgroundColor, backgroundImage, borderStyle, boxShadow } =
+        getComputedStyle(element);
+
+      return (
+        element.localName === 'div' &&
+        element.childNodes.length === 0 &&
+        backgroundColor === 'rgba(0, 0, 0, 0)' &&
+        backgroundImage === 'none' &&
+        borderStyle === 'none' &&
+        boxShadow === 'none' &&
+        ['::before', '::after'].every(
+          (pseudo) => getComputedStyle(element, pseudo).content === 'none',
+        )
+      );
+    };
+
     /** The boxes of the preview in `area` that aren't whole. */
     const check = (
       name: string,
@@ -65,6 +83,10 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
           continue;
         }
 
+        if (isUnpainted(element)) {
+          continue;
+        }
+
         if (
           box.width > 0 &&
           box.height > 0 &&
@@ -81,6 +103,11 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
         // in its own viewport. A text clipped to nothing is read and not
         // painted, as a badge's label.
         if (element.matches('mx-icon, svg') || clipPath !== 'none') {
+          continue;
+        }
+
+        // A container that the user scrolls shows a part of its content.
+        if (overflowY === 'scroll') {
           continue;
         }
 
