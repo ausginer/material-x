@@ -1,0 +1,61 @@
+
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/search/search-view.ts';
+import '../src/button/button.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import { nextFrame } from './browser.ts';
+const I = (t: string, s = '') => '<mx-list-button-item' + s + '>' + t + '</mx-list-button-item>';
+const B = (t: string, s = '') => '<mx-button' + s + '>' + t + '</mx-button>';
+const V = (c: string) => '<mx-search-view aria-label="S">' + c + '</mx-search-view>';
+const L = (c: string, s = '') => '<mx-list' + s + '>' + c + '</mx-list>';
+const TB = (c: string) => '<mx-docked-toolbar aria-label="N">' + c + '</mx-docked-toolbar>';
+const TS = (c: string) => '<mx-tabs aria-label="N">' + c + '</mx-tabs>';
+// name, light, shadow, target, container
+const KINDS: Array<[string, string, string, string, string]> = [
+  ['search, own item', V(L(I('A', ' id="t"'))), '', '#t', 'view'],
+  ['search, own list', V(L(I('A'), ' id="t"')), '', '#t', 'view'],
+  ['search, slot in the list', I('A'), V(L('<slot id="t"></slot>')), '#t', 'view'],
+  ['search, slot in the view', L(I('A')), V('<slot id="t"></slot>'), '#t', 'view'],
+  ['toolbar in a closed dialog, own button', TB(B('A', ' id="t"')), '', '#t', 'dialog'],
+  ['toolbar in a closed dialog, slot', B('A'), TB('<slot id="t"></slot>'), '#t', 'dialog'],
+  ['toolbar in a closed dialog, two slots', B('A') + B('X', ' slot="x"'), TB('<slot name="x" id="t"></slot><slot></slot>'), '#t', 'dialog'],
+  ['toolbar in a hidden section, own button', TB(B('A', ' id="t"')), '', '#t', 'section'],
+  ['toolbar in a hidden section, slot', B('A'), TB('<slot id="t"></slot>'), '#t', 'section'],
+  ['tabs in a hidden section, slot', '<mx-tab>A</mx-tab>', TS('<slot id="t"></slot>'), '#t', 'section'],
+];
+it('stale', { timeout: 200000 }, async () => {
+  const o: string[] = [];
+  for (const [name, light, shadow, sel, box] of KINDS) for (const mode of shadow ? ['open', 'closed'] as const : ['open'] as const) for (const start of ['hidden at first', 'hidden and shown while it is on the page']) for (const wait of [false, true]) {
+    document.body.innerHTML = '<button id="before">before</button>';
+    const outer = document.createElement(box === 'dialog' ? 'dialog' : 'section');
+    const w = document.createElement('div'); outer.append(w);
+    let root: ParentNode = w;
+    w.innerHTML = light;
+    if (shadow) { const r = w.attachShadow({ mode }); r.innerHTML = shadow; root = r; }
+    const target = root.querySelector<HTMLElement>(sel)!;
+    const open = () => { if (box === 'view') (root.querySelector('mx-search-view') as any).showModal(); else if (box === 'dialog') (outer as HTMLDialogElement).showModal(); else outer.hidden = false; };
+    const close = () => { if (box === 'view') (root.querySelector('mx-search-view') as any).close(); else if (box === 'dialog') (outer as HTMLDialogElement).close(); else outer.hidden = true; };
+    if (start === 'hidden at first') target.hidden = true;
+    if (box === 'section') outer.hidden = true;
+    document.body.append(outer);
+    await nextFrame();
+    if (start !== 'hidden at first') { open(); await nextFrame(); target.hidden = true; await nextFrame(); close(); await nextFrame(); }
+    target.hidden = false;
+    if (wait) { await nextFrame(); await nextFrame(); }
+    open(); await nextFrame(); await nextFrame();
+    const items = [...w.querySelectorAll('mx-list-button-item, mx-button, mx-tab')];
+    const stop = items.map((item) => item.textContent + ':' + (item.getAttribute('tabindex') ?? item.shadowRoot!.querySelector('.host')?.getAttribute('tabindex') ?? 'null'));
+    if (box === 'section') document.getElementById('before')!.focus();
+    const seen: string[] = [];
+    for (let i = 0; i < 2; i += 1) { await userEvent.keyboard(server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}'); const a = document.activeElement!; seen.push(items.includes(a) ? a.textContent! : a.localName); }
+    const reached = seen.some((x) => /^[AX]$/u.test(x));
+    close();
+    o.push((reached ? 'ok   ' : 'SKIP ') + [name, shadow ? mode : 'no wrapper', start, wait ? 'shown two frames before' : 'shown just before'].join(', ') + ': ' + stop.join(' ') + ', Tab: ' + seen.join(' '));
+  }
+  await commands.writeFile('zz-out/stale-' + server.browser + '.txt', o.join('\n') + '\n');
+});

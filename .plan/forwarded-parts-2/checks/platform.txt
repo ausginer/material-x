@@ -1,0 +1,61 @@
+Source of main at 46b437bc2, 2026-12-26. The probe is ../probes/platform.browser.test.ts.txt.
+The names: "c" is a component with one slot, "s1" and "s2" the forwarded slots of one and two
+wrappers, "kid" an element of the page, "own" and "tab" elements of the wrapper's shadow tree.
+
+# chromium
+
+browser: "Chrome/158.0.0.0 Safari/537.36"
+A open x1: {"seen":[["kid","s1","c-slot"],["nested","kid","s1","c-slot"]],"assignedSlot":"s1","flat":["kid"],"plain":["s1"]}
+A open x2: {"seen":[["kid","s2","s1","c-slot"],["nested","kid","s2","s1","c-slot"]],"assignedSlot":"s2","flat":["kid"],"plain":["s1"]}
+A closed x1: {"seen":[["kid","s1","c-slot"],["nested","kid","s1","c-slot"]],"assignedSlot":null,"flat":["kid"],"plain":["s1"]}
+A closed x2: {"seen":[["kid","s2","s1","c-slot"],["nested","kid","s2","s1","c-slot"]],"assignedSlot":null,"flat":["kid"],"plain":["s1"]}
+B insertion, wrapper with content: {"before":{"n":1,"flat":["s1"]},"flatAtInsertion":["kid"],"slotchanges":1,"slotchangesAtRemoval":1,"flatAfterRemoval":["s1"]}
+B insertion, wrapper empty: {"before":{"n":1,"flat":["s1"]},"flatAtInsertion":[],"slotchanges":0,"slotchangesAtRemoval":0,"flatAfterRemoval":["s1"]}
+C ::slotted: {"forwarded":"3px solid 0.5","fallbackContent":"3px none 1","forwardedSlot":"3px none 1","flat":["kid","fb"]}
+D list on the page's button: {"mixed":{"list":["page"],"attribute":""},"only":{"list":[],"attribute":""},"ownFromPage":["page"]}
+E panel of the page labelled by a tab of the wrapper: {"byHost":[],"byInternalsWithAnElementOfItsOwnTree":["tab","own"]}
+J name of the page panel whose tab is in the wrapper, in Chromium: ["Tab"]
+H slotchange of a slot inside an assigned element, heard at the component: ["s"]
+I ms for a read of 1000: {"direct":0.027,"directFlat":0.0357,"forwardedFlat":0.0353}
+F snackbar closed with focus in its own action, focus on: "before"
+F snackbar closed with focus in its forwarded action, focus on: "body"
+G search view, items in the list: {"focus":"r1"}
+G search view, items forwarded into the list: {"focus":"w"}
+
+# firefox
+
+browser: "Firefox/159.0"
+A open x1: {"seen":[["kid","s1","c-slot"],["nested","kid","s1","c-slot"]],"assignedSlot":"s1","flat":["kid"],"plain":["s1"]}
+A open x2: {"seen":[["kid","s2","s1","c-slot"],["nested","kid","s2","s1","c-slot"]],"assignedSlot":"s2","flat":["kid"],"plain":["s1"]}
+A closed x1: {"seen":[["kid","s1","c-slot"],["nested","kid","s1","c-slot"]],"assignedSlot":null,"flat":["kid"],"plain":["s1"]}
+A closed x2: {"seen":[["kid","s2","s1","c-slot"],["nested","kid","s2","s1","c-slot"]],"assignedSlot":null,"flat":["kid"],"plain":["s1"]}
+B insertion, wrapper with content: {"before":{"n":1,"flat":["s1"]},"flatAtInsertion":["kid"],"slotchanges":1,"slotchangesAtRemoval":1,"flatAfterRemoval":["s1"]}
+B insertion, wrapper empty: {"before":{"n":1,"flat":["s1"]},"flatAtInsertion":[],"slotchanges":0,"slotchangesAtRemoval":0,"flatAfterRemoval":["s1"]}
+C ::slotted: {"forwarded":"3px solid 0.5","fallbackContent":"3px none 1","forwardedSlot":"3px none 1","flat":["kid","fb"]}
+D list on the page's button: {"mixed":{"list":["page"],"attribute":""},"only":{"list":[],"attribute":""},"ownFromPage":["page"]}
+E panel of the page labelled by a tab of the wrapper: {"byHost":[],"byInternalsWithAnElementOfItsOwnTree":["tab","own"]}
+H slotchange of a slot inside an assigned element, heard at the component: ["s"]
+I ms for a read of 1000: {"direct":0.06,"directFlat":0.0733,"forwardedFlat":0.0433}
+F snackbar closed with focus in its own action, focus on: "before"
+F snackbar closed with focus in its forwarded action, focus on: "body"
+G search view, items in the list: {"focus":"r1"}
+G search view, items forwarded into the list: {"focus":"w"}
+
+# webkit
+
+browser: "Version/27.2 Safari/605.1.15"
+A open x1: {"seen":[["kid","s1","c-slot"],["nested","kid","s1","c-slot"]],"assignedSlot":"s1","flat":["kid"],"plain":["s1"]}
+A open x2: {"seen":[["kid","s2","s1","c-slot"],["nested","kid","s2","s1","c-slot"]],"assignedSlot":"s2","flat":["kid"],"plain":["s1"]}
+A closed x1: {"seen":[["kid","s1","c-slot"],["nested","kid","s1","c-slot"]],"assignedSlot":null,"flat":["kid"],"plain":["s1"]}
+A closed x2: {"seen":[["kid","s2","s1","c-slot"],["nested","kid","s2","s1","c-slot"]],"assignedSlot":null,"flat":["kid"],"plain":["s1"]}
+B insertion, wrapper with content: {"before":{"n":1,"flat":["s1"]},"flatAtInsertion":["kid"],"slotchanges":1,"slotchangesAtRemoval":1,"flatAfterRemoval":["s1"]}
+B insertion, wrapper empty: {"before":{"n":1,"flat":["s1"]},"flatAtInsertion":[],"slotchanges":0,"slotchangesAtRemoval":0,"flatAfterRemoval":["s1"]}
+C ::slotted: {"forwarded":"3px solid 0.5","fallbackContent":"3px none 1","forwardedSlot":"3px none 1","flat":["kid","fb"]}
+D list on the page's button: {"mixed":{"list":["page"],"attribute":""},"only":{"list":[],"attribute":""},"ownFromPage":["page"]}
+E panel of the page labelled by a tab of the wrapper: {"byHost":[],"byInternalsWithAnElementOfItsOwnTree":["own"]}
+H slotchange of a slot inside an assigned element, heard at the component: ["s"]
+I ms for a read of 1000: {"direct":0.02,"directFlat":0.0333,"forwardedFlat":0.0333}
+F snackbar closed with focus in its own action, focus on: "before"
+F snackbar closed with focus in its forwarded action, focus on: "act"
+G search view, items in the list: {"focus":"r1"}
+G search view, items forwarded into the list: {"focus":"w"}
