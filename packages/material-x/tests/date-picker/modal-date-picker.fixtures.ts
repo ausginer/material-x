@@ -205,6 +205,22 @@ export function deepActiveElement(): Element | null {
   return active;
 }
 
+/** Resolves after `count` frames. */
+export async function frames(count: number): Promise<void> {
+  for (let frame = 0; frame < count; frame += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame after another
+    await nextFrame();
+  }
+}
+
+/** How far the shown month is from its place in the calendar, in pixels. */
+export function offsetOfMonth(picker: Pick<Picker, 'host'>): number {
+  return (
+    shownMonth(picker).getBoundingClientRect().left -
+    part(picker, '.months').getBoundingClientRect().left
+  );
+}
+
 /** Resolves once the calendar's scroll has ended at its shown month. */
 export async function scrolled(picker: Picker): Promise<void> {
   const scroller = part(picker, '.months');
@@ -212,10 +228,7 @@ export async function scrolled(picker: Picker): Promise<void> {
     .poll(
       () =>
         !scroller.classList.contains('free') &&
-        Math.abs(
-          shownMonth(picker).getBoundingClientRect().left -
-            scroller.getBoundingClientRect().left,
-        ) < 1,
+        Math.abs(offsetOfMonth(picker)) < 1,
       { timeout: 5000 },
     )
     .toBe(true);

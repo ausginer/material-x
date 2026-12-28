@@ -1,0 +1,370 @@
+/**
+ * `repo:RD-218` properties 10 and 17: where a scroll of
+ * `mx-modal-date-picker`'s months ends, also when the window changes during it,
+ * and the months in a calendar of any width, DP-37 and DP-62 to DP-64 of
+ * `.plan/date-pickers-1/date-pickers-plan.md`.
+ */
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import {
+  createPicker,
+  frames,
+  LOW,
+  monthName,
+  nativeButton,
+  offsetOfMonth,
+  open,
+  openPicker,
+  part,
+  PHONE,
+  type Picker,
+} from './modal-date-picker.fixtures.ts';
+
+const VALUE = { value: '2025-08-17' };
+const AUGUST = 'August 2025';
+const SEPTEMBER = 'September 2025';
+const DIRECTIONS = ['ltr', 'rtl'] as const;
+const TURNS = [
+  ['on its side', PHONE, LOW],
+  ['upright', LOW, PHONE],
+] as const;
+
+type Size = readonly [width: number, height: number];
+
+/** Gives the window a new size at once, where `page.viewport()` takes frames. */
+function resizeWindow([width, height]: Size): void {
+  Object.assign((window.frameElement as HTMLElement).style, {
+    width: `${width}px`,
+    height: `${height}px`,
+  });
+}
+
+/** An open picker in a window of `size`, which `resizeWindow()` can change. */
+async function openInWindow(dir: string, size: Size): Promise<Picker> {
+  // The browser's page has room for each size, so it cuts off no window.
+  const picker = await createPicker({
+    attributes: { ...VALUE, dir },
+    window: [871, 780],
+  });
+  const { style } = window.frameElement as HTMLElement;
+  const { cssText } = style;
+  onTestFinished(() => {
+    style.cssText = cssText;
+  });
+  resizeWindow(size);
+  await nextFrame();
+  await open(picker);
+
+  return picker;
+}
+
+/** The names of the months that are in view, from the left. */
+function monthsInView(picker: Picker): Array<string | null> {
+  const scroller = part(picker, '.months');
+  const { left, right } = scroller.getBoundingClientRect();
+
+  return [...scroller.querySelectorAll('.month')]
+    .map((month) => ({ month, box: month.getBoundingClientRect() }))
+    .filter(({ box }) => box.right > left + 1 && box.left < right - 1)
+    .toSorted((a, b) => a.box.left - b.box.left)
+    .map(({ month }) => month.ariaLabel);
+}
+
+/**
+ * The months that come into view until the calendar has stood still for
+ * `time`, each once, with `null` for a frame without one.
+ */
+async function watchMonths(
+  picker: Picker,
+  time = 400,
+): Promise<ReadonlySet<string | null>> {
+  const seen = new Set<string | null>();
+  const scroller = part(picker, '.months');
+  const start = performance.now();
+  let position = NaN;
+  let since = start;
+
+  while (performance.now() - since < time) {
+    // A calendar that runs away never stands still.
+    if (performance.now() - start > 8000) {
+      throw new Error(`The months still scroll, at ${monthName(picker)}`);
+    }
+
+    // oxlint-disable-next-line no-await-in-loop -- one frame after another
+    await nextFrame();
+    const months = monthsInView(picker);
+
+    for (const month of months.length > 0 ? months : [null]) {
+      seen.add(month);
+    }
+
+    if (scroller.scrollLeft !== position) {
+      position = scroller.scrollLeft;
+      since = performance.now();
+    }
+  }
+
+  return seen;
+}
+
+/**
+ * Expects the calendar to come to rest at one of the months `ends`, in its
+ * place and named by the header, with no month but `passed` on the way.
+ */
+async function expectEnd(
+  picker: Picker,
+  ends: readonly string[],
+  passed: readonly string[] = [AUGUST, SEPTEMBER],
+): Promise<void> {
+  const seen = await watchMonths(picker);
+  const name = monthName(picker);
+
+  expect(ends).toContain(name);
+  expect([
+    monthsInView(picker),
+    Math.abs(offsetOfMonth(picker)) < 0.1,
+    [...seen].filter((month) => !passed.includes(month!)),
+  ]).toEqual([[name], true, []]);
+}
+
+/** Presses _next_ and returns once its scroll has moved the months. */
+async function startNext(picker: Picker): Promise<void> {
+  const scroller = part(picker, '.months');
+  const start = scroller.scrollLeft;
+  nativeButton(picker, '.next').click();
+
+  while (scroller.scrollLeft === start) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame after another
+    await nextFrame();
+  }
+}
+
+/** Turns the wheel over the months, across by a share of their width. */
+async function turnAcross(
+  picker: Picker,
+  dir: string,
+  share: number,
+): Promise<void> {
+  const scroller = part(picker, '.months');
+  await userEvent.wheel(scroller, {
+    delta: { x: (dir === 'rtl' ? -1 : 1) * share * scroller.clientWidth },
+  });
+}
+
+/** A finger on the months, which goes toward the next month. */
+async function touchMonths(picker: Picker, dir: string) {
+  const box = part(picker, '.months').getBoundingClientRect();
+  const sign = dir === 'rtl' ? 1 : -1;
+  const start = dir === 'rtl' ? box.left + 15 : box.right - 15;
+  let distance = 0;
+  await commands.touch('touchStart', [start, box.top + 150]);
+
+  return {
+    /** Moves the finger in eight frames to `to` pixels from its start. */
+    async move(to: number): Promise<void> {
+      const from = distance;
+      distance = to;
+
+      for (let step = 1; step <= 8; step += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one move after another
+        await commands.touch('touchMove', [
+          start + sign * (from + ((to - from) * step) / 8),
+          box.top + 150,
+        ]);
+        // oxlint-disable-next-line no-await-in-loop -- the same
+        await nextFrame();
+      }
+    },
+    async leave(): Promise<void> {
+      await commands.touch('touchEnd');
+    },
+  };
+}
+
+afterEach(async () => {
+  // It fails while no finger is down.
+  await commands.touch('touchCancel').catch(() => {});
+});
+
+describe('mx-modal-date-picker calendar whose width has a fraction (DP-62)', () => {
+  describe.each(['341.5px', '319.9167px'])('%s', (width) => {
+    describe.each(DIRECTIONS)('%s', (dir) => {
+      it.each([
+        ['2025-08-17', AUGUST, SEPTEMBER],
+        ['2099-11-17', 'November 2099', 'December 2099'],
+      ])(
+        'should stay at the month of %s, and go to the next one',
+        async (value, month, next) => {
+          const sheet = document.createElement('style');
+          sheet.textContent = `mx-modal-date-picker::part(impl) { inline-size: ${width}; }`;
+          document.head.append(sheet);
+          onTestFinished(() => {
+            sheet.remove();
+          });
+          const picker = await openPicker({ attributes: { value, dir } });
+
+          expect(monthName(picker)).toBe(month);
+          await expectEnd(picker, [month], [month]);
+          nativeButton(picker, '.next').click();
+          await expectEnd(picker, [next], [month, next]);
+        },
+      );
+    });
+  });
+});
+
+describe('mx-modal-date-picker window that changes during a scroll', () => {
+  describe.each(DIRECTIONS)('%s', (dir) => {
+    describe.each(TURNS)('%s', (_turn, before, after) => {
+      it.each<readonly [string, readonly Size[]]>([
+        ['one step', [after]],
+        ['two steps', [[871, 780], after]],
+      ])(
+        'should end at the month that the button named after a turn in %s (DP-37)',
+        async (_steps, sizes) => {
+          let picker = await openInWindow(dir, before);
+          await startNext(picker);
+
+          // On a slow machine, the first frame of the scroll can be its last.
+          for (
+            let attempt = 0;
+            attempt < 4 && Math.abs(offsetOfMonth(picker)) <= 1;
+            attempt += 1
+          ) {
+            picker.host.remove();
+            // oxlint-disable-next-line no-await-in-loop -- one dialog after another
+            picker = await openInWindow(dir, before);
+            // oxlint-disable-next-line no-await-in-loop -- the same
+            await startNext(picker);
+          }
+
+          const offset = Math.abs(offsetOfMonth(picker));
+
+          for (const size of sizes) {
+            resizeWindow(size);
+            // oxlint-disable-next-line no-await-in-loop -- one size after another
+            await nextFrame();
+          }
+
+          // The scroll was running at the turn.
+          expect(offset).toBeGreaterThan(1);
+          await expectEnd(picker, [SEPTEMBER]);
+          expect(picker.events).toEqual([]);
+        },
+      );
+
+      it.each([1, 5])(
+        'should end at a month beside the scroll after a turn %d frames after a wheel (DP-63)',
+        async (count) => {
+          const picker = await openInWindow(dir, before);
+          await turnAcross(picker, dir, 0.8);
+          await frames(count);
+          resizeWindow(after);
+          await expectEnd(picker, [AUGUST, SEPTEMBER]);
+        },
+      );
+
+      // Playwright sends a finger's events through the protocol of Chromium
+      // alone.
+      it.runIf(server.browser === 'chromium').each([1, 5])(
+        'should end at a month beside the scroll after a turn %d frames after a finger has left (DP-63)',
+        async (count) => {
+          const picker = await openInWindow(dir, before);
+          const finger = await touchMonths(picker, dir);
+          await finger.move(216);
+          await finger.leave();
+          await frames(count);
+          resizeWindow(after);
+          await expectEnd(picker, [AUGUST, SEPTEMBER]);
+        },
+      );
+    });
+
+    it.runIf(server.browser === 'chromium').each<readonly [string, Size]>([
+      ['gets lower', [871, 331]],
+      ['turns upright', PHONE],
+    ])(
+      'should go on with the swipe when the window %s (DP-37)',
+      async (_change, size) => {
+        const picker = await openInWindow(dir, LOW);
+        const finger = await touchMonths(picker, dir);
+        await finger.move(140);
+
+        expect(Math.abs(offsetOfMonth(picker))).toBeGreaterThan(100);
+        expect(monthName(picker)).toBe(AUGUST);
+
+        resizeWindow(size);
+        await frames(6);
+        await finger.move(260);
+        // A finger that rests before it leaves throws nothing.
+        await frames(6);
+        await finger.leave();
+        await expectEnd(picker, [SEPTEMBER]);
+      },
+    );
+  });
+});
+
+describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', () => {
+  describe.each(DIRECTIONS)('%s', (dir) => {
+    it('should leave the button’s scroll for a wheel that turns the months back', async () => {
+      const picker = await openPicker({ attributes: { ...VALUE, dir } });
+      await startNext(picker);
+      await turnAcross(picker, dir, -0.9);
+      await expectEnd(
+        picker,
+        ['July 2025', AUGUST],
+        ['July 2025', AUGUST, SEPTEMBER],
+      );
+    });
+
+    it.each([0, 100])(
+      'should end at the month that the button named with a wheel turned downward %dms after the press',
+      async (delay) => {
+        const picker = await openPicker({ attributes: { ...VALUE, dir } });
+        nativeButton(picker, '.next').click();
+
+        if (delay > 0) {
+          await new Promise((resolve) => {
+            setTimeout(resolve, delay);
+          });
+        }
+
+        await userEvent.wheel(part(picker, '.months'), { delta: { y: 60 } });
+        await expectEnd(picker, [SEPTEMBER]);
+      },
+    );
+
+    it.runIf(server.browser === 'chromium')(
+      'should end at one of the two months after a finger has rested on them',
+      async () => {
+        const picker = await openPicker({ attributes: { ...VALUE, dir } });
+        await startNext(picker);
+        const finger = await touchMonths(picker, dir);
+        await new Promise((resolve) => {
+          setTimeout(resolve, 300);
+        });
+        await finger.leave();
+        await expectEnd(picker, [AUGUST, SEPTEMBER]);
+      },
+    );
+  });
+
+  // WebKit scrolls nothing across by a wheel with Shift.
+  it.skipIf(server.browser === 'webkit')(
+    'should leave the button’s scroll for a wheel with Shift that turns the months back',
+    async () => {
+      const picker = await openPicker({ attributes: VALUE });
+      await startNext(picker);
+      await userEvent.keyboard('{Shift>}');
+      await userEvent.wheel(part(picker, '.months'), { delta: { y: -330 } });
+      await userEvent.keyboard('{/Shift}');
+      await expectEnd(
+        picker,
+        ['July 2025', AUGUST],
+        ['July 2025', AUGUST, SEPTEMBER],
+      );
+    },
+  );
+});

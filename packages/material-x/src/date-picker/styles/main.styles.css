@@ -201,11 +201,20 @@
   grid-area: view;
 }
 
-/* One month at a time, and the scroll stops at each. The track is as wide as
- * every month, and an element stands at the place of the month that it
- * shows. */
+/* One month at a time, and the scroll stops at each. An element stands at the
+ * place of the month that it shows. Two months start at the same distance in
+ * every window, so a new width of the calendar moves none of them. Where the
+ * calendar is narrower, the rest is empty space between them, which only a
+ * scroll shows. The track ends with the last month, so that one can stand at the
+ * start too. */
 .months {
+  /* `MONTH_DISTANCE` of `useDateDialog`. */
+  --_month-distance: 360px;
+
   container-type: inline-size;
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: var(--_month-distance);
   block-size: var(--_month-size);
   overflow: auto hidden;
   overscroll-behavior: contain;
@@ -218,14 +227,14 @@
 
   .track {
     block-size: 100%;
-    inline-size: calc(var(--_rows) * 100cqi);
+    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi);
   }
 }
 
 .month {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: calc(var(--_row) * 100cqi);
+  inset-inline-start: calc(var(--_row) * var(--_month-distance));
   box-sizing: border-box;
   inline-size: 100cqi;
   padding-inline: 12px;
@@ -237,6 +246,7 @@
 }
 
 .years {
+  /* `ROW_SIZE` of `useYearList`. */
   --_row-size: 52px;
 
   box-sizing: border-box;
@@ -417,6 +427,7 @@
     --_column: initial;
     --_day-size: initial;
     --_dialog-size: initial;
+    --_month-distance: initial;
     --_month-size: initial;
     --_row: initial;
     --_row-size: initial;

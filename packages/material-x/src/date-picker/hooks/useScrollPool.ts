@@ -1,13 +1,15 @@
-import { useResizeObserver } from '@ydinjs/core/controllers/useResizeObserver.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 
 export type ScrollPoolOptions = Readonly<{
-  /** Whether the rows are columns, each as wide as the scroll container. */
+  /** Whether the rows are columns, and the container snaps to each. */
   horizontal?: boolean;
   /** The items of a row. */
   columns?: number;
-  /** The block size of a vertical row, in pixels. */
-  rowSize?: number;
+  /**
+   * The distance from the start of a row to the start of the next, in pixels.
+   * It is the sheet's, and no size of the container changes it.
+   */
+  rowSize: number;
   /** The number of items that the container scrolls over. */
   getCount(): number;
   /** Draws the item `index` in `element`. */
@@ -37,15 +39,24 @@ export type ScrollPool = Readonly<{
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
+ * How long a scroll stands still before it counts as ended, in milliseconds. In
+ * Chromium, a wheel stops the scroll more than 100ms before its event comes.
+ */
+const STILL_TIME = 200;
+
+/**
  * Makes `scroller` scroll over any number of items with the few elements of
  * `items`, which move to where the user looks. The sheet places an item by its
  * `--_row` and `--_column`, and sizes the content by the container's `--_rows`.
  *
+ * The place of a row depends on its index alone, so a new size of the container
+ * moves no row and changes no scroll.
+ *
  * A horizontal container snaps to a row that has an element. During a scroll
  * that code started, it has the class `free`, which turns the snapping off:
  * the row that several quick steps scroll to may have no element yet, and the
- * container would snap to a row before it. A new size of the container shows
- * that scroll's row at once, and a new width the shown row in any other case.
+ * container would snap to a row before it. The class goes once the scroll
+ * stands still at a row.
  */
 export function useScrollPool(
   host: ControlledElement,
@@ -54,7 +65,7 @@ export function useScrollPool(
   {
     horizontal = false,
     columns = 1,
-    rowSize = 0,
+    rowSize,
     getCount,
     render,
     onShow,
@@ -66,11 +77,15 @@ export function useScrollPool(
   let shown = 0;
   /** The row that a smooth scroll goes to, while it runs. */
   let target: number | null = null;
+  /** The next step of `follow`. */
+  let frame = 0;
+  /** When a smooth scroll last moved, or the user last took part in it. */
+  let movedAt = 0;
+  /** Whether a finger is on the container. */
+  let isTouched = false;
 
-  const getRowSize = () => (horizontal ? scroller.clientWidth : rowSize);
   const getPosition = () =>
-    Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) /
-    (getRowSize() || 1);
+    Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize;
 
   const place = (position: number, isForced: boolean) => {
     const count = getCount();
@@ -136,7 +151,7 @@ export function useScrollPool(
       place(row, false);
     }
 
-    const offset = row * getRowSize();
+    const offset = row * rowSize;
 
     scroller.scrollTo({
       [horizontal ? 'left' : 'top']:
@@ -144,6 +159,44 @@ export function useScrollPool(
       behavior: isSmooth ? 'smooth' : 'instant',
     });
     show(row, false, hadFocus);
+    cancelAnimationFrame(frame);
+
+    if (isSmooth) {
+      follow();
+    }
+  };
+
+  /**
+   * Waits until the smooth scroll stands still, and scrolls on to its row, or to
+   * the nearest one if the user took the scroll over. At that row, the scroll
+   * ends. No event tells it: Chromium fires no `scrollend` when a wheel that
+   * can't scroll the container stops the scroll.
+   */
+  const follow = () => {
+    let previous = getPosition();
+    movedAt = performance.now();
+
+    const step = (now: number) => {
+      // A container that isn't drawn has no position, and is scrolled again
+      // when it is drawn.
+      if (!scroller.clientHeight) {
+        return;
+      }
+
+      const position = getPosition();
+
+      if (isTouched || position !== previous) {
+        previous = position;
+        movedAt = now;
+      } else if (now - movedAt >= STILL_TIME) {
+        scrollTo(target ?? Math.round(position), 'smooth');
+        return;
+      }
+
+      frame = requestAnimationFrame(step);
+    };
+
+    frame = requestAnimationFrame(step);
   };
 
   scroller.addEventListener('scroll', () => {
@@ -169,59 +222,32 @@ export function useScrollPool(
     }
   });
 
-  scroller.addEventListener('scrollend', () => {
-    if (!scroller.classList.contains('free')) {
-      return;
-    }
-
-    const position = getPosition();
-
-    if (target !== null && Math.abs(position - target) < 0.02) {
+  // The user's own scroll replaces the one that code started. A wheel that turns
+  // downward over columns scrolls none of them, unless Shift turns it across.
+  scroller.addEventListener(
+    'wheel',
+    ({ deltaX, shiftKey }) => {
+      if (deltaX || shiftKey) {
+        target = null;
+        movedAt = performance.now();
+      }
+    },
+    { passive: true },
+  );
+  scroller.addEventListener(
+    'touchstart',
+    () => {
+      isTouched = true;
       target = null;
-      scroller.classList.remove('free');
-    } else {
-      // The user took the scroll over, or something else ended it.
-      scrollTo(target ?? Math.round(position), 'smooth');
-    }
-  });
+    },
+    { passive: true },
+  );
 
-  // The user's own scroll replaces the one that code started.
-  const release = () => {
-    target = null;
+  const releaseTouch = ({ touches }: TouchEvent) => {
+    isTouched = touches.length > 0;
   };
-
-  // A new width moves every column, and the scroll position stays in pixels. A
-  // smooth scroll goes on to the old place of its row, and Firefox can snap to
-  // another row. A new height alone moves no column, so the user's own scroll
-  // goes on. The observer runs before the new size is painted.
-  if (horizontal) {
-    /** The width of a row when the container was last drawn. */
-    let width = 0;
-
-    useResizeObserver(
-      host,
-      () => {
-        const size = getRowSize();
-
-        // A container that isn't drawn has no place for a row, and the caller
-        // may have no rows yet.
-        if (!size) {
-          return;
-        }
-
-        if (size !== width || target !== null) {
-          scrollTo(target ?? shown, 'instant');
-        }
-
-        width = size;
-      },
-      {},
-      [scroller],
-    );
-  }
-
-  scroller.addEventListener('wheel', release, { passive: true });
-  scroller.addEventListener('touchstart', release, { passive: true });
+  scroller.addEventListener('touchend', releaseTouch);
+  scroller.addEventListener('touchcancel', releaseTouch);
 
   return {
     get shown() {

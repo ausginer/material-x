@@ -12,7 +12,10 @@ export type YearList = Readonly<{
 
 const COLUMNS = 3;
 
-/** The rows: pills of 36px, 16px apart (`components/date-pickers`, specs-15). */
+/**
+ * The rows: pills of 36px, 16px apart (`components/date-pickers`, specs-15).
+ * The sheet has it as `--_row-size`.
+ */
 const ROW_SIZE = 52;
 
 /**

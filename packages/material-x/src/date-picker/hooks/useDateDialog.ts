@@ -23,6 +23,12 @@ import { useMonthGrid } from './useMonthGrid.ts';
 import { useScrollPool } from './useScrollPool.ts';
 import { useYearList } from './useYearList.ts';
 
+/**
+ * The distance between the starts of two months, in pixels, which is the
+ * calendar's widest size. The sheet has it as `--_month-distance`.
+ */
+const MONTH_DISTANCE = 360;
+
 export type DateDialogElements = DateInputElements &
   Readonly<{
     dialog: HTMLDialogElement;
@@ -181,6 +187,7 @@ export function useDateDialog(
 
   const pool = useScrollPool(host, scroller, months, {
     horizontal: true,
+    rowSize: MONTH_DISTANCE,
     getCount: () => getLastRow() + 1,
     render(month, index) {
       grid.render(month, getFirstMonth().add({ months: index }));

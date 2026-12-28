@@ -12,18 +12,20 @@ import {
   it,
   onTestFinished,
 } from 'vitest';
-import { commands, page, server, userEvent } from 'vitest/browser';
+import { commands, page, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
 import {
   createPicker,
   dayOf,
   deepActiveElement,
   finish,
+  frames,
   hasBox,
   LOW,
   monthName,
   nativeButton,
   nativeInput,
+  offsetOfMonth,
   open,
   openPicker,
   part,
@@ -680,215 +682,6 @@ describe('mx-modal-date-picker selection', () => {
     ]);
   });
 });
-
-describe('mx-modal-date-picker window that turns during a scroll (DP-37)', () => {
-  /**
-   * Turns the window right after a press on _next_, by way of each of `sizes`.
-   * Returns the months that were in view in the frames of the new size, with
-   * `null` for a frame that had none, and whether the scroll was running at the
-   * turn.
-   */
-  async function turnDuringScroll(
-    picker: Picker,
-    ...sizes: ReadonlyArray<readonly [width: number, height: number]>
-  ): Promise<Readonly<{ wasScrolling: boolean; seen: Array<string | null> }>> {
-    const scroller = part(picker, '.months');
-    const seen = new Set<string | null>();
-    let hasEnded = false;
-    let wasScrolling = false;
-    let hasTurned = false;
-    const read = () => {
-      const { left, right } = scroller.getBoundingClientRect();
-      const inView = [...scroller.querySelectorAll('.month')].filter(
-        (month) => {
-          const box = month.getBoundingClientRect();
-
-          return box.right > left + 1 && box.left < right - 1;
-        },
-      );
-
-      for (const month of inView.length > 0 ? inView : [null]) {
-        seen.add(month?.ariaLabel ?? null);
-      }
-    };
-    // The callbacks of one frame run in the order of their observers, so this
-    // one reads what the picker's leaves for the paint.
-    const observer = new ResizeObserver(() => {
-      if (!hasTurned) {
-        hasTurned = true;
-        wasScrolling = !hasEnded;
-      }
-
-      read();
-    });
-    observer.observe(scroller);
-    // The first callback tells the present size.
-    await expect.poll(() => hasTurned).toBe(true);
-    hasTurned = false;
-    seen.clear();
-    scroller.addEventListener(
-      'scrollend',
-      () => {
-        hasEnded = true;
-      },
-      { once: true },
-    );
-    nativeButton(picker, '.next').click();
-
-    for (const size of sizes) {
-      // oxlint-disable-next-line no-await-in-loop -- one size after another
-      await page.viewport(...size);
-    }
-
-    await expect.poll(() => hasTurned).toBe(true);
-
-    // Longer than what is left of the scroll.
-    for (let frame = 0; frame < 60; frame += 1) {
-      // oxlint-disable-next-line no-await-in-loop -- one frame after another
-      await nextFrame();
-      read();
-    }
-
-    observer.disconnect();
-
-    return { wasScrolling, seen: [...seen] };
-  }
-
-  it.each([
-    ['on its side', PHONE, LOW],
-    ['upright', LOW, PHONE],
-  ] as const)(
-    'should show the month that the button named, and no other, when it turns %s',
-    async (_turn, before, after) => {
-      let picker = await openPicker({ attributes: VALUE, window: before });
-      let turn = await turnDuringScroll(picker, after);
-
-      // On a slow machine, the scroll can end before the window turns.
-      for (let attempt = 0; attempt < 4 && !turn.wasScrolling; attempt += 1) {
-        picker.host.remove();
-        // oxlint-disable-next-line no-await-in-loop -- one dialog after another
-        picker = await openPicker({ attributes: VALUE, window: before });
-        // oxlint-disable-next-line no-await-in-loop -- the same
-        turn = await turnDuringScroll(picker, after);
-      }
-
-      expect([turn, monthName(picker), picker.events]).toEqual([
-        { wasScrolling: true, seen: ['September 2025'] },
-        'September 2025',
-        [],
-      ]);
-    },
-  );
-
-  // Firefox snaps to another month when the width changes after the height
-  // has ended the scroll.
-  it.each([
-    ['on its side', PHONE, LOW],
-    ['upright', LOW, PHONE],
-  ] as const)(
-    'should show that month alone when the window turns %s in two steps',
-    async (_turn, before, after) => {
-      const picker = await openPicker({ attributes: VALUE, window: before });
-      const { seen } = await turnDuringScroll(picker, [871, 780], after);
-
-      expect([seen, monthName(picker)]).toEqual([
-        ['September 2025'],
-        'September 2025',
-      ]);
-    },
-  );
-});
-
-const frames = async (count: number) => {
-  for (let frame = 0; frame < count; frame += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- one frame after another
-    await nextFrame();
-  }
-};
-
-/** How far the calendar is from the place of its shown month, in pixels. */
-const offsetOfMonth = (picker: Picker) =>
-  shownMonth(picker).getBoundingClientRect().left -
-  part(picker, '.months').getBoundingClientRect().left;
-
-// Playwright sends a finger's events through the protocol of Chromium alone.
-describe.runIf(server.browser === 'chromium')(
-  'mx-modal-date-picker window that changes during a swipe (DP-37)',
-  () => {
-    afterEach(async () => {
-      await commands.touch('touchCancel').catch(() => {});
-    });
-
-    /** Moves a finger from one share of the calendar's width to another. */
-    async function swipe(
-      picker: Picker,
-      from: number,
-      to: number,
-    ): Promise<void> {
-      const box = part(picker, '.months').getBoundingClientRect();
-
-      for (let step = 1; step <= 8; step += 1) {
-        const share = from + ((to - from) * step) / 8;
-        // oxlint-disable-next-line no-await-in-loop -- one move after another
-        await commands.touch('touchMove', [
-          box.right - 15 - share * box.width,
-          box.top + 150,
-        ]);
-        // oxlint-disable-next-line no-await-in-loop -- the same
-        await nextFrame();
-      }
-    }
-
-    /** A picker whose months a finger has moved by less than half a month. */
-    async function swipeStarted(): Promise<Picker> {
-      const picker = await openPicker({ attributes: VALUE, window: LOW });
-      const box = part(picker, '.months').getBoundingClientRect();
-      await commands.touch('touchStart', [box.right - 15, box.top + 150]);
-      await swipe(picker, 0, 0.4);
-
-      expect(offsetOfMonth(picker)).toBeLessThan(-0.3 * box.width);
-      expect(monthName(picker)).toBe('August 2025');
-
-      return picker;
-    }
-
-    it('should go on with the swipe when the window gets lower', async () => {
-      const picker = await swipeStarted();
-      const { clientHeight } = part(picker, '.months');
-      await page.viewport(871, 331);
-      await expect
-        .poll(() => part(picker, '.months').clientHeight)
-        .toBeLessThan(clientHeight);
-      await swipe(picker, 0.4, 0.7);
-      // A finger that rests before it leaves throws nothing.
-      await frames(6);
-      await commands.touch('touchEnd');
-      await scrolled(picker);
-
-      expect(monthName(picker)).toBe('September 2025');
-    });
-
-    it('should place the month that the header names when the window turns upright', async () => {
-      const picker = await swipeStarted();
-      const offsets: number[] = [];
-      // It runs after the picker's own observer, before the same paint.
-      const observer = new ResizeObserver(() => {
-        offsets.push(offsetOfMonth(picker));
-      });
-      observer.observe(part(picker, '.months'));
-      await expect.poll(() => offsets.length).toBe(1);
-      await page.viewport(...PHONE);
-      await expect.poll(() => offsets.length).toBeGreaterThan(1);
-      await frames(2);
-      observer.disconnect();
-
-      expect([
-        offsets.slice(1).every((offset) => Math.abs(offset) < 1),
-        monthName(picker),
-      ]).toEqual([true, 'August 2025']);
-    });
-  },
-);
 
 describe('mx-modal-date-picker calendar that is not drawn (DP-61)', () => {
   it('should raise no error when a closed picker joins the page, and joins it again', async () => {

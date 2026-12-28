@@ -17,7 +17,6 @@ import {
   dayOf,
   deepActiveElement,
   LOW,
-  nativeButton,
   nativeInput,
   open,
   part,
@@ -168,7 +167,8 @@ describe('mx-modal-date-picker visual regression', () => {
       attributes: { ...BOUNDS, mode: 'input' },
     });
     await userEvent.fill(nativeInput(picker), '08/31/2025');
-    await clickCentre(nativeButton(picker, '.confirm'));
+    // A press on the button would still fade in the image.
+    await userEvent.keyboard('{Enter}');
     await settle(picker);
     await expectWindow('input-error');
   });

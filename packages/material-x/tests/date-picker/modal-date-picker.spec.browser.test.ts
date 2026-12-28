@@ -601,14 +601,17 @@ const isBeside = (picker: Picker) =>
   boxOf(part(picker, '.toolbar')).top <= boxOf(part(picker, '.label')).top;
 
 describe('mx-modal-date-picker in its window (DP-31)', () => {
-  /** The elements that aren't wholly in the window, by their text. */
+  /**
+   * The elements that aren't wholly in the window, by their text. Firefox places
+   * a month that is far from the first by up to 0.04px beside its place.
+   */
   const outside = (elements: readonly Element[]) =>
     elements
       .filter((element) => {
         const { top, right, bottom, left } = boxOf(element);
 
         return (
-          left < 0 || top < 0 || right > innerWidth || bottom > innerHeight
+          Math.max(-left, -top, right - innerWidth, bottom - innerHeight) >= 0.1
         );
       })
       .map(({ textContent }) => textContent.trim());
