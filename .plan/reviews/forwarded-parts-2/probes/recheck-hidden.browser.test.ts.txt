@@ -76,7 +76,7 @@ it('random hidden slots', { timeout: 550000 }, async () => {
       document.body.append(page);
       const comp = page.firstElementChild as HTMLElement;
       const b = k.search ? (comp.firstElementChild as HTMLElement) : comp;
-      
+
       const own = new Map<string, boolean>();
       let id = 0;
       const make = (i: number, extra: boolean) => { const e = document.createElement(k.child); e.textContent = 'B' + i; e.dataset.id = String(i); if (extra) e.slot = 'extra'; if (k.child === 'mx-switch-button') e.setAttribute('value', String(i)); if (k.child === 'mx-link-tab') e.setAttribute('href', '#' + i); return e; };
