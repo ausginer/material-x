@@ -1,0 +1,73 @@
+// Copy it into packages/material-x/tests/carousel/ as a `.browser.test.ts` and run that file. Each row
+// throws its reading: the shown boxes as [index, start, width], in the carousel's room.
+import { expect, it, afterEach } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, nextFrame, settleAnimations } from '../browser.ts';
+import { arranged, boxOf, createCarousel, createItem, finishMotion, holdAt, scrollInline, shownOf, drawnPlaceOf, placeBoxOf, springsOf } from './carousel.fixtures.ts';
+const say = (name: string, out: unknown) => { throw new Error('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(out)); };
+const r = (s: any) => s.map((a: any) => a.map((n: number) => Math.round(n * 10) / 10));
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+it('P1 hide and show while pressed', async () => {
+  const { carousel, items } = await createCarousel();
+  const before = r(shownOf(carousel));
+  await commands.pointerPress(...centreOf(boxOf(items[1]!)));
+  await settleAnimations(carousel); await arranged();
+  items[1]!.hidden = true; await arranged(); await finishMotion(carousel);
+  const hidden = r(shownOf(carousel));
+  items[1]!.hidden = false; await arranged(); await finishMotion(carousel);
+  const shown = r(shownOf(carousel));
+  await commands.pointerRelease(); await settleAnimations(carousel); await arranged(); await finishMotion(carousel);
+  const released = r(shownOf(carousel));
+  const anim = placeBoxOf(items[1]!).getAnimations().length;
+  say('P1', { before, hidden, shown, released, anim, box: (({x,y,width,height}) => [x,y,width,height])(boxOf(items[1]!).getBoundingClientRect()) });
+});
+it('P1b control: hide and show without a press', async () => {
+  const { carousel, items } = await createCarousel();
+  items[1]!.hidden = true; await arranged(); await finishMotion(carousel);
+  items[1]!.hidden = false; await arranged(); await finishMotion(carousel);
+  say('P1b', { shown: r(shownOf(carousel)) });
+});
+it('P2 moved in one task while scrolled, then an item is added', async () => {
+  const { carousel, items } = await createCarousel();
+  await scrollInline(carousel, 4 * 194); await arranged();
+  const box = document.createElement('div'); document.body.append(box); box.append(carousel);
+  await arranged(); await arranged();
+  const moved = { scroll: carousel.scrollLeft, shown: r(shownOf(carousel)), springs: springsOf(carousel).length };
+  items[1]!.after(createItem()); await arranged(); await holdAt(carousel, 0);
+  const at0 = r(shownOf(carousel)); const scroll0 = carousel.scrollLeft; await finishMotion(carousel);
+  say('P2', { moved, scroll0, at0, end: r(shownOf(carousel)) });
+});
+it('P3 display none and back while scrolled', async () => {
+  const { carousel } = await createCarousel();
+  await scrollInline(carousel, 4 * 194); await arranged();
+  carousel.style.display = 'none'; await arranged(); carousel.style.display = ''; await arranged(); await arranged();
+  say('P3', { scroll: carousel.scrollLeft, shown: r(shownOf(carousel)), springs: springsOf(carousel).length });
+});
+it('P4 rtl motion', async () => {
+  const { carousel, items } = await createCarousel({ dir: 'rtl' });
+  await scrollInline(carousel, 4 * 194);
+  const before = items.map(drawnPlaceOf);
+  items[4]!.after(createItem()); await arranged(); await holdAt(carousel, 0);
+  const off = items.map((i, k) => Math.abs(drawnPlaceOf(i).start - before[k]!.start)).slice(4, 7);
+  await holdAt(carousel, 60); const mid = r(shownOf(carousel)); await finishMotion(carousel);
+  say('P4', { scroll: carousel.scrollLeft, off, mid, end: r(shownOf(carousel)) });
+});
+it('P5 keys in uncontained and full-screen', async () => {
+  const out: any = {};
+  for (const layout of ['uncontained', 'full-screen'] as const) {
+    const { carousel, items } = await createCarousel({ layout });
+    items[0]!.focus(); const key = layout === 'full-screen' ? '{ArrowDown}' : '{ArrowRight}';
+    for (let i = 0; i < 4; i++) await userEvent.keyboard(key);
+    for (let i = 0; i < 40; i++) await nextFrame();
+    const o = carousel.getBoundingClientRect(); const b = boxOf(items[4]!).getBoundingClientRect();
+    out[layout] = [document.activeElement === items[4], b.left - o.left, b.top - o.top, b.width, b.height];
+    carousel.remove();
+  }
+  say('P5', out);
+});
+it('P6 a removal at rest from the last stop', async () => {
+  const { carousel, items } = await createCarousel();
+  await scrollInline(carousel, 9 * 194); const before = r(shownOf(carousel));
+  items[9]!.remove(); await arranged(); await holdAt(carousel, 0); const at0 = r(shownOf(carousel)); await finishMotion(carousel);
+  say('P6', { before, at0, end: r(shownOf(carousel)), scroll: carousel.scrollLeft });
+});
