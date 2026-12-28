@@ -1,4 +1,4 @@
-The hover on the built packages/core/utils/spring.d.ts, read on 2026-12-27.
+The hover on the built packages/core/utils/spring.d.ts, read on 2026-12-28.
 node hover.mjs <repository> spring-hover.ts
 
 typescript 6.0.3
@@ -14,7 +14,7 @@ DOC: "Makes a spring that moves `property` of `element`. Nothing moves until the
 TAGS: [["param","element - The element whose property moves."],["param","property - The property's CSS name, such as `--press` or\n`opacity`."],["param","stiffness - The name of the element's custom property that holds the\nspring's stiffness, a finite number greater than 0."],["param","damping - The name of the element's custom property that holds the\nspring's damping ratio, a finite number greater than 0."]]
 --- hover on animation
 (property) Spring.animation: Animation | undefined
-DOC: "The `Animation` that the latest call of {@link Spring.to} or\n{@link Spring.set} made, or `undefined` before the first call. Use it to\nwait for the end of the motion, or to pause or seek it, and change nothing\nelse of it. Unlike `getAnimations()`, it doesn't make the browser compute\nthe style.\n\n- Each call replaces it, so read it after the call. In\n  {@link startTogether}, it is replaced only when the callback has returned.\n- The next call cancels it. Its `finished` then rejects, unless the motion\n  has ended.\n- The next spring starts from the value and the velocity at its\n  `currentTime`, so pausing or seeking it moves that start."
+DOC: "The `Animation` that the latest call of {@link Spring.to} or\n{@link Spring.set} made, or `undefined` before the first call. Use it to\nwait for the end of the motion, or to pause or seek it, and change nothing\nelse of it. Unlike `getAnimations()`, it doesn't make the browser compute\nthe style.\n\n- Each call replaces it, so read it after the call. In\n  {@link startTogether}, it is replaced only when the callback has returned.\n- The next call cancels it, which rejects its `finished` unless that has\n  already resolved. `finished` never resolves during the call that made the\n  `Animation`, so it can reject after {@link Spring.set} too, which has no\n  motion. While the `Animation` is paused, `finished` doesn't resolve, even\n  at the end of the motion.\n- The next spring starts from the value and the velocity at its\n  `currentTime`, so pausing or seeking it moves that start."
 TAGS: []
 --- hover on to
 (method) Spring.to(target: number, velocity?: number): void

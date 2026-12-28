@@ -334,8 +334,11 @@ export class Spring {
    *
    * - Each call replaces it, so read it after the call. In
    *   {@link startTogether}, it is replaced only when the callback has returned.
-   * - The next call cancels it. Its `finished` then rejects, unless the motion
-   *   has ended.
+   * - The next call cancels it, which rejects its `finished` unless that has
+   *   already resolved. `finished` never resolves during the call that made the
+   *   `Animation`, so it can reject after {@link Spring.set} too, which has no
+   *   motion. While the `Animation` is paused, `finished` doesn't resolve, even
+   *   at the end of the motion.
    * - The next spring starts from the value and the velocity at its
    *   `currentTime`, so pausing or seeking it moves that start.
    */

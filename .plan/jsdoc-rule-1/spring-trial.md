@@ -13,7 +13,7 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 | C3 | `animation` | "The next spring starts from the value and the velocity at its `currentTime`, so pausing or seeking it moves that start." |
 | C4 | — | It went, as the plan says: nobody does anything differently for it, and `repo:RD-232` has it. |
 | C5 | `animation` | "Each call replaces it, so read it after the call." |
-| C6 | `animation` | "The next call cancels it. Its `finished` then rejects, unless the motion has ended." |
+| C6 | `animation` | "The next call cancels it, which rejects its `finished` unless that has already resolved. `finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion. While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion." |
 | C7 | — | It went, as the plan says: nobody does anything differently for it, and `repo:RD-106` point 5 has it. |
 | C8 | `to`, `set` | "The value is above every animation of the property made before the call." |
 | C9 | `to`, `set` | "An animation of the property made after the call covers the value until the next call of `to` or {@link Spring.set}." And: "An animation of the property made after the call covers the value until the next call of {@link Spring.to} or `set`." |
@@ -51,7 +51,7 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 | --- | --- |
 | In `startTogether`, a call after an `await` isn't covered, and its spring starts by itself (property 3) | The third row of the examples' probe |
 | The element's own style doesn't show, unless it is `!important` | The fifth row |
-| `finished` rejects only when the motion hasn't ended. The old text had no condition | The fourth row |
+| `finished` rejects only when it hasn't resolved, which can also be after `set` and at the end of a paused motion. The old text had no condition | The fourth row, and the [probe of `finished`](probes/spring-finished.browser.test.ts.txt) |
 | To start from another `Spring`'s value, `set` it before `to` | The sixth row, and `repo:RD-233` |
 | To have an animation above the spring's, make it after `startTogether` | The seventh row |
 | When an inner `startTogether` returns, none of the springs has started | The row _should start the springs of an inner startTogether with the outer one_ of `spring.browser.test.ts` |
@@ -63,3 +63,11 @@ Each quotation is from the new JSDoc. A script compared each one with the file, 
 - **Properties 3 and 4:** the [probe](probes/spring-examples.browser.test.ts.txt) has both examples, copied by a script from the JSDoc. It type-checks, and its 7 rows pass in Chromium ([output](checks/spring-examples.txt)). It ran as a file of `packages/core/tests/utils/` and isn't kept there.
 - **Property 5:** the [hover](checks/spring-hover.txt) on the built `spring.d.ts` shows each of the six texts whole, with the code of both examples. The [probe](probes/hover.mjs.txt) now also reads each name after a `/*?*/` mark, as in [its input](probes/spring-hover.ts.txt), and gives the same reading as before on `forms.ts`. `just docs-api-build` ends without an error. Its 10 warnings are about other modules, and none names a declaration of `spring.ts`.
 - **Property 6:** the [comparison](probes/same-program.mjs.txt) of the two versions without comments, types included, finds them equal, and finds a difference when one number is changed ([output](checks/spring-same-program.txt)).
+
+## The repair of `reviewer-1`
+
+[`reviewer-1`](../reviews/jsdoc-rule-1/feature-proof-claude.md) is accepted. On 2026-12-28 the JSDoc of `animation` changed as C6 says, and nothing else in `spring.ts`. What decides is whether `finished` has resolved, and the text now says so, with `set` and a paused `Animation` named.
+
+- **The [probe](probes/spring-finished.browser.test.ts.txt)** reads `finished` when the next call, `to` or `set`, comes in each of 13 states. Its 27 rows pass in Chromium, with `spring.browser.test.ts` ([output](checks/spring-finished.txt)).
+- **One reading is narrower than the review's table.** After `set`, `finished` resolves in a microtask in Chromium. So it rejects when the next call comes before the code yields, and not in the whole task: after an `await` in the same task, it has resolved. The text says only that `finished` doesn't resolve during the call, which holds either way.
+- **Properties 5 and 6** were read again on the new text, and their outputs are the ones linked above.
