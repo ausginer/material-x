@@ -13,7 +13,7 @@ The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](
 | The typing | `hooks/useTyping.ts` |
 | The keys and an assistive technology's adjustment | `range.ts` |
 | The list and the reading of a typed text | `utils.ts` |
-| The documentation | `scroll-field.mdx`, `accessibility.md`, `architecture.md`, the package's `README.md`, and `repo:RD-125`'s seventh exception |
+| The documentation | `scroll-field.mdx`, the package's `README.md`, and `repo:RD-125`'s seventh exception. The texts for `accessibility.md` and `architecture.md` are [below](#texts-for-the-projects-documents) |
 | The rows | `packages/material-x/tests/scroll-field/`, and the suites that list elements |
 
 ## What the code decides that the plan doesn't
@@ -77,3 +77,39 @@ aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6137 --ci
 ## For the architect
 
 - Whether the way back in Chromium and the one pause of 63ms in Firefox join `repo:RD-225`'s known limits. **Answered 2026-12-28 by the architect:** neither does. The way back is a defect of the field's code, and the pause is none. The [plan](scroll-field-plan.md#after-productions-readings) has the readings and what is owed. [`repo:RD-264`](../decisions/RD-264.md) decides the change in core.
+
+## Texts for the project's documents
+
+The owner merges `.agents/docs/`, so these texts go there in a pull request of their own and aren't on this branch.
+
+**`.agents/docs/architecture.md`,** three places:
+
+- _Native control_, before the sentence that lists the components: "`mx-scroll-field` has two controls and draws one of them at a time, its range or its text field. The drawn one has the part `impl` ([`repo:RD-225`](../decisions/RD-225.md))." There the link is `../../.plan/decisions/RD-225.md`. The list gets `mx-scroll-field` after `mx-slider`.
+- _Every component is controlled_, point 1: "and the number of `mx-slider` and of `mx-scroll-field`", in place of "and the number of `mx-slider`".
+- The list of what the component package contains gets "scroll fields" after "radios".
+
+**`.agents/docs/accessibility.md`,** a section before _Search_:
+
+```md
+## Scroll Field
+
+### Fulfilled requirements
+
+- `mx-scroll-field` has one accessible control in each mode: a native `<input type="range">` while its number is scrolled, and a native `<input>` for text while it is typed. The other one is `hidden`. The control is the focus target and the one tab stop, and the scroll container with the numbers is `aria-hidden` (`src/scroll-field/scroll-field.tpl.html`, `src/scroll-field/hooks/useTyping.ts`, [`repo:RD-225`](../../.plan/decisions/RD-225.md)).
+- The range reports its own value and bounds. Its keys are the field's own, because the number below is the higher one: `ArrowDown` and `ArrowRight` go to the next number in both text directions, and `Enter` or `Space` opens a typing (`src/scroll-field/range.ts`). An assistive technology's adjustment of the range fires `input` and `change`.
+- The name comes from the first of these that is present: the host's `aria-labelledby`, the host's `aria-label`, a `<label>`. The host's `aria-describedby` describes the control. Both controls take them (`src/scroll-field/scroll-field.ts`).
+- The host's other `aria-*` attributes are mirrored to both controls by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `aria-valuetext` goes to the range alone.
+- `error` gives both controls `aria-invalid="true"`. In forced colors, a typed field with an error has a dashed edge.
+- `disabled`, the host's own or a `<fieldset>`'s, sets both controls' native `disabled`, and the scroll container is `inert`.
+- Escape takes back a typing that a key opened, and leaves a dialog around the field open.
+- A press on the number above or below has a target 48px high, which reaches outside the field.
+- With `prefers-reduced-motion`, the field goes to its number and draws its size at once.
+- `tests/scroll-field` reads the names, the keys, the tab stop, the events, the typing and Chromium's own tree through CDP. `tests/axe.browser.test.ts` runs axe on both modes.
+
+### Missing requirements
+
+- **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** as in the slider ([#148](https://github.com/ausginer/material-x/issues/148)). A `<label>` doesn't. `[Docs]`
+- A unit is the page's, in the name or in `aria-valuetext`, which the page writes again at each `input`. `[Docs]`
+- `error` draws nothing while the number is scrolled, and the field draws no message. The page writes it. `[Docs]`
+- The field wasn't read with a screen reader.
+```
