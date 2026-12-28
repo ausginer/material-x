@@ -552,6 +552,23 @@ describe.each(['tabs', 'link-tabs'] as const)(
       expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
     });
 
+    it("should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly", async () => {
+      const style = document.createElement('style');
+      style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+      document.body.append(style);
+      const { tabs, items } = await createBar({ selected: undefined });
+      await nextPaint();
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+
+      items[19]!.toggleAttribute('selected', true);
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
+    });
+
     it('should leave the page where it is when the bar is below the end of the window', async () => {
       const space = document.createElement('div');
       space.style.blockSize = '3000px';

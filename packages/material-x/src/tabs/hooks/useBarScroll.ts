@@ -114,15 +114,11 @@ export function useBarScroll(
         // one in the next frame.
         restore();
 
-        if (isStarted) {
-          reveal();
-        } else {
-          // The item that the page selects comes before the visitor's position,
-          // also when the bar can show it only once it has its sheet. An
-          // animation would still be on its way in the first frame.
-          reveal('instant');
-          own = bar.scrollLeft;
-        }
+        // An animation could be under way in the first frame.
+        reveal(isStarted ? undefined : 'instant');
+        // The item that the page selects comes before the visitor's position,
+        // also when the bar can show it only once it has its sheet.
+        own = bar.scrollLeft;
       }
     },
     start() {

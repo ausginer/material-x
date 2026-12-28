@@ -463,6 +463,34 @@ describe('mx-tabs indicator motion', () => {
         expect(isMoving(items[2]!)).toBe(false);
       });
 
+      it('should draw the indicator in place when the page moved the drawn tab to another container', async () => {
+        const { items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        const { tabs: other } = await createDrawnTabs({ kind, width: 400 });
+        other.append(items[0]!);
+        await nextPaint();
+
+        select(items, items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
+      it('should start no motion when the page selects another tab and the drawn one again in one task', async () => {
+        const { items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+
+        select(items, items[2]!);
+        select(items, items[0]!);
+
+        expect(isMoving(items[0]!)).toBe(false);
+      });
+
       it('should move the indicator from the first tab of a new container once a frame has drawn it', async () => {
         const { items } = await createDrawnTabs({
           kind,

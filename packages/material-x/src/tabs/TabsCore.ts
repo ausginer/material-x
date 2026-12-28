@@ -67,8 +67,8 @@ export function useTabsBehavior(
   // that the next selected item's indicator moves from. The visitor hasn't seen
   // an item that the page selects and leaves before a frame, so it isn't one.
   let drawn: TabItem | undefined;
-  // The item that the page selected last, or that was drawn since. It tells
-  // which item is selected while two are.
+  // The item that the page selected last, while it is an item. It tells which
+  // item is selected while two are.
   let latest: TabItem | undefined;
   // The item that the markup has selected, until it joins.
   let marked = selectedInMarkup;
@@ -120,7 +120,6 @@ export function useTabsBehavior(
   const observer = new ResizeObserver(([entry]) => {
     if (entry!.contentRect.width > 0) {
       drawn = getSelected();
-      latest = drawn;
       takePosition();
     }
   });
