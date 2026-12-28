@@ -17,6 +17,7 @@ import {
 import { focusFirst } from '../focus-indicator.ts';
 import {
   barOf,
+  createTab,
   createTabs,
   implOf,
   indicatorOf,
@@ -179,6 +180,122 @@ describe('mx-tabs indicator motion', () => {
       0,
     );
   });
+
+  describe.each(['tabs', 'link-tabs'] as const)(
+    'mx-%s whose page adds a tab',
+    (kind) => {
+      type Change = (fixture: Fixture) => Promise<void> | void;
+
+      /** Four tabs, whose first is selected, and one that isn't in the page. */
+      type Fixture = TabsFixture & Readonly<{ added: HTMLElement }>;
+
+      async function createFixture(isAddedSelected: boolean): Promise<Fixture> {
+        const added = createTab(kind, 'Added');
+        added.toggleAttribute('selected', isAddedSelected);
+
+        return {
+          ...(await createTabs({ kind, selected: 0, width: 800 })),
+          added,
+        };
+      }
+
+      const deselectThenAppend = ({ tabs, items, added }: Fixture): void => {
+        items[0]!.toggleAttribute('selected', false);
+        tabs.append(added);
+      };
+
+      const appendThenDeselect: Change = async ({ tabs, items, added }) => {
+        tabs.append(added);
+        await nextFrame();
+        items[0]!.toggleAttribute('selected', false);
+      };
+
+      /**
+       * Selects the tab at `next`, and reads where its motion starts and where
+       * the indicators of the first and the added tab were before it.
+       */
+      function readStart({ items, added }: Fixture, next: number) {
+        const first = indicatorOf(items[0]!).getBoundingClientRect().left;
+        const addedLeft = indicatorOf(added).getBoundingClientRect().left;
+
+        select([...items, added], items[next]!);
+        holdMotion(items[next]!, 0);
+
+        return {
+          first,
+          addedLeft,
+          start: indicatorOf(items[next]!).getBoundingClientRect().left,
+        };
+      }
+
+      it.each<readonly [name: string, change: Change, next: number]>([
+        ['selects a third tab', deselectThenAppend, 2],
+        [
+          'deselects the first tab a frame later and selects a third',
+          appendThenDeselect,
+          2,
+        ],
+        ['selects the first tab again', deselectThenAppend, 0],
+      ])(
+        'should move the indicator from the appended, selected tab when the page %s',
+        async (_, change, next) => {
+          const fixture = await createFixture(true);
+          await change(fixture);
+          await nextFrame();
+
+          const { addedLeft, start } = readStart(fixture, next);
+
+          expect(start).toBeCloseTo(addedLeft, 0);
+        },
+      );
+
+      // In the task that appends a tab, WebKit can lay it out without its sheet.
+      // Its indicator then has no box for a motion to start from.
+      it.skipIf(server.browser === 'webkit')(
+        'should move the indicator from the appended, selected tab when the page selects a third tab in the same task',
+        async () => {
+          const fixture = await createFixture(true);
+          deselectThenAppend(fixture);
+
+          const { addedLeft, start } = readStart(fixture, 2);
+
+          expect(start).toBeCloseTo(addedLeft, 0);
+        },
+      );
+
+      it('should move the indicator from a selected tab that the page inserts before the others', async () => {
+        const fixture = await createFixture(true);
+        fixture.items[0]!.toggleAttribute('selected', false);
+        fixture.tabs.prepend(fixture.added);
+        await nextFrame();
+
+        const { addedLeft, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(addedLeft, 0);
+      });
+
+      it('should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it', async () => {
+        const fixture = await createFixture(true);
+        fixture.items[0]!.remove();
+        fixture.tabs.append(fixture.added);
+        await nextFrame();
+
+        const { addedLeft, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(addedLeft, 0);
+      });
+
+      it('should move the indicator from the first tab when the appended tab is unselected', async () => {
+        const fixture = await createFixture(false);
+        deselectThenAppend(fixture);
+        await nextFrame();
+
+        const { first, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(first, 0);
+      });
+    },
+  );
 
   it('should start no motion when the page hides and shows the selected tab', async () => {
     const { items } = await createTabs({ selected: 0, width: 800 });

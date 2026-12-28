@@ -55,8 +55,9 @@ export function useTabsBehavior(
   scrolled: number,
   { update }: TabsCallbacks = {},
 ): Children<TabValues, TabActions, TabItem> {
-  // The item whose indicator was drawn last, while it is an item: the place
-  // that the next selected item's indicator moves from.
+  // The selected item or, while none is selected, the item that was selected
+  // last, while it is an item: the place that the next selected item's indicator
+  // moves from.
   let shown: TabItem | undefined;
   // The items that were selected when the container last looked at them. An item
   // reports its `hidden` too, and only this tells that from a new selection.
@@ -82,16 +83,18 @@ export function useTabsBehavior(
     }
   };
 
-  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () => {
-    // `shown` stays the former item when the page deselects it, and another
-    // item can be selected by then. While two are, `shown` is the one that the
-    // page selected last.
-    const target = shown?.selected
-      ? shown
-      : items.get().find((item) => item.selected);
+  // An item can join with `selected` set, before or after the page deselects
+  // the former one, so this runs after each change that isn't a new selection.
+  // While two items are selected, `shown` stays the one selected last.
+  const updateShown = () => {
+    if (!shown?.selected) {
+      shown = items.get().find((item) => item.selected) ?? shown;
+    }
+  };
 
-    return target && items.actionsOf(target).getBox();
-  });
+  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () =>
+    shown?.selected ? items.actionsOf(shown).getBox() : undefined,
+  );
 
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {
@@ -104,6 +107,8 @@ export function useTabsBehavior(
       shown = item;
       revealSelected();
       start();
+    } else {
+      updateShown();
     }
 
     look(item);
@@ -117,14 +122,22 @@ export function useTabsBehavior(
     context,
     {
       change,
-      append: look,
+      append(item) {
+        look(item);
+
+        // The page can select another item before the read that this join queues.
+        if (item.selected) {
+          updateShown();
+        }
+      },
       update(current) {
         current.forEach(look);
 
-        if (!shown || !current.includes(shown)) {
-          shown = current.find((item) => item.selected);
+        if (shown && !current.includes(shown)) {
+          shown = undefined;
         }
 
+        updateShown();
         start();
         updateTabStop();
         update?.(current);

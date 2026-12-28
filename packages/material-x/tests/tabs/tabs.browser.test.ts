@@ -426,6 +426,18 @@ describe.each(['tabs', 'link-tabs'] as const)(
       expect(cutOf(tabs, added)).toEqual([0, 0]);
     });
 
+    it('should stay at its start once a fixed layout becomes scrollable, when the page deselected its last tab', async () => {
+      const { tabs, items } = await createBar({ layout: undefined });
+      await nextFrame();
+      items[19]!.toggleAttribute('selected', false);
+
+      tabs.setAttribute('layout', 'scrollable');
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, items[0]!)).toEqual([0, 0]);
+    });
+
     it("should show the whole selected tab at once where the page's part bar scrolls smoothly", async () => {
       const style = document.createElement('style');
       style.textContent = '::part(bar) { scroll-behavior: smooth; }';
