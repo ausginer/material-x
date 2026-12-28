@@ -1,0 +1,33 @@
+import { it, vi, afterEach } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+const $ = (s: string): any => document.querySelector(s);
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+let ends: AbortController | undefined;
+afterEach(() => { vi.useRealTimers(); ends?.abort(); });
+const DIV = '<div id="a" slot="action" role="button" tabindex="0">Go</div>', BTN = '<button type="button" id="a" slot="action">Go</button>';
+async function tip(anchor: string, action: string) {
+  ends = new AbortController(); document.body.innerHTML = '<form id="f"><mx-rich-tooltip id="t">' + anchor + '<span slot="supporting-text">T</span>' + action + '</mx-rich-tooltip></form>'; await nextFrame(); await nextFrame();
+  const n: any = { action: 0, anchor: 0, closes: 0 }; $('#f').addEventListener('submit', (e: Event) => e.preventDefault()); $('#a').addEventListener('click', () => n.action++); $('#b').addEventListener('click', () => n.anchor++); $('#t').addEventListener('close', () => n.closes++);
+  $('#t').show(); await wait(250); $('#a').focus(); return n;
+}
+const fake = () => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+const S = '<button id="b">b</button>';
+const by = (how: string, key = 'Enter') => { const go = (e: KeyboardEvent) => { if (e.key !== key) return; if (how === 'stopped') e.stopPropagation(); $('#a').click(); }; if (how === 'passive') $('#a').addEventListener('keydown', go, { once: true, passive: true }); else (how === 'action' ? $('#a') : document).addEventListener('keydown', go, { once: true, capture: how !== 'action', signal: ends!.signal }); };
+for (const how of ['action', 'capture', 'stopped', 'passive']) it('W1 ' + how, async () => { const n = await tip(S, DIV); by(how); await userEvent.keyboard('{Enter}'); await wait(60); out('W1 Enter, listener ' + how, n); });
+it('W2', async () => { const n = await tip(S, BTN); fake(); await userEvent.keyboard('{Enter>}'); const one = { ...n }; await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{/Enter}'); out('W2 a repeat', { one, ...n }); });
+it('W3', async () => { const n = await tip(S, BTN); fake(); await userEvent.keyboard('{Enter}'); await userEvent.keyboard('{Enter}'); out('W3 a second Enter', n); });
+it('W4', async () => { const n = await tip('<div id="b" role="button" tabindex="0">b</div>', BTN); let runs = 0; $('#b').addEventListener('keydown', () => { runs++; $('#b').click(); }); fake(); await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{/Enter}'); out('W4 a repeat, own anchor', { ...n, runs }); });
+it('W5', async () => { const n = await tip(S, BTN); fake(); await userEvent.keyboard('{Enter}'); await userEvent.keyboard('{Escape}'); out('W5 then Escape', { ...n, open: $('#t').open }); });
+it('W6', async () => { const n = await tip('<input id="b">', BTN); $('#a').addEventListener('click', () => $('#t').close()); fake(); await userEvent.keyboard('{Enter}'); await userEvent.keyboard('x'); out('W6 the click closes, then x', { value: $('#b').value, open: $('#t').open }); });
+it('W7', async () => { const n = await tip(S, DIV); by('action', 'Escape'); await userEvent.keyboard('{Escape}'); await wait(150); out('W7 a listener clicks at Escape', { ...n, open: $('#t').open, act: act() }); });
+for (const how of ['canceled', 'stopped']) it('W8 ' + how, async () => {
+  document.body.innerHTML = '<form id="f"><button id="b">b</button></form><mx-menu id="m"><mx-menu-item id="a">One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>'; await nextFrame(); await nextFrame();
+  const n = { item: 0, opener: 0 }; $('#f').addEventListener('submit', (e: Event) => e.preventDefault()); $('#b').addEventListener('click', () => n.opener++); $('#a').addEventListener('click', (e: Event) => { n.item++; if (how === 'canceled') e.preventDefault(); else e.stopPropagation(); });
+  $('#b').focus(); $('#m').showPopover(); await wait(300); $('#a').focus(); fake(); await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{Enter>}'); await userEvent.keyboard('{/Enter}'); out('W8 menu, ' + how + ', a repeat', { ...n, open: $('#m').matches(':popover-open') });
+});
