@@ -1,0 +1,39 @@
+== chromium 158.0.8127.18
+mx-link-tabs, then mx-link-tab: 150 > 150 > 150 > 150
+mx-link-tab, then mx-link-tabs: 150 > 150 > 150 > 150
+mx-tabs, then mx-tab: -149 > -149 > -149 > -149
+mx-tab, then mx-tabs: -149 > -149 > -149 > -149
+mx-link-tabs, then mx-link-tab: 150 > 150 > 150 > 150
+mx-link-tab, then mx-link-tabs: 150 > 150 > 150 > 150
+mx-tabs, then mx-tab: -149 > -149 > -149 > -149
+mx-tab, then mx-tabs: -149 > -149 > -149 > -149
+mx-navigation-rail, then mx-navigation-item: 80 > 80 > 80 > 80
+mx-navigation-item, then mx-navigation-rail: 80 > 80 > 80 > 80
+mx-navigation-rail, then mx-navigation-item: 344 > 344 > 344 > 344
+mx-navigation-item, then mx-navigation-rail: 344 > 344 > 344 > 344
+== firefox 159.0
+mx-link-tabs, then mx-link-tab: 150 > 150 > 150 > 150
+mx-link-tab, then mx-link-tabs: 150 > 150 > 150 > 150
+mx-tabs, then mx-tab: -150 > -150 > -150 > -150
+mx-tab, then mx-tabs: -150 > -150 > -150 > -150
+mx-link-tabs, then mx-link-tab: 165 > 165 > 165 > 165
+mx-link-tab, then mx-link-tabs: 165 > 165 > 165 > 165
+mx-tabs, then mx-tab: -164 > -164 > -164 > -164
+mx-tab, then mx-tabs: -164 > -164 > -164 > -164
+mx-navigation-rail, then mx-navigation-item: 80 > 80 > 80 > 80
+mx-navigation-item, then mx-navigation-rail: 80 > 80 > 80 > 80
+mx-navigation-rail, then mx-navigation-item: 344 > 344 > 344 > 344
+mx-navigation-item, then mx-navigation-rail: 344 > 344 > 344 > 344
+== webkit 27.2
+mx-link-tabs, then mx-link-tab: 150 > 150 > 150 > 150
+mx-link-tab, then mx-link-tabs: 150 > 150 > 150 > 150
+mx-tabs, then mx-tab: -150 > -150 > -150 > -150
+mx-tab, then mx-tabs: -150 > -150 > -150 > -150
+mx-link-tabs, then mx-link-tab: 165 > 165 > 165 > 165
+mx-link-tab, then mx-link-tabs: 165 > 165 > 165 > 165
+mx-tabs, then mx-tab: -165 > -165 > -165 > -165
+mx-tab, then mx-tabs: -165 > -165 > -165 > -165
+mx-navigation-rail, then mx-navigation-item: 80 > 80 > 80 > 80
+mx-navigation-item, then mx-navigation-rail: 80 > 80 > 80 > 80
+mx-navigation-rail, then mx-navigation-item: 344 > 344 > 344 > 344
+mx-navigation-item, then mx-navigation-rail: 344 > 344 > 344 > 344

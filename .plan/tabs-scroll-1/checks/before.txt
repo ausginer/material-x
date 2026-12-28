@@ -1,0 +1,18 @@
+Read 2026-12-28 on the sources of a3782fd28 with this unit's rows, at an earlier state of the rows:
+before the rows "a shown element" and "a selected tab that the page appends" were added. The full
+output was lost with the container's restart, and this is its summary.
+
+material-x, chromium, "scrollable mx": 12 failed, 14 passed. For mx-tabs and for mx-link-tabs each:
+  the whole selected tab, ltr and rtl; an opened details; a fixed layout that becomes scrollable;
+  a part bar that scrolls smoothly; the bar below the end of the window.
+the site, "#1173|#1174", chromium, firefox and webkit: 15 failed, 6 passed. In each engine:
+  mx-link-tabs and mx-tabs, containers first and items first (150px off), and the tab of
+  #accessibility at 320px. The two rows of the rail pass in each engine.
+the issue's probe scroll-upgrade.mjs, on components/buttons/, chromium, both orders:
+  mx-link-tabs at 320px: 60 > 0 > 0
+  mx-navigation-rail, 260px high: 80 > 80 > 80
+
+has-slotted.ts as it was before 8c5457c5d (#1138), in place of today's, probes/rail.mjs, chromium,
+by the wheel and by script, both orders:
+  the site: 20 > 60 > 60 and 80 > 120 > 120
+  the fixture: 20 > 120 > 120 and 80 > 180 > 180

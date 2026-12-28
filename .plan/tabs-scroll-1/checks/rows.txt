@@ -1,0 +1,18 @@
+== material-x, chromium: tests/tabs and tests/navigation
+ Test Files  13 passed (13)
+      Tests  481 passed (481)
+== material-x, firefox: tests/tabs and tests/navigation
+ Test Files  13 passed (13)
+      Tests  471 passed | 10 skipped (481)
+== material-x, webkit: tests/tabs and tests/navigation
+ Test Files  13 passed (13)
+      Tests  466 passed | 15 skipped (481)
+== the site, chromium: snapshot*, components, code-card, output, chrome
+ Test Files  7 passed (7)
+      Tests  483 passed (483)
+== the site, firefox: the rows of #1173 and #1174
+ Test Files  2 passed (2)
+      Tests  7 passed | 287 skipped (294)
+== the site, webkit: the rows of #1173 and #1174
+ Test Files  2 passed (2)
+      Tests  7 passed | 287 skipped (294)

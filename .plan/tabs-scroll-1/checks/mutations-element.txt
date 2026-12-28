@@ -1,0 +1,25 @@
+== no start at a read of the items: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends to a bar without one
+   > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends to a bar without one
+== no start at a new selection: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should stay where the user scrolled it after a selection, when its width changes
+   > the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it after a selection, when its width changes
+== no start at a change of the layout: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+   > the first frame of a scrollable mx-link-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+== an item wider than the bar shows its left in both directions: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should show the start of a selected tab that is wider than the bar, rtl
+   > the first frame of a scrollable mx-link-tabs > should show the start of a selected tab that is wider than the bar, rtl
+== a hidden item counts: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should stay at its start when it selects a hidden tab, dir rtl
+   > the first frame of a scrollable mx-link-tabs > should stay at its start when it selects a hidden tab, dir rtl
+== the page's scroll-behavior applies: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+   > the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+== a bar without a width counts: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+   > the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+== scrollIntoView: 2 fail; Tests  2 failed | 28 passed | 38 skipped (68)
+   > the first frame of a scrollable mx-tabs > should leave the page where it is when the bar is below the end of the window
+   > the first frame of a scrollable mx-link-tabs > should leave the page where it is when the bar is below the end of the window
+
