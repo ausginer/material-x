@@ -1,0 +1,122 @@
+The rows of the unit against mutations of its sheets, 2026-12-28, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2.
+The engines that a row fails in are in brackets at its end.
+
+# At ab464709a (#1186): tests/fab/fab-extended-*
+## The repair
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+## The closed column is `0`, as at main
+ Test Files  3 failed | 3 passed (6)
+      Tests  54 failed | 24 passed (78)
+FAIL #1186: regular mx-fab from closed to open, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: regular mx-fab from open to closed, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: medium mx-fab from closed to open, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: medium mx-fab from open to closed, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: large mx-fab from closed to open, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: large mx-fab from open to closed, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: regular mx-link-fab from closed to open, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: regular mx-link-fab from open to closed, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: medium mx-link-fab from closed to open, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: medium mx-link-fab from open to closed, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: large mx-link-fab from closed to open, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: large mx-link-fab from open to closed, alone > should have its label's column between closed and open, before and after half of the easing [chromium,firefox,webkit]
+FAIL #1186: regular mx-fab from closed to open, while the elevation moves > should have its label's column between closed and open, before and after half o [chromium,firefox,webkit]
+FAIL #1186: regular mx-fab from open to closed, while the elevation moves > should have its label's column between closed and open, before and after half o [chromium,firefox,webkit]
+FAIL #1186: medium mx-fab from closed to open, while the elevation moves > should have its label's column between closed and open, before and after half of [chromium,firefox,webkit]
+FAIL #1186: medium mx-fab from open to closed, while the elevation moves > should have its label's column between closed and open, before and after half of [chromium,firefox,webkit]
+FAIL #1186: large mx-fab from closed to open, while the elevation moves > should have its label's column between closed and open, before and after half of  [chromium,firefox,webkit]
+FAIL #1186: large mx-fab from open to closed, while the elevation moves > should have its label's column between closed and open, before and after half of  [chromium,firefox,webkit]
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+
+# At 3010b00bc (#1177)
+## The repair: tests/fab/ and tests/private-properties
+ Test Files  27 passed (27)
+      Tests  1069 passed | 38 skipped (1107)
+## The padding has the transition, as at main: tests/fab/fab-extended-motion
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 62 passed (66)
+FAIL #1177: large mx-fab from closed to open while the elevation moves > should have its inline padding between closed and open [webkit]
+FAIL #1177: large mx-fab from open to closed while the elevation moves > should have its inline padding between closed and open [webkit]
+FAIL #1177: large mx-link-fab from closed to open while the elevation moves > should have its inline padding between closed and open [webkit]
+FAIL #1177: large mx-link-fab from open to closed while the elevation moves > should have its inline padding between closed and open [webkit]
+AssertionError: expected [ false, false, false, false ] to deeply equal [ true, true, true, true ]
+## The two spaces aren't registered: tests/fab/fab-extended-motion
+ Test Files  3 failed (3)
+      Tests  12 failed | 54 passed (66)
+FAIL #1177: large mx-fab from closed to open while the elevation moves > should have its inline padding between closed and open [chromium,firefox,webkit]
+FAIL #1177: large mx-fab from open to closed while the elevation moves > should have its inline padding between closed and open [chromium,firefox,webkit]
+FAIL #1177: large mx-link-fab from closed to open while the elevation moves > should have its inline padding between closed and open [chromium,firefox,webkit]
+FAIL #1177: large mx-link-fab from open to closed while the elevation moves > should have its inline padding between closed and open [chromium,firefox,webkit]
+AssertionError: expected [ false, false, false, false ] to deeply equal [ true, true, true, true ]
+
+# At b90f772ea (#1176): tests/fab/fab.spec and tests/toolbar/floating-toolbar.spec
+## The repair, with tests/fab/link-fab.spec
+ Test Files  9 passed (9)
+      Tests  579 passed (579)
+## the sheet at main: hovered level under a press, no focus layer
+ Test Files  3 failed | 3 passed (6)
+      Tests  48 failed | 432 passed (480)
+FAIL #1176: regular mx-fab default state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab default state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab primary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab primary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab secondary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab secondary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab tonal state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab tonal state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab tonal primary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab tonal primary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab tonal secondary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab tonal secondary state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: regular mx-link-fab default state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: extended mx-link-fab default state contract > should draw its set's pressed elevation level under a press of the mouse [chromium,firefox,webkit]
+FAIL #1176: mx-fab focused and pressed > should draw the pressed elevation level with the page's --md-fab-level [chromium,firefox,webkit]
+FAIL #1176: mx-fab focused and pressed > should move the level to the pressed one and back by the unfold duration [chromium,firefox,webkit]
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+AssertionError: expected [ [], [] ] to deeply equal [ [ [ 60000, 6 ] ], [ [ 60000, 8 ] ] ]
+## no focus layer
+ Test Files  6 failed (6)
+      Tests  48 failed | 432 passed (480)
+FAIL #1176: regular mx-fab default state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab default state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab primary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab primary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab secondary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab secondary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: regular mx-link-fab default state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-link-fab default state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab tonal state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab tonal state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab tonal primary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab tonal primary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: regular mx-fab tonal secondary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: extended mx-fab tonal secondary state contract > should draw its set's focused state layer on keyboard focus [chromium,firefox,webkit]
+FAIL #1176: mx-fab focused and pressed > should draw the focused state layer on keyboard focus with the pointer on it [chromium,firefox,webkit]
+FAIL mx-floating-toolbar FAB's colors and elevation > should draw the FAB's own focused state layer on keyboard focus [chromium,firefox,webkit]
+AssertionError: expected { color: 'rgb(255, 255, 255)', …(1) } to deeply equal { color: 'rgb(255, 255, 255)', …(1) }
+AssertionError: expected { color: 'rgb(31, 78, 75)', …(1) } to deeply equal { color: 'rgb(31, 78, 75)', …(1) }
+AssertionError: expected { color: 'rgb(53, 78, 22)', …(1) } to deeply equal { color: 'rgb(53, 78, 22)', …(1) }
+AssertionError: expected { color: 'rgb(64, 74, 51)', …(1) } to deeply equal { color: 'rgb(64, 74, 51)', …(1) }
+AssertionError: expected [ true, 'rgb(255, 255, 255)', +0 ] to deeply equal [ true, 'rgb(255, 255, 255)', 0.1 ]
+## focus rule no more specific than hover
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 159 passed (160)
+FAIL #1176: mx-fab focused and pressed > should draw the focused state layer on keyboard focus with the pointer on it [chromium]
+AssertionError: expected { color: 'rgb(255, 255, 255)', …(1) } to deeply equal { color: 'rgb(255, 255, 255)', …(1) }
+## a mouse focus draws it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 159 passed (160)
+FAIL #1176: mx-fab focused and pressed > should draw no state layer after a click of the mouse, with the pointer away [chromium]
+AssertionError: expected 0.1 to be +0 // Object.is equality
+## no exception for disabled
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 159 passed (160)
+FAIL #1176: mx-fab focused and pressed > should keep the elevation of a disabled FAB under a press of the mouse [chromium]
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+## a press ignores the toolbar and the page
+ Test Files  2 failed (2)
+      Tests  3 failed | 157 passed (160)
+FAIL #1176: mx-fab focused and pressed > should draw the pressed elevation level with the page's --md-fab-level [chromium]
+FAIL #1176: mx-fab focused and pressed > should keep the elevation of a disabled FAB under a press of the mouse [chromium]
+FAIL mx-floating-toolbar FAB's colors and elevation > should keep the FAB set's container elevation under a press of the mouse [chromium]
+AssertionError: expected { …(3) } to deeply equal { …(3) }
