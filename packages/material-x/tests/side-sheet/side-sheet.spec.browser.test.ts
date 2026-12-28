@@ -433,17 +433,15 @@ describe.each(VARIANTS)('mx-side-sheet actions, %s (S2)', (_variant, modal) => {
       const next = cancel!.getBoundingClientRect();
 
       // The native buttons are lower than the actions' least height leaves.
-      expect([
-        slot.height,
-        slot.bottom,
-        placeOf(sheet, save!)[0],
-        dir === 'ltr' ? next.left - box.right : box.left - next.right,
-      ]).toEqual([
+      expect([slot.height, slot.bottom, placeOf(sheet, save!)[0]]).toEqual([
         LITERALS.actionsHeight.value,
         boxOf(sheet).bottom,
         LITERALS.padding.value,
-        LITERALS.actionsSpace.value,
       ]);
+      // Firefox rounds the width of the buttons' text to less than a pixel.
+      expect(
+        dir === 'ltr' ? next.left - box.right : box.left - next.right,
+      ).toBeCloseTo(LITERALS.actionsSpace.value, 2);
     },
   );
 

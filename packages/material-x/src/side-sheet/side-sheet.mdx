@@ -148,6 +148,18 @@ sheet.addEventListener('close', () => {
     // Closed without an answer: keep the edits, such as in a draft.
   }
 });`;
+export const unsavedResponsiveSnippet = `wide.addEventListener('change', () => {
+  // The change waits while the dialog is open.
+  if (sheet.open && !confirm.open) {
+    openSheet();
+  }
+});
+confirm.addEventListener('close', () => {
+  // An answer can have closed the sheet.
+  if (sheet.open) {
+    openSheet();
+  }
+});`;
 
 <Meta of={Stories} />
 
@@ -193,6 +205,8 @@ Material uses a standard sheet in a wide window and a modal one in a narrow wind
 
 <Source code={responsiveSnippet} language="js" />
 
+A change to the modal sheet covers what is open over the sheet, such as a dialog or a snackbar, and makes it inert. A page that opens a dialog over the sheet waits with the change until that dialog has closed, as [Unsaved input](#unsaved-input) shows.
+
 <Canvas of={Stories.Responsive} />
 
 ### A modal sheet with actions
@@ -219,7 +233,7 @@ With `detached`, the sheet is 16px from each edge of its place, and all its corn
 
 - **`show()`** opens the standard sheet, with no scrim. The page stays interactive, and only the page closes the sheet: Escape and a click outside the sheet don't.
 - **`showModal()`** opens the modal sheet at the window's end, and makes the page outside it inert. Escape and a click on the scrim request its close.
-- **The other method on an open sheet** changes its variant at once. The sheet stays open, and fires nothing. Focus, the caret and the scroll position stay as they are. Focus that is on the page moves into the sheet when it becomes modal, because the page is inert then.
+- **The other method on an open sheet** changes its variant at once. The sheet stays open, and fires nothing. Focus, the caret and the scroll position stay as they are, but for [three limits](#focus-at-a-change-of-variant). Focus that is on the page moves into the sheet when it becomes modal, because the page is inert then. The modal sheet is above everything that is open, such as a dialog of the page.
 - **The same method on an open sheet** does nothing.
 
 ## The page's layout
@@ -280,6 +294,16 @@ With `divider`, the sheet draws a line above its actions, when it has any, and a
 - The closed sheet then leaves with its motion. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
 - `open` reads whether the sheet is open. `hidden` hides an open sheet, and doesn't close it.
 
+### Focus at a change of variant
+
+A change of variant keeps focus on the element that has it, also inside a slotted element such as `mx-text-field`. Three cases have a limit:
+
+- **An `<iframe>` in the sheet:** focus stays in the frame. A browser may take it from the field in the frame: Chrome and Safari do at a change to the standard sheet, and Chrome also at a change to the modal sheet when the page's script focused the frame. The page in the frame can focus its field again.
+- **An element with a closed shadow tree:** the sheet can't see which element in the tree has focus, and calls the element's own `focus()`. That method decides what takes focus.
+- **A scroller of the page's own:** give it `tabindex="0"`. Without it, Firefox stops at the scroller for Tab, but doesn't let the sheet focus it again.
+
+When such an element takes no focus, the modal sheet moves focus as an opening does, and the standard sheet leaves it on the element to which closing would return it.
+
 ### A move or a removal
 
 A standard sheet that the page moves or removes stays open, and is open where the page puts it. A modal sheet that the page moves or removes closes and fires `close`, and doesn't return focus, so call `close()` first. A modal sheet that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
@@ -298,6 +322,10 @@ A standard sheet that the page moves or removes stays open, and is open where th
 The page prevents `cancel` while its form has edits, and asks in a dialog over the sheet. The browser can close the modal sheet on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then `false`. So the page asks only when `cancel` is cancelable, and keeps the edits at `close`:
 
 <Source code={unsavedSnippet} language="js" />
+
+A page that also changes the sheet with the window's width, as in [One sheet for each width of the window](#one-sheet-for-each-width-of-the-window), does so only while the dialog is closed. Otherwise the modal sheet would cover the question. The dialog's `close` event makes the change that was left out:
+
+<Source code={unsavedResponsiveSnippet} language="js" />
 
 <Canvas of={Stories.UnsavedInput} />
 

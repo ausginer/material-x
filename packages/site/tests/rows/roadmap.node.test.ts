@@ -345,11 +345,11 @@ describe("RM5: the components' status", () => {
 
     expect(
       glyphs.filter((glyph) =>
-        /^(?:Buttons|Carousel|Date pickers|Time pickers):/u.test(glyph),
+        /^(?:Buttons|Carousel|FAB menu|Time pickers):/u.test(glyph),
       ),
     ).toEqual([
       'Buttons: available',
-      'Date pickers: planned',
+      'FAB menu: planned',
       'Time pickers: not started',
       'Carousel: in progress',
     ]);

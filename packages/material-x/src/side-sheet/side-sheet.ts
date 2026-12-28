@@ -66,7 +66,11 @@ const SideSheetConstructor: Composed<
  *
  * The other method changes an open sheet to the other variant, such as when the
  * window changes its size. The sheet stays open: it fires nothing, nothing
- * moves, and focus stays on the element that has it.
+ * moves, and focus stays on the element that has it, with a field's caret, also
+ * inside a slotted element. A change to the modal sheet covers what is open over
+ * the sheet, such as a dialog or a snackbar, and makes it inert. While a dialog
+ * of the page is open over the sheet, change the sheet in that dialog's `close`
+ * event.
  *
  * Opening focuses the first slotted element with `autofocus`, else the first
  * slotted element that takes focus, in the order back, headline, close, content,
@@ -202,8 +206,8 @@ export default class SideSheet extends SideSheetConstructor {
 
   /**
    * Opens the modal sheet, above the page, and focuses its first element. Makes
-   * an open standard sheet the modal sheet, and does nothing on an open modal
-   * sheet. Throws an `InvalidStateError` while another popover opens or closes.
+   * an open standard sheet the modal sheet, above what is open over it, such as
+   * a dialog, and does nothing on an open modal sheet. Throws an `InvalidStateError` while another popover opens or closes.
    */
   showModal(): void {
     this.#open(true, false);
@@ -230,13 +234,13 @@ export default class SideSheet extends SideSheetConstructor {
       return;
     }
 
-    this.#openLayer(modal, initial);
+    const keptFocus = this.#openLayer(modal, initial);
     // A click outside closes only the modal sheet.
     this.#dialog.setAttribute('closedby', modal ? 'any' : 'none');
 
     if (wasOpen) {
       // Focus that was on the page can't stay there.
-      if (modal && !this.#dialog.matches(':focus-within')) {
+      if (modal && !keptFocus) {
         focusDialog(this.#dialog, this.#slots);
       }
 

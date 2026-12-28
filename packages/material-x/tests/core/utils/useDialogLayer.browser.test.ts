@@ -913,6 +913,9 @@ describe('useDialogLayer: an in-page dialog', () => {
       const box = hasBox();
       finish();
       await expect.poll(hasBox).toBe(false);
+      // The event comes in a task of its own, which can be later than a frame.
+      await expect.poll(() => events.length).toBeGreaterThan(0);
+      await nextFrame();
       await nextFrame();
 
       expect([focused, box, events]).toEqual([opener, true, ['close']]);

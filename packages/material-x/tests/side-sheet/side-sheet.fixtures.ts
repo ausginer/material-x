@@ -2,8 +2,9 @@ import '../../src/button/icon-button.ts';
 import '../../src/icon/icon.ts';
 import '../../src/side-sheet/side-sheet.ts';
 import { expect, onTestFinished } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { capture, nextFrame, srgb } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
 
 export type SheetElement = HTMLElementTagNameMap['mx-side-sheet'];
 
@@ -305,4 +306,44 @@ export function createCover(): HTMLButtonElement {
   document.body.append(cover);
 
   return cover;
+}
+
+/** The stops of Tab from `from` on, the sheet's and the first one after it. */
+export async function stopsFrom(
+  sheet: Sheet,
+  from: HTMLElement,
+  count: number,
+): Promise<ReadonlyArray<Element | null>> {
+  const stops: Array<Element | null> = [];
+  from.focus();
+
+  for (let index = 0; index < count; index += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one key press at a time
+    await userEvent.keyboard(TAB);
+    const active = deepActiveElement();
+    const root = active?.getRootNode();
+    stops.push(
+      root instanceof ShadowRoot && root !== sheet.host.shadowRoot
+        ? root.host
+        : active,
+    );
+  }
+
+  return stops;
+}
+
+/** Whether the browser makes a plain scroller of the page a Tab stop. */
+export async function stopsAtScroller(): Promise<boolean> {
+  const before = createButton('Before');
+  const scroller = document.createElement('div');
+  scroller.style.cssText = 'overflow: auto; block-size: 100px;';
+  scroller.append(createLongText());
+  document.body.append(before, scroller);
+  before.focus();
+  await userEvent.keyboard(TAB);
+  const stops = deepActiveElement() === scroller;
+  before.remove();
+  scroller.remove();
+
+  return stops;
 }

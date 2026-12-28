@@ -8,15 +8,66 @@ import { use, type ControlledElement } from '@ydinjs/core/element.js';
  * everything that is open.
  *
  * On an open dialog, only the other variant of an in-page dialog may be asked
- * for. The dialog then changes its variant with no motion and no `close`. The
- * focus stays where it is, but for the page's, which a change to the modal
- * dialog leaves to the caller to move.
+ * for. The dialog then changes its variant with no motion and no `close`, and
+ * is above everything that is open when it becomes modal. The focus stays on the
+ * element that has it, unless that element takes none, or is outside a dialog
+ * that becomes modal. The caller then moves it.
+ *
+ * Returns whether a change kept the focus in the dialog.
  *
  * Throws an `InvalidStateError` while another popover opens or closes, and
  * leaves the dialog and a running closing as they were. An opening that doesn't
  * show the layer never throws.
  */
-export type OpenDialogLayer = (modal: boolean, initial?: boolean) => void;
+export type OpenDialogLayer = (modal: boolean, initial?: boolean) => boolean;
+
+/**
+ * The element that has focus, inside the open shadow trees of the element that
+ * its document names. The search starts in the tree of `host` and goes outwards
+ * to the first tree with an active element, because a closed tree around the
+ * host hides the elements in it from the trees outside.
+ */
+function findFocused(host: HTMLElement): HTMLElement | null {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  let root = host.getRootNode() as Document | ShadowRoot;
+
+  while (!root.activeElement && root instanceof ShadowRoot) {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    root = root.host.getRootNode() as Document | ShadowRoot;
+  }
+
+  let element = root.activeElement;
+
+  while (element?.shadowRoot?.activeElement) {
+    element = element.shadowRoot.activeElement;
+  }
+
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return element as HTMLElement | null;
+}
+
+/**
+ * Whether `focused`, the element that has focus, is in `dialog` as the page is
+ * drawn. `:focus-within` sees through closed shadow trees, and doesn't match for
+ * an `<iframe>` that has the focus.
+ */
+function hasFocus(
+  dialog: HTMLDialogElement,
+  focused: HTMLElement | null,
+): boolean {
+  let node: Node | null | undefined = focused;
+
+  while (node && node !== dialog) {
+    node =
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      (node as Element).assignedSlot ??
+      node.parentNode ??
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      (node as ShadowRoot).host;
+  }
+
+  return !!node || dialog.matches(':focus-within');
+}
 
 /**
  * Keeps `dialog`, the native dialog of the host's shadow tree, drawn at its
@@ -50,8 +101,6 @@ export function useDialogLayer(
   let isModal = false;
   /** The end of the running closing's motion. */
   let motion: Promise<unknown> | null = null;
-  /** The element that took focus last in the dialog, slotted ones included. */
-  let focused: HTMLElement | null = null;
   /** The native `close` events to come of changes of variant. */
   let changes = 0;
 
@@ -75,14 +124,6 @@ export function useDialogLayer(
   };
 
   if (isInPage) {
-    dialog.addEventListener(
-      'focusin',
-      ({ target }) => {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        focused = target as HTMLElement;
-      },
-      true,
-    );
     // The capture phase of the layer comes before every listener of the dialog.
     layer.addEventListener(
       'close',
@@ -140,7 +181,11 @@ export function useDialogLayer(
   return (modal, initial = false) => {
     const showsLayer = modal || !isInPage;
     const isChange = dialog.open;
-    const hadFocus = isChange && dialog.matches(':focus-within');
+    const focused = isChange ? findFocused(host) : null;
+    const hadFocus = isChange && hasFocus(dialog, focused);
+    const isKept = () => findFocused(host) === focused;
+    /** The element to which the native close of a change returns focus. */
+    let returned: HTMLElement | null = null;
 
     if (isChange) {
       if (modal) {
@@ -152,7 +197,15 @@ export function useDialogLayer(
       // close returns focus to the element that had it at the opening, which the
       // native method below records again.
       changes += 1;
+      // The dialog is still drawn when it has closed, for its motion, and Firefox
+      // then takes the focus from the field of a frame in it. In a dialog that
+      // isn't drawn, the field keeps it. Only for a frame, because the page's own
+      // animations in the dialog start again.
+      dialog.style.display =
+        focused && 'contentWindow' in focused ? 'none' : '';
       dialog.close();
+      dialog.style.display = '';
+      returned = findFocused(host);
       layer.classList.toggle('in-page', !modal);
 
       if (!modal) {
@@ -215,18 +268,42 @@ export function useDialogLayer(
     if (isChange) {
       dialog.inert = false;
 
-      if (hadFocus) {
-        focused!.focus({ preventScroll: true });
-      } else if (!modal) {
-        // Nothing had focus, because the page was inert, and the native close
-        // gave it to the element that had it at the opening.
-        dialog.focus({ preventScroll: true });
-        dialog.blur();
+      // The native close moves focus out of the dialog, and Chromium's `show()`
+      // of the inert dialog takes it from any element. A frame that still has it
+      // isn't focused again, because its `focus()` can take it from the field
+      // inside.
+      if ((hadFocus || !modal) && !isKept()) {
+        // Firefox stops at a scroller for Tab, and refuses its `focus()`. A
+        // lasting `tabindex` would add a stop in the other engines.
+        const isOwn = dialog.contains(focused);
+
+        if (isOwn) {
+          focused!.tabIndex = -1;
+        }
+
+        focused?.focus({ preventScroll: true });
+
+        if (isOwn) {
+          focused!.removeAttribute('tabindex');
+        }
+
+        if (!isKept()) {
+          if (hadFocus) {
+            returned?.focus({ preventScroll: true });
+          } else {
+            // Nothing had focus, because the page was inert, and the native close
+            // gave it to the element that had it at the opening.
+            dialog.focus({ preventScroll: true });
+            dialog.blur();
+          }
+        }
       }
     }
 
     if (initial || isChange) {
       finish();
     }
+
+    return hadFocus && isKept();
   };
 }

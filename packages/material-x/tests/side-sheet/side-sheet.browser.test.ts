@@ -18,6 +18,8 @@ import {
   hasBox,
   open,
   start,
+  stopsAtScroller,
+  stopsFrom,
   VARIANTS,
   WIDTH,
   type Sheet,
@@ -402,6 +404,8 @@ describe('mx-side-sheet change of variant (S8)', () => {
     expect([focused, document.activeElement]).toEqual([sheet.first, other]);
   });
 
+  // The native close returns focus to the opener, and the sheet takes it away
+  // again. In Chromium, the native `show()` of the inert dialog already does.
   it('should leave focus on nothing at a change to the standard sheet', async () => {
     const sheet = await createSheet();
     await open(sheet, true);
@@ -411,44 +415,26 @@ describe('mx-side-sheet change of variant (S8)', () => {
     expect(document.activeElement).toBe(document.body);
   });
 
-  it('should close on Escape as the modal sheet, and not as the standard one', async () => {
-    const sheet = await createSheet();
-    await open(sheet, true);
-    start(sheet, false);
-    await userEvent.keyboard('{Escape}');
-    await clickOutside();
-    const standard = [sheet.host.open, [...sheet.events]];
-    start(sheet, true);
-    await clickOutside();
-    await expect.poll(() => sheet.events).toEqual(['cancel', 'close']);
+  it.each([
+    ['Escape', async () => await userEvent.keyboard('{Escape}')],
+    ['a click on the scrim', clickOutside],
+  ])(
+    'should close on %s as the modal sheet, and on neither as the standard one',
+    async (_input, act) => {
+      const sheet = await createSheet();
+      await open(sheet, true);
+      start(sheet, false);
+      await userEvent.keyboard('{Escape}');
+      await clickOutside();
+      const standard = [sheet.host.open, [...sheet.events]];
+      start(sheet, true);
+      await act();
+      await expect.poll(() => sheet.events).toEqual(['cancel', 'close']);
 
-    expect([standard, sheet.host.open]).toEqual([[true, []], false]);
-  });
+      expect([standard, sheet.host.open]).toEqual([[true, []], false]);
+    },
+  );
 });
-
-/** The stops of Tab from `from` on, the sheet's and the first one after it. */
-async function stopsFrom(
-  sheet: Sheet,
-  from: HTMLElement,
-  count: number,
-): Promise<ReadonlyArray<Element | null>> {
-  const stops: Array<Element | null> = [];
-  from.focus();
-
-  for (let index = 0; index < count; index += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-    await userEvent.keyboard(TAB);
-    const active = deepActiveElement();
-    const root = active?.getRootNode();
-    stops.push(
-      root instanceof ShadowRoot && root !== sheet.host.shadowRoot
-        ? root.host
-        : active,
-    );
-  }
-
-  return stops;
-}
 
 describe('mx-side-sheet focus (S9)', () => {
   describe.each(VARIANTS)('a %s sheet', (_variant, modal) => {
@@ -700,22 +686,6 @@ describe('mx-side-sheet opening inside another popover’s change (S19)', () => 
 describe('mx-side-sheet long text (S20)', () => {
   const isAtEnd = ({ scrollTop, scrollHeight, clientHeight }: Element) =>
     scrollTop > 0 && Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
-
-  /** Whether the browser makes a plain scroller of the page a Tab stop. */
-  async function stopsAtScroller(): Promise<boolean> {
-    const before = createButton('Before');
-    const scroller = document.createElement('div');
-    scroller.style.cssText = 'overflow: auto; block-size: 100px;';
-    scroller.append(createLongText());
-    document.body.append(before, scroller);
-    before.focus();
-    await userEvent.keyboard(TAB);
-    const stops = deepActiveElement() === scroller;
-    before.remove();
-    scroller.remove();
-
-    return stops;
-  }
 
   describe.each(VARIANTS)('a %s sheet', (_variant, modal) => {
     it('should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller', async ({

@@ -248,6 +248,14 @@
     outline: 1px solid CanvasText;
   }
 
+  /* Forced colors also remove the shadow that continues the docked modal sheet
+   * beyond the window's edge, so its box does. */
+  :host(:not([detached])) .layer:popover-open .host {
+    inset-inline-end: -8px;
+    padding-inline-end: 8px;
+    inline-size: calc(min(var(--_width), 100%) + 8px);
+  }
+
   :host([divider]:not([detached])) .in-page .host::before {
     background-color: CanvasText;
   }

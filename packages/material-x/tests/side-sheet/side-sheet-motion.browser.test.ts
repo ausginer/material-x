@@ -4,8 +4,8 @@
  * takes no press, so a row on what covers what reads the drawn pixels.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { afterEach, describe, expect, it } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/snackbar/snackbar.ts';
 import { clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
 import {
@@ -154,6 +154,15 @@ describe('mx-side-sheet standard opening (S12)', () => {
   });
 });
 
+/** A strip of the page at the edge of the window where the modal sheet is. */
+function createStrip(dir: 'ltr' | 'rtl'): HTMLElement {
+  const strip = document.createElement('div');
+  strip.style.cssText = `position: fixed; inset-block: 300px auto; ${dir === 'ltr' ? 'right' : 'left'}: 0; inline-size: 2px; block-size: 20px;`;
+  document.body.append(strip);
+
+  return strip;
+}
+
 describe('mx-side-sheet modal opening (S12)', () => {
   it.each([
     ['ltr', false],
@@ -186,9 +195,7 @@ describe('mx-side-sheet modal opening (S12)', () => {
     'should reach the window’s edge at the spring’s overshoot, %s',
     async (dir) => {
       const sheet = await createSheet({ dir, width: 400 });
-      const strip = document.createElement('div');
-      strip.style.cssText = `position: fixed; inset-block: 300px auto; ${dir === 'ltr' ? 'right' : 'left'}: 0; inline-size: 2px; block-size: 20px;`;
-      document.body.append(strip);
+      const strip = createStrip(dir);
       sheet.host.showModal();
       pauseAt(sheet, OVERSHOOT);
       const { left, right } = boxOf(sheet);
@@ -196,6 +203,32 @@ describe('mx-side-sheet modal opening (S12)', () => {
       // The box itself leaves the edge.
       expect(dir === 'ltr' ? WINDOW.width - right : left).toBeGreaterThan(2);
       expect(await drawnAt(strip)).toEqual(fillOf(sheet.dialog));
+    },
+  );
+
+  // Playwright doesn't emulate forced colors in WebKit.
+  it.skipIf(server.browser === 'webkit').each(['ltr', 'rtl'] as const)(
+    'should reach the window’s edge at the spring’s overshoot in forced colors, %s',
+    { tags: ['playwright'] },
+    async (dir) => {
+      await commands.emulateForcedColors(true);
+      onTestFinished(async () => {
+        await commands.emulateForcedColors(false);
+      });
+      const width = 400;
+      const sheet = await createSheet({ dir, width });
+      // The page's own fill is the sheet's in forced colors.
+      sheet.body.style.background = 'CanvasText';
+      const strip = createStrip(dir);
+      sheet.host.showModal();
+      pauseAt(sheet, OVERSHOOT);
+      const { left, right } = boxOf(sheet);
+
+      expect(await drawnAt(strip)).toEqual(fillOf(sheet.dialog));
+      // The sheet is further from the edge than its width.
+      expect(dir === 'ltr' ? WINDOW.width - left : right).toBeGreaterThan(
+        width + 2,
+      );
     },
   );
 });
