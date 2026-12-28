@@ -66,9 +66,10 @@ const CarouselConstructor: Composed<
  * attribute, `multi-browse`.
  * @attr {number} largemaxwidth - The greatest width of a large item, in CSS
  * pixels, in `multi-browse`, `hero` and `center-aligned-hero`. Without the
- * attribute, 200 in `multi-browse` and 560 in the other two. A large item is
- * wider than that where it would otherwise not be wider than the items beside
- * it.
+ * attribute, 200 in `multi-browse` and 560 in the other two. The items always
+ * fill the carousel, so they can be wider than that. With too few items for its
+ * width, all of them are equally wide. With a small limit, the large items stay
+ * wider than the items beside them.
  *
  * @slot - The `mx-carousel-item`, `mx-carousel-button-item` and
  * `mx-carousel-link-item` elements.

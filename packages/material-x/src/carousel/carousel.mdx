@@ -112,7 +112,7 @@ Style what is in an item, and not the item: a `position`, a `transform` or anoth
 
 <Canvas of={Stories.Layouts} />
 
-The carousel shows as many large items as its width needs. `largemaxwidth` sets the greatest width of one, in CSS pixels: 200 without it in `multi-browse`, and 560 in the two hero layouts. A large item is wider than that where it would otherwise not be wider than the items beside it.
+The carousel shows as many large items as its width needs. `largemaxwidth` sets the greatest width of one, in CSS pixels: 200 without it in `multi-browse`, and 560 in the two hero layouts. The items always fill the carousel, so they can be wider than that. With too few items for its width, all of them are equally wide. With a small limit, the large items stay wider than the items beside them.
 
 <Canvas of={Stories.WideLayouts} />
 

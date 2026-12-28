@@ -69,6 +69,7 @@ On recheck-6 of the [third recheck](../reviews/carousel-1/feature-proof-recheck-
 - **Row C41** in `carousel-layout.browser.test.ts` is three rows, one for each layout. `C41a` and `C41b` each fail all three in Chromium ([output](checks/production-witnesses.txt)).
 - **Row C40's case** with `largemaxwidth="70"` reads the fourth item, at 67px, as the plan computed. `C40a` still fails it.
 - **The images,** taken here before and after: all 13 are the same files. I compared them on the merged `main`, so only the rule differs between the two.
+- **The documentation's sentence on the limit,** on recheck-8 of the [fourth recheck](../reviews/carousel-1/feature-proof-recheck-4-claude.md), was too narrow. `carousel.mdx` and the JSDoc of `largemaxwidth` now name both cases in which the items are wider than the limit: too few items for the carousel's width, and a small limit. No behavior changes. Format, lint and typecheck of material-x pass, and the scan for legacy patterns finds nothing.
 
 ## The row on moved children
 
