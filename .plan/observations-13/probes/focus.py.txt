@@ -1,0 +1,47 @@
+"""Moves the X input focus and presses real keys (XTEST). Reads commands from stdin: away, back, click, key <name>[+<name>]."""
+import ctypes as C, sys, time
+X = C.CDLL('libX11.so.6'); T = C.CDLL('libXtst.so.6')
+X.XOpenDisplay.restype = C.c_void_p; X.XOpenDisplay.argtypes = [C.c_char_p]
+d = X.XOpenDisplay(sys.argv[1].encode())
+W = C.c_ulong; V = C.c_void_p; I = C.c_int; U = C.c_uint; P = C.POINTER
+X.XDefaultRootWindow.restype = W; X.XDefaultRootWindow.argtypes = [V]
+X.XQueryTree.argtypes = [V, W, P(W), P(W), P(P(W)), P(U)]
+X.XGetGeometry.argtypes = [V, W, P(W), P(I), P(I), P(U), P(U), P(U), P(U)]
+X.XSetInputFocus.argtypes = [V, W, I, W]; X.XGetInputFocus.argtypes = [V, P(W), P(I)]
+X.XKeysymToKeycode.argtypes = [V, W]; X.XKeysymToKeycode.restype = C.c_ubyte
+X.XSync.argtypes = [V, I]
+X.XCreateSimpleWindow.restype = W; X.XCreateSimpleWindow.argtypes = [V, W, I, I, U, U, U, W, W]
+X.XMapWindow.argtypes = [V, W]
+T.XTestFakeKeyEvent.argtypes = [V, U, I, W]; T.XTestFakeButtonEvent.argtypes = [V, U, I, W]
+T.XTestFakeMotionEvent.argtypes = [V, I, I, I, W]
+E = C.CFUNCTYPE(I, V, V); h = E(lambda a, b: 0); X.XSetErrorHandler(h)
+root = X.XDefaultRootWindow(d)
+# The window of "another application". It is small and covers nothing of the page.
+other = X.XCreateSimpleWindow(d, root, 1200, 850, 60, 40, 0, 0, 0); X.XMapWindow(d, other); X.XSync(d, 0)
+def biggest():
+    r = W(); p = W(); k = P(W)(); n = U(); best = (0, 0, 0, 0)
+    X.XQueryTree(d, root, r, p, C.byref(k), n)
+    for i in range(n.value):
+        x = I(); y = I(); w = U(); hh = U(); b = U(); dd = U(); q = W()
+        if k[i] != other and X.XGetGeometry(d, k[i], q, x, y, w, hh, b, dd):
+            best = max(best, (w.value * hh.value, k[i], x.value + w.value // 2, y.value + hh.value * 3 // 4))
+    return best
+S = {'Control': 0xffe3, 'Shift': 0xffe1, 'Enter': 0xff0d, 'Tab': 0xff09, 'Escape': 0xff1b, 'ArrowDown': 0xff54}
+browser = 0
+for line in sys.stdin:
+    c = line.split()
+    if c[0] == 'click':
+        b = biggest(); browser = b[1]; X.XSetInputFocus(d, browser, 1, 0); X.XSync(d, 0); time.sleep(.3)
+        T.XTestFakeMotionEvent(d, -1, b[2], b[3], 0); T.XTestFakeButtonEvent(d, 1, 1, 0); T.XTestFakeButtonEvent(d, 1, 0, 0)
+    elif c[0] == 'focuswindow': X.XSetInputFocus(d, browser, 1, 0)
+    elif c[0] == 'away':
+        # The focused window may be a child that the toolkit made, so "back" gives focus to the same one.
+        f = W(); v = I(); X.XGetInputFocus(d, f, v); before = f.value
+        X.XSetInputFocus(d, other, 1, 0)
+    elif c[0] == 'back': X.XSetInputFocus(d, before, 1, 0)
+    elif c[0] == 'key':
+        ks = [X.XKeysymToKeycode(d, S[k]) for k in c[1].split('+')]
+        for k in ks: T.XTestFakeKeyEvent(d, k, 1, 0)
+        for k in reversed(ks): T.XTestFakeKeyEvent(d, k, 0, 0)
+    X.XSync(d, 0); time.sleep(.3)
+    print('ok', flush=True)
