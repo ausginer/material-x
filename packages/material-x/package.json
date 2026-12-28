@@ -36,6 +36,7 @@
     "search",
     "select",
     "shape",
+    "side-sheet",
     "slider",
     "snackbar",
     "switch",
@@ -218,6 +219,10 @@
     "./select/select.js": {
       "types": "./select/select.d.ts",
       "default": "./select/select.js"
+    },
+    "./side-sheet/side-sheet.js": {
+      "types": "./side-sheet/side-sheet.d.ts",
+      "default": "./side-sheet/side-sheet.js"
     },
     "./slider/slider.js": {
       "types": "./slider/slider.d.ts",

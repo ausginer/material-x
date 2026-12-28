@@ -1,0 +1,148 @@
+$ probes/focus-promise.browser.test.ts.txt, once for each engine, at 748496b67 with the two temporary changes that the probe names
+# Each line: how often it was read | the row | the reading. "again" rows: the page calls the field's focus() right after the method.
+# text fields: count is the number of fields, each typed into after three changes; odd lists those whose text differs from 123789456.
+chromium
+  1 | date to modal, changed at once | {"value":"2026-02-05","focus":true,"next":"a","modal":true}
+  1 | date to modal, changed once the field has lost focus | {"value":"2026-12-25","focus":true,"next":"a","modal":true}
+  1 | date to standard, changed at once | {"value":"2026-02-05","focus":true,"next":"a","modal":false}
+  1 | date to standard, changed once the field has lost focus | {"value":"2026-12-25","focus":true,"next":"a","modal":false}
+  1 | frame component closed to modal | {"before":"div","after":["div","div",null]}
+  1 | frame component closed to standard | {"before":"div","after":["mx-icon-button@close","button",null]}
+  1 | frame component open to modal | {"before":"iframe","after":["div","iframe",null]}
+  1 | frame component open to standard | {"before":"iframe","after":["div","iframe",null]}
+  1 | frame forwarded closed to modal | {"before":"iframe","after":["div","div","mx-icon-button@close"]}
+  1 | frame forwarded closed to standard | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame forwarded open to modal | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame forwarded open to standard | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame sheet in closed to modal | {"before":"div","after":["div","div","iframe"]}
+  1 | frame sheet in closed to standard | {"before":"div","after":["div","div","iframe"]}
+  1 | frame, first to modal, opened from a button, other origin, the page does nothing, presses that reached the field 0 | [["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true]]
+  1 | frame, first to modal, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  1 | frame, first to modal, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true]]
+  3 | frame, first to modal, opened from a button, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from a button, same origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from a button, same origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, same origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, same origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  1 | frame, first to standard, opened from a button, other origin, the page does nothing, presses that reached the field 0 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  2 | frame, first to standard, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  3 | frame, first to standard, opened from a button, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from a button, same origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  3 | frame, first to standard, opened from a button, same origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  1 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  1 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 def",true],["standard","iframe","abc1 def",true],["modal","iframe","abc1 def",true]]
+  1 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  3 | frame, first to standard, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, same origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, same origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  1 | open mx-menu to modal | {"before":["mx-menu-item#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open mx-menu to standard | {"before":["mx-menu-item#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open popover to modal | {"before":["button#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open popover to standard | {"before":["button#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | text fields to modal | {"count":26,"odd":[]}
+  1 | text fields to standard | {"count":26,"odd":[]}
+firefox
+  1 | date to modal, changed at once | {"value":"2026-02-05","focus":true,"next":"a","modal":true}
+  1 | date to modal, changed once the field has lost focus | {"value":"2026-12-25","focus":true,"next":"a","modal":true}
+  1 | date to standard, changed at once | {"value":"2026-02-05","focus":true,"next":"a","modal":false}
+  1 | date to standard, changed once the field has lost focus | {"value":"2026-12-25","focus":true,"next":"a","modal":false}
+  1 | frame component closed to modal | {"before":"div","after":["mx-icon-button@close","button",null]}
+  1 | frame component closed to standard | {"before":"div","after":["mx-icon-button@close","button",null]}
+  1 | frame component open to modal | {"before":"iframe","after":["div","iframe",null]}
+  1 | frame component open to standard | {"before":"iframe","after":["div","iframe",null]}
+  1 | frame forwarded closed to modal | {"before":"iframe","after":["div","div","mx-icon-button@close"]}
+  1 | frame forwarded closed to standard | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame forwarded open to modal | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame forwarded open to standard | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame sheet in closed to modal | {"before":"div","after":["div","div","iframe"]}
+  1 | frame sheet in closed to standard | {"before":"div","after":["div","div","iframe"]}
+  3 | frame, first to modal, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true]]
+  3 | frame, first to modal, opened from a button, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from a button, same origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true]]
+  3 | frame, first to modal, opened from a button, same origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true]]
+  3 | frame, first to modal, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, same origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abcdef",true],["standard","iframe","abc2 def",true],["modal","iframe","abc2 def",true],["standard","iframe","abc2 4 def",true]]
+  3 | frame, first to modal, opened from nothing, same origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  3 | frame, first to standard, opened from a button, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from a button, same origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  3 | frame, first to standard, opened from a button, same origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 def",true],["standard","iframe","abc1 def",true],["modal","iframe","abc1 def",true]]
+  3 | frame, first to standard, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, same origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 def",true],["standard","iframe","abc1 3 def",true],["modal","iframe","abc1 3 def",true]]
+  3 | frame, first to standard, opened from nothing, same origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  1 | open mx-menu to modal | {"before":["mx-menu-item#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open mx-menu to standard | {"before":["mx-menu-item#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open popover to modal | {"before":["button#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open popover to standard | {"before":["button#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | text fields to modal | {"count":26,"odd":[]}
+  1 | text fields to standard | {"count":26,"odd":[]}
+webkit
+  1 | date to modal, changed at once | {"value":"2026-12-15","focus":true,"next":"a","modal":true}
+  1 | date to modal, changed once the field has lost focus | {"value":"2026-12-15","focus":true,"next":"a","modal":true}
+  1 | date to standard, changed at once | {"value":"2026-12-15","focus":true,"next":"a","modal":false}
+  1 | date to standard, changed once the field has lost focus | {"value":"2026-12-15","focus":true,"next":"a","modal":false}
+  1 | frame component closed to modal | {"before":"div","after":["div","div",null]}
+  1 | frame component closed to standard | {"before":"div","after":["mx-icon-button@close","button",null]}
+  1 | frame component open to modal | {"before":"iframe","after":["div","iframe",null]}
+  1 | frame component open to standard | {"before":"iframe","after":["div","iframe",null]}
+  1 | frame forwarded closed to modal | {"before":"iframe","after":["div","div","mx-icon-button@close"]}
+  1 | frame forwarded closed to standard | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame forwarded open to modal | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame forwarded open to standard | {"before":"iframe","after":["iframe","iframe",null]}
+  1 | frame sheet in closed to modal | {"before":"div","after":["div","div","iframe"]}
+  1 | frame sheet in closed to standard | {"before":"div","after":["div","div","iframe"]}
+  3 | frame, first to modal, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from a button, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from a button, same origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from a button, same origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, same origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to modal, opened from nothing, same origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from a button, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from a button, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  2 | frame, first to standard, opened from a button, same origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from a button, same origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, same origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  3 | frame, first to standard, opened from nothing, same origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  1 | open mx-menu to modal | {"before":["mx-menu-item#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open mx-menu to standard | {"before":["mx-menu-item#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open popover to modal | {"before":["button#item",true],"after":["mx-icon-button@close",false],"open":true}
+  1 | open popover to standard | {"before":["button#item",true],"after":["mx-icon-button@close",false],"open":true}
+# In this WebKit run, the two rows on text fields passed the time limit, and one of the frame rows failed in the test setup, with the machine under load. The run before it, with the same two changes, read for text fields:
+  1 | text fields to modal | {"count":26,"odd":[]}
+  1 | text fields to standard | {"count":26,"odd":[]}
+
+$ tests/side-sheet, tests/core/utils/useDialogLayer.browser.test.ts and tests/bottom-sheet, project browser, with the same two changes
+chromium
+      Tests  1 failed | 344 passed (345)
+ FAIL  |browser (chromium)| tests/side-sheet/side-sheet-change.browser.test.ts:198 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus as an opening does, or leave it on the opener, when a closed shadow tree takes none
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+firefox
+      Tests  2 failed | 332 passed | 11 skipped (345)
+ FAIL  |browser/firefox (firefox)| tests/side-sheet/side-sheet-change.browser.test.ts:136 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+ FAIL  |browser/firefox (firefox)| tests/side-sheet/side-sheet-change.browser.test.ts:198 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus as an opening does, or leave it on the opener, when a closed shadow tree takes none
+AssertionError: expected 'abcdef' to be 'abcXdef' // Object.is equality
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+webkit
+      Tests  1 failed | 321 passed | 23 skipped (345)
+ FAIL  |browser/webkit (webkit)| tests/side-sheet/side-sheet-change.browser.test.ts:198 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus as an opening does, or leave it on the opener, when a closed shadow tree takes none
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+$ the same probe, Chromium only, its frame rows of another origin with the sheet opened from nothing, 12 runs of each
+  1 | frame, first to modal, opened from nothing, other origin, the page does nothing, presses that reached the field 0 | [["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true]]
+  1 | frame, first to modal, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 def",true],["modal","iframe","abc1 def",true],["standard","iframe","abc1 def",true]]
+  1 | frame, first to modal, opened from nothing, other origin, the page focuses the field again, presses that reached the field 0 | [["modal","iframe","1 abcdef",true],["standard","iframe","1 2 abcdef",true],["modal","iframe","1 2 3 abcdef",true],["standard","iframe","1 2 3 4 abcdef",true]]
+  1 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 0 | [["standard","iframe","abcdef",true],["modal","iframe","abcdef",true],["standard","iframe","abcdef",true],["modal","iframe","abcdef",true]]
+  10 | frame, first to modal, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  10 | frame, first to standard, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
+  11 | frame, first to modal, opened from nothing, other origin, the page focuses the field again, presses that reached the field 1 | [["modal","iframe","abc1 def",true],["standard","iframe","abc1 2 def",true],["modal","iframe","abc1 2 3 def",true],["standard","iframe","abc1 2 3 4 def",true]]
+  2 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 def",true]]
+  2 | frame, first to standard, opened from nothing, other origin, the page focuses the field again, presses that reached the field 0 | [["standard","iframe","1 abcdef",true],["modal","iframe","1 2 abcdef",true],["standard","iframe","1 2 3 abcdef",true],["modal","iframe","1 2 3 4 abcdef",true]]
+  9 | frame, first to standard, opened from nothing, other origin, the page does nothing, presses that reached the field 1 | [["standard","iframe","abc1 def",true],["modal","iframe","abc1 2 def",true],["standard","iframe","abc1 2 3 def",true],["modal","iframe","abc1 2 3 4 def",true]]
