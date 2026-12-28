@@ -73,7 +73,9 @@ export default class ChipSet extends ChipSetConstructor {
       },
     );
 
-    const restoreFocus = useRemovedFocus(this);
+    const restoreFocus = useRemovedFocus(this, (chip) =>
+      chips.actionsOf(chip).hasFocus(),
+    );
 
     const chips = useChildren(this, slot, chipContext, {
       update(current) {

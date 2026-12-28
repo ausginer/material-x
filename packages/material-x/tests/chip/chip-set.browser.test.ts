@@ -594,53 +594,123 @@ describe('mx-chip-set focus after a removal', () => {
     expect([a!.isConnected, focused()]).toEqual([false, pageButton('after')]);
   });
 
-  it.each<{ where: string; act: (frame: HTMLIFrameElement) => void }>([
+  /** Connects an `<iframe>` with a button after the set, and returns both. */
+  async function createFrame(set: HTMLElement) {
+    const frame = document.createElement('iframe');
+    frame.srcdoc = '<button>Frame</button>';
+    const loaded = new Promise((resolve) => {
+      frame.addEventListener('load', resolve, { once: true });
+    });
+    set.after(frame);
+    await loaded;
+
+    return { frame, inner: frame.contentDocument!.querySelector('button')! };
+  }
+
+  it("should leave focus on a button in an iframe that the next chip's focus listener focuses", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [a, b] = [...set.children];
+    const { frame, inner } = await createFrame(set);
+    removeOnRemove(set);
+    b!.addEventListener(
+      'focus',
+      () => {
+        inner.focus();
+      },
+      { signal: listeners.signal },
+    );
+
+    buttonOf(a!).focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([a!.isConnected, focused()]).toEqual([false, frame]);
+  });
+
+  it("should focus the chip after the next when the next chip's focus listener takes focus off it to no element", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [a, b, c] = [...set.children];
+    removeOnRemove(set);
+    b!.addEventListener(
+      'focus',
+      () => {
+        buttonOf(b!).blur();
+      },
+      { signal: listeners.signal },
+    );
+
+    buttonOf(a!).focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([a!.isConnected, focused()]).toEqual([false, buttonOf(c!)]);
+  });
+
+  it.each<{
+    when: string;
+    act: (chip: Element, element: HTMLElement) => void;
+  }>([
     {
-      where: 'on a button in an iframe that the listener focuses',
-      act: (frame) => {
-        frame.contentDocument!.querySelector('button')!.focus();
+      when: 'after it removes the chip',
+      act: (chip, element) => {
+        chip.remove();
+        element.focus();
       },
     },
     {
-      where: 'on the page after the listener takes it off the chip',
-      act: () => {
-        (focused() as HTMLElement).blur();
+      when: 'before it removes the chip',
+      act: (chip, element) => {
+        element.focus();
+        chip.remove();
+      },
+    },
+    {
+      when: 'after it takes focus off the chip and before it removes the chip',
+      act: (chip, element) => {
+        buttonOf(chip).blur();
+        element.focus();
+        chip.remove();
       },
     },
   ])(
-    "should leave focus $where, in the next chip's focus listener",
+    'should leave focus on a page button and on an iframe that the page focuses $when, in one task',
     async ({ act }) => {
-      const set = await createSet(INPUT_CHIPS);
-      const [a, b] = [...set.children];
-      const frame = document.createElement('iframe');
-      frame.srcdoc = '<button>Frame</button>';
-      const loaded = new Promise((resolve) => {
-        frame.addEventListener('load', resolve, { once: true });
-      });
-      set.after(frame);
-      await loaded;
-      removeOnRemove(set);
-      let expected: Element | null = null;
-      b!.addEventListener(
-        'focus',
-        () => {
-          act(frame);
-          expected = focused();
-        },
-        { signal: listeners.signal },
-      );
+      const ends: Array<Element | null> = [];
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+      const { frame, inner } = await createFrame(set);
 
-      buttonOf(a!).focus();
-      await userEvent.keyboard('{Delete}');
-      await nextFrame();
+      for (const element of [pageButton('after'), inner]) {
+        const chip = set.children[1]!;
+        buttonOf(chip).focus();
+        // oxlint-disable-next-line no-await-in-loop -- the second removal follows the first
+        await userEvent.keyboard('{Delete}');
+        act(chip, element);
+        // oxlint-disable-next-line no-await-in-loop -- the second removal follows the first
+        await nextFrame();
+        ends.push(focused());
+      }
 
-      expect([a!.isConnected, b!.matches(':focus-within')]).toEqual([
-        false,
-        false,
-      ]);
-      expect(focused()).toBe(expected);
+      expect(ends).toEqual([pageButton('after'), frame]);
     },
   );
+
+  // Chromium and Firefox fire such an event when the window loses focus, and
+  // the chip stays the document's focused element.
+  it("should focus the next chip's first action after a removal in a later task than a focusout that names no element, while the chip has focus", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b, c] = [...set.children];
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    buttonOf(b!).dispatchEvent(
+      new FocusEvent('focusout', { bubbles: true, composed: true }),
+    );
+    await afterTimeout(20);
+    b!.remove();
+    await nextFrame();
+
+    expect(focused()).toBe(buttonOf(c!));
+  });
 
   it.each(['dialog', 'mx-dialog'] as const)(
     "should focus the next chip's first action after a removal that a person confirmed in a modal %s",
@@ -894,6 +964,234 @@ describe('mx-chip-set focus after a removal', () => {
       false,
       pageButton('after'),
     ]);
+  });
+
+  /** The ways in which a page draws chips again, at the end of the set. */
+  const DRAWINGS = {
+    'createElement()': (set: HTMLElement, labels: readonly string[]) => {
+      set.append(
+        ...labels.map((label) => {
+          const chip = document.createElement('mx-input-chip');
+          chip.removelabel = `Remove ${label}`;
+          chip.append(label);
+          return chip;
+        }),
+      );
+    },
+    'HTML text': (set: HTMLElement, labels: readonly string[]) => {
+      set.insertAdjacentHTML('beforeend', inputChips(...labels));
+    },
+  };
+
+  const WAYS = Object.entries(DRAWINGS).map(([way, draw]) => ({ way, draw }));
+
+  /** The label of the chip that has focus on its first action. */
+  function focusedLabel(set: HTMLElement): string | null | undefined {
+    return [...set.children].find((chip) => buttonOf(chip) === focused())
+      ?.textContent;
+  }
+
+  it.each(
+    WAYS.flatMap((drawing) => [
+      { ...drawing, asked: 'B', labels: ['A', 'C', 'D'], next: 'C' },
+      { ...drawing, asked: 'D', labels: ['A', 'B', 'C'], next: 'C' },
+    ]),
+  )(
+    'should focus $next when the page answers the remove of $asked, of A to D, with all chips drawn again from $way',
+    async ({ draw, asked, labels, next }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+      const chip = [...set.children].find(
+        ({ textContent }) => textContent === asked,
+      )!;
+      set.addEventListener(
+        'remove',
+        () => {
+          set.replaceChildren();
+          draw(set, labels);
+        },
+        { signal: listeners.signal },
+      );
+
+      buttonOf(chip).focus();
+      await userEvent.keyboard('{Delete}');
+      await nextFrame();
+
+      expect([chip.isConnected, focusedLabel(set)]).toEqual([false, next]);
+    },
+  );
+
+  it.each(WAYS)(
+    'should focus the new third chip when the page keeps the first and draws the others again from $way in place of the third',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+      const [a, , c] = [...set.children];
+      set.addEventListener(
+        'remove',
+        () => {
+          set.replaceChildren(a!);
+          draw(set, ['B', 'D']);
+        },
+        { signal: listeners.signal },
+      );
+
+      buttonOf(c!).focus();
+      await userEvent.keyboard('{Delete}');
+      await nextFrame();
+
+      expect(focusedLabel(set)).toBe('D');
+    },
+  );
+
+  it.each(WAYS)(
+    'should focus the first new chip when the first two of four chips asked before and the page draws the last two again from $way',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+
+      buttonOf(set.firstElementChild!).focus();
+      await focusAfter([
+        '{Delete}',
+        '{ArrowRight}',
+        '{ArrowRight}',
+        '{Delete}',
+      ]);
+      set.replaceChildren();
+      draw(set, ['C', 'D']);
+      await nextFrame();
+
+      expect(focusedLabel(set)).toBe('C');
+    },
+  );
+
+  it.each(WAYS)(
+    'should focus the chip in the place when the page draws the new chips from $way before it removes the old ones',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+      const old = [...set.children];
+
+      buttonOf(old[1]!).focus();
+      await userEvent.keyboard('{Delete}');
+      draw(set, ['A', 'C', 'D']);
+
+      for (const chip of old) {
+        chip.remove();
+      }
+
+      await nextFrame();
+
+      expect(focusedLabel(set)).toBe('C');
+    },
+  );
+
+  it.each(WAYS)(
+    'should focus the chip in the place when the page draws all chips again from $way twice in one task',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+
+      buttonOf(set.children[1]!).focus();
+      await userEvent.keyboard('{Delete}');
+
+      for (let i = 0; i < 2; i += 1) {
+        set.replaceChildren();
+        draw(set, ['A', 'C', 'D']);
+      }
+
+      await nextFrame();
+
+      expect(focusedLabel(set)).toBe('C');
+    },
+  );
+
+  it('should focus the next chip when a chip before it left without a remove in the same task and no chip is new', async () => {
+    const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+    const [a, b] = [...set.children];
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    a!.remove();
+    b!.remove();
+    await nextFrame();
+
+    expect(focusedLabel(set)).toBe('C');
+  });
+
+  it('should leave focus on the chip that has it when the page adds a chip in a later task', async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [a, b] = [...set.children];
+    removeOnRemove(set);
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    await afterTimeout(20);
+    a!.insertAdjacentHTML('afterend', inputChips('E'));
+    await nextFrame();
+
+    expect(focusedLabel(set)).toBe('C');
+  });
+
+  it.each([
+    { first: 'can take focus', attribute: '' },
+    { first: 'is disabled', attribute: ' disabled' },
+  ])(
+    'should leave focus on the page element that the page focuses after it drew the chips again from HTML text in the same task, when the first $first',
+    async ({ attribute }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+
+      buttonOf(set.children[1]!).focus();
+      await userEvent.keyboard('{Delete}');
+      set.innerHTML = inputChips('A', 'C', 'D').replace(
+        'Remove A"',
+        `Remove A"${attribute}`,
+      );
+      pageButton('after').focus();
+      await afterTimeout(20);
+
+      expect(focused()).toBe(pageButton('after'));
+    },
+  );
+
+  /** Keeps the `types` of events from the set, as an inactive window does. */
+  function silence(...types: readonly string[]): void {
+    for (const type of types) {
+      window.addEventListener(
+        type,
+        (event) => {
+          event.stopImmediatePropagation();
+        },
+        { capture: true, signal: listeners.signal },
+      );
+    }
+  }
+
+  // WebKit fires no `focus` at an element while another window has focus.
+  it('should focus the third chip after the removal of the second when the set hears no focus event', async () => {
+    const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+    const [, b, c] = [...set.children];
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    silence('focus');
+    b!.remove();
+    await nextFrame();
+
+    expect(focused()).toBe(buttonOf(c!));
+  });
+
+  // Chromium and Firefox fire none of these while another window has focus.
+  it('should focus the fourth chip after the removals of the second and then the third, which both asked before, when the set hears no focus events', async () => {
+    const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+    const [, b, c, d] = [...set.children];
+
+    buttonOf(c!).focus();
+    await userEvent.keyboard('{Delete}');
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    silence('focus', 'focusin', 'focusout', 'blur');
+    b!.remove();
+    await afterTimeout(20);
+    c!.remove();
+    await nextFrame();
+
+    expect(focused()).toBe(buttonOf(d!));
   });
 
   it('should leave focus where the platform puts it after the removal of the only chip', async () => {
