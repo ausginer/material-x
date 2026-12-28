@@ -1,0 +1,25 @@
+/* What a CSS `zoom` does to a length that a registered custom property holds.
+ * Run from packages/material-x:
+ *   node ../../.plan/observations-16/probes/zoom-page.mjs, copied without its .txt
+ * Each box is 100px wide at zoom 1. Printed: its rendered width, and the computed
+ * value of the registered length of `l`. */
+import { createRequire } from 'node:module';
+const pw = createRequire(process.cwd() + '/package.json')('playwright');
+const html = `<!doctype html><style>
+@property --l {syntax:'<length>';inherits:false;initial-value:0px}
+@property --li {syntax:'<length>';inherits:true;initial-value:0px}
+@property --lp {syntax:'<length-percentage>';inherits:false;initial-value:0px}
+@property --n {syntax:'<number>';inherits:false;initial-value:0}
+@property --star {syntax:'*';inherits:false}
+div.t{height:10px;position:absolute}
+#lit{width:100px} #l{--l:100px;width:var(--l)} #lp{--lp:100px;width:var(--lp)} #lpc{--lp:calc(100px + 0%);width:var(--lp)}
+#n{--n:1;width:calc(50px + 50px*var(--n))} #nx{--n:100;width:calc(var(--n)*1px)}
+#em{font-size:20px;--l:5em;width:var(--l)}
+#div{--n:calc(100px / 1px);width:calc(var(--n)*1px)} #at{--n:tan(atan2(100px,1px));width:calc(var(--n)*1px)}
+#divrem{--n:calc(6.25rem / 1px);width:calc(var(--n)*1px)} #atrem{--n:tan(atan2(6.25rem,1px));width:calc(var(--n)*1px)}
+#chain{--l:100px;--x:var(--l);width:var(--x)}
+#pad{--l:50px;padding-inline:var(--l)} #unl{--l:100px;width:calc(var(--l)*1)}
+</style><section style="zoom:ZZ"><div class=t id=lit></div><div class=t id=l></div><div class=t id=lp></div><div class=t id=lpc></div><div class=t id=n></div><div class=t id=nx></div><div class=t id=em></div><div class=t id=div></div><div class=t id=at></div><div class=t id=divrem></div><div class=t id=atrem></div><div class=t id=chain></div><div class=t id=pad></div><div class=t id=unl></div><div style="--li:100px"><div class=t id=inh style="width:var(--li)"></div></div></section>`;
+for (const e of ['chromium','firefox','webkit']) { const b = await pw[e].launch(); const p = await b.newPage(); 
+ for (const z of [1,1.5]) { await p.setContent(html.replace('ZZ',z)); console.log(e, b.version(), 'zoom', z, 'the computed value of the registered 100px:', await p.evaluate(() => getComputedStyle(document.querySelector('#l')).getPropertyValue('--l')), JSON.stringify(await p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.t')].map(x=>[x.id,+x.getBoundingClientRect().width.toFixed(2)]))))); }
+ await b.close(); }

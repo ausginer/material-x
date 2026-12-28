@@ -1,0 +1,105 @@
+diff --git a/packages/material-x/src/fab/space.runtime.ts b/packages/material-x/src/fab/space.runtime.ts
+index b1beea500..5818c2d23 100644
+--- a/packages/material-x/src/fab/space.runtime.ts
++++ b/packages/material-x/src/fab/space.runtime.ts
+@@ -1,18 +1,8 @@
+-/*
+- * The inline spaces of a FAB's box, which its inline padding reads. Their
+- * changes are CSS transitions of these values. They are
+- * `<length-percentage>`s, so a percentage in `--md-fab-container-width` draws
+- * as it does in the padding itself. An `@property` rule in a shadow root
+- * registers nothing, so they are registered here, with their names as whole
+- * string literals, which the production build renames with the sheets.
+- */
+-for (const name of ['--_inline-start-space', '--_inline-end-space']) {
+-  CSS.registerProperty({
+-    inherits: false,
+-    initialValue: '0px',
+-    name,
+-    syntax: '<length-percentage>',
+-  });
+-}
++CSS.registerProperty({
++  inherits: false,
++  initialValue: '0',
++  name: '--_unfolded',
++  syntax: '<number>',
++});
+ 
+ export {};
+diff --git a/packages/material-x/src/fab/styles/default/main.styles.css b/packages/material-x/src/fab/styles/default/main.styles.css
+index ac253524b..368524582 100644
+--- a/packages/material-x/src/fab/styles/default/main.styles.css
++++ b/packages/material-x/src/fab/styles/default/main.styles.css
+@@ -54,28 +54,14 @@
+       ) /
+       2
+   );
+-  /*
+-   * The FAB's square. The inline padding moves by the two registered lengths
+-   * that it reads and has no transition of its own: while the level moves,
+-   * WebKit gives a moving padding its end value at once. Every FAB has them,
+-   * extended or not, so one that becomes extended starts from the padding that
+-   * it draws.
+-   */
+-  --_inline-start-space: calc(
+-    (
+-        var(--md-fab-container-width, var(--_container-width)) -
+-          var(--md-fab-icon-size, var(--_icon-size))
+-      ) /
+-      2
+-  );
+-  --_inline-end-space: calc(
++  --_square-space: calc(
+     (
+         var(--md-fab-container-width, var(--_container-width)) -
+           var(--md-fab-icon-size, var(--_icon-size))
+       ) /
+       2
+   );
+-  padding-inline: var(--_inline-start-space) var(--_inline-end-space);
++  padding-inline: var(--_square-space);
+ 
+   &::before,
+   &::after {
+@@ -149,7 +135,6 @@
+  * declaration of the element stands above the layer (#217). */
+ @layer {
+   :host {
+-    --_inline-end-space: initial;
+-    --_inline-start-space: initial;
++    --_square-space: initial;
+   }
+ }
+diff --git a/packages/material-x/src/fab/styles/extended/main.styles.css b/packages/material-x/src/fab/styles/extended/main.styles.css
+index d63312a06..c118b7bd5 100644
+--- a/packages/material-x/src/fab/styles/extended/main.styles.css
++++ b/packages/material-x/src/fab/styles/extended/main.styles.css
+@@ -20,8 +20,15 @@
+      * stays in the list. The two spaces move the inline padding, which reads
+      * them in the default sheet. */
+     transition-property:
+-      --_level, grid-template-columns, gap, --_inline-start-space,
+-      --_inline-end-space;
++      --_level, grid-template-columns, gap, --_unfolded;
++    padding-inline: calc(
++        var(--_square-space) + (var(--_leading-space) - var(--_square-space)) *
++          var(--_unfolded)
++      )
++      calc(
++        var(--_square-space) + (var(--_trailing-space) - var(--_square-space)) *
++          var(--_unfolded)
++      );
+   }
+ 
+   .icon {
+@@ -48,8 +55,7 @@
+     gap: var(--md-fab-icon-label-space, var(--_icon-label-space));
+     /* Open, the box draws the extended size's spaces; closed, the FAB's
+      * square (#706). */
+-    --_inline-start-space: var(--_leading-space);
+-    --_inline-end-space: var(--_trailing-space);
++    --_unfolded: 1;
+   }
+ 
+   .label {

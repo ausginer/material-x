@@ -1,0 +1,42 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/list-item.ts';
+import '../src/switch/switch.ts';
+import '../src/icon/icon.ts';
+import '../src/menu/menu.ts';
+import '../src/tabs/tabs.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/fab/fab.ts';
+const ICON = '<mx-icon>add</mx-icon>';
+const CASES: Record<string, string> = {
+  ...Object.fromEntries(['xsmall', 'small', 'medium', 'large', 'xlarge'].map((s) => ['mx-button ' + s, '<mx-button size="' + s + '">Label</mx-button>'])),
+  'mx-button square': '<mx-button shape="square">Label</mx-button>',
+  'mx-icon-button': '<mx-icon-button aria-label="a">' + ICON + '</mx-icon-button>',
+  'mx-link-button': '<mx-link-button href="#a">Label</mx-link-button>',
+  'mx-switch-button checked': '<mx-switch-button checked>Label</mx-switch-button>',
+  'mx-split-button': '<mx-split-button>Label</mx-split-button>',
+  'mx-button-group': '<mx-button-group><mx-button>Label</mx-button><mx-button>Label</mx-button></mx-button-group>',
+  'mx-connected-button-group': '<mx-connected-button-group><mx-switch-button>Label</mx-switch-button><mx-switch-button>Label</mx-switch-button></mx-connected-button-group>',
+  'mx-list button item': '<mx-list style="width:200px"><mx-list-button-item>Label</mx-list-button-item><mx-list-link-item href="#a">Label</mx-list-link-item></mx-list>',
+  'mx-switch': '<mx-switch aria-label="a"></mx-switch>',
+  'mx-switch checked': '<mx-switch checked aria-label="a"></mx-switch>',
+  'mx-fab': '<mx-fab aria-label="a"><mx-icon slot="icon">add</mx-icon></mx-fab>',
+};
+const r = (v: number) => Math.round(v * 10) / 10;
+const all = (root: ParentNode): Element[] => [...root.querySelectorAll('*')].flatMap((e) => [e, ...(e.shadowRoot ? all(e.shadowRoot) : [])]);
+for (const [name, html] of Object.entries(CASES)) it(name, async () => {
+  const read = async (z: number) => { document.body.innerHTML = '<div id="z" style="zoom:' + z + '">' + html + '</div>'; await new Promise((q) => setTimeout(q, 500)); return all(document.querySelector('#z')!).map((e) => { const b = e.getBoundingClientRect(), c = getComputedStyle(e); return { n: (e.localName + '.' + (e.getAttribute('class') ?? '')).replace(/\.$/, ''), w: r(b.width / z), h: r(b.height / z), radius: c.borderTopLeftRadius + '|' + c.borderTopRightRadius, pad: c.paddingLeft + '|' + c.paddingRight }; }); };
+  const a = await read(1);
+  for (const z of [0.75, 1.5, 2]) { const b = await read(z); const bad = a.flatMap((x, i) => { const y = b[i]!; const num = (s: string) => s.split('|').map((v) => r(parseFloat(v))).join('|'); const d = []; if (Math.abs(x.w - y.w) > 0.6) d.push('width ' + x.w + ' -> ' + y.w); if (Math.abs(x.h - y.h) > 0.6) d.push('height ' + x.h + ' -> ' + y.h); if (num(x.radius) !== num(y.radius)) d.push('corner ' + num(x.radius) + ' -> ' + num(y.radius)); if (num(x.pad) !== num(y.pad)) d.push('padding ' + num(x.pad) + ' -> ' + num(y.pad)); return d.length ? [x.n + ': ' + d.join(', ')] : []; });
+    console.log('PROBE main ' + server.browser + ' zoom ' + z + ' ' + name + ' ' + (bad.length ? bad.join('; ') : 'as at zoom 1')); }
+});
