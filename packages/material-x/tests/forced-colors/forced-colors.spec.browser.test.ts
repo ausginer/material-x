@@ -37,6 +37,7 @@ import {
   slotChanged,
   nextFrame,
   resolveComputed,
+  settleAnimations,
 } from '../browser.ts';
 
 /**
@@ -366,7 +367,42 @@ describe.skipIf(server.browser === 'webkit')(
           icon.replaceWith(svg);
           await force(svg.assignedSlot!);
 
+          // The `<svg>` is in the page's tree, where `force` finishes nothing.
+          for (const animation of svg.getAnimations()) {
+            animation.finish();
+          }
+
           expect(await readPainted(svg)).toBe(color);
+        },
+      );
+
+      it.each([
+        ['mx-switch-button', 'icon'],
+        ['mx-switch-icon-button', ''],
+      ] as const)(
+        'should have the color of an mx-icon there while %s becomes checked',
+        async (tag, slot) => {
+          await commands.emulateForcedColors(true);
+          const readInTransition = async (icon: string): Promise<string> => {
+            const element = (await mount(
+              `<${tag} aria-label="Check">${icon}</${tag}>`,
+            )) as HTMLElementTagNameMap[typeof tag];
+            const slotted = element.firstElementChild!;
+            slotted.slot = slot;
+            await settleAnimations(element);
+            element.checked = true;
+            const [transition] = slotted.getAnimations();
+            transition!.pause();
+            transition!.currentTime = 50;
+
+            return getComputedStyle(slotted).color;
+          };
+
+          expect(
+            await readInTransition(
+              '<svg viewBox="0 0 24 24" fill="currentColor"></svg>',
+            ),
+          ).toBe(await readInTransition('<mx-icon>check</mx-icon>'));
         },
       );
     });

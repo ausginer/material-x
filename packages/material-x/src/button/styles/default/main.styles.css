@@ -223,10 +223,11 @@
 
   /*
    * Chromium's own sheet keeps an `<svg>` out of the forcing, and with it the
-   * color that this sheet sets on one in the icon slot. The forcing keeps a
-   * system color, such as a checked button's `HighlightText`.
+   * color that this sheet sets on one in the icon slot. The forcing would draw
+   * a color in transition as `CanvasText`, so a checked button, whose container
+   * is out of the forcing, keeps its `<svg>` out of it too.
    */
-  .icon::slotted(svg) {
+  :host(:not(:state(checked))) .icon::slotted(svg) {
     forced-color-adjust: auto;
   }
 
