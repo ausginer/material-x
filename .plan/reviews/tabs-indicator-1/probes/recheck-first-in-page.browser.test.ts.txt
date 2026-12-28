@@ -1,0 +1,82 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint, slotChanged } from '../browser.ts';
+import { createTab, createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The recheck's probe. Each file runs one case once, in a page of its own. It
+// fails on purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+const task = async () => { await new Promise((resolve) => { setTimeout(resolve); }); };
+const boxOf = (item: HTMLElement) => indicatorOf(item).getBoundingClientRect();
+const drawn = async (item: HTMLElement) => {
+  await new Promise<void>((resolve) => {
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry!.contentRect.width > 0) { observer.disconnect(); resolve(); }
+    });
+    observer.observe(indicatorOf(item));
+  });
+  await nextFrame();
+};
+
+it('reads the start of the next motion', async () => {
+  const added = createTab(KIND, 'Added, wider');
+  added.toggleAttribute('selected', true);
+  let places: Record<string, HTMLElement>;
+  let items: readonly HTMLElement[];
+  let next = 2;
+
+  if (CASE.startsWith('new container')) {
+    const tabs = document.createElement('mx-' + KIND);
+    tabs.style.inlineSize = '800px';
+    items = ['Fl', 'Trips and more', 'Explore', 'M'].map((label) => createTab(KIND, label));
+    items[0]!.toggleAttribute('selected', true);
+    tabs.append(...items);
+    await nextFrame();
+    await task();
+    document.body.append(tabs);
+    if (CASE.endsWith('microtask')) await slotChanged();
+    if (CASE.endsWith('next frame callback')) await nextFrame();
+    if (CASE.endsWith('drawn')) await drawn(items[0]!);
+    places = { first: items[0]! };
+  } else {
+    const fixture = await createTabs({ kind: KIND, labels: ['Fl', 'Trips and more', 'Explore', 'M'], selected: 0, width: 800 });
+    const { tabs } = fixture;
+    items = fixture.items;
+    places = { first: items[0]!, added };
+    const off = () => items[0]!.toggleAttribute('selected', false);
+    const append = () => items[3]!.after(added);
+    await task();
+    switch (CASE) {
+      case 'r3 undrawn: deselect, append, one task': off(); append(); break;
+      case 'r3 undrawn: append, deselect, one task': append(); off(); break;
+      case 'r3 undrawn: deselect, prepend, one task': off(); tabs.prepend(added); break;
+      case 'r3 undrawn: deselect, append, next frame callback': off(); append(); await slotChanged(); await nextFrame(); break;
+      case 'r3 drawn: deselect, append': off(); append(); await drawn(added); break;
+      case 'r3 drawn: append, deselect a frame later': append(); await nextFrame(); off(); await nextPaint(); await nextFrame(); break;
+      case 'r3 drawn: deselect, append, back to the first': off(); append(); await drawn(added); next = 0; break;
+      case 'hidden: deselect, append hidden': added.hidden = true; off(); append(); await nextPaint(); break;
+      case 'hidden, then shown and drawn': added.hidden = true; off(); append(); await nextPaint(); added.hidden = false; await drawn(added); break;
+      case 'late: deselect, two frames, append, drawn': off(); await nextPaint(); append(); await drawn(added); break;
+      case 'container without display, then shown and drawn': off(); tabs.style.display = 'none'; append(); await nextPaint(); tabs.style.display = ''; await drawn(added); break;
+      case 'drawn, then deselected for two frames': off(); append(); await drawn(added); added.toggleAttribute('selected', false); await nextPaint(); break;
+      case 'removed first, undrawn: one task': items[0]!.remove(); append(); break;
+      case 'removed first, undrawn: microtask': items[0]!.remove(); append(); await slotChanged(); break;
+      case 'removed first, undrawn: next frame callback': items[0]!.remove(); append(); await slotChanged(); await nextFrame(); break;
+      default: throw new Error(CASE);
+    }
+  }
+
+  const before = Object.entries(places).map(([name, item]) => [name, boxOf(item)] as const);
+  const target = items[next]!;
+  select([...new Set([...items, ...Object.values(places)])], target);
+  const motion = target.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(target));
+  let reading = 'no motion';
+  if (motion) {
+    motion.pause();
+    motion.currentTime = 0;
+    const from = boxOf(target);
+    const hit = before.find(([, box]) => Math.abs(box.left - from.left) < 0.5 && Math.abs(box.width - from.width) < 0.5);
+    reading = 'starts at ' + (hit?.[0] ?? Math.round(from.left) + 'px, no known tab');
+  }
+  expect.fail('READING ' + KIND + ' | ' + CASE + ' | ' + reading + ' ENDR');
+});
