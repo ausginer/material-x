@@ -166,3 +166,38 @@ After the merge, one engine at a time:
 **The scan of `repo:RD-247`** has the two findings of step 4, and neither is a defect.
 
 **Not run:** the whole suites, the Storybook build, `docs-smoke`, Safari and a screen reader. The visual rows run on GitHub alone.
+
+## Step 7
+
+By the plan's [seventh step](fab-menu-plan.md#the-seventh-step), for the fourth [feature proof](../reviews/fab-menu-1/feature-proof-4-claude.md). **Status: implemented,** with `main` merged at `ba8bee4a8`, which has #1164 and #1204. No source file of `src/fab-menu/` changes.
+
+**The merge** had the two conflicts that the plan names, in `tests/support/`. Both sides' entries stay, the FAB menu's before the side sheet's, in the names and in the imports.
+
+**Three more places needed a repair that the plan doesn't name,** because git merged them with no conflict and their rows then failed:
+
+- **The snapshot of the elements' runtime shapes:** neither side had the other's trait. It gains three lines, each `false`: `SideSheetLike` for the two elements of the FAB menu, and `FABMenuLike` for `mx-side-sheet`.
+- **The number of components with a page,** in the site's `components.node.test.ts`: both sides had changed 29 to 30, and it is 31.
+- **The site's roadmap fixture:** its planned component has to be one without a page. #1164 had changed it from the date pickers to the FAB menu, which has a page here, so it is the date pickers again. The unit that gives the date pickers a page has to choose another way, because the row already uses the two other planned components without a page, the carousel and the time pickers.
+
+A comparison of the lines that both sides changed in the same way finds no other number.
+
+**`CONTRIBUTING.md`:** the sentence on the button family, the list items and the switch is gone.
+
+**The rows** (`reviewer-1`): FM-T24 gains 7, for the end of the time, for its second task, for `keydown` and for `keyup`. [`step-7-witnesses.txt`](checks/step-7-witnesses.txt) has each witness, in the three engines.
+
+### Size
+
+Brotli bytes, with `main` merged at `ba8bee4a8`: `fab-menu/fab-menu` 7811, where it was 7792, `fab-menu/fab-menu-item` 3940, where it was 3941, and `complete` 63380, where it was 62154. The step changes no source, so the differences come from the merge.
+
+### Checks
+
+After the merge, one engine at a time:
+
+- **Chromium:** `tests/fab-menu`, `tests/fab`, `tests/support`, `tests/forced-colors` and every file directly in `tests/`: 2708 pass, 11 are skipped, and the snapshot failed. It passes since its repair.
+- **Firefox and WebKit:** `tests/fab-menu`, `tests/fab`, `tests/forced-colors`, `forwarded-children`, `axe`, `reduced-motion`, `private-properties`, `first-paint`, `traits-baseline` and `default-keywords`: 1200 pass and 210 are skipped in Firefox, and 1013 pass and 397 are skipped in WebKit.
+- **The site's rows** `components`, `descriptions`, `output` and `roadmap`: all pass, the two repaired ones since their repair.
+- The whole typecheck passes, and format and lint pass on the changed files.
+
+**The scan of `repo:RD-247`** has the two findings of step 4, and neither is a defect.
+
+**Not run:** the whole suites, the site's other rows, the Storybook build, `docs-smoke`, Safari and a screen reader. The visual rows run on GitHub alone.
