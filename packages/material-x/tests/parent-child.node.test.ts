@@ -43,6 +43,7 @@ describe('no child looks its parent up through a context', () => {
  * and the menu's accessor to its items' labels (#573).
  */
 const ACCESSORS = [
+  'carouselItemContext',
   'chipContext',
   'descriptionContext',
   'groupContext',

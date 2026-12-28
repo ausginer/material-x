@@ -1,0 +1,38 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { arranged, boxOf, createCarousel } from './carousel.fixtures.ts';
+// Two keys soon after each other, with the carousel's second scroll changed in one way each.
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const key = (item: HTMLElement, name: string) => boxOf(item).dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, composed: true }));
+function burner(busy: number) { let on = busy > 0; const burn = () => { if (!on) return; const end = performance.now() + busy; while (performance.now() < end); setTimeout(burn, 4); }; if (on) burn(); return () => { on = false; }; }
+const VARIANTS = {
+  'as it is': null,
+  'at once when the target is the position that the page reads': (el: HTMLElement, to: (o: ScrollToOptions) => void, o: ScrollToOptions) => { to(o.left === el.scrollLeft ? { ...o, behavior: 'instant' } : o); },
+  'to the read position at once, then smooth': (el: HTMLElement, to: (o: ScrollToOptions) => void, o: ScrollToOptions) => { to({ left: el.scrollLeft, behavior: 'instant' }); to(o); },
+  'one pixel aside at once, then smooth': (el: HTMLElement, to: (o: ScrollToOptions) => void, o: ScrollToOptions) => { if (o.left === el.scrollLeft) to({ left: el.scrollLeft + 1, behavior: 'instant' }); to(o); },
+  'one frame later': (_: HTMLElement, to: (o: ScrollToOptions) => void, o: ScrollToOptions) => { requestAnimationFrame(() => to(o)); },
+} as const;
+const GAPS = [8, 17, 20, 25, 30, 35, 40, 60];
+it('second key', async () => {
+  const lines: string[] = [];
+  for (const [busy, repeats] of [[0, 3], [80, 2]] as const)
+    for (const [name, change] of Object.entries(VARIANTS)) {
+      const off: string[] = []; let n = 0; let ended = 0;
+      for (let r = 0; r < repeats; r++) for (const gap of GAPS) {
+        const { carousel, items } = await createCarousel(); n++;
+        items[0]!.focus(); await wait(60);
+        const stop = burner(busy); if (busy) await wait(busy);
+        key(items[0]!, 'ArrowRight'); await wait(gap);
+        const to = carousel.scrollTo.bind(carousel) as (o: ScrollToOptions) => void;
+        if (change) carousel.scrollTo = ((o: ScrollToOptions) => { if (o.behavior === 'smooth') change(carousel, to, o); else to(o); }) as never;
+        const from = carousel.scrollLeft; let ends = 0; carousel.addEventListener('scrollend', () => ends++);
+        key(items[1]!, 'ArrowLeft');
+        await wait(400); stop(); await wait(700);
+        const at = carousel.scrollLeft;
+        if (Math.abs(at) > 0.5) { off.push(gap + 'ms from ' + from.toFixed(1) + ' at ' + at.toFixed(1)); if (ends) ended++; }
+        carousel.remove(); await arranged();
+      }
+      lines.push('busy ' + busy + 'ms, ' + name + ': ' + off.length + ' of ' + n + ' off the stop' + (off.length ? ', scrollend came in ' + ended + ': ' + off.join('; ') : ''));
+    }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 560_000);

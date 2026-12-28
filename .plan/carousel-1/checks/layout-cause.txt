@@ -1,0 +1,31 @@
+Read 2026-12-26 by layout-cause.mjs, on a static Storybook that the implementer
+built from this branch at 19:03 that day, before 1d7fe814a, one engine at a time, on a loaded
+machine.
+
+== webkit 27.2, headless
+no motion: the springs finished at once: 16+316 / 16+316, a gap off by 0.0 | -16+186 / -16+186, a gap off by 0.0 | -48+56 / -48+56, a gap off by 0.0 | -80+56 / -80+56, a gap off by 0.0
+the springs held at 80ms: 353+56 / 316+0, a gap off by 68.5 | 353+56 / 316+0, a gap off by 18.5 | 353+56 / 316+56, a gap off by 68.5 | 353+56 / 316+56, a gap off by 18.5
+  the first keyframes of that item: {"offset":0,"insetInlineStart":"calc(972px + -520px * var(--mx-tc, 1))","inlineSize":"calc(316px + -260px * var(--mx-tc, 1))"} {"offset":0,"--mx-aej":"-154.48148148148147px","--mx-aek":"13.444444444444443px","--mx-ael":"0px","--mx-aem":"0px"} {"offset":0.08847736625514403,"--mx-aej":"-207.03703703703707px","--mx-aek":"66px","--mx-ael":"0px","--mx-aem":"0px"} {"offset":0.1111111111111111,"insetInlineStart":"calc(655.1111111111111px + -267.1111111111111px * var(--mx-tc, 1))","inlineSize":"calc(316px + -260px * var(--mx-tc, 1))"}
+the springs held, and new animations with the same keyframes: 353+56 / 316+0, a gap off by 68.5 | 353+56 / 316+0, a gap off by 18.5 | 353+56 / 316+56, a gap off by 68.5 | 353+56 / 316+56, a gap off by 18.5
+the springs held, and new animations without the shifts: 16+316 / -145+378, a gap off by 0.0 | -16+186 / -177+248, a gap off by 0.0 | -48+56 / -209+118, a gap off by 0.0 | -80+56 / -241+118, a gap off by 0.0
+the springs held, and new animations of the shifts alone: 353+56 / 316+0, a gap off by 68.5 | 353+56 / 316+0, a gap off by 18.5 | 353+56 / 316+56, a gap off by 68.5 | 353+56 / 316+56, a gap off by 18.5
+the springs held, and two animations of the box: its places, and the shifts: 353+56 / 316+0, a gap off by 68.5 | 353+56 / 316+0, a gap off by 18.5 | 353+56 / 316+56, a gap off by 68.5 | 353+56 / 316+56, a gap off by 18.5
+the springs held, and the places on the box, the shifts on the drawn box: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+== chromium 158.0.8127.18, headless
+no motion: the springs finished at once: 16+316 / 16+316, a gap off by 0.0 | -16+186 / -16+186, a gap off by 0.0 | -48+56 / -48+56, a gap off by 0.0 | -80+56 / -80+56, a gap off by 0.0
+the springs held at 80ms: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+  the first keyframes of that item: {"offset":0,"inlineSize":"calc(316px + -260px * var(--mx-tc, 1))","insetInlineStart":"calc(972px + -520px * var(--mx-tc, 1))"} {"offset":0,"--mx-aej":"-154.48148148148147px","--mx-aek":"13.444444444444443px","--mx-ael":"0px","--mx-aem":"0px"} {"offset":0.08847736625514403,"--mx-aej":"-207.03703703703707px","--mx-aek":"66px","--mx-ael":"0px","--mx-aem":"0px"} {"offset":0.1111111111111111,"inlineSize":"calc(316px + -260px * var(--mx-tc, 1))","insetInlineStart":"calc(655.1111111111111px + -267.1111111111111px * var(--mx-tc, 1))"}
+the springs held, and new animations with the same keyframes: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+the springs held, and new animations without the shifts: 16+316 / -145+378, a gap off by 0.0 | -16+186 / -177+248, a gap off by 0.0 | -48+56 / -209+118, a gap off by 0.0 | -80+56 / -241+118, a gap off by 0.0
+the springs held, and new animations of the shifts alone: 353+56 / 316+0, a gap off by 68.5 | 353+56 / 316+0, a gap off by 18.5 | 353+56 / 316+56, a gap off by 68.5 | 353+56 / 316+56, a gap off by 18.5
+the springs held, and two animations of the box: its places, and the shifts: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+the springs held, and the places on the box, the shifts on the drawn box: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+== firefox 159.0, headless
+no motion: the springs finished at once: 16+316 / 16+316, a gap off by 0.0 | -16+186 / -16+186, a gap off by 0.0 | -48+56 / -48+56, a gap off by 0.0 | -80+56 / -80+56, a gap off by 0.0
+the springs held at 80ms: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+  the first keyframes of that item: {"offset":0,"inlineSize":"calc(316px + -260px * var(--mx-tc, 1))","insetInlineStart":"calc(972px + -520px * var(--mx-tc, 1))"} {"offset":0,"--mx-aej":"-154.48148148148147px","--mx-aek":"13.444444444444443px","--mx-ael":"0px","--mx-aem":"0px"} {"offset":0.08847736625514403,"--mx-aej":"-207.03703703703707px","--mx-aek":"66px","--mx-ael":"0px","--mx-aem":"0px"} {"offset":0.1111111111111111,"inlineSize":"calc(316px + -260px * var(--mx-tc, 1))","insetInlineStart":"calc(655.1111111111111px + -267.1111111111111px * var(--mx-tc, 1))"}
+the springs held, and new animations with the same keyframes: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+the springs held, and new animations without the shifts: 16+316 / -145+378, a gap off by 0.0 | -16+186 / -177+248, a gap off by 0.0 | -48+56 / -209+118, a gap off by 0.0 | -80+56 / -241+118, a gap off by 0.0
+the springs held, and new animations of the shifts alone: 353+56 / 316+0, a gap off by 68.5 | 353+56 / 316+0, a gap off by 18.4 | 353+56 / 316+56, a gap off by 68.5 | 353+56 / 316+56, a gap off by 18.4
+the springs held, and two animations of the box: its places, and the shifts: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0
+the springs held, and the places on the box, the shifts on the drawn box: 16+316 / -21+191, a gap off by 0.0 | -16+186 / -53+124, a gap off by 0.0 | -48+56 / -85+56, a gap off by 0.0 | -80+56 / -117+56, a gap off by 0.0

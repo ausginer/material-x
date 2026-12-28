@@ -1,0 +1,120 @@
+Read 2026-12-26 on `material-x/carousel-1` at e8739e0a6, with probes/scroll-upgrade.mjs, over the site
+that the implementer's build wrote in print media, with the load at 25 to 32, one engine at a
+time. An item is written as its start and its width from the carousel's edge, in full-screen as
+its top and its height. The three columns are before the upgrade, the first frame once its
+resize observers have run, and 30 frames later.
+
+== chromium 158.0.8127.18
+multi-browse, containers first: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+multi-browse, items first: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+hero, containers first: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+hero, items first: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+center-aligned-hero, containers first: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+center-aligned-hero, items first: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+uncontained, containers first: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+uncontained, items first: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+full-screen, containers first: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+full-screen, items first: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+mx-link-tabs at 320px, containers first: 60 > 0 > 0
+mx-link-tabs at 320px, items first: 60 > 0 > 0
+mx-navigation-rail, 260px high, containers first: 80 > 120 > 120
+mx-navigation-rail, 260px high, items first: 80 > 120 > 120
+multi-browse, containers first, repaired: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+multi-browse, items first, repaired: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+hero, containers first, repaired: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+hero, items first, repaired: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+center-aligned-hero, containers first, repaired: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+center-aligned-hero, items first, repaired: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+uncontained, containers first, repaired: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+uncontained, items first, repaired: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+full-screen, containers first, repaired: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+full-screen, items first, repaired: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+a plain element as uncontained, nothing more: 426 > 426
+a plain element as uncontained, a layout before its states: 426 > 0
+a plain element as uncontained, a ScrollTimeline before its states: 426 > 426
+back, scripts off: 0
+reload, scripts off: 0
+the address of the fourth item: 388 > 388
+the last tab at 320px, pressed before the upgrade: 0 of 113px out of view > 107 of 113px out of view
+the last tab at 320px, opened at its address: 107 of 113px out of view
+the last tab at 412px, pressed before the upgrade: 0 of 113px out of view > 15 of 113px out of view
+the last tab at 412px, opened at its address: 15 of 113px out of view
+shown until defined, no limit: 361, 496, 456 ms
+shown until defined, 9 Mbit/s, 60 ms: 435, 510, 612 ms
+shown until defined, 1.6 Mbit/s, 150 ms: 1129, 1088, 982 ms
+shown until defined, 400 kbit/s, 400 ms: 3436, 3320, 3515 ms
+== firefox 159.0
+multi-browse, containers first: 388 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56]
+multi-browse, items first: 388 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56]
+hero, containers first: 324 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56]
+hero, items first: 324 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56]
+center-aligned-hero, containers first: 260 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56]
+center-aligned-hero, items first: 260 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56]
+uncontained, containers first: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+uncontained, items first: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+full-screen, containers first: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+full-screen, items first: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+mx-link-tabs at 320px, containers first: 60 > 0 > 0
+mx-link-tabs at 320px, items first: 60 > 0 > 0
+mx-navigation-rail, 260px high, containers first: 80 > 80 > 80
+mx-navigation-rail, 260px high, items first: 80 > 80 > 80
+multi-browse, containers first, repaired: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+multi-browse, items first, repaired: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+hero, containers first, repaired: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+hero, items first, repaired: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+center-aligned-hero, containers first, repaired: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+center-aligned-hero, items first, repaired: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+uncontained, containers first, repaired: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+uncontained, items first, repaired: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+full-screen, containers first, repaired: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+full-screen, items first, repaired: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+a plain element as uncontained, nothing more: 426 > 426
+a plain element as uncontained, a layout before its states: 426 > 0
+a plain element as uncontained, a ScrollTimeline before its states: 426 > 426
+back, scripts off: 0
+reload, scripts off: 0
+the address of the fourth item: 582 > 582
+the last tab at 320px, pressed before the upgrade: 0 of 113px out of view > 107 of 113px out of view
+the last tab at 320px, opened at its address: 107 of 113px out of view
+the last tab at 412px, pressed before the upgrade: 0 of 113px out of view > 15 of 113px out of view
+the last tab at 412px, opened at its address: 15 of 113px out of view
+== webkit 27.2
+multi-browse, containers first: 388 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56]
+multi-browse, items first: 388 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56] > 0 [16+186 210+122 340+56 404+56]
+hero, containers first: 324 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56]
+hero, items first: 324 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56] > 0 [16+316 340+56 404+56]
+center-aligned-hero, containers first: 260 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56]
+center-aligned-hero, items first: 260 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56] > 0 [16+252 276+56 340+56 404+56]
+uncontained, containers first: 426 [-197+205 16+205 229+205] > 0 [16+205 229+205] > 0 [16+205 229+205]
+uncontained, items first: 426 [-197+205 16+205 229+205] > 0 [16+205 229+205] > 0 [16+205 229+205]
+full-screen, containers first: 474 [0+221 237+221] > 0 [0+221 237+221] > 0 [0+221 237+221]
+full-screen, items first: 474 [0+221 237+221] > 0 [0+221 237+221] > 0 [0+221 237+221]
+mx-link-tabs at 320px, containers first: 60 > 0 > 0
+mx-link-tabs at 320px, items first: 60 > 0 > 0
+mx-navigation-rail, 260px high, containers first: 80 > 80 > 80
+mx-navigation-rail, 260px high, items first: 80 > 80 > 80
+multi-browse, containers first, repaired: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+multi-browse, items first, repaired: 388 [16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56] > 388 [-48+56 16+186 210+122 340+56 404+56]
+hero, containers first, repaired: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+hero, items first, repaired: 324 [16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56] > 324 [-48+56 16+316 340+56 404+56]
+center-aligned-hero, containers first, repaired: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+center-aligned-hero, items first, repaired: 260 [16+252 276+56 340+56 404+56] > 260 [16+56 80+252 340+56 404+56] > 260 [16+56 80+252 340+56 404+56]
+uncontained, containers first, repaired: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+uncontained, items first, repaired: 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205] > 426 [-197+205 16+205 229+205]
+full-screen, containers first, repaired: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+full-screen, items first, repaired: 474 [0+221 237+221] > 474 [0+221 237+221] > 474 [0+221 237+221]
+a plain element as uncontained, nothing more: 426 > 426
+a plain element as uncontained, a layout before its states: 426 > 0
+a plain element as uncontained, a ScrollTimeline before its states: 426 > 0
+back, scripts off: 0
+reload, scripts off: 0
+the address of the fourth item: 582 > 582
+the last tab at 320px, pressed before the upgrade: 0 of 113px out of view > 107 of 113px out of view
+the last tab at 320px, opened at its address: 107 of 113px out of view
+the last tab at 412px, pressed before the upgrade: 0 of 113px out of view > 15 of 113px out of view
+the last tab at 412px, opened at its address: 15 of 113px out of view
+Read apart, in the three engines, by a probe that isn't committed:
+  a wheel of 200px over the tile of /components/, scripts off: the carousel's position is 0
+  the same over the playground's carousel, scripts off: 194
+In Chromium, the rail of 260px at 20, 80 and 150 is at 60, 120 and 190 after the upgrade, and
+with overflow-anchor: none it stays at 20, 80 and 150.

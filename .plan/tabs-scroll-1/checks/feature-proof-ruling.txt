@@ -1,0 +1,362 @@
+The architect's probe for the ruling on the feature proof, 2026-12-28: probes/feature-proof-ruling.browser.test.ts.txt,
+copied to packages/material-x/tests/tabs/, at 7f106dc37, whose packages/ is that of 508dbd585. Five states of
+TabsCore.ts, one engine at a time.
+
+at: the scrollLeft of the bar, 400px wide. cut: how much of the selected tab the bar cuts off, [left, right], in whole px.
+Section 4, in fixed tabs: the left edges of the indicators' places, and the start of the motion that tab 2's indicator
+has when the page selects tab 2. null is no motion.
+
+#### 508dbd585, as committed
+
+== chromium
+tabs 1 the row's steps before the first draw {"at":0,"cut":[0,1093]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":0,"cut":[0,1093]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+== firefox
+tabs 1 the row's steps before the first draw {"at":0,"cut":[0,1092]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 1 the row's steps before the first draw {"at":0,"cut":[0,1092]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+Tests  20 passed (20)
+
+== webkit
+tabs 1 the row's steps before the first draw {"at":0,"cut":[0,1093]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":0,"cut":[0,1093]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+#### A: `shown` is read again when it is not selected, the experiment of the feature proof
+
+== chromium
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":null}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(243.203px) scaleX(0.852252)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":null}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(243.203px) scaleX(0.852252)"}
+Tests  20 passed (20)
+
+== firefox
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":null}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(243.217px) scaleX(0.85198)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":null}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(243.217px) scaleX(0.85198)"}
+Tests  20 passed (20)
+
+== webkit
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":null}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(243.203125px) scaleX(0.852252)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":null}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(243.203125px) scaleX(0.852252)"}
+Tests  20 passed (20)
+
+#### B: the box is that of the first selected item, and `shown` stays as it is
+
+== chromium
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,720]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,720]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+== firefox
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,719]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,719]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+Tests  20 passed (20)
+
+== webkit
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,720]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,720]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+#### C: the box is that of `shown` while it is selected, and else of the first selected item
+
+== chromium
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+== firefox
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+Tests  20 passed (20)
+
+== webkit
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+#### D: as committed, without `append: look`, so an appended tab counts as one that the page selects
+
+== chromium
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+Tests  20 passed (20)
+
+== firefox
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1092]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+Tests  20 passed (20)
+
+== webkit
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":0,"cut":[0,1093]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+Tests  20 passed (20)

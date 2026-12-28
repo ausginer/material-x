@@ -1,0 +1,92 @@
+Where focus goes: readings for the second recheck of #1210 at c9940eb96, by the reviewer, 2026-12-28
+
+1. ROWS, in Playwright's Chromium, Firefox and WebKit, one engine at a time. After the last "|" is the element that has focus at the end, with
+   the part of its button. A line without FF and WK is the same in the three engines. Otherwise its first reading is Chromium's.
+   F3 and F4 don't name the element in the shadow root, so they show nothing.
+
+=== ../probes/recheck-focus.browser.test.ts.txt ===
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by createElement(); C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by createElement(), then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by createElement(); C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by createElement(); D expected | after the cancels B/impl, left ABD, end D/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by createElement() in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by createElement() in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by createElement() with one more chip at the start | A/impl
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by innerHTML; C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by innerHTML, then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by innerHTML; C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by innerHTML; D expected | after the cancels B/impl, left ABD, end D/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by innerHTML in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by innerHTML in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by innerHTML with one more chip at the start | A/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal in the same task; C expected | before B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal later; C expected | before B/impl, end body
+  F1 Delete on B, blur() on B, the removal in the next message task, before a 0 ms timer; body expected | body
+  F2 the handler removes B, awaits, and focuses #after; #after expected | after
+  F3 the set and #in are in one shadow root; the page removes B and focuses #in; host/in expected | host/
+  F4 the set in one shadow root, plain removal of B; host/C expected | host/
+  F5 Delete on B, the page removes the whole set in the handler, then puts it back without B later | body
+      FF C/impl
+      WK C/impl
+  R1 the reads of document.activeElement by the set, and its focus() calls, in order | |remove event |unfocused removal |removal read read read | end D/impl | chip overrides focus: true
+
+=== ../../../focus-return-1/probes/place-count.browser.test.ts.txt ===
+  G1 Delete on A and B, the page removes both and adds X: draws C D X by createElement(); C was the place, given up | D/impl
+  G2 A asked and kept, C asked, Delete on B; the page removes B and C: draws A D by createElement(); D expected | A/impl
+  G3 C asked and kept, A asked, Delete on B; the page removes A and B: draws C D by createElement(); C was the place, not promised | C/impl
+  G4 A and B asked, the page removes both without drawing again; C expected | C/impl
+  G1 Delete on A and B, the page removes both and adds X: draws C D X by innerHTML; C was the place, given up | D/impl
+  G2 A asked and kept, C asked, Delete on B; the page removes B and C: draws A D by innerHTML; D expected | A/impl
+  G3 C asked and kept, A asked, Delete on B; the page removes A and B: draws C D by innerHTML; C was the place, not promised | C/impl
+  G4 A and B asked, the page removes both without drawing again; C expected | C/impl
+
+=== ../probes/recheck-2-focus.browser.test.ts.txt ===
+  A1 Delete on B, the page draws A C D X by createElement(), with one more chip at the end; C is the place, not promised | C/impl
+  A2 A and D cancelled, Delete on C, the page draws A B D by createElement(); D expected | D/impl
+  A3 every chip cancelled, then Delete on D, B and A one after the other, each drawn again by createElement(); C, C, C expected | C/impl, C/impl, C/impl
+  A1 Delete on B, the page draws A C D X by innerHTML, with one more chip at the end; C is the place, not promised | C/impl
+  A2 A and D cancelled, Delete on C, the page draws A B D by innerHTML; D expected | D/impl
+  A3 every chip cancelled, then Delete on D, B and A one after the other, each drawn again by innerHTML; C, C, C expected | C/impl, C/impl, C/impl
+  A4 A cancelled, C stays, Delete on D of A B C D E, the page keeps B and C and makes A and E again; E expected | E/impl
+
+=== the same A1 with mutation P8, in Chromium ===
+  A1 Delete on B, the page draws A C D X by createElement(), with one more chip at the end; C is the place, not promised | D/impl
+  A1 Delete on B, the page draws A C D X by innerHTML, with one more chip at the end; C is the place, not promised | D/impl
+
+2. THE MODEL, ../probes/recheck-2-place-model.ts.txt, in node. "promised" are the runs in which the page removed all or none of the other chips that
+   asked, "bad" those of them with a wrong place. "mixed" are the runs in which it removed some and kept others, which property 10 doesn't promise.
+
+  the code                                                  {"promised":9421,"bad":0,"ex":[],"mixed":13040,"mixedBad":1094,"outOfRange":0}
+  the later chips that asked taken as removed first         {"promised":9421,"bad":0,"ex":[],"mixed":13040,"mixedBad":1094,"outOfRange":0}
+
+3. A REAL CHANGE OF THE WINDOW, ../probes/recheck-2-window.ts.txt, without automation on Xvfb, with no window manager: Chromium 158 and WebKit 27.2
+   (GTK) of Playwright, and Mozilla's own Firefox 162.0.2. After "->" is document.activeElement. Last come the set's events.
+
+=== chromium ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  dialog | closed when the person answers | key Delete -> ok; key Enter -> B; away -> B; the page removes B -> C; back -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  dialog | closed when the person answers, after a cancelled removal of A | A cancelled -> A; key Delete -> ok; key Enter -> B; away -> B; the page draws A C D -> C; back -> C | focusin A, focusout A, focusin A, focusout A, focusin B, focusout B, focusin B, focusout B, focusin C
+  mx-dialog | closed when the person answers | key Delete -> ok; key Enter -> B; away -> B; the page removes B -> C; back -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  mx-dialog | closed when the person answers, after a cancelled removal of A | A cancelled -> A; key Delete -> ok; key Enter -> B; away -> B; the page draws A C D -> C; back -> C | focusin A, focusout A, focusin A, focusout A, focusin B, focusout B, focusin B, focusout B, focusin C
+END
+=== firefox ===
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  dialog | closed when the person answers | key Delete -> ok; key Enter -> B; away -> B; the page removes B -> C; back -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  dialog | closed when the person answers, after a cancelled removal of A | A cancelled -> A; key Delete -> ok; key Enter -> B; away -> B; the page draws A C D -> C; back -> C | focusin A, focusout A, focusin A, focusout A, focusin B, focusout B, focusin B, focusout B, focusin C
+  mx-dialog | closed when the person answers | key Delete -> ok; key Enter -> B; away -> B; the page removes B -> C; back -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  mx-dialog | closed when the person answers, after a cancelled removal of A | A cancelled -> A; key Delete -> ok; key Enter -> B; away -> B; the page draws A C D -> C; back -> C | focusin A, focusout A, focusin A, focusout A, focusin B, focusout B, focusin B, focusout B, focusin C
+END
+=== webkit ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusin C
+  dialog | closed when the person answers | key Delete -> ok; key Enter -> B; away -> B; the page removes B -> C; back -> C | focusin B, focusout B, focusin B, focusin C
+  dialog | closed when the person answers, after a cancelled removal of A | A cancelled -> A; key Delete -> ok; key Enter -> B; away -> B; the page draws A C D -> C; back -> C | focusin A, focusout A, focusin A, focusout A, focusin B, focusout B, focusin B, focusin C
+  mx-dialog | closed when the person answers | key Delete -> ok; key Enter -> B; away -> B; the page removes B -> C; back -> C | focusin B, focusout B, focusin B, focusin C
+  mx-dialog | closed when the person answers, after a cancelled removal of A | A cancelled -> A; key Delete -> ok; key Enter -> B; away -> B; the page draws A C D -> C; back -> C | focusin A, focusout A, focusin A, focusout A, focusin B, focusout B, focusin B, focusin C
+END

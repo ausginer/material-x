@@ -1,0 +1,198 @@
+A carousel in a page's own element, read 2026-12-28 at bb0fe1bcf in Playwright's Chromium, Firefox and WebKit, one at a time.
+
+1. By probes/recheck-2-random.browser.test.ts.txt: a wrapped carousel against a new direct one with the same shown items. Five layouts, both directions, one open
+wrapper, one closed and two closed. Each starts with six items through three slots and has six rounds of random changes: a slot of either wrapper hidden or shown, an item
+hidden, disabled, added, removed or given another slot, during a scroll or not. Compared are the carousel's tabindex, its length, each item's box and cell at three
+scroll positions, that there is one tab stop, and in every third round the keys. In 210 states for each engine:
+
+Error: PROBE chromium
+same 210, differ 0
+Error: PROBE firefox
+same 210, differ 0
+Error: PROBE webkit
+DIFFERS uncontained rtl closed two wrappers round 0 [remove D] shown ABCEF #2: A 480 8 184 480 184 | direct: A 212 8 184 212 184
+same 209, differ 1
+
+The one of WebKit is there again in a second run, which also reads the scroll position. It is WebKit's own, by section 3:
+
+Error: PROBE webkit
+LATE uncontained rtl closed two wrappers round 0 [remove D]: scrollTo 0 at once, two frames later at -268,0, at rest -268,0
+DIFFERS uncontained rtl closed two wrappers round 0 [remove D] shown ABCEF #2: A 480 8 184 480 184 | direct: A 212 8 184 212 184
+same 209, differ 1
+
+2. By probes/recheck-2-cases.browser.test.ts.txt. An item is its name, its start and its width. "host tab" is the carousel's own tabindex, "stop" the items that are a
+tab stop, and "Tab" where three presses of Tab go from a button before the carousel.
+
+Error: PROBE chromium
+== open
+slot by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+direct item by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+slot by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > body
+direct item by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > body
+all by hidden:  | host tab 0 stop - Tab CAROUSEL > after > before || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+all by display: none:  | host tab null stop - Tab after > body > before || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+plain items: A16+186 B210+122 C340+56 D404+56 | host tab 0 stop ABCD Tab CAROUSEL > after > body
+own, passed, fallback: W16+186 A210+122 B340+56 F404+56 | host tab null stop W
+  fallback slot hidden: W16+186 A210+122 B340+56 | host tab null stop W
+  passed slot hidden: W16+186 F210+186 | host tab null stop W
+  fallback replaced: W16+186 A210+122 B340+56 G404+56 | host tab null stop W
+held: A16+186 B210+122 C340+56 D404+56 | host tab null stop A
+    held A16+182.5 B206.5+129 C343.5+52.5 D404+56 | host tab null stop B
+    hidden A16+186 C210+122 D340+56 | host tab null stop A
+    shown A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    released A16+185.5 B209.5+123 C340.5+55.5 D404+56 | host tab null stop B
+focus B, slot hidden: body A16+56 C80+186 D274+122 | host tab null stop A, then ArrowRight from A: C, Tab C > after > body
+springs after a hidden slot 2, after shown and hidden in one task 0
+hidden from the start: B16+186 C210+122 D340+56 | host tab null stop B
+  shown while not drawn: A16+186 B210+122 C340+56 D404+56 | host tab null stop A Tab A > after > body
+  slot removed: B16+186 C210+122 D340+56 | host tab null stop B
+== closed
+slot by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+direct item by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+slot by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > before
+direct item by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > body
+all by hidden:  | host tab 0 stop - Tab CAROUSEL > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+all by display: none:  | host tab null stop - Tab after > body > before || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > before
+plain items: A16+186 B210+122 C340+56 D404+56 | host tab 0 stop ABCD Tab CAROUSEL > after > body
+own, passed, fallback: W16+186 A210+122 B340+56 F404+56 | host tab null stop W
+  fallback slot hidden: W16+186 A210+122 B340+56 | host tab null stop W
+  passed slot hidden: W16+186 F210+186 | host tab null stop W
+  fallback replaced: W16+186 A210+122 B340+56 G404+56 | host tab null stop W
+held: A16+186 B210+122 C340+56 D404+56 | host tab null stop A
+    held A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    hidden A16+186 C210+122 D340+56 | host tab null stop A
+    shown A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    released A16+186 B210+122 C340+56 D404+56 | host tab null stop B
+focus B, slot hidden: body A16+56 C80+186 D274+122 | host tab null stop A, then ArrowRight from A: C, Tab C > after > body
+springs after a hidden slot 2, after shown and hidden in one task 0
+hidden from the start: B16+186 C210+122 D340+56 | host tab null stop B
+  shown while not drawn: A16+186 B210+122 C340+56 D404+56 | host tab null stop A Tab A > after > body
+  slot removed: B16+186 C210+122 D340+56 | host tab null stop B
+Error: PROBE firefox
+== open
+slot by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab CAROUSEL > A > after
+direct item by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab CAROUSEL > A > after
+slot by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > body
+direct item by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > after
+all by hidden:  | host tab 0 stop - Tab CAROUSEL > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab CAROUSEL > A > after
+all by display: none:  | host tab null stop - Tab after > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab CAROUSEL > A > after
+plain items: A16+186 B210+122 C340+56 D404+56 | host tab 0 stop ABCD Tab CAROUSEL > after > after
+own, passed, fallback: W16+186 A210+122 B340+56 F404+56 | host tab null stop W
+  fallback slot hidden: W16+186 A210+122 B340+56 | host tab null stop W
+  passed slot hidden: W16+186 F210+186 | host tab null stop W
+  fallback replaced: W16+186 A210+122 B340+56 G404+56 | host tab null stop W
+held: A16+186 B210+122 C340+56 D404+56 | host tab null stop A
+    held A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    hidden A16+186 C210+122 D340+56 | host tab null stop A
+    shown A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    released A16+186 B210+122 C340+56 D404+56 | host tab null stop B
+focus B, slot hidden: body A16+56 C80+186 D274+122 | host tab null stop A, then ArrowRight from A: C, Tab CAROUSEL > C > after
+springs after a hidden slot 2, after shown and hidden in one task 0
+hidden from the start: B16+186 C210+122 D340+56 | host tab null stop B
+  shown while not drawn: A16+186 B210+122 C340+56 D404+56 | host tab null stop A Tab CAROUSEL > A > after
+  slot removed: B16+186 C210+122 D340+56 | host tab null stop B
+== closed
+slot by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab CAROUSEL > A > after
+direct item by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab CAROUSEL > A > after
+slot by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > body
+direct item by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab CAROUSEL > after > after
+all by hidden:  | host tab 0 stop - Tab CAROUSEL > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab CAROUSEL > A > after
+all by display: none:  | host tab null stop - Tab after > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab CAROUSEL > A > after
+plain items: A16+186 B210+122 C340+56 D404+56 | host tab 0 stop ABCD Tab CAROUSEL > after > after
+own, passed, fallback: W16+186 A210+122 B340+56 F404+56 | host tab null stop W
+  fallback slot hidden: W16+186 A210+122 B340+56 | host tab null stop W
+  passed slot hidden: W16+186 F210+186 | host tab null stop W
+  fallback replaced: W16+186 A210+122 B340+56 G404+56 | host tab null stop W
+held: A16+186 B210+122 C340+56 D404+56 | host tab null stop A
+    held A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    hidden A16+186 C210+122 D340+56 | host tab null stop A
+    shown A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    released A16+186 B210+122 C340+56 D404+56 | host tab null stop B
+focus B, slot hidden: body A16+56 C80+186 D274+122 | host tab null stop A, then ArrowRight from A: C, Tab CAROUSEL > C > after
+springs after a hidden slot 2, after shown and hidden in one task 0
+hidden from the start: B16+186 C210+122 D340+56 | host tab null stop B
+  shown while not drawn: A16+186 B210+122 C340+56 D404+56 | host tab null stop A Tab CAROUSEL > A > after
+  slot removed: B16+186 C210+122 D340+56 | host tab null stop B
+Error: PROBE webkit
+== open
+slot by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+direct item by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+slot by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab after > body > before
+direct item by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab after > body > before
+all by hidden:  | host tab 0 stop - Tab CAROUSEL > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+all by display: none:  | host tab null stop - Tab after > body > before || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+plain items: A16+186 B210+122 C340+56 D404+56 | host tab 0 stop ABCD Tab CAROUSEL > after > body
+own, passed, fallback: W16+186 A210+122 B340+56 F404+56 | host tab null stop W
+  fallback slot hidden: W16+186 A210+122 B340+56 | host tab null stop W
+  passed slot hidden: W16+186 F210+186 | host tab null stop W
+  fallback replaced: W16+186 A210+122 B340+56 G404+56 | host tab null stop W
+held: A16+186 B210+122 C340+56 D404+56 | host tab null stop A
+    held A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    hidden A16+186.5 C209.5+122.5 D340+56 | host tab null stop A
+    shown A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    released A16+186 B210+122 C340+56 D404+56 | host tab null stop B
+focus B, slot hidden: body A16+56 C80+186 D274+122 | host tab null stop A, then ArrowRight from A: C, Tab C > after > body
+springs after a hidden slot 2, after shown and hidden in one task 0
+hidden from the start: B16+186 C210+122 D340+56 | host tab null stop B
+  shown while not drawn: A16+186 B210+122 C340+56 D404+56 | host tab null stop A Tab A > after > body
+  slot removed: B16+186 C210+122 D340+56 | host tab null stop B
+== closed
+slot by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+direct item by hidden: A16+186 B210+122 C340+56 | host tab null stop A | Tab A > after > body
+slot by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab after > body > before
+direct item by display: none: A210+122 B340+56 C404+56 | host tab null stop - | Tab after > body > before
+all by hidden:  | host tab 0 stop - Tab CAROUSEL > after > body || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+all by display: none:  | host tab null stop - Tab after > body > before || shown A16+186 B210+122 C340+56 | host tab null stop A Tab A > after > body
+plain items: A16+186 B210+122 C340+56 D404+56 | host tab 0 stop ABCD Tab CAROUSEL > after > body
+own, passed, fallback: W16+186 A210+122 B340+56 F404+56 | host tab null stop W
+  fallback slot hidden: W16+186 A210+122 B340+56 | host tab null stop W
+  passed slot hidden: W16+186 F210+186 | host tab null stop W
+  fallback replaced: W16+186 A210+122 B340+56 G404+56 | host tab null stop W
+held: A16+186 B210+122 C340+56 D404+56 | host tab null stop A
+    held A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    hidden A16+186.5 C209.5+122.5 D340+56 | host tab null stop A
+    shown A16+182 B206+130 C344+52 D404+56 | host tab null stop B
+    released A16+186 B210+122 C340+56 D404+56 | host tab null stop B
+focus B, slot hidden: body A16+56 C80+186 D274+122 | host tab null stop A, then ArrowRight from A: C, Tab C > after > body
+springs after a hidden slot 2, after shown and hidden in one task 0
+hidden from the start: B16+186 C210+122 D340+56 | host tab null stop B
+  shown while not drawn: A16+186 B210+122 C340+56 D404+56 | host tab null stop A Tab A > after > body
+  slot removed: B16+186 C210+122 D340+56 | host tab null stop B
+
+3. WebKit, by probes/recheck-2-webkit-scroll.browser.test.ts.txt: an item is added or removed while the scroller isn't at its start, and then
+scrollTo({ left: 0, top: 0, behavior: 'instant' }). "plain" is a <div> with overflow: auto and six boxes, "plain wrapped" the same around a <slot>. No component is in either.
+The case "by scrollBy 100" isn't one of these: it ends 100px on, as it should. Chromium has none of the others.
+
+Error: PROBE webkit
+ok    plain ltr, D removed: at 268, after the change 268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to 134: 134
+ok    plain rtl, D removed: at -268, after the change -268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134
+STUCK plain wrapped ltr, D removed: at 268, after the change 268 (max 572), scrolled to 0: at once 268, drawn 268, at rest 268, then to 134: 134
+STUCK plain wrapped rtl, D removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+ok    direct ltr, D removed: at 268, after the change 268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to 134: 134
+ok    direct rtl, D removed: at -268, after the change -268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134
+STUCK wrapped ltr, D removed: at 268, after the change 268 (max 572), scrolled to 0: at once 268, drawn 268, at rest 268, then to 134: 134
+STUCK wrapped rtl, D removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+STUCK wrapped rtl multi-browse, D removed: at -194, after the change -194 (max 776), scrolled to 0: at once -194, drawn -194, at rest -194, then to -134: -194
+ok    wrapped rtl full-screen, D removed: at 0, after the change 0 (max 0), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: 0
+STUCK wrapped rtl from -20, D removed: at -20, after the change -20 (max 572), scrolled to 0: at once -20, drawn -20, at rest -20, then to -10: -10
+STUCK wrapped rtl from -100, D removed: at -100, after the change -100 (max 572), scrolled to 0: at once -100, drawn -100, at rest -100, then to -50: -50
+STUCK wrapped rtl from -200, D removed: at -200, after the change -200 (max 572), scrolled to 0: at once -200, drawn -200, at rest -200, then to -100: -100
+STUCK wrapped rtl from -267, D removed: at -267, after the change -267 (max 572), scrolled to 0: at once -267, drawn -267, at rest -267, then to -133.5: -133
+STUCK wrapped rtl from -269, D removed: at -269, after the change -269 (max 572), scrolled to 0: at once -269, drawn -269, at rest -269, then to -134.5: -134
+STUCK wrapped rtl from -300, D removed: at -300, after the change -300 (max 572), scrolled to 0: at once -300, drawn -300, at rest -300, then to -150: -150
+STUCK wrapped rtl from -380, D removed: at -380, after the change -380 (max 572), scrolled to 0: at once -380, drawn -380, at rest -380, then to -190: -190
+STUCK wrapped rtl from -400, D removed: at -400, after the change -400 (max 572), scrolled to 0: at once -400, drawn -400, at rest -400, then to -200: -200
+STUCK wrapped rtl from -500, D removed: at -500, after the change -500 (max 572), scrolled to 0: at once -500, drawn -500, at rest -500, then to -250: -250
+ok    wrapped rtl, nothing changed: at -268, after the change -268 (max 764), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134
+STUCK wrapped rtl, A removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+STUCK wrapped rtl, B removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+STUCK wrapped rtl, C removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+STUCK wrapped rtl, E removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+STUCK wrapped rtl, F removed: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+ok    wrapped rtl, D hidden: at -268, after the change -268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134
+STUCK wrapped rtl, an item added: at -268, after the change -268 (max 956), scrolled to 0: at once -268, drawn -268, at rest -268, then to -134: -134
+ok    wrapped rtl, by scrollLeft = 0: at -268, after the change -268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134
+ok    wrapped rtl, by scrollTo without top: at -268, after the change -268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134
+ok    wrapped rtl, smooth: at -268, after the change -268 (max 572), scrolled to 0: at once -268, drawn -206, at rest 0, then to -134: -134
+STUCK wrapped rtl, by scrollBy 100: at -268, after the change -268 (max 572), scrolled to 0: at once -168, drawn -168, at rest -168, then to -134: -134
+ok    wrapped rtl, by scrollIntoView of A: at -268, after the change -268 (max 572), scrolled to 0: at once 0, drawn 0, at rest 0, then to -134: -134

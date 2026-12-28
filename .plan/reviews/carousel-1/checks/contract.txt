@@ -1,0 +1,34 @@
+Read 2026-12-28 at 2e3ce025a, by probes/contract.browser.test.ts.txt (P) and
+probes/contract-2.browser.test.ts.txt (Q). Boxes are [index, start, width] in the carousel's room.
+Where one line stands for the three engines, they agree to 0.1px.
+
+A pressed item that the page hides, and shows again before the release
+P1, the second item, by a pointer
+  chromium  before [0,0,186] [1,194,122] [2,324,56]
+            shown again, still held   [0,0,182.4] [1,194,186] [2,197.5,118.4] [3,324,56]
+            released                  [0,0,186] [1,194,186] [2,194,122] [3,324,56]; item 1 has no animation
+  firefox   shown again, still held   [0,0,183.4] [1,194,186] [2,196.6,119.4] [3,324,56]
+            released                  as Chromium
+  webkit    shown again, still held   [0,0,181.6] [1,194,186] [2,198.4,117.6] [3,324,56]
+            released                  as Chromium
+P1b, the same without a press, in the three engines
+            shown again               [0,0,186] [1,194,122] [2,324,56]
+Q2, the first item, by a pointer, in the three engines
+  30 frames after the release         [1,-56.9,70.4] [2,21.5,178.9] [3,208.4,114.7] [4,331.1,56]
+  after a change of the width to 420  [1,0,192] [2,200,124] [3,332,56]
+Q3, a button item and three plain items, by a pointer: the host's tabindex, in the three engines
+  while the button item is hidden "0"; after it is shown and released "0"
+Q1, the second item, by Space: the item is arranged again (hiding it ends the press), in the three engines
+
+Other cases, in the three engines
+P2  a scrolled carousel that is moved in the document in one task starts at its first item, and a later
+    addition starts from the drawn places
+P3  display: none and back, scrolled to 776: the same position and items, no motion
+P4  right to left, an item added in view: no old item off its place by more than 0.02px at 0ms
+P5  four arrow keys in uncontained and in full-screen: the focused item is wholly in view
+P6  the last item removed at the last stop: the others stay at 0ms, and the last item is large at the end
+Q4  a change of the width to 420 that keeps the numbers, 60ms into a motion: the motion goes on, and
+    the end is [4,0,324] [5,332,56]
+Q5  overscroll-behavior-inline: contain, and -block in full-screen; scrollbar-width: none;
+    scroll-snap-stop: always in hero, center-aligned-hero and full-screen
+Q6  End under reduced motion: at the last stop in the next frame

@@ -1,0 +1,129 @@
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame, resizeObserved } from '../browser.ts';
+import {
+  barOf,
+  createTab,
+  createTabs,
+  cutOf,
+  indicatorOf,
+  select,
+} from './tabs.fixtures.ts';
+
+const LABELS = Array.from({ length: 20 }, (_, index) => `Tab ${index}`);
+const drawn = async () => {
+  await nextFrame();
+  await resizeObserved();
+};
+const out = (name: string, value: unknown) => {
+  console.log(`PROBE ${server.browser} ${name} ${JSON.stringify(value)}`);
+};
+
+describe.each(['tabs', 'link-tabs'] as const)('ruling %s', (kind) => {
+  const bar = (options: object = {}) =>
+    createTabs({
+      kind,
+      labels: LABELS,
+      layout: 'scrollable',
+      width: 400,
+      selected: 0,
+      ...options,
+    });
+  const make = (selected: boolean) => {
+    const tab = createTab(kind, 'Added');
+    tab.toggleAttribute('selected', selected);
+    return tab;
+  };
+
+  // The existing row's steps, before and after a frame has drawn the bar.
+  for (const when of ['before', 'after'] as const) {
+    it(`row ${when}`, async () => {
+      const { tabs, items } = await bar();
+      if (when === 'after') {
+        await nextFrame();
+      }
+      const added = make(true);
+      added.hidden = true;
+      items[0]!.toggleAttribute('selected', false);
+      tabs.append(added);
+      added.hidden = false;
+      await drawn();
+      out(`${kind} 1 the row's steps ${when} the first draw`, {
+        at: Math.round(barOf(tabs).scrollLeft),
+        cut: cutOf(tabs, added),
+      });
+      expect(1).toBe(1);
+    });
+  }
+
+  // The new tab joins while the former is still selected, and the page
+  // deselects the former `frames` frames later.
+  for (const how of ['hidden', 'layout'] as const) {
+    for (const frames of [0, 1]) {
+      it(`split ${how} ${frames}`, async () => {
+        const parent = document.createElement('div');
+        parent.hidden = how === 'hidden';
+        document.body.append(parent);
+        const { tabs, items } = await bar({
+          parent,
+          layout: how === 'layout' ? undefined : 'scrollable',
+        });
+        await nextFrame();
+        const added = make(true);
+        tabs.append(added);
+        for (let turn = 0; turn < frames; turn += 1) await nextFrame();
+        items[0]!.toggleAttribute('selected', false);
+        await nextFrame();
+        parent.hidden = false;
+        tabs.setAttribute('layout', 'scrollable');
+        await drawn();
+        out(`${kind} 2 ${how}, appended, former deselected ${frames} frames later, then drawn`, {
+          at: Math.round(barOf(tabs).scrollLeft),
+          cut: cutOf(tabs, added),
+        });
+        expect(1).toBe(1);
+      });
+    }
+  }
+
+  // Property 1 while the former is still selected.
+  for (const when of ['before', 'after'] as const) {
+    it(`select first ${when}`, async () => {
+      const { tabs, items } = await bar();
+      if (when === 'after') {
+        await drawn();
+        await drawn();
+      }
+      items[15]!.toggleAttribute('selected', true);
+      items[0]!.toggleAttribute('selected', false);
+      await drawn();
+      out(`${kind} 3 the page selects tab 15 and then deselects tab 0, ${when} the first draw`, {
+        cut: cutOf(tabs, items[15]!),
+      });
+      expect(1).toBe(1);
+    });
+  }
+
+  // Where the indicator's motion starts, in fixed tabs: null is no motion.
+  for (const selected of [false, true]) {
+    it(`indicator ${selected}`, async () => {
+      const { tabs, items } = await createTabs({ kind, selected: 0, width: 600 });
+      await drawn();
+      items[0]!.toggleAttribute('selected', false);
+      const added = make(selected);
+      tabs.append(added);
+      await drawn();
+      const place = (item: HTMLElement) =>
+        Math.round(indicatorOf(item).getBoundingClientRect().left);
+      const places = { former: place(items[0]!), added: place(added), own: place(items[2]!) };
+      select([...items, added], items[2]!);
+      const [animation] = indicatorOf(items[2]!).getAnimations();
+      const frames = (animation?.effect as KeyframeEffect | undefined)?.getKeyframes();
+      out(`${kind} 4 former deselected, ${selected ? 'selected' : 'unselected'} tab appended, then tab 2 selected`, {
+        ...places,
+        from: frames ? frames[0]!.transform : null,
+      });
+      expect(1).toBe(1);
+    });
+  }
+});
