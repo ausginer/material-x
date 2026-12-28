@@ -9,7 +9,7 @@
   - **Under a `zoom`** (property 4), the padding is right in Firefox too, because a number has no unit to scale.
   - **A drawn FAB that gets `extended`** (property 3) starts from its square, because the number is 0 on a FAB without `extended`.
   - **A percentage in `--md-fab-container-width`** (property 5) draws as at `main`, because no length is registered.
-  - **When the `size` of an open FAB changes,** its inline padding has the new value at once, as property 1 allows.
+  - **When the `size`, the width or the icon's size of a drawn FAB changes,** open or closed, its inline padding has the new value at once, as property 1 allows.
   - **Earlier forms:** `3010b00bc` and `4818a2107` had two registered lengths. Firefox applied a `zoom` to them twice (reviewer-1).
 - **#1176, `b90f772ea`.**
   - **Focused:** the ripple's `::before` has the focused state's opacity while the native element matches `:focus-visible`. The color needs no rule, because each of the twelve sets gives the focused state layer the color of the pressed one, which the FAB draws already.
