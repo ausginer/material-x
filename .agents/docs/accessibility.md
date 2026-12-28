@@ -142,12 +142,15 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - The slotted headline names the dialog and keeps its heading role. An `aria-label` on the host names it instead.
 - Opening focuses a slotted element with `autofocus`, else the first slotted element that takes focus, else the dialog. Closing returns focus to the element that had it.
 - Escape requests the close. The host fires `cancel`, which the page can prevent, then `close`.
+- In forced colors, the basic dialog has an edge, which gives way to the browser's focus ring while the dialog has the keyboard's focus (`src/dialog/styles/main.styles.css`; `tests/dialog/dialog.spec.browser.test.ts`).
 
 ### Missing requirements
 
 - **A dialog without a headline needs an `aria-label`** on the host. `[Docs]`
 - **`aria-labelledby` and `aria-describedby` on the host don't reach the dialog** (`repo:RD-151` property 12). `[Docs]`
 - **The initial focus doesn't look inside a slotted element,** not for `autofocus` either. The page focuses a field of a slotted form itself, after `showModal()`. `[Docs]`
+- **A long text in which nothing takes focus needs `tabindex="0"`,** which the page sets. Tab doesn't stop at a scroller in Safari's engine, so the keyboard doesn't reach the text there without it. `[Docs]`
+- **A dialog that the page moves or removes while it is open closes, and focus may not return to the element that had it.** A page that needs the focus back calls `close()` first. A dialog that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does (`src/core/utils/useCloseOnRemoval.ts`). `[Docs]`
 - **The browser can close the dialog on an Escape whose `cancel` the page can't prevent.** `[Docs]`
 - Before Safari 27.3, Escape in an open menu or select closes the dialog around it too, and a click on the scrim doesn't close a dialog with `closedby="any"` ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
 - axe reports an alert dialog as unnamed, because it doesn't read the headline through the slot. Chromium's own tree has the name (`tests/axe.browser.test.ts`).
@@ -340,6 +343,8 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 - **The page announces a change of the results,** through a `role="status"` element. `[Docs]`
 - **An `aria-labelledby` on the view has to reference an element in the view.** The open view makes the page outside it inert, and Chromium names neither the field nor the dialog by an element there. `[Docs]`
+- **A long text in which nothing takes focus needs `tabindex="0"`,** which the page sets. Tab doesn't stop at a scroller in Safari's engine, so the keyboard doesn't reach the text there without it. `[Docs]`
+- **A search view that the page moves or removes while it is open closes, and focus may not return to the element that had it.** A page that needs the focus back calls `close()` first. A search view that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does (`src/core/utils/useCloseOnRemoval.ts`). `[Docs]`
 - Before Safari 27.3, a click outside doesn't close a docked view ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
 
 ## Select
@@ -363,7 +368,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 ### Fulfilled requirements
 
 - `mx-slider` renders a native `<input type="range">`, which is the focus target, the pointer target and the accessible node, so the slider role, the value, the bounds and the keyboard are the browser's (`src/slider/slider.tpl.html`, `src/slider/slider.ts`, [`repo:RD-55`](../../.plan/decisions/RD-55.md)). The slider is one tab stop.
-- The name comes from the first of these that is present: the host's `aria-labelledby`, the `label` slot, the host's `aria-label`, a `<label>`. An empty `aria-label` isn't a source. The host's `aria-describedby` describes the input (`src/slider/slider.ts`, `src/core/utils/useARIAReferences.ts`).
+- The name comes from the first of these that is present: the host's `aria-labelledby`, the `label` slot, the host's `aria-label`, a `<label>`. An empty `aria-label` isn't a source, and neither is a `label` slot with nothing to read, such as white space or an empty element. The host's `aria-describedby` describes the input (`src/slider/hooks/useSliderARIA.ts`, `src/core/utils/useARIAReferences.ts`).
 - The host's other `aria-*` attributes are mirrored to the input by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`: the native range reports its own value and bounds.
 - `valuetext` is the input's `aria-valuetext`, so a value with a unit is announced as the page writes it. A host's `aria-valuetext` comes first. The value indicator shows the same text and is `aria-hidden`, so the value isn't announced twice.
 - `error` gives the input its own `aria-invalid="true"`, and a host's `aria-invalid` comes first (`packages/core/src/traits/validatable.ts`).
@@ -373,9 +378,10 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 ### Missing requirements
 
-- **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and a `<label>` don't. `[Docs]`
+- **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and a `<label>` don't. A page doesn't use an `aria-label` with either: a no-break space in the `label` slot takes the `aria-label`'s name away. `[Docs]`
 - **In WebKit, the horizontal arrow keys don't mirror from right to left:** `ArrowRight` increases the value there. It is the native range's behavior. `[Docs]`
-- A `<label>` or a referenced element that the page adds after the slider names it once the slider takes focus. `[Docs]`
+- A `<label>` or a referenced element that the page adds after the slider names it once the slider takes focus. A change of the `label` slot's text in place between empty and not empty is read then too. `[Docs]`
+- Text in the `label` slot that isn't rendered, such as that of a `hidden` element, or that is hidden from assistive technology, such as that of an `mx-icon`, still counts as a label and gives no name, also beside a `<label>`. A page leaves the element out, or gives the icon a meaning by `role="img"` and `aria-label`. `[Docs]`
 - `error` draws nothing. The page shows the error itself. `[Docs]`
 - The slider's accessibility tree wasn't read in Safari, and the slider wasn't read with a screen reader.
 
@@ -445,7 +451,8 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 - `mx-text-field` renders a native `<input>` and `mx-multiline-text-field` a native `<textarea>`, so core text input semantics and IME behavior are provided by the browser (`src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
 - Focus delegation is enabled at shadow root creation, so pointer/focus interaction targets the internal editable field (`src/text-field/TextFieldCore.ts`).
-- `disabled`, `inputmode`, `readonly` and `type` are forwarded to the internal field, preserving core native field behavior for those attributes (`src/text-field/TextFieldCore.ts`, `src/text-field/text-field.ts`).
+- `disabled`, `enterkeyhint`, `inputmode`, `readonly` and `type` are forwarded to the internal field, preserving core native field behavior for those attributes (`src/text-field/TextFieldCore.ts`, `src/text-field/text-field.ts`). `enterkeyhint` changes what the Enter key of an on-screen keyboard shows, and not what Enter does.
+- In a form, `Enter` in `mx-text-field` clicks the first submit button, a native one, an `mx-button` or an `mx-icon-button`. When that button is disabled, nothing is submitted. In a form without a submit button, `Enter` submits the form only when the field is its one single-line text field. `preventDefault()` on the `keydown` or the `keypress` stops it. In `mx-multiline-text-field`, `Enter` adds a line (`packages/core/src/controllers/useImplicitSubmission.ts`, called from `src/text-field/text-field.ts`, [`repo:RD-251`](../../.plan/decisions/RD-251.md); `tests/text-field/text-field-enter.browser.test.ts`).
 - `error` gives the internal field `aria-invalid="true"` and `required` gives it `aria-required="true"`, set as the field's own values by `useValidatable`. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`. Chromium's accessibility tree reports the field as invalid and required (`packages/core/src/traits/validatable.ts`, called from `src/text-field/TextFieldCore.ts`; `tests/validatable.browser.test.ts`).
 - Host `aria-*` attributes are mirrored to the internal field via `useARIA`, so an `aria-label` on the host names a field that has nothing in its `label` slot. The label in the slot comes first (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
 - The `label` slot names the internal field while the host has no `aria-labelledby`, and names it again once the host loses that attribute (`src/text-field/TextFieldCore.ts`).
