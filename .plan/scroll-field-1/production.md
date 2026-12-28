@@ -2,7 +2,7 @@
 
 The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](scroll-field-plan.md) and [`repo:RD-225`](../decisions/RD-225.md), on `material-x/scroll-field-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), on #1180's branch, in #1205. The feature proof is owed, and the visual rows have no baselines yet.
+**Status: done, with the [site's part](#the-sites-part)** (`repo:RD-262`), in #1205. The [feature proof](../reviews/scroll-field-1/feature-proof-claude.md) at `d027aed9d` had four findings, and [their repairs](#the-repairs-after-the-feature-proof) are in. Its recheck is owed.
 
 ## What is built
 
@@ -29,7 +29,7 @@ The implementer's report on `mx-scroll-field` (#956), 2026-12-28, by the [plan](
 
 **Rows.** In Chromium: 176 rows of the field's behavior, 13 of its tokens, the suites that list elements, 24 of core's `useImplicitSubmission`, and the package's 610 Node rows. After the merge of `main` at `afc77c186`, the package's whole `browser` and `spec` projects had 3 failed rows and 11,107 passed: one of the sortable list's state layer and two of the navigation rail's FAB, none of them this unit's. Alone, the two files passed one of two runs. The other failed another row of the state layer, whose opacity was read on its way. After the repair below, the field's two files of behavior passed in Chromium, Firefox and WebKit. The package's whole projects weren't run again. Three rows on the Enter key's hint had failed in WebKit, because Playwright's WebKit on Linux has no `enterKeyHint`. They now read the attribute, and a row of its own reads the property where the engine has it. The visual rows weren't run in this pass. The visual rows have no baselines yet: the pull request's label `record-baselines` proposes them. I looked at an image of each.
 
-**Mutations.** Each one that the plan names, and four more, fails a row of the suite that holds its property ([output](checks/production-mutations.txt)).
+**Mutations.** Each one that the plan names, and four more, fails a row of the suite that holds its property ([output](checks/production-mutations.txt)). S14's, the rows drawn again around the value, was missing from that record and is in the one of [the repairs](#the-repairs-after-the-feature-proof).
 
 **Two notches 350 to 460ms apart** ([output](checks/production-second-notch.txt)): 96 runs in the three engines, and none loses a notch. In Chromium 2 of 8 runs at 350ms went 5 numbers, because the second notch came before the last step of the first and the two were rounded together. The others went 6, or 4 in WebKit.
 
@@ -71,6 +71,40 @@ The stop after a single notch didn't show in today's 110 runs of the code before
 **Flings of a finger in Firefox** ([output](checks/production-firefox-finger.txt)): one, two and three flings, and one on a busy page, end where the scrolling ends, with one `change` each and no jump back.
 
 **Size,** Brotli, by `just size` before the repair: 7,496 bytes for `scroll-field/scroll-field`, and 64,108 for `complete` with it. After it, `complete` is 64.12 kB. P1 had 6,478 and 60,326, on an older `main`. The growth of `complete` without the field wasn't read.
+
+## The repairs after the feature proof
+
+Written 2026-12-28, on the plan's [list](scroll-field-plan.md#the-implementers-list) and `repo:RD-225`'s fourth amendment. The branch has `main` at `d9f161b2d`. The ten files that conflicted are merged with #1180's earlier state, `4ee302904`, as the base, which leaves this unit's changes alone in `git diff origin/main`.
+
+**What the code does,** in `useScrolling.ts` unless a line names another file:
+
+- **The height of a row** is the computed height, rounded to the whole number that the sheet gives (`rows.ts`).
+- **A change of the CSS zoom** puts the number back in the middle at once. The field compares `currentCSSZoom` at a scroll event, at the end of the 200ms, at a key and at a press, when the observer calls, and then on each frame until the zoom stands still. The observer has `device-pixel-content-box` where the engine has it.
+- **A press inside the field** goes to the number of the element on which the button was released. The `click` alone doesn't tell it: when the rows move during a press, its target is the scroll container. A press where a high field draws no number, past the end of its list, now does nothing. It went to the last number before.
+- **A press outside the field** needs the side alone. The area now begins at the field's middle, and its pseudo-element is the half above. So `offsetY` is negative above, whatever a zoom or a `transform` makes of its size (`main.styles.css`). The template has no new element.
+- **A wheel that the page prevents** is forgotten, with what it had replaced. **After the 200ms** the field goes on from the scroll position, as the plan says.
+- **A disabled field:** the hook has `setDisabled`, which makes the scroll container `inert`, puts the number in the middle and starts the 200ms for the `change`.
+
+**A reading that the plan doesn't have: Firefox tells the page that a notch is prevented, and scrolls by it.** That is so when the notch before it still glides: the event is cancelable and its `defaultPrevented` is true, and a plain scroll container goes 252px for the two. Chromium's event isn't cancelable there. A first form of the repair forgot such a notch at once, and Firefox then stood still for 238ms in 4 of 4 runs, where the trial didn't. So a prevented notch that didn't interrupt the field's own way counts until the field has stood still, and then the scroll position tells.
+
+**The rows.** S23 to S25 are in `scroll-field-zoom.browser.test.ts`, S26 and S27 in `scroll-field-scrolling.browser.test.ts`, and S6, S8, S11 and S14 are stricter where they were. More than the plan asks for:
+
+- An event of the wheel that scrolls nothing and that nobody prevents changes nothing. Without this row, the rule on the scroll position had no witness, because a prevented wheel is forgotten before it.
+- S23's case at the end of the 200ms has a scroll that stopped between two numbers beside the key. After a key alone, the field is put back with and without the comparison.
+- A glide under a zoom of 2, by the events of a script. A suite's wheel has no glide in Chromium and Firefox, so S25 passes without the division by the zoom.
+- The reading above on Firefox, a press while the rows move, and the outermost number of a high field.
+
+**Mutations** ([output](checks/repairs-mutations.txt)): each one fails a row. S14's fails four rows. `offsetHeight` as the row's height shows in WebKit alone, the missing placing after a change of the zoom in Firefox alone, and the missing second selection in WebKit alone.
+
+**The probes again,** on the final build:
+
+- `probes/proof-repair.ts as-it-is` ([output](checks/repairs-proof-repair.txt)) gives the trial's results in the three engines. In Firefox, 60 series of 20 notches end at 89 or 90, none goes back, and the longest pause is 87ms. In Chromium, one series of four stops for 249ms. That is the open stop above, which the trial has in 11 of 120 series and the code before it in 13 of 120.
+- The review's `zoom.ts` ([output](checks/repairs-zoom.txt)): the number is within 1px of the middle and no event comes in every reading, at a CSS zoom and at the page's zoom, in the three engines.
+- The wheel ([output](checks/repairs-wheel.txt)) keeps S16's and S17's results. `way-back-control.ts` has 80 series of 20 notches and 200 single notches, and none goes back or stops for 100ms. `second-notch.ts` loses no notch in 96 runs. `step-in-own-way.ts` goes back in none of 40 series. After 8 notches 40ms apart, `going-on.ts` pauses for at most 40ms.
+- `firefox-finger.ts`: each fling ends with one `change` and no jump back.
+- In WebKit, Shift with the wheel scrolls a plain container down, so the field follows it there.
+
+**The suites,** in Chromium, Firefox and WebKit: the field's five files, and the suites that go over all elements, among them `axe`, `traits-baseline`, `forwarded-slots`, `reduced-motion`, `forced-colors` and `core/hidden`. The merge left two lines out of the baseline of the elements' shapes, one for the side sheet's trait and one for the field's, because each came on its own branch. They are in now. The site's `components`, `roadmap`, `spec-page` and `home` rows pass. Two needed this unit's text again: 31 components have a page, with the side sheet's, and the check of a tile's preview now passes over a press target whose pseudo-element paints nothing.
 
 ## The site's part
 
