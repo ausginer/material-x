@@ -1,0 +1,27 @@
+A fast swipe of the user's by 0.35 of a month, in Chromium by its protocol, 2026-12-28, from August 2025. 40 tries a line: the month where it ends, each in its place and named by the header. "OFF" would name one off its place, and there is none. "moves" is how many steps the finger makes, one a frame. Probe ../probes/repair-8/fling.browser.test.ts.txt.
+# d0b64e3ec's source
+  alone, 2 moves | ltr: August 2025 35, November 2025 2, October 2025 2, December 2025 1
+  alone, 4 moves | ltr: August 2025 40
+  wheel down after 1, 2 moves | ltr: August 2025 40
+  wheel down after 1, 4 moves | ltr: August 2025 40
+  wheel down after 5, 2 moves | ltr: August 2025 40
+  wheel down after 5, 4 moves | ltr: August 2025 40
+  alone, 2 moves | rtl: August 2025 40
+  alone, 4 moves | rtl: August 2025 40
+  wheel down after 1, 2 moves | rtl: August 2025 40
+  wheel down after 1, 4 moves | rtl: August 2025 40
+  wheel down after 5, 2 moves | rtl: August 2025 40
+  wheel down after 5, 4 moves | rtl: August 2025 40
+# with the form of ../probes/repair-7/form.patch.txt
+  alone, 2 moves | ltr: August 2025 40
+  alone, 4 moves | ltr: August 2025 40
+  wheel down after 1, 2 moves | ltr: August 2025 40
+  wheel down after 1, 4 moves | ltr: August 2025 40
+  wheel down after 5, 2 moves | ltr: August 2025 40
+  wheel down after 5, 4 moves | ltr: August 2025 40
+  alone, 2 moves | rtl: August 2025 40
+  alone, 4 moves | rtl: August 2025 40
+  wheel down after 1, 2 moves | rtl: August 2025 39, October 2025 1
+  wheel down after 1, 4 moves | rtl: August 2025 40
+  wheel down after 5, 2 moves | rtl: August 2025 40
+  wheel down after 5, 4 moves | rtl: August 2025 40
