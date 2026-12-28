@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). A new feature proof is owed.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). A [second repair](#the-month-in-a-calendar-of-a-new-size) followed. A new feature proof is owed.
 
 ## What there is
 
@@ -84,12 +84,12 @@ By the implementer, 2026-12-28, by the plan's [_The repair of unit 1_](date-pick
 | proof-6 | The snapshot has the error's class. Six lines changed, and no other | `traits-baseline` |
 | proof-7 | Each value that the unit draws has a literal with its provenance | _measurements_ in the spec rows |
 | proof-8 | The first day of the week is read from the page's tag, and no longer from the locale that `Intl` resolved it to | DP-11 |
-| proof-9 | Each new size of the calendar places the month in it at once | DP-37 |
+| proof-9 | The month that the scroll goes to is shown at once. The [second repair](#the-month-in-a-calendar-of-a-new-size) has the whole rule | DP-37 |
 | Focus ring | The edge in forced colors is drawn only without the ring | DP-60, at 320 by 180 |
 
 **What the plan didn't state:**
 
-- **Each new size places the month, and not only one that ends a scroll.** The plan asks for the month that the scroll goes to. With that alone, Firefox showed another month and named it in the header when the window's height and width changed in two steps: a month earlier or later, or, on its side with the width first, September 2034 in place of September 2025. The first step ends the scroll, and at the second, Firefox leaves the scroll position in the old width's pixels or snaps to a neighbor. A row with two steps holds it ([readings](checks/repair-1-two-step-turn.txt)). A window that changes during a swipe goes back to the month that the header names.
+- **A size that changes with no scroll running** can also need the month placed. The [second repair](#the-month-in-a-calendar-of-a-new-size) has the rule.
 - **A window change that leaves the calendar's size alone** lets the scroll run on, to its right month.
 - **The first day of the week also follows the region of a tag** whose region `Intl` drops when it resolves the locale.
 
@@ -99,14 +99,45 @@ By the implementer, 2026-12-28, by the plan's [_The repair of unit 1_](date-pick
 
 **Size,** Brotli: `date-picker/modal-date-picker` is 20,119 B, and it was 20,005 B. `complete` is 66,436 B, with what came in with `main`.
 
-**The images** change, all but `low-input-stacked`. #1190 wasn't on `main` when the repair was pushed, so a disabled month button still has its gray circle in them.
+**The images** changed, all but `low-input-stacked`.
+
+## The month in a calendar of a new size
+
+By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#the-month-in-a-calendar-of-a-new-size), with #1190 merged.
+
+**The first repair placed the month at every new size of the calendar, and that had two faults.** `docs-smoke` found that a closed picker threw an uncaught `TypeError` each time it joined a page, in all six stories. The rows passed in spite of it, and `docs-smoke` hadn't run here. The architect found that a new height alone took the user's swipe back.
+
+**What `useScrollPool` does now,** by `RD-218` property 17:
+
+- **A new width** places the month always, also during a swipe. Without it, Firefox can show another month when the window's height and width change in two steps ([readings](checks/repair-1-two-step-turn.txt)).
+- **A new height alone** places it only while a scroll of a button or a key runs.
+- **A calendar that isn't drawn** places nothing, and nothing reads the state of an opening.
+
+**The rows:** DP-37 has the swipe, in Chromium alone, because it needs touch. DP-61 is new: a closed picker that joins the page twice, with its own listener for the window's `error`, and a turn in the years, in the input view and while the dialog is closed.
+
+**The witnesses** ([readings](checks/repair-2-mutations.txt)): five changes, each made alone in the three engines and restored. Each fails a row:
+
+| Change | Fails in |
+| --- | --- |
+| No month placed at any new size | The three engines |
+| The month placed at every new size | Chromium, the swipe |
+| A new width places it only while a scroll of a button runs | Chromium, the swipe, and Firefox, the turn in two steps |
+| A new height places nothing during a scroll of a button | Firefox, the turns upright |
+| The month placed in a calendar that isn't drawn | The three engines, DP-61 |
+
+DP-61's rows of a turn while the calendar isn't drawn fail under none of them, because each return to the calendar and each opening places the month itself.
+
+**The runs,** with `main` merged at `282a3b3f0`: the picker's five files and `traits-baseline` pass in Chromium (209 rows), Firefox (205, 4 skipped) and WebKit (202, 7 skipped). In Chromium, the package's shared suites that take the picker, and the buttons' own, pass (2,621). `docs-build` passes, and `docs-smoke` passes all 427 pages. The whole suite of material-x and the site's rows didn't run again.
+
+**Size,** Brotli: `date-picker/modal-date-picker` is 20,176 B, and it was 20,119 B. `complete` is 66,382 B, with what came in with `main`.
+
+**The images** are recorded again on this head, with #1190's repair of the disabled icon button.
 
 ## Not checked
 
 - A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
-- `docs-build` and `docs-smoke`.
 - The package's rows in Firefox and WebKit, other than the picker's own and `traits-baseline`.
 
 ## A finding to file
 
-**`mx-icon-button` with `color="standard"` draws a gray container when it is disabled.** Material's token set `md.comp.icon-button.standard` has a disabled icon color and opacity, and no container. It shows on the buttons for the previous and the next month at the ends of the bounds. This unit doesn't change it.
+**`mx-icon-button` with `color="standard"` draws a gray container when it is disabled.** Material's token set `md.comp.icon-button.standard` has a disabled icon color and opacity, and no container. It shows on the buttons for the previous and the next month at the ends of the bounds. This unit doesn't change it. **#1190 repaired it,** and it is merged.
