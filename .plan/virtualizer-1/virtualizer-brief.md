@@ -14,6 +14,8 @@ A virtualizer keeps in the DOM only the rows of a long list that are in view, an
   3. **The React adapter.** It is optional, because the project itself uses little React and many of its users do.
 - **The tree adapter fits two virtualizers,** this one and `react-window`. The purpose is to put the owner's library [`react-vtree`](https://github.com/Lodin/react-vtree) on the new tree while it stays a plugin for `react-window`.
 - **`react-vtree` and React are wanted and not required.** Neither holds back the virtualizer, and neither shapes it at the cost of a page without React.
+- **One package with three entries,** one for each layer (Q1).
+- **Tables that scroll on both axes are in scope from the start** (Q2).
 - **The references** are `react-window`, `@lit-labs/virtualizer` and Vaadin's virtual list.
 
 **What it doesn't wait for, and what doesn't wait for it:** the date pickers and the scroll field go on with the code that they have ([below](#the-pickers-and-the-scroll-field)). Dragging in virtualized lists is `@ydinjs/drag`'s own extension, planned for after its 1.0.0 with the working name `yvirt` ([plan, §5](../../packages/drag/.plan/performance-plan.md#5-post-100-virtualized-lists)). It needs this package and isn't a part of it.
@@ -65,6 +67,18 @@ Each property has the reason that makes it expensive to add later.
 11. **Right-to-left and page zoom are in the first version,** with fractional sizes. Horizontal lists too: both of the date picker's faults were in a horizontal one.
 12. **The cost of a scroll frame doesn't grow with the number of rows,** and no layout is read in a frame that needs none. The design gives the numbers after it has measured the references.
 
+### What a table adds
+
+A table that scrolls on both axes has rows and columns that are virtualized at the same time. Properties 1 to 12 hold for each axis, and a list is the case with one. So the design doesn't tie the core to one axis, and a page with a list doesn't pay for the second one.
+
+1. **A cell is known by the key of its row and the key of its column.** Columns are moved, hidden and resized as rows are.
+2. **The view is held on both axes at once.** A column that is added before the view moves nothing that the user reads.
+3. **Rows and columns at the edges can stay in view:** a header, a footer, and the first or the last columns. They are in the DOM at every scroll position, and they stay aligned with the cells that scroll.
+4. **A scroll sideways doesn't move the rows.** This is the hard one. The height of a row is that of its highest cell, and that cell may not be in the DOM. `react-window`'s own table, `Grid`, avoids the question: the sizes of its cells must be known before they are drawn. Known and given heights are owed. Whether a table can have measured ones is a question for the design (probe 6).
+5. **Each cell can say its place** (`aria-rowindex`, `aria-colindex`), and the table its size (`aria-rowcount`, `aria-colcount`).
+
+**Proposed by the architect, and not asked yet:** a cell that spans several rows or columns isn't in the first version.
+
 ## What the tree adapter must do
 
 `react-vtree` 3.0.0 walks the tree with the page's generator, keeps the ids of the visible nodes in one array, and gives `react-window` the array's length, a key and a height for an index. It finds a node's index with `indexOf` over the whole array.
@@ -94,10 +108,10 @@ material-x has two small virtualizers of its own: `useScrollPool` for the date p
 
 ### For the owner
 
-- **Q1: one package, or one for each layer?**
+- **Q1: one package, or one for each layer? Answered on 2026-12-28: (a).** The owner doesn't want more packages than are needed, and what `react-vtree` installs doesn't shape this one.
   - **(a) One package with an entry for each layer. Recommended.** The tree without the virtualizer is one import, and an unused entry costs a page nothing. The layers are released together.
   - (b) A package for each. `react-vtree` would then install the tree alone, and each change across layers is several releases.
-- **Q2: is a table that scrolls on both axes in scope?**
+- **Q2: is a table that scrolls on both axes in scope? Answered on 2026-12-28: (b).** [_What a table adds_](#what-a-table-adds) has what follows from it.
   - **(a) Not in the first version, and the design says how it would be added. Recommended.** Rows in both axes make measuring, holding the view and the DOM's order much harder.
   - (b) From the start.
 - **Q3: which name?** Open. `yvirt` is drag's.
@@ -106,26 +120,29 @@ material-x has two small virtualizers of its own: `useScrollPool` for the date p
 
 Each has one question, in the three engines. The first two can change the design.
 
-1. **Can a script correct the scroll position while a scroll runs,** by a finger, by its momentum after the finger has left, by a wheel and by the scrollbar, without ending or bending it? It needs a real iPhone too. If the answer is no in one engine, the correction has to wait or to go into the rows' places.
+1. **Can a script correct the scroll position while a scroll runs,** by a finger, by its momentum after the finger has left, by a wheel and by the scrollbar, without ending or bending it? It needs a real iPhone too, and the owner has one. If the answer is no in one engine, the correction has to wait or to go into the rows' places.
 2. **How does a list go on past the greatest box:** by moving the laid out part at rest, as the scroll field does, or by a scale? What does the scrollbar do then?
 3. **Does CSS scroll anchoring help or interfere,** and which engines have it?
 4. **Does a row keep its focus, its selection and a running input method** when rows around it are added, removed and reordered?
 5. **What do the references cost,** in bytes, and in time for a frame with 100,000 rows?
+6. **How high is a table's row whose highest cell isn't in the DOM?** The probe compares a height that only grows as cells are seen with a row that measures all its cells once.
 
 ## How the design is judged
 
-A [prototype](../../.agents/docs/agent-workflow.md#architecture-prototypes), which an implementer builds, with these pages. The first three judge the virtualizer, and only they are needed to go on with it:
+A [prototype](../../.agents/docs/agent-workflow.md#architecture-prototypes), which an implementer builds, with these pages. The first four judge the virtualizer, and only they are needed to go on with it:
 
 1. **A list of 100,000 rows of unknown height,** in plain custom elements without React. Rows are added above the view while the user scrolls, and the row that they read stays.
 2. **A list in the page's own scroll,** with content above it that changes its height.
 3. **A million rows,** to the last one, in the three engines.
-4. **A tree of files** on the tree adapter, with a branch of many files that opens above the view.
-5. **`react-vtree`'s own stories,** with its tree replaced by the tree adapter and `react-window` unchanged.
-6. **A file dragged into a folder** that is reached only by scrolling. It shows that property 6 is enough for `yvirt`, and builds nothing for `@ydinjs/drag`. Vaadin's list has a warning for native dragging: with a very high container, Chromium crashes and Safari becomes slow while it makes the drag image, so the list hides its rows then.
+4. **A table of 100,000 rows and 1,000 columns,** with a header row and a first column that stay in view, in both directions of the text.
+5. **A tree of files** on the tree adapter, with a branch of many files that opens above the view.
+6. **`react-vtree`'s own stories,** with its tree replaced by the tree adapter and `react-window` unchanged.
+7. **A file dragged into a folder** that is reached only by scrolling. It shows that property 6 is enough for `yvirt`, and builds nothing for `@ydinjs/drag`. Vaadin's list has a warning for native dragging: with a very high container, Chromium crashes and Safari becomes slow while it makes the drag image, so the list hides its rows then.
 
 ## Next
 
-1. The owner answers Q1 and Q2. Q3 can wait until the package's directory is made.
-2. The architect runs probes 1 and 2, and then writes the design of the virtualizer alone.
-3. An implementer builds pages 1 to 3 of the prototype, and the owner tries them.
-4. The tree adapter's design follows, with pages 4 and 5, and then the React adapter.
+1. The architect runs probes 1, 2 and 6, probe 1 on the owner's iPhone too, and then writes the design of the virtualizer alone, for lists and tables.
+2. An implementer builds pages 1 to 4 of the prototype, the lists before the table, and the owner tries them.
+3. The tree adapter's design follows, with pages 5 and 6, and then the React adapter.
+
+Q3, the name, can wait until the package's directory is made.
