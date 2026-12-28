@@ -33,6 +33,22 @@ On the coordinator's task, by `repo:RD-265`: Firefox applies a `zoom` twice to a
 
 The four are numbers of pixels now, and the item's sheet multiplies them by `1px`, which is the decision's third property. `RD-222`'s contract doesn't change. Six rows in `carousel-rearrangement.browser.test.ts` read it, two at each zoom, and all six fail in Firefox without it. They have no number in the plan's table.
 
+## The label of a disabled item in forced colors
+
+On recheck-1 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude.md), by `repo:RD-123` property 5. The item's sheet gave `GrayText` to the edge alone. It now gives the same color to the text of the visible box, one declaration, and the label and the visual inherit it.
+
+- **Four rows in `carousel.spec.browser.test.ts`** read the painted pixels of the label, in a button item and in a link item, disabled before and after it is drawn. They read no computed color, because Chromium's was right while it kept the old text. They have no number in the plan's table.
+- **Three mutations** ([output](checks/production-witnesses.txt), `GrayText-a` to `c`), in both engines:
+
+  | The forced color is | Rows that fail in Chromium | In Firefox |
+  | --- | --- | --- |
+  | on the edge alone, as before | the button item disabled later, and both of the link item | all four |
+  | on the text of a button item alone | both of the link item | both of the link item |
+  | on the text of a link item alone | the button item disabled later | both of the button item |
+
+- **The images,** taken here before and after the repair: `carousel-forced-colors` differs, and the other 12 are the same files. In the new one the label and the edge of the disabled item are `GrayText`, and the focused item and the third are as before. CI records the baseline.
+- **One case stays: a link item in Chromium whose label the page colors itself** is drawn in `CanvasText` when it is disabled. Chromium replaces the page's color with one of its own there, and not with the box's. `mx-link-button` does the same, read beside it, and Firefox draws both in `GrayText`. Only an `!important` color on the page's element could change it, which the owner's answer to `repo:RD-127` Q1 rules out for a selected part. So I left it, and no row reads it.
+
 ## Rows and witnesses
 
 **Every mutation that the plan names for C1 to C35 fails its row:** [output](checks/production-witnesses.txt), and for C1 to C25 and C31 to C35 the [script](probes/witnesses.mjs). C4's and C15a's run in Firefox, and C30's and C31a's in WebKit. C32's to C35's ran in the three engines on `53a888569`, and so did `tests/carousel/` without a mutation. After the repair for a `zoom`, C15, C18 and C31 ran again, because it changes the sheet and the keyframes that they mutate, and C15a's edit follows the new sheet. The other mutations of C1 to C31 weren't run again.
@@ -83,7 +99,12 @@ _Now_ was read after the repairs, and Size Limit prints it to 10 bytes. I didn't
 
 ## Checks
 
-After the repairs of 2026-12-28, with `main` merged:
+After the repair in forced colors, with `main` at `4a8230012` merged:
+
+- **`tests/carousel/`, `tests/forced-colors/`** and the suites of the private properties, of parents and children and of roving focus pass in Chromium (623 rows), Firefox (603, 20 skipped) and WebKit (383, 240 skipped, among them every row in forced colors).
+- Format, lint and typecheck of material-x, and the scan for legacy patterns, which finds nothing.
+
+After the repairs of 2026-12-28 before it, with `main` merged:
 
 - **`tests/carousel/`** passes in Chromium (226 rows), Firefox (206, 20 skipped) and WebKit (205, 21 skipped), on `1078780a1`.
 - **One Firefox row failed once** and I don't know why: _the focus indicator should be drawn whole beside the first item_ found the item at 13px and not 16, after 4 seconds, with a load of about 45 and a second Vitest run of mine beside it. The next run of all the files passed, and so did four of that file alone, at the same load.

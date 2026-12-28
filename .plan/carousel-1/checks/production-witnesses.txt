@@ -577,3 +577,47 @@ C31a webkit: the keyframes of the placed box have the numbers of the motion
     @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
   - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
     @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+
+GrayText-a to c, 2026-12-28: node .plan/carousel-1/probes/witnesses.mjs GrayText chromium, then firefox,
+on the merge 8fa97cda5 with the repair. Playwright doesn't emulate forced colors in WebKit.
+
+GrayText-a chromium: the forced color of a disabled item is on its edge alone
+  3 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+GrayText-b chromium: only a button item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+GrayText-c chromium: only a link item has the forced color on its text
+  1 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+GrayText-a firefox: the forced color of a disabled item is on its edge alone
+  4 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+GrayText-b firefox: only a button item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440171093:239:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440171093:239:6
+GrayText-c firefox: only a link item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440183863:239:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440183863:239:6

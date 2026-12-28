@@ -1,6 +1,7 @@
 /**
- * The witnesses of rows C1 to C25 and C31 to C35 of the carousel's plan: each mutation of the
- * production source, applied alone, and the rows that then fail.
+ * The witnesses of rows C1 to C25 and C31 to C35 of the carousel's plan, and of
+ * its rows without a number: each mutation of the production source, applied
+ * alone, and the rows that then fail.
  *
  * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…] [<engine>]
  *
@@ -546,6 +547,36 @@ const MUTATIONS = [
     'the scroll to a focused item is smooth under reduced motion',
     FOCUS,
     [[FOCUSING, "REDUCED_MOTION.matches ? 'instant' : 'smooth'", "'smooth'"]],
+  ],
+  [
+    'GrayText-a',
+    'the forced color of a disabled item is on its edge alone',
+    SPEC,
+    [[ITEM_CSS, '    color: GrayText;\n', '']],
+  ],
+  [
+    'GrayText-b',
+    'only a button item has the forced color on its text',
+    SPEC,
+    [
+      [
+        ITEM_CSS,
+        '    border-color: GrayText;\n    color: GrayText;\n    opacity: 1;\n  }',
+        '    border-color: GrayText;\n    opacity: 1;\n  }\n\n  :host(:state(disabled)) button.host {\n    color: GrayText;\n  }',
+      ],
+    ],
+  ],
+  [
+    'GrayText-c',
+    'only a link item has the forced color on its text',
+    SPEC,
+    [
+      [
+        ITEM_CSS,
+        '    border-color: GrayText;\n    color: GrayText;\n    opacity: 1;\n  }',
+        '    border-color: GrayText;\n    opacity: 1;\n  }\n\n  :host(:state(disabled)) a.host {\n    color: GrayText;\n  }',
+      ],
+    ],
   ],
 ];
 
