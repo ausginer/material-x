@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #937, by the steps of the [plan](side-sheets-plan.md#work), under [`repo:RD-221`](../decisions/RD-221.md). The pull request is #1164.
 
-**Status: implemented.** The plan's stopping boundary wasn't reached: no decision changed, and no size limit is passed.
+**Status: implemented, and the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md)'s eight findings are [repaired](#the-repair-of-the-feature-proofs-findings).** A recheck in the three engines follows. No size limit is passed. [Two cases](#for-the-architect) of focus in a frame are outside property 7's text, and the architect has them. The sections before the repair are of the head that the proof read.
 
 ## What there is
 
@@ -77,3 +77,82 @@ V1 to V5 were looked at as screenshots of a scratch copy, and the stories in Sto
 - Firefox and WebKit, but for the two files above. S10 reads the accessibility tree in Chromium alone. The plan asks the feature proof for the three engines.
 - A screen reader, a touch device and real Safari.
 - `docs-build` and `docs-smoke`, which `verify` runs. The visual rows run on GitHub's runner only.
+
+## The repair of the feature proof's findings
+
+By the implementer, 2026-12-28, by the plan's [answers](side-sheets-plan.md#answers-to-the-feature-proof), on `main` at `24ce67d9d` merged into the branch.
+
+| Finding | Repair | Rows |
+| --- | --- | --- |
+| `reviewer-1`, `reviewer-2` | At a change, the hook reads the element that has focus through the open shadow trees, from the sheet's own tree outwards, and focuses it again. The sheet's scroller has `tabindex="-1"` for that call alone. The hook tells the element whether focus stayed | S22, in `side-sheet-change.browser.test.ts` |
+| `reviewer-3` | The documentation page and the JSDoc say that a change to the modal sheet covers what is open over the sheet, and the page has the code that waits for the dialog | S23, in the same file |
+| `reviewer-4` | Focus outside the sheet goes back to its element after a change to the standard sheet | the same file, for a dialog of the page and a slotted one |
+| `reviewer-5` | The space between the buttons is compared to two decimals | `side-sheet.spec.browser.test.ts` |
+| `reviewer-6` | The row polls for the event, and then waits two frames for a second one | `useDialogLayer.browser.test.ts` |
+| `reviewer-7` | In forced colors, the docked modal sheet's box is 8px wider and ends 8px beyond the window's edge, with 8px of padding there | S12 in forced colors, LTR and RTL |
+| `reviewer-8` | S8's row closes the changed sheet by Escape and by the scrim, each in a case of its own. m14's reason is below | `side-sheet.browser.test.ts` |
+
+**No image changes.** V1 to V5, drawn here with the styles from before and after the repair, are the same files byte for byte. The images of #1165 stand.
+
+### What the engines do
+
+- **Chromium's `show()` clears the document's focus** when the dialog is inert, whatever has it ([probe](probes/focus-step.ts), [output](checks/focus-step.txt)). That is the cause of `reviewer-4`. It is also why m14 survives in Chromium: the opener has already lost the focus there, so the hook's `dialog.focus()` and `dialog.blur()` have nothing to do. Firefox and WebKit need them.
+- **Firefox takes the focus from a frame's field when the native close returns focus while the frame is drawn** ([probe](probes/frame-focus.ts), [output](checks/frame-focus.txt)). The sheet stays drawn at the close, for its motion. The plan's probe has a dialog that isn't drawn when it is closed, so it doesn't show this. When a frame has the focus, the dialog now has `display: none` during the native close. It has it only then, because the page's own animations in the sheet would start again.
+
+### Size
+
+Brotli bytes, on the merged tree:
+
+| Row                          | before the repair |      after it |
+| ---------------------------- | ----------------: | ------------: |
+| `side-sheet/side-sheet`      |              4459 | 4685, of 5120 |
+| `bottom-sheet/bottom-sheet`  |              6502 |          6677 |
+| `dialog/dialog`              |              3893 |          3893 |
+| `complete`                   |             61018 |         61061 |
+| `complete` without the sheet |             60106 |         60157 |
+
+**A page that loads only the bottom sheet now carries 335 B** that it doesn't use: 160 B from before and 175 B from the repair.
+
+### Witnesses
+
+Each change was made alone and restored.
+
+| Change | Rows that fail |
+| --- | --- |
+| focus put back on the slotted element that has the tree | Chromium: S22's rows on `mx-text-field`, the chip, both elements with two fields and the scroller, in both directions, on the dialog in one, and S23's on the caret, 12 |
+| focus in the sheet told by `:focus-within` alone | Chromium: S22's frame row, to the modal sheet. To the standard one, focus outside the sheet is put back too, so the row passes |
+| the active element searched from the document inwards | Chromium: S22's row in a closed tree, both directions |
+| the scroller focused as it is | Firefox: S22's scroller row, both directions |
+| a frame focused again though it still has the focus | Chromium: S22's frame row, to the modal sheet |
+| the dialog drawn during the native close | Firefox: S22's frame row, to the modal sheet |
+| focus outside the sheet not put back | Chromium: `reviewer-4`'s row for a dialog of the page |
+| no return to the opener when the element takes no focus | Chromium: S22's row on a closed tree of a slotted element, to the standard sheet |
+| the element asks `:focus-within`, and not the hook | Chromium: S22's frame row, to the modal sheet |
+| no wider box in forced colors | Chromium: S12's rows in forced colors, 2, on the drawn color |
+| the buttons one pixel further apart | Firefox: the rows of `reviewer-5`, 4 |
+| `closedby="none"` kept at the change to the modal sheet | Chromium: S8's Escape and scrim cases |
+| `focus()` and `blur()` of the dialog left out (m14) | **none in Chromium,** for the reason above |
+
+### What ran after the repair
+
+| Rows | Engine | Result |
+| --- | --- | --- |
+| `tests/side-sheet`, `tests/bottom-sheet`, `tests/dialog`, `tests/core/utils`, `tests/forced-colors` and the suites that list elements | Chromium and Node | 2153 pass, 1 skipped |
+| `tests/side-sheet`'s behavior files and `useDialogLayer`'s | Firefox | 191 pass, 6 skipped |
+| the spec file | Firefox | 79 pass |
+| `tests/side-sheet`'s behavior files and `useDialogLayer`'s | WebKit | 179 pass, 16 skipped, and 2 failed in a row's own setup, which was then repaired |
+| `side-sheet-change.browser.test.ts` again | WebKit | 22 pass, 2 skipped |
+| the site's rows on components, and on the roadmap | the site's own | 227 and 40 pass |
+
+The Firefox and WebKit runs read the change's focus, whose code depends on the engine. Format, lint and typecheck pass. The legacy scan has the one finding from before.
+
+**The site's roadmap fixture** has the FAB menu where it had the date pickers. The components without an element are now the FAB menu, the date and time pickers and the carousel, and the fixture already uses the last two. So #1178 takes this unit's side of the fixture and its row, and #1157, which gives the FAB menu its element, has to change them again.
+
+### For the architect
+
+Two cases of a frame in the sheet differ from property 7's first limit. The repair covers neither, and the documentation page names the first.
+
+- **Chromium, when the page's script focused the frame:** after `frame.focus()` and a click in its field, a change to the modal sheet takes the focus from the field too. The frame keeps it. The limit says that the field keeps it at a change to the modal sheet. I read this in the element, with a temporary row in the three engines: Firefox and WebKit keep the field. I found no repair, because the sheet can't see the field.
+- **A frame that a page component forwards from outside its closed shadow tree into the sheet:** the sheet doesn't recognize that focus as its own, and a change to the modal sheet moves it to the first control. `assignedSlot` is `null` for a slot in a closed tree, and `:focus-within` doesn't match for a frame. A temporary row read it in Chromium, and with an open tree the field keeps its focus and caret there.
+
+The hook also calls `focus()` on the opener when the focused element takes no focus. Chromium leaves nothing focused there, and property 7 asks for the element to which a close would return focus. Its exception to `RD-125` names only the focused element's `focus()`.
