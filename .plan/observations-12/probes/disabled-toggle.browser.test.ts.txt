@@ -1,0 +1,29 @@
+/* The architect's probe for #1188, 2026-12-28. It ran in packages/material-x/tests/ at cf722139f, with
+ *   MX_TEST_ENGINES=chromium,firefox,webkit vitest run -c vitest.config.ts --silent=false --reporter=verbose --project 'browser*' */
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+/* The container, the label and the icon of each disabled toggle button, unchecked and checked. */
+it('disabled toggle buttons', async () => {
+  const probe = document.createElement('div'); document.body.append(probe);
+  for (const tag of ['mx-switch-button', 'mx-switch-icon-button']) for (const color of ['', 'tonal', 'elevated', 'outlined', 'standard']) {
+    if (color === 'standard' && tag === 'mx-switch-button') continue;
+    for (const how of ['disabled', 'group with the color']) for (const checked of [false, true]) {
+      const b = document.createElement(tag);
+      b.toggleAttribute('checked', checked);
+      let parent: HTMLElement = document.body;
+      if (how === 'disabled') { b.setAttribute('disabled', ''); if (color) b.setAttribute('color', color); }
+      else { parent = document.createElement('mx-button-group'); parent.setAttribute('disabled', ''); if (color) parent.setAttribute('color', color); document.body.append(parent); }
+      b.innerHTML = tag === 'mx-switch-button' ? '<mx-icon slot="icon">add</mx-icon>Label' : '<mx-icon>add</mx-icon>';
+      parent.append(b); await nextFrame(); await nextFrame();
+      const h = b.shadowRoot!.querySelector('.host')!; for (const a of h.getAnimations()) a.finish();
+      const s = getComputedStyle(h);
+      console.log('PROBE ' + [server.browser, tag, color || 'filled (default)', how, checked ? 'checked' : 'unchecked'].join(' | ') + ' container ' + s.backgroundColor + (tag === 'mx-switch-button' ? ' label ' + s.color : '') + ' icon ' + getComputedStyle(b.querySelector('mx-icon')!).color);
+    }
+  }
+}, 60000);

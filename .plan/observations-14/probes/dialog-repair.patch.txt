@@ -1,0 +1,33 @@
+diff --git a/packages/material-x/src/dialog/dialog.tpl.html b/packages/material-x/src/dialog/dialog.tpl.html
+index fd68912..b7064f9 100644
+--- a/packages/material-x/src/dialog/dialog.tpl.html
++++ b/packages/material-x/src/dialog/dialog.tpl.html
+@@ -2,6 +2,6 @@
+   <slot class="close" name="close"></slot>
+   <slot class="icon" name="icon"></slot>
+   <slot class="headline" id="headline" name="headline"></slot>
+-  <slot class="content" id="content"></slot>
++  <div class="content" id="content"><slot></slot></div>
+   <slot class="actions" name="actions"></slot>
+ </dialog>
+diff --git a/packages/material-x/src/dialog/styles/main.styles.css b/packages/material-x/src/dialog/styles/main.styles.css
+index ade22f3..a69d6df 100644
+--- a/packages/material-x/src/dialog/styles/main.styles.css
++++ b/packages/material-x/src/dialog/styles/main.styles.css
+@@ -250,15 +250,11 @@
+  * container keeps an edge, and the full-screen header one while the content
+  * is scrolled under it. */
+ @media (forced-colors: active) {
+-  .host {
++  :host(:not([layout='full-screen'])) .host:not(:focus-visible) {
+     outline: 1px solid CanvasText;
+     outline-offset: -1px;
+   }
+ 
+-  :host([layout='full-screen']) .host {
+-    outline: none;
+-  }
+-
+   :host([layout='full-screen']:state(scrolled)) .host::before {
+     border-block-end: 1px solid CanvasText;
+   }

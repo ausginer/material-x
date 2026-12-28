@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# run.sh probe <engine> <head|mutation> | files <engine> <name> <file...> | mutate <engine> <mutations> <file...>
+set -uo pipefail
+S=/tmp/claude-1000/s/798573703376/scratchpad; H="$S/head"; W=/workspaces/worktrees/h; P="$H/packages/material-x"; SRC=packages/material-x/src
+FILES="slider/hooks/useSliderARIA.ts core/utils/hasSlottedContent.ts core/utils/useARIAReferences.ts"
+used() { local c i; c=$(cat /sys/fs/cgroup/memory.current); i=$(awk '/^(inactive|active)_file /{s+=$2} END{print s}' /sys/fs/cgroup/memory.stat); echo $(( (c - i) / 1048576 )); }
+gate() { local n=0; while [ "$(used)" -ge 11264 ]; do n=$((n + 1)); [ $n -gt 110 ] && { echo "memory stayed at $(used) MiB"; exit 9; }; sleep 5; done; }
+put() { for f in $FILES; do git -C "$W" show "5d9e8e8c2e436a250d9209704ee67489131c3d33:$SRC/$f" > "$H/$SRC/$f"; done; }
+cd "$P" || exit 1
+t() { gate; MX_TEST_ENGINES="$1" timeout 580 aube exec just test "${@:3}" > "$S/logs/$2.txt" 2>&1; echo "$2 exit $? $(grep -aE '^ +Tests ' "$S/logs/$2.txt")"; }
+put
+case "$1" in
+probe) [ "$3" = head ] || node "$S/p/mutate.mjs" "$H" "$3" || exit 1
+  sed "s/NAME/probe-$3-$2/g" "$S/p/probe.ts" > tests/zz-probe.browser.test.ts; t "$2" "probe-$3-$2" tests/zz-probe.browser.test.ts
+  cp "$P"/zz-out/* "$S/out/"; rm -rf "${P:?}/tests/zz-probe.browser.test.ts" "${P:?}/zz-out";;
+files) t "$2" "$3-$2" "${@:4}";;
+mutate) for m in $3; do put; node "$S/p/mutate.mjs" "$H" "$m" || { put; exit 1; }; t "$2" "mut-$m-$2" "${@:4}"; done;;
+used) used;;
+esac
+put
