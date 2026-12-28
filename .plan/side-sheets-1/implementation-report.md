@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #937, by the steps of the [plan](side-sheets-plan.md#work), under [`repo:RD-221`](../decisions/RD-221.md). The pull request is #1164.
 
-**Status: implemented, and [repaired](#the-repair-of-the-rechecks-findings) by the architect's [answers](side-sheets-plan.md#answers-to-the-recheck) to the [recheck](../reviews/side-sheets-1/recheck-claude.md).** A recheck of property 7 and S22 follows. The sections before that repair are of the heads that the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md) and the recheck read. Where they say what the hook does for a frame, or for an element that takes no focus, the last section replaces them.
+**Status: implemented, and [repaired](#the-repair-of-the-second-rechecks-findings) by the architect's [answers](side-sheets-plan.md#answers-to-the-second-recheck) to the [second recheck](../reviews/side-sheets-1/recheck-2-claude.md).** A recheck of S8's and S22's changed rows, of the witness and of the page's text follows. The earlier sections are of the heads that the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md), the [recheck](../reviews/side-sheets-1/recheck-claude.md) and the second recheck read. Where they say what the hook does for a frame, what it returns, where focus goes when an element takes none, or how a page waits for a date field, the later sections replace them.
 
 ## What there is
 
@@ -229,3 +229,53 @@ Each change was made alone and restored, in the three engines, before the merge 
 | the suites on axe, `hidden`, forwarded slots, reduced motion, forced colors, traits, the restore file, the manifest and the package's entries, and the dialog's, before the merge of #1196 | Chromium and Node | 1354 pass, 1 skipped |
 
 Format, lint and typecheck pass on the changed files. The legacy scan finds nothing. The `.mdx` page has no formatter, and I didn't draw it in Storybook.
+
+## The repair of the second recheck's findings
+
+By the implementer, 2026-12-28, by the plan's [answers](side-sheets-plan.md#answers-to-the-second-recheck), with `main` at `994d493ea` merged into the branch.
+
+| Finding | Repair | Rows |
+| --- | --- | --- |
+| `reviewer-14` | The page's code for a date field is gone. The page says to leave the change out while the field has focus, and not to make it when the field loses focus | — |
+| `reviewer-15` | After a change of variant, focus that has to move goes to the dialog. `focusDialog()` serves openings alone | S8's row on focus on the page, and S22's on a closed tree and on an `auto` popover, in both directions |
+
+- **The hook moves the focus,** and not the element, because it already decides at a change whether the focus stayed. It returns nothing now, as on `main`, and both sheets call `focusDialog()` after an opening that isn't `initial`.
+- **S22's four rows** have a close button that closes the sheet. After the change they read the focus, press Space, read that the sheet is open, and press Tab, which reaches the close button.
+- **A page's own element around the sheet (`repo:RD-126` property 2):** the sheet isn't a parent in that property's sense, because it gives its slotted elements no values. What it reads of them is where an opening's focus goes, and `focusDialog()` already reads what a forwarded slot passes on. S9 has a new row for it, per variant, with a closed shadow tree. No code changed.
+- **The merge of `main`** had one conflict, in the site's roadmap row: `main` orders the components by category now, and this branch's fixture has the FAB menu in place of the date pickers. The side sheet's story and its site page are in _Containment_ already.
+- **No image changes.** This repair changes no style and no template. Of the styles, the merge changes only the FAB's, which V1 to V5 don't draw. I didn't draw them again.
+
+### Size
+
+Brotli bytes, both columns on the merged tree:
+
+| Row                         | before |         after |
+| --------------------------- | -----: | ------------: |
+| `side-sheet/side-sheet`     |   4654 | 4661, of 5120 |
+| `bottom-sheet/bottom-sheet` |   6636 |          6635 |
+| `dialog/dialog`             |   3883 |          3883 |
+| `complete`                  |  61596 |         61623 |
+
+### Witnesses
+
+Each change was made alone and restored, in the three engines. The numbers are the rows that fail, and the rows are [named here](checks/focus-on-dialog-mutations.txt).
+
+| Change | Chromium | Firefox | WebKit |
+| --- | --: | --: | --: |
+| `focusDialog()` after a change, in place of the focus on the dialog: S8's row and S22's four | 5 | 5 | 5 |
+| focus left on the opener when the element takes none: S22's four | 4 | 4 | 4 |
+| focus on the page not moved at a change to modal: S8's row | 1 | 1 | 1 |
+| `initial` ignored by the element: S11 | 1 | 1 | 1 |
+| `focusDialog()` reads the assigned elements alone: S9's new rows | 2 | 2 | 2 |
+
+### What ran
+
+| Rows | Engine | Result |
+| --- | --- | --- |
+| `tests/side-sheet`, `tests/bottom-sheet` and `tests/dialog` without their visual files, `useDialogLayer`'s, and the suite on forwarded slots | Chromium | 769 pass, 1 skipped, a row of the dialog's for engines that don't transition `overlay` |
+| the same | Firefox | 747 pass, 23 skipped |
+| the same | WebKit | 720 pass, 50 skipped |
+| `tests/core`, `tests/support`, and the suites on axe, forwarded content, reduced motion, forced colors, traits, the restore file, the manifest, the package's entries, and parents and children | Chromium and Node | 2350 pass |
+| the site's rows on the components and the roadmap | the site's own | 276 pass |
+
+Format, lint and typecheck pass on the changed files, and the legacy scan finds nothing. The `.mdx` page has no formatter, and I didn't draw it in Storybook.
