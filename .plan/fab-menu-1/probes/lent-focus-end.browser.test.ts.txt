@@ -1,0 +1,47 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/icon/icon.ts';
+import { nextFrame, clickCentre } from './browser.ts';
+/* mx-fab-menu against proof-6 to proof-8 of #1189's second recheck: an item that can't take the focus back, a key that deletes, and a page that focuses the FAB menu itself. */
+type Steps = Array<[string, string, number]>;
+const keys = (commands as any).timedKeys as (steps: Steps) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const held = (key: string): Steps => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const twice = (key: string): Steps => [['down', key, 40], ['up', key, 260], ['down', key, 40], ['up', key, 0]];
+const once = (key: string): Steps => [['down', key, 40], ['up', key, 0]];
+async function setUp(busy: number, act: (item: HTMLElement, m: HTMLElement, e: Event) => void) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;right:20px;bottom:20px';
+  box.innerHTML = '<mx-fab-menu aria-label="M"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>One</mx-fab-menu-item><mx-fab-menu-item>Two</mx-fab-menu-item></mx-fab-menu>';
+  document.body.append(box); onTestFinished(() => { box.remove(); }); await nextFrame(); await nextFrame();
+  const m = box.querySelector<HTMLElement>('mx-fab-menu')!; const fab = m.shadowRoot!.querySelector<HTMLElement>('.fab')!; const its = [...box.querySelectorAll<HTMLElement>('mx-fab-menu-item')];
+  const n = { item: 0, fab: 0, fabKeys: 0 }; fab.click(); await wait(800); fab.addEventListener('click', () => n.fab++); fab.addEventListener('keydown', () => n.fabKeys++);
+  its[0]!.addEventListener('click', (e) => { n.item++; act(its[0]!, m, e); const end = performance.now() + busy; while (performance.now() < end); });
+  const focus = () => { const i = its.findIndex((x) => x.isConnected && x.matches(':focus-within')); return fab.matches(':focus-within') ? 'fab' : i < 0 ? document.activeElement?.localName : 'item' + i; };
+  return { n, m, its, button: its[0]!.shadowRoot!.querySelector('button')!, focus, end: () => ({ ...n, open: m.matches(':state(open)'), focus: focus() }), drop: () => box.remove() };
+}
+const GONE: Record<string, (i: HTMLElement) => void> = { 'stays': () => {}, 'is removed': (i) => i.remove(), 'is hidden': (i) => { i.style.display = 'none'; }, 'is inert': (i) => { i.inert = true; }, 'is removed in a task': (i) => { setTimeout(() => i.remove()); } , 'is removed after 100 ms': (i) => { setTimeout(() => i.remove(), 100); } };
+it('H1 the item goes', async () => {
+  for (const [how, go] of Object.entries(GONE)) for (const [name, steps, busy] of [['Enter held', held('Enter'), 0], ['Enter held', held('Enter'), 50], ['Space held', held(' '), 50], ['Enter twice', twice('Enter'), 0], ['Enter once', once('Enter'), 0]] as const) {
+    const s = await setUp(busy, (i, _, e) => { e.preventDefault(); go(i); }); s.its[0]!.focus(); await keys(steps as Steps); await wait(500); out('H1 the item ' + how + ', click canceled, ' + name + ', busy ' + busy, s.end()); s.drop();
+  }
+}, 300000);
+it('H2 a press, then Enter', async () => {
+  for (const [how, go] of Object.entries(GONE)) { const s = await setUp(0, (i, _, e) => { e.preventDefault(); go(i); }); await clickCentre(s.button); await wait(300); const after = s.end(); await keys(once('Enter')); await wait(400); out('H2 the item ' + how + ', click canceled, by a press, then Enter', { after, then: s.end() }); s.drop(); }
+}, 300000);
+it('H3 a key that deletes', async () => {
+  for (const key of ['Backspace', 'Delete', 'ArrowLeft', 'a']) { const s = await setUp(0, (_, __, e) => { e.preventDefault(); }); s.its[0]!.addEventListener('keydown', (e) => { if (e.key === key) s.its[0]!.click(); }); s.its[0]!.focus(); await keys(once(key)); await wait(400); out('H3 a keydown listener clicks the item at ' + key, s.end()); s.drop(); }
+}, 300000);
+it('H4 the page focuses the FAB menu', async () => {
+  for (const how of ['itself', 'in a task', 'in a task after 20 ms']) for (const by of ['Enter', 'press']) for (const cancel of [true, false]) {
+    const s = await setUp(0, (_, m, e) => { if (cancel) e.preventDefault(); if (how === 'itself') m.focus(); else setTimeout(() => m.focus(), how.includes('20') ? 20 : 0); });
+    if (by === 'Enter') { s.its[0]!.focus(); await keys(once('Enter')); } else await clickCentre(s.button); await wait(500); out('H4 the page focuses the FAB menu ' + how + ', ' + (cancel ? 'click canceled' : 'click plain') + ', by ' + by, s.end()); s.drop();
+  }
+}, 300000);
+it('H5 a dialog, and the item goes', async () => {
+  for (const [how, go] of Object.entries(GONE)) for (const cancel of [true, false]) {
+    const d = document.createElement('dialog'); d.innerHTML = '<button>in</button>'; document.body.append(d);
+    const s = await setUp(0, (i, _, e) => { if (cancel) e.preventDefault(); d.showModal(); go(i); }); s.its[0]!.focus(); await keys(once('Enter')); await wait(900); d.close(); await wait(300); out('H5 a dialog, and the item ' + how + ', ' + (cancel ? 'click canceled' : 'click plain'), s.end()); s.drop(); d.remove();
+  }
+}, 300000);
