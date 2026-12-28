@@ -4,8 +4,8 @@
  * an item, include what a page's own element passes on through a slot of its own
  * (#1142). A row that names the content runs once with the component's own.
  */
-import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
 import '../src/badge/badge.ts';
 import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
@@ -37,7 +37,7 @@ import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/toolbar/docked-toolbar.ts';
 import '../src/toolbar/floating-toolbar.ts';
-import { nextFrame } from './browser.ts';
+import { centreOf, nextFrame, settleAnimations } from './browser.ts';
 import { arranged, boxOf, finishMotion } from './carousel/carousel.fixtures.ts';
 import { TAB } from './focus-indicator.ts';
 import {
@@ -125,7 +125,9 @@ const CAROUSEL_PLACES = [
 function carouselPlaces({
   find,
   findAll,
-}: Mounted): ReadonlyArray<Readonly<{ start: number; width: number }>> {
+}: Pick<Mounted, 'find' | 'findAll'>): ReadonlyArray<
+  Readonly<{ start: number; width: number }>
+> {
   const { left } = find('mx-carousel').getBoundingClientRect();
 
   return findAll('mx-carousel-button-item')
@@ -682,6 +684,56 @@ describe.each(['open', 'closed'] as const)(
         CAROUSEL_PLACES,
         CAROUSEL_PLACES,
         CAROUSEL_PLACES,
+      ]);
+    });
+
+    it('should take the items of mx-carousel that an outer wrapper passes on out of the arrangement', async () => {
+      const inner = createWrapper(
+        renderCarousel('<slot name="extra" hidden></slot><slot></slot>'),
+        '<slot name="extra" slot="extra"></slot><slot></slot>',
+        mode,
+      );
+      const outer = createWrapper(
+        '',
+        createCarouselItem('X', 'extra') +
+          ['A', 'B', 'C'].map((text) => createCarouselItem(text)).join(''),
+        mode,
+      );
+      outer.root.append(inner.wrapper);
+      await arranged();
+
+      expect(
+        carouselPlaces({ find: inner.find, findAll: outer.findAll }),
+      ).toEqual(CAROUSEL_PLACES);
+    });
+
+    it('should let the visible item beside its items give way to a pressed one in mx-carousel', async () => {
+      const mounted = createWrapper(
+        renderCarousel(
+          '<slot name="first"></slot><slot name="extra" hidden></slot><slot></slot>',
+        ),
+        createCarouselItem('A', 'first') +
+          createCarouselItem('X', 'extra') +
+          ['B', 'C'].map((text) => createCarouselItem(text)).join(''),
+        mode,
+      );
+      await arranged();
+      await commands.pointerPress(
+        ...centreOf(boxOf(mounted.find('mx-carousel-button-item'))),
+      );
+      onTestFinished(async () => {
+        await commands.pointerRelease();
+      });
+      await nextFrame();
+      // The springs of a press are on the items.
+      await Promise.all(
+        mounted.findAll('mx-carousel-button-item').map(settleAnimations),
+      );
+
+      expect(carouselPlaces(mounted)).toEqual([
+        { start: 12, width: 194 },
+        { start: 214, width: 118 },
+        { start: 340, width: 56 },
       ]);
     });
 

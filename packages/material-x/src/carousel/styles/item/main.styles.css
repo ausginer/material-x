@@ -155,16 +155,29 @@
   border-radius: 0;
 }
 
-/* Forced colors replace the fill and the elevation, so the item keeps an edge. */
+/*
+ * Forced colors replace the fill and the elevation, so the item has an edge. It
+ * is drawn over the content, because a picture that fills the item would cover
+ * an outline, and a border would move the content and narrow the container that
+ * the label fades by.
+ */
 @media (forced-colors: active) {
-  .host {
+  .host::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     border: 1px solid CanvasText;
+    border-radius: inherit;
+    pointer-events: none;
   }
 
   :host(:state(disabled)) .host {
-    border-color: GrayText;
     color: GrayText;
     opacity: 1;
+
+    &::after {
+      border-color: GrayText;
+    }
   }
 }
 

@@ -1,6 +1,6 @@
 /**
  * `repo:RD-222` property 11: a carousel item draws `md.comp.carousel-item` in
- * each state, by the rows C10 and C39 of `.plan/carousel-1/carousel-plan.md`.
+ * each state, by the rows C10, C39 and C40 of `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -65,6 +65,52 @@ async function createItems(tag: ItemTag): Promise<readonly HTMLElement[]> {
     tags: Array.from({ length: 5 }, () => tag),
   });
   return items;
+}
+
+/** A green, which no system color of the engines' emulation is. */
+const PICTURE_COLOR = [0, 160, 0] as const;
+
+/** Replaces the item's visual by a picture, which fills the item. */
+async function showPicture(item: HTMLElement): Promise<void> {
+  const picture = document.createElement('img');
+  picture.src = `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="rgb(${PICTURE_COLOR.join()})"/></svg>`,
+  )}`;
+  await picture.decode();
+  item.firstElementChild!.replaceWith(picture);
+}
+
+/**
+ * The colors of the first and the second pixel inside the item's box, at the
+ * middle of each side.
+ */
+async function paintedEdges(
+  item: HTMLElement,
+): Promise<
+  Readonly<Record<'left' | 'right' | 'top' | 'bottom', readonly number[][]>>
+> {
+  const carousel = item.closest('mx-carousel')!;
+  const { data, width } = await capture(carousel);
+  const outer = carousel.getBoundingClientRect();
+  const { left, right, top, bottom } = boxOf(item).getBoundingClientRect();
+  const [x, y] = centreOf(boxOf(item));
+  const scale = width / outer.width;
+  const colorAt = (px: number, py: number): number[] => {
+    const at =
+      (Math.floor((py - outer.top) * scale) * width +
+        Math.floor((px - outer.left) * scale)) *
+      4;
+
+    return [...data.subarray(at, at + 3)];
+  };
+  const insets = [0.5, 1.5];
+
+  return {
+    left: insets.map((inset) => colorAt(left + inset, y)),
+    right: insets.map((inset) => colorAt(right - inset, y)),
+    top: insets.map((inset) => colorAt(x, top + inset)),
+    bottom: insets.map((inset) => colorAt(x, bottom - inset)),
+  };
 }
 
 /** Whether a pixel of `label`'s box has the system color. */
@@ -290,20 +336,87 @@ describe.skipIf(server.browser === 'webkit')(
   'forced colors',
   { tags: ['playwright'] },
   () => {
-    it.each(TAGS)('should keep an edge on %s', async (tag) => {
-      await commands.emulateForcedColors(true);
-      onTestFinished(async () => {
-        await commands.emulateForcedColors(false);
-      });
-      const [item] = await createItems(tag);
-      const style = getComputedStyle(boxOf(item!));
+    it.each(
+      (['multi-browse', 'full-screen'] as const).flatMap((layout) => [
+        ...TAGS.map((tag) => ({
+          tag,
+          layout,
+          state: 'enabled',
+          color: 'CanvasText',
+        })),
+        ...INTERACTIVE.map((tag) => ({
+          tag,
+          layout,
+          state: 'disabled',
+          color: 'GrayText',
+        })),
+      ]),
+    )(
+      'should paint the edge of $tag, $state in $layout, in $color over its picture (C40)',
+      async ({ tag, layout, state, color }) => {
+        await commands.emulateForcedColors(true);
+        onTestFinished(async () => {
+          await commands.emulateForcedColors(false);
+        });
+        const { items } = await createCarousel({
+          layout,
+          tags: Array.from({ length: 5 }, () => tag),
+        });
+        const item = items[0]!;
+        await showPicture(item);
+        item.toggleAttribute('disabled', state === 'disabled');
+        await settleAnimations(item);
+        const side = [
+          srgb(resolveComputed('color', color)).slice(0, 3),
+          PICTURE_COLOR,
+        ];
 
-      expect([
-        style.borderTopStyle,
-        style.borderTopWidth,
-        style.borderTopColor,
-      ]).toEqual(['solid', '1px', resolveComputed('color', 'CanvasText')]);
-    });
+        expect(await paintedEdges(item)).toEqual({
+          left: side,
+          right: side,
+          top: side,
+          bottom: side,
+        });
+      },
+    );
+
+    it.each([
+      { limit: 'the default widths', index: 1, width: 122 },
+      { limit: 'largemaxwidth="70"', largeMaxWidth: 70, index: 4, width: 60 },
+    ])(
+      'should draw the label of a medium item opaque and in its place with $limit (C40)',
+      async ({ largeMaxWidth, index, width }) => {
+        onTestFinished(async () => {
+          await commands.emulateForcedColors(false);
+        });
+        const readings = [];
+
+        for (const isForced of [false, true]) {
+          // oxlint-disable-next-line no-await-in-loop -- one carousel after another
+          await commands.emulateForcedColors(isForced);
+          // oxlint-disable-next-line no-await-in-loop -- as above
+          const { carousel, items } = await createCarousel(
+            largeMaxWidth ? { largeMaxWidth } : {},
+          );
+          const item = items[index]!;
+          const box = boxOf(item).getBoundingClientRect();
+          const text = item.querySelector('span')!.getBoundingClientRect();
+          readings.push({
+            width: box.width,
+            opacity: getComputedStyle(item.shadowRoot!.querySelector('.label')!)
+              .opacity,
+            start: text.left - box.left,
+            end: box.bottom - text.bottom,
+          });
+          carousel.remove();
+        }
+
+        const [plain, forced] = readings;
+
+        expect(plain).toMatchObject({ width, opacity: '1' });
+        expect(forced).toEqual(plain);
+      },
+    );
 
     // What is painted, because Chromium can keep the old text of an item that
     // is disabled later, while its computed color is right.

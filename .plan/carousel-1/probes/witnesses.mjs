@@ -1,9 +1,10 @@
 /**
- * The witnesses of rows C1 to C25 and C31 to C39 of the carousel's plan: each
+ * The witnesses of rows C1 to C25 and C31 to C40 of the carousel's plan: each
  * mutation of the production source, applied alone, and the rows that then
- * fail. W1 to W4 are the items that a page's own element passes on, and their
- * reports. C36's serves C37 too. C38's can pass by chance, so run it up to three
- * times.
+ * fail. W1 to W6 are the items that a page's own element passes on, and their
+ * reports. H-no-release is the mutation of that name in
+ * `.plan/parent-child-1/parent-child-plan.md`. C36's serves C37 too. C38's can
+ * pass by chance, so run it up to three times.
  *
  * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…] [<engine>]
  *
@@ -143,8 +144,8 @@ const MUTATIONS = [
     [
       [
         ITEM_CSS,
-        '/* Forced colors replace',
-        '@container (inline-size < 70px) {\n  .label {\n    visibility: hidden;\n  }\n}\n\n/* Forced colors replace',
+        '/*\n * Forced colors replace',
+        '@container (inline-size < 70px) {\n  .label {\n    visibility: hidden;\n  }\n}\n\n/*\n * Forced colors replace',
       ],
     ],
   ],
@@ -576,8 +577,8 @@ const MUTATIONS = [
     [
       [
         ITEM_CSS,
-        '    border-color: GrayText;\n    color: GrayText;\n    opacity: 1;\n  }',
-        '    border-color: GrayText;\n    opacity: 1;\n  }\n\n  :host(:state(disabled)) button.host {\n    color: GrayText;\n  }',
+        '    color: GrayText;\n    opacity: 1;\n\n    &::after {\n      border-color: GrayText;\n    }\n  }',
+        '    opacity: 1;\n\n    &::after {\n      border-color: GrayText;\n    }\n  }\n\n  :host(:state(disabled)) button.host {\n    color: GrayText;\n  }',
       ],
     ],
   ],
@@ -588,8 +589,42 @@ const MUTATIONS = [
     [
       [
         ITEM_CSS,
-        '    border-color: GrayText;\n    color: GrayText;\n    opacity: 1;\n  }',
-        '    border-color: GrayText;\n    opacity: 1;\n  }\n\n  :host(:state(disabled)) a.host {\n    color: GrayText;\n  }',
+        '    color: GrayText;\n    opacity: 1;\n\n    &::after {\n      border-color: GrayText;\n    }\n  }',
+        '    opacity: 1;\n\n    &::after {\n      border-color: GrayText;\n    }\n  }\n\n  :host(:state(disabled)) a.host {\n    color: GrayText;\n  }',
+      ],
+    ],
+  ],
+  [
+    'C40a',
+    "the edge is a border of the item's box",
+    SPEC,
+    [
+      [
+        ITEM_CSS,
+        "  .host::after {\n    content: '';\n    position: absolute;\n    inset: 0;\n    border: 1px solid CanvasText;\n    border-radius: inherit;\n    pointer-events: none;\n  }",
+        '  .host {\n    border: 1px solid CanvasText;\n  }',
+      ],
+      [
+        ITEM_CSS,
+        '    &::after {\n      border-color: GrayText;\n    }\n',
+        '    border-color: GrayText;\n',
+      ],
+    ],
+  ],
+  [
+    'C40b',
+    "the edge is an outline inside the item's box",
+    SPEC,
+    [
+      [
+        ITEM_CSS,
+        "  .host::after {\n    content: '';\n    position: absolute;\n    inset: 0;\n    border: 1px solid CanvasText;\n    border-radius: inherit;\n    pointer-events: none;\n  }",
+        '  .host:not(:focus-visible) {\n    outline: 1px solid CanvasText;\n    outline-offset: -1px;\n  }',
+      ],
+      [
+        ITEM_CSS,
+        '    &::after {\n      border-color: GrayText;\n    }\n',
+        '    outline-color: GrayText;\n',
       ],
     ],
   ],
@@ -628,6 +663,36 @@ const MUTATIONS = [
         'neighbors.followPress(item);',
       ],
     ],
+  ],
+  [
+    'W5',
+    'a hidden slot hides only what is assigned to it itself',
+    'tests/forwarded-children',
+    [
+      [
+        'utils.ts',
+        'forwarded.assignedElements({ flatten: true })',
+        'forwarded.assignedElements()',
+      ],
+    ],
+  ],
+  [
+    'W6',
+    'the neighbors of a pressed item are counted with the items of a hidden slot',
+    'tests/forwarded-children',
+    [
+      [
+        'createPressedNeighbors.ts',
+        'const shown = getShown(items, slot);',
+        'const shown = items.get().filter((item) => !item.hidden);',
+      ],
+    ],
+  ],
+  [
+    'H-no-release',
+    "a join doesn't run the release of the parent that holds the child",
+    'tests/parent-child-sequences',
+    [['../core/utils/Holder.ts', '    held?.();\n', '']],
   ],
 ];
 
