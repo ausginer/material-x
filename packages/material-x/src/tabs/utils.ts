@@ -40,6 +40,15 @@ export type PanelValues = {
 export type TabContext = ChildContext<TabValues, TabActions>;
 
 /**
+ * Reads where the visitor scrolled the bar of the container's declarative root.
+ * The container calls it before its own root replaces that one. Without a
+ * declarative root, it reads no layout and returns 0.
+ */
+export function readBarScroll({ shadowRoot }: HTMLElement): number {
+  return shadowRoot?.querySelector('.bar')?.scrollLeft ?? 0;
+}
+
+/**
  * The `mx-tab` elements, which an `mx-tabs` finds its tabs by.
  *
  * @internal

@@ -1210,6 +1210,50 @@ describe('CC4: the section bar', () => {
     }
   });
 
+  it("should show the whole tab of the address's section in a bar too narrow for its tabs (#1174)", async () => {
+    const page = await openPage(browser, {
+      viewport: { width: 320, height: 800 },
+    });
+
+    try {
+      await page.goto(`${server.url}components/buttons/#accessibility`);
+      await page.waitForFunction(() => customElements.get('mx-link-tabs'));
+      await waitForFonts(page);
+
+      await expect(
+        page.locator('.section-bar').evaluate(async (host) => {
+          await new Promise((resolve) => {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(resolve);
+            });
+          });
+
+          const bar = host.shadowRoot!.querySelector('.bar')!;
+          const selected = host.querySelector('mx-link-tab[selected]')!;
+          const view = bar.getBoundingClientRect();
+          const box = selected
+            .shadowRoot!.querySelector('.host')!
+            .getBoundingClientRect();
+
+          return {
+            href: selected.getAttribute('href'),
+            scrolls: bar.scrollWidth > bar.clientWidth,
+            // An engine can end a scroll at a whole pixel.
+            cut: [view.left - box.left, box.right - view.right].map((side) =>
+              Math.floor(Math.max(0, side)),
+            ),
+          };
+        }),
+      ).resolves.toEqual({
+        href: '#accessibility',
+        scrolls: true,
+        cut: [0, 0],
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
   it('should show the section of a tab opened in a new browser tab', async () => {
     const page = await openComponents(1280, { path: `${BUTTONS}/` });
 

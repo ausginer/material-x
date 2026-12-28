@@ -1,0 +1,68 @@
+---
+// #1173's elements that scroll: scrollable tabs in both directions of text and a
+// rail with a header, each too small for its items, in a page that scrolls too. The first tab
+// of each set is selected, so a scrolled bar has it out of view.
+const LABELS = ['Overview', 'Playground', 'Variants', 'Tokens', 'Usage', 'Notes'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Scroll</title>
+    <style>
+      body {
+        margin: 8px;
+        min-block-size: 3000px;
+        font-family: sans-serif;
+      }
+      mx-tabs,
+      mx-link-tabs {
+        inline-size: 320px;
+        margin-block: 100px 8px;
+      }
+      mx-navigation-rail {
+        block-size: 260px;
+      }
+    </style>
+  </head>
+  <body>
+    <mx-link-tabs aria-label="Sections" layout="scrollable">
+      {LABELS.map((label, index) => (
+        <mx-link-tab href="/fixture/links/" selected={index === 0}>
+          {label}
+        </mx-link-tab>
+      ))}
+    </mx-link-tabs>
+    <mx-tabs aria-label="Panels" layout="scrollable" dir="rtl">
+      {LABELS.map((label, index) => (
+        <mx-tab selected={index === 0}>{label}</mx-tab>
+      ))}
+    </mx-tabs>
+    <mx-navigation-rail aria-label="Rail">
+      <mx-icon-button slot="menu" color="standard" aria-label="Menu">
+        <mx-icon>menu</mx-icon>
+      </mx-icon-button>
+      <mx-link-fab slot="fab" href="/fixture/links/" aria-label="Links">
+        <mx-icon slot="icon">add</mx-icon>
+      </mx-link-fab>
+      {LABELS.map((label) => (
+        <mx-navigation-item href="/fixture/links/">
+          <mx-icon slot="icon">star</mx-icon>
+          {label}
+        </mx-navigation-item>
+      ))}
+    </mx-navigation-rail>
+    <script>
+      import '@ydinjs/material-x/button/icon-button.js';
+      import '@ydinjs/material-x/fab/link-fab.js';
+      import '@ydinjs/material-x/icon/icon.js';
+      import '@ydinjs/material-x/navigation/navigation-item.js';
+      import '@ydinjs/material-x/navigation/navigation-rail.js';
+      import '@ydinjs/material-x/tabs/link-tab.js';
+      import '@ydinjs/material-x/tabs/link-tabs.js';
+      import '@ydinjs/material-x/tabs/tab.js';
+      import '@ydinjs/material-x/tabs/tabs.js';
+    </script>
+  </body>
+</html>
