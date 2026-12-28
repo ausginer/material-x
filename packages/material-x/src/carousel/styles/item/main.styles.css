@@ -163,6 +163,7 @@
 
   :host(:state(disabled)) .host {
     border-color: GrayText;
+    color: GrayText;
     opacity: 1;
   }
 }

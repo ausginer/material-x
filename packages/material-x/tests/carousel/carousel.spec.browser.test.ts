@@ -14,6 +14,7 @@ import {
   resolveComputed,
   settleAnimations,
   srgb,
+  whenFontsReady,
 } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
 import { expectedLayers } from '../support/elevation-layers.ts';
@@ -63,6 +64,39 @@ async function createItems(tag: ItemTag): Promise<readonly HTMLElement[]> {
     tags: Array.from({ length: 5 }, () => tag),
   });
   return items;
+}
+
+/** Whether a pixel of `label`'s box has the system color. */
+async function paintsColor(
+  label: HTMLElement,
+  systemColor: string,
+): Promise<boolean> {
+  const carousel = label.closest('mx-carousel')!;
+  const { data, width, height } = await capture(carousel);
+  const outer = carousel.getBoundingClientRect();
+  const box = label.getBoundingClientRect();
+  const scale = width / outer.width;
+  const [red, green, blue] = srgb(resolveComputed('color', systemColor));
+
+  for (
+    let y = Math.ceil((box.top - outer.top) * scale);
+    y < Math.min((box.bottom - outer.top) * scale, height);
+    y++
+  ) {
+    for (
+      let x = Math.ceil((box.left - outer.left) * scale);
+      x < (box.right - outer.left) * scale;
+      x++
+    ) {
+      const at = (y * width + x) * 4;
+
+      if (data[at] === red && data[at + 1] === green && data[at + 2] === blue) {
+        return true;
+      }
+    }
+  }
+
+  return false;
 }
 
 function rippleOf(item: Element): Element {
@@ -264,5 +298,42 @@ describe.skipIf(server.browser === 'webkit')(
         style.borderTopColor,
       ]).toEqual(['solid', '1px', resolveComputed('color', 'CanvasText')]);
     });
+
+    // What is painted, because Chromium can keep the old text of an item that
+    // is disabled later, while its computed color is right.
+    it.each(
+      INTERACTIVE.flatMap((tag) => [
+        { tag, when: 'before it is drawn' },
+        { tag, when: 'after it is drawn' },
+      ]),
+    )(
+      'should paint the label of $tag in GrayText, disabled $when',
+      async ({ tag, when }) => {
+        await commands.emulateForcedColors(true);
+        onTestFinished(async () => {
+          await commands.emulateForcedColors(false);
+        });
+        const [item] = await createItems(tag);
+        const label = item!.querySelector('span')!;
+        // Strokes of several pixels, which have the text's color itself.
+        label.style.font = '900 48px/1 Roboto';
+        label.textContent = 'III';
+        await whenFontsReady();
+
+        if (when === 'after it is drawn') {
+          expect(await paintsColor(label, 'GrayText')).toBe(false);
+        }
+
+        item!.toggleAttribute('disabled', true);
+        await settleAnimations(item!);
+
+        expect({
+          gray: await paintsColor(label, 'GrayText'),
+          enabled:
+            (await paintsColor(label, 'CanvasText')) ||
+            (await paintsColor(label, 'LinkText')),
+        }).toEqual({ gray: true, enabled: false });
+      },
+    );
   },
 );
