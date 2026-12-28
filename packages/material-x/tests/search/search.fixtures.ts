@@ -116,7 +116,8 @@ export type View = Readonly<{
   dialog: HTMLDialogElement;
   header: HTMLElement;
   field: HTMLInputElement;
-  results: HTMLSlotElement;
+  /** The scroller around the default slot. */
+  results: HTMLElement;
   /** The page's button that opens the view, which is a docked view's anchor. */
   opener: HTMLElement;
   list: HTMLElement | null;
@@ -206,7 +207,7 @@ export async function createView({
     dialog: part(view, '.host') as HTMLDialogElement,
     header: part(view, '.header'),
     field: part(view, '.field') as HTMLInputElement,
-    results: part(view, '.results') as HTMLSlotElement,
+    results: part(view, '.results'),
     opener,
     list,
   };

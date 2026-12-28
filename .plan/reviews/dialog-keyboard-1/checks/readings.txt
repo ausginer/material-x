@@ -1,0 +1,259 @@
+Readings of probes/tab-and-ring.browser.test.ts.txt at 9411f936c ("unit") and with packages/material-x/src of afc77c186 ("base"), 2026-12-28.
+TAB: the focus at the opening and after each Tab, then after each Shift+Tab. PRESS: a click in the middle of the content, then keys and the scroll position. RING: the native dialog.
+"forced true" emulates the media feature. WebKit reads no RING, because the command does not emulate forced colors there.
+
+=== unit, chromium
+TAB  dialog, short text, actions: #cancel > #ok > body > #cancel > #ok > body > #cancel | back body > #ok > #cancel | scroller <div> tabindex null
+TAB  dialog, short text, no action: dialog.host > body > body > body > body > body > body | back body > body > body | scroller <div> tabindex null
+TAB  dialog, long text, no action: dialog.host > div.content > div.content > body > div.content > body > div.content | back body > div.content > div.content | scroller <div> tabindex null
+PRESS dialog, long text, no action: dialog.host -> dialog.host, focus-visible true; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1440
+TAB  dialog, long text, actions: #cancel > #ok > body > div.content > #cancel > #ok > body | back #ok > #cancel > div.content | scroller <div> tabindex null
+PRESS dialog, long text, actions: #cancel -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1504
+TAB  dialog, long text with a button in it, actions: #cancel > #ok > body > #in > #cancel > #ok > body | back #ok > #cancel > #in | scroller <div> tabindex null
+TAB  dialog, tabindex text, actions: #text > #cancel > #ok > body > #text > #cancel > #ok | back #cancel > #text > body | scroller <div> tabindex null
+PRESS dialog, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 40, {PageDown} 474,   908, {End} 1504 of 1504
+TAB  dialog, tabindex text, autofocus action: #ok > body > #text > #cancel > #ok > body > #text | back body > #ok > #cancel | scroller <div> tabindex null
+PRESS dialog, tabindex text, autofocus action: #ok -> #text, focus-visible false; {ArrowDown} 40, {PageDown} 474,   908, {End} 1504 of 1504
+TAB  full-screen, close, long text, actions: #close > div.content > #cancel > #ok > body > #close > div.content | back #close > #ok > #cancel | scroller <div> tabindex null
+PRESS full-screen, close, long text, actions: #close -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1336
+TAB  full-screen, close, tabindex text, actions: #close > #text > #cancel > #ok > body > #close > #text | back #close > #ok > #cancel | scroller <div> tabindex null
+PRESS full-screen, close, tabindex text, actions: #close -> #text, focus-visible false; {ArrowDown} 40, {PageDown} 621,   1202, {End} 1336 of 1336
+TAB  full-screen, tabindex text, actions: #text > #cancel > #ok > body > #text > #cancel > #ok | back #cancel > #text > #ok | scroller <div> tabindex null
+PRESS full-screen, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 40, {PageDown} 621,   1202, {End} 1336 of 1336
+TAB  view, short text: input.field > body > input.field > body > input.field > body > input.field | back body > input.field > body | scroller <div> tabindex null
+TAB  view, long text: input.field > div.results > body > input.field > div.results > body > input.field | back body > div.results > input.field | scroller <div> tabindex null
+PRESS view, long text: input.field -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1352
+TAB  view, tabindex text: input.field > #text > body > input.field > #text > body > input.field | back body > #text > input.field | scroller <div> tabindex null
+PRESS view, tabindex text: input.field -> #text, focus-visible false; {ArrowDown} 40, {PageDown} 607,   1174, {End} 1352 of 1352
+TAB  view, long list: input.field > #r0 > body > input.field > #r0 > body > input.field | back body > #r0 > input.field | scroller <div> tabindex null
+KEYS mx-dialog : at div.content, {ArrowDown} 40, {PageDown} 530,   1020, {Home} 0, {End} 1440, scrolled state true
+KEYS mx-dialog full-screen: at div.content, {ArrowDown} 40, {PageDown} 621,   1202, {Home} 0, {End} 1336, scrolled state true
+KEYS mx-search-view : at div.results, {ArrowDown} 40, {PageDown} 607,   1174, {Home} 0, {End} 1352, scrolled state false
+RING basic, forced true, opened by Enter: focus true visible true outline auto 1px 0px rgba(5, 0, 73, 0.8)
+RING basic, forced true, blurred: focus false visible false outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true: 2658 pixels differ of 1280x768
+RING basic, forced true, opened by a click: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING basic, forced true, then the other layout: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced true, opened by Enter: focus true visible true outline auto 1px 0px rgba(5, 0, 73, 0.8)
+RING full-screen, forced true, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING full-screen, forced true: 2612 pixels differ of 1280x768
+RING full-screen, forced true, opened by a click: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced true, then the other layout: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING basic, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING basic, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING basic, forced false: 2659 pixels differ of 1280x768
+RING basic, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING basic, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING full-screen, forced false: 2612 pixels differ of 1280x768
+RING full-screen, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+
+=== unit, firefox
+TAB  dialog, short text, actions: #cancel > #ok > body > dialog.host > #cancel > #ok > #ok | back #cancel > dialog.host > body | scroller <div> tabindex null
+TAB  dialog, short text, no action: dialog.host > dialog.host > body > dialog.host > dialog.host > body > dialog.host | back body > dialog.host > body | scroller <div> tabindex null
+TAB  dialog, long text, no action: dialog.host > div.content > div.content > body > dialog.host > div.content > div.content | back dialog.host > body > div.content | scroller <div> tabindex null
+PRESS dialog, long text, no action: dialog.host -> dialog.host, focus-visible true; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1440
+TAB  dialog, long text, actions: #cancel > #ok > body > dialog.host > div.content > #cancel > #ok | back #cancel > div.content > dialog.host | scroller <div> tabindex null
+PRESS dialog, long text, actions: #cancel -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1504
+TAB  dialog, long text with a button in it, actions: #cancel > #ok > body > dialog.host > div.content > #in > #cancel | back #in > div.content > dialog.host | scroller <div> tabindex null
+TAB  dialog, tabindex text, actions: #text > #cancel > #ok > #ok > body > dialog.host > div.content | back dialog.host > body > #ok | scroller <div> tabindex null
+PRESS dialog, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 51, {PageDown} 513,   975, {End} 1504 of 1504
+TAB  dialog, tabindex text, autofocus action: #ok > body > dialog.host > div.content > #text > #cancel > #ok | back #cancel > #text > div.content | scroller <div> tabindex null
+PRESS dialog, tabindex text, autofocus action: #ok -> #text, focus-visible false; {ArrowDown} 51, {PageDown} 513,   975, {End} 1504 of 1504
+TAB  full-screen, close, long text, actions: #close > div.content > #cancel > #ok > #close > div.content > #cancel | back div.content > #close > dialog.host | scroller <div> tabindex null
+PRESS full-screen, close, long text, actions: #close -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1336
+TAB  full-screen, close, tabindex text, actions: #close > div.content > #text > #cancel > #ok > #close > div.content | back #close > dialog.host > body | scroller <div> tabindex null
+PRESS full-screen, close, tabindex text, actions: #close -> #text, focus-visible false; {ArrowDown} 51, {PageDown} 681,   1311, {End} 1336 of 1336
+TAB  full-screen, tabindex text, actions: #text > #cancel > #ok > body > dialog.host > div.content > #text | back div.content > dialog.host > body | scroller <div> tabindex null
+PRESS full-screen, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 51, {PageDown} 681,   1311, {End} 1336 of 1336
+TAB  view, short text: input.field > body > input.field > input.field > body > input.field > input.field | back dialog.host > body > input.field | scroller <div> tabindex null
+TAB  view, long text: input.field > div.results > div.results > body > input.field > div.results > div.results | back input.field > dialog.host > body | scroller <div> tabindex null
+PRESS view, long text: input.field -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1352
+TAB  view, tabindex text: input.field > div.results > #text > body > input.field > div.results > #text | back div.results > input.field > dialog.host | scroller <div> tabindex null
+PRESS view, tabindex text: input.field -> #text, focus-visible false; {ArrowDown} 57, {PageDown} 667,   1277, {End} 1352 of 1352
+TAB  view, long list: input.field > div.results > #r0 > body > input.field > div.results > #r0 | back div.results > input.field > dialog.host | scroller <div> tabindex null
+KEYS mx-dialog : at div.content, {ArrowDown} 51, {PageDown} 577,   1103, {Home} 0, {End} 1440, scrolled state true
+KEYS mx-dialog full-screen: at div.content, {ArrowDown} 51, {PageDown} 681,   1311, {Home} 0, {End} 1336, scrolled state true
+KEYS mx-search-view : at div.results, {ArrowDown} 57, {PageDown} 667,   1277, {Home} 0, {End} 1352, scrolled state false
+RING basic, forced true, opened by Enter: focus true visible true outline auto 1px 0px rgb(0, 0, 0)
+RING basic, forced true, blurred: focus false visible false outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true: 3385 pixels differ of 1280x768
+RING basic, forced true, opened by a click: focus true visible true outline auto 1px 0px rgb(0, 0, 0)
+RING basic, forced true, then the other layout: focus true visible true outline auto 1px 0px rgb(0, 0, 0)
+RING full-screen, forced true, opened by Enter: focus true visible true outline auto 1px 0px rgb(0, 0, 0)
+RING full-screen, forced true, blurred: focus false visible false outline none 3px 0px rgb(0, 0, 0)
+RING full-screen, forced true: 0 pixels differ of 1280x768
+RING full-screen, forced true, opened by a click: focus true visible true outline auto 1px 0px rgb(0, 0, 0)
+RING full-screen, forced true, then the other layout: focus true visible true outline auto 1px 0px rgb(0, 0, 0)
+RING basic, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING basic, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING basic, forced false: 2614 pixels differ of 1280x768
+RING basic, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING basic, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING full-screen, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING full-screen, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING full-screen, forced false: 0 pixels differ of 1280x768
+RING full-screen, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING full-screen, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+
+=== unit, webkit
+TAB  dialog, short text, actions: #cancel > #ok > body > dialog.host > #cancel > #ok > body | back #ok > #cancel > dialog.host | scroller <div> tabindex null
+TAB  dialog, short text, no action: dialog.host > body > dialog.host > body > dialog.host > body > dialog.host | back body > dialog.host > body | scroller <div> tabindex null
+TAB  dialog, long text, no action: dialog.host > body > dialog.host > body > dialog.host > body > dialog.host | back body > dialog.host > body | scroller <div> tabindex null
+PRESS dialog, long text, no action: dialog.host -> dialog.host, focus-visible true; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1440
+TAB  dialog, long text, actions: #cancel > #ok > body > dialog.host > #cancel > #ok > body | back #ok > #cancel > dialog.host | scroller <div> tabindex null
+PRESS dialog, long text, actions: #cancel -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1504
+TAB  dialog, long text with a button in it, actions: #cancel > #ok > body > dialog.host > #in > #cancel > #ok | back #cancel > #in > dialog.host | scroller <div> tabindex null
+TAB  dialog, tabindex text, actions: #text > #cancel > #ok > body > dialog.host > #text > #cancel | back #text > dialog.host > body | scroller <div> tabindex null
+PRESS dialog, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 62, {PageDown} 459,   856, {End} 1504 of 1504
+TAB  dialog, tabindex text, autofocus action: #ok > body > dialog.host > #text > #cancel > #ok > body | back #ok > #cancel > #text | scroller <div> tabindex null
+PRESS dialog, tabindex text, autofocus action: #ok -> #text, focus-visible false; {ArrowDown} 62, {PageDown} 459,   856, {End} 1504 of 1504
+TAB  full-screen, close, long text, actions: #close > #cancel > #ok > body > dialog.host > #close > #cancel | back #close > dialog.host > body | scroller <div> tabindex null
+PRESS full-screen, close, long text, actions: #close -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1336
+TAB  full-screen, close, tabindex text, actions: #close > #text > #cancel > #ok > body > dialog.host > #close | back dialog.host > body > #ok | scroller <div> tabindex null
+PRESS full-screen, close, tabindex text, actions: #close -> #text, focus-visible false; {ArrowDown} 76, {PageDown} 607,   1138, {End} 1336 of 1336
+TAB  full-screen, tabindex text, actions: #text > #cancel > #ok > body > dialog.host > #text > #cancel | back #text > dialog.host > body | scroller <div> tabindex null
+PRESS full-screen, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 76, {PageDown} 607,   1138, {End} 1336 of 1336
+TAB  view, short text: input.field > body > dialog.host > input.field > body > dialog.host > input.field | back dialog.host > body > input.field | scroller <div> tabindex null
+TAB  view, long text: input.field > body > dialog.host > input.field > body > dialog.host > input.field | back dialog.host > body > input.field | scroller <div> tabindex null
+PRESS view, long text: input.field -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1352
+TAB  view, tabindex text: input.field > #text > body > dialog.host > input.field > #text > body | back #text > input.field > dialog.host | scroller <div> tabindex null
+PRESS view, tabindex text: input.field -> #text, focus-visible false; {ArrowDown} 74, {PageDown} 592,   1110, {End} 1352 of 1352
+TAB  view, long list: input.field > #r0 > body > dialog.host > input.field > #r0 > body | back #r0 > input.field > dialog.host | scroller <div> tabindex null
+KEYS mx-dialog : at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+KEYS mx-dialog full-screen: at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+KEYS mx-search-view : at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+
+=== base, chromium
+TAB  dialog, short text, actions: #cancel > #ok > body > #cancel > #ok > body > #cancel | back body > #ok > #cancel | scroller <slot> tabindex null
+TAB  dialog, short text, no action: dialog.host > body > body > body > body > body > body | back body > body > body | scroller <slot> tabindex null
+TAB  dialog, long text, no action: dialog.host > body > body > body > body > body > body | back body > body > body | scroller <slot> tabindex null
+PRESS dialog, long text, no action: dialog.host -> dialog.host, focus-visible true; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1440
+TAB  dialog, long text, actions: #cancel > #ok > body > #cancel > #ok > body > #cancel | back body > #ok > #cancel | scroller <slot> tabindex null
+PRESS dialog, long text, actions: #cancel -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1504
+TAB  dialog, long text with a button in it, actions: #cancel > #ok > body > #in > #cancel > #ok > body | back #ok > #cancel > #in | scroller <slot> tabindex null
+TAB  dialog, tabindex text, actions: #text > #cancel > #ok > body > #text > #cancel > #ok | back #cancel > #text > body | scroller <slot> tabindex null
+PRESS dialog, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 40, {PageDown} 474,   908, {End} 1504 of 1504
+TAB  dialog, tabindex text, autofocus action: #ok > body > #text > #cancel > #ok > body > #text | back body > #ok > #cancel | scroller <slot> tabindex null
+PRESS dialog, tabindex text, autofocus action: #ok -> #text, focus-visible false; {ArrowDown} 40, {PageDown} 474,   908, {End} 1504 of 1504
+TAB  full-screen, close, long text, actions: #close > #cancel > #ok > body > #close > #cancel > #ok | back #cancel > #close > #ok | scroller <slot> tabindex null
+PRESS full-screen, close, long text, actions: #close -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1336
+TAB  full-screen, close, tabindex text, actions: #close > #text > #cancel > #ok > body > #close > #text | back #close > #ok > #cancel | scroller <slot> tabindex null
+PRESS full-screen, close, tabindex text, actions: #close -> #text, focus-visible false; {ArrowDown} 40, {PageDown} 621,   1202, {End} 1336 of 1336
+TAB  full-screen, tabindex text, actions: #text > #cancel > #ok > body > #text > #cancel > #ok | back #cancel > #text > #ok | scroller <slot> tabindex null
+PRESS full-screen, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 40, {PageDown} 621,   1202, {End} 1336 of 1336
+TAB  view, short text: input.field > body > input.field > body > input.field > body > input.field | back body > input.field > body | scroller <slot> tabindex null
+TAB  view, long text: input.field > body > input.field > body > input.field > body > input.field | back body > input.field > body | scroller <slot> tabindex null
+PRESS view, long text: input.field -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1352
+TAB  view, tabindex text: input.field > #text > body > input.field > #text > body > input.field | back body > #text > input.field | scroller <slot> tabindex null
+PRESS view, tabindex text: input.field -> #text, focus-visible false; {ArrowDown} 40, {PageDown} 607,   1174, {End} 1352 of 1352
+TAB  view, long list: input.field > #r0 > body > input.field > #r0 > body > input.field | back body > #r0 > input.field | scroller <slot> tabindex null
+KEYS mx-dialog : at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+KEYS mx-dialog full-screen: at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+KEYS mx-search-view : at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+RING basic, forced true, opened by Enter: focus true visible true outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true, blurred: focus false visible false outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true: 0 pixels differ of 1280x768
+RING basic, forced true, opened by a click: focus true visible true outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true, then the other layout: focus true visible true outline none 3px -1px rgb(68, 72, 61)
+RING full-screen, forced true, opened by Enter: focus true visible true outline none 3px -1px rgba(5, 0, 73, 0.8)
+RING full-screen, forced true, blurred: focus false visible false outline none 3px -1px rgb(68, 72, 61)
+RING full-screen, forced true: 0 pixels differ of 1280x768
+RING full-screen, forced true, opened by a click: focus true visible true outline none 3px -1px rgb(68, 72, 61)
+RING full-screen, forced true, then the other layout: focus true visible true outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING basic, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING basic, forced false: 2659 pixels differ of 1280x768
+RING basic, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING basic, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING full-screen, forced false: 2612 pixels differ of 1280x768
+RING full-screen, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+RING full-screen, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(16, 16, 16)
+
+=== base, firefox
+TAB  dialog, short text, actions: #cancel > #ok > body > dialog.host > #cancel > #ok > #ok | back #cancel > dialog.host > body | scroller <slot> tabindex null
+TAB  dialog, short text, no action: dialog.host > dialog.host > body > dialog.host > dialog.host > body > dialog.host | back body > dialog.host > body | scroller <slot> tabindex null
+TAB  dialog, long text, no action: dialog.host > slot.content has-slotted > slot.content has-slotted > body > dialog.host > slot.content has-slotted > slot.content has-slotted | back dialog.host > body > slot.content has-slotted | scroller <slot> tabindex null
+PRESS dialog, long text, no action: dialog.host -> dialog.host, focus-visible true; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1440
+TAB  dialog, long text, actions: #cancel > #ok > body > dialog.host > slot.content has-slotted > #cancel > #ok | back #cancel > slot.content has-slotted > dialog.host | scroller <slot> tabindex null
+PRESS dialog, long text, actions: #cancel -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1504
+TAB  dialog, long text with a button in it, actions: #cancel > #ok > body > dialog.host > slot.content has-slotted > #in > #cancel | back #in > slot.content has-slotted > dialog.host | scroller <slot> tabindex null
+TAB  dialog, tabindex text, actions: #text > #cancel > #ok > #ok > body > dialog.host > slot.content has-slotted | back dialog.host > body > #ok | scroller <slot> tabindex null
+PRESS dialog, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 51, {PageDown} 513,   975, {End} 1504 of 1504
+TAB  dialog, tabindex text, autofocus action: #ok > body > dialog.host > slot.content has-slotted > #text > #cancel > #ok | back #cancel > #text > slot.content has-slotted | scroller <slot> tabindex null
+PRESS dialog, tabindex text, autofocus action: #ok -> #text, focus-visible false; {ArrowDown} 51, {PageDown} 513,   975, {End} 1504 of 1504
+TAB  full-screen, close, long text, actions: #close > slot.content has-slotted > #cancel > #ok > #close > slot.content has-slotted > #cancel | back slot.content has-slotted > #close > dialog.host | scroller <slot> tabindex null
+PRESS full-screen, close, long text, actions: #close -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1336
+TAB  full-screen, close, tabindex text, actions: #close > slot.content has-slotted > #text > #cancel > #ok > #close > slot.content has-slotted | back #close > dialog.host > body | scroller <slot> tabindex null
+PRESS full-screen, close, tabindex text, actions: #close -> #text, focus-visible false; {ArrowDown} 51, {PageDown} 681,   1311, {End} 1336 of 1336
+TAB  full-screen, tabindex text, actions: #text > #cancel > #ok > body > dialog.host > slot.content has-slotted > #text | back slot.content has-slotted > dialog.host > body | scroller <slot> tabindex null
+PRESS full-screen, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 51, {PageDown} 681,   1311, {End} 1336 of 1336
+TAB  view, short text: input.field > body > input.field > input.field > body > input.field > input.field | back dialog.host > body > input.field | scroller <slot> tabindex null
+TAB  view, long text: input.field > slot.results has-slotted > slot.results has-slotted > body > input.field > slot.results has-slotted > slot.results has-slotted | back input.field > dialog.host > body | scroller <slot> tabindex null
+PRESS view, long text: input.field -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1352
+TAB  view, tabindex text: input.field > slot.results has-slotted > #text > body > input.field > slot.results has-slotted > #text | back slot.results has-slotted > input.field > dialog.host | scroller <slot> tabindex null
+PRESS view, tabindex text: input.field -> #text, focus-visible false; {ArrowDown} 57, {PageDown} 667,   1277, {End} 1352 of 1352
+TAB  view, long list: input.field > slot.results has-slotted > #r0 > body > input.field > slot.results has-slotted > #r0 | back slot.results has-slotted > input.field > dialog.host | scroller <slot> tabindex null
+KEYS mx-dialog : at slot.content has-slotted, {ArrowDown} 51, {PageDown} 577,   1103, {Home} 0, {End} 1440, scrolled state true
+KEYS mx-dialog full-screen: at slot.content has-slotted, {ArrowDown} 51, {PageDown} 681,   1311, {Home} 0, {End} 1336, scrolled state true
+KEYS mx-search-view : at slot.results has-slotted, {ArrowDown} 57, {PageDown} 667,   1277, {Home} 0, {End} 1352, scrolled state false
+RING basic, forced true, opened by Enter: focus true visible true outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true, blurred: focus false visible false outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true: 0 pixels differ of 1280x768
+RING basic, forced true, opened by a click: focus true visible true outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced true, then the other layout: focus true visible true outline none 3px -1px rgb(0, 0, 0)
+RING full-screen, forced true, opened by Enter: focus true visible true outline none 3px -1px rgb(0, 0, 0)
+RING full-screen, forced true, blurred: focus false visible false outline none 3px -1px rgb(0, 0, 0)
+RING full-screen, forced true: 0 pixels differ of 1280x768
+RING full-screen, forced true, opened by a click: focus true visible true outline none 3px -1px rgb(0, 0, 0)
+RING full-screen, forced true, then the other layout: focus true visible true outline solid 1px -1px rgb(0, 0, 0)
+RING basic, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING basic, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING basic, forced false: 2614 pixels differ of 1280x768
+RING basic, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING basic, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING full-screen, forced false, opened by Enter: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING full-screen, forced false, blurred: focus false visible false outline none 3px 0px rgb(68, 72, 61)
+RING full-screen, forced false: 0 pixels differ of 1280x768
+RING full-screen, forced false, opened by a click: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+RING full-screen, forced false, then the other layout: focus true visible true outline auto 1px 0px rgb(68, 72, 61)
+
+=== base, webkit
+TAB  dialog, short text, actions: #cancel > #ok > body > dialog.host > #cancel > #ok > body | back #ok > #cancel > dialog.host | scroller <slot> tabindex null
+TAB  dialog, short text, no action: dialog.host > body > dialog.host > body > dialog.host > body > dialog.host | back body > dialog.host > body | scroller <slot> tabindex null
+TAB  dialog, long text, no action: dialog.host > body > dialog.host > body > dialog.host > body > dialog.host | back body > dialog.host > body | scroller <slot> tabindex null
+PRESS dialog, long text, no action: dialog.host -> dialog.host, focus-visible true; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1440
+TAB  dialog, long text, actions: #cancel > #ok > body > dialog.host > #cancel > #ok > body | back #ok > #cancel > dialog.host | scroller <slot> tabindex null
+PRESS dialog, long text, actions: #cancel -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1504
+TAB  dialog, long text with a button in it, actions: #cancel > #ok > body > dialog.host > #in > #cancel > #ok | back #cancel > #in > dialog.host | scroller <slot> tabindex null
+TAB  dialog, tabindex text, actions: #text > #cancel > #ok > body > dialog.host > #text > #cancel | back #text > dialog.host > body | scroller <slot> tabindex null
+PRESS dialog, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 62, {PageDown} 459,   856, {End} 1504 of 1504
+TAB  dialog, tabindex text, autofocus action: #ok > body > dialog.host > #text > #cancel > #ok > body | back #ok > #cancel > #text | scroller <slot> tabindex null
+PRESS dialog, tabindex text, autofocus action: #ok -> #text, focus-visible false; {ArrowDown} 62, {PageDown} 459,   856, {End} 1504 of 1504
+TAB  full-screen, close, long text, actions: #close > #cancel > #ok > body > dialog.host > #close > #cancel | back #close > dialog.host > body | scroller <slot> tabindex null
+PRESS full-screen, close, long text, actions: #close -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1336
+TAB  full-screen, close, tabindex text, actions: #close > #text > #cancel > #ok > body > dialog.host > #close | back dialog.host > body > #ok | scroller <slot> tabindex null
+PRESS full-screen, close, tabindex text, actions: #close -> #text, focus-visible false; {ArrowDown} 76, {PageDown} 607,   1138, {End} 1336 of 1336
+TAB  full-screen, tabindex text, actions: #text > #cancel > #ok > body > dialog.host > #text > #cancel | back #text > dialog.host > body | scroller <slot> tabindex null
+PRESS full-screen, tabindex text, actions: #text -> #text, focus-visible true; {ArrowDown} 76, {PageDown} 607,   1138, {End} 1336 of 1336
+TAB  view, short text: input.field > body > dialog.host > input.field > body > dialog.host > input.field | back dialog.host > body > input.field | scroller <slot> tabindex null
+TAB  view, long text: input.field > body > dialog.host > input.field > body > dialog.host > input.field | back dialog.host > body > input.field | scroller <slot> tabindex null
+PRESS view, long text: input.field -> dialog.host, focus-visible false; {ArrowDown} 0, {PageDown} 0,   0, {End} 0 of 1352
+TAB  view, tabindex text: input.field > #text > body > dialog.host > input.field > #text > body | back #text > input.field > dialog.host | scroller <slot> tabindex null
+PRESS view, tabindex text: input.field -> #text, focus-visible false; {ArrowDown} 74, {PageDown} 592,   1110, {End} 1352 of 1352
+TAB  view, long list: input.field > #r0 > body > dialog.host > input.field > #r0 > body | back #r0 > input.field > dialog.host | scroller <slot> tabindex null
+KEYS mx-dialog : at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+KEYS mx-dialog full-screen: at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+KEYS mx-search-view : at body, {ArrowDown} 0, {PageDown} 0,   0, {Home} 0, {End} 0, scrolled state false
+
+=== unit, chromium, forced colors, after a press on the headline (probes/press.browser.test.ts.txt)
+basic after a press on the headline: focus true visible false outline solid 1px -1px
+full-screen after a press on the headline: focus true visible false outline none 3px 0px
+
+=== unit, firefox, forced colors, after a press on the headline (probes/press.browser.test.ts.txt)
+basic after a press on the headline: focus true visible false outline solid 1px -1px
+full-screen after a press on the headline: focus true visible false outline none 3px 0px

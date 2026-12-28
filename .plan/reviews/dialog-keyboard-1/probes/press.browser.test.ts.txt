@@ -1,0 +1,22 @@
+// Forced colors, a basic dialog in which nothing takes focus: the outline after a press in its text. It always fails, and prints.
+import { describe, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createDialog, open } from './dialog.fixtures.ts';
+
+describe('readings', { tags: ['playwright'] }, () => {
+  it('should print', async () => {
+    const lines: string[] = [];
+    await commands.emulateForcedColors(true);
+    for (const layout of [undefined, 'full-screen'] as const) {
+      const dialog = await createDialog({ layout });
+      await open(dialog);
+      await userEvent.click(dialog.headline!);
+      await nextFrame();
+      const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(dialog.dialog);
+      lines.push(`${layout ?? 'basic'} after a press on the headline: focus ${dialog.dialog.matches(':focus')} visible ${dialog.dialog.matches(':focus-visible')} outline ${outlineStyle} ${outlineWidth} ${outlineOffset}`);
+      dialog.host.close();
+    }
+    throw new Error('READING\n' + lines.join('\n') + '\nENDREADING');
+  });
+});
