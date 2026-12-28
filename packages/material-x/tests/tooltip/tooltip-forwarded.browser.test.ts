@@ -420,6 +420,17 @@ describe('the description by a text in no element', () => {
   });
 });
 
+describe('the description by a slot of the document', () => {
+  it('should be that slot, also while it is empty', async () => {
+    document.body.innerHTML = renderPlain(OWN_ANCHOR + PLAIN_SLOT);
+    await nextFrame();
+
+    expect(document.querySelector('#anchor')!.ariaDescribedByElements).toEqual([
+      document.querySelector('#text'),
+    ]);
+  });
+});
+
 describe('an anchor of the wrapper’s shadow tree that shows a page’s element', () => {
   it('should open a persistent tooltip on a click on that element', async () => {
     const mounted = createWrapper(

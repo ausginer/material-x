@@ -1128,6 +1128,60 @@ describe('useRovingTabindex', () => {
       expect(document.activeElement).toBe(items[2]);
     });
 
+    describe('that a computed display alone hides, all of them', () => {
+      /** Hides each item by its style, and asks for a choice of the tab stop. */
+      async function hideByStyle(
+        host: TestHost,
+        items: readonly TestItem[],
+      ): Promise<void> {
+        for (const item of items) {
+          item.style.display = 'none';
+        }
+
+        host.update();
+        await tabStopChosen();
+      }
+
+      it('should give the tab stop to the item of the host value', async () => {
+        const [host, items] = await mountThree('second');
+
+        await hideByStyle(host, items);
+
+        expectTabStop(items, items[1]);
+      });
+
+      it('should give the tab stop to the item of the host value rather than the focused one', async () => {
+        const [host, items] = await mountThree('second');
+        items[2].focus();
+
+        await hideByStyle(host, items);
+
+        expectTabStop(items, items[1]);
+      });
+
+      it('should give the tab stop to the item that focus was in last without a current item', async () => {
+        const [host, items] = await mountThree();
+        items[2].focus();
+        items[2].blur();
+
+        await hideByStyle(host, items);
+
+        expectTabStop(items, items[2]);
+      });
+
+      it.each(WAYS)(
+        'should give the tab stop to the first item without $way',
+        async ({ attribute }) => {
+          const [host, items] = await mountThree('first');
+          items[0][attribute] = true;
+
+          await hideByStyle(host, items);
+
+          expectTabStop(items, items[1]);
+        },
+      );
+    });
+
     describe("hidden and shown by a page's display", () => {
       it('should not give the tab stop to the item', async () => {
         const [, items] = await mountThree();
@@ -2356,6 +2410,16 @@ describe('useRovingTabindex', () => {
       containers[0]!.style.display = 'none';
       // A change that the controller observes.
       items[3]!.disabled = true;
+      await nextFrame();
+
+      expectTabStop(items, items[2]);
+    });
+
+    it('should have the tab stop past a container with hidden when a style hides the others', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[1]!.style.display = 'none';
+      containers[0]!.hidden = true;
       await nextFrame();
 
       expectTabStop(items, items[2]);

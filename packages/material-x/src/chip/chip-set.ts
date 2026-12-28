@@ -39,7 +39,8 @@ const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
  *
  * The set changes no chip's `selected`. When the page removes an input chip
  * that has focus, the set moves focus to the chip that took its place, or to
- * the previous chip when the removed one was last.
+ * the previous chip when the removed one was last, past each chip that can't
+ * take focus.
  *
  * It lays its chips out in rows that wrap. A page that wants one row that
  * scrolls sets `flex-wrap: nowrap` and `overflow-x: auto` on the host.

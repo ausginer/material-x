@@ -13,6 +13,7 @@ import '../src/button/button.ts';
 import '../src/button/switch-button.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
 import '../src/list/list.ts';
@@ -689,6 +690,137 @@ describe.each(['open', 'closed'] as const)(
 
       expect(texts).toEqual(['1', '2', '1']);
     });
+  },
+);
+
+describe.each(['open', 'closed'] as const)(
+  'a slot that is shown while the component isn’t drawn, in a wrapper with a shadow root %s',
+  (mode) => {
+    /**
+     * A component in a section that isn't drawn, whose children all come
+     * through a slot that the wrapper hides and then shows.
+     */
+    async function mountUndrawn(
+      render: (content: string) => string,
+      content: string,
+    ): Promise<Readonly<{ mounted: Mounted; section: HTMLElement }>> {
+      const section = document.createElement('section');
+      section.style.display = 'none';
+      document.body.append(section);
+      const mounted = createWrapper('', content, mode);
+      section.append(mounted.wrapper);
+      mounted.root.innerHTML = render('<slot hidden></slot>');
+      await nextFrame();
+      mounted.find('slot').hidden = false;
+      await nextFrame();
+      await nextFrame();
+
+      return { mounted, section };
+    }
+
+    it.each([
+      [
+        'a button of mx-docked-toolbar',
+        (content: string) =>
+          `<mx-docked-toolbar>${content}</mx-docked-toolbar>`,
+        '<mx-button>A</mx-button><mx-button>B</mx-button>',
+        'A',
+      ],
+      [
+        'the selected tab of mx-tabs',
+        renderTabs,
+        '<mx-tab>A</mx-tab><mx-tab>B</mx-tab><mx-tab selected>C</mx-tab>',
+        'C',
+      ],
+    ] as const)(
+      'should leave Tab %s once it is drawn',
+      async (_, render, content, expected) => {
+        const before = document.createElement('button');
+        document.body.append(before);
+        const { section } = await mountUndrawn(render, content);
+        section.style.display = '';
+        await nextFrame();
+        before.focus();
+        await userEvent.keyboard(TAB);
+
+        expect(document.activeElement?.textContent).toBe(expected);
+      },
+    );
+
+    it('should make a result of mx-search-view a tab stop once the view is open', async () => {
+      const { mounted, section } = await mountUndrawn(
+        (content) =>
+          `<mx-search-view aria-label="Search">${content}</mx-search-view>`,
+        `<mx-list>${RESULTS}</mx-list>`,
+      );
+      section.style.display = '';
+      mounted.find('mx-search-view').showModal();
+      await nextFrame();
+
+      expect(
+        mounted.findAll('mx-list-button-item').map(({ tabIndex }) => tabIndex),
+      ).toEqual([0, -1]);
+    });
+  },
+);
+
+describe('a child that is shown while the component isn’t drawn', () => {
+  it('should leave Tab the button of mx-docked-toolbar once it is drawn', async () => {
+    document.body.innerHTML =
+      '<button>Before</button><section><mx-docked-toolbar><mx-button>A</mx-button></mx-docked-toolbar></section>';
+    const [before, section] = document.body.children as unknown as [
+      HTMLElement,
+      HTMLElement,
+    ];
+    const button = section.querySelector('mx-button')!;
+    await nextFrame();
+    button.hidden = true;
+    await nextFrame();
+    section.style.display = 'none';
+    await nextFrame();
+    button.hidden = false;
+    await nextFrame();
+    await nextFrame();
+    section.style.display = '';
+    await nextFrame();
+    before.focus();
+    await userEvent.keyboard(TAB);
+
+    expect(document.activeElement).toBe(button);
+  });
+});
+
+describe.each(['open', 'closed'] as const)(
+  'mx-chip-set with a chip that a hidden slot passes on, in a wrapper with a shadow root %s',
+  (mode) => {
+    it.each([
+      ['third', 'first', 0, 'C'],
+      ['first', 'third', 2, 'A'],
+    ] as const)(
+      'should focus the %s chip after the removal of the %s',
+      async (_, __, index, expected) => {
+        const { wrapper } = createWrapper(
+          '<mx-chip-set aria-label="Chips"><slot name="a"></slot><slot name="b" hidden></slot><slot name="c"></slot></mx-chip-set>',
+          ['A', 'B', 'C']
+            .map(
+              (label) =>
+                `<mx-input-chip slot="${label.toLowerCase()}" removelabel="Remove">${label}</mx-input-chip>`,
+            )
+            .join(''),
+          mode,
+        );
+        await nextFrame();
+        const chip = wrapper.children[index] as HTMLElement;
+        chip.addEventListener('remove', () => chip.remove());
+        chip.focus();
+        await userEvent.keyboard('{Delete}');
+        await nextFrame();
+
+        expect([chip.isConnected, document.activeElement?.textContent]).toEqual(
+          [false, expected],
+        );
+      },
+    );
   },
 );
 

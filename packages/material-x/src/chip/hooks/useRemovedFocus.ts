@@ -1,12 +1,9 @@
 import type { ControlledElement } from '@ydinjs/core/element.js';
 
-function canTakeFocus(chip: ControlledElement): boolean {
-  return !chip.hidden && !chip.hasAttribute('disabled');
-}
-
 /**
  * Moves the focus of a chip that the page removes at its `remove` event to
- * the chip that took its place, or to the one before it.
+ * the chip that took its place, or to the one before it, past each chip that
+ * can't take focus.
  *
  * @param getChips - The set's chips as it read them last.
  * @returns The function that the set calls with its chips after each read of
@@ -57,14 +54,21 @@ export function useRemovedFocus(
 
   return (current) => {
     if (removed && !current.includes(removed.chip)) {
-      // The chip in the removed one's place, or the one before it, among
-      // the chips that can take focus, as the arrows skip the others.
-      const next =
-        current.slice(removed.index).find(canTakeFocus) ??
-        current.slice(0, removed.index).findLast(canTakeFocus);
+      // From the chip in the removed one's place on, and then back from the
+      // one before it.
+      const candidates = [
+        ...current.slice(removed.index),
+        ...current.slice(0, removed.index).toReversed(),
+      ];
       // Before the focus, whose events read the record.
       removed = undefined;
-      next?.focus();
+      // The browser says which chip can take focus: a disabled or a hidden one
+      // stays without it. `checkVisibility()` is false for a chip whose host is
+      // `display: contents`.
+      candidates.some((chip) => {
+        chip.focus();
+        return chip.matches(':focus-within');
+      });
     }
   };
 }

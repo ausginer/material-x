@@ -76,7 +76,7 @@ export const removeOnlySnippet = `<mx-chip-set aria-label="Tags">
 The page removes the chip. A press on the remove button, `Enter` or `Space` on it, and `Backspace` or `Delete` on either of the chip's buttons fire `remove` at the chip. The event bubbles and isn't cancelable, and the chip changes nothing: remove the element in the handler, or later, or keep it.
 
 - **`removelabel`** is the remove button's accessible name, and it is required. Write it in the page's language, with the chip's content, such as _Remove Ping Qiang_. The chip writes no text of its own.
-- **Focus:** when the page removes a chip that has focus in a set, the set moves focus to the chip that takes its place, or to the previous chip when the removed one was last. When focus has left the chip before the removal, the set moves nothing. When no chip remains, the page moves focus.
+- **Focus:** when the page removes a chip that has focus in a set, the set moves focus to the chip that takes its place, or to the previous chip when the removed one was last, and passes over a chip that can't take focus. When focus has left the chip before the removal, the set moves nothing. When no chip that can take focus remains, the page moves focus.
 - **The announcement is the page's.** The chip and the set announce nothing. Announce the removal with `document.ariaNotify()` where the engine has it, and with a polite live region of the page where it doesn't, such as the `role="status"` element above:
 
 <Source code={removeSnippet} language="js" />
