@@ -9,7 +9,9 @@ import {
   createCalendarState,
   getMonth,
   getMonthIndex,
+  getReach,
   isSameDate,
+  isSelectable,
   type CalendarState,
   type DateBounds,
 } from '../CalendarState.ts';
@@ -106,7 +108,17 @@ export function useDateDialog(
     headline.hidden = !state.selected;
     headline.textContent =
       state.selected && state.locale.formatHeadline(state.selected);
-    confirmButton.disabled = view !== 'input' && !state.selected;
+
+    const isRefused =
+      view !== 'input' &&
+      !(state.selected && isSelectable(host, state.selected));
+
+    // A disabled button loses the focus, and the page would have it.
+    if (isRefused && confirmButton.matches(':focus-within')) {
+      yearButton.focus();
+    }
+
+    confirmButton.disabled = isRefused;
   };
 
   const drawSwitcher = () => {
@@ -352,6 +364,8 @@ export function useDateDialog(
   });
   switcher.addEventListener('click', () => {
     if (view === 'input') {
+      // The typed date may be outside the days that the calendar reached.
+      Object.assign(state, getReach(host, state.selected));
       state.cursor = clampDate(state.selected ?? state.cursor, state);
       showView('calendar');
     } else {

@@ -54,6 +54,11 @@ const ModalDatePickerConstructor: Composed<
  * the user sees, and a write of another date replaces also the selection in an
  * open dialog. No write fires an event. `min` and `max` take the same values.
  *
+ * **Dates that can't be chosen.** The confirm action is disabled while `min`,
+ * `max` or `isDateDisabled` excludes the selected date, also when it is the
+ * present `value`. A date that the page excludes while the dialog is open stays
+ * selected, and can be confirmed once the page allows it again.
+ *
  * **Closing.** Escape, a click on the scrim, the cancel action and
  * `requestClose()` are close requests: the picker fires `cancel`, which the
  * page may prevent to keep the dialog open, and then closes. The browser can
@@ -80,7 +85,8 @@ const ModalDatePickerConstructor: Composed<
  * the element's own, else its closest ancestor's, else the browser's. A change
  * of the element's own `lang` shows at once, and an ancestor's at the next
  * opening. A language tag can name another calendar, such as
- * `fa-u-ca-gregory`.
+ * `fa-u-ca-gregory`, and another first day of the week, such as
+ * `en-US-u-fw-mon`.
  *
  * **Browsers.** The picker works from Chrome 144, Edge 144, Firefox 153 and
  * Safari 27.3. It needs `Temporal`, and `getWeekInfo()` of `Intl.Locale` for
@@ -96,9 +102,11 @@ const ModalDatePickerConstructor: Composed<
  *   `2025-08-17`. The picker follows the attribute until the user or a script
  *   changes the date.
  * @attr {string} min - The first date that the user can choose, in the ISO
- *   form. Without the attribute, the calendar starts at 1900.
+ *   form. Without the attribute, the calendar starts at 1900, or at an earlier
+ *   selected date.
  * @attr {string} max - The last date that the user can choose, in the ISO
- *   form. Without the attribute, the calendar ends with 2100.
+ *   form. Without the attribute, the calendar ends with 2100, or with a later
+ *   selected date.
  * @attr {"calendar"|"input"} mode - The view that each opening starts with: the
  *   calendar, or the text field. Without the attribute, `calendar`. The user's
  *   switch between the two doesn't change it.

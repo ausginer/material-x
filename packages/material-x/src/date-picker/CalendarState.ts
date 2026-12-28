@@ -16,8 +16,8 @@ export type CalendarState = {
   readonly locale: DateLocale;
   readonly today: Temporal.PlainDate;
   /** The first and the last day that the calendar reaches. */
-  readonly first: Temporal.PlainDate;
-  readonly last: Temporal.PlainDate;
+  first: Temporal.PlainDate;
+  last: Temporal.PlainDate;
   /** The selection in progress. */
   selected: Temporal.PlainDate | null;
   /** The day with the tab stop. */
@@ -77,6 +77,23 @@ export function getMonthIndex(
 }
 
 /**
+ * The first and the last day that a calendar reaches: those of the page, or of
+ * the years 1900 to 2100, and further where `selected` is outside them.
+ */
+export function getReach(
+  { min, max }: DateBounds,
+  selected: Temporal.PlainDate | null,
+): Pick<CalendarState, 'first' | 'last'> {
+  const first = min ?? Temporal.PlainDate.from('1900-01-01');
+  const last = max ?? Temporal.PlainDate.from('2100-12-31');
+
+  return {
+    first: selected && isBefore(selected, first) ? selected : first,
+    last: selected && isBefore(last, selected) ? selected : last,
+  };
+}
+
+/**
  * The state of a calendar as of now. `cursor` is the day that takes the tab
  * stop, or the nearest one that the calendar reaches.
  */
@@ -86,23 +103,13 @@ export function createCalendarState(
   cursor?: Temporal.PlainDate,
 ): CalendarState {
   const today = Temporal.Now.plainDateISO();
-  let first = host.min ?? Temporal.PlainDate.from('1900-01-01');
-  let last = host.max ?? Temporal.PlainDate.from('2100-12-31');
-
-  if (selected && isBefore(selected, first)) {
-    first = selected;
-  }
-
-  if (selected && isBefore(last, selected)) {
-    last = selected;
-  }
+  const reach = getReach(host, selected);
 
   return {
     locale: getDateLocale(getLanguage(host)),
     today,
-    first,
-    last,
+    ...reach,
     selected,
-    cursor: clampDate(cursor ?? selected ?? today, { first, last }),
+    cursor: clampDate(cursor ?? selected ?? today, reach),
   };
 }

@@ -125,7 +125,7 @@
   grid-area: switch;
   place-self: end;
   margin-block-end: 12px;
-  margin-inline-end: 12px;
+  margin-inline-end: 16px;
 }
 
 .host:not(.input) .today,
@@ -133,12 +133,15 @@
   display: none;
 }
 
+/* The buttons of 40px stand in the middle of the last two columns of days, and
+ * the switch above the last one, so that their targets of 48px meet. */
 .toolbar {
   grid-area: toolbar;
   display: flex;
   align-items: center;
+  column-gap: 8px;
   block-size: 48px;
-  padding-inline: 12px;
+  padding-inline: 12px 16px;
 }
 
 /* The button with the month's name, which opens the years. */
@@ -369,7 +372,10 @@
     margin-inline-start: 12px;
   }
 
-  .toolbar,
+  .toolbar {
+    padding-inline: 0 4px;
+  }
+
   .month {
     padding-inline: 0;
   }
@@ -380,12 +386,15 @@
   }
 }
 
-/* The scrim is transparent in forced colors, so the dialog has an edge. The
- * marked year is drawn in system colors only, as the selected day is. */
+/* The scrim is transparent in forced colors, so the dialog has an edge. It would
+ * hide the browser's focus ring, so it gives way to it. The marked year is drawn
+ * in system colors only, as the selected day is. */
 @media (forced-colors: active) {
   .host {
-    outline: 1px solid CanvasText;
-    outline-offset: -1px;
+    &:not(:focus-visible) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
 
     &::before {
       background-color: CanvasText;

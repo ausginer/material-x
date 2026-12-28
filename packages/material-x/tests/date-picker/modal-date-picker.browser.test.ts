@@ -1,8 +1,8 @@
 /**
  * `repo:RD-217` and `repo:RD-218`: `mx-modal-date-picker`'s dates, language,
  * selection and dialog, DP-1 to DP-3, DP-5, DP-7, DP-9 to DP-12, DP-20 to
- * DP-22, DP-25, DP-37 to DP-41, DP-46, DP-49 and DP-50 of
- * `.plan/date-pickers-1/date-pickers-plan.md`.
+ * DP-22, DP-25, DP-37 to DP-41, DP-46, DP-49, DP-50, DP-58 and DP-59
+ * of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
@@ -21,6 +21,7 @@ import {
   openPicker,
   part,
   PHONE,
+  scrolled,
   selectedDays,
   setToday,
   shownDays,
@@ -70,6 +71,29 @@ function moveBefore(element: Element): void {
   (
     place as unknown as { moveBefore: (node: Node, child: null) => void }
   ).moveBefore(element, null);
+}
+
+/**
+ * Whether the browser keeps a dialog of the picker's structure shown through a
+ * `moveBefore()`: a modal dialog in a popover in a shadow root. Firefox keeps a
+ * popover of the page, and not this one.
+ */
+function keepsDialogShown(): boolean {
+  const host = document.createElement('div');
+  const layer = document.createElement('div');
+  const dialog = document.createElement('dialog');
+  layer.popover = 'manual';
+  layer.append(dialog);
+  host.attachShadow({ mode: 'open' }).append(layer);
+  document.body.append(host);
+  layer.showPopover();
+  dialog.showModal();
+  moveBefore(host);
+  const isKept = layer.matches(':popover-open') && dialog.matches(':modal');
+  dialog.close();
+  host.remove();
+
+  return isKept;
 }
 
 describe('mx-modal-date-picker dates', () => {
@@ -245,6 +269,106 @@ describe('mx-modal-date-picker days that can’t be chosen (DP-7)', () => {
   });
 });
 
+describe('mx-modal-date-picker selected day that the page disables (DP-58)', () => {
+  const AUGUST_5 = 'Tuesday, August 5, 2025';
+
+  const RULES: ReadonlyArray<
+    readonly [
+      string,
+      disable: (host: PickerElement) => void,
+      enable: (host: PickerElement) => void,
+    ]
+  > = [
+    [
+      'min',
+      (host) => {
+        host.min = '2025-08-10';
+      },
+      (host) => {
+        host.min = null;
+      },
+    ],
+    [
+      'max',
+      (host) => {
+        host.max = '2025-08-04';
+      },
+      (host) => {
+        host.max = null;
+      },
+    ],
+    [
+      'isDateDisabled',
+      (host) => {
+        host.isDateDisabled = ({ day }) => day === 5;
+      },
+      (host) => {
+        host.isDateDisabled = null;
+      },
+    ],
+  ];
+
+  it.each(RULES)(
+    'should stay selected and not be confirmed after a write of %s, until the page enables it',
+    async (_name, disable, enable) => {
+      const picker = await openPicker({ attributes: VALUE });
+      const confirm = nativeButton(picker, '.confirm');
+      await press(picker, 5);
+      disable(picker.host);
+      const drawn = [
+        selectedDays(picker),
+        dayOf(picker, 5).ariaDisabled,
+        headline(picker),
+        confirm.disabled,
+        deepActiveElement() === dayOf(picker, 5),
+      ];
+      await userEvent.keyboard('{Enter}');
+      await nextFrame();
+      const afterEnter = [
+        picker.host.open,
+        valueOf(picker),
+        [...picker.events],
+        selectedDays(picker),
+      ];
+      enable(picker.host);
+      await pressConfirm(picker);
+      await expect.poll(() => picker.events).toEqual(['change', 'close']);
+
+      expect([drawn, afterEnter, valueOf(picker)]).toEqual([
+        [[AUGUST_5], 'true', 'Tue, Aug 5', true, true],
+        [true, '2025-08-17', [], [AUGUST_5]],
+        '2025-08-05',
+      ]);
+    },
+  );
+
+  it.each(RULES)(
+    'should give the focus of the confirm action to the month’s button at a write of %s',
+    async (_name, disable) => {
+      const picker = await openPicker({ attributes: VALUE });
+      await press(picker, 5);
+      nativeButton(picker, '.confirm').focus();
+      disable(picker.host);
+
+      expect(deepActiveElement()).toBe(part(picker, '.year-button'));
+    },
+  );
+
+  it('should not confirm a value outside the bounds, until another day is selected', async () => {
+    const picker = await openPicker({
+      attributes: { ...VALUE, max: '2025-08-10' },
+    });
+    const confirm = nativeButton(picker, '.confirm');
+    const before = [selectedDays(picker), confirm.disabled];
+    await press(picker, 5);
+
+    expect([before, confirm.disabled]).toEqual([
+      [['Sunday, August 17, 2025'], true],
+      false,
+    ]);
+  });
+});
+
 describe('mx-modal-date-picker language (DP-9)', () => {
   const DECEMBER = { value: '2025-12-17' };
 
@@ -356,6 +480,8 @@ describe('mx-modal-date-picker calendars', () => {
     ['en-US', 'Sunday', 6],
     ['de', 'Montag', 5],
     ['fa', 'شنبه', 7],
+    ['en-US-u-fw-mon', 'Monday', 5],
+    ['de-u-fw-sun', 'Sonntag', 6],
   ])('should start the week of %s on %s (DP-11)', async (lang, name, place) => {
     // 1 August 2025 is a Friday.
     const picker = await openPicker({
@@ -411,6 +537,37 @@ describe('mx-modal-date-picker typed dates (DP-12)', () => {
         null,
         true,
         true,
+      ]);
+    },
+  );
+});
+
+describe('mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59)', () => {
+  it.each([
+    ['01/15/1850', '1850-01-15', 'January 1850', 'Tuesday, January 15, 1850'],
+    ['06/20/2150', '2150-06-20', 'June 2150', 'Saturday, June 20, 2150'],
+  ])(
+    'should show %s in the calendar and in the years after the switch, and confirm it',
+    async (text, date, month, day) => {
+      const picker = await openPicker({ attributes: INPUT });
+      await type(picker, text);
+      await pressSwitch(picker);
+      const drawn = [
+        monthName(picker),
+        shownMonth(picker).ariaLabel,
+        selectedDays(picker),
+        [...shownMonth(picker).querySelectorAll('.day[tabindex="0"]')].map(
+          ({ ariaLabel }) => ariaLabel,
+        ),
+      ];
+      await clickCentre(part(picker, '.year-button'));
+      const year = deepActiveElement()?.textContent;
+      await pressConfirm(picker);
+
+      expect([drawn, year, valueOf(picker)]).toEqual([
+        [month, month, [day], [day]],
+        date.slice(0, 4),
+        date,
       ]);
     },
   );
@@ -495,6 +652,7 @@ describe('mx-modal-date-picker selection', () => {
     const picker = await openPicker({ attributes: VALUE });
     await press(picker, 5);
     nativeButton(picker, '.next').click();
+    await scrolled(picker);
     const states: unknown[] = [];
 
     for (const [width, height] of [LOW, PHONE]) {
@@ -514,6 +672,124 @@ describe('mx-modal-date-picker selection', () => {
       [],
     ]);
   });
+});
+
+describe('mx-modal-date-picker window that turns during a scroll (DP-37)', () => {
+  /**
+   * Turns the window right after a press on _next_, by way of each of `sizes`.
+   * Returns the months that
+   * were in view in the frames of the new size, with `null` for a frame that
+   * had none, and whether the scroll was running at the turn.
+   */
+  async function turnDuringScroll(
+    picker: Picker,
+    ...sizes: ReadonlyArray<readonly [width: number, height: number]>
+  ): Promise<Readonly<{ wasScrolling: boolean; seen: Array<string | null> }>> {
+    const scroller = part(picker, '.months');
+    const seen = new Set<string | null>();
+    let hasEnded = false;
+    let wasScrolling = false;
+    let hasTurned = false;
+    const read = () => {
+      const { left, right } = scroller.getBoundingClientRect();
+      const inView = [...scroller.querySelectorAll('.month')].filter(
+        (month) => {
+          const box = month.getBoundingClientRect();
+
+          return box.right > left + 1 && box.left < right - 1;
+        },
+      );
+
+      for (const month of inView.length > 0 ? inView : [null]) {
+        seen.add(month?.ariaLabel ?? null);
+      }
+    };
+    // The callbacks of one frame run in the order of their observers, so this
+    // one reads what the picker's leaves for the paint.
+    const observer = new ResizeObserver(() => {
+      if (!hasTurned) {
+        hasTurned = true;
+        wasScrolling = !hasEnded;
+      }
+
+      read();
+    });
+    observer.observe(scroller);
+    // The first callback tells the present size.
+    await expect.poll(() => hasTurned).toBe(true);
+    hasTurned = false;
+    seen.clear();
+    scroller.addEventListener(
+      'scrollend',
+      () => {
+        hasEnded = true;
+      },
+      { once: true },
+    );
+    nativeButton(picker, '.next').click();
+
+    for (const size of sizes) {
+      // oxlint-disable-next-line no-await-in-loop -- one size after another
+      await page.viewport(...size);
+    }
+
+    await expect.poll(() => hasTurned).toBe(true);
+
+    // Longer than what is left of the scroll.
+    for (let frame = 0; frame < 60; frame += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- one frame after another
+      await nextFrame();
+      read();
+    }
+
+    observer.disconnect();
+
+    return { wasScrolling, seen: [...seen] };
+  }
+
+  it.each([
+    ['on its side', PHONE, LOW],
+    ['upright', LOW, PHONE],
+  ] as const)(
+    'should show the month that the button named, and no other, when it turns %s',
+    async (_turn, before, after) => {
+      let picker = await openPicker({ attributes: VALUE, window: before });
+      let turn = await turnDuringScroll(picker, after);
+
+      // On a slow machine, the scroll can end before the window turns.
+      for (let attempt = 0; attempt < 4 && !turn.wasScrolling; attempt += 1) {
+        picker.host.remove();
+        // oxlint-disable-next-line no-await-in-loop -- one dialog after another
+        picker = await openPicker({ attributes: VALUE, window: before });
+        // oxlint-disable-next-line no-await-in-loop -- the same
+        turn = await turnDuringScroll(picker, after);
+      }
+
+      expect([turn, monthName(picker), picker.events]).toEqual([
+        { wasScrolling: true, seen: ['September 2025'] },
+        'September 2025',
+        [],
+      ]);
+    },
+  );
+
+  // Firefox snaps to another month when the width changes after the height
+  // has ended the scroll.
+  it.each([
+    ['on its side', PHONE, LOW],
+    ['upright', LOW, PHONE],
+  ] as const)(
+    'should show that month alone when the window turns %s in two steps',
+    async (_turn, before, after) => {
+      const picker = await openPicker({ attributes: VALUE, window: before });
+      const { seen } = await turnDuringScroll(picker, [871, 780], after);
+
+      expect([seen, monthName(picker)]).toEqual([
+        ['September 2025'],
+        'September 2025',
+      ]);
+    },
+  );
 });
 
 describe('mx-modal-date-picker events (DP-20)', () => {
@@ -820,16 +1096,10 @@ describe('mx-modal-date-picker outside the page (DP-49)', () => {
     },
   );
 
-  // Chromium alone keeps the layer shown.
   it.skipIf(!('moveBefore' in Element.prototype))(
     'should stay as it is through a moveBefore() that keeps it shown, and close otherwise',
     async () => {
-      const plain = document.createElement('div');
-      plain.popover = 'manual';
-      document.body.append(plain);
-      plain.showPopover();
-      moveBefore(plain);
-      const kept = plain.matches(':popover-open');
+      const kept = keepsDialogShown();
       const picker = await openPicker({ attributes: VALUE });
       await press(picker, 5);
       moveBefore(picker.host);

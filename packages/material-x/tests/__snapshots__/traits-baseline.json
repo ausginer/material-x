@@ -5339,10 +5339,10 @@
         "name": "value",
         "property": {
           "1": {
-            "error": "TypeError: date.withCalendar is not a function"
+            "error": "TypeError"
           },
           "true": {
-            "error": "TypeError: date.withCalendar is not a function"
+            "error": "TypeError"
           },
           "false": null,
           "\"x\"": null,
@@ -5359,10 +5359,10 @@
         "name": "min",
         "property": {
           "1": {
-            "error": "TypeError: date.withCalendar is not a function"
+            "error": "TypeError"
           },
           "true": {
-            "error": "TypeError: date.withCalendar is not a function"
+            "error": "TypeError"
           },
           "false": null,
           "\"x\"": null,
@@ -5379,10 +5379,10 @@
         "name": "max",
         "property": {
           "1": {
-            "error": "TypeError: date.withCalendar is not a function"
+            "error": "TypeError"
           },
           "true": {
-            "error": "TypeError: date.withCalendar is not a function"
+            "error": "TypeError"
           },
           "false": null,
           "\"x\"": null,

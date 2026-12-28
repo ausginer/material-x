@@ -1,19 +1,26 @@
 /**
  * `repo:RD-218` properties 10 and 11: the months, the keys and the roles of
- * `mx-modal-date-picker`'s calendar, and its years, DP-14 to DP-17 of
- * `.plan/date-pickers-1/date-pickers-plan.md`.
+ * `mx-modal-date-picker`'s calendar, and its years, DP-14 to DP-17 and DP-57's
+ * presses of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import {
+  centreOf,
+  clickCentre,
+  nextFrame,
+  setReducedMotion,
+} from '../browser.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
   dayOf,
   deepActiveElement,
+  LOW,
   monthName,
   nativeButton,
   openPicker,
   part,
+  PHONE,
   scrolled,
   selectedDays,
   shownDays,
@@ -80,6 +87,42 @@ describe('mx-modal-date-picker months', () => {
     ]).toEqual(['July 2025', 'September 2025']);
   });
 
+  describe.each(DIRECTIONS)('%s', (dir) => {
+    it.each([
+      ['above', PHONE],
+      ['beside', LOW],
+    ])(
+      'should take the presses of the previous and the next button in the 48px of each, with the header %s (DP-57)',
+      async (_place, window) => {
+        const picker = await openPicker({
+          attributes: { ...VALUE, dir },
+          window,
+        });
+        const names: string[] = [];
+
+        for (const button of ['.previous', '.next']) {
+          const [x, y] = centreOf(nativeButton(picker, button));
+
+          // 3px inside each end of the target.
+          for (const offset of [-21, 21]) {
+            // oxlint-disable-next-line no-await-in-loop -- one press after another
+            await commands.pointerPress(x + offset, y);
+            // oxlint-disable-next-line no-await-in-loop -- the same
+            await commands.pointerRelease();
+            names.push(monthName(picker));
+          }
+        }
+
+        expect(names).toEqual([
+          'July 2025',
+          'June 2025',
+          'July 2025',
+          'August 2025',
+        ]);
+      },
+    );
+  });
+
   it('should move the focus to the month’s name when a button reaches the last month', async () => {
     const picker = await openPicker({
       attributes: { ...VALUE, max: '2025-09-30' },
@@ -100,14 +143,17 @@ describe('mx-modal-date-picker months', () => {
       await setReducedMotion(true);
       const picker = await openPicker({ attributes: VALUE });
       nativeButton(picker, '.next').click();
-      const { left } = shownMonth(picker).getBoundingClientRect();
+      // Read in the task of the press, before a smooth scroll moves anything.
+      // Firefox places the month at a fraction of a pixel.
+      const distance = Math.abs(
+        shownMonth(picker).getBoundingClientRect().left -
+          part(picker, '.months').getBoundingClientRect().left,
+      );
       const name = shownMonth(picker).ariaLabel;
       await setReducedMotion(false);
 
-      expect([name, left]).toEqual([
-        'September 2025',
-        part(picker, '.months').getBoundingClientRect().left,
-      ]);
+      expect(name).toBe('September 2025');
+      expect(distance).toBeLessThan(1);
     },
   );
 

@@ -120,7 +120,9 @@ function createDateLocale(language?: string): DateLocale {
   const narrowWeekday = create({ weekday: 'narrow' });
   const longWeekday = create({ weekday: 'long' });
   const names = new Intl.DisplayNames(locale, { type: 'dateTimeField' });
-  const { firstDay } = new Intl.Locale(locale).getWeekInfo();
+  // The tag, because the resolved locale has lost the first day that the tag
+  // names itself, such as `en-US-u-fw-mon`.
+  const { firstDay } = new Intl.Locale(supported).getWeekInfo();
 
   // The day itself doesn't matter: its parts give the order, the separators
   // and whether the calendar writes a date in digits alone.

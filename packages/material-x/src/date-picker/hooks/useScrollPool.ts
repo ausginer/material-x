@@ -1,3 +1,4 @@
+import { useResizeObserver } from '@ydinjs/core/controllers/useResizeObserver.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 
 export type ScrollPoolOptions = Readonly<{
@@ -43,7 +44,8 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
  * A horizontal container snaps to a row that has an element. During a scroll
  * that code started, it has the class `free`, which turns the snapping off:
  * the row that several quick steps scroll to may have no element yet, and the
- * container would snap to a row before it.
+ * container would snap to a row before it. A new size of the container shows
+ * that scroll's row, or the shown one, at once.
  */
 export function useScrollPool(
   host: ControlledElement,
@@ -187,6 +189,20 @@ export function useScrollPool(
   const release = () => {
     target = null;
   };
+
+  // A new width moves every column, and the scroll position stays in pixels. A
+  // smooth scroll goes on to the old place of its row, and Firefox can snap to
+  // another row. The observer runs before the new size is painted.
+  if (horizontal) {
+    useResizeObserver(
+      host,
+      () => {
+        scrollTo(target ?? shown, 'instant');
+      },
+      {},
+      [scroller],
+    );
+  }
 
   scroller.addEventListener('wheel', release, { passive: true });
   scroller.addEventListener('touchstart', release, { passive: true });

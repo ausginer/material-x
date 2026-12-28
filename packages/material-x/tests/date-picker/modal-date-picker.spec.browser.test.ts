@@ -1,8 +1,8 @@
 /**
  * `repo:RD-218`: `mx-modal-date-picker`'s visual contract against
  * `md.comp.date-picker.modal` and `md.comp.date-input.modal`, and its
- * geometry, DP-31, DP-32, DP-35, DP-36, DP-50's scrim and DP-51 of
- * `.plan/date-pickers-1/date-pickers-plan.md`.
+ * geometry, DP-31, DP-32, DP-35, DP-36, DP-50's scrim, DP-51, DP-57's places and
+ * DP-60 of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, server, userEvent } from 'vitest/browser';
@@ -34,8 +34,49 @@ import {
 const PAGE = 'https://m3.material.io/components/date-pickers';
 const DESKTOP = [900, 700] as const;
 
+/** A size or a place that a figure of the page states. */
+const inFigure = (value: number, figure: string) => ({
+  value,
+  source: `${PAGE}/specs, ${figure}`,
+  reviewed: '2026-12-28',
+  reason: 'the sets of the date pickers have no token for it',
+});
+
+const CALENDAR_FIGURE = 'the figure of the modal date picker’s measurements';
+const YEARS_FIGURE = 'the figure of the year selector’s measurements';
+const INPUT_FIGURE = 'the figure of the modal date input’s measurements';
+
 /** Values that no token gives, each with where it comes from. */
 const LITERALS = {
+  headerStart: inFigure(24, CALENDAR_FIGURE),
+  aboveLabel: inFigure(16, CALENDAR_FIGURE),
+  belowHeadline: inFigure(12, CALENDAR_FIGURE),
+  target: inFigure(48, CALENDAR_FIGURE),
+  targetEnd: inFigure(12, CALENDAR_FIGURE),
+  buttonDistance: inFigure(48, CALENDAR_FIGURE),
+  monthButtonHeight: inFigure(40, CALENDAR_FIGURE),
+  calendarStart: inFigure(12, CALENDAR_FIGURE),
+  actionHeight: inFigure(40, CALENDAR_FIGURE),
+  aboveActions: inFigure(8, CALENDAR_FIGURE),
+  betweenActions: inFigure(8, CALENDAR_FIGURE),
+  aroundActions: inFigure(12, CALENDAR_FIGURE),
+  yearColumns: inFigure(3, YEARS_FIGURE),
+  yearsDivider: inFigure(1, YEARS_FIGURE),
+  inputSides: inFigure(24, INPUT_FIGURE),
+  yearsHeight: {
+    value: 336,
+    source:
+      'repo:RD-218 property 17: the years have the height of the calendar, seven rows of 48px, where the figure has 288',
+    reviewed: '2026-12-28',
+    reason: 'the sets of the date pickers have no token for it',
+  },
+  switchCenter: {
+    value: 36,
+    source:
+      'repo:RD-218 property 10: the switch stands over the last column of days, also in the input view',
+    reviewed: '2026-12-28',
+    reason: 'the sets of the date pickers have no token for it',
+  },
   day: {
     value: 48,
     source: `${PAGE}/specs, the modal date picker's measurements: a cell of 48dp`,
@@ -107,6 +148,14 @@ function layerOf(color: string | number, opacity: string | number): string {
 
 const circleOf = (day: Element) => getComputedStyle(day, '::after');
 const boxOf = (element: Element) => element.getBoundingClientRect();
+/** The element that takes the presses of an icon button of the shadow tree. */
+const targetOf = (picker: Picker, selector: string) =>
+  part(picker, selector).shadowRoot!.querySelector('.press-target')!;
+const centerOf = (element: Element) => {
+  const { left, right } = boxOf(element);
+
+  return (left + right) / 2;
+};
 
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
@@ -190,6 +239,168 @@ describe('mx-modal-date-picker container', () => {
     expect(
       srgb(getComputedStyle(picker.layer, '::backdrop').backgroundColor),
     ).toEqual([10, 20, 30, expect.closeTo(LITERALS.scrimOpacity.value, 2)]);
+  });
+});
+
+describe('mx-modal-date-picker measurements', () => {
+  it('should place the header’s texts and the switch (Modal header)', async () => {
+    const values = await resolve([
+      'header.headline.line-height',
+      'header.supporting-text.line-height',
+    ]);
+    const picker = await openPicker({ attributes: VALUE, window: DESKTOP });
+    const dialog = boxOf(picker.dialog);
+    const label = boxOf(part(picker, '.label'));
+    const headline = boxOf(part(picker, '.headline'));
+    const { paddingBottom } = getComputedStyle(part(picker, '.headline'));
+    const target = boxOf(targetOf(picker, '.switch'));
+
+    expect({
+      labelStart:
+        boxOf(picker.host.querySelector('[slot=label]')!).left - dialog.left,
+      aboveLabel: label.top - dialog.top,
+      labelHeight: label.height,
+      headlineStart: boxOf(part(picker, '.date')).left - dialog.left,
+      headlineHeight: headline.height - pixels(paddingBottom),
+      belowHeadline:
+        boxOf(part(picker, '.toolbar')).top -
+        headline.bottom +
+        pixels(paddingBottom),
+      targetWidth: target.width,
+      targetEnd: dialog.right - target.right,
+    }).toEqual({
+      labelStart: LITERALS.headerStart.value,
+      aboveLabel: LITERALS.aboveLabel.value,
+      labelHeight: pixels(values['header.supporting-text.line-height']!),
+      headlineStart: LITERALS.headerStart.value,
+      headlineHeight: pixels(values['header.headline.line-height']!),
+      belowHeadline: LITERALS.belowHeadline.value,
+      targetWidth: LITERALS.target.value,
+      targetEnd: LITERALS.targetEnd.value,
+    });
+  });
+
+  it('should place the month’s buttons and the actions (Modal calendar)', async () => {
+    const picker = await openPicker({ attributes: VALUE, window: DESKTOP });
+    const dialog = boxOf(picker.dialog);
+    const monthButton = boxOf(part(picker, '.year-button'));
+    const cancel = boxOf(nativeButton(picker, '.cancel'));
+    const confirm = boxOf(nativeButton(picker, '.confirm'));
+
+    expect({
+      monthButtonHeight: monthButton.height,
+      monthButtonStart: monthButton.left - dialog.left,
+      buttonDistance:
+        centerOf(nativeButton(picker, '.next')) -
+        centerOf(nativeButton(picker, '.previous')),
+      targetEnd: dialog.right - boxOf(targetOf(picker, '.next')).right,
+      actionHeights: [cancel.height, confirm.height],
+      aboveActions: confirm.top - boxOf(part(picker, '.months')).bottom,
+      betweenActions: confirm.left - cancel.right,
+      belowActions: dialog.bottom - confirm.bottom,
+      actionsEnd: dialog.right - confirm.right,
+    }).toEqual({
+      monthButtonHeight: LITERALS.monthButtonHeight.value,
+      monthButtonStart: LITERALS.calendarStart.value,
+      buttonDistance: LITERALS.buttonDistance.value,
+      targetEnd: LITERALS.targetEnd.value,
+      actionHeights: [LITERALS.actionHeight.value, LITERALS.actionHeight.value],
+      aboveActions: LITERALS.aboveActions.value,
+      // The width of a text puts an action at a fraction of a pixel in Firefox.
+      betweenActions: expect.closeTo(LITERALS.betweenActions.value, 2),
+      belowActions: LITERALS.aroundActions.value,
+      actionsEnd: expect.closeTo(LITERALS.aroundActions.value, 2),
+    });
+  });
+
+  it('should draw the years in three columns, as high as the calendar, over a divider (Years)', async () => {
+    const values = await resolve(['divider.color']);
+    const picker = await openPicker({ attributes: VALUE, window: DESKTOP });
+    await clickCentre(part(picker, '.year-button'));
+    const years = part(picker, '.years');
+    const { borderBottomWidth, borderBottomStyle, borderBottomColor } =
+      getComputedStyle(years);
+    const columns = new Set(
+      [...years.querySelectorAll('.year:not([hidden])')].map(centerOf),
+    );
+
+    expect([
+      columns.size,
+      boxOf(years).height,
+      borderBottomWidth,
+      borderBottomStyle,
+      srgb(borderBottomColor),
+      boxOf(nativeButton(picker, '.confirm')).top - boxOf(years).bottom,
+    ]).toEqual([
+      LITERALS.yearColumns.value,
+      LITERALS.yearsHeight.value,
+      `${LITERALS.yearsDivider.value}px`,
+      'solid',
+      expectedColor(values['divider.color']!),
+      LITERALS.aboveActions.value,
+    ]);
+  });
+
+  it('should place its one text field between the sides (Input view)', async () => {
+    const picker = await openPicker({
+      attributes: { mode: 'input' },
+      window: DESKTOP,
+    });
+    const dialog = boxOf(picker.dialog);
+    const fields = picker.dialog.querySelectorAll('mx-text-field');
+    const { left, right } = boxOf(fields[0]!);
+
+    expect([fields.length, left - dialog.left, dialog.right - right]).toEqual([
+      1,
+      LITERALS.inputSides.value,
+      LITERALS.inputSides.value,
+    ]);
+  });
+
+  describe.each(['ltr', 'rtl'])('%s', (dir) => {
+    it.each([
+      ['above', PHONE],
+      ['beside', LOW],
+    ])(
+      'should center the previous and the next button over the last two columns, with the header %s (DP-57)',
+      async (_place, window) => {
+        const picker = await openPicker({
+          attributes: { ...VALUE, dir },
+          window,
+        });
+        const columns = [
+          ...part(picker, '.month:not([inert])').querySelectorAll('.weekday'),
+        ].map(centerOf);
+
+        expect(
+          ['.previous', '.next'].map((button) =>
+            centerOf(nativeButton(picker, button)),
+          ),
+        ).toEqual(
+          columns.slice(-2).map((column): unknown => expect.closeTo(column, 1)),
+        );
+      },
+    );
+
+    it('should center the switch over the last column in both views (DP-57)', async () => {
+      const picker = await openPicker({
+        attributes: { ...VALUE, dir },
+        window: DESKTOP,
+      });
+      const fromEnd = () => {
+        const { left, right } = boxOf(picker.dialog);
+        const center = centerOf(nativeButton(picker, '.switch'));
+
+        return dir === 'ltr' ? right - center : center - left;
+      };
+      const inCalendar = fromEnd();
+      await clickCentre(nativeButton(picker, '.switch'));
+
+      expect([inCalendar, fromEnd()]).toEqual([
+        LITERALS.switchCenter.value,
+        LITERALS.switchCenter.value,
+      ]);
+    });
   });
 });
 
@@ -582,6 +793,40 @@ describe.skipIf(server.browser === 'webkit')(
       await commands.emulateForcedColors(false);
 
       expect(drawn).toEqual(expected);
+    });
+
+    it('should draw the browser’s focus ring in place of its edge while it has the focus (DP-60)', async () => {
+      await commands.emulateForcedColors(true);
+      // The dialog scrolls in this window, so Tab stops at it.
+      const picker = await openPicker({
+        attributes: VALUE,
+        window: [320, 180],
+      });
+      const read = () => {
+        const { outlineStyle, outlineWidth } = getComputedStyle(picker.dialog);
+
+        return [outlineStyle, outlineWidth];
+      };
+      const edge = read();
+
+      for (
+        let index = 0;
+        index < 12 && deepActiveElement() !== picker.dialog;
+        index += 1
+      ) {
+        // oxlint-disable-next-line no-await-in-loop -- one key press at a time
+        await userEvent.keyboard(TAB);
+      }
+
+      const focused = deepActiveElement();
+      const [ring] = read();
+      await commands.emulateForcedColors(false);
+
+      expect([edge, focused, ring]).toEqual([
+        ['solid', '1px'],
+        picker.dialog,
+        'auto',
+      ]);
     });
   },
 );

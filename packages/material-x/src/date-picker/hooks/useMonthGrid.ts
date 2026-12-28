@@ -12,7 +12,7 @@ export type MonthGridOptions = Readonly<{
   getState(): CalendarState;
   /** The user pressed `date`, or selected it with a key. */
   select(date: Temporal.PlainDate): void;
-  /** The user pressed Enter on the selected day. */
+  /** The user pressed Enter on the selected day, which can be selected. */
   confirm(): void;
   /** A key moved the tab stop to `date`, which takes focus. */
   move(date: Temporal.PlainDate): void;
@@ -95,10 +95,10 @@ export function useMonthGrid(
       next = own.subtract(event.shiftKey ? { years: 1 } : { months: 1 });
     } else if (event.key === 'Enter' || event.key === ' ') {
       // A held key selects once, and doesn't go on to confirm.
-      if (!event.repeat) {
+      if (!event.repeat && isSelectable(host, date)) {
         if (event.key === 'Enter' && isSameDate(state.selected, date)) {
           confirm();
-        } else if (isSelectable(host, date)) {
+        } else {
           select(date);
         }
       }

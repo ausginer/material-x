@@ -72,7 +72,10 @@ export const langSnippet = `<!-- German, with the Gregorian calendar. -->
 
 <!-- Persian, with the Persian calendar, and with the Gregorian one. -->
 <mx-modal-date-picker lang="fa" dir="rtl">…</mx-modal-date-picker>
-<mx-modal-date-picker lang="fa-u-ca-gregory" dir="rtl">…</mx-modal-date-picker>`;
+<mx-modal-date-picker lang="fa-u-ca-gregory" dir="rtl">…</mx-modal-date-picker>
+
+<!-- American English, with weeks that start on Monday. -->
+<mx-modal-date-picker lang="en-US-u-fw-mon">…</mx-modal-date-picker>`;
 export const reactStateSnippet = `// The page keeps the date that the user chose.
 const [date, setDate] = useState(null);
 
@@ -165,7 +168,9 @@ The attribute `value` gives the initial date. The picker follows it until the us
 
 <Source code={boundsSnippet} language="js" />
 
-Such a day takes focus, is announced as disabled and can't be selected. Without `min`, the calendar starts at 1900, and without `max` it ends with 2100. A `value` outside these years extends them.
+Such a day takes focus, is announced as disabled and can't be selected. Without `min`, the calendar starts at 1900, and without `max` it ends with 2100. A `value` or a typed date outside these years extends them.
+
+**A selected date that the page excludes can't be confirmed.** When a write of `min`, `max` or `isDateDisabled` excludes the selected date of an open picker, or when the picker opens with such a `value`, the date stays selected and the confirm action is disabled. The user selects another day or cancels. Once the page allows the date again, it can be confirmed.
 
 ## Texts and languages
 
@@ -173,7 +178,7 @@ The picker has no text of its own.
 
 - **The page gives** the texts of the slots `label`, `empty`, `error`, `cancel` and `confirm`, and the names of the two buttons that show only an icon: `inputlabel`, which shows the text field, and `pickerlabel`, which shows the calendar.
 - **Keep the texts of the two actions short.** Longer ones that don't fit side by side stand one above the other.
-- **The browser gives** the names of the months and the days, the digits, the order of a typed date and its hint, such as `MM/DD/YYYY`, the first day of the week and the calendar. They follow the language of the closest `lang` attribute, the picker's own first. A language tag can name another calendar:
+- **The browser gives** the names of the months and the days, the digits, the order of a typed date and its hint, such as `MM/DD/YYYY`, the first day of the week and the calendar. They follow the language of the closest `lang` attribute, the picker's own first. A language tag can name another calendar, and another first day of the week:
 
 <Source code={langSnippet} language="html" />
 
@@ -213,6 +218,7 @@ In a window at least 560px wide and lower than 564px, such as a phone on its sid
 <Source code={scrimSnippet} language="css" />
 
 - **Removing an open picker** from the document closes it and fires `close`, and doesn't return focus. Call `close()` first. A picker that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
+- **A date thousands of years away isn't shown in the calendar,** because a browser limits how wide the content of a scroll container can be. From 1900, the calendar reaches the year 6042 in Firefox and 9667 in Chrome and Safari. The headline still names a later date, and the user can confirm it. A page that wants no such date sets `max`.
 
 ## In React
 
