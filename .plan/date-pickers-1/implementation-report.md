@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). A [second repair](#the-month-in-a-calendar-of-a-new-size) followed. A new feature proof is owed.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). A new feature proof is owed.
 
 ## What there is
 
@@ -84,13 +84,11 @@ By the implementer, 2026-12-28, by the plan's [_The repair of unit 1_](date-pick
 | proof-6 | The snapshot has the error's class. Six lines changed, and no other | `traits-baseline` |
 | proof-7 | Each value that the unit draws has a literal with its provenance | _measurements_ in the spec rows |
 | proof-8 | The first day of the week is read from the page's tag, and no longer from the locale that `Intl` resolved it to | DP-11 |
-| proof-9 | The month that the scroll goes to is shown at once. The [second repair](#the-month-in-a-calendar-of-a-new-size) has the whole rule | DP-37 |
+| proof-9 | A turn changes no scroll, by the [months at fixed places](#the-months-at-fixed-places) | DP-37 |
 | Focus ring | The edge in forced colors is drawn only without the ring | DP-60, at 320 by 180 |
 
 **What the plan didn't state:**
 
-- **A size that changes with no scroll running** can also need the month placed. The [second repair](#the-month-in-a-calendar-of-a-new-size) has the rule.
-- **A window change that leaves the calendar's size alone** lets the scroll run on, to its right month.
 - **The first day of the week also follows the region of a tag** whose region `Intl` drops when it resolves the locale.
 
 **The witnesses** ([readings](checks/repair-1-mutations.txt)): 26 changes, each made alone and restored, and each fails a row that it names. One, a new size that ends only a button's scroll, fails in Firefox alone, as the readings of the two steps say. The change of the snapshot's message has no mutation: the same file passes in the three engines.
@@ -101,37 +99,61 @@ By the implementer, 2026-12-28, by the plan's [_The repair of unit 1_](date-pick
 
 **The images** changed, all but `low-input-stacked`.
 
-## The month in a calendar of a new size
+## The months at fixed places
 
-By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#the-month-in-a-calendar-of-a-new-size), with #1190 merged.
+By the implementer, 2026-12-28, by the plan's [section of that name](date-pickers-plan.md#the-months-at-fixed-places), on the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), with `main` at `994d493ea` merged. It replaces the second repair, which placed the month again at a new size of the calendar.
 
-**The first repair placed the month at every new size of the calendar, and that had two faults.** `docs-smoke` found that a closed picker threw an uncaught `TypeError` each time it joined a page, in all six stories. The rows passed in spite of it, and `docs-smoke` hadn't run here. The architect found that a new height alone took the user's swipe back.
+**What the code does now,** by `RD-218` properties 10 and 17:
 
-**What `useScrollPool` does now,** by `RD-218` property 17:
+- **Two months start 360px apart in every window,** in the sheet as `--_month-distance` and in the script as `MONTH_DISTANCE`. A comment at each names the other, and so does one at each of the 52px of a row of years. The code that watched the calendar's size is gone.
+- **A scroll of a button or a key ends when it has stood still for 200ms.** Off its month, it goes on to it. No `scrollend` is read.
+- **The user's own scroll takes it over:** a finger, a wheel that turns across, and a wheel with Shift. It then ends at the nearest month. While a finger holds the months, nothing moves them.
 
-- **A new width** places the month always, also during a swipe. Without it, Firefox can show another month when the window's height and width change in two steps ([readings](checks/repair-1-two-step-turn.txt)).
-- **A new height alone** places it only while a scroll of a button or a key runs.
-- **A calendar that isn't drawn** places nothing, and nothing reads the state of an opening.
+| Finding | Row | Result |
+| --- | --- | --- |
+| proof-10 | DP-62 | The month stays in its place at both widths, in both directions, for 2025 and 2099 |
+| proof-11 | DP-37, DP-63 | Each turn ends at one of the two months, and no other passes |
+| proof-12 | DP-64 | The scroll ends at the month that the button named |
+| proof-13 | The image `input-error` | The row confirms with Enter. Three runs on this machine gave the same image |
+| proof-14 | DP-37 | The row fails each time when a month's place depends on the calendar's width |
 
-**The rows:** DP-37 has the swipe, in Chromium alone, because it needs touch. DP-61 is new: a closed picker that joins the page twice, with its own listener for the window's `error`, and a turn in the years, in the input view and while the dialog is closed.
+**No turn, width or scroll ended off its month,** so the plan's stopping rule didn't apply.
 
-**The witnesses** ([readings](checks/repair-2-mutations.txt)): five changes, each made alone in the three engines and restored. Each fails a row:
+**What the plan didn't state:**
 
-| Change | Fails in |
+- **The time is 200ms and not the 100ms of the provisional form.** In Chromium, a wheel stops the scroll, and its event reached the page 114 and 135ms later in two readings. With 100ms, the picker sometimes took the scroll back before it heard of the wheel. `mx-scroll-field` has 200ms too (`repo:RD-225`). A wheel also starts the time again.
+- **A wheel with Shift** has its movement in `deltaY` in the three engines. Chromium and Playwright's Firefox scroll the months by it, and Playwright's WebKit doesn't. So in that WebKit alone, a wheel with Shift takes the scroll over and moves nothing.
+- **Rows beyond the plan's,** in DP-64's group: a wheel that turns the months back takes the button's scroll over, with and without Shift, and the months stay under a finger that rests.
+- **The scroll rows are a file of their own,** `modal-date-picker-scroll.browser.test.ts`. They change the window's size in the frame itself, because `page.viewport()` takes frames.
+- **The page of the element** has the limit of a dialog that the page makes wider than 360px.
+
+**The witnesses** ([readings](checks/repair-3-mutations.txt)), each change made and restored, in Chromium:
+
+| Change | Rows that fail |
 | --- | --- |
-| No month placed at any new size | The three engines |
-| The month placed at every new size | Chromium, the swipe |
-| A new width places it only while a scroll of a button runs | Chromium, the swipe, and Firefox, the turn in two steps |
-| A new height places nothing during a scroll of a button | Firefox, the turns upright |
-| The month placed in a calendar that isn't drawn | The three engines, DP-61 |
+| A place by the calendar's width | DP-62, DP-37 and DP-63 |
+| The code before this repair | DP-62, DP-63, the swipe of DP-37, and DP-64's wheel |
+| The fixed distance, with the month placed at each new size | The swipe of DP-37, and DP-63 |
+| `scrollend` alone | DP-64's wheel, 4 of 4 |
+| Every wheel takes the scroll over | DP-64's wheel right after the press, 2 of 2 |
+| No wheel takes it over, or none with Shift | The rows of a wheel that turns back |
+| A resting finger counts as standing still | The row of a finger that holds the months |
+| 361px in the sheet | 49 of 50 rows |
+| A calendar that isn't drawn is placed | DP-61's row of the closed picker |
+| A place by the width, and nothing placed at a return or at a later opening | DP-61's three rows of a turn |
 
-DP-61's rows of a turn while the calendar isn't drawn fail under none of them, because each return to the calendar and each opening places the month itself.
+- **DP-61's rows of a turn still fail under no single change.** With the fixed distance, a return that places nothing finds the month where it was, so the distance and the return each keep the property alone.
+- **In Firefox and WebKit,** a place by the calendar's width fails 16 and 22 rows. `scrollend` alone fails nothing there, because only Chromium leaves it out.
 
-**The runs,** with `main` merged at `282a3b3f0`: the picker's five files and `traits-baseline` pass in Chromium (209 rows), Firefox (205, 4 skipped) and WebKit (202, 7 skipped). In Chromium, the package's shared suites that take the picker, and the buttons' own, pass (2,621). `docs-build` passes, and `docs-smoke` passes all 427 pages. The whole suite of material-x and the site's rows didn't run again.
+**The runs:**
 
-**Size,** Brotli: `date-picker/modal-date-picker` is 20,176 B, and it was 20,119 B. `complete` is 66,382 B, with what came in with `main`.
+- **The picker's six behavior and spec files,** 247 rows, before two rows were added: 247 pass in Chromium, 231 in Firefox (16 skipped) and 227 in WebKit (20 skipped). The two rows need touch, so they run in Chromium alone, where they pass.
+- **After a last change that only gives a listener a name,** the scroll rows ran again in Chromium, and with the mutations in the other two engines.
+- **Shared suites that take the picker,** in Chromium: 932 pass. **The site's rows** of the components and the roadmap: 276 pass.
+- **`docs-build`** passes, and `docs-smoke` passes all 427 pages. The legacy scan has no finding.
+- The whole suite of material-x, core's suite and the rest of the site's didn't run again.
 
-**The images** are recorded again on this head, with #1190's repair of the disabled icon button.
+**Size,** Brotli: `date-picker/modal-date-picker` is 20,172 B, and it was 20,176 B. `complete` is 66,942 B, with what came in with `main`.
 
 ## Not checked
 
