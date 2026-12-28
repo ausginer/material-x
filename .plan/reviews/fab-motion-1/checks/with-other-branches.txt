@@ -1,0 +1,97 @@
+7729387a6 merged with #1157 at c7ecfb885, and apart from it with #1189, in scratch merges that were not kept, 2026-12-28.
+
+# With #1157, whose fab-menu.spec has the close button's pressed elevation and focused layer switched on (elevations: hovered, focused, pressed; layers: focused)
+Files: tests/fab-menu/fab-menu.browser tests/fab-menu/fab-menu.spec tests/fab-menu/fab-menu-a11y tests/fab/ tests/forced-colors/forced-colors.spec tests/toolbar/floating-toolbar.spec tests/reduced-motion.browser
+chromium
+      Tests  1 failed | 987 passed (988)
+ FAIL  |browser (chromium)| tests/fab-menu/fab-menu.browser.test.ts:1433 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+ Test Files  1 failed | 13 passed (14)
+firefox
+      Tests  949 passed | 39 skipped (988)
+ Test Files  14 passed (14)
+webkit
+      Tests  3 failed | 759 passed | 226 skipped (988)
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1433 > mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+ Test Files  1 failed | 12 passed | 1 skipped (14)
+
+# The rows on the motion while the elevation moves, in WebKit, three runs of each
+merged webkit exit 1       Tests  2 failed | 23 passed | 179 skipped (204)
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+ Test Files  1 failed | 1 skipped (2)
+merged webkit exit 1       Tests  2 failed | 23 passed | 179 skipped (204)
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+ Test Files  1 failed | 1 skipped (2)
+merged webkit exit 1       Tests  2 failed | 23 passed | 179 skipped (204)
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows
+ FAIL  |browser/webkit (webkit)| tests/fab-menu/fab-menu.browser.test.ts:1316 > mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+ Test Files  1 failed | 1 skipped (2)
+1157 alone webkit exit 0       Tests  25 passed | 179 skipped (204)
+ Test Files  1 passed | 1 skipped (2)
+1157 alone webkit exit 0       Tests  25 passed | 179 skipped (204)
+ Test Files  1 passed | 1 skipped (2)
+1157 alone webkit exit 0       Tests  25 passed | 179 skipped (204)
+ Test Files  1 passed | 1 skipped (2)
+
+# The level when the pointer arrives and a press follows (../probes/level-after-a-press.browser.test.ts.txt), on the merged tree
+"stopped": each transition is held at 0 at its transitionrun, as those rows do. "running": nothing is held. "fab": a plain FAB, 3 s, linear.
+PROBE chromium | fab arrive 0 held 0 | pressed - after 100ms 6.08 [--_level running 100/2983.299000000555] end 8.00 []
+PROBE chromium | fab arrive 0 held 0 | pressed - after 100ms 6.08 [--_level running 100/2983.3250000004537] end 8.00 []
+PROBE chromium | fab arrive 0 held 60 | pressed 6.00 [] after 100ms 6.07 [--_level running 100/3000] end 8.00 []
+PROBE chromium | fab arrive 0 held 60 | pressed 6.00 [] after 100ms 6.07 [--_level running 100/3000] end 8.00 []
+PROBE chromium | fab arrive 0 held 400 | pressed 6.00 [] after 100ms 6.07 [--_level running 100/3000] end 8.00 []
+PROBE chromium | fab arrive 0 held 400 | pressed 6.00 [] after 100ms 6.07 [--_level running 100/3000] end 8.00 []
+PROBE chromium | fab arrive 400 held 0 | pressed - after 100ms 6.34 [--_level running 100/2583.3209999991914] end 8.00 []
+PROBE chromium | fab arrive 400 held 0 | pressed - after 100ms 6.34 [--_level running 100/2583.2990000024056] end 8.00 []
+PROBE chromium | fab arrive 400 held 60 | pressed 6.24 [--_level running 50/416.6569999980183] after 100ms 6.31 [--_level running 100/2633.3180000012603] end 8.00 []
+PROBE chromium | fab arrive 400 held 60 | pressed 6.24 [--_level running 50/416.7149999998472] after 100ms 6.31 [--_level running 100/2633.3179999976223] end 8.00 []
+PROBE chromium | fab arrive 400 held 400 | pressed 6.01 [--_level running 400/416.7069999980413] after 100ms 6.08 [--_level running 100/2983.184000001259] end 8.00 []
+PROBE chromium | fab arrive 400 held 400 | pressed 6.01 [--_level running 400/416.678999998787] after 100ms 6.08 [--_level running 100/2983.2840000012625] end 8.00 []
+PROBE chromium | fab arrive 3500 held 0 | pressed - after 100ms 8.00 [] end 8.00 []
+PROBE chromium | fab arrive 3500 held 0 | pressed - after 100ms 8.00 [] end 8.00 []
+PROBE chromium | fab arrive 3500 held 60 | pressed 7.97 [--_level running 50/3000] after 100ms 8.00 [] end 8.00 []
+PROBE chromium | fab arrive 3500 held 60 | pressed 7.97 [--_level running 50/3000] after 100ms 8.00 [] end 8.00 []
+PROBE chromium | fab arrive 3500 held 400 | pressed 7.73 [--_level running 400/3000] after 100ms 7.80 [--_level running 100/399.98099999914416] end 8.00 []
+PROBE chromium | fab arrive 3500 held 400 | pressed 7.73 [--_level running 400/3000] after 100ms 7.80 [--_level running 100/399.9429999992117] end 8.00 []
+PROBE chromium | menu stopped | 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] end 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] hover true
+PROBE chromium | menu running | 7.38 [--_level running 33/125.32249383303807, width running 33/412, height running 33/412] end 8.00 [] hover true
+PROBE chromium | menu stopped | 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] end 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] hover true
+PROBE chromium | menu running | 7.38 [--_level running 33/125.29436455493892, width running 33/412, height running 33/412] end 8.00 [] hover true
+PROBE chromium | menu stopped | 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] end 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] hover true
+PROBE chromium | menu running | 7.38 [--_level running 33/125.31405504815127, width running 33/412, height running 33/412] end 8.00 [] hover true
+PROBE chromium | menu stopped | 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] end 6.00 [--_level paused 0/138, width paused 0/412, height paused 0/412] hover true
+PROBE chromium | menu running | 6.75 [--_level running 17/125.38156531775182, width running 17/412, height running 17/412] end 8.00 [] hover true
+PROBE webkit | fab arrive 0 held 0 | pressed - after 100ms 6.08 [--_level running 105/2959] end 8.00 []
+PROBE webkit | fab arrive 0 held 0 | pressed - after 100ms 6.07 [--_level running 91/2984] end 8.00 []
+PROBE webkit | fab arrive 0 held 60 | pressed 6.01 [--_level running 0/16] after 100ms 6.04 [--_level running 63/3000] end 8.00 []
+PROBE webkit | fab arrive 0 held 60 | pressed 6.01 [--_level running 0/13] after 100ms 6.03 [--_level running 55/3000] end 8.00 []
+PROBE webkit | fab arrive 0 held 400 | pressed 6.00 [] after 100ms 6.06 [--_level running 86/3000] end 8.00 []
+PROBE webkit | fab arrive 0 held 400 | pressed 6.00 [] after 100ms 6.06 [--_level running 106/3000] end 8.00 []
+PROBE webkit | fab arrive 400 held 0 | pressed - after 100ms 6.34 [--_level running 103/2563] end 8.00 []
+PROBE webkit | fab arrive 400 held 0 | pressed - after 100ms 6.37 [--_level running 129/2580] end 8.00 []
+PROBE webkit | fab arrive 400 held 60 | pressed 6.24 [--_level running 49/409] after 100ms 6.29 [--_level running 87/2640] end 8.00 []
+PROBE webkit | fab arrive 400 held 60 | pressed 6.28 [--_level running 0/427] after 100ms 6.31 [--_level running 94/2573] end 8.00 []
+PROBE webkit | fab arrive 400 held 400 | pressed 6.04 [--_level running 381/423] after 100ms 6.07 [--_level running 77/2965] end 8.00 []
+PROBE webkit | fab arrive 400 held 400 | pressed 6.04 [--_level running 387/423] after 100ms 6.08 [--_level running 103/2964] end 8.00 []
+PROBE webkit | fab arrive 3500 held 0 | pressed - after 100ms 8.00 [] end 8.00 []
+PROBE webkit | fab arrive 3500 held 0 | pressed - after 100ms 8.00 [] end 8.00 []
+PROBE webkit | fab arrive 3500 held 60 | pressed 8.00 [--_level running 0/3000] after 100ms 8.00 [] end 8.00 []
+PROBE webkit | fab arrive 3500 held 60 | pressed 7.98 [--_level running 54/3000] after 100ms 8.00 [] end 8.00 []
+PROBE webkit | fab arrive 3500 held 400 | pressed 7.75 [--_level running 391/3000] after 100ms 7.79 [--_level running 98/391] end 8.00 []
+PROBE webkit | fab arrive 3500 held 400 | pressed 7.75 [--_level running 373/3000] after 100ms 7.80 [--_level running 84/391] end 8.00 []
+PROBE webkit | menu stopped | 8.00 [height paused 0/412, width paused 0/412] end 8.00 [height paused 0/412, width paused 0/412] hover true
+PROBE webkit | menu running | 7.33 [height running 32/412, width running 32/412, --_level running 32/126.291] end 8.00 [] hover true
+PROBE webkit | menu stopped | 8.00 [height paused 0/412, width paused 0/412] end 8.00 [height paused 0/412, width paused 0/412] hover true
+PROBE webkit | menu running | 7.85 [height running 62/412, width running 62/412, --_level running 62/126.291] end 8.00 [] hover true
+PROBE webkit | menu stopped | 8.00 [height paused 0/412, width paused 0/412] end 8.00 [height paused 0/412, width paused 0/412] hover true
+PROBE webkit | menu running | 7.91 [height running 72/412, width running 72/412, --_level running 72/127.544] end 8.00 [] hover true
+PROBE webkit | menu stopped | 8.00 [height paused 0/412, width paused 0/412] end 8.00 [height paused 0/412, width paused 0/412] hover true
+PROBE webkit | menu running | 7.93 [height running 75/412, width running 75/412, --_level running 75/124.933] end 8.00 [] hover true
+# With #1189: tests/forced-colors/forced-colors.spec and tests/fab/
+chromium exit 0       Tests  574 passed (574)
+ Test Files  9 passed (9)
+firefox exit 0       Tests  539 passed | 35 skipped (574)
+ Test Files  9 passed (9)
