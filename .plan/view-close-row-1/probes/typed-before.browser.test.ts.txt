@@ -1,0 +1,62 @@
+import { afterAll, afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { recordClosing } from '../moved-dialog.fixtures.ts';
+import { createView, open as openView } from '../search/search.fixtures.ts';
+import { createDialog, open } from './dialog.fixtures.ts';
+
+// Run as a file of packages/material-x/tests/dialog/. It asserts nothing. Each case has the steps of a row that reads the
+// close event of a dialog after a fixed wait, 60 times, with the events when the row reads them and 500 ms later.
+const seen: Record<string, number> = {};
+const escape = async () => { await userEvent.keyboard('{Escape}'); };
+const click = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); };
+const frames = async (count: number) => { for (let i = 0; i < count; i += 1) await nextFrame(); };
+
+const CASES: Record<string, () => Promise<{ events: readonly string[]; act: () => unknown; wait: number }>> = {};
+const dialogCase = (name: string, wait: number, act: (host: any) => unknown, closedby?: string) => {
+  CASES[name] = async () => {
+    const dialog = await createDialog();
+    if (closedby) dialog.host.setAttribute('closedby', closedby);
+    const events = recordClosing(dialog.host);
+    await open(dialog);
+    return { events, act: () => act(dialog.host), wait };
+  };
+};
+const viewCase = (name: string, layout: 'docked' | undefined, act: (host: any) => unknown) => {
+  CASES[name] = async () => {
+    const view = await createView({ layout });
+    const events = recordClosing(view.view);
+    await openView(view);
+    await userEvent.keyboard('abc');
+    return { events, act: () => act(view.view), wait: 2 };
+  };
+};
+
+CASES['view docked, nothing typed, close(), 2 frames'] = async () => {
+  const view = await createView({ layout: 'docked' });
+  const events = recordClosing(view.view);
+  await openView(view);
+  return { events, act: () => view.view.close(), wait: 2 };
+};
+for (const wait of [1, 2]) CASES['dialog, typed in, close(), ' + wait + ' frames'] = async () => {
+  const input = document.createElement('input');
+  const dialog = await createDialog({ content: input });
+  const events = recordClosing(dialog.host);
+  await open(dialog);
+  input.focus();
+  await userEvent.keyboard('abc');
+  return { events, act: () => dialog.host.close(), wait };
+};
+viewCase('view docked, typed in, close(), 2 frames', 'docked', (host) => host.close());
+
+afterEach(() => { document.body.replaceChildren(); });
+for (let i = 0; i < 150; i += 1) for (const [name, create] of Object.entries(CASES)) it(name + ' ' + i, async () => {
+  const { events, act, wait } = await create();
+  await act();
+  await frames(wait);
+  const read = events.includes('close');
+  await new Promise((resolve) => { setTimeout(resolve, read ? 0 : 500); });
+  const key = name + ': close ' + (read ? 'read' : 'NOT YET') + ', in the end ' + events.filter((type) => type === 'close').length;
+  seen[key] = (seen[key] ?? 0) + 1;
+});
+afterAll(async () => { await commands.writeFile('./zz-late-close-' + server.browser + '.txt', Object.entries(seen).sort().map(([k, v]) => v + ' x ' + k).join('\n') + '\n'); });

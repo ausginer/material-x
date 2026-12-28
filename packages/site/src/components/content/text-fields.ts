@@ -12,7 +12,7 @@ const entry: ContentEntry = {
   <span slot="label">Email</span>
 </mx-text-field>`,
   },
-  omitted: ['type', 'inputmode', 'required'],
+  omitted: ['type', 'inputmode', 'enterkeyhint', 'required'],
   tokenSets: ['md.comp.filled-text-field'],
   accessibility: [
     {

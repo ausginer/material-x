@@ -170,6 +170,7 @@ The dialog states no breakpoint. The page chooses the layout by its window size 
 - The browser can close the dialog on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then false. The page can prevent the `cancel` of `requestClose()` each time.
 - A file input in the dialog fires a `cancel` of its own when the user dismisses its picker. It bubbles to the dialog and closes nothing, so check that the event's `target` is the dialog.
 - Each time it closes, focus returns to the element that had it when the dialog opened, and the dialog fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` after Escape or a close without one.
+- A dialog that the page moves or removes while it is open, alone or with an element around it, closes and fires `close`. Focus may then not return to the element that had it, so a page that needs it back calls `close()` first. A dialog that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does.
 - A `<form method="dialog">` in the dialog doesn't close it. Its buttons call `close(value)`.
 - **Safari before 27.3:** Escape in an open menu or an open select in the dialog closes the dialog too.
 

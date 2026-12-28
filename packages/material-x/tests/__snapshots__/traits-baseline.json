@@ -5505,7 +5505,8 @@
       "value",
       "name",
       "error",
-      "required"
+      "required",
+      "enterkeyhint"
     ],
     "reflection": [
       {
@@ -9519,7 +9520,8 @@
       "value",
       "name",
       "error",
-      "required"
+      "required",
+      "enterkeyhint"
     ],
     "reflection": [
       {

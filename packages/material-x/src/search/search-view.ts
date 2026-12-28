@@ -25,6 +25,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { useCloseOnRemoval } from '../core/utils/useCloseOnRemoval.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useDockedPlace } from './hooks/useDockedPlace.ts';
 import { useResultsKeyboard } from './hooks/useResultsKeyboard.ts';
@@ -60,6 +61,12 @@ const SearchViewConstructor: Composed<
  * outside the view inert. Escape and `close()` close the view, and so does a
  * click on the scrim of a docked view (in Safari, from 27.3). Closing returns
  * focus to the element that had it when the view opened, and fires `close`.
+ *
+ * A view that the page moves or removes while it is open, alone or with an
+ * element around it, closes and fires `close`. Focus may then not return to
+ * the element that had it, so a page that needs it back calls `close()` first.
+ * A view that `moveBefore()` moves stays open where the browser keeps it
+ * modal, as Chrome does.
  *
  * The view holds no index and no ranking. The page puts its results, such as
  * `mx-list` elements, in the default slot, and announces a change of results
@@ -176,6 +183,8 @@ export default class SearchView extends SearchViewConstructor {
         this.#dialog.style.setProperty('--_closing-height', height);
       }
     });
+
+    useCloseOnRemoval(this, this.#dialog);
 
     // A dialog's `close` isn't composed, so the host fires its own. A `close`
     // that bubbles from a slotted element reaches the dialog too.
