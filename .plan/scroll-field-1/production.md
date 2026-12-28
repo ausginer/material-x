@@ -109,7 +109,7 @@ Scroll fields is in the category _Selection_, with its page, its tile and its pl
 - The package's whole suite in Chromium: 11,726 passed and 2 failed, on `--_place`, which the host didn't declare, and on the baseline above. Both are repaired, and their files pass in the three engines. The whole suite wasn't run again.
 - The element's rows pass in Chromium, Firefox and WebKit.
 - The site's whole suite ran in Chromium before the last repairs: 1,079 passed and 5 failed, all of them this unit's rows or CP6, and they pass now.
-- The site's changed files in the three engines: 1,393 passed and 3 failed. The three are cases of one row of CC4, on the section bar while a page arrives in parts, 2 in Firefox and 1 in WebKit. Alone, all 48 cases of that row in the two engines passed. I didn't read their cause, nor whether they fail without this unit.
+- The site's changed files in the three engines: 1,393 passed and 3 failed. The three are cases of one row of CC4, on the section bar while a page arrives in parts, 2 in Firefox and 1 in WebKit. Alone, all 48 cases of that row in the two engines passed. I didn't read their cause, nor whether they fail without this unit. After the merge of #1180's branch at `4ee302904`, `components.node.test.ts` ran again in the three engines: 743 passed, and none failed.
 
 ## The probes
 
