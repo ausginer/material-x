@@ -5,8 +5,9 @@
  * popover it has closed. An action whose `click` leaves the tooltip open gets
  * its focus back.
  *
- * A `click` with focus outside the actions moves no focus, unless it is a
- * press's: a press gives a button no focus in Safari.
+ * A `click` with focus outside the actions moves no focus, unless it comes
+ * from a press whose `mousedown` nobody canceled: such a press gives a button no
+ * focus in Safari. A page cancels the `mousedown` to keep focus where it is.
  *
  * @param anchorSlot - The slot whose first element is the anchor.
  * @param actionSlot - The slot of the actions.
@@ -19,11 +20,22 @@ export function useActionClickFocus(
 ): void {
   // The element that last took focus among the actions.
   let focused: HTMLElement | undefined;
+  // The `mousedown` of a press on an action, until its `click`. The page's
+  // listeners run after this one, so the `click` reads whether one canceled it.
+  let mousedown: MouseEvent | undefined;
 
   actionSlot.addEventListener('focusin', ({ target }) => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     focused = target as HTMLElement;
   });
+
+  actionSlot.addEventListener(
+    'mousedown',
+    (event) => {
+      mousedown = event;
+    },
+    { capture: true },
+  );
 
   host.addEventListener(
     'click',
@@ -39,7 +51,13 @@ export function useActionClickFocus(
         .assignedElements()
         .some((element) => element.matches(':focus-within'));
 
-      if (!hasFocus && !event.detail) {
+      // A `click` from a key or a script has a `detail` of 0. Such a
+      // `click` can follow a press that ended outside the actions.
+      const isUncanceledPress =
+        event.detail > 0 && mousedown?.defaultPrevented === false;
+      mousedown = undefined;
+
+      if (!hasFocus && !isUncanceledPress) {
         return;
       }
 

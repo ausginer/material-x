@@ -8,7 +8,12 @@ import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/split-button.ts';
 import '../../src/menu/menu.ts';
 import '../../src/menu/menu-item.ts';
-import { nextFrame, pressFocuses, slotChanged } from '../browser.ts';
+import {
+  nextFrame,
+  pressFocuses,
+  settleAnimations,
+  slotChanged,
+} from '../browser.ts';
 import { PRESSABLE, SELF_FOCUSED, TEXT_FIELDS } from '../focusable.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
@@ -35,6 +40,7 @@ import {
   ICON_BUTTON,
   LONG_PRESS,
   NATIVE_BUTTON,
+  type RichOptions,
   popoverOf,
   queuedTogglesFired,
   whenToggledClosed,
@@ -444,12 +450,14 @@ describe('mx-rich-tooltip focus order (T14)', () => {
 
 describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
   /** An open rich tooltip, its action, and a modal dialog's opener. */
-  async function setUp() {
-    const host = await createRichTooltip();
+  async function setUp(options?: RichOptions) {
+    const host = await createRichTooltip(options);
     const dialog = document.createElement('dialog');
     dialog.innerHTML = '<button>OK</button>';
     document.body.append(dialog);
     host.show();
+    // The opening motion moves an action from under the pointer.
+    await settleAnimations(popoverOf(host));
 
     return {
       host,
@@ -525,6 +533,106 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     await frameAndTask();
 
     expect([focusedHost(), blur.mock.calls.length]).toEqual([field, 0]);
+  });
+
+  it('should move no focus at a click() of the action after a press on it that ended outside', async () => {
+    const { action } = await setUp();
+    const field = document.createElement('input');
+    document.body.append(field);
+    await commands.pointerPress(...centreOf(action));
+    await hoverAway();
+    await commands.pointerRelease();
+    field.focus();
+    const blur = vi.fn<EventListener>();
+    field.addEventListener('blur', blur);
+    action.click();
+    await frameAndTask();
+
+    expect([focusedHost(), blur.mock.calls.length]).toEqual([field, 0]);
+  });
+
+  it.each([
+    ['a field outside the tooltip', BUTTON],
+    [
+      'an anchor that is a text field',
+      '<mx-text-field><span slot="label">Album</span></mx-text-field>',
+    ],
+  ] as const)(
+    'should leave focus in %s at a press on the action whose mousedown the page cancels',
+    async (where, anchor) => {
+      const { host, action } = await setUp({ anchor });
+      const outside = document.createElement('input');
+      document.body.append(outside);
+      const field = where.startsWith('an anchor') ? anchorOf(host) : outside;
+      field.focus();
+      const blur = vi.fn<EventListener>();
+      field.addEventListener('blur', blur);
+      const clicks = countClicks(action);
+      action.addEventListener('mousedown', (event) => event.preventDefault());
+      await click(action);
+      await frameAndTask();
+      await frameAndTask();
+
+      expect([
+        host.open,
+        clicks.count,
+        focusedHost(),
+        blur.mock.calls.length,
+      ]).toEqual([true, 1, field, 0]);
+    },
+  );
+
+  it('should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press', async () => {
+    const { host, action } = await setUp();
+    const field = document.createElement('input');
+    document.body.append(field);
+    await click(action);
+    await frameAndTask();
+    await frameAndTask();
+    field.focus();
+    action.addEventListener('pointerdown', (event) => event.preventDefault());
+    action.addEventListener('mousedown', (event) => event.preventDefault());
+    const clicks = countClicks(action);
+    await click(action);
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([host.open, clicks.count, focusedHost()]).toEqual([true, 1, field]);
+  });
+
+  it('should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened', async () => {
+    const { host, dialog, action, open } = await setUp();
+    // A press gives it no focus in every engine, as a button's in Safari.
+    const label = document.createElement('span');
+    label.slot = 'action';
+    label.textContent = 'More';
+    action.replaceWith(label);
+    label.addEventListener('click', open);
+    await click(label);
+    await expect.poll(() => dialog.open).toBe(true);
+    await frameAndTask();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => dialog.open).toBe(false);
+
+    expect(focusedHost()).toBe(anchorOf(host));
+  });
+
+  it('should have focus on a button inside an element in the action slot again when its click leaves the tooltip open', async () => {
+    const { host, action } = await setUp();
+    const wrapper = document.createElement('div');
+    wrapper.slot = 'action';
+    const button = document.createElement('button');
+    button.textContent = 'More';
+    wrapper.append(button);
+    action.replaceWith(wrapper);
+    const during: Array<Element | null> = [];
+    button.addEventListener('click', () => {
+      during.push(focusedHost());
+    });
+    await byEnter(button);
+    await expect.poll(focusedHost).toBe(button);
+
+    expect([host.open, during]).toEqual([true, [anchorOf(host)]]);
   });
 });
 

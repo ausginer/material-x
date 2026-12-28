@@ -82,7 +82,9 @@ const RichTooltipConstructor: Composed<
  * tooltip focuses the anchor. A press outside leaves focus where it put it. A
  * `click` on an action focuses the anchor before the page's listeners on the
  * action run, so a modal dialog that one opens returns focus to the anchor. If
- * the tooltip is still open afterwards, the action has the focus again.
+ * the tooltip is still open afterwards, the action has the focus again. A page
+ * that cancels the `mousedown` of a press on an action, to keep focus in a
+ * field, keeps it there: the `click` moves focus only from an action then.
  *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
