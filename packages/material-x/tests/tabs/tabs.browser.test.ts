@@ -569,6 +569,20 @@ describe.each(['tabs', 'link-tabs'] as const)(
       expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
     });
 
+    it("should follow the smooth scroll of the page's part bar when the page selects a tab after it", async () => {
+      const style = document.createElement('style');
+      style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+      document.body.append(style);
+      const { tabs, items } = await createBar({ selected: 0 });
+      await nextPaint();
+
+      select(items, items[19]!);
+      const { scrollLeft } = barOf(tabs);
+      await expect.poll(() => cutOf(tabs, items[19]!)).toEqual([0, 0]);
+
+      expect(scrollLeft).toBe(0);
+    });
+
     it('should leave the page where it is when the bar is below the end of the window', async () => {
       const space = document.createElement('div');
       space.style.blockSize = '3000px';
