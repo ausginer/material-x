@@ -1,6 +1,6 @@
 # Registered numbers in place of registered lengths (#1201): the report
 
-**Implemented 2026-12-28 by the implementer, on `material-x/zoom-lengths-1`,** from `main` at `6f5c959b2`, on the coordinator's task for #1201 r1 and [`repo:RD-265`](../decisions/RD-265.md).
+**Implemented 2026-12-28 by the implementer, on `material-x/zoom-lengths-1`,** from `main` at `6f5c959b2`, on the coordinator's task for #1201 r1, [`repo:RD-265`](../decisions/RD-265.md) and, for the list items, [`repo:RD-266`](../decisions/RD-266.md).
 
 ## What changed
 
@@ -16,12 +16,12 @@
 
 ## Property 2: at `zoom: 1`
 
-[`checks/zoom-one.txt`](checks/zoom-one.txt) compares 595 states before and after in each engine. The button family and the switch draw the same in every one. The list items draw the same but for two cases, and both are with the architect as a question on `RD-167`:
+[`checks/zoom-one.txt`](checks/zoom-one.txt) compares 595 states before and after in each engine. The button family and the switch draw the same in every one. The list items draw the same but for two cases, and `RD-266` accepts both:
 
-1. **A page removes a shape that has a percentage.** The corner no longer moves from the percentage. That part goes at once, and the state's own length moves in from 0, or in Chromium from the percentage's number as px. Setting a shape, changing between two set shapes and removing a length all move as before.
-2. **In WebKit, a public shape changes while a press runs, on an item with content in `actions`.** The new value comes at once. There the press moves on the element that draws the corner, so it looks like the WebKit fault of #1177. This wasn't isolated.
+1. **A page removes a shape that has a percentage** (`RD-266` property 5). The corner no longer moves from the percentage. That part goes at once, and the state's own length moves in from 0, or in Chromium from the percentage's number as px. Setting a shape, changing between two set shapes and removing a length all move as before.
+2. **In WebKit, a public shape changes while a press runs, on an item with content in `actions`** (`RD-266` property 6). The new value comes at once. There the press moves on the element that draws the corner, so it looks like the WebKit fault of #1177. This wasn't isolated.
 
-**Present rows that changed:** the helpers that read a registered value read a number, and the row on the list item's transitions names `border-radius` with 0s. New rows hold a change of the public shape between lengths and percentages, and the removal of a length.
+**Present rows that changed:** the helpers that read a registered value read a number, and the row on the list item's transitions names `border-radius` with 0s. New rows hold a change of the public shape between lengths and percentages, the setting of a length where there was none, and the removal of a length.
 
 ## Property 3: Mozilla
 
@@ -40,17 +40,19 @@
 | the public shape only through the numbers    | chromium | 16             |
 | the public shape not in the numbers          | chromium | 4              |
 | the icon button's margin without 1px         | chromium | 11             |
+| border-radius has no transition              | chromium | 16             |
 
 ## Other checks
 
 - The tests of the buttons, groups, list, switch and toolbars, and the package's rows on private properties, reduced motion and first paint, pass in Chromium: 66 files, 3346 tests.
 - In Firefox and WebKit, the changed files and four of their neighbours pass: 7 files, 264 tests.
+- The four rows on the setting of a length came after those runs. With them, `list-item-press.spec` passes in the three engines, 59 tests in each.
 - Typecheck, format and lint pass, and the legacy scan has no finding.
 - [Size](checks/size.txt): a list item grows by 0.05 to 0.06 kB, and the other components move by 0.07 kB or less either way.
 
-## For the architect
+## The zoom's factor
 
-`RD-265` rejects a counter-scale because _"No CSS value has the factor"_. In Firefox one has: `calc(100px / var(--l))`, with `--l` a registered `100px`, is 0.667 at `zoom: 1.5` and 1 in the other engines ([probe](probes/shape-forms.mjs.txt)). It needs a registered length, which property 1 forbids, so nothing here uses it.
+In Firefox a CSS value has it: `calc(100px / var(--l))`, with `--l` a registered `100px`, is 0.667 at `zoom: 1.5` and 1 in the other engines ([probe](probes/shape-forms.mjs.txt)). `RD-265` records it, and its rejection of a counter-scale stands.
 
 ## Not read
 

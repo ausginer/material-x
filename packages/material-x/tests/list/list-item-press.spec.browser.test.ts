@@ -178,7 +178,7 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
     });
   });
 
-  describe('repo:RD-164 property 4: the public shape', () => {
+  describe('repo:RD-266 property 2: the public shape', () => {
     it('should draw --md-list-item-container-shape at every press value', async () => {
       const item = await mountItem(tag, { actions });
       item.style.setProperty('--md-list-item-container-shape', '10px');
@@ -204,7 +204,7 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
     });
   });
 
-  describe('repo:RD-167 property 2: a percentage in the public shape', () => {
+  describe('repo:RD-266 property 1: a percentage in the public shape', () => {
     it('should draw a --md-list-item-container-shape of 50% at every press value', async () => {
       const item = await mountItem(tag, { actions });
       item.style.setProperty('--md-list-item-container-shape', '50%');
@@ -234,11 +234,11 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
     });
   });
 
-  describe('repo:RD-167 property 2: a change of the public shape', () => {
+  describe('repo:RD-266 properties 3 and 5: a change of the public shape', () => {
     /** Changes the public shape, and stops its transitions at `ms`. */
     async function changeShapeAt(
       item: HTMLElement,
-      from: string,
+      from: string | null,
       to: string | null,
       ms: number,
     ): Promise<string> {
@@ -246,7 +246,11 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
       await nextFrame();
       finishTransitions(item);
       const style = getComputedStyle(containerOf(item));
-      expect(style.borderTopLeftRadius).toBe(from);
+
+      if (from) {
+        expect(style.borderTopLeftRadius).toBe(from);
+      }
+
       item.style.setProperty('--md-list-item-container-shape', to);
       await nextFrame();
 
@@ -280,6 +284,17 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
       expect(progress[0]).toBeGreaterThan(0.05);
       expect(progress[0]).toBeLessThan(0.95);
       expect(progress[1]).toBeCloseTo(progress[0]!, 2);
+    });
+
+    it('should move from the corner of the state to a length when the page sets the shape', async () => {
+      const item = await mountItem(tag, { actions });
+      const [rest] = mixedValuesOf(containerOf(item));
+      const start = pixels(await changeShapeAt(item, null, '30px', 0));
+      const middle = pixels(await changeShapeAt(item, null, '30px', 50));
+
+      expect(start).toBeCloseTo(rest, 1);
+      expect(middle).toBeGreaterThan(rest + 1);
+      expect(middle).toBeLessThan(29);
     });
 
     it('should move from a length to the corner of the state when the page removes the shape', async () => {

@@ -27,7 +27,7 @@
    * (`repo:RD-265`).
    *
    * That form takes no percentage, and the public shape can be one
-   * (`repo:RD-167`). A press doesn't change the public shape, so the container
+   * (`repo:RD-266`). A press doesn't change the public shape, so the container
    * draws it as it is, and a change of it is a transition of `border-radius`
    * in place of the typed values'. The two never run together: beside a press
    * that moves the corner, a transition of `border-radius` would smooth the
