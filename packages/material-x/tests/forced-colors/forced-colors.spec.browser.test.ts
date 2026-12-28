@@ -313,7 +313,7 @@ describe.skipIf(server.browser === 'webkit')(
       });
     });
 
-    describe('an open FAB menu', () => {
+    describe('a FAB menu', () => {
       /** Opens the FAB menu, and returns its button. */
       const openMenu = (element: HTMLElement): HTMLElement => {
         const fab = host(element.shadowRoot!.querySelector('mx-fab')!);
@@ -326,6 +326,11 @@ describe.skipIf(server.browser === 'webkit')(
       const html = `<mx-fab-menu aria-label="Actions" style="position: fixed; right: 16px; bottom: 16px">${ICON}<mx-fab-menu-item>Edit</mx-fab-menu-item></mx-fab-menu>`;
 
       it.each([
+        {
+          name: "mx-fab-menu's closed button",
+          html,
+          part: (element) => host(element.shadowRoot!.querySelector('mx-fab')!),
+        },
         { name: "mx-fab-menu's open button", html, part: openMenu },
         {
           name: 'mx-fab-menu-item',
@@ -348,6 +353,15 @@ describe.skipIf(server.browser === 'webkit')(
           ]).toEqual([...edge('CanvasText'), '-1px']);
         },
       );
+
+      it("should draw mx-fab-menu's close icon in the text color of its button", async () => {
+        const element = await mount(html);
+        await force(openMenu(element));
+
+        expect(
+          getComputedStyle(element.shadowRoot!.querySelector('.glyph')!).fill,
+        ).toBe(resolveComputed('color', 'ButtonText'));
+      });
     });
 
     describe('a toolbar (RD-198 property 12)', () => {
