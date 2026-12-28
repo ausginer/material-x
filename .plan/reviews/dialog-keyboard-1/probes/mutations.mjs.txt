@@ -1,0 +1,43 @@
+// Applies each mutation to the unit's sources, runs the three files that hold its rows in one engine, and restores the sources.
+// node mutations.mjs <engine> [<name> ...]   (cwd: the worktree's root)
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+const [engine, ...only] = process.argv.slice(2);
+const OUT = '/tmp/review';
+const X = 'packages/material-x/src/';
+const D = X + 'dialog/dialog.tpl.html', DC = X + 'dialog/styles/main.styles.css', DT = X + 'dialog/dialog.ts';
+const V = X + 'search/search-view.tpl.html', VC = X + 'search/styles/view/main.styles.css', VT = X + 'search/search-view.ts', H = X + 'search/hooks/useResultsKeyboard.ts';
+const EDGE = ":host(:not([layout='full-screen'])) .host:not(:focus-visible) {";
+const CONTENT = '<div class="content" id="content"><slot></slot></div>', RESULTS = '<div class="results"><slot></slot></div>';
+const BASE = execFileSync('git', ['merge-base', 'origin/main', 'HEAD']).toString().trim();
+const M = {
+  'base-sources': 'base',
+  'dialog-slot-scrolls': [[D, CONTENT, '<slot class="content" id="content"></slot>'], [DC, '.content {\n  flex: 1 1 auto;', '.content {\n  display: block;\n  flex: 1 1 auto;']],
+  'view-slot-scrolls': [[V, RESULTS, '<slot class="results"></slot>'], [VC, '.results {\n  flex: 1;', '.results {\n  display: block;\n  flex: 1;'], [VT, "('.results > slot')", "('.results')"]],
+  'basic-edge-under-focus': [[DC, EDGE, ":host(:not([layout='full-screen'])) .host {"]],
+  'full-screen-outline-none': [[DC, "  :host([layout='full-screen']:state(scrolled)) .host::before {\n    border-block-end", "  :host([layout='full-screen']) .host {\n    outline: none;\n  }\n\n  :host([layout='full-screen']:state(scrolled)) .host::before {\n    border-block-end"]],
+  'full-screen-edge': [[DC, EDGE, '.host:not(:focus-visible) {']],
+  'reveal-in-slot': [[H, 'revealItem(results, item)', 'revealItem(slot, item)'], [H, 'revealItem(results, first)', 'revealItem(slot, first)']],
+  'dialog-scroller-tabindex': [[D, '<div class="content"', '<div tabindex="0" class="content"']],
+  'view-scroller-tabindex': [[V, '<div class="results"', '<div tabindex="0" class="results"']],
+  'mine-edge-gone-on-any-focus': [[DC, EDGE, ":host(:not([layout='full-screen'])) .host:not(:focus) {"]],
+  'mine-no-content-id': [[D, ' id="content"', '']],
+};
+const restore = () => execFileSync('git', ['checkout', 'HEAD', '--', 'packages/material-x/src']);
+for (const [name, edits] of [['unmutated', []], ...Object.entries(M)]) {
+  if (only.length && !only.includes(name)) continue;
+  try {
+    if (edits === 'base') execFileSync('git', ['checkout', BASE, '--', 'packages/material-x/src']);
+    else for (const [file, from, to] of edits) {
+      const text = readFileSync(file, 'utf8');
+      if (text.split(from).length !== 2) throw new Error(name + ': ' + file + ' has ' + (text.split(from).length - 1) + ' of ' + from);
+      writeFileSync(file, text.replace(from, () => to));
+    }
+    const json = OUT + '/mut-' + engine + '-' + name + '.json';
+    spawnSync('aube', ['exec', 'vitest', 'run', '-c', 'vitest.config.ts', '--project', 'browser*', '--project', 'spec*', '--reporter=json', '--outputFile.json=' + json, 'tests/dialog/dialog.browser', 'tests/dialog/dialog.spec', 'tests/search/search-view.browser'], { cwd: 'packages/material-x', env: { ...process.env, MX_TEST_ENGINES: engine }, stdio: 'ignore' });
+    const r = JSON.parse(readFileSync(json, 'utf8'));
+    const failed = r.testResults.flatMap((f) => f.assertionResults.filter((a) => a.status === 'failed').map((a) => '    ' + a.fullName));
+    const bad = r.testResults.filter((f) => f.status === 'failed' && !f.assertionResults.length).map((f) => '    FILE ' + f.name + ' ' + (f.message ?? '').slice(0, 200));
+    appendFileSync(OUT + '/mutations.txt', [engine + ' ' + name + ': ' + r.numPassedTests + ' passed, ' + r.numFailedTests + ' failed, ' + r.numPendingTests + ' skipped', ...failed, ...bad].join('\n') + '\n');
+  } finally { restore(); }
+}

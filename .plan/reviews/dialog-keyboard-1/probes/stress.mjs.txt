@@ -1,0 +1,8 @@
+// Repeats the #1045 row that failed once in WebKit, 200 times a layout, and prints how often it fails and what it reads.
+import { readFileSync, writeFileSync } from 'node:fs';
+const p = 'tests/dialog/dialog.browser.test.ts';
+let t = readFileSync(p, 'utf8');
+const row = "it('should fire one close and return the focus when the page closes it before the removal', async () => {";
+if (t.split(row).length !== 2) throw new Error('row ' + t.split(row).length);
+t = t.replace(row, "it.each(Array.from({ length: 200 }, (_, i) => [i]))('stress %i', async () => {");
+writeFileSync('tests/dialog/zz-stress.browser.test.ts', t);
