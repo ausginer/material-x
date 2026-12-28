@@ -57,7 +57,7 @@ By the plan's [fourth step](fab-menu-plan.md#the-fourth-step): one button in pla
 
 **What it changes in each engine** ([frames](checks/step-4-frames.txt), [probe](probes/step-4-frames.browser.test.ts.txt)), for each size, opening and closing, with a pointer that rests and one that arrives with the press:
 
-- **Chromium and Firefox:** nothing. Every frame that was compared is the same as before.
+- **Chromium and Firefox:** nothing, without a CSS `zoom`. Every frame that was compared is the same as before. With a `zoom`, it made the size and the corners wrong in Firefox, which I hadn't read. [Step 5](#step-5) repairs it. _(Corrected 2026-12-28.)_
 - **WebKit, while the elevation moves:** the button moves on its spring. Before, a `large` button had its end size from the first frame, on opening and on closing, and the corners of a `regular` one jumped too.
 - **WebKit, with a pointer that rests:** nothing.
 
@@ -88,3 +88,44 @@ In Chromium, unless a line says otherwise:
 **The scan of `repo:RD-247`** has two findings, both on a dialog that a test opens by script. Neither is a defect.
 
 **Not run:** the whole suites, the site's other rows, `docs-smoke`, the FAB menu's file in Firefox, Safari and a screen reader.
+
+## Step 5
+
+By the plan's [fifth step](fab-menu-plan.md#the-fifth-step), for the findings of the second [feature proof](../reviews/fab-menu-1/feature-proof-2-claude.md). **Status: implemented,** with `main` merged at `6f5c959b2`, which has #1202.
+
+**One registered number moves the button** (`reviewer-1`), at `41f0a21fb`. It is 0 closed and 1 open, and the sheet computes the size and the corners from it (`repo:RD-265`). The new rows are FM-T22's: 8, for the closed, the open and the moving button with `zoom: 1.5`.
+
+**Without a `zoom`, nothing that a person sees changes** ([frames](checks/step-5-frames.txt)). In 432 frames in each engine, with a pointer that rests, arrives or leaves, each size, corner and elevation is the one from before. Each screenshot in Firefox and WebKit is the same too. In Chromium, six screenshots differ, all of `medium` at one time of the closing: 5 or 6 pixels each, by at most 4 of 255.
+
+**The other findings:**
+
+- **`reviewer-2`:** each open image waits until the press wave has gone. In a local run, the button has its color at rest in the six images, also with a wave that lasts 2 s.
+- **`reviewer-3`:** Firefox starts the new motion where the first one is at the time of the click, and not at the drawn frame. The row computes where the first motion is at both times, and a start outside the two fails. It passes in 12 of 12 runs in Firefox.
+- **`reviewer-5`:** the row asks the document for the element at the point, and fails in the three engines when an item covers the button.
+- **`reviewer-6`:** two new rows, one on the corner from which an item grows, in both directions, and one on an open part whose FAB's place is scrolled out of its box.
+- **`reviewer-7`:** `core/styles/elevation/tokens.ts` is `main`'s again.
+- **`reviewer-8`:** the pull request's description says which engines ran where.
+
+[`step-5-witnesses.txt`](checks/step-5-witnesses.txt) has each witness.
+
+**The documentation** has the two sentences, on `focus()` while an item has focus and on a dialog that a page opens by itself.
+
+**`CONTRIBUTING.md`** gets the rule on registered properties here, and not in #1202.
+
+**One thing differs from the plan.** It names three present rows that change with the registered number. The FAB menu's row in `reduced-motion.browser.test.ts` named a registered length too, so it changes with them.
+
+### Size
+
+Brotli bytes, with `main` merged at `6f5c959b2`: `fab-menu/fab-menu` 7705, where it was 7764, `fab-menu/fab-menu-item` 3933, as before, and `complete` 61709, which has `main`'s changes too.
+
+### Checks
+
+After the merge:
+
+- **Chromium:** `tests/fab-menu`, `tests/fab`, `tests/menu`, `tests/bottom-sheet`, `tests/forced-colors`, and the sweeps `axe`, `reduced-motion`, `traits-baseline`, `package-entries`, `private-properties`, `first-paint`, `default-keywords`, `preflight-restore` and `hidden`: 1649 pass and 2 are skipped.
+- **Firefox and WebKit:** `tests/fab-menu` and `tests/fab`: 1018 pass and 46 are skipped.
+- Format, lint and typecheck pass on the changed files, and the check of American spelling passes.
+
+**The scan of `repo:RD-247`** has the two findings of step 4, and neither is a defect.
+
+**Not run:** the whole suites, the site's rows, the Storybook build, Safari and a screen reader.
