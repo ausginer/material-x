@@ -1,0 +1,42 @@
+A real change of the window: readings for the feature proof of #1210, by the reviewer, 2026-12-28
+
+The browsers ran without automation on Xvfb, with no window manager: Chromium 158 and WebKit 27.2 (GTK) of Playwright. Mozilla's own Firefox
+wasn't there, and Playwright's keeps its page focused. The page is ../probes/feature-proof-window.ts.txt. "head" is 93978fe96, and "main" has the
+three files of the hooks as at a3782fd28. The set has chips A, B, C and D. After "->" is document.activeElement. Last come the set's events.
+
+=== main chromium ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on body
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> body | focusin B, focusout B, focusin B, focusout B
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+END
+=== main webkit ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on opener
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> D; back -> D | focusin B, focusin C, focusout C, focusin D
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+END
+=== head chromium ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on opener
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+END
+=== head webkit ===
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  snackbar | key Tab, key Escape | open false | focus on opener
+  snackbar | key Tab, away, back, key Escape | open false | focus on opener
+  chips | no change of the window | hasFocus true | key Delete -> B; remove -> C | focusin B, focusin C
+  chips | the window comes back before the removal | hasFocus true | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  chips | the removal while another window has focus | hasFocus true | key Delete -> B; away -> B; remove -> A; back -> A | focusin B, focusin C, focusout C, focusin D, focusout D, focusin A
+  chips | the page focuses #after, then a change of the window | hasFocus true | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+END

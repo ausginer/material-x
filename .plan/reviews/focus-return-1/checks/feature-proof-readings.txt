@@ -1,0 +1,139 @@
+Focus after a removal: readings for the feature proof of #1210, by the reviewer, 2026-12-28
+
+"head" is 93978fe96. "main" has useRemovedFocus.ts and chip-set.ts as at a3782fd28. The probe is ../probes/feature-proof-focus.browser.test.ts.txt.
+Each reading is the element that has focus at the end. "A/impl" is the primary button of chip A, and "after" is a button of the page.
+"later" has a timeout between the steps, and "one task" has none.
+
+B of A B C D, the page renders the set again by innerHTML, in the handler; C took the place
+    head and main, all engines: A/impl
+B of A B C D, the page renders the set again by innerHTML, 50 ms later; C took the place
+    head and main, all engines: A/impl
+B of A B C D, the page renders the set again by replaceChildren, in the handler; C took the place
+    head and main, all engines: A/impl
+B of A B C D, the page renders the set again by replaceChildren, 50 ms later; C took the place
+    head and main, all engines: A/impl
+D of A B C D, the last, the page renders the set again in the handler; C is the previous
+    head and main, all engines: A/impl
+Delete on B, hidden on the chip, the page focuses #after, removal: later
+    head and main, all engines: after the change body, before the removal after, end after, focusout [to none]
+Delete on B, hidden on the chip, the page focuses #after, removal: one task
+    head chromium, main chromium: after the change body, before the removal after, end C/impl, focusout [to none]
+    head firefox, head webkit, main firefox, main webkit: after the change B/impl, before the removal after, end after, focusout [to after]
+Delete on B, hidden on the chip, the page focuses nothing, removal: later
+    head and main, all engines: after the change body, before the removal body, end body, focusout [to none]
+Delete on B, disabled on the chip, the page focuses #after, removal: later
+    head and main, all engines: after the change body, before the removal after, end after, focusout [to none]
+Delete on B, disabled on the chip, the page focuses #after, removal: one task
+    head and main, all engines: after the change B/impl, before the removal after, end after, focusout [to after]
+Delete on B, disabled on the chip, the page focuses nothing, removal: later
+    head and main, all engines: after the change body, before the removal body, end body, focusout [to none]
+Delete on B, inert on the chip, the page focuses #after, removal: later
+    head and main, all engines: after the change body, before the removal after, end after, focusout [to none]
+Delete on B, inert on the chip, the page focuses #after, removal: one task
+    head and main, all engines: after the change B/impl, before the removal after, end after, focusout [to after]
+Delete on B, inert on the chip, the page focuses nothing, removal: later
+    head and main, all engines: after the change body, before the removal body, end body, focusout [to none]
+Delete on B, display: none on the chip, the page focuses #after, removal: later
+    head and main, all engines: after the change body, before the removal after, end after, focusout [to none]
+Delete on B, display: none on the chip, the page focuses #after, removal: one task
+    head and main, all engines: after the change B/impl, before the removal after, end after, focusout [to after]
+Delete on B, display: none on the chip, the page focuses nothing, removal: later
+    head and main, all engines: after the change body, before the removal body, end body, focusout [to none]
+Delete on B, inert on the set, the page focuses #after, removal: later
+    head and main, all engines: after the change body, before the removal after, end after, focusout [to none]
+Delete on B, inert on the set, the page focuses #after, removal: one task
+    head and main, all engines: after the change B/impl, before the removal after, end after, focusout [to after]
+Delete on B, inert on the set, the page focuses nothing, removal: later
+    head and main, all engines: after the change body, before the removal body, end body, focusout [to none]
+Delete on B, hidden on the set, the page focuses #after, removal: later
+    head and main, all engines: after the change body, before the removal after, end after, focusout [to none]
+Delete on B, hidden on the set, the page focuses #after, removal: one task
+    head and main, all engines: after the change B/impl, before the removal after, end after, focusout [to after]
+Delete on B, hidden on the set, the page focuses nothing, removal: later
+    head and main, all engines: after the change body, before the removal body, end body, focusout [to none]
+Delete on B, a move in the set, the page focuses #after, removal: later
+    head chromium, main chromium: after the change body, before the removal after, end after, focusout [to none]
+    head firefox, head webkit: after the change body, before the removal after, end after, focusout []
+    main firefox, main webkit: after the change body, before the removal after, end C/impl, focusout []
+Delete on B, a move in the set, the page focuses #after, removal: one task
+    head chromium, main chromium: after the change body, before the removal after, end C/impl, focusout [to none]
+    head firefox, head webkit, main firefox, main webkit: after the change body, before the removal after, end C/impl, focusout []
+Delete on B, a move in the set, the page focuses nothing, removal: later
+    head chromium, main chromium: after the change body, before the removal body, end body, focusout [to none]
+    head firefox, head webkit: after the change body, before the removal body, end body, focusout []
+    main firefox, main webkit: after the change body, before the removal body, end C/impl, focusout []
+literal witness: each chip removed 200 ms after its remove; Delete, ArrowRight x2, Delete; C expected
+    head chromium: C/impl left CD at 24 116 224 317
+    head firefox: C/impl left CD at 28 219 228 421
+    head webkit: C/impl left CD at 17 156 218 357
+    main chromium: D/impl left CD at 13 103 214 305
+    main firefox: D/impl left CD at 12 98 213 300
+    main webkit: D/impl left CD at 18 103 219 304
+literal witness: removed 300 ms after Delete, with Tab and Shift+Tab between; C expected
+    head, all engines: B/impl, after, B/impl, end C/impl
+    main, all engines: B/impl, after, B/impl, end body
+dialog, the page removes right after close() in the click handler; C expected
+    head, all engines: C/impl
+    main, all engines: body
+dialog, the page removes 50 ms after close(); C expected
+    head, all engines: C/impl
+    main, all engines: body
+mx-dialog, the page removes right after close() in the click handler; C expected
+    head, all engines: C/impl
+    main, all engines: body
+mx-dialog, the page removes 50 ms after close(); C expected
+    head, all engines: C/impl
+    main, all engines: body
+B had focus before the set was created, then a dialog; C expected
+    head, all engines: C/impl
+    main, all engines: body
+B had focus before the set was created, Delete, the page focuses #after, removal: later
+    head and main, all engines: after
+B had focus before the set was created, Delete, the page focuses #after, removal: one task
+    head and main, all engines: after
+Delete on B, the page moves B to the start and focuses it again, removes it later; A expected
+    head, all engines: A/impl
+    main chromium: body
+    main firefox, main webkit: C/impl
+Delete on B, moveBefore() to the start keeps focus, removal later; A expected
+    head chromium, head firefox: after the move B/impl, end A/impl
+    head webkit, main webkit: no moveBefore()
+    main chromium, main firefox: after the move B/impl, end C/impl
+Delete on B, the page focuses a plain button in the set, removal later
+    head and main, all engines: plain
+Delete on B, the page focuses a button in an iframe, removal: later
+    head and main, all engines: frame
+Delete on B, the page focuses a button in an iframe, removal: one task
+    head and main, all engines: C/impl
+Delete on B, the page moves B to another set, #after focused in the same task before
+    head and main, all engines: after
+Delete on B, the page calls blur() on B and focuses #after, removal: later
+    head and main, all engines: before the removal after, end after
+Delete on B, the page calls blur() on B and focuses #after, removal: one task
+    head and main, all engines: before the removal after, end C/impl
+two removals pending, the page focuses #after, both removed later
+    head and main, all engines: after left CD
+the chip leaves with the whole set, which comes back without it, after the page focused #after in another task
+    head chromium, main chromium: after
+    head firefox, head webkit, main firefox, main webkit: C/impl
+B of A B C D, the page renders the set again with chips from createElement(), in the handler; C expected
+    head, all engines: A/impl
+    main, all engines: C/impl
+B of A B C D, the page renders the set again with chips from createElement(), 50 ms later; C expected
+    head, all engines: A/impl
+    main, all engines: C/impl
+C of A B C D, the page renders the set again with chips from createElement(), in the handler; D expected
+    head, all engines: A/impl
+    main, all engines: D/impl
+C of A B C D, the page renders the set again with chips from createElement(), 50 ms later; D expected
+    head, all engines: A/impl
+    main, all engines: D/impl
+D of A B C D, the page renders the set again with chips from createElement(), in the handler; C expected
+    head, all engines: A/impl
+    main, all engines: C/impl
+D of A B C D, the page renders the set again with chips from createElement(), 50 ms later; C expected
+    head, all engines: A/impl
+    main, all engines: C/impl
+C of A B C D, the page renders the set again with chips from createElement(), and keeps A; D expected
+    head, all engines: B/impl
+    main, all engines: D/impl
