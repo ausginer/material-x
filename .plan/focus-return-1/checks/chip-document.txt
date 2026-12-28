@@ -1,0 +1,252 @@
+Focus after a chip's removal, with one read of whether any element has focus: readings by the architect for repo:RD-154 property 10, sixth
+amendment, 2026-12-28
+
+  head       the code of #1210 at 4187411f6
+  trial      the set decides once, in a microtask, when the page's script for the removal has run. Before each chip that it gives focus to, it reads
+             whether document.activeElement is an element other than body, and stops when it is. It counts the place from the chips before the
+             script's first change. After a focusout, in the next task, it asks the chip by the chip's own shadow root whether it still has focus,
+             and it asks the same at the chip's remove event. It has no focus listener, reads no relatedTarget and doesn't check a chip that stays.
+
+The code was undone after the runs.
+
+1. ROWS, in Playwright's Chromium, Firefox and WebKit. The probe is ../probes/chip-document.browser.test.ts.txt. "name -> element" is what has focus
+   in the end. The set has chips A, B, C and D, and Delete was pressed on B.
+
+  the page removes B, then focuses its own button                          head C, trial the button
+  blur() on B, the page focuses its button and removes B, in one task       head C, trial the button
+  the page moves B in the set, focuses its button and removes B            head C, trial the button
+  the page hides B, focuses its button and removes B, in one task          head C in Chromium and the button in Firefox and WebKit, trial the button
+  the set leaves the document, the page focuses its button, removes B and puts the set back    head C, trial the button
+  the page focuses a button in an iframe and removes B, in one task         head C, trial the iframe
+  the page removes B, then focuses a button in an iframe                   head C, trial the iframe
+  a focus listener of C focuses a button in an iframe                      head and trial the iframe
+  a focus listener of C focuses the page's button                          head and trial the button
+  a focus listener of C takes focus off C                                  head body, trial D
+  new chips are added first, and then the old ones leave, in one task       head the new first chip, trial the new chip in B's place
+  no focus event reaches the set                                           head A, trial C
+  a focusout at B that names no element, as when the window loses focus    head body, trial C
+  the page moves B in the set and focuses nothing, and later removes B      head body, trial body in Chromium and D in Firefox and WebKit
+  blur() on B in an earlier task                                           head and trial body
+  the page focused its button, which lost focus again, then B is removed    trial body, head not read
+  a dialog closes, then B is removed                                       head and trial C
+  B is removed, then the dialog closes                                     head and trial body
+  the page empties the set and draws it in a later task                    trial body, head not read
+  the page empties the set and draws it after await Promise.resolve()      trial C, head not read
+
+  The trial passes each row of chip-place.browser.test.ts.txt. It passes each row of chip-set.browser.test.ts, with the rows that #1210's implementer
+  had written for #1207 r2 and not committed, but for one in the three engines: focus that a chip's own listener takes off it to no element.
+
+2. MUTATIONS OF THE TRIAL, over the rows above, those of chip-place and those of chip-set.browser.test.ts. Rows that fail with the unchanged trial too
+   aren't listed.
+
+== no read of the document
+  nearly every row that moves focus fails in the three engines: the search doesn't end at the first chip that takes focus
+== one read, before the first chip only
+  nearly every row that moves focus fails in the three engines: the search doesn't end at the first chip that takes focus
+== no wait for the end of the task
+  chromium:
+    × innerHTML handler B
+    × innerHTML handler C
+    × innerHTML handler D
+    × innerHTML later B
+    × innerHTML later C
+    × innerHTML later D
+    × template handler B
+    × template handler C
+    × template handler D
+    × template later B
+    × template later C
+    × template later D
+    × one append each handler B
+    × one append each handler C
+    × one append each handler D
+    × one append each later B
+    × one append each later C
+    × one append each later D
+    × should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+    × should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+    × should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+    × should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+    × should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+  firefox:
+    × should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+    × should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+    × should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+    × should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+    × should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+    × innerHTML handler B
+    × innerHTML handler C
+    × innerHTML handler D
+    × innerHTML later B
+    × innerHTML later C
+    × innerHTML later D
+    × template handler B
+    × template handler C
+    × template handler D
+    × template later B
+    × template later C
+    × template later D
+    × one append each handler B
+    × one append each handler C
+    × one append each handler D
+    × one append each later B
+    × one append each later C
+    × one append each later D
+  webkit:
+    × innerHTML handler B
+    × innerHTML handler C
+    × innerHTML handler D
+    × innerHTML later B
+    × innerHTML later C
+    × innerHTML later D
+    × template handler B
+    × template handler C
+    × template handler D
+    × template later B
+    × template later C
+    × template later D
+    × one append each handler B
+    × one append each handler C
+    × one append each handler D
+    × one append each later B
+    × one append each later C
+    × one append each later D
+    × should focus C when the page answers the remove of B, of A to D, with all chips drawn again from HTML text
+    × should focus C when the page answers the remove of D, of A to D, with all chips drawn again from HTML text
+    × should focus the new third chip when the page keeps the first and draws the others again from HTML text in place of the third
+    × should focus the chip in the place when the page draws all chips again from createElement() twice in one task
+    × should focus the chip in the place when the page draws all chips again from HTML text twice in one task
+== no ask of the chip at its remove
+  chromium:
+    × should focus the next chip's first action when the chip had focus before the set was created
+  firefox:
+    × should focus the next chip's first action when the chip had focus before the set was created
+  webkit:
+    × should focus the next chip's first action when the chip had focus before the set was created
+== nothing at focusout
+  chromium:
+    × blur in an earlier task
+    × should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+  firefox:
+    × should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+    × blur in an earlier task
+  webkit:
+    × blur in an earlier task
+    × should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task
+== focusout forgets the chip without asking it
+  chromium:
+    × window away by events: a focusout without relatedTarget
+    × should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+    × should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+  firefox:
+    × should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+    × window away by events: a focusout without relatedTarget
+  webkit:
+    × window away by events: a focusout without relatedTarget
+    × should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal
+== no focusin
+  chromium:
+    × dialog: closes, then removes
+    × should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+    × should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+    × should focus the next chip's first action after a real Tab out of the set and back before the removal
+    × should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+  firefox:
+    × should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+    × should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+    × should focus the next chip's first action after a real Tab out of the set and back before the removal
+    × should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+    × dialog: closes, then removes
+  webkit:
+    × dialog: closes, then removes
+    × should focus the next chip's first action after a removal that a person confirmed in a modal dialog
+    × should focus the next chip's first action after a removal that a person confirmed in a modal mx-dialog
+    × should focus the next chip's first action after a real Tab out of the set and back before the removal
+    × should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first
+== a chip that fired no remove counts
+  chromium:
+    × should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+  firefox:
+    × should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+  webkit:
+    × should leave focus where the platform puts it after the removal of a focused chip that fired no remove
+
+3. A REAL CHANGE OF THE WINDOW, with the trial. The browsers ran without automation on an Xvfb of their own, with no window manager: Chromium 158 and
+   WebKit 27.2 (GTK) of Playwright, and Mozilla's own Firefox 162.0.2. The page is ../probes/chip-document-window.ts.txt. After "->" is
+   document.activeElement. Last come the set's events. In "iframe", the set is in an iframe and the page around it has a text field. "other site" is
+   127.0.0.1 in a page of localhost. WebKit gave no focus to the chip there, so that case isn't read in WebKit.
+
+chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+  chips | no change of the window | key Delete -> B; remove -> C | focusin B, focusout B, focusin C
+  chips | the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusout B, focusin C
+  chips | the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  chips | the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  chips | blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  chips | the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  chips | two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  chips | the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+  chips | the page draws the chips again from HTML text while away | key Delete -> B; away -> B; draw again -> C; back -> C | focusin B, focusout B, focusin C
+  chips | another chip leaves while away, then the removal | key Delete -> B; away -> B; remove A -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  iframe | same origin, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | same origin, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  iframe | other site, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | other site, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+  chips | no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  chips | the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusout B, focusin B, focusin C
+  chips | the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  chips | the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  chips | blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  chips | the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  chips | two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusout B, focusin D
+  chips | the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusout D, focusin C
+  chips | the page draws the chips again from HTML text while away | key Delete -> B; away -> B; draw again -> C; back -> C | focusin B, focusout B, focusin C
+  chips | another chip leaves while away, then the removal | key Delete -> B; away -> B; remove A -> B; remove -> C; back -> C | focusin B, focusout B, focusin C
+  iframe | same origin, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | same origin, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  iframe | other site, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | other site, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+webkit
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+  chips | no change of the window | key Delete -> B; remove -> C | focusin B, focusin C
+  chips | the window comes back before the removal | key Delete -> B; away -> B; back -> B; remove -> C | focusin B, focusin C
+  chips | the removal while another window has focus | key Delete -> B; away -> B; remove -> C; back -> C | focusin B, focusin C
+  chips | the page focuses #after, then a change of the window | key Delete -> B; focus after -> after; away -> after; back -> after; remove -> after | focusin B, focusout B
+  chips | blur() in an earlier task, then the removal while away | key Delete -> B; blur -> body; away -> body; remove -> body; back -> body | focusin B, focusout B
+  chips | the page focuses #after while away, then the removal | key Delete -> B; away -> B; focus after -> after; remove -> after; back -> after | focusin B, focusout B
+  chips | the page focuses #after and removes in one task while away | key Delete -> B; away -> B; focus after and remove -> after; back -> after | focusin B, focusout B
+  chips | two removals while away | key Delete -> B; away -> B; remove -> C; ask C -> C; remove C -> D; back -> D | focusin B, focusin C, focusin D
+  chips | the last chip, removal while another window has focus | after the removal C, back C | focusin B, focusout B, focusin D, focusin C
+  chips | the page draws the chips again from HTML text while away | key Delete -> B; away -> B; draw again -> C; back -> C | focusin B, focusin C
+  chips | another chip leaves while away, then the removal | key Delete -> B; away -> B; remove A -> B; remove -> C; back -> C | focusin B, focusin C
+  iframe | same origin, focus stays in the frame | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; remove B -> outer frame, inner C, removes 1, inner hasFocus true; Backspace -> outer frame, inner C, removes 2, inner hasFocus true
+  iframe | same origin, focus in the outer field | focus B -> outer frame, inner B, removes 0, inner hasFocus true; Delete -> outer frame, inner B, removes 1, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 1, inner hasFocus false; remove B -> outer text, inner body, removes 1, inner hasFocus false; Backspace -> outer text, inner body, removes 1, inner hasFocus false
+  iframe | other site, focus stays in the frame | focus B -> outer frame, inner body, removes 0, inner hasFocus true; Delete -> outer frame, inner body, removes 0, inner hasFocus true; remove B -> outer frame, inner body, removes 0, inner hasFocus true; Backspace -> outer frame, inner body, removes 0, inner hasFocus true
+  iframe | other site, focus in the outer field | focus B -> outer frame, inner body, removes 0, inner hasFocus true; Delete -> outer frame, inner body, removes 0, inner hasFocus true; the outer page focuses its field -> outer text, inner body, removes 0, inner hasFocus false; remove B -> outer text, inner body, removes 0, inner hasFocus false; Backspace -> outer text, inner body, removes 0, inner hasFocus false
+
+4. WHAT THE PERSON LOSES, by the same page with two more keys. With head, no element has focus after the window comes back, in Chromium and
+   Firefox. ArrowRight does nothing. Tab goes to the button after the set, and Shift+Tab to the button before it in Chromium and to chip A in Firefox.
+   So the browser goes on from the place, and not from the top of the page.
+
+head chromium
+  chips | lost while away, then ArrowRight, then Tab | key Delete -> B; away -> B; remove -> body; back -> body; key ArrowRight -> body; key Tab -> after | focusin B, focusout B
+  chips | lost while away, then Shift+Tab | key Delete -> B; away -> B; remove -> body; back -> body; key Shift+Tab -> before | focusin B, focusout B
+head firefox
+  chips | lost while away, then ArrowRight, then Tab | key Delete -> B; away -> B; remove -> body; back -> body; key ArrowRight -> body; key Tab -> after | focusin B, focusout B
+  chips | lost while away, then Shift+Tab | key Delete -> B; away -> B; remove -> body; back -> body; key Shift+Tab -> A | focusin B, focusout B, focusin A
+head webkit
+  chips | lost while away, then ArrowRight, then Tab | key Delete -> B; away -> B; remove -> A; back -> A; key ArrowRight -> A; key Tab -> after | focusin B, focusin C, focusout C, focusin D, focusout D, focusin A, focusout A
+  chips | lost while away, then Shift+Tab | key Delete -> B; away -> B; remove -> A; back -> A; key Shift+Tab -> before | focusin B, focusin C, focusout C, focusin D, focusout D, focusin A, focusout A
+trial chromium
+  chips | lost while away, then ArrowRight, then Tab | key Delete -> B; away -> B; remove -> C; back -> C; key ArrowRight -> C; key Tab -> after | focusin B, focusout B, focusin C, focusout C
+  chips | lost while away, then Shift+Tab | key Delete -> B; away -> B; remove -> C; back -> C; key Shift+Tab -> before | focusin B, focusout B, focusin C, focusout C
+trial firefox
+  chips | lost while away, then ArrowRight, then Tab | key Delete -> B; away -> B; remove -> C; back -> C; key ArrowRight -> C; key Tab -> after | focusin B, focusout B, focusin C, focusout C
+  chips | lost while away, then Shift+Tab | key Delete -> B; away -> B; remove -> C; back -> C; key Shift+Tab -> before | focusin B, focusout B, focusin C, focusout C
+trial webkit
+  chips | lost while away, then ArrowRight, then Tab | key Delete -> B; away -> B; remove -> C; back -> C; key ArrowRight -> C; key Tab -> after | focusin B, focusin C, focusout C
+  chips | lost while away, then Shift+Tab | key Delete -> B; away -> B; remove -> C; back -> C; key Shift+Tab -> before | focusin B, focusin C, focusout C

@@ -53,6 +53,11 @@ export type ChipValues = {
 export type ChipActions = Readonly<{
   /** Focuses the chip's last action: an input chip's remove button. */
   focusLast: () => void;
+  /**
+   * Whether one of the chip's actions is its document's focused element, also
+   * while another window has focus and no element matches `:focus`.
+   */
+  hasFocus: () => boolean;
 }>;
 
 /**
@@ -96,13 +101,15 @@ export function useChipCore(
 }
 
 /**
- * Attaches an assist, filter or suggestion chip's behavior to its button, its
- * `.ripple` element and its `icon` slot, which the component finds in its root:
+ * Attaches an assist, filter or suggestion chip's behavior to its shadow root,
+ * and to its button, its `.ripple` element and its `icon` slot, which the
+ * component finds there:
  * the host's ARIA, focus, ripple, `disabled` and `elevated`, the slot's
  * presence, and what the chip takes from the chip set that holds it.
  */
 export function useChipBehavior(
   host: ChipCore,
+  root: ShadowRoot,
   target: HTMLButtonElement,
   ripple: HTMLElement,
   iconSlot: HTMLSlotElement,
@@ -137,6 +144,7 @@ export function useChipBehavior(
       focusLast() {
         target.focus();
       },
+      hasFocus: () => !!root.activeElement,
     },
   );
 
