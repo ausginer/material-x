@@ -4,7 +4,12 @@ import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/list.ts';
-import { nextFrame, pixels, settleAnimations } from '../browser.ts';
+import {
+  nextFrame,
+  type Radius,
+  radiusOf,
+  settleAnimations,
+} from '../browser.ts';
 
 export const INTERACTIVE_ITEMS = [
   'mx-list-button-item',
@@ -127,8 +132,8 @@ export function pressValueOf(host: Element): number {
   return Number.parseFloat(getComputedStyle(host).getPropertyValue('--_press'));
 }
 
-/** The corners of the element, from the top left clockwise. */
-export function cornersOf(element: Element): number[] {
+/** The radii of the element's corners, from the top left clockwise. */
+export function radiiOf(element: Element): Radius[] {
   const style = getComputedStyle(element);
 
   return [
@@ -136,7 +141,28 @@ export function cornersOf(element: Element): number[] {
     style.borderTopRightRadius,
     style.borderBottomRightRadius,
     style.borderBottomLeftRadius,
-  ].map(pixels);
+  ].map(radiusOf);
+}
+
+/**
+ * The corners of the element, from the top left clockwise, in pixels. An
+ * interactive item's radius is a sum with a percentage, which is 0 here.
+ */
+export function cornersOf(element: Element): number[] {
+  return radiiOf(element).map(({ length, percentage }) => {
+    if (percentage !== 0) {
+      throw new Error(`Expected no percentage, received ${percentage}%`);
+    }
+
+    return length;
+  });
+}
+
+/** The element's top left corner as it is drawn, along its width, in pixels. */
+export function drawnCornerOf(element: HTMLElement): number {
+  const [{ length, percentage }] = radiiOf(element) as [Radius];
+
+  return length + (percentage / 100) * element.offsetWidth;
 }
 
 /** The corner at rest and pressed that the element mixes, in pixels. */

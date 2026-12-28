@@ -11,7 +11,7 @@ import '../src/list/list-link-item.ts';
 import '../src/list/list.ts';
 import '../src/switch/switch.ts';
 import '../src/toolbar/docked-toolbar.ts';
-import { centreOf, nextFrame, settleAnimations } from './browser.ts';
+import { centreOf, nextFrame, radiusOf, settleAnimations } from './browser.ts';
 
 /** Each number that a component draws, in px at `zoom: 1`, by what it is. */
 export type Drawing = Readonly<Record<string, number | string>>;
@@ -67,10 +67,6 @@ export function drawingOf(frame: HTMLElement): Drawing {
     drawing[`${name} height`] = height / zoom;
 
     for (const property of [
-      'border-top-left-radius',
-      'border-top-right-radius',
-      'border-bottom-right-radius',
-      'border-bottom-left-radius',
       'padding-left',
       'padding-right',
       'margin-left',
@@ -80,6 +76,17 @@ export function drawingOf(frame: HTMLElement): Drawing {
       drawing[`${name} ${property}`] = /^[\d.]+px$/u.test(value)
         ? Number.parseFloat(value)
         : value;
+    }
+
+    for (const property of [
+      'border-top-left-radius',
+      'border-top-right-radius',
+      'border-bottom-right-radius',
+      'border-bottom-left-radius',
+    ]) {
+      const { length, percentage } = radiusOf(style.getPropertyValue(property));
+      drawing[`${name} ${property}`] = length;
+      drawing[`${name} ${property}, percentage`] = percentage;
     }
 
     if (element.matches('.handle')) {

@@ -23,31 +23,58 @@
    * The corner is a mix of its value at rest and its value pressed, by the
    * press (`repo:RD-164` property 4). The typed values are declared here, so
    * that a change of either, by a selection, a hover, a focus or `disabled`,
-   * is a transition on this element. Each is a length divided by `1px`
-   * (`repo:RD-265`).
+   * is a transition on this element. `border-radius` has none: one would
+   * smooth the press's spring.
    *
-   * That form takes no percentage, and the public shape can be one
-   * (`repo:RD-266`). A press doesn't change the public shape, so the container
-   * draws it as it is, and a change of it is a transition of `border-radius`
-   * in place of the typed values'. The two never run together: beside a press
-   * that moves the corner, a transition of `border-radius` would smooth the
-   * spring, and WebKit doesn't draw one while a typed value has its own.
+   * The public shape is a length or a percentage. A length is in the two
+   * numbers, and a percentage in the third value. The corner is always the
+   * sum of both parts, so a change from one kind to the other starts from the
+   * corner that is drawn (`repo:RD-269`).
+   *
+   * The arctangent takes a length and nothing else, where a division by `1px`
+   * takes a percentage in Chromium (`repo:RD-268`). In Firefox it is up to
+   * 0.0002 off, so the numbers are rounded, and it turns negative for a very
+   * long length, such as `calc(infinity * 1px)`, so the length has a limit.
    */
-  --_rest-container-shape: calc(
-    var(--md-list-item-container-shape, var(--_container-expressive-shape)) /
-      1px
+  --_rest-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_pressed-container-shape: calc(
-    var(
-        --md-list-item-container-shape,
-        var(--_container-expressive-shape-pressed)
-      ) /
-      1px
+  --_pressed-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape-pressed)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_public-shape-set: var(--md-list-item-container-shape, 0s);
-  border-radius: calc(var(--md-list-item-container-shape, (var(--_rest-container-shape) +
-    (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
-    var(--_press)) * 1px));
+  --_container-shape-percentage: var(--md-list-item-container-shape, 0%);
+  border-radius: calc(
+    (
+        var(--_rest-container-shape) +
+          (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
+          var(--_press)
+      ) *
+      1px + var(--_container-shape-percentage)
+  );
   /* The container's opacity reaches the container and none of the content. */
   background: color-mix(
     in srgb,
@@ -62,14 +89,9 @@
   text-align: start;
   -webkit-tap-highlight-color: transparent;
   transition:
-    --_rest-container-shape
-      calc(var(--_corner-duration) * (1 - var(--_public-shape-set) / 1s))
-      var(--_corner-easing),
-    --_pressed-container-shape
-      calc(var(--_corner-duration) * (1 - var(--_public-shape-set) / 1s))
-      var(--_corner-easing),
-    border-radius calc(var(--_corner-duration) * var(--_public-shape-set) / 1s)
-      var(--_corner-easing);
+    --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_container-shape-percentage var(--_corner-duration) var(--_corner-easing);
 
   /* For shadow */
   &::before,
@@ -98,21 +120,45 @@
   display: flex;
   align-items: center;
   min-block-size: var(--_container-height);
-  --_rest-container-shape: calc(
-    var(--md-list-item-container-shape, var(--_container-expressive-shape)) /
-      1px
+  --_rest-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_pressed-container-shape: calc(
-    var(
-        --md-list-item-container-shape,
-        var(--_container-expressive-shape-pressed)
-      ) /
-      1px
+  --_pressed-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape-pressed)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_public-shape-set: var(--md-list-item-container-shape, 0s);
-  border-radius: calc(var(--md-list-item-container-shape, (var(--_rest-container-shape) +
-    (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
-    var(--_press)) * 1px));
+  --_container-shape-percentage: var(--md-list-item-container-shape, 0%);
+  border-radius: calc(
+    (
+        var(--_rest-container-shape) +
+          (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
+          var(--_press)
+      ) *
+      1px + var(--_container-shape-percentage)
+  );
   background: color-mix(
     in srgb,
     var(--md-list-item-container-color, var(--_container-color))
@@ -130,14 +176,9 @@
    */
   transition:
     --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),
-    --_rest-container-shape
-      calc(var(--_corner-duration) * (1 - var(--_public-shape-set) / 1s))
-      var(--_corner-easing),
-    --_pressed-container-shape
-      calc(var(--_corner-duration) * (1 - var(--_public-shape-set) / 1s))
-      var(--_corner-easing),
-    border-radius calc(var(--_corner-duration) * var(--_public-shape-set) / 1s)
-      var(--_corner-easing);
+    --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_container-shape-percentage var(--_corner-duration) var(--_corner-easing);
 
   .host {
     flex: 1 1 auto;
@@ -253,10 +294,10 @@
 @layer {
   :host {
     --_container-opacity: initial;
+    --_container-shape-percentage: initial;
     --_forced-content-color: initial;
     --_opacity: initial;
     --_pressed-container-shape: initial;
-    --_public-shape-set: initial;
     --_rest-container-shape: initial;
   }
 }

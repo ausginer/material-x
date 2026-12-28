@@ -90,39 +90,61 @@
    * value pressed, by the press (`repo:RD-156` property 4). The typed values
    * at rest and pressed are declared here, so that a change of either, by a
    * selection, a hover or a change of size, is a transition on this element.
-   * `border-radius` and `padding-inline` have none. Each typed value is a
-   * length divided by `1px`, and what it draws is multiplied by `1px`
-   * (`repo:RD-265`).
+   * `border-radius` and `padding-inline` have none. Each typed value is the
+   * number of px of a length, and what it draws is multiplied by `1px`
+   * (`repo:RD-265`). A page can set each of these lengths, the corners' by the
+   * button's height. The arctangent takes a length and nothing else, where a
+   * division by `1px` takes a percentage in Chromium (`repo:RD-268`). In
+   * Firefox it is up to 0.0002 off, so the number is rounded.
    *
    * A corner is the outer corner, or the inner one where a connected group or
    * a split button sets its `--_inner-<corner>` to 1. The outer corner is the
    * button's shape unless the group gives its own.
    */
-  --_rest-outer-corner: calc(
-    var(--_outer-corner, var(--_container-shape)) / 1px
+  --_rest-outer-corner: round(
+    tan(atan2(var(--_outer-corner, var(--_container-shape)), 1px)),
+    0.001
   );
-  --_pressed-outer-corner: calc(
-    var(
-        --_outer-corner-pressed,
-        var(--_container-shape-pressed, var(--_container-shape))
-      ) /
-      1px
+  --_pressed-outer-corner: round(
+    tan(
+      atan2(
+        var(
+          --_outer-corner-pressed,
+          var(--_container-shape-pressed, var(--_container-shape))
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_rest-inner-corner: calc(
-    var(--_inner-corner, var(--_outer-corner, var(--_container-shape))) / 1px
+  --_rest-inner-corner: round(
+    tan(
+      atan2(
+        var(--_inner-corner, var(--_outer-corner, var(--_container-shape))),
+        1px
+      )
+    ),
+    0.001
   );
-  --_pressed-inner-corner: calc(
-    var(
-        --_inner-corner-pressed,
-        var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
-      ) /
-      1px
+  --_pressed-inner-corner: round(
+    tan(
+      atan2(
+        var(
+          --_inner-corner-pressed,
+          var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_rest-leading-space: calc(
-    var(--md-button-leading-space, var(--_leading-space)) / 1px
+  --_rest-leading-space: round(
+    tan(atan2(var(--md-button-leading-space, var(--_leading-space)), 1px)),
+    0.001
   );
-  --_rest-trailing-space: calc(
-    var(--md-button-trailing-space, var(--_trailing-space)) / 1px
+  --_rest-trailing-space: round(
+    tan(atan2(var(--md-button-trailing-space, var(--_trailing-space)), 1px)),
+    0.001
   );
   --_outer: calc(
     (

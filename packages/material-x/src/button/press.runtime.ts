@@ -10,7 +10,7 @@
  *   button's side that faces it.
  * - The corners and inline spaces at rest and pressed, which `.host` mixes
  *   by the press. Their changes at rest are CSS transitions of these values.
- *   Each is a length divided by `1px`, because Firefox applies a CSS `zoom`
+ *   Each is a length's number of px, because Firefox applies a CSS `zoom`
  *   twice to a registered length (`repo:RD-265`).
  */
 for (const name of [
