@@ -43,3 +43,17 @@ The tiers are the reviewer's and aren't disputed.
 6. **The pull request's description** says what changed. It still closes #1207, #1215 and #1191.
 
 No window run is owed: the change is in the count alone, and the rows read it. A recheck then covers what changed.
+
+## The acceptance
+
+**#1207 r5, #1215 r1 and #1191 r3 are accepted for closure,** on 2026-12-28, on the coordinator's task, at the commit that adds this section. By an architect who wrote none of the three contracts. Read at `fba2843f7`, whose code is that of `accb87d23`.
+
+- **The reviews:** the [second recheck](../reviews/focus-return-1/recheck-2-claude.md) accepts `c9940eb96`. `proof-1` to `proof-4` and `recheck-1` are repaired or ruled on, and `recheck-2` is settled by the narrower property 10 and the owner's answer to Q5.
+- **`second-1` is repaired here:** the paragraph on RD-154's seventh amendment now says that the owner answered Q5, and that no question is open. No property changes.
+- **The witnesses:** I compared each one of the three bodies with the unit's rows and with the readings of the window. I ran `chip-set.browser.test.ts` and `snackbar.browser.test.ts` at `fba2843f7`, one engine at a time: Chromium 133 passed, Firefox and WebKit 128 passed and 5 skipped each. I ran no mutation and no window probe.
+- **The window, for #1215:** the second recheck read the removal while another window has focus with the final code. The page's own element and the set in an `<iframe>` were read with the code of `b73e08662`. In the set, only the count of the place has changed since, which decides which chip is first and not whether focus moves, so those readings stand.
+- **The pages** of `mx-chip-set` and `mx-input-chip` say what #1207's property 1 asks, and neither asks for a later task.
+- **`verify`** passed in full on `c9940eb96`, with Chromium (run 52322959554), and in its reduced form on `fba2843f7` (run 52327890782). Only records change after `c9940eb96`.
+- **Not part of the closure:** what property 10 names as not promised, and what the reviews name as not read, such as Safari itself and a screen reader.
+
+The acceptance itself is a comment on each issue.
