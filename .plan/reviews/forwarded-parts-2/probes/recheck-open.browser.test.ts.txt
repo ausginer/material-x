@@ -1,0 +1,196 @@
+
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/search/search-view.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import { nextFrame } from './browser.ts';
+
+const out: string[] = [];
+let seed = 1;
+const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+type Kind = { name: string; tag: string; child: string; attrs: string; search?: boolean };
+const KINDS: Kind[] = ([
+  { name: 'toolbar', tag: 'mx-docked-toolbar', child: 'mx-button', attrs: '' },
+  { name: 'floating', tag: 'mx-floating-toolbar', child: 'mx-button', attrs: '' },
+  { name: 'tabs', tag: 'mx-tabs', child: 'mx-tab', attrs: '' },
+  { name: 'link-tabs', tag: 'mx-link-tabs', child: 'mx-link-tab', attrs: '' },
+  { name: 'chips', tag: 'mx-chip-set', child: 'mx-filter-chip', attrs: '' },
+  { name: 'connected', tag: 'mx-connected-button-group', child: 'mx-switch-button', attrs: '' },
+  { name: 'search', tag: 'mx-search-view', child: 'mx-list-button-item', attrs: '', search: true },
+] as Kind[]).filter((k) => k.search);
+const MODES = ['open', 'closed', 'two', 'two-closed', 'before', 'fallback'] as const;
+const EXTRA = '<slot name="extra"></slot>', DEF = '<slot></slot>';
+const render = (k: Kind, c: string) => '<' + k.tag + ' aria-label="N">' + (k.search ? '<mx-list>' + c + '</mx-list>' : c) + '</' + k.tag + '>';
+async function build(k: Kind, mode: (typeof MODES)[number]) {
+  const page = document.createElement('div');
+  document.body.append(page);
+  if (mode === 'before') {
+    const t = document.createElement('div');
+    t.innerHTML = render(k, EXTRA + DEF);
+    document.body.append(t);
+    await nextFrame();
+    const root = page.attachShadow({ mode: 'closed' });
+    root.append(...t.childNodes);
+    t.remove();
+    return { light: page, component: root.firstElementChild as HTMLElement, slots: [root.querySelector('slot')!] };
+  }
+  if (mode === 'two' || mode === 'two-closed') {
+    const m = mode === 'two' ? 'open' : 'closed';
+    const root = page.attachShadow({ mode: m });
+    const inner = document.createElement('div');
+    const ir = inner.attachShadow({ mode: m });
+    ir.innerHTML = render(k, EXTRA + DEF);
+    inner.innerHTML = '<slot name="extra" slot="extra"></slot><slot></slot>';
+    root.append(inner);
+    return { light: page, component: ir.firstElementChild as HTMLElement, slots: [ir.querySelector('slot')!, inner.querySelector('slot')!] };
+  }
+  const root = page.attachShadow({ mode: mode === 'closed' ? 'closed' : 'open' });
+  root.innerHTML = render(k, mode === 'fallback' ? '<slot name="none">' + EXTRA + '</slot>' + DEF : EXTRA + DEF);
+  return { light: page, component: root.firstElementChild as HTMLElement, slots: mode === 'fallback' ? [...root.querySelectorAll('slot')].slice(0, 2) : [root.querySelector('slot')!] };
+}
+const tab = (e: Element) => e.getAttribute('tabindex') ?? e.shadowRoot?.querySelector('.host')?.getAttribute('tabindex') ?? null;
+
+it('random hidden slots', { timeout: 550000 }, async () => {
+  let all = 0, allBad = 0;
+  for (const k of KINDS) for (const mode of MODES) {
+    let n = 0, bad = 0, multi = 0;
+    for (let run = 0; run < 5; run += 1) {
+      seed = 997 * run + 13 + k.name.length * 37 + mode.length * 5;
+      document.body.innerHTML = '';
+      const a = await build(k, mode);
+      const page = document.createElement('div');
+      page.innerHTML = render(k, '');
+      document.body.append(page);
+      const comp = page.firstElementChild as HTMLElement;
+      const b = k.search ? (comp.firstElementChild as HTMLElement) : comp;
+      
+      const own = new Map<string, boolean>();
+      let id = 0;
+      const make = (i: number, extra: boolean) => { const e = document.createElement(k.child); e.textContent = 'B' + i; e.dataset.id = String(i); if (extra) e.slot = 'extra'; if (k.child === 'mx-switch-button') e.setAttribute('value', String(i)); if (k.child === 'mx-link-tab') e.setAttribute('href', '#' + i); return e; };
+      const sync = () => {
+        const hid = a.slots.some((s) => s.hidden);
+        const kids = [...a.light.children] as HTMLElement[];
+        const want = [...kids.filter((e) => e.slot === 'extra'), ...kids.filter((e) => e.slot !== 'extra')];
+        const have = new Map([...b.children].map((e) => [(e as HTMLElement).dataset.id!, e as HTMLElement]));
+        const next = want.map((e) => have.get(e.dataset.id!) ?? make(Number(e.dataset.id), false));
+        if (next.length !== b.children.length || next.some((e, i) => e !== b.children[i])) b.replaceChildren(...next);
+        want.forEach((e, i) => { const t = next[i]!; const h = !!own.get(e.dataset.id!) || (hid && e.slot === 'extra'); if (t.hidden !== h) t.hidden = h; if (t.hasAttribute('disabled') !== e.hasAttribute('disabled')) t.toggleAttribute('disabled'); });
+      };
+      for (let i = 0; i < 4; i += 1) { id += 1; a.light.append(make(id, i % 2 === 0)); }
+      sync();
+      await nextFrame();
+      const trace: string[] = [];
+      const read = (what: string) => {
+        n += 1;
+        const st = (l: Element) => Object.fromEntries([...l.children].map((e) => [(e as HTMLElement).dataset.id, tab(e)]));
+        const x = JSON.stringify(st(a.light)), y = JSON.stringify(st(b));
+        const stops = [...a.light.children].filter((e) => tab(e) !== '-1').length;
+        if (stops > 1) multi += 1;
+        if (x !== y) { bad += 1; if (bad < 4) out.push('  DIFF ' + k.name + ' ' + mode + ' ' + run + ' ' + what + ' ' + trace.slice(-5).join(',') + '\n   wrapped ' + x + '\n   direct  ' + y); }
+      };
+      for (let step = 0; step < 16; step += 1) {
+        const LOG = false as boolean;
+        const c = a.light.children;
+        const op = c.length === 0 ? 0 : rnd(9);
+        const i = c.length ? rnd(c.length) : 0;
+        const j = rnd(a.slots.length);
+        trace.push(op + ':' + i + ':' + j);
+        if (op === 0) { id += 1; a.light.append(make(id, rnd(2) === 0)); }
+        else if (op === 1) c[i]!.remove();
+        else if (op === 2) { const e = c[i] as HTMLElement; if (e.slot) e.removeAttribute('slot'); else e.slot = 'extra'; }
+        else if (op === 3) { const e = c[i] as HTMLElement; e.hidden = !e.hidden; own.set(e.dataset.id!, e.hidden); }
+        else if (op === 4) { if (k.name !== 'link-tabs') c[i]!.toggleAttribute('disabled'); }
+        else a.slots[j]!.hidden = !a.slots[j]!.hidden;
+        sync();
+        await nextFrame();
+        if (LOG) out.push('    T' + run + '.' + step + ' op ' + trace.at(-1) + ' slots ' + a.slots.map((s) => s.hidden) + ' light ' + a.light.innerHTML + ' || ' + b.innerHTML);
+        { const st = (l: Element) => JSON.stringify([...l.children].map((e) => [(e as HTMLElement).dataset.id, tab(e)]).sort()); const v: string[] = []; for (const [d, l] of [[a.component, a.light], [comp, b]] as const) { (d as any).showModal(); await nextFrame(); await nextFrame(); const can = [...l.children].filter((e) => !(e as HTMLElement).hidden && !e.hasAttribute('disabled') && e.checkVisibility()).length; const stops = [...l.children].filter((e) => tab(e) !== '-1').length; v.push(st(l) + (stops === Math.min(1, can) ? '' : ' WRONG can ' + can)); (d as any).close(); await nextFrame(); } n += 1; if (v[0] !== v[1] || v[0]!.includes('WRONG')) { bad += 1; if (bad < 6) out.push('  OPEN ' + mode + ' ' + run + '.' + step + ' ' + trace.slice(-5).join(',') + ' slots ' + a.slots.map((q) => q.hidden) + '\n   wrapped ' + v[0] + '\n   direct  ' + v[1]); } }
+        // focus and a key, then a change of a slot while focus is inside
+        const f = c.length ? rnd(c.length) : 0;
+        if (c.length && rnd(2) === 0) {
+          const key = ['ArrowRight', 'ArrowLeft', 'End', 'Home', 'ArrowDown', 'ArrowUp'][rnd(6)]!;
+          const fid = (c[f] as HTMLElement).dataset.id!;
+          const hide = rnd(3) === 0;
+          const res: string[] = [];
+          for (const [side, l] of [['a', a.light], ['b', b]] as const) {
+            const el = [...l.children].find((e) => (e as HTMLElement).dataset.id === fid) as HTMLElement;
+            const dlg = side === 'a' ? a.component : comp;
+            if (k.search) { (dlg as any).showModal(); await nextFrame(); }
+            el.focus();
+            const at = () => ([...l.children].find((e) => e.matches(':focus-within')) as HTMLElement | undefined)?.dataset.id ?? 'none';
+            const r = [at()];
+            if (r[0] !== 'none') el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true }));
+            r.push(at());
+            if (side === 'a') { if (hide) a.slots[0]!.hidden = !a.slots[0]!.hidden; } else sync();
+            await nextFrame(); await nextFrame();
+            r.push(at());
+            if (k.search) { (dlg as any).close(); }
+            (document.activeElement as HTMLElement | null)?.blur();
+            await nextFrame();
+            res.push(r.join('>')); if (LOG) out.push('    focus ' + side + ' ' + fid + ' ' + key + ' ' + hide + ' ' + r.join('>') + ' ' + [...l.children].map((e) => (e as HTMLElement).dataset.id + ':' + tab(e)).join(' '));
+          }
+          n += 1;
+          if (res[0] !== res[1]) { bad += 1; if (bad < 4) out.push('  FOCUS ' + k.name + ' ' + mode + ' ' + run + ' ' + key + (hide ? ' hide' : '') + ' ' + res.join(' vs ') + ' ' + trace.slice(-5).join(',')); }
+          
+        }
+      }
+    }
+    out.push(k.name + ' ' + mode + ': ' + n + ' readings, ' + bad + ' differ, ' + multi + ' with several stops');
+    all += n; allBad += bad;
+  }
+  out.push('ALL ' + all + ' readings, ' + allBad + ' differ');
+  await commands.writeFile('zz-out/open-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(all).toBeGreaterThan(0);
+});
+
+it('cases', { timeout: 100000 }, async () => {
+  const o: string[] = [];
+  const at = () => (document.activeElement === document.body ? 'body' : document.activeElement?.textContent?.trim().slice(0, 12));
+  // removal of a chip with a hidden slot after it
+  for (const how of ['direct hidden', 'slot hidden', 'slot display none', 'direct display none']) {
+    document.body.innerHTML = '';
+    const page = document.createElement('div');
+    document.body.append(page);
+    const direct = how.startsWith('direct');
+    const chips = '<mx-input-chip removelabel="Remove">A</mx-input-chip><mx-input-chip removelabel="Remove" slot="extra">X</mx-input-chip><mx-input-chip removelabel="Remove" slot="z">C</mx-input-chip>';
+    if (direct) page.innerHTML = '<mx-chip-set aria-label="N">' + chips.replaceAll(/ slot="\w+"/gu, '') + '</mx-chip-set>';
+    else { page.innerHTML = chips; page.attachShadow({ mode: 'open' }).innerHTML = '<mx-chip-set aria-label="N"><slot></slot><slot name="extra"></slot><slot name="z"></slot></mx-chip-set>'; }
+    const cs = [...page.querySelectorAll('mx-input-chip')] as HTMLElement[];
+    const target = direct ? cs[1]! : page.shadowRoot!.querySelector<HTMLElement>('slot[name=extra]')!;
+    if (how.endsWith('hidden')) target.hidden = true; else target.style.display = 'none';
+    await nextFrame();
+    page.addEventListener('remove', (e) => { (e.target as HTMLElement).remove(); });
+    cs[0]!.focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+    o.push('chip removal, ' + how + ': focus ' + at());
+  }
+  // a style alone, followed by the keys at once
+  for (const mode of ['open', 'closed'] as const) {
+    document.body.innerHTML = '';
+    const page = document.createElement('div');
+    page.innerHTML = '<mx-button>A</mx-button><mx-button slot="extra">X</mx-button><mx-button slot="z">C</mx-button>';
+    const root = page.attachShadow({ mode });
+    root.innerHTML = '<mx-docked-toolbar aria-label="N"><slot></slot><slot name="extra"></slot><slot name="z"></slot></mx-docked-toolbar>';
+    document.body.append(page);
+    await nextFrame();
+    root.querySelector<HTMLElement>('slot[name=extra]')!.style.display = 'none';
+    page.querySelector('mx-button')!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    o.push('style on the slot, ' + mode + ', ArrowRight from A: ' + at());
+  }
+  await commands.writeFile('zz-out/cases2-' + server.browser + '.txt', o.join('\n') + '\n');
+});

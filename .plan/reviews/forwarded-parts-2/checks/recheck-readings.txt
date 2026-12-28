@@ -1,0 +1,1177 @@
+# Readings of the recheck at 3a0e1bc2a, 2026-12-28. Playwright's Chromium 158, Firefox 159, WebKit 27.2.
+# The probes are ../probes/recheck-*.browser.test.ts.txt. They ran in packages/material-x/tests with core built from the same tree.
+
+## 1. Random changes of a wrapped component with hidden slots, beside one without a wrapper (recheck-hidden)
+
+chromium
+toolbar open: 148 readings, 0 differ, 0 with several stops
+toolbar closed: 170 readings, 0 differ, 0 with several stops
+toolbar two: 140 readings, 0 differ, 0 with several stops
+toolbar two-closed: 162 readings, 0 differ, 0 with several stops
+toolbar before: 170 readings, 0 differ, 0 with several stops
+toolbar fallback: 168 readings, 0 differ, 0 with several stops
+floating open: 162 readings, 0 differ, 0 with several stops
+floating closed: 144 readings, 0 differ, 0 with several stops
+floating two: 154 readings, 0 differ, 0 with several stops
+floating two-closed: 154 readings, 0 differ, 0 with several stops
+floating before: 144 readings, 0 differ, 0 with several stops
+floating fallback: 166 readings, 0 differ, 0 with several stops
+tabs open: 172 readings, 0 differ, 0 with several stops
+tabs closed: 148 readings, 0 differ, 0 with several stops
+tabs two: 170 readings, 0 differ, 0 with several stops
+tabs two-closed: 160 readings, 0 differ, 0 with several stops
+tabs before: 148 readings, 0 differ, 0 with several stops
+tabs fallback: 162 readings, 0 differ, 0 with several stops
+link-tabs open: 168 readings, 0 differ, 0 with several stops
+link-tabs closed: 166 readings, 0 differ, 0 with several stops
+link-tabs two: 160 readings, 0 differ, 0 with several stops
+link-tabs two-closed: 158 readings, 0 differ, 0 with several stops
+link-tabs before: 166 readings, 0 differ, 0 with several stops
+link-tabs fallback: 160 readings, 0 differ, 0 with several stops
+chips open: 154 readings, 0 differ, 0 with several stops
+chips closed: 158 readings, 0 differ, 0 with several stops
+chips two: 152 readings, 0 differ, 0 with several stops
+chips two-closed: 172 readings, 0 differ, 0 with several stops
+chips before: 158 readings, 0 differ, 0 with several stops
+chips fallback: 154 readings, 0 differ, 0 with several stops
+connected open: 168 readings, 0 differ, 0 with several stops
+connected closed: 166 readings, 0 differ, 0 with several stops
+connected two: 160 readings, 0 differ, 0 with several stops
+connected two-closed: 158 readings, 0 differ, 0 with several stops
+connected before: 166 readings, 0 differ, 0 with several stops
+connected fallback: 160 readings, 0 differ, 0 with several stops
+search open: 150 readings, 0 differ, 0 with several stops
+search closed: 164 readings, 0 differ, 0 with several stops
+search two: 162 readings, 0 differ, 0 with several stops
+search two-closed: 162 readings, 0 differ, 0 with several stops
+search before: 164 readings, 0 differ, 0 with several stops
+search fallback: 174 readings, 0 differ, 0 with several stops
+ALL 6722 readings, 0 differ
+
+firefox
+toolbar open: 148 readings, 0 differ, 0 with several stops
+toolbar closed: 170 readings, 0 differ, 0 with several stops
+toolbar two: 140 readings, 0 differ, 0 with several stops
+toolbar two-closed: 162 readings, 0 differ, 0 with several stops
+toolbar before: 170 readings, 0 differ, 0 with several stops
+toolbar fallback: 168 readings, 0 differ, 0 with several stops
+floating open: 162 readings, 0 differ, 0 with several stops
+floating closed: 144 readings, 0 differ, 0 with several stops
+floating two: 154 readings, 0 differ, 0 with several stops
+floating two-closed: 154 readings, 0 differ, 0 with several stops
+floating before: 144 readings, 0 differ, 0 with several stops
+floating fallback: 166 readings, 0 differ, 0 with several stops
+tabs open: 172 readings, 0 differ, 0 with several stops
+tabs closed: 148 readings, 0 differ, 0 with several stops
+tabs two: 170 readings, 0 differ, 0 with several stops
+tabs two-closed: 160 readings, 0 differ, 0 with several stops
+tabs before: 148 readings, 0 differ, 0 with several stops
+tabs fallback: 162 readings, 0 differ, 0 with several stops
+link-tabs open: 168 readings, 0 differ, 0 with several stops
+link-tabs closed: 166 readings, 0 differ, 0 with several stops
+link-tabs two: 160 readings, 0 differ, 0 with several stops
+link-tabs two-closed: 158 readings, 0 differ, 0 with several stops
+link-tabs before: 166 readings, 0 differ, 0 with several stops
+link-tabs fallback: 160 readings, 0 differ, 0 with several stops
+chips open: 154 readings, 0 differ, 0 with several stops
+chips closed: 158 readings, 0 differ, 0 with several stops
+chips two: 152 readings, 0 differ, 0 with several stops
+chips two-closed: 172 readings, 0 differ, 0 with several stops
+chips before: 158 readings, 0 differ, 0 with several stops
+chips fallback: 154 readings, 0 differ, 0 with several stops
+connected open: 168 readings, 0 differ, 0 with several stops
+connected closed: 166 readings, 0 differ, 0 with several stops
+connected two: 160 readings, 0 differ, 0 with several stops
+connected two-closed: 158 readings, 0 differ, 0 with several stops
+connected before: 166 readings, 0 differ, 0 with several stops
+connected fallback: 160 readings, 0 differ, 0 with several stops
+search open: 150 readings, 0 differ, 0 with several stops
+search closed: 164 readings, 0 differ, 0 with several stops
+search two: 162 readings, 0 differ, 0 with several stops
+search two-closed: 162 readings, 0 differ, 0 with several stops
+search before: 164 readings, 0 differ, 0 with several stops
+search fallback: 174 readings, 0 differ, 0 with several stops
+ALL 6722 readings, 0 differ
+
+webkit
+toolbar open: 148 readings, 0 differ, 0 with several stops
+toolbar closed: 170 readings, 0 differ, 0 with several stops
+toolbar two: 140 readings, 0 differ, 0 with several stops
+toolbar two-closed: 162 readings, 0 differ, 0 with several stops
+toolbar before: 170 readings, 0 differ, 0 with several stops
+toolbar fallback: 168 readings, 0 differ, 0 with several stops
+floating open: 162 readings, 0 differ, 0 with several stops
+floating closed: 144 readings, 0 differ, 0 with several stops
+floating two: 154 readings, 0 differ, 0 with several stops
+floating two-closed: 154 readings, 0 differ, 0 with several stops
+floating before: 144 readings, 0 differ, 0 with several stops
+floating fallback: 166 readings, 0 differ, 0 with several stops
+tabs open: 172 readings, 0 differ, 0 with several stops
+tabs closed: 148 readings, 0 differ, 0 with several stops
+tabs two: 170 readings, 0 differ, 0 with several stops
+tabs two-closed: 160 readings, 0 differ, 0 with several stops
+tabs before: 148 readings, 0 differ, 0 with several stops
+tabs fallback: 162 readings, 0 differ, 0 with several stops
+link-tabs open: 168 readings, 0 differ, 0 with several stops
+link-tabs closed: 166 readings, 0 differ, 0 with several stops
+link-tabs two: 160 readings, 0 differ, 0 with several stops
+link-tabs two-closed: 158 readings, 0 differ, 0 with several stops
+link-tabs before: 166 readings, 0 differ, 0 with several stops
+link-tabs fallback: 160 readings, 0 differ, 0 with several stops
+chips open: 154 readings, 0 differ, 0 with several stops
+chips closed: 158 readings, 0 differ, 0 with several stops
+chips two: 152 readings, 0 differ, 0 with several stops
+chips two-closed: 172 readings, 0 differ, 0 with several stops
+chips before: 158 readings, 0 differ, 0 with several stops
+chips fallback: 154 readings, 0 differ, 0 with several stops
+connected open: 168 readings, 0 differ, 0 with several stops
+connected closed: 166 readings, 0 differ, 0 with several stops
+connected two: 160 readings, 0 differ, 0 with several stops
+connected two-closed: 158 readings, 0 differ, 0 with several stops
+connected before: 166 readings, 0 differ, 0 with several stops
+connected fallback: 160 readings, 0 differ, 0 with several stops
+  DIFF search open 0 state 5:1:0,6:3:0,5:1:0,0:3:0,6:3:0
+   wrapped {"1":"-1","2":"0","3":"-1","4":"-1","5":"-1"}
+   direct  {"1":"0","2":"-1","3":"-1","4":"-1","5":"-1"}
+  DIFF search open 0 state 5:1:0,0:3:0,6:3:0,1:1:0,2:0:0
+   wrapped {"1":"0","3":"-1","4":"-1","5":"-1"}
+   direct  {"1":"-1","3":"-1","4":"-1","5":"-1"}
+  DIFF search open 0 state 0:3:0,6:3:0,1:1:0,2:0:0,3:2:0
+   wrapped {"1":"0","3":"-1","4":"-1","5":"-1"}
+   direct  {"1":"-1","3":"-1","4":"0","5":"-1"}
+search open: 150 readings, 11 differ, 0 with several stops
+  DIFF search closed 0 state 7:0:0,6:1:0
+   wrapped {"1":"-1","2":"0","3":"-1","4":"-1"}
+   direct  {"1":"0","2":"-1","3":"-1","4":"-1"}
+  DIFF search closed 1 state 8:3:0,5:3:0
+   wrapped {"1":"-1","2":"0","3":"-1","4":"-1"}
+   direct  {"1":"0","2":"-1","3":"-1","4":"-1"}
+  DIFF search closed 1 state 8:3:0,5:3:0,1:3:0,5:1:0
+   wrapped {"1":"0","2":"-1","3":"-1"}
+   direct  {"1":"-1","2":"0","3":"-1"}
+search closed: 164 readings, 7 differ, 0 with several stops
+  DIFF search two 4 state 5:0:0,1:0:1,6:1:1,8:1:1
+   wrapped {"2":"0","3":"-1","4":"-1"}
+   direct  {"2":"-1","3":"0","4":"-1"}
+search two: 162 readings, 1 differ, 0 with several stops
+  DIFF search two-closed 3 state 7:2:1,0:1:0,6:1:1,7:0:1,5:3:0
+   wrapped {"1":"-1","2":"-1","3":"-1","6":"-1"}
+   direct  {"1":"0","2":"-1","3":"-1","6":"-1"}
+  DIFF search two-closed 3 state 0:1:0,6:1:1,7:0:1,5:3:0,3:0:0
+   wrapped {"1":"-1","2":"-1","3":"-1","6":"-1"}
+   direct  {"1":"-1","2":"0","3":"-1","6":"-1"}
+  DIFF search two-closed 3 state 6:1:1,7:0:1,5:3:0,3:0:0,2:1:1
+   wrapped {"1":"-1","2":"0","3":"-1","6":"-1"}
+   direct  {"1":"-1","2":"-1","3":"0","6":"-1"}
+search two-closed: 162 readings, 4 differ, 0 with several stops
+  DIFF search before 1 state 8:3:0,5:3:0,1:3:0,5:1:0
+   wrapped {"1":"0","2":"-1","3":"-1"}
+   direct  {"1":"-1","2":"0","3":"-1"}
+  DIFF search before 1 state 7:0:0,1:2:0,0:0:0,5:2:0,7:0:0
+   wrapped {"1":"-1","2":"0","5":"-1"}
+   direct  {"1":"0","2":"-1","5":"-1"}
+  DIFF search before 2 state 4:3:0,7:4:0,1:1:0,1:0:0,7:1:0
+   wrapped {"3":"-1","4":"-1","5":"0"}
+   direct  {"3":"0","4":"-1","5":"-1"}
+search before: 164 readings, 5 differ, 0 with several stops
+  DIFF search fallback 0 state 2:1:1,0:0:0,0:0:1,5:3:0
+   wrapped {"1":"-1","2":"0","3":"-1","4":"-1","5":"-1","6":"-1"}
+   direct  {"1":"-1","2":"-1","3":"-1","4":"0","5":"-1","6":"-1"}
+  DIFF search fallback 0 state 0:0:0,0:0:1,5:3:0,3:5:0,6:2:0
+   wrapped {"1":"0","2":"-1","3":"-1","4":"-1","5":"-1","6":"-1"}
+   direct  {"1":"-1","2":"-1","3":"-1","4":"0","5":"-1","6":"-1"}
+  DIFF search fallback 4 state 6:0:1,5:2:1
+   wrapped {"1":"-1","2":"0","3":"-1","4":"-1"}
+   direct  {"1":"0","2":"-1","3":"-1","4":"-1"}
+search fallback: 174 readings, 4 differ, 0 with several stops
+ALL 6722 readings, 32 differ
+
+## 2. The search view again, read while it is open (recheck-open)
+
+webkit
+OPEN open 0.8 5:1:0,0:3:0,6:3:0,1:1:0,2:0:0 slots true
+   wrapped [["1","0"],["3","-1"],["4","-1"],["5","-1"]]
+   direct  [["1","-1"],["3","-1"],["4","-1"],["5","-1"]] WRONG can 1
+  OPEN open 3.4 6:0:0,0:1:0,1:1:0,8:0:0,5:1:0 slots false
+   wrapped [["1","0"],["3","-1"],["4","-1"],["5","-1"]]
+   direct  [["1","-1"],["3","-1"],["4","0"],["5","-1"]]
+  OPEN open 3.7 8:0:0,5:1:0,7:3:0,6:2:0,8:2:0 slots false
+   wrapped [["1","-1"],["3","0"],["4","-1"],["5","-1"]]
+   direct  [["1","-1"],["3","-1"],["4","0"],["5","-1"]]
+search open: 115 readings, 3 differ, 0 with several stops
+  OPEN closed 1.3 8:3:0,5:3:0,1:3:0,5:1:0 slots false
+   wrapped [["1","0"],["2","-1"],["3","-1"]]
+   direct  [["1","-1"],["2","0"],["3","-1"]]
+search closed: 122 readings, 1 differ, 0 with several stops
+  OPEN two 2.2 3:2:1,4:1:0,8:0:0 slots false,false
+   wrapped [["1","0"],["2","-1"],["3","-1"],["4","-1"]]
+   direct  [["1","-1"],["2","-1"],["3","-1"],["4","0"]]
+search two: 121 readings, 1 differ, 0 with several stops
+search two-closed: 121 readings, 0 differ, 0 with several stops
+  OPEN before 1.3 8:3:0,5:3:0,1:3:0,5:1:0 slots false
+   wrapped [["1","0"],["2","-1"],["3","-1"]]
+   direct  [["1","-1"],["2","0"],["3","-1"]]
+search before: 122 readings, 1 differ, 0 with several stops
+  OPEN fallback 0.3 2:1:1,0:0:0,0:0:1,5:3:0 slots false,false
+   wrapped [["1","-1"],["2","0"],["3","-1"],["4","-1"],["5","-1"],["6","-1"]]
+   direct  [["1","-1"],["2","-1"],["3","-1"],["4","0"],["5","-1"],["6","-1"]]
+  OPEN fallback 0.5 0:0:0,0:0:1,5:3:0,3:5:0,6:2:0 slots false,false
+   wrapped [["1","0"],["2","-1"],["3","-1"],["4","-1"],["5","-1"],["6","-1"]]
+   direct  [["1","-1"],["2","-1"],["3","-1"],["4","0"],["5","-1"],["6","-1"]]
+  OPEN fallback 0.7 5:3:0,3:5:0,6:2:0,3:0:1,5:4:0 slots false,false
+   wrapped [["1","-1"],["2","0"],["3","-1"],["4","-1"],["5","-1"],["6","-1"]]
+   direct  [["1","-1"],["2","-1"],["3","-1"],["4","0"],["5","-1"],["6","-1"]]
+search fallback: 127 readings, 3 differ, 0 with several stops
+ALL 728 readings, 9 differ
+
+chromium
+search open: 115 readings, 0 differ, 0 with several stops
+search closed: 122 readings, 0 differ, 0 with several stops
+search two: 121 readings, 0 differ, 0 with several stops
+search two-closed: 121 readings, 0 differ, 0 with several stops
+search before: 122 readings, 0 differ, 0 with several stops
+search fallback: 127 readings, 0 differ, 0 with several stops
+ALL 728 readings, 0 differ
+
+## 3. The removal of a chip before a hidden one, and a style on the slot (recheck-hidden, second row)
+
+chromium
+chip removal, direct hidden: focus C
+chip removal, slot hidden: focus body
+chip removal, slot display none: focus body
+chip removal, direct display none: focus body
+style on the slot, open, ArrowRight from A: C
+style on the slot, closed, ArrowRight from A: C
+
+firefox
+chip removal, direct hidden: focus C
+chip removal, slot hidden: focus body
+chip removal, slot display none: focus body
+chip removal, direct display none: focus body
+style on the slot, open, ArrowRight from A: C
+style on the slot, closed, ArrowRight from A: C
+
+webkit
+chip removal, direct hidden: focus C
+chip removal, slot hidden: focus body
+chip removal, slot display none: focus body
+chip removal, direct display none: focus body
+style on the slot, open, ArrowRight from A: C
+style on the slot, closed, ArrowRight from A: C
+
+chromium, with the source of main at afc77c186 (recheck-cases)
+chip removal, direct hidden: focus C
+chip removal, slot shown: focus body
+chip removal, slot hidden: focus body
+chip removal, slot display none: focus body
+chip removal, direct display none: focus body
+style on the slot, open, ArrowRight from A: A
+style on the slot, closed, ArrowRight from A: A
+
+## 4. A slot, an item or a list that is shown again while its component isn't drawn (recheck-stale)
+# In the rows of the closed dialog, the dialog's own first focus takes the button, so Tab leaves it: SKIP means nothing there.
+
+webkit
+ok   search, own item, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, own item, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body mx-search-view
+ok   search, own list, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, own list, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body mx-search-view
+ok   search, slot in the list, open, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, slot in the list, open, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body div
+ok   search, slot in the list, closed, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, slot in the list, closed, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body div
+ok   search, slot in the view, open, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, slot in the view, open, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body div
+ok   search, slot in the view, closed, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, slot in the view, closed, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body div
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden at first, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden at first, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden at first, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden at first, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden at first, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden at first, shown just before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden at first, shown two frames before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown just before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown two frames before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden at first, shown just before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden at first, shown two frames before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown just before: A:null X:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown two frames before: A:null X:-1, Tab: body dialog
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+SKIP toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body button
+ok   toolbar in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+SKIP toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body button
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+SKIP toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body button
+ok   tabs in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+SKIP tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body button
+ok   tabs in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+SKIP tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body button
+
+chromium
+ok   search, own item, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden at first, shown just before: A:0, Tab: A mx-search-view
+ok   search, own list, no wrapper, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden at first, shown two frames before: A:0, Tab: A div
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown just before: A:0, Tab: A div
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A div
+ok   search, slot in the view, closed, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A body
+ok   toolbar in a closed dialog, own button, no wrapper, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: body A
+ok   toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: body A
+ok   toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body A
+ok   toolbar in a closed dialog, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, open, hidden at first, shown two frames before: A:null, Tab: body A
+ok   toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: body A
+ok   toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body A
+ok   toolbar in a closed dialog, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, closed, hidden at first, shown two frames before: A:null, Tab: body A
+ok   toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: body A
+ok   toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body A
+ok   toolbar in a closed dialog, two slots, open, hidden at first, shown just before: A:-1 X:null, Tab: X body
+ok   toolbar in a closed dialog, two slots, open, hidden at first, shown two frames before: A:-1 X:null, Tab: body X
+ok   toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown just before: A:-1 X:null, Tab: body X
+ok   toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown two frames before: A:-1 X:null, Tab: body X
+ok   toolbar in a closed dialog, two slots, closed, hidden at first, shown just before: A:-1 X:null, Tab: X body
+ok   toolbar in a closed dialog, two slots, closed, hidden at first, shown two frames before: A:-1 X:null, Tab: body X
+ok   toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown just before: A:-1 X:null, Tab: body X
+ok   toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown two frames before: A:-1 X:null, Tab: body X
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown just before: A:null, Tab: A button
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A button
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A button
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A button
+ok   tabs in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+
+firefox
+ok   search, own item, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden at first, shown two frames before: A:0, Tab: A A
+ok   search, own item, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A A
+ok   search, own list, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden at first, shown two frames before: A:0, Tab: A A
+ok   search, own list, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A A
+ok   search, slot in the list, open, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden at first, shown two frames before: A:0, Tab: A A
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A A
+ok   search, slot in the list, closed, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden at first, shown two frames before: A:0, Tab: A A
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A A
+ok   search, slot in the view, open, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden at first, shown two frames before: A:0, Tab: A A
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A A
+ok   search, slot in the view, closed, hidden at first, shown just before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden at first, shown two frames before: A:0, Tab: A A
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown two frames before: A:0, Tab: A A
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden at first, shown just before: A:null, Tab: body dialog
+ok   toolbar in a closed dialog, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a closed dialog, two slots, open, hidden at first, shown just before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, open, hidden at first, shown two frames before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown just before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown two frames before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, closed, hidden at first, shown just before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, closed, hidden at first, shown two frames before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown just before: A:null X:-1, Tab: A body
+ok   toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown two frames before: A:null X:-1, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown just before: A:null, Tab: A A
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: A A
+ok   toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A A
+ok   toolbar in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A A
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A A
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A A
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A A
+ok   tabs in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A A
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A A
+ok   tabs in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A A
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+
+webkit, with the source of main at afc77c186
+ok   search, own item, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, own item, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, own item, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body mx-search-view
+ok   search, own list, no wrapper, hidden at first, shown just before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden at first, shown two frames before: A:0, Tab: A body
+ok   search, own list, no wrapper, hidden and shown while it is on the page, shown just before: A:0, Tab: A body
+SKIP search, own list, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body mx-search-view
+ok   search, slot in the list, open, hidden at first, shown just before: A:null, Tab: A body
+ok   search, slot in the list, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   search, slot in the list, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   search, slot in the list, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   search, slot in the list, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   search, slot in the list, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   search, slot in the view, open, hidden at first, shown just before: A:null, Tab: A body
+ok   search, slot in the view, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   search, slot in the view, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   search, slot in the view, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   search, slot in the view, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   search, slot in the view, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden at first, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden at first, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden at first, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden at first, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden at first, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden at first, shown just before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden at first, shown two frames before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown just before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, open, hidden and shown while it is on the page, shown two frames before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden at first, shown just before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden at first, shown two frames before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown just before: A:null X:null, Tab: body dialog
+SKIP toolbar in a closed dialog, two slots, closed, hidden and shown while it is on the page, shown two frames before: A:null X:null, Tab: body dialog
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+SKIP toolbar in a hidden section, own button, no wrapper, hidden and shown while it is on the page, shown two frames before: A:-1, Tab: body button
+ok   toolbar in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   toolbar in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden at first, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, open, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden at first, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden at first, shown two frames before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown just before: A:null, Tab: A body
+ok   tabs in a hidden section, slot, closed, hidden and shown while it is on the page, shown two frames before: A:null, Tab: A body
+
+## 5. The tooltip's list against an oracle of its own, and the description in Chromium's tree against the text that the tooltip shows (recheck-text)
+
+chromium
+780 lists, 0 differ; 330 descriptions, 0 differ; kinds 0/el/0/false 0/el/0/true 0/el/1/false 0/el/1/true 0/el/2/true 1/el/0/false 1/el/0/true 1/el/1/false 1/el/1/true 1/el/2/true 1/slot/0/false 1/slot/0/true 1/slot/2/true many/el/0/false many/el/0/true many/el/1/false many/el/1/true many/el/2/true many/slot/0/false
+
+firefox
+780 lists, 0 differ; 0 descriptions, 0 differ; kinds 0/el/0/false 0/el/0/true 0/el/1/false 0/el/1/true 0/el/2/true 1/el/0/false 1/el/0/true 1/el/1/false 1/el/1/true 1/el/2/true 1/slot/0/false 1/slot/0/true 1/slot/2/true many/el/0/false many/el/0/true many/el/1/false many/el/1/true many/el/2/true many/slot/0/false
+
+webkit
+780 lists, 0 differ; 0 descriptions, 0 differ; kinds 0/el/0/false 0/el/0/true 0/el/1/false 0/el/1/true 0/el/2/true 1/el/0/false 1/el/0/true 1/el/1/false 1/el/1/true 1/el/2/true 1/slot/0/false 1/slot/0/true 1/slot/2/true many/el/0/false many/el/0/true many/el/1/false many/el/1/true many/el/2/true many/slot/0/false
+
+## 6. The snackbar's focus by random steps, by keys, and the handles (recheck-snack)
+
+chromium
+direct open: 40 closes, 0 wrong, 11 with nothing to return to
+direct closed: 40 closes, 0 wrong, 11 with nothing to return to
+direct div open: 40 closes, 0 wrong, 11 with nothing to return to
+direct div closed: 40 closes, 0 wrong, 11 with nothing to return to
+forwarded open: 40 closes, 0 wrong, 11 with nothing to return to
+forwarded closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div and one beside open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div and one beside closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in two divs open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in two divs closed: 40 closes, 0 wrong, 11 with nothing to return to
+keys open: u c close p
+keys closed: u c close p
+handle mx-list-item lead svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item lead svg direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead svg forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item lead math direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead math forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item lead span direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead span forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail svg direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail svg forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail math direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail math forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail span direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail span forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item actions svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions span forwarded: role button tabindex 0 focused true first A reorder A01
+
+firefox
+direct open: 40 closes, 0 wrong, 11 with nothing to return to
+direct closed: 40 closes, 0 wrong, 11 with nothing to return to
+direct div open: 40 closes, 0 wrong, 11 with nothing to return to
+direct div closed: 40 closes, 0 wrong, 11 with nothing to return to
+forwarded open: 40 closes, 0 wrong, 11 with nothing to return to
+forwarded closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div and one beside open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div and one beside closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in two divs open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in two divs closed: 40 closes, 0 wrong, 11 with nothing to return to
+keys open: u c close p
+keys closed: u c close p
+handle mx-list-item lead svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item lead svg direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead svg forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item lead math direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead math forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item lead span direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead span forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail svg direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail svg forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail math direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail math forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail span direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail span forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item actions svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions span forwarded: role button tabindex 0 focused true first A reorder A01
+
+webkit
+direct open: 40 closes, 0 wrong, 11 with nothing to return to
+direct closed: 40 closes, 0 wrong, 11 with nothing to return to
+direct div open: 40 closes, 0 wrong, 11 with nothing to return to
+direct div closed: 40 closes, 0 wrong, 11 with nothing to return to
+forwarded open: 40 closes, 0 wrong, 11 with nothing to return to
+forwarded closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div and one beside open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in a div and one beside closed: 40 closes, 0 wrong, 11 with nothing to return to
+slot in two divs open: 40 closes, 0 wrong, 11 with nothing to return to
+slot in two divs closed: 40 closes, 0 wrong, 11 with nothing to return to
+keys open: u c close p
+keys closed: u c close p
+handle mx-list-item lead svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item lead span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item trail span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-item actions span forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item lead svg direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead svg forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item lead math direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead math forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item lead span direct: role null tabindex null focused false first A 
+handle mx-list-button-item lead span forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail svg direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail svg forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail math direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail math forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item trail span direct: role null tabindex null focused false first A 
+handle mx-list-button-item trail span forwarded: role null tabindex null focused false first A 
+handle mx-list-button-item actions svg direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions svg forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions math direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions math forwarded: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions span direct: role button tabindex 0 focused true first A reorder A01
+handle mx-list-button-item actions span forwarded: role button tabindex 0 focused true first A reorder A01
+
+## 7. Unmutated files
+
+core, useRovingTabindex.browser.test.ts, and material-x, forwarded-children and tooltip-forwarded: passed, skipped, failed
+chromium: 217 0 0 | 142 0 0
+firefox: 217 0 0 | 131 11 0
+webkit: 217 0 0 | 131 11 0
+
+The 86 affected files of material-x, in groups of 16: passed, skipped, failed
+firefox: 544 169 0 | 1540 20 0 | 1421 10 0 | 1187 50 0 | 606 52 0 | 198 17 0
+webkit: 542 171 0 | 1522 38 0 | 1202 229 0 | 1182 55 0 | 599 59 0 | 197 18 0
+
+Files:
+tests/axe.browser.test.ts
+tests/bottom-sheet/bottom-sheet-motion.browser.test.ts
+tests/button-group/button-group-disabled.browser.test.ts
+tests/button-group/button-group-first-frame.browser.test.ts
+tests/button-group/button-group-focus.spec.browser.test.ts
+tests/button-group/button-group-late-switch.browser.test.ts
+tests/button-group/button-group-leave.browser.test.ts
+tests/button-group/button-group-order.browser.test.ts
+tests/button-group/button-group-press-styles.browser.test.ts
+tests/button-group/button-group-rtl.browser.test.ts
+tests/button-group/button-group-rtl.spec.browser.test.ts
+tests/button-group/button-group-switch-order.browser.test.ts
+tests/button-group/button-group-target.browser.test.ts
+tests/button-group/button-group.browser.test.ts
+tests/button-group/button-group.spec.browser.test.ts
+tests/button/SwitchCore.browser.test.ts
+tests/button/button-default-keywords.browser.test.ts
+tests/button/button-disabled-press.browser.test.ts
+tests/button/button-label-breaks.browser.test.ts
+tests/button/button.browser.test.ts
+tests/button/press.browser.test.ts
+tests/button/press.spec.browser.test.ts
+tests/button/split-button.browser.test.ts
+tests/chip/chip-set.browser.test.ts
+tests/chip/chip.browser.test.ts
+tests/chip/chip.spec.browser.test.ts
+tests/core/elevation.spec.browser.test.ts
+tests/core/hidden.browser.test.ts
+tests/core/press-target.spec.browser.test.ts
+tests/core/utils/useFocusVisible.browser.test.ts
+tests/custom-states-collected.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/fieldset-disabled.browser.test.ts
+tests/first-paint.browser.test.ts
+tests/forced-colors/forced-colors.spec.browser.test.ts
+tests/forwarded-children.browser.test.ts
+tests/forwarded-slots.browser.test.ts
+tests/list/list-item-actions.browser.test.ts
+tests/list/list-item-opacity-tokens.node.test.ts
+tests/list/list-item-overflow.spec.browser.test.ts
+tests/list/list-item-press.browser.test.ts
+tests/list/list-item-press.spec.browser.test.ts
+tests/list/list-item-selected.browser.test.ts
+tests/list/list-item.browser.test.ts
+tests/list/list-item.spec.browser.test.ts
+tests/list/list-roles.browser.test.ts
+tests/list/press-registration.browser.test.ts
+tests/list/press.node.test.ts
+tests/list/sortable-list-item-order.browser.test.ts
+tests/list/sortable-list.browser.test.ts
+tests/list/sortable-list.spec.browser.test.ts
+tests/parent-child-sequences.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/press-target.browser.test.ts
+tests/reduced-motion.browser.test.ts
+tests/roving-children.browser.test.ts
+tests/search/search-bar.browser.test.ts
+tests/search/search-bar.spec.browser.test.ts
+tests/search/search-view-motion.browser.test.ts
+tests/search/search-view-window.browser.test.ts
+tests/search/search-view.browser.test.ts
+tests/search/search-view.spec.browser.test.ts
+tests/settle-animations.browser.test.ts
+tests/slotted-content.browser.test.ts
+tests/snackbar/snackbar-motion.browser.test.ts
+tests/snackbar/snackbar.browser.test.ts
+tests/snackbar/snackbar.spec.browser.test.ts
+tests/tabs/link-tabs.browser.test.ts
+tests/tabs/link-tabs.spec.browser.test.ts
+tests/tabs/tabs-reduced-motion.browser.test.ts
+tests/tabs/tabs.browser.test.ts
+tests/tabs/tabs.spec.browser.test.ts
+tests/text-field/text-field-enter.browser.test.ts
+tests/toolbar/docked-toolbar.spec.browser.test.ts
+tests/toolbar/floating-toolbar.spec.browser.test.ts
+tests/toolbar/toolbar.browser.test.ts
+tests/tooltip/rich-tooltip.browser.test.ts
+tests/tooltip/rich-tooltip.spec.browser.test.ts
+tests/tooltip/tooltip-copy.browser.test.ts
+tests/tooltip/tooltip-description.browser.test.ts
+tests/tooltip/tooltip-forwarded.browser.test.ts
+tests/tooltip/tooltip-motion.browser.test.ts
+tests/tooltip/tooltip-open-anchor.browser.test.ts
+tests/tooltip/tooltip-press.browser.test.ts
+tests/tooltip/tooltip.browser.test.ts
+tests/tooltip/tooltip.spec.browser.test.ts
+
+A <slot> of the document as the tooltip's text, empty, with an element and with a text (recheck-doc-slot): 3 passed in each engine.
+
+## 8. Which hidden content gets no tab stop when it is shown while the component isn't drawn, and then drawn (recheck-parity)
+# "alone": every child was hidden. The section, or the search view, is drawn again two frames after the content is shown.
+
+webkit
+ok   mx-docked-toolbar, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-docked-toolbar, slot, open, hidden from the start, alone: X:-1, Tab: body
+ok   mx-docked-toolbar, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-docked-toolbar, slot, open, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-docked-toolbar, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-docked-toolbar, slot, closed, hidden from the start, alone: X:-1, Tab: body
+ok   mx-docked-toolbar, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-tabs, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-tabs, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-tabs, slot, open, hidden from the start, alone: X:-1, Tab: body
+ok   mx-tabs, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-tabs, slot, open, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-tabs, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-tabs, slot, closed, hidden from the start, alone: X:-1, Tab: body
+ok   mx-tabs, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-tabs, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-tabs, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-chip-set, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-chip-set, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-chip-set, slot, open, hidden from the start, alone: X:-1, Tab: body
+ok   mx-chip-set, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-chip-set, slot, open, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-chip-set, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-chip-set, slot, closed, hidden from the start, alone: X:-1, Tab: body
+ok   mx-chip-set, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-chip-set, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-chip-set, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-connected-button-group, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-connected-button-group, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-connected-button-group, slot, open, hidden from the start, alone: X:-1, Tab: body
+ok   mx-connected-button-group, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-connected-button-group, slot, open, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-connected-button-group, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-connected-button-group, slot, closed, hidden from the start, alone: X:-1, Tab: body
+ok   mx-connected-button-group, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:none, Tab: Y
+SKIP mx-connected-button-group, slot, closed, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-connected-button-group, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-search-view, own children hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+SKIP mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: body
+ok   mx-search-view, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: body
+ok   mx-search-view, own list hidden, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: body
+ok   mx-search-view, own list hidden, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, slot, open, hidden from the start, alone: X:0, Tab: body
+ok   mx-search-view, slot, open, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, slot, open, hidden while drawn, alone: X:0, Tab: body
+ok   mx-search-view, slot, open, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, slot, closed, hidden from the start, alone: X:0, Tab: body
+ok   mx-search-view, slot, closed, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, slot, closed, hidden while drawn, alone: X:0, Tab: body
+ok   mx-search-view, slot, closed, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+
+chromium
+ok   mx-docked-toolbar, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+
+firefox
+ok   mx-docked-toolbar, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:-1, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, own list hidden, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, alone: X:0, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, with a visible one beside it: X:0 Y:-1, Tab: X
+
+webkit, with the source of main at afc77c186
+ok   mx-docked-toolbar, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-docked-toolbar, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-docked-toolbar, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-docked-toolbar, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, open, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-docked-toolbar, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-tabs, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-tabs, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-tabs, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, open, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-tabs, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-chip-set, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-chip-set, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-chip-set, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, open, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-chip-set, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, own children hidden, hidden from the start, with a visible one beside it: X:none Y:-1, Tab: X
+SKIP mx-connected-button-group, own children hidden, hidden while drawn, alone: X:-1, Tab: body
+ok   mx-connected-button-group, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:none, Tab: Y
+ok   mx-connected-button-group, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, open, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-connected-button-group, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, alone: X:0, Tab: X
+ok   mx-search-view, own children hidden, hidden from the start, with a visible one beside it: X:0 Y:-1, Tab: X
+SKIP mx-search-view, own children hidden, hidden while drawn, alone: X:0, Tab: body
+ok   mx-search-view, own children hidden, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, own list hidden, hidden from the start, alone: X:0, Tab: body
+ok   mx-search-view, own list hidden, hidden from the start, with a visible one beside it: X:-1 Y:0, Tab: Y
+SKIP mx-search-view, own list hidden, hidden while drawn, alone: X:0, Tab: body
+ok   mx-search-view, own list hidden, hidden while drawn, with a visible one beside it: X:-1 Y:0, Tab: Y
+ok   mx-search-view, slot, open, hidden from the start, alone: X:none, Tab: X
+ok   mx-search-view, slot, open, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, alone: X:none, Tab: X
+ok   mx-search-view, slot, open, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, alone: X:none, Tab: X
+ok   mx-search-view, slot, closed, hidden from the start, with a visible one beside it: X:none Y:none, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, alone: X:none, Tab: X
+ok   mx-search-view, slot, closed, hidden while drawn, with a visible one beside it: X:none Y:none, Tab: X
+
+## 9. The search view by the frames between showing the content and opening the view, three times each (recheck-when)
+
+webkit
+own item, built in the document, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 1 frames before the opening: tabindex -1 -1 -1
+own item, built in the document, hidden while the view is open, 2 frames before the opening: tabindex -1 -1 -1
+own item, built in the document, hidden while the view is open, 3 frames before the opening: tabindex -1 -1 -1
+own item, inserted built, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 1 frames before the opening: tabindex -1 -1 -1
+own item, inserted built, hidden while the view is open, 2 frames before the opening: tabindex -1 -1 -1
+own item, inserted built, hidden while the view is open, 3 frames before the opening: tabindex -1 -1 -1
+slot, built in the document, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 1 frames before the opening: tabindex -1 -1 -1
+slot, built in the document, hidden from the start, 2 frames before the opening: tabindex -1 -1 -1
+slot, built in the document, hidden from the start, 3 frames before the opening: tabindex -1 -1 -1
+slot, built in the document, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 1 frames before the opening: tabindex -1 -1 -1
+slot, built in the document, hidden while the view is open, 2 frames before the opening: tabindex -1 -1 -1
+slot, built in the document, hidden while the view is open, 3 frames before the opening: tabindex -1 -1 -1
+slot, inserted built, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 1 frames before the opening: tabindex -1 -1 -1
+slot, inserted built, hidden while the view is open, 2 frames before the opening: tabindex -1 -1 -1
+slot, inserted built, hidden while the view is open, 3 frames before the opening: tabindex -1 -1 -1
+
+chromium
+own item, built in the document, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+
+firefox
+own item, built in the document, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+own item, built in the document, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+own item, inserted built, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+slot, built in the document, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 0 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 1 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 2 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden from the start, 3 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 0 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 1 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 2 frames before the opening: tabindex 0 0 0
+slot, inserted built, hidden while the view is open, 3 frames before the opening: tabindex 0 0 0
