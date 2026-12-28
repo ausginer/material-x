@@ -191,6 +191,21 @@ export async function scrollInline(
   await arranged();
 }
 
+/** Resolves when the scroll position has been the same for twenty frames. */
+export async function scrollRested(carousel: Element): Promise<void> {
+  let position = carousel.scrollLeft;
+
+  for (let still = 0; still < 20; still++) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame after another
+    await nextFrame();
+
+    if (carousel.scrollLeft !== position) {
+      position = carousel.scrollLeft;
+      still = 0;
+    }
+  }
+}
+
 /** The springs of the slot, which move a rearrangement. */
 export function springsOf(carousel: Element): readonly Animation[] {
   return slotOf(carousel).getAnimations();

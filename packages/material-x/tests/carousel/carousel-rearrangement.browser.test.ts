@@ -1,7 +1,7 @@
 /**
  * `repo:RD-222` property 16: the items move to their new places when the items
- * or the numbers of large and smaller ones change, by the rows C18 and C19 of
- * `.plan/carousel-1/carousel-plan.md`.
+ * or the numbers of large and smaller ones change, by the rows C18, C19, C31,
+ * C36 and C37 of `.plan/carousel-1/carousel-plan.md`.
  */
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { setReducedMotion } from '../browser.ts';
@@ -378,14 +378,14 @@ describe.each([0.75, 1.5, 2])('a motion under a zoom of %f', (zoom) => {
   const isNear = (values: readonly number[], others: readonly number[]) =>
     values.every((value, index) => Math.abs(value - others[index]!) < 2);
 
-  it('should start each item where it does without the zoom', async () => {
+  it('should start each item where it does without the zoom (C36)', async () => {
     const plain = await readMotion(1);
     const zoomed = await readMotion(zoom);
 
     expect(zoomed.first).toSatisfy((places) => isNear(places, plain.first));
   });
 
-  it('should move the items on from a speed as it does without the zoom', async () => {
+  it('should move the items on from a speed as it does without the zoom (C37)', async () => {
     const plain = await readMotion(1);
     const zoomed = await readMotion(zoom);
 

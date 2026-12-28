@@ -1,6 +1,6 @@
 /**
  * `repo:RD-222` property 11: a carousel item draws `md.comp.carousel-item` in
- * each state, by the row C10 of `.plan/carousel-1/carousel-plan.md`.
+ * each state, by the rows C10 and C39 of `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -23,6 +23,7 @@ import {
   boxOf,
   createCarousel,
   type ItemTag,
+  scrollRested,
 } from './carousel.fixtures.ts';
 
 const SET = 'md.comp.carousel-item';
@@ -247,6 +248,11 @@ describe('the focus indicator', () => {
       frame.append(carousel);
       await arranged();
       items[1]!.focus();
+      // The key is pressed at rest, so the row reads the indicator alone.
+      await expect
+        .poll(() => Math.round(carousel.scrollLeft), { timeout: 4000 })
+        .toBe(194);
+      await scrollRested(carousel);
       await userEvent.keyboard(key);
       await expect
         .poll(
@@ -307,7 +313,7 @@ describe.skipIf(server.browser === 'webkit')(
         { tag, when: 'after it is drawn' },
       ]),
     )(
-      'should paint the label of $tag in GrayText, disabled $when',
+      'should paint the label of $tag in GrayText, disabled $when (C39)',
       async ({ tag, when }) => {
         await commands.emulateForcedColors(true);
         onTestFinished(async () => {

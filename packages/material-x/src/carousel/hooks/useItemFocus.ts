@@ -44,9 +44,15 @@ export function useItemFocus(
       host.scrollTo({ left: position, behavior: 'instant' });
     }
 
+    // A scroll that has just started doesn't show in `scrollLeft` yet. A smooth
+    // scroll back to the position that is read would then end it halfway in
+    // Firefox, and an instant one ends it at the stop. The browser rounds the
+    // position that is read, so it can be off the stop by less than a pixel.
+    const isAtStop = Math.abs(Math.abs(position) - stop) < 1;
+
     host.scrollTo({
       left: getComputedStyle(host).direction === 'rtl' ? -stop : stop,
-      behavior: REDUCED_MOTION.matches ? 'instant' : 'smooth',
+      behavior: isAtStop || REDUCED_MOTION.matches ? 'instant' : 'smooth',
     });
   };
 

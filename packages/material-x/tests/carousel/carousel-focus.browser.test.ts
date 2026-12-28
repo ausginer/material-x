@@ -1,6 +1,6 @@
 /**
  * `repo:RD-222` properties 9, 10, 12 and 13: focus, the host's tab stop and the
- * roles and names, by the rows C6, C7, C9 and C35 of
+ * roles and names, by the rows C6, C7, C9, C35 and C38 of
  * `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
@@ -10,19 +10,37 @@ import { focusFirst, SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   arranged,
   boxOf,
+  type CarouselFixture,
   createCarousel,
   createItem,
   drawnPlaceOf,
   type ItemTag,
   scrollInline,
+  scrollRested,
 } from './carousel.fixtures.ts';
 
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
 });
 
+const wait = async (ms: number): Promise<void> =>
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
 const plain = (count: number): readonly ItemTag[] =>
   Array.from({ length: count }, () => 'mx-carousel-item');
+
+function pressKey(item: Element, key: string): void {
+  boxOf(item).dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key,
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+    }),
+  );
+}
 
 /** Waits until the item is at rest at the large width, wholly in view. */
 async function expectLarge(item: HTMLElement, width = 186): Promise<void> {
@@ -146,14 +164,7 @@ describe('the item with visible focus (C6)', () => {
   it('should be brought to the large width when a key moves the focus on in the same frame', async () => {
     const { items } = await createCarousel();
     items[0]!.focus();
-    boxOf(items[0]!).dispatchEvent(
-      new KeyboardEvent('keydown', {
-        key: 'ArrowRight',
-        bubbles: true,
-        cancelable: true,
-        composed: true,
-      }),
-    );
+    pressKey(items[0]!, 'ArrowRight');
 
     expect(document.activeElement).toBe(items[1]);
     await expectLarge(items[1]!);
@@ -210,6 +221,42 @@ describe('the item with visible focus (C6)', () => {
       expect(await inNextFrame).toBeCloseTo(8 * 194, 0);
     },
   );
+
+  // Firefox can end the first scroll halfway, at some of the times between the
+  // two keys. So the row has twelve carousels, each with another time.
+  it('should be at its stop when a second key soon after the first moves the focus back (C38)', async () => {
+    const pairs = Array.from(
+      { length: 12 },
+      (_, index) =>
+        ({
+          dir: index % 2 ? 'rtl' : 'ltr',
+          back: index % 3 ? 'Home' : index % 2 ? 'ArrowRight' : 'ArrowLeft',
+          gap: 8 + index * 3,
+        }) as const,
+    );
+    const fixtures: CarouselFixture[] = [];
+
+    for (const { dir } of pairs) {
+      // oxlint-disable-next-line no-await-in-loop -- one carousel after another
+      fixtures.push(await createCarousel({ height: 48, dir }));
+    }
+
+    const positions = await Promise.all(
+      fixtures.map(async ({ carousel, items }, index) => {
+        const { dir, back, gap } = pairs[index]!;
+        await wait(index * 60);
+        items[0]!.focus();
+        pressKey(items[0]!, dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
+        await wait(gap);
+        pressKey(items[1]!, back);
+        await scrollRested(carousel);
+
+        return Math.round(Math.abs(carousel.scrollLeft));
+      }),
+    );
+
+    expect(positions).toEqual(pairs.map(() => 0));
+  });
 
   it('should stay where it is when a press focuses it', async () => {
     const { carousel, items } = await createCarousel();
