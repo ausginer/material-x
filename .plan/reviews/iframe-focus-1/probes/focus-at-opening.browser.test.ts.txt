@@ -1,0 +1,100 @@
+/**
+ * Probe: what has the focus at an opening, after it and after the closing, for 25 kinds of slotted
+ * content in a native <dialog>, mx-dialog and both variants of each sheet. The sheets have no handle
+ * and no close button.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-probe.browser.test.ts
+ *
+ * at: the path of active elements right after the call. after: the same 150 ms later.
+ * focus events: the slotted elements that had one. closed: the document's active element after close().
+ */
+import { afterEach, it } from 'vitest';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/button/button.ts';
+import '../../src/text-field/text-field.ts';
+import { nextFrame } from '../browser.ts';
+const define = (name: string, html: string, init: ShadowRootInit, focus?: boolean) => {
+  customElements.define(name, class extends HTMLElement {
+    constructor() { super(); this.attachShadow(init).innerHTML = html; }
+    override focus(o?: FocusOptions) { if (focus) { (this.shadowRoot ?? null)?.querySelector<HTMLElement>('*')?.focus(o); } else { super.focus(o); } }
+  });
+};
+define('p-plain', '<button>in</button>', { mode: 'open' });
+define('p-delegates', '<button>in</button>', { mode: 'open', delegatesFocus: true });
+define('p-own', '<button>in</button>', { mode: 'open' }, true);
+define('p-frame', '<iframe srcdoc="<input>"></iframe>', { mode: 'open' });
+define('p-frame-delegates', '<iframe srcdoc="<input>"></iframe>', { mode: 'open', delegatesFocus: true });
+type Case = { html: string; early?: boolean; closed?: boolean };
+const F = 'srcdoc="<!doctype html><input>"';
+const B = '<button id="button">B</button>';
+const CASES: Record<string, Case> = {
+  'plain, button': { html: '<p-plain id="x"></p-plain>' + B },
+  'button, plain auto': { html: B + '<p-plain id="x" autofocus></p-plain>' },
+  'delegates, button': { html: '<p-delegates id="x"></p-delegates>' + B },
+  'button, delegates auto': { html: B + '<p-delegates id="x" autofocus></p-delegates>' },
+  'own focus(), button': { html: '<p-own id="x"></p-own>' + B },
+  'button, own focus() auto': { html: B + '<p-own id="x" autofocus></p-own>' },
+  'host with frame, button': { html: '<p-frame id="x"></p-frame>' + B },
+  'delegating host with frame, button': { html: '<p-frame-delegates id="x"></p-frame-delegates>' + B },
+  'div with button, button': { html: '<div id="x"><button id="inner">i</button></div>' + B },
+  'div with frame, button': { html: '<div id="x"><iframe id="inner" ' + F + '></iframe></div>' + B },
+  'text field, button': { html: '<mx-text-field id="x"></mx-text-field>' + B },
+  'button, mx-button auto': { html: B + '<mx-button id="x" autofocus>m</mx-button>' },
+  'frame alone': { html: '<iframe id="x" ' + F + '></iframe>' },
+  'frame alone sandboxed': { html: '<iframe id="x" sandbox ' + F + '></iframe>' },
+  'button, frame auto': { html: B + '<iframe id="x" autofocus ' + F + '></iframe>' },
+  'button, frame auto, not loaded': { html: B + '<iframe id="x" autofocus ' + F + '></iframe>', early: true },
+  'button, frame auto sandboxed, not loaded': { html: B + '<iframe id="x" autofocus sandbox ' + F + '></iframe>', early: true },
+  'button, frame auto, closed tree': { html: B + '<iframe id="x" autofocus ' + F + '></iframe>', closed: true },
+  'hidden frame, button': { html: '<iframe id="x" hidden ' + F + '></iframe>' + B },
+  'hidden frame alone': { html: '<iframe id="x" hidden ' + F + '></iframe>' },
+  'button, invisible frame auto': { html: B + '<iframe id="x" autofocus style="visibility:hidden" ' + F + '></iframe>' },
+  'button, inert frame auto': { html: B + '<iframe id="x" autofocus inert ' + F + '></iframe>' },
+  'button, frame auto tabindex=-1': { html: B + '<iframe id="x" autofocus tabindex="-1" ' + F + '></iframe>' },
+  'p with link, hidden frame auto, button': { html: '<p id="p"><a id="link" href="#">l</a></p><iframe id="x" autofocus hidden ' + F + '></iframe>' + B },
+  'object, button': { html: '<object id="x" type="text/html" data="data:text/html,<input>"></object>' + B },
+};
+const HOSTS = [['dialog', 'showModal'], ['mx-dialog', 'showModal'], ['mx-bottom-sheet', 'showModal'], ['mx-bottom-sheet', 'show'], ['mx-side-sheet', 'showModal'], ['mx-side-sheet', 'show']] as const;
+afterEach(() => { document.body.replaceChildren(); });
+for (const [tag, method] of HOSTS) {
+  for (const [key, c] of Object.entries(CASES)) {
+    it([tag, method, key].join(' | '), async () => {
+      const opener = document.createElement('button');
+      opener.id = 'opener';
+      const host = document.createElement(tag) as any;
+      host.innerHTML = c.html;
+      const frames = [...host.querySelectorAll('iframe')] as HTMLIFrameElement[];
+      const loaded = Promise.all(frames.map((f) => new Promise((r) => { f.addEventListener('load', r, { once: true }); })));
+      let root: any = document;
+      if (c.closed) {
+        const outer = document.createElement('div');
+        outer.id = 'outer';
+        root = outer.attachShadow({ mode: 'closed' });
+        root.append(host);
+        document.body.append(opener, outer);
+      } else { document.body.append(opener, host); }
+      if (!c.early) { await loaded; await new Promise((r) => { setTimeout(r, 30); }); }
+      opener.focus();
+      const focused: string[] = [];
+      for (const e of host.querySelectorAll('*')) { e.addEventListener('focus', () => { focused.push(e.id); }); }
+      const name = () => { let a = root.activeElement; const path: string[] = []; while (a) { path.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return path.join('>') || 'null'; };
+      host[method]();
+      const at = name();
+      await nextFrame(); await nextFrame();
+      if (c.early) { await loaded; }
+      await new Promise((r) => { setTimeout(r, 150); });
+      const after = name();
+      host.close();
+      await nextFrame(); await new Promise((r) => { setTimeout(r, 100); });
+      const closed = document.activeElement?.id || document.activeElement?.localName;
+      const error = new Error('at ' + at + '; after ' + after + '; focus events [' + focused + ']; closed ' + closed);
+      error.stack = error.message;
+      throw error;
+    });
+  }
+}
