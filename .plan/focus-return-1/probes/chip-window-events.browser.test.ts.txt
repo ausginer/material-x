@@ -6,7 +6,7 @@ import '../../src/chip/chip-set.ts';
 import '../../src/chip/input-chip.ts';
 import { nextFrame, slotChanged } from '../browser.ts';
 const chipsOf = (...l: string[]) => l.map((x) => `<mx-input-chip id="${x}" removelabel="Remove ${x}">${x}</mx-input-chip>`).join('');
-let root: HTMLElement; 
+let root: HTMLElement;
 afterEach(() => { root.remove(); });
 const by = (id: string): any => document.getElementById(id);
 const name = (): string => { const e: any = document.activeElement; return e?.id || e?.localName || String(e); };
