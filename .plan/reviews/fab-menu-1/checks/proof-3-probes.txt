@@ -1,0 +1,268 @@
+Readings of the third feature proof, 2026-12-28, at 9c8ee1d3c, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+"old" is the head with main.styles.css and fab-menu.runtime.ts of 9bd77541d, the source that the owner tried and accepted.
+A size is width/height/corner radius, with width and height divided by the zoom. "off" is how far the button's top trailing
+corner is from the host's, in px. "miss" is how far a size is from the line between the two ends at the registered number.
+
+=== 1. At rest (proof-3-zoom.browser.test.ts.txt)
+90 cases in each engine: zoom 0.75, 1, 1.1, 1.5 and 2, on an ancestor, on the host and on two nested ancestors, for each size and
+direction. Closed, open and closed again, against an mx-fab of the size beside it.
+  new: 0 of 90 wrong in each engine. old: 0 in Chromium and WebKit, 72 of 90 in Firefox (each one with a zoom other than 1).
+  new chromium zoom on <html>: 0.75 {"closed":"96/96/28","open":"56/56/28"} 1.5 {"closed":"96/96/28","open":"56/56/28"} 2 {"closed":"96/96/28","open":"56/56/28"}
+  new chromium zoom changed 1 > 1.5 open, 0.75 closed, 2 during the opening: {"open":"56/56/28","closed":"96/96/28","closed075":"96/96/28","midMiss":0.01,"open2":"56/56/28","off":0}
+  new firefox zoom on <html>: 0.75 {"closed":"96/96/28","open":"56/56/28"} 1.5 {"closed":"96/96/28","open":"56/56/28"} 2 {"closed":"96/96/28","open":"56/56/28"}
+  new firefox zoom changed 1 > 1.5 open, 0.75 closed, 2 during the opening: {"open":"56/56/28","closed":"96/96/28","closed075":"96/96/28","midMiss":0.01,"open2":"56/56/28","off":0}
+  new webkit zoom on <html>: 0.75 {"closed":"96/96/28","open":"56/56/28"} 1.5 {"closed":"96/96/28","open":"56/56/28"} 2 {"closed":"96/96/28","open":"56/56/28"}
+  new webkit zoom changed 1 > 1.5 open, 0.75 closed, 2 during the opening: {"open":"56/56/28","closed":"96/96/28","closed075":"96/96/28","midMiss":0,"open2":"56/56/28","off":0}
+  old chromium zoom on <html>: 0.75 {"closed":"96/96/28","open":"56/56/28"} 1.5 {"closed":"96/96/28","open":"56/56/28"} 2 {"closed":"96/96/28","open":"56/56/28"}
+  old chromium zoom changed 1 > 1.5 open, 0.75 closed, 2 during the opening: {"open":"56/56/28","closed":"96/96/28","closed075":"96/96/28","midMiss":5.97,"open2":"56/56/28","off":0}
+  old firefox zoom on <html>: 0.75 {"closed":"72/72/21","open":"42/42/21"} 1.5 {"closed":"144/144/42","open":"84/84/42"} 2 {"closed":"192/192/56","open":"112/112/56"}
+  old firefox zoom changed 1 > 1.5 open, 0.75 closed, 2 during the opening: {"open":"84/84/42","closed":"144/144/42","closed075":"72/72/21","midMiss":28,"open2":"112/112/56","off":18}
+  old webkit zoom on <html>: 0.75 {"closed":"96/96/28","open":"56/56/28"} 1.5 {"closed":"96/96/28","open":"56/56/28"} 2 {"closed":"96/96/28","open":"56/56/28"}
+  old webkit zoom changed 1 > 1.5 open, 0.75 closed, 2 during the opening: {"open":"56/56/28","closed":"96/96/28","closed075":"96/96/28","midMiss":39.97,"open2":"56/56/28","off":0}
+
+=== 2. Motions held at 0, 17, 50, 84, 117, 150, 200 and 300 ms
+48 cases in each engine: zoom 0.75, 1, 1.5, 2, each size and direction, the elevation at rest or moving. Against Chromium at zoom 1.
+  new: the largest difference is 0.03 in Chromium, 0.05 in Firefox and 0.03 in WebKit, and "off" is 0. old: 136 in Firefox, 0.03 in the others.
+  new chromium held 1.5 large level ltr {"o":"96/96/28 94.15/94.15/28 84.77/84.77/28 73.96/73.96/28 65.73/65.73/28 60.35/60.35/28 56.48/56.48/28 55.48/55.48/28","c":"56/56/28 57.83/57.83/28 67.21/67.21/28 78.02/78.02/28 86.25/86.25/28 91.63/91.63/28 95.5/95.5/28 96.5/96.5/28","off":0,"miss":0.02}
+  new chromium held 1.5 medium still rtl {"o":"80/80/20 78.88/78.88/20.37 73.25/73.25/22.24 66.77/66.77/24.41 61.83/61.83/26.05 58.6/58.6/27.13 56.29/56.29/27.9 55.69/55.69/28.1","c":"56/56/28 57.1/57.1/27.63 62.73/62.73/25.76 69.21/69.21/23.59 74.15/74.15/21.95 77.38/77.38/20.87 79.69/79.69/20.1 80.29/80.29/19.9","off":0,"miss":0.02}
+  new firefox held 1.5 large level ltr {"o":"96/96/28 94.16/94.16/28 84.78/84.78/28 73.96/73.96/28 65.73/65.73/28 60.36/60.36/28 56.49/56.49/28 55.49/55.49/28","c":"56/56/28 57.84/57.84/28 67.22/67.22/28 78.04/78.04/28 86.27/86.27/28 91.64/91.64/28 95.51/95.51/28 96.51/96.51/28","off":0,"miss":0.01}
+  new firefox held 1.5 medium still rtl {"o":"80/80/20 78.89/78.89/20.37 73.27/73.27/22.24 66.78/66.78/24.41 61.84/61.84/26.05 58.62/58.62/27.13 56.29/56.29/27.9 55.69/55.69/28.1","c":"56/56/28 57.11/57.11/27.63 62.73/62.73/25.76 69.22/69.22/23.59 74.16/74.16/21.95 77.38/77.38/20.87 79.71/79.71/20.1 80.31/80.31/19.9","off":0,"miss":0}
+  new webkit held 1.5 large level ltr {"o":"96/96/28 94.15/94.15/28 84.77/84.77/28 73.96/73.96/28 65.73/65.73/28 60.35/60.35/28 56.48/56.48/28 55.48/55.48/28","c":"56/56/28 57.83/57.83/28 67.21/67.21/28 78.02/78.02/28 86.25/86.25/28 91.63/91.63/28 95.5/95.5/28 96.5/96.5/28","off":0,"miss":0.02}
+  new webkit held 1.5 medium still rtl {"o":"80/80/20 78.88/78.88/20.37 73.25/73.25/22.24 66.77/66.77/24.41 61.83/61.83/26.05 58.6/58.6/27.13 56.29/56.29/27.9 55.69/55.69/28.1","c":"56/56/28 57.1/57.1/27.63 62.73/62.73/25.76 69.21/69.21/23.59 74.15/74.15/21.95 77.38/77.38/20.87 79.69/79.69/20.1 80.29/80.29/19.9","off":0,"miss":0.02}
+
+=== 3. A motion that the other one interrupts, in real time, by a press when the number has moved 0.2 or 0.7
+48 cases in each engine. "miss" is at most 0.04 and "off" 0 in every drawn frame, and each ends at the right size.
+In WebKit many frames were late in this run, so part 4 has more.
+  new firefox cut 0.75 large opening 0.2 {"before":0.42,"right":0.61,"maxStep":0.32,"miss":0.02,"off":0,"over":[-0.01,0.61],"end":"96/96/28","endOpen":false}
+  new firefox cut 0.75 large opening 0.7 {"before":0.71,"right":0.77,"maxStep":0.15,"miss":0.02,"off":0,"over":[-0.01,0.77],"end":"96/96/28","endOpen":false}
+  new firefox cut 0.75 large closing 0.2 {"before":0.72,"right":0.56,"maxStep":0.18,"miss":0.02,"off":0,"over":[0.56,1.01],"end":"56/56/28","endOpen":true}
+  new firefox cut 0.75 large closing 0.7 {"before":0.25,"right":0.15,"maxStep":0.29,"miss":0.02,"off":0,"over":[0.15,1.01],"end":"56/56/28","endOpen":true}
+  new firefox cut 1.5 large opening 0.2 {"before":0.49,"right":0.7,"maxStep":0.39,"miss":0.01,"off":0,"over":[-0.01,0.7],"end":"96/96/28","endOpen":false}
+  new firefox cut 1.5 large opening 0.7 {"before":0.74,"right":0.79,"maxStep":0.27,"miss":0.01,"off":0,"over":[-0.01,0.79],"end":"96/96/28","endOpen":false}
+  new firefox cut 1.5 large closing 0.2 {"before":0.72,"right":0.54,"maxStep":0.19,"miss":0.01,"off":0,"over":[0.54,1.01],"end":"56/56/28","endOpen":true}
+  new firefox cut 1.5 large closing 0.7 {"before":0.24,"right":0.13,"maxStep":0.3,"miss":0.01,"off":0,"over":[0.13,1.01],"end":"56/56/28","endOpen":true}
+
+=== 4. Real time, with an interruption after 50 or 90 ms (proof-3-real-time.browser.test.ts.txt)
+"around": the width before the press, right after it, and the time. A frame is time:width, and | is the press. "off" is 0 in all 72 cases
+of each engine. The width right after the press isn't the drawn one in chromium 0 of 48, firefox 48 of 48, webkit 31 of 48 cases.
+  new webkit T 1.5 large opening 0 {"around":[],"off":0,"gap":49,"f":"8:95.52 41:87.67 70:78.58 110:67.23 145:61.13 194:56.73 234:55.6 262:55.4 291:55.44 316:55.54 336:55.63 373:55.81 405:55.96 436:56"}
+  new webkit T 1.5 large opening 0 {"around":[],"off":0,"gap":46,"f":"8:95.63 30:91.52 51:84.77 79:75.75 113:66.79 144:61.4 176:58 209:56.19 255:55.44 299:55.46 324:55.56 370:55.79 392:55.9 412:55.98 444:56"}
+  new webkit T 1.5 large opening 0 {"around":[],"off":0,"gap":60,"f":"21:93.52 57:83.15 96:71.17 133:63.1 166:58.73 199:56.56 235:55.6 295:55.44 328:55.58 374:55.81 412:55.98 428:56"}
+  new webkit T 1.5 large opening 50 {"around":[82.15,82.15,86],"off":0,"gap":84,"f":"21:93.52 59:82.15 | 95:82.15 134:92.31 183:96.19 267:96"}
+  new webkit T 1.5 large opening 50 {"around":[93.27,77.96,98],"off":0,"gap":94,"f":"22:93.27 | 99:84.48 179:96.17 273:96"}
+  new webkit T 1.5 large opening 50 {"around":[83.15,77.31,87],"off":0,"gap":90,"f":"22:93.04 56:83.15 | 146:94.19 218:96.21 288:96"}
+  new webkit T 1.5 large opening 90 {"around":[72.25,66.56,125],"off":0,"gap":68,"f":"23:93.04 91:72.25 | 150:74.56 204:89.81 258:95.54 304:96.42 333:96.38 373:96.19 413:96"}
+  new webkit T 1.5 large opening 90 {"around":[67.44,67.44,128],"off":0,"gap":51,"f":"22:93.52 73:77.63 110:67.44 | 152:67.44 187:75.23 229:87.88 267:93.77 306:96.02 347:96.42 378:96.31 421:96.1 452:96"}
+  new webkit T 1.5 large opening 90 {"around":[77.96,69.6,110],"off":0,"gap":42,"f":"11:95.29 25:92.79 44:87.35 72:77.96 | 111:70.6 144:80.29 186:90.88 222:95.04 255:96.25 287:96.38 317:96.25 353:96.08 381:96"}
+  new webkit T 1.5 large closing 0 {"around":[],"off":0,"gap":46,"f":"12:56.81 43:64.63 82:76.83 127:87.81 154:92 188:94.79 230:96.29 276:96.58 303:96.5 337:96.35 369:96.19 406:96.02 437:96"}
+  new webkit T 1.5 large closing 0 {"around":[],"off":0,"gap":49,"f":"9:56 30:58.71 63:68.19 95:78.31 130:86.85 161:91.75 196:94.85 230:96.15 269:96.58 301:96.54 330:96.42 362:96.27 394:96.13 425:96"}
+  new webkit T 1.5 large closing 0 {"around":[],"off":0,"gap":44,"f":"16:56 37:58.94 74:69.83 110:81.08 145:88.54 176:92.88 212:95.33 240:96.23 275:96.58 307:96.54 334:96.42 369:96.27 404:96.1 432:96"}
+  new webkit T 1.5 large closing 50 {"around":[60.17,68.83,66],"off":0,"gap":39,"f":"7:56.35 27:60.17 | 66:66.83 103:57.42 132:55.85 144:55.79 158:55.85 170:55.92 189:56"}
+  new webkit T 1.5 large closing 50 {"around":[66.88,72.44,83],"off":0,"gap":61,"f":"20:58.25 50:66.88 | 104:62.69 165:55.81 204:55.83 237:56"}
+  new webkit T 1.5 large closing 50 {"around":[69.83,69.83,90],"off":0,"gap":64,"f":"16:57.65 58:69.83 | 122:69.83 169:58.19 221:55.79 260:55.96 274:56"}
+  new webkit T 1.5 large closing 90 {"around":[68.52,77.73,105],"off":0,"gap":38,"f":"15:56 38:59.19 69:68.52 | 105:76.96 143:65.94 160:61.4 176:58.81 192:57.13 208:56.17 230:55.73 257:55.69 286:55.81 320:55.98 343:56"}
+  new webkit T 1.5 large closing 90 {"around":[79.17,79.17,102],"off":0,"gap":33,"f":"7:56.25 30:61 61:70.48 88:79.17 | 119:79.17 152:71.02 183:62.44 209:58.04 236:56.19 264:55.67 291:55.69 317:55.81 330:55.85 345:55.94 370:56"}
+  new webkit T 1.5 large closing 90 {"around":[68.19,79.46,116],"off":0,"gap":55,"f":"11:56 32:58.94 63:68.19 | 118:76.4 161:63.4 203:57.02 242:55.71 274:55.69 303:55.81 332:55.94 360:56"}
+  new webkit T 1.5 medium opening 0 {"around":[],"off":0,"gap":33,"f":"16:79 32:76.65 60:71.29 91:65.75 109:62.85 137:59.69 167:57.58 194:56.46 224:55.85 253:55.67 285:55.65 317:55.73 344:55.79 362:55.85 376:55.9 392:55.94 419:56"}
+  new webkit T 1.5 medium opening 0 {"around":[],"off":0,"gap":43,"f":"18:78.88 48:73.65 84:66.94 119:61.58 152:58.54 195:56.42 224:55.85 235:55.75 257:55.65 317:55.73 347:55.81 374:55.88 400:55.96 427:56"}
+  new webkit T 1.5 medium opening 0 {"around":[],"off":0,"gap":44,"f":"17:79 43:74.6 80:67.67 124:61 159:58.06 194:56.44 205:56.17 228:55.81 254:55.65 305:55.69 322:55.73 352:55.81 382:55.9 395:55.94 414:56"}
+  new webkit T 1.5 medium opening 50 {"around":[78.65,69.35,97],"off":0,"gap":115,"f":"21:78.65 | 109:75.17 224:80.06 303:80"}
+  new webkit T 1.5 medium opening 50 {"around":[74.81,69.73,82],"off":0,"gap":51,"f":"18:78.88 42:74.81 | 84:71.4 119:77.63 170:80.1 214:80.08 255:80"}
+  new webkit T 1.5 medium opening 50 {"around":[77.94,68.6,93],"off":0,"gap":70,"f":"25:77.94 | 95:70.88 139:78.15 185:80.08 231:80.1 269:80"}
+  new webkit T 1.5 medium opening 90 {"around":[66.6,66.6,105],"off":0,"gap":33,"f":"8:79.77 24:77.94 39:75.4 54:72.67 70:69.54 86:66.6 | 112:66.6 142:70.77 175:76.31 206:79.13 239:80.08 267:80.19 297:80.13 325:80.04 355:80"}
+  new webkit T 1.5 medium opening 90 {"around":[63.85,63.85,123],"off":0,"gap":43,"f":"25:77.94 48:73.83 76:68.6 89:66.08 104:63.85 | 124:63.85 144:66.02 176:72.13 210:77.02 253:79.69 275:80.08 315:80.23 350:80.13 377:80.06 411:80"}
+  new webkit T 1.5 medium opening 90 {"around":[68.6,64.02,115],"off":0,"gap":65,"f":"12:79.5 41:75 75:68.6 | 123:66.19 185:76.71 250:80.06 305:80.19 355:80.04 390:80"}
+  new webkit T 1.5 medium closing 0 {"around":[],"off":0,"gap":41,"f":"19:56 45:58.33 80:65.08 111:70.56 140:74.63 172:77.58 203:79.25 244:80.15 278:80.35 307:80.33 342:80.23 371:80.17 400:80.08 433:80"}
+  new webkit T 1.5 medium closing 0 {"around":[],"off":0,"gap":50,"f":"13:56.58 43:61.38 93:70.56 125:74.98 154:77.58 183:79.15 215:80 251:80.31 288:80.33 304:80.29 338:80.19 352:80.17 368:80.1 387:80.06 421:80"}
+  new webkit T 1.5 medium closing 0 {"around":[],"off":0,"gap":35,"f":"9:56.27 42:60.98 73:67.19 103:72.13 133:75.81 161:78.13 196:79.6 229:80.17 260:80.35 294:80.31 326:80.23 360:80.15 390:80.06 399:80.02 417:80"}
+  new webkit T 1.5 medium closing 50 {"around":[60.23,64.9,69],"off":0,"gap":35,"f":"15:56.77 39:60.23 | 71:64.25 106:58.08 135:56.13 162:55.85 175:55.88 194:55.94 225:56"}
+  new webkit T 1.5 medium closing 50 {"around":[60.98,64.1,73],"off":0,"gap":45,"f":"13:56.67 41:60.98 | 86:59.52 129:56 153:55.88 186:55.96 216:56"}
+  new webkit T 1.5 medium closing 50 {"around":[61.38,61.38,75],"off":0,"gap":47,"f":"13:56 33:57.48 55:61.38 | 86:61.38 119:56.63 152:55.92 199:56"}
+  new webkit T 1.5 medium closing 90 {"around":[64.29,68.67,108],"off":0,"gap":54,"f":"16:56 38:57.77 74:64.29 | 116:66.35 156:59.44 210:56 252:55.81 285:55.92 318:56"}
+  new webkit T 1.5 medium closing 90 {"around":[65.67,70.06,111],"off":0,"gap":49,"f":"12:56 35:58.04 77:65.67 | 126:66.96 167:59.63 204:56.65 234:55.88 253:55.79 284:55.83 312:55.92 322:55.94 340:55.98 367:56"}
+  new webkit T 1.5 medium closing 90 {"around":[70.73,70.73,105],"off":0,"gap":38,"f":"10:56.4 32:59.33 63:65.08 94:70.73 | 120:70.73 158:65.15 188:59.94 217:57.25 245:56.1 270:55.81 296:55.79 320:55.83 345:55.92 375:56"}
+  new firefox T 1.5 large opening 0 {"around":[],"off":0,"gap":21,"f":"14:96 26:94.16 39:90.11 50:84.98 67:79.4 85:74.07 101:69.69 118:65.78 134:62.8 151:60.36 168:58.64 189:57.33 203:56.51 218:55.93 234:55.6 252:55.47 267:55.4 285:55.42 301:55.49 319:55.56 334:55.62 352:55.71 367:55.78 385:55.87 402:55.96 418:56"}
+  new firefox T 1.5 large opening 0 {"around":[],"off":0,"gap":19,"f":"16:96 19:94.2 35:89.89 51:84.8 68:79.22 84:74.22 102:69.56 118:65.67 135:62.71 151:60.29 168:58.58 185:57.31 201:56.49 219:55.91 234:55.6 252:55.47 268:55.4 285:55.42 301:55.49 319:55.56 334:55.62 352:55.71 368:55.8 385:55.87 402:55.96 420:56"}
+  new firefox T 1.5 large opening 0 {"around":[],"off":0,"gap":20,"f":"13:96 14:95.96 22:94.04 42:89.6 52:84.49 70:78.89 86:73.91 102:69.29 119:65.64 135:62.53 152:60.29 169:58.49 185:57.27 201:56.44 219:55.89 235:55.6 252:55.47 268:55.42 301:55.49 319:55.56 337:55.64 352:55.71 371:55.8 385:55.87 402:55.96 419:56"}
+  new firefox T 1.5 large opening 50 {"around":[84.96,80.22,70],"off":0,"gap":19,"f":"10:96 17:94.31 34:90.04 51:84.96 | 70:80.22 84:85.73 101:92.44 118:95.42 134:96.18 151:96.2 166:96.09 184:96"}
+  new firefox T 1.5 large opening 50 {"around":[84.98,79.18,74],"off":0,"gap":25,"f":"13:96 20:94.31 39:90.04 50:84.98 | 75:79.18 84:85.07 100:92.22 117:95.31 134:96.2 151:96.22 167:96.09 186:96"}
+  new firefox T 1.5 large opening 50 {"around":[84.96,78.71,74],"off":0,"gap":24,"f":"14:96 22:94.31 39:90.04 50:84.96 | 74:78.71 83:84.76 101:92.09 118:95.4 134:96.2 150:96.22 167:96.11 184:96"}
+  new firefox T 1.5 large opening 90 {"around":[74.33,68.73,106],"off":0,"gap":23,"f":"8:96 16:94.29 34:90.02 49:84.93 67:79.36 83:74.33 | 106:68.73 117:72.42 133:78.91 151:85.44 166:90.13 184:93.38 199:95.11 216:96.02 233:96.33 250:96.4 267:96.33 284:96.24 300:96.13 316:96.04 333:96"}
+  new firefox T 1.5 large opening 90 {"around":[74.11,68.69,109],"off":0,"gap":24,"f":"9:96 17:94.2 34:90.11 50:84.93 67:79.51 85:74.11 | 109:68.69 117:72.09 134:78.8 152:85 169:90.02 184:93.22 202:95.07 218:95.98 233:96.31 251:96.4 267:96.36 284:96.24 300:96.16 318:96.04 334:96"}
+  new firefox T 1.5 large opening 90 {"around":[69.27,67.67,111],"off":0,"gap":18,"f":"14:96 17:95.96 26:93.98 42:89.56 51:84.42 69:78.84 85:73.89 102:69.27 | 119:67.67 135:70.13 153:75.58 168:81.11 186:86.27 202:90.02 219:92.84 235:94.53 252:95.62 268:96.16 285:96.38 302:96.42 318:96.38 335:96.29 352:96.22 369:96.13 385:96.04 402:96"}
+  new firefox T 1.5 large closing 0 {"around":[],"off":0,"gap":18,"f":"16:56 33:57.67 49:61.91 67:67.29 83:72.58 100:77.87 116:82.27 133:86.2 149:89.18 166:91.62 184:93.44 199:94.64 216:95.53 233:96.07 251:96.4 266:96.53 283:96.6 299:96.58 317:96.51 333:96.44 350:96.38 366:96.29 383:96.22 401:96.13 416:96.07 433:96"}
+  new firefox T 1.5 large closing 0 {"around":[],"off":0,"gap":18,"f":"17:56 33:57.67 50:61.91 67:67.31 84:72.58 100:77.89 117:82.27 134:86.2 149:89.16 167:91.62 184:93.44 200:94.64 217:95.51 233:96.07 251:96.4 268:96.53 284:96.6 301:96.58 317:96.51 334:96.44 350:96.38 367:96.29 383:96.22 400:96.13 418:96.04 434:96"}
+  new firefox T 1.5 large closing 0 {"around":[],"off":0,"gap":18,"f":"16:56 33:57.87 50:62.2 66:67.31 83:72.89 99:77.89 117:82.51 132:86.2 150:89.33 166:91.73 183:93.44 200:94.69 216:95.51 233:96.09 249:96.4 266:96.53 283:96.6 299:96.58 316:96.51 332:96.44 349:96.36 366:96.29 383:96.2 400:96.13 416:96.04 432:96"}
+  new firefox T 1.5 large closing 50 {"around":[61.76,68.16,71],"off":0,"gap":23,"f":"16:56 32:57.76 48:61.76 | 71:68.16 83:59.29 101:55.89 115:55.91 131:56"}
+  new firefox T 1.5 large closing 50 {"around":[61.93,67.36,69],"off":0,"gap":22,"f":"15:56 33:57.87 48:61.93 | 70:67.36 82:59.24 102:55.91 120:55.89 133:56"}
+  new firefox T 1.5 large closing 50 {"around":[67.33,71.89,78],"off":0,"gap":48,"f":"18:56 28:57.67 46:61.91 64:67.33 | 79:71.89 97:66.09 113:59.84 130:56.67 145:55.84 162:55.78 178:55.89 197:56"}
+  new firefox T 1.5 large closing 90 {"around":[77.96,84.31,124],"off":0,"gap":30,"f":"14:56 29:57.67 47:61.93 65:67.33 83:72.6 99:77.96 | 125:84.31 132:80.53 162:73.69 182:62.13 196:58.98 213:56.98 237:56.04 255:55.67 273:55.58 300:55.73 312:55.84 330:55.96 345:56"}
+  new firefox T 1.5 large closing 90 {"around":[67.22,82.49,122],"off":0,"gap":80,"f":"16:56 32:57.76 49:61.76 67:67.22 | 147:82.49 175:62.02 221:55.64 237:55.82 258:56"}
+  new firefox T 1.5 large closing 90 {"around":[77.89,85.2,129],"off":0,"gap":63,"f":"24:56 34:57.76 97:72.56 108:77.89 | 154:85.2 169:81.62 197:74.4 204:67.6 235:59.04 250:57 264:56.04 283:55.64 297:55.58 327:55.64 361:55.84 388:56"}
+  old webkit T 1 large opening 0 {"around":[],"off":0,"gap":57,"f":"24:93.03 81:75.75 121:65.5 154:60.22 198:56.69 220:55.91 261:55.41 294:55.44 324:55.56 351:55.69 365:55.75 381:55.84 393:55.88 424:56"}
+  old webkit T 1 large opening 0 {"around":[],"off":0,"gap":90,"f":"17:94.13 72:77.94 162:59.09 225:55.75 283:55.41 334:55.63 372:55.78 405:55.94 443:56"}
+  old webkit T 1 large opening 0 {"around":[],"off":0,"gap":82,"f":"22:93.03 73:77.31 155:59.88 204:56.31 255:55.41 298:55.47 322:55.56 365:55.75 383:55.84 400:55.94 415:56"}
+  old webkit T 1 large opening 50 {"around":[92.56,76.38,126],"off":0,"gap":154,"f":"26:92.56 | 128:89.53 265:96.06 419:96"}
+  old webkit T 1 large opening 50 {"around":[91.81,76.03,97],"off":0,"gap":162,"f":"30:91.81 | 98:79.44 260:96.09 413:96"}
+  old webkit T 1 large opening 50 {"around":[91.25,75.16,103],"off":0,"gap":130,"f":"31:91.25 | 104:80 234:96.28 307:96"}
+  old webkit T 1 large opening 90 {"around":[77.94,67.44,126],"off":0,"gap":79,"f":"18:93.94 72:77.94 | 145:75.22 224:93.44 282:96.31 341:96.28 389:96.06 425:96"}
+  old webkit T 1 large opening 90 {"around":[74.53,66.78,126],"off":0,"gap":53,"f":"21:93.28 64:80.5 82:74.53 | 127:68.44 167:80.63 202:89.78 236:94.22 279:96.19 308:96.41 332:96.38 358:96.25 385:96.13 396:96.06 412:96"}
+  old webkit T 1 large opening 90 {"around":[71.44,71.44,116],"off":0,"gap":54,"f":"13:95 33:90.69 64:80.5 94:71.44 | 122:71.44 153:78.41 196:90.66 244:95.69 291:96.34 319:96.25 345:96.13 353:96.09 371:96"}
+  old webkit T 1 large closing 0 {"around":[],"off":0,"gap":39,"f":"9:56 22:57.09 56:66.22 92:77.44 131:87.06 162:92 191:94.5 224:96 257:96.5 289:96.56 312:96.5 341:96.38 356:96.28 373:96.22 402:96.06 419:96"}
+  old webkit T 1 large closing 0 {"around":[],"off":0,"gap":59,"f":"10:56 32:58.69 91:76.81 145:89.34 197:94.78 240:96.31 275:96.56 315:96.5 349:96.34 380:96.19 410:96.03 425:96"}
+  old webkit T 1 large closing 0 {"around":[],"off":0,"gap":44,"f":"16:56 41:59.91 74:70.16 99:77.72 137:87.06 165:91.63 193:94.22 221:95.75 235:96.13 251:96.41 285:96.56 310:96.53 334:96.44 371:96.25 380:96.22 404:96.09 426:96"}
+  old webkit T 1 large closing 50 {"around":[62.44,69.5,72],"off":0,"gap":71,"f":"8:56.44 35:62.44 | 106:57.81 155:55.78 172:55.88 196:55.97 231:56"}
+  old webkit T 1 large closing 50 {"around":[58.47,65.91,72],"off":0,"gap":54,"f":"18:56 38:58.47 | 75:63.91 129:55.84 161:55.97 177:56"}
+  old webkit T 1 large closing 50 {"around":[61.28,66.88,76],"off":0,"gap":52,"f":"11:56 43:61.28 | 95:58.22 146:55.88 187:56"}
+  old webkit T 1 large closing 90 {"around":[77.44,77.44,110],"off":0,"gap":37,"f":"12:56 29:57.84 60:66.56 93:77.44 | 125:77.44 162:68.09 189:60.75 223:56.66 250:55.78 278:55.69 301:55.78 316:55.84 332:55.94 352:56"}
+  old webkit T 1 large closing 90 {"around":[81.59,81.59,121],"off":0,"gap":51,"f":"10:56.69 47:66.22 98:81.59 | 143:81.59 173:75.06 203:65.75 232:59.75 265:56.53 302:55.66 362:55.78 390:55.91 425:56"}
+  old webkit T 1 large closing 90 {"around":[76.53,76.53,109],"off":0,"gap":44,"f":"16:56 31:57.47 64:66.56 94:76.53 | 131:76.53 157:70.66 180:64.13 201:59.06 232:56.31 276:55.69 302:55.81 320:55.88 339:55.97 372:56"}
+
+=== 5. Beside the zoom (proof-3-edges.browser.test.ts.txt)
+45 cases in each engine on both sources: size changed while closed, open, opening (at 60 ms) and closing, reduced motion in both directions,
+a floating toolbar's fab slot, --md-fab-container-width and -height in em, rem, vh and calc(), and focus around a script's dialog.
+Only these differ at zoom 1: size changed during a motion (below), and 0.04px in one case in Firefox.
+  chromium size regular medium opening: 56/56/20.35 > new 71.28/71.28/22.9, old 56/56/20.35
+  chromium size regular medium closing: 56/56/23.65 > new 64.69/64.69/25.1, old 57.03/57.03/23.49
+  chromium size regular large opening: 56/56/20.35 > new 81.5/81.5/28, old 56/56/20.35
+  chromium size regular large closing: 56/56/23.65 > new 70.47/70.47/28, old 57.78/57.78/24.73
+  chromium size medium regular opening: 71.28/71.28/22.9 > new 56/56/20.35, old 71.28/71.28/22.9
+  chromium size medium regular closing: 64.69/64.69/25.1 > new 56/56/23.65, old 62.53/62.53/24.7
+  chromium size medium large opening: 71.28/71.28/22.9 > new 81.5/81.5/28, old 71.28/71.28/22.9
+  chromium size medium large closing: 64.69/64.69/25.1 > new 70.47/70.47/28, old 66.06/66.06/25.81
+  chromium size large regular opening: 81.5/81.5/28 > new 56/56/20.35, old 81.5/81.5/28
+  chromium size large regular closing: 70.47/70.47/28 > new 56/56/23.65, old 66.91/66.91/27.47
+  chromium size large medium opening: 81.5/81.5/28 > new 71.28/71.28/22.9, old 81.5/81.5/28
+  chromium size large medium closing: 70.47/70.47/28 > new 64.69/64.69/25.1, old 70.91/70.91/27.64
+  firefox size regular medium opening: 56/56/20.35 > new 71.3/71.3/22.9, old 56/56/20.35
+  firefox size regular medium closing: 56/56/23.65 > new 64.7/64.7/25.1, old 57.13/57.13/27.5
+  firefox size regular large opening: 56/56/20.35 > new 81.5/81.5/28, old 56/56/20.35
+  firefox size regular large closing: 56/56/23.65 > new 70.5/70.5/28, old 57.87/57.87/27.77
+  firefox size medium regular opening: 71.3/71.3/22.9 > new 56/56/20.35, old 71.3/71.3/22.9
+  firefox size medium regular closing: 64.7/64.7/25.1 > new 56/56/23.65, old 56.4/56.4/27.27
+  firefox size medium large opening: 71.3/71.3/22.9 > new 81.5/81.5/28, old 71.3/71.3/22.9
+  firefox size medium large closing: 64.7/64.7/25.1 > new 70.5/70.5/28, old 58.67/58.67/27.79
+  firefox size large regular opening: 81.5/81.5/28 > new 56/56/20.35, old 81.5/81.5/28
+  firefox size large regular closing: 70.5/70.5/28 > new 56/56/23.65, old 56.77/56.77/27.5
+  firefox size large medium opening: 81.5/81.5/28 > new 71.3/71.3/22.9, old 81.5/81.5/28
+  firefox size large medium closing: 70.5/70.5/28 > new 64.7/64.7/25.1, old 58.43/58.43/27.67
+  webkit size regular medium opening: 56/56/20.35 > new 71.28/71.28/22.9, old 56/56/20.35
+  webkit size regular medium closing: 56/56/23.65 > new 64.69/64.69/25.1, old 63.91/63.91/22.45
+  webkit size regular large opening: 56/56/20.35 > new 81.5/81.5/28, old 56/56/20.35
+  webkit size regular large closing: 56/56/23.65 > new 70.47/70.47/28, old 77.72/77.72/28.04
+  webkit size medium regular opening: 71.28/71.28/22.9 > new 56/56/20.35, old 71.28/71.28/22.9
+  webkit size medium regular closing: 64.69/64.69/25.1 > new 56/56/23.65, old 56.13/56.13/21
+  webkit size medium large opening: 71.28/71.28/22.9 > new 81.5/81.5/28, old 71.28/71.28/22.9
+  webkit size medium large closing: 64.69/64.69/25.1 > new 70.47/70.47/28, old 70.44/70.44/27.1
+  webkit size large regular opening: 81.5/81.5/28 > new 56/56/20.35, old 81.5/81.5/28
+  webkit size large regular closing: 70.47/70.47/28 > new 56/56/23.65, old 57.59/57.59/24.24
+  webkit size large medium opening: 81.5/81.5/28 > new 71.28/71.28/22.9, old 81.5/81.5/28
+  webkit size large medium closing: 70.47/70.47/28 > new 64.69/64.69/25.1, old 75.22/75.22/24.01
+  new chromium size regular large open {"before":"56/56/28","after":"56/56/28","off":0,"run":"--_level","rest":"56/56/28","host":96,"toggled":"96/96/28","offs":0,"open":false}
+  new chromium size large regular open {"before":"56/56/28","after":"56/56/28","off":0,"run":"","rest":"56/56/28","host":56,"toggled":"56/56/16","offs":0,"open":false}
+  new chromium reduced regular ltr {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["56/56/16"],"min":0.59,"off":0,"layer":false}}
+  new chromium reduced medium ltr {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["80/80/20"],"min":0.59,"off":0,"layer":false}}
+  new chromium reduced large ltr {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["96/96/28"],"min":0.59,"off":0,"layer":false}}
+  new chromium reduced regular rtl {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["56/56/16"],"min":0.59,"off":0,"layer":false}}
+  new chromium reduced medium rtl {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["80/80/20"],"min":0.59,"off":0,"layer":false}}
+  new chromium reduced large rtl {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["96/96/28"],"min":0.59,"off":0,"layer":false}}
+  new chromium toolbar 1 regular {"closed":"56/56/16","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"56/56/16","off":0}
+  new chromium toolbar 1 medium {"closed":"80/80/20","cl":"3 rgb(220, 231, 200)","open":"56/56/28","ol":"3 rgb(220, 231, 200)","again":"80/80/20","off":0}
+  new chromium toolbar 1 large {"closed":"96/96/28","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"96/96/28","off":0}
+  new chromium toolbar 1.5 regular {"closed":"56/56/16","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"56/56/16","off":0}
+  new chromium toolbar 1.5 medium {"closed":"80/80/20","cl":"3 rgb(220, 231, 200)","open":"56/56/28","ol":"3 rgb(220, 231, 200)","again":"80/80/20","off":0}
+  new chromium toolbar 1.5 large {"closed":"96/96/28","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"96/96/28","off":0}
+  new chromium css --md-fab-container-width: 5em; --md-fab-container-height: 5em; font-size: 20px {"closed":"100/100/28","host":[100,100],"open":"56/56/28","m":["64.78/64.78/28","85/85/28"],"again":"100/100/28","off":0}
+  new chromium css --md-fab-container-width: 120px {"closed":"120/96/28","host":[120,96],"open":"56/56/28","m":["68.78/63.97/28","98.19/82.38/28"],"again":"120/96/28","off":0}
+  new chromium css --md-fab-container-height: 6rem {"closed":"96/96/28","host":[96,96],"open":"56/56/28","m":["63.97/63.97/28","82.38/82.38/28"],"again":"96/96/28","off":0}
+  new chromium css --md-fab-container-width: calc(3rem + 20px); --md-fab-container-height: 10vh {"closed":"68/72/28","host":[68,72],"open":"56/56/28","m":["58.38/59.19/28","63.91/66.53/28"],"again":"68/72/28","off":0}
+  new chromium css --md-fab-icon-size: 36px {"closed":"96/96/28","host":[96,96],"open":"56/56/28","m":["63.97/63.97/28","82.38/82.38/28"],"again":"96/96/28","off":0}
+  new chromium dialog showModal bare {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"body","deep":"body"}
+  new chromium dialog showModal documented {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"mx-fab-menu","deep":"button"}
+  new chromium dialog show bare {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"mx-fab-menu","deep":"button"}
+  new chromium dialog show documented {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"mx-fab-menu","deep":"button"}
+  new firefox size regular large open {"before":"56/56/28","after":"56/56/28","off":0,"run":"--_level","rest":"56/56/28","host":96,"toggled":"96/96/28","offs":0,"open":false}
+  new firefox size large regular open {"before":"56/56/28","after":"56/56/28","off":0,"run":"--_level","rest":"56/56/28","host":56,"toggled":"56/56/16","offs":0,"open":false}
+  new firefox reduced regular ltr {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["56/56/16"],"min":0.59,"off":0,"layer":false}}
+  new firefox reduced medium ltr {"o":{"sizes":["56/56/28"],"min":0.58,"off":0,"layer":true},"c":{"sizes":["80/80/20"],"min":0.6,"off":0,"layer":false}}
+  new firefox reduced large ltr {"o":{"sizes":["56/56/28"],"min":0.59,"off":0,"layer":true},"c":{"sizes":["96/96/28"],"min":0.6,"off":0,"layer":false}}
+  new firefox reduced regular rtl {"o":{"sizes":["56/56/28"],"min":0.6,"off":0,"layer":true},"c":{"sizes":["56/56/16"],"min":0.59,"off":0,"layer":false}}
+  new firefox reduced medium rtl {"o":{"sizes":["56/56/28"],"min":0.6,"off":0,"layer":true},"c":{"sizes":["80/80/20"],"min":0.6,"off":0,"layer":false}}
+  new firefox reduced large rtl {"o":{"sizes":["56/56/28"],"min":0.62,"off":0,"layer":true},"c":{"sizes":["96/96/28"],"min":0.6,"off":0,"layer":false}}
+  new firefox toolbar 1 regular {"closed":"56/56/16","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"56/56/16","off":0}
+  new firefox toolbar 1 medium {"closed":"80/80/20","cl":"3 rgb(220, 231, 200)","open":"56/56/28","ol":"3 rgb(220, 231, 200)","again":"80/80/20","off":0}
+  new firefox toolbar 1 large {"closed":"96/96/28","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"96/96/28","off":0}
+  new firefox toolbar 1.5 regular {"closed":"56/56/16","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"56/56/16","off":0}
+  new firefox toolbar 1.5 medium {"closed":"80/80/20","cl":"3 rgb(220, 231, 200)","open":"56/56/28","ol":"3 rgb(220, 231, 200)","again":"80/80/20","off":0}
+  new firefox toolbar 1.5 large {"closed":"96/96/28","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"96/96/28","off":0}
+  new firefox css --md-fab-container-width: 5em; --md-fab-container-height: 5em; font-size: 20px {"closed":"100/100/28","host":[100,100],"open":"56/56/28","m":["64.8/64.8/28","85.03/85.03/28"],"again":"100/100/28","off":0}
+  new firefox css --md-fab-container-width: 120px {"closed":"120/96/28","host":[120,96],"open":"56/56/28","m":["68.8/64/28","98.2/82.37/28"],"again":"120/96/28","off":0}
+  new firefox css --md-fab-container-height: 6rem {"closed":"96/96/28","host":[96,96],"open":"56/56/28","m":["64/64/28","82.37/82.37/28"],"again":"96/96/28","off":0}
+  new firefox css --md-fab-container-width: calc(3rem + 20px); --md-fab-container-height: 10vh {"closed":"68/72/28","host":[68,72],"open":"56/56/28","m":["58.4/59.17/28","63.9/66.53/28"],"again":"68/72/28","off":0}
+  new firefox css --md-fab-icon-size: 36px {"closed":"96/96/28","host":[96,96],"open":"56/56/28","m":["64/64/28","82.37/82.37/28"],"again":"96/96/28","off":0}
+  new firefox dialog showModal bare {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"body","deep":"body"}
+  new firefox dialog showModal documented {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"mx-fab-menu","deep":"button"}
+  new firefox dialog show bare {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"body","deep":"body"}
+  new firefox dialog show documented {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu-item","after":"mx-fab-menu","deep":"button"}
+  new webkit size regular large open {"before":"56/56/28","after":"56/56/28","off":0,"run":"","rest":"56/56/28","host":96,"toggled":"96/96/28","offs":0,"open":false}
+  new webkit size large regular open {"before":"56/56/28","after":"56/56/28","off":0,"run":"","rest":"56/56/28","host":56,"toggled":"56/56/16","offs":0,"open":false}
+  new webkit reduced regular ltr {"o":{"sizes":["56/56/28"],"min":0.92,"off":0,"layer":true},"c":{"sizes":["56/56/16"],"min":0.79,"off":0,"layer":false}}
+  new webkit reduced medium ltr {"o":{"sizes":["56/56/28"],"min":0.95,"off":0,"layer":true},"c":{"sizes":["80/80/20"],"min":0.94,"off":0,"layer":false}}
+  new webkit reduced large ltr {"o":{"sizes":["56/56/28"],"min":0.89,"off":0,"layer":true},"c":{"sizes":["96/96/28"],"min":0.69,"off":0,"layer":false}}
+  new webkit reduced regular rtl {"o":{"sizes":["56/56/28"],"min":0.54,"off":0,"layer":true},"c":{"sizes":["56/56/16"],"min":0.62,"off":0,"layer":false}}
+  new webkit reduced medium rtl {"o":{"sizes":["56/56/28"],"min":0.79,"off":0,"layer":true},"c":{"sizes":["80/80/20"],"min":0.52,"off":0,"layer":false}}
+  new webkit reduced large rtl {"o":{"sizes":["56/56/28"],"min":0.9,"off":0,"layer":true},"c":{"sizes":["96/96/28"],"min":0.72,"off":0,"layer":false}}
+  new webkit toolbar 1 regular {"closed":"56/56/16","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"56/56/16","off":0}
+  new webkit toolbar 1 medium {"closed":"80/80/20","cl":"3 rgb(220, 231, 200)","open":"56/56/28","ol":"3 rgb(220, 231, 200)","again":"80/80/20","off":0}
+  new webkit toolbar 1 large {"closed":"96/96/28","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"96/96/28","off":0}
+  new webkit toolbar 1.5 regular {"closed":"56/56/16","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"56/56/16","off":0}
+  new webkit toolbar 1.5 medium {"closed":"80/80/20","cl":"3 rgb(220, 231, 200)","open":"56/56/28","ol":"3 rgb(220, 231, 200)","again":"80/80/20","off":0}
+  new webkit toolbar 1.5 large {"closed":"96/96/28","cl":"1 rgb(220, 231, 200)","open":"56/56/28","ol":"1 rgb(220, 231, 200)","again":"96/96/28","off":0}
+  new webkit css --md-fab-container-width: 5em; --md-fab-container-height: 5em; font-size: 20px {"closed":"100/100/28","host":[100,100],"open":"56/56/28","m":["64.78/64.78/28","85/85/28"],"again":"100/100/28","off":0}
+  new webkit css --md-fab-container-width: 120px {"closed":"120/96/28","host":[120,96],"open":"56/56/28","m":["68.78/63.97/28","98.19/82.38/28"],"again":"120/96/28","off":0}
+  new webkit css --md-fab-container-height: 6rem {"closed":"96/96/28","host":[96,96],"open":"56/56/28","m":["63.97/63.97/28","82.38/82.38/28"],"again":"96/96/28","off":0}
+  new webkit css --md-fab-container-width: calc(3rem + 20px); --md-fab-container-height: 10vh {"closed":"68/72/28","host":[68,72],"open":"56/56/28","m":["58.38/59.19/28","63.91/66.53/28"],"again":"68/72/28","off":0}
+  new webkit css --md-fab-icon-size: 36px {"closed":"96/96/28","host":[96,96],"open":"56/56/28","m":["63.97/63.97/28","82.38/82.38/28"],"again":"96/96/28","off":0}
+  new webkit dialog showModal bare {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu","after":"body","deep":"body"}
+  new webkit dialog showModal documented {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu","after":"mx-fab-menu","deep":"button"}
+  new webkit dialog show bare {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu","after":"body","deep":"body"}
+  new webkit dialog show documented {"f0":"mx-fab-menu-item","focusCall":"mx-fab-menu","after":"mx-fab-menu","deep":"button"}
+
+=== 6. The press wave (proof-3-wave.browser.test.ts.txt): the button's color 10px inside its edge, with and without whenWaveEnds
+  wave of 225 ms chromium W tertiary waits {"closed":"56,102,99","waited":316,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 225 ms chromium W tertiary no wait {"closed":"56,102,99","waited":0,"picture":"76,117,114","rest":"56,102,99"}
+  wave of 225 ms chromium W primary waits {"closed":"76,102,43","waited":356,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 225 ms chromium W primary no wait {"closed":"76,102,43","waited":0,"picture":"91,115,61","rest":"76,102,43"}
+  wave of 225 ms chromium W secondary waits {"closed":"88,98,73","waited":355,"picture":"88,98,73","rest":"88,98,73"}
+  wave of 225 ms chromium W secondary no wait {"closed":"88,98,73","waited":0,"picture":"104,113,90","rest":"88,98,73"}
+  wave of 225 ms firefox W tertiary waits {"closed":"56,102,99","waited":360,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 225 ms firefox W tertiary no wait {"closed":"56,102,99","waited":0,"picture":"74,116,113","rest":"56,102,99"}
+  wave of 225 ms firefox W primary waits {"closed":"76,102,43","waited":318,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 225 ms firefox W primary no wait {"closed":"76,102,43","waited":0,"picture":"94,118,65","rest":"76,102,43"}
+  wave of 225 ms firefox W secondary waits {"closed":"88,98,73","waited":317,"picture":"88,98,73","rest":"88,98,73"}
+  wave of 225 ms firefox W secondary no wait {"closed":"88,98,73","waited":0,"picture":"105,114,92","rest":"88,98,73"}
+  wave of 225 ms webkit W tertiary waits {"closed":"56,102,99","waited":224,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 225 ms webkit W tertiary no wait {"closed":"56,102,99","waited":0,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 225 ms webkit W primary waits {"closed":"76,102,43","waited":266,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 225 ms webkit W primary no wait {"closed":"76,102,43","waited":0,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 225 ms webkit W secondary waits {"closed":"88,98,73","waited":261,"picture":"88,98,73","rest":"88,98,73"}
+  wave of 225 ms webkit W secondary no wait {"closed":"88,98,73","waited":0,"picture":"104,113,90","rest":"88,98,73"}
+  wave of 2000 ms chromium W tertiary waits {"closed":"56,102,99","waited":2066,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 2000 ms chromium W tertiary no wait {"closed":"56,102,99","waited":0,"picture":"76,117,114","rest":"56,102,99"}
+  wave of 2000 ms chromium W primary waits {"closed":"76,102,43","waited":2107,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 2000 ms chromium W primary no wait {"closed":"76,102,43","waited":0,"picture":"94,117,64","rest":"76,102,43"}
+  wave of 2000 ms chromium W secondary waits {"closed":"88,98,73","waited":2066,"picture":"88,98,73","rest":"88,98,73"}
+  wave of 2000 ms chromium W secondary no wait {"closed":"88,98,73","waited":0,"picture":"105,114,91","rest":"88,98,73"}
+  wave of 2000 ms firefox W tertiary waits {"closed":"56,102,99","waited":2075,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 2000 ms firefox W tertiary no wait {"closed":"56,102,99","waited":0,"picture":"76,118,115","rest":"56,102,99"}
+  wave of 2000 ms firefox W primary waits {"closed":"76,102,43","waited":2116,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 2000 ms firefox W primary no wait {"closed":"76,102,43","waited":0,"picture":"94,118,65","rest":"76,102,43"}
+  wave of 2000 ms firefox W secondary waits {"closed":"88,98,73","waited":2114,"picture":"88,98,73","rest":"88,98,73"}
+  wave of 2000 ms firefox W secondary no wait {"closed":"88,98,73","waited":0,"picture":"105,114,92","rest":"88,98,73"}
+  wave of 2000 ms webkit W tertiary waits {"closed":"56,102,99","waited":1989,"picture":"56,102,99","rest":"56,102,99"}
+  wave of 2000 ms webkit W tertiary no wait {"closed":"56,102,99","waited":0,"picture":"76,118,115","rest":"56,102,99"}
+  wave of 2000 ms webkit W primary waits {"closed":"76,102,43","waited":2085,"picture":"76,102,43","rest":"76,102,43"}
+  wave of 2000 ms webkit W primary no wait {"closed":"76,102,43","waited":0,"picture":"94,118,65","rest":"76,102,43"}
+  wave of 2000 ms webkit W secondary waits {"closed":"88,98,73","waited":2084,"picture":"88,98,73","rest":"88,98,73"}
+  wave of 2000 ms webkit W secondary no wait {"closed":"88,98,73","waited":0,"picture":"105,114,92","rest":"88,98,73"}
+The six open images of #1194 at 3737af7b3, recorded from 9c8ee1d3c, at the same place: tertiary #386663, primary #4c662b, secondary #586249, in both directions.

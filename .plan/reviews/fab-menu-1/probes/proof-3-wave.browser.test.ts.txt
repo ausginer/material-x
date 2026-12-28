@@ -1,0 +1,25 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+const px = async (p: FABMenuParts) => { const b = p.fab.getBoundingClientRect(); const s = document.createElement('div'); s.style.cssText = 'position:fixed;pointer-events:none;left:' + (b.left + 10) + 'px;top:' + (b.top + 26) + 'px;width:2px;height:2px'; document.body.append(s); const d = (await capture(s)).data; s.remove(); return [...d.slice(0, 3)].join(); };
+for (const color of ['tertiary', 'primary', 'secondary']) for (const waits of [true, false]) it(color + waits, async () => {
+  const p = await render(markup('color="' + color + '" style="' + CORNER + '"')); const closed = await px(p);
+  await open(p); await commands.pointerMove(0, 0, 1); await nextFrame(); const t = performance.now(); if (waits) { await whenWaveEnds(p); await settle(p); }
+  const waited = Math.round(performance.now() - t); const a = await px(p); await wait(2600); out('W ' + color + (waits ? ' waits' : ' no wait'), { closed, waited, picture: a, rest: await px(p) });
+});
