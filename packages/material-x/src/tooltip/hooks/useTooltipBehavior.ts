@@ -375,16 +375,15 @@ export function useTooltipBehavior(
   });
   // The anchor's focus shows the tooltip when it is visible. A component that
   // takes focus through its shadow tree never matches `:focus-visible` and has
-  // the custom state in its place. Focus in the tooltip keeps it open, and
-  // doesn't show a closed one, whose content a dialog can give focus back to.
+  // the custom state in its place. Focus in the tooltip keeps it open.
   host.addEventListener('focusin', (event) => {
     if (!isTransient()) {
       return;
     }
 
-    focused = isInAnchor(event)
-      ? anchor!.matches(':is(:focus-visible, :state(focus-visible))')
-      : isOpen();
+    focused =
+      !isInAnchor(event) ||
+      anchor!.matches(':is(:focus-visible, :state(focus-visible))');
     update();
 
     if (focused) {

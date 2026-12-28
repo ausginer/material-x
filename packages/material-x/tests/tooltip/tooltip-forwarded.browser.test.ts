@@ -20,7 +20,6 @@ import {
 import {
   centreOf,
   click,
-  frameAndTask,
   HIDE_DELAY,
   hover,
   HOVER_DELAY,
@@ -200,31 +199,6 @@ describe.each(CONTENT)('a tooltip with %s, by input', (_, forwarded) => {
       true,
       false,
     ]);
-  });
-});
-
-describe.each(CONTENT)('a tooltip with %s, by its action', (_, forwarded) => {
-  it('should have focus on the anchor once a dialog that its action opened has closed', async () => {
-    const mounted = await mount(
-      renderRich,
-      BUTTON + TEXT + ACTION,
-      forwarded,
-      SLOTS,
-    );
-    const dialog = document.createElement('dialog');
-    document.body.append(dialog);
-    mounted.find('#action').addEventListener('click', () => {
-      dialog.showModal();
-    });
-    tooltipOf(mounted).show();
-    mounted.find('#action').focus();
-    await userEvent.keyboard('{Enter}');
-    await expect.poll(() => dialog.open).toBe(true);
-    await frameAndTask();
-    await userEvent.keyboard('{Escape}');
-    await expect.poll(() => dialog.open).toBe(false);
-
-    expect(mounted.find('#anchor').matches(':focus')).toBe(true);
   });
 });
 
