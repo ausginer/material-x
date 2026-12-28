@@ -1,6 +1,6 @@
 import '../../src/fab-menu/fab-menu.ts';
 import '../../src/icon/icon.ts';
-import { onTestFinished } from 'vitest';
+import { expect, onTestFinished, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import type FABMenu from '../../src/fab-menu/fab-menu.ts';
 import { clickCentre, nextFrame, settleAnimations } from '../browser.ts';
@@ -83,6 +83,21 @@ export async function open(parts: FABMenuParts): Promise<void> {
 export async function settle({ menu }: FABMenuParts): Promise<void> {
   await settleAnimations(menu);
   await nextFrame();
+}
+
+/**
+ * Resolves when the press wave of the FAB has gone. The ripple keeps a wave for
+ * a least time by a timer, which {@link settle} doesn't end.
+ */
+export async function whenWaveEnds({ fab }: FABMenuParts): Promise<void> {
+  const ripple = fab.querySelector('.ripple')!;
+
+  await vi.waitFor(
+    () => {
+      expect(ripple.getAnimations({ subtree: true })).toEqual([]);
+    },
+    { timeout: 10_000 },
+  );
 }
 
 /** Each running animation of the FAB menu, its FAB and its items. */

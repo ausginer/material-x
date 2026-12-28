@@ -1,7 +1,7 @@
 /**
- * `repo:RD-196` property 11.3, over the built package: the names that the FAB
- * menu's runtime module registers are those that its built sheet uses, after the
- * build renames them. `tests/list/press.node.test.ts` reads that no name is
+ * `repo:RD-196` property 11.3, over the built package: the name that the FAB
+ * menu's runtime module registers is the one that its built sheet uses, after
+ * the build renames it. `tests/list/press.node.test.ts` reads that no name is
  * registered by two runtime modules.
  */
 import { readFile } from 'node:fs/promises';
@@ -23,8 +23,8 @@ function namesIn(text: string, pattern: RegExp): string[] {
   return [...text.matchAll(pattern)].map(([, name]) => name!);
 }
 
-describe('repo:RD-196 property 11.3: the registered names', () => {
-  it('should register in src/fab-menu/fab-menu.runtime.ts the names that the built sheet uses', async () => {
+describe('repo:RD-196 property 11.3: the registered name', () => {
+  it('should register in src/fab-menu/fab-menu.runtime.ts the name that the built sheet uses', async () => {
     const source = namesIn(
       await read('src/fab-menu/fab-menu.runtime.ts'),
       /'(--_[\w-]+)'/gu,
@@ -39,7 +39,7 @@ describe('repo:RD-196 property 11.3: the registered names', () => {
     >;
     const sheet = await read('fab-menu/styles/default/main.css.js');
 
-    expect(source).toHaveLength(3);
+    expect(source).toHaveLength(1);
     expect(built).toEqual(source.map((name) => renames[name]));
     expect(
       built.filter((name) => !new RegExp(`${name}\\b`, 'u').test(sheet)),

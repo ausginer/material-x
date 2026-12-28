@@ -350,7 +350,7 @@ const CASES: readonly Case[] = [
       name: `mx-fab-menu, ${name}`,
       mount: () => mount(FAB_MENU),
       act,
-      expects: '--_fab-menu-button-width',
+      expects: '--_fab-menu-button-open',
     },
     {
       name: `mx-fab-menu-item, ${name}`,

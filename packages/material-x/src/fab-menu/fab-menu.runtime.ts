@@ -1,26 +1,25 @@
 /*
- * The size and the corner of the FAB's button, which move while the FAB menu
- * opens and closes. The button computes its padding and its border radius from
- * them, and has no transition of the two themselves: WebKit gives a `padding`
- * or a `border-radius` that reads a variable its end value for as long as
- * another registered property of the element, such as the elevation level, has
+ * How far the FAB's button is from the closed FAB, at 0, to the close button, at
+ * 1. The button computes its width, its height and its corner radius from the
+ * number, which moves while the FAB menu opens and closes.
+ *
+ * The padding and the radius have no transition themselves: WebKit gives a
+ * `padding` or a `border-radius` that reads a variable its end value for as
+ * long as a registered property of the element, such as the elevation level, has
  * a transition of its own.
  *
- * An `@property` rule in a shadow root registers nothing, so they are
- * registered here, with their names as whole string literals, which the
- * production build renames with the sheets.
+ * No length is registered, because Firefox applies a CSS `zoom` twice to a
+ * registered `<length>` (`repo:RD-265`).
+ *
+ * An `@property` rule in a shadow root registers nothing, so it is registered
+ * here, with its name as a whole string literal, which the production build
+ * renames with the sheets.
  */
-for (const name of [
-  '--_fab-menu-button-width',
-  '--_fab-menu-button-height',
-  '--_fab-menu-button-corner',
-]) {
-  CSS.registerProperty({
-    inherits: false,
-    initialValue: '0px',
-    name,
-    syntax: '<length>',
-  });
-}
+CSS.registerProperty({
+  inherits: false,
+  initialValue: '0',
+  name: '--_fab-menu-button-open',
+  syntax: '<number>',
+});
 
 export {};

@@ -145,7 +145,7 @@ Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When t
 
 <Source code={clickSnippet} language="js" />
 
-A page can open a modal dialog in an item's `click` listener. When the dialog closes, focus returns to the FAB.
+A page can open a modal dialog in an item's `click` listener. When the dialog closes, focus returns to the FAB. A page that opens a dialog by itself, without an item's `click`, while the FAB menu is open calls `focus()` on the FAB menu at the dialog's `close` event.
 
 ## A FAB with a menu
 

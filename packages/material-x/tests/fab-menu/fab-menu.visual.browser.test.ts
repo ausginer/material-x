@@ -7,7 +7,7 @@ import { commands, page } from 'vitest/browser';
 import type { FABColor } from '../../src/fab-menu/fab-menu.ts';
 import { nextFrame, whenFontsReady } from '../browser.ts';
 import navigationIconsFontUrl from '../support/fonts/navigation-icons.woff2?url';
-import { open, partsOf } from './fab-menu.fixtures.ts';
+import { open, partsOf, settle, whenWaveEnds } from './fab-menu.fixtures.ts';
 
 /** The family of `navigation-icons.woff2`, which holds the glyphs below. */
 const ICON_FAMILY = 'Navigation Icons';
@@ -52,12 +52,17 @@ async function renderFrame(
 const CORNER =
   'style="position: absolute; inset-block-end: 16px; inset-inline-end: 16px"';
 
-/** Opens the frame's FAB menu, with focus that shows no indicator. */
+/**
+ * Opens the frame's FAB menu, with focus that shows no indicator, and waits
+ * until its button shows no press and no hover.
+ */
 async function openIn(frame: HTMLElement): Promise<void> {
   const parts = partsOf(frame.querySelector('mx-fab-menu')!);
   await open(parts);
   await commands.pointerMove(0, 0, 1);
   await nextFrame();
+  await whenWaveEnds(parts);
+  await settle(parts);
 }
 
 async function expectFrame(name: string): Promise<void> {

@@ -69,12 +69,15 @@ const FABMenuConstructor: Composed<
  * **Keyboard and focus.** Opening keeps focus on the FAB. `Tab` then moves
  * through the items from the top, and `Enter` and `Space` activate the focused
  * one. The arrow keys move no focus. `focus()` focuses the FAB, open or closed.
+ * While focus is in an item, Chromium and Firefox leave it there.
  *
  * **Closing.** A press on the FAB, `Escape`, a press outside, `Tab` out of the
  * FAB menu and an item's `click` close it, and focus that was in an item returns
  * to the FAB. A `click` that a listener cancels, or stops before it reaches the
  * FAB menu, leaves it open. An item's `click` listener can open a modal dialog,
- * and focus returns to the FAB when the dialog closes.
+ * and focus returns to the FAB when the dialog closes. A page that opens a dialog
+ * by itself, without an item's `click`, while the FAB menu is open calls
+ * `focus()` on the FAB menu at the dialog's `close` event.
  *
  * **Name.** Give the FAB menu a name with `aria-label` or `aria-labelledby` that
  * describes its actions. The FAB has it, open and closed, and has the element's

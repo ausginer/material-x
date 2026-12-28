@@ -38,6 +38,7 @@ import {
   setWindow,
   SIX_LABELS,
   stopAt,
+  whenWaveEnds,
   type FABMenuParts,
 } from './fab-menu.fixtures.ts';
 
@@ -765,6 +766,69 @@ describe('mx-fab-menu placement', () => {
   });
 });
 
+describe('mx-fab-menu under a CSS zoom', () => {
+  const ZOOM = 1.5;
+
+  const renderZoomed = async (size: FABSize) =>
+    await render(
+      `<div style="zoom: ${ZOOM}">${markup(`size="${size}" style="${CORNER}"`)}<mx-fab size="${size}" aria-label="Add"><mx-icon slot="icon">add</mx-icon></mx-fab></div>`,
+    );
+
+  /** The drawn size of a button, and its corner radius without the zoom. */
+  const read = (button: Element) => {
+    const { width, height } = button.getBoundingClientRect();
+
+    return [width, height, getComputedStyle(button).borderRadius];
+  };
+
+  it.each(SIZES)(
+    'should have the closed button as large and as round as an mx-fab with size="%s"',
+    async (size) => {
+      const { fab } = await renderZoomed(size);
+
+      expect(read(fab)).toEqual(
+        read(
+          document
+            .querySelector('div > mx-fab')!
+            .shadowRoot!.querySelector('.host')!,
+        ),
+      );
+    },
+  );
+
+  it.each(SIZES)(
+    'should have the open button at the zoomed size of the close button, with its corner in place, with size="%s"',
+    async (size) => {
+      const parts = await renderZoomed(size);
+      const closed = parts.fab.getBoundingClientRect();
+      await open(parts);
+      const opened = parts.fab.getBoundingClientRect();
+
+      expect(read(parts.fab)).toEqual([56 * ZOOM, 56 * ZOOM, '28px']);
+      expect(opened.right).toBeCloseTo(closed.right, 1);
+      expect(opened.top).toBeCloseTo(closed.top, 1);
+    },
+  );
+
+  it.each(['opening', 'closing'])(
+    'should have a size between the two during the %s of a large one',
+    async (motion) => {
+      const parts = await renderZoomed('large');
+
+      if (motion === 'closing') {
+        await open(parts);
+      }
+
+      parts.fab.click();
+      stopAt(parts, 80);
+      const width = widthOf(parts.fab);
+
+      expect(width).toBeGreaterThan(60 * ZOOM);
+      expect(width).toBeLessThan(92 * ZOOM);
+    },
+  );
+});
+
 describe.each(['regular', 'large'] as const)(
   'mx-fab-menu scrolling with size="%s"',
   (size) => {
@@ -851,12 +915,12 @@ describe.each(['regular', 'large'] as const)(
         .elementsFromPoint(x, y)
         .some((element) => parts.items.includes(element as HTMLElement));
 
-      expect([
-        isBehind,
-        parts.menu
-          .shadowRoot!.querySelector('mx-fab')!
-          .contains(parts.menu.shadowRoot!.elementFromPoint(x, y)),
-      ]).toEqual([true, true]);
+      // Asked of the shadow root, Firefox leaves out an item, which is in the
+      // document's tree. The document gives the FAB menu for its button.
+      expect([isBehind, document.elementFromPoint(x, y)]).toEqual([
+        true,
+        parts.menu,
+      ]);
     });
 
     it.each([1, 1.5])(
@@ -961,6 +1025,37 @@ describe('mx-fab-menu layering', () => {
     expect(await paintedAt(...containerPoint(parts.buttons.at(-1)!))).toEqual(
       ITEM_COLOR,
     );
+  });
+
+  it("should stay drawn when a box of the page scrolls the FAB's place out of its view", async () => {
+    const parts = await render(
+      `<div id="box" style="position: fixed; left: 500px; top: 400px; width: 300px; height: 100px; overflow: auto"><div style="height: 600px; padding-top: 20px">${markup('')}</div></div>`,
+    );
+    await open(parts);
+    await hoverAway();
+    await whenWaveEnds(parts);
+    const box = document.querySelector('#box')!;
+    box.scrollTop = 150;
+    await nextFrame();
+    await nextFrame();
+    await settle(parts);
+    const painted = [
+      await paintedAt(...containerPoint(parts.fab)),
+      await paintedAt(...containerPoint(parts.buttons.at(-1)!)),
+    ];
+
+    expect({
+      isOut:
+        parts.menu.getBoundingClientRect().bottom <
+        box.getBoundingClientRect().top,
+      painted,
+    }).toEqual({
+      isOut: true,
+      painted: [
+        srgb(getComputedStyle(parts.fab).backgroundColor).slice(0, 3),
+        ITEM_COLOR,
+      ],
+    });
   });
 
   const OVER =
@@ -1250,6 +1345,31 @@ describe('mx-fab-menu motion', () => {
     },
   );
 
+  it.each(['ltr', 'rtl'] as const)(
+    "should grow each item from the FAB's trailing edge in %s",
+    async (dir) => {
+      const parts = await render(
+        `<div dir="${dir}">${markup('style="position: fixed; left: 500px; top: 500px"')}</div>`,
+      );
+      const edge = dir === 'rtl' ? 'left' : 'right';
+      const { [edge]: trailing } = parts.menu.getBoundingClientRect();
+      parts.fab.click();
+      const frames = readFrames(parts, () =>
+        parts.buttons.map((button) => {
+          const { [edge]: end, width } = button.getBoundingClientRect();
+
+          return { distance: Math.abs(end - trailing), width };
+        }),
+      );
+      const widths = frames.map(([first]) => first!.width);
+
+      expect(Math.max(...widths) - Math.min(...widths)).toBeGreaterThan(20);
+      expect(
+        Math.max(...frames.flat().map(({ distance }) => distance)),
+      ).toBeLessThanOrEqual(TOLERANCE);
+    },
+  );
+
   it('should have no step in the shape of a regular button', async () => {
     const readings: number[] = [];
 
@@ -1514,11 +1634,11 @@ describe('mx-fab-menu during closing', () => {
   });
 
   it.each([
-    ['open again', 'closing', 1],
-    ['close', 'opening', -1],
+    ['open again', 'closing', 96],
+    ['close', 'opening', 56],
   ] as const)(
     'should %s from the size that the button has during its %s',
-    async (_, first, sign) => {
+    async (_, first, end) => {
       const parts = await render(LARGE);
 
       if (first === 'closing') {
@@ -1530,16 +1650,43 @@ describe('mx-fab-menu during closing', () => {
 
       // In the motion's own time, because Firefox and WebKit don't start a
       // transition from the value of one that a script has stopped or moved.
-      while (sign * (widthOf(parts.fab) - start) < 15) {
+      while (Math.abs(widthOf(parts.fab) - start) < 15) {
         // oxlint-disable-next-line no-await-in-loop -- the frames are in sequence
         await nextFrame();
       }
 
-      const width = widthOf(parts.fab);
-      parts.fab.click();
+      const motion = parts.fab
+        .getAnimations()
+        .find(
+          (animation) =>
+            (animation as CSSTransition).transitionProperty ===
+            '--_fab-menu-button-open',
+        )!;
+      // The motion goes on without the button, which leaves it at the click.
+      const curve = new Animation(
+        new KeyframeEffect(null, null, motion.effect!.getTiming()),
+      );
+      const widthAt = (time: number) => {
+        curve.currentTime = time;
 
-      // Firefox gives the new transition the time of a later frame.
-      expect(Math.abs(widthOf(parts.fab) - width)).toBeLessThan(8);
+        return (
+          start +
+          (end - start) * (curve.effect!.getComputedTiming().progress ?? 1)
+        );
+      };
+      const drawnAt = Number(motion.currentTime);
+      const frame = Number(document.timeline.currentTime);
+      parts.fab.click();
+      const width = widthOf(parts.fab);
+      // Chromium and WebKit start the new motion from the drawn frame, and
+      // Firefox from where the first motion is at the time of the click.
+      const widths = [
+        widthAt(drawnAt),
+        widthAt(drawnAt + performance.now() - frame),
+      ];
+
+      expect(width).toBeGreaterThan(Math.min(...widths) - 1);
+      expect(width).toBeLessThan(Math.max(...widths) + 1);
     },
   );
 });

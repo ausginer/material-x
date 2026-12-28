@@ -38,17 +38,28 @@
 
 /*
  * The part gives itself `mx-fab`'s two public properties, from which `mx-fab`
- * computes its padding, so the size moves with the registered values.
+ * computes its padding. The size and the corners are between the closed FAB's
+ * and the close button's, at the registered number, so they move with it.
  */
 .fab::part(impl) {
-  --_fab-menu-button-width: var(--_place-width);
-  --_fab-menu-button-height: var(--_place-height);
-  --_fab-menu-button-corner: var(--_fab-container-shape);
-  --md-fab-container-width: var(--_fab-menu-button-width);
-  --md-fab-container-height: var(--_fab-menu-button-height);
+  --_fab-menu-button-open: 0;
+  --md-fab-container-width: calc(
+    var(--_place-width) +
+      (var(--_close-button-container-width) - var(--_place-width)) *
+      var(--_fab-menu-button-open)
+  );
+  --md-fab-container-height: calc(
+    var(--_place-height) +
+      (var(--_close-button-container-height) - var(--_place-height)) *
+      var(--_fab-menu-button-open)
+  );
 
   grid-area: 1 / 1;
-  border-radius: var(--_fab-menu-button-corner);
+  border-radius: calc(
+    var(--_fab-container-shape) +
+      (var(--_close-button-container-shape) - var(--_fab-container-shape)) *
+      var(--_fab-menu-button-open)
+  );
 }
 
 .items {
@@ -73,9 +84,7 @@
 /* What the FAB has as the close button. */
 :host(:state(open)) {
   .fab::part(impl) {
-    --_fab-menu-button-width: var(--_close-button-container-width);
-    --_fab-menu-button-height: var(--_close-button-container-height);
-    --_fab-menu-button-corner: var(--_close-button-container-shape);
+    --_fab-menu-button-open: 1;
   }
 
   .icon {
@@ -143,11 +152,7 @@
     inset-inline-end: 0;
     pointer-events: auto;
     transition:
-      --_fab-menu-button-width var(--_fab-menu-spatial-duration)
-        var(--_fab-menu-spatial-easing),
-      --_fab-menu-button-height var(--_fab-menu-spatial-duration)
-        var(--_fab-menu-spatial-easing),
-      --_fab-menu-button-corner var(--_fab-menu-spatial-duration)
+      --_fab-menu-button-open var(--_fab-menu-spatial-duration)
         var(--_fab-menu-spatial-easing),
       background-color var(--_fab-menu-effects-duration)
         var(--_fab-menu-effects-easing),
@@ -266,13 +271,11 @@
   }
 }
 
-/* The FAB's part declares these for itself. An ancestor's values don't reach
- * the host. */
+/* The FAB's part declares it for itself. An ancestor's value doesn't reach the
+ * host. */
 @layer {
   :host {
-    --_fab-menu-button-corner: initial;
-    --_fab-menu-button-height: initial;
-    --_fab-menu-button-width: initial;
+    --_fab-menu-button-open: initial;
   }
 }
 
