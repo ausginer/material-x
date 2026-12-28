@@ -1,0 +1,94 @@
+probes/repair-2/closed.browser.test.ts.txt, run in packages/material-x/tests/date-picker/ on 2026-12-28, one engine at a time.
+What the window reports as an error, and what a ResizeObserver of the calendar reads, in order: a closed picker joins the page, joins it again, opens, shows the years, the calendar and the input view, and closes. "ro" is the calendar's width and height, and whether the dialog is open. The probe's own observer starts after the first connection and isn't connected again with the picker.
+
+## chromium, at bfdb4259f
+error Uncaught TypeError: Cannot read properties of undefined (reading 'last')
+ro 0x0 open false
+-- closed done; layer none dialog grid
+error Uncaught TypeError: Cannot read properties of undefined (reading 'last')
+-- moved closed
+ro 360x336 open true
+-- opened
+ro 0x0 open true
+-- years
+ro 360x336 open true
+-- calendar
+ro 0x0 open true
+-- input
+-- closed
+
+## firefox, at bfdb4259f
+error TypeError: can't access property "last", state is undefined
+ro 0x0 open false
+-- closed done; layer none dialog grid
+error TypeError: can't access property "last", state is undefined
+-- moved closed
+ro 360x336 open true
+-- opened
+ro 0x0 open true
+-- years
+ro 360x336 open true
+-- calendar
+ro 0x0 open true
+-- input
+-- closed
+
+## webkit, at bfdb4259f
+error TypeError: undefined is not an object (evaluating 'state.last')
+ro 0x0 open false
+-- closed done; layer none dialog grid
+error TypeError: undefined is not an object (evaluating 'state.last')
+-- moved closed
+ro 360x336 open true
+-- opened
+ro 0x0 open true
+-- years
+ro 360x336 open true
+-- calendar
+ro 0x0 open true
+-- input
+-- closed
+
+## chromium, with nothing placed while the calendar has no size
+ro 0x0 open false
+-- closed done; layer none dialog grid
+-- moved closed
+ro 360x336 open true
+-- opened
+ro 0x0 open true
+-- years
+ro 360x336 open true
+-- calendar
+ro 0x0 open true
+-- input
+-- closed
+
+## firefox, with nothing placed while the calendar has no size
+ro 0x0 open false
+-- closed done; layer none dialog grid
+-- moved closed
+ro 360x336 open true
+-- opened
+ro 0x0 open true
+-- years
+ro 360x336 open true
+-- calendar
+ro 0x0 open true
+-- input
+-- closed
+
+## webkit, with nothing placed while the calendar has no size
+ro 0x0 open false
+-- closed done; layer none dialog grid
+-- moved closed
+ro 360x336 open true
+-- opened
+ro 0x0 open true
+-- years
+ro 360x336 open true
+-- calendar
+ro 0x0 open true
+-- input
+-- closed
+
+At bfdb4259f the picker's rows pass in the three engines while this error is reported. docs-smoke fails on it: run 52219048718, all six stories of the picker.
