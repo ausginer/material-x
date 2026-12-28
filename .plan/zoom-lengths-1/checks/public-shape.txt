@@ -1,0 +1,216 @@
+How an interactive list item's corner moves when a page changes --md-list-item-container-shape (repo:RD-266).
+Readings by the architect, 2026-12-28, at zoom 1, in Playwright's Chromium, Firefox and WebKit.
+
+Probe: ../probes/public-shape.browser.test.ts.txt, copied to
+packages/material-x/tests/list/zz-form.browser.test.ts, run in slot e with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/list/zz-form.browser.test.ts
+and removed. The element is mx-list-button-item. Each line: without or with content in
+actions; at rest, or with the press's animation paused at 60 ms; the shape before and after
+the change, where null is no shape; the corner before the change; the corner at 0, 50, 139
+and 349 ms of the transitions that the change starts; the corner at the end.
+
+main:    6f5c959b2.
+form:    main with the list's sheet and registrations of slot r's work on #1201, uncommitted then: a set
+         shape is drawn directly and border-radius has the transition; otherwise two registered
+         numbers have it. The numbers' transitions take 0s while a shape is set.
+simpler: the form, with the numbers' transitions at their full time while a shape is set too.
+
+Under each line of main is the form's line where it differs, then the simpler one's where it
+differs from the form's. "same" lines aren't repeated.
+
+== chromium ==
+main     Received
+main     plain   rest  12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     plain   rest  12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     plain   rest  50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     plain   rest  30px -> null: before 30px; 30px | 16.2938px | 1.543px | 4px; end 4px
+main     plain   rest  50% -> null: before 50%; 50% | calc(23.6419% + 2.10865px) | calc(-4.725% + 4.378px) | 4px; end 4px
+form     plain   rest  50% -> null: before 50%; 50px | 25.7505px | 0px | 4px; end 4px
+main     plain   rest  calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 4px) | calc(-0.945% + 4px) | 4px; end 4px
+form     plain   rest  calc(10% + 4px) -> null: before calc(10% + 4px); 14px | 8.72837px | 3.055px | 4px; end 4px
+main     plain   rest  null -> 30px: before 4px; 4px | 17.7062px | 32.457px | 30px; end 30px
+main     plain   rest  null -> 50%: before 4px; calc(0% + 4px) | calc(26.3581% + 1.89135px) | calc(54.725% - 0.378px) | 50%; end 50%
+main     plain   rest  12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     plain   rest  12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     plain   press 12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     plain   press 12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     plain   press 50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     plain   press 30px -> null: before 30px; 30px | 22.6197px | 14.677px | 16px; end 16px
+main     plain   press 50% -> null: before 50%; 50% | calc(23.6419% + 8.4346px) | calc(-4.725% + 17.512px) | 16px; end 16px
+form     plain   press 50% -> null: before 50%; 50px | 32.0765px | 12.787px | 16px; end 16px
+main     plain   press calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 10.326px) | calc(-0.945% + 17.134px) | 16px; end 16px
+form     plain   press calc(10% + 4px) -> null: before calc(10% + 4px); 14px | 15.0543px | 16.189px | 16px; end 16px
+main     plain   press null -> 30px: before 16px; 16px | 23.3803px | 31.323px | 30px; end 30px
+main     plain   press null -> 50%: before 16px; calc(0% + 16px) | calc(26.3581% + 7.5654px) | calc(54.725% - 1.512px) | 50%; end 50%
+main     plain   press 12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     plain   press 12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions rest  12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     actions rest  12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     actions rest  50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     actions rest  30px -> null: before 30px; 30px | 20.5111px | 10.299px | 12px; end 12px
+main     actions rest  50% -> null: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+form     actions rest  50% -> null: before 50%; 50px | 29.9678px | 8.409px | 12px; end 12px
+main     actions rest  calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 8.2173px) | calc(-0.945% + 12.756px) | 12px; end 12px
+form     actions rest  calc(10% + 4px) -> null: before calc(10% + 4px); 14px | 12.9457px | 11.811px | 12px; end 12px
+main     actions rest  null -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     actions rest  null -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     actions rest  12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions rest  12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions press 12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     actions press 12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     actions press 50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     actions press 30px -> null: before 30px; 30px | 22.6197px | 14.677px | 16px; end 16px
+main     actions press 50% -> null: before 50%; 50% | calc(23.6419% + 8.4346px) | calc(-4.725% + 17.512px) | 16px; end 16px
+form     actions press 50% -> null: before 50%; 50px | 32.0765px | 12.787px | 16px; end 16px
+main     actions press calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 10.326px) | calc(-0.945% + 17.134px) | 16px; end 16px
+form     actions press calc(10% + 4px) -> null: before calc(10% + 4px); 14px | 15.0543px | 16.189px | 16px; end 16px
+main     actions press null -> 30px: before 16px; 16px | 23.3803px | 31.323px | 30px; end 30px
+main     actions press null -> 50%: before 16px; calc(0% + 16px) | calc(26.3581% + 7.5654px) | calc(54.725% - 1.512px) | 50%; end 50%
+main     actions press 12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions press 12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     press with 30%: 30%
+main     press with 30%: 30%
+
+== firefox ==
+main     Received
+main     plain   rest  12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     plain   rest  12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     plain   rest  50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     plain   rest  30px -> null: before 30px; 30px | 16.2938px | 1.543px | 4px; end 4px
+main     plain   rest  50% -> null: before 50%; 50% | calc(23.6419% + 2.10865px) | calc(-4.725% + 4.378px) | 4px; end 4px
+form     plain   rest  50% -> null: before 50%; 0px | 2.10865px | 4.378px | 4px; end 4px
+main     plain   rest  calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 4px) | calc(-0.945% + 4px) | 4px; end 4px
+form     plain   rest  calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 2.10865px | 4.378px | 4px; end 4px
+main     plain   rest  null -> 30px: before 4px; 4px | 17.7062px | 32.457px | 30px; end 30px
+main     plain   rest  null -> 50%: before 4px; calc(0% + 4px) | calc(26.3581% + 1.89135px) | calc(54.725% - 0.378px) | 50%; end 50%
+main     plain   rest  12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     plain   rest  12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     plain   press 12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     plain   press 12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     plain   press 50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     plain   press 30px -> null: before 30px; 30px | 22.6197px | 14.677px | 16px; end 16px
+main     plain   press 50% -> null: before 50%; 50% | calc(23.6419% + 8.4346px) | calc(-4.725% + 17.512px) | 16px; end 16px
+form     plain   press 50% -> null: before 50%; 0px | 8.4346px | 17.512px | 16px; end 16px
+main     plain   press calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 10.326px) | calc(-0.945% + 17.134px) | 16px; end 16px
+form     plain   press calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 8.4346px | 17.512px | 16px; end 16px
+main     plain   press null -> 30px: before 16px; 16px | 23.3803px | 31.323px | 30px; end 30px
+main     plain   press null -> 50%: before 16px; calc(0% + 16px) | calc(26.3581% + 7.5654px) | calc(54.725% - 1.512px) | 50%; end 50%
+main     plain   press 12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     plain   press 12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions rest  12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     actions rest  12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     actions rest  50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     actions rest  30px -> null: before 30px; 30px | 20.5111px | 10.299px | 12px; end 12px
+main     actions rest  50% -> null: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+form     actions rest  50% -> null: before 50%; 0px | 6.32595px | 13.134px | 12px; end 12px
+main     actions rest  calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 8.2173px) | calc(-0.945% + 12.756px) | 12px; end 12px
+form     actions rest  calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 6.32595px | 13.134px | 12px; end 12px
+main     actions rest  null -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     actions rest  null -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     actions rest  12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions rest  12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions press 12px -> 30px: before 12px; 12px | 21.4889px | 31.701px | 30px; end 30px
+main     actions press 12px -> 50%: before 12px; calc(0% + 12px) | calc(26.3581% + 5.67405px) | calc(54.725% - 1.134px) | 50%; end 50%
+main     actions press 50% -> 12px: before 50%; 50% | calc(23.6419% + 6.32595px) | calc(-4.725% + 13.134px) | 12px; end 12px
+main     actions press 30px -> null: before 30px; 30px | 22.6197px | 14.677px | 16px; end 16px
+main     actions press 50% -> null: before 50%; 50% | calc(23.6419% + 8.4346px) | calc(-4.725% + 17.512px) | 16px; end 16px
+form     actions press 50% -> null: before 50%; 0px | 8.4346px | 17.512px | 16px; end 16px
+main     actions press calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.72837% + 10.326px) | calc(-0.945% + 17.134px) | 16px; end 16px
+form     actions press calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 8.4346px | 17.512px | 16px; end 16px
+main     actions press null -> 30px: before 16px; 16px | 23.3803px | 31.323px | 30px; end 30px
+main     actions press null -> 50%: before 16px; calc(0% + 16px) | calc(26.3581% + 7.5654px) | calc(54.725% - 1.512px) | 50%; end 50%
+main     actions press 12px -> 0: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     actions press 12px -> 4px 8px: before 12px; 12px | 5.67405px | 0px | 0px; end 0px
+main     press with 30%: 30%
+main     press with 30%: 30%
+
+== webkit ==
+main     Received
+main     plain   rest  12px -> 30px: before 12px; 12px | 21.488928px | 31.701px | 30px; end 30px
+simpler  plain   rest  12px -> 30px: before 12px; 30px | 30px | 30px | 30px; end 30px
+main     plain   rest  12px -> 50%: before 12px; calc(0% + 12px) | calc(26.358133% + 5.674048px) | calc(54.725% - 1.134px) | 50%; end 50%
+simpler  plain   rest  12px -> 50%: before 12px; 50% | 50% | 50% | 50%; end 50%
+main     plain   rest  50% -> 12px: before 50%; 50% | calc(23.641867% + 6.325952px) | calc(-4.725% + 13.134px) | 12px; end 12px
+simpler  plain   rest  50% -> 12px: before 50%; 12px | 12px | 12px | 12px; end 12px
+main     plain   rest  30px -> null: before 30px; 30px | 16.293772px | 1.543px | 4px; end 4px
+main     plain   rest  50% -> null: before 50%; 50% | calc(23.641867% + 2.108651px) | calc(-4.725% + 4.378px) | 4px; end 4px
+form     plain   rest  50% -> null: before 50%; 0px | 2.108651px | 4.378px | 4px; end 4px
+main     plain   rest  calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.728373% + 4px) | calc(-0.945% + 4px) | 4px; end 4px
+form     plain   rest  calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 2.108651px | 4.378px | 4px; end 4px
+main     plain   rest  null -> 30px: before 4px; 4px | 17.706228px | 32.457001px | 30px; end 30px
+simpler  plain   rest  null -> 30px: before 4px; 30px | 30px | 30px | 30px; end 30px
+main     plain   rest  null -> 50%: before 4px; calc(0% + 4px) | calc(26.358133% + 1.891349px) | calc(54.725% - 0.378px) | 50%; end 50%
+simpler  plain   rest  null -> 50%: before 4px; 50% | 50% | 50% | 50%; end 50%
+main     plain   rest  12px -> 0: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+simpler  plain   rest  12px -> 0: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     plain   rest  12px -> 4px 8px: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+simpler  plain   rest  12px -> 4px 8px: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     plain   press 12px -> 30px: before 12px; 12px | 21.488928px | 31.701px | 30px; end 30px
+simpler  plain   press 12px -> 30px: before 12px; 30px | 30px | 30px | 30px; end 30px
+main     plain   press 12px -> 50%: before 12px; calc(0% + 12px) | calc(26.358133% + 5.674048px) | calc(54.725% - 1.134px) | 50%; end 50%
+simpler  plain   press 12px -> 50%: before 12px; 50% | 50% | 50% | 50%; end 50%
+main     plain   press 50% -> 12px: before 50%; 50% | calc(23.641867% + 6.325952px) | calc(-4.725% + 13.134px) | 12px; end 12px
+simpler  plain   press 50% -> 12px: before 50%; 12px | 12px | 12px | 12px; end 12px
+main     plain   press 30px -> null: before 30px; 30px | 22.619722px | 14.677px | 16px; end 16px
+main     plain   press 50% -> null: before 50%; 50% | calc(23.641867% + 8.434602px) | calc(-4.725% + 17.512px) | 16px; end 16px
+form     plain   press 50% -> null: before 50%; 0px | 8.434602px | 17.511999px | 16px; end 16px
+main     plain   press calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.728373% + 10.325952px) | calc(-0.945% + 17.134px) | 16px; end 16px
+form     plain   press calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 8.434602px | 17.511999px | 16px; end 16px
+main     plain   press null -> 30px: before 16px; 16px | 23.380278px | 31.323px | 30px; end 30px
+simpler  plain   press null -> 30px: before 16px; 30px | 30px | 30px | 30px; end 30px
+main     plain   press null -> 50%: before 16px; calc(0% + 16px) | calc(26.358133% + 7.565398px) | calc(54.725% - 1.512px) | 50%; end 50%
+simpler  plain   press null -> 50%: before 16px; 50% | 50% | 50% | 50%; end 50%
+main     plain   press 12px -> 0: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+simpler  plain   press 12px -> 0: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     plain   press 12px -> 4px 8px: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+simpler  plain   press 12px -> 4px 8px: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     actions rest  12px -> 30px: before 12px; 12px | 21.488928px | 31.701px | 30px; end 30px
+simpler  actions rest  12px -> 30px: before 12px; 30px | 30px | 30px | 30px; end 30px
+main     actions rest  12px -> 50%: before 12px; calc(0% + 12px) | calc(26.358133% + 5.674048px) | calc(54.725% - 1.134px) | 50%; end 50%
+simpler  actions rest  12px -> 50%: before 12px; 50% | 50% | 50% | 50%; end 50%
+main     actions rest  50% -> 12px: before 50%; 50% | calc(23.641867% + 6.325952px) | calc(-4.725% + 13.134px) | 12px; end 12px
+simpler  actions rest  50% -> 12px: before 50%; 12px | 12px | 12px | 12px; end 12px
+main     actions rest  30px -> null: before 30px; 30px | 20.511072px | 10.299px | 12px; end 12px
+main     actions rest  50% -> null: before 50%; 50% | calc(23.641867% + 6.325952px) | calc(-4.725% + 13.134px) | 12px; end 12px
+form     actions rest  50% -> null: before 50%; 0px | 6.325952px | 13.134px | 12px; end 12px
+main     actions rest  calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.728373% + 8.217301px) | calc(-0.945% + 12.756px) | 12px; end 12px
+form     actions rest  calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 6.325952px | 13.134px | 12px; end 12px
+main     actions rest  null -> 30px: before 12px; 12px | 21.488928px | 31.701px | 30px; end 30px
+simpler  actions rest  null -> 30px: before 12px; 30px | 30px | 30px | 30px; end 30px
+main     actions rest  null -> 50%: before 12px; calc(0% + 12px) | calc(26.358133% + 5.674048px) | calc(54.725% - 1.134px) | 50%; end 50%
+simpler  actions rest  null -> 50%: before 12px; 50% | 50% | 50% | 50%; end 50%
+main     actions rest  12px -> 0: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+simpler  actions rest  12px -> 0: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     actions rest  12px -> 4px 8px: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+simpler  actions rest  12px -> 4px 8px: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     actions press 12px -> 30px: before 12px; 12px | 21.488928px | 31.701px | 30px; end 30px
+form     actions press 12px -> 30px: before 12px; 30px | 30px | 30px | 30px; end 30px
+main     actions press 12px -> 50%: before 12px; calc(0% + 12px) | calc(26.358133% + 5.674048px) | calc(54.725% - 1.134px) | 50%; end 50%
+form     actions press 12px -> 50%: before 12px; 50% | 50% | 50% | 50%; end 50%
+main     actions press 50% -> 12px: before 50%; 50% | calc(23.641867% + 6.325952px) | calc(-4.725% + 13.134px) | 12px; end 12px
+form     actions press 50% -> 12px: before 50%; 12px | 12px | 12px | 12px; end 12px
+main     actions press 30px -> null: before 30px; 30px | 22.619722px | 14.677px | 16px; end 16px
+main     actions press 50% -> null: before 50%; 50% | calc(23.641867% + 8.434602px) | calc(-4.725% + 17.512px) | 16px; end 16px
+form     actions press 50% -> null: before 50%; 0px | 8.434602px | 17.511999px | 16px; end 16px
+main     actions press calc(10% + 4px) -> null: before calc(10% + 4px); calc(10% + 4px) | calc(4.728373% + 10.325952px) | calc(-0.945% + 17.134px) | 16px; end 16px
+form     actions press calc(10% + 4px) -> null: before calc(10% + 4px); 0px | 8.434602px | 17.511999px | 16px; end 16px
+main     actions press null -> 30px: before 16px; 16px | 23.380278px | 31.323px | 30px; end 30px
+form     actions press null -> 30px: before 16px; 30px | 30px | 30px | 30px; end 30px
+main     actions press null -> 50%: before 16px; calc(0% + 16px) | calc(26.358133% + 7.565398px) | calc(54.725% - 1.512px) | 50%; end 50%
+form     actions press null -> 50%: before 16px; 50% | 50% | 50% | 50%; end 50%
+main     actions press 12px -> 0: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+form     actions press 12px -> 0: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     actions press 12px -> 4px 8px: before 12px; 12px | 5.674048px | 0px | 0px; end 0px
+form     actions press 12px -> 4px 8px: before 12px; 0px | 0px | 0px | 0px; end 0px
+main     press with 30%: 30%
+main     press with 30%: 30%
+
+What they say:
+- The form equals main in every case, except two.
+- A removed shape that has a percentage: Chromium starts the motion at the percentage's number in
+  pixels, 50% as 50px and calc(10% + 4px) as 14px. Firefox and WebKit start it at 0px, and drop
+  the 4px too. The end is main's.
+- WebKit, with content in actions, during a press: a shape that is set or changed is at its new
+  value at once. A removed length moves as on main.
+- The simpler form has no transition to a set shape in WebKit, at rest or pressed.
+- A press on an item with a shape of 30% draws 30% in every frame.
