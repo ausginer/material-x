@@ -43,7 +43,7 @@ The pictures: [the Components page](screenshots/components-1280.png), [Storybook
 
 - **The check reads 45 files,** and all of them pass.
 - **The links to Storybook are the same** for all 31 components that have elements, compared before and after the change.
-- **The new row fails** when the build finds the files by the elements' names, with the title of `interactive-card.stories.tsx` in Actions. The mutations for the first element and for the components with a page were made again on the new code, and each fails its row alone.
+- **The new row fails** when the build finds the files by the elements' names, with the title of `interactive-card.stories.tsx` in Actions. The mutations for the first element and for the components with a page were made in the same run, on the new code, and exactly the three rows fail.
 - **With the check as it is,** the same title fails the site's build, and so does a title that the build can't read. Each failure names the file. No row holds the second ([output](checks/witnesses.txt)).
 - **`components.node.test.ts` in Chromium:** 231 of 231 tests. The other files of the site's suite weren't run again.
 - **The site's `typecheck`,** and `fmt` and `lint` on the changed files, pass. The scan for legacy patterns has no finding.
