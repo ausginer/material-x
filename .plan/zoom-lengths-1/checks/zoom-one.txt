@@ -1,137 +1,202 @@
-The corners, sizes, inline paddings and inline margins that the components draw at zoom 1,
-before (main at 6f5c959b2) and after the change, by probes/zoom-one.browser.test.ts.txt.
-A value differs when it is more than 0.05px off. The width of the box that holds a split
-button's parts isn't compared: the frame that the probe mounts it in changed between the readings.
+The corners, sizes, inline paddings and inline margins that the components draw at zoom 1, before (main at 6f5c959b2) and
+after (53dec11f1), by ../probes/zoom-one.browser.test.ts.txt. A value differs when it is more than 0.05 off, in px or in percent.
+Shapes in a list item's row: change 0 is a selection, 1 is 12px, 2 is 50%, 3 is calc(10% + 4px), 4 is 0, and 5 removes the shape.
 
-== chromium: 595 states, 13454 values; 32 states differ ==
-A percentage in the public shape is removed: 32
-mx-list-button-item shape 50% | change 5 at 30 :: 4 :: 1 button.host border-top-left-radius: calc(37.5131% + 2.99685px) -> 40.51
-mx-list-button-item shape 50% | change 5 at 175 :: 4 :: 1 button.host border-top-left-radius: calc(-3.15971% + 12.7583px) -> 9.59862
-mx-list-button-item shape 50% | press 100 then change 5 :: 4 :: 1 button.host border-top-left-radius: calc(-3.15971% + 17.0111px) -> 13.8514
-mx-list-button-item shape 50% | change 5 at 300 :: 4 :: 1 button.host border-top-left-radius: calc(0.373621% + 11.9103px) -> 12.284
-mx-list-button-item shape calc(10% + 4px) | change 5 at 30 :: 4 :: 1 button.host border-top-left-radius: calc(7.50263% + 5.9979px) -> 13.5005
-mx-list-button-item shape calc(10% + 4px) | change 5 at 175 :: 4 :: 1 button.host border-top-left-radius: calc(-0.631943% + 12.5056px) -> 11.8736
-mx-list-button-item shape calc(10% + 4px) | press 100 then change 5 :: 4 :: 1 button.host border-top-left-radius: calc(-0.631943% + 16.7583px) -> 16.1264
-mx-list-button-item shape calc(10% + 4px) | change 5 at 300 :: 4 :: 1 button.host border-top-left-radius: calc(0.0747241% + 11.9402px) -> 12.0149
-mx-list-button-item actions shape 50% | change 5 at 30 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(37.5131% + 2.99685px) -> 40.51
-mx-list-button-item actions shape 50% | change 5 at 175 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-3.15971% + 12.7583px) -> 9.59862
-mx-list-button-item actions shape 50% | press 100 then change 5 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-3.15971% + 17.0111px) -> 13.8514
-mx-list-button-item actions shape 50% | change 5 at 300 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(0.373621% + 11.9103px) -> 12.284
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 30 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(7.50263% + 5.9979px) -> 13.5005
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 175 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 12.5056px) -> 11.8736
-mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 5 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 16.7583px) -> 16.1264
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 300 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(0.0747241% + 11.9402px) -> 12.0149
-mx-list-link-item shape 50% | change 5 at 30 :: 4 :: 1 a.host border-top-left-radius: calc(37.5131% + 2.99685px) -> 40.51
-mx-list-link-item shape 50% | change 5 at 175 :: 4 :: 1 a.host border-top-left-radius: calc(-3.15971% + 12.7583px) -> 9.59862
-mx-list-link-item shape 50% | press 100 then change 5 :: 4 :: 1 a.host border-top-left-radius: calc(-3.15971% + 17.0111px) -> 13.8514
-mx-list-link-item shape 50% | change 5 at 300 :: 4 :: 1 a.host border-top-left-radius: calc(0.373621% + 11.9103px) -> 12.284
-mx-list-link-item shape calc(10% + 4px) | change 5 at 30 :: 4 :: 1 a.host border-top-left-radius: calc(7.50263% + 5.9979px) -> 13.5005
-mx-list-link-item shape calc(10% + 4px) | change 5 at 175 :: 4 :: 1 a.host border-top-left-radius: calc(-0.631943% + 12.5056px) -> 11.8736
-mx-list-link-item shape calc(10% + 4px) | press 100 then change 5 :: 4 :: 1 a.host border-top-left-radius: calc(-0.631943% + 16.7583px) -> 16.1264
-mx-list-link-item shape calc(10% + 4px) | change 5 at 300 :: 4 :: 1 a.host border-top-left-radius: calc(0.0747241% + 11.9402px) -> 12.0149
-mx-list-link-item actions shape 50% | change 5 at 30 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(37.5131% + 2.99685px) -> 40.51
-mx-list-link-item actions shape 50% | change 5 at 175 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-3.15971% + 12.7583px) -> 9.59862
-mx-list-link-item actions shape 50% | press 100 then change 5 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-3.15971% + 17.0111px) -> 13.8514
-mx-list-link-item actions shape 50% | change 5 at 300 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(0.373621% + 11.9103px) -> 12.284
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 30 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(7.50263% + 5.9979px) -> 13.5005
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 175 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 12.5056px) -> 11.8736
-mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 5 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 16.7583px) -> 16.1264
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 300 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(0.0747241% + 11.9402px) -> 12.0149
-Anything else: 0
+== chromium: 595 states, 18814 values. Largest difference of the equal ones: 0.030 ==
+States with a shape that mixes a length and a percentage, which draws 0px now (repo:RD-269 property 1): 164
+States of a motion to 0 whose computed length is below 0, which draws 0px as before: 16
+Any other state: 0
 
-== firefox: 595 states, 13454 values; 32 states differ ==
-A percentage in the public shape is removed: 32
-mx-list-button-item shape 50% | change 5 at 30 :: 4 :: 1 button.host border-top-left-radius: calc(37.5131% + 2.99685px) -> 2.99685
-mx-list-button-item shape 50% | change 5 at 175 :: 4 :: 1 button.host border-top-left-radius: calc(-3.15971% + 12.7583px) -> 12.7583
-mx-list-button-item shape 50% | press 100 then change 5 :: 4 :: 1 button.host border-top-left-radius: calc(-3.15971% + 17.0111px) -> 17.0111
-mx-list-button-item shape 50% | change 5 at 300 :: 4 :: 1 button.host border-top-left-radius: calc(0.37362% + 11.9103px) -> 11.9103
-mx-list-button-item shape calc(10% + 4px) | change 5 at 30 :: 4 :: 1 button.host border-top-left-radius: calc(7.50263% + 5.9979px) -> 2.99685
-mx-list-button-item shape calc(10% + 4px) | change 5 at 175 :: 4 :: 1 button.host border-top-left-radius: calc(-0.631943% + 12.5056px) -> 12.7583
-mx-list-button-item shape calc(10% + 4px) | press 100 then change 5 :: 4 :: 1 button.host border-top-left-radius: calc(-0.631943% + 16.7583px) -> 17.0111
-mx-list-button-item shape calc(10% + 4px) | change 5 at 300 :: 4 :: 1 button.host border-top-left-radius: calc(0.074724% + 11.9402px) -> 11.9103
-mx-list-button-item actions shape 50% | change 5 at 30 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(37.5131% + 2.99685px) -> 2.99685
-mx-list-button-item actions shape 50% | change 5 at 175 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-3.15971% + 12.7583px) -> 12.7583
-mx-list-button-item actions shape 50% | press 100 then change 5 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-3.15971% + 17.0111px) -> 17.0111
-mx-list-button-item actions shape 50% | change 5 at 300 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(0.37362% + 11.9103px) -> 11.9103
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 30 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(7.50263% + 5.9979px) -> 2.99685
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 175 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 12.5056px) -> 12.7583
-mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 5 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 16.7583px) -> 17.0111
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 300 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(0.074724% + 11.9402px) -> 11.9103
-mx-list-link-item shape 50% | change 5 at 30 :: 4 :: 1 a.host border-top-left-radius: calc(37.5131% + 2.99685px) -> 2.99685
-mx-list-link-item shape 50% | change 5 at 175 :: 4 :: 1 a.host border-top-left-radius: calc(-3.15971% + 12.7583px) -> 12.7583
-mx-list-link-item shape 50% | press 100 then change 5 :: 4 :: 1 a.host border-top-left-radius: calc(-3.15971% + 17.0111px) -> 17.0111
-mx-list-link-item shape 50% | change 5 at 300 :: 4 :: 1 a.host border-top-left-radius: calc(0.37362% + 11.9103px) -> 11.9103
-mx-list-link-item shape calc(10% + 4px) | change 5 at 30 :: 4 :: 1 a.host border-top-left-radius: calc(7.50263% + 5.9979px) -> 2.99685
-mx-list-link-item shape calc(10% + 4px) | change 5 at 175 :: 4 :: 1 a.host border-top-left-radius: calc(-0.631943% + 12.5056px) -> 12.7583
-mx-list-link-item shape calc(10% + 4px) | press 100 then change 5 :: 4 :: 1 a.host border-top-left-radius: calc(-0.631943% + 16.7583px) -> 17.0111
-mx-list-link-item shape calc(10% + 4px) | change 5 at 300 :: 4 :: 1 a.host border-top-left-radius: calc(0.074724% + 11.9402px) -> 11.9103
-mx-list-link-item actions shape 50% | change 5 at 30 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(37.5131% + 2.99685px) -> 2.99685
-mx-list-link-item actions shape 50% | change 5 at 175 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-3.15971% + 12.7583px) -> 12.7583
-mx-list-link-item actions shape 50% | press 100 then change 5 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-3.15971% + 17.0111px) -> 17.0111
-mx-list-link-item actions shape 50% | change 5 at 300 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(0.37362% + 11.9103px) -> 11.9103
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 30 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(7.50263% + 5.9979px) -> 2.99685
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 175 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 12.5056px) -> 12.7583
-mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 5 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 16.7583px) -> 17.0111
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 300 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(0.074724% + 11.9402px) -> 11.9103
-Anything else: 0
+== firefox: 595 states, 18814 values. Largest difference of the equal ones: 0.030 ==
+States with a shape that mixes a length and a percentage, which draws 0px now (repo:RD-269 property 1): 164
+States of a motion to 0 whose computed length is below 0, which draws 0px as before: 16
+Any other state: 0
 
-== webkit: 595 states, 13454 values; 56 states differ ==
-A percentage in the public shape is removed: 32
-mx-list-button-item shape 50% | change 5 at 30 :: 4 :: 1 button.host border-top-left-radius: calc(37.513146% + 2.996845px) -> 2.996845
-mx-list-button-item shape 50% | change 5 at 175 :: 4 :: 1 button.host border-top-left-radius: calc(-3.159713% + 12.758331px) -> 12.758331
-mx-list-button-item shape 50% | press 100 then change 5 :: 4 :: 1 button.host border-top-left-radius: calc(-3.159713% + 17.011108px) -> 17.011108
-mx-list-button-item shape 50% | change 5 at 300 :: 4 :: 1 button.host border-top-left-radius: calc(0.373621% + 11.910331px) -> 11.910331
-mx-list-button-item shape calc(10% + 4px) | change 5 at 30 :: 4 :: 1 button.host border-top-left-radius: calc(7.502629% + 5.997897px) -> 2.996845
-mx-list-button-item shape calc(10% + 4px) | change 5 at 175 :: 4 :: 1 button.host border-top-left-radius: calc(-0.631943% + 12.505554px) -> 12.758331
-mx-list-button-item shape calc(10% + 4px) | press 100 then change 5 :: 4 :: 1 button.host border-top-left-radius: calc(-0.631943% + 16.758331px) -> 17.011108
-mx-list-button-item shape calc(10% + 4px) | change 5 at 300 :: 4 :: 1 button.host border-top-left-radius: calc(0.074724% + 11.940221px) -> 11.910331
-mx-list-button-item actions shape 50% | change 5 at 30 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(37.513146% + 2.996845px) -> 2.996845
-mx-list-button-item actions shape 50% | change 5 at 175 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-3.159713% + 12.758331px) -> 12.758331
-mx-list-button-item actions shape 50% | press 100 then change 5 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-3.159713% + 17.011108px) -> 17.011108
-mx-list-button-item actions shape 50% | change 5 at 300 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(0.373621% + 11.910331px) -> 11.910331
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 30 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(7.502629% + 5.997897px) -> 2.996845
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 175 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 12.505554px) -> 12.758331
-mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 5 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 16.758331px) -> 17.011108
-mx-list-button-item actions shape calc(10% + 4px) | change 5 at 300 :: 8 :: 0 mx-list-button-item border-top-left-radius: calc(0.074724% + 11.940221px) -> 11.910331
-mx-list-link-item shape 50% | change 5 at 30 :: 4 :: 1 a.host border-top-left-radius: calc(37.513146% + 2.996845px) -> 2.996845
-mx-list-link-item shape 50% | change 5 at 175 :: 4 :: 1 a.host border-top-left-radius: calc(-3.159713% + 12.758331px) -> 12.758331
-mx-list-link-item shape 50% | press 100 then change 5 :: 4 :: 1 a.host border-top-left-radius: calc(-3.159713% + 17.011108px) -> 17.011108
-mx-list-link-item shape 50% | change 5 at 300 :: 4 :: 1 a.host border-top-left-radius: calc(0.373621% + 11.910331px) -> 11.910331
-mx-list-link-item shape calc(10% + 4px) | change 5 at 30 :: 4 :: 1 a.host border-top-left-radius: calc(7.502629% + 5.997897px) -> 2.996845
-mx-list-link-item shape calc(10% + 4px) | change 5 at 175 :: 4 :: 1 a.host border-top-left-radius: calc(-0.631943% + 12.505554px) -> 12.758331
-mx-list-link-item shape calc(10% + 4px) | press 100 then change 5 :: 4 :: 1 a.host border-top-left-radius: calc(-0.631943% + 16.758331px) -> 17.011108
-mx-list-link-item shape calc(10% + 4px) | change 5 at 300 :: 4 :: 1 a.host border-top-left-radius: calc(0.074724% + 11.940221px) -> 11.910331
-mx-list-link-item actions shape 50% | change 5 at 30 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(37.513146% + 2.996845px) -> 2.996845
-mx-list-link-item actions shape 50% | change 5 at 175 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-3.159713% + 12.758331px) -> 12.758331
-mx-list-link-item actions shape 50% | press 100 then change 5 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-3.159713% + 17.011108px) -> 17.011108
-mx-list-link-item actions shape 50% | change 5 at 300 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(0.373621% + 11.910331px) -> 11.910331
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 30 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(7.502629% + 5.997897px) -> 2.996845
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 175 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 12.505554px) -> 12.758331
-mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 5 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 16.758331px) -> 17.011108
-mx-list-link-item actions shape calc(10% + 4px) | change 5 at 300 :: 8 :: 0 mx-list-link-item border-top-left-radius: calc(0.074724% + 11.940221px) -> 11.910331
-Anything else: 24
-mx-list-button-item actions shape null | press 100 then change 1 :: 4 :: 0 mx-list-button-item border-top-left-radius: 11.747223 -> 12
-mx-list-button-item actions shape null | press 100 then change 2 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(53.159713% - 1.011108px) -> 50%
-mx-list-button-item actions shape null | press 100 then change 3 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(10.631943% + 3.241669px) -> calc(10% + 4px)
-mx-list-button-item actions shape 10px | press 100 then change 1 :: 4 :: 0 mx-list-button-item border-top-left-radius: 12.126389 -> 12
-mx-list-button-item actions shape 10px | press 100 then change 2 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(53.159713% - 0.631943px) -> 50%
-mx-list-button-item actions shape 10px | press 100 then change 3 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(10.631943% + 3.620834px) -> calc(10% + 4px)
-mx-list-button-item actions shape 50% | press 100 then change 1 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(-3.159713% + 12.758331px) -> 12
-mx-list-button-item actions shape 50% | press 100 then change 3 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(7.47223% + 4.252777px) -> calc(10% + 4px)
-mx-list-button-item actions shape 50% | press 100 then change 4 :: 4 :: 0 mx-list-button-item border-top-left-radius: 0% -> 0
-mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 1 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% + 12.505554px) -> 12
-mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 2 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(52.52777% - 0.252777px) -> 50%
-mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 4 :: 4 :: 0 mx-list-button-item border-top-left-radius: calc(-0.631943% - 0.252777px) -> 0
-mx-list-link-item actions shape null | press 100 then change 1 :: 4 :: 0 mx-list-link-item border-top-left-radius: 11.747223 -> 12
-mx-list-link-item actions shape null | press 100 then change 2 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(53.159713% - 1.011108px) -> 50%
-mx-list-link-item actions shape null | press 100 then change 3 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(10.631943% + 3.241669px) -> calc(10% + 4px)
-mx-list-link-item actions shape 10px | press 100 then change 1 :: 4 :: 0 mx-list-link-item border-top-left-radius: 12.126389 -> 12
-mx-list-link-item actions shape 10px | press 100 then change 2 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(53.159713% - 0.631943px) -> 50%
-mx-list-link-item actions shape 10px | press 100 then change 3 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(10.631943% + 3.620834px) -> calc(10% + 4px)
-mx-list-link-item actions shape 50% | press 100 then change 1 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(-3.159713% + 12.758331px) -> 12
-mx-list-link-item actions shape 50% | press 100 then change 3 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(7.47223% + 4.252777px) -> calc(10% + 4px)
-mx-list-link-item actions shape 50% | press 100 then change 4 :: 4 :: 0 mx-list-link-item border-top-left-radius: 0% -> 0
-mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 1 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% + 12.505554px) -> 12
-mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 2 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(52.52777% - 0.252777px) -> 50%
-mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 4 :: 4 :: 0 mx-list-link-item border-top-left-radius: calc(-0.631943% - 0.252777px) -> 0
+== webkit: 595 states, 18814 values. Largest difference of the equal ones: 0.030 ==
+States with a shape that mixes a length and a percentage, which draws 0px now (repo:RD-269 property 1): 164
+States of a motion to 0 whose computed length is below 0, which draws 0px as before: 16
+Any other state: 0
 
+The states with a mixed shape, in Chromium:
+mx-list-button-item shape null | change 3 at 30 :: 1 button.host border-top-left-radius: 10.0021 -> 9.00315
+mx-list-button-item shape null | change 3 at 175 :: 1 button.host border-top-left-radius: 3.49445 -> -0.758331
+mx-list-button-item shape null | press 100 then change 3 :: 1 button.host border-top-left-radius: 3.24167 -> -1.01111
+mx-list-button-item shape null | change 3 at 300 :: 1 button.host border-top-left-radius: 4.05978 -> 0.089669
+mx-list-button-item shape 10px | change 3 at 30 :: 1 button.host border-top-left-radius: 8.50158 -> 7.50263
+mx-list-button-item shape 10px | change 3 at 175 :: 1 button.host border-top-left-radius: 3.62083 -> -0.631943
+mx-list-button-item shape 10px | press 100 then change 3 :: 1 button.host border-top-left-radius: 3.62083 -> -0.631943
+mx-list-button-item shape 10px | change 3 at 300 :: 1 button.host border-top-left-radius: 4.04483 -> 0.0747241
+mx-list-button-item shape 50% | change 3 at 30 :: 1 button.host border-top-left-radius: 0.998948 -> 0
+mx-list-button-item shape 50% | change 3 at 175 :: 1 button.host border-top-left-radius: 4.25278 -> 0
+mx-list-button-item shape 50% | press 100 then change 3 :: 1 button.host border-top-left-radius: 4.25278 -> 0
+mx-list-button-item shape 50% | change 3 at 300 :: 1 button.host border-top-left-radius: 3.97011 -> 0
+mx-list-button-item shape calc(10% + 4px) | rest :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 30 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 100 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 139 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 250 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 0 at 30 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 0 at 175 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 100 then change 0 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 0 at 300 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 1 at 30 :: 1 button.host border-top-left-radius: 5.9979 -> 2.99685
+mx-list-button-item shape calc(10% + 4px) | change 1 at 175 :: 1 button.host border-top-left-radius: 12.5056 -> 12.7583
+mx-list-button-item shape calc(10% + 4px) | press 100 then change 1 :: 1 button.host border-top-left-radius: 12.5056 -> 12.7583
+mx-list-button-item shape calc(10% + 4px) | change 1 at 300 :: 1 button.host border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 2 at 30 :: 1 button.host border-top-left-radius: 3.00105 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 2 at 175 :: 1 button.host border-top-left-radius: -0.252777 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 100 then change 2 :: 1 button.host border-top-left-radius: -0.252777 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 2 at 300 :: 1 button.host border-top-left-radius, percentage: 49.7011 -> 49.6264
+mx-list-button-item shape calc(10% + 4px) | change 3 at 30 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 3 at 175 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 100 then change 3 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 3 at 300 :: 1 button.host border-top-left-radius: 4 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 4 at 30 :: 1 button.host border-top-left-radius: 3.00105 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 4 at 175 :: 1 button.host border-top-left-radius: -0.252777 -> 0
+mx-list-button-item shape calc(10% + 4px) | press 100 then change 4 :: 1 button.host border-top-left-radius: -0.252777 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 4 at 300 :: 1 button.host border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-button-item shape calc(10% + 4px) | change 5 at 30 :: 1 button.host border-top-left-radius: 5.9979 -> 2.99685
+mx-list-button-item shape calc(10% + 4px) | change 5 at 175 :: 1 button.host border-top-left-radius: 12.5056 -> 12.7583
+mx-list-button-item shape calc(10% + 4px) | press 100 then change 5 :: 1 button.host border-top-left-radius: 16.7583 -> 17.0111
+mx-list-button-item shape calc(10% + 4px) | change 5 at 300 :: 1 button.host border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-button-item actions shape null | change 3 at 30 :: 0 mx-list-button-item border-top-left-radius: 10.0021 -> 9.00315
+mx-list-button-item actions shape null | change 3 at 175 :: 0 mx-list-button-item border-top-left-radius: 3.49445 -> -0.758331
+mx-list-button-item actions shape null | press 100 then change 3 :: 0 mx-list-button-item border-top-left-radius: 3.24167 -> -1.01111
+mx-list-button-item actions shape null | change 3 at 300 :: 0 mx-list-button-item border-top-left-radius: 4.05978 -> 0.089669
+mx-list-button-item actions shape 10px | change 3 at 30 :: 0 mx-list-button-item border-top-left-radius: 8.50158 -> 7.50263
+mx-list-button-item actions shape 10px | change 3 at 175 :: 0 mx-list-button-item border-top-left-radius: 3.62083 -> -0.631943
+mx-list-button-item actions shape 10px | press 100 then change 3 :: 0 mx-list-button-item border-top-left-radius: 3.62083 -> -0.631943
+mx-list-button-item actions shape 10px | change 3 at 300 :: 0 mx-list-button-item border-top-left-radius: 4.04483 -> 0.0747241
+mx-list-button-item actions shape 50% | change 3 at 30 :: 0 mx-list-button-item border-top-left-radius: 0.998948 -> 0
+mx-list-button-item actions shape 50% | change 3 at 175 :: 0 mx-list-button-item border-top-left-radius: 4.25278 -> 0
+mx-list-button-item actions shape 50% | press 100 then change 3 :: 0 mx-list-button-item border-top-left-radius: 4.25278 -> 0
+mx-list-button-item actions shape 50% | change 3 at 300 :: 0 mx-list-button-item border-top-left-radius: 3.97011 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | rest :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 30 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 100 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 139 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 250 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 0 at 30 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 0 at 175 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 0 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 0 at 300 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 1 at 30 :: 0 mx-list-button-item border-top-left-radius: 5.9979 -> 2.99685
+mx-list-button-item actions shape calc(10% + 4px) | change 1 at 175 :: 0 mx-list-button-item border-top-left-radius: 12.5056 -> 12.7583
+mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 1 :: 0 mx-list-button-item border-top-left-radius: 12.5056 -> 12.7583
+mx-list-button-item actions shape calc(10% + 4px) | change 1 at 300 :: 0 mx-list-button-item border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 2 at 30 :: 0 mx-list-button-item border-top-left-radius: 3.00105 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 2 at 175 :: 0 mx-list-button-item border-top-left-radius: -0.252777 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 2 :: 0 mx-list-button-item border-top-left-radius: -0.252777 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 2 at 300 :: 0 mx-list-button-item border-top-left-radius, percentage: 49.7011 -> 49.6264
+mx-list-button-item actions shape calc(10% + 4px) | change 3 at 30 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 3 at 175 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 3 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 3 at 300 :: 0 mx-list-button-item border-top-left-radius: 4 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 4 at 30 :: 0 mx-list-button-item border-top-left-radius: 3.00105 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 4 at 175 :: 0 mx-list-button-item border-top-left-radius: -0.252777 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 4 :: 0 mx-list-button-item border-top-left-radius: -0.252777 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 4 at 300 :: 0 mx-list-button-item border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-button-item actions shape calc(10% + 4px) | change 5 at 30 :: 0 mx-list-button-item border-top-left-radius: 5.9979 -> 2.99685
+mx-list-button-item actions shape calc(10% + 4px) | change 5 at 175 :: 0 mx-list-button-item border-top-left-radius: 12.5056 -> 12.7583
+mx-list-button-item actions shape calc(10% + 4px) | press 100 then change 5 :: 0 mx-list-button-item border-top-left-radius: 16.7583 -> 17.0111
+mx-list-button-item actions shape calc(10% + 4px) | change 5 at 300 :: 0 mx-list-button-item border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-link-item shape null | change 3 at 30 :: 1 a.host border-top-left-radius: 10.0021 -> 9.00315
+mx-list-link-item shape null | change 3 at 175 :: 1 a.host border-top-left-radius: 3.49445 -> -0.758331
+mx-list-link-item shape null | press 100 then change 3 :: 1 a.host border-top-left-radius: 3.24167 -> -1.01111
+mx-list-link-item shape null | change 3 at 300 :: 1 a.host border-top-left-radius: 4.05978 -> 0.089669
+mx-list-link-item shape 10px | change 3 at 30 :: 1 a.host border-top-left-radius: 8.50158 -> 7.50263
+mx-list-link-item shape 10px | change 3 at 175 :: 1 a.host border-top-left-radius: 3.62083 -> -0.631943
+mx-list-link-item shape 10px | press 100 then change 3 :: 1 a.host border-top-left-radius: 3.62083 -> -0.631943
+mx-list-link-item shape 10px | change 3 at 300 :: 1 a.host border-top-left-radius: 4.04483 -> 0.0747241
+mx-list-link-item shape 50% | change 3 at 30 :: 1 a.host border-top-left-radius: 0.998948 -> 0
+mx-list-link-item shape 50% | change 3 at 175 :: 1 a.host border-top-left-radius: 4.25278 -> 0
+mx-list-link-item shape 50% | press 100 then change 3 :: 1 a.host border-top-left-radius: 4.25278 -> 0
+mx-list-link-item shape 50% | change 3 at 300 :: 1 a.host border-top-left-radius: 3.97011 -> 0
+mx-list-link-item shape calc(10% + 4px) | rest :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 30 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 100 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 139 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 250 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 0 at 30 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 0 at 175 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 100 then change 0 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 0 at 300 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 1 at 30 :: 1 a.host border-top-left-radius: 5.9979 -> 2.99685
+mx-list-link-item shape calc(10% + 4px) | change 1 at 175 :: 1 a.host border-top-left-radius: 12.5056 -> 12.7583
+mx-list-link-item shape calc(10% + 4px) | press 100 then change 1 :: 1 a.host border-top-left-radius: 12.5056 -> 12.7583
+mx-list-link-item shape calc(10% + 4px) | change 1 at 300 :: 1 a.host border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 2 at 30 :: 1 a.host border-top-left-radius: 3.00105 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 2 at 175 :: 1 a.host border-top-left-radius: -0.252777 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 100 then change 2 :: 1 a.host border-top-left-radius: -0.252777 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 2 at 300 :: 1 a.host border-top-left-radius, percentage: 49.7011 -> 49.6264
+mx-list-link-item shape calc(10% + 4px) | change 3 at 30 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 3 at 175 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 100 then change 3 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 3 at 300 :: 1 a.host border-top-left-radius: 4 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 4 at 30 :: 1 a.host border-top-left-radius: 3.00105 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 4 at 175 :: 1 a.host border-top-left-radius: -0.252777 -> 0
+mx-list-link-item shape calc(10% + 4px) | press 100 then change 4 :: 1 a.host border-top-left-radius: -0.252777 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 4 at 300 :: 1 a.host border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-link-item shape calc(10% + 4px) | change 5 at 30 :: 1 a.host border-top-left-radius: 5.9979 -> 2.99685
+mx-list-link-item shape calc(10% + 4px) | change 5 at 175 :: 1 a.host border-top-left-radius: 12.5056 -> 12.7583
+mx-list-link-item shape calc(10% + 4px) | press 100 then change 5 :: 1 a.host border-top-left-radius: 16.7583 -> 17.0111
+mx-list-link-item shape calc(10% + 4px) | change 5 at 300 :: 1 a.host border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-link-item actions shape null | change 3 at 30 :: 0 mx-list-link-item border-top-left-radius: 10.0021 -> 9.00315
+mx-list-link-item actions shape null | change 3 at 175 :: 0 mx-list-link-item border-top-left-radius: 3.49445 -> -0.758331
+mx-list-link-item actions shape null | press 100 then change 3 :: 0 mx-list-link-item border-top-left-radius: 3.24167 -> -1.01111
+mx-list-link-item actions shape null | change 3 at 300 :: 0 mx-list-link-item border-top-left-radius: 4.05978 -> 0.089669
+mx-list-link-item actions shape 10px | change 3 at 30 :: 0 mx-list-link-item border-top-left-radius: 8.50158 -> 7.50263
+mx-list-link-item actions shape 10px | change 3 at 175 :: 0 mx-list-link-item border-top-left-radius: 3.62083 -> -0.631943
+mx-list-link-item actions shape 10px | press 100 then change 3 :: 0 mx-list-link-item border-top-left-radius: 3.62083 -> -0.631943
+mx-list-link-item actions shape 10px | change 3 at 300 :: 0 mx-list-link-item border-top-left-radius: 4.04483 -> 0.0747241
+mx-list-link-item actions shape 50% | change 3 at 30 :: 0 mx-list-link-item border-top-left-radius: 0.998948 -> 0
+mx-list-link-item actions shape 50% | change 3 at 175 :: 0 mx-list-link-item border-top-left-radius: 4.25278 -> 0
+mx-list-link-item actions shape 50% | press 100 then change 3 :: 0 mx-list-link-item border-top-left-radius: 4.25278 -> 0
+mx-list-link-item actions shape 50% | change 3 at 300 :: 0 mx-list-link-item border-top-left-radius: 3.97011 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | rest :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 30 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 100 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 139 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 250 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 0 at 30 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 0 at 175 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 0 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 0 at 300 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 1 at 30 :: 0 mx-list-link-item border-top-left-radius: 5.9979 -> 2.99685
+mx-list-link-item actions shape calc(10% + 4px) | change 1 at 175 :: 0 mx-list-link-item border-top-left-radius: 12.5056 -> 12.7583
+mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 1 :: 0 mx-list-link-item border-top-left-radius: 12.5056 -> 12.7583
+mx-list-link-item actions shape calc(10% + 4px) | change 1 at 300 :: 0 mx-list-link-item border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 2 at 30 :: 0 mx-list-link-item border-top-left-radius: 3.00105 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 2 at 175 :: 0 mx-list-link-item border-top-left-radius: -0.252777 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 2 :: 0 mx-list-link-item border-top-left-radius: -0.252777 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 2 at 300 :: 0 mx-list-link-item border-top-left-radius, percentage: 49.7011 -> 49.6264
+mx-list-link-item actions shape calc(10% + 4px) | change 3 at 30 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 3 at 175 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 3 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 3 at 300 :: 0 mx-list-link-item border-top-left-radius: 4 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 4 at 30 :: 0 mx-list-link-item border-top-left-radius: 3.00105 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 4 at 175 :: 0 mx-list-link-item border-top-left-radius: -0.252777 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 4 :: 0 mx-list-link-item border-top-left-radius: -0.252777 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 4 at 300 :: 0 mx-list-link-item border-top-left-radius, percentage: 0.0747241 -> 0
+mx-list-link-item actions shape calc(10% + 4px) | change 5 at 30 :: 0 mx-list-link-item border-top-left-radius: 5.9979 -> 2.99685
+mx-list-link-item actions shape calc(10% + 4px) | change 5 at 175 :: 0 mx-list-link-item border-top-left-radius: 12.5056 -> 12.7583
+mx-list-link-item actions shape calc(10% + 4px) | press 100 then change 5 :: 0 mx-list-link-item border-top-left-radius: 16.7583 -> 17.0111
+mx-list-link-item actions shape calc(10% + 4px) | change 5 at 300 :: 0 mx-list-link-item border-top-left-radius, percentage: 0.0747241 -> 0
+
+The states of a motion to 0, in Chromium:
+mx-list-button-item shape null | change 4 at 175 :: 1 button.host border-top-left-radius: 0 -> -0.758331
+mx-list-button-item shape null | press 100 then change 4 :: 1 button.host border-top-left-radius: 0 -> -1.01111
+mx-list-button-item shape 10px | change 4 at 175 :: 1 button.host border-top-left-radius: 0 -> -0.631943
+mx-list-button-item shape 10px | press 100 then change 4 :: 1 button.host border-top-left-radius: 0 -> -0.631943
+mx-list-button-item actions shape null | change 4 at 175 :: 0 mx-list-button-item border-top-left-radius: 0 -> -0.758331
+mx-list-button-item actions shape null | press 100 then change 4 :: 0 mx-list-button-item border-top-left-radius: 0 -> -1.01111
+mx-list-button-item actions shape 10px | change 4 at 175 :: 0 mx-list-button-item border-top-left-radius: 0 -> -0.631943
+mx-list-button-item actions shape 10px | press 100 then change 4 :: 0 mx-list-button-item border-top-left-radius: 0 -> -0.631943
+mx-list-link-item shape null | change 4 at 175 :: 1 a.host border-top-left-radius: 0 -> -0.758331
+mx-list-link-item shape null | press 100 then change 4 :: 1 a.host border-top-left-radius: 0 -> -1.01111
+mx-list-link-item shape 10px | change 4 at 175 :: 1 a.host border-top-left-radius: 0 -> -0.631943
+mx-list-link-item shape 10px | press 100 then change 4 :: 1 a.host border-top-left-radius: 0 -> -0.631943
+mx-list-link-item actions shape null | change 4 at 175 :: 0 mx-list-link-item border-top-left-radius: 0 -> -0.758331
+mx-list-link-item actions shape null | press 100 then change 4 :: 0 mx-list-link-item border-top-left-radius: 0 -> -1.01111
+mx-list-link-item actions shape 10px | change 4 at 175 :: 0 mx-list-link-item border-top-left-radius: 0 -> -0.631943
+mx-list-link-item actions shape 10px | press 100 then change 4 :: 0 mx-list-link-item border-top-left-radius: 0 -> -0.631943

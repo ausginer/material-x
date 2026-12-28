@@ -1,27 +1,35 @@
 # Registered numbers in place of registered lengths (#1201): the report
 
-**Implemented 2026-12-28 by the implementer, on `material-x/zoom-lengths-1`,** from `main` at `6f5c959b2`, on the coordinator's task for #1201 r1, [`repo:RD-265`](../decisions/RD-265.md) and, for the list items, [`repo:RD-266`](../decisions/RD-266.md).
+**Implemented 2026-12-28 by the implementer, on `material-x/zoom-lengths-1`,** from `main` at `6f5c959b2`, on the coordinator's tasks for #1201 r1 and r4: [`repo:RD-265`](../decisions/RD-265.md), [`repo:RD-268`](../decisions/RD-268.md) and [`repo:RD-269`](../decisions/RD-269.md). The readings below are of `53dec11f1`, after the [answers](feature-proof-answers.md) to the feature proof. The form of `RD-266` that the proof read is in `301aac81b`.
 
 ## What changed
 
-- **The button family and `mx-switch`** register each corner, inline space and size as a `<number>`, the length divided by `1px`, and the sheets multiply it by `1px`. This is `RD-265` property 3's form. An icon button's margin in a toolbar reads two of these values, so it multiplies them too.
-- **The interactive list items** do the same for the corner of a state. A percentage can't be divided by `1px`, so the container draws `--md-list-item-container-shape` as it is:
-  - While a page sets the shape, `border-radius` has the corner's transition and the two numbers have none. While it doesn't, the numbers have it and `border-radius` has 0s. A press doesn't move a public shape, so no transition smooths the spring.
-  - `--_public-shape-set`, a registered `<time>`, tells the two apart. The sheet gives it the public shape with the fallback `0s`. A shape isn't a time, so a set one is invalid there and the property takes its initial `1s`. A test by division fails in Chromium, which computes `50% / 1px` as 50.
-  - The two groups of transitions never run together, because WebKit then draws the end value of `border-radius` at once.
+- **The button family and `mx-switch`** register each corner, inline space and size as a `<number>`, the length's number of px, and the sheets multiply it by `1px` (`RD-265` property 3). An icon button's margin in a toolbar reads two of these values, so it multiplies them too.
+- **The interactive list items** draw their corner as one sum (`RD-269`): the mix of two numbers by the press, and a registered `<percentage>`. Each of the three has its own transition, and `border-radius` has none.
+- **The buttons and the list items make each number with `tan(atan2(<length>, 1px))`** (`RD-268`). The switch's sizes are the package's own, so they keep the division.
+  - **All six values of a button have it,** and not only the ones that the answers name. A button's corners follow `--md-button-container-height`, which a page sets, and `50%` there drew a corner of px in Chromium.
+  - **The number is rounded to 0.001.** Firefox computes the arctangent up to 0.0002 off, such as 28.0001 for `28px`, and 71 present rows of the buttons, the groups and the toolbars failed there. With the rounding, each passes as it was.
+  - **A corner that a page sets has a limit of `9999px`.** For a very long length, Firefox's result is negative, so `calc(infinity * 1px)`, a usual way to write a full corner, drew square corners. On `main` it draws full ones.
+  - The [readings](checks/arctangent-range.txt) have both, in the three engines.
+- **The node row** also fails for a registration whose syntax isn't a string literal (`reviewer-4`).
 
 ## Property 1: a page with a `zoom`
 
-`tests/zoom.browser.test.ts` compares each component at `zoom: 1.5` with itself at `zoom: 1`, at rest, at 50 and 139 ms of a press, and at the same times of a change of selection or opening. Its 60 rows pass in Chromium, Firefox and WebKit. With `main`'s source all 60 fail in Firefox. `tests/registered-lengths.node.test.ts` finds no registered length in `src`, and fails with `main`'s source.
+`tests/zoom.browser.test.ts` compares each component at `zoom: 1.5` with itself at `zoom: 1`, at rest, at 50 and 139 ms of a press, and at the same times of a change of selection or opening. Its 60 rows pass in Chromium, Firefox and WebKit. With `main`'s source all 60 fail in Firefox. `tests/registered-lengths.node.test.ts` finds no registered length in `src`, and fails with `main`'s source and for a syntax that is a constant.
 
 ## Property 2: at `zoom: 1`
 
-[`checks/zoom-one.txt`](checks/zoom-one.txt) compares 595 states before and after in each engine. The button family and the switch draw the same in every one. The list items draw the same but for two cases, and `RD-266` accepts both:
+[`checks/zoom-one.txt`](checks/zoom-one.txt) compares 595 states before and after in each engine. The button family and the switch draw the same in every one. The list items do too, except for a shape that mixes a length and a percentage, which draws 0px now (`RD-269` property 1).
 
-1. **A page removes a shape that has a percentage** (`RD-266` property 5). The corner no longer moves from the percentage. That part goes at once, and the state's own length moves in from 0, or in Chromium from the percentage's number as px. Setting a shape, changing between two set shapes and removing a length all move as before.
-2. **In WebKit, a public shape changes while a press runs, on an item with content in `actions`** (`RD-266` property 6). The new value comes at once. There the press moves on the element that draws the corner, so it looks like the WebKit fault of #1177. This wasn't isolated.
+[`checks/interrupted.txt`](checks/interrupted.txt) has the architect's 128 interrupted changes, on the source as it is now. None jumps at `zoom: 1` or 1.5, in any engine. At `zoom: 1`, 16 differ from `main` by at most 3.03px on the way (`RD-269` property 6).
 
-**Present rows that changed:** the helpers that read a registered value read a number, and the row on the list item's transitions names `border-radius` with 0s. New rows hold a change of the public shape between lengths and percentages, the setting of a length where there was none, and the removal of a length.
+**The rows on the public shape** are in `list-item-press.spec`, for both elements, with `actions` and without:
+
+- **Interrupted changes:** a set shape is removed, a removed one is set again, a shape is set during a selection's motion, a press starts during a change, and the shape changes during a press.
+- **With the source of `301aac81b`,** they fail in the engines that `#1201 r4` names, and two fail in one more. A shape that changes during a press, with `actions`, fails in Chromium too, and not in WebKit alone. A removed percentage that is set again fails in Firefox too.
+- **The seek of these rows waits for the pause.** In Firefox, a transition that replaces one whose pause is still pending starts from another value.
+
+**Present rows that changed:** a list item's corner is read as a sum of px and a percentage, and the asserted numbers stayed. The row on the transitions names the percentage in place of `border-radius`, and the rows with `calc(10% + 4px)` are gone.
 
 ## Property 3: Mozilla
 
@@ -31,24 +39,31 @@
 
 [`checks/mutations.txt`](checks/mutations.txt) names every row that fails.
 
-| Mutation                                     | Engine   | Rows that fail |
-| -------------------------------------------- | -------- | -------------- |
-| all three components as on main              | chromium | 1              |
-| all three components as on main              | firefox  | 60             |
-| border-radius always has the corner duration | chromium | 16             |
-| the numbers always have the corner duration  | webkit   | 8              |
-| the public shape only through the numbers    | chromium | 16             |
-| the public shape not in the numbers          | chromium | 4              |
-| the icon button's margin without 1px         | chromium | 11             |
-| border-radius has no transition              | chromium | 16             |
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| the source of main at 6f5c959b2 | 1 | 61 | 1 |
+| the form of RD-266, the source at 301aac81b | 39 | 20 | 36 |
+| a transition of border-radius beside the others | 20 | 8 | 20 |
+| no transition of the percentage | 32 | 32 | 32 |
+| no transition of the two numbers | 60 | 60 | 60 |
+| the percentage not in the sum | 20 | 20 | 20 |
+| a division in place of the arctangent, in the buttons | 7 | 0 | 0 |
+| a division in place of the arctangent, in the list items | 4 | 0 | 0 |
+| the numbers of the buttons not rounded | 0 | 15 | 0 |
+| no limit of the length in the list items | 0 | 4 | 0 |
+| no limit of the inner corner in the group | 0 | 1 | 0 |
+| the margin of the icon button without 1px | 11 | 11 | 11 |
+| a syntax that is a constant | 1 | not run | not run |
+
+Each fails in at least one engine. A division fails in Chromium alone, which accepts a percentage there. The rounding and the two limits are for Firefox alone.
 
 ## Other checks
 
-- The tests of the buttons, groups, list, switch and toolbars, and the package's rows on private properties, reduced motion and first paint, pass in Chromium: 66 files, 3346 tests.
-- In Firefox and WebKit, the changed files and four of their neighbours pass: 7 files, 264 tests.
-- The four rows on the setting of a length came after those runs. With them, `list-item-press.spec` passes in the three engines, 59 tests in each.
+- **`verify` passes on `53dec11f1`,** with `main` at `a3782fd28` merged. Its Chromium job runs every row of the package and the visual rows, against unchanged baselines.
+- **The changed files pass in Chromium, Firefox and WebKit:** 302 tests in each.
+- **In Firefox,** all tests of the buttons, the groups and the toolbars pass with the rounding: 34 files, 1621 tests.
 - Typecheck, format and lint pass, and the legacy scan has no finding.
-- [Size](checks/size.txt): a list item grows by 0.05 to 0.06 kB, and the other components move by 0.07 kB or less either way.
+- **[Size](checks/size.txt):** `mx-list-button-item` goes from 8.09 to 8.16 kB, `mx-list-link-item` from 8.35 to 8.39 kB, and `complete` from 60.34 to 60.37 kB. No button moves by more than 0.05 kB.
 
 ## The zoom's factor
 
