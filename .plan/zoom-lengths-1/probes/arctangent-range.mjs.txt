@@ -1,0 +1,29 @@
+// The implementer's probe for repo:RD-268: the forms of a length as a number, by engine, in the range of real lengths.
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/r/packages/material-x/package.json')('playwright');
+const forms = {
+  arctangent: 'tan(atan2(X, 1px))',
+  rounded: 'round(tan(atan2(X, 1px)), 0.001)',
+  'rounded, with a limit': 'round(tan(atan2(min(X, 9999px), 1px)), 0.001)',
+  division: 'calc(X / 1px)',
+};
+const values = ['4px','20px','28px','43px','48px','64px','68px','0.5px','2em','calc(1em + 3px)','0px','-5px','500px','9999px','1e7px','calc(infinity * 1px)','50%','calc(10% + 4px)','min(12px, 50%)','0','4px 8px'];
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await pw[engine].launch();
+  const page = await browser.newPage();
+  await page.setContent('<div id="zoomed"><div id="box"></div></div>');
+  const rows = await page.evaluate(({ forms, values }) => {
+    CSS.registerProperty({ name: '--n', syntax: '<number>', inherits: false, initialValue: '-999' });
+    const box = document.querySelector('#box');
+    return ['1', '1.5'].flatMap((zoom) => {
+      document.querySelector('#zoomed').style.zoom = zoom;
+      return Object.entries(forms).map(([name, form]) => 'zoom ' + zoom + ', ' + name + ': ' + values.map((value) => {
+        box.style.setProperty('--n', form.replaceAll('X', value));
+        const number = getComputedStyle(box).getPropertyValue('--n');
+        return value + ' = ' + (number === '-999' ? 'invalid' : number.length > 14 ? Number(number).toExponential(2) : number);
+      }).join(' | '));
+    });
+  }, { forms, values });
+  console.log('== ' + engine + '\n' + rows.join('\n'));
+  await browser.close();
+}

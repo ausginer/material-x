@@ -1,0 +1,73 @@
+The reviewer's recheck of #1204, 2026-12-28: values of the public lengths, by ../probes/recheck-values.browser.test.ts.txt, at zoom 1 and 1.5.
+Main is the source at a3782fd28, head is 53dec11f1. Each line is a value that differs: property or element | value, main -> head.
+"inner" is --md-button-group-inner-corner-size: top left and top right corner of three members. A list item's lines are those of mx-list-button-item without actions, set on the item; the link item, actions, and a shape set on the list give the same.
+1055 values were read in each engine: 528 at zoom 1 (one of them a nested item), and 527 at 1.5.
+
+== chromium: 34 of 528 values at zoom 1 differ from main
+inner | 1e7px  20px 1e+07px ; 1e+07px 1e+07px ; 1e+07px 20px  ->  20px 9999px ; 9999px 9999px ; 9999px 20px
+mx-list-button-item on item | 1e7px  1e+07px  ->  calc(0% + 9999px)
+inner | calc(infinity * 1px)  20px 3.35544e+07px ; 3.35544e+07px 3.35544e+07px ; 3.35544e+07px 20px  ->  20px 9999px ; 9999px 9999px ; 9999px 20px
+mx-list-button-item on item | calc(infinity * 1px)  3.35544e+07px  ->  calc(0% + 9999px)
+mx-list-button-item on item | -5px  0px  ->  calc(0% - 5px)
+mx-list-button-item on item | calc(10% + 4px)  calc(10% + 4px)  ->  0%
+
+== firefox: 110 of 528 values at zoom 1 differ from main
+--md-button-leading-space | 250px  250px 16px 20px  ->  249.997px 16px 20px
+--md-button-trailing-space | 250px  16px 250px 20px  ->  16px 249.997px 20px
+inner | 250px  20px 250px ; 250px 250px ; 250px 20px  ->  20px 249.997px ; 249.997px 249.997px ; 249.997px 20px
+mx-list-button-item on item | 250px  250px  ->  calc(0% + 249.997px)
+--md-button-leading-space | 500px  500px 16px 20px  ->  499.987px 16px 20px
+--md-button-trailing-space | 500px  16px 500px 20px  ->  16px 499.987px 20px
+--md-button-container-height | 500px  16px 16px 250px  ->  16px 16px 249.997px
+inner | 500px  20px 500px ; 500px 500px ; 500px 20px  ->  20px 499.987px ; 499.987px 499.987px ; 499.987px 20px
+mx-list-button-item on item | 500px  500px  ->  calc(0% + 499.987px)
+--md-button-leading-space | 1000px  1000px 16px 20px  ->  999.997px 16px 20px
+--md-button-trailing-space | 1000px  16px 1000px 20px  ->  16px 999.997px 20px
+--md-button-container-height | 1000px  16px 16px 500px  ->  16px 16px 499.987px
+inner | 1000px  20px 1000px ; 1000px 1000px ; 1000px 20px  ->  20px 999.997px ; 999.997px 999.997px ; 999.997px 20px
+mx-list-button-item on item | 1000px  1000px  ->  calc(0% + 999.997px)
+--md-button-leading-space | 2000px  2000px 16px 20px  ->  1999.84px 16px 20px
+--md-button-trailing-space | 2000px  16px 2000px 20px  ->  16px 1999.84px 20px
+--md-button-container-height | 2000px  16px 16px 1000px  ->  16px 16px 999.997px
+inner | 2000px  20px 2000px ; 2000px 2000px ; 2000px 20px  ->  20px 1999.84px ; 1999.84px 1999.84px ; 1999.84px 20px
+mx-list-button-item on item | 2000px  2000px  ->  calc(0% + 1999.84px)
+--md-button-leading-space | 9999px  9999px 16px 20px  ->  10002.7px 16px 20px
+--md-button-trailing-space | 9999px  16px 9999px 20px  ->  16px 10002.7px 20px
+--md-button-container-height | 9999px  16px 16px 4999.5px  ->  16px 16px 5000.26px
+inner | 9999px  20px 9999px ; 9999px 9999px ; 9999px 20px  ->  20px 10002.7px ; 10002.7px 10002.7px ; 10002.7px 20px
+mx-list-button-item on item | 9999px  9999px  ->  calc(0% + 10002.7px)
+--md-button-leading-space | 1e7px  1e+7px 16px 20px  ->  0px 16px 20px
+--md-button-trailing-space | 1e7px  16px 1e+7px 20px  ->  16px 0px 20px
+--md-button-container-height | 1e7px  16px 16px 5000000px  ->  16px 16px 5135920px
+inner | 1e7px  20px 10000000px ; 10000000px 10000000px ; 10000000px 20px  ->  20px 10002.7px ; 10002.7px 10002.7px ; 10002.7px 20px
+mx-list-button-item on item | 1e7px  10000000px  ->  calc(0% + 10002.7px)
+--md-button-leading-space | calc(infinity * 1px)  3.40282e+38px 16px 20px  ->  0px 16px 20px
+--md-button-trailing-space | calc(infinity * 1px)  16px 3.40282e+38px 20px  ->  16px 0px 20px
+--md-button-container-height | calc(infinity * 1px)  16px 16px 3.40282e38px  ->  16px 16px 0px
+inner | calc(infinity * 1px)  20px 3.40282e38px ; 3.40282e38px 3.40282e38px ; 3.40282e38px 20px  ->  20px 10002.7px ; 10002.7px 10002.7px ; 10002.7px 20px
+mx-list-button-item on item | calc(infinity * 1px)  3.40282e38px  ->  calc(0% + 10002.7px)
+mx-list-button-item on item | -5px  0px  ->  calc(0% - 5px)
+--md-button-leading-space | 20vh  144px 16px 20px  ->  143.999px 16px 20px
+--md-button-trailing-space | 20vh  16px 144px 20px  ->  16px 143.999px 20px
+inner | 20vh  20px 144px ; 144px 144px ; 144px 20px  ->  20px 143.999px ; 143.999px 143.999px ; 143.999px 20px
+mx-list-button-item on item | 20vh  144px  ->  calc(0% + 143.999px)
+mx-list-button-item on item | calc(10% + 4px)  calc(10% + 4px)  ->  0%
+
+== webkit: 42 of 528 values at zoom 1 differ from main
+inner | 1e7px  20px 10000000px ; 10000000px 10000000px ; 10000000px 20px  ->  20px 9999px ; 9999px 9999px ; 9999px 20px
+mx-list-button-item on item | 1e7px  10000000px  ->  calc(0% + 9999px)
+inner | calc(infinity * 1px)  20px 340282346638528859811704183484516925440px ; 340282346638528859811704183484516925440px 340282346638528859811704183484516925440px ; 340282346638528859811704183484516925440px 20px  ->  20px 9999px ; 9999px 9999px ; 9999px 20px
+mx-list-button-item on item | calc(infinity * 1px)  340282346638528859811704183484516925440px  ->  calc(0% + 9999px)
+mx-list-button-item on item | -5px  0px  ->  calc(0% - 5px)
+mx-list-button-item on item | 3cqw  38.400002px  ->  calc(0% + 38.4px)
+mx-list-button-item on item | calc(10% + 4px)  calc(10% + 4px)  ->  0%
+
+== the arctangent in Firefox, after the rounding to 0.001, at zoom 1 (--md-button-leading-space)
+4px = 4px | 28px = 28px | 33.333px = 33.333px | 100px = 100px | 20vh = 143.999px | 250px = 249.997px | 500px = 499.987px | 1000px = 999.997px | 2000px = 1999.84px | 9999px = 10002.7px
+
+== head, a long shape in a press at 0, 50, 139 and 400 ms, by ../probes/recheck-long.browser.test.ts.txt (mx-list-link-item, calc(infinity * 1px)); and an item of 50% with actions inside an item of 30px
+chromium-head: 0 = calc(0% + 9999px) press 0 | 50 = calc(0% + 9999px) press 0.527146 | 139 = calc(0% + 9999px) press 1.0945 | 400 = calc(0% + 9999px) press 1 | nested 30px > 50% = 50%
+firefox-head: 0 = calc(0% + 10002.7px) press 0 | 50 = calc(0% + 10002.7px) press 0.527146 | 139 = calc(0% + 10002.7px) press 1.0945 | 400 = calc(0% + 10002.7px) press 1 | nested 30px > 50% = 50%
+webkit-head: 0 = calc(0% + 9999px) press 0 | 50 = calc(0% + 9999px) press 0.527146 | 139 = calc(0% + 9999px) press 1.094503 | 400 = calc(0% + 9999px) press 1 | nested 30px > 50% = 50%
+firefox-without the limit of the pressed corner: 0 = calc(0% + 10002.7px) press 0 | 50 = calc(0% - 12054900px) press 0.527146 | 139 = calc(0% - 25040100px) press 1.0945 | 400 = calc(0% - 22877300px) press 1 | nested 30px > 50% = 50%
+firefox-with numbers that inherit: 0 = calc(0% + 10002.7px) press 0 | 50 = calc(0% + 10002.7px) press 0.527146 | 139 = calc(0% + 10002.7px) press 1.0945 | 400 = calc(0% + 10002.7px) press 1 | nested 30px > 50% = calc(50% + 30px)

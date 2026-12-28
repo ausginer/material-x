@@ -1,0 +1,36 @@
+
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/r/packages/material-x/package.json')('playwright');
+const html = z => `<!doctype html><style>
+@property --n {syntax:'<number>';inherits:true;initial-value:0}
+@property --set {syntax:'<number>';inherits:false;initial-value:1}
+@property --f {syntax:'<number>';inherits:false;initial-value:1}
+@property --unit {syntax:'<length>';inherits:false;initial-value:1px}
+@property --inv {syntax:'<number>';inherits:false;initial-value:0}
+.p{--n:0}
+.b{width:200px;height:100px;position:absolute;
+ --set: calc(var(--P, 0s) / 1s);
+ --n: calc(var(--P, var(--T)) / 1px);
+ border-radius: calc(var(--P, var(--n) * 1px));
+ transition: --n 1000ms linear, border-radius calc(1000ms * var(--set)) linear;}
+.c{width:200px;height:100px;position:absolute;
+ --f: calc(var(--P, 0px) / 1px * 0);
+ --n: calc(var(--P, var(--T)) / 1px);
+ border-radius: calc(var(--n) * 1px + var(--f) * var(--P, var(--T)));
+ transition: --n 1000ms linear, --f 1000ms linear;}
+#u{--unit:100px;--inv:calc(100px / var(--unit));position:absolute;width:10px;height:10px}
+</style><section style="zoom:${z}"><div class=p><div class=b id=b style="--T:4px"></div><div class=c id=c style="--T:4px"></div><div id=u></div></div></section>`;
+for (const e of ['chromium','firefox','webkit']) { const b=await pw[e].launch(); const p=await b.newPage();
+ for (const z of [1,1.5]) { await p.setContent(html(z));
+  const r=await p.evaluate(async (z)=>{ const out={};
+   out.inv=getComputedStyle(document.querySelector('#u')).getPropertyValue('--inv');
+   const vals=[null,'12px','50%','calc(10% + 4px)','0','4px 8px','2em'];
+   for(const id of ['b','c']){const el=document.getElementById(id);const cs=getComputedStyle(el);
+    const set=v=>v===null?el.style.removeProperty('--P'):el.style.setProperty('--P',v);
+    const fin=()=>el.getAnimations().forEach(a=>a.finish());
+    for(const v of vals){set(v);cs.borderTopLeftRadius;fin();out[id+' rest '+v]=cs.borderTopLeftRadius+' '+cs.transitionDuration;}
+    for(const [x,y] of [[null,'12px'],['12px',null],['12px','50%'],['50%','12px'],['50%',null],[null,'50%'],['50%','calc(10% + 4px)'],['calc(10% + 4px)','12px']]){set(x);cs.borderTopLeftRadius;fin();cs.borderTopLeftRadius;set(y);cs.borderTopLeftRadius;const an=el.getAnimations();an.forEach(a=>{a.pause();});const s=[];for(const t of [0,500]){an.forEach(a=>a.currentTime=t);s.push(cs.borderTopLeftRadius);}
+     out[id+' '+x+' -> '+y]=s.join(' ; ')+' ['+an.map(a=>a.transitionProperty).join()+']';fin();}}
+   return out;},z);
+  console.log(e,z,JSON.stringify(r,null,1)); }
+ await b.close(); }
