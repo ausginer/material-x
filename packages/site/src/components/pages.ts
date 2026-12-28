@@ -31,7 +31,12 @@ import {
   type ComponentState,
   type ComponentStatus,
 } from './status.ts';
-import { checkSections, docsPath, readStories } from './stories.ts';
+import {
+  checkSections,
+  docsPath,
+  findStories,
+  readStories,
+} from './stories.ts';
 import { hasTokenSet, readTokenTable, type TokenTable } from './tokens.ts';
 
 /** A component's element, as its page's header card lists it. */
@@ -148,15 +153,10 @@ async function readComponents(): Promise<Components> {
       readSizes(),
     ]);
   const withPage = states.filter(hasPage);
-  const stories = new Map(
-    (
-      await Promise.all(
-        [...new Set(states.flatMap(({ elements }) => elements))].map(
-          async (tag) =>
-            [tag, await readStories(declarations.get(tag)!)] as const,
-        ),
-      )
-    ).flatMap(([tag, own]) => (own ? [[tag, own]] : [])),
+  const stories = await readStories(
+    states.flatMap(({ elements }) =>
+      elements.map((tag) => declarations.get(tag)!),
+    ),
   );
 
   checkContent(entries, {
@@ -171,7 +171,7 @@ async function readComponents(): Promise<Components> {
     iconsFile: ICONS_FILE,
   });
 
-  checkSections(states, stories);
+  checkSections(states, declarations, stories);
 
   const allLink: Link = { title: 'All components', href: url('components/') };
   const pages = withPage.map((state, index): ComponentPage => {
@@ -190,7 +190,7 @@ async function readComponents(): Promise<Components> {
         ? { title: other.title, href: url(componentPath(other.address)) }
         : allLink;
 
-    const firstStories = stories.get(state.elements[0]!);
+    const firstStories = findStories(first, stories);
 
     if (!firstStories) {
       throw new Error(`material-x has no stories beside ${first.path}`);

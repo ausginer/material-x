@@ -13,9 +13,9 @@
  * content entries that the build refuses (`repo:RD-172`), and the site built with `tests/fixture/packages/` in place
  * of the packages' files, and with a released material-x, from a spec copy
  * without the page that Home shows and with a component on Home that isn't
- * available, each of which the build refuses (`repo:RD-173`), and with a
- * component in another category than its stories, which the build refuses too
- * (`repo:RD-258`).
+ * available, each of which the build refuses (`repo:RD-173`), and with
+ * components in another category than their stories, which the build refuses
+ * too (`repo:RD-258`).
  *
  * The run reads the GitHub star count once, before its first build, and each
  * build inherits it as `MX_STAR_COUNT`, so the builds that the snapshot's rows
@@ -79,7 +79,7 @@ declare module 'vitest' {
      */
     tilesFailOutput: string | null;
     /**
-     * The output of the build with a component in another category than its
+     * The output of the build with components in another category than their
      * stories, or `null` if that build passed.
      */
     categoriesFailOutput: string | null;

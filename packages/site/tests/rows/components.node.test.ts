@@ -36,8 +36,8 @@ import {
 } from '../../src/components/status.ts';
 import {
   checkSections,
+  findStories,
   readStories,
-  type Stories,
 } from '../../src/components/stories.ts';
 import {
   joinRoadmap,
@@ -2628,33 +2628,36 @@ describe("#1163: a component page's category", () => {
 });
 
 describe('#1163: the build refuses other sections in Storybook', async () => {
-  const stories = new Map(
-    (
-      await Promise.all(
-        [...declarations].map(
-          async ([tag, declaration]) =>
-            [tag, await readStories(declaration, MATERIAL_X)] as const,
-        ),
-      )
-    ).flatMap(([tag, own]) => (own ? [[tag, own] as const] : [])),
-  );
-  const moved = (tag: string, title: string): ReadonlyMap<string, Stories> =>
-    new Map([...stories, [tag, { ...stories.get(tag)!, title }]]);
+  const stories = await readStories([...declarations.values()], MATERIAL_X);
+  /** The stories with `title` as the title of `file`. */
+  const retitled = (file: string, title: string) =>
+    new Map(
+      [...stories].map(([dir, own]) => [
+        dir,
+        own.map((each) => (each.file === file ? { file, title } : each)),
+      ]),
+    );
 
-  it("should pass the real stories, and read those of each component's first element", () => {
+  it("should pass the real stories, and find those of each component's first element", () => {
     expect(() => {
-      checkSections(states, stories);
+      checkSections(states, declarations, stories);
     }).not.toThrow();
     expect(
       states.filter(
-        ({ elements: [first] }) => first !== undefined && !stories.has(first),
+        ({ elements: [first] }) =>
+          first !== undefined &&
+          !findStories(declarations.get(first)!, stories),
       ),
     ).toEqual([]);
   });
 
   it("should refuse the stories of an element that isn't its component's first, naming the component, the file and both sections", () => {
     expect(() => {
-      checkSections(states, moved('mx-select', 'Text input/Select'));
+      checkSections(
+        states,
+        declarations,
+        retitled('src/select/select.stories.tsx', 'Text input/Select'),
+      );
     }).toThrow(
       'components/menus is in Selection, and packages/material-x/src/select/select.stories.tsx is in Text input: change the title of the stories, or the category in packages/site/src/components/categories.ts',
     );
@@ -2662,9 +2665,21 @@ describe('#1163: the build refuses other sections in Storybook', async () => {
 
   it('should refuse a title without a section', () => {
     expect(() => {
-      checkSections(states, moved('mx-tabs', 'Tabs'));
+      checkSections(
+        states,
+        declarations,
+        retitled('src/tabs/tabs.stories.tsx', 'Tabs'),
+      );
     }).toThrow(
       'components/tabs is in Navigation, and packages/material-x/src/tabs/tabs.stories.tsx is in Tabs:',
+    );
+  });
+
+  // The build itself finds the files here, so the row fails when its search
+  // leaves this one out.
+  it('should fail the build for a story file that is named after no element', () => {
+    expect(inject('categoriesFailOutput')).toContain(
+      'components/cards is in Communication, and packages/material-x/src/card/interactive-card.stories.tsx is in Containment:',
     );
   });
 
