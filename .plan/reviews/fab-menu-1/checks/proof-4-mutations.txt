@@ -1,0 +1,212 @@
+Mutations at d7a6fd9f5, 2026-12-28, each alone and restored, in the three engines, one at a time: proof-4-mutations.mjs.txt.
+"n of m fail": m counts every row that ran, also of a file that the filter's words took in.
+
+keys-never | chromium | 5 of 196 fail
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+keys-never | firefox | 5 of 196 fail
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+keys-never | webkit | 5 of 196 fail
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should stay open by a repeat of the key before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open by a second Enter before the tasks of an item's click that is stopped at the item
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+keys-escape-too | chromium | 2 of 196 fail
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is stopped at the item
+keys-escape-too | firefox | 2 of 196 fail
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is stopped at the item
+keys-escape-too | webkit | 2 of 196 fail
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is canceled by a listener on the document
+    mx-fab-menu closing should close by Escape before the tasks of an item's click that is stopped at the item
+keys-no-keydown | chromium | 0 of 196 fail
+keys-no-keydown | firefox | 0 of 196 fail
+keys-no-keydown | webkit | 0 of 196 fail
+keys-no-keypress | chromium | 1 of 196 fail
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+keys-no-keypress | firefox | 1 of 196 fail
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+keys-no-keypress | webkit | 1 of 196 fail
+    mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+keys-no-keyup | chromium | 0 of 196 fail
+keys-no-keyup | firefox | 0 of 196 fail
+keys-no-keyup | webkit | 0 of 196 fail
+keys-never-end | chromium | 0 of 196 fail
+keys-never-end | firefox | 0 of 196 fail
+keys-never-end | webkit | 0 of 196 fail
+keys-end-early | chromium | 0 of 196 fail
+keys-end-early | firefox | 0 of 196 fail
+keys-end-early | webkit | 0 of 196 fail
+items-no-flatten | chromium | 2 of 4 fail
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with content that a wrapper passes on
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with the fallback content of a wrapper
+items-no-flatten | firefox | 2 of 4 fail
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with content that a wrapper passes on
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with the fallback content of a wrapper
+items-no-flatten | webkit | 2 of 4 fail
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with content that a wrapper passes on
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with the fallback content of a wrapper
+items-press-by-slotted | chromium | 1 of 4 fail
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with the fallback content of a wrapper
+items-press-by-slotted | firefox | 1 of 4 fail
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with the fallback content of a wrapper
+items-press-by-slotted | webkit | 1 of 4 fail
+    mx-fab-menu and its items should fire click at a pressed item, close and focus the FAB, with the fallback content of a wrapper
+items-no-default-order | chromium | 1 of 4 fail
+    mx-fab-menu and its items should fade in an item of the fallback content of a wrapper
+items-no-default-order | firefox | 1 of 4 fail
+    mx-fab-menu and its items should fade in an item of the fallback content of a wrapper
+items-no-default-order | webkit | 1 of 4 fail
+    mx-fab-menu and its items should fade in an item of the fallback content of a wrapper
+motion-padding | chromium | 4 of 200 fail
+    #183 reduced motion property 1: the computed durations should take no time for mx-fab-menu, opening’s motion, and keep its colour’s
+    #183 reduced motion property 1: the computed durations should take no time for mx-fab-menu, closing’s motion, and keep its colour’s
+    mx-fab-menu during closing should open again from the size that the button has during its closing
+    mx-fab-menu during closing should close from the size that the button has during its opening
+motion-padding | firefox | 4 of 200 fail
+    #183 reduced motion property 1: the computed durations should take no time for mx-fab-menu, opening’s motion, and keep its colour’s
+    #183 reduced motion property 1: the computed durations should take no time for mx-fab-menu, closing’s motion, and keep its colour’s
+    mx-fab-menu during closing should open again from the size that the button has during its closing
+    mx-fab-menu during closing should close from the size that the button has during its opening
+motion-padding | webkit | 20 of 200 fail
+    #183 reduced motion property 1: the computed durations should take no time for mx-fab-menu, opening’s motion, and keep its colour’s
+    #183 reduced motion property 1: the computed durations should take no time for mx-fab-menu, closing’s motion, and keep its colour’s
+    mx-fab-menu motion with size="large" should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by a press on an item
+    mx-fab-menu motion with size="large" should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by a press outside
+    mx-fab-menu motion with size="large" should have no step in the size, shape and color of the button by closing by a press on an item
+    mx-fab-menu motion with size="large" should have no step in the size, shape and color of the button by closing by a press outside
+    mx-fab-menu motion with size="large" tonal should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by a press on an item
+    mx-fab-menu motion with size="large" tonal should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by a press outside
+    mx-fab-menu motion with size="large" tonal should have no step in the size, shape and color of the button by closing by a press on an item
+    mx-fab-menu motion with size="large" tonal should have no step in the size, shape and color of the button by closing by a press outside
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu during closing should open again from the size that the button has during its closing
+    mx-fab-menu during closing should close from the size that the button has during its opening
+motion-no-level | chromium | 9 of 200 fail
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion should move the elevation when the pointer leaves the open button
+motion-no-level | firefox | 9 of 200 fail
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion should move the elevation when the pointer leaves the open button
+motion-no-level | webkit | 7 of 200 fail
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion should move the elevation when the pointer leaves the open button
+layer-no-focus | chromium | 4 of 149 fail
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+    mx-fab-menu close-button contract with color="tertiary" should draw the focused state layer in its color and opacity
+    mx-fab-menu close-button contract with color="primary" should draw the focused state layer in its color and opacity
+    mx-fab-menu close-button contract with color="secondary" should draw the focused state layer in its color and opacity
+layer-no-focus | firefox | 4 of 149 fail
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+    mx-fab-menu close-button contract with color="tertiary" should draw the focused state layer in its color and opacity
+    mx-fab-menu close-button contract with color="primary" should draw the focused state layer in its color and opacity
+    mx-fab-menu close-button contract with color="secondary" should draw the focused state layer in its color and opacity
+layer-no-focus | webkit | 4 of 149 fail
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+    mx-fab-menu close-button contract with color="tertiary" should draw the focused state layer in its color and opacity
+    mx-fab-menu close-button contract with color="primary" should draw the focused state layer in its color and opacity
+    mx-fab-menu close-button contract with color="secondary" should draw the focused state layer in its color and opacity
+layer-no-pointer-closing | chromium | 2 of 131 fail
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by a press
+    mx-fab-menu state open should be on again after a press on the FAB during closing
+layer-no-pointer-closing | firefox | 2 of 131 fail
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by a press
+    mx-fab-menu state open should be on again after a press on the FAB during closing
+layer-no-pointer-closing | webkit | 2 of 131 fail
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by a press
+    mx-fab-menu state open should be on again after a press on the FAB during closing
+(node:848153) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+# keys-never-end on more files: tests/fab-menu, forwarded-children, axe, reduced-motion, forced-colors, private-properties, tests/core and
+# tests/tooltip. level-hovered-when-pressed on the spec file.
+keys-never-end | chromium | 0 of 2570 fail
+keys-never-end | firefox | 0 of 2320 fail
+keys-never-end | webkit | 0 of 2095 fail
+level-hovered-when-pressed | chromium | 3 of 59 fail
+    mx-fab-menu close-button contract with color="tertiary" should cast the shadow of its elevation level when pressed
+    mx-fab-menu close-button contract with color="primary" should cast the shadow of its elevation level when pressed
+    mx-fab-menu close-button contract with color="secondary" should cast the shadow of its elevation level when pressed
+level-hovered-when-pressed | firefox | 3 of 59 fail
+    mx-fab-menu close-button contract with color="tertiary" should cast the shadow of its elevation level when pressed
+    mx-fab-menu close-button contract with color="primary" should cast the shadow of its elevation level when pressed
+    mx-fab-menu close-button contract with color="secondary" should cast the shadow of its elevation level when pressed
+level-hovered-when-pressed | webkit | 3 of 59 fail
+    mx-fab-menu close-button contract with color="tertiary" should cast the shadow of its elevation level when pressed
+    mx-fab-menu close-button contract with color="primary" should cast the shadow of its elevation level when pressed
+    mx-fab-menu close-button contract with color="secondary" should cast the shadow of its elevation level when pressed
+
+# What the surviving mutations of the keys do: the architect's cases F2 and F3 (proof-4-key-mutations.mjs.txt), those that differ from the
+# source. "fab" counts the clicks at the FAB, "tog" the toggles, then whether it is open and where focus is. keys-never-end is read by K2, K3
+# and K6 of proof-4-keys: in each engine the FAB takes no key after the first click on an item.
+## chromium no-keydown
+  none
+## chromium no-keyup
+  F2 Space held, listener capture, stopped :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+## chromium end-early
+  none
+## firefox no-keydown
+  F3 Enter, click plain, busy 200, then Tab :: fab0 tog1 false mx-fab-menu#m -> fab0 tog1 false body
+## firefox no-keyup
+  F2 Space held, listener capture, stopped :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+## firefox end-early
+  F2 Enter held, listener on the item :: fab0 tog0 true mx-fab-menu-item#a -> fab14 tog14 true mx-fab-menu#m
+  F2 Enter held, listener capture on the document :: fab0 tog0 true mx-fab-menu-item#a -> fab14 tog14 true mx-fab-menu#m
+  F2 Enter held, listener capture, stopped :: fab0 tog0 true mx-fab-menu-item#a -> fab14 tog14 true mx-fab-menu#m
+  F2 Enter held, listener passive :: fab0 tog0 true mx-fab-menu-item#a -> fab14 tog14 true mx-fab-menu#m
+  F2 Space held, listener on the item :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+  F2 Space held, listener capture on the document :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+  F2 Space held, listener capture, stopped :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+  F2 Space held, listener passive :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+  F3 Enter, click canceled, busy 200, then Enter :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+  F3 Enter, click canceled, busy 200, then Space :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+  F3 Enter, click plain, busy 200, then Enter :: fab0 tog1 false mx-fab-menu#m -> fab1 tog2 true mx-fab-menu-item#a
+  F3 Enter, click plain, busy 200, then Space :: fab0 tog1 false mx-fab-menu#m -> fab1 tog2 true mx-fab-menu-item#a
+  F3 Enter, click plain, busy 200, then Tab :: fab0 tog1 false mx-fab-menu#m -> fab0 tog1 false body
+## webkit no-keydown
+  F3 Enter, click canceled, busy 200, then Tab :: fab0 tog0 true mx-fab-menu-item#z -> fab0 tog0 true mx-fab-menu-item#a
+  F3 Enter, click plain, busy 200, then Space :: fab0 tog1 false mx-fab-menu#m -> fab1 tog2 true mx-fab-menu#m
+## webkit no-keyup
+  F2 Space held, listener capture, stopped :: fab0 tog0 true mx-fab-menu-item#a -> fab1 tog1 false mx-fab-menu#m
+## webkit end-early
+  F3 Enter, click canceled, busy 200, then Tab :: fab0 tog0 true mx-fab-menu-item#z -> fab0 tog0 true mx-fab-menu-item#a
+  F3 Enter, click plain, busy 200, then Space :: fab0 tog1 false mx-fab-menu#m -> fab1 tog2 true mx-fab-menu#m
+  F3 Enter, click plain, busy 200, then Tab :: fab0 tog1 false mx-fab-menu#m -> fab0 tog1 false body
+In WebKit the case "canceled, then Tab" depends on when the engine handles the key, with the source as it is too.
+
+# The changed rows, unmutated, six times in each engine: 21 of 21 pass each time.

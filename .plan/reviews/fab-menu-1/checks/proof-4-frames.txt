@@ -1,0 +1,79 @@
+Look and motion, 2026-12-28: d7a6fd9f5 against src/fab, src/fab-menu and the elevation's tokens.ts of 9bd77541d, which the owner accepted.
+Playwright's engines on Linux, one at a time.
+
+# 1. Held frames, proof-4-held-frames.browser.test.ts.txt
+Each size, solid and tonal, opening and closing, by a press with a pointer that rests, arrives with the press or leaves after it, and by Enter
+without a pointer ("key") and with one that rests ("key-rest"), at 12 times from 0 to 400 ms. A frame has the width, the height, the corner, the
+level, the color, the opacity and angle of both icons, the opacity of the state layer, an item's width and a hash of a picture. The press wave
+is taken out. A line is "order:value", the number of frames that differ of the 144 of that order, and an example.
+Pictures at rest, proof-4-states.browser.test.ts.txt: 24 FAB menus (sizes, colors, tonal, tertiary also from right to left), 9 states each.
+
+## chromium, 720 frames
+  arrive:level        54 frames, such as F_regular_-_opening_arrive@17 new 6.56 old 6.19
+  arrive:hash         52 frames, such as F_regular_-_opening_arrive@17 new 7bc22f69 old f387d3f
+  key:layer          144 frames, such as F_regular_-_opening_key@0 new 0.100 old 0.000
+  key:hash           144 frames, such as F_regular_-_opening_key@0 new 4869cccd old 5df187d7
+  key-rest:layer     144 frames, such as F_regular_-_opening_key-rest@0 new 0.100 old 0.080
+  key-rest:hash      144 frames, such as F_regular_-_opening_key-rest@0 new 277d67c9 old f3f11a4c
+  rest:hash            2 frames, such as F_medium_-_closing_rest@84 new 9b633163 old 6cbded83
+  leave:hash           2 frames, such as F_medium_-_closing_leave@84 new 177a57d5 old 2e1f1e8e
+  pictures at rest that differ, by state: closed rest 0 of 24; closed hover 0 of 24; closed focus 24 of 24; open rest 0 of 24; open hover 0 of 24; item rest 0 of 24; item hover 0 of 24; item focus 0 of 24; open focus 24 of 24
+## firefox, 720 frames
+  key:layer           72 frames, such as F_regular_-_opening_key@0 new 0.100 old 0.000
+  key:hash            72 frames, such as F_regular_-_opening_key@0 new 33423994 old cbef89ce
+  key-rest:layer      72 frames, such as F_regular_-_opening_key-rest@0 new 0.100 old 0.080
+  key-rest:hash       72 frames, such as F_regular_-_opening_key-rest@0 new bc793532 old 599d2254
+  pictures at rest that differ, by state: closed rest 0 of 24; closed hover 0 of 24; closed focus 24 of 24; open rest 0 of 24; open hover 0 of 24; item rest 0 of 24; item hover 0 of 24; item focus 0 of 24; open focus 24 of 24
+## webkit, 720 frames
+  arrive:level        60 frames, such as F_regular_-_opening_arrive@0 new 8.00 old 6.00
+  arrive:hash         48 frames, such as F_regular_-_opening_arrive@0 new 9928891c old 5f550e02
+  key:layer          144 frames, such as F_regular_-_opening_key@0 new 0.100 old 0.000
+  key:hash           144 frames, such as F_regular_-_opening_key@0 new fbdc620e old b346686d
+  key-rest:layer     144 frames, such as F_regular_-_opening_key-rest@0 new 0.100 old 0.080
+  key-rest:hash      144 frames, such as F_regular_-_opening_key-rest@0 new 67cdbbcf old a3c3707b
+  key:color            6 frames, such as F_medium_tonal_opening_key@0 new rgb(56,102,99) old rgb(188,236,231)
+  leave:color          6 frames, such as F_medium_tonal_closing_leave@0 new rgb(188,236,231) old rgb(56,102,99)
+  leave:hash           6 frames, such as F_medium_tonal_closing_leave@0 new f0802675 old a1e43c64
+  pictures at rest that differ, by state: closed rest 0 of 24; closed hover 0 of 24; closed focus 24 of 24; open rest 0 of 24; open hover 0 of 24; item rest 0 of 24; item hover 0 of 24; item focus 0 of 24; open focus 24 of 24
+
+The width, the height, the corner, both icons and the items' width differ in no frame of any engine.
+Chromium's four pictures at 84 ms are of medium, as in proof-3-frames.txt.
+In WebKit two things aren't differences of the source, as part 2 shows: the level 8 from the first frame of "arrive" comes from the hold, which
+stops the rise at its start, so that the press has nothing to end. And the color at its end from the first frame comes on both sources.
+
+# 2. The color and the level of a tonal button, proof-4-color.browser.test.ts.txt
+Six runs of each size and way, held at 0, 34, 84 and 150 ms or in real time. "no color between" counts the runs in which no frame has a color
+between the two ends, and "no level between" the same for the level. In real time WebKit draws few frames.
+
+  webkit c-new held rest       no color between 0, no level between 36, of 36
+  webkit c-new held arrive     no color between 0, no level between 18, of 36
+  webkit c-new held leave      no color between 1, no level between 0, of 36
+  webkit c-new held key        no color between 0, no level between 36, of 36
+  webkit c-new real rest       no color between 1, no level between 36, of 36
+  webkit c-new real arrive     no color between 0, no level between 0, of 36
+  webkit c-new real leave      no color between 0, no level between 1, of 36
+  webkit c-new real key        no color between 2, no level between 36, of 36
+  webkit c-old held rest       no color between 0, no level between 36, of 36
+  webkit c-old held arrive     no color between 0, no level between 0, of 36
+  webkit c-old held leave      no color between 1, no level between 0, of 36
+  webkit c-old held key        no color between 0, no level between 36, of 36
+  webkit c-old real rest       no color between 1, no level between 36, of 36
+  webkit c-old real arrive     no color between 0, no level between 0, of 36
+  webkit c-old real leave      no color between 0, no level between 1, of 36
+  webkit c-old real key        no color between 3, no level between 36, of 36
+  chromium c-new held rest     no color between 0, no level between 36, of 36
+  chromium c-new held arrive   no color between 0, no level between 0, of 36
+  chromium c-new held leave    no color between 0, no level between 0, of 36
+  chromium c-new held key      no color between 0, no level between 36, of 36
+  chromium c-new real rest     no color between 0, no level between 31, of 36
+  chromium c-new real arrive   no color between 0, no level between 0, of 36
+  chromium c-new real leave    no color between 0, no level between 0, of 36
+  chromium c-new real key      no color between 0, no level between 36, of 36
+  chromium c-old held rest     no color between 0, no level between 36, of 36
+  chromium c-old held arrive   no color between 0, no level between 0, of 36
+  chromium c-old held leave    no color between 0, no level between 0, of 36
+  chromium c-old held key      no color between 0, no level between 36, of 36
+  chromium c-old real rest     no color between 0, no level between 36, of 36
+  chromium c-old real arrive   no color between 0, no level between 0, of 36
+  chromium c-old real leave    no color between 0, no level between 0, of 36
+  chromium c-old real key      no color between 0, no level between 36, of 36

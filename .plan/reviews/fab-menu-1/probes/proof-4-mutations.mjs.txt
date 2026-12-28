@@ -1,0 +1,42 @@
+
+import { readFileSync, writeFileSync, existsSync, copyFileSync, rmSync } from 'node:fs'; import { execSync, spawnSync } from 'node:child_process';
+const R='<repo>/packages/material-x/'; const S='<scratch>/';
+const H='src/fab-menu/hooks/useItemClickFocus.ts', M='src/fab-menu/styles/default/main.styles.css', I='src/fab-menu/styles/item/main.styles.css', F='src/fab/styles/default/main.styles.css', E='src/fab-menu/fab-menu.ts';
+const B='tests/fab-menu/fab-menu.browser.test.ts', C='tests/fab-menu/fab-menu.spec.browser.test.ts', W='tests/forwarded-children.browser.test.ts', Z='tests/fab-menu/zz-keys2.browser.test.ts';
+const keyRows=[[B],'mx-fab-menu closing'];
+const L=[
+ ['keys-never',[[H,"if (hasBorrowedFocus && event.key !== 'Escape')","if (hasBorrowedFocus && event.key === 'x-none')"]],...keyRows],
+ ['keys-escape-too',[[H,"if (hasBorrowedFocus && event.key !== 'Escape')","if (hasBorrowedFocus)"]],...keyRows],
+ ['keys-no-keydown',[[H,"  fab.addEventListener('keydown', cancelKey);\n",""]],...keyRows],
+ ['keys-no-keypress',[[H,"  fab.addEventListener('keypress', cancelKey);\n",""]],...keyRows],
+ ['keys-no-keyup',[[H,"  fab.addEventListener('keyup', cancelKey);\n",""]],...keyRows],
+ ['keys-never-end',[[H,"          hasBorrowedFocus = false;\n\n",""]],[B],''],
+ ['keys-end-early',[[H,"          hasBorrowedFocus = false;\n\n",""],[H,"      setTimeout(() => {\n        setTimeout(() => {","      setTimeout(() => {\n        hasBorrowedFocus = false;\n        setTimeout(() => {"]],...keyRows],
+ ['items-no-flatten',[[E,"assignedElements({ flatten: true })","assignedElements()"]],[W],'mx-fab-menu'],
+ ['items-press-by-slotted',[[I,"  display: contents;\n  pointer-events: auto;","  display: contents;"],[M,"/*\n * An item's place in the order","\n.items ::slotted(*) {\n  pointer-events: auto;\n}\n\n/*\n * An item's place in the order"]],[W],'mx-fab-menu'],
+ ['items-no-default-order',[[I,"var(--_fab-menu-item-order, 5)","var(--_fab-menu-item-order)"]],[W],'mx-fab-menu'],
+ ['motion-padding',[[M,"      --_fab-menu-button-open var(--_fab-menu-spatial-duration)\n        var(--_fab-menu-spatial-easing),","      padding var(--_fab-menu-spatial-duration)\n        var(--_fab-menu-spatial-easing),\n      border-radius var(--_fab-menu-spatial-duration)\n        var(--_fab-menu-spatial-easing),"]],[B],'mx-fab-menu motion'],
+ ['motion-no-level',[[M,"        var(--_fab-menu-effects-easing),\n      --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);\n  }\n\n  .icon,","        var(--_fab-menu-effects-easing);\n  }\n\n  .icon,"]],[B],'mx-fab-menu motion'],
+ ['layer-no-focus',[[F,":host .host:focus-visible > .ripple::before {\n  opacity: var(--_focus-layer-opacity);\n}",""]],[B,C],'state layer'],
+ ['layer-no-pointer-closing',[[M,"@keyframes popover-closed {",":host(:not(:state(open))) .layer:popover-open .fab::part(impl) {\n  pointer-events: none;\n}\n\n@keyframes popover-closed {"]],[B],'state layer'],
+ ['level-hovered-when-pressed',[[F,":host(:hover:is(:disabled, :not(:active))) .host",":host(:hover) .host"]],[B,C],'elevation|arrives'],
+];
+const only=process.argv.slice(2);
+const files=[H,M,I,F,E];
+if (execSync('git status --porcelain -- src',{cwd:R}).toString()) { console.log('dirty source'); process.exit(1); }
+for (const [name,eds,tests,t] of L) { if (only.length && !only.includes(name)) continue;
+  const keep=new Map(files.map((f)=>[f,readFileSync(R+f,'utf8')]));
+  try {
+    let bad=false; for (const [f,a,b] of eds) { const s=readFileSync(R+f,'utf8'); if(!s.includes(a)) { console.log(name,'NO MATCH',f); bad=true; } writeFileSync(R+f,s.replaceAll(a,()=>b)); }
+    if (bad) continue;
+    const probe=/^keys-/.test(name);
+    for (const e of ['chromium','firefox','webkit']) {
+      const out=S+'mut-'+name+'-'+e+'.json';
+      spawnSync('aube',['exec','just','test',...tests,...(t?['-t',"'"+t+"'"]:[]),'--reporter=json','--outputFile.json='+out],{cwd:R,env:{...process.env,MX_TEST_ENGINES:e},shell:true,stdio:'ignore'});
+      const j=existsSync(out)?JSON.parse(readFileSync(out,'utf8')):null; const all=j?.testResults.flatMap((x)=>x.assertionResults)??[]; const fail=all.filter((x)=>x.status==='failed'); const run=all.filter((x)=>x.status==='passed'||x.status==='failed').length;
+      console.log(name+' | '+e+' | '+fail.length+' of '+run+' fail'); for (const x of fail) console.log('    '+x.fullName);
+      if (probe) { copyFileSync(S+'keys2.ts',R+Z); const r=spawnSync('aube',['exec','just','test',Z,'--silent=false','--reporter=verbose'],{cwd:R,env:{...process.env,MX_TEST_ENGINES:e},shell:true,encoding:'utf8',maxBuffer:1e8}); rmSync(R+Z); writeFileSync(S+'mutp-'+name+'-'+e+'.out',[...new Set((r.stdout.match(/PROBE .*/g)??[]))].sort().join('\n')+'\n'); }
+    }
+  } finally { for (const [f,s] of keep) writeFileSync(R+f,s); }
+}
+console.log('git:',execSync('git status --porcelain',{cwd:R}).toString()||'clean');

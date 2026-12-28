@@ -1,0 +1,453 @@
+Which keys press the FAB of mx-fab-menu while it has the focus only for the click of an item: readings by
+the architect, 2026-12-28, for repo:RD-196 property 7.2
+
+# Part 1. The unit at 9c8ee1d3c
+
+In Playwright's Chromium (C), Firefox (F) and WebKit (W) on Linux, one engine at a time.
+  head    9c8ee1d3c
+  none    head without useItemClickFocus, so without the move of focus
+  final   head with probes/click-keys.patch.txt
+  escape  final, with Escape canceled too
+
+The probe is probes/click-keys.browser.test.ts.txt, run as tests/zz-arch.browser.test.ts with
+probes/click-keys-config.ts.txt, whose command sends keys at the times of a keyboard. "held" is a press,
+15 repeats 33 ms apart after 500 ms, and a release. "busy" is the time in ms that the item's click
+listener takes. "item" and "fab" count clicks, and "toggles" counts the beforetoggle events of the FAB
+menu's popover. F2's items cancel the click, and are busy for 50 ms when the key is held. F6 fakes the
+timers, so no task of the click has run.
+
+F1 Enter held, click canceled, busy 0 #0
+  none CFW, head CFW, final FW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final C: {item:12,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click canceled, busy 0 #1
+  none CFW, head CFW, final CFW, escape FW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape C: {item:12,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click canceled, busy 50 #0
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C: {item:6,fab:10,toggles:10,open:true,act:mx-fab-menu-item#a}
+  head F: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  head W: {item:3,fab:13,toggles:13,open:false,act:mx-fab-menu#m}
+  final C, escape CW: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final FW, escape F: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click canceled, busy 50 #1
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C: {item:3,fab:13,toggles:13,open:false,act:mx-fab-menu#m}
+  head F: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  head W: {item:6,fab:10,toggles:10,open:true,act:mx-fab-menu-item#a}
+  final C, escape CW: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final F, escape F: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click canceled, busy 100 #0
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  final CF, escape CF: {item:5,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape W: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click canceled, busy 100 #1
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C: {item:3,fab:13,toggles:13,open:false,act:mx-fab-menu#m}
+  head FW: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  final CF, escape CF: {item:5,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape W: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click stopped, busy 0 #0
+  none CFW, head CFW, final CW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final F: {item:14,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click stopped, busy 0 #1
+  none CFW, head CFW, final FW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final C: {item:15,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click stopped, busy 50 #0
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CF: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  head W: {item:7,fab:9,toggles:9,open:false,act:mx-fab-menu#m}
+  final C: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final F, escape F: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape CW: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click stopped, busy 50 #1
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C: {item:6,fab:10,toggles:10,open:true,act:mx-fab-menu-item#a}
+  head FW: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  final C, escape C: {item:5,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final FW, escape F: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape W: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click stopped, busy 100 #0
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  final CF, escape CF: {item:5,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W, escape W: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click stopped, busy 100 #1
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CF: {item:2,fab:14,toggles:14,open:true,act:mx-fab-menu#m}
+  head W: {item:3,fab:13,toggles:13,open:false,act:mx-fab-menu#m}
+  final CF, escape CF: {item:5,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape W: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Enter held, click plain, busy 0 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:15,toggles:16,open:true,act:mx-fab-menu#m}
+F1 Enter held, click plain, busy 0 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:15,toggles:16,open:true,act:mx-fab-menu#m}
+F1 Enter held, click plain, busy 50 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:15,toggles:16,open:true,act:mx-fab-menu#m}
+F1 Enter held, click plain, busy 50 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:15,toggles:16,open:true,act:mx-fab-menu#m}
+F1 Enter held, click plain, busy 100 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:15,toggles:16,open:true,act:mx-fab-menu#m}
+F1 Enter held, click plain, busy 100 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:15,toggles:16,open:true,act:mx-fab-menu#m}
+F1 Space held, click canceled, busy 0 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click canceled, busy 0 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click canceled, busy 50 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click canceled, busy 50 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click canceled, busy 100 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click canceled, busy 100 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click stopped, busy 0 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click stopped, busy 0 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click stopped, busy 50 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click stopped, busy 50 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click stopped, busy 100 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click stopped, busy 100 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F1 Space held, click plain, busy 0 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F1 Space held, click plain, busy 0 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F1 Space held, click plain, busy 50 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F1 Space held, click plain, busy 50 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F1 Space held, click plain, busy 100 #0
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F1 Space held, click plain, busy 100 #1
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F2 Enter once, listener on the item
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter held, listener on the item
+  none CFW: {item:32,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:16,toggles:16,open:true,act:mx-fab-menu#m}
+  final C: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final F, escape FW: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape C: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter once, listener capture on the document
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter held, listener capture on the document
+  none CFW: {item:32,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:16,fab:16,toggles:16,open:true,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter once, listener capture, stopped
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter held, listener capture, stopped
+  none CFW: {item:32,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:16,fab:16,toggles:16,open:true,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter once, listener passive
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Enter held, listener passive
+  none CFW: {item:32,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:16,toggles:16,open:true,act:mx-fab-menu#m}
+  final C: {item:5,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final FW, escape F: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape C: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape W: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space once, listener on the item
+  none CFW, head C, final C, escape C: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head FW, final FW, escape FW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space held, listener on the item
+  none CFW: {item:17,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C, final C, escape C: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head FW: {item:9,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final FW: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape FW: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space once, listener capture on the document
+  none CFW, head C, final C, escape C: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head FW, final FW, escape FW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space held, listener capture on the document
+  none CFW: {item:17,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:16,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space once, listener capture, stopped
+  none CFW, head C, final C, escape C: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head FW, final FW, escape FW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space held, listener capture, stopped
+  none CFW: {item:17,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:16,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space once, listener passive
+  none CFW, head C, final C, escape C: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head FW, final FW, escape FW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 Space held, listener passive
+  none CFW: {item:17,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C: {item:6,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  head FW: {item:9,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final C, escape C: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final F, escape F: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final W, escape W: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r once, listener on the item
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r held, listener on the item
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C, escape C: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head F, final W: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head W, escape W: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final CF, escape F: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r once, listener capture on the document
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r held, listener capture on the document
+  none CFW, head CFW, final CFW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r once, listener capture, stopped
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r held, listener capture, stopped
+  none CFW, head CFW, final CFW, escape CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r once, listener passive
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F2 r held, listener passive
+  none CFW: {item:16,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head C, escape W: {item:8,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head FW, final FW: {item:9,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  final C: {item:6,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  escape CF: {item:7,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F3 Enter, click canceled, busy 200, then Enter
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F3 Enter, click canceled, busy 200, then Space
+  none CFW, head W: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CF: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F3 Enter, click canceled, busy 200, then Tab
+  none CFW, escape W: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#z}
+  head CFW, final CFW, escape CF: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F3 Enter, click canceled, busy 200, then Escape
+  none CFW, head CFW, final CFW, escape W: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  escape CF: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+F3 Enter, click plain, busy 200, then Enter
+  none CF: {item:2,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  none W: {item:1,fab:1,toggles:2,open:true,act:mx-fab-menu#m}
+  head CW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  head F: {item:1,fab:1,toggles:2,open:true,act:mx-fab-menu-item#a}
+  final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F3 Enter, click plain, busy 200, then Space
+  none CF: {item:2,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  none W, head W: {item:1,fab:1,toggles:2,open:true,act:mx-fab-menu#m}
+  head C: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  head F: {item:1,fab:1,toggles:2,open:true,act:mx-fab-menu-item#a}
+  final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F3 Enter, click plain, busy 200, then Tab
+  none CF, head C, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  none W, head FW: {item:1,fab:0,toggles:1,open:false,act:body}
+F3 Enter, click plain, busy 200, then Escape
+  none CFW, head CFW, final CFW, escape CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+F4 Enter, click canceled, dialog at once
+  none CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:body}
+  none W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:body}
+  head CF, final CF, escape CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  head W, final W, escape W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:mx-fab-menu#m}
+F4 Enter, click canceled, dialog in a task
+  none CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:body}
+  none W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:body}
+  head CF, final CF, escape CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  head W, final W, escape W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:mx-fab-menu#m}
+F4 Enter, click plain, dialog at once
+  none CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:body}
+  none W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:body}
+  head CF, final CF, escape CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  head W, final W, escape W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:mx-fab-menu#m}
+F4 Enter, click plain, dialog in a task
+  none CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:body}
+  none W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:body}
+  head CF, final CF, escape CF: {dialog:true,item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  head W, final W, escape W: {dialog:true,item:1,fab:0,toggles:0,open:false,act:mx-fab-menu#m}
+F5 Enter, wait, Enter
+  none CFW, head CFW, final CFW, escape CFW: {closed:{item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m},then:{item:1,fab:1,toggles:2,open:true,act:mx-fab-menu#m}}
+F6 click canceled, then a repeat
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click canceled, then Enter
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click canceled, then Escape
+  none CFW, head CFW, final CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click stopped, then a repeat
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click stopped, then Enter
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click stopped, then Escape
+  none CFW, head CFW, final CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click plain, then a repeat
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click plain, then Enter
+  none CFW: {item:2,fab:0,toggles:0,open:true,act:mx-fab-menu-item#a}
+  head CFW: {item:1,fab:1,toggles:1,open:false,act:mx-fab-menu#m}
+  final CFW, escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+F6 click plain, then Escape
+  none CFW, head CFW, final CFW: {item:1,fab:0,toggles:1,open:false,act:mx-fab-menu#m}
+  escape CFW: {item:1,fab:0,toggles:0,open:true,act:mx-fab-menu#m}
+
+## tests/fab-menu, projects browser and spec
+== head, chromium
+exit 0 passed 251 failed 0 other 0
+
+== head, firefox
+exit 0 passed 247 failed 0 other 4
+
+== head, webkit
+exit 0 passed 247 failed 0 other 4
+
+== final, chromium
+exit 0 passed 251 failed 0 other 0
+
+== final, firefox
+exit 0 passed 247 failed 0 other 4
+
+== final, webkit
+exit 0 passed 247 failed 0 other 4
+
+ M ../../.plan/fab-menu-1/fab-menu-plan.md
+
+# Part 2. With main and the change of reading 59, for the items of a page's own element
+
+The tree is db12ab4ed merged with main at 994d493ea, not committed, with the change at the end of after-1200.txt.
+  css     that tree
+  both    that tree with probes/click-keys.patch.txt
+
+The probe is probes/click-keys-items.browser.test.ts.txt, with the same configuration. "own" are items that the
+page writes in the FAB menu, "passed on" items that a wrapper's <slot> passes on, and "fallback" the fallback
+content of that slot. In G3 the key is sent 120 ms after the press, while the item's listener takes 300 ms. G5 lists
+the changes from frame to frame of the FAB's state layer and of :focus-visible, where each run differs a little.
+
+G1 own, Enter held, click canceled, busy 50
+  css C: {item:5,fab:11,open:false,focus:fab}
+  css FW: {item:2,fab:14,open:true,focus:fab}
+  both CFW: {item:9,fab:0,open:true,focus:item0}
+G1 own, Space held, click canceled, busy 50
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G2 own, a keydown listener clicks the item at Enter
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 own, a press, click canceled, busy 300, and Shift while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 own, a press, click canceled, busy 300, and Enter while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 own, a press, click canceled, busy 300, and Space while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 own, a press, click canceled, busy 300, and Escape while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:false,focus:fab}
+G4 own, a press on an item, wait, Enter
+  css CFW, both CFW: {closed:{item:1,fab:0,open:false,focus:fab},then:{item:1,fab:1,open:true,focus:fab}}
+G1 passed on, Enter held, click canceled, busy 50
+  css C: {item:3,fab:13,open:false,focus:fab}
+  css F: {item:2,fab:14,open:true,focus:fab}
+  css W: {item:4,fab:12,open:true,focus:fab}
+  both C: {item:7,fab:0,open:true,focus:item0}
+  both FW: {item:9,fab:0,open:true,focus:item0}
+G1 passed on, Space held, click canceled, busy 50
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G2 passed on, a keydown listener clicks the item at Enter
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 passed on, a press, click canceled, busy 300, and Shift while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 passed on, a press, click canceled, busy 300, and Enter while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 passed on, a press, click canceled, busy 300, and Space while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 passed on, a press, click canceled, busy 300, and Escape while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:false,focus:fab}
+G4 passed on, a press on an item, wait, Enter
+  css CFW, both CFW: {closed:{item:1,fab:0,open:false,focus:fab},then:{item:1,fab:1,open:true,focus:fab}}
+G1 fallback, Enter held, click canceled, busy 50
+  css C: {item:4,fab:12,open:true,focus:item0}
+  css F: {item:2,fab:14,open:true,focus:fab}
+  css W: {item:6,fab:10,open:true,focus:fab}
+  both CFW: {item:8,fab:0,open:true,focus:item0}
+G1 fallback, Space held, click canceled, busy 50
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G2 fallback, a keydown listener clicks the item at Enter
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, a press, click canceled, busy 300, and Shift while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, a press, click canceled, busy 300, and Enter while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, a press, click canceled, busy 300, and Space while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, a press, click canceled, busy 300, and Escape while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:false,focus:fab}
+G4 fallback, a press on an item, wait, Enter
+  css CFW, both CFW: {closed:{item:1,fab:0,open:false,focus:fab},then:{item:1,fab:1,open:true,focus:fab}}
+G1 fallback, closed root, Enter held, click canceled, busy 50
+  css C: {item:5,fab:11,open:false,focus:fab}
+  css FW: {item:2,fab:14,open:true,focus:fab}
+  both CW: {item:8,fab:0,open:true,focus:item0}
+  both F: {item:7,fab:0,open:true,focus:item0}
+G1 fallback, closed root, Space held, click canceled, busy 50
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G2 fallback, closed root, a keydown listener clicks the item at Enter
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, closed root, a press, click canceled, busy 300, and Shift while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, closed root, a press, click canceled, busy 300, and Enter while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, closed root, a press, click canceled, busy 300, and Space while the listener runs
+  css CFW: {item:1,fab:1,open:false,focus:fab}
+  both CFW: {item:1,fab:0,open:true,focus:item0}
+G3 fallback, closed root, a press, click canceled, busy 300, and Escape while the listener runs
+  css CFW, both CFW: {item:1,fab:0,open:false,focus:fab}
+G4 fallback, closed root, a press on an item, wait, Enter
+  css CFW, both CFW: {closed:{item:1,fab:0,open:false,focus:fab},then:{item:1,fab:1,open:true,focus:fab}}
+G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 0
+  css C: {seen:[0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  css F: {seen:[0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  css W: {seen:[0.000/-,0.000/fv,0.000/-,0.080/fv,0.080/-,0.000/-,0.047/fv,0.047/-,0.100/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  both C: {seen:[0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.100/fv,0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.100/fv,0.100/-,0.000/-],item:6,fab:0,open:true,focus:item0}
+  both F: {seen:[0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  both W: {seen:[0.047/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy 50
+  css C, both C: {seen:[0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  css F: {seen:[0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.100/fv,0.100/-,0.000/-,0.000/fv,0.100/fv,0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.100/fv,0.100/-,0.000/-],item:6,fab:0,open:true,focus:item0}
+  css W: {seen:[0.033/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.100/fv,0.100/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  both F: {seen:[0.100/-,0.093/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+  both W: {seen:[0.007/-,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-,0.000/fv,0.000/-],item:6,fab:0,open:true,focus:item0}
+
+## tests/fab-menu, projects browser and spec, on the same two trees
+Chromium: 250 passed, 1 failed. Firefox: 247 passed, 0 failed, 4 skipped or for another engine. WebKit: 244 passed,
+3 failed, 4 skipped or for another engine. The numbers and the failed rows are the same for css and both, and are
+the three rows that part 1 of after-1200.txt names.

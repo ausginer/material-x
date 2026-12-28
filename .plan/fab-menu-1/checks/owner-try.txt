@@ -1,0 +1,270 @@
+The production unit at 74f0d9452 on material-x/fab-menu-1, 2026-12-26, with the
+three changes that the owner asks for after his try. probes/owner-try.browser.test.ts.txt
+gives them to the FAB menu from outside, by a stylesheet in its shadow root and by a
+scroll to the end in a second click listener on the FAB. One engine at a time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/fab-menu/probe.browser.test.ts --maxWorkers=1
+
+"now" is the unit as it is, and "changed" has the three changes. C, C2 and E have them.
+The window is 300 by 260 in A, B, C, C2 and E, with six items.
+
+A   the scroll position over its end, the bottom of the items' area against the
+    FAB's, the close button's corner against the FAB's, and the last item's gap to
+    the close button. After an opening, after a scroll to the top and a new
+    opening, and the same by Enter.
+B   Tab through the six items and Shift+Tab back: the focused item's gap to the
+    close button, and its distance from the top of the items' area.
+C   Enter on the FAB, and Tab that many milliseconds later. "at" is read at the
+    Tab, and "rest" after the motion has ended.
+C2  the same with the opening held at a time.
+D   each frame of the closing at 60 a second. "min icon ink" is the opacity of the
+    more visible of the two icons in the frame that shows the least of them.
+E   a press on the FAB that many milliseconds into the closing, after a scroll to
+    the top.
+
+W   the witnesses of FM-T6's Tab row, with the three changes: the scroll padding at
+    the end made for the close button's height, the FAB menu's own reveal of the
+    focused item stopped ("no hook"), and that and the scroll padding gone. Read in a
+    second run, on "changed" alone.
+
+owner-try-closing.png and owner-try-short-window.png are Mx Architect Explainer's, of
+the unit's Storybook at the same commit. In the first, "now" is the unit and "B" has
+the close icon that neither turns nor fades; "reduced" is under reduced motion. In the
+second, "now" is the unit, "fab" has the items' area to the FAB's bottom edge, and
+"win" to the window's, which is rejected. Its page doesn't open scrolled to the end.
+
+===== chromium =====
+## A now regular
+ opened scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+ B tab item1 above close 116 below area top 16 | item2 above close 56 below area top 76 | item3 above close 8 below area top 124 | item4 above close 62 below area top 70 | item5 above close 8 below area top 124 | item6 above close 8 below area top 124
+ B shift-tab item5 above close 68 below area top 64 | item4 above close 116 below area top 16 | item3 above close 62 below area top 70 | item2 above close 116 below area top 16 | item1 above close 116 below area top 16
+ opened again after scroll to 0 scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+ opened again by Enter scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+## A now medium
+ opened scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+ B tab item1 above close 92 below area top 16 | item2 above close 32 below area top 76 | item3 above close 8 below area top 100 | item4 above close 50 below area top 58 | item5 above close 8 below area top 100 | item6 above close 8 below area top 100
+ B shift-tab item5 above close 68 below area top 40 | item4 above close 92 below area top 16 | item3 above close 50 below area top 58 | item2 above close 92 below area top 16 | item1 above close 92 below area top 16
+ opened again after scroll to 0 scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+ opened again by Enter scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+## A now large
+ opened scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+ B tab item1 above close 76 below area top 16 | item2 above close 16 below area top 76 | item3 above close 8 below area top 84 | item4 above close 42 below area top 50 | item5 above close 8 below area top 84 | item6 above close 8 below area top 84
+ B shift-tab item5 above close 68 below area top 24 | item4 above close 76 below area top 16 | item3 above close 42 below area top 50 | item2 above close 76 below area top 16 | item1 above close 76 below area top 16
+ opened again after scroll to 0 scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+ opened again by Enter scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+## A changed regular
+ opened scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 116 below area top 16 | item2 above close 56 below area top 76 | item3 above close 8 below area top 124 | item4 above close 62 below area top 70 | item5 above close 8 below area top 124 | item6 above close 8 below area top 124
+ B shift-tab item5 above close 68 below area top 64 | item4 above close 116 below area top 16 | item3 above close 62 below area top 70 | item2 above close 116 below area top 16 | item1 above close 116 below area top 16
+ opened again after scroll to 0 scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## A changed medium
+ opened scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 92 below area top 16 | item2 above close 32 below area top 76 | item3 above close 8 below area top 100 | item4 above close 50 below area top 58 | item5 above close 8 below area top 100 | item6 above close 8 below area top 100
+ B shift-tab item5 above close 68 below area top 40 | item4 above close 92 below area top 16 | item3 above close 50 below area top 58 | item2 above close 92 below area top 16 | item1 above close 92 below area top 16
+ opened again after scroll to 0 scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## A changed large
+ opened scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 76 below area top 16 | item2 above close 16 below area top 76 | item3 above close 8 below area top 84 | item4 above close 42 below area top 50 | item5 above close 8 below area top 84 | item6 above close 8 below area top 84
+ B shift-tab item5 above close 68 below area top 24 | item4 above close 76 below area top 16 | item3 above close 42 below area top 50 | item2 above close 76 below area top 16 | item1 above close 76 below area top 16
+ opened again after scroll to 0 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## C regular Tab after 0 at item1 above close 100 below area top 54.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 60 at item1 above close 100 below area top 54.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 120 at item1 above close 100 below area top 54.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 200 at item1 above close 108.7 below area top 33.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 300 at item1 above close 115.5 below area top 17.3 | rest item1 above close 116 below area top 16
+## C large Tab after 0 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16
+## C large Tab after 60 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16
+## C large Tab after 120 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16
+## C large Tab after 200 at item1 above close 68.7 below area top 33.4 | rest item1 above close 76 below area top 16
+## C large Tab after 300 at item1 above close 75.5 below area top 17.3 | rest item1 above close 76 below area top 16
+## C2 large held at 0 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## C2 large held at 100 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## C2 large held at 200 at item1 above close 64.5 below area top 43.6 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## C2 large held at 300 at item1 above close 74.3 below area top 20.2 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## D now regular  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now medium  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now large  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now large tonal frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D changed regular  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed medium  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed large  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed large tonal frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## E at 80 
+  before close 1.00 glyph 1.00 none items 0.04,0.16,0.58,1.00,1.00,1.00 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.04,0.16,0.58,1.00,1.00,1.00 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.04,0.16,0.58,1.00,1.00,1.00 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## E at 200 
+  before close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.04,0.19 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.04,0.19 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.04,0.19 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## E at 330 
+  before close 0.12 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+
+===== firefox =====
+## A now regular
+ opened scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+ B tab item1 above close 116 below area top 16 | item2 above close 56 below area top 76 | item3 above close 8 below area top 124 | item4 above close 62 below area top 70 | item5 above close 8 below area top 124 | item6 above close 8 below area top 124
+ B shift-tab item5 above close 68 below area top 64 | item4 above close 116 below area top 16 | item3 above close 62 below area top 70 | item2 above close 116 below area top 16 | item1 above close 116 below area top 16
+ opened again after scroll to 0 scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+ opened again by Enter scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+## A now medium
+ opened scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+ B tab item1 above close 92 below area top 16 | item2 above close 32 below area top 76 | item3 above close 8 below area top 100 | item4 above close 50 below area top 58 | item5 above close 8 below area top 100 | item6 above close 8 below area top 100
+ B shift-tab item5 above close 68 below area top 40 | item4 above close 92 below area top 16 | item3 above close 50 below area top 58 | item2 above close 92 below area top 16 | item1 above close 92 below area top 16
+ opened again after scroll to 0 scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+ opened again by Enter scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+## A now large
+ opened scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+ B tab item1 above close 76 below area top 16 | item2 above close 16 below area top 76 | item3 above close 42 below area top 50 | item4 above close 8 below area top 84 | item5 above close 42 below area top 50 | item6 above close 8 below area top 84
+ B shift-tab item5 above close 68 below area top 24 | item4 above close 42 below area top 50 | item3 above close 76 below area top 16 | item2 above close 42 below area top 50 | item1 above close 76 below area top 16
+ opened again after scroll to 0 scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+ opened again by Enter scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+## A changed regular
+ opened scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 116 below area top 16 | item2 above close 56 below area top 76 | item3 above close 8 below area top 124 | item4 above close 62 below area top 70 | item5 above close 8 below area top 124 | item6 above close 8 below area top 124
+ B shift-tab item5 above close 68 below area top 64 | item4 above close 116 below area top 16 | item3 above close 62 below area top 70 | item2 above close 116 below area top 16 | item1 above close 116 below area top 16
+ opened again after scroll to 0 scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## A changed medium
+ opened scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 92 below area top 16 | item2 above close 32 below area top 76 | item3 above close 8 below area top 100 | item4 above close 50 below area top 58 | item5 above close 8 below area top 100 | item6 above close 8 below area top 100
+ B shift-tab item5 above close 68 below area top 40 | item4 above close 92 below area top 16 | item3 above close 50 below area top 58 | item2 above close 92 below area top 16 | item1 above close 92 below area top 16
+ opened again after scroll to 0 scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## A changed large
+ opened scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 76 below area top 16 | item2 above close 16 below area top 76 | item3 above close 42 below area top 50 | item4 above close 8 below area top 84 | item5 above close 42 below area top 50 | item6 above close 8 below area top 84
+ B shift-tab item5 above close 68 below area top 24 | item4 above close 42 below area top 50 | item3 above close 76 below area top 16 | item2 above close 42 below area top 50 | item1 above close 76 below area top 16
+ opened again after scroll to 0 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## C regular Tab after 0 at item1 above close 100 below area top 54.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 60 at item1 above close 100 below area top 54.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 120 at item1 above close 100 below area top 54.4 | rest item1 above close 116 below area top 16
+## C regular Tab after 200 at item1 above close 104.5 below area top 43.5 | rest item1 above close 116 below area top 16
+## C regular Tab after 300 at item1 above close 115 below area top 18.4 | rest item1 above close 116 below area top 16
+## C large Tab after 0 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16
+## C large Tab after 60 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16
+## C large Tab after 120 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16
+## C large Tab after 200 at item1 above close 64.5 below area top 43.5 | rest item1 above close 76 below area top 16
+## C large Tab after 300 at item1 above close 74.3 below area top 20.2 | rest item1 above close 76 below area top 16
+## C2 large held at 0 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## C2 large held at 100 at item1 above close 60 below area top 54.4 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## C2 large held at 200 at item1 above close 64.5 below area top 43.6 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## C2 large held at 300 at item1 above close 74.3 below area top 20.2 | rest item1 above close 76 below area top 16 scroll 0/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -224
+## D now regular  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now medium  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now large  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now large tonal frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D changed regular  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed medium  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed large  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed large tonal frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## E at 80 
+  before close 1.00 glyph 1.00 none items 0.04,0.16,0.57,1.00,1.00,1.00 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.02,0.10,0.39,0.98,1.00,1.00 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.02,0.10,0.39,0.98,1.00,1.00 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## E at 200 
+  before close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.04,0.18 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.02,0.11 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.02,0.11 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## E at 330 
+  before close 0.12 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+
+===== webkit =====
+## A now regular
+ opened scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+ B tab item1 above close 116 below area top 16 | item2 above close 56 below area top 76 | item3 above close 8 below area top 124 | item4 above close 8 below area top 124 | item5 above close 8 below area top 124 | item6 above close 8 below area top 124
+ B shift-tab item5 above close 68 below area top 64 | item4 above close 116 below area top 16 | item3 above close 116 below area top 16 | item2 above close 116 below area top 16 | item1 above close 116 below area top 16
+ opened again after scroll to 0 scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+ opened again by Enter scroll 0/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close -184
+## A now medium
+ opened scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+ B tab item1 above close 92 below area top 16 | item2 above close 32 below area top 76 | item3 above close 8 below area top 100 | item4 above close 8 below area top 100 | item5 above close 8 below area top 100 | item6 above close 8 below area top 100
+ B shift-tab item5 above close 68 below area top 40 | item4 above close 92 below area top 16 | item3 above close 92 below area top 16 | item2 above close 92 below area top 16 | item1 above close 92 below area top 16
+ opened again after scroll to 0 scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+ opened again by Enter scroll 0/216 area-FAB bottom -24 close-FAB top 0 right 0 last to close -208
+## A now large
+ opened scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+ B tab item1 above close 76 below area top 16 | item2 above close 16 below area top 76 | item3 above close 8 below area top 84 | item4 above close 8 below area top 84 | item5 above close 8 below area top 84 | item6 above close 8 below area top 84
+ B shift-tab item5 above close 68 below area top 24 | item4 above close 76 below area top 16 | item3 above close 76 below area top 16 | item2 above close 76 below area top 16 | item1 above close 76 below area top 16
+ opened again after scroll to 0 scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+ opened again by Enter scroll 0/232 area-FAB bottom -40 close-FAB top 0 right 0 last to close -224
+## A changed regular
+ opened scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 116 below area top 16 | item2 above close 56 below area top 76 | item3 above close 8 below area top 124 | item4 above close 8 below area top 124 | item5 above close 8 below area top 124 | item6 above close 8 below area top 124
+ B shift-tab item5 above close 68 below area top 64 | item4 above close 116 below area top 16 | item3 above close 116 below area top 16 | item2 above close 116 below area top 16 | item1 above close 116 below area top 16
+ opened again after scroll to 0 scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 192/192 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## A changed medium
+ opened scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 92 below area top 16 | item2 above close 32 below area top 76 | item3 above close 8 below area top 100 | item4 above close 8 below area top 100 | item5 above close 8 below area top 100 | item6 above close 8 below area top 100
+ B shift-tab item5 above close 68 below area top 40 | item4 above close 92 below area top 16 | item3 above close 92 below area top 16 | item2 above close 92 below area top 16 | item1 above close 92 below area top 16
+ opened again after scroll to 0 scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 216/216 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## A changed large
+ opened scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ B tab item1 above close 76 below area top 16 | item2 above close 16 below area top 76 | item3 above close 8 below area top 84 | item4 above close 8 below area top 84 | item5 above close 8 below area top 84 | item6 above close 8 below area top 84
+ B shift-tab item5 above close 68 below area top 24 | item4 above close 76 below area top 16 | item3 above close 76 below area top 16 | item2 above close 76 below area top 16 | item1 above close 76 below area top 16
+ opened again after scroll to 0 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+ opened again by Enter scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## C regular Tab after 0 at item1 above close 138 below area top 16.4 | rest item1 above close 154 below area top -22
+## C regular Tab after 60 at item1 above close 138 below area top 16.4 | rest item1 above close 154 below area top -22
+## C regular Tab after 120 at item1 above close 138 below area top 16.4 | rest item1 above close 154 below area top -22
+## C regular Tab after 200 at item1 above close 126.2 below area top 15.4 | rest item1 above close 133 below area top -1
+## C regular Tab after 300 at item1 above close 117.5 below area top 16.5 | rest item1 above close 119 below area top 13
+## C large Tab after 0 at item1 above close 98 below area top 16.4 | rest item1 above close 114 below area top -22
+## C large Tab after 60 at item1 above close 98 below area top 16.4 | rest item1 above close 114 below area top -22
+## C large Tab after 120 at item1 above close 98 below area top 16.4 | rest item1 above close 114 below area top -22
+## C large Tab after 200 at item1 above close 91.6 below area top 16.3 | rest item1 above close 103 below area top -11
+## C large Tab after 300 at item1 above close 77.6 below area top 16.4 | rest item1 above close 79 below area top 13
+## C2 large held at 0 at item1 above close 98 below area top 16.4 | rest item1 above close 114 below area top -22 scroll 38/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -186
+## C2 large held at 100 at item1 above close 98 below area top 16.4 | rest item1 above close 114 below area top -22 scroll 38/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -186
+## C2 large held at 200 at item1 above close 91.5 below area top 16.6 | rest item1 above close 103 below area top -11 scroll 27/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -197
+## C2 large held at 300 at item1 above close 78.3 below area top 16.2 | rest item1 above close 80 below area top 12 scroll 4/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close -220
+## D now regular  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now medium  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now large  frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D now large tonal frames 34 min icon ink 0.00 glyph opacity min 0.00 rotations 26 fade starts at frame 17
+## D changed regular  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed medium  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed large  frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## D changed large tonal frames 34 min icon ink 0.52 glyph opacity min 1.00 rotations 1 fade starts at frame 17
+## E at 80 
+  before close 1.00 glyph 1.00 none items 0.03,0.13,0.49,1.00,1.00,1.00 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.04,0.16,0.57,1.00,1.00,1.00 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.04,0.16,0.57,1.00,1.00,1.00 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## E at 200 
+  before close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.03,0.14 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.06,0.26 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.01,0.06,0.26 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+## E at 330 
+  before close 0.10 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 0 
+  after  close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 232 
+  next   close 1.00 glyph 1.00 none items 0.00,0.00,0.00,0.00,0.00,0.00 scroll 232 
+  rest   close 1.00 glyph 1.00 none items 1.00,1.00,1.00,1.00,1.00,1.00 scroll 232 scroll 232/232 area-FAB bottom 0 close-FAB top 0 right 0 last to close 8
+
+===== W, in a second run =====
+chromium
+regular close-height scroll padding: all clear by 8 or more. large: items 3 and 5 are 32 under.
+no hook: all clear in both sizes. no hook, no padding: regular items 3, 4 and 6 are 4, 56 and 30 under; large items 3 to 6 are 44, 96, 10 and 70 under.
+firefox
+regular close-height scroll padding: all clear by 8 or more. large: items 3 and 5 are 32 under.
+no hook: regular item 3 is 4 under and item 5 only 2 clear; large items 4 and 6 are 18 under. no hook, no padding: regular items 3, 4 and 6 are 4, 64 and 30 under; large items 3 to 6 are 44, 104, 10 and 70 under.
+webkit
+regular close-height scroll padding: all clear by 8 or more. large: items 3 to 6 are 32 under.
+no hook: all clear in both sizes. no hook, no padding: regular items 3, 4 and 6 are 4, 56 and 30 under; large items 3 to 6 are 44, 96, 10 and 70 under.

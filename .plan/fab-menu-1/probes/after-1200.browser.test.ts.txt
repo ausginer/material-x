@@ -1,0 +1,238 @@
+import { it, onTestFinished, vi, expect } from 'vitest';
+import { commands, userEvent, server } from 'vitest/browser';
+import { nextFrame, clickCentre } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { hoverAway, deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+import {
+  CORNER,
+  isOpen,
+  markup,
+  partsOf,
+  render,
+  settle,
+  whenWaveEnds,
+  type FABMenuParts,
+} from './fab-menu.fixtures.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
+
+const say = (...x: unknown[]) => console.log('PROBE', server.browser, ...x);
+const read = (parts: FABMenuParts) => {
+  const layer = parts.fab.querySelector('.ripple')!;
+  return [
+    Number(getComputedStyle(layer, '::before').opacity).toFixed(3),
+    parts.fab.matches(':focus-visible') ? 'fv' : '-',
+    Number(getComputedStyle(parts.fab).getPropertyValue('--_level')).toFixed(2),
+    Math.round(parts.fab.getBoundingClientRect().width),
+  ].join('/');
+};
+async function record(
+  parts: FABMenuParts,
+  act: () => Promise<void>,
+  done: () => boolean,
+) {
+  const seen: string[] = [];
+  const stop = new AbortController();
+  const loop = (async () => {
+    while (!stop.signal.aborted) {
+      await nextFrame();
+      const r = read(parts);
+      if (seen.at(-1) !== r) seen.push(r);
+    }
+  })();
+  await act();
+  await vi.waitFor(() => {
+    expect(done()).toBe(true);
+  });
+  await new Promise((r) => {
+    setTimeout(r, 900);
+  });
+  stop.abort();
+  await loop;
+  return seen.join(' ');
+}
+for (const rest of [true, false]) {
+  it('keyboard, pointer rests ' + rest, async () => {
+    onTestFinished(hoverAway);
+    const parts = await render(markup(`size="large" style="${CORNER}"`));
+    const { right, top } = parts.fab.getBoundingClientRect();
+    if (rest) {
+      await commands.pointerMove(right - 20, top + 20, 1);
+    }
+    await settle(parts);
+    say('key rest', rest, 'before', read(parts));
+    say(
+      'key open',
+      rest,
+      await record(
+        parts,
+        async () => {
+          parts.menu.focus();
+          await userEvent.keyboard('{Enter}');
+        },
+        () => isOpen(parts),
+      ),
+    );
+    say(
+      'key close',
+      rest,
+      await record(
+        parts,
+        async () => {
+          await userEvent.keyboard('{Escape}');
+        },
+        () => !isOpen(parts),
+      ),
+    );
+  });
+}
+it('mouse', async () => {
+  onTestFinished(hoverAway);
+  const parts = await render(markup(`size="large" style="${CORNER}"`));
+  const { right, top } = parts.fab.getBoundingClientRect();
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await settle(parts);
+  await new Promise((r) => {
+    setTimeout(r, 400);
+  });
+  const press = async () => {
+    await commands.pointerPress(right - 20, top + 20);
+    await commands.pointerRelease();
+  };
+  say('mouse open', await record(parts, press, () => isOpen(parts)));
+  say('mouse close', await record(parts, press, () => !isOpen(parts)));
+  await press();
+  await vi.waitFor(() => {
+    expect(isOpen(parts)).toBe(true);
+  });
+  await settle(parts);
+  await whenWaveEnds(parts);
+  say(
+    'mouse open, Escape',
+    await record(
+      parts,
+      async () => {
+        await userEvent.keyboard('{Escape}');
+      },
+      () => !isOpen(parts),
+    ),
+  );
+});
+it('held press', async () => {
+  onTestFinished(hoverAway);
+  const parts = await render(markup(`size="large" style="${CORNER}"`));
+  const { right, top } = parts.fab.getBoundingClientRect();
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await settle(parts);
+  await new Promise((r) => {
+    setTimeout(r, 400);
+  });
+  const press = async () => {
+    await commands.pointerPress(right - 20, top + 20);
+    await new Promise((r) => {
+      setTimeout(r, 250);
+    });
+    await commands.pointerRelease();
+  };
+  say('held open', await record(parts, press, () => isOpen(parts)));
+  say('held close', await record(parts, press, () => !isOpen(parts)));
+});
+for (const mode of ['open', 'closed'] as const)
+  for (const fallback of [false, true]) {
+    it('forwarded ' + mode + fallback, async () => {
+      const items = ['a', 'b', 'c']
+        .map((x) => `<mx-fab-menu-item>${x}</mx-fab-menu-item>`)
+        .join('');
+      const { root, wrapper } = createWrapper(
+        `<mx-fab-menu aria-label="A" style="${CORNER}"><mx-icon slot="icon">add</mx-icon><slot>${fallback ? items : ''}</slot></mx-fab-menu>`,
+        fallback ? '' : items,
+        mode,
+      );
+      onTestFinished(() => {
+        wrapper.remove();
+      });
+      await nextFrame();
+      const menu = root.querySelector('mx-fab-menu')!;
+      const direct = partsOf(menu);
+      const its = [
+        ...(fallback ? root : wrapper).querySelectorAll<HTMLElement>(
+          'mx-fab-menu-item',
+        ),
+      ];
+      const parts = {
+        ...direct,
+        items: its,
+        buttons: its.map((i) => i.shadowRoot!.querySelector('button')!),
+      };
+      const label = mode + (fallback ? ' fallback' : ' passed on');
+      await clickCentre(parts.fab);
+      const at: string[] = [];
+      for (const time of [60, 120]) {
+        for (const a of parts.buttons.flatMap((b) => b.getAnimations())) {
+          a.pause();
+          a.currentTime = time;
+        }
+        at.push(
+          parts.buttons
+            .map((b) => Number(getComputedStyle(b).opacity).toFixed(2))
+            .join(','),
+        );
+      }
+      for (const b of parts.buttons)
+        for (const a of b.getAnimations()) a.finish();
+      await settle(parts);
+      const focused = () => {
+        let r: Document | ShadowRoot = document;
+        const i = parts.items.findIndex((x) => x.matches(':focus-within'));
+        return parts.fab.matches(':focus') ? 'fab' : i < 0 ? '-' : 'item' + i;
+      };
+      const order = [focused()];
+      for (let i = 0; i < 3; i++) {
+        await userEvent.keyboard(TAB);
+        order.push(focused());
+      }
+      const openThen = isOpen(parts);
+      let inListener = '';
+      parts.items[2]!.addEventListener(
+        'click',
+        () => {
+          inListener = focused();
+        },
+        { once: true },
+      );
+      await userEvent.keyboard('{Enter}');
+      await vi
+        .waitFor(() => {
+          expect(isOpen(parts)).toBe(false);
+        })
+        .catch(() => {});
+      say(
+        'forwarded',
+        label,
+        'opacity',
+        at.join(' | '),
+        'tab',
+        order.join('>'),
+        'open',
+        openThen,
+        'in listener',
+        inListener,
+        'after Enter open',
+        isOpen(parts),
+        focused(),
+      );
+      await clickCentre(parts.fab);
+      await settle(parts);
+      parts.items[1]!.addEventListener(
+        'click',
+        (e) => {
+          e.preventDefault();
+        },
+        { once: true },
+      );
+      if (isOpen(parts)) await clickCentre(parts.buttons[1]!);
+      await new Promise((r) => {
+        setTimeout(r, 100);
+      });
+      say('forwarded', label, 'cancelled click', isOpen(parts), focused());
+    });
+  }

@@ -1,0 +1,50 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import '../../src/divider/divider.ts';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
+import { CORNER, partsOf, settle, stopAt, isOpen } from './fab-menu.fixtures.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+const I = (n: string, a = '') => '<mx-fab-menu-item ' + a + '>' + n + '</mx-fab-menu-item>';
+const deepAt = (x: number, y: number) => { let e = document.elementFromPoint(x, y); const path: string[] = []; while (e) { path.push(e.localName + (e.id ? '#' + e.id : '')); const n: Element | null = e.shadowRoot?.elementFromPoint(x, y) ?? null; if (!n || n === e) break; e = n; } return path.join('>'); };
+/* P1: what is in the default slot, and whether a press reaches it. The page's button #under is below. */
+const CASES: Array<[string, string, string]> = [
+  ['item', I('One') + I('Two', 'id="t"'), '#t'],
+  ['page button', I('One') + '<button id="t" style="width:120px;height:48px">B</button>', '#t'],
+  ['mx-button', I('One') + '<mx-button id="t">B</mx-button>', '#t'],
+  ['item in a div', '<div id="t">' + I('One', 'id="i"') + '</div>', '#i'],
+  ['hidden by the page', I('One') + I('Two', 'id="t" style="pointer-events:none"'), '#t'],
+  ['divider', I('One') + '<mx-divider id="t" style="width:120px;height:40px;background:red"></mx-divider>' + I('Two'), '#t'],
+];
+for (const [name, html, sel] of CASES) it('P1 ' + name, async () => {
+  document.body.innerHTML = '<button id="under" style="position:fixed;inset:0;width:100%;height:100%">under</button><mx-fab-menu id="m" aria-label="A" style="' + CORNER + '"><mx-icon slot="icon">add</mx-icon>' + html + '</mx-fab-menu>';
+  await nextFrame(); const m = document.querySelector('mx-fab-menu')!; const p = partsOf(m); p.fab.click(); await wait(600); await settle(p);
+  const t = document.querySelector<HTMLElement>(sel)!; const box = (t.shadowRoot?.querySelector('button') ?? t).getBoundingClientRect(); const n = { t: 0, under: 0 };
+  t.addEventListener('click', () => n.t++); document.querySelector('#under')!.addEventListener('click', () => n.under++);
+  const at = [box.x + box.width / 2, box.y + box.height / 2] as const; const hit = deepAt(...at);
+  await commands.pointerMove(...at, 1); await commands.pointerPress(...at); await commands.pointerRelease(); await wait(100);
+  out('P1 ' + name, { box: [box.width, box.height].map(Math.round), hit, ...n, open: isOpen(p) }); await hoverAway();
+});
+/* P2: where a press goes at each point of the open part: items, the gap, beside an item, the bottom padding; then while closing. */
+for (const kind of ['own', 'passed on', 'fallback', 'fallback closed']) it('P2 ' + kind, async () => {
+  const items = I('A much longer label') + I('Two') + I('Three'); const light = kind === 'passed on';
+  const w = createWrapper('<mx-fab-menu aria-label="A" size="large" style="' + CORNER + '"><mx-icon slot="icon">add</mx-icon>' + (kind === 'own' ? items : '<slot>' + (light ? '' : items) + '</slot>') + '</mx-fab-menu>', light ? items : '', kind.endsWith('closed') ? 'closed' : 'open'); onTestFinished(() => { w.wrapper.remove(); });
+  await nextFrame(); const its = w.findAll('mx-fab-menu-item'); const p = partsOf(w.find('mx-fab-menu'), its); p.fab.click(); await wait(600); await settle(p);
+  const [a, b, c] = p.buttons.map((e) => e.getBoundingClientRect()); const f = p.fab.getBoundingClientRect();
+  const who = (x: number, y: number) => { for (const [i, e] of its.entries()) if (e.shadowRoot!.elementFromPoint(x, y) && p.buttons[i] === (e.shadowRoot!.elementFromPoint(x, y) as Element).closest('button')) { const r = p.buttons[i]!.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && document.elementFromPoint(x, y) !== document.body && document.elementFromPoint(x, y) !== document.documentElement) return 'item' + i; } const d = document.elementFromPoint(x, y)?.localName; return d ?? null; };
+  const pts = () => ({ item0: who(a!.x + 20, a!.y + 20), gap: who(a!.right - 20, a!.bottom + 2), beside: who(b!.left - 15, b!.y + 20), below: who(c!.right - 20, c!.bottom + 4), fab: who(f.x + 10, f.y + 28) });
+  const opened = pts(); const tab: string[] = [];
+  for (let i = 0; i < 4; i += 1) { await userEvent.keyboard(i ? TAB : '{Shift}'); const d = deepActiveElement(); tab.push(d === p.fab ? 'fab' : 'item' + p.buttons.indexOf(d as HTMLButtonElement)); }
+  p.fab.click(); stopAt(p, 60); await nextFrame(); const closing = pts(); const op = p.buttons.map((e) => Number(getComputedStyle(e).opacity).toFixed(2)); await settle(p);
+  p.fab.click(); const opening: string[][] = []; for (const t of [20, 60, 120, 200, 300]) { stopAt(p, t); opening.push(p.buttons.map((e) => Number(getComputedStyle(e).opacity).toFixed(2))); }
+  out('P2 ' + kind, { opened, tab, closing, closingOpacity: op, opening });
+});
+/* P3: seven items: the order of the opacities at 100ms, opening and closing. */
+it('P3', async () => { document.body.innerHTML = '<mx-fab-menu aria-label="A" style="' + CORNER + '">' + [1, 2, 3, 4, 5, 6, 7].map((n) => I('L' + n)).join('') + '</mx-fab-menu>'; await nextFrame(); const p = partsOf(document.querySelector('mx-fab-menu')!); const o = () => p.buttons.map((e) => Number(getComputedStyle(e).opacity).toFixed(2)); p.fab.click(); stopAt(p, 160); const a = o(); await wait(50); await settle(p); p.fab.click(); stopAt(p, 160); const b = o(); out('P3', { a, b }); });
+it('T1', async () => { document.body.innerHTML = '<mx-fab-menu aria-label="A" style="' + CORNER + '">' + I('One') + '<button id="t">B</button></mx-fab-menu>'; await nextFrame(); const p = partsOf(document.querySelector('mx-fab-menu')!); p.fab.click(); await wait(600); await settle(p); let n = 0; const t = document.querySelector<HTMLElement>('#t')!; t.addEventListener('click', () => { n += 1; }); const seen: string[] = []; for (let i = 0; i < 2; i += 1) { await userEvent.keyboard(TAB); const d = deepActiveElement()!; seen.push(d.id || d.localName); } await userEvent.keyboard('{Enter}'); await wait(50); out('T1', { seen, n, open: isOpen(p) }); });

@@ -1,0 +1,32 @@
+import { it, onTestFinished } from 'vitest';
+import { page, server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow } from './fab-menu.fixtures.ts';
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' ' + JSON.stringify(v));
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const mid = (e: Element) => { const r = e.getBoundingClientRect(); return [(r.left + r.right) / 2, (r.top + r.bottom) / 2] as const; };
+const hash = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(16); };
+const shot = async (e: Element) => hash(String(await page.screenshot({ element: e, save: false } as never)));
+it('S2 place scrolled out of a clipping box', async () => {
+  const p = await render('<div id="sc" style="position:fixed;right:40px;bottom:40px;width:300px;height:200px;overflow:auto"><div style="height:120px"></div>' + markup('') + '<div style="height:900px"></div></div>');
+  await open(p); await wait(500); const sc = document.querySelector('#sc')!;
+  const seen = () => p.buttons.map((b) => { const e = document.elementFromPoint(...mid(b)); return e?.closest('mx-fab-menu-item') ? 1 : 0; }).concat(document.elementFromPoint(...mid(p.fab))?.closest('mx-fab-menu') ? 1 : 0);
+  const a = seen(); sc.scrollTop = 400; await nextFrame(); await nextFrame(); await wait(60);
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:700px;top:0;width:560px;height:500px;pointer-events:none'; document.body.append(box); await nextFrame();
+  const drawn = await shot(box); p.layer.style.visibility = 'hidden'; p.fab.style.visibility = 'hidden'; p.items.forEach((i) => { i.style.visibility = 'hidden'; }); await nextFrame();
+  out('S2', { before: a, wholly: seen(), differsFromHidden: drawn !== await shot(box) }); box.remove();
+});
+for (const size of ['regular', 'large']) it('S5 button above ' + size, async () => {
+  for (let h = 200; h <= 320; h += 40) {
+    await setWindow(1280, h); onTestFinished(async () => await setWindow(1280, 720));
+    const p = await render(markup('size="' + size + '" style="' + CORNER + '"', SIX_LABELS)); await open(p);
+    const got = new Set<string>();
+    for (let s = 0; s < p.list.scrollHeight; s += 12) {
+      p.list.scrollTop = s; await nextFrame(); const [x, y] = mid(p.fab);
+      const behind = document.elementsFromPoint(x, y).some((e) => p.items.includes(e as HTMLElement)); if (!behind) continue;
+      const top = document.elementFromPoint(x, y)!; const inner = p.menu.shadowRoot!.elementFromPoint(x, y);
+      got.add([top.localName, 'root says ' + (inner?.localName ?? 'null'), 'row passes ' + String(p.menu.shadowRoot!.querySelector('mx-fab')!.contains(inner))].join(', '));
+    }
+    out('S5 ' + size + ' ' + h, [...got]);
+  }
+});

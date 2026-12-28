@@ -1,0 +1,233 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/snackbar/snackbar.ts';
+import type FABMenu from '../../src/fab-menu/fab-menu.ts';
+import { centreOf, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { deepActiveElement, frameAndTask, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, partsOf, render, settle, setWindow, SIX_LABELS, type FABMenuParts } from './fab-menu.fixtures.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const act = () => { const e = deepActiveElement() as HTMLElement | null; return e ? e.localName + '#' + e.id + '.' + e.className : null; };
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(r1); };
+const st = (p: FABMenuParts) => ({ open: isOpen(p), state: p.menu.matches(':state(open)'), layer: p.layer.matches(':popover-open'), exp: p.fab.getAttribute('aria-expanded'), w: r1(p.fab.getBoundingClientRect().width), items: p.buttons.some((b) => b.checkVisibility({ visibilityProperty: true })), act: act() });
+const DLG = '<dialog id="d"><button id="ok">OK</button></dialog>';
+
+for (const how of ['showModal', 'show'] as const) it('E1 a script opens a dialog by ' + how + ' while an item has focus, with no click', async () => {
+  const p = await render(markup() + DLG);
+  const d = document.querySelector('dialog')!;
+  await open(p);
+  await userEvent.keyboard(TAB);
+  const before = act();
+  d[how]();
+  await wait(700);
+  const during = st(p);
+  d.close();
+  await frameAndTask();
+  out('E1 ' + how, { before, during, after: st(p) });
+});
+it('E2 a dialog opened 400ms after an item click', async () => {
+  const p = await render(markup() + DLG);
+  const d = document.querySelector('dialog')!;
+  p.items[0]!.addEventListener('click', () => { setTimeout(() => { d.showModal(); }, 400); });
+  await open(p);
+  await userEvent.keyboard(TAB + '{Enter}');
+  await wait(900);
+  const during = st(p);
+  await userEvent.keyboard('{Escape}');
+  await frameAndTask();
+  out('E2', { during, after: st(p) });
+});
+it('E3 an mx-dialog opened by an item, by keyboard and press', async () => {
+  for (const way of ['key', 'press']) {
+    const p = await render(markup() + '<mx-dialog id="d"><span slot="headline">H</span><button id="ok">OK</button></mx-dialog>');
+    const d = document.querySelector('mx-dialog')!;
+    p.items[0]!.addEventListener('click', () => { d.showModal(); });
+    await open(p);
+    if (way === 'key') await userEvent.keyboard(TAB + '{Enter}'); else await clickCentre(p.buttons[0]!);
+    await wait(700);
+    const during = st(p);
+    await userEvent.keyboard('{Escape}');
+    await wait(700);
+    out('E3 ' + way, { during, after: st(p) });
+    await open(p); out('E3b ' + way, st(p));
+  }
+});
+it('E4 an item opens an mx-menu', async () => {
+  const p = await render(markup() + '<mx-menu id="m" aria-label="m"><mx-menu-item id="mi">a</mx-menu-item></mx-menu>');
+  const m = document.querySelector('mx-menu')!;
+  p.items[0]!.addEventListener('click', () => { m.showPopover(); });
+  await open(p);
+  await userEvent.keyboard(TAB + '{Enter}');
+  await wait(600);
+  const during = [m.matches(':popover-open'), st(p)];
+  await userEvent.keyboard('{Escape}');
+  await wait(100);
+  out('E4', { during, after: [m.matches(':popover-open'), st(p)] });
+});
+it('E5 Space and Enter during closing, double press, held Enter', async () => {
+  for (const key of ['{Enter}', ' ']) {
+    const p = await render();
+    await open(p);
+    await userEvent.keyboard('{Escape}');
+    await userEvent.keyboard(key);
+    await wait(700);
+    out('E5 ' + key, st(p));
+  }
+  const p = await render();
+  const [x, y] = centreOf(p.fab);
+  for (const n of [2, 3]) {
+    for (let i = 0; i < n; i += 1) { await commands.pointerPress(x, y); await commands.pointerRelease(); }
+    await wait(800);
+    out('E5 presses ' + n, st(p));
+    if (isOpen(p)) { await userEvent.keyboard('{Escape}'); await wait(700); }
+  }
+});
+it('E6 zoom: the place and the corner, large', async () => {
+  for (const z of [0.75, 1.5]) {
+    const p = await render('<div style="zoom: ' + z + '">' + markup('size="large" style="' + CORNER + '"') + '</div>');
+    const closed = box(p.fab);
+    await open(p);
+    out('E6 ' + z, { closed, open: box(p.fab), host: box(p.menu), last: box(p.buttons.at(-1)!) });
+  }
+});
+it('E7 size and color and dir change while open', async () => {
+  const p = await render();
+  await open(p);
+  p.menu.size = 'large'; p.menu.color = 'primary';
+  await settle(p); await wait(500);
+  const a = [box(p.menu), box(p.fab), box(p.buttons.at(-1)!), getComputedStyle(p.fab).backgroundColor];
+  p.fab.click(); await wait(800);
+  out('E7', { a, closed: [box(p.menu), box(p.fab), st(p)] });
+});
+it('E8 hidden host while open, closing', async () => {
+  const p = await render();
+  await open(p);
+  p.menu.hidden = true; await nextFrame();
+  const a = [st(p), p.popover.checkVisibility()];
+  p.menu.hidden = false; await nextFrame();
+  const b = st(p);
+  p.fab.click(); p.menu.hidden = true; await wait(700);
+  const c = st(p);
+  p.menu.hidden = false; await nextFrame();
+  await open(p);
+  out('E8', { a, b, c, again: st(p) });
+});
+it('E9 moveBefore while open and while closing', async () => {
+  for (const when of ['open', 'closing']) {
+    const p = await render('<div id="a">' + markup() + '</div><div id="b"></div>');
+    await open(p);
+    if (when === 'closing') p.fab.click();
+    const b = document.querySelector('#b')! as Element & { moveBefore?: (n: Node, c: Node | null) => void };
+    if (!b.moveBefore) { out('E9', 'none'); return; }
+    b.moveBefore(p.menu, null);
+    await wait(800);
+    const moved = st(p);
+    if (isOpen(p)) { p.fab.click(); await wait(800); }
+    const closed = st(p);
+    await open(p);
+    out('E9 ' + when, { moved, closed, again: st(p) });
+  }
+});
+it('E10 two FAB menus', async () => {
+  const p = await render(markup('style="position: fixed; right: 16px; bottom: 16px"') + markup('size="large" style="position: fixed; left: 500px; bottom: 16px"'));
+  const q = partsOf(document.querySelectorAll('mx-fab-menu')[1] as FABMenu);
+  await open(p);
+  await clickCentre(q.fab);
+  await wait(800);
+  out('E10', { p: [st(p), box(p.fab), box(p.menu)], q: [st(q), box(q.fab), box(q.menu)] });
+});
+it('E11 items and icon that a wrapper forwards', async () => {
+  document.body.innerHTML = '<div id="w"><i slot="icon">i</i>' + ['A', 'B', 'C'].map((l) => '<mx-fab-menu-item>' + l + '</mx-fab-menu-item>').join('') + '</div>';
+  const w = document.querySelector('#w')!;
+  const root = w.attachShadow({ mode: 'open' });
+  root.innerHTML = '<mx-fab-menu aria-label="x" style="' + CORNER + '"><slot name="icon" slot="icon"></slot><slot></slot></mx-fab-menu>';
+  await nextFrame();
+  const p = partsOf(root.querySelector('mx-fab-menu')!);
+  const bs = [...w.querySelectorAll('mx-fab-menu-item')].map((i) => i.shadowRoot!.querySelector('button')!);
+  await open(p);
+  const s1 = [st(p), bs.map(box), bs.map((b) => getComputedStyle(b).transitionDelay.split(',')[0]), box(p.fab)];
+  let act1: unknown; bs[1]!.addEventListener('click', () => { act1 = act(); });
+  await clickCentre(bs[1]!); await wait(700);
+  out('E11', { s1, act1, after: st(p) });
+});
+it('E12 no icon, an svg icon, a big icon', async () => {
+  for (const [n, icon] of [['none', ''], ['svg', '<svg slot="icon" width="24" height="24" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>'], ['big', '<mx-icon slot="icon" style="font-size: 48px">add</mx-icon>']] as const) {
+    const p = await render(markup('size="large" style="' + CORNER + '"').replace('<mx-icon slot="icon">add</mx-icon>', icon));
+    const closed = box(p.fab); await open(p);
+    out('E12 ' + n, { closed, open: box(p.fab), host: box(p.menu), glyph: box(p.glyph), svg: document.querySelector('body svg') ? getComputedStyle(document.querySelector('body svg')!).fill : null });
+  }
+});
+it('E13 real frames by a pointer that arrives, rests or leaves', async () => {
+  for (const size of ['large', 'regular'] as const) for (const order of ['rest', 'arrive', 'leave'] as const) for (const way of ['opening', 'closing'] as const) {
+    await hoverAway();
+    const p = await render(markup('size="' + size + '" tonal style="' + CORNER + '"'));
+    if (way === 'closing') { await open(p); await hoverAway(); }
+    const { right, top } = p.menu.getBoundingClientRect(); const at = [right - 20, top + 20] as const;
+    if (order !== 'arrive') { await commands.pointerMove(...at, 1); await wait(400); } else { await hoverAway(); await wait(400); }
+    const f: unknown[] = []; let on = true; const t0 = performance.now();
+    const loop = (async () => { while (on) { await nextFrame(); const c = getComputedStyle(p.fab); f.push([Math.round(performance.now() - t0), r1(p.fab.getBoundingClientRect().width), r1(parseFloat(c.borderTopLeftRadius)), r1(Number(c.getPropertyValue('--_level'))), r1(Math.max(Math.abs(p.fab.getBoundingClientRect().right - right), Math.abs(p.fab.getBoundingClientRect().top - top)))].join('/')); } })();
+    if (order === 'arrive') await commands.pointerMove(...at, 1);
+    await commands.pointerPress(...at); await commands.pointerRelease();
+    if (order === 'leave') await hoverAway();
+    await wait(700); on = false; await loop;
+    const g = (f as string[]).filter((v, i, a) => i === 0 || v.split('/').slice(1).join() !== a[i - 1]!.split('/').slice(1).join());
+    out(['E13', size, order, way].join(' '), g.join(' '));
+  }
+});
+it('E14 a Tab in a very short window, first item taller than the view', async () => {
+  await setWindow(320, 170);
+  const p = await render(markup('style="' + CORNER + '"', ['Verschiebe die Unterhaltung in den Ordner der abgeschlossenen Projekte und noch mehr', ...SIX_LABELS]));
+  await open(p);
+  const res: unknown[] = [];
+  for (const b of p.buttons) { await userEvent.keyboard(TAB); res.push(box(b)); }
+  out('E14', { res, fab: box(p.fab), list: box(p.list) });
+});
+it('E15 the wave at a screenshot after open()', async () => {
+  for (let i = 0; i < 3; i += 1) {
+    const p = await render(markup('style="' + CORNER + '"'));
+    const t0 = performance.now();
+    await open(p); await commands.pointerMove(0, 0, 1); await nextFrame();
+    const w = () => { const s = getComputedStyle(p.fab.querySelector('.ripple')!, '::after'); return [s.opacity, s.scale, s.width, p.fab.querySelector('.ripple')!.getAnimations({ subtree: true }).length].join('|'); };
+    const at = Math.round(performance.now() - t0); const now = w(); await wait(600);
+    out('E15', { at, now, later: w() });
+  }
+});
+it('E16 reduced motion: real closing ends, with focus in an item', async () => {
+  await setReducedMotion(true); onTestFinished(async () => await setReducedMotion(false));
+  const p = await render(markup('size="large" style="' + CORNER + '"'));
+  await open(p); await userEvent.keyboard(TAB); await userEvent.keyboard('{Escape}');
+  const t0 = performance.now(); while (p.layer.matches(':popover-open') && performance.now() - t0 < 3000) await nextFrame();
+  out('E16', { ms: Math.round(performance.now() - t0), s: st(p) });
+});
+it('E17 a dialog around it closes while an item has focus; a removed ancestor', async () => {
+  const p = await render('<dialog style="width:400px;height:500px">' + markup('size="large" style="position:absolute;right:8px;bottom:8px"') + '</dialog>');
+  const d = document.querySelector('dialog')!; d.showModal(); await open(p); await userEvent.keyboard(TAB);
+  d.close(); await wait(300);
+  const closed = st(p); d.show(); await wait(700);
+  const shown = st(p); await open(p);
+  out('E17', { closed, shown, again: st(p) });
+});
+it('E18 an item that is added while open, and the last item removed with focus', async () => {
+  const p = await render(); await open(p);
+  const n = document.createElement('mx-fab-menu-item'); n.textContent = 'New'; p.menu.append(n);
+  await wait(700);
+  const b = n.shadowRoot!.querySelector('button')!;
+  const added = [box(b), box(p.fab), getComputedStyle(b).opacity];
+  n.focus(); n.remove(); await frameAndTask();
+  const s = st(p); await userEvent.keyboard('{Escape}'); await wait(600);
+  out('E18', { added, s, after: st(p) });
+});
+it('E19 vertical writing mode of the page', async () => {
+  const p = await render('<div style="writing-mode: vertical-rl">' + markup('size="large" style="' + CORNER + '"') + '</div>');
+  const closed = box(p.fab); await open(p);
+  out('E19', { closed, open: box(p.fab), host: box(p.menu), items: p.buttons.map(box) });
+});
+it('E20 inline place beside an mx-fab', async () => {
+  await render('<p style="margin:0">text <mx-fab aria-label="a" size="regular"><mx-icon slot="icon">add</mx-icon></mx-fab> ' + markup('') + ' text</p>');
+  const m = document.querySelector('mx-fab-menu')!; const f = document.querySelector('p > mx-fab')!.shadowRoot!.querySelector('button')!;
+  out('E20', { fab: box(f), menu: box(m) });
+});
