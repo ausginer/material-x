@@ -13,7 +13,7 @@ import {
 } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame, nextPaint } from '../browser.ts';
-import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
+import { createFrameCase, FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   CLOSED,
@@ -181,6 +181,25 @@ describe('mx-dialog initial focus (D12)', () => {
       expect([document.activeElement, others]).toEqual([target, []]);
     },
   );
+
+  // The document sees the closed tree's host alone. One element is enough,
+  // because the sheets share `focusDialog`.
+  it('should focus a frame with autofocus in a closed shadow tree of the page', async () => {
+    const { content, target, others, loaded } = createFrameCase({
+      attributes: ['autofocus'],
+    });
+    const wrapper = document.createElement('div');
+    const root = wrapper.attachShadow({ mode: 'closed' });
+    const host = document.createElement('mx-dialog');
+    host.append(...content);
+    root.append(host);
+    document.body.append(wrapper);
+    await loaded;
+    host.showModal();
+    await nextFrame();
+
+    expect([root.activeElement, others]).toEqual([target, []]);
+  });
 });
 
 const CLOSINGS = [

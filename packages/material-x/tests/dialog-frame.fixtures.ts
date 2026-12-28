@@ -18,7 +18,8 @@ type FrameOptions = Readonly<{
   takesFocus?: boolean;
 }>;
 
-function createCase({
+/** A button and a frame to slot, and what an opening does with them. */
+export function createFrameCase({
   attributes = [],
   isFirst = false,
   takesFocus = true,
@@ -60,13 +61,13 @@ export const FRAME_CASES: ReadonlyArray<
 > = [
   [
     'a frame with autofocus, after a button',
-    () => createCase({ attributes: ['autofocus'] }),
+    () => createFrameCase({ attributes: ['autofocus'] }),
   ],
-  ['a frame before a button', () => createCase({ isFirst: true })],
+  ['a frame before a button', () => createFrameCase({ isFirst: true })],
   [
     // `sandbox` gives the frame an origin of its own.
     'a frame of another origin with autofocus, after a button',
-    () => createCase({ attributes: ['autofocus', 'sandbox'] }),
+    () => createFrameCase({ attributes: ['autofocus', 'sandbox'] }),
   ],
   [
     // Chromium's native opening focuses the button in `mx-dialog` and
@@ -74,6 +75,9 @@ export const FRAME_CASES: ReadonlyArray<
     // first, shows a frame that is wrongly taken for focused.
     'the button before a hidden frame with autofocus',
     () =>
-      createCase({ attributes: ['autofocus', 'hidden'], takesFocus: false }),
+      createFrameCase({
+        attributes: ['autofocus', 'hidden'],
+        takesFocus: false,
+      }),
   ],
 ];
