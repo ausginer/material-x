@@ -34,6 +34,27 @@ export const splitDefaultTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .build(),
 );
 
+/**
+ * The trailing part of a disabled outlined split button keeps its container, as
+ * the leading one does: Material gives both parts the colors of a button. An
+ * outlined icon button outside a split button has none. The declaration is from
+ * the split button's tree, so it beats the icon button's own.
+ */
+export const disabledOutlinedTokens: ReadonlySignal<TokenPackage> = computed(
+  () =>
+    t
+      .set({
+        'container.opacity':
+          'md.comp.button.outlined.disabled.container.opacity',
+      })
+      .renderDeclarations((path, declarations) => ({
+        path,
+        declarations,
+        selectors: ['.tail:state(outlined):state(disabled)'],
+      }))
+      .build(),
+);
+
 const sizeAllowedTokensSelector = createAllowedTokensSelector([
   'trailing-button.icon.size',
   'inner-corner.corner-size',
