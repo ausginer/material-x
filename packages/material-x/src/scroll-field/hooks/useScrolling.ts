@@ -248,14 +248,20 @@ export function useScrolling(
   };
   /**
    * Forgets the last step of the wheel if the page prevented it, which is known
-   * only after the event's other listeners. The browser goes on with what it did.
+   * only after the event's other listeners, and gives the field's own way back.
+   *
+   * Firefox scrolls by a prevented step too while the one before it glides. So a
+   * step that didn't interrupt the field's own way counts until the field has
+   * stood still, and then its scroll position tells.
    */
-  const dropPrevented = () => {
-    if (step?.event.defaultPrevented) {
+  const dropPrevented = (isStill = false) => {
+    if (
+      step?.event.defaultPrevented &&
+      (isStill || step.destination !== null)
+    ) {
       ({ turn, destination } = step);
+      step = undefined;
     }
-
-    step = undefined;
   };
 
   /** Scrolls to a place and chooses its row. */
@@ -263,6 +269,7 @@ export function useScrolling(
     destination = next;
     nearest = distanceTo(next);
     turn = undefined;
+    step = undefined;
     take(indexAt(next));
 
     // A listener can write another choice, which the field then shows.
@@ -324,7 +331,7 @@ export function useScrolling(
       return;
     }
 
-    dropPrevented();
+    dropPrevented(true);
 
     if (destination === null && !scroller.inert) {
       const next = aim(true);
@@ -535,6 +542,7 @@ export function useScrolling(
       dropPrevented();
       isTouched = true;
       turn = undefined;
+      step = undefined;
       clearTimeout(rest);
 
       if (destination !== null) {

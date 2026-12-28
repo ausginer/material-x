@@ -4,6 +4,7 @@ import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import { centreOf, nextFrame, setReducedMotion } from '../browser.ts';
 import {
   countChanges,
+  createBox,
   createField,
   createPlainScroller,
   getRange,
@@ -756,6 +757,22 @@ describe(
       },
     );
 
+    it.each([NOTCH, 3])(
+      'should change and fire nothing at an event of %d pixels that scrolls nothing',
+      async (deltaY) => {
+        const field = await createField({ value: '40' });
+        const log = recordEvents(field);
+
+        getScroller(field).dispatchEvent(new WheelEvent('wheel', { deltaY }));
+        await whenRested(field);
+
+        expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+          middle: '40',
+          log: [],
+        });
+      },
+    );
+
     it('should go as far as without a notch that the page prevents after another', async () => {
       const field = await createField({ value: '40' });
       let count = 0;
@@ -895,8 +912,8 @@ describe('The glide of a notch', () => {
    * event, the scroll positions and the `scrollend`. `goings` are the
    * positions that the field scrolls to by itself.
    */
-  async function createGlide() {
-    const field = await createField({ value: '40' });
+  async function createGlide(container?: Element) {
+    const field = await createField({ value: '40' }, container);
     const scroller = getScroller(field);
     const goings: Array<number | undefined> = [];
     const spy = vi.spyOn(scroller, 'scrollTo');
@@ -916,8 +933,18 @@ describe('The glide of a notch', () => {
     return {
       goings,
       spy,
-      notch: () => {
-        scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
+      notch: (isPrevented = false, deltaY = NOTCH) => {
+        if (isPrevented) {
+          scroller.addEventListener(
+            'wheel',
+            (event) => event.preventDefault(),
+            { once: true, passive: false },
+          );
+        }
+
+        scroller.dispatchEvent(
+          new WheelEvent('wheel', { deltaY, cancelable: true }),
+        );
       },
       /** Moves the scroll position by `way`, and waits for its event. */
       scroll: async (way: number) => {
@@ -959,6 +986,24 @@ describe('The glide of a notch', () => {
     });
   });
 
+  // Firefox multiplies the event's pixels by the zoom, and scrolls as far as
+  // without one.
+  it.runIf('currentCSSZoom' in Element.prototype)(
+    'should go on at once under a zoom that the event is multiplied by',
+    async () => {
+      const { goings, notch, scroll } = await createGlide(
+        createBox('zoom: 2;'),
+      );
+      notch(false, 2 * NOTCH);
+      await scroll(40);
+      await scroll(70);
+
+      await scroll(10);
+
+      expect(goings).toStrictEqual([43 * ROW]);
+    },
+  );
+
   it("should end the field's own way at the place of a notch that leaps during it", async () => {
     const { goings, spy, notch, scroll } = await createGlide();
     notch();
@@ -978,6 +1023,41 @@ describe('The glide of a notch', () => {
     });
 
     expect(goings).toStrictEqual([43 * ROW, reached]);
+  });
+
+  it('should go on at once after a notch that the browser glides although the page prevents it', async () => {
+    const { goings, notch, scroll } = await createGlide();
+    notch();
+    await scroll(60);
+    notch(true);
+    await scroll(100);
+    await scroll(76);
+    const before = [...goings];
+
+    await scroll(4);
+
+    expect({ before, goings }).toStrictEqual({
+      before: [],
+      goings: [45 * ROW],
+    });
+  });
+
+  it("should rest where it would without a notch that the page prevents after one that leaps during the field's own way", async () => {
+    const { goings, notch, scroll } = await createGlide();
+    notch();
+    await scroll(110);
+    await scroll(10);
+    notch();
+    await scroll(NOTCH);
+    const { length } = goings;
+
+    notch(true);
+    await vi.waitFor(() => expect(goings.length).toBeGreaterThan(length), {
+      timeout: 3 * REST_MS,
+    });
+
+    // 2.3 rows from 43, the number that the field was going to.
+    expect(goings.at(-1)).toBe(46 * ROW);
   });
 
   it('should not go on at once after two notches that the browser scrolls without a glide', async () => {

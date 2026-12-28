@@ -115,7 +115,7 @@ A list can have any number of values. Choose a `step` that keeps it short enough
 
 ### Width and height
 
-The width follows the longest number of the list, so it doesn't change with the value. Set `inline-size` for another width, and `block-size` for a higher field, which shows more numbers. The field is at least 120 px high.
+The width follows the longest number of the list, so it doesn't change with the value. Set `inline-size` for another width, and `block-size` for a higher field, which shows more numbers. A height that cuts the outermost numbers shows that the list goes on. The field is at least 120 px high.
 
 <Canvas of={Stories.PageSize} />
 
@@ -146,6 +146,7 @@ Use the live example below to inspect interaction states:
 - **The `value` attribute** is the initial value. The field follows it until the user or a script changes the number, and takes it again on a form reset.
 - **`value`, `min`, `max` and `step`** give the same result in any order.
 - **`input`** fires at each change of the number, and **`change`** once the movement has come to rest. Both are plain events: read `value` from the element.
+- **A field that is disabled during a movement** stays on its number and still fires `change` for it, so a page that locks its form at the first `input` gets both events.
 - **After a navigation** back that the browser doesn't serve from its back/forward cache, the field has back the number that the user or a script gave it, and fires no event. It isn't restored when the browser hands the field another element's saved state. Firefox does so when the elements are defined after the page is parsed, depending on the order in which they are defined. The field then follows its `value` attribute.
 
 ## Typing

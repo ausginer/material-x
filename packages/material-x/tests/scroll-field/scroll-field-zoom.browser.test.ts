@@ -89,9 +89,31 @@ describe('A field under a CSS zoom', () => {
     },
   );
 
-  it.each(ZOOMS)(
-    'should keep the number of a key whose rest ends before the browser tells of a zoom of %d',
-    async (zoom) => {
+  it.each(
+    ZOOMS.flatMap((zoom) => [
+      {
+        zoom,
+        movement: 'a key',
+        move: async (field: ScrollField) => {
+          field.focus();
+          await userEvent.keyboard('{ArrowDown}');
+        },
+      },
+      {
+        zoom,
+        movement: 'a scroll between two numbers',
+        move: async (field: ScrollField) => {
+          await nextFrame();
+          getScroller(field).scrollTo({
+            top: 41.3 * ROW,
+            behavior: 'instant',
+          });
+        },
+      },
+    ]),
+  )(
+    'should keep the number of $movement whose rest ends before the browser tells of a zoom of $zoom',
+    async ({ zoom, move }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
       onTestFinished(() => {
         vi.useRealTimers();
@@ -99,8 +121,7 @@ describe('A field under a CSS zoom', () => {
       const box = createBox('');
       const field = await createField({ value: '40' }, box);
       const log = recordEvents(field);
-      field.focus();
-      await userEvent.keyboard('{ArrowDown}');
+      await move(field);
       await whenStill(getScroller(field));
 
       box.style.setProperty('zoom', String(zoom));
