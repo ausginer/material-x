@@ -1,0 +1,30 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import { nextFrame } from './browser.ts';
+const chip = (t: string, s = '') => '<mx-input-chip removelabel="Remove" ' + s + '>' + t + '</mx-input-chip>';
+const at = () => (document.activeElement === document.body ? 'body' : document.activeElement!.textContent!.trim());
+// Three chips, A, X and C, each through a slot of the wrapper. X can't take focus. The page removes the focused one at its remove event.
+it('chips', { timeout: 100000 }, async () => {
+  const o: string[] = [];
+  for (const how of ['own hidden', 'own disabled', 'own display none', 'slot hidden', 'slot display none', 'nothing']) for (const mode of ['open', 'closed'] as const) for (const pos of ['the next', 'the one before the last']) {
+    document.body.innerHTML = '';
+    const w = document.createElement('div');
+    const own = how === 'own hidden' ? 'hidden' : how === 'own disabled' ? 'disabled' : how === 'own display none' ? 'style="display: none"' : '';
+    w.innerHTML = chip('A', 'slot="a"') + chip('X', 'slot="x" ' + own) + chip('C', 'slot="c"');
+    const r = w.attachShadow({ mode });
+    r.innerHTML = '<mx-chip-set aria-label="N"><slot name="a"></slot><slot name="x"' + (how === 'slot hidden' ? ' hidden' : how === 'slot display none' ? ' style="display: none"' : '') + '></slot><slot name="c"></slot></mx-chip-set>';
+    document.body.append(w);
+    await nextFrame();
+    const removed = w.children[pos === 'the next' ? 0 : 2] as HTMLElement;
+    w.addEventListener('remove', (e) => (e.target as Element).remove());
+    let focusins = 0;
+    removed.focus();
+    w.addEventListener('focusin', () => { focusins += 1; });
+    await userEvent.keyboard('{Delete}');
+    await nextFrame(); await nextFrame();
+    o.push([how, mode, 'removed ' + removed.textContent, 'X is ' + pos].join(', ') + ': focus ' + at() + ', focusin ' + focusins + ', chips left ' + w.children.length);
+  }
+  await commands.writeFile('zz-out/chips-' + server.browser + '.txt', o.join('\n') + '\n');
+});

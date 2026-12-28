@@ -1,0 +1,25 @@
+import { expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+const out: string[] = [];
+it('hid', async () => {
+  for (const mode of ['open', 'closed'] as const) for (const how of ['hidden', 'style="display:none"', '']) {
+    document.body.innerHTML = '<button id="before">b</button>';
+    const w = document.createElement('div'); document.body.append(w);
+    document.body.insertAdjacentHTML('beforeend', '<button id="after">a</button>');
+    const root = w.attachShadow({ mode });
+    root.innerHTML = '<mx-docked-toolbar aria-label="T"><slot name="extra" ' + how + '></slot><slot></slot></mx-docked-toolbar>';
+    w.innerHTML = '<mx-button slot="extra" id="x">X</mx-button><mx-button id="a">A</mx-button><mx-button id="b">B</mx-button>';
+    await nextFrame(); await nextFrame();
+    const stops = [...w.children].map((e) => e.id + ':' + e.shadowRoot!.querySelector('.host')!.getAttribute('tabindex'));
+    (document.querySelector('#before') as HTMLElement).focus();
+    await userEvent.keyboard('{Tab}'); const first = document.activeElement?.id || document.activeElement?.localName;
+    out.push(mode + ' [' + how + ']: tabindex ' + stops.join(' ') + ', Tab goes to ' + first);
+  }
+  await commands.writeFile('zz-out/hid-NAME.txt', out.join('\n') + '\n');
+  expect(out.length).toBe(6);
+});

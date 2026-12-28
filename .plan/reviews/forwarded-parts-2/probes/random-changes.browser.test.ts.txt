@@ -1,0 +1,157 @@
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/badge/badge.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list.ts';
+import '../src/list/sortable-list.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+
+const out: string[] = [];
+const STATES = ['selected','checked','disabled','group-first','group-last','large','small','layout-horizontal','active','lead-large','open','first','last','before-selected'];
+let seed = 1;
+const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+
+type Kind = { name: string; render: (c: string) => string; slots: string; make: (i: number) => string };
+const S1 = '<slot></slot>';
+const KINDS: Kind[] = [
+  { name: 'select', render: (c) => '<mx-select aria-label="N" value="3">' + c + '</mx-select>', slots: S1, make: (i) => '<mx-option value="' + i + '">O' + i + '</mx-option>' },
+  { name: 'tabs', render: (c) => '<mx-tabs aria-label="N">' + c + '</mx-tabs>', slots: S1 + '<slot name="panel" slot="panel"></slot>', make: (i) => (i % 3 === 0 ? '<mx-tab-panel slot="panel">P' + i + '</mx-tab-panel>' : '<mx-tab' + (i % 4 === 0 ? ' selected' : '') + '>T' + i + '</mx-tab>') },
+  { name: 'link-tabs', render: (c) => '<mx-link-tabs aria-label="N">' + c + '</mx-link-tabs>', slots: S1, make: (i) => '<mx-link-tab href="#' + i + '">T' + i + '</mx-link-tab>' },
+  { name: 'chip-set', render: (c) => '<mx-chip-set aria-label="N">' + c + '</mx-chip-set>', slots: S1, make: (i) => '<mx-filter-chip>C' + i + '</mx-filter-chip>' },
+  { name: 'toolbar', render: (c) => '<mx-docked-toolbar aria-label="N">' + c + '</mx-docked-toolbar>', slots: S1, make: (i) => (i % 5 === 0 ? '<b>x' + i + '</b>' : '<mx-button>B' + i + '</mx-button>') },
+  { name: 'connected', render: (c) => '<mx-connected-button-group aria-label="N" size="large" value="3">' + c + '</mx-connected-button-group>', slots: S1, make: (i) => '<mx-switch-button value="' + i + '">B' + i + '</mx-switch-button>' },
+  { name: 'group', render: (c) => '<mx-button-group size="large" disabled>' + c + '</mx-button-group>', slots: S1, make: (i) => '<mx-button>B' + i + '</mx-button>' },
+  { name: 'nav', render: (c) => '<mx-navigation-bar layout="horizontal">' + c + '</mx-navigation-bar>', slots: S1, make: (i) => '<mx-navigation-item href="#' + i + '">B' + i + '</mx-navigation-item>' },
+  { name: 'sortable', render: (c) => '<mx-sortable-list>' + c + '</mx-sortable-list>', slots: S1, make: (i) => (i % 2 ? '<mx-list-item>B' + i + (i % 3 ? '<span slot="lead" data-handle></span>' : '') + '</mx-list-item>' : '<mx-list-button-item>B' + i + '</mx-list-button-item>') },
+  { name: 'search', render: (c) => '<mx-search-view aria-label="N"><mx-list>' + c + '</mx-list></mx-search-view>', slots: S1, make: (i) => '<mx-list-button-item>B' + i + '</mx-list-button-item>' },
+];
+const MODES = ['open', 'closed', 'two', 'two-closed', 'before'] as const;
+
+async function build(kind: Kind, mode: (typeof MODES)[number]) {
+  const page = document.createElement('div');
+  document.body.append(page);
+  if (mode === 'before') {
+    const t = document.createElement('div');
+    t.innerHTML = kind.render(kind.slots);
+    document.body.append(t);
+    await nextFrame();
+    const root = page.attachShadow({ mode: 'open' });
+    root.append(...t.childNodes);
+    t.remove();
+    return { light: page, component: root.firstElementChild as HTMLElement };
+  }
+  const root = page.attachShadow({ mode: mode === 'closed' || mode === 'two-closed' ? 'closed' : 'open' });
+  if (mode === 'open' || mode === 'closed') {
+    root.innerHTML = kind.render(kind.slots);
+    return { light: page, component: root.firstElementChild as HTMLElement };
+  }
+  const inner = document.createElement('div');
+  const innerRoot = inner.attachShadow({ mode: mode === 'two' ? 'open' : 'closed' });
+  innerRoot.innerHTML = kind.render(kind.slots);
+  inner.innerHTML = kind.slots;
+  root.append(inner);
+  return { light: page, component: innerRoot.firstElementChild as HTMLElement };
+}
+
+function snap(light: HTMLElement, component: HTMLElement): string {
+  const kids = [...light.children].map((e) => {
+    const s = STATES.filter((x) => { try { return e.matches(':state(' + x + ')'); } catch { return false; } });
+    const host = e.shadowRoot?.querySelector('.host');
+    const handle = e.querySelector('[data-handle]');
+    return [e.textContent, s.join('.'), host?.getAttribute('tabindex'), e.getAttribute('tabindex'), host?.getAttribute('aria-description'), e.getAttribute('aria-description'), handle?.getAttributeNames().join('.'), e.localName === 'mx-tab-panel' ? e.checkVisibility() : ''].join('|');
+  });
+  const input = component.localName === 'mx-select' ? component.shadowRoot!.querySelector('.input')!.textContent : '';
+  return kids.join(' ; ') + ' # ' + input;
+}
+
+it('fuzz', { timeout: 550000 }, async () => {
+  let steps = 0;
+  let bad = 0;
+  for (const kind of KINDS) {
+    for (const mode of MODES) {
+      let kindBad = 0;
+      let kindSteps = 0;
+      for (let run = 0; run < 6; run += 1) {
+        seed = 1000 * run + 17 + kind.name.length * 31 + mode.length;
+        document.body.innerHTML = '';
+        const a = await build(kind, mode);
+        const page = document.createElement('div');
+        page.innerHTML = kind.render('');
+        document.body.append(page);
+        const component = page.firstElementChild as HTMLElement;
+        const b = { light: kind.name === 'search' ? (component.firstElementChild as HTMLElement) : component, component };
+        await nextFrame();
+        let next = 1;
+        const trace: string[] = [];
+        for (let step = 0; step < 14; step += 1) {
+          const batch = 1 + rnd(3);
+          for (let k = 0; k < batch; k += 1) {
+            const n = b.light.children.length;
+            const op = n === 0 ? 0 : rnd(9);
+            const i = n ? rnd(n) : 0;
+            const j = n ? rnd(n) : 0;
+            const id = next;
+            if (op <= 2) next += 1;
+            trace.push(op + ':' + i + ':' + j);
+            for (const side of [a, b]) {
+              const c = side.light.children;
+              const make = () => { const t = document.createElement('template'); t.innerHTML = kind.make(id); return document.importNode(t.content, true); };
+              if (op === 0) side.light.append(make());
+              else if (op === 1) c[i]!.before(make());
+              else if (op === 2) side.light.insertAdjacentHTML('beforeend', kind.make(id));
+              else if (op === 3) c[i]!.remove();
+              else if (op === 4) c[i]!.before(c[j]!);
+              else if (op === 5) side.light.append(c[i]!);
+              else if (op === 6) c[i]!.toggleAttribute('hidden');
+              else if (op === 7) c[i]!.toggleAttribute('disabled');
+              else if (op === 8) side.light.replaceChildren(...[...c].reverse());
+            }
+            // The synchronous state, too.
+          }
+          await nextFrame();
+          if (rnd(3) === 0 && b.light.children.length && kind.name !== 'search') {
+            const i = rnd(b.light.children.length);
+            const key = ['ArrowRight', 'ArrowLeft', 'End', 'ArrowDown'][rnd(4)]!;
+            const foc: unknown[] = [];
+            for (const side of [a, b]) {
+              const el = side.light.children[i] as HTMLElement;
+              el.focus();
+              if (kind.name !== 'sortable' && kind.name !== 'select') el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true }));
+              foc.push([...side.light.children].findIndex((e) => e.matches(':focus-within')));
+              (document.activeElement as HTMLElement | null)?.blur();
+              await nextFrame();
+            }
+            kindSteps += 1;
+            if (foc[0] !== foc[1]) { kindBad += 1; if (kindBad < 4) out.push('  FOCUS ' + kind.name + ' ' + mode + ' run ' + run + ' step ' + step + ' ' + key + ' ' + foc.join(' vs ')); }
+          }
+          kindSteps += 1;
+          const [x, y] = [snap(a.light, a.component), snap(b.light, b.component)];
+          if (x !== y) { kindBad += 1; if (kindBad < 4) out.push('  DIFF ' + kind.name + ' ' + mode + ' run ' + run + ' step ' + step + ' ' + trace.slice(-4).join(',') + '\n    wrapped ' + x + '\n    direct  ' + y); }
+        }
+      }
+      out.push(kind.name + ' ' + mode + ': ' + kindSteps + ' readings, ' + kindBad + ' differ');
+      steps += kindSteps; bad += kindBad;
+    }
+  }
+  out.push('ALL ' + steps + ' readings, ' + bad + ' differ');
+  await commands.writeFile('zz-out/fuzz-NAME.txt', out.join('\n') + '\n');
+  expect(steps).toBeGreaterThan(0);
+});

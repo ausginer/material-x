@@ -5,6 +5,7 @@ import {
 } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import { ControlledElement } from '@ydinjs/core/element.js';
 import { groupContext } from '../button/hooks/useGroupMember.ts';
+import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 
@@ -28,6 +29,8 @@ export class ToolbarCore extends ControlledElement {
 
     const root = useCore(this, [template], { role: 'toolbar' }, styles);
 
+    const slot = root.querySelector<HTMLSlotElement>('slot:not([name])')!;
+
     const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
       this,
       () => buttons.get(),
@@ -39,11 +42,11 @@ export class ToolbarCore extends ControlledElement {
       },
     );
 
-    const buttons = useChildren(
-      this,
-      root.querySelector<HTMLSlotElement>('slot:not([name])')!,
-      groupContext,
-      { update: updateTabStop, change: updateTabStop },
-    );
+    const buttons = useChildren(this, slot, groupContext, {
+      update: updateTabStop,
+      change: updateTabStop,
+    });
+
+    followForwardedSlots(slot, updateTabStop);
   }
 }

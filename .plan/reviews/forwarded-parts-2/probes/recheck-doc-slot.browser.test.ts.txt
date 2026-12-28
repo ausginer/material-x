@@ -1,0 +1,9 @@
+
+import { expect, it } from 'vitest';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+it.each(['', '<b>x</b>', 'text'])('a slot of the document as the text: %s', async (c) => {
+  document.body.innerHTML = '<mx-tooltip><button>B</button><slot slot="supporting-text">' + c + '</slot></mx-tooltip>';
+  await nextFrame();
+  expect(document.querySelector('button')!.ariaDescribedByElements).toEqual([document.querySelector('slot')]);
+});

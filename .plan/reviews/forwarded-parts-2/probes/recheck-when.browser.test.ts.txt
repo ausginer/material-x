@@ -1,0 +1,35 @@
+
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/search/search-view.ts';
+import { nextFrame } from './browser.ts';
+const I = '<mx-list-button-item>A</mx-list-button-item>';
+const V = (c: string) => '<mx-search-view aria-label="S"><mx-list>' + c + '</mx-list></mx-search-view>';
+it('when', { timeout: 60000 }, async () => {
+  const o: string[] = [];
+  for (const kind of ['own item', 'slot']) for (const place of ['built in the document', 'inserted built']) for (const drawn of [false, true]) for (const frames of [0, 1, 2, 3]) {
+    const res: string[] = [];
+    for (let k = 0; k < 3; k += 1) {
+      document.body.innerHTML = '';
+      const w = document.createElement('div');
+      if (place === 'built in the document') document.body.append(w);
+      let view: any, t: HTMLElement;
+      if (kind === 'slot') { w.innerHTML = I; const r = w.attachShadow({ mode: 'open' }); r.innerHTML = V('<slot></slot>'); view = r.firstElementChild; t = r.querySelector('slot')!; }
+      else { w.innerHTML = V(I); view = w.firstElementChild; t = w.querySelector('mx-list-button-item')!; }
+      if (!drawn) t.hidden = true;
+      if (place !== 'built in the document') document.body.append(w);
+      await nextFrame();
+      if (drawn) { view.showModal(); await nextFrame(); t.hidden = true; await nextFrame(); view.close(); await nextFrame(); }
+      t.hidden = false;
+      for (let f = 0; f < frames; f += 1) await nextFrame();
+      view.showModal(); await nextFrame(); await nextFrame();
+      const item = w.querySelector('mx-list-button-item')!;
+      res.push(String(item.getAttribute('tabindex') ?? item.shadowRoot!.querySelector('.host')!.getAttribute('tabindex')));
+      view.close();
+    }
+    o.push([kind, place, drawn ? 'hidden while the view is open' : 'hidden from the start', frames + ' frames before the opening'].join(', ') + ': tabindex ' + res.join(' '));
+  }
+  await commands.writeFile('zz-out/when-' + server.browser + '.txt', o.join('\n') + '\n');
+});
