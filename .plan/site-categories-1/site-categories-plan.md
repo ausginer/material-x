@@ -41,11 +41,11 @@ One pull request has all of it, because the site's check fails while the titles 
 
 | Row | Property |
 | --- | --- |
-| CG1 | `RD-258` 1 and 2: `/components/` has the six sections in order, with 9, 5, 7, 5, 8 and 2 components, each once, by title, and the count of the available ones in each heading. The filter shows the sections that hold a tile of the chosen status |
+| CG1 | `RD-258` 1 and 2: `/components/` has the six sections in order, with 9, 5, 7, 5, 8 and 2 components _(8, 5, 7, 4, 8 and 2 since [`RD-272`](../decisions/RD-272.md), dated 2026-12-28)_, each once, by title, and the count of the available ones in each heading. The filter shows the sections that hold a tile of the chosen status |
 | CG2 | 2: on every component page, the tree has the categories in order, with the components that have a page by title, and the current one's open. The category's breadcrumb leads to a heading that `/components/` has. The stamp is the category. Previous and next follow the order through all the categories, with _All components_ at both ends |
 | CG3 | 2: the map has the six rows in order, each with a glyph for each of its components, by title, on `/roadmap/` and on Home |
 | CG4 | 2: the page of each component under `/spec/` has its category's stamp, and Scroll fields has none. The rows on the tree of `/spec/`, `manifest.json` and `llms.txt` pass unchanged |
-| CG5 | 4: the build fails as the property says, for an element that isn't the component's first, for a story file that is named after no element, for a component without a page, and for a component without a category. It also fails, naming the file, for a story file in a component's directory whose title it can't read: one without a title, and one whose title is a variable |
+| CG5 | 4: the build fails as the property says, for an element that isn't the component's first, for a story file that is named after no element, for a component without a page _(dropped by [`RD-272`](../decisions/RD-272.md)'s plan on 2026-12-28: no component can be one)_, and for a component without a category. It also fails, naming the file, for a story file in a component's directory whose title it can't read: one without a title, and one whose title is a variable |
 | CG6 | 5: the docs gate passes on the built docs, and fails on a `LinkTo` to a title that doesn't exist and on one without a `story` |
 
 They replace what today's rows read of the copy's groups, in `components.node.test.ts` (the sections, the tree, the previous and next), `roadmap.node.test.ts` (the map) and `spec-page.node.test.ts` (the stamps). The stamp's row reads `navigation-rail`, whose group has the same name in both sets, so it can't tell them apart. App bars can: the copy has them in _All other components_.
@@ -56,7 +56,7 @@ They replace what today's rows read of the copy's groups, in `components.node.te
 - **CG2:** the previous and next in the copy's order; the breadcrumb's address made from another name than the heading's.
 - **CG3:** the map's rows from the copy's headings.
 - **CG4:** the stamp from the copy's headings.
-- **CG5:** the check on the first element alone, with `mx-select`'s stories moved to Text input; the check on the components with a page alone, with Navigation drawer moved to Containment; the files found by the elements' names, with the title of `interactive-card.stories.tsx` in Actions; a file whose title can't be read taken as one in Actions, and the same file left out.
+- **CG5:** the check on the first element alone, with `mx-select`'s stories moved to Text input; the check on the components with a page alone, with Navigation drawer moved to Containment _(dropped with its case, dated 2026-12-28)_; the files found by the elements' names, with the title of `interactive-card.stories.tsx` in Actions; a file whose title can't be read taken as one in Actions, and the same file left out.
 - **CG6:** the gate without the new case.
 
 **By hand, in the report:** Storybook's index as `storybook index` prints it, against property 3's table; the sidebar of a built Storybook; and `/components/`, `/roadmap/`, Home and one component page, at 1280px and 400px. The feature proof reads the index again. No row holds property 3's titles, because property 4's check and the rule in `CONTRIBUTING.md` cover what a later unit can get wrong.

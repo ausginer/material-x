@@ -94,12 +94,6 @@
     "icon": "add_circle"
   },
   {
-    "issue": 111,
-    "title": "@ydinjs/signals",
-    "summary": "A signals package with declared dependencies, in place of the event emitter in core.",
-    "icon": "sensors"
-  },
-  {
     "issue": 150,
     "title": "Tests with screen readers",
     "summary": "Each component tested with the screen readers that people use.",

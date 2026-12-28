@@ -14,7 +14,7 @@
  * of the packages' files, and with a released material-x, from a spec copy
  * without the page that Home shows and with a component on Home that isn't
  * available, each of which the build refuses (`repo:RD-173`), and with
- * components in another category than their stories, which the build refuses
+ * a component in another category than its stories, which the build refuses
  * too (`repo:RD-258`).
  *
  * The run reads the GitHub star count once, before its first build, and each
@@ -79,7 +79,7 @@ declare module 'vitest' {
      */
     tilesFailOutput: string | null;
     /**
-     * The output of the build with components in another category than their
+     * The output of the build with a component in another category than its
      * stories, or `null` if that build passed.
      */
     categoriesFailOutput: string | null;
@@ -160,13 +160,14 @@ const OFF = { MX_SNAPSHOT: 'off' };
  * What a build from a fixture copy of the spec takes with it. Such a copy holds
  * none of the roadmap's pages and none of the available components, so the build
  * has no roadmap entries, no content entries and no tiles on Home, and the
- * copy's one component has its own icon and its own category.
+ * copy's one component has its own icon, its own category and no elements.
  */
 const FIXTURE_COPY = {
   SITE_ROADMAP: `${FIXTURE}/roadmap-empty`,
   SITE_COMPONENT_CONTENT: `${FIXTURE}/content-none`,
   SITE_COMPONENT_ICONS: `${FIXTURE}/spec-copy-icons.ts`,
   SITE_COMPONENT_CATEGORIES: `${FIXTURE}/spec-copy-categories.ts`,
+  SITE_COMPONENT_ELEMENTS: `${FIXTURE}/spec-copy-elements.ts`,
   SITE_HOME_COMPONENTS: `${FIXTURE}/home-components-none.ts`,
 };
 

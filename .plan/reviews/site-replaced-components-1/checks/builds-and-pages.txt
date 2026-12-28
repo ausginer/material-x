@@ -1,0 +1,30 @@
+Readings of 2026-12-28 at 4515be749.
+
+# astro build, one change at a time, restored after each
+The fixture copy with SITE_COMPONENT_ELEMENTS: exit 0
+The fixture copy without it: exit 1
+  components/button-groups isn't a component whose page the spec copy holds: remove it from packages/site/src/components/elements.ts
+The site, no change: exit 0
+The site, a line for the drawer in elements.ts: exit 1
+  components/navigation-drawer isn't a component whose page the spec copy holds: remove it from packages/site/src/components/elements.ts
+The site, a line for the drawer in categories.ts: exit 1
+  components/navigation-drawer isn't a component whose page the spec copy holds: remove it from packages/site/src/components/categories.ts
+The site, a line for the drawer in icons.ts: exit 1
+  components/navigation-drawer isn't a component whose page the spec copy holds: remove it from packages/site/src/components/icons.ts
+The site, "navigation drawer" out of the rail's text: exit 1
+  components/navigation-rail replaces Navigation drawer, which its content entry's replaces doesn't name: change packages/site/src/components/content/navigation-rail.ts
+The site, a text in the Cards entry: exit 1
+  components/cards's content entry has a replaces, and the spec copy leaves out no component for it: remove it from packages/site/src/components/content/cards.ts
+
+# The two pages in Chromium, at 360px and 1440px, light and dark
+No page scrolls sideways. The text has the summary's font (16px/24px) and color in each case.
+navigation-rail: 312 x 192px at 360px, 647 x 96px at 1440px
+button-groups: 312 x 144px at 360px, 647 x 72px at 1440px
+The meta description of each page is its summary alone.
+
+# The built files outside /spec/ and Pagefind's index
+The two names are in components/navigation-rail/index.html and components/button-groups/index.html, once each. No text counts 36.
+
+# Pagefind's results, in order (Chromium)
+navigation drawer: /components/navigation-rail/ is 4th of 10, after the glossary, the copy's Components page and States
+segmented buttons: /components/button-groups/ is 6th, after five pages of /spec/
