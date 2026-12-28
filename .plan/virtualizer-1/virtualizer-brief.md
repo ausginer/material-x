@@ -77,7 +77,7 @@ A table that scrolls on both axes has rows and columns that are virtualized at t
 4. **A scroll sideways doesn't move the rows.** This is the hard one. The height of a row is that of its highest cell, and that cell may not be in the DOM. `react-window`'s own table, `Grid`, avoids the question: the sizes of its cells must be known before they are drawn. Known and given heights are owed. Whether a table can have measured ones is a question for the design (probe 6).
 5. **Each cell can say its place** (`aria-rowindex`, `aria-colindex`), and the table its size (`aria-rowcount`, `aria-colcount`).
 
-**Proposed by the architect, and not asked yet:** a cell that spans several rows or columns isn't in the first version.
+**A cell that spans several rows or columns isn't in the first version.** The architect proposed it and the owner agreed, on 2026-12-28.
 
 ## What the tree adapter must do
 
@@ -140,6 +140,8 @@ A [prototype](../../.agents/docs/agent-workflow.md#architecture-prototypes), whi
 7. **A file dragged into a folder** that is reached only by scrolling. It shows that property 6 is enough for `yvirt`, and builds nothing for `@ydinjs/drag`. Vaadin's list has a warning for native dragging: with a very high container, Chromium crashes and Safari becomes slow while it makes the drag image, so the list hides its rows then.
 
 ## Next
+
+The owner starts this work with a task of its own. Until then no probe is run and nothing is built. Then, in this order:
 
 1. The architect runs probes 1, 2 and 6, probe 1 on the owner's iPhone too, and then writes the design of the virtualizer alone, for lists and tables.
 2. An implementer builds pages 1 to 4 of the prototype, the lists before the table, and the owner tries them.
