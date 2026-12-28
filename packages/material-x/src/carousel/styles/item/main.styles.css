@@ -84,8 +84,8 @@
 
 /*
  * It draws its three shadows in one list, because its `overflow` clips its
- * pseudo-elements' shadows. It is a size container, by which the label fades
- * and a page's `@container` rules follow the item's width.
+ * pseudo-elements' shadows. It is a size container, by which a page's
+ * `@container` rules follow the item's width.
  */
 .host {
   all: unset;
@@ -129,6 +129,20 @@
   }
 }
 
+/*
+ * The container that the label measures the item's width by, to fade. Its
+ * height is known, because WebKit applies a CSS `zoom` twice to a container
+ * unit (#1236): the measured height has the same error as the measured width,
+ * and their ratio has none. Layout rounds the measured height, so a large one
+ * keeps the ratio exact. `.host` clips it, and it isn't positioned, so the
+ * label takes its place from `.host`.
+ */
+.ruler {
+  --_measured-height: 1000px;
+  block-size: var(--_measured-height);
+  container-type: size;
+}
+
 .label {
   position: absolute;
   inset-block-end: 0;
@@ -136,7 +150,7 @@
   display: block;
   padding: 16px;
   opacity: progress(
-    100cqi,
+    100cqi * tan(atan2(var(--_measured-height), 100cqb)),
     var(--_label-hidden-width, 0px),
     var(--_label-shown-width, 1px)
   );
@@ -190,5 +204,6 @@
     --_content-width: initial;
     --_label-hidden-width: initial;
     --_label-shown-width: initial;
+    --_measured-height: initial;
   }
 }

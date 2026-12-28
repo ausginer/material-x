@@ -842,6 +842,42 @@ describe('an item’s own place (C24)', () => {
   });
 });
 
+// WebKit applies a `zoom` twice to a container unit, so there a label that fades
+// by one fails these rows. The oracle is the same carousel at `zoom: 1`.
+describe('the labels in an element with a CSS zoom (#1236)', () => {
+  describe.each([
+    'mx-carousel-item',
+    'mx-carousel-button-item',
+    'mx-carousel-link-item',
+  ] as const)('%s', (tag) => {
+    it.each([1.25, 0.8])(
+      'should have the opacity that they have at zoom 1, at zoom %d',
+      async (zoom) => {
+        const read = async (frameZoom?: number) => {
+          const { items } = await createCarousel({
+            tags: Array.from({ length: 8 }, () => tag),
+            width: 360,
+            zoom: frameZoom,
+          });
+
+          return items
+            .slice(0, 5)
+            .map((item) =>
+              Number(
+                getComputedStyle(item.shadowRoot!.querySelector('.label')!)
+                  .opacity,
+              ),
+            );
+        };
+        const plain = await read();
+
+        expect(plain).toEqual([1, 1, 0, 0, 1].map(near));
+        expect(await read(zoom)).toEqual(plain.map(near));
+      },
+    );
+  });
+});
+
 describe('the label and the cut (C23)', () => {
   it('should show the label at the large and the medium width, and not at the small one', async () => {
     const { carousel, items } = await createCarousel();

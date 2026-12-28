@@ -1,0 +1,143 @@
+The mutations of the repaired source, 2026-12-28, in Chromium and WebKit, each with the rows that fail. The rows are the ones of linear-progress-indicator.browser.test.ts or carousel-layout.browser.test.ts whose name matches "1236|scroll of the box|surface|wave|right to left|label".
+
+## the width without the ratio, in the indicator
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  9 failed | 28 passed | 21 skipped (58)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw each line and its caps at their height at zoom 1, at zoom 1.25
+## the gap by 100cqw
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  8 failed | 29 passed | 21 skipped (58)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the ends of the lines by 100cqw
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  8 failed | 29 passed | 21 skipped (58)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the pieces of the track by 100cqw
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  8 failed | 29 passed | 21 skipped (58)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the clip of a line by 100cqw
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  9 failed | 28 passed | 21 skipped (58)
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw each line and its caps at their height at zoom 1, at zoom 1.25
+## the wavy stop indicator by 100cqw
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  37 passed | 21 skipped (58)
+## a measured height of 4px, in the indicator
+chromium: Tests  37 passed | 21 skipped (58)
+webkit: Tests  37 passed | 21 skipped (58)
+## no clip
+chromium: Tests  1 failed | 36 passed | 21 skipped (58)
+    × should add nothing to the scroll of the box that it fills
+webkit: Tests  1 failed | 36 passed | 21 skipped (58)
+    × should add nothing to the scroll of the box that it fills
+## a positioned ruler, in the indicator
+chromium: Tests  22 failed | 15 passed | 21 skipped (58)
+    × should draw the clamped progress for a max of 2
+    × should draw the clamped progress for a max of 200
+    × should draw the clamped progress for a value over max
+    × should draw the clamped progress for a value under 0
+    × should draw a 40px wave of 3px at 0.5
+    × should draw a flat line at 0.05
+    × should draw a flat line at 0.97
+    × should draw the same wave after 1000 ms
+    × should have moved the wave by 10px after 250 ms
+    × should draw a 20px wave while indeterminate
+    × should grow the wave on standard when the progress passes 0.1
+    × should flatten the wave on emphasized accelerate when the progress passes 0.95
+    × should not move the wave between 0 and 250 ms
+    × should draw the line from the inline end
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+webkit: Tests  22 failed | 15 passed | 21 skipped (58)
+    × should draw the clamped progress for a max of 2
+    × should draw the clamped progress for a max of 200
+    × should draw the clamped progress for a value over max
+    × should draw the clamped progress for a value under 0
+    × should draw a 40px wave of 3px at 0.5
+    × should draw a flat line at 0.05
+    × should draw a flat line at 0.97
+    × should draw the same wave after 1000 ms
+    × should have moved the wave by 10px after 250 ms
+    × should draw a 20px wave while indeterminate
+    × should grow the wave on standard when the progress passes 0.1
+    × should flatten the wave on emphasized accelerate when the progress passes 0.95
+    × should not move the wave between 0 and 250 ms
+    × should draw the line from the inline end
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 1.25
+    × should draw its lines, track and stop indicator at their places at zoom 1, at zoom 0.8
+## the label by 100cqi
+chromium: Tests  16 passed | 94 skipped (110)
+webkit: Tests  6 failed | 10 passed | 94 skipped (110)
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+## an inline-size container, in the item
+chromium: Tests  7 failed | 9 passed | 94 skipped (110)
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should show the label at the large and the medium width, and not at the small one
+webkit: Tests  7 failed | 9 passed | 94 skipped (110)
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should have the opacity that they have at zoom 1, at zoom 1.25
+    × should have the opacity that they have at zoom 1, at zoom 0.8
+    × should show the label at the large and the medium width, and not at the small one

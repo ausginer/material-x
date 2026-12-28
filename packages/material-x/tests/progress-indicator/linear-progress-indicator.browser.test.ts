@@ -230,6 +230,22 @@ describe('mx-linear-progress-indicator', () => {
     });
   });
 
+  describe('layout', () => {
+    // A box in the shadow tree is much taller than the indicator.
+    it('should add nothing to the scroll of the box that it fills', () => {
+      const indicator = createIndicator({ value: '0.5' });
+      const scroller = document.createElement('div');
+      scroller.style.cssText = `overflow: auto; inline-size: ${WIDTH}px`;
+      indicator.replaceWith(scroller);
+      scroller.append(indicator);
+
+      expect([scroller.scrollWidth, scroller.scrollHeight]).toStrictEqual([
+        scroller.clientWidth,
+        scroller.clientHeight,
+      ]);
+    });
+  });
+
   describe('indeterminate timing', () => {
     it.each([0, 250, 650, 900, 1000, 1250, 1500])(
       "should draw Compose's lines at %i ms",
@@ -460,6 +476,109 @@ describe('mx-linear-progress-indicator', () => {
       const line = runs(await read(indicator), 'active').at(-1);
 
       expect(matches(line ? [line] : [], [lineRun(0.75, 1)])).toBe(true);
+    });
+  });
+
+  // WebKit applies a `zoom` twice to a container unit, so there a width from one
+  // fails these rows. The oracle is the same indicator at `zoom: 1`.
+  describe('in an element with a CSS zoom (#1236)', () => {
+    /** What layout and a picture of fewer pixels may round, in px. */
+    const ROUNDING = 1.25;
+
+    /** The runs of columns in which `color` covers half of a pixel. */
+    const spans = (drawing: Drawing, color: 'active' | 'track') =>
+      runs(
+        {
+          ...drawing,
+          [color]: (x: number) =>
+            Math.max(
+              ...Array.from(
+                { length: Math.floor(drawing.height * drawing.scale) },
+                (_, row) => drawing[color](x, (row + 0.5) / drawing.scale),
+              ),
+            ),
+        },
+        color,
+      );
+
+    const readAt = async (
+      attributes: Readonly<Record<string, string>>,
+      time: number,
+      zoom: number,
+    ) => {
+      const indicator = createIndicator(attributes);
+      indicator.parentElement!.style.zoom = String(zoom);
+      pauseAt(indicator, time);
+      const drawing = await read(indicator);
+      indicator.parentElement!.remove();
+
+      return drawing;
+    };
+
+    /** The height of the plain drawing's line at `x`, between two columns. */
+    const offsetAt = (
+      line: ReturnType<typeof centreLine>,
+      x: number,
+    ): number => {
+      const next = line.findIndex(([column]) => column >= x);
+      const [x1, y1] = line[next]!;
+      const [x0, y0] = line[Math.max(next - 1, 0)]!;
+
+      return x1 === x0 ? y1 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+    };
+
+    describe.each([
+      ['at 0.5', { value: '0.5' }, 0],
+      ['at 0.5, wavy', { value: '0.5', wavy: '' }, 0],
+      ['without a value', {}, 1000],
+      ['without a value, wavy', { wavy: '' }, 1000],
+    ] as const)('%s', (_, attributes, time) => {
+      it.each([1.25, 0.8])(
+        'should draw its lines, track and stop indicator at their places at zoom 1, at zoom %d',
+        async (zoom) => {
+          const plain = await readAt(attributes, time, 1);
+          const zoomed = await readAt(attributes, time, zoom);
+
+          for (const color of ['active', 'track'] as const) {
+            expect({
+              color,
+              found: spans(zoomed, color),
+              expected: spans(plain, color),
+            }).toSatisfy(
+              ({
+                found,
+                expected,
+              }: {
+                found: readonly Run[];
+                expected: readonly Run[];
+              }) => expected.length > 0 && matches(found, expected, ROUNDING),
+            );
+          }
+        },
+      );
+    });
+
+    describe.each([
+      ['at 0.5, wavy', { value: '0.5', wavy: '' }, 0],
+      ['without a value, wavy', { wavy: '' }, 1000],
+    ] as const)('%s', (_, attributes, time) => {
+      it.each([1.25, 0.8])(
+        'should draw each line and its caps at their height at zoom 1, at zoom %d',
+        async (zoom) => {
+          const plain = await readAt(attributes, time, 1);
+          const zoomed = await readAt(attributes, time, zoom);
+          const errors = spans(plain, 'active').flatMap(({ start, end }) => {
+            const line = centreLine(plain, start, end);
+
+            // From one cap's centre to the other's.
+            return centreLine(zoomed, start + RADIUS, end - RADIUS).map(
+              ([x, offset]) => Math.abs(offset - offsetAt(line, x)),
+            );
+          });
+
+          expect(Math.max(...errors)).toBeLessThan(0.75);
+        },
+      );
     });
   });
 

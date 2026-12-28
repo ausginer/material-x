@@ -12,12 +12,19 @@
  * caps are circles on the wave. The track's three pieces are clipped boxes.
  * Only `clip-path`, `translate`, `scale` and `opacity` move, so no motion
  * changes the layout.
+ *
+ * `.ruler` is the container that the parts measure the width by. Its height is
+ * known, because WebKit applies a CSS `zoom` twice to a container unit (#1236):
+ * the measured height has the same error as the measured width, and their ratio
+ * has none. Layout rounds the measured height, so a large one keeps the ratio
+ * exact. `.clip` hides that height from the page's scrolling. Neither is
+ * positioned, so the parts take their places from `.indicator`, and `.clip`
+ * doesn't clip them.
  */
 :host {
   display: block;
   position: relative;
   block-size: var(--_height);
-  container-type: inline-size;
 }
 
 :host(:state(wavy)) {
@@ -25,6 +32,9 @@
 }
 
 .indicator {
+  --_measured-height: 1000px;
+  /* The width, which only a part of `.ruler` can compute. */
+  --_width: calc(100cqw * tan(atan2(var(--_measured-height), 100cqh)));
   --_r: calc(var(--_active-indicator-thickness) / 2);
   --_center: calc(var(--_height) / 2);
   --_wavelength: var(--_active-indicator-wave-wavelength);
@@ -32,7 +42,7 @@
   --_gap: tan(
     atan2(
       var(--_track-active-indicator-space) + var(--_active-indicator-thickness),
-      100cqw
+      var(--_width)
     )
   );
   --_line1: clamp(
@@ -55,14 +65,24 @@
     var(--_progress-easing);
 }
 
+.clip {
+  block-size: 0;
+  overflow: clip;
+}
+
+.ruler {
+  block-size: var(--_measured-height);
+  container-type: size;
+}
+
 /*
  * The track's pieces: after line 1, between the lines, and before line 2, each
  * a gap away from a line that is drawn. The piece after line 1 is `::before`,
  * so the stop indicator at its end paints over it. A piece's caps are kept within the
  * box, and a piece that ends where it starts isn't drawn.
  */
-.indicator::before,
-.indicator::after,
+.ruler::before,
+.ruler::after,
 .track {
   --_track-r: calc(var(--_track-thickness) / 2);
   content: '';
@@ -77,21 +97,21 @@
     0
       clamp(
         0px,
-        (1 - var(--_to)) * 100cqw - var(--_track-r),
-        100cqw - 2 * var(--_track-r)
+        (1 - var(--_to)) * var(--_width) - var(--_track-r),
+        var(--_width) - 2 * var(--_track-r)
       )
       0
       clamp(
         0px,
-        var(--_from) * 100cqw - var(--_track-r),
-        100cqw - 2 * var(--_track-r)
+        var(--_from) * var(--_width) - var(--_track-r),
+        var(--_width) - 2 * var(--_track-r)
       )
       round var(--_track-r)
   );
   opacity: clamp(0, (var(--_to) - var(--_from)) * 100000, 1);
 }
 
-.indicator::before {
+.ruler::before {
   --_from: calc(
     var(--_progress-indicator-head1) +
       min(var(--_gap), var(--_progress-indicator-head1)) * var(--_line1)
@@ -107,7 +127,7 @@
   --_to: calc(var(--_progress-indicator-tail1) - var(--_gap) * var(--_line1));
 }
 
-.indicator::after {
+.ruler::after {
   --_from: 0;
   --_to: calc(var(--_progress-indicator-tail2) - var(--_gap) * var(--_line2));
 }
@@ -116,8 +136,16 @@
 .line {
   --_head: var(--_progress-indicator-head1);
   --_tail: var(--_progress-indicator-tail1);
-  --_head-x: clamp(var(--_r), var(--_head) * 100cqw, 100cqw - var(--_r));
-  --_tail-x: clamp(var(--_r), var(--_tail) * 100cqw, 100cqw - var(--_r));
+  --_head-x: clamp(
+    var(--_r),
+    var(--_head) * var(--_width),
+    var(--_width) - var(--_r)
+  );
+  --_tail-x: clamp(
+    var(--_r),
+    var(--_tail) * var(--_width),
+    var(--_width) - var(--_r)
+  );
   position: absolute;
   inset: 0;
   opacity: clamp(0, (var(--_head) - var(--_tail)) * 100000, 1);
@@ -134,7 +162,7 @@ svg {
   inline-size: 100%;
   block-size: 100%;
   overflow: visible;
-  clip-path: inset(0 calc(100cqw - var(--_head-x)) 0 var(--_tail-x));
+  clip-path: inset(0 calc(var(--_width) - var(--_head-x)) 0 var(--_tail-x));
 }
 
 /*
@@ -210,7 +238,7 @@ path {
       0,
       tan(
         atan2(
-          (1 - var(--_progress-indicator-progress)) * 100cqw,
+          (1 - var(--_progress-indicator-progress)) * var(--_width),
           var(--_stop-indicator-size)
         )
       ),
@@ -298,8 +326,8 @@ path {
     background-color: CanvasText;
   }
 
-  .indicator::before,
-  .indicator::after,
+  .ruler::before,
+  .ruler::after,
   .track {
     background-color: GrayText;
   }
@@ -323,6 +351,7 @@ path {
     --_head-x: initial;
     --_line1: initial;
     --_line2: initial;
+    --_measured-height: initial;
     --_progress-indicator-amplitude: initial;
     --_progress-indicator-head1: initial;
     --_progress-indicator-head2: initial;
@@ -336,6 +365,7 @@ path {
     --_to: initial;
     --_track-r: initial;
     --_wavelength: initial;
+    --_width: initial;
     --_x: initial;
   }
 }

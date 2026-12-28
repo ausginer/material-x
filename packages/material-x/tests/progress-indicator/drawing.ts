@@ -13,8 +13,11 @@ export const TRACK = 'rgb(0, 0, 255)';
 /** The box's width in the rows that read the drawing. */
 export const WIDTH = 240;
 
-/** The white frame's margin above and below the indicator. */
-const MARGIN = 4;
+/**
+ * The white frame's margin above and below the indicator, which is a whole
+ * number of pixels at each `zoom` that a row uses.
+ */
+const MARGIN = 20;
 
 /** A run of pixels along a row, from `start` to `end` in CSS px. */
 export type Run = Readonly<{ start: number; end: number }>;
@@ -76,13 +79,17 @@ export function runningAnimations(
     );
 }
 
-/** A screenshot of the indicator, which the frame that holds it surrounds. */
+/**
+ * A screenshot of the indicator, which the frame that holds it surrounds. The
+ * lengths are the ones at `zoom: 1`, whatever `zoom` the frame has.
+ */
 export async function read(
   indicator: LinearProgressIndicator,
 ): Promise<Drawing> {
   const frame = indicator.parentElement!;
   const image = await capture(frame);
-  const scale = image.width / frame.getBoundingClientRect().width;
+  const zoom = Number(frame.style.zoom || 1);
+  const scale = (image.width / frame.getBoundingClientRect().width) * zoom;
   const { width, height } = indicator.getBoundingClientRect();
 
   return {
@@ -104,8 +111,8 @@ export async function read(
 
       return (b - r) / 255;
     },
-    width,
-    height,
+    width: width / zoom,
+    height: height / zoom,
     scale,
   };
 }
