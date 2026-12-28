@@ -337,6 +337,29 @@ describe('mx-modal-date-picker scroll that something stops on its way (DP-64)', 
     );
 
     it.runIf(server.browser === 'chromium')(
+      'should leave the months where a finger holds them, until it leaves',
+      async () => {
+        const picker = await openPicker({ attributes: { ...VALUE, dir } });
+        const scroller = part(picker, '.months');
+        await startNext(picker);
+        const finger = await touchMonths(picker, dir);
+        await finger.move(-100);
+        await frames(2);
+        const held = scroller.scrollLeft;
+        await new Promise((resolve) => {
+          setTimeout(resolve, 500);
+        });
+
+        // The finger holds them between two months.
+        expect(Math.abs(offsetOfMonth(picker))).toBeGreaterThan(5);
+        expect(scroller.scrollLeft).toBe(held);
+
+        await finger.leave();
+        await expectEnd(picker, [AUGUST, SEPTEMBER]);
+      },
+    );
+
+    it.runIf(server.browser === 'chromium')(
       'should end at one of the two months after a finger has rested on them',
       async () => {
         const picker = await openPicker({ attributes: { ...VALUE, dir } });
