@@ -102,9 +102,16 @@ _Now_ was read after the repairs, and Size Limit prints it to 10 bytes. I didn't
 - **The `fieldset` suite doesn't apply:** a button item isn't form-associated.
 - **The site's tile** is about half a device pixel off its places in the three engines, by the rounding of its border under `zoom`.
 - **Row RM5 needs three components without a page.** When the FAB menu and the side sheets have theirs, only the date and the time pickers are left, so those units meet it.
-- **The story's title** is `Containment/Carousel`, as #1163 asks, before that merges.
+- **The story's title** is `Containment/Carousel`, by `repo:RD-258`. `main` puts the carousel in Containment too, so its page, its tile and its place in the coverage map needed no change.
 
 ## Checks
+
+After the merge of `main` at `f52729a5e`, with the six categories of `repo:RD-258`:
+
+- **One conflict,** in row RM5 of the site: the fixture's component in progress is _Side sheets_, which stands in Containment, before the pickers.
+- **The site's** whole suite in Chromium, on a new build: 1151 rows pass, and 2 failed at a load of about 29. They are FN3, the first paint of `/components/` without scripts within a second, and SP13, a search of the specification. Their two files then passed twice, 124 rows each time.
+- **`docs-build` and `docs-smoke`** pass, with 432 of 432 pages, among them the carousel's page and its 11 stories.
+- Typecheck of the site and of material-x. `tests/carousel/` wasn't run again, because the merge changes only stories and documents in material-x.
 
 After the repair of recheck-2, on the same `main`:
 
