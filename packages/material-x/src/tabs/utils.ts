@@ -21,6 +21,8 @@ export type TabActions = Readonly<{
   getBox: () => DOMRect;
   /** The box of the tab's active indicator, in the viewport. */
   getIndicatorBox: () => DOMRect;
+  /** Observes the size of the tab's active indicator with `observer`. */
+  observeIndicator: (observer: ResizeObserver) => void;
   /**
    * Moves the tab's indicator into its place from `from`, the box of the
    * indicator of the item that was selected before it. Without a width there,

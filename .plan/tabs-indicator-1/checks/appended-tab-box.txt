@@ -1,0 +1,35 @@
+An appended, selected tab, read by probes/appended-tab-box.browser.test.ts.txt in packages/material-x/tests/tabs/.
+40 rounds in one page for each run. Playwright's engines, 2026-12-28.
+
+== chromium, with the repair
+40 x tabs, same task, indicator 37px wide, display grid
+40 x tabs, a frame later, indicator 37px wide, display grid
+40 x link-tabs, same task, indicator 37px wide, display grid
+40 x link-tabs, a frame later, indicator 37px wide, display grid
+
+== firefox, with the repair
+40 x tabs, same task, indicator 37px wide, display grid
+40 x tabs, a frame later, indicator 37px wide, display grid
+40 x link-tabs, same task, indicator 37px wide, display grid
+40 x link-tabs, a frame later, indicator 37px wide, display grid
+
+== webkit, with the repair
+2 x tabs, same task, indicator 0px wide, display inline-block
+40 x tabs, a frame later, indicator 37px wide, display grid
+40 x link-tabs, same task, indicator 37px wide, display grid
+40 x link-tabs, a frame later, indicator 37px wide, display grid
+38 x tabs, same task, indicator 37px wide, display grid
+
+== webkit, with the repair
+1 x tabs, same task, indicator 0px wide, display inline-block
+40 x tabs, a frame later, indicator 37px wide, display grid
+40 x link-tabs, same task, indicator 37px wide, display grid
+40 x link-tabs, a frame later, indicator 37px wide, display grid
+39 x tabs, same task, indicator 37px wide, display grid
+
+== webkit, TabsCore.ts as at 6e7add69e
+1 x tabs, same task, indicator 0px wide, display inline-block
+40 x tabs, a frame later, indicator 37px wide, display grid
+40 x link-tabs, same task, indicator 37px wide, display grid
+40 x link-tabs, a frame later, indicator 37px wide, display grid
+39 x tabs, same task, indicator 37px wide, display grid

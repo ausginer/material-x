@@ -1,0 +1,260 @@
+Where the next motion starts, with the repair of 65a539144, which makes an added tab the start of the next motion once a
+frame has drawn its indicator. Playwright's engines, one at a time, 2026-12-28. Each reading is a file and a page of its
+own, so the added tab is the first that its page adds. "first" is the tab that was selected before, "added" the tab that
+joins selected.
+
+The probe is the architect's, probes/next-motion-first-in-page.browser.test.ts.txt. Its fixture is ready in a frame's
+callback, and the tab joins there. So "same task" and "microtask" select the third tab before that frame is drawn, and
+"frame" selects it in the callback of the next frame, after that frame was drawn. In part 2 the tab joins in a later task,
+after one `setTimeout`, and "frame" is then before the first frame that could draw it.
+
+# 0. The control: TabsCore.ts of a38d66492, the first repair, WebKit, "same task" and "microtask"
+
+== architect form: the first repair, a38d66492 | webkit | 192 files
+      3 link-tabs | append-deselect, microtask | boxes read before | no motion (added has no box)
+      1 link-tabs | append-deselect, microtask | boxes read before | starts at added
+      2 link-tabs | append-deselect, microtask | no box read before | no motion
+      2 link-tabs | append-deselect, microtask | no box read before | starts at added
+      3 link-tabs | append-deselect, same task | boxes read before | no motion (added has no box)
+      1 link-tabs | append-deselect, same task | boxes read before | starts at added
+      2 link-tabs | append-deselect, same task | no box read before | no motion
+      2 link-tabs | append-deselect, same task | no box read before | starts at added
+      2 link-tabs | deselect-append, microtask | boxes read before | no motion (added has no box)
+      2 link-tabs | deselect-append, microtask | boxes read before | starts at added
+      2 link-tabs | deselect-append, microtask | no box read before | no motion
+      2 link-tabs | deselect-append, microtask | no box read before | starts at added
+      1 link-tabs | deselect-append, same task | boxes read before | no motion (added has no box)
+      3 link-tabs | deselect-append, same task | boxes read before | starts at added
+      2 link-tabs | deselect-append, same task | no box read before | no motion
+      2 link-tabs | deselect-append, same task | no box read before | starts at added
+      4 link-tabs | deselect-prepend, microtask | boxes read before | no motion (added has no box)
+      2 link-tabs | deselect-prepend, microtask | no box read before | no motion
+      2 link-tabs | deselect-prepend, microtask | no box read before | starts at added
+      2 link-tabs | deselect-prepend, same task | boxes read before | no motion (added has no box)
+      2 link-tabs | deselect-prepend, same task | boxes read before | starts at added
+      3 link-tabs | deselect-prepend, same task | no box read before | no motion
+      1 link-tabs | deselect-prepend, same task | no box read before | starts at added
+      8 tabs | append-deselect, microtask | boxes read before | no motion (added has no box)
+      4 tabs | append-deselect, microtask | boxes read before | starts at added
+      5 tabs | append-deselect, microtask | no box read before | no motion
+      7 tabs | append-deselect, microtask | no box read before | starts at added
+      6 tabs | append-deselect, same task | boxes read before | no motion (added has no box)
+      6 tabs | append-deselect, same task | boxes read before | starts at added
+      3 tabs | append-deselect, same task | no box read before | no motion
+      9 tabs | append-deselect, same task | no box read before | starts at added
+      3 tabs | deselect-append, microtask | boxes read before | no motion (added has no box)
+      9 tabs | deselect-append, microtask | boxes read before | starts at added
+      5 tabs | deselect-append, microtask | no box read before | no motion
+      7 tabs | deselect-append, microtask | no box read before | starts at added
+      6 tabs | deselect-append, same task | boxes read before | no motion (added has no box)
+      6 tabs | deselect-append, same task | boxes read before | starts at added
+      8 tabs | deselect-append, same task | no box read before | no motion
+      4 tabs | deselect-append, same task | no box read before | starts at added
+      8 tabs | deselect-prepend, microtask | boxes read before | no motion (added has no box)
+      4 tabs | deselect-prepend, microtask | boxes read before | starts at added
+      7 tabs | deselect-prepend, microtask | no box read before | no motion
+      5 tabs | deselect-prepend, microtask | no box read before | starts at added
+      8 tabs | deselect-prepend, same task | boxes read before | no motion (added has no box)
+      4 tabs | deselect-prepend, same task | boxes read before | starts at added
+      7 tabs | deselect-prepend, same task | no box read before | no motion
+      5 tabs | deselect-prepend, same task | no box read before | starts at added
+
+# 1. The repair
+
+== the repair: no frame between the join and the selection | webkit | 312 files
+     10 link-tabs | append-deselect, microtask | boxes read before | starts at first
+     10 link-tabs | append-deselect, microtask | no box read before | starts at first
+     10 link-tabs | append-deselect, same task | boxes read before | starts at first
+     10 link-tabs | append-deselect, same task | no box read before | starts at first
+      9 link-tabs | deselect-append, microtask | boxes read before | starts at first
+      1 link-tabs | deselect-append, microtask | boxes read before | starts at first (added has no box)
+     10 link-tabs | deselect-append, microtask | no box read before | starts at first
+      8 link-tabs | deselect-append, same task | boxes read before | starts at first
+      2 link-tabs | deselect-append, same task | boxes read before | starts at first (added has no box)
+     10 link-tabs | deselect-append, same task | no box read before | starts at first
+      8 link-tabs | deselect-prepend, microtask | boxes read before | starts at first
+      2 link-tabs | deselect-prepend, microtask | boxes read before | starts at first (added has no box)
+     10 link-tabs | deselect-prepend, microtask | no box read before | starts at first
+      9 link-tabs | deselect-prepend, same task | boxes read before | starts at first
+      1 link-tabs | deselect-prepend, same task | boxes read before | starts at first (added has no box)
+     10 link-tabs | deselect-prepend, same task | no box read before | starts at first
+     16 tabs | append-deselect, microtask | boxes read before | starts at first
+     16 tabs | append-deselect, microtask | no box read before | starts at first
+     15 tabs | append-deselect, same task | boxes read before | starts at first
+      1 tabs | append-deselect, same task | boxes read before | starts at first (added has no box)
+     16 tabs | append-deselect, same task | no box read before | starts at first
+     14 tabs | deselect-append, microtask | boxes read before | starts at first
+      2 tabs | deselect-append, microtask | boxes read before | starts at first (added has no box)
+     16 tabs | deselect-append, microtask | no box read before | starts at first
+     15 tabs | deselect-append, same task | boxes read before | starts at first
+      1 tabs | deselect-append, same task | boxes read before | starts at first (added has no box)
+     16 tabs | deselect-append, same task | no box read before | starts at first
+     16 tabs | deselect-prepend, microtask | boxes read before | starts at first
+     16 tabs | deselect-prepend, microtask | no box read before | starts at first
+     15 tabs | deselect-prepend, same task | boxes read before | starts at first
+      1 tabs | deselect-prepend, same task | boxes read before | starts at first (added has no box)
+     16 tabs | deselect-prepend, same task | no box read before | starts at first
+
+== the repair: one frame between them | webkit | 360 files
+     15 link-tabs | append-deselect, frame | boxes read before | starts at added
+      5 link-tabs | append-deselect, frame | boxes read before | starts at first
+     19 link-tabs | append-deselect, frame | no box read before | starts at added
+      1 link-tabs | append-deselect, frame | no box read before | starts at first
+     13 link-tabs | deselect-append, frame | boxes read before | starts at added
+      7 link-tabs | deselect-append, frame | boxes read before | starts at first
+     15 link-tabs | deselect-append, frame | no box read before | starts at added
+      5 link-tabs | deselect-append, frame | no box read before | starts at first
+     15 link-tabs | deselect-prepend, frame | boxes read before | starts at added
+      5 link-tabs | deselect-prepend, frame | boxes read before | starts at first
+     15 link-tabs | deselect-prepend, frame | no box read before | starts at added
+      5 link-tabs | deselect-prepend, frame | no box read before | starts at first
+     36 tabs | append-deselect, frame | boxes read before | starts at added
+      4 tabs | append-deselect, frame | boxes read before | starts at first
+     30 tabs | append-deselect, frame | no box read before | starts at added
+     10 tabs | append-deselect, frame | no box read before | starts at first
+     31 tabs | deselect-append, frame | boxes read before | starts at added
+      9 tabs | deselect-append, frame | boxes read before | starts at first
+     33 tabs | deselect-append, frame | no box read before | starts at added
+      7 tabs | deselect-append, frame | no box read before | starts at first
+     30 tabs | deselect-prepend, frame | boxes read before | starts at added
+     10 tabs | deselect-prepend, frame | boxes read before | starts at first
+     29 tabs | deselect-prepend, frame | no box read before | starts at added
+     11 tabs | deselect-prepend, frame | no box read before | starts at first
+
+== the repair: two frames between them | webkit | 180 files
+     10 link-tabs | append-deselect, two frames | boxes read before | starts at added
+     10 link-tabs | append-deselect, two frames | no box read before | starts at added
+     10 link-tabs | deselect-append, two frames | boxes read before | starts at added
+     10 link-tabs | deselect-append, two frames | no box read before | starts at added
+     10 link-tabs | deselect-prepend, two frames | boxes read before | starts at added
+     10 link-tabs | deselect-prepend, two frames | no box read before | starts at added
+     20 tabs | append-deselect, two frames | boxes read before | starts at added
+     20 tabs | append-deselect, two frames | no box read before | starts at added
+     20 tabs | deselect-append, two frames | boxes read before | starts at added
+     20 tabs | deselect-append, two frames | no box read before | starts at added
+     20 tabs | deselect-prepend, two frames | boxes read before | starts at added
+     20 tabs | deselect-prepend, two frames | no box read before | starts at added
+
+== the repair | chromium | 48 files
+      1 link-tabs | append-deselect, frame | boxes read before | starts at added
+      1 link-tabs | append-deselect, frame | no box read before | starts at added
+      1 link-tabs | append-deselect, microtask | boxes read before | starts at first
+      1 link-tabs | append-deselect, microtask | no box read before | starts at first
+      1 link-tabs | append-deselect, same task | boxes read before | starts at first
+      1 link-tabs | append-deselect, same task | no box read before | starts at first
+      1 link-tabs | append-deselect, two frames | boxes read before | starts at added
+      1 link-tabs | append-deselect, two frames | no box read before | starts at added
+      1 link-tabs | deselect-append, frame | boxes read before | starts at added
+      1 link-tabs | deselect-append, frame | no box read before | starts at added
+      1 link-tabs | deselect-append, microtask | boxes read before | starts at first
+      1 link-tabs | deselect-append, microtask | no box read before | starts at first
+      1 link-tabs | deselect-append, same task | boxes read before | starts at first
+      1 link-tabs | deselect-append, same task | no box read before | starts at first
+      1 link-tabs | deselect-append, two frames | boxes read before | starts at added
+      1 link-tabs | deselect-append, two frames | no box read before | starts at added
+      1 link-tabs | deselect-prepend, frame | boxes read before | starts at added
+      1 link-tabs | deselect-prepend, frame | no box read before | starts at added
+      1 link-tabs | deselect-prepend, microtask | boxes read before | starts at first
+      1 link-tabs | deselect-prepend, microtask | no box read before | starts at first
+      1 link-tabs | deselect-prepend, same task | boxes read before | starts at first
+      1 link-tabs | deselect-prepend, same task | no box read before | starts at first
+      1 link-tabs | deselect-prepend, two frames | boxes read before | starts at added
+      1 link-tabs | deselect-prepend, two frames | no box read before | starts at added
+      1 tabs | append-deselect, frame | boxes read before | starts at added
+      1 tabs | append-deselect, frame | no box read before | starts at added
+      1 tabs | append-deselect, microtask | boxes read before | starts at first
+      1 tabs | append-deselect, microtask | no box read before | starts at first
+      1 tabs | append-deselect, same task | boxes read before | starts at first
+      1 tabs | append-deselect, same task | no box read before | starts at first
+      1 tabs | append-deselect, two frames | boxes read before | starts at added
+      1 tabs | append-deselect, two frames | no box read before | starts at added
+      1 tabs | deselect-append, frame | boxes read before | starts at added
+      1 tabs | deselect-append, frame | no box read before | starts at added
+      1 tabs | deselect-append, microtask | boxes read before | starts at first
+      1 tabs | deselect-append, microtask | no box read before | starts at first
+      1 tabs | deselect-append, same task | boxes read before | starts at first
+      1 tabs | deselect-append, same task | no box read before | starts at first
+      1 tabs | deselect-append, two frames | boxes read before | starts at added
+      1 tabs | deselect-append, two frames | no box read before | starts at added
+      1 tabs | deselect-prepend, frame | boxes read before | starts at added
+      1 tabs | deselect-prepend, frame | no box read before | starts at added
+      1 tabs | deselect-prepend, microtask | boxes read before | starts at first
+      1 tabs | deselect-prepend, microtask | no box read before | starts at first
+      1 tabs | deselect-prepend, same task | boxes read before | starts at first
+      1 tabs | deselect-prepend, same task | no box read before | starts at first
+      1 tabs | deselect-prepend, two frames | boxes read before | starts at added
+      1 tabs | deselect-prepend, two frames | no box read before | starts at added
+
+== the repair | firefox | 48 files
+      1 link-tabs | append-deselect, frame | boxes read before | starts at added
+      1 link-tabs | append-deselect, frame | no box read before | starts at added
+      1 link-tabs | append-deselect, microtask | boxes read before | starts at first
+      1 link-tabs | append-deselect, microtask | no box read before | starts at first
+      1 link-tabs | append-deselect, same task | boxes read before | starts at first
+      1 link-tabs | append-deselect, same task | no box read before | starts at first
+      1 link-tabs | append-deselect, two frames | boxes read before | starts at added
+      1 link-tabs | append-deselect, two frames | no box read before | starts at added
+      1 link-tabs | deselect-append, frame | boxes read before | starts at added
+      1 link-tabs | deselect-append, frame | no box read before | starts at added
+      1 link-tabs | deselect-append, microtask | boxes read before | starts at first
+      1 link-tabs | deselect-append, microtask | no box read before | starts at first
+      1 link-tabs | deselect-append, same task | boxes read before | starts at first
+      1 link-tabs | deselect-append, same task | no box read before | starts at first
+      1 link-tabs | deselect-append, two frames | boxes read before | starts at added
+      1 link-tabs | deselect-append, two frames | no box read before | starts at added
+      1 link-tabs | deselect-prepend, frame | boxes read before | starts at added
+      1 link-tabs | deselect-prepend, frame | no box read before | starts at added
+      1 link-tabs | deselect-prepend, microtask | boxes read before | starts at first
+      1 link-tabs | deselect-prepend, microtask | no box read before | starts at first
+      1 link-tabs | deselect-prepend, same task | boxes read before | starts at first
+      1 link-tabs | deselect-prepend, same task | no box read before | starts at first
+      1 link-tabs | deselect-prepend, two frames | boxes read before | starts at added
+      1 link-tabs | deselect-prepend, two frames | no box read before | starts at added
+      1 tabs | append-deselect, frame | boxes read before | starts at added
+      1 tabs | append-deselect, frame | no box read before | starts at added
+      1 tabs | append-deselect, microtask | boxes read before | starts at first
+      1 tabs | append-deselect, microtask | no box read before | starts at first
+      1 tabs | append-deselect, same task | boxes read before | starts at first
+      1 tabs | append-deselect, same task | no box read before | starts at first
+      1 tabs | append-deselect, two frames | boxes read before | starts at added
+      1 tabs | append-deselect, two frames | no box read before | starts at added
+      1 tabs | deselect-append, frame | boxes read before | starts at added
+      1 tabs | deselect-append, frame | no box read before | starts at added
+      1 tabs | deselect-append, microtask | boxes read before | starts at first
+      1 tabs | deselect-append, microtask | no box read before | starts at first
+      1 tabs | deselect-append, same task | boxes read before | starts at first
+      1 tabs | deselect-append, same task | no box read before | starts at first
+      1 tabs | deselect-append, two frames | boxes read before | starts at added
+      1 tabs | deselect-append, two frames | no box read before | starts at added
+      1 tabs | deselect-prepend, frame | boxes read before | starts at added
+      1 tabs | deselect-prepend, frame | no box read before | starts at added
+      1 tabs | deselect-prepend, microtask | boxes read before | starts at first
+      1 tabs | deselect-prepend, microtask | no box read before | starts at first
+      1 tabs | deselect-prepend, same task | boxes read before | starts at first
+      1 tabs | deselect-prepend, same task | no box read before | starts at first
+      1 tabs | deselect-prepend, two frames | boxes read before | starts at added
+      1 tabs | deselect-prepend, two frames | no box read before | starts at added
+
+# 2. The tab joins in a task between two frames
+
+== the repair: the join in a task between two frames, the selection in the next frame callback | webkit | 108 files
+      6 link-tabs | append-deselect, frame | boxes read before | starts at first
+      6 link-tabs | append-deselect, frame | no box read before | starts at first
+      6 link-tabs | deselect-append, frame | boxes read before | starts at first
+      6 link-tabs | deselect-append, frame | no box read before | starts at first
+      6 link-tabs | deselect-prepend, frame | boxes read before | starts at first
+      6 link-tabs | deselect-prepend, frame | no box read before | starts at first
+     12 tabs | append-deselect, frame | boxes read before | starts at first
+     12 tabs | append-deselect, frame | no box read before | starts at first
+     12 tabs | deselect-append, frame | boxes read before | starts at first
+     12 tabs | deselect-append, frame | no box read before | starts at first
+     12 tabs | deselect-prepend, frame | boxes read before | starts at first
+     12 tabs | deselect-prepend, frame | no box read before | starts at first
+
+# 3. What WebKit does with one frame between the join and the selection
+
+In part 1, the motion of 79 of the 360 readings starts at the first tab. A trial that logged the observer's reports, in 600
+more pages, shows why. In the frame that follows the join, WebKit sometimes still lays the tab out without its sheet: the
+indicator is `display: inline`, 0 by 0. The observer reports it so, and no line is drawn in that frame. The next frame
+draws it, after the page has selected the third tab. With the trial, which took such a report for a drawn indicator, 6 of
+the 600 pages had no motion.
