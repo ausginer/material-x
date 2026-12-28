@@ -1,0 +1,60 @@
+The place counted from the chips that the page removed: readings for the answers to the recheck of #1210, by the architect, 2026-12-28
+
+A trial at 8ad485680 (the code of b73e08662) in slot k, in Playwright's Chromium, Firefox and WebKit, one engine at a time. The trial changed
+only how useRemovedFocus.ts counts the place: the chips that left between the last earlier chip that stays and the first later one that
+stays, less the new chips there, is the number that the page removed. Of these, one is the removed chip, and the others are taken from the
+chips that left and had fired remove, the later ones first. Every other chip that left stands for a new chip, in order. The trial wasn't
+committed: the hook was put back, and git status was clean after it.
+
+Each line is a row and, after the last "|", the element that has focus at the end, with the part of its button. A line without FF and WK is
+the same in the three engines, and otherwise its first reading is Chromium's. F3 and F4 don't name the element in the shadow root.
+
+=== tests/chip/chip-set.browser.test.ts with the trial ===
+  Chromium: 81 passed. Firefox: 80 passed, 1 skipped. WebKit: 80 passed, 1 skipped. The skipped row runs in Chromium alone.
+
+=== the reviewer's probe, ../../reviews/focus-return-1/probes/recheck-focus.browser.test.ts.txt, with the trial ===
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by createElement(); C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by createElement(), then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by createElement(); C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by createElement(); D expected | after the cancels B/impl, left ABD, end D/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by createElement() in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by createElement() in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by createElement() with one more chip at the start | A/impl
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by innerHTML; C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by innerHTML, then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by innerHTML; C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by innerHTML; D expected | after the cancels B/impl, left ABD, end D/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by innerHTML in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by innerHTML in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by innerHTML with one more chip at the start | A/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal in the same task; C expected | before B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal later; C expected | before B/impl, end body
+  F1 Delete on B, blur() on B, the removal in the next message task, before a 0 ms timer; body expected | body
+  F2 the handler removes B, awaits, and focuses #after; #after expected | after
+  F3 the set and #in are in one shadow root; the page removes B and focuses #in; host/in expected | host/
+  F4 the set in one shadow root, plain removal of B; host/C expected | host/
+  F5 Delete on B, the page removes the whole set in the handler, then puts it back without B later | body
+      FF C/impl
+      WK C/impl
+  R1 the reads of document.activeElement by the set, and its focus() calls, in order | |remove event |unfocused removal |removal read read read | end D/impl | chip overrides focus: true
+
+P1 to P4 are recheck-1, and each is on the chip in the place. The second step of P2 replaces C, which fired no remove, and property 10 moves
+nothing after such a removal: it reads body at 918263fa1 and on main too. W1 and W2 with no focus event are recheck-2, which the trial
+doesn't change.
+
+=== cases that one count can't tell apart, ../probes/place-count.browser.test.ts.txt, with the trial ===
+  G1 Delete on A and B, the page removes both and adds X: draws C D X by createElement(); C was the place, given up | D/impl
+  G2 A asked and kept, C asked, Delete on B; the page removes B and C: draws A D by createElement(); D expected | D/impl
+  G3 C asked and kept, A asked, Delete on B; the page removes A and B: draws C D by createElement(); C was the place, not promised | D/impl
+  G4 A and B asked, the page removes both without drawing again; C expected | C/impl
+  G1 Delete on A and B, the page removes both and adds X: draws C D X by innerHTML; C was the place, given up | D/impl
+  G2 A asked and kept, C asked, Delete on B; the page removes B and C: draws A D by innerHTML; D expected | D/impl
+  G3 C asked and kept, A asked, Delete on B; the page removes A and B: draws C D by innerHTML; C was the place, not promised | D/impl
+
+G2 and G4 are on the chip in the place. In G1 the page removed A and B and added X, and the set reads the same chips as when the page kept A
+and removed B (P1), so it takes the run that adds nothing. In G3 the page kept C and removed A, and the set reads the same as when it kept A
+and removed C (G2), so it takes the later chip as removed. Property 10, as amended a seventh time, promises neither.
