@@ -1,28 +1,29 @@
 # Focus and state when a dialog opens, and an `<svg>` icon in forced colors — implementation report
 
-By the implementer on 2026-12-28, on the coordinator's task for [#1167](https://github.com/ausginer/material-x/issues/1167) r1, [#1169](https://github.com/ausginer/material-x/issues/1169) r0, [#1170](https://github.com/ausginer/material-x/issues/1170) r1 and [#1171](https://github.com/ausginer/material-x/issues/1171) r0. The base is `main` at `58ebc6642`.
+By the implementer on 2026-12-28, on the coordinator's task for [#1167](https://github.com/ausginer/material-x/issues/1167) r1, [#1169](https://github.com/ausginer/material-x/issues/1169) r0, [#1170](https://github.com/ausginer/material-x/issues/1170) r2 and [#1171](https://github.com/ausginer/material-x/issues/1171) r0. The base is `main` at `58ebc6642`.
 
-**Status: the four are implemented,** by #1189. #1170 property 1, `mx-menu`, is [`repo:RD-263`](../decisions/RD-263.md), which the architect decided on a question of this unit.
+**Status: the four are implemented,** by #1189. #1170 property 1, `mx-menu`, is [`repo:RD-263`](../decisions/RD-263.md), which the architect decided on a question of this unit. Property 2, `mx-rich-tooltip`, is the nineteenth amendment of [`repo:RD-155`](../decisions/RD-155.md). A second implementer repaired two faults of this unit at `36f28d90d`: a canceled `mousedown` in the rich tooltip, and an `<svg>` in a button that becomes checked.
 
 ## What there is
 
 - **#1167:** the row waits for the view's `close` itself, then two frames, and expects one call. The finding recommends a poll. A poll ends after 1 s, and property 1 asks for as long as a test may wait. The cost is that a missing `close` fails the row by the test's own time limit of 15 s.
 - **#1169:** `useUnreportedClose`, in `packages/material-x/src/core/utils/`, runs a callback when the browser has closed a popover without `beforetoggle`. The select and both tooltips connect it. `menu.mdx` and the JSDoc of `mx-menu` name the case.
 - **#1170 property 1:** `useItemClickFocus`, in `packages/material-x/src/menu/hooks/`, with both changes that `RD-263` asks for. Of the page's element it calls `focus()` and reads `:focus-within`, and nothing else. `menu.mdx` and the JSDoc of `mx-menu` say it under _Activation_, and `menu.mdx` names the limit of a button in a page's own component.
-- **#1170 property 2:** `useActionClickFocus`, in `packages/material-x/src/tooltip/hooks/`, which only `mx-rich-tooltip` connects. It has the form of the FAB menu's `useItemClickFocus`. `rich-tooltip.mdx` and the JSDoc say what a page sees.
-- **#1171:** `forced-color-adjust: auto` on an `<svg>` in the icon slot, under forced colors, in the four sheets that the finding names.
+- **#1170 property 2:** `useActionClickFocus`, in `packages/material-x/src/tooltip/hooks/`, which only `mx-rich-tooltip` connects. It has the form of the FAB menu's `useItemClickFocus`. It also keeps the `mousedown` event of a press on an action until the `click`, and reads there whether a listener canceled it, because the page's listeners run after the tooltip's. `rich-tooltip.mdx` and the JSDoc say what a page sees.
+- **#1171:** `forced-color-adjust: auto` on an `<svg>` in the icon slot, under forced colors, in the four sheets that the finding names. In the buttons' sheet, a checked button is left out.
 
 ## What the findings didn't foresee
 
 - **An animation can't report the close in the select.** #1169 names the FAB menu's form, an animation that starts on the closed popover. In WebKit, the select's menu has no box as soon as the dialog has closed it, so no animation starts there. A `ResizeObserver` reports the lost box. It observes only while the popover is open.
 - **A popover can close before a frame has shown it open.** An observer that had been there from the connection then reported nothing, and the select stayed open. So each opening starts a new observation, whose first report comes in any case. The select's rows open the dialog at once and after a frame.
 - **The tooltip can show again after the dialog.** When a key closes the dialog, the anchor gets a visible focus, which shows a transient tooltip, as `repo:RD-155` property 4 has it.
-- **A press on an action in WebKit gives it no focus.** The hook then moves focus for a press too, and gives it to the pressed action if the tooltip stays open. A `click()` from a script with focus elsewhere moves no focus.
-- **A checked button needs no exception in #1171.** The forcing keeps a system color, so its icon stays `HighlightText`.
+- **A press can leave an action without focus.** Safari gives a pressed button no focus. That is reasoned and not read: Playwright's WebKit on Linux does focus a pressed action. The hook moves focus for such a press too, if nobody canceled its `mousedown`, and gives it to the pressed action if the tooltip stays open. The row for it presses a `<span>`, which takes no focus in any engine. A `click()` from a script with focus elsewhere moves no focus.
+- **A checked button needs an exception in #1171.** The forcing keeps a system color, but draws a color in transition as `CanvasText`. With `forced-color-adjust: auto`, the `<svg>` in a button that becomes checked was black on the highlight fill for the 0.3 s of the transition, where an `mx-icon` fades to `HighlightText`. Without this unit's rule, the `<svg>` isn't forced there and isn't black. A chip has no transition of its icon's color.
+- **The failure of `verify` at `36f28d90d` had both causes.** The row for a checked `mx-switch-button` read the picture while the `<svg>`'s transition ran, because `force` doesn't finish the transitions of a slotted element, and the element had the wrong color during it. The sheet now leaves a checked button out, the row finishes the transition, and two new rows read the color in the middle of it.
 
 ## For the architect
 
-- **`repo:RD-155` property 8** says when the tooltip focuses its anchor, and doesn't name the `click` of an action.
+- **`repo:RD-263` property 2 and a field inside the menu.** A page can put a field beside the items, cancel the `mousedown` of a press on an item to keep focus in the field, and cancel the `click` to keep the menu open. The item then takes the focus from the field, in the three engines, and without the hook the field keeps it ([readings](checks/canceled-mousedown.txt), [probe](probes/menu-canceled-mousedown.browser.test.ts.txt)). The property asks for that focus on the item, and `mx-menu` documents only items and dividers, so nothing changed here. With focus on another item, that item keeps it, as without the hook.
 - **Two texts for `.agents/docs/accessibility.md`,** from #1170. #1167 owes none.
   - For the tooltips, after _"Closing with focus on an action returns focus to the anchor."_: _"A modal dialog that an action's `click` opens returns focus to the anchor too, because the tooltip focuses the anchor before the page's listeners run."_
   - For `mx-menu`, after _"and focus returns to the element that had it."_: _"A modal dialog that an item's `click` opens returns focus there too (`repo:RD-263`)."_
@@ -45,16 +46,23 @@ The [readings](checks/witnesses.txt) name each row.
 | #1170: it gives focus back without a look at where it is | Chromium | 1: the field that a listener focused |
 | #1170: it acts whatever has focus | Chromium | 1: a script's `click()` |
 | #1170: it keeps the element of an earlier opening | Chromium | 1: the opening with nothing focused |
-| #1171: no rule in the four sheets | Chromium | 5 of 9: `mx-fab`, `mx-icon-button`, `mx-button`, `mx-assist-chip` and `mx-input-chip` |
+| #1170: the rich tooltip acts at each press, a canceled one too | Chromium | 3 of 12: the field, the text field as the anchor, and the press with a canceled `pointerdown` |
+| #1170: the rich tooltip has no rule for a press | Chromium | 1: the action that takes no focus |
+| #1170: the rich tooltip doesn't read `event.detail` | Chromium | 1: a script's `click()` after a press that ended outside |
+| #1170: the rich tooltip keeps an earlier `mousedown` | Chromium | 1: the press with a canceled `pointerdown` |
+| #1170: the rich tooltip gives focus back to the slotted element alone | Chromium | 1: the button inside an element |
+| #1171: the buttons' rule for a checked one too | Chromium | 2 of 11: `mx-switch-button` and `mx-switch-icon-button` that become checked |
+| #1171: no rule in the four sheets | Chromium | 5 of the first 9: `mx-fab`, `mx-icon-button`, `mx-button`, `mx-assist-chip` and `mx-input-chip` |
 
-The four other rows of #1171 are of disabled and checked elements, which the finding says were right before. They read the color painted at the center of the icon.
+The four other rows of those nine are of disabled and checked elements, which the finding says were right before. They read the color painted at the center of the icon.
 
 ## Checks
 
 - **In Chromium,** the suites of the select, the tooltips, the search, the menu, forced colors, the buttons, the button groups, the FABs, the chips, the snackbar and the toolbars, and the package-wide rows on parents and children, private and CSS properties, first paint, custom states, axe, traits and reduced motion pass: 4550 rows, 11 skipped.
 - **After #1170 property 1, in Chromium,** the suites of the menu, the select, the tooltips, the chips and the split button, and the package-wide rows on axe, traits, parents and children, private properties, roving focus and first paint pass: 2124 rows, 7 skipped. The menu's nine new rows weren't run in Firefox or WebKit, which are the feature proof's.
 - **Before it, in WebKit,** `select.browser.test.ts`, `tooltip.browser.test.ts` and `rich-tooltip.browser.test.ts` pass whole: 471 rows, 17 skipped.
-- **In Firefox,** the six rows of the rich tooltip pass.
+- **After the two repairs, in Chromium, Firefox and WebKit,** `rich-tooltip.browser.test.ts` passes whole: 104, 96 and 96 rows, 8 skipped in the last two. Its 12 rows of #1170 passed three times in each. The architect's probe has the results of `main` in its cases 4 and 5 for a canceled `mousedown`, in the three engines ([readings](checks/canceled-mousedown.txt)).
+- **After them, the rows of forced colors** pass in Chromium and Firefox, 226 rows each, and those of `tests/button` in the `spec` project in Chromium. The nine rows of the painted color passed 16 times in a row. WebKit has no emulation of forced colors.
 - **Format, lint and typecheck** pass on the changed files, and the scan for legacy patterns names one `click` listener in the new rows of the menu, which opens the dialog and is meant.
 - **Not run:** Safari itself, a screen reader, a Windows contrast theme, the size rows, and #1167's row in Firefox, where it was unstable.
-- **`verify`** is pending on the pull request's head. #1169 asks for a feature proof.
+- **`verify`** failed at `36f28d90d` on the row above, and is pending on the pull request's head. #1169 asks for a feature proof.

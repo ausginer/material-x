@@ -2,9 +2,8 @@ Witnesses of #1167, #1169, #1170 and #1171, by the implementer, 2026-12-27 and, 
 #1170 property 1, 2026-12-28.
 
 Each part is one change to the source, made alone and restored, with the rows of
-its finding run. The engine is in the line that names the file. No row fails
-for "#1171 button rule for a checked one too": the guard that it removes isn't in the
-repair.
+its finding run. The engine is in the line that names the file. No row failed
+for "#1171 button rule for a checked one too" then. The last part has two rows that do.
 
 ## #1169 select without the hook
 ### webkit tests/select/select.browser.test.ts exit 1
@@ -107,3 +106,37 @@ AssertionError: expected [ <button …(1)></button>, 1 ] to deeply equal [ <inpu
      × should not focus the button of an earlier opening after a dialog, when nothing had focus at this one 656ms
 AssertionError: expected <button popovertarget="menu"></button> not to be <button popovertarget="menu"></button> // Object.is equality
       Tests  1 failed | 8 passed | 91 skipped (100)
+
+# The repairs of a canceled mousedown (#1170) and of a checked button (#1171), 2026-12-28
+
+## #1170 rich tooltip: the condition on event.detail alone, as before
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected [ true, 1, …(1) ] to deeply equal [ true, 1, <input></input> ]
+      Tests  3 failed | 9 passed | 92 skipped (104)
+
+## #1170 rich tooltip: no rule for a press
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-button …(2)></mx-button> // Object.is equality
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1170 rich tooltip: no look at event.detail
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected [ <mx-button …(2)></mx-button>, 1 ] to deeply equal [ <input></input>, +0 ]
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1170 rich tooltip: an earlier mousedown kept
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected [ true, 1, …(1) ] to deeply equal [ true, 1, <input></input> ]
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1170 rich tooltip: focus given back to the slotted element alone
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+AssertionError: expected <mx-button …(2)></mx-button> to be <button></button> // Object.is equality
+      Tests  1 failed | 11 passed | 92 skipped (104)
+
+## #1171 button rule for a checked one too
+### chromium tests/forced-colors exit 1
+       × should have the color of an mx-icon there while mx-switch-button becomes checked 694ms
+       × should have the color of an mx-icon there while mx-switch-icon-button becomes checked 216ms
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(220, 221, 219)' // Object.is equality
+      Tests  2 failed | 9 passed | 215 skipped (226)
