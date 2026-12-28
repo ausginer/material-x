@@ -1,8 +1,8 @@
 /**
- * The category of each component of the spec copy's _Components_ page, by the
- * component's address (`repo:RD-258` property 1). This is the only place of
- * the site that says so. A component's stories are in the section of the same
- * name in Storybook, which the build checks.
+ * The category of each component of the site, by the component's address
+ * (`repo:RD-258` property 1). This is the only place of the site that says so.
+ * A component's stories are in the section of the same name in Storybook, which
+ * the build checks.
  */
 
 /** The categories, in the order in which the site shows them. */
@@ -24,7 +24,6 @@ export const COMPONENT_CATEGORIES: Readonly<Record<string, Category>> = {
   'components/fab-menu': 'Actions',
   'components/floating-action-button': 'Actions',
   'components/icon-buttons': 'Actions',
-  'components/segmented-buttons': 'Actions',
   'components/split-button': 'Actions',
   'components/toolbars': 'Actions',
   'components/badges': 'Communication',
@@ -41,7 +40,6 @@ export const COMPONENT_CATEGORIES: Readonly<Record<string, Category>> = {
   'components/side-sheets': 'Containment',
   'components/app-bars': 'Navigation',
   'components/navigation-bar': 'Navigation',
-  'components/navigation-drawer': 'Navigation',
   'components/navigation-rail': 'Navigation',
   'components/tabs': 'Navigation',
   'components/checkbox': 'Selection',
