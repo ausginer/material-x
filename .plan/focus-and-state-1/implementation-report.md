@@ -55,6 +55,6 @@ The four other rows of #1171 are of disabled and checked elements, which the fin
 - **After #1170 property 1, in Chromium,** the suites of the menu, the select, the tooltips, the chips and the split button, and the package-wide rows on axe, traits, parents and children, private properties, roving focus and first paint pass: 2124 rows, 7 skipped. The menu's nine new rows weren't run in Firefox or WebKit, which are the feature proof's.
 - **Before it, in WebKit,** `select.browser.test.ts`, `tooltip.browser.test.ts` and `rich-tooltip.browser.test.ts` pass whole: 471 rows, 17 skipped.
 - **In Firefox,** the six rows of the rich tooltip pass.
-- **Format, lint and typecheck** pass on the changed files, and the scan for legacy patterns finds nothing.
+- **Format, lint and typecheck** pass on the changed files, and the scan for legacy patterns names one `click` listener in the new rows of the menu, which opens the dialog and is meant.
 - **Not run:** Safari itself, a screen reader, a Windows contrast theme, the size rows, and #1167's row in Firefox, where it was unstable.
 - **`verify`** is pending on the pull request's head. #1169 asks for a feature proof.
