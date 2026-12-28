@@ -58,7 +58,8 @@ const ListButtonItemConstructor: Composed<
  * @cssprop --md-list-item-container-height - Overrides the container's minimum
  *   height, whether the item has one, two or three lines.
  * @cssprop --md-list-item-container-shape - Overrides the container corner
- *   radius, at rest and pressed. One radius, for all the corners.
+ *   radius, at rest and pressed. One length or one percentage, for all the
+ *   corners. A value that mixes the two, such as `calc(10% + 4px)`, draws 0px.
  * @cssprop --md-list-item-leading-space - Overrides the space between the
  *   container's leading edge and the content.
  * @cssprop --md-list-item-trailing-space - Overrides the space between the

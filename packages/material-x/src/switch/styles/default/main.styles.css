@@ -212,23 +212,24 @@
    * press (`repo:RD-165` property 4), and the handle stays centred. The typed
    * values at rest are declared here, so that a change of the selection or of
    * the unselected icon is a transition on this element. The sizes have none.
+   * Each typed value is a length divided by `1px` (`repo:RD-265`).
    */
   &::before {
-    --_rest-inline-size: var(--_unselected-inline-size);
-    --_rest-block-size: var(--_unselected-block-size);
+    --_rest-inline-size: calc(var(--_unselected-inline-size) / 1px);
+    --_rest-block-size: calc(var(--_unselected-block-size) / 1px);
 
     content: '';
     position: absolute;
     inset: 0;
     margin: auto;
     inline-size: calc(
-      var(--_rest-inline-size) +
-        (var(--_pressed-handle-width) - var(--_rest-inline-size)) *
+      var(--_rest-inline-size) * 1px +
+        (var(--_pressed-handle-width) - var(--_rest-inline-size) * 1px) *
         var(--_press)
     );
     block-size: calc(
-      var(--_rest-block-size) +
-        (var(--_pressed-handle-height) - var(--_rest-block-size)) *
+      var(--_rest-block-size) * 1px +
+        (var(--_pressed-handle-height) - var(--_rest-block-size) * 1px) *
         var(--_press)
     );
     border-radius: var(--_handle-shape);
@@ -239,8 +240,8 @@
   }
 
   :host(:state(checked)) &::before {
-    --_rest-inline-size: var(--_selected-handle-width);
-    --_rest-block-size: var(--_selected-handle-height);
+    --_rest-inline-size: calc(var(--_selected-handle-width) / 1px);
+    --_rest-block-size: calc(var(--_selected-handle-height) / 1px);
   }
 }
 
