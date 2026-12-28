@@ -1,0 +1,39 @@
+import { it, afterEach } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import { capture, nextFrame, settleAnimations } from '../browser.ts';
+import { arranged, boxOf, createCarousel } from './carousel.fixtures.ts';
+const wait = async (n = 6) => { for (let i = 0; i < n; i++) await nextFrame(); };
+// The darkest and the most common colors that are not the background, in the label's box.
+async function ink(frame: HTMLElement, label: HTMLElement) {
+  const image = await capture(frame); const o = frame.getBoundingClientRect(); const b = label.getBoundingClientRect(); const k = image.width / o.width;
+  const seen = new Map<string, number>();
+  for (let y = Math.floor((b.top - o.top) * k); y < (b.bottom - o.top) * k; y++) for (let x = Math.floor((b.left - o.left) * k); x < (b.right - o.left) * k; x++) {
+    const at = (y * image.width + x) * 4; const c = [...image.data.subarray(at, at + 3)].join(','); seen.set(c, (seen.get(c) ?? 0) + 1);
+  }
+  return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => c + ' x' + n).join('  ');
+}
+it('forced', { tags: ['playwright'] }, async () => {
+  await commands.emulateForcedColors(true);
+  const lines: string[] = [];
+  for (const tag of ['mx-carousel-button-item', 'mx-carousel-link-item'] as const) for (const color of ['white', '']) for (const when of ['before', 'after', 'never']) {
+    const { carousel, items } = await createCarousel({ tags: [tag, tag, tag, tag] });
+    const frame = document.createElement('div'); frame.style.cssText = 'inline-size: max-content;'; carousel.before(frame); frame.append(carousel);
+    const label = items[1]!.querySelector('span')!; label.style.cssText = 'font: 500 16px/24px sans-serif; white-space: nowrap;' + (color ? 'color:' + color : '');
+    (items[1]!.children[0] as HTMLElement).style.background = '';
+    if (when === 'before') items[1]!.toggleAttribute('disabled', true);
+    await arranged(); await wait();
+    if (when.startsWith('after')) { await ink(frame, label); items[1]!.toggleAttribute('disabled', true); await settleAnimations(carousel); await wait(30); }
+    if (when.includes('redrawn')) { label.textContent = 'Place 2!'; await wait(); }
+    lines.push(tag + ' label color [' + color + '] disabled ' + when + ': computed ' + getComputedStyle(label).color + ', button ' + getComputedStyle(boxOf(items[1]!)).color + ', painted ' + await ink(frame, label));
+    frame.remove();
+  }
+  for (const color of ['white', '']) for (const when of ['before', 'after']) for (const kind of ['mx-button', 'native']) {
+    const frame = document.createElement('div'); frame.style.cssText = 'inline-size: max-content; padding: 8px;';
+    const b = document.createElement(kind === 'native' ? 'button' : 'mx-button'); const label = document.createElement('span'); label.textContent = 'Place 2'; label.style.cssText = 'font: 500 16px/24px sans-serif;' + (color ? 'color:' + color : ''); b.append(label); frame.append(b); document.body.append(frame);
+    if (when === 'before') b.toggleAttribute('disabled', true); await wait(); if (when === 'after') { await ink(frame, label); b.toggleAttribute('disabled', true); await wait(30); }
+    lines.push(kind + ' label color [' + color + '] disabled ' + when + ': computed ' + getComputedStyle(label).color + ', painted ' + await ink(frame, label)); frame.remove();
+  }
+  await commands.emulateForcedColors(false);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 120_000);

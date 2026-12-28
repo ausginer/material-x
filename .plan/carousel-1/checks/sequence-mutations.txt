@@ -1,0 +1,44 @@
+The links whose row of tests/parent-child-sequences.browser.test.ts fails with each mutation of .plan/parent-child-1/parent-child-plan.md,
+2026-12-28, in Chromium, on ea79f54b9: with the test file of c1d77253f, which has all sequences in one document, and with groups of 60.
+11 links. The load was 31 to 50.
+
+H-no-release: src/core/utils/Holder.ts, without "held?.();"
+H-stale-list: src/core/utils/useChildren.ts, release() without its first two statements
+H-no-update:  src/core/utils/useChildren.ts, release() without "update?.(children);"
+
+H-no-release / all at once: 7 of 11 fail
+  - the button groups and their members
+  - the navigation bar and its items
+  - the tabs and their tabs
+  - the link tabs and their tabs
+  - the tabs and their panels
+  - the sortable list and its items
+  - the select and its options
+H-no-release / groups: 7 of 11 fail
+  - the button groups and their members
+  - the navigation bar and its items
+  - the tabs and their tabs
+  - the link tabs and their tabs
+  - the tabs and their panels
+  - the sortable list and its items
+  - the select and its options
+H-stale-list / all at once: 7 of 11 fail
+  - the button groups and their members
+  - the navigation bar and its items
+  - the tabs and their tabs
+  - the link tabs and their tabs
+  - the tabs and their panels
+  - the sortable list and its items
+  - the select and its options
+H-stale-list / groups: 7 of 11 fail
+  - the button groups and their members
+  - the navigation bar and its items
+  - the tabs and their tabs
+  - the link tabs and their tabs
+  - the tabs and their panels
+  - the sortable list and its items
+  - the select and its options
+H-no-update / all at once: 0 of 11 fail
+H-no-update / groups: 0 of 11 fail
+
+The rows of the chip set, the carousel and the two toolbars pass with each of the three.

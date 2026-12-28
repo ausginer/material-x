@@ -1,0 +1,423 @@
+Readings by the architect, 2026-12-28, for repo:RD-268 and repo:RD-269, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2.
+
+main:  the list's sheet and registrations at 6f5c959b2, with length-percentages.
+head:  e37bc4131, with the public shape drawn directly (repo:RD-266).
+form:  ../probes/one-corner.patch.txt on e37bc4131.
+Corners are in px at zoom 1. A percentage is of the container's 200px width. The page's shapes are inline styles in part 2 and a class in part 3.
+
+1. A length as a number (../probes/length-to-number.mjs.txt)
+
+Value of a registered <number>, by the expression and the value X. "invalid" is the initial value.
+
+X                 calc(X / 1px)                                   tan(atan2(X, 1px))        registered <percentage> of X
+12px              12 in each                                      12 in each                invalid in each
+2em               32 in each                                      32 in each                invalid in each
+50%               Chromium 50, and 33.3 at zoom 1.5; else invalid invalid in each           50% in each
+calc(10% + 4px)   Chromium 14, and 10.7 at zoom 1.5; else invalid invalid in each           invalid in each
+min(12px, 50%)    Chromium 12; else invalid                       invalid in each           invalid in each
+0                 invalid in each                                 invalid in each           invalid in each
+0px               0 in each                                       0 in each                 invalid in each
+4px 8px           invalid in each                                 invalid in each           invalid in each
+
+calc(X / 1%) is no number in Firefox for 50%, so the percentage has a registered <percentage> and no division.
+
+2. A change that interrupts a motion (../probes/one-corner.browser.test.ts.txt, "interrupted")
+
+16 pairs of changes, for both elements, with and without actions, at rest and with the press at 70 ms, at zoom 1 and 1.5: 256 of each engine.
+The first change stops at 80 ms. "Jump" is a corner at 0 ms of the second change, or of the first, more than 0.6px from the one before it.
+
+chromium main: jumps at zoom 1: 0 of 128; at 1.5: 0 of 128; other than main at zoom 1: 0 of 128; zoom 1.5 other than zoom 1: 0 of 128
+chromium head: jumps at zoom 1: 56 of 128; at 1.5: 56 of 128; other than main at zoom 1: 60 of 128; zoom 1.5 other than zoom 1: 16 of 128
+chromium form: jumps at zoom 1: 0 of 128; at 1.5: 0 of 128; other than main at zoom 1: 16 of 128; zoom 1.5 other than zoom 1: 0 of 128
+firefox  main: jumps at zoom 1: 0 of 128; at 1.5: 124 of 128; other than main at zoom 1: 0 of 128; zoom 1.5 other than zoom 1: 128 of 128
+firefox  head: jumps at zoom 1: 44 of 128; at 1.5: 44 of 128; other than main at zoom 1: 56 of 128; zoom 1.5 other than zoom 1: 0 of 128
+firefox  form: jumps at zoom 1: 0 of 128; at 1.5: 0 of 128; other than main at zoom 1: 16 of 128; zoom 1.5 other than zoom 1: 0 of 128
+webkit   main: jumps at zoom 1: 0 of 128; at 1.5: 0 of 128; other than main at zoom 1: 0 of 128; zoom 1.5 other than zoom 1: 0 of 128
+webkit   head: jumps at zoom 1: 70 of 128; at 1.5: 70 of 128; other than main at zoom 1: 74 of 128; zoom 1.5 other than zoom 1: 0 of 128
+webkit   form: jumps at zoom 1: 0 of 128; at 1.5: 0 of 128; other than main at zoom 1: 16 of 128; zoom 1.5 other than zoom 1: 0 of 128
+
+The corner before, at 0, 50 and 80 ms of the first change, and at 0, 50, 139 and 349 ms of the second. mx-list-button-item without actions, at rest, at zoom 1.
+
+chromium none > 30px > none
+   main 4 4 17.71 26.7 26.7 12.54 2.14 4
+   head 4 4 17.71 26.7 30 16.29 1.54 4
+   form 4 4 17.71 26.7 26.7 12.54 2.14 4
+firefox  none > 30px > none
+   main 4 4 17.71 26.7 26.7 12.54 2.14 4
+   head 4 4 17.71 26.7 30 16.29 1.54 4
+   form 4 4 17.71 26.7 26.7 12.54 2.14 4
+webkit   none > 30px > none
+   main 4 4 17.71 26.7 26.7 12.54 2.14 4
+   head 4 4 17.71 26.7 30 16.29 1.54 4
+   form 4 4 17.71 26.7 26.7 12.54 2.14 4
+chromium 30px > none > 30px
+   main 30 30 16.29 7.3 7.3 21.46 31.86 30
+   head 30 30 16.29 7.3 4 17.71 32.46 30
+   form 30 30 16.29 7.3 7.3 21.46 31.86 30
+firefox  30px > none > 30px
+   main 30 30 16.29 7.3 7.3 21.46 31.86 30
+   head 30 30 16.29 7.3 7.3 19.27 32.14 30
+   form 30 30 16.29 7.3 7.3 21.46 31.86 30
+webkit   30px > none > 30px
+   main 30 30 16.29 7.3 7.3 21.46 31.86 30
+   head 30 30 16.29 7.3 4 17.71 32.46 30
+   form 30 30 16.29 7.3 7.3 21.46 31.86 30
+chromium none > sel > 30px
+   main 4 4 10.33 14.48 14.48 22.66 31.47 30
+   head 4 4 10.33 14.48 16 23.38 31.32 30
+   form 4 4 10.33 14.48 14.48 22.66 31.47 30
+firefox  none > sel > 30px
+   main 4 4 10.33 14.48 14.48 22.66 31.47 30
+   head 4 4 10.33 14.48 14.48 22.66 31.47 30
+   form 4 4 10.33 14.48 14.48 22.66 31.47 30
+webkit   none > sel > 30px
+   main 4 4 10.33 14.48 14.48 22.66 31.47 30
+   head 4 4 10.33 14.48 16 23.38 31.32 30
+   form 4 4 10.33 14.48 14.48 22.66 31.47 30
+chromium 30px > none > sel
+   main 30 30 16.29 7.3 7.3 11.89 16.82 16
+   head 30 30 16.29 7.3 7.3 11.89 16.82 16
+   form 30 30 16.29 7.3 7.3 11.89 16.82 16
+firefox  30px > none > sel
+   main 30 30 16.29 7.3 7.3 11.89 16.82 16
+   head 30 30 16.29 7.3 7.3 11.89 16.82 16
+   form 30 30 16.29 7.3 7.3 11.89 16.82 16
+webkit   30px > none > sel
+   main 30 30 16.29 7.3 7.3 11.89 16.82 16
+   head 30 30 16.29 7.3 7.3 11.89 16.82 16
+   form 30 30 16.29 7.3 7.3 11.89 16.82 16
+chromium none > 30px > 12px
+   main 4 4 17.71 26.7 26.7 18.95 10.61 12
+   head 4 4 17.71 26.7 26.7 18.95 10.61 12
+   form 4 4 17.71 26.7 26.7 18.95 10.61 12
+firefox  none > 30px > 12px
+   main 4 4 17.71 26.7 26.7 18.95 10.61 12
+   head 4 4 17.71 26.7 26.7 18.95 10.61 12
+   form 4 4 17.71 26.7 26.7 18.95 10.61 12
+webkit   none > 30px > 12px
+   main 4 4 17.71 26.7 26.7 18.95 10.61 12
+   head 4 4 17.71 26.7 26.7 18.95 10.61 12
+   form 4 4 17.71 26.7 26.7 18.95 10.61 12
+chromium 12px > 30px > 12px
+   main 12 12 21.49 27.71 27.71 17.91 10.71 12
+   head 12 12 21.49 27.71 27.71 17.91 10.71 12
+   form 12 12 21.49 27.71 27.71 17.91 10.71 12
+firefox  12px > 30px > 12px
+   main 12 12 21.49 27.71 27.71 17.91 10.71 12
+   head 12 12 21.49 27.71 27.71 17.91 10.71 12
+   form 12 12 21.49 27.71 27.71 17.91 10.71 12
+webkit   12px > 30px > 12px
+   main 12 12 21.49 27.71 27.71 17.91 10.71 12
+   head 12 12 21.49 27.71 27.71 17.91 10.71 12
+   form 12 12 21.49 27.71 27.71 17.91 10.71 12
+chromium 12px > 30px > none
+   main 12 12 21.49 27.71 27.71 15.21 1.76 4
+   head 12 12 21.49 27.71 30 16.29 1.54 4
+   form 12 12 21.49 27.71 27.71 15.21 1.76 4
+firefox  12px > 30px > none
+   main 12 12 21.49 27.71 27.71 15.21 1.76 4
+   head 12 12 21.49 27.71 30 16.29 1.54 4
+   form 12 12 21.49 27.71 27.71 15.21 1.76 4
+webkit   12px > 30px > none
+   main 12 12 21.49 27.71 27.71 15.21 1.76 4
+   head 12 12 21.49 27.71 30 16.29 1.54 4
+   form 12 12 21.49 27.71 27.71 15.21 1.76 4
+chromium none > 30px > sel
+   main 4 4 17.71 26.7 26.7 32.38 30.31 30
+   head 4 4 17.71 26.7 26.7 32.38 30.31 30
+   form 4 4 17.71 26.7 26.7 32.38 30.31 30
+firefox  none > 30px > sel
+   main 4 4 17.71 26.7 26.7 32.38 30.31 30
+   head 4 4 17.71 26.7 26.7 32.38 30.31 30
+   form 4 4 17.71 26.7 26.7 32.38 30.31 30
+webkit   none > 30px > sel
+   main 4 4 17.71 26.7 26.7 32.38 30.31 30
+   head 4 4 17.71 26.7 26.7 32.38 30.31 30
+   form 4 4 17.71 26.7 26.7 32.38 30.31 30
+chromium 12px > 0 > 12px
+   main 12 12 5.67 1.52 1.52 8.06 12.86 12
+   head 12 12 5.67 1.52 1.52 8.06 12.86 12
+   form 12 12 5.67 1.52 1.52 8.06 12.86 12
+firefox  12px > 0 > 12px
+   main 12 12 5.67 1.52 1.52 8.06 12.86 12
+   head 12 12 5.67 1.52 1.52 8.06 12.86 12
+   form 12 12 5.67 1.52 1.52 8.06 12.86 12
+webkit   12px > 0 > 12px
+   main 12 12 5.67 1.52 1.52 8.06 12.86 12
+   head 12 12 5.67 1.52 1.52 8.06 12.86 12
+   form 12 12 5.67 1.52 1.52 8.06 12.86 12
+chromium none > 0 > none
+   main 4 4 1.89 0.51 0.51 2.69 4.29 4
+   head 4 4 1.89 0.51 0 2.11 4.38 4
+   form 4 4 1.89 0.51 0.51 2.69 4.29 4
+firefox  none > 0 > none
+   main 4 4 1.89 0.51 0.51 2.69 4.29 4
+   head 4 4 1.89 0.51 0 2.11 4.38 4
+   form 4 4 1.89 0.51 0.51 2.69 4.29 4
+webkit   none > 0 > none
+   main 4 4 1.89 0.51 0.51 2.69 4.29 4
+   head 4 4 1.89 0.51 0 2.11 4.38 4
+   form 4 4 1.89 0.51 0.51 2.69 4.29 4
+chromium 12px > 10% > 12px
+   main 12 12 16.22 18.98 18.98 14.63 11.43 12
+   head 12 12 16.22 18.98 18.98 14.63 11.43 12
+   form 12 12 16.22 18.98 18.98 14.63 11.43 12
+firefox  12px > 10% > 12px
+   main 12 12 16.22 18.98 18.98 14.63 11.43 12
+   head 12 12 16.22 18.98 18.98 14.63 11.43 12
+   form 12 12 16.22 18.98 18.98 14.63 11.43 12
+webkit   12px > 10% > 12px
+   main 12 12 16.22 18.98 18.98 14.63 11.43 12
+   head 12 12 16.22 18.98 18.98 14.63 11.43 12
+   form 12 12 16.22 18.98 18.98 14.63 11.43 12
+chromium none > 10% > none
+   main 4 4 12.43 17.97 17.97 9.25 2.85 4
+   head 4 4 12.43 17.97 10 6.84 3.43 4
+   form 4 4 12.43 17.97 17.97 9.25 2.85 4
+firefox  none > 10% > none
+   main 4 4 12.43 17.97 17.97 9.25 2.85 4
+   head 4 4 12.43 17.97 0 2.11 4.38 4
+   form 4 4 12.43 17.97 17.97 9.25 2.85 4
+webkit   none > 10% > none
+   main 4 4 12.43 17.97 17.97 9.25 2.85 4
+   head 4 4 12.43 17.97 0 2.11 4.38 4
+   form 4 4 12.43 17.97 17.97 9.25 2.85 4
+chromium 10% > none > 10%
+   main 20 20 11.57 6.03 6.03 14.75 21.15 20
+   head 20 10 6.84 4.76 4 12.43 21.51 20
+   form 20 20 11.57 6.03 6.03 14.75 21.15 20
+firefox  10% > none > 10%
+   main 20 20 11.57 6.03 6.03 14.75 21.15 20
+   head 20 0 2.11 3.49 3.49 12.19 21.56 20
+   form 20 20 11.57 6.03 6.03 14.75 21.15 20
+webkit   10% > none > 10%
+   main 20 20 11.57 6.03 6.03 14.75 21.15 20
+   head 20 0 2.11 3.49 4 12.43 21.51 20
+   form 20 20 11.57 6.03 6.03 14.75 21.15 20
+chromium 10% > 30px > none
+   main 20 20 25.27 28.73 28.73 15.69 1.66 4
+   head 20 20 25.27 28.73 30 16.29 1.54 4
+   form 20 20 25.27 28.73 28.73 12.66 1.66 4
+firefox  10% > 30px > none
+   main 20 20 25.27 28.73 28.73 15.69 1.66 4
+   head 20 20 25.27 28.73 30 16.29 1.54 4
+   form 20 20 25.27 28.73 28.73 12.66 1.66 4
+webkit   10% > 30px > none
+   main 20 20 25.27 28.73 28.73 15.69 1.66 4
+   head 20 20 25.27 28.73 30 16.29 1.54 4
+   form 20 20 25.27 28.73 28.73 12.66 1.66 4
+chromium 12px > 10% > 30px
+   main 12 12 16.22 18.98 18.98 24.79 31.04 30
+   head 12 12 16.22 18.98 18.98 24.79 31.04 30
+   form 12 12 16.22 18.98 18.98 23.1 31.26 30
+firefox  12px > 10% > 30px
+   main 12 12 16.22 18.98 18.98 24.79 31.04 30
+   head 12 12 16.22 18.98 18.98 24.79 31.04 30
+   form 12 12 16.22 18.98 18.98 23.1 31.26 30
+webkit   12px > 10% > 30px
+   main 12 12 16.22 18.98 18.98 24.79 31.04 30
+   head 12 12 16.22 18.98 18.98 24.79 31.04 30
+   form 12 12 16.22 18.98 18.98 23.1 31.26 30
+chromium none > sel > none
+   main 4 4 10.33 14.48 14.48 17.1 16.14 16
+   head 4 4 10.33 14.48 14.48 17.1 16.14 16
+   form 4 4 10.33 14.48 14.48 17.1 16.14 16
+firefox  none > sel > none
+   main 4 4 10.33 14.48 14.48 17.1 16.14 16
+   head 4 4 10.33 14.48 14.48 17.1 16.14 16
+   form 4 4 10.33 14.48 14.48 17.1 16.14 16
+webkit   none > sel > none
+   main 4 4 10.33 14.48 14.48 17.1 16.14 16
+   head 4 4 10.33 14.48 14.48 17.1 16.14 16
+   form 4 4 10.33 14.48 14.48 17.1 16.14 16
+
+3. In real time (the probe's "live"), at zoom 1, on mx-list-button-item, frame by frame. (1) is before the second step and (2) after it.
+The shape is 40px or 15%. "in 40 out": set, removed 40 ms later. "in 60 press": set, a press about 20 ms later. The names say 60 and mean that press.
+"press 60 in": a press, and the shape 60 ms later.
+
+chromium mx-list-button-item | 1 | in 40 out
+   main 4.0(1) 4.0(1) 7.3(1) 14.6(2) 8.1(2) 3.3(2) 3.3(2) 3.9(2) 4.1(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+   head 4.0(1) 4.0(1) 7.3(1) 40.0(2) 36.7(2) 29.4(2) 21.0(2) 13.4(2) 7.5(2) 3.6(2) 1.5(2) 0.6(2) 0.8(2) 1.4(2)
+   form 4.0(1) 4.0(1) 7.3(1) 14.6(2) 8.1(2) 3.4(2) 3.3(2) 3.9(2) 4.1(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+chromium mx-list-button-item | 1 | in 60 press
+   main 12.0(1) 12.0(1) 14.5(1) 20.2(2) 26.7(2) 32.7(2) 37.3(2) 40.3(2) 41.8(2) 42.3(2) 42.2(2) 41.8(2) 41.2(2) 40.8(2)
+   head 12.0(1) 12.0(1) 14.5(1) 20.3(2) 26.8(2) 32.7(2) 37.2(2) 40.3(2) 42.0(2) 42.6(2) 42.5(2) 42.1(2) 41.5(2) 40.9(2)
+   form 12.0(1) 12.0(1) 14.6(1) 20.2(2) 26.8(2) 32.6(2) 40.3(2) 42.0(2) 42.5(2) 42.3(2) 41.9(2) 41.3(2) 40.8(2) 40.3(2)
+chromium mx-list-button-item | 1 | press 60 in
+   main 15.1(1) 15.7(2) 18.1(2) 23.1(2) 28.7(2) 33.7(2) 37.6(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   head 15.1(1) 16.0(2) 18.2(2) 23.1(2) 28.6(2) 33.7(2) 37.6(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   form 15.7(1) 16.0(2) 18.2(2) 23.1(2) 28.7(2) 33.7(2) 37.6(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+chromium mx-list-button-item | 1 | percent in 60 press
+   main 12.0(1) 12.0(1) 13.7(1) 17.3(2) 21.5(2) 25.4(2) 28.3(2) 30.2(2) 31.1(2) 31.3(2) 31.3(2) 31.0(2) 30.7(2) 30.4(2)
+   head 12.0(1) 12.0(1) 13.7(1) 17.3(2) 21.5(2) 25.3(2) 28.2(2) 30.2(2) 31.3(2) 31.7(2) 31.6(2) 31.3(2) 30.9(2) 30.6(2)
+   form 12.0(1) 12.0(1) 13.7(1) 17.3(2) 21.5(2) 25.3(2) 28.2(2) 30.2(2) 31.2(2) 31.5(2) 31.4(2) 31.1(2) 30.7(2) 30.4(2)
+chromium mx-list-button-item | 1 | 10px>40px 40 press
+   main 10.0(1) 10.0(1) 12.7(1) 18.8(2) 25.8(2) 32.1(2) 37.0(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2) 41.0(2)
+   head 10.0(1) 10.0(1) 12.7(1) 18.8(2) 25.8(2) 32.2(2) 37.0(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2) 41.0(2)
+   form 10.0(1) 10.0(1) 12.7(1) 18.8(2) 25.8(2) 37.0(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2) 41.0(2) 40.4(2)
+chromium mx-list-button-item actions | 1 | in 40 out
+   main 4.0(1) 4.0(1) 7.3(1) 14.6(1) 22.9(2) 17.7(2) 9.7(2) 4.3(2) 2.3(2) 2.4(2) 3.2(2) 3.8(2) 4.1(2) 4.2(2)
+   head 4.0(1) 4.0(1) 7.3(1) 40.0(2) 36.7(2) 29.4(2) 21.0(2) 13.4(2) 7.5(2) 3.6(2) 1.4(2) 0.6(2) 0.8(2) 1.4(2)
+   form 4.0(1) 4.0(1) 7.3(1) 14.6(1) 22.9(2) 17.8(2) 9.7(2) 4.3(2) 2.3(2) 2.4(2) 3.2(2) 3.8(2) 4.1(2) 4.2(2)
+chromium mx-list-button-item actions | 1 | in 60 press
+   main 12.0(1) 12.0(1) 14.6(1) 20.3(2) 26.8(2) 32.8(2) 37.4(2) 40.3(2) 41.8(2) 42.3(2) 42.2(2) 41.8(2) 41.2(2) 40.8(2)
+   head 12.0(1) 12.0(1) 14.5(1) 20.2(2) 26.8(2) 32.7(2) 37.2(2) 40.3(2) 42.0(2) 42.6(2) 42.5(2) 42.1(2) 41.5(2) 40.9(2)
+   form 12.0(1) 12.0(1) 20.2(1) 26.7(2) 32.6(2) 37.2(2) 40.3(2) 41.9(2) 42.4(2) 42.3(2) 41.8(2) 41.3(2) 40.8(2) 40.3(2)
+chromium mx-list-button-item actions | 1 | press 60 in
+   main 15.1(1) 15.7(2) 18.1(2) 23.1(2) 28.7(2) 33.7(2) 37.6(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   head 15.1(1) 16.0(2) 18.2(2) 23.1(2) 28.6(2) 33.7(2) 37.6(2) 40.2(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   form 15.7(1) 16.0(2) 18.2(2) 23.1(2) 28.7(2) 33.7(2) 37.6(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+chromium mx-list-button-item actions | 1 | percent in 60 press
+   main 12.0(1) 12.0(1) 13.7(1) 17.3(2) 21.5(2) 25.4(2) 28.4(2) 30.2(2) 31.1(2) 31.3(2) 31.3(2) 31.0(2) 30.7(2) 30.4(2)
+   head 12.0(1) 12.0(1) 13.6(1) 17.3(2) 21.5(2) 25.3(2) 28.2(2) 30.2(2) 31.3(2) 31.7(2) 31.6(2) 31.3(2) 30.9(2) 30.6(2)
+   form 12.0(1) 12.0(1) 13.7(1) 17.3(2) 21.5(2) 25.3(2) 28.2(2) 30.2(2) 31.2(2) 31.5(2) 31.4(2) 31.1(2) 30.7(2) 30.4(2)
+chromium mx-list-button-item actions | 1 | 10px>40px 40 press
+   main 10.0(1) 10.0(1) 12.7(1) 18.8(2) 25.8(2) 32.1(2) 37.0(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2) 41.0(2)
+   head 10.0(1) 10.0(1) 12.8(1) 18.8(1) 25.8(2) 32.1(2) 37.0(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2) 41.0(2)
+   form 10.0(1) 10.0(1) 12.7(1) 18.8(1) 25.8(2) 32.1(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2) 41.0(2) 40.4(2)
+firefox  mx-list-button-item | 1 | in 40 out
+   main 4.0(1) 4.0(1) 7.5(1) 18.8(2) 9.5(2) 3.1(2) 3.0(2) 3.9(2) 4.1(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+   head 4.0(1) 4.0(1) 7.1(1) 40.0(2) 36.9(2) 29.4(2) 21.3(2) 13.5(2) 7.8(2) 3.6(2) 1.5(2) 0.6(2) 0.7(2) 1.3(2)
+   form 4.0(1) 4.0(1) 7.3(1) 14.6(1) 26.6(2) 20.5(2) 11.1(2) 4.4(2) 2.0(2) 2.1(2) 3.0(2) 3.8(2) 4.1(2) 4.2(2)
+firefox  mx-list-button-item | 1 | in 60 press
+   main 12.0(1) 12.0(1) 12.2(1) 16.0(2) 21.9(2) 28.7(2) 34.4(2) 38.3(2) 40.7(2) 42.0(2) 42.3(2) 42.1(2) 41.6(2) 41.1(2)
+   head 12.0(1) 12.0(1) 13.3(1) 18.1(2) 24.7(2) 31.1(2) 35.9(2) 39.5(2) 41.6(2) 42.5(2) 42.6(2) 42.2(2) 41.7(2) 41.0(2)
+   form 12.0(1) 12.0(1) 15.1(1) 21.0(2) 33.2(2) 40.5(2) 42.1(2) 42.3(2) 41.8(2) 41.2(2) 40.7(2) 40.3(2) 40.0(2) 39.8(2)
+firefox  mx-list-button-item | 1 | press 60 in
+   main 15.9(1) 16.0(2) 18.3(2) 23.2(2) 28.8(2) 33.6(2) 37.7(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   head 15.1(1) 15.7(2) 17.8(2) 22.9(2) 28.3(2) 33.7(2) 37.6(2) 40.2(2) 41.7(2) 42.3(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   form 15.9(1) 16.0(2) 18.2(2) 33.5(2) 37.6(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 40.8(2) 40.3(2) 40.1(2) 39.9(2)
+firefox  mx-list-button-item | 1 | percent in 60 press
+   main 12.0(1) 12.0(1) 12.8(1) 16.0(2) 20.3(2) 24.3(2) 27.5(2) 29.7(2) 30.9(2) 31.3(2) 31.3(2) 31.1(2) 30.8(2) 30.5(2)
+   head 12.0(1) 12.0(1) 12.9(1) 16.4(2) 20.4(2) 24.4(2) 27.6(2) 29.7(2) 31.1(2) 31.6(2) 31.7(2) 31.4(2) 31.0(2) 30.7(2)
+   form 12.0(1) 12.0(1) 13.4(1) 16.9(2) 21.1(2) 25.0(2) 28.0(2) 30.1(2) 31.1(2) 31.5(2) 31.4(2) 31.1(2) 30.8(2) 30.5(2)
+firefox  mx-list-button-item | 1 | 10px>40px 40 press
+   main 10.0(1) 10.0(1) 10.1(1) 13.2(1) 19.6(2) 26.6(2) 32.6(2) 37.5(2) 40.6(2) 42.2(2) 42.8(2) 42.7(2) 42.1(2) 41.5(2)
+   head 10.0(1) 10.0(1) 10.0(1) 12.6(1) 18.9(2) 25.6(2) 32.2(2) 37.1(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2)
+   form 10.0(1) 10.0(1) 10.1(1) 13.6(2) 20.1(2) 26.7(2) 33.0(2) 40.7(2) 42.6(2) 42.1(2) 41.5(2) 40.9(2) 40.0(2) 39.8(2)
+firefox  mx-list-button-item actions | 1 | in 40 out
+   main 4.0(1) 4.0(1) 7.1(1) 17.9(2) 9.4(2) 3.2(2) 3.0(2) 3.9(2) 4.1(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+   head 4.0(1) 4.0(1) 7.4(1) 40.0(2) 36.7(2) 29.3(2) 20.9(2) 13.4(2) 7.6(2) 3.6(2) 1.4(2) 0.6(2) 0.7(2) 1.3(2)
+   form 4.0(1) 4.0(1) 7.5(1) 14.7(1) 31.0(2) 23.6(2) 11.7(2) 4.5(2) 1.6(2) 1.8(2) 2.9(2) 3.8(2) 4.2(2) 4.2(2)
+firefox  mx-list-button-item actions | 1 | in 60 press
+   main 12.0(1) 12.0(1) 12.3(1) 16.4(2) 22.7(2) 29.1(2) 34.8(2) 38.6(2) 40.9(2) 42.0(2) 42.3(2) 42.0(2) 41.5(2) 41.1(2)
+   head 12.0(1) 12.0(1) 12.2(1) 16.0(2) 22.0(2) 28.6(2) 34.2(2) 38.1(2) 40.8(2) 42.3(2) 42.6(2) 42.4(2) 41.9(2) 41.3(2)
+   form 12.0(1) 12.0(1) 13.1(1) 18.0(2) 24.4(2) 30.6(2) 35.9(2) 39.4(2) 41.3(2) 42.1(2) 42.2(2) 41.9(2) 41.4(2) 40.9(2)
+firefox  mx-list-button-item actions | 1 | press 60 in
+   main 15.7(1) 16.0(2) 18.4(2) 23.1(2) 28.9(2) 33.7(2) 37.7(2) 40.2(2) 41.7(2) 42.3(2) 42.1(2) 41.8(2) 41.2(2) 40.8(2)
+   head 15.7(1) 16.0(2) 18.2(2) 23.0(2) 28.5(2) 33.5(2) 37.5(2) 40.3(2) 41.7(2) 42.2(2) 42.2(2) 41.8(2) 41.3(2) 40.8(2)
+   form 16.0(1) 16.0(2) 18.3(2) 23.0(2) 28.8(2) 33.9(2) 37.8(2) 40.3(2) 41.7(2) 42.3(2) 42.2(2) 41.8(2) 41.2(2) 40.7(2)
+firefox  mx-list-button-item actions | 1 | percent in 60 press
+   main 12.0(1) 12.0(1) 13.0(1) 16.1(2) 20.4(2) 24.3(2) 27.7(2) 29.8(2) 30.9(2) 31.3(2) 31.3(2) 31.1(2) 30.8(2) 30.5(2)
+   head 12.0(1) 12.0(1) 12.1(1) 14.5(2) 18.5(2) 22.6(2) 26.2(2) 28.8(2) 30.5(2) 31.4(2) 31.7(2) 31.6(2) 31.2(2) 30.8(2)
+   form 12.0(1) 12.0(1) 13.6(1) 17.3(2) 21.3(2) 25.1(2) 28.2(2) 30.1(2) 31.1(2) 31.4(2) 31.3(2) 31.0(2) 30.7(2) 30.2(2)
+firefox  mx-list-button-item actions | 1 | 10px>40px 40 press
+   main 10.0(1) 10.0(1) 10.0(1) 12.6(1) 18.9(2) 25.6(2) 32.1(2) 36.9(2) 40.3(2) 42.1(2) 42.8(2) 42.7(2) 42.2(2) 41.6(2)
+   head 10.0(1) 10.0(1) 13.9(1) 20.6(2) 27.6(2) 37.9(2) 40.9(2) 42.4(2) 42.8(2) 42.6(2) 42.1(2) 41.4(2) 40.8(2) 40.3(2)
+   form 10.0(1) 10.0(1) 10.0(1) 19.4(2) 26.3(2) 32.5(2) 37.2(2) 40.5(2) 42.2(2) 42.8(2) 42.7(2) 42.2(2) 41.5(2) 40.9(2)
+webkit   mx-list-button-item | 1 | in 40 out
+   main 4.0(1) 4.0(1) 6.4(1) 13.0(1) 13.0(2) 5.8(2) 3.1(2) 3.7(2) 4.1(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+   head 4.0(1) 4.0(1) 7.4(1) 40.0(2) 37.0(2) 30.1(2) 22.0(2) 14.6(2) 7.9(2) 4.2(2) 1.8(2) 0.7(2) 0.7(2) 1.1(2)
+   form 4.0(1) 4.0(1) 6.7(1) 6.7(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+webkit   mx-list-button-item | 1 | in 60 press
+   main 12.0(1) 12.4(1) 17.5(2) 26.8(2) 40.5(2) 41.8(2) 40.9(2) 39.9(2) 39.8(2) 39.8(2) 39.9(2) 40.0(2) 40.0(2) 40.0(2)
+   head 12.0(1) 13.2(1) 17.9(2) 24.4(2) 31.5(2) 39.9(2) 41.7(2) 42.4(2) 42.6(2) 42.3(2) 41.8(2) 41.0(2) 40.3(2) 40.1(2)
+   form 12.0(1) 12.8(1) 17.5(2) 24.0(2) 35.9(2) 41.8(2) 42.1(2) 41.2(2) 40.8(2) 40.1(2) 39.8(2) 39.8(2) 39.9(2) 40.0(2)
+webkit   mx-list-button-item | 1 | press 60 in
+   main 15.8(1) 16.1(2) 21.1(2) 25.4(2) 34.3(2) 38.1(2) 41.9(2) 42.2(2) 41.9(2) 40.8(2) 40.2(2) 39.9(2) 39.8(2) 39.9(2)
+   head 14.6(1) 16.0(2) 16.9(2) 20.8(2) 26.0(2) 33.3(2) 36.1(2) 39.0(2) 41.5(2) 42.0(2) 42.3(2) 41.9(2) 41.1(2) 40.3(2)
+   form 15.7(1) 16.1(2) 19.6(2) 28.7(2) 40.0(2) 42.2(2) 41.9(2) 41.0(2) 40.3(2) 40.0(2) 39.8(2) 39.8(2) 40.0(2) 40.0(2)
+webkit   mx-list-button-item | 1 | percent in 60 press
+   main 12.0(1) 13.4(1) 16.5(2) 21.3(2) 30.4(2) 31.2(2) 31.0(2) 30.8(2) 30.4(2) 30.3(2) 30.1(2) 30.0(2) 29.9(2) 29.9(2)
+   head 12.0(1) 12.0(1) 13.9(1) 17.7(2) 21.7(2) 25.4(2) 29.8(2) 30.9(2) 31.4(2) 31.7(2) 31.6(2) 31.0(2) 30.3(2) 30.1(2)
+   form 12.0(1) 12.3(1) 14.3(2) 22.2(2) 28.5(2) 31.0(2) 30.0(2) 29.9(2) 29.9(2) 29.9(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2)
+webkit   mx-list-button-item | 1 | 10px>40px 40 press
+   main 10.0(1) 12.3(1) 18.3(2) 25.0(2) 31.6(2) 37.7(2) 40.2(2) 41.8(2) 42.7(2) 42.8(2) 42.4(2) 41.8(2) 41.2(2) 40.4(2)
+   head 10.0(1) 12.3(1) 18.7(2) 29.8(2) 40.0(2) 42.7(2) 42.8(2) 42.7(2) 42.0(2) 40.9(2) 40.0(2) 39.9(2) 39.8(2) 39.7(2)
+   form 10.0(1) 12.3(1) 18.7(2) 32.9(2) 42.1(2) 42.0(2) 41.1(2) 40.1(2) 39.8(2) 39.8(2) 39.8(2) 40.0(2) 40.0(2) 40.0(2)
+webkit   mx-list-button-item actions | 1 | in 40 out
+   main 4.0(1) 4.0(1) 4.8(1) 10.2(1) 10.2(2) 4.0(2) 3.7(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+   head 4.0(1) 4.0(1) 4.8(1) 10.2(1) 40.0(2) 36.2(2) 31.0(2) 22.5(2) 14.1(2) 8.3(2) 4.0(2) 1.7(2) 0.7(2) 0.7(2)
+   form 4.0(1) 4.0(1) 7.4(1) 15.6(2) 8.5(2) 3.3(2) 3.0(2) 3.7(2) 4.1(2) 4.1(2) 4.0(2) 4.0(2) 4.0(2) 4.0(2)
+webkit   mx-list-button-item actions | 1 | in 60 press
+   main 12.0(1) 12.1(1) 14.7(1) 19.7(2) 28.3(2) 36.0(2) 41.3(2) 42.0(2) 42.3(2) 41.8(2) 41.3(2) 40.7(2) 40.2(2) 40.0(2)
+   head 12.0(1) 12.7(1) 16.9(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2)
+   form 12.0(1) 12.4(1) 17.9(2) 22.9(2) 32.5(2) 42.3(2) 39.9(2) 39.8(2) 39.8(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2)
+webkit   mx-list-button-item actions | 1 | press 60 in
+   main 15.6(1) 15.9(2) 23.7(2) 33.6(2) 38.5(2) 41.9(2) 42.0(2) 41.0(2) 40.3(2) 40.1(2) 39.9(2) 39.8(2) 39.9(2) 39.9(2)
+   head 14.8(1) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2)
+   form 14.7(1) 26.0(2) 33.8(2) 40.8(2) 42.1(2) 42.2(2) 41.7(2) 40.3(2) 39.9(2) 39.8(2) 39.9(2) 39.9(2) 40.0(2) 40.0(2)
+webkit   mx-list-button-item actions | 1 | percent in 60 press
+   main 12.0(1) 13.5(1) 16.7(2) 27.2(2) 31.2(2) 30.5(2) 30.2(2) 29.9(2) 29.9(2) 29.9(2) 29.9(2) 30.0(2) 30.0(2) 30.0(2)
+   head 12.0(1) 12.4(1) 14.7(2) 19.2(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2) 30.0(2)
+   form 12.0(1) 12.5(1) 15.6(2) 24.7(2) 31.3(2) 31.2(2) 31.0(2) 30.3(2) 30.0(2) 29.9(2) 29.9(2) 29.9(2) 29.9(2) 30.0(2)
+webkit   mx-list-button-item actions | 1 | 10px>40px 40 press
+   main 10.0(1) 12.3(1) 17.9(2) 25.0(2) 33.6(2) 39.5(2) 41.2(2) 42.2(2) 42.7(2) 42.8(2) 42.4(2) 41.6(2) 41.1(2) 40.6(2)
+   head 10.0(1) 16.3(2) 23.3(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2) 40.0(2)
+   form 10.0(1) 12.8(1) 22.5(2) 37.0(2) 42.8(2) 41.3(2) 40.0(2) 39.8(2) 39.7(2) 39.8(2) 39.9(2) 40.0(2) 40.0(2) 40.0(2)
+
+4. A shape that mixes a percentage with a length, at rest
+
+main and head draw calc(10% + 4px) as 24px and min(12px, 50%) as 12px. The form draws 0px for both, in each engine.
+
+5. The buttons' public lengths (../probes/public-lengths.browser.test.ts.txt)
+
+"form" is the patch's change of the button's sheet: tan(atan2()) in place of the division, in the six typed lengths.
+Each line: the leading and trailing padding and the two upper corners, at zoom 1.
+
+1 | leading | 10%
+   chromium main 0px 16px 20px 20px; head 10px 16px 20px 20px; form 0px 16px 20px 20px
+   firefox  main 0px 16px 20px 20px; head 0px 16px 20px 20px; form 0px 16px 20px 20px
+   webkit   main 0px 16px 20px 20px; head 0px 16px 20px 20px; form 0px 16px 20px 20px
+1 | trailing | 10%
+   chromium main 16px 0px 20px 20px; head 16px 10px 20px 20px; form 16px 0px 20px 20px
+   firefox  main 16px 0px 20px 20px; head 16px 0px 20px 20px; form 16px 0px 20px 20px
+   webkit   main 16px 0px 20px 20px; head 16px 0px 20px 20px; form 16px 0px 20px 20px
+1 | icon leading | 10%
+   chromium main 0px 8px 20px 20px; head 10px 8px 20px 20px; form 0px 8px 20px 20px
+   firefox  main 0px 8px 20px 20px; head 0px 8px 20px 20px; form 0px 8px 20px 20px
+   webkit   main 0px 8px 20px 20px; head 0px 8px 20px 20px; form 0px 8px 20px 20px
+1 | inner | 10%
+   chromium main 16px 16px 20px 0px; head 16px 16px 20px 10px; form 16px 16px 20px 0px
+   firefox  main 16px 16px 20px 0px; head 16px 16px 20px 0px; form 16px 16px 20px 0px
+   webkit   main 16px 16px 20px 0px; head 16px 16px 20px 0px; form 16px 16px 20px 0px
+1 | leading | 50%
+   chromium main 0px 16px 20px 20px; head 50px 16px 20px 20px; form 0px 16px 20px 20px
+   firefox  main 0px 16px 20px 20px; head 0px 16px 20px 20px; form 0px 16px 20px 20px
+   webkit   main 0px 16px 20px 20px; head 0px 16px 20px 20px; form 0px 16px 20px 20px
+1 | trailing | 50%
+   chromium main 16px 0px 20px 20px; head 16px 50px 20px 20px; form 16px 0px 20px 20px
+   firefox  main 16px 0px 20px 20px; head 16px 0px 20px 20px; form 16px 0px 20px 20px
+   webkit   main 16px 0px 20px 20px; head 16px 0px 20px 20px; form 16px 0px 20px 20px
+1 | icon leading | 50%
+   chromium main 0px 8px 20px 20px; head 50px 8px 20px 20px; form 0px 8px 20px 20px
+   firefox  main 0px 8px 20px 20px; head 0px 8px 20px 20px; form 0px 8px 20px 20px
+   webkit   main 0px 8px 20px 20px; head 0px 8px 20px 20px; form 0px 8px 20px 20px
+1 | inner | 50%
+   chromium main 16px 16px 20px 0px; head 16px 16px 20px 50px; form 16px 16px 20px 0px
+   firefox  main 16px 16px 20px 0px; head 16px 16px 20px 0px; form 16px 16px 20px 0px
+   webkit   main 16px 16px 20px 0px; head 16px 16px 20px 0px; form 16px 16px 20px 0px
+1 | leading | calc(10% + 4px)
+   chromium main 0px 16px 20px 20px; head 14px 16px 20px 20px; form 0px 16px 20px 20px
+   firefox  main 0px 16px 20px 20px; head 0px 16px 20px 20px; form 0px 16px 20px 20px
+   webkit   main 0px 16px 20px 20px; head 0px 16px 20px 20px; form 0px 16px 20px 20px
+1 | trailing | calc(10% + 4px)
+   chromium main 16px 0px 20px 20px; head 16px 14px 20px 20px; form 16px 0px 20px 20px
+   firefox  main 16px 0px 20px 20px; head 16px 0px 20px 20px; form 16px 0px 20px 20px
+   webkit   main 16px 0px 20px 20px; head 16px 0px 20px 20px; form 16px 0px 20px 20px
+1 | icon leading | calc(10% + 4px)
+   chromium main 0px 8px 20px 20px; head 14px 8px 20px 20px; form 0px 8px 20px 20px
+   firefox  main 0px 8px 20px 20px; head 0px 8px 20px 20px; form 0px 8px 20px 20px
+   webkit   main 0px 8px 20px 20px; head 0px 8px 20px 20px; form 0px 8px 20px 20px
+1 | inner | calc(10% + 4px)
+   chromium main 16px 16px 20px 0px; head 16px 16px 20px 14px; form 16px 16px 20px 0px
+   firefox  main 16px 16px 20px 0px; head 16px 16px 20px 0px; form 16px 16px 20px 0px
+   webkit   main 16px 16px 20px 0px; head 16px 16px 20px 0px; form 16px 16px 20px 0px
+
+Over 9 values, 4 cases (leading, trailing, an icon button's leading, a connected group's inner corner) and each engine, the form at zoom 1 draws what main draws, and at zoom 1.5 what it draws at zoom 1.
+A leading space that goes 10px, 40px, 10%, 10px, read at 60 ms of each change, is the same as main's to 0.01px.
+
+6. The present rows with the form in the list item, in Chromium
+
+tests/list, zoom, reduced-motion, private-properties and registered-lengths: 1410 pass and 61 fail, in list-item-press.spec and sortable-list.spec.
+A corner is now a sum with a percentage, so its computed value is "calc(0% + 4px)" and not "4px", and those rows read "4px" or a px value alone. The rows on a shape of calc(10% + 4px) and on the list of transitions fail too.

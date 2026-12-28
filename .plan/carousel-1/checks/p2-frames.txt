@@ -1,0 +1,108 @@
+Read 2026-12-22 on prototype P2 by p1-frames.mjs, one engine at a time, on a
+machine that other work shared. Each section names its command. The probe got its
+"gaps over 12px" column after the first section.
+
+##### chromium, webkit: node p1-frames.mjs <engine>
+== chromium 158.0.8127.18
+P2, wheel, main thread idle: scrolled 900px, 105 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+P2, wheel, main thread busy: scrolled 900px, 42 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+P2, touch, main thread idle: scrolled 371px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P2, touch, main thread busy: scrolled 361px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P1, wheel, main thread idle: scrolled 900px, 104 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+P1, wheel, main thread busy: scrolled 900px, 41 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+P1, touch, main thread idle: scrolled 373px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P1, touch, main thread busy: scrolled 361px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 8px
+== webkit 27.2
+P2, wheel, main thread idle: scrolled 900px, 92 different frames, items off their place by more than 3px in 0, median 1.2px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 179 different frames, items off their place by more than 3px in 0, median 1.2px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P1, wheel, main thread idle: scrolled 900px, 103 different frames, items off their place by more than 3px in 0, median 0.9px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 167 different frames, items off their place by more than 3px in 0, median 1.2px, greatest 2.2px; ends that move back 1, by up to 2px; gaps 8 to 10px
+
+##### firefox, the pointer over the items:
+##### P1_DRAWINGS=P2,P1,P2,P1,P2,P1,P2,P1,P2,P1,P2,P1 node p1-frames.mjs firefox
+== firefox 159.0
+P2, wheel, main thread idle: scrolled 900px, 79 different frames, items off their place by more than 3px in 1, gaps over 12px in 3, median 0.6px, greatest 113.4px; ends that move back 0, by up to 0px; gaps 1 to 144px
+P2, wheel, main thread busy: scrolled 900px, 149 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 144px
+P1, wheel, main thread idle: scrolled 900px, 89 different frames, items off their place by more than 3px in 37, gaps over 12px in 0, median 1.6px, greatest 7.1px; ends that move back 8, by up to 6px; gaps 8 to 12px
+P1, wheel, main thread busy: scrolled 900px, 154 different frames, items off their place by more than 3px in 28, gaps over 12px in 0, median 1.2px, greatest 32.7px; ends that move back 31, by up to 8px; gaps 8 to 12px
+P2, wheel, main thread idle: scrolled 900px, 88 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.2px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 132 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 144px
+P1, wheel, main thread idle: scrolled 900px, 84 different frames, items off their place by more than 3px in 36, gaps over 12px in 0, median 1.6px, greatest 7.3px; ends that move back 3, by up to 4px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 138 different frames, items off their place by more than 3px in 31, gaps over 12px in 0, median 1.2px, greatest 7.2px; ends that move back 33, by up to 8px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 79 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 148 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 144px
+P1, wheel, main thread idle: scrolled 900px, 82 different frames, items off their place by more than 3px in 40, gaps over 12px in 0, median 2.2px, greatest 7.2px; ends that move back 11, by up to 6px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 158 different frames, items off their place by more than 3px in 35, gaps over 12px in 0, median 1.3px, greatest 7.3px; ends that move back 41, by up to 8px; gaps 8 to 12px
+P2, wheel, main thread idle: scrolled 900px, 76 different frames, items off their place by more than 3px in 1, gaps over 12px in 0, median 0.6px, greatest 64.6px; ends that move back 0, by up to 0px; gaps 1 to 10px
+P2, wheel, main thread busy: scrolled 900px, 140 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.7px, greatest 2.1px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P1, wheel, main thread idle: scrolled 900px, 83 different frames, items off their place by more than 3px in 35, gaps over 12px in 0, median 1.6px, greatest 7.3px; ends that move back 6, by up to 4px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 154 different frames, items off their place by more than 3px in 34, gaps over 12px in 0, median 1.3px, greatest 13.7px; ends that move back 34, by up to 8px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 83 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.7px, greatest 2.1px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 149 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 143px
+P1, wheel, main thread idle: scrolled 900px, 78 different frames, items off their place by more than 3px in 35, gaps over 12px in 0, median 1.7px, greatest 7.3px; ends that move back 10, by up to 5px; gaps 8 to 12px
+P1, wheel, main thread busy: scrolled 900px, 162 different frames, items off their place by more than 3px in 39, gaps over 12px in 0, median 1.3px, greatest 73.6px; ends that move back 41, by up to 70px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 85 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 151 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 1.0px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 142px
+P1, wheel, main thread idle: scrolled 900px, 86 different frames, items off their place by more than 3px in 33, gaps over 12px in 0, median 1.6px, greatest 19.4px; ends that move back 6, by up to 6px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 158 different frames, items off their place by more than 3px in 34, gaps over 12px in 0, median 1.3px, greatest 13.7px; ends that move back 32, by up to 8px; gaps 8 to 10px
+
+##### firefox, an earlier run: P1_DRAWINGS=P2,P2,P2,P1,P1 node p1-frames.mjs firefox
+== firefox 159.0
+P2, wheel, main thread idle: scrolled 900px, 84 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 144px
+P2, wheel, main thread busy: scrolled 900px, 152 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 82 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 141 different frames, items off their place by more than 3px in 0, gaps over 12px in 2, median 0.9px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 144px
+P2, wheel, main thread idle: scrolled 900px, 78 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.6px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 141 different frames, items off their place by more than 3px in 1, gaps over 12px in 1, median 1.1px, greatest 110.3px; ends that move back 1, by up to 2px; gaps 1 to 144px
+P1, wheel, main thread idle: scrolled 900px, 83 different frames, items off their place by more than 3px in 38, gaps over 12px in 0, median 1.6px, greatest 7.2px; ends that move back 9, by up to 4px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 149 different frames, items off their place by more than 3px in 23, gaps over 12px in 0, median 1.1px, greatest 106.9px; ends that move back 18, by up to 107px; gaps 8 to 10px
+P1, wheel, main thread idle: scrolled 900px, 86 different frames, items off their place by more than 3px in 37, gaps over 12px in 0, median 1.8px, greatest 19.4px; ends that move back 8, by up to 7px; gaps 8 to 10px
+P1, wheel, main thread busy: scrolled 900px, 150 different frames, items off their place by more than 3px in 34, gaps over 12px in 0, median 1.2px, greatest 32.7px; ends that move back 39, by up to 8px; gaps 8 to 10px
+
+##### firefox, the wheel over the block padding, so that no item is hovered:
+##### P1_POINTER=padding P1_DRAWINGS=P2,P2,P2,P2,P2,P2,P2,P2 node p1-frames.mjs firefox
+== firefox 159.0
+P2, wheel, main thread idle: scrolled 900px, 77 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.3px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 129 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 79 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.3px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 144 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 83 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 132 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 79 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.1px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 136 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 82 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 139 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 86 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 142 different frames, items off their place by more than 3px in 1, gaps over 12px in 0, median 1.4px, greatest 52.0px; ends that move back 1, by up to 45px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 79 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.3px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 137 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread idle: scrolled 900px, 87 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.5px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+P2, wheel, main thread busy: scrolled 900px, 141 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 1.4px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+
+##### firefox, the pointer goes between the first two items and nothing scrolls. The
+##### probe still prints "wheel":
+##### P1_POINTER=moving P1_DRAWINGS=P2,P1,P2,P1,P2,P1 node p1-frames.mjs firefox
+== firefox 159.0
+P2, wheel, main thread idle: scrolled 0px, 19 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 138px
+P2, wheel, main thread busy: scrolled 0px, 16 different frames, items off their place by more than 3px in 0, gaps over 12px in 3, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 138px
+P1, wheel, main thread idle: scrolled 0px, 18 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P1, wheel, main thread busy: scrolled 0px, 20 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P2, wheel, main thread idle: scrolled 0px, 17 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P2, wheel, main thread busy: scrolled 0px, 17 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 138px
+P1, wheel, main thread idle: scrolled 0px, 17 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P1, wheel, main thread busy: scrolled 0px, 18 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P2, wheel, main thread idle: scrolled 0px, 14 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P2, wheel, main thread busy: scrolled 0px, 17 different frames, items off their place by more than 3px in 0, gaps over 12px in 1, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 138px
+P1, wheel, main thread idle: scrolled 0px, 18 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+P1, wheel, main thread busy: scrolled 0px, 14 different frames, items off their place by more than 3px in 0, gaps over 12px in 0, median 0.0px, greatest 0.0px; ends that move back 0, by up to 0px; gaps 8 to 8px
+
+##### a control without a carousel: node torn-frames.mjs firefox
+== firefox 159.0
+run 0: 107 frames, a part missing in 0
+run 1: 101 frames, a part missing in 0
+run 2: 100 frames, a part missing in 0
+run 3: 102 frames, a part missing in 0
+run 4: 101 frames, a part missing in 0
+run 5: 101 frames, a part missing in 0
+run 6: 100 frames, a part missing in 0
+run 7: 101 frames, a part missing in 0

@@ -1,0 +1,371 @@
+Readings of the ruling, 2026-12-28, at 1c66ae17d, whose source is that of 14b743358. Playwright's three engines.
+
+# 1. From probes/ruling-openings.browser.test.ts.txt
+
+The five places are mx-dialog, and mx-bottom-sheet and mx-side-sheet with showModal() and show().
+"<native>" is the element's own native dialog. In brackets: the places that read so.
+"as is" is the element. The other three change the native opening alone, as the probe says.
+
+## chromium, as is
+custom element with a button, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+custom element with a frame, button
+    at x>iframe; after x>iframe; events [focus x]; closed opener   [all five]
+custom element with a button, alone
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [dialog.showModal, bottom-sheet.showModal, bottom-sheet.show, side-sheet.show]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus button, blur button, focus x]; closed opener   [side-sheet.showModal]
+
+## chromium, dialog autofocus
+custom element with a button, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+custom element with a frame, button
+    at x>iframe; after x>iframe; events [focus x]; closed opener   [all five]
+custom element with a button, alone
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [dialog.showModal, bottom-sheet.showModal, bottom-sheet.show, side-sheet.show]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus button, blur button, focus x]; closed opener   [side-sheet.showModal]
+
+## chromium, dialog.focus()
+custom element with a button, button
+    at button; after button; events [focus x, blur x, focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus x, blur x, focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events [focus x, blur x]; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x, blur x, focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x, blur x, focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x, blur x, focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [dialog.showModal, bottom-sheet.showModal, bottom-sheet.show, side-sheet.show]
+button, frame autofocus
+    at x; after x; events [focus x, blur x, focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button, blur button, focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x, blur x, focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus button, blur button, focus x]; closed opener   [side-sheet.showModal]
+
+## chromium, inert
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## firefox, as is
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events []; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events []; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## firefox, dialog autofocus
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events []; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events []; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## firefox, dialog.focus()
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events []; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events []; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## firefox, inert
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events []; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events []; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## webkit, as is
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## webkit, dialog autofocus
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## webkit, dialog.focus()
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## webkit, inert
+custom element with a button, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a frame, button
+    at button; after button; events [focus button]; closed opener   [all five]
+custom element with a button, alone
+    at <native>; after <native>; events []; closed opener   [all five]
+delegatesFocus, button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+own focus(), button
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+text field, button
+    at x>field; after x>field; events [focus x]; closed opener   [all five]
+button, mx-button autofocus
+    at x>button; after x>button; events [focus x]; closed opener   [all five]
+button, frame autofocus
+    at x; after x; events [focus x]; closed opener   [all five]
+button, frame autofocus hidden
+    at button; after button; events [focus button]; closed opener   [all five]
+button, frame autofocus, in a closed tree
+    at x; after x; events [focus x]; closed opener   [all five]
+text only
+    at <native>; after <native>; events []; closed opener   [all five]
+
+## chromium, as is, with `document.activeElement === element` as the check of focusDialog.ts
+mx-dialog | showModal | button, frame autofocus, in a closed tree
+    at mx-dialog>dialog; after mx-dialog>dialog; events [focus x, blur x, focus button, blur button, focus x, blur x]; closed opener
+mx-bottom-sheet | showModal | button, frame autofocus, in a closed tree
+    at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; events [focus x, blur x, focus button, blur button, focus x, blur x]; closed opener
+mx-bottom-sheet | show | button, frame autofocus, in a closed tree
+    at mx-bottom-sheet>dialog; after mx-bottom-sheet>dialog; events [focus x, blur x, focus button, blur button, focus x, blur x]; closed opener
+mx-side-sheet | showModal | button, frame autofocus, in a closed tree
+    at mx-side-sheet>dialog; after mx-side-sheet>dialog; events [focus x, blur x, focus button, blur button, focus x, blur x]; closed opener
+mx-side-sheet | show | button, frame autofocus, in a closed tree
+    at mx-side-sheet>dialog; after mx-side-sheet>dialog; events [focus x, blur x, focus button, blur button, focus x, blur x]; closed opener
+
+# 2. From probes/ruling-steps.browser.test.ts.txt
+
+p-plain has a button in its shadow tree, and p-frame a frame.
+
+## chromium
+p-plain | native dialog | none
+    before opener; showModal x>button; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | native dialog | autofocus
+    before opener; showModal x>button; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | native dialog | tabindex
+    before opener; showModal x>button; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | in the page | none
+    x.focus() opener
+p-frame | native dialog | none
+    before opener; showModal x>iframe; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | native dialog | autofocus
+    before opener; showModal x>iframe; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | native dialog | tabindex
+    before opener; showModal x>iframe; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | in the page | none
+    x.focus() opener
+
+## firefox
+p-plain | native dialog | none
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | native dialog | autofocus
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | native dialog | tabindex
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | in the page | none
+    x.focus() opener
+p-frame | native dialog | none
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | native dialog | autofocus
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | native dialog | tabindex
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | in the page | none
+    x.focus() opener
+
+## webkit
+p-plain | native dialog | none
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | native dialog | autofocus
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | native dialog | tabindex
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-plain | in the page | none
+    x.focus() opener
+p-frame | native dialog | none
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | native dialog | autofocus
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | native dialog | tabindex
+    before opener; showModal outer>dialog; dialog.focus() outer>dialog; x.focus() outer>dialog, matches :focus false; button.focus() button; x.focus() again button
+p-frame | in the page | none
+    x.focus() opener

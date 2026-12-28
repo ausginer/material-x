@@ -1,0 +1,32 @@
+// The implementer's probe for repo:RD-268 and reviewer-5 of #1204's recheck: the largest error of the arctangent, over each range of lengths.
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/r/packages/material-x/package.json')('playwright');
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await pw[engine].launch();
+  const page = await browser.newPage();
+  await page.setContent('<div id="box"></div>');
+  const lines = await page.evaluate(() => {
+    CSS.registerProperty({ name: '--n', syntax: '<number>', inherits: false, initialValue: '-999' });
+    const box = document.querySelector('#box');
+    const read = (form, x) => { box.style.setProperty('--n', form.replaceAll('X', x + 'px')); return Number(getComputedStyle(box).getPropertyValue('--n')); };
+    const forms = { 'not rounded': 'tan(atan2(X, 1px))', rounded: 'round(tan(atan2(X, 1px)), 0.001)' };
+    const lines = [];
+    // [to, step]: each range starts at 0.
+    for (const [to, step] of [[50, 0.005], [100, 0.01], [500, 0.05], [1000, 0.1], [2000, 0.2], [9999, 1]]) {
+      for (const [name, form] of Object.entries(forms)) {
+        let worst = 0, at = 0, first = 'none';
+        for (let i = 0; i * step <= to; i++) {
+          const x = Number((i * step).toFixed(3));
+          const error = Math.abs(read(form, x) - x);
+          if (error > 0.0005 && first === 'none') first = x + 'px';
+          if (error > worst) { worst = error; at = x; }
+        }
+        lines.push('0 to ' + to + 'px by ' + step + 'px, ' + name + ': largest error ' + worst.toPrecision(2) + ' at ' + at + 'px, first over 0.0005 at ' + first);
+      }
+    }
+    lines.push([1e5, 1e6, 5e6, 6e6, 7e6, 8e6, 1e7].map((x) => x + 'px = ' + read(forms.rounded, x)).join(' | '));
+    return lines;
+  });
+  console.log('== ' + engine + ' ' + browser.version() + '\n' + lines.join('\n'));
+  await browser.close();
+}

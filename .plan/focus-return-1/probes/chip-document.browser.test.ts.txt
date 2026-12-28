@@ -1,0 +1,49 @@
+/* The architect's probe for `repo:RD-154` property 10, sixth amendment, 2026-12-28. It runs in packages/material-x/tests/chip/.
+ * Its readings are ../checks/chip-document.txt, part 1. A row named READ, and the row "dialog: removes, then closes", only print a reading: each fails
+ * where the reading differs from its expected value. */
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/input-chip.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+const chipsOf = (...l: string[]) => l.map((x) => `<mx-input-chip id="${x}" removelabel="Remove ${x}">${x}</mx-input-chip>`).join('');
+let root: HTMLElement;
+afterEach(() => { root.remove(); });
+const by = (id: string): any => document.getElementById(id);
+const name = (): string => { const e: any = document.activeElement; return e?.id || e?.localName || String(e); };
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); await slotChanged(); await nextFrame(); };
+async function create(...l: string[]): Promise<any> {
+  root = document.createElement('div');
+  root.innerHTML = `<button id="before">b</button><mx-chip-set id="set" aria-label="Chips">${chipsOf(...l)}</mx-chip-set><button id="after">a</button>`;
+  document.body.append(root); await slotChanged(); await nextFrame(); return by('set');
+}
+const make = (x: string) => { const c: any = document.createElement('mx-input-chip'); c.id = x; c.setAttribute('removelabel', 'Remove ' + x); c.textContent = x; return c; };
+const press = (k: string) => userEvent.keyboard(k);
+
+const frame = async () => { const f = document.createElement('iframe'); f.srcdoc = '<button id=in>i</button>'; const l = new Promise((r) => f.addEventListener('load', r)); root.append(f); await l; f.id = 'frame'; return f; };
+const inFrame = (f: HTMLIFrameElement) => f.contentDocument!.getElementById('in')!;
+const blur = (c: any) => c.shadowRoot.activeElement.blur();
+const start = async () => { const set = await create('A', 'B', 'C', 'D'); by('B').focus(); await press('{Delete}'); return set; };
+describe('limits', () => {
+  it('first limit: removes, then focuses its own', async () => { await start(); by('B').remove(); by('after').focus(); await wait(50); expect(name()).toBe('after'); });
+  it('fifth: blur, focus own, remove', async () => { await start(); blur(by('B')); by('after').focus(); by('B').remove(); await wait(50); expect(name()).toBe('after'); });
+  it('fifth: move in the set, focus own, remove', async () => { const s = await start(); const b = by('B'); s.append(b); by('after').focus(); b.remove(); await wait(50); expect(name()).toBe('after'); });
+  it('fifth: hidden, focus own, remove', async () => { await start(); const b = by('B'); b.hidden = true; await nextFrame(); await nextFrame(); by('after').focus(); b.remove(); await wait(50); expect(name()).toBe('after'); });
+  it('fifth: hidden and all in one task', async () => { await start(); const b = by('B'); b.hidden = true; b.getBoundingClientRect(); by('after').focus(); b.remove(); await wait(50); expect(name()).toBe('after'); });
+  it('fifth: the set leaves, focus own, the chip is removed, the set comes back', async () => { const s = await start(); const b = by('B'); const n = s.nextSibling; s.remove(); by('after').focus(); b.remove(); n.before(s); await wait(50); expect(name()).toBe('after'); });
+  it('iframe: focus into it and remove in one task', async () => { await start(); const f = await frame(); by('B').focus(); inFrame(f).focus(); by('B').remove(); await wait(50); expect(name()).toBe('frame'); });
+  it('iframe: remove, then focus into it', async () => { await start(); const f = await frame(); by('B').focus(); by('B').remove(); inFrame(f).focus(); await wait(50); expect(name()).toBe('frame'); });
+  it('iframe in a focus listener of the next chip', async () => { await start(); const f = await frame(); by('B').focus(); by('C').addEventListener('focus', () => inFrame(f).focus()); by('B').remove(); await wait(50); expect(name()).toBe('frame'); });
+  it('own element in a focus listener of the next chip', async () => { await start(); by('C').addEventListener('focus', () => by('after').focus()); by('B').remove(); await wait(50); expect(name()).toBe('after'); });
+  it('READ blur in a focus listener of the next chip', async () => { await start(); by('C').addEventListener('focus', () => blur(by('C'))); by('B').remove(); await wait(50); expect(name()).toBe('D'); });
+  it('READ moved in the set, nothing has focus, removed later', async () => { const s = await start(); const b = by('B'); s.append(b); await wait(30); b.remove(); await wait(50); expect(name()).toBe('body'); });
+  it('blur in an earlier task', async () => { await start(); blur(by('B')); await wait(30); by('B').remove(); await wait(50); expect(name()).toBe('body'); });
+  it('new chips first, then the old ones leave', async () => { const s = await start(); const old = [...s.children]; s.append(...['A', 'C', 'D'].map((x) => { const c = make(x + '2'); return c; })); for (const o of old) o.remove(); await wait(50); expect(name()).toBe('C2'); });
+  it('no focus event is heard', async () => { await start(); const stop = (e: Event) => e.stopImmediatePropagation(); window.addEventListener('focus', stop, true); by('B').remove(); await wait(50); window.removeEventListener('focus', stop, true); expect(name()).toBe('C'); });
+  it('window away by events: a focusout without relatedTarget', async () => { await start(); by('B').shadowRoot.activeElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, composed: true })); await wait(30); by('B').remove(); await wait(50); expect(name()).toBe('C'); });
+  it('dialog: removes, then closes', async () => { await start(); by('B').focus(); const d = document.createElement('dialog'); d.innerHTML = '<button>y</button>'; root.append(d); d.showModal(); await wait(20); by('B').remove(); d.close(); await wait(50); expect(name()).toBe('READ'); });
+  it('dialog: closes, then removes', async () => { await start(); by('B').focus(); const d = document.createElement('dialog'); d.innerHTML = '<button>y</button>'; root.append(d); d.showModal(); await wait(20); d.close(); by('B').remove(); await wait(50); expect(name()).toBe('C'); });
+  it('focus went to an element of the page, which lost it before the removal', async () => { await start(); by('after').focus(); await wait(30); by('after').blur(); by('B').remove(); await wait(50); expect(name()).toBe('body'); });
+  it('empties the set, then draws after an await', async () => { const s = await start(); s.replaceChildren(); await new Promise((r) => setTimeout(r, 0)); s.innerHTML = chipsOf('A', 'C', 'D'); await wait(50); expect(name()).toBe('body'); });
+  it('READ empties the set, then draws after await Promise.resolve()', async () => { const s = await start(); s.replaceChildren(); await Promise.resolve(); s.innerHTML = chipsOf('A', 'C', 'D'); await wait(50); expect(name()).toBe('body'); });
+});

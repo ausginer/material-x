@@ -1,0 +1,17 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { ACT, S } from './zz-fp-common.ts';
+import { mountZoomed } from './zoom.fixtures.ts';
+import { pressHeld, pressOf, seek } from './list/list-item-press.fixtures.ts';
+import { nextFrame } from './browser.ts';
+it('a shape in a press',{timeout:100000},async()=>{
+ const out:Record<string,unknown>={};
+ for(const a of ['',ACT]) for(const ms of [30,50,70,139]) for(const stop of [true,false]){
+  await commands.pointerMove(1200,700,1);
+  const f=await mountZoomed('<mx-list style="width:200px"><mx-list-button-item>Label'+a+'</mx-list-button-item></mx-list>',1); const e=f.querySelector<HTMLElement>('mx-list-button-item')!; const b=a?e:e.shadowRoot!.querySelector('.host')!; const r=()=>getComputedStyle(b).borderTopLeftRadius;
+  await pressHeld(e); if(stop) seek(pressOf(e),ms); else await new Promise((q)=>setTimeout(q,ms)); await nextFrame(); const seq=[r()]; e.style.setProperty(S,'30px'); seq.push(r());
+  if(stop) for(const t of b.getAnimations()) if(t instanceof CSSTransition){ t.pause(); await t.ready; t.currentTime=0; } 
+  for(let i=0;i<4;i++){ await nextFrame(); seq.push(r()); }
+  out[(a?'actions':'plain')+' | press stopped at '+ms+' | '+(stop?'the transition stopped at 0':'running')]=seq.join(' , '); await commands.pointerRelease(); f.remove(); }
+ await commands.writeFile('./zz-out/step-'+server.browser+'-'+import.meta.env['VITE_ZZ']+'.json',JSON.stringify(out));
+});

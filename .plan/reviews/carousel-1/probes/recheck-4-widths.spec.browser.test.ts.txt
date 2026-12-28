@@ -1,0 +1,30 @@
+// The order of the widths, the labels, the room and the number of large items at rest, in the three layouts, with a small largemaxwidth,
+// in narrow carousels and up to 4000 wide. Copy it into packages/material-x/tests/carousel/ as a .spec.browser.test.ts. The row throws its reading.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { arranged, createCarousel, finishMotion, shownOf } from './carousel.fixtures.ts';
+const labelOf = (i: Element) => Number(getComputedStyle(i.shadowRoot!.querySelector('.label')!).opacity);
+it('sweep', { tags: ['playwright'], timeout: 900_000 }, async () => {
+  const lines: string[] = [];
+  for (const [layout, smaller] of [['multi-browse', 2], ['hero', 1], ['center-aligned-hero', 2]] as const) for (const largeMaxWidth of [40, 70, 96, 120]) {
+    const { carousel, items } = await createCarousel({ layout, largeMaxWidth, count: 60 });
+    let n = 0; let order = 0; let label = 0; let falls = 0; let room = 0; let last = 0; let over = 0; let example = '';
+    const widths: number[] = []; for (let w = 173; w < 460; w += 3.5) widths.push(w); for (let w = 460; w <= 4000; w += 118) widths.push(w);
+    for (const width of widths) {
+      carousel.style.inlineSize = width + 'px'; await arranged(); await finishMotion(carousel);
+      const shown = shownOf(carousel).map((s) => s[2]); const large = shown.length - smaller; n++;
+      const total = shown.reduce((a, b) => a + b, 0) + (shown.length - 1) * 8;
+      const before = order + label + falls + room;
+      if (Math.min(...shown.slice(0, large)) <= Math.max(...shown.slice(large))) order++;
+      if (items.slice(0, large).some((i) => labelOf(i) < 0.999)) label++;
+      if (large < last) falls++;
+      if (Math.abs(total - (width - 32)) > 1) room++;
+      if (width <= 1300 && shown[0]! > largeMaxWidth) over = Math.max(over, shown[0]!);
+      if (order + label + falls + room > before && !example) example = width + 'px, after ' + last + ': ' + shown.map((s) => s.toFixed(2)).join(' ');
+      last = large;
+    }
+    lines.push(layout + ' ' + largeMaxWidth + ': of ' + n + ' widths, a large item not the widest ' + order + ', a large label not opaque ' + label + ', the number falls ' + falls + ', the room not filled ' + room + ', widest over the limit up to 1300 ' + over.toFixed(1) + (example ? '; ' + example : ''));
+    carousel.remove();
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

@@ -1,0 +1,27 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, settleAnimations, whenFontsReady } from '../browser.ts';
+import { arranged, boxOf, createCarousel } from './carousel.fixtures.ts';
+it('forced label', { tags: ['playwright'], timeout: 200_000 }, async () => {
+  const lines: string[] = [];
+  for (const forced of [false, true]) {
+    await commands.emulateForcedColors(forced);
+    for (const [layout, large, width] of [['multi-browse', undefined, 412], ['multi-browse', 120, 412], ['multi-browse', 90, 412], ['multi-browse', 70, 412], ['multi-browse', undefined, 320], ['multi-browse', undefined, 1000], ['hero', undefined, 412]] as const) {
+      const { carousel, items } = await createCarousel({ layout, largeMaxWidth: large, width });
+      for (const i of items) { const l = i.children[1] as HTMLElement; l.style.cssText = 'font: 900 48px/1 Roboto'; l.textContent = 'I'; }
+      await whenFontsReady(); await arranged(); await settleAnimations(carousel);
+      const o = carousel.getBoundingClientRect();
+      const { data, width: W } = await capture(carousel); const k = W / o.width;
+      const out: string[] = [];
+      for (const i of items) {
+        const b = boxOf(i); const r = b.getBoundingClientRect(); if (r.left >= o.right - 1) break;
+        const label = i.shadowRoot!.querySelector('.label')!; const l = i.children[1]!.getBoundingClientRect();
+        let dark = 765; for (let y = Math.ceil((l.top - o.top) * k); y < (l.bottom - o.top) * k; y++) for (let x = Math.ceil((l.left - o.left) * k); x < (l.right - o.left) * k; x++) { const at = (y * W + x) * 4; if (x >= 0 && x < W) dark = Math.min(dark, data[at]! + data[at + 1]! + data[at + 2]!); }
+        out.push((Math.round(r.width * 10) / 10) + 'px opacity ' + Number(getComputedStyle(label).opacity).toFixed(3) + ' darkest ' + (dark / 3).toFixed(0) + ' text at ' + (l.left - r.left).toFixed(1) + ',' + (r.bottom - l.bottom).toFixed(1));
+      }
+      lines.push((forced ? 'FORCED ' : 'normal ') + layout + ' largemaxwidth ' + (large ?? '-') + ', ' + width + 'px wide: ' + out.join(' | ')); carousel.remove();
+    }
+  }
+  await commands.emulateForcedColors(false);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

@@ -1,0 +1,41 @@
+// The forced-colors edge of a carousel item drawn in three ways: what of it is painted over a picture that fills
+// the item, the label's opacity and the text's place. Copy it into packages/material-x/tests/carousel/ as a
+// .spec.browser.test.ts and run that file in Chromium and Firefox. The row throws its reading.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { capture, resolveComputed, settleAnimations, srgb, whenFontsReady } from '../browser.ts';
+import { arranged, boxOf, createCarousel } from './carousel.fixtures.ts';
+const PICTURE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="rgb(0,160,0)"/></svg>');
+const OFF = '.host.host.host { border: 0 !important; }';
+const WAYS: Record<string, string> = {
+  'none, no forced colors': '',
+  'border, as it is': '',
+  'outline, as mx-card': OFF + '.host.host.host:not(:focus-visible) { outline: 1px solid CanvasText; outline-offset: -1px; } :host(:state(disabled)) .host.host.host { outline-color: GrayText; }',
+  'pseudo-element': OFF + ".host::after { content: ''; position: absolute; inset: 0; border: 1px solid CanvasText; border-radius: inherit; pointer-events: none; } :host(:state(disabled)) .host::after { border-color: GrayText; }",
+};
+it('edge', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  const lines: string[] = [];
+  for (const [way, css] of Object.entries(WAYS)) {
+    await commands.emulateForcedColors(!way.startsWith('none'));
+    const names = [['CanvasText', srgb(resolveComputed('color', 'CanvasText'))], ['GrayText', srgb(resolveComputed('color', 'GrayText'))], ['picture', [0, 160, 0]]] as const;
+    for (const [layout, large, focus] of [['multi-browse', undefined, false], ['multi-browse', 70, false], ['full-screen', undefined, false], ['multi-browse', undefined, true]] as const) {
+      const { carousel, items } = await createCarousel({ layout, largeMaxWidth: large });
+      for (const i of items) { const s = document.createElement('style'); s.textContent = css; i.shadowRoot!.append(s); const p = document.createElement('img'); p.src = PICTURE; await p.decode(); i.children[0]!.replaceWith(p); }
+      items[1]!.toggleAttribute('disabled', true);
+      await whenFontsReady(); await arranged();
+      if (focus) { await userEvent.keyboard('{Tab}'); if (!items[0]!.matches(':focus-within, :focus')) await userEvent.keyboard('{Tab}'); }
+      await arranged(); await settleAnimations(carousel);
+      const o = carousel.getBoundingClientRect(); const { data, width: W } = await capture(carousel); const k = W / o.width;
+      const at = (x: number, y: number) => { const a = (Math.floor((y - o.top) * k) * W + Math.floor((x - o.left) * k)) * 4; const c = [...data.subarray(a, a + 3)]; return names.find(([, n]) => n[0] === c[0] && n[1] === c[1] && n[2] === c[2])?.[0] ?? c.join(','); };
+      const out: string[] = [];
+      for (const i of items) {
+        const r = boxOf(i).getBoundingClientRect(); if (r.left >= o.right - 1 || r.top >= o.bottom - 1) break;
+        const y = r.top + r.height / 2; const x = r.left + r.width / 2; const l = i.children[1]!.getBoundingClientRect();
+        out.push(Math.round(r.width) + 'px' + (i.hasAttribute('disabled') ? ' disabled' : '') + ' opacity ' + Number(getComputedStyle(i.shadowRoot!.querySelector('.label')!).opacity).toFixed(3) + ' text at ' + (l.left - r.left).toFixed(1) + ' left ' + at(r.left + 0.5, y) + '|' + at(r.left + 1.5, y) + ' right ' + at(r.right - 0.5, y) + ' top ' + at(x, r.top + 0.5) + ' bottom ' + at(x, r.bottom - 0.5) + ' outside ' + (r.left - 3 > o.left ? at(r.left - 3, y) : '-'));
+      }
+      lines.push(way + ' / ' + layout + (large ? ' largemaxwidth ' + large : '') + (focus ? ' focused' : '') + ':\n    ' + out.slice(0, 6).join('\n    ')); carousel.remove();
+    }
+  }
+  await commands.emulateForcedColors(false);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

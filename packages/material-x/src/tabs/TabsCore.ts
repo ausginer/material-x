@@ -7,6 +7,7 @@ import type { ControlledElement } from '@ydinjs/core/element.js';
 import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { type Children, useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useBarScroll } from './hooks/useBarScroll.ts';
 import barStyles from './styles/bar/main.css.ts' with { type: 'css' };
 import type { TabActions, TabContext, TabValues } from './utils.ts';
 
@@ -40,7 +41,9 @@ export type TabsCallbacks = Readonly<{
  * holds, gives each its variant and layout, and makes them
  * one tab stop, the selected item while focus is outside them. When the page
  * selects an item, the item's indicator moves from the place of the item that
- * was selected before it, and a scrollable bar brings the item into view.
+ * was selected before it, and a scrollable bar brings the item into view. The
+ * bar starts at `scrolled`, which `readBarScroll` read before the container's
+ * own root replaced the declarative one, or else with the selected item in view.
  *
  * @returns The container's items.
  */
@@ -49,9 +52,9 @@ export function useTabsBehavior(
   bar: HTMLElement,
   slot: HTMLSlotElement,
   context: TabContext,
+  scrolled: number,
   { update }: TabsCallbacks = {},
 ): Children<TabValues, TabActions, TabItem> {
-  let scrollable = false;
   // The item whose indicator was drawn last, while it is an item: the place
   // that the next selected item's indicator moves from.
   let shown: TabItem | undefined;
@@ -79,26 +82,16 @@ export function useTabsBehavior(
     }
   };
 
-  // Scrolls the bar along its inline axis, and nothing else, until the item
-  // is wholly in view. Chromium and WebKit round a scroll position to whole
-  // pixels, and Firefox keeps the fraction, so the shift is rounded away from
-  // the item's edges: no engine then leaves part of the item out of view.
-  const reveal = (item: TabItem) => {
-    if (!scrollable) {
-      return;
-    }
+  const { revealSelected, start } = useBarScroll(host, bar, scrolled, () => {
+    // `shown` stays the former item when the page deselects it, and another
+    // item can be selected by then. While two are, `shown` is the one that the
+    // page selected last.
+    const target = shown?.selected
+      ? shown
+      : items.get().find((item) => item.selected);
 
-    const view = bar.getBoundingClientRect();
-    const { left, right } = items.actionsOf(item).getBox();
-
-    if (left < view.left) {
-      bar.scrollLeft += Math.floor(left - view.left);
-    } else if (right > view.right) {
-      bar.scrollLeft += Math.ceil(
-        Math.min(right - view.right, left - view.left),
-      );
-    }
-  };
+    return target && items.actionsOf(target).getBox();
+  });
 
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {
@@ -109,7 +102,8 @@ export function useTabsBehavior(
       }
 
       shown = item;
-      reveal(item);
+      revealSelected();
+      start();
     }
 
     look(item);
@@ -131,6 +125,7 @@ export function useTabsBehavior(
           shown = current.find((item) => item.selected);
         }
 
+        start();
         updateTabStop();
         update?.(current);
       },
@@ -144,8 +139,8 @@ export function useTabsBehavior(
       items.give({ secondary: value === 'secondary' });
     },
     layout(_, value) {
-      scrollable = value === 'scrollable';
-      items.give({ scrollable });
+      items.give({ scrollable: value === 'scrollable' });
+      start();
     },
   });
 

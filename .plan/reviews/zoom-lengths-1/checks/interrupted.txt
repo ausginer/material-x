@@ -1,0 +1,173 @@
+Motions that another change interrupts, right to left, and reduced motion, at zoom 1: main at 6f5c959b2 -> head at 301aac81b, by probes/interrupted.browser.test.ts.txt.
+The first change is stopped at 80 ms, then the second is made and stopped at 0, 50, 139 and 250 ms. A value differs when it is 0.05px or more off.
+
+== chromium: 1161 states, 25423 values; 888 values differ, 0 of them in the button family or the switch; under reduced motion 0 differ and 0 transitions of a size, space or corner run ==
+ITEM is each of the two elements, left to right and right to left.
+ITEM | none>30px, none | rest | second at 0 :: border-top-left-radius 26.696 -> 30
+ITEM | none>30px, none | rest | second at 50 :: border-top-left-radius 12.5389 -> 16.2938
+ITEM | none>30px, none | rest | second at 139 :: border-top-left-radius 2.13896 -> 1.543
+ITEM | none>30px, none | rest | second at 250 :: border-top-left-radius 4.19515 -> 4.11601
+ITEM | none>30px, none | pressed | second at 0 :: border-top-left-radius 28.2209 -> 30
+ITEM | none>30px, none | pressed | second at 50 :: border-top-left-radius 20.5979 -> 22.6197
+ITEM | none>30px, none | pressed | second at 139 :: border-top-left-radius 14.9979 -> 14.677
+ITEM | 12px>30px, none | rest | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM | 12px>30px, none | rest | second at 50 :: border-top-left-radius 15.2122 -> 16.2938
+ITEM | 12px>30px, none | rest | second at 139 :: border-top-left-radius 1.75916 -> 1.543
+ITEM | 12px>30px, none | pressed | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM | 12px>30px, none | pressed | second at 50 :: border-top-left-radius 21.5382 -> 22.6197
+ITEM | 12px>30px, none | pressed | second at 139 :: border-top-left-radius 14.8932 -> 14.677
+ITEM | 30px>none, 30px | rest | second at 0 :: border-top-left-radius 7.30403 -> 4
+ITEM | 30px>none, 30px | rest | second at 50 :: border-top-left-radius 21.4611 -> 17.7062
+ITEM | 30px>none, 30px | rest | second at 139 :: border-top-left-radius 31.861 -> 32.457
+ITEM | 30px>none, 30px | rest | second at 250 :: border-top-left-radius 29.8049 -> 29.884
+ITEM | 30px>none, 30px | pressed | second at 0 :: border-top-left-radius 17.7791 -> 16
+ITEM | 30px>none, 30px | pressed | second at 50 :: border-top-left-radius 25.4021 -> 23.3803
+ITEM | 30px>none, 30px | pressed | second at 139 :: border-top-left-radius 31.0021 -> 31.323
+ITEM | selected, 30px | rest | second at 0 :: border-top-left-radius 14.4751 -> 16
+ITEM | selected, 30px | rest | second at 50 :: border-top-left-radius 22.6592 -> 23.3803
+ITEM | selected, 30px | rest | second at 139 :: border-top-left-radius 31.4671 -> 31.323
+ITEM actions | none>30px, none | rest | second at 0 :: border-top-left-radius 26.696 -> 30
+ITEM actions | none>30px, none | rest | second at 50 :: border-top-left-radius 12.5389 -> 16.2938
+ITEM actions | none>30px, none | rest | second at 139 :: border-top-left-radius 2.13896 -> 1.543
+ITEM actions | none>30px, none | rest | second at 250 :: border-top-left-radius 4.19515 -> 4.11601
+ITEM actions | none>30px, none | pressed | second at 0 :: border-top-left-radius 28.2209 -> 30
+ITEM actions | none>30px, none | pressed | second at 50 :: border-top-left-radius 20.5979 -> 22.6197
+ITEM actions | none>30px, none | pressed | second at 139 :: border-top-left-radius 14.9979 -> 14.677
+ITEM actions | 12px>30px, none | rest | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM actions | 12px>30px, none | rest | second at 50 :: border-top-left-radius 15.2122 -> 16.2938
+ITEM actions | 12px>30px, none | rest | second at 139 :: border-top-left-radius 1.75916 -> 1.543
+ITEM actions | 12px>30px, none | pressed | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM actions | 12px>30px, none | pressed | second at 50 :: border-top-left-radius 21.5382 -> 22.6197
+ITEM actions | 12px>30px, none | pressed | second at 139 :: border-top-left-radius 14.8932 -> 14.677
+ITEM actions | 30px>none, 30px | rest | second at 0 :: border-top-left-radius 7.30403 -> 4
+ITEM actions | 30px>none, 30px | rest | second at 50 :: border-top-left-radius 21.4611 -> 17.7062
+ITEM actions | 30px>none, 30px | rest | second at 139 :: border-top-left-radius 31.861 -> 32.457
+ITEM actions | 30px>none, 30px | rest | second at 250 :: border-top-left-radius 29.8049 -> 29.884
+ITEM actions | 30px>none, 30px | pressed | second at 0 :: border-top-left-radius 17.7791 -> 16
+ITEM actions | 30px>none, 30px | pressed | second at 50 :: border-top-left-radius 25.4021 -> 23.3803
+ITEM actions | 30px>none, 30px | pressed | second at 139 :: border-top-left-radius 31.0021 -> 31.323
+ITEM actions | selected, 30px | rest | second at 0 :: border-top-left-radius 14.4751 -> 16
+ITEM actions | selected, 30px | rest | second at 50 :: border-top-left-radius 22.6592 -> 23.3803
+ITEM actions | selected, 30px | rest | second at 139 :: border-top-left-radius 31.4671 -> 31.323
+
+== firefox: 1161 states, 25423 values; 696 values differ, 0 of them in the button family or the switch; under reduced motion 0 differ and 0 transitions of a size, space or corner run ==
+ITEM is each of the two elements, left to right and right to left.
+ITEM | none>30px, none | rest | second at 0 :: border-top-left-radius 26.696 -> 30
+ITEM | none>30px, none | rest | second at 50 :: border-top-left-radius 12.5389 -> 16.2938
+ITEM | none>30px, none | rest | second at 139 :: border-top-left-radius 2.13896 -> 1.543
+ITEM | none>30px, none | rest | second at 250 :: border-top-left-radius 4.19515 -> 4.11601
+ITEM | none>30px, none | pressed | second at 0 :: border-top-left-radius 28.2209 -> 30
+ITEM | none>30px, none | pressed | second at 50 :: border-top-left-radius 20.5979 -> 22.6197
+ITEM | none>30px, none | pressed | second at 139 :: border-top-left-radius 14.9979 -> 14.677
+ITEM | 12px>30px, none | rest | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM | 12px>30px, none | rest | second at 50 :: border-top-left-radius 15.2122 -> 16.2938
+ITEM | 12px>30px, none | rest | second at 139 :: border-top-left-radius 1.75916 -> 1.543
+ITEM | 12px>30px, none | pressed | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM | 12px>30px, none | pressed | second at 50 :: border-top-left-radius 21.5382 -> 22.6197
+ITEM | 12px>30px, none | pressed | second at 139 :: border-top-left-radius 14.8932 -> 14.677
+ITEM | 30px>none, 30px | rest | second at 50 :: border-top-left-radius 21.4611 -> 19.2685
+ITEM | 30px>none, 30px | rest | second at 139 :: border-top-left-radius 31.861 -> 32.1448
+ITEM | 30px>none, 30px | rest | second at 250 :: border-top-left-radius 29.8049 -> 29.8987
+ITEM | 30px>none, 30px | pressed | second at 50 :: border-top-left-radius 25.4021 -> 24.2215
+ITEM | 30px>none, 30px | pressed | second at 139 :: border-top-left-radius 31.0021 -> 31.1549
+ITEM | 30px>none, 30px | pressed | second at 250 :: border-top-left-radius 29.8949 -> 29.9455
+ITEM actions | none>30px, none | rest | second at 0 :: border-top-left-radius 26.696 -> 30
+ITEM actions | none>30px, none | rest | second at 50 :: border-top-left-radius 12.5389 -> 16.2938
+ITEM actions | none>30px, none | rest | second at 139 :: border-top-left-radius 2.13896 -> 1.543
+ITEM actions | none>30px, none | rest | second at 250 :: border-top-left-radius 4.19515 -> 4.11601
+ITEM actions | none>30px, none | pressed | second at 0 :: border-top-left-radius 28.2209 -> 30
+ITEM actions | none>30px, none | pressed | second at 50 :: border-top-left-radius 20.5979 -> 22.6197
+ITEM actions | none>30px, none | pressed | second at 139 :: border-top-left-radius 14.9979 -> 14.677
+ITEM actions | 12px>30px, none | rest | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM actions | 12px>30px, none | rest | second at 50 :: border-top-left-radius 15.2122 -> 16.2938
+ITEM actions | 12px>30px, none | rest | second at 139 :: border-top-left-radius 1.75916 -> 1.543
+ITEM actions | 12px>30px, none | pressed | second at 0 :: border-top-left-radius 27.7126 -> 30
+ITEM actions | 12px>30px, none | pressed | second at 50 :: border-top-left-radius 21.5382 -> 22.6197
+ITEM actions | 12px>30px, none | pressed | second at 139 :: border-top-left-radius 14.8932 -> 14.677
+ITEM actions | 30px>none, 30px | rest | second at 50 :: border-top-left-radius 21.4611 -> 19.2685
+ITEM actions | 30px>none, 30px | rest | second at 139 :: border-top-left-radius 31.861 -> 32.1448
+ITEM actions | 30px>none, 30px | rest | second at 250 :: border-top-left-radius 29.8049 -> 29.8987
+ITEM actions | 30px>none, 30px | pressed | second at 50 :: border-top-left-radius 25.4021 -> 24.2215
+ITEM actions | 30px>none, 30px | pressed | second at 139 :: border-top-left-radius 31.0021 -> 31.1549
+ITEM actions | 30px>none, 30px | pressed | second at 250 :: border-top-left-radius 29.8949 -> 29.9455
+
+== webkit: 1161 states, 25423 values; 1144 values differ, 0 of them in the button family or the switch; under reduced motion 0 differ and 0 transitions of a size, space or corner run ==
+ITEM is each of the two elements, left to right and right to left.
+ITEM | none>30px, none | rest | second at 0 :: border-top-left-radius 26.695974 -> 30
+ITEM | none>30px, none | rest | second at 50 :: border-top-left-radius 12.538877 -> 16.293772
+ITEM | none>30px, none | rest | second at 139 :: border-top-left-radius 2.138961 -> 1.543
+ITEM | none>30px, none | rest | second at 250 :: border-top-left-radius 4.195149 -> 4.116014
+ITEM | none>30px, none | pressed | second at 0 :: border-top-left-radius 28.220909 -> 30
+ITEM | none>30px, none | pressed | second at 50 :: border-top-left-radius 20.597857 -> 22.619722
+ITEM | none>30px, none | pressed | second at 139 :: border-top-left-radius 14.997902 -> 14.677
+ITEM | 12px>30px, none | rest | second at 0 :: border-top-left-radius 27.712597 -> 30
+ITEM | 12px>30px, none | rest | second at 50 :: border-top-left-radius 15.212201 -> 16.293772
+ITEM | 12px>30px, none | rest | second at 139 :: border-top-left-radius 1.75916 -> 1.543
+ITEM | 12px>30px, none | pressed | second at 0 :: border-top-left-radius 27.712597 -> 30
+ITEM | 12px>30px, none | pressed | second at 50 :: border-top-left-radius 21.538153 -> 22.619722
+ITEM | 12px>30px, none | pressed | second at 139 :: border-top-left-radius 14.89316 -> 14.677
+ITEM | 30px>none, 30px | rest | second at 0 :: border-top-left-radius 7.304026 -> 4
+ITEM | 30px>none, 30px | rest | second at 50 :: border-top-left-radius 21.461124 -> 17.706228
+ITEM | 30px>none, 30px | rest | second at 139 :: border-top-left-radius 31.86104 -> 32.457001
+ITEM | 30px>none, 30px | rest | second at 250 :: border-top-left-radius 29.804852 -> 29.883986
+ITEM | 30px>none, 30px | pressed | second at 0 :: border-top-left-radius 17.779091 -> 16
+ITEM | 30px>none, 30px | pressed | second at 50 :: border-top-left-radius 25.402143 -> 23.380278
+ITEM | 30px>none, 30px | pressed | second at 139 :: border-top-left-radius 31.002098 -> 31.323
+ITEM | selected, 30px | rest | second at 0 :: border-top-left-radius 14.475065 -> 16
+ITEM | selected, 30px | rest | second at 50 :: border-top-left-radius 22.659231 -> 23.380278
+ITEM | selected, 30px | rest | second at 139 :: border-top-left-radius 31.467106 -> 31.323
+ITEM actions | none>30px, none | rest | second at 0 :: border-top-left-radius 26.695974 -> 30
+ITEM actions | none>30px, none | rest | second at 50 :: border-top-left-radius 12.538877 -> 16.293772
+ITEM actions | none>30px, none | rest | second at 139 :: border-top-left-radius 2.138961 -> 1.543
+ITEM actions | none>30px, none | rest | second at 250 :: border-top-left-radius 4.195149 -> 4.116014
+ITEM actions | none>30px, none | pressed | first at 80 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, none | pressed | second at 0 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, none | pressed | second at 50 :: border-top-left-radius 20.597857 -> 22.619722
+ITEM actions | none>30px, none | pressed | second at 139 :: border-top-left-radius 14.997902 -> 14.677
+ITEM actions | none>30px, 12px | pressed | first at 80 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, 12px | pressed | second at 0 :: border-top-left-radius 28.220909 -> 12
+ITEM actions | none>30px, 12px | pressed | second at 50 :: border-top-left-radius 19.669851 -> 12
+ITEM actions | none>30px, 12px | pressed | second at 139 :: border-top-left-radius 10.467124 -> 12
+ITEM actions | none>30px, 12px | pressed | second at 250 :: border-top-left-radius 12.072379 -> 12
+ITEM actions | 12px>30px, 12px | pressed | first at 80 :: border-top-left-radius 27.712597 -> 30
+ITEM actions | 12px>30px, 12px | pressed | second at 0 :: border-top-left-radius 27.712597 -> 12
+ITEM actions | 12px>30px, 12px | pressed | second at 50 :: border-top-left-radius 17.91153 -> 12
+ITEM actions | 12px>30px, 12px | pressed | second at 139 :: border-top-left-radius 10.711588 -> 12
+ITEM actions | 12px>30px, 12px | pressed | second at 250 :: border-top-left-radius 12.135103 -> 12
+ITEM actions | 12px>30px, none | rest | second at 0 :: border-top-left-radius 27.712597 -> 30
+ITEM actions | 12px>30px, none | rest | second at 50 :: border-top-left-radius 15.212201 -> 16.293772
+ITEM actions | 12px>30px, none | rest | second at 139 :: border-top-left-radius 1.75916 -> 1.543
+ITEM actions | 12px>30px, none | pressed | first at 80 :: border-top-left-radius 27.712597 -> 30
+ITEM actions | 12px>30px, none | pressed | second at 0 :: border-top-left-radius 27.712597 -> 30
+ITEM actions | 12px>30px, none | pressed | second at 50 :: border-top-left-radius 21.538153 -> 22.619722
+ITEM actions | 12px>30px, none | pressed | second at 139 :: border-top-left-radius 14.89316 -> 14.677
+ITEM actions | 12px>50%, 12px | pressed | first at 80 :: border-top-left-radius calc(43.646105% + 1.524935px) -> 50%
+ITEM actions | 12px>50%, 12px | pressed | second at 0 :: border-top-left-radius calc(43.646105% + 1.524935px) -> 12
+ITEM actions | 12px>50%, 12px | pressed | second at 50 :: border-top-left-radius calc(16.420916% + 8.05898px) -> 12
+ITEM actions | 12px>50%, 12px | pressed | second at 139 :: border-top-left-radius calc(-3.578922% + 12.858941px) -> 12
+ITEM actions | 12px>50%, 12px | pressed | second at 250 :: border-top-left-radius calc(0.375286% + 11.909931px) -> 12
+ITEM actions | 30px>none, 30px | rest | second at 0 :: border-top-left-radius 7.304026 -> 4
+ITEM actions | 30px>none, 30px | rest | second at 50 :: border-top-left-radius 21.461124 -> 17.706228
+ITEM actions | 30px>none, 30px | rest | second at 139 :: border-top-left-radius 31.86104 -> 32.457001
+ITEM actions | 30px>none, 30px | rest | second at 250 :: border-top-left-radius 29.804852 -> 29.883986
+ITEM actions | 30px>none, 30px | pressed | second at 0 :: border-top-left-radius 17.779091 -> 30; border-top-left-radius 17.779091 -> 16
+ITEM actions | 30px>none, 30px | pressed | second at 50 :: border-top-left-radius 25.402143 -> 30; border-top-left-radius 25.402143 -> 23.380278
+ITEM actions | 30px>none, 30px | pressed | second at 139 :: border-top-left-radius 31.002098 -> 30; border-top-left-radius 31.002098 -> 31.323
+ITEM actions | 30px>none, 30px | pressed | second at 250 :: border-top-left-radius 29.89492 -> 30
+ITEM actions | selected, 30px | rest | second at 0 :: border-top-left-radius 14.475065 -> 16
+ITEM actions | selected, 30px | rest | second at 50 :: border-top-left-radius 22.659231 -> 23.380278
+ITEM actions | selected, 30px | rest | second at 139 :: border-top-left-radius 31.467106 -> 31.323
+ITEM actions | selected, 30px | pressed | second at 0 :: border-top-left-radius 16 -> 30
+ITEM actions | selected, 30px | pressed | second at 50 :: border-top-left-radius 23.380278 -> 30
+ITEM actions | selected, 30px | pressed | second at 139 :: border-top-left-radius 31.323 -> 30
+ITEM actions | selected, 30px | pressed | second at 250 :: border-top-left-radius 29.937531 -> 30
+ITEM actions | none>30px, selected | pressed | first at 80 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, selected | pressed | second at 0 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, selected | pressed | second at 50 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, selected | pressed | second at 139 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, selected | pressed | second at 250 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, disabled | pressed | first at 80 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, disabled | pressed | second at 0 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, disabled | pressed | second at 50 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, disabled | pressed | second at 139 :: border-top-left-radius 28.220909 -> 30
+ITEM actions | none>30px, disabled | pressed | second at 250 :: border-top-left-radius 28.220909 -> 30

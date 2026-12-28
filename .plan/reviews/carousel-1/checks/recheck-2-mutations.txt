@@ -1,0 +1,59 @@
+The mutations of the second recheck at bb0fe1bcf, 2026-12-28, by .plan/carousel-1/probes/witnesses.mjs in a copy of the tree, one engine after another.
+The numbers are the failing rows of the file that the script names. A dash is an engine that it wasn't run in.
+W and C are the script's own. R are mine, by the same script with the edits below.
+
+C32  the return of a held item is taken for a press alone                                 chromium     3  firefox     3  webkit     3  of 18
+C35  the scroll to a focused item is smooth under reduced motion                          chromium     1  firefox     1  webkit     1  of 22
+W1   the items are the elements assigned to the slot itself                               chromium    51  firefox    51  webkit    51  of 112
+W2   a hidden slot of a wrapper is not followed                                           chromium     6  firefox     6  webkit     6  of 112
+W3   the items of a hidden slot of a wrapper have places                                  chromium     4  firefox     4  webkit     4  of 112
+W4   a report of hidden or disabled moves no tab stop                                     chromium     4  firefox     4  webkit     4  of 52
+R1   the carousel's own tab stop counts the items of a hidden slot                        chromium     2  firefox     2  webkit     2  of 112
+R2   a hidden slot of an outer wrapper hides only what is assigned to it itself           chromium     0  firefox     0  webkit     0  of 112
+R3   the neighbors of a pressed item are counted with the items of a hidden slot          chromium     0  firefox     0  webkit     0  of 112
+R4   no hidden slot is observed, for every parent                                         chromium    22  firefox    22  webkit    22  of 112
+R5   the slots of further wrappers are not found                                          chromium     2  firefox     2  webkit     2  of 112
+R6   a slot in fallback content is not found                                              chromium     2  firefox     2  webkit     2  of 112
+R7   an item of a hidden slot keeps its last place                                        chromium     0  firefox     0  webkit     0  of 112
+C38  the scroll is smooth also when the page reads the carousel at the item's stop        chromium     0  firefox 1,1,1  webkit     0  of 22
+C39a the forced color of a disabled item is on its edge alone                             chromium     3  firefox     4  webkit     -  of 20
+C39b only a button item has the forced color on its text                                  chromium     2  firefox     2  webkit     -  of 20
+C39c only a link item has the forced color on its text                                    chromium     1  firefox     2  webkit     -  of 20
+C20a a neighbor's spring starts apart from the rearrangement's                            chromium     5  firefox     -  webkit     -  of 19
+C20b the springs start one after another                                                  chromium    17  firefox     -  webkit     -  of 19
+C20c getAnimations() is read                                                              chromium    14  firefox     -  webkit     -  of 19
+C20d the tab stop is chosen twice                                                         chromium     1  firefox     -  webkit     -  of 19
+C20e a change of the layout chooses the tab stop                                          chromium     2  firefox     -  webkit     -  of 19
+C20f the neighbors are told of a returned press apart from the arrangement                chromium     4  firefox     -  webkit     -  of 19
+
+The edits of R1 to R7, all read with tests/forwarded-children:
+R1  useItemFocus.ts             getShown(items, slot).some(  ->  items.get().filter((i) => !i.hidden).some(
+R2  utils.ts                    forwarded.assignedElements({ flatten: true })  ->  forwarded.assignedElements()
+R3  createPressedNeighbors.ts   const shown = getShown(items, slot);  ->  const shown = items.get().filter((i) => !i.hidden);
+R4  followForwardedSlots.ts     observer.observe(...)  ->  void forwarded;
+R5  followForwardedSlots.ts     add(element.assignedElements());  removed
+R6  followForwardedSlots.ts     add(element.children);  removed
+R7  useArrangement.ts           !placed.has(item)  ->  !isArranged || item.hidden
+R7 changes nothing that shows: the item isn't drawn while its slot is hidden, and has a new place when it is shown.
+
+R2 and R3 change what a visitor sees, by probes/recheck-2-rows.browser.test.ts.txt. An item is its name, its start and its width.
+-- unmutated
+Error: PROBE chromium
+two wrappers, inner slot hidden: A16+186 B210+122 C340+56 tab null
+A held, a hidden slot after it: A12+194 B214+118 C340+56 tab null
+-- unmutated
+Error: PROBE firefox
+two wrappers, inner slot hidden: A16+186 B210+122 C340+56 tab null
+A held, a hidden slot after it: A12+194 B214+118 C340+56 tab null
+-- unmutated
+Error: PROBE webkit
+two wrappers, inner slot hidden: A16+186 B210+122 C340+56 tab null
+A held, a hidden slot after it: A12+194 B214+118 C340+56 tab null
+-- R2
+Error: PROBE chromium
+two wrappers, inner slot hidden: A210+122 B340+56 C404+56 tab null
+A held, a hidden slot after it: A12.5+193 B213.5+118.5 C340+56 tab null
+-- R3
+Error: PROBE chromium
+two wrappers, inner slot hidden: A16+186 B210+122 C340+56 tab null
+A held, a hidden slot after it: A12+194 B210+122 C340+56 tab null

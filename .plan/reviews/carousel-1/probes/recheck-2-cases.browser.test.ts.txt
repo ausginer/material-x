@@ -1,0 +1,81 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, settleAnimations } from '../browser.ts';
+import { arranged, boxOf, createItem, finishMotion, scrollRested, springsOf } from './carousel.fixtures.ts';
+const n = (v: number) => Math.round(v * 2) / 2;
+const labelOf = (i: Element | null | undefined) => i?.textContent?.trim() ?? '-';
+const mk = (name: string, slot = '', tag: any = 'mx-carousel-button-item') => { const i = createItem(tag, name); if (slot) i.slot = slot; return i; };
+async function rest(c: HTMLElement) { await arranged(); await finishMotion(c); await settleAnimations(c); await arranged(); }
+function wrap(inner: string, mode: ShadowRootMode, items: HTMLElement[]) {
+  const box = document.createElement('div'); box.innerHTML = '<button>before</button><div></div><button>after</button>'; document.body.append(box);
+  const host = box.children[1] as HTMLElement; const root = host.attachShadow({ mode });
+  root.innerHTML = '<mx-carousel aria-label="L" style="inline-size: 412px; block-size: 200px">' + inner + '</mx-carousel>';
+  host.append(...items);
+  return { box, host, root, carousel: root.firstElementChild as HTMLElement, slots: [...root.querySelectorAll('slot')], before: box.children[0] as HTMLElement };
+}
+/** Each shown item's start and width, the carousel's own tabindex, and the tab stop. */
+const places = (c: HTMLElement, items: HTMLElement[]) => { const o = c.getBoundingClientRect(); return items.filter((i) => i.checkVisibility()).map((i) => { const b = boxOf(i).getBoundingClientRect(); return labelOf(i) + n(b.left - o.left) + '+' + n(b.width); }).slice(0, 5).join(' ') + ' | host tab ' + c.getAttribute('tabindex') + ' stop ' + (items.filter((i) => i.checkVisibility() && boxOf(i).getAttribute('tabindex') !== '-1').map(labelOf).join('') || '-'); };
+const where = (c: HTMLElement) => { const a = document.activeElement; return c.matches(':focus') ? 'CAROUSEL' : a === document.body ? 'body' : labelOf(a).slice(0, 8) || a!.localName; };
+const tabs = async (before: HTMLElement, c: HTMLElement) => { before.focus(); const out: string[] = []; for (let k = 0; k < 3; k++) { await userEvent.keyboard('{Tab}'); out.push(where(c)); } return out.join(' > '); };
+it('cases', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  const lines: string[] = [];
+  const say = (s: string) => lines.push(s);
+  for (const mode of ['open', 'closed'] as const) {
+    say('== ' + mode);
+    for (const [what, css] of [['hidden', ''], ['display: none', 'display: none']] as const) {
+      const items = [mk('X', 'x'), mk('A'), mk('B'), mk('C')];
+      const w = wrap('<slot name="x"></slot><slot></slot>', mode, items); await rest(w.carousel);
+      if (css) w.slots[0]!.style.cssText = css; else w.slots[0]!.hidden = true; await rest(w.carousel);
+      say('slot by ' + what + ': ' + places(w.carousel, items) + ' | Tab ' + await tabs(w.before, w.carousel)); w.box.remove();
+      const d = [mk('X'), mk('A'), mk('B'), mk('C')]; const box = document.createElement('div'); box.innerHTML = '<button>before</button><mx-carousel aria-label="L" style="inline-size: 412px; block-size: 200px"></mx-carousel><button>after</button>'; document.body.append(box); const c = box.children[1] as HTMLElement; c.append(...d); await rest(c);
+      if (css) d[0]!.style.cssText = css; else d[0]!.hidden = true; await rest(c);
+      say('direct item by ' + what + ': ' + places(c, d) + ' | Tab ' + await tabs(box.children[0] as HTMLElement, c)); box.remove();
+    }
+    for (const css of ['', 'display: none']) {
+      const items = ['A', 'B', 'C'].map((s) => mk(s)); const w = wrap('<slot></slot>', mode, items); await rest(w.carousel);
+      if (css) w.slots[0]!.style.cssText = css; else w.slots[0]!.hidden = true; await rest(w.carousel);
+      const a = places(w.carousel, items) + ' Tab ' + await tabs(w.before, w.carousel);
+      if (css) w.slots[0]!.style.cssText = ''; else w.slots[0]!.hidden = false; await rest(w.carousel);
+      say('all by ' + (css || 'hidden') + ': ' + a + ' || shown ' + places(w.carousel, items) + ' Tab ' + await tabs(w.before, w.carousel)); w.box.remove();
+    }
+    {
+      const items = ['A', 'B', 'C', 'D'].map((s) => mk(s, '', 'mx-carousel-item')); const w = wrap('<slot></slot>', mode, items); await rest(w.carousel);
+      say('plain items: ' + places(w.carousel, items) + ' Tab ' + await tabs(w.before, w.carousel)); w.box.remove();
+    }
+    {
+      const w = wrap('<mx-carousel-button-item>W</mx-carousel-button-item><slot></slot><slot name="f"><mx-carousel-button-item>F</mx-carousel-button-item></slot>', mode, [mk('A'), mk('B')]); await rest(w.carousel);
+      const own = [...w.root.querySelectorAll<HTMLElement>('mx-carousel-button-item')]; const all = () => [own[0]!, ...[...w.host.children] as HTMLElement[], own[1]!];
+      say('own, passed, fallback: ' + places(w.carousel, all()));
+      w.slots[1]!.hidden = true; await rest(w.carousel); say('  fallback slot hidden: ' + places(w.carousel, all()));
+      w.slots[1]!.hidden = false; w.slots[0]!.hidden = true; await rest(w.carousel); say('  passed slot hidden: ' + places(w.carousel, all()));
+      w.host.append(mk('G', 'f')); w.slots[0]!.hidden = false; await rest(w.carousel); say('  fallback replaced: ' + places(w.carousel, [own[0]!, ...[...w.host.children] as HTMLElement[]])); w.box.remove();
+    }
+    {
+      const items = [mk('A'), mk('B', 'x'), mk('C', 'y'), mk('D', 'y')]; const w = wrap('<slot></slot><slot name="x"></slot><slot name="y"></slot>', mode, items); await rest(w.carousel);
+      const p: string[] = [places(w.carousel, items)];
+      await commands.pointerPress(...centreOf(boxOf(items[1]!))); await rest(w.carousel); p.push('held ' + places(w.carousel, items));
+      w.slots[1]!.hidden = true; await rest(w.carousel); p.push('hidden ' + places(w.carousel, items));
+      w.slots[1]!.hidden = false; await rest(w.carousel); p.push('shown ' + places(w.carousel, items));
+      await commands.pointerRelease(); await rest(w.carousel); p.push('released ' + places(w.carousel, items)); say('held: ' + p.join('\n    ')); w.box.remove();
+    }
+    {
+      const items = [mk('A'), mk('B', 'x'), mk('C', 'y'), mk('D', 'y')]; const w = wrap('<slot></slot><slot name="x"></slot><slot name="y"></slot>', mode, items); await rest(w.carousel);
+      items[0]!.focus(); await userEvent.keyboard('{ArrowRight}'); await scrollRested(w.carousel); const a = where(w.carousel);
+      w.slots[1]!.hidden = true; await rest(w.carousel); const b = where(w.carousel) + ' ' + places(w.carousel, items);
+      items[0]!.focus(); await userEvent.keyboard('{ArrowRight}'); await scrollRested(w.carousel); say('focus ' + a + ', slot hidden: ' + b + ', then ArrowRight from A: ' + where(w.carousel) + ', Tab ' + await tabs(w.before, w.carousel)); w.box.remove();
+    }
+    {
+      const running = (c: HTMLElement) => springsOf(c).filter((s) => s.playState === 'running').length;
+      const items = [mk('A', 'x'), mk('B'), mk('C'), mk('D')]; const w = wrap('<slot name="x"></slot><slot></slot>', mode, items); await rest(w.carousel);
+      w.slots[0]!.hidden = true; await arranged(); const k = running(w.carousel); await rest(w.carousel);
+      w.slots[0]!.hidden = false; w.slots[0]!.hidden = true; await arranged();
+      say('springs after a hidden slot ' + k + ', after shown and hidden in one task ' + running(w.carousel)); w.box.remove();
+    }
+    {
+      const items = [mk('A', 'x'), mk('B'), mk('C'), mk('D')]; const w = wrap('<slot name="x" hidden></slot><slot></slot>', mode, items); await rest(w.carousel); say('hidden from the start: ' + places(w.carousel, items));
+      w.box.style.display = 'none'; await arranged(); w.slots[0]!.hidden = false; await arranged(); w.box.style.display = ''; await rest(w.carousel); say('  shown while not drawn: ' + places(w.carousel, items) + ' Tab ' + await tabs(w.before, w.carousel));
+      w.slots[0]!.remove(); await rest(w.carousel); say('  slot removed: ' + places(w.carousel, items)); w.box.remove();
+    }
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

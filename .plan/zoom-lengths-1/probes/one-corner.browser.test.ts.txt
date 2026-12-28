@@ -1,0 +1,47 @@
+// The architect's probe for repo:RD-269: main, head and form of an interactive list item's corner.
+import { commands, server } from 'vitest/browser';
+import { it } from 'vitest';
+import { mountZoomed, pressAt } from './zoom.fixtures.ts';
+import { centreOf, nextFrame } from './browser.ts';
+const S='--md-list-item-container-shape'; const V=import.meta.env['VITE_ZZ'];
+const ACT='<mx-icon-button slot="actions" aria-label="M"><mx-icon>add</mx-icon></mx-icon-button>';
+const out:Record<string,unknown>={};
+type St=string; // 'none', a shape, or 'sel'
+const boxOf=(e:HTMLElement,a:string)=>a?e:e.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const px=(b:HTMLElement,z:number)=>{const s=getComputedStyle(b).borderTopLeftRadius.split(' ')[0]!.startsWith('calc')?getComputedStyle(b).borderTopLeftRadius:getComputedStyle(b).borderTopLeftRadius.split(' ')[0]!; const w=b.getBoundingClientRect().width/z; const p=[...s.matchAll(/(-?[\d.e-]+)%/g)].reduce((x,m)=>x+Number(m[1]),0); let l=0; for(const m of s.matchAll(/([+-]?)\s*(-?[\d.e-]+)px/g)) l+=(m[1]==='-'?-1:1)*Number(m[2]); return Math.round((p*w/100+l)*100)/100;};
+const go=(e:HTMLElement,s:St)=>{ if(s==='sel'){e.toggleAttribute('selected',true);return;} if(s==='none') e.style.removeProperty(S); else e.style.setProperty(S,s); };
+const tr=(b:HTMLElement)=>b.getAnimations().filter((a)=>a instanceof CSSTransition&&/shape|radius|percentage/.test(a.transitionProperty));
+const seqs:[St,St,St][]=[['none','30px','none'],['30px','none','30px'],['none','sel','30px'],['30px','none','sel'],['none','30px','12px'],['12px','30px','12px'],['12px','30px','none'],['none','30px','sel'],['12px','0','12px'],['none','0','none'],
+ ['12px','10%','12px'],['none','10%','none'],['10%','none','10%'],['10%','30px','none'],['12px','10%','30px'],['none','sel','none']];
+const TAGS=['mx-list-button-item','mx-list-link-item'];
+const mk=(t:string,a:string,z:number,c='')=>mountZoomed('<style>.i{'+S+':10px}.h{'+S+':40px}.p{'+S+':15%}</style><mx-list style="width:200px"><'+t+' href="#a" class="'+c+'">Label'+a+'</'+t+'></mx-list>',z);
+it('rest',{timeout:300000},async()=>{
+ for(const t of TAGS) for(const a of ['',ACT]) for(const z of [1,1.5]){ const f=await mk(t,a,z); const e=f.querySelector<HTMLElement>(t)!; const b=boxOf(e,a);
+  for(const v of ['none','12px','2em','10%','50%','0','0px','calc(20% + 5%)','calc(10px + 1em)','calc(10% + 4px)','min(12px, 50%)','4px 8px','sel']){ go(e,v); getComputedStyle(b).borderRadius; for(const x of tr(b)) x.finish(); await nextFrame(); out['rest | '+t+(a?' actions':'')+' | '+z+' | '+v]=px(b,z); if(t===TAGS[0]&&!a&&z===1) out['raw | '+v]=getComputedStyle(b).borderTopLeftRadius; }
+  f.remove(); }
+});
+it('interrupted',{timeout:600000},async()=>{
+ for(const t of TAGS) for(const a of ['',ACT]) for(const z of [1,1.5]) for(const pressed of [false,true]) for(const [x,y,w] of seqs){
+  await commands.pointerMove(1200,700,1);
+  const f=await mk(t,a,z); const e=f.querySelector<HTMLElement>(t)!; const b=boxOf(e,a);
+  go(e,x); px(b,z); for(const q of tr(b)) q.finish(); await nextFrame(); await nextFrame();
+  if(pressed) await pressAt(f,e,70);
+  const r:number[]=[px(b,z)]; const run=async(s:St,ms:number[])=>{ go(e,s); px(b,z); const n=tr(b); for(const q of n) if(q.playState!=='paused') q.pause(); await Promise.all(n.map((q)=>q.ready.catch(()=>{}))); const base=new Map(n.map((q)=>[q,seen.get(q)??0])); for(const m of ms){ for(const q of n){q.currentTime=base.get(q)!+m; seen.set(q,q.currentTime as number);} await nextFrame(); await nextFrame(); r.push(px(b,z)); } };
+  const seen=new WeakMap<Animation,number>();
+  await run(y,[0,50,80]); await run(w,[0,50,139,349]);
+  out[['int',t+(a?' actions':''),z,pressed?'press':'rest',x+' > '+y+' > '+w].join(' | ')]=r;
+  await commands.pointerRelease(); f.remove();
+ }
+});
+it('live',{timeout:300000},async()=>{
+ for(const t of TAGS) for(const a of ['',ACT]) for(const z of [1,1.5]) for(const kind of ['in 40 out','in 60 press','press 60 in','percent in 60 press','10px>40px 40 press']){
+  await commands.pointerMove(1200,700,1); const f=await mk(t,a,z,kind.startsWith('10px')?'i':''); const e=f.querySelector<HTMLElement>(t)!; const b=boxOf(e,a); const [cx,cy]=centreOf(e.shadowRoot!.querySelector('.host')!);
+  if(kind!=='in 40 out'){ await commands.pointerMove(cx,cy,1); await new Promise((r)=>setTimeout(r,450)); }
+  const r:[number,number,string][]=[]; const t0=performance.now(); let phase='1'; let on=true; const tick=()=>{ if(!on) return; r.push([Math.round(performance.now()-t0),px(b,z),phase]); requestAnimationFrame(tick); };
+  const wait=(ms:number)=>new Promise((q)=>setTimeout(q,ms)); const set=()=>{e.classList.remove('i'); e.classList.add(kind.startsWith('percent')?'p':'h');};
+  if(kind==='press 60 in'){ await commands.pointerPress(cx,cy); await wait(60); tick(); set(); phase='2'; await wait(450); await commands.pointerRelease(); }
+  else { tick(); set(); if(kind==='in 40 out'){ await wait(40); phase='2'; e.classList.remove('h'); await wait(400);} else { await wait(20); phase='2'; await commands.pointerPress(cx,cy); await wait(400); await commands.pointerRelease(); } }
+  on=false; out[['live',t+(a?' actions':''),z,kind].join(' | ')]=r; f.remove();
+ }
+ await commands.writeFile('./zz-out/form-'+server.browser+'-'+V+'.json',JSON.stringify(out));
+});

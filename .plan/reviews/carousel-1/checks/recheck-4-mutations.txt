@@ -1,0 +1,65 @@
+Run 2026-12-28 on f7e7c6bc5 by .plan/carousel-1/probes/witnesses.mjs, one engine at a time.
+
+C40a chromium: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    AssertionError: expected { width: 122, …(3) } to deeply equal { width: 122, opacity: '1', …(2) }
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    AssertionError: expected { Object (width, opacity, ...) } to deeply equal { width: 67, opacity: '1', …(2) }
+C41a chromium: the number of large items comes from the limit alone
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(31) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(23) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(14) ] to deeply equal []
+C41b chromium: the number of large items comes from a comparison of the rounded widths
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(5) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(4) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ Array(1) ] to deeply equal []
+C40a firefox: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798469373860:300:18
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798469373860:300:18
+C41a firefox: the number of large items comes from the limit alone
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798469400085:503:18
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798469400085:503:18
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798469400085:503:18
+C41b firefox: the number of large items comes from a comparison of the rounded widths
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798469464537:503:18
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798469464537:503:18
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798469464537:503:18
+C41a webkit: the number of large items comes from the limit alone
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:503:25
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:503:25
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:503:25
+C41b webkit: the number of large items comes from a comparison of the rounded widths
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:503:25
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:503:25
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:503:25
+
+The review's own, in Chromium: the comparison without its allowance for each large item ("remainderCount = 1e9" in Arrangement.ts).
+  3 of 104 rows of tests/carousel/carousel-layout fail, the three of C41, with 14, 10 and 2 faults.

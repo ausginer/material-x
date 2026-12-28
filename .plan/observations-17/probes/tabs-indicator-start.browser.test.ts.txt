@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame, settleAnimations } from '../browser.ts';
+import { createTab, createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+
+const left = (item: HTMLElement) =>
+  Math.round(indicatorOf(item).getBoundingClientRect().left);
+
+describe.each(['tabs', 'link-tabs'] as const)('1220 %s', (kind) => {
+  // `change` leaves the bar with a selection of its own. The page then selects
+  // the tab that `next` gives.
+  const cases: ReadonlyArray<
+    readonly [
+      name: string,
+      change: (tabs: HTMLElement, items: readonly HTMLElement[], added: HTMLElement) => unknown,
+      isAddedSelected: boolean,
+      next: number,
+    ]
+  > = [
+    ['0 control: nothing added, tab 2 selected', () => {}, true, 2],
+    ['1 former deselected, selected tab appended, then tab 2 selected', (tabs, [first], added) => {
+      first!.toggleAttribute('selected', false);
+      tabs.append(added);
+    }, true, 2],
+    ['2 selected tab appended, former deselected a frame later, then tab 2 selected', async (tabs, [first], added) => {
+      tabs.append(added);
+      await nextFrame();
+      first!.toggleAttribute('selected', false);
+    }, true, 2],
+    ['3 as 1, then the former tab selected again', (tabs, [first], added) => {
+      first!.toggleAttribute('selected', false);
+      tabs.append(added);
+    }, true, 0],
+    ['4 control: former removed, selected tab appended, then tab 2 selected', (tabs, [first], added) => {
+      first!.remove();
+      tabs.append(added);
+    }, true, 2],
+    ['5 control: tab appended unselected, then selected by the page, then tab 2 selected', async (tabs, items, added) => {
+      tabs.append(added);
+      await nextFrame();
+      select([...items, added], added);
+    }, false, 2],
+    ['6 control: former deselected, unselected tab appended, then tab 2 selected', (tabs, [first], added) => {
+      first!.toggleAttribute('selected', false);
+      tabs.append(added);
+    }, false, 2],
+  ];
+
+  it.each(cases)('%s', async (name, change, isAddedSelected, next) => {
+    const { tabs, items } = await createTabs({ kind, selected: 0, width: 800 });
+    await nextFrame();
+    const added = createTab(kind, 'Added');
+    added.toggleAttribute('selected', isAddedSelected);
+    await change(tabs, items, added);
+    await nextFrame();
+    await nextFrame();
+    if (added.isConnected) await settleAnimations(added);
+    const places = {
+      former: items[0]!.isConnected ? left(items[0]!) : null,
+      added: added.isConnected ? left(added) : null,
+      own: left(items[next]!),
+    };
+
+    select([...items, added], items[next]!);
+    const [motion] = indicatorOf(items[next]!).getAnimations();
+    motion?.pause();
+    if (motion) motion.currentTime = 0;
+
+    console.log(
+      `PROBE ${server.browser} ${kind} ${name} ${JSON.stringify({ ...places, startsAt: motion ? left(items[next]!) : 'no motion' })}`,
+    );
+    expect(1).toBe(1);
+  });
+});

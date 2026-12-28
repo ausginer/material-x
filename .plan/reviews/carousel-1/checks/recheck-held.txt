@@ -1,0 +1,36 @@
+A held item that is hidden and shown again, read 2026-12-28 at 56b1bd587 by probes/recheck-held.browser.test.ts.txt.
+Boxes are [item, start, width] in the carousel's room; "tab" is the host's tabindex.
+Firefox and WebKit print the same lines as Chromium, but for the one of Space. There Chromium shows the focused item at its own stop, and the other two
+stay at the first item. The items are arranged in all three.
+
+PROBE chromium
+  animations of the item: 1
+second, button: before [[0,0,186],[1,194,122],[2,324,56]] tab null | held [[0,0,182],[1,190,130],[2,328,52]] tab null | hidden [[0,0,186],[2,194,122],[3,324,56]] tab null | shown [[0,0,182],[1,190,130],[2,328,52]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+  animations of the item: 1
+first, button: before [[0,0,186],[1,194,122],[2,324,56]] tab null | held [[0,-4,194],[1,198,118],[2,324,56]] tab null | hidden [[1,0,186],[2,194,122],[3,324,56]] tab null | shown [[1,4,182],[2,194,122],[3,324,56]] tab null | released [[1,0,186],[2,194,122],[3,324,56]] tab null
+  animations of the item: 1
+third, link: before [[0,0,186],[1,194,122],[2,324,56]] tab null | held [[0,0,186],[1,194,118],[2,320,64]] tab null | hidden [[0,0,186],[1,194,122],[3,324,56]] tab null | shown [[0,0,186],[1,194,118],[2,320,64]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+  animations of the item: 1
+only button: before [[0,0,186],[1,194,122],[2,324,56]] tab null | held [[0,0,182],[1,190,130],[2,328,52]] tab null | hidden [[0,0,186],[2,194,122],[3,324,56]] tab 0 | shown [[0,0,182],[1,190,130],[2,328,52]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+  animations of the item: 1
+hero first: before [[0,0,316],[1,324,56]] tab null | held [[0,-4,324],[1,328,52]] tab null | hidden [[1,0,316],[2,324,56]] tab null | shown [[1,4,312],[2,324,56]] tab null | released [[1,0,316],[2,324,56]] tab null
+  animations of the item: 1
+centered second: before [[0,0,252],[1,260,56],[2,324,56]] tab null | held [[0,0,248],[1,256,64],[2,328,52]] tab null | hidden [[0,0,252],[2,260,56],[3,324,56]] tab null | shown [[0,0,248],[1,256,64],[2,328,52]] tab null | released [[0,0,252],[1,260,56],[2,324,56]] tab null
+  animations of the item: 1
+right to left: before [[0,0,186],[1,194,122],[2,324,56]] tab null | held [[0,0,182],[1,190,130],[2,328,52]] tab null | hidden [[0,0,186],[2,194,122],[3,324,56]] tab null | shown [[0,0,182],[1,190,130],[2,328,52]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+  animations of the item: 0
+uncontained: before [[0,0,184],[1,192,184]] tab null | held [[0,0,184],[1,192,184]] tab null | hidden [[0,0,184],[2,192,184]] tab 0 | shown [[0,0,184],[1,192,184]] tab null | released [[0,0,184],[1,192,184]] tab null
+hidden and shown in one task: shown [[0,0,182],[1,190,130],[2,328,52]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+released while hidden: hidden [[0,0,186],[2,194,122],[3,324,56]] tab 0 | shown [[0,0,186],[1,194,122],[2,324,56]] tab null | held again [[0,0,182],[1,190,130],[2,328,52]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+removed and put back, held: removed [[0,0,186],[1,194,122],[2,324,56]] tab 0 | back [[0,0,186],[1,194,122],[2,324,56]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+disabled while held, then hidden and shown: disabled [[0,0,186],[1,194,122],[2,324,56]] tab 0 | shown [[0,0,186],[1,194,122],[2,324,56]] tab 0 | enabled [[0,0,186],[1,194,122],[2,324,56]] tab null
+a neighbor hidden and shown beside a held one: hidden [[1,-4,194],[2,198,118],[3,324,56]] tab null | shown [[1,-4,194],[2,198,118],[3,324,56]] tab null | released [[1,0,186],[2,194,122],[3,324,56]] tab null
+Space held, hidden and shown: hidden [[2,3,185],[3,196,121],[4,325,56]] tab null | shown [[1,0,186],[2,194,122],[3,324,56]] tab null | released [[1,0,186],[2,194,122],[3,324,56]] tab null
+  animations of the item: 1
+reduced motion, second: before [[0,0,186],[1,194,186]] tab null | held [[0,0,182],[1,190,194]] tab null | hidden [[0,0,186],[2,194,186]] tab null | shown [[0,0,182],[1,190,194]] tab null | released [[0,0,186],[1,194,186]] tab null
+
+PROBE firefox
+Space held, hidden and shown: hidden [[0,0,186],[2,194,122],[3,324,56]] tab null | shown [[0,0,186],[1,194,122],[2,324,56]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null
+
+PROBE webkit
+Space held, hidden and shown: hidden [[0,0,186],[2,194,122],[3,324,56]] tab null | shown [[0,0,186],[1,194,122],[2,324,56]] tab null | released [[0,0,186],[1,194,122],[2,324,56]] tab null

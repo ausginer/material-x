@@ -1,0 +1,100 @@
+The three readings below are of f7e7c6bc5, 2026-12-28, one engine at a time.
+
+1. probes/recheck-3-narrow-large.spec.browser.test.ts.txt, in Chromium. checks/recheck-3-narrow-large.txt has it before the repair.
+
+PROBE chromium
+normal multi-browse 64: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 70: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 75: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 80: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 84: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+normal hero 64: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 70: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 75: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 80: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 84: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 90: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 96: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 100: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 120: of 25 widths, large label hidden 0, partly transparent 0
+normal hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced multi-browse 64: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 70: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 75: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 80: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 84: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 90: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 96: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 100: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 120: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced multi-browse 200: of 25 widths, large label hidden 0, partly transparent 0, medium at least as wide as large 0, lowest medium label 1.000
+forced hero 64: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 70: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 75: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 80: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 84: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 90: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 96: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 100: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 120: of 25 widths, large label hidden 0, partly transparent 0
+forced hero 200: of 25 widths, large label hidden 0, partly transparent 0
+forced against normal: 500 compared, 0 differ
+ENDPROBE
+
+2. probes/recheck-4-widths.spec.browser.test.ts.txt, in the three engines: 60 items, 113 widths of the carousel, from 173 to 460 by 3.5 and to 4000 by 118.
+
+PROBE chromium
+multi-browse 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 86.0
+multi-browse 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 86.0
+multi-browse 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+multi-browse 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+hero 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 93.0
+hero 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 93.0
+hero 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+hero 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+center-aligned-hero 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 90.0
+center-aligned-hero 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 90.0
+center-aligned-hero 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+center-aligned-hero 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+ENDPROBE
+
+PROBE firefox
+multi-browse 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 86.0
+multi-browse 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 86.0
+multi-browse 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+multi-browse 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+hero 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 93.0
+hero 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 93.0
+hero 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+hero 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+center-aligned-hero 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 90.0
+center-aligned-hero 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 90.0
+center-aligned-hero 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+center-aligned-hero 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+ENDPROBE
+
+PROBE webkit
+multi-browse 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 86.0
+multi-browse 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 86.0
+multi-browse 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+multi-browse 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+hero 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 93.0
+hero 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 93.0
+hero 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+hero 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+center-aligned-hero 40: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 90.0
+center-aligned-hero 70: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 90.0
+center-aligned-hero 96: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+center-aligned-hero 120: of 113 widths, a large item not the widest 0, a large label not opaque 0, the number falls 0, the room not filled 0, widest over the limit up to 1300 0.0
+ENDPROBE
+
+3. multi-browse with 26 items, in Chromium, the widths of the shown items by carousel width and largemaxwidth:
+
+1220px, 80: 87.0 87.0 87.0 87.0 87.0 87.0 87.0 87.0 87.0 87.0 87.0 79.0 56.0
+705px, 70: 82.0 82.0 82.0 82.0 82.0 82.0 69.0 56.0
+444px, 64: 84.0 84.0 84.0 72.0 56.0

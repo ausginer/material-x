@@ -2,7 +2,8 @@ import type { ControlledElement } from '@ydinjs/core/element.js';
 
 /**
  * Remembers the element that had focus before focus entered `host`, a
- * snackbar. Focus that moves inside the snackbar keeps that element
+ * snackbar. Focus that moves inside the snackbar keeps that element, and so
+ * does focus that comes back from no element to the element that it left last
  * (`repo:RD-152` property 14).
  *
  * @param slots - The slots of the host's shadow tree.
@@ -24,8 +25,10 @@ export function useFocusReturn(
   host.addEventListener('focusout', ({ target }) => {
     left = target;
   });
-  host.addEventListener('focusin', ({ relatedTarget }) => {
-    if (!relatedTarget || relatedTarget !== left) {
+  host.addEventListener('focusin', ({ target, relatedTarget }) => {
+    // When the window gets focus back, Chromium and Firefox fire this event at
+    // the element that had it, without a `relatedTarget`.
+    if ((relatedTarget ?? target) !== left) {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       returnTo = relatedTarget as HTMLElement | null;
     }

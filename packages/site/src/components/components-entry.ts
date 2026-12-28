@@ -15,6 +15,8 @@ import '@ydinjs/material-x/button/split-button.js';
 import '@ydinjs/material-x/button/switch-button.js';
 import '@ydinjs/material-x/button/switch-icon-button.js';
 import '@ydinjs/material-x/card/link-card.js';
+import '@ydinjs/material-x/carousel/carousel.js';
+import '@ydinjs/material-x/carousel/carousel-button-item.js';
 import '@ydinjs/material-x/checkbox/checkbox.js';
 import '@ydinjs/material-x/chip/assist-chip.js';
 import '@ydinjs/material-x/chip/chip-set.js';

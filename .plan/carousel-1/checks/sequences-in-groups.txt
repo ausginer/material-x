@@ -1,0 +1,15 @@
+Read 2026-12-28 at 63d351c36, in Playwright's WebKit, headless.
+
+tests/parent-child-sequences.browser.test.ts, "should have the values of the parent it is assigned to in the carousel and its items":
+561 sequences, each with three carousels, two of them in the document at first. Its limit is 60 seconds. The row alone, one run after another:
+
+  all sequences in one document, as the source is     57.5 s   at a load of 22 to 28
+  in groups of 60, each removed before the next        14.8 s   at a load of 19 to 22
+  all sequences in one document again                 55.7 s   at a load of 17 to 19
+
+The whole file in groups of 60, in WebKit, at a similar load: 11 of 11 pass. The carousel's row takes 17.9 s, the tabs and their panels
+15.6 s, and each other one 2.8 to 8.6 s.
+
+So most of the time comes from the number of components that the document holds at once, and not from the number of sequences.
+No mutation was run with the groups, and neither Chromium nor Firefox. The change of the test was made in a copy of the tree, and isn't
+committed: a loop around the row's body, over slices of the sequences, that empties the row's root at the start of each.

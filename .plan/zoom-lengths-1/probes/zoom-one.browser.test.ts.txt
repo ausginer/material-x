@@ -1,0 +1,36 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { changeAt, drawingOf, mountZoomed, pressAt } from './zoom.fixtures.ts';
+const I='<mx-icon>add</mx-icon>';
+const L=(i: string)=>'<mx-list style="width:200px">'+i+'</mx-list>';
+const act='<mx-icon-button slot="actions" aria-label="M">'+I+'</mx-icon-button>';
+type C=[string,string,string,Array<(e: HTMLElement)=>void>];
+const at=(k: string,v='')=>(e: HTMLElement)=>e.setAttribute(k,v);
+const pr=(k: string,v: string|null)=>(e: HTMLElement)=>v===null?e.style.removeProperty(k):e.style.setProperty(k,v);
+const S='--md-list-item-container-shape';
+const shapes=(st: string|null)=>[pr(S,'12px'),pr(S,'50%'),pr(S,'calc(10% + 4px)'),pr(S,'0'),pr(S,null)].filter((_,i)=>st!==null||i<4);
+const cases: C[]=[
+ ...['xsmall','small','medium','large','xlarge'].map((s): C=>['button '+s,'<mx-button size="'+s+'">Label</mx-button>','mx-button',[at('shape','square'),at('size','medium')]]),
+ ['switch-button','<mx-switch-button>Label</mx-switch-button>','mx-switch-button',[at('checked')]],
+ ['button public space','<mx-button style="--md-button-leading-space:40px;--md-button-trailing-space:2em">Label</mx-button>','mx-button',[pr('--md-button-leading-space','10px')]],
+ ['icon-button','<mx-icon-button aria-label="a">'+I+'</mx-icon-button>','mx-icon-button',[at('width','wide')]],
+ ['toolbar','<mx-docked-toolbar aria-label="t"><mx-icon-button size="xsmall" aria-label="a">'+I+'</mx-icon-button></mx-docked-toolbar>','mx-icon-button',[]],
+ ['split','<mx-split-button>Label</mx-split-button>','mx-split-button',[at('open')]],
+ ['group','<mx-button-group><mx-button>One</mx-button><mx-button id="p">Two</mx-button><mx-button>Three</mx-button></mx-button-group>','#p',[]],
+ ['connected','<mx-connected-button-group><mx-switch-button value="a">One</mx-switch-button><mx-switch-button id="p" value="b">Two</mx-switch-button><mx-switch-button value="c">Three</mx-switch-button></mx-connected-button-group>','#p',[(e)=>e.parentElement!.setAttribute('value','b')]],
+ ...['mx-list-button-item','mx-list-link-item'].flatMap((t): C[]=>['',act].flatMap((a): C[]=>[null,'10px','50%','calc(10% + 4px)'].map((p): C=>[t+(a?' actions':'')+' shape '+p,L('<'+t+' href="#a"'+(p?' style="'+S+':'+p+'"':'')+'>Label'+a+'</'+t+'>'),t,[at('selected'),...shapes(p)]]))),
+ ['switch','<mx-switch aria-label="a"></mx-switch>','mx-switch',[at('checked')]],
+ ['switch icon','<mx-switch aria-label="a"><mx-icon slot="unselected-icon">add</mx-icon></mx-switch>','mx-switch',[at('checked')]],
+ ['switch checked','<mx-switch checked aria-label="a"></mx-switch>','mx-switch',[(e)=>e.removeAttribute('checked')]],
+];
+it('probe',{timeout:300000},async()=>{
+ const out: Record<string,unknown>={};
+ const run=async(k: string,h: string,f:(fr: HTMLElement)=>Promise<void>)=>{const fr=await mountZoomed(h,1);await f(fr);out[k]=drawingOf(fr);await commands.pointerRelease();fr.remove();};
+ for(const [n,h,p,ch] of cases){
+  await run(n+' | rest',h,async()=>{});
+  const el=(fr: HTMLElement)=>fr.querySelector<HTMLElement>(p)!;
+  for(const ms of [30,100,139,250]) await run(n+' | press '+ms,h,async(fr)=>{await pressAt(fr,p==='mx-split-button'?el(fr).shadowRoot!.querySelector('.tail')!:el(fr),ms);});
+  for(const [i,c] of ch.entries()) for(const ms of [30,175,300]) { await run(n+' | change '+i+' at '+ms,h,async(fr)=>{await changeAt(fr,()=>c(el(fr)),ms);}); if(ms===175) await run(n+' | press 100 then change '+i,h,async(fr)=>{await pressAt(fr,p==='mx-split-button'?el(fr).shadowRoot!.querySelector('.tail')!:el(fr),100);await changeAt(fr,()=>c(el(fr)),ms);}); }
+ }
+ const s=JSON.stringify(out); await commands.writeFile('./zoom-probe-out/'+server.browser+'.json',s);
+});

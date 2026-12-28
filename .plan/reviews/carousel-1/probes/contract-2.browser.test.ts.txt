@@ -1,0 +1,52 @@
+// Copy it into packages/material-x/tests/carousel/ as a `.browser.test.ts` and run that file. Each row
+// throws its reading: the shown boxes as [index, start, width], in the carousel's room.
+import { expect, it, afterEach } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, nextFrame, settleAnimations, setReducedMotion } from '../browser.ts';
+import { arranged, boxOf, createCarousel, createItem, finishMotion, holdAt, scrollInline, shownOf, placeBoxOf, springsOf } from './carousel.fixtures.ts';
+const say = (name: string, out: unknown) => { throw new Error('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(out)); };
+const r = (s: any) => s.map((a: any) => a.map((n: number) => Math.round(n * 10) / 10));
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+it('Q1 Space held, hide and show', async () => {
+  const { carousel, items } = await createCarousel();
+  items[1]!.focus(); await userEvent.keyboard('[Space>]'); await settleAnimations(carousel); await arranged();
+  items[1]!.hidden = true; await arranged(); await finishMotion(carousel); items[1]!.hidden = false; await arranged(); await finishMotion(carousel);
+  await userEvent.keyboard('[/Space]'); await settleAnimations(carousel); await arranged();
+  say('Q1', { shown: r(shownOf(carousel)), anim: placeBoxOf(items[1]!).getAnimations().length, scroll: carousel.scrollLeft });
+});
+it('Q2 the first item, pressed, hidden, shown, released; then the layout changes', async () => {
+  const { carousel, items } = await createCarousel();
+  await commands.pointerPress(...centreOf(boxOf(items[0]!))); await settleAnimations(carousel); await arranged();
+  items[0]!.hidden = true; await arranged(); await finishMotion(carousel); items[0]!.hidden = false; await arranged(); await finishMotion(carousel);
+  await commands.pointerRelease(); await settleAnimations(carousel); await arranged(); await finishMotion(carousel);
+  for (let i = 0; i < 30; i++) await nextFrame();
+  const stuck = r(shownOf(carousel)); const tab = carousel.getAttribute('tabindex');
+  carousel.style.inlineSize = '420px'; await arranged(); await finishMotion(carousel);
+  say('Q2', { stuck, tab, afterAWidthChange: r(shownOf(carousel)) });
+});
+it('Q3 the only button item: hide and show while pressed, and the host tabindex', async () => {
+  const { carousel, items } = await createCarousel({ tags: ['mx-carousel-button-item', 'mx-carousel-item', 'mx-carousel-item', 'mx-carousel-item'] });
+  await commands.pointerPress(...centreOf(boxOf(items[0]!))); await arranged();
+  items[0]!.hidden = true; await arranged(); const hidden = carousel.getAttribute('tabindex'); items[0]!.hidden = false; await arranged();
+  await commands.pointerRelease(); await arranged(); await arranged();
+  say('Q3', { hidden, shown: carousel.getAttribute('tabindex') });
+});
+it('Q4 the width changes in a motion and keeps the numbers', async () => {
+  const { carousel } = await createCarousel(); await scrollInline(carousel, 4 * 194);
+  carousel.layout = 'hero'; await arranged(); await holdAt(carousel, 60); const a = r(shownOf(carousel));
+  carousel.style.inlineSize = '420px'; await arranged(); const n = springsOf(carousel).length; const b = r(shownOf(carousel)); await finishMotion(carousel);
+  say('Q4', { a, b, springs: n, end: r(shownOf(carousel)) });
+});
+it('Q5 computed defaults', async () => {
+  const out: any = {};
+  for (const layout of ['multi-browse', 'hero', 'center-aligned-hero', 'uncontained', 'full-screen'] as const) {
+    const { carousel, items } = await createCarousel({ layout }); const s = getComputedStyle(carousel);
+    out[layout] = [getComputedStyle(items[0]!).scrollSnapStop, s.overscrollBehaviorX, s.overscrollBehaviorY, s.overflowX, s.overflowY, s.scrollbarWidth, s.scrollSnapType]; carousel.remove();
+  }
+  say('Q5', out);
+});
+it('Q6 a key under reduced motion takes no time', { tags: ['playwright'] }, async () => {
+  await setReducedMotion(true); const { carousel, items } = await createCarousel(); items[0]!.focus(); await arranged();
+  await userEvent.keyboard('{End}'); await nextFrame(); const at = carousel.scrollLeft; const max = carousel.scrollWidth - carousel.clientWidth; await setReducedMotion(false);
+  say('Q6', { at, max });
+});
