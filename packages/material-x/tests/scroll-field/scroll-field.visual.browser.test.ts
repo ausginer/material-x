@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import { nextFrame, settleAnimations, whenFontsReady } from '../browser.ts';
@@ -39,6 +39,10 @@ async function capture(box: HTMLElement): Promise<void> {
 }
 
 const TYPED = { mode: 'input', value: '40' };
+
+afterEach(async () => {
+  await commands.emulateForcedColors(false);
+});
 
 describe('scroll field visual regression', () => {
   it.each<[description: string, name: string, cases: readonly Attributes[]]>([
