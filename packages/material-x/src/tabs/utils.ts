@@ -21,14 +21,17 @@ export type TabActions = Readonly<{
   getBox: () => DOMRect;
   /** The box of the tab's active indicator, in the viewport. */
   getIndicatorBox: () => DOMRect;
-  /** Observes the size of the tab's active indicator with `observer`. */
+  /**
+   * Observes the size of the tab's active indicator with `observer`, which
+   * reports it in the next frame that draws the indicator.
+   */
   observeIndicator: (observer: ResizeObserver) => void;
   /**
    * Moves the tab's indicator into its place from `from`, the box of the
-   * indicator of the item that was selected before it. Without a width there,
+   * indicator that a frame drew last. Without one, or without a width there,
    * the indicator is drawn in its place, and a motion that it has ends.
    */
-  moveIndicatorFrom: (from: DOMRect) => void;
+  moveIndicatorFrom: (from: DOMRect | undefined) => void;
 }>;
 
 /** What an `mx-tabs` gives its panel. */
@@ -41,13 +44,32 @@ export type PanelValues = {
 
 export type TabContext = ChildContext<TabValues, TabActions>;
 
+/** What the visitor can have seen of a container before its upgrade. */
+export type PrerenderedBar = Readonly<{
+  /** Where the visitor scrolled the bar, as its `scrollLeft`. */
+  scrolled: number;
+  /** The element in the bar that the markup has selected, if there is one. */
+  selected: Element | undefined;
+}>;
+
 /**
- * Reads where the visitor scrolled the bar of the container's declarative root.
- * The container calls it before its own root replaces that one. Without a
- * declarative root, it reads no layout and returns 0.
+ * Reads the bar of the container's declarative root. The container calls it
+ * before its own root replaces that one. Without a declarative root, it reads
+ * no layout, and the bar isn't scrolled and has no selected element.
  */
-export function readBarScroll({ shadowRoot }: HTMLElement): number {
-  return shadowRoot?.querySelector('.bar')?.scrollLeft ?? 0;
+export function readPrerenderedBar({
+  shadowRoot,
+}: HTMLElement): PrerenderedBar {
+  const bar = shadowRoot?.querySelector('.bar');
+
+  return {
+    scrolled: bar?.scrollLeft ?? 0,
+    // The tabs can upgrade after the container, so their attribute is read.
+    selected: bar
+      ?.querySelector('slot')
+      ?.assignedElements({ flatten: true })
+      .find((element) => element.hasAttribute('selected')),
+  };
 }
 
 /**

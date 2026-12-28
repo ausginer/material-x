@@ -14,6 +14,12 @@ export type BarScroll = Readonly<{
    * selection and of its layout.
    */
   start: () => void;
+  /**
+   * Gives a scrollable bar its first scroll position now, if it has none. The
+   * container calls it in each frame that draws a selected item with its sheet
+   * for the first time, because that frame can come after the bar's own.
+   */
+  takePosition: () => void;
 }>;
 
 /**
@@ -22,7 +28,8 @@ export type BarScroll = Readonly<{
  * item in view.
  *
  * @param scrolled - The `scrollLeft` of the declarative root's bar, or 0.
- * @param getSelectedBox - Reads the box of the selected item, if there is one.
+ * @param getSelectedBox - Reads the box of the selected item, if there is one
+ * and it isn't laid out without its sheet.
  */
 export function useBarScroll(
   host: ControlledElement,
@@ -33,6 +40,9 @@ export function useBarScroll(
   // The visitor's position, until the new bar has it.
   let kept = scrolled;
   let isStarted = false;
+  // Where the bar itself went before its first position. Anywhere else, the
+  // visitor scrolled it.
+  let own = 0;
 
   const isScrollable = () => host.getAttribute('layout') === 'scrollable';
 
@@ -75,7 +85,13 @@ export function useBarScroll(
   // under `display: none` reports no width. It isn't `useResizeObserver`,
   // which observes at each connection, because only the first frame counts.
   const observer = new ResizeObserver(([entry]) => {
-    if (entry!.contentRect.width === 0 || !isScrollable()) {
+    if (entry!.contentRect.width > 0) {
+      takePosition();
+    }
+  });
+
+  const takePosition = () => {
+    if (isStarted || !isScrollable()) {
       return;
     }
 
@@ -85,13 +101,11 @@ export function useBarScroll(
       isStarted = true;
       observer.disconnect();
 
-      // The bar is elsewhere only where the visitor scrolled it, or where the
-      // page selected an item since, which `revealSelected` showed.
-      if (bar.scrollLeft === 0) {
+      if (bar.scrollLeft === own) {
         reveal('instant');
       }
     }
-  });
+  };
 
   return {
     revealSelected() {
@@ -99,7 +113,16 @@ export function useBarScroll(
         // The visitor's position comes first, so that it doesn't replace this
         // one in the next frame.
         restore();
-        reveal();
+
+        if (isStarted) {
+          reveal();
+        } else {
+          // The item that the page selects comes before the visitor's position,
+          // also when the bar can show it only once it has its sheet. An
+          // animation would still be on its way in the first frame.
+          reveal('instant');
+          own = bar.scrollLeft;
+        }
       }
     },
     start() {
@@ -109,5 +132,6 @@ export function useBarScroll(
         observer.observe(bar);
       }
     },
+    takePosition,
   };
 }

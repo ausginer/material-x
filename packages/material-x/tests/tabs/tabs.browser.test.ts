@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, resizeObserved, slotChanged } from '../browser.ts';
+import {
+  nextFrame,
+  nextPaint,
+  resizeObserved,
+  slotChanged,
+} from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
 import {
   addBadge,
@@ -388,6 +393,82 @@ describe.each(['tabs', 'link-tabs'] as const)(
       const added = createTab(kind, 'Added');
       added.toggleAttribute('selected', true);
 
+      tabs.append(added);
+      await nextFrame();
+      await resizeObserved();
+
+      expect(cutOf(tabs, added)).toEqual([0, 0]);
+    });
+
+    describe('whose page appends a selected tab that the first frame draws without its sheets (#1234)', () => {
+      /**
+       * The row goes on after the frame that draws the appended tab without its
+       * sheets. `style` gives the tab its sheets back.
+       */
+      async function appendUnstyled() {
+        const { tabs } = await createBar({ selected: undefined });
+        await nextPaint();
+        const added = createTab(kind, 'Added');
+        added.toggleAttribute('selected', true);
+        const root = added.shadowRoot!;
+        const sheets = [...root.adoptedStyleSheets];
+        root.adoptedStyleSheets = [];
+        tabs.append(added);
+        await nextPaint();
+
+        return {
+          tabs,
+          added,
+          style: () => {
+            root.adoptedStyleSheets = sheets;
+          },
+        };
+      }
+
+      it('should show the whole tab once a frame draws it with them', async () => {
+        const { tabs, added, style } = await appendUnstyled();
+
+        style();
+        await nextPaint();
+
+        expect(cutOf(tabs, added)).toEqual([0, 0]);
+      });
+
+      it('should show the whole tab once a frame draws it with them, when the page selected it again without them', async () => {
+        const { tabs, added, style } = await appendUnstyled();
+        added.toggleAttribute('selected', false);
+        added.toggleAttribute('selected', true);
+        await nextPaint();
+
+        style();
+        await nextPaint();
+
+        expect(cutOf(tabs, added)).toEqual([0, 0]);
+      });
+
+      it('should stay where the user scrolled it before a frame draws the tab with them', async () => {
+        const { tabs, style } = await appendUnstyled();
+        barOf(tabs).scrollLeft = 100;
+        await nextPaint();
+
+        style();
+        await nextPaint();
+
+        expect(barOf(tabs).scrollLeft).toBe(100);
+      });
+    });
+
+    it('should show a selected tab that the page appends in the task in which it selected another and left it', async () => {
+      const { tabs, items } = await createBar({ selected: undefined });
+      await nextPaint();
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+      const added = createTab(kind, 'Added');
+      added.toggleAttribute('selected', true);
+
+      items[10]!.toggleAttribute('selected', true);
+      items[10]!.toggleAttribute('selected', false);
       tabs.append(added);
       await nextFrame();
       await resizeObserved();
