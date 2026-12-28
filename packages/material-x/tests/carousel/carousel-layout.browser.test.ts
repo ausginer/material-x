@@ -1,10 +1,10 @@
 /**
- * `repo:RD-222` properties 3 to 8, 13 and 14: where the carousel draws its
- * items at each scroll position, by the rows C1 to C5, C8, C11 to C13, C21, C22
- * and C24 of `.plan/carousel-1/carousel-plan.md`.
+ * `repo:RD-222` properties 2 to 8, 13 and 14: where the carousel draws its
+ * items at each scroll position, by the rows C1 to C5, C8, C11 to C13, C21, C22,
+ * C24, C33 and C34 of `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { server, userEvent } from 'vitest/browser';
 import type { CarouselLayout } from '../../src/carousel/carousel.ts';
 import { nextFrame, setReducedMotion } from '../browser.ts';
 import {
@@ -580,6 +580,78 @@ describe('snapping (C21)', () => {
 
     expect(carousel.scrollLeft).toBeCloseTo(50, 0);
   });
+});
+
+// No driver makes a flick. `scrollBy()` has a direction as a flick has, and the
+// engines stop it at the same item.
+describe('a scroll by three items (C33)', () => {
+  it.each([
+    ['multi-browse', 3],
+    ['hero', 1],
+    ['center-aligned-hero', 1],
+  ] as const)('should rest in %s after %i of them', async (layout, moved) => {
+    const { pitch } = LAYOUTS.find((each) => each.layout === layout)!;
+    const { carousel } = await createCarousel({ layout });
+    carousel.scrollBy({ left: 3 * pitch, behavior: 'instant' });
+    await arranged();
+
+    expect(carousel.scrollLeft).toBeCloseTo(moved * pitch, 0);
+  });
+
+  it('should rest in full-screen after one of them', async () => {
+    const { carousel } = await createCarousel({ layout: 'full-screen' });
+    carousel.scrollBy({ top: 3 * 216, behavior: 'instant' });
+    await arranged();
+
+    expect(carousel.scrollTop).toBeCloseTo(216, 0);
+  });
+});
+
+describe('a scroll at the carousel’s end (C34)', () => {
+  // In Firefox, Playwright's wheel passes the end of any scroller to the one
+  // around it (`repo:RD-12` property 5). The next row holds the mechanism in
+  // every engine.
+  it.skipIf(server.browser === 'firefox').each([
+    ['multi-browse', { x: 300 }],
+    ['full-screen', { y: 300 }],
+  ] as const)(
+    'should leave the scroller around %s where it is',
+    async (layout, delta) => {
+      const { carousel } = await createCarousel({ layout });
+      const scroller = document.createElement('div');
+      scroller.style.cssText =
+        'inline-size: 500px; block-size: 300px; overflow: auto;';
+      const content = document.createElement('div');
+      content.style.cssText = 'inline-size: 2000px; block-size: 2000px;';
+      carousel.before(scroller);
+      scroller.append(content);
+      content.append(carousel);
+      await arranged();
+      carousel.scrollTo({ left: 10_000, top: 10_000, behavior: 'instant' });
+      await arranged();
+
+      for (let step = 0; step < 2; step++) {
+        // oxlint-disable-next-line no-await-in-loop -- one wheel after another
+        await userEvent.wheel(carousel, { delta });
+        // oxlint-disable-next-line no-await-in-loop -- one wheel after another
+        await arranged();
+      }
+
+      expect([scroller.scrollLeft, scroller.scrollTop]).toEqual([0, 0]);
+    },
+  );
+
+  it.each([
+    ['multi-browse', 'overscrollBehaviorX'],
+    ['full-screen', 'overscrollBehaviorY'],
+  ] as const)(
+    'should be contained along the axis of %s',
+    async (layout, property) => {
+      const { carousel } = await createCarousel({ layout });
+
+      expect(getComputedStyle(carousel)[property]).toBe('contain');
+    },
+  );
 });
 
 describe('the layouts without places (C22)', () => {

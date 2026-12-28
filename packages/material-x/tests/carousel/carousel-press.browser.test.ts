@@ -1,6 +1,6 @@
 /**
  * `repo:RD-222` properties 6, 13 and 15: a pressed item gets wider and its
- * neighbors give way, by the rows C15 to C17 of
+ * neighbors give way, by the rows C15 to C17 and C32 of
  * `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
@@ -16,6 +16,7 @@ import {
   boxOf,
   type CarouselOptions,
   createCarousel,
+  finishMotion,
   type ItemTag,
   near,
   placesNear,
@@ -187,6 +188,60 @@ describe('other presses (C15)', () => {
     expect(shownOf(carousel)).toEqual(
       placesNear(0, [0, 182], [190, 130], [328, 52]),
     );
+  });
+});
+
+describe('a held item that is hidden and shown again (C32)', () => {
+  /** The second item is the only one that takes focus. */
+  async function createShownAgain(): Promise<
+    Readonly<{ carousel: HTMLElement; tabIndexWhileHidden: string | null }>
+  > {
+    const { carousel, items } = await createCarousel({
+      tags: [
+        'mx-carousel-item',
+        'mx-carousel-button-item',
+        'mx-carousel-item',
+        'mx-carousel-item',
+        'mx-carousel-item',
+      ],
+    });
+    await press(items[1]!);
+    await settle(carousel);
+    items[1]!.hidden = true;
+    await arranged();
+    await finishMotion(carousel);
+    const tabIndexWhileHidden = carousel.getAttribute('tabindex');
+    items[1]!.hidden = false;
+    await arranged();
+    await finishMotion(carousel);
+    await settle(carousel);
+
+    return { carousel, tabIndexWhileHidden };
+  }
+
+  it('should have the places of a held item', async () => {
+    const { carousel } = await createShownAgain();
+
+    expect(shownOf(carousel)).toEqual(
+      placesNear(0, [0, 182], [190, 130], [328, 52]),
+    );
+  });
+
+  it('should have its place at rest after the release', async () => {
+    const { carousel } = await createShownAgain();
+    await commands.pointerRelease();
+    await settle(carousel);
+
+    expect(shownOf(carousel)).toEqual(REST);
+  });
+
+  it('should take the tab stop back from the host', async () => {
+    const { carousel, tabIndexWhileHidden } = await createShownAgain();
+
+    expect([tabIndexWhileHidden, carousel.getAttribute('tabindex')]).toEqual([
+      '0',
+      null,
+    ]);
   });
 });
 

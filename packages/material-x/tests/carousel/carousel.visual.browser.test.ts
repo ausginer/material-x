@@ -51,6 +51,13 @@ async function createFrame(
   return carousel;
 }
 
+/**
+ * Playwright cancels an animation without a finite end before a screenshot, and
+ * an animation of a scroll counts as one. The items would then be drawn where
+ * they were arranged last, whatever the scroll position.
+ */
+const RUNNING = { screenshotOptions: { animations: 'allow' } } as const;
+
 type VisualCase = Readonly<{
   layout: CarouselLayout;
   /** A position between two stops. */
@@ -74,7 +81,7 @@ describe('mx-carousel visual regression', () => {
 
     await expect
       .element(page.getByTestId('frame'))
-      .toMatchScreenshot(`carousel-${layout}.png`);
+      .toMatchScreenshot(`carousel-${layout}.png`, RUNNING);
   });
 
   it.each(CASES)(
@@ -84,18 +91,21 @@ describe('mx-carousel visual regression', () => {
 
       await expect
         .element(page.getByTestId('frame'))
-        .toMatchScreenshot(`carousel-${layout}-between.png`);
+        .toMatchScreenshot(`carousel-${layout}-between.png`, RUNNING);
     },
   );
 
-  it('should match full-screen between two items', async () => {
+  it.each([
+    ['at the start', 0, 'carousel-full-screen.png'],
+    ['between two items', 168, 'carousel-full-screen-between.png'],
+  ] as const)('should match full-screen %s', async (_, top, name) => {
     const carousel = await createFrame({ layout: 'full-screen', height: 320 });
-    carousel.scrollTo({ top: 168, behavior: 'instant' });
+    carousel.scrollTo({ top, behavior: 'instant' });
     await arranged();
 
     await expect
       .element(page.getByTestId('frame'))
-      .toMatchScreenshot('carousel-full-screen-between.png');
+      .toMatchScreenshot(name, RUNNING);
   });
 
   it('should match multi-browse from right to left', async () => {
@@ -103,7 +113,7 @@ describe('mx-carousel visual regression', () => {
 
     await expect
       .element(page.getByTestId('frame'))
-      .toMatchScreenshot('carousel-rtl.png');
+      .toMatchScreenshot('carousel-rtl.png', RUNNING);
   });
 
   it('should match a focused and a disabled item', async () => {
@@ -114,7 +124,7 @@ describe('mx-carousel visual regression', () => {
 
     await expect
       .element(page.getByTestId('frame'))
-      .toMatchScreenshot('carousel-states.png');
+      .toMatchScreenshot('carousel-states.png', RUNNING);
   });
 
   it('should match multi-browse in forced colors', async () => {
@@ -126,6 +136,6 @@ describe('mx-carousel visual regression', () => {
 
     await expect
       .element(page.getByTestId('frame'))
-      .toMatchScreenshot('carousel-forced-colors.png');
+      .toMatchScreenshot('carousel-forced-colors.png', RUNNING);
   });
 });

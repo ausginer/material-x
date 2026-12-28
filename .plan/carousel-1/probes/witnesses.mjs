@@ -1,12 +1,12 @@
 /**
- * The witnesses of rows C1 to C25 and C31 of the carousel's plan: each mutation of the
+ * The witnesses of rows C1 to C25 and C31 to C35 of the carousel's plan: each mutation of the
  * production source, applied alone, and the rows that then fail.
  *
- * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…]
+ * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…] [<engine>]
  *
  * It writes on the source of the tree that it is in, which must be committed,
  * and restores each file. A mutation runs in Chromium, but the three that
- * only Firefox or WebKit shows.
+ * only Firefox or WebKit shows. An engine in the arguments replaces these.
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -359,6 +359,18 @@ const MUTATIONS = [
     ],
   ],
   [
+    'C20f',
+    'the neighbors are told of a returned press apart from the arrangement',
+    STYLES,
+    [
+      [
+        'carousel.ts',
+        '          updateItems();\n        }\n      },',
+        '          neighbors.update();\n          updateItems();\n        }\n      },',
+      ],
+    ],
+  ],
+  [
     'C21a',
     'the host has no snapping',
     LAYOUT,
@@ -478,11 +490,50 @@ const MUTATIONS = [
     MOTION,
     [[PLACEMENT, 'shifts: shiftKeyframes,', 'shifts: undefined,']],
   ],
+  [
+    'C32',
+    'the return of a held item is taken for a press alone',
+    PRESS,
+    [
+      [
+        'createPressedNeighbors.ts',
+        'told.get(item) === !isPressed(item)',
+        '(told.get(item) ?? false) !== isPressed(item)',
+      ],
+    ],
+  ],
+  [
+    'C33',
+    'the items have no scroll-snap-stop',
+    LAYOUT,
+    [[HOST_CSS, '  scroll-snap-stop: always;\n', '']],
+  ],
+  [
+    'C34a',
+    'the inline axis has no overscroll-behavior',
+    LAYOUT,
+    [[HOST_CSS, '  overscroll-behavior-inline: contain;\n', '']],
+  ],
+  [
+    'C34b',
+    'the block axis of full-screen has no overscroll-behavior',
+    LAYOUT,
+    [[HOST_CSS, '  overscroll-behavior-block: contain;\n', '']],
+  ],
+  [
+    'C35',
+    'the scroll to a focused item is smooth under reduced motion',
+    FOCUS,
+    [[FOCUSING, "REDUCED_MOTION.matches ? 'instant' : 'smooth'", "'smooth'"]],
+  ],
 ];
 
 const chosen = (process.argv[2] ?? '').split(',');
+const chosenEngine = process.argv[3];
 
-for (const [id, what, suite, edits, engine = 'chromium'] of MUTATIONS) {
+for (const [id, what, suite, edits, ownEngine = 'chromium'] of MUTATIONS) {
+  const engine = chosenEngine ?? ownEngine;
+
   if (!chosen.some((prefix) => id.startsWith(prefix))) {
     continue;
   }

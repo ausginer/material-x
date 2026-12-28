@@ -4,7 +4,9 @@ import { type CarouselItems, getShown } from './utils.ts';
 
 export type PressedNeighbors = Readonly<{
   /**
-   * Tells the item's neighbors, when the item's report is one of its press.
+   * Tells the item's neighbors, when the item's report is one of its press
+   * alone. An item that has been shown since the last `update` has no place
+   * yet, so its report never is.
    *
    * @returns Whether it was.
    */
@@ -18,22 +20,23 @@ export type PressedNeighbors = Readonly<{
  * give way to it. The item widens itself.
  */
 export function createPressedNeighbors(items: CarouselItems): PressedNeighbors {
-  // The pressed items that the neighbors were told of last. An item reports its
-  // `hidden` and `disabled` too, and only this tells those from a press.
-  let pressed: ReadonlySet<ControlledElement> = new Set();
+  // The items that were shown when the neighbors were told last, and whether
+  // each was pressed. An item reports its `hidden` and `disabled` too, and only
+  // this tells those from a press.
+  let told: ReadonlyMap<ControlledElement, boolean> = new Map();
 
   const isPressed = (item: ControlledElement) =>
     items.actionsOf(item).isPressed();
 
   const update = () => {
     const shown = getShown(items);
-    pressed = new Set(shown.filter(isPressed));
+    told = new Map(shown.map((item) => [item, isPressed(item)]));
 
     startTogether(() => {
       shown.forEach((item, index) => {
         items.giveTo(item, {
-          pressedBefore: pressed.has(shown[index - 1]!),
-          pressedAfter: pressed.has(shown[index + 1]!),
+          pressedBefore: told.get(shown[index - 1]!) ?? false,
+          pressedAfter: told.get(shown[index + 1]!) ?? false,
         });
       });
     });
@@ -41,7 +44,7 @@ export function createPressedNeighbors(items: CarouselItems): PressedNeighbors {
 
   return {
     followPress(item) {
-      const isPress = isPressed(item) !== pressed.has(item);
+      const isPress = told.get(item) === !isPressed(item);
 
       if (isPress) {
         update();

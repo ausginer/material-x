@@ -1,11 +1,11 @@
 /**
- * `repo:RD-222` properties 9, 10 and 12: focus, the host's tab stop and the
- * roles and names, by the rows C6, C7 and C9 of
+ * `repo:RD-222` properties 9, 10, 12 and 13: focus, the host's tab stop and the
+ * roles and names, by the rows C6, C7, C9 and C35 of
  * `.plan/carousel-1/carousel-plan.md`.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, setReducedMotion } from '../browser.ts';
 import { focusFirst, SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   arranged,
@@ -185,6 +185,31 @@ describe('the item with visible focus (C6)', () => {
     expect(document.activeElement).toBe(items[2]);
     await expectLarge(items[2]!);
   });
+
+  it(
+    'should be at the last stop in the frame after End under reduced motion (C35)',
+    { tags: ['playwright'] },
+    async () => {
+      await setReducedMotion(true);
+      onTestFinished(async () => {
+        await setReducedMotion(false);
+      });
+      const { carousel, items } = await createCarousel();
+      items[0]!.focus();
+      const inNextFrame = new Promise<number>((resolve) => {
+        carousel.addEventListener(
+          'keydown',
+          () => {
+            requestAnimationFrame(() => resolve(carousel.scrollLeft));
+          },
+          { once: true },
+        );
+      });
+      await userEvent.keyboard('{End}');
+
+      expect(await inNextFrame).toBeCloseTo(8 * 194, 0);
+    },
+  );
 
   it('should stay where it is when a press focuses it', async () => {
     const { carousel, items } = await createCarousel();

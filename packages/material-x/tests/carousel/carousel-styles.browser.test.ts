@@ -188,6 +188,22 @@ describe.runIf(server.browser === 'chromium')('style updates (C20)', () => {
     },
   );
 
+  it('should be at most two when a pressed item is shown again', async () => {
+    const fixture = await createCarousel();
+    const { carousel, items } = fixture;
+    await pressSecond(fixture);
+    items[1]!.hidden = true;
+    await arranged();
+    await settleAnimations(carousel);
+    await arranged();
+
+    expect(
+      await countInTask(carousel, () => {
+        items[1]!.hidden = false;
+      }),
+    ).toBeLessThanOrEqual(2);
+  });
+
   it('should be at most four when the pressed and focused item is removed', async () => {
     const fixture = await createCarousel();
     await pressSecond(fixture);
