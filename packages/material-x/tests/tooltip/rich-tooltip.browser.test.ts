@@ -442,6 +442,92 @@ describe('mx-rich-tooltip focus order (T14)', () => {
   });
 });
 
+describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
+  /** An open rich tooltip, its action, and a modal dialog's opener. */
+  async function setUp() {
+    const host = await createRichTooltip();
+    const dialog = document.createElement('dialog');
+    dialog.innerHTML = '<button>OK</button>';
+    document.body.append(dialog);
+    host.show();
+
+    return {
+      host,
+      dialog,
+      action: actionsOf(host)[0]!,
+      open: () => dialog.showModal(),
+    };
+  }
+
+  const byEnter = async (action: HTMLElement) => {
+    action.focus();
+    await userEvent.keyboard('{Enter}');
+  };
+
+  it.each([
+    ['Enter', 'the listener', byEnter, (open: () => void) => open()],
+    [
+      'Enter',
+      'a task',
+      byEnter,
+      (open: () => void) => {
+        setTimeout(open);
+      },
+    ],
+    ['a press', 'the listener', click, (open: () => void) => open()],
+  ] as const)(
+    'should have focus on the anchor once a dialog that %s opened in %s has closed',
+    async (_, _when, activate, run) => {
+      const { host, dialog, action, open } = await setUp();
+      action.addEventListener('click', () => run(open));
+      await activate(action);
+      await expect.poll(() => dialog.open).toBe(true);
+      await frameAndTask();
+      await userEvent.keyboard('{Escape}');
+      await expect.poll(() => dialog.open).toBe(false);
+
+      expect(focusedHost()).toBe(anchorOf(host));
+    },
+  );
+
+  it('should have focus on the action again when its click leaves the tooltip open', async () => {
+    const { host, action } = await setUp();
+    const during: Array<Element | null> = [];
+    action.addEventListener('click', () => {
+      during.push(focusedHost());
+    });
+    await byEnter(action);
+    await expect.poll(focusedHost).toBe(action);
+
+    expect([host.open, during]).toEqual([true, [anchorOf(host)]]);
+  });
+
+  it('should leave focus where a listener of the click puts it', async () => {
+    const { host, action } = await setUp();
+    const field = document.createElement('input');
+    document.body.append(field);
+    action.addEventListener('click', () => field.focus());
+    await byEnter(action);
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([host.open, focusedHost()]).toEqual([true, field]);
+  });
+
+  it('should move no focus at a click() of the action with focus outside the tooltip', async () => {
+    const { action } = await setUp();
+    const field = document.createElement('input');
+    document.body.append(field);
+    field.focus();
+    const blur = vi.fn<EventListener>();
+    field.addEventListener('blur', blur);
+    action.click();
+    await frameAndTask();
+
+    expect([focusedHost(), blur.mock.calls.length]).toEqual([field, 0]);
+  });
+});
+
 describe('mx-rich-tooltip role (T15)', () => {
   it.each([
     ['mx-tooltip', () => createTooltip()],

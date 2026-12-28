@@ -105,6 +105,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 - Opening doesn't move focus. The actions take focus after the anchor, and focus in them keeps a transient tooltip open.
 - Escape and `close()` with focus on an action put focus on the anchor. A press outside leaves focus where it put it.
+- **An action can open a modal dialog.** The dialog closes the tooltip, and when the dialog closes, focus is on the anchor. For that, a click on an action moves focus to the anchor before the page's listeners on the action run. If the tooltip is still open afterwards, the action has the focus again.
 
 ## Anchors and layout
 

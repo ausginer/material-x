@@ -17,6 +17,7 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useActionClickFocus } from './hooks/useActionClickFocus.ts';
 import {
   useTooltipBehavior,
   type TooltipControl,
@@ -78,7 +79,10 @@ const RichTooltipConstructor: Composed<
  *
  * The actions take focus after the anchor, and focus in them keeps the tooltip
  * open. When Escape or `close()` closes the tooltip with focus in it, the
- * tooltip focuses the anchor. A press outside leaves focus where it put it.
+ * tooltip focuses the anchor. A press outside leaves focus where it put it. A
+ * `click` on an action focuses the anchor before the page's listeners on the
+ * action run, so a modal dialog that one opens returns focus to the anchor. If
+ * the tooltip is still open afterwards, the action has the focus again.
  *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
@@ -116,6 +120,7 @@ export default class RichTooltip extends RichTooltipConstructor {
   constructor() {
     super();
     const root = useCore(this, [template], {}, [sharedStyles, richStyles]);
+    const popover = root.querySelector<HTMLElement>('[popover]')!;
     const [anchorSlot, ...slots] = root.querySelectorAll('slot');
 
     useHasSlottedPolyfill(this, slots);
@@ -123,11 +128,12 @@ export default class RichTooltip extends RichTooltipConstructor {
     this.#control = useTooltipBehavior(
       this,
       anchorSlot!,
-      root.querySelector<HTMLElement>('[popover]')!,
+      popover,
       slots.slice(0, 2),
       slots.slice(2),
       () => this.persistent,
     );
+    useActionClickFocus(this, popover, anchorSlot!, slots.at(-1)!);
   }
 
   /** Whether the tooltip is open. */
