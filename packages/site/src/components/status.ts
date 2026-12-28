@@ -1,15 +1,17 @@
 /**
  * Each component's one status (`repo:RD-169` property 5), which the Roadmap
  * page draws and the Components page and Home read, with its category
- * (`repo:RD-258`). The components are the entries of the spec copy's
- * _Components_ page and the copy's other component pages that have a category
- * (`repo:RD-262`), and an element is declared when material-x's build declares
- * it in its custom elements manifest.
+ * (`repo:RD-258`). The components are those of the spec copy's _Components_
+ * page whose page the copy holds (`repo:RD-272`), and the copy's other
+ * component pages that have a category (`repo:RD-262`). An element is declared
+ * when material-x's build declares it in its custom elements manifest.
  *
  * `SITE_COMPONENT_CATEGORIES` names the module that exports the categories as
  * `COMPONENT_CATEGORIES`, relative to the site's root, and is
- * `src/components/categories.ts` by default. The site's rows build fixture
- * categories through it.
+ * `src/components/categories.ts` by default. `SITE_COMPONENT_ELEMENTS` names
+ * the module that exports the mapping of elements as `COMPONENT_ELEMENTS`, and
+ * is `src/components/elements.ts` by default. The site's rows build fixture
+ * categories and a fixture mapping through them.
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -20,6 +22,7 @@ import {
   type CopyComponent,
   type SpecCopy,
 } from '../spec/copy.ts';
+import { checkAddresses } from './addresses.ts';
 import {
   CATEGORIES,
   COMPONENT_CATEGORIES,
@@ -66,6 +69,10 @@ export const MANIFEST_FILE: string = resolve(
 const CATEGORIES_FILE =
   process.env['SITE_COMPONENT_CATEGORIES'] ?? 'src/components/categories.ts';
 
+/** The module of the mapping of elements, relative to the site's root. */
+const ELEMENTS_FILE =
+  process.env['SITE_COMPONENT_ELEMENTS'] ?? 'src/components/elements.ts';
+
 /** The tag names that material-x's custom elements manifest declares. */
 export async function readDeclaredElements(
   file: string = MANIFEST_FILE,
@@ -81,49 +88,48 @@ export async function readDeclaredElements(
 
 /**
  * Throws, naming the element, when the mapping names an element that the
- * manifest doesn't declare.
+ * manifest doesn't declare, and, naming the address, when it has an entry for
+ * an address that isn't one of `addresses`, the components'.
  */
 export function checkMapping(
   mapping: Readonly<Record<string, readonly string[]>>,
   declared: ReadonlySet<string>,
+  addresses: readonly string[],
 ): void {
   for (const [address, elements] of Object.entries(mapping)) {
     for (const element of elements) {
       if (!declared.has(element)) {
         throw new Error(
-          `${address} names ${element}, which material-x's custom elements manifest doesn't declare: change it in packages/site/src/components/elements.ts`,
+          `${address} names ${element}, which material-x's custom elements manifest doesn't declare: change it in packages/site/${ELEMENTS_FILE}`,
         );
       }
     }
   }
+
+  checkAddresses(ELEMENTS_FILE, mapping, addresses);
 }
 
 /**
- * The components of the site: the entries of the copy's _Components_ page, and
- * each other page that the copy holds under `components/` and that
- * `categories` names. Throws, naming the address, when `categories` names
- * one that is neither.
+ * The components of the site: those of the copy's _Components_ page whose page
+ * the copy holds, and each other page that the copy holds under `components/`
+ * and that `categories` names.
  */
 function readSiteComponents(
   { components, pages }: Pick<SpecCopy, 'components' | 'pages'>,
   categories: Readonly<Record<string, Category>>,
 ): SiteComponent[] {
   const listed = new Set(components.map(({ address }) => address));
-  const others = Object.keys(categories)
-    .filter((address) => !listed.has(address))
-    .map((address): SiteComponent => {
-      const page = pages.find((each) => each.address === address);
+  const others = pages.filter(
+    ({ address }) =>
+      address.startsWith('components/') &&
+      address in categories &&
+      !listed.has(address),
+  );
 
-      if (!page || !address.startsWith('components/')) {
-        throw new Error(
-          `${address} has a category, and the spec copy holds no component page of that address: remove it from packages/site/${CATEGORIES_FILE}`,
-        );
-      }
-
-      return { title: page.title, address, held: true, instead: null };
-    });
-
-  return [...components, ...others];
+  return [
+    ...components,
+    ...others.map(({ title, address }) => ({ title, address })),
+  ];
 }
 
 /**
@@ -131,9 +137,9 @@ function readSiteComponents(
  * of its elements, otherwise in progress or planned when an entry in _Now_
  * or _Next_ names its page, otherwise not started. The components are in the
  * order of their categories, and those of one category in the alphabetical
- * order of their titles. Throws, naming the component, when an entry of the
- * copy's _Components_ page has no category, and, naming the address, when a
- * category's address is no component's.
+ * order of their titles. Throws, naming the component, when one has no
+ * category, and, naming the address, when the mapping or the categories have
+ * an entry for an address that is no component.
  */
 export function readStatuses(
   copy: Pick<SpecCopy, 'components' | 'pages'>,
@@ -142,42 +148,44 @@ export function readStatuses(
   mapping: Readonly<Record<string, readonly string[]>> = COMPONENT_ELEMENTS,
   categories: Readonly<Record<string, Category>> = COMPONENT_CATEGORIES,
 ): ComponentState[] {
-  checkMapping(mapping, declared);
+  const components = readSiteComponents(copy, categories);
+  const addresses = components.map(({ address }) => address);
+
+  checkMapping(mapping, declared, addresses);
+  checkAddresses(CATEGORIES_FILE, categories, addresses);
 
   const pages = (entries: Roadmap['columns']['now']) =>
     new Set(entries.map(({ page }) => page));
   const now = pages(columns.now);
   const next = pages(columns.next);
 
-  const unordered = readSiteComponents(copy, categories).map(
-    (component): ComponentState => {
-      const category = categories[component.address];
+  const unordered = components.map((component): ComponentState => {
+    const category = categories[component.address];
 
-      if (!category) {
-        throw new Error(
-          `${component.address} has no category: add it in packages/site/${CATEGORIES_FILE}`,
-        );
-      }
-
-      const elements = (mapping[component.address] ?? []).filter((element) =>
-        declared.has(element),
+    if (!category) {
+      throw new Error(
+        `${component.address} has no category: add it in packages/site/${CATEGORIES_FILE}`,
       );
+    }
 
-      return {
-        ...component,
-        category,
-        elements,
-        status:
-          elements.length > 0
-            ? 'available'
-            : now.has(component.address)
-              ? 'in-progress'
-              : next.has(component.address)
-                ? 'planned'
-                : 'not-started',
-      };
-    },
-  );
+    const elements = (mapping[component.address] ?? []).filter((element) =>
+      declared.has(element),
+    );
+
+    return {
+      ...component,
+      category,
+      elements,
+      status:
+        elements.length > 0
+          ? 'available'
+          : now.has(component.address)
+            ? 'in-progress'
+            : next.has(component.address)
+              ? 'planned'
+              : 'not-started',
+    };
+  });
 
   return unordered.toSorted(
     (a, b) =>
@@ -200,13 +208,19 @@ export function readComponentStates(): Promise<readonly ComponentState[]> {
     ) as Promise<{
       COMPONENT_CATEGORIES: Readonly<Record<string, Category>>;
     }>,
-  ]).then(([copy, roadmap, declared, module]) =>
+    import(
+      /* @vite-ignore */ pathToFileURL(resolve(process.cwd(), ELEMENTS_FILE))
+        .href
+    ) as Promise<{
+      COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>>;
+    }>,
+  ]).then(([copy, roadmap, declared, categories, mapping]) =>
     readStatuses(
       copy,
       roadmap,
       declared,
-      COMPONENT_ELEMENTS,
-      module.COMPONENT_CATEGORIES,
+      mapping.COMPONENT_ELEMENTS,
+      categories.COMPONENT_CATEGORIES,
     ),
   );
 

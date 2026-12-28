@@ -8,7 +8,9 @@
  * (`repo:RD-258`), and the rows of #1163 the rest of CG2 and CG5. The rows
  * S19 to S21 of `.plan/scroll-field-1/scroll-field-plan.md` (`repo:RD-262`) are
  * here too: CP1 and CG1 hold them with the rows of #956, and `/roadmap/`'s RM5
- * and the spec pages' SP12 hold the rest of S19.
+ * and the spec pages' SP12 hold the rest of S19. RC1 to RC4 are those of
+ * `.plan/site-replaced-components-1/site-replaced-components-plan.md`
+ * (`repo:RD-272`).
  */
 import { execFileSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
@@ -31,7 +33,7 @@ import {
 } from '../../src/components/declarations.ts';
 import { COMPONENT_ELEMENTS } from '../../src/components/elements.ts';
 import { COMPONENT_ICONS } from '../../src/components/icons.ts';
-import { hasPage, tilePath, tileTarget } from '../../src/components/pages.ts';
+import { hasPage, tilePath } from '../../src/components/pages.ts';
 import { ABSENT } from '../../src/components/playground-values.ts';
 import {
   readDeclaredElements,
@@ -207,8 +209,8 @@ describe('CP1: tiles', () => {
     );
   });
 
-  it('should draw a tile for each of the 37 components, with its glyph, name, status and first element', () => {
-    expect(states).toHaveLength(37);
+  it('should draw a tile for each of the 35 components, with its glyph, name, status and first element', () => {
+    expect(states).toHaveLength(35);
     expect(
       readTiles(index).map(({ name, status, tag, glyph }) => ({
         name,
@@ -227,23 +229,49 @@ describe('CP1: tiles', () => {
   });
 });
 
+describe('RC1: the components that the spec copy leaves out', () => {
+  it("should be no component of the site, which has the copy's 34 entries whose page it holds", () => {
+    const held = new Set(copy.pages.map(({ address }) => address));
+
+    expect(copy.components).toHaveLength(34);
+    expect(copy.components.filter(({ address }) => !held.has(address))).toEqual(
+      [],
+    );
+    expect(copy.replaced).toEqual([
+      { title: 'Segmented buttons', instead: 'components/button-groups' },
+      { title: 'Navigation drawer', instead: 'components/navigation-rail' },
+    ]);
+  });
+
+  it.each([
+    ['/components/', 'components'],
+    ['/roadmap/', 'roadmap'],
+    ['Home', ''],
+  ])('should have no tile and no glyph on %s', async (_, path) => {
+    const document = await readPage(path);
+    const drawn = [
+      ...byClass(document, 'tile'),
+      ...byClass(document, 'glyph-text'),
+    ].map(text);
+
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(
+      drawn.filter((each) => /segmented button|navigation drawer/iu.test(each)),
+    ).toEqual([]);
+  });
+});
+
 describe('CP2: where a tile leads', () => {
   const tiles = readTiles(index);
 
   it('should lead each tile of a component with a page to that page, and each other one to its spec page, which exist', async () => {
     expect(tiles.map(({ href }) => href)).toEqual(
-      states.map((state) => `${BASE}${tilePath(state, states)}`),
+      states.map((state) => `${BASE}${tilePath(state)}`),
     );
     await Promise.all(
       tiles.map(({ href }) =>
         access(resolve(DIST, href!.slice(BASE.length), 'index.html')),
       ),
-    );
-  });
-
-  it('should lead Segmented buttons to /components/button-groups/', () => {
-    expect(tiles.find(({ name }) => name === 'Segmented buttons')?.href).toBe(
-      `${BASE}components/button-groups/`,
     );
   });
 
@@ -420,13 +448,11 @@ describe('CP3: previews', () => {
         ),
       })),
     ).toEqual(
-      states.map((state) => {
-        const target = tileTarget(state, states);
-
-        return hasPage(target)
+      states.map((state) =>
+        hasPage(state)
           ? { inert: true, placeholder: undefined }
-          : { inert: false, placeholder: COMPONENT_ICONS[state.address] };
-      }),
+          : { inert: false, placeholder: COMPONENT_ICONS[state.address] },
+      ),
     );
   });
 
@@ -537,7 +563,7 @@ describe('CP4: the filter', () => {
       expect(choices).toEqual({
         value: 'all',
         counts: [
-          ['all', 37],
+          ['all', 35],
           ...Object.keys(STATUS_TITLES).map((status) => [
             status,
             count(status),
@@ -855,7 +881,7 @@ describe('CC1: routes', () => {
     const fixtureButtons = fixture.find(({ address }) => address === BUTTONS)!;
 
     expect(hasPage(fixtureButtons)).toBe(false);
-    expect(tilePath(fixtureButtons, fixture)).toBe(`spec/${BUTTONS}/`);
+    expect(tilePath(fixtureButtons)).toBe(`spec/${BUTTONS}/`);
   });
 });
 
@@ -2763,12 +2789,6 @@ describe('#1163: the build refuses other sections in Storybook', async () => {
     );
   });
 
-  it('should fail the build for a component without a page', () => {
-    expect(inject('categoriesFailOutput')).toContain(
-      'components/navigation-drawer is in Containment, and packages/material-x/src/navigation/navigation-rail.stories.tsx is in Navigation:',
-    );
-  });
-
   it('should refuse a component without a category', () => {
     const { 'components/carousel': _, ...categories } = COMPONENT_CATEGORIES;
 
@@ -2843,8 +2863,73 @@ describe('#956: a component page that the _Components_ page leaves out', () => {
           [address]: 'Actions',
         }),
       ).toThrow(
-        `${address} has a category, and the spec copy holds no component page of that address: remove it from packages/site/src/components/categories.ts`,
+        `${address} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/categories.ts`,
       );
+    },
+  );
+});
+
+/** An address of the copy's _Components_ page whose page it leaves out. */
+const LEFT_OUT = 'components/navigation-drawer';
+
+// `readStatuses` and `checkContent` are what the build calls, so each row
+// reads the build's refusal and not only the check's.
+describe('RC2: the build refuses an address that is no component', () => {
+  it('should refuse a mapping with an entry for it', () => {
+    expect(() =>
+      readStatuses(copy, roadmap, declared, {
+        ...COMPONENT_ELEMENTS,
+        [LEFT_OUT]: ['mx-navigation-rail'],
+      }),
+    ).toThrow(
+      `${LEFT_OUT} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/elements.ts`,
+    );
+  });
+
+  it('should refuse categories with an entry for it', () => {
+    expect(() =>
+      readStatuses(copy, roadmap, declared, COMPONENT_ELEMENTS, {
+        ...COMPONENT_CATEGORIES,
+        [LEFT_OUT]: 'Navigation',
+      }),
+    ).toThrow(
+      `${LEFT_OUT} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/categories.ts`,
+    );
+  });
+});
+
+describe('RC4: the text on a component that Material 3 replaced', () => {
+  it.each([
+    ['components/navigation-rail', 'Navigation drawer'],
+    ['components/button-groups', 'Segmented buttons'],
+  ])(
+    'should follow the summary on /%s/, name %s, and be indexed by Pagefind',
+    (address, title) => {
+      const body = byClass(pages.get(address)!, 'component-body')[0]!;
+      const paragraph = byClass(body, 'component-replaces')[0]!;
+      const siblings = body.childNodes.filter(
+        (node): node is Element5 => 'tagName' in node,
+      );
+      const around: Element5[] = [];
+
+      for (
+        let node: DefaultTreeAdapterMap['parentNode'] | null = paragraph;
+        node && 'tagName' in node;
+        node = node.parentNode
+      ) {
+        around.push(node);
+      }
+
+      expect(siblings.indexOf(paragraph)).toBe(
+        siblings.indexOf(byClass(body, 'component-summary')[0]!) + 1,
+      );
+      expect(text(paragraph).toLowerCase()).toContain(title.toLowerCase());
+      expect(attribute(body, 'data-pagefind-body')).toBeDefined();
+      expect(
+        around.filter(
+          (element) => attribute(element, 'data-pagefind-ignore') !== undefined,
+        ),
+      ).toEqual([]);
     },
   );
 });
@@ -2853,6 +2938,7 @@ describe('CC11: the build refuses a mismatch', () => {
   const facts: ContentFacts = {
     pages: withPage,
     addresses: states.map(({ address }) => address),
+    replaced: copy.replaced,
     attributes: new Map(
       [...declarations].map(([tag, { attributes }]) => [tag, attributes]),
     ),
@@ -3007,6 +3093,50 @@ describe('CC11: the build refuses a mismatch', () => {
       );
     }).toThrow(
       "components/extended-fab's playground gives mx-fab no extended, whose absence the entry doesn't offer: change packages/site/src/components/content/extended-fab.ts",
+    );
+  });
+
+  it('should refuse an icon of an address that is no component (RC2)', () => {
+    expect(() => {
+      checkContent(entries, {
+        ...facts,
+        icons: { ...COMPONENT_ICONS, [LEFT_OUT]: 'menu_open' },
+      });
+    }).toThrow(
+      `${LEFT_OUT} isn't a component whose page the spec copy holds: remove it from packages/site/src/components/icons.ts`,
+    );
+  });
+
+  it.each([
+    ['no text', undefined],
+    ["a text without the drawer's title", 'Material 3 replaced it.'],
+  ])(
+    "should refuse the navigation rail's entry with %s (RC3)",
+    (_, replaces) => {
+      const rail = entries.get('navigation-rail')!;
+
+      expect(() => {
+        checkContent(
+          new Map([
+            ...entries,
+            [
+              'navigation-rail',
+              { ...rail, entry: { ...rail.entry, replaces } },
+            ],
+          ]),
+          facts,
+        );
+      }).toThrow(
+        "components/navigation-rail replaces Navigation drawer, which its content entry's replaces doesn't name: change packages/site/src/components/content/navigation-rail.ts",
+      );
+    },
+  );
+
+  it('should refuse the text in the entry of a component that replaces none (RC3)', () => {
+    expect(() => {
+      checkContent(changed({ replaces: 'Segmented buttons.' }), facts);
+    }).toThrow(
+      "components/buttons's content entry has a replaces, and the spec copy leaves out no component for it: remove it from packages/site/src/components/content/buttons.ts",
     );
   });
 

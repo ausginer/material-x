@@ -86,7 +86,6 @@ const [
   readReading(SITE),
   readEntries(FIXTURE),
   readReading(FIXTURE),
-  // The run's directory is the repository's root or the site's.
   readCopy(COPY),
 ]);
 
@@ -340,19 +339,16 @@ function readMap(document: Document5) {
 describe("RM5: the components' status", () => {
   const fixtureRoadmap = joinRoadmap(fixtureEntries, fixtureReading, copy);
 
-  it("should draw each of the copy's 37 components in its category's row, by title, with the categories in order", () => {
+  it("should draw each of the 35 components in its category's row, by title, with the categories in order", () => {
     const { rows } = readMap(built);
 
-    expect(rows.flatMap(({ glyphs }) => glyphs)).toHaveLength(37);
+    expect(rows.flatMap(({ glyphs }) => glyphs)).toHaveLength(35);
     expect(
       rows.map(({ category, glyphs }) => [
         category,
         glyphs.map((glyph) => glyph.split(':')[0]),
       ]),
     ).toEqual(CATEGORIES);
-    expect(
-      specCopy.components.filter(({ held }) => !held).map(({ title }) => title),
-    ).toEqual(['Segmented buttons', 'Navigation drawer']);
   });
 
   // The mapping is the row's own, so a unit that gives a component elements
@@ -384,13 +380,13 @@ describe("RM5: the components' status", () => {
       await readDeclaredElements(MANIFEST),
     );
 
-    expect(states).toHaveLength(37);
+    expect(states).toHaveLength(35);
     expect(readMap(fixture).rows.flatMap(({ glyphs }) => glyphs)).toEqual(
       states.map(({ title, status }) => `${title}: ${STATUS_LABELS[status]}`),
     );
   });
 
-  it('should count the available components over 37, and those in progress', () => {
+  it('should count the available components over 35, and those in progress', () => {
     for (const document of [built, fixture]) {
       const { rows, available, inProgress } = readMap(document);
       const glyphs = rows.flatMap(({ glyphs: list }) => list);
@@ -398,7 +394,7 @@ describe("RM5: the components' status", () => {
         glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
 
       expect([available, inProgress]).toEqual([
-        `${count('available')}/37`,
+        `${count('available')}/35`,
         String(count('in progress')),
       ]);
     }
@@ -447,7 +443,7 @@ describe('RM7: the map without color', () => {
       const snapshot = await page.locator('.coverage-groups').ariaSnapshot();
       const glyphs = readMap(built).rows.flatMap(({ glyphs: list }) => list);
 
-      expect(glyphs).toHaveLength(37);
+      expect(glyphs).toHaveLength(35);
       expect(
         glyphs.filter((glyph) => !snapshot.includes(`- listitem: "${glyph}"`)),
       ).toEqual([]);
