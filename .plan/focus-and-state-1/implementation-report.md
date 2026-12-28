@@ -6,6 +6,28 @@ By the implementer on 2026-12-28, on the coordinator's task for [#1167](https://
 
 **Status: #1167, #1169 and #1171 are implemented,** by #1189. At `1dc6813c6` the four were. #1170 property 1, `mx-menu`, is [`repo:RD-263`](../decisions/RD-263.md), which the architect decided on a question of this unit. Property 2, `mx-rich-tooltip`, is property 8 of [`repo:RD-155`](../decisions/RD-155.md) as its twenty-fifth amendment has it. A second implementer repaired two faults of this unit at `36f28d90d`: a canceled `mousedown` in the rich tooltip, and an `<svg>` in a button that becomes checked. A third made the menu leave focus in a field inside it, as `RD-263` was amended at `2d1516075`. A fourth answered the two findings of the [feature proof](../reviews/focus-and-state-1/feature-proof-claude.md) by the twenty-second amendment of `RD-155`: a repair for proof-1, and rows and documentation for proof-2. A fifth made the tooltip cancel no other key, by the twenty-third amendment. A sixth answered proof-3 to proof-5 of the [recheck](../reviews/focus-and-state-1/recheck-claude.md) by the [work list](lent-focus-work-list.md): no key acts at an element that has focus only for a `click`, in the tooltip and in the menu. That replaced the code of the fourth and the fifth for the key. It also merged `main` at `994d493ea`, with #1175. A seventh answered proof-6 to proof-9 of the [second recheck](../reviews/focus-and-state-1/recheck-2-claude.md) by the [second work list](kept-focus-work-list.md): it wrote the focus code of the menu and the tooltip anew, and no focus moves at a `click` any more. It merged `main` at `47bb695bf`.
 
+## The split
+
+The [work list](split-work-list.md) says what leaves and what stays. This section describes the code that #1189 has now, and it comes before the rest of the report where the two differ.
+
+- **The removal** is `0b3fcf6a5`. Nothing in `packages/` names #1170, `RD-263`, `returns-focus` or either hook. The files that the work list has as at the base are as at `47bb695bf`, and `useUnreportedClose.ts` is as at `858d49b90`.
+- **The merge** is `cdcad3955`, of `main` at `f22b69630`. Only `forced-colors.spec.browser.test.ts` conflicted, because the removal came first, and it has both sides' rows. `menu.ts` differs from `main` only in #1169's JSDoc. `main` changed none of #1171's four sheets, so #1171's witness stands.
+- **`RD-196`** has the architect's note, in `f9c6147d4`.
+- **#1169 needs no code of #1170.** Its rows pass in the three engines without it.
+
+The [readings](checks/split.txt) are at `f9c6147d4`:
+
+| Rows | Engine | Passed | Expected failures | Skipped |
+| --- | --- | --: | --: | --: |
+| The suites and the package-wide rows of the work list's step 4 | Chromium | 4965 | 0 | 10 |
+| `tooltip.browser.test.ts` and `select.browser.test.ts` | Chromium | 398 | 0 | 3 |
+| The same | Firefox | 394 | 0 | 7 |
+| The same | WebKit | 390 | 2 | 9 |
+
+**#1169's witnesses in WebKit:** without `useUnreportedClose` in the tooltips, three rows fail, the one with the focus on an action among them. Without it in the select, four fail. The two expected failures are the rows on a removal in the task of `showModal()`.
+
+Format, lint and typecheck pass, and the scan for legacy patterns finds nothing. Safari itself, a screen reader, a Windows contrast theme and the size rows weren't checked. `verify` is pending on the pushed head, and the recheck of the split follows.
+
 ## What there is
 
 - **#1167:** the row waits for the view's `close` itself, then two frames, and expects one call. The finding recommends a poll. A poll ends after 1 s, and property 1 asks for as long as a test may wait. The cost is that a missing `close` fails the row by the test's own time limit of 15 s.
