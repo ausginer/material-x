@@ -1063,6 +1063,70 @@ describe('mx-chip-set focus after a removal', () => {
   );
 
   it.each(WAYS)(
+    'should focus the third chip when the page kept the first after its remove and draws all but the second again from $way in the remove handler of the second',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+      const [a, b] = [...set.children];
+      set.addEventListener(
+        'remove',
+        ({ target }) => {
+          if (target === b) {
+            set.replaceChildren();
+            draw(set, ['A', 'C', 'D']);
+          }
+        },
+        { signal: listeners.signal },
+      );
+
+      buttonOf(a!).focus();
+      await focusAfter([
+        '{Delete}',
+        '{ArrowRight}',
+        '{ArrowRight}',
+        '{Delete}',
+      ]);
+      await nextFrame();
+
+      expect([b!.isConnected, focusedLabel(set)]).toEqual([false, 'C']);
+    },
+  );
+
+  it.each(WAYS)(
+    'should focus the third chip when the first two asked before and the page answers the second first and draws the others again from $way',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+
+      buttonOf(set.firstElementChild!).focus();
+      await focusAfter([
+        '{Delete}',
+        '{ArrowRight}',
+        '{ArrowRight}',
+        '{Delete}',
+      ]);
+      set.replaceChildren();
+      draw(set, ['A', 'C', 'D']);
+      await nextFrame();
+
+      expect(focusedLabel(set)).toBe('C');
+    },
+  );
+
+  it.each(WAYS)(
+    'should focus the fourth chip when the third and then the second asked before and the page draws the first and the fourth again from $way',
+    async ({ draw }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+
+      buttonOf(set.children[2]!).focus();
+      await focusAfter(['{Delete}', '{ArrowLeft}', '{ArrowLeft}', '{Delete}']);
+      set.replaceChildren();
+      draw(set, ['A', 'D']);
+      await nextFrame();
+
+      expect(focusedLabel(set)).toBe('D');
+    },
+  );
+
+  it.each(WAYS)(
     'should focus the chip in the place when the page draws the new chips from $way before it removes the old ones',
     async ({ draw }) => {
       const set = await createSet(inputChips('A', 'B', 'C', 'D'));

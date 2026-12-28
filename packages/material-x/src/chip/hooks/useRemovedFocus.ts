@@ -1,9 +1,24 @@
 import type { ControlledElement } from '@ydinjs/core/element.js';
 
+/** The chips from `start` on, up to the first one that `others` holds too. */
+function takeUnshared(
+  chips: readonly ControlledElement[],
+  start: number,
+  others: readonly ControlledElement[],
+): readonly ControlledElement[] {
+  const rest = chips.slice(start);
+  const end = rest.findIndex((chip) => others.includes(chip));
+
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
 /**
  * Finds the place that a removed chip had: after the last chip before it that
- * stays, and after the new chips that replaced the ones between the two. A chip
- * that left without a `remove` was replaced, and one that asked was removed.
+ * stays, and after the new chips that replaced the ones between the two.
+ *
+ * The page removed as many chips there as left, less the new ones. A `remove`
+ * alone doesn't show a removal, because the page may have kept the chip and
+ * replaced it now.
  */
 function findPlace(
   current: readonly ControlledElement[],
@@ -11,23 +26,24 @@ function findPlace(
   removed: ControlledElement,
   asked: WeakSet<ControlledElement>,
 ): number {
-  const old = new Set(previous);
-  const earlier = previous.slice(0, previous.indexOf(removed));
-  const before = new Set(earlier);
-  let place = current.findLastIndex((chip) => before.has(chip)) + 1;
+  const before = new Set(previous.slice(0, previous.indexOf(removed)));
+  const start = current.findLastIndex((chip) => before.has(chip)) + 1;
+  const left = takeUnshared(
+    previous,
+    previous.indexOf(current[start - 1]!) + 1,
+    current,
+  );
+  const added = takeUnshared(current, start, previous).length;
+  const earlier = left.slice(0, left.indexOf(removed));
+  // The removals besides this one. The page may also add chips in the same
+  // script, which would make the number negative.
+  const others = Math.max(left.length - added - 1, 0);
+  const replaced =
+    earlier.length -
+    Math.min(earlier.filter((chip) => asked.has(chip)).length, others);
 
-  for (const chip of earlier.slice(earlier.indexOf(current[place - 1]!) + 1)) {
-    // A chip that was there before the change ends the new ones.
-    if (place === current.length || old.has(current[place]!)) {
-      break;
-    }
-
-    if (!asked.has(chip)) {
-      place += 1;
-    }
-  }
-
-  return place;
+  // A chip that left without a `remove` may have no new chip in its place.
+  return start + Math.min(replaced, added);
 }
 
 /**
