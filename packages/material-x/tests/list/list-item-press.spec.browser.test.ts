@@ -279,13 +279,18 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
 
   describe('repo:RD-269 property 1: a public shape longer than the item', () => {
     it.each(['9999px', 'calc(infinity * 1px)'])(
-      'should draw full corners for %s',
+      'should draw full corners for %s, at rest and pressed',
       async (shape) => {
         const item = await mountItem(tag, { actions });
         const container = containerOf(item);
         await setShape(item, shape);
         finishTransitions(item);
+        const atRest = cornersOf(container);
+        await pointerPress(implementationOf(item));
+        const press = pressOf(item);
+        seek(press, Number(press.effect!.getComputedTiming().endTime));
 
+        expect(Math.min(...atRest)).toBeGreaterThan(container.offsetWidth);
         expect(Math.min(...cornersOf(container))).toBeGreaterThan(
           container.offsetWidth,
         );

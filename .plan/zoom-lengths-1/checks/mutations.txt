@@ -682,3 +682,22 @@ tests/toolbar/floating-toolbar.spec.browser.test.ts:257 > mx-floating-toolbar sp
 
 == a syntax that is a constant (chromium): 1 rows fail ==
 tests/registered-lengths.node.test.ts:34 > repo:RD-265 property 1: the registered syntaxes > should register no custom property as a length, nor by a syntax that this row cannot read
+
+After the recheck of #1204 (reviewer-6), with main at d9f161b2d merged: the limit gone from one of the list items' two numbers, in both rules
+of the sheet. list-item-press.spec, in Firefox only, which alone has the fault.
+
+== no limit of the resting number, in the list items (firefox): 4 rows fail ==
+Tests  4 failed | 99 passed (103)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+AssertionError: expected -22877300 to be greater than 1232
+
+== no limit of the pressed number, in the list items (firefox): 4 rows fail ==
+Tests  4 failed | 99 passed (103)
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-button-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+tests/list/list-item-press.spec.browser.test.ts:282 > mx-list-link-item with actions > repo:RD-269 property 1: a public shape longer than the item > should draw full corners for calc(infinity * 1px), at rest and pressed
+AssertionError: expected -22877300 to be greater than 1232

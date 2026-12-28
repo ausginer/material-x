@@ -8,7 +8,7 @@
 - **The interactive list items** draw their corner as one sum (`RD-269`): the mix of two numbers by the press, and a registered `<percentage>`. Each of the three has its own transition, and `border-radius` has none.
 - **The buttons and the list items make each number with `tan(atan2(<length>, 1px))`** (`RD-268`). The switch's sizes are the package's own, so they keep the division.
   - **All six values of a button have it,** and not only the ones that the answers name. A button's corners follow `--md-button-container-height`, which a page sets, and `50%` there drew a corner of px in Chromium.
-  - **The number is rounded to 0.001.** Firefox computes the arctangent up to 0.0002 off, such as 28.0001 for `28px`, and 71 present rows of the buttons, the groups and the toolbars failed there. With the rounding, each passes as it was.
+  - **The number is rounded to 0.001.** Firefox computes the arctangent with an error, such as 28.0001 for `28px`, and 71 present rows of the buttons, the groups and the toolbars failed there. With the rounding, each passes as it was. The error grows with the square of the length: up to 0.0004 at `50px`, 0.002 at `100px`, 0.05 at `500px` and 0.7 at `2000px`. The rounding removes it up to `50px`, and the first length read that stays off is `56.05px` ([readings](checks/arctangent-error.txt)).
   - **A corner that a page sets has a limit of `9999px`.** For a very long length, Firefox's result is negative, so `calc(infinity * 1px)`, a usual way to write a full corner, drew square corners. On `main` it draws full ones.
   - The [readings](checks/arctangent-range.txt) have both, in the three engines.
 - **The node row** also fails for a registration whose syntax isn't a string literal (`reviewer-4`).
@@ -51,6 +51,8 @@
 | a division in place of the arctangent, in the list items | 4 | 0 | 0 |
 | the numbers of the buttons not rounded | 0 | 15 | 0 |
 | no limit of the length in the list items | 0 | 4 | 0 |
+| no limit of the resting number alone | not run | 4 | not run |
+| no limit of the pressed number alone | not run | 4 | not run |
 | no limit of the inner corner in the group | 0 | 1 | 0 |
 | the margin of the icon button without 1px | 11 | 11 | 11 |
 | a syntax that is a constant | 1 | not run | not run |
@@ -61,6 +63,7 @@ Each fails in at least one engine. A division fails in Chromium alone, which acc
 
 - **`verify` passes on `53dec11f1`,** with `main` at `a3782fd28` merged. Its Chromium job runs every row of the package and the visual rows, against unchanged baselines.
 - **The changed files pass in Chromium, Firefox and WebKit:** 302 tests in each.
+- **After the recheck, with `main` at `d9f161b2d` merged,** the unit's seven changed test files pass in Chromium, Firefox and WebKit: 372 tests in each. The two sheets change in a comment only.
 - **In Firefox,** all tests of the buttons, the groups and the toolbars pass with the rounding: 34 files, 1621 tests.
 - Typecheck, format and lint pass, and the legacy scan has no finding.
 - **[Size](checks/size.txt):** `mx-list-button-item` goes from 8.09 to 8.16 kB, `mx-list-link-item` from 8.35 to 8.39 kB, and `complete` from 60.34 to 60.37 kB. No button moves by more than 0.05 kB.
