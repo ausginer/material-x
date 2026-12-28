@@ -1,0 +1,49 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { openFrame } from '../support/frame-page.ts';
+import { createTabs, indicatorOf } from './tabs.fixtures.ts';
+
+// The architect's probe for recheck-1 of #1228: a container that upgrades from
+// a declarative root, and a page that then selects another tab. The markup has
+// no sheet, so it says nothing of what a frame draws before the upgrade. It
+// fails on purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const WHEN = '%WHEN%' as string;
+const MODULES = {
+  tabs: [new URL('../../src/tabs/tabs.ts', import.meta.url).href, new URL('../../src/tabs/tab.ts', import.meta.url).href, new URL('../../src/tabs/tab-panel.ts', import.meta.url).href],
+  'link-tabs': [new URL('../../src/tabs/link-tabs.ts', import.meta.url).href, new URL('../../src/tabs/link-tab.ts', import.meta.url).href],
+};
+
+const serialize = (element: Element): string => {
+  const attributes = [...element.attributes].map(({ name, value }) => ' ' + name + '="' + value + '"').join('');
+  const root = element.shadowRoot;
+  const shadow = root ? '<template shadowrootmode=open' + (root.delegatesFocus ? ' shadowrootdelegatesfocus' : '') + '>' + root.getHTML() + '</template>' : '';
+  return '<' + element.localName + attributes + '>' + shadow + [...element.childNodes].map((child) => (child instanceof Element ? serialize(child) : child.textContent)).join('') + '</' + element.localName + '>';
+};
+
+it('reads the start of the next motion', async () => {
+  const { tabs } = await createTabs({ kind: KIND, labels: ['Fl', 'Trips and more', 'Explore', 'M'], selected: 0, width: 800, panels: 0 });
+  const markup = serialize(tabs);
+  tabs.remove();
+  const { frame } = await openFrame({ markup, modules: MODULES[KIND], isHeld: true });
+  const page = frame.contentWindow as unknown as Window & { release: () => void };
+  const items = [...page.document.querySelectorAll<HTMLElement>(KIND === 'tabs' ? 'mx-tab' : 'mx-link-tab')];
+  await nextPaint();
+  const had = items[0]!.shadowRoot !== null;
+  page.release();
+  if (WHEN === 'in a microtask') await Promise.resolve();
+  if (WHEN === 'in the next frame callback') await nextFrame();
+  if (WHEN === 'after two frames') await nextPaint();
+  const first = indicatorOf(items[0]!).getBoundingClientRect();
+  for (const item of items) item.toggleAttribute('selected', item === items[2]);
+  const target = indicatorOf(items[2]!);
+  const motion = items[2]!.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === target);
+  let reading = 'no motion';
+  if (motion) {
+    motion.pause();
+    motion.currentTime = 0;
+    const from = target.getBoundingClientRect();
+    reading = Math.abs(from.left - first.left) < 1 ? 'starts at first' : 'starts elsewhere';
+  }
+  expect.fail('READING #%N% ' + KIND + ' | ' + (had ? 'declarative root' : 'no root') + ' | ' + WHEN + ' | ' + reading + ' ENDR');
+});

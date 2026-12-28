@@ -3,11 +3,12 @@ The architect's probes, copied to packages/material-x/tests/tabs/. Playwright's 
 
 "first" is the tab that was selected in the last frame, and "added" is the tab that joins selected. "added has no box"
 says that the added tab's indicator has no width. The page deselects the first tab, before or after the append or the
-prepend. "same task", "microtask", "frame" and "two frames" say when it then selects the third tab. "frame" is one
-animation frame callback, which runs before that frame is drawn.
+prepend. "same task", "microtask", "frame" and "two frames" say when it then selects the third tab. "frame" is the
+next animation frame callback. The added tab joins in a frame's callback and that frame draws it, so "frame" is after it.
+(Corrected 2026-12-28: this text said that "frame" runs before the frame is drawn. The recheck's recheck-4 found it.)
 
 Parts 1 and 2: probes/next-motion-first-in-page.browser.test.ts.txt. Each reading is a file of its own, because WebKit
-loses the style only of the first tab that a page adds. A probe that runs several cases in one page doesn't show it in
+loses the style of the first tab that a page adds when the page created it before the container. A probe that runs several cases in one page doesn't show it in
 the later ones. Part 3: probes/next-motion-undrawn.browser.test.ts.txt.
 
 The states of TabsCore.ts:

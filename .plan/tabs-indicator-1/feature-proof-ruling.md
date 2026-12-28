@@ -15,11 +15,11 @@ Ruled 2026-12-28 by the architect who registered [#1220](https://github.com/ausg
 
 **The tabs that are already in the bar work this way.** When the page selects the second and then the third in one task, the third one's motion starts at the first tab, for both elements in the three engines ([readings](checks/next-motion-undrawn.txt), part 3). The second one's indicator is then at the start of its own motion, so its box is still at the first tab. A tab that joins selected has no motion, so its box is at its own place at once.
 
-**The loss in WebKit is wider than the finding says.** It hits the first tab that a page adds, so I read each case in a page of its own (part 1, [probe](probes/next-motion-first-in-page.browser.test.ts.txt)):
+**The loss in WebKit is wider than the finding says.** It hits a tab that the page created before the container, and only sometimes, so I read each case in a page of its own (part 1, [probe](probes/next-motion-first-in-page.browser.test.ts.txt)):
 
 - With the repair, `mx-tabs` had no motion in 27 of 160 readings before a frame. They are in each order: the tab appended or inserted before the others, the first tab deselected before or after, and the third selected in the same task or in a microtask.
 - `mx-link-tabs` lost it too, in 1 of 40.
-- After one animation frame callback, which runs before the frame is drawn, `mx-tabs` still lost it in 2 of 64. A second set of 80 had no loss there.
+- In the case "frame", which selects the third tab in the next frame's callback, `mx-tabs` still lost it in 2 of 64. A second set of 80 had no loss there. The added tab joins in a frame's callback, and that frame draws it, so this case is after the drawn frame.
 - On `main` no reading of 280 lost it.
 
 **Four designs, read the same way:**
@@ -49,7 +49,7 @@ The motion that is lost comes with the repair, and only the missing box is on `m
 ## What the implementer owes
 
 1. **The repair,** by the ruling on property 8 and the approach above. #1220's four cases stay.
-2. **The rows that wait for a frame after the added tab joins** wait until a frame has drawn it. One `nextFrame()` ends before that. With the trial of the last design, they pass in the three engines with a second one (part 4).
+2. **The rows that wait for a frame after the added tab joins** wait until a frame has drawn its indicator. One `nextFrame()` isn't always enough: it ends after the frame that draws the tab, but WebKit can draw the tab without its indicator in that frame. The trial of the last design sets `shown` one callback later still, so with it the rows pass in the three engines with a second `nextFrame()` (part 4).
 3. **The rows of #1220 r3 for a tab that no frame has drawn,** for both elements and in the three engines. The row for the same task becomes the first of them, without its skip and its comment on WebKit.
 4. **The mutations,** in Chromium: `TabsCore.ts` of `a38d66492`, the update at a read, and the update at a report. The report's table is written again for the new code.
 5. **The report:** _A case that the contract doesn't name_ points here, and says that the lost motion came with the first repair and isn't on `main`.
@@ -63,3 +63,11 @@ The motion that is lost comes with the repair, and only the missing box is on `m
 - Why WebKit lays out the added tab without its style sheet.
 - The other files of the package with the trials.
 - Safari itself, and the painted pixels.
+
+## Corrected
+
+Corrected 2026-12-28 by the architect, on `recheck-4` of the [recheck](../reviews/tabs-indicator-1/recheck-claude.md) and on the readings of the [ruling on it](recheck-ruling.md). The rule and what the implementer owed don't change. Before, the text said:
+
+- _"It hits the first tab that a page adds, so I read each case in a page of its own"_. The probe created that tab before the container, and a tab that is created after it isn't hit.
+- _"After one animation frame callback, which runs before the frame is drawn, `mx-tabs` still lost it in 2 of 64."_ The frame had been drawn.
+- _"One `nextFrame()` ends before that. With the trial of the last design, they pass in the three engines with a second one (part 4)."_ It ends after the frame that draws the tab.
