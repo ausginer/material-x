@@ -31,6 +31,7 @@ import {
   VARIANTS,
   WIDTH,
   type Sheet,
+  type SheetOptions,
 } from './side-sheet.fixtures.ts';
 
 afterEach(async () => {
@@ -550,6 +551,80 @@ describe('mx-side-sheet focus (S9)', () => {
         ),
       );
     });
+  });
+});
+
+/**
+ * A closed sheet in a sticky column as tall as the window, below a header of the
+ * page. So the column reaches below the window while the page is at its start.
+ */
+async function createSheetBelowHeader(options: SheetOptions): Promise<Sheet> {
+  const sheet = await createSheet({ ...options, layout: 'sticky' });
+  const header = document.createElement('header');
+  header.style.blockSize = '64px';
+  sheet.row.before(header);
+  onTestFinished(() => header.remove());
+  window.scrollTo(0, 0);
+  await scrollSettled();
+
+  return sheet;
+}
+
+/** Resolves once the page has kept its scroll position: WebKit scrolls late. */
+async function scrollSettled(): Promise<void> {
+  for (let still = 0, last = window.scrollY; still < 10; still += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+    await nextFrame();
+
+    if (window.scrollY !== last) {
+      last = window.scrollY;
+      still = 0;
+    }
+  }
+}
+
+describe('mx-side-sheet scroll position at an opening (repo:RD-271)', () => {
+  it.each([
+    ['a sticky column', 'none'],
+    ['a sticky column with a transform', 'translateX(0)'],
+  ])(
+    'should keep the page where it is when the close button in view gets the focus, in %s',
+    async (_name, transform) => {
+      const sheet = await createSheetBelowHeader({});
+      sheet.host.parentElement!.style.transform = transform;
+      await open(sheet, false);
+      await scrollSettled();
+
+      expect([window.scrollY, document.activeElement]).toEqual([
+        0,
+        sheet.host.querySelector('[slot=close]'),
+      ]);
+    },
+  );
+
+  it('should keep the page where it is when the sheet itself gets the focus', async () => {
+    const sheet = await createSheetBelowHeader({
+      close: false,
+      content: [document.createElement('p')],
+    });
+    await open(sheet, false);
+    await scrollSettled();
+
+    expect([window.scrollY, deepActiveElement()]).toEqual([0, sheet.dialog]);
+  });
+
+  it('should bring an action with autofocus below the window’s edge into view', async () => {
+    const sheet = await createSheetBelowHeader({ actions: ['Save'] });
+    const action = sheet.host.querySelector<HTMLElement>('[slot=actions]')!;
+    action.toggleAttribute('autofocus', true);
+    await open(sheet, false);
+    await scrollSettled();
+    const { top, bottom } = action.getBoundingClientRect();
+
+    expect(document.activeElement).toBe(action);
+    expect(window.scrollY).toBeGreaterThan(0);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(bottom).toBeLessThanOrEqual(window.innerHeight);
   });
 });
 

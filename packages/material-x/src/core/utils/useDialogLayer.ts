@@ -15,8 +15,9 @@ import { openDialog } from './focusDialog.ts';
  * that element takes none again, or is outside a dialog that becomes modal: a
  * control could be pressed by the next key, which was meant for something else.
  *
- * Any other opening focuses the dialog itself. Moving focus to an element in it
- * is the caller's.
+ * Any other opening of an in-page dialog moves no focus into the dialog and
+ * scrolls nothing, and one of a dialog in the shown layer focuses the dialog
+ * itself. Moving focus to an element in it is the caller's.
  *
  * Throws an `InvalidStateError` while another popover opens or closes, and
  * leaves the dialog and a running closing as they were. An opening that doesn't
@@ -245,20 +246,22 @@ export function useDialogLayer(
     }
 
     motion = null;
-    // Inert, a dialog that changes its variant takes no focus as it opens.
-    dialog.inert = isChange;
+    // A closing left it inert.
+    dialog.inert = false;
     isModal = modal;
 
     if (initial && !isChange) {
       // The attribute alone opens the dialog with no move of focus.
       dialog.open = true;
     } else {
-      openDialog(dialog, modal);
+      openDialog(
+        dialog,
+        modal,
+        isChange || !showsLayer ? [dialog] : dialog.children,
+      );
     }
 
     if (isChange) {
-      dialog.inert = false;
-
       // The native close moves focus out of the dialog, and Chromium's `show()`
       // of the inert dialog takes it from any element. An element that still has
       // it isn't focused again, because Chromium then takes it from the field

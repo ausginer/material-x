@@ -220,7 +220,7 @@ export default class Dialog extends DialogConstructor {
     // Engines differ on the value that a reopened dialog keeps after a close
     // request, so each opening starts from none.
     this.#dialog.returnValue = '';
-    openDialog(this.#dialog, true);
+    openDialog(this.#dialog, true, this.#dialog.children);
     toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
     focusDialog(this.#dialog, this.#slots);
   }
