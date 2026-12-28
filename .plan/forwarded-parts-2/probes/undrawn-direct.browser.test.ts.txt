@@ -1,0 +1,31 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+it('direct', { timeout: 60000 }, async () => {
+  const o: string[] = [];
+  const kinds = ['mx-assist-chip', 'mx-filter-chip', 'mx-input-chip', 'mx-suggestion-chip'];
+  document.body.innerHTML = '<mx-chip-set aria-label="N">' + kinds.map((kind) => '<' + kind + '>A</' + kind + '>').join('') + '</mx-chip-set>';
+  await nextFrame();
+  o.push('checkVisibility() of a drawn chip: ' + kinds.map((kind) => kind + ' ' + document.querySelector(kind)!.checkVisibility()).join(', '));
+  // No wrapper. B is hidden while the toolbar is drawn, and shown while it isn't.
+  for (const style of ['', 'display: none']) {
+    document.body.innerHTML = '<button id="before">before</button><section><mx-docked-toolbar aria-label="N"><mx-button id="a" style="' + style + '"' + (style ? '' : ' hidden') + '>A</mx-button><mx-button id="b">B</mx-button></mx-docked-toolbar></section>';
+    const section = document.querySelector('section')!, b = document.getElementById('b')!;
+    await nextFrame();
+    b.hidden = true; await nextFrame();
+    section.style.display = 'none'; await nextFrame();
+    b.hidden = false; await nextFrame(); await nextFrame();
+    section.style.display = ''; await nextFrame(); await nextFrame();
+    document.getElementById('before')!.focus();
+    await userEvent.keyboard(server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}');
+    o.push('no wrapper, the first button ' + (style ? 'with display none' : 'with hidden') + ', the second shown while not drawn: Tab reaches ' + (document.activeElement!.id || document.activeElement!.localName));
+  }
+  await commands.writeFile('zz-out/direct-' + server.browser + '.txt', o.join('\n') + '\n');
+});

@@ -113,6 +113,32 @@ No visual row forwards an element, so no baseline is expected to change. **A fea
 
 **A recheck by the same reviewer is asked for,** of the four findings, the snackbar and the slot that is hidden later.
 
+## The rulings on the recheck
+
+**Written 2026-12-28,** on the [recheck](../reviews/forwarded-parts-2/recheck-claude.md) at `cf56121b2`. One implementer repairs all three findings in this unit. Where this section and an earlier one differ, this one applies. The readings are in [`undrawn.txt`](checks/undrawn.txt), from the recheck's own probe and three more: [a component that isn't drawn](probes/undrawn.browser.test.ts.txt), [the same without a wrapper](probes/undrawn-direct.browser.test.ts.txt) and [a removed chip](probes/removed-chip.browser.test.ts.txt).
+
+- **`recheck-1`, a slot that is shown while the component isn't drawn:** repaired, by [`repo:RD-111`](../decisions/RD-111.md) property 3. When no item can take focus, the tab stop goes to one that only a computed `display` hides.
+  - **Why this rule.** The controller can't tell WebKit's old `display` from a right one. It doesn't have to: a tab stop on an item that really isn't drawn does nothing. So the rule names no engine and needs no observer.
+  - **The order counts.** The current item comes first there too. Otherwise Tab reaches the first tab of a wrapped `mx-tabs` and not the selected one.
+  - **It covers the part that is on `main`,** a child or an `mx-list` without a wrapper, because the controller is the same. So there is no issue for it.
+  - **In a trial,** WebKit skipped the component in 27 of the recheck's 64 cases before, and in none after.
+- **What remains in WebKit is a limit,** [`repo:RD-126`](../decisions/RD-126.md) property 12, and not a finding to come. Each case so far has one source: the computed `display` in a part of the page that isn't drawn. The promise there is now smaller: Tab reaches the component at one of its items, and which one isn't promised. One case still ends without Tab: an item that a style alone hides, before items that were all hidden and are shown while the component isn't drawn. It needs three conditions at once, and is the same without a wrapper. Its repair would be an observer in every component with a tab stop.
+- **`recheck-2`, the focus after a chip's removal:** repaired, by [`repo:RD-154`](../decisions/RD-154.md) property 10. The repair is small and covers a chip that a style hides, which loses focus on `main` too.
+  - **`checkVisibility()` can't answer here.** It is true for a drawn input chip and false for the three other kinds, whose host is `display: contents`, and a set can mix them. In the trial, the set gave focus to the chips in turn and stopped at the first that had it, which asks the browser and needs no check of its own.
+- **`recheck-3`:** the row that the finding's property 4 now names. The code is right.
+
+| Where | What changes |
+| --- | --- |
+| `core/controllers/useRovingTabindex.ts` | The choice of the tab stop when no item can take focus, and its documentation, which says _"or none when no item can"_ |
+| `chip/hooks/useRemovedFocus.ts` | Which chip takes focus |
+| [The report](forwarded-parts-report.md) and the pull request's description | The repairs, the sizes, and the mutations of this section |
+
+**Mutations owed:** no tab stop when no item can take focus; the first item there in place of the current one; a choice there that ignores `hidden` on the elements between the item and the host; the chip set's check by the chip's own `hidden` alone, and by `checkVisibility()`; and `getDescribing` without its check of the shadow tree.
+
+**Engines.** The old `display` is in WebKit alone, so the finding's rows for it fail before the repair in WebKit only. Run them there before the handoff. Core's rows for the same rule fail in every engine.
+
+**A recheck by the same reviewer is asked for,** of the three findings alone. A case of `RD-126` property 12 isn't a finding.
+
 ## Outside the unit
 
 The limits of `RD-126` property 12 and `RD-155` property 12, and what the finding lists as not read. The squeeze of a standard button group's end member is one of them, by the source alone.
