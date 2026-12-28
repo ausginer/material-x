@@ -140,3 +140,22 @@ AssertionError: expected <mx-button …(2)></mx-button> to be <button></button> 
        × should have the color of an mx-icon there while mx-switch-icon-button becomes checked 216ms
 AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(220, 221, 219)' // Object.is equality
       Tests  2 failed | 9 passed | 215 skipped (226)
+
+# A field inside the menu (#1170, repo:RD-263 as amended), 2026-12-28
+
+## #1170 menu: it acts when anything in the menu has focus, the hook of 16e9a14ae
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field inside the menu at a canceled click from a click() by a script 909ms
+     × should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown 321ms
+AssertionError: expected [ true, 1, …(2) ] to deeply equal [ true, 1, <input></input>, +0 ]
+      Tests  2 failed | 9 passed | 91 skipped (102)
+### firefox tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field inside the menu at a canceled click from a click() by a script 918ms
+     × should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown 895ms
+AssertionError: expected [ true, 1, …(2) ] to deeply equal [ true, 1, <input></input>, +0 ]
+      Tests  2 failed | 9 passed | 91 skipped (102)
+### webkit tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field inside the menu at a canceled click from a click() by a script 1238ms
+     × should leave focus on a field inside the menu at a canceled click from a press with a canceled mousedown 811ms
+AssertionError: expected [ true, 1, …(2) ] to deeply equal [ true, 1, <input></input>, +0 ]
+      Tests  2 failed | 9 passed | 91 skipped (102)
