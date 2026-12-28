@@ -1,0 +1,59 @@
+# In WebKit, an opening of `mx-bottom-sheet` scrolls the page to a selection that is still below the window (#1230)
+
+Contract: #1230, revision 1. The base is `2fff6f9a6`. **No source has changed:** each repair that was tried costs another behavior of the opening, so the choice is a [question](#question). The numbers are in the [readings](checks/readings.txt).
+
+## The cause
+
+1. The opening focuses the field while the sheet is at the start of its slide, `translate: 0 100%`, below the window.
+2. WebKit restores the field's selection and scrolls to it about two frames later. The sheet has hardly moved by then, so the selection is still below the window's edge.
+3. WebKit then scrolls the page towards the selection, although the sheet is fixed to the window. It doesn't do so for a caret, or for a focused button.
+
+- **The slide is what makes the difference.** Without `translate`, without the transition, and with a slide from the side, the page stays at 0 ([probe](probes/cause.browser.test.ts.txt)). `mx-side-sheet` slides from the side.
+- **Only WebKit scrolls.** Chromium and Firefox scroll the page in no case of the [three-engine probe](probes/repairs.browser.test.ts.txt).
+- **WebKit's source wasn't read.** That it ignores the fixed position for a selected range and not for a caret is an inference from the readings.
+
+## What the issue hadn't read
+
+In WebKit, in both variants unless the table says otherwise ([probe](probes/contents-layouts.browser.test.ts.txt)).
+
+| Case | The page |
+| --- | --- |
+| `<input value="abcdef">` that nobody touched, which WebKit selects whole at its first focus | Scrolls by 23px |
+| `<input>` with `select()`, and a `<textarea>` with a part selected | Scrolls by 23px |
+| `mx-text-field` and `mx-multiline-text-field` with a part selected | Scrolls by 35px to 37px |
+| A word that a person selected with a double click, then a close and a `showModal()` | Scrolls by 23px |
+| A selection in a field at the lower edge of the sheet's content, or below it | Scrolls by 147px to 298px |
+| A collapsed caret in an `<input>` or a `<textarea>`, an empty `<input>`, a value that a script set, an untouched `mx-text-field` with a value, a `contenteditable`, a button | Stays |
+| The sheet before or after the page's content, in a positioned element, in a scroller, or on a short page, with a selection | Scrolls by 23px. The scroller stays |
+| `mx-dialog` in both layouts and the modal `mx-side-sheet`, in windows 1000px and 400px wide, with a selection | Stays |
+
+So the defect is wider than the issue says: an `<input>` with a `value` attribute is enough, and the layout doesn't matter.
+
+## Repairs that were tried
+
+| Repair | The page in WebKit | Cost |
+| --- | --- | --- |
+| **A.** `focus({ preventScroll: true })`, then `scrollIntoView({ block: 'nearest', inline: 'nearest' })` | Stays | In the three engines, a long field no longer scrolls to its own caret. A field below the fold is at the edge of the sheet's content, and not nearer its middle |
+| `preventScroll` alone | Stays | In Chromium and Firefox, a field below the fold gets the focus out of view |
+| `preventScroll`, then a second `focus()` | Stays | The same as `preventScroll` alone |
+| The focus with the sheet drawn at its place, then the slide | Scrolls | Not a repair |
+| **B.** The slide starts two frames after the opening | Stays, in 10 of 10 openings; with one frame it scrolls | The motion starts later, and the repair depends on when WebKit scrolls |
+
+A's first cost, read as the field's own scroll position after the opening: a `<textarea>` of 60 lines with its caret at the end is at 1216px in WebKit, 1044px in Chromium and 926px in Firefox today, and at 0 with A. The caret is then out of sight.
+
+In WebKit, `preventScroll` alone still scrolls the sheet's content to the field. Applied in WebKit only, it would leave Chromium and Firefox as they are, and cost only the field's own scroll in WebKit. That needs a check for the engine.
+
+## Question
+
+**Which cost does the sheet accept?**
+
+- **A, in the three engines.** Recommended. It keeps the page in place with two platform calls and no dependence on timing. A person who opens a sheet with a long draft sees its start until they move to the caret.
+- **A's `preventScroll` in WebKit only,** with a check for the engine.
+- **B,** which changes the start of the motion.
+- **No repair.** The documentation names the scroll in Safari, and a report goes to WebKit.
+
+The repair, its two witness rows and the pull request wait for the answer.
+
+## Not read
+
+Safari itself, a page inside an `<iframe>`, a touch keyboard, and whether typing brings the caret into view after A.
