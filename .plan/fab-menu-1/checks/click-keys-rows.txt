@@ -1,0 +1,40 @@
+Which rows see each part of the rule on the keys at an item's click (repo:RD-196 property 7.2): readings by the
+architect, 2026-12-28, for reviewer-1 of the fourth feature proof
+
+The unit at 2266444cd, in Playwright's Chromium (C), Firefox (F) and WebKit (W) on Linux, one engine at a time.
+The probe is probes/click-keys-rows.browser.test.ts.txt, run as tests/fab-menu/zz-rows.browser.test.ts. Its cases
+ran in two runs, A to E and then B3, and the probe has them in one file. Each change was made alone in
+useItemClickFocus.ts and restored. "x" is a row that fails, "." one that passes. A cell is C F W.
+
+  never-end   the time never ends
+  end-early   it ends in the first of the two tasks
+  no-keyup    keyup isn't canceled
+  no-keydown  keydown isn't canceled
+  no-keypress keypress isn't canceled
+
+                                                    source never-end end-early no-keyup no-keydown no-keypress
+A   canceled click, no task run, then Tab           ...    ...       ...       ...      xxx        ...
+A2  ordinary click, no task run, then Tab           ...    ...       ...       ...      xxx        ...
+B   Space held once, a keydown listener on the item
+    clicks it and stops the event, then released    ...    ...       ...       ...      ...        ...
+B2  canceled click, no task run, then Space         ...    ...       ...       ...      ...        ...
+B3  Space with 0 repeats, a keydown listener on the
+    document clicks the item and stops the event    ...                        ...
+B3  the same with 1 repeat                          ...                        xxx
+B3  the same with 3 repeats                         ...                        xxx
+C   canceled click, the first task run, then Enter  ...    ...       xxx       ...      ...        ...
+C   the same, then Space                            ...    ...       xxx       ...      ...        ...
+C   the same, then Tab                              ...    ...       xxx       ...      xxx        ...
+D   canceled click, its tasks run, then Enter at
+    the FAB closes the FAB menu                     ...    xxx       ...       ...      ...        ...
+D   the same with Space                             ...    xxx       ...       ...      ...        ...
+E   ordinary click, its tasks run, then Enter at
+    the FAB opens the FAB menu                      ...    xxx       ...       ...      ...        ...
+E   the same with Space                             ...    xxx       ...       ...      ...        ...
+
+An empty cell wasn't run. The keypress has a row in the unit already: the keydown listener that clicks the item at
+Enter. In C, vi.runOnlyPendingTimers() runs both tasks, because the second is queued for the same time, and
+vi.advanceTimersToNextTimer() runs the first alone.
+
+In B the keydown at the item gives the FAB nothing to release. In B3 the repeat's keydown is the FAB's, and the
+listener on the document stops it before the rule sees it, so only the canceled keyup keeps the FAB from its press.
