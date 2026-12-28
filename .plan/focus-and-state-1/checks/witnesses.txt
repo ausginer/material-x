@@ -1,8 +1,10 @@
-Witnesses of #1167, #1169, #1170 property 2 and #1171, by the implementer, 2026-12-27.
+Witnesses of #1167, #1169, #1170 and #1171, by the implementer, 2026-12-27 and, for
+#1170 property 1, 2026-12-28.
 
 Each part is one change to the source, made alone and restored, with the rows of
-its finding run. The engine is in the line that names the file. The last part is a
-change that no row fails: the guard that it removes isn't in the repair.
+its finding run. The engine is in the line that names the file. No row fails
+for "#1171 button rule for a checked one too": the guard that it removes isn't in the
+repair.
 
 ## #1169 select without the hook
 ### webkit tests/select/select.browser.test.ts exit 1
@@ -68,3 +70,40 @@ AssertionError: expected 'rgb(68, 72, 61)' to be 'rgb(0, 0, 0)' // Object.is equ
 ## #1171 button rule for a checked one too
 ### chromium tests/forced-colors exit 0
       Tests  9 passed | 215 skipped (224)
+
+## #1170 menu: no hook
+### chromium tests/menu/menu.browser.test.ts exit 1
+AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+AssertionError: expected [ true, [ …(1) ], …(1) ] to deeply equal [ true, …(2) ]
+      Tests  6 failed | 3 passed | 91 skipped (100)
+
+## #1170 menu: the element of the last focusin, an item included
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should return focus to the button when the page focused an item right after showPopover() 468ms
+AssertionError: expected <body class="mx-test-body">…(4)</body> to be <button popovertarget="menu"></button> // Object.is equality
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+## #1170 menu: no focus given back to the item
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should have focus on the item, with the menu open, after a click on which a listener called preventDefault() 309ms
+     × should have focus on the item, with the menu open, after a click on which a listener called stopPropagation() 170ms
+AssertionError: expected [ true, …(2) ] to deeply equal [ true, …(2) ]
+      Tests  2 failed | 7 passed | 91 skipped (100)
+
+## #1170 menu: focus given back without a look at where it is
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field that the listener of a canceled click focused 346ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <input></input> ]
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+## #1170 menu: acts whatever has focus
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should leave focus on a field at a click() of an item by a script 383ms
+AssertionError: expected [ <button …(1)></button>, 1 ] to deeply equal [ <input></input>, +0 ]
+      Tests  1 failed | 8 passed | 91 skipped (100)
+
+## #1170 menu: the element of an earlier opening kept
+### chromium tests/menu/menu.browser.test.ts exit 1
+     × should not focus the button of an earlier opening after a dialog, when nothing had focus at this one 656ms
+AssertionError: expected <button popovertarget="menu"></button> not to be <button popovertarget="menu"></button> // Object.is equality
+      Tests  1 failed | 8 passed | 91 skipped (100)
