@@ -777,6 +777,37 @@ describe('mx-chip-set focus after a removal', () => {
     ]);
   });
 
+  it("should focus the next chip's first action after the page took focus off the chip in the task of the removal", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b, c] = [...set.children];
+    removeOnRemove(set, (remove) => {
+      buttonOf(b!).blur();
+      remove();
+    });
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([b!.isConnected, focused()]).toEqual([false, buttonOf(c!)]);
+  });
+
+  it("should focus the next chip's first action after the page took focus off the chip and gave it back in one task before the removal", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b, c] = [...set.children];
+    const removals = collectRemovals(set);
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    buttonOf(b!).blur();
+    buttonOf(b!).focus();
+    await afterTimeout(20);
+    removals[0]!();
+    await nextFrame();
+
+    expect([b!.isConnected, focused()]).toEqual([false, buttonOf(c!)]);
+  });
+
   it('should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task', async () => {
     const set = await createSet(INPUT_CHIPS);
     const [, b] = [...set.children];
