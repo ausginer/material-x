@@ -233,7 +233,7 @@ With `detached`, the sheet is 16px from each edge of its place, and all its corn
 
 - **`show()`** opens the standard sheet, with no scrim. The page stays interactive, and only the page closes the sheet: Escape and a click outside the sheet don't.
 - **`showModal()`** opens the modal sheet at the window's end, and makes the page outside it inert. Escape and a click on the scrim request its close.
-- **The other method on an open sheet** changes its variant at once. The sheet stays open, and fires nothing. Focus, the caret and the scroll position stay as they are, but for [three limits](#focus-at-a-change-of-variant). Focus that is on the page moves into the sheet when it becomes modal, because the page is inert then. The modal sheet is above everything that is open, such as a dialog of the page.
+- **The other method on an open sheet** changes its variant at once. The sheet stays open, and fires nothing. Focus, the caret and the scroll position stay as they are, but for [four limits](#focus-at-a-change-of-variant). Focus that is on the page moves into the sheet when it becomes modal, because the page is inert then. The modal sheet is above everything that is open, such as a dialog of the page.
 - **The same method on an open sheet** does nothing.
 
 ## The page's layout
@@ -296,13 +296,14 @@ With `divider`, the sheet draws a line above its actions, when it has any, and a
 
 ### Focus at a change of variant
 
-A change of variant keeps focus on the element that has it, also inside a slotted element such as `mx-text-field`. Three cases have a limit:
+A change of variant keeps focus on the element that has it, also inside a slotted element such as `mx-text-field`. Four cases have a limit:
 
-- **An `<iframe>` in the sheet:** focus stays in the frame. A browser may take it from the field in the frame: Chrome and Safari do at a change to the standard sheet, and Chrome also at a change to the modal sheet when the page's script focused the frame. The page in the frame can focus its field again.
+- **An `<iframe>` in the sheet:** focus stays in the frame. A browser may take it from the field in the frame. Chrome and Safari do at a change to the standard sheet. Chrome also does at a change to the modal sheet when the page called the frame's own `focus()`, so call `focus()` on the frame's `contentWindow` instead. When Tab reached the field, Firefox selects the whole text of an `<input>` at a change in either direction, and puts the caret of a `contenteditable` at the start. The page in the frame can focus its field again.
+- **A frame from outside a closed shadow tree:** when an element of the page has the sheet in its closed shadow tree and forwards a frame into it through a slot, the sheet can't tell that the frame is in it. A change to the modal sheet then moves focus as an opening does. With an open shadow tree, focus stays in the frame.
 - **An element with a closed shadow tree:** the sheet can't see which element in the tree has focus, and calls the element's own `focus()`. That method decides what takes focus.
 - **A scroller of the page's own:** give it `tabindex="0"`. Without it, Firefox stops at the scroller for Tab, but doesn't let the sheet focus it again.
 
-When such an element takes no focus, the modal sheet moves focus as an opening does, and the standard sheet leaves it on the element to which closing would return it.
+When the element takes no focus in the last two cases, the modal sheet moves focus as an opening does, and the standard sheet leaves it on the element to which closing would return it.
 
 ### A move or a removal
 
