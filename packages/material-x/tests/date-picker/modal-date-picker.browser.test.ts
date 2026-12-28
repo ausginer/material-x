@@ -1,11 +1,18 @@
 /**
  * `repo:RD-217` and `repo:RD-218`: `mx-modal-date-picker`'s dates, language,
  * selection and dialog, DP-1 to DP-3, DP-5, DP-7, DP-9 to DP-12, DP-20 to
- * DP-22, DP-25, DP-37 to DP-41, DP-46, DP-49, DP-50, DP-58 and DP-59
- * of `.plan/date-pickers-1/date-pickers-plan.md`.
+ * DP-22, DP-25, DP-37 to DP-41, DP-46, DP-49, DP-50, DP-58, DP-59
+ * and DP-61 of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
-import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
-import { commands, page, userEvent } from 'vitest/browser';
+import {
+  afterEach,
+  describe,
+  expect,
+  expectTypeOf,
+  it,
+  onTestFinished,
+} from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
 import {
   createPicker,
@@ -677,9 +684,9 @@ describe('mx-modal-date-picker selection', () => {
 describe('mx-modal-date-picker window that turns during a scroll (DP-37)', () => {
   /**
    * Turns the window right after a press on _next_, by way of each of `sizes`.
-   * Returns the months that
-   * were in view in the frames of the new size, with `null` for a frame that
-   * had none, and whether the scroll was running at the turn.
+   * Returns the months that were in view in the frames of the new size, with
+   * `null` for a frame that had none, and whether the scroll was running at the
+   * turn.
    */
   async function turnDuringScroll(
     picker: Picker,
@@ -790,6 +797,162 @@ describe('mx-modal-date-picker window that turns during a scroll (DP-37)', () =>
       ]);
     },
   );
+});
+
+const frames = async (count: number) => {
+  for (let frame = 0; frame < count; frame += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame after another
+    await nextFrame();
+  }
+};
+
+/** How far the calendar is from the place of its shown month, in pixels. */
+const offsetOfMonth = (picker: Picker) =>
+  shownMonth(picker).getBoundingClientRect().left -
+  part(picker, '.months').getBoundingClientRect().left;
+
+// Playwright sends a finger's events through the protocol of Chromium alone.
+describe.runIf(server.browser === 'chromium')(
+  'mx-modal-date-picker window that changes during a swipe (DP-37)',
+  () => {
+    afterEach(async () => {
+      await commands.touch('touchCancel').catch(() => {});
+    });
+
+    /** Moves a finger from one share of the calendar's width to another. */
+    async function swipe(
+      picker: Picker,
+      from: number,
+      to: number,
+    ): Promise<void> {
+      const box = part(picker, '.months').getBoundingClientRect();
+
+      for (let step = 1; step <= 8; step += 1) {
+        const share = from + ((to - from) * step) / 8;
+        // oxlint-disable-next-line no-await-in-loop -- one move after another
+        await commands.touch('touchMove', [
+          box.right - 15 - share * box.width,
+          box.top + 150,
+        ]);
+        // oxlint-disable-next-line no-await-in-loop -- the same
+        await nextFrame();
+      }
+    }
+
+    /** A picker whose months a finger has moved by less than half a month. */
+    async function swipeStarted(): Promise<Picker> {
+      const picker = await openPicker({ attributes: VALUE, window: LOW });
+      const box = part(picker, '.months').getBoundingClientRect();
+      await commands.touch('touchStart', [box.right - 15, box.top + 150]);
+      await swipe(picker, 0, 0.4);
+
+      expect(offsetOfMonth(picker)).toBeLessThan(-0.3 * box.width);
+      expect(monthName(picker)).toBe('August 2025');
+
+      return picker;
+    }
+
+    it('should go on with the swipe when the window gets lower', async () => {
+      const picker = await swipeStarted();
+      const { clientHeight } = part(picker, '.months');
+      await page.viewport(871, 331);
+      await expect
+        .poll(() => part(picker, '.months').clientHeight)
+        .toBeLessThan(clientHeight);
+      await swipe(picker, 0.4, 0.7);
+      // A finger that rests before it leaves throws nothing.
+      await frames(6);
+      await commands.touch('touchEnd');
+      await scrolled(picker);
+
+      expect(monthName(picker)).toBe('September 2025');
+    });
+
+    it('should place the month that the header names when the window turns upright', async () => {
+      const picker = await swipeStarted();
+      const offsets: number[] = [];
+      // It runs after the picker's own observer, before the same paint.
+      const observer = new ResizeObserver(() => {
+        offsets.push(offsetOfMonth(picker));
+      });
+      observer.observe(part(picker, '.months'));
+      await expect.poll(() => offsets.length).toBe(1);
+      await page.viewport(...PHONE);
+      await expect.poll(() => offsets.length).toBeGreaterThan(1);
+      await frames(2);
+      observer.disconnect();
+
+      expect([
+        offsets.slice(1).every((offset) => Math.abs(offset) < 1),
+        monthName(picker),
+      ]).toEqual([true, 'August 2025']);
+    });
+  },
+);
+
+describe('mx-modal-date-picker calendar that is not drawn (DP-61)', () => {
+  it('should raise no error when a closed picker joins the page, and joins it again', async () => {
+    const errors: string[] = [];
+    // Vitest passes a row in spite of an error of an observer.
+    const listen = ({ message }: ErrorEvent) => {
+      errors.push(message);
+    };
+    window.addEventListener('error', listen);
+    onTestFinished(() => {
+      window.removeEventListener('error', listen);
+    });
+
+    const { host } = await createPicker();
+    await frames(4);
+    host.remove();
+    await nextFrame();
+    document.body.append(host);
+    await frames(4);
+
+    expect(errors).toEqual([]);
+  });
+
+  it.each([
+    ['the years', '.year-button', '.year-button'],
+    ['the input view', '.switch', '.switch'],
+  ])(
+    'should have the month in its place after a turn in %s',
+    async (_view, leave, back) => {
+      const picker = await openPicker({ attributes: VALUE, window: LOW });
+      const press = (selector: string) => {
+        (selector === '.switch'
+          ? nativeButton(picker, selector)
+          : part(picker, selector)
+        ).click();
+      };
+      press(leave);
+      await nextFrame();
+      await page.viewport(...PHONE);
+      await frames(2);
+      press(back);
+      await nextFrame();
+
+      expect([offsetOfMonth(picker), monthName(picker)]).toEqual([
+        expect.closeTo(0, 0),
+        'August 2025',
+      ]);
+    },
+  );
+
+  it('should have the month in its place at an opening after a turn', async () => {
+    const picker = await openPicker({ attributes: VALUE, window: LOW });
+    picker.host.close();
+    await finish(picker);
+    await expect.poll(() => hasBox(picker)).toBe(false);
+    await page.viewport(...PHONE);
+    await frames(2);
+    await open(picker);
+
+    expect([offsetOfMonth(picker), monthName(picker)]).toEqual([
+      expect.closeTo(0, 0),
+      'August 2025',
+    ]);
+  });
 });
 
 describe('mx-modal-date-picker events (DP-20)', () => {

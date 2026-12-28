@@ -45,7 +45,7 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
  * that code started, it has the class `free`, which turns the snapping off:
  * the row that several quick steps scroll to may have no element yet, and the
  * container would snap to a row before it. A new size of the container shows
- * that scroll's row, or the shown one, at once.
+ * that scroll's row at once, and a new width the shown row in any other case.
  */
 export function useScrollPool(
   host: ControlledElement,
@@ -192,12 +192,28 @@ export function useScrollPool(
 
   // A new width moves every column, and the scroll position stays in pixels. A
   // smooth scroll goes on to the old place of its row, and Firefox can snap to
-  // another row. The observer runs before the new size is painted.
+  // another row. A new height alone moves no column, so the user's own scroll
+  // goes on. The observer runs before the new size is painted.
   if (horizontal) {
+    /** The width of a row when the container was last drawn. */
+    let width = 0;
+
     useResizeObserver(
       host,
       () => {
-        scrollTo(target ?? shown, 'instant');
+        const size = getRowSize();
+
+        // A container that isn't drawn has no place for a row, and the caller
+        // may have no rows yet.
+        if (!size) {
+          return;
+        }
+
+        if (size !== width || target !== null) {
+          scrollTo(target ?? shown, 'instant');
+        }
+
+        width = size;
       },
       {},
       [scroller],
