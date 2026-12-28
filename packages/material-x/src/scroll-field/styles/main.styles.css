@@ -14,6 +14,8 @@
    * the place that it scrolls to. */
   --_places: 1;
   --_middle: 0;
+  /* The script sets it on each number. */
+  --_place: 0;
 
   position: relative;
   display: inline-block;
