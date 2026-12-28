@@ -92,3 +92,18 @@ Its properties, witnesses and reasons hold.
 - A frame that is served from another site, Safari itself and a screen reader, as #1198 says.
 - `<embed>`.
 - The whole package in Firefox and WebKit, which the merge queue runs.
+
+## Recheck of the row for a closed shadow tree
+
+**`proof-1` is closed at `7f00f04b8`, and the recheck has no new finding.** The row that #1198 r6 asks for exists, passes in the three engines, and fails in each of them when `focusDialog` asks for `document.activeElement`.
+
+**Scope.** The diff from `14b743358`, the row and its mutation, and `verify`, on 2026-12-28. The three decisions are the same at `0b89edb12` and at this head. The rest of the review wasn't repeated, and its verdict stands: outside `.plan/`, the diff changes only `dialog.browser.test.ts` and `dialog-frame.fixtures.ts`, and no source file. `proof-2` is #1219 by the [ruling](feature-proof-ruling-claude.md), and wasn't read again.
+
+- **The row is the contract's.** It opens an `mx-dialog` in a closed shadow tree of the page, with a button and an `<iframe autofocus>`. It expects the frame as the active element of that tree, and no `focus` event on the button.
+- **The fixture keeps its cases.** `createCase` is now exported as `createFrameCase`, and the four cases call it with the same options.
+- **Without a mutation,** the behavior files of the three elements pass: 254 in Chromium, 241 in Firefox with 13 skipped, and 236 in WebKit with 18 skipped. These are the report's counts.
+- **Mutations repeated in the three engines,** on the whole of `dialog.browser.test.ts` ([readings](checks/recheck.txt)):
+  - `document.activeElement` in `focusDialog`: the new row fails in each engine, and no other.
+  - The source of `d9f161b2d`: the new row fails in each engine, with the three rows of `mx-dialog` in which the frame takes the focus.
+- **Read from the implementer's record alone:** the total of 16 rows for the second mutation in Chromium. The 12 rows of the sheets in it are those of the first review.
+- **`verify`** passed on `7f00f04b8` ([run 52309988537](https://github.com/ausginer/material-x/actions/runs/52309988537)), with its Chromium job. It skipped Firefox and WebKit, so their passes are the local runs above.
