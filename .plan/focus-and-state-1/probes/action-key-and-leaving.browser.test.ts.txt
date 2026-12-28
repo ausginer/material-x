@@ -1,0 +1,89 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const render = async (h: string) => { document.body.innerHTML = h; await nextFrame(); await nextFrame(); };
+
+const anchors: Record<string, string> = {
+  button: '<button id="b">b</button>',
+  'mx-button': '<mx-button id="b">b</mx-button>',
+  link: '<a id="b" href="#gone">b</a>',
+  input: '<input id="b">',
+  textarea: '<textarea id="b"></textarea>',
+};
+const div = '<div id="a" slot="action" role="button" tabindex="0">Go</div>';
+
+// A: how the page's action turns a key into a click.
+const forms: Record<string, (a: HTMLElement, key: string) => void> = {
+  'keydown on the action': (a, key) => a.addEventListener('keydown', (e) => { if (e.key === key) a.click(); }),
+  'keydown on the document': (a, key) => { const l = (e: KeyboardEvent) => { if (e.key === key) { a.click(); document.removeEventListener('keydown', l); } }; document.addEventListener('keydown', l); },
+  'keydown, in a microtask': (a, key) => a.addEventListener('keydown', (e) => { if (e.key === key) queueMicrotask(() => a.click()); }),
+  'keydown, in a task': (a, key) => a.addEventListener('keydown', (e) => { if (e.key === key) setTimeout(() => a.click()); }),
+  'keyup on the action': (a, key) => a.addEventListener('keyup', (e) => { if (e.key === key) a.click(); }),
+};
+it('A', async () => {
+  for (const key of ['Enter', ' ']) for (const [f, bind] of Object.entries(forms)) for (const [k, html] of Object.entries(anchors)) for (const then of ['stays open', 'close()']) {
+    if (then === 'close()' && f !== 'keydown on the action') continue;
+    location.hash = '';
+    await render('<form id="f"><mx-rich-tooltip id="t">' + html + '<span slot="supporting-text">T</span>' + div + '</mx-rich-tooltip></form>');
+    let submits = 0, clicks = 0, actions = 0;
+    $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); submits++; });
+    $('#b').addEventListener('click', () => clicks++);
+    $('#a').addEventListener('click', () => { actions++; if (then === 'close()') $('#t').close(); });
+    bind($('#a'), key);
+    $('#t').show(); await wait(250); $('#a').focus();
+    await userEvent.keyboard(key === ' ' ? '[Space]' : '{Enter}'); await wait(150);
+    out('A ' + (key === ' ' ? 'Space' : key) + ', ' + f + ', ' + then + ', anchor ' + k, { actions, anchorClicks: clicks, submits, hash: location.hash, value: $('#b').value ?? null, open: $('#t').open, act: act() });
+  }
+}, 300000);
+
+// B: native actions keep their one click.
+it('B', async () => {
+  const actions: Record<string, string> = { button: '<button type="button" id="a" slot="action">Go</button>', 'mx-button': '<mx-button type="button" id="a" slot="action">Go</mx-button>', link: '<a id="a" slot="action" href="#there">Go</a>' };
+  for (const key of ['{Enter}', '[Space]']) for (const [k, html] of Object.entries(actions)) {
+    location.hash = '';
+    await render('<mx-rich-tooltip id="t"><button id="b">b</button><span slot="supporting-text">T</span>' + html + '</mx-rich-tooltip>');
+    let n = 0, clicks = 0; $('#a').addEventListener('click', () => n++); $('#b').addEventListener('click', () => clicks++);
+    $('#t').show(); await wait(250); $('#a').focus(); await userEvent.keyboard(key); await wait(150);
+    out('B ' + key + ' native action ' + k, { actions: n, anchorClicks: clicks, hash: location.hash, act: act() });
+  }
+}, 100000);
+
+// C: what an element can read when it leaves the document, by how its popover closed.
+class Zz extends HTMLElement {
+  log: string[] = []; p: HTMLElement;
+  constructor() { super(); const r = this.attachShadow({ mode: 'open' }); r.innerHTML = '<div popover id="p"><button>x</button><div popover="manual" id="q">q</div></div>'; this.p = r.querySelector('#p')!;
+    for (const el of [this.p, r.querySelector('#q')!]) for (const t of ['beforetoggle', 'toggle', 'focusout', 'blur', 'transitionrun', 'transitioncancel', 'close', 'cancel']) el.addEventListener(t, (e: any) => this.log.push(el.id + ' ' + t + ' ' + (e.newState ?? ''))); }
+  disconnectedCallback() { this.log.push('LEFT open=' + this.p.matches(':popover-open') + ' box=' + this.p.offsetWidth + ' display=' + getComputedStyle(this.p).display + ' animations=' + this.p.getAnimations().length); }
+}
+customElements.define('zz-el', Zz);
+it('C', async () => {
+  for (const type of ['auto', 'hint', 'manual']) for (const how of ['removed while open', 'dialog, removed in the task', 'dialog, removed in the next task', 'dialog, stays']) {
+    await render('<zz-el id="t"></zz-el><dialog id="d"><button>OK</button></dialog>');
+    const t = $('#t') as Zz; t.p.setAttribute('popover', type); t.p.showPopover(); await wait(250); t.log.length = 0;
+    if (how.startsWith('dialog')) { $('#d').showModal(); t.log.push('SHOWN open=' + t.p.matches(':popover-open')); }
+    if (how.endsWith('next task')) await wait(0);
+    if (how !== 'dialog, stays') t.remove();
+    await wait(200); out('C ' + type + ', ' + how, t.log);
+  }
+}, 60000);
+
+// D: the tooltip itself, removed or moved.
+it('D', async () => {
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) for (const by of ['nothing (open)', 'dialog']) for (const how of ['removed', 'moved', 'removed after two frames']) {
+    await render('<' + tag + ' id="t"><button id="b">b</button><span slot="supporting-text">T</span></' + tag + '><dialog id="d"><button>OK</button></dialog><div id="w"></div>');
+    const t = $('#t'); let n = 0; t.addEventListener('close', () => n++); t.show(); await wait(250);
+    if (by === 'dialog') $('#d').showModal();
+    if (how.endsWith('frames')) { await nextFrame(); await nextFrame(); }
+    if (how === 'moved') $('#w').append(t); else t.remove();
+    await wait(300); out('D ' + tag + ', closed by ' + by + ', ' + how, { closes: n, open: t.open });
+  }
+}, 60000);
