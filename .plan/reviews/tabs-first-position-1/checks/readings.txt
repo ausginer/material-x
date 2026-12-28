@@ -1,0 +1,323 @@
+Each reading is a file and a page of its own, 2026-12-28, Playwright's engines, one at a time.
+"f22b69630" is that commit's src/tabs with the head's tests.
+
+######## probes/first-position.browser.test.ts.txt
+Firefox's "first frame" in a frame callback isn't a reading: the probe's observer runs before the bar's there.
+# head 57e475cfd
+== chromium, 26 pages, 26 readings
+1 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+1 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/41px
+1 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 1026, later 1026
+1 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 1093, later 1093
+1 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+1 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/30px
+1 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 1026, later 1026
+1 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 1093, later 1093
+# f22b69630
+== chromium, 26 pages, 26 readings
+1 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+1 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/41px
+1 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+1 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+1 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+1 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/30px
+1 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+1 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+# head 57e475cfd
+== firefox, 26 pages, 26 readings
+1 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: cut off by 0/494px | later: shown
+1 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1237px | later: shown
+1 x link-tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1248px | later: shown
+1 x link-tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: cut off by 0/1195px | later: cut off by 0/41px
+1 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 1026, later 1026
+1 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 1093, later 1093
+1 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: cut off by 0/494px | later: shown
+1 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1237px | later: shown
+1 x tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1248px | later: shown
+1 x tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: cut off by 0/1201px | later: cut off by 0/35px
+1 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 1026, later 1026
+1 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 1093, later 1093
+# f22b69630
+== firefox, 26 pages, 26 readings
+1 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: cut off by 0/494px | later: shown
+1 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x link-tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1237px | later: shown
+1 x link-tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1248px | later: shown
+1 x link-tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x link-tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: cut off by 0/1195px | later: cut off by 0/41px
+1 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+1 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+1 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: cut off by 0/494px | later: shown
+1 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+1 x tabs | observer: the page selects the third in its own resize observer | starts at first
+1 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+1 x tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+1 x tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1237px | later: shown
+1 x tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: cut off by 0/1248px | later: shown
+1 x tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+1 x tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: cut off by 0/1201px | later: cut off by 0/35px
+1 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+1 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+1 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+# head 57e475cfd
+== webkit, 156 pages, 156 readings
+6 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+6 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+6 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+6 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+6 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x link-tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x link-tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x link-tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+6 x link-tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/41px
+6 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+6 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 1026, later 1026
+6 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 1093, later 1093
+6 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+6 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+6 x tabs | observer: the page selects the third in its own resize observer | starts at first
+6 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+6 x tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+6 x tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/26px
+6 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+6 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 1026, later 1026
+6 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 1093, later 1093
+# f22b69630
+== webkit, 156 pages, 156 readings
+6 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+6 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+6 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+6 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+6 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x link-tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x link-tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x link-tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+6 x link-tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/41px
+6 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+6 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+6 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+6 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+6 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+6 x tabs | observer: the page selects the third in its own resize observer | starts at first
+6 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+6 x tabs | shorter: selects the last, then new tabs in one task | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: cut off by 174/0px | later: cut off by 174/0px, scrollLeft 174
+6 x tabs | siblings: created after, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x tabs | siblings: created before, joins in a frame callback | sheet, sheet, sheet | first frame: shown | later: shown
+6 x tabs | siblings: created before, joins in a task | sheet, sheet, sheet | first frame: shown | later: shown
+6 x tabs | siblings: sheet taken from the first for a frame | NO sheet, sheet, sheet | first frame: shown | later: cut off by 0/26px
+6 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+6 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+6 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+
+######## probes/upgrade.browser.test.ts.txt, and probes/siblings.browser.test.ts.txt ("created ...")
+# head 57e475cfd
+== chromium, 16 pages, 16 readings
+1 x link-tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x link-tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x link-tabs | one task | starts at the markup's
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 946
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 946
+1 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x link-tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x tabs | one task | starts at the markup's
+1 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 946
+1 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 946
+1 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+# f22b69630
+== chromium, 16 pages, 16 readings
+1 x link-tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x link-tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x link-tabs | one task | no motion
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 946
+1 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x link-tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x tabs | one task | no motion
+1 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+1 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 946
+1 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+# head 57e475cfd
+== firefox, 16 pages, 16 readings
+1 x link-tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x link-tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x link-tabs | one task | starts at the markup's
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 1029
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+1 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x link-tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x tabs | one task | starts at the markup's
+1 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 1029
+1 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+1 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+# f22b69630
+== firefox, 16 pages, 16 readings
+1 x link-tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x link-tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x link-tabs | one task | no motion
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+1 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+1 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x link-tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+1 x tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+1 x tabs | one task | no motion
+1 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+1 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+1 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+1 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+1 x tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+# head 57e475cfd
+== firefox, 6 pages, 6 readings
+1 x link-tabs | created after, sibling first | sibling, selected: sheet, sheet | later: shown
+1 x link-tabs | created before, selected first | sibling, selected: sheet, sheet | later: shown
+1 x link-tabs | created before, sibling first | sibling, selected: sheet, sheet | later: shown
+1 x tabs | created after, sibling first | sibling, selected: sheet, sheet | later: shown
+1 x tabs | created before, selected first | sibling, selected: sheet, sheet | later: shown
+1 x tabs | created before, sibling first | sibling, selected: sheet, sheet | later: shown
+# head 57e475cfd
+== webkit, 48 pages, 48 readings
+8 x link-tabs | created after, sibling first | sibling, selected: sheet, sheet | later: shown
+2 x link-tabs | created before, selected first | sibling, selected: NO sheet, NO sheet | later: shown
+6 x link-tabs | created before, selected first | sibling, selected: sheet, sheet | later: shown
+4 x link-tabs | created before, sibling first | sibling, selected: NO sheet, NO sheet | later: shown
+4 x link-tabs | created before, sibling first | sibling, selected: sheet, sheet | later: shown
+8 x tabs | created after, sibling first | sibling, selected: sheet, sheet | later: shown
+4 x tabs | created before, selected first | sibling, selected: NO sheet, NO sheet | later: shown
+4 x tabs | created before, selected first | sibling, selected: sheet, sheet | later: shown
+3 x tabs | created before, sibling first | sibling, selected: NO sheet, NO sheet | later: shown
+5 x tabs | created before, sibling first | sibling, selected: sheet, sheet | later: shown
+# f22b69630
+== webkit, 48 pages, 48 readings
+8 x link-tabs | created after, sibling first | sibling, selected: sheet, sheet | later: shown
+1 x link-tabs | created before, selected first | sibling, selected: NO sheet, NO sheet | later: cut off by 26px of 73
+7 x link-tabs | created before, selected first | sibling, selected: sheet, sheet | later: shown
+3 x link-tabs | created before, sibling first | sibling, selected: NO sheet, NO sheet | later: cut off by 54px of 73
+5 x link-tabs | created before, sibling first | sibling, selected: sheet, sheet | later: shown
+8 x tabs | created after, sibling first | sibling, selected: sheet, sheet | later: shown
+2 x tabs | created before, selected first | sibling, selected: NO sheet, NO sheet | later: cut off by 13px of 73
+6 x tabs | created before, selected first | sibling, selected: sheet, sheet | later: shown
+3 x tabs | created before, sibling first | sibling, selected: NO sheet, NO sheet | later: cut off by 26px of 73
+5 x tabs | created before, sibling first | sibling, selected: sheet, sheet | later: shown
+# head 57e475cfd
+== webkit, 64 pages, 64 readings
+4 x link-tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+4 x link-tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+4 x link-tabs | one task | starts at the markup's
+4 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 1029
+4 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+4 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+4 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+4 x link-tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+4 x tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+4 x tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+4 x tabs | one task | starts at the markup's
+4 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 1029
+4 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+4 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+4 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+4 x tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+# f22b69630
+== webkit, 32 pages, 32 readings
+2 x link-tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+2 x link-tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+2 x link-tabs | one task | no motion
+2 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+2 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+2 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+2 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+2 x link-tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+2 x tabs | container, frames between, tabs, and a selection in the task of the second | starts at the markup's
+2 x tabs | container, frames between, tabs, then a selection two frames later | starts at the markup's
+2 x tabs | one task | no motion
+2 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+2 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+2 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+2 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+2 x tabs | tabs first, frames between, container, and a selection in the task of the second | starts at the markup's
+
+######## probes/siblings-mixed.browser.test.ts.txt, head 57e475cfd
+== webkit, 48 pages, 48 readings
+1 x link-tabs | both created before | sibling, selected: NO sheet, NO sheet | later: shown
+11 x link-tabs | both created before | sibling, selected: sheet, sheet | later: shown
+12 x link-tabs | sibling created before, selected created after | sibling, selected: sheet, sheet | later: shown
+12 x tabs | both created before | sibling, selected: sheet, sheet | later: shown
+12 x tabs | sibling created before, selected created after | sibling, selected: sheet, sheet | later: shown
