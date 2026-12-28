@@ -7,7 +7,7 @@
  * _Show_ button that opens it, and the buttons of its markup close it.
  */
 import type Snackbar from '@ydinjs/material-x/snackbar/snackbar.js';
-import { syntaxClass } from '../code/syntax.ts';
+import { pieceClass, syntaxClass } from '../code/syntax.ts';
 import {
   announce,
   announceFailure,
@@ -20,7 +20,7 @@ import {
   type WriteAttribute,
 } from './instance-state.ts';
 import { ABSENT } from './playground-values.ts';
-import { startTagParts } from './start-tag.ts';
+import { startTagPieces } from './start-tag.ts';
 
 type Control = HTMLElement & { value: string | null; checked: boolean };
 
@@ -57,6 +57,16 @@ export function setUpPlayground(document: Document): void {
   markup.innerHTML = code.textContent;
   const written = markup.content.querySelectorAll('*');
 
+  const createSpan = (
+    className: string,
+    ...nodes: ReadonlyArray<Node | string>
+  ) => {
+    const span = document.createElement('span');
+    span.className = className;
+    span.append(...nodes);
+    return span;
+  };
+
   const write: WriteAttribute = (element, name, value) => {
     const index = elements.indexOf(element);
     const shown = written[index]!;
@@ -64,18 +74,15 @@ export function setUpPlayground(document: Document): void {
     writeAttribute(element, name, value);
     writeAttribute(shown, name, value);
     startTags[index]!.replaceChildren(
-      ...startTagParts(
+      ...startTagPieces(
         shown.localName,
         Array.from(shown.attributes, (each) => [each.name, each.value]),
-      ).map(([text, kind]) => {
-        if (!kind) {
-          return text;
-        }
+      ).flatMap(({ kind: piece, parts }) => {
+        const nodes = parts.map(([text, kind]) =>
+          kind ? createSpan(syntaxClass(kind), text) : text,
+        );
 
-        const part = document.createElement('span');
-        part.className = syntaxClass(kind);
-        part.append(text);
-        return part;
+        return piece ? createSpan(pieceClass(piece), ...nodes) : nodes;
       }),
     );
 

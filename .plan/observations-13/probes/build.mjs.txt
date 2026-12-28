@@ -1,0 +1,7 @@
+// node build.mjs <worktree> <entry in the worktree> <output directory>
+import { createRequire } from 'node:module';
+const [, , tree, entry, outDir] = process.argv;
+const { build } = await import(createRequire(tree + '/package.json').resolve('vite').replace(/index\.cjs$/, 'dist/node/index.js'));
+process.chdir(tree + '/packages/material-x');
+await build({ configFile: tree + '/packages/material-x/vite.config.ts', logLevel: 'warn', define: { 'process.env.NODE_ENV': '"production"' },
+  build: { outDir, emptyOutDir: true, minify: false, lib: { entry, formats: ['es'], fileName: () => 'bundle.js' } } });
