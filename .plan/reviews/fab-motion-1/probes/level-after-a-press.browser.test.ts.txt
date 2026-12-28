@@ -1,0 +1,38 @@
+import { describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame, settleAnimations } from '../browser.ts';
+import '../../src/fab/fab.ts';
+import '../../src/icon/icon.ts';
+import { markup, render, stopAt, CORNER } from '../fab-menu/fab-menu.fixtures.ts';
+const out = (n: string, v: string) => console.log('PROBE ' + server.browser + ' | ' + n + ' | ' + v);
+const wait = async (ms: number) => { await new Promise((f) => setTimeout(f, ms)); };
+const now = (box: Element) => Number(getComputedStyle(box).getPropertyValue('--_level')).toFixed(2) + ' [' + box.getAnimations().map((a) => (a as CSSTransition).transitionProperty.replace('--_fab-menu-button-', '') + ' ' + a.playState + ' ' + Math.round(Number(a.currentTime)) + '/' + a.effect!.getComputedTiming().duration).join(', ') + ']';
+describe('review', { tags: ['playwright'], timeout: 120000 }, () => {
+  it('unobserved', async () => {
+    for (const arrive of [0, 400, 3500]) for (const held of [0, 60, 400]) for (let i = 0; i < 2; i++) {
+      await commands.pointerMove(0, 0, 1);
+      document.body.innerHTML = '<mx-fab size="large" style="--md-fab-unfold-duration:3s;--md-fab-unfold-easing:linear"><mx-icon slot="icon">add</mx-icon></mx-fab>';
+      await nextFrame(); await nextFrame();
+      const box = document.querySelector('mx-fab')!.shadowRoot!.querySelector('.host')!;
+      const { right, top } = box.getBoundingClientRect();
+      await commands.pointerMove(right - 20, top + 20, 1); await wait(arrive);
+      await commands.pointerPress(right - 20, top + 20); await wait(held); const p = held ? now(box) : '-';
+      await commands.pointerRelease(); await wait(100);
+      const a = now(box); await wait(3300);
+      out('fab arrive ' + arrive + ' held ' + held, 'pressed ' + p + ' after 100ms ' + a + ' end ' + now(box));
+    }
+    for (let i = 0; i < 4; i++) for (const stop of [true, false]) {
+      await commands.pointerMove(0, 0, 1);
+      const parts = await render(markup('size="large" style="' + CORNER + '"'));
+      await nextFrame(); await settleAnimations(parts.menu); await nextFrame();
+      if (stop) parts.fab.addEventListener('transitionrun', () => stopAt(parts, 0));
+      const { right, top } = parts.menu.getBoundingClientRect();
+      await commands.pointerMove(right - 20, top + 20, 1);
+      await commands.pointerPress(right - 20, top + 20); await commands.pointerRelease();
+      await nextFrame(); await nextFrame();
+      const a = now(parts.fab); await wait(500);
+      out('menu ' + (stop ? 'stopped' : 'running'), a + ' end ' + now(parts.fab) + ' hover ' + parts.fab.matches(':hover'));
+    }
+    document.body.replaceChildren();
+  });
+});
