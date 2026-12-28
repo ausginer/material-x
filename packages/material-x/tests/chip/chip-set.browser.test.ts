@@ -13,8 +13,9 @@ import '../../src/chip/filter-chip.ts';
 import type FilterChip from '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
+import '../../src/dialog/dialog.ts';
 import { clickCentre, nextFrame, slotChanged } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
 let listeners = new AbortController();
@@ -371,12 +372,16 @@ describe('mx-chip-set selection', () => {
 });
 
 describe('mx-chip-set focus after a removal', () => {
-  const INPUT_CHIPS = ['A', 'B', 'C']
-    .map(
-      (label) =>
-        `<mx-input-chip removelabel="Remove ${label}">${label}</mx-input-chip>`,
-    )
-    .join('');
+  function inputChips(...labels: readonly string[]): string {
+    return labels
+      .map(
+        (label) =>
+          `<mx-input-chip removelabel="Remove ${label}">${label}</mx-input-chip>`,
+      )
+      .join('');
+  }
+
+  const INPUT_CHIPS = inputChips('A', 'B', 'C');
 
   /** Removes the chip that fires `remove`, in the handler or `later`. */
   function removeOnRemove(
@@ -408,6 +413,19 @@ describe('mx-chip-set focus after a removal', () => {
     });
     await slotChanged();
     await nextFrame();
+  }
+
+  /**
+   * Keeps the removal of each chip that fires `remove`, for the row to run
+   * later.
+   */
+  function collectRemovals(set: HTMLElement): ReadonlyArray<() => void> {
+    const removals: Array<() => void> = [];
+    removeOnRemove(set, (remove) => {
+      removals.push(remove);
+    });
+
+    return removals;
   }
 
   function delay(ms: number) {
@@ -574,6 +592,277 @@ describe('mx-chip-set focus after a removal', () => {
     await nextFrame();
 
     expect([a!.isConnected, focused()]).toEqual([false, pageButton('after')]);
+  });
+
+  it.each<{ where: string; act: (frame: HTMLIFrameElement) => void }>([
+    {
+      where: 'on a button in an iframe that the listener focuses',
+      act: (frame) => {
+        frame.contentDocument!.querySelector('button')!.focus();
+      },
+    },
+    {
+      where: 'on the page after the listener takes it off the chip',
+      act: () => {
+        (focused() as HTMLElement).blur();
+      },
+    },
+  ])(
+    "should leave focus $where, in the next chip's focus listener",
+    async ({ act }) => {
+      const set = await createSet(INPUT_CHIPS);
+      const [a, b] = [...set.children];
+      const frame = document.createElement('iframe');
+      frame.srcdoc = '<button>Frame</button>';
+      const loaded = new Promise((resolve) => {
+        frame.addEventListener('load', resolve, { once: true });
+      });
+      set.after(frame);
+      await loaded;
+      removeOnRemove(set);
+      let expected: Element | null = null;
+      b!.addEventListener(
+        'focus',
+        () => {
+          act(frame);
+          expected = focused();
+        },
+        { signal: listeners.signal },
+      );
+
+      buttonOf(a!).focus();
+      await userEvent.keyboard('{Delete}');
+      await nextFrame();
+
+      expect([a!.isConnected, b!.matches(':focus-within')]).toEqual([
+        false,
+        false,
+      ]);
+      expect(focused()).toBe(expected);
+    },
+  );
+
+  it.each(['dialog', 'mx-dialog'] as const)(
+    "should focus the next chip's first action after a removal that a person confirmed in a modal %s",
+    async (tag) => {
+      const set = await createSet(INPUT_CHIPS);
+      const [, b, c] = [...set.children];
+      const dialog = document.createElement(tag);
+      const confirm = document.createElement('button');
+      confirm.textContent = 'Remove';
+      confirm.addEventListener('click', () => dialog.close());
+      dialog.append(confirm);
+      set.after(dialog);
+      await nextFrame();
+      const closed = new Promise<void>((resolve) => {
+        removeOnRemove(set, (remove) => {
+          dialog.addEventListener(
+            'close',
+            () => {
+              remove();
+              resolve();
+            },
+            { once: true },
+          );
+          dialog.showModal();
+        });
+      });
+
+      buttonOf(b!).focus();
+      await userEvent.keyboard('{Delete}');
+      const asked = focused();
+      await userEvent.keyboard('{Enter}');
+      await closed;
+      await nextFrame();
+
+      expect([asked, b!.isConnected, focused()]).toEqual([
+        confirm,
+        false,
+        buttonOf(c!),
+      ]);
+    },
+  );
+
+  it("should focus the next chip's first action after a real Tab out of the set and back before the removal", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b, c] = [...set.children];
+    const removals = collectRemovals(set);
+
+    buttonOf(b!).focus();
+    const stops = await focusAfter(['{Delete}', TAB, SHIFT_TAB]);
+    removals[0]!();
+    await nextFrame();
+
+    expect([...stops, focused()]).toEqual([
+      buttonOf(b!),
+      pageButton('after'),
+      buttonOf(b!),
+      buttonOf(c!),
+    ]);
+  });
+
+  it("should focus the next chip's first action after the page moved focus off the chip and back in the task of the removal", async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b, c] = [...set.children];
+    removeOnRemove(set, (remove) => {
+      pageButton('after').focus();
+      buttonOf(b!).focus();
+      remove();
+    });
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([b!.isConnected, focused()]).toEqual([false, buttonOf(c!)]);
+  });
+
+  it.each([
+    { when: 'one after the other', together: false },
+    { when: 'in one task', together: true },
+  ])(
+    'should focus the third chip after the page removes the first two, which both asked before, $when',
+    async ({ together }) => {
+      const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+      const [a, b, c] = [...set.children];
+      const removals = collectRemovals(set);
+
+      buttonOf(a!).focus();
+      const stops = await focusAfter([
+        '{Delete}',
+        '{ArrowRight}',
+        '{ArrowRight}',
+        '{Delete}',
+      ]);
+
+      for (const remove of removals) {
+        remove();
+
+        if (!together) {
+          // oxlint-disable-next-line no-await-in-loop -- each removal follows the last
+          await nextFrame();
+        }
+      }
+
+      await nextFrame();
+
+      expect([...stops, focused()]).toEqual([
+        buttonOf(a!),
+        removeButtonOf(a!),
+        buttonOf(b!),
+        buttonOf(b!),
+        buttonOf(c!),
+      ]);
+    },
+  );
+
+  it('should focus the third chip after the removal of the second, which asked before and got focus from the removal of the first', async () => {
+    const set = await createSet(inputChips('A', 'B', 'C', 'D'));
+    const [a, b, c] = [...set.children];
+    const removals = collectRemovals(set);
+
+    buttonOf(b!).focus();
+    await focusAfter(['{Delete}', '{ArrowLeft}', '{Delete}']);
+    removals[1]!();
+    await afterTimeout(20);
+    const between = focused();
+    removals[0]!();
+    await nextFrame();
+
+    expect([a!.isConnected, between, b!.isConnected, focused()]).toEqual([
+      false,
+      buttonOf(b!),
+      false,
+      buttonOf(c!),
+    ]);
+  });
+
+  it('should leave focus where the platform puts it after the removal of a chip that lost focus to no element in an earlier task', async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b] = [...set.children];
+    const removals = collectRemovals(set);
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    buttonOf(b!).blur();
+    await afterTimeout(20);
+    removals[0]!();
+    await nextFrame();
+
+    expect([b!.isConnected, focused()]).toEqual([false, document.body]);
+  });
+
+  it('should leave focus where the platform puts it after the removal of a focused chip that fired no remove', async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b] = [...set.children];
+
+    buttonOf(b!).focus();
+    b!.remove();
+    await nextFrame();
+
+    expect(focused()).toBe(document.body);
+  });
+
+  it('should pass over a disabled chip after an arrow key moved focus to the chip that is removed', async () => {
+    const set = await createSet(
+      inputChips('A', 'B', 'C', 'D').replace('Remove C"', 'Remove C" disabled'),
+    );
+    const [a, b, , d] = [...set.children];
+    removeOnRemove(set);
+
+    removeButtonOf(a!).focus();
+    const stops = await focusAfter(['{ArrowRight}', '{Delete}']);
+    await nextFrame();
+
+    expect([stops[0], b!.isConnected, focused()]).toEqual([
+      buttonOf(b!),
+      false,
+      buttonOf(d!),
+    ]);
+  });
+
+  it("should focus the next chip's first action when the chip had focus before the set was created", async () => {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = INPUT_CHIPS;
+    document.body.append(wrapper);
+    const [, b, c] = [...wrapper.children];
+    buttonOf(b!).focus();
+    wrapper.attachShadow({ mode: 'open' }).innerHTML =
+      '<mx-chip-set aria-label="Chips"><slot></slot></mx-chip-set>';
+    await slotChanged();
+    await nextFrame();
+    removeOnRemove(wrapper);
+    const before = focused();
+
+    await userEvent.keyboard('{Delete}');
+    await nextFrame();
+
+    expect([before, b!.isConnected, focused()]).toEqual([
+      buttonOf(b!),
+      false,
+      buttonOf(c!),
+    ]);
+  });
+
+  it('should leave focus on the page element after the page moved the chip to another place in the set, which took its focus, before the removal', async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b] = [...set.children];
+    const removals = collectRemovals(set);
+
+    buttonOf(b!).focus();
+    await userEvent.keyboard('{Delete}');
+    set.prepend(b!);
+    await nextFrame();
+    const between = focused();
+    pageButton('after').focus();
+    removals[0]!();
+    await nextFrame();
+
+    expect([between, b!.isConnected, focused()]).toEqual([
+      document.body,
+      false,
+      pageButton('after'),
+    ]);
   });
 
   it('should leave focus where the platform puts it after the removal of the only chip', async () => {
