@@ -1,0 +1,16 @@
+// The architect's probe for repo:RD-268 and repo:RD-269: what each expression gives in a registered property. -7 is the initial value, so the declaration was invalid.
+
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/r/packages/material-x/package.json')('playwright');
+const vals={none:null,len:'12px',em:'2em',pct:'50%',mix:'calc(10% + 4px)',min:'min(12px, 50%)',clamp:'clamp(8px, 10%, 20px)',zero:'0',zeropx:'0px',zeropct:'0%',cpct:'calc(20% + 5%)',list:'4px 8px',cq:'2vw'};
+const forms={
+ div:['<number>','calc(X / 1px)'], atan:['<number>','tan(atan2(X, 1px))'], divadd:['<number>','calc((X + 0px) / 1px)'], hyp:['<number>','calc(hypot(X, 0px) / 1px)'], maxd:['<number>','calc(max(X, 0px) / 1px)'],
+ pc:['<percentage>','X'], Pcalc:['<percentage>','calc(X)'], pdiv:['<number>','calc(X / 1%)'], patan:['<number>','tan(atan2(X, 1%))'],
+ sign:['<number>','calc(sign(X) * 0 + 1)'], signd:['<number>','calc(sign(X / 1px) * 0 + 1)']};
+const props=Object.entries(forms).map(([k,[s]])=>'@property --'+k+'{syntax:"'+s+'";inherits:false;initial-value:'+(s==='<number>'?'-7':'-7%')+'}').join('');
+const decl=Object.entries(forms).map(([k,[,e]])=>'--'+k+':'+e.replaceAll('X','var(--SHAPE, 4px)')).join(';');
+for (const e of ['chromium','firefox','webkit']) { const b=await pw[e].launch(); const p=await b.newPage(); console.log('==',e,b.version());
+ for (const z of [1,1.5]) { await p.setContent('<!doctype html><style>'+props+'#b{width:200px;height:100px;'+decl+'}</style><section style="zoom:'+z+'"><div id=b></div></section>');
+  const r=await p.evaluate(([vals,ks])=>{const el=document.getElementById('b');const o={};for(const [n,v] of Object.entries(vals)){v===null?el.style.removeProperty('--SHAPE'):el.style.setProperty('--SHAPE',v);const c=getComputedStyle(el);o[n]=ks.map(k=>k+'='+c.getPropertyValue('--'+k)).join('  ');}return o;},[vals,Object.keys(forms)]);
+  console.log('zoom',z);for(const k in r)console.log('  ',k.padEnd(8),r[k]);}
+ await b.close(); }
