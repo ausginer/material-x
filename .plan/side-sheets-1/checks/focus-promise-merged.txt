@@ -1,0 +1,9 @@
+# On the tree with main at 4a8230012 merged: every file of tests/side-sheet and tests/bottom-sheet but the visual ones,
+# dialog.browser, useDialogLayer.browser, and probes/documented-date.browser.test.ts.txt as zz-doc.
+# WebKit's two failures are the probe's, on the value alone: expected 2026-12-25, received 2026-12-15.
+## unmutated | chromium | exit 0 | Test Files  11 passed (11) ; Tests  568 passed (568)
+## unmutated | firefox | exit 0 | Test Files  11 passed (11) ; Tests  553 passed | 15 skipped (568)
+## unmutated | webkit | exit 1 | Test Files  1 failed | 10 passed (11) ; Tests  2 failed | 528 passed | 38 skipped (568)
+  tests/side-sheet/zz-doc.browser.test.ts:8 > documented date code, first to modal true
+  tests/side-sheet/zz-doc.browser.test.ts:8 > documented date code, first to modal false
+DONE

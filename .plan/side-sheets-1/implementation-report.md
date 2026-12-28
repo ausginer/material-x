@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #937, by the steps of the [plan](side-sheets-plan.md#work), under [`repo:RD-221`](../decisions/RD-221.md). The pull request is #1164.
 
-**Status: implemented, and the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md)'s eight findings are [repaired](#the-repair-of-the-feature-proofs-findings).** A recheck in the three engines follows. No size limit is passed. The architect [answered](side-sheets-plan.md#answers-to-the-implementers-points) the [three points](#for-the-architect) that the repair left, and the documentation page names the four limits. The sections before the repair are of the head that the proof read.
+**Status: implemented, and [repaired](#the-repair-of-the-rechecks-findings) by the architect's [answers](side-sheets-plan.md#answers-to-the-recheck) to the [recheck](../reviews/side-sheets-1/recheck-claude.md).** A recheck of property 7 and S22 follows. The sections before that repair are of the heads that the [feature proof](../reviews/side-sheets-1/feature-proof-claude.md) and the recheck read. Where they say what the hook does for a frame, or for an element that takes no focus, the last section replaces them.
 
 ## What there is
 
@@ -162,3 +162,70 @@ Two cases of a frame in the sheet differ from property 7's first limit, and the 
 - **A frame that a page component forwards from outside its closed shadow tree into the sheet:** the sheet doesn't recognize that focus as its own, and a change to the modal sheet moves it to the first control. `assignedSlot` is `null` for a slot in a closed tree, and `:focus-within` doesn't match for a frame. A temporary row read it in Chromium, and with an open tree the field keeps its focus and caret there.
 
 The hook also calls `focus()` on the opener when the focused element takes no focus. Chromium leaves nothing focused there, and property 7 asks for the element to which a close would return focus. Its exception to `RD-125` names only the focused element's `focus()`.
+
+## The repair of the recheck's findings
+
+By the implementer, 2026-12-28, by the plan's [answers](side-sheets-plan.md#answers-to-the-recheck), with `main` at `4a8230012` merged into the branch.
+
+| Finding | Repair | Rows |
+| --- | --- | --- |
+| `reviewer-9`, `reviewer-11` | The hook no longer hides the dialog during the native close. The page has one call for a frame, the editor's own `focus()` | S22's two rows on a frame |
+| `reviewer-10` | The hook no longer focuses the opener. What it returns tells the element whether to move focus as an opening does, in either direction. The page has three examples in place of the four limits | S22's rows on a closed tree and on an `auto` popover, and on eight native fields and the package's two |
+| `reviewer-12` | The page and the JSDoc no longer say that what is covered is inert | — |
+| `reviewer-13` | A row reads that nothing else in the sheet gets a `focusin` during a change | S22, both directions |
+
+- **The date field's code** on the page asks for the field's focus in one function, which the width's listener and a `setTimeout()` after `blur` both call. So a `blur` that comes from leaving the window changes nothing while the field is still the active element. The [probe](probes/documented-date.browser.test.ts.txt) runs the page's own code: the whole date is typed in Chromium and Firefox. In WebKit the typed day changes nothing, as the plan says, and the change then happens.
+- **The sheet's rows use `tests/scroller.fixtures.ts`,** which came with #1196, in place of their own copies.
+- **No style and no template changed,** so V1 to V5 have nothing new to draw. I didn't draw them again: `verify` does.
+
+### Size
+
+Brotli bytes, both columns on one tree, before the merge of #1196:
+
+| Row                         | before |         after |
+| --------------------------- | -----: | ------------: |
+| `side-sheet/side-sheet`     |   4685 | 4654, of 5120 |
+| `bottom-sheet/bottom-sheet` |   6677 |          6639 |
+| `dialog/dialog`             |   3893 |          3893 |
+| `complete`                  |  61179 |         61278 |
+
+**`complete` reads 99 B more though it has less code.** The reading repeats. The same bundle is 128 B smaller minified, 388,961 B, and 56 B smaller with gzip, 85,490 B, so the growth is in how Brotli packs the whole file. With #1196 merged, `complete` is 61,115 B, and the two sheets are as above.
+
+A page that loads only the bottom sheet carries 297 B that it doesn't use, where it was 335 B.
+
+### Witnesses
+
+Each change was made alone and restored, in the three engines, before the merge of #1196. The numbers are the rows that fail, and the rows are [named here](checks/focus-promise-mutations.txt).
+
+| Change | Chromium | Firefox | WebKit |
+| --- | --: | --: | --: |
+| focus on the slotted element that has the tree | 11 | 8 | 6 |
+| `:focus-within` alone | 2 | 1 | 2 |
+| searched from the document inwards | 2 | 2 | 2 |
+| the scroller focused as it is | 0 | 2 | 0 |
+| the scroller keeps its `tabindex` | 2 | 2 | 0 |
+| an element that still has focus focused again | 0 | 0 | 0 |
+| focus outside the sheet not put back | 1 | 2 | 2 |
+| no focus put back | 41 | 41 | 38 |
+| focus left on the opener when the element takes none | 2 | 2 | 2 |
+| `focus()` and `blur()` of the dialog left out | 0 | 2 | 2 |
+| the dialog not inert while it changes | 4 | 2 | 2 |
+| focus on the page not moved at a change to modal | 1 | 1 | 1 |
+| `initial` ignored by the return | 1 | 1 | 1 |
+| `closedby` kept at a change | 2 | 2 | 2 |
+| `returnValue` reset at a change | 2 | 2 | 2 |
+
+- **An element that still has focus, focused again,** fails nowhere, as the plan expects: no property asks for it.
+- **The scroller** fails in Firefox alone, because only Firefox refuses its `focus()`. WebKit skips the row.
+- **`focus()` and `blur()` left out** fails nowhere in Chromium, whose `show()` has already cleared the focus.
+
+### What ran
+
+| Rows | Engine | Result |
+| --- | --- | --- |
+| `tests/side-sheet` and `tests/bottom-sheet` without their visual files, `useDialogLayer`'s and the dialog's behavior file, on the merged tree ([output](checks/focus-promise-merged.txt)) | Chromium | 566 pass |
+| the same | Firefox | 551 pass, 15 skipped |
+| the same | WebKit | 528 pass, 38 skipped |
+| the suites on axe, `hidden`, forwarded slots, reduced motion, forced colors, traits, the restore file, the manifest and the package's entries, and the dialog's, before the merge of #1196 | Chromium and Node | 1354 pass, 1 skipped |
+
+Format, lint and typecheck pass on the changed files. The legacy scan finds nothing. The `.mdx` page has no formatter, and I didn't draw it in Storybook.
