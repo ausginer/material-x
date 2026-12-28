@@ -13,7 +13,7 @@ import { useChildren } from '../core/utils/useChildren.ts';
 import type { TabsLike } from './tabs-like.ts';
 import template from './tabs.tpl.html' with { type: 'html' };
 import { useTabsBehavior, useTabsCore } from './TabsCore.ts';
-import { panelContext, tabContext } from './utils.ts';
+import { panelContext, readBarScroll, tabContext } from './utils.ts';
 
 export type { TabsLayout, TabsVariant } from './tabs-like.ts';
 export type { TabsLikeProps as TabsProperties } from './tabs-like.ts';
@@ -55,6 +55,7 @@ export default class Tabs extends TabsConstructor {
   constructor() {
     super();
 
+    const scrolled = readBarScroll(this);
     const root = useTabsCore(this, template, {});
     const bar = root.querySelector<HTMLElement>('.bar')!;
 
@@ -81,6 +82,7 @@ export default class Tabs extends TabsConstructor {
       bar,
       root.querySelector('.bar > slot')!,
       tabContext,
+      scrolled,
       { update: pair },
     );
 
