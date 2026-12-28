@@ -26,7 +26,9 @@
 
 **Revised a twelfth time 2026-12-28 by the architect,** on recheck-2 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude.md), read at `cde55960d`, and on the coordinator's task to number the rows that have no number. Rows C36 to C39 are new, and so is [the ruling on a second key](#a-second-key-soon-after-the-first). `RD-222` doesn't change. [`repo:RD-267`](../decisions/RD-267.md) is new, on the one case that the repair of recheck-1 leaves, read at `8eba8d30e`.
 
-**What comes next:** the implementer does [what that ruling asks for](#what-the-implementer-owes-after-the-recheck). It waits for nothing, and no question of the owner's is open for it.
+**Revised a thirteenth time 2026-12-28 by the architect,** on the three findings of the [second recheck](../reviews/carousel-1/feature-proof-recheck-2-claude.md), read at `63d351c36` and relayed by the coordinator. Row C40 is new, and so are [the answers and what the implementer owes](#the-second-rechecks-findings). No decision changes.
+
+**What comes next:** the implementer does [what those answers ask for](#what-the-implementer-owes-after-the-second-recheck). It waits for nothing, and no question of the owner's is open for it.
 
 ## Inputs
 
@@ -266,8 +268,9 @@ The names are examples of what to look for. `mx-list` and `mx-tabs` are the clos
 | C37 | At the same three zooms, a second rearrangement, 60ms into the first, moves the items on as it does without the `zoom` | as C36 |
 | C38 | A key moves the focus on, and a second key moves it back before the page has seen the carousel scroll. The carousel comes to rest at the stop of the focused item, in both directions, by an arrow key and by `Home` | the scroll to a focused item is smooth also when the page reads the carousel at that item's stop |
 | C39 | In forced colors, the label of a disabled item is painted in `GrayText`, in a button item and in a link item, disabled before and after it is drawn. The row reads the pixels, and the page gives the label no color (`repo:RD-267`) | the forced color is on the item's edge alone, on a button item's text alone, or on a link item's text alone, each a mutation of its own |
+| C40 | In forced colors, the label at the medium width is opaque, at the default widths and with `largemaxwidth="70"`, and the label's place in the item is the same as without forced colors. The item's edge is painted over a picture that fills the item, in `CanvasText`, or in `GrayText` when it is disabled, in an arranged layout and in `full-screen`. The row reads the edge from the pixels | the edge is a border of the item's box, or an outline inside it, each a mutation of its own |
 
-**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only: C15's by the keyframes, which Chromium doesn't show, and C4's, whose own row Chromium passes. C30's run in WebKit, that file only: Chromium finds its position again by snapping, and Firefox loses it in the arranged layouts alone. C31's by the keyframes also runs in WebKit, that file only, which alone shows it. C36's, C37's and C38's run in Firefox, that file only, which alone shows them. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21, C33 to C35, C38), the animation (C2, C11, C15, C18, C24, C31, C36, C37), the pointer (C32), forced colors (C39), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
+**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only: C15's by the keyframes, which Chromium doesn't show, and C4's, whose own row Chromium passes. C30's run in WebKit, that file only: Chromium finds its position again by snapping, and Firefox loses it in the arranged layouts alone. C31's by the keyframes also runs in WebKit, that file only, which alone shows it. C36's, C37's and C38's run in Firefox, that file only, which alone shows them. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21, C33 to C35, C38), the animation (C2, C11, C15, C18, C24, C31, C36, C37), the pointer (C32), forced colors (C39, C40), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
 
 C4's own row fails with its mutation in Firefox alone, so its witness runs there. In Chromium and WebKit the same mutation fails one row of C21 and two of C22, all of `uncontained`. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The carousel's grows by `AttributeClaimer`, which P3 doesn't have. The [suites and lists](#the-lists-that-take-the-elements) that name every element take the four. The visual rows are each of the five layouts at the start, which is a stop, and between two stops; `multi-browse` from right to left between two stops; and a focused and a disabled item at the start, also in forced colors. That is 13 images. **Each image shows its carousel at the position that its row sets,** drawn by the running animation: every row of the file takes its screenshot with Playwright's animations allowed ([why](#the-feature-proofs-findings)). The pull request opens with `record-baselines`.
 
@@ -335,6 +338,40 @@ C4's own row fails with its mutation in Firefox alone, so its witness runs there
 He runs `tests/carousel/` in Chromium. **The recheck** reads C38 with its mutation, C10's two rows and `tests/carousel/` in the three engines.
 
 **It returns to the architect** when C38 fails in an engine with the repair.
+
+### The second recheck's findings
+
+**Answered 2026-12-28 by the architect,** on the [second recheck](../reviews/carousel-1/feature-proof-recheck-2-claude.md) of `bb0fe1bcf`. The three findings are accepted, and this unit repairs all three.
+
+- **recheck-3: repaired, with row C40, and no limit.** `repo:RD-123` properties 2 and 3 already ask for it: the label is opaque, and an item's content stays in its place. One change of the edge gives both.
+  - **The cause is the border.** The item's box is the size container that the label fades by, and a border makes it 2px narrower. It also moves the label by 1px, and a page's own `@container` rules read the narrower width.
+  - **The required property:** the edge changes neither the box's size nor its content's place, and is painted over the item's content.
+  - **An edge drawn by a pseudo-element after the content does this,** in Chromium and Firefox ([output](checks/forced-edge.txt), [probe](probes/forced-edge.spec.browser.test.ts.txt)). Another form is welcome if C40 passes with it.
+  - **Rejected: an outline inside the box,** which `mx-card` and `mx-fab` have. The item's visual is positioned, so a picture that fills the item hides the whole outline.
+  - **Rejected: 2px more in the label's fade, in forced colors alone.** The label is then opaque, but its place and the page's `@container` rules stay wrong.
+  - **Rejected: a named limit.** At the default widths nobody would see the loss, but `largemaxwidth` is the page's to set, and with a small one the text has half its contrast for a user who asked for more. The repair is about as long as the rule that it replaces.
+- **recheck-4: repaired here, by the implementer,** because this unit adds the carousel to that row. **The row holds its sequences in the document in groups, and not all at once.** Each sequence still runs in one task and is read as before, and the limit stays at 60 seconds.
+  - **The reading** ([output](checks/sequences-in-groups.txt)): in WebKit the row takes 56 to 58 seconds as it is, and 15 in groups of 60, at a load of about 20. The [row's plan](../parent-child-1/parent-child-plan.md#rows) allows it: it says that a row _may_ build every sequence in one document.
+  - **Rejected: a limit of 120 seconds.** It would pass, but the queue would wait for about a minute that the row doesn't need, and its time would still follow the number of components that the document holds at once.
+  - **No run of `verify` by hand is owed for it.** The recheck's estimate for GitHub's runner was 25 to 64 seconds, and the groups take about a quarter of the time.
+- **recheck-5: both rows are written.** Each reads what a visitor would see, the review's [probe](../reviews/carousel-1/probes/recheck-2-rows.browser.test.ts.txt) has both cases, and a later change of `getShown` or of the pressed neighbors could otherwise lose either one.
+
+**The limit that the recheck read beside them stands:** items in a slot that a style alone hides keep their places, as an item does that a style alone hides. It owes nothing.
+
+#### What the implementer owes after the second recheck
+
+1. **The edge of recheck-3,** in `styles/item/main.styles.css`. Nothing else in the component's source changes.
+2. **Row C40, with its two mutations,** `C40a` for the border and `C40b` for the outline, in [`witnesses.mjs`](probes/witnesses.mjs) with their output. It takes the place of the row _should keep an edge on …_, which reads the border's computed style, and keeps its three kinds of item. The edits of C9 and C39a to C39c follow the new sheet, and C39's run again.
+3. **The groups in `parent-child-sequences.browser.test.ts`,** for every link. One mutation of the [row's plan](../parent-child-1/parent-child-plan.md#rows), in the form that today's `useChildren` or `useChildContext` allows, still fails the row. The report names it, and has the time of the carousel's row in WebKit, that file only.
+4. **The two rows of recheck-5** in `forwarded-children.browser.test.ts`: two wrappers of which the inner one hides its slot, and a held item beside a hidden slot. The recheck's R2 and R3 join `witnesses.mjs` as `W5` and `W6`, and each fails its row.
+5. **The [report](implementation-report.md),** the pull request's description, and the checks of a unit's end. He runs `tests/carousel/`, `forwarded-children` and `parent-child-sequences` in Chromium.
+6. **The label `record-baselines` on #1181, once everything is pushed,** as after the feature proof. `carousel-forced-colors` changes, and the other 12 images don't: he compares all 13 before and after, as he did for C39.
+
+**#1182 isn't merged before that.** Its `carousel-forced-colors` has the transparent label.
+
+**The recheck** reads C40 with its mutations in Chromium and Firefox, W5 and W6 and the two changed files in the three engines, and `tests/carousel/` in the three engines. It inspects the new `carousel-forced-colors` and confirms that the other 12 are the same files.
+
+**It returns to the architect** when no form of the edge passes C40 in both engines, when another image changes, or when the carousel's row still takes more than 30 seconds in WebKit at a load of about 20.
 
 ### The lists that take the elements
 
