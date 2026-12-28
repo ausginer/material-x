@@ -1,0 +1,44 @@
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/slider/slider.ts';
+import { afterEach, describe, it } from 'vitest';
+import { server, userEvent, commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createSheet, deepActiveElement, open, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') : null;
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  it.each(['mx-text-field', 'mx-multiline-text-field', 'mx-search-bar', 'input'])('typing in %s', async (tag) => {
+    const field = document.createElement(tag);
+    field.setAttribute('label', 'Name'); field.setAttribute('aria-label', 'Name');
+    const sheet = await createSheet({ content: [field] });
+    await open(sheet, !modal);
+    field.focus();
+    await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    const input = deepActiveElement() as HTMLInputElement;
+    const before = [nameOf(input), input.value, input.selectionStart, input.selectionEnd];
+    start(sheet, modal);
+    const at = [nameOf(deepActiveElement()), input.selectionStart, input.selectionEnd];
+    await nextFrame();
+    await userEvent.keyboard('X');
+    out('typing in ' + tag + ' to ' + variant, { before, at, value: input.value });
+  });
+  it('plain blur and focus of mx-text-field, with no change of variant', async () => {
+    const field = document.createElement('mx-text-field'); field.setAttribute('label', 'Name');
+    const sheet = await createSheet({ content: [field] });
+    await open(sheet, modal);
+    field.focus();
+    await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    const input = deepActiveElement() as HTMLInputElement;
+    const before = input.selectionStart;
+    sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus();
+    const away = input.selectionStart;
+    field.focus();
+    const viaHost = input.selectionStart;
+    input.setSelectionRange(3, 3);
+    sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus();
+    input.focus();
+    out('blur and focus, ' + variant, { before, away, viaHost, viaInput: input.selectionStart });
+  });
+});

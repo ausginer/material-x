@@ -1,0 +1,186 @@
+A CSS zoom, at 7729387a6 (head) and with src/fab/ of afc77c186 (base), 2026-12-28. Probe: ../probes/zoom.browser.test.ts.txt.
+Each reading: width, height and the icon's left edge in the box, in the page's px. An engine that isn't listed has the reading of the first line.
+base was read in Firefox alone; where it isn't listed, it equals Chromium at the head.
+
+zoom on ancestor mx-fab regular none []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on ancestor mx-fab regular closed []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on ancestor mx-fab regular open []
+  headchromium {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100 42 icon at 12","1.5":"200.1 84 icon at 24"}
+  headfirefox {"1":"133.4 56 icon at 16","2":"330.8 112 icon at 64","0.75":"94.1 42 icon at 9","1.5":"224.1 84 icon at 36"}
+  basefirefox {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100.1 42 icon at 12","1.5":"200.1 84 icon at 24"}
+zoom on ancestor mx-fab medium none []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on ancestor mx-fab medium closed []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on ancestor mx-fab medium open []
+  headchromium {"1":"186.1 80 icon at 26","2":"372.2 160 icon at 52","0.75":"139.6 60 icon at 19.5","1.5":"279.1 120 icon at 39"}
+  headfirefox {"1":"186.1 80 icon at 26","2":"476.2 160 icon at 104","0.75":"129.8 60 icon at 14.6","1.5":"318.1 120 icon at 58.5"}
+zoom on ancestor mx-fab large none []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on ancestor mx-fab large none [--md-fab-container-width:120px]
+  headchromium {"1":"120 96 icon at 42","2":"240 192 icon at 84","0.75":"90 72 icon at 31.5","1.5":"180 144 icon at 63"}
+  headfirefox {"1":"120 96 icon at 42","2":"408 192 icon at 168","0.75":"74.3 72 icon at 23.6","1.5":"243 144 icon at 94.5"}
+zoom on ancestor mx-fab large none [--md-fab-container-width:50%]
+  headchromium {"1":"200 96 icon at 82","2":"400 192 icon at 164","0.75":"150 72 icon at 61.5","1.5":"300 144 icon at 123"}
+  headfirefox {"1":"200 96 icon at 82","2":"328 192 icon at 128","0.75":"156.7 72 icon at 64.9","1.5":"273 144 icon at 109.5"}
+zoom on ancestor mx-fab large none [--md-fab-container-width:6em]
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on ancestor mx-fab large closed []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on ancestor mx-fab large closed [--md-fab-container-width:120px]
+  headchromium {"1":"120 96 icon at 42","2":"240 192 icon at 84","0.75":"90 72 icon at 31.5","1.5":"180 144 icon at 63"}
+  headfirefox {"1":"120 96 icon at 42","2":"408 192 icon at 168","0.75":"74.3 72 icon at 23.6","1.5":"243 144 icon at 94.5"}
+zoom on ancestor mx-fab large closed [--md-fab-container-width:50%]
+  headchromium {"1":"200 96 icon at 82","2":"400 192 icon at 164","0.75":"150 72 icon at 61.5","1.5":"300 144 icon at 123"}
+  headfirefox {"1":"200 96 icon at 82","2":"328 192 icon at 128","0.75":"156.7 72 icon at 64.9","1.5":"273 144 icon at 109.5"}
+zoom on ancestor mx-fab large closed [--md-fab-container-width:6em]
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on ancestor mx-fab large open []
+  headchromium {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"533.3 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+zoom on ancestor mx-fab large open [--md-fab-container-width:120px]
+  headchromium {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"533.3 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+zoom on ancestor mx-fab large open [--md-fab-container-width:50%]
+  headchromium {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"533.3 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+zoom on ancestor mx-fab large open [--md-fab-container-width:6em]
+  headchromium {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"533.3 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+zoom on ancestor mx-link-fab regular none []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on ancestor mx-link-fab regular closed []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on ancestor mx-link-fab regular open []
+  headchromium {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100 42 icon at 12","1.5":"200.1 84 icon at 24"}
+  headfirefox {"1":"133.4 56 icon at 16","2":"330.8 112 icon at 64","0.75":"94.1 42 icon at 9","1.5":"224.1 84 icon at 36"}
+  basefirefox {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100.1 42 icon at 12","1.5":"200.1 84 icon at 24"}
+zoom on ancestor mx-link-fab medium none []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on ancestor mx-link-fab medium closed []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on ancestor mx-link-fab medium open []
+  headchromium {"1":"186.1 80 icon at 26","2":"372.2 160 icon at 52","0.75":"139.6 60 icon at 19.5","1.5":"279.1 120 icon at 39"}
+  headfirefox {"1":"186.1 80 icon at 26","2":"476.2 160 icon at 104","0.75":"129.8 60 icon at 14.6","1.5":"318.1 120 icon at 58.5"}
+zoom on ancestor mx-link-fab large none []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on ancestor mx-link-fab large closed []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on ancestor mx-link-fab large open []
+  headchromium {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"533.3 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+zoom on root mx-fab regular none []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on root mx-fab regular closed []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on root mx-fab regular open []
+  headchromium {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100 42 icon at 12","1.5":"200.1 84 icon at 24"}
+  headfirefox {"1":"133.4 56 icon at 16","2":"330.8 112 icon at 64","0.75":"94.1 42 icon at 9","1.5":"224.1 84 icon at 36"}
+  basefirefox {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100.1 42 icon at 12","1.5":"200.1 84 icon at 24"}
+zoom on root mx-fab medium none []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on root mx-fab medium closed []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on root mx-fab medium open []
+  headchromium {"1":"186.1 80 icon at 26","2":"372.2 160 icon at 52","0.75":"139.6 60 icon at 19.5","1.5":"279.1 120 icon at 39"}
+  headfirefox {"1":"186.1 80 icon at 26","2":"476.2 160 icon at 104","0.75":"129.8 60 icon at 14.6","1.5":"318.1 120 icon at 58.5"}
+zoom on root mx-fab large none []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on root mx-fab large closed []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on root mx-fab large open []
+  headchromium {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"533.3 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+zoom on fab mx-fab regular none []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on fab mx-fab regular closed []
+  headchromium {"1":"56 56 icon at 16","2":"112 112 icon at 32","0.75":"42 42 icon at 12","1.5":"84 84 icon at 24"}
+  headfirefox {"1":"56 56 icon at 16","2":"176 112 icon at 64","0.75":"36 42 icon at 9","1.5":"108 84 icon at 36"}
+zoom on fab mx-fab regular open []
+  headchromium {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100 42 icon at 12","1.5":"200.1 84 icon at 24"}
+  headfirefox {"1":"133.4 56 icon at 16","2":"330.8 112 icon at 64","0.75":"94.1 42 icon at 9","1.5":"224.1 84 icon at 36"}
+  basefirefox {"1":"133.4 56 icon at 16","2":"266.8 112 icon at 32","0.75":"100.1 42 icon at 12","1.5":"200.1 84 icon at 24"}
+zoom on fab mx-fab medium none []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on fab mx-fab medium closed []
+  headchromium {"1":"80 80 icon at 26","2":"160 160 icon at 52","0.75":"60 60 icon at 19.5","1.5":"120 120 icon at 39"}
+  headfirefox {"1":"80 80 icon at 26","2":"264 160 icon at 104","0.75":"50.3 60 icon at 14.6","1.5":"159 120 icon at 58.5"}
+zoom on fab mx-fab medium open []
+  headchromium {"1":"186.1 80 icon at 26","2":"372.2 160 icon at 52","0.75":"139.6 60 icon at 19.5","1.5":"279.1 120 icon at 39"}
+  headfirefox {"1":"186.1 80 icon at 26","2":"400 160 icon at 104","0.75":"129.8 60 icon at 14.6","1.5":"318.1 120 icon at 58.5"}
+zoom on fab mx-fab large none []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on fab mx-fab large closed []
+  headchromium {"1":"96 96 icon at 30","2":"192 192 icon at 60","0.75":"72 72 icon at 22.5","1.5":"144 144 icon at 45"}
+  headfirefox {"1":"96 96 icon at 30","2":"312 192 icon at 120","0.75":"60.8 72 icon at 16.9","1.5":"189 144 icon at 67.5"}
+zoom on fab mx-fab large open []
+  headchromium {"1":"210.6 96 icon at 28","2":"400 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}
+  headfirefox {"1":"210.6 96 icon at 28","2":"400 192 icon at 112","0.75":"147.5 72 icon at 15.8","1.5":"358 144 icon at 63"}
+motion zoom 1 closed>open
+  headchromium {"before":"96 96 icon at 30","at":["0ms 96 96 icon at 30","20ms 110.4 96 icon at 29.7","50ms 156.4 96 icon at 28.9","100ms 210.7 96 icon at 28","200ms 211 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+  headfirefox {"before":"96 96 icon at 30","at":["0ms 96 96 icon at 30","20ms 110.5 96 icon at 29.8","50ms 156.4 96 icon at 28.9","100ms 210.8 96 icon at 28","200ms 211 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+  basefirefox {"before":"96 96 icon at 30","at":["0ms 96 96 icon at 30","20ms 97.5 96 icon at 29.8","50ms 205 96 icon at 28.9","100ms 210.8 96 icon at 28","200ms 211 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+motion zoom 1 open>closed
+  headchromium {"before":"210.6 96 icon at 28","at":["0ms 210.6 96 icon at 28","20ms 196.2 96 icon at 28.3","50ms 150.2 96 icon at 29","100ms 96 96 icon at 30","200ms 96.1 96 icon at 30.1"],"end":"96 96 icon at 30"}
+  headfirefox {"before":"210.6 96 icon at 28","at":["0ms 210.6 96 icon at 28","20ms 196.2 96 icon at 28.3","50ms 150.2 96 icon at 29.1","100ms 96 96 icon at 30","200ms 96.1 96 icon at 30.1"],"end":"96 96 icon at 30"}
+  basefirefox {"before":"210.6 96 icon at 28","at":["0ms 210.6 96 icon at 28","20ms 209.1 96 icon at 28.3","50ms 101.7 96 icon at 29.1","100ms 96 96 icon at 30","200ms 96.1 96 icon at 30.1"],"end":"96 96 icon at 30"}
+motion zoom 1 none>closed
+  headchromium {"before":"96 96 icon at 30","at":["0ms 96 96 icon at 30","20ms 96 96 icon at 30","50ms 96 96 icon at 30","100ms 96 96 icon at 30","200ms 96 96 icon at 30"],"end":"96 96 icon at 30"}
+motion zoom 1 none>open
+  headchromium {"before":"96 96 icon at 30","at":["0ms 214.6 96 icon at 30","20ms 214.1 96 icon at 29.7","50ms 212.5 96 icon at 28.9","100ms 210.6 96 icon at 28","200ms 210.5 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+  headfirefox {"before":"96 96 icon at 30","at":["0ms 214.6 96 icon at 30","20ms 214.1 96 icon at 29.8","50ms 212.5 96 icon at 28.9","100ms 210.6 96 icon at 28","200ms 210.5 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+  basefirefox {"before":"96 96 icon at 30","at":["0ms 214.6 96 icon at 30","20ms 214.1 96 icon at 29.8","50ms 212.5 96 icon at 28.9","100ms 210.6 96 icon at 28","200ms 210.5 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+motion zoom 2 closed>open
+  headchromium {"before":"192 192 icon at 60","at":["0ms 192 192 icon at 60","20ms 220.9 192 icon at 59.5","50ms 312.8 192 icon at 57.9","100ms 421.5 192 icon at 56","200ms 422 192 icon at 55.9"],"end":"421.3 192 icon at 56"}
+  headfirefox {"before":"312 192 icon at 120","at":["0ms 296 192 icon at 112","20ms 325.9 192 icon at 112","50ms 421.1 192 icon at 112","100ms 533.6 192 icon at 112","200ms 534.3 192 icon at 112"],"end":"533.3 192 icon at 112"}
+  basefirefox {"before":"192 192 icon at 60","at":["0ms 192 192 icon at 60","20ms 195 192 icon at 59.5","50ms 409.9 192 icon at 57.9","100ms 421.5 192 icon at 55.9","200ms 422 192 icon at 55.9"],"end":"421.3 192 icon at 56"}
+motion zoom 2 open>closed
+  headchromium {"before":"421.3 192 icon at 56","at":["0ms 421.3 192 icon at 56","20ms 392.3 192 icon at 56.5","50ms 300.4 192 icon at 58.1","100ms 192.1 192 icon at 60","200ms 192.3 192 icon at 60.1"],"end":"192 192 icon at 60"}
+  headfirefox {"before":"533.3 192 icon at 112","at":["0ms 549.3 192 icon at 120","20ms 519.3 192 icon at 120","50ms 424.2 192 icon at 120","100ms 312 192 icon at 120","200ms 312 192 icon at 120"],"end":"312 192 icon at 120"}
+  basefirefox {"before":"421.3 192 icon at 56","at":["0ms 421.3 192 icon at 56","20ms 418.3 192 icon at 56.5","50ms 203.4 192 icon at 58.1","100ms 192.1 192 icon at 60.1","200ms 192.3 192 icon at 60.1"],"end":"192 192 icon at 60"}
+motion zoom 2 none>closed
+  headchromium {"before":"192 192 icon at 60","at":["0ms 192 192 icon at 60","20ms 192 192 icon at 60","50ms 192 192 icon at 60","100ms 192 192 icon at 60","200ms 192 192 icon at 60"],"end":"192 192 icon at 60"}
+  headfirefox {"before":"312 192 icon at 120","at":["0ms 312 192 icon at 120","20ms 312 192 icon at 120","50ms 312 192 icon at 120","100ms 312 192 icon at 120","200ms 312 192 icon at 120"],"end":"312 192 icon at 120"}
+motion zoom 2 none>open
+  headchromium {"before":"192 192 icon at 60","at":["0ms 429.3 192 icon at 60","20ms 428.2 192 icon at 59.5","50ms 425 192 icon at 57.9","100ms 421.2 192 icon at 56","200ms 421 192 icon at 55.9"],"end":"421.3 192 icon at 56"}
+  headfirefox {"before":"312 192 icon at 120","at":["0ms 533.3 192 icon at 112","20ms 533.3 192 icon at 112","50ms 533.3 192 icon at 112","100ms 533.3 192 icon at 112","200ms 533.3 192 icon at 112"],"end":"533.3 192 icon at 112"}
+  basefirefox {"before":"192 192 icon at 60","at":["0ms 429.3 192 icon at 60","20ms 428.3 192 icon at 59.5","50ms 425 192 icon at 57.9","100ms 421.2 192 icon at 55.9","200ms 421 192 icon at 55.9"],"end":"421.3 192 icon at 56"}
+zoom changes 1>2 none
+  headchromium {"before":"96 96 icon at 30","now":"192 192 icon at 60","running":[],"end":"192 192 icon at 60"}
+  headfirefox {"before":"96 96 icon at 30","now":"312 192 icon at 120","running":[],"end":"312 192 icon at 120"}
+zoom changes 1>2 closed
+  headchromium {"before":"96 96 icon at 30","now":"192 192 icon at 60","running":[],"end":"192 192 icon at 60"}
+  headfirefox {"before":"96 96 icon at 30","now":"312 192 icon at 120","running":[],"end":"312 192 icon at 120"}
+zoom changes 1>2 open
+  headchromium {"before":"210.6 96 icon at 28","now":"421.3 192 icon at 56","running":[],"end":"421.3 192 icon at 56"}
+  headfirefox {"before":"210.6 96 icon at 28","now":"533.3 192 icon at 112","running":[],"end":"533.3 192 icon at 112"}
+
+# The spaces registered as <length> and not <length-percentage>, in Chromium: what a percentage draws
+PROBE chromium | zoom on ancestor mx-fab large none [--md-fab-container-width:50%] | {"1":"36 96 icon at 0","2":"72 192 icon at 0","0.75":"27 72 icon at 0","1.5":"54 144 icon at 0"}
+PROBE chromium | zoom on ancestor mx-fab large closed [--md-fab-container-width:50%] | {"1":"36 96 icon at 0","2":"72 192 icon at 0","0.75":"27 72 icon at 0","1.5":"54 144 icon at 0"}
+PROBE chromium | zoom on ancestor mx-fab large open [--md-fab-container-width:50%] | {"1":"210.6 96 icon at 28","2":"421.3 192 icon at 56","0.75":"158 72 icon at 21","1.5":"316 144 icon at 42"}

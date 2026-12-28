@@ -1,0 +1,10 @@
+$ node .plan/side-sheets-1/probes/focus-step.ts
+chromium 158.0.8127.18
+  nothing over it: before field, close() opener, show() body
+  a dialog over it: before yes, close() yes, show() body
+firefox 159.0
+  nothing over it: before field, close() opener, show() opener
+  a dialog over it: before yes, close() yes, show() yes
+webkit 27.2
+  nothing over it: before field, close() opener, show() opener
+  a dialog over it: before yes, close() yes, show() yes

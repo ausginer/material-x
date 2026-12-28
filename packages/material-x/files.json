@@ -47,6 +47,7 @@
     "search/search-view",
     "select/option",
     "select/select",
+    "side-sheet/side-sheet",
     "slider/slider",
     "snackbar/snackbar",
     "switch/switch",

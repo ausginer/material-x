@@ -1,0 +1,94 @@
+$ node .plan/side-sheets-1/probes/held-exit.ts
+chromium 158.0.8127.18
+  exit hold standard, close(): frames 256 245 218 184 149 116 87 63 43 28 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; no box at 417ms; events [close,click app]; focus opener
+  layer hold standard: cover, at 72
+  reopen hold standard: open true, :modal false, inert false, class standard, box 744+256; frames 63 77 107 142 175 202 223 237 247 253 257 258 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus close
+  other hold standard: open true, :modal true, inert false, class modal, box 744+256; frames 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus close
+  removed hold standard: no box
+  reduced hold standard: frames ; no box at 0ms; events [close]; focus opener
+  exit hold modal, close(): frames 0/- 11/- 38/- 72/- 107/- 140/- 169/- 193/- 213/- 228/- 239/- 247/- 253/- 256/- 259/- 259/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 417ms; events [close,click body]; focus opener
+  exit hold modal, Escape: frames 0/- 11/- 38/- 72/- 107/- 140/- 169/- 193/- 213/- 228/- 239/- 247/- 253/- 256/- 259/- 259/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 417ms; events [cancel,close,click body]; focus opener
+  exit hold modal, scrim: frames 0/- 11/- 38/- 72/- 107/- 140/- 169/- 193/- 213/- 228/- 239/- 247/- 253/- 256/- 259/- 259/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 416ms; events [cancel,close,click body]; focus opener
+  layer hold modal: cover, at 72
+  reopen hold modal: open true, :modal true, inert false, class modal, box 744+256; frames 193/1.0 179/1.0 148/1.0 113/1.0 81/1.0 54/1.0 33/1.0 18/1.0 9/1.0 3/1.0 -1/1.0 -2/1.0 -3/1.0 -3/1.0 -2/1.0 -2/1.0 -1/1.0 -1/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus close
+  other hold modal: open true, :modal false, inert false, class standard, box 744+256; frames 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus close
+  removed hold modal: no box
+  reduced hold modal: frames ; no box at 0ms; events [close]; focus opener
+  exit hold+popover modal, close(): frames 0/1.0 11/0.9 38/0.8 72/0.8 107/0.7 140/0.6 169/0.5 193/0.4 213/0.3 228/0.2 239/0.2 247/0.1 253/0.0 256/0.0 259/0.0 259/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 417ms; events [close,click body]; focus opener
+  exit hold+popover modal, Escape: frames 0/1.0 11/0.9 38/0.8 72/0.8 107/0.7 140/0.6 169/0.5 193/0.4 213/0.3 228/0.2 239/0.2 247/0.1 253/0.0 256/0.0 259/0.0 259/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 415ms; events [cancel,close,click body]; focus opener
+  exit hold+popover modal, scrim: frames 0/1.0 11/0.9 38/0.8 72/0.7 107/0.7 140/0.6 169/0.5 193/0.4 213/0.3 228/0.2 239/0.2 247/0.1 253/0.0 256/0.0 259/0.0 259/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 415ms; events [cancel,close,click body]; focus opener
+  layer hold+popover modal: sheet, at 72
+  reopen hold+popover modal: open true, :modal true, inert false, class modal, box 744+256; frames 193/0.4 179/0.5 148/0.6 114/0.7 81/0.7 54/0.8 33/0.9 18/1.0 9/1.0 3/1.0 -1/1.0 -2/1.0 -3/1.0 -3/1.0 -2/1.0 -2/1.0 -1/1.0 -1/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus close
+  other hold+popover modal: open true, :modal false, inert false, class standard, box 744+256; frames 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus close
+  removed hold+popover modal: no box
+  reduced hold+popover modal: frames ; no box at 0ms; events [close]; focus opener
+  change to show, field out of view: scroll 400 -> 400
+  change to show: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change to showModal: open true, :modal true, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change to show: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change, then close(): frames 256 245 218 184 149 116 87 63 43 28 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; no box at 417ms; events [close]; focus opener
+  change to showModal with focus on #page, then close(): focus page
+  initial: focus body, animations 0, width 256; later focus body; then close(): frames 256 245 218 184 149 116 87 63 43 28 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; no box at 417ms; events [close]; focus body
+  initial, then show() and close(): focus opener
+firefox 159.0
+  exit hold standard, close(): frames 256 244 218 184 150 116 86 63 43 28 16 9 3 0 0 0 0 0 0 0 0 0 0 0 0; no box at 417ms; events [close,click app]; focus opener
+  layer hold standard: cover, at 72
+  reopen hold standard: open true, :modal false, inert false, class standard, box 744+256; frames 48 64 96 134 170 198 221 236 247 253 257 258 259 259 259 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus s
+  other hold standard: open true, :modal true, inert false, class modal, box 744+256; frames 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus s
+  removed hold standard: no box
+  reduced hold standard: frames ; no box at 2ms; events [close]; focus opener
+  exit hold modal, close(): frames 0/- 12/- 38/- 72/- 106/- 140/- 168/- 194/- 213/- 229/- 239/- 248/- 253/- 256/- 259/- 259/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 418ms; events [close,click body]; focus opener
+  exit hold modal, Escape: frames 0/- 12/- 38/- 72/- 106/- 140/- 170/- 194/- 213/- 228/- 239/- 247/- 253/- 257/- 259/- 259/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 418ms; events [cancel,close,click body]; focus opener
+  exit hold modal, scrim: frames 0/- 11/- 38/- 70/- 106/- 140/- 169/- 193/- 213/- 228/- 239/- 247/- 253/- 256/- 259/- 259/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 417ms; events [cancel,click s,close,click body]; focus opener
+  layer hold modal: cover, at 72
+  reopen hold modal: open true, :modal true, inert false, class modal, box 744+256; frames 206/1.0 198/1.0 165/1.0 125/1.0 89/1.0 60/1.0 37/1.0 21/1.0 10/1.0 3/1.0 -1/1.0 -2/1.0 -3/1.0 -3/1.0 -3/1.0 -2/1.0 -1/1.0 -1/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus s
+  other hold modal: open true, :modal false, inert false, class standard, box 744+256; frames 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus s
+  removed hold modal: no box
+  reduced hold modal: frames ; no box at 0ms; events [close]; focus opener
+  exit hold+popover modal, close(): frames 0/1.0 12/0.9 38/0.8 72/0.7 106/0.7 140/0.6 170/0.5 193/0.4 213/0.3 228/0.3 240/0.2 247/0.1 253/0.0 257/0.0 259/0.0 259/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 417ms; events [close,click body]; focus opener
+  exit hold+popover modal, Escape: frames 0/1.0 12/0.9 38/0.8 73/0.7 107/0.7 141/0.6 169/0.5 194/0.4 213/0.3 228/0.2 239/0.2 247/0.1 253/0.0 256/0.0 259/0.0 259/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 417ms; events [cancel,close,click body]; focus opener
+  exit hold+popover modal, scrim: frames 0/1.0 11/0.9 38/0.8 70/0.8 106/0.7 140/0.6 168/0.5 193/0.4 212/0.3 228/0.3 239/0.2 247/0.1 253/0.0 256/0.0 259/0.0 259/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 417ms; events [cancel,click s,close,click body]; focus opener
+  layer hold+popover modal: sheet, at 72
+  reopen hold+popover modal: open true, :modal true, inert false, class modal, box 744+256; frames 207/0.4 198/0.4 165/0.5 125/0.6 90/0.7 59/0.8 37/0.9 20/1.0 10/1.0 3/1.0 -1/1.0 -2/1.0 -3/1.0 -3/1.0 -3/1.0 -2/1.0 -1/1.0 -1/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus s
+  other hold+popover modal: open true, :modal false, inert false, class standard, box 744+256; frames 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus s
+  removed hold+popover modal: no box
+  reduced hold+popover modal: frames ; no box at 0ms; events [close]; focus opener
+  change to show, field out of view: scroll 400 -> 400
+  change to show: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change to showModal: open true, :modal true, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change to show: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change, then close(): frames 256 245 220 185 149 117 87 64 43 29 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; no box at 417ms; events [close]; focus opener
+  change to showModal with focus on #page, then close(): focus page
+  initial: focus body, animations 0, width 256; later focus body; then close(): frames 256 244 218 184 150 116 86 63 43 28 16 9 3 0 0 0 0 0 0 0 0 0 0 0 0; no box at 416ms; events [close]; focus field
+  initial, then show() and close(): focus opener
+webkit 27.2
+  exit hold standard, close(): frames 247 222 190 157 125 90 66 48 31 19 11 5 1 0 0 0 0 0 0 0 0 0 0 0 0; no box at 405ms; events [close,click app]; focus opener
+  layer hold standard: cover, at 72
+  reopen hold standard: open true, :modal false, inert false, class standard, box 744+256; frames 68 81 111 144 175 202 223 238 247 253 257 258 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus opener
+  other hold standard: open true, :modal true, inert false, class modal, box 744+256; frames 0/0.0 0/0.1 0/0.2 0/0.2 0/0.3 0/0.4 0/0.5 0/0.6 0/0.6 0/0.7 0/0.8 0/0.9 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus body
+  removed hold standard: no box
+  reduced hold standard: frames ; no box at 0ms; events [close]; focus opener
+  exit hold modal, close(): frames 8/- 32/- 64/- 97/- 130/- 159/- 184/- 205/- 221/- 234/- 243/- 250/- 255/- 257/- 259/- 260/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 402ms; events [close,click body]; focus opener
+  exit hold modal, Escape: frames 8/- 32/- 64/- 97/- 130/- 159/- 184/- 206/- 222/- 235/- 244/- 250/- 255/- 257/- 259/- 260/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 406ms; events [cancel,close,click body]; focus opener
+  exit hold modal, scrim: frames 9/- 34/- 66/- 99/- 131/- 162/- 187/- 207/- 223/- 235/- 244/- 251/- 255/- 257/- 259/- 260/- 260/- 260/- 259/- 259/- 258/- 258/- 257/- 257/- 256/-; no box at 403ms; events [cancel,click s,close,click body]; focus opener
+  layer hold modal: cover, at 72
+  reopen hold modal: open true, :modal true, inert false, class modal, box 744+256; frames 201/0.0 178/0.1 151/0.2 118/0.3 86/0.3 58/0.4 38/0.5 23/0.6 12/0.7 5/0.8 1/0.8 -2/0.9 -3/1.0 -3/1.0 -3/1.0 -2/1.0 -2/1.0 -1/1.0 -1/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus body
+  other hold modal: open true, :modal false, inert false, class standard, box 744+256; frames 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus opener
+  removed hold modal: no box
+  reduced hold modal: frames ; no box at 0ms; events [close]; focus opener
+  exit hold+popover modal, close(): frames 8/0.9 32/0.8 64/0.8 97/0.7 130/0.6 159/0.5 184/0.5 205/0.4 221/0.3 234/0.2 243/0.1 250/0.1 255/0.0 257/0.0 259/0.0 260/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 403ms; events [close,click body]; focus opener
+  exit hold+popover modal, Escape: frames 9/1.0 36/0.9 66/0.8 99/0.8 131/0.7 161/0.6 186/0.5 206/0.4 222/0.4 235/0.3 244/0.2 251/0.1 255/0.0 257/0.0 259/0.0 260/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 403ms; events [cancel,close,click body]; focus opener
+  exit hold+popover modal, scrim: frames 8/1.0 34/0.9 64/0.8 97/0.8 130/0.7 159/0.6 184/0.5 205/0.4 221/0.4 235/0.3 244/0.2 250/0.1 255/0.0 257/0.0 259/0.0 260/0.0 260/0.0 260/0.0 259/0.0 259/0.0 258/0.0 258/0.0 257/0.0 257/0.0 256/0.0; no box at 403ms; events [cancel,click s,close,click body]; focus opener
+  layer hold+popover modal: sheet, at 72
+  reopen hold+popover modal: open true, :modal true, inert false, class modal, box 744+256; frames 200/0.8 180/0.9 151/0.9 118/0.9 84/0.9 58/0.9 38/0.9 23/0.9 12/0.9 5/1.0 1/1.0 -2/1.0 -3/1.0 -3/1.0 -3/1.0 -2/1.0 -2/1.0 -1/1.0 -1/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0 0/1.0; no box at -1ms; events []; focus body
+  other hold+popover modal: open true, :modal false, inert false, class standard, box 744+256; frames 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; no box at -1ms; events []; focus opener
+  removed hold+popover modal: no box
+  reduced hold+popover modal: frames ; no box at 0ms; events [close]; focus opener
+  change to show, field out of view: scroll 400 -> 0
+  change to show: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change to showModal: open true, :modal true, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change to show: open true, :modal false, events [], focus field, caret 2, scroll 120, animations [], box 744+256
+  change, then close(): frames 254 237 209 176 143 111 84 60 41 27 16 9 3 0 0 0 0 0 0 0 0 0 0 0 0 0; no box at 419ms; events [close]; focus opener
+  change to showModal with focus on #page, then close(): focus page
+  initial: focus body, animations 0, width 256; later focus body; then close(): frames 252 233 203 167 134 104 78 56 38 25 15 7 2 0 0 0 0 0 0 0 0 0 0 0 0; no box at 406ms; events [close]; focus field
+  initial, then show() and close(): focus opener

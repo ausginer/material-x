@@ -1,9 +1,9 @@
 [
   {
     "issue": 2,
-    "title": "Side sheets",
+    "title": "Date pickers",
     "summary": "A fixture entry in progress for a component without elements.",
-    "page": "components/side-sheets"
+    "page": "components/date-pickers"
   },
   {
     "issue": 1,
@@ -13,9 +13,9 @@
   },
   {
     "issue": 3,
-    "title": "Date pickers",
+    "title": "FAB menu",
     "summary": "A fixture entry with the Status Next.",
-    "page": "components/date-pickers"
+    "page": "components/fab-menu"
   },
   {
     "issue": 4,

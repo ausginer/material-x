@@ -1,0 +1,52 @@
+import { describe, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+const r = (n: number) => Math.round(n * 10) / 10;
+const host = (fab: Element) => fab.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const read = (fab: Element) => { const b = host(fab).getBoundingClientRect(); const i = fab.querySelector('[slot=icon]')!.getBoundingClientRect(); return [r(b.width), r(b.height), 'icon at ' + r(i.left - b.left)].join(' '); };
+describe('review', { tags: ['playwright'], timeout: 240000 }, () => {
+  it('zoom', async () => {
+    const make = async (z: string, on: string, attrs: string, style: string, tag: string) => {
+      const box = document.createElement('div');
+      box.style.width = '400px';
+      if (on === 'ancestor') box.style.zoom = z;
+      if (on === 'root') document.documentElement.style.zoom = z;
+      box.innerHTML = '<' + tag + ' ' + attrs + ' style="' + style + (on === 'fab' ? ';zoom:' + z : '') + '"><span slot="icon" style="display:block;width:1em;height:1em"></span>Compose</' + tag + '>';
+      document.body.append(box);
+      await nextFrame(); await nextFrame();
+      return box;
+    };
+    for (const on of ['ancestor', 'root', 'fab']) for (const tag of on === 'ancestor' ? ['mx-fab', 'mx-link-fab'] : ['mx-fab']) for (const size of ['regular', 'medium', 'large']) for (const form of ['', 'closed', 'open']) for (const style of on === 'ancestor' && size === 'large' && tag === 'mx-fab' ? ['', '--md-fab-container-width:120px', '--md-fab-container-width:50%', '--md-fab-container-width:6em'] : ['']) {
+      const o: Record<string, string> = {};
+      for (const z of ['1', '0.75', '1.5', '2']) {
+        const box = await make(z, on, 'size="' + size + '"' + (form ? ' extended="' + form + '"' : ''), style, tag);
+        o[z] = read(box.firstElementChild!);
+        box.remove(); document.documentElement.style.zoom = '';
+      }
+      console.log('PROBE ' + server.browser + ' | zoom on ' + on + ' ' + tag + ' ' + size + ' ' + (form || 'none') + ' [' + style + '] | ' + JSON.stringify(o));
+    }
+    // The motion under zoom, and a zoom that changes while the FAB is drawn.
+    for (const z of ['1', '2']) for (const [a, b] of [['closed', 'open'], ['open', 'closed'], ['', 'closed'], ['', 'open']] as const) {
+      const box = await make(z, 'ancestor', 'size="large"' + (a ? ' extended="' + a + '"' : ''), '', 'mx-fab');
+      const fab = box.firstElementChild!;
+      const before = read(fab); fab.setAttribute('extended', b); read(fab);
+      const all = fab.shadowRoot!.getAnimations(); for (const x of all) x.pause();
+      const at = [0, 20, 50, 100, 200].map((t) => { for (const x of all) x.currentTime = t; return t + 'ms ' + read(fab); });
+      for (const x of all) x.finish();
+      console.log('PROBE ' + server.browser + ' | motion zoom ' + z + ' ' + (a || 'none') + '>' + b + ' | ' + JSON.stringify({ before, at, end: read(fab) }));
+      box.remove();
+    }
+    for (const form of ['', 'closed', 'open']) {
+      const box = await make('1', 'ancestor', 'size="large"' + (form ? ' extended="' + form + '"' : ''), '', 'mx-fab');
+      const fab = box.firstElementChild!; const before = read(fab); box.style.zoom = '2'; const now = read(fab);
+      const running = fab.shadowRoot!.getAnimations().map((x) => (x as CSSTransition).transitionProperty);
+      for (const x of fab.shadowRoot!.getAnimations()) x.finish();
+      console.log('PROBE ' + server.browser + ' | zoom changes 1>2 ' + (form || 'none') + ' | ' + JSON.stringify({ before, now, running, end: read(fab) }));
+      box.remove();
+    }
+  });
+});
