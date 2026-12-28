@@ -1,0 +1,131 @@
+Each mutation of the source, the engine, the file, and the rows that fail.
+
+== M1 all three components as on main (chromium): 1 rows fail ==
+tests/registered-lengths.node.test.ts:19 > repo:RD-265 property 1: the registered syntaxes > should register no custom property as a length
+
+== M1 all three components as on main (firefox): 60 rows fail ==
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, xsmall under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xsmall under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xsmall under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, small under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, small under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, small under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, medium under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, medium under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, medium under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, large under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, large under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, large under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button, xlarge under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xlarge under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button, xlarge under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-switch-button under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch-button under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch-button under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-icon-button under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-icon-button in mx-docked-toolbar under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button in mx-docked-toolbar under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-icon-button in mx-docked-toolbar under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-split-button under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-split-button under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-split-button under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-button-group under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button-group under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-button-group under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-list-button-item with a public shape under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item with a public shape under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-button-item with a public shape under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:160 > repo:RD-265 property 1: mx-switch, selected under a CSS zoom > should be drawn at rest as at zoom 1
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, selected under a CSS zoom > should be drawn as at zoom 1, at 50 ms of a press
+tests/zoom.browser.test.ts:165 > repo:RD-265 property 1: mx-switch, selected under a CSS zoom > should be drawn as at zoom 1, at 139 ms of a press
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-split-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-split-button under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-connected-button-group under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-button-item under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-list-link-item with actions under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom, as it changes > should be drawn as at zoom 1, at 50 ms of a change of its selection or opening
+tests/zoom.browser.test.ts:181 > repo:RD-265 property 1: mx-switch, not selected under a CSS zoom, as it changes > should be drawn as at zoom 1, at 139 ms of a change of its selection or opening
+
+== M2 border-radius always has the corner duration (chromium): 16 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+tests/list/list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+tests/list/list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+tests/list/list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+tests/list/list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+tests/list/list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+tests/list/list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+tests/list/list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+tests/list/list-item-press.spec.browser.test.ts:147 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:147 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+tests/list/list-item-press.spec.browser.test.ts:298 > mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+tests/list/list-item-press.spec.browser.test.ts:298 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+tests/list/list-item-press.spec.browser.test.ts:298 > mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+tests/list/list-item-press.spec.browser.test.ts:298 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape
+
+== M3 the numbers always have the corner duration (webkit): 8 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+
+== M4 the public shape only through the numbers (chromium): 16 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:208 > mx-list-button-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:208 > mx-list-button-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:208 > mx-list-link-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:208 > mx-list-link-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 12px to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item with actions > repo:RD-167 property 2: a change of the public shape > should move from 50% to 12px through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item > repo:RD-167 property 2: a change of the public shape > should move from calc(10% + 4px) to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-button-item with actions > repo:RD-167 property 2: a change of the public shape > should move from calc(10% + 4px) to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item > repo:RD-167 property 2: a change of the public shape > should move from calc(10% + 4px) to 50% through their calc()
+tests/list/list-item-press.spec.browser.test.ts:265 > mx-list-link-item with actions > repo:RD-167 property 2: a change of the public shape > should move from calc(10% + 4px) to 50% through their calc()
+
+== M5 the public shape not in the numbers (chromium): 4 rows fail ==
+tests/list/list-item-press.spec.browser.test.ts:285 > mx-list-button-item > repo:RD-167 property 2: a change of the public shape > should move from a length to the corner of the state when the page removes the shape
+tests/list/list-item-press.spec.browser.test.ts:285 > mx-list-button-item with actions > repo:RD-167 property 2: a change of the public shape > should move from a length to the corner of the state when the page removes the shape
+tests/list/list-item-press.spec.browser.test.ts:285 > mx-list-link-item > repo:RD-167 property 2: a change of the public shape > should move from a length to the corner of the state when the page removes the shape
+tests/list/list-item-press.spec.browser.test.ts:285 > mx-list-link-item with actions > repo:RD-167 property 2: a change of the public shape > should move from a length to the corner of the state when the page removes the shape
+
+== M6 the icon button's margin without 1px (chromium): 11 rows fail ==
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > ltr > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > rtl > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > ltr > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > rtl > should keep its minimum spacing between targets when its items overflow it
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > ltr > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > rtl > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, ltr > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, rtl > should be as wide as its content and as tall as the set's horizontal height
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, ltr > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, rtl > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+tests/toolbar/floating-toolbar.spec.browser.test.ts:257 > mx-floating-toolbar spaces between targets > horizontal > should give each box under the target half the difference on each side, and the wide one none

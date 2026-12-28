@@ -234,8 +234,68 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
     });
   });
 
+  describe('repo:RD-167 property 2: a change of the public shape', () => {
+    /** Changes the public shape, and stops its transitions at `ms`. */
+    async function changeShapeAt(
+      item: HTMLElement,
+      from: string,
+      to: string | null,
+      ms: number,
+    ): Promise<string> {
+      item.style.setProperty('--md-list-item-container-shape', from);
+      await nextFrame();
+      finishTransitions(item);
+      const style = getComputedStyle(containerOf(item));
+      expect(style.borderTopLeftRadius).toBe(from);
+      item.style.setProperty('--md-list-item-container-shape', to);
+      await nextFrame();
+
+      for (const animation of containerOf(item).getAnimations()) {
+        animation.pause();
+        animation.currentTime = ms;
+      }
+
+      return style.borderTopLeftRadius;
+    }
+
+    it.each([
+      ['12px', '50%'],
+      ['50%', '12px'],
+      ['calc(10% + 4px)', '50%'],
+    ])('should move from %s to %s through their calc()', async (from, to) => {
+      const item = await mountItem(tag, { actions });
+      const start = await changeShapeAt(item, from, to, 0);
+      const middle = await changeShapeAt(item, from, to, 50);
+      /** The percentage and the pixels of a radius. */
+      const parts = (radius: string) => [
+        Number(/([\d.]+)%/u.exec(radius)?.[1] ?? 0),
+        Number(/([\d.]+)px/u.exec(radius)?.[1] ?? 0),
+      ];
+      const [first, last, current] = [from, to, middle].map(parts);
+      const progress = first!.map(
+        (value, index) => (current![index]! - value) / (last![index]! - value),
+      );
+
+      expect(parts(start)).toEqual(first);
+      expect(progress[0]).toBeGreaterThan(0.05);
+      expect(progress[0]).toBeLessThan(0.95);
+      expect(progress[1]).toBeCloseTo(progress[0]!, 2);
+    });
+
+    it('should move from a length to the corner of the state when the page removes the shape', async () => {
+      const item = await mountItem(tag, { actions });
+      const [rest] = mixedValuesOf(containerOf(item));
+      const start = pixels(await changeShapeAt(item, '30px', null, 0));
+      const middle = pixels(await changeShapeAt(item, '30px', null, 50));
+
+      expect(start).toBeCloseTo(30, 1);
+      expect(middle).toBeLessThan(29);
+      expect(middle).toBeGreaterThan(rest + 1);
+    });
+  });
+
   describe('repo:RD-164 property 5: the transitions', () => {
-    it('should transition the corner at rest and pressed on the fast spatial row, and not the corner', async () => {
+    it('should transition the corner at rest and pressed on the fast spatial row, and the corner itself in no time without a public shape', async () => {
       const item = await mountItem(tag, { actions });
       const style = getComputedStyle(containerOf(item));
       const durations = style.transitionDuration.split(', ');
@@ -258,6 +318,7 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
       expect(transitions).toEqual([
         ['--_rest-container-shape', duration, easing],
         ['--_pressed-container-shape', duration, easing],
+        ['border-radius', '0s', easing],
       ]);
     });
   });

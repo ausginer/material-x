@@ -146,8 +146,8 @@ export function mixedValuesOf(
   const style = getComputedStyle(element);
 
   return [
-    pixels(style.getPropertyValue('--_rest-container-shape')),
-    pixels(style.getPropertyValue('--_pressed-container-shape')),
+    Number(style.getPropertyValue('--_rest-container-shape')),
+    Number(style.getPropertyValue('--_pressed-container-shape')),
   ];
 }
 

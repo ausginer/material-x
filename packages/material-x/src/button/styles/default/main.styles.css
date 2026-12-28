@@ -90,37 +90,55 @@
    * value pressed, by the press (`repo:RD-156` property 4). The typed values
    * at rest and pressed are declared here, so that a change of either, by a
    * selection, a hover or a change of size, is a transition on this element.
-   * `border-radius` and `padding-inline` have none.
+   * `border-radius` and `padding-inline` have none. Each typed value is a
+   * length divided by `1px`, and what it draws is multiplied by `1px`
+   * (`repo:RD-265`).
    *
    * A corner is the outer corner, or the inner one where a connected group or
    * a split button sets its `--_inner-<corner>` to 1. The outer corner is the
    * button's shape unless the group gives its own.
    */
-  --_rest-outer-corner: var(--_outer-corner, var(--_container-shape));
-  --_pressed-outer-corner: var(
-    --_outer-corner-pressed,
-    var(--_container-shape-pressed, var(--_container-shape))
+  --_rest-outer-corner: calc(
+    var(--_outer-corner, var(--_container-shape)) / 1px
   );
-  --_rest-inner-corner: var(
-    --_inner-corner,
-    var(--_outer-corner, var(--_container-shape))
+  --_pressed-outer-corner: calc(
+    var(
+        --_outer-corner-pressed,
+        var(--_container-shape-pressed, var(--_container-shape))
+      ) /
+      1px
   );
-  --_pressed-inner-corner: var(
-    --_inner-corner-pressed,
-    var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+  --_rest-inner-corner: calc(
+    var(--_inner-corner, var(--_outer-corner, var(--_container-shape))) / 1px
   );
-  --_rest-leading-space: var(--md-button-leading-space, var(--_leading-space));
-  --_rest-trailing-space: var(
-    --md-button-trailing-space,
-    var(--_trailing-space)
+  --_pressed-inner-corner: calc(
+    var(
+        --_inner-corner-pressed,
+        var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+      ) /
+      1px
+  );
+  --_rest-leading-space: calc(
+    var(--md-button-leading-space, var(--_leading-space)) / 1px
+  );
+  --_rest-trailing-space: calc(
+    var(--md-button-trailing-space, var(--_trailing-space)) / 1px
   );
   --_outer: calc(
-    var(--_rest-outer-corner) +
-      (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) * var(--_press)
+    (
+        var(--_rest-outer-corner) +
+          (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) *
+          var(--_press)
+      ) *
+      1px
   );
   --_inner: calc(
-    var(--_rest-inner-corner) +
-      (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) * var(--_press)
+    (
+        var(--_rest-inner-corner) +
+          (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) *
+          var(--_press)
+      ) *
+      1px
   );
   border-radius: calc(
       var(--_outer) + (var(--_inner) - var(--_outer)) *
@@ -146,14 +164,14 @@
    * multiplier is 0.
    */
   padding-inline: calc(
-      var(--_rest-leading-space) *
+      var(--_rest-leading-space) * 1px *
         (
           1 + var(--_width-multiplier, 0) *
             (var(--_press) * var(--_has-before, 0) - var(--_squeeze-before))
         )
     )
     calc(
-      var(--_rest-trailing-space) *
+      var(--_rest-trailing-space) * 1px *
         (
           1 + var(--_width-multiplier, 0) *
             (var(--_press) * var(--_has-after, 0) - var(--_squeeze-after))
