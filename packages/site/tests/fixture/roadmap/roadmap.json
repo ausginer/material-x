@@ -13,9 +13,9 @@
   },
   {
     "issue": 3,
-    "title": "FAB menu",
+    "title": "Date pickers",
     "summary": "A fixture entry with the Status Next.",
-    "page": "components/fab-menu"
+    "page": "components/date-pickers"
   },
   {
     "issue": 4,
