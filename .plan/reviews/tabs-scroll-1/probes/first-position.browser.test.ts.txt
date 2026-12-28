@@ -1,0 +1,118 @@
+
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, select } from './tabs.fixtures.ts';
+
+const L = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+const drawn = async () => { await nextFrame(); await resizeObserved(); };
+const out = (name: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(v));
+const smooth = () => { const s = document.createElement('style'); s.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(s); };
+const add = (kind: any, tabs: HTMLElement) => { const t = createTab(kind, 'Added'); t.toggleAttribute('selected', true); tabs.append(t); return t; };
+
+describe.each(['tabs', 'link-tabs'] as const)('probe %s', (kind) => {
+  const bar = (o: object = {}) => createTabs({ kind, labels: L, layout: 'scrollable', width: 400, ...o } as any);
+  for (const order of ['deselect-first', 'append-first'] as const) {
+    it('a hidden ' + order, async () => {
+      const parent = document.createElement('div'); parent.hidden = true; document.body.append(parent);
+      const { tabs, items } = await bar({ parent, selected: 0 });
+      await nextFrame(); await nextFrame();
+      let t: HTMLElement;
+      if (order === 'deselect-first') { items[0]!.toggleAttribute('selected', false); t = add(kind, tabs); }
+      else { t = add(kind, tabs); items[0]!.toggleAttribute('selected', false); }
+      await nextFrame();
+      parent.hidden = false;
+      await drawn();
+      out(kind + ' a hidden bar, former deselected, selected tab appended, then shown; ' + order, { cut: cutOf(tabs, t), at: barOf(tabs).scrollLeft });
+    });
+    it('k layout ' + order, async () => {
+      const { tabs, items } = await bar({ layout: undefined, selected: 0 });
+      await nextFrame(); await nextFrame();
+      let t: HTMLElement;
+      if (order === 'deselect-first') { items[0]!.toggleAttribute('selected', false); t = add(kind, tabs); }
+      else { t = add(kind, tabs); items[0]!.toggleAttribute('selected', false); }
+      await nextFrame(); await nextFrame();
+      tabs.setAttribute('layout', 'scrollable');
+      await drawn();
+      out(kind + ' k fixed bar, former deselected, selected tab appended, then scrollable; ' + order, { cut: cutOf(tabs, t), at: barOf(tabs).scrollLeft });
+    });
+  }
+  it('m late', async () => {
+    const { tabs, items } = await bar({ layout: undefined, selected: 0 });
+    await nextFrame(); await nextFrame();
+    items[0]!.toggleAttribute('selected', false); const t = add(kind, tabs);
+    await nextFrame();
+    tabs.setAttribute('layout', 'scrollable');
+    for (let i = 0; i < 30; i++) await drawn();
+    const before = barOf(tabs).scrollLeft;
+    items[0]!.remove();
+    await drawn(); await drawn();
+    out(kind + ' m as k, 30 frames later the page removes the unselected first tab', { before, after: barOf(tabs).scrollLeft, cut: cutOf(tabs, t) });
+  });
+  it('n late, bar with nothing pending', async () => {
+    const { tabs, items } = await bar({ selected: 0 });
+    await drawn(); await drawn();
+    items[0]!.toggleAttribute('selected', false); add(kind, tabs);
+    for (let i = 0; i < 5; i++) await drawn();
+    const before = barOf(tabs).scrollLeft;
+    items[0]!.remove();
+    await drawn(); await drawn();
+    out(kind + ' n control: as c, then the page removes the first tab', { before, after: barOf(tabs).scrollLeft });
+  });
+  it('a-control removal', async () => {
+    const { tabs, items } = await bar({ layout: undefined, selected: 0 });
+    await nextFrame();
+    items[0]!.remove(); const t = add(kind, tabs);
+    await nextFrame();
+    tabs.setAttribute('layout', 'scrollable');
+    await drawn();
+    out(kind + ' control: former REMOVED, selected appended, then scrollable', { cut: cutOf(tabs, t), at: barOf(tabs).scrollLeft });
+  });
+  it('b first-frame', async () => {
+    let drawnFrames = 0;
+    const { tabs, items } = await bar({ selected: 0 });
+    const o = new ResizeObserver(() => { drawnFrames += 1; }); o.observe(barOf(tabs));
+    items[0]!.toggleAttribute('selected', false); const t = add(kind, tabs);
+    const before = drawnFrames;
+    await resizeObserved();
+    out(kind + ' b state of the existing append row (before the first draw)', { before, cut: cutOf(tabs, t), at: barOf(tabs).scrollLeft });
+  });
+  it('c started', async () => {
+    const { tabs, items } = await bar({ selected: 0 });
+    await drawn(); await drawn();
+    items[0]!.toggleAttribute('selected', false); const t = add(kind, tabs);
+    await drawn(); await drawn();
+    out(kind + ' c after the first frame, selected appended (must stay 0)', { cut: cutOf(tabs, t), at: barOf(tabs).scrollLeft });
+  });
+  for (const when of ['after-draw', 'same-task'] as const) {
+    it('e smooth ' + when, async () => {
+      smooth();
+      const { tabs, items } = await bar({ selected: undefined });
+      if (when === 'after-draw') { await drawn(); await drawn(); await nextFrame(); }
+      items[19]!.toggleAttribute('selected', true);
+      const first = when === 'after-draw' ? (await drawn(), cutOf(tabs, items[19]!)) : (await resizeObserved(), cutOf(tabs, items[19]!));
+      const next = []; for (let i = 0; i < 4; i++) { await drawn(); next.push(cutOf(tabs, items[19]!)); }
+      await new Promise((r) => setTimeout(r, 1500));
+      out(kind + ' e smooth, first selection ' + when, { first, next, end: cutOf(tabs, items[19]!) });
+    });
+  }
+  for (const dir of ['ltr', 'rtl'] as const) {
+    it('g visitor ' + dir, async () => {
+      const { tabs } = await bar({ selected: undefined, dir });
+      await drawn(); await drawn();
+      barOf(tabs).scrollLeft = dir === 'ltr' ? 100 : -100;
+      await drawn();
+      const t = add(kind, tabs);
+      await drawn(); const first = barOf(tabs).scrollLeft; await drawn(); await drawn();
+      out(kind + ' g scrolled before it had a selected tab, then appended ' + dir, { first, later: barOf(tabs).scrollLeft, cut: cutOf(tabs, t) });
+    });
+    it('i wide ' + dir, async () => {
+      const { tabs, items } = await createTabs({ kind, labels: ['First', 'A long label '.repeat(8), 'Last'], layout: 'scrollable', width: 400, selected: 0, dir } as any);
+      await drawn(); await drawn();
+      select(items, items[1]!);
+      await drawn();
+      out(kind + ' i a later selection of a wide tab ' + dir, { cut: cutOf(tabs, items[1]!) });
+    });
+  }
+  it('done', () => { expect(1).toBe(1); });
+});

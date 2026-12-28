@@ -1,0 +1,13 @@
+##### node spring-fill.mjs chromium, on the source of 98550de0a
+== chromium 158.0.8127.18, headless
+without the fill, at rest: of 30 changes, 0 show 0 for a frame before the motion, and 0 have a current time below 0
+  [value, current times] in each frame: [[1,0,0],[0.85,33.3,33.3],[0.58,66.7,66.7],[0.45,83.3,83.3],[0.24,116.7,116.7],[0.24,116.7,116.7],[0.11,150,150],[0.03,183.3,183.3],[0.03,183.3,183.3],[0,216.6,216.6]]
+without the fill, wheel: of 30 changes, 4 show 0 for a frame before the motion, and 16 have a current time below 0
+  [value, current times] in each frame: [[1,0,0],[0.72,50.1,50.1],[0.58,66.7,66.7],[0.45,83.4,83.4],[0.24,116.7,116.7],[0.11,150.1,150.1],[0.03,183.4,183.4],[0.03,183.4,183.4],[0.01,200.1,200.1],[0,216.7,216.7]]
+  [value, current times] in each frame: [[1,0,0],[0,-0.2,-0.2],[0.85,33.1,33.1],[0.46,83.1,83.1],[0.34,99.8,99.8],[0.17,133.1,133.1],[0.17,133.1,133.1],[0.07,166.4,166.4],[0.03,183,183],[0.01,199.8,199.8]]
+  [value, current times] in each frame: [[1,0,0],[0,-2.4,-2.4],[0.74,47.6,47.6],[0.47,81,81],[0.26,114.3,114.3],[0.12,147.6,147.6],[0.04,181,181],[0.01,197.6,197.6],[0.01,197.6,197.6],[-0.01,230.9,230.9]]
+  [value, current times] in each frame: [[0,-0.1,-0.1],[0.72,49.9,49.9],[0.34,99.9,99.9],[0.17,133.2,133.2],[0.11,149.9,149.9],[0.07,166.5,166.5],[0.03,183.2,183.2],[0,216.5,216.5],[0,216.5,216.5],[-0.01,233.2,233.2]]
+with the fill, at rest: of 30 changes, 0 show 0 for a frame before the motion, and 0 have a current time below 0
+  [value, current times] in each frame: [[0.96,16.7,16.7],[0.96,16.7,16.7],[0.85,33.2,33.2],[0.72,49.9,49.9],[0.58,66.6,66.6],[0.45,83.3,83.3],[0.34,100,100],[0.25,116.6,116.6],[0.17,133.3,133.3],[0.11,150,150]]
+with the fill, wheel: of 30 changes, 0 show 0 for a frame before the motion, and 17 have a current time below 0
+  [value, current times] in each frame: [[1,0,0],[1,-6.9,-6.9],[0.9,26.4,26.4],[0.2,126.4,126.4],[0.02,193.1,193.1],[0,209.8,209.8],[0,209.8,209.8],[-0.01,226.4,226.4],[-0.01,259.7,259.7],[-0.01,309.7,309.7]]

@@ -1,0 +1,44 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { arranged, boxOf, createCarousel, shownOf } from './carousel.fixtures.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const key = (item: HTMLElement, name: string) => boxOf(item).dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, composed: true }));
+function burner(busy: number) { let on = busy > 0; const burn = () => { if (!on) return; const end = performance.now() + busy; while (performance.now() < end); setTimeout(burn, 4); }; if (on) burn(); return () => { on = false; }; }
+it('stuck', async () => {
+  const lines: string[] = [];
+  type Kind = 'carousel, Home by the driver' | 'carousel, Home by script' | 'carousel, ArrowRight then ArrowLeft by script' | 'plain scroller' | 'plain scroller, mandatory snap';
+  const one = async (kind: Kind, busy: number, gap: number) => {
+    const plain = kind.startsWith('plain'); let el: HTMLElement; let act1: () => void; let act2: () => Promise<void> | void; let shown = () => '';
+    if (plain) {
+      el = document.createElement('div'); el.style.cssText = 'display:flex;gap:8px;inline-size:412px;block-size:200px;overflow:auto;' + (kind.includes('snap') ? 'scroll-snap-type:inline mandatory;' : '');
+      for (let i = 0; i < 10; i++) { const c = document.createElement('div'); c.style.cssText = 'flex:0 0 186px;scroll-snap-align:start;background:#ccc'; el.append(c); }
+      document.body.append(el); await arranged();
+      act1 = () => { requestAnimationFrame(() => el.scrollTo({ left: 194, behavior: 'smooth' })); }; act2 = () => { el.scrollTo({ left: 0, behavior: 'smooth' }); };
+    } else {
+      const f = await createCarousel(); el = f.carousel; const items = f.items; shown = () => JSON.stringify(shownOf(el).map((b) => b.map(Math.round)));
+      if (kind.includes('ArrowRight')) { items[0]!.focus(); await wait(60); act1 = () => { key(items[0]!, 'ArrowRight'); }; act2 = () => { key(items[1]!, 'ArrowLeft'); }; }
+      else { act1 = () => { items[1]!.focus(); }; act2 = kind.includes('driver') ? async () => { await userEvent.keyboard('{Home}'); } : () => { key(items[1]!, 'Home'); }; }
+    }
+    const stop = burner(busy); if (busy) await wait(busy);
+    act1(); if (gap >= 0) await wait(gap); const from = el.scrollLeft; await act2(); await wait(500); stop(); await wait(900);
+    const at = el.scrollLeft; let note = '';
+    if (Math.abs(at) > 0.5) { await wait(5000); note = 'from ' + from.toFixed(1) + ' at ' + at.toFixed(1) + ', 5s later ' + el.scrollLeft.toFixed(1) + ' ' + shown(); }
+    el.remove(); return note;
+  };
+  for (const [kind, busy, gaps] of [
+    ['carousel, Home by the driver', 80, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+    ['carousel, Home by script', 80, [0, 20, 60, 90, 100, 120, 150, 170, 190, 220]],
+    ['carousel, Home by script', 0, [0, 8, 14, 17, 20, 25, 30, 35, 40, 50]],
+    ['carousel, ArrowRight then ArrowLeft by script', 80, [0, 20, 60, 90, 100, 120, 150, 170]],
+    ['carousel, ArrowRight then ArrowLeft by script', 0, [0, 8, 14, 17, 20, 25, 30, 40]],
+    ['plain scroller', 80, [0, 20, 60, 90, 100, 120, 150, 170, 190, 220]],
+    ['plain scroller', 0, [0, 8, 14, 17, 20, 25, 30, 35, 40, 50]],
+    ['plain scroller, mandatory snap', 80, [0, 20, 60, 90, 100, 120, 150, 170, 190, 220]],
+  ] as const) {
+    let n = 0; const odd: string[] = [];
+    for (const gap of gaps) { n++; const note = await one(kind, busy, gap); if (note) odd.push('gap ' + gap + 'ms ' + note); }
+    lines.push(kind + ', busy ' + busy + 'ms: ' + odd.length + ' of ' + n + ' off the start' + odd.map((o) => '\n    ' + o).join(''));
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 500_000);

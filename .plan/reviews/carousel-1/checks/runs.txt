@@ -1,0 +1,28 @@
+The affected files at 2e3ce025a, unmutated, one engine at a time, 2026-12-27 and 28, at a load of 30 to 60.
+material-x: 29 files, without carousel.visual.browser.test.ts, which has no references yet. The site: the rows of
+components, home, roadmap and snapshot*, and in Chromium tests/snapshot.node.test.ts.
+
+                     passed  failed  skipped
+material-x Chromium    1771       0        0
+material-x Firefox     1563       0      208
+material-x WebKit      1559       1      211
+site Chromium           557       0        0
+site Firefox            517       2        4
+site WebKit             507       4       12
+
+The seven failures
+material-x WebKit  parent-child-sequences, "the carousel and its items": 89.7 s, and 89.5 s alone, against its
+                   limit of 60 s. With a limit of 600 s it passes in 73.7 s, at a load of 31 to 35.
+                   The row "tabs and their panels" took 56.4 s here and 13.1 s in the merge queue's run 52000240337.
+site Firefox       CC4 on the Buttons page: the bare address and #playground-title, each arriving in parts, with
+                   the script refused: "expected false to be true".
+                   A rerun of CC4 alone, beside the mutations: 28 of 62 failed, with other rows than the first time.
+                   A rerun with a limit of 180 s: 62 of 62 pass.
+site WebKit        PL-1 on the home page, four rows: "Test timed out in 30000ms".
+                   A rerun of PL-1 with a limit of 180 s: 33 of 33 pass.
+
+verify, run 52022589888, at 2e3ce025a
+chromium           12 failed, 17005 passed, 39 skipped. The 12 are the rows of carousel.visual.browser.test.ts, each
+                   with "No existing reference screenshot found".
+site-chromium, static, windows, docs, measurements: passed. verify: failed, for the chromium job.
+Firefox and WebKit: skipped in a pull request.

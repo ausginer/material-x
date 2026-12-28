@@ -1,0 +1,116 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { settleAnimations } from '../browser.ts';
+import { arranged, boxOf, createItem, finishMotion, scrollRested } from './carousel.fixtures.ts';
+
+type Mode = 'open' | 'closed';
+type Tree = { top: HTMLElement; carousel: HTMLElement; slots: HTMLSlotElement[]; hosts: HTMLElement[] };
+const STYLE = 'inline-size: 412px; block-size: 200px';
+const attrs = (layout: string, dir: string) => 'aria-label="L" layout="' + layout + '" dir="' + dir + '" style="' + STYLE + '"';
+const LAYOUTS = ['multi-browse', 'hero', 'center-aligned-hero', 'uncontained', 'full-screen'];
+
+function direct(layout: string, dir: string): Tree {
+  const top = document.createElement('div');
+  top.innerHTML = '<mx-carousel ' + attrs(layout, dir) + '></mx-carousel>';
+  document.body.append(top);
+  return { top, carousel: top.firstElementChild as HTMLElement, slots: [], hosts: [] };
+}
+/** Slots a, (default), z in the carousel, by one or two wrappers. */
+function wrapped(layout: string, dir: string, mode: Mode, deep: boolean): Tree {
+  const top = document.createElement('div');
+  const inner = document.createElement('div');
+  const root = inner.attachShadow({ mode });
+  root.innerHTML = '<mx-carousel ' + attrs(layout, dir) + '><slot name="a"></slot><slot></slot><slot name="z"></slot></mx-carousel>';
+  const carousel = root.firstElementChild as HTMLElement;
+  let slots = [...root.querySelectorAll('slot')];
+  if (deep) {
+    const outer = top.attachShadow({ mode });
+    inner.innerHTML = '<slot name="a" slot="a"></slot><slot></slot><slot name="z" slot="z"></slot>';
+    outer.append(inner);
+    slots = [...slots, ...inner.querySelectorAll('slot')];
+    document.body.append(top);
+    return { top, carousel, slots, hosts: [top] };
+  }
+  document.body.append(inner);
+  return { top: inner, carousel, slots, hosts: [inner] };
+}
+const n = (v: number) => Math.round(v * 2) / 2;
+const LATE: string[] = [];
+const labelOf = (i: Element | null | undefined) => i?.textContent?.trim() ?? '-';
+async function rest(c: HTMLElement) { await arranged(); await finishMotion(c); await settleAnimations(c); await arranged(); }
+
+async function state(c: HTMLElement, items: HTMLElement[]) {
+  const out: unknown[] = [];
+  const max = c.scrollWidth - c.clientWidth; const maxY = c.scrollHeight - c.clientHeight;
+  out.push('tab ' + c.getAttribute('tabindex'), 'max ' + n(max) + ' ' + n(maxY));
+  const rtl = getComputedStyle(c).direction === 'rtl';
+  const snap = c.style.scrollSnapType; c.style.scrollSnapType = 'none';
+  for (const at of [0, 0.35, 1]) {
+    c.scrollTo({ left: (rtl ? -1 : 1) * Math.round(max * at), top: Math.round(maxY * at), behavior: 'instant' });
+    await arranged();
+    if (!at && (Math.abs(c.scrollLeft) > 1 || c.scrollTop > 1)) { const was = n(c.scrollLeft) + ',' + n(c.scrollTop); await scrollRested(c); LATE.push('scrollTo 0 at once, two frames later at ' + was + ', at rest ' + n(c.scrollLeft) + ',' + n(c.scrollTop)); c.scrollTo({ left: 0, top: 0, behavior: 'instant' }); await arranged(); }
+    const o = c.getBoundingClientRect();
+    for (const i of items) {
+      if (!i.checkVisibility()) continue;
+      const b = boxOf(i).getBoundingClientRect(); const h = i.getBoundingClientRect();
+      out.push(labelOf(i) + ' ' + [b.left - o.left, b.top - o.top, b.width, h.left - o.left, h.width].map(n).join(' '));
+    }
+  }
+  // Which item is the stop depends on where focus was. That there is one doesn't.
+  const enabled = items.filter((i) => i.checkVisibility() && !i.hasAttribute('disabled'));
+  out.push('stops ' + enabled.filter((i) => boxOf(i).getAttribute('tabindex') !== '-1').length + ' of ' + (enabled.length > 0));
+  c.style.scrollSnapType = snap;
+  c.scrollTo({ left: 0, top: 0, behavior: 'instant' }); await arranged();
+  return out;
+}
+async function keys(c: HTMLElement, items: HTMLElement[]) {
+  const out: string[] = [];
+  const first = items.find((i) => i.checkVisibility() && !i.hasAttribute('disabled'));
+  if (!first) return ['none'];
+  first.focus(); await scrollRested(c);
+  const v = c.getAttribute('layout') === 'full-screen'; const rtl = getComputedStyle(c).direction === 'rtl';
+  const next = v ? '{ArrowDown}' : rtl ? '{ArrowLeft}' : '{ArrowRight}';
+  for (const k of [next, next, '{End}', '{Home}']) { await userEvent.keyboard(k); await scrollRested(c); out.push(k + labelOf(document.activeElement) + '@' + n(c.scrollLeft) + ',' + n(c.scrollTop) + ' stop ' + items.filter((i) => boxOf(i).getAttribute('tabindex') !== '-1' && i.checkVisibility() && !i.hasAttribute('disabled')).map(labelOf).join('')); }
+  (document.activeElement as HTMLElement).blur();
+  return out;
+}
+const mk = (name: string, slot = '') => { const i = createItem('mx-carousel-button-item', name); if (slot) i.slot = slot; return i; };
+let seed = 7; const rnd = (k: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * k); };
+
+type Made = { c: HTMLElement; items: HTMLElement[]; top: HTMLElement };
+const PLAIN = 'inline-size: 412px; block-size: 200px; box-sizing: border-box; overflow: auto; display: flex; gap: 8px; padding: 8px 16px';
+const box = (s: string) => { const b = document.createElement('div'); b.style.cssText = 'flex: none; inline-size: 184px; background: silver'; b.textContent = s; return b; };
+const NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
+async function make(kind: string, layout: string, dir: string): Promise<Made> {
+  if (kind.startsWith('plain')) {
+    const top = document.createElement('div'); const items = NAMES.map(box); let c: HTMLElement;
+    if (kind === 'plain') { top.innerHTML = '<div dir="' + dir + '" style="' + PLAIN + '"></div>'; c = top.firstElementChild as HTMLElement; c.append(...items); }
+    else { const r = top.attachShadow({ mode: 'open' }); r.innerHTML = '<div dir="' + dir + '" style="' + PLAIN + '"><slot></slot></div>'; c = r.firstElementChild as HTMLElement; top.append(...items); }
+    document.body.append(top); await arranged(); return { c, items, top };
+  }
+  const t = kind === 'direct' ? direct(layout, dir) : wrapped(layout, dir, 'open', false); const items = NAMES.map((s) => mk(s)); (t.hosts[0] ?? t.carousel).append(...items); await rest(t.carousel);
+  return { c: t.carousel, items, top: t.top };
+}
+it('stuck', { tags: ['playwright'], timeout: 400_000 }, async () => {
+  const lines: string[] = [];
+  const run = async (what: string, kind: string, layout: string, dir: string, from: number, act: (m: Made) => void | Promise<void>, back: (c: HTMLElement) => void = (c) => c.scrollTo({ left: 0, top: 0, behavior: 'instant' })) => {
+    const m = await make(kind, layout, dir); m.c.scrollTo({ left: from, top: 0, behavior: 'instant' }); await arranged(); const a = n(m.c.scrollLeft);
+    await act(m); await arranged(); await arranged(); if (!kind.startsWith('plain')) await rest(m.c); const b = n(m.c.scrollLeft); const max = n(m.c.scrollWidth - m.c.clientWidth);
+    back(m.c); const d = n(m.c.scrollLeft); await arranged(); const e = n(m.c.scrollLeft); await scrollRested(m.c); const f = n(m.c.scrollLeft); m.c.scrollTo({ left: from / 2, behavior: 'instant' }); await arranged(); const h = n(m.c.scrollLeft);
+    lines.push((Math.abs(f) > 1 ? 'STUCK ' : 'ok    ') + what + ': at ' + a + ', after the change ' + b + ' (max ' + max + '), scrolled to 0: at once ' + d + ', drawn ' + e + ', at rest ' + f + ', then to ' + from / 2 + ': ' + h); m.top.remove();
+  };
+  const removeD = (m: Made) => { m.items[3]!.remove(); };
+  for (const kind of ['plain', 'plain wrapped', 'direct', 'wrapped']) for (const dir of ['ltr', 'rtl']) await run(kind + ' ' + dir + ', D removed', kind, 'uncontained', dir, dir === 'rtl' ? -268 : 268, removeD);
+  for (const layout of ['multi-browse', 'full-screen']) await run('wrapped rtl ' + layout + ', D removed', 'wrapped', layout, 'rtl', -268, removeD);
+  for (const from of [-20, -100, -200, -267, -269, -300, -380, -400, -500]) await run('wrapped rtl from ' + from + ', D removed', 'wrapped', 'uncontained', 'rtl', from, removeD);
+  await run('wrapped rtl, nothing changed', 'wrapped', 'uncontained', 'rtl', -268, () => {});
+  for (const k of [0, 1, 2, 4, 5]) await run('wrapped rtl, ' + NAMES[k] + ' removed', 'wrapped', 'uncontained', 'rtl', -268, (m) => { m.items[k]!.remove(); });
+  await run('wrapped rtl, D hidden', 'wrapped', 'uncontained', 'rtl', -268, (m) => { m.items[3]!.hidden = true; });
+  await run('wrapped rtl, an item added', 'wrapped', 'uncontained', 'rtl', -268, (m) => { m.top.append(mk('G')); });
+  await run('wrapped rtl, by scrollLeft = 0', 'wrapped', 'uncontained', 'rtl', -268, removeD, (c) => { c.scrollLeft = 0; });
+  await run('wrapped rtl, by scrollTo without top', 'wrapped', 'uncontained', 'rtl', -268, removeD, (c) => c.scrollTo({ left: 0, behavior: 'instant' }));
+  await run('wrapped rtl, smooth', 'wrapped', 'uncontained', 'rtl', -268, removeD, (c) => c.scrollTo({ left: 0, behavior: 'smooth' }));
+  await run('wrapped rtl, by scrollBy 100', 'wrapped', 'uncontained', 'rtl', -268, removeD, (c) => c.scrollBy({ left: 100, behavior: 'instant' }));
+  await run('wrapped rtl, by scrollIntoView of A', 'wrapped', 'uncontained', 'rtl', -268, removeD, (c) => { const s = c.querySelector('slot:not([name])') as HTMLSlotElement; s.assignedElements()[0]!.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'start' }); });
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

@@ -55,6 +55,7 @@ const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
   await import('../src/button-group/ButtonGroupCore.ts');
 const { CardLike } = await import('../src/card/card-like.ts');
+const { CarouselLike } = await import('../src/carousel/carousel-like.ts');
 const { Indeterminable } = await import('../src/checkbox/indeterminable.ts');
 const { BadgeLike } = await import('../src/badge/badge-like.ts');
 const { DividerLike } = await import('../src/divider/divider-like.ts');
@@ -97,6 +98,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   SplitButtonLike,
   ButtonGroupLike,
   CardLike,
+  CarouselLike,
   BadgeLike,
   Indeterminable,
   DividerLike,

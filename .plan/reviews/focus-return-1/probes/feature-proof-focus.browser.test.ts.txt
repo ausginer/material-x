@@ -1,0 +1,196 @@
+/* The reviewer's probe for the feature proof of #1210, 2026-12-28. It asserts nothing, and each row fails with its reading: a line with
+ * PROBE gives the element that has focus at the end. It runs in packages/material-x/tests/chip/. */
+import { afterEach, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+
+const chipsOf = (...l: string[]) => l.map((x) => `<mx-input-chip id="${x}" removelabel="Remove ${x}">${x}</mx-input-chip>`).join('');
+let root: HTMLElement;
+afterEach(() => root.remove());
+const by = (id: string): any => document.getElementById(id);
+const name = (): string => {
+  const e: any = document.activeElement;
+  const inner = e?.shadowRoot?.activeElement;
+  return (e?.id || e?.localName || String(e)) + (inner ? '/' + inner.part : '');
+};
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); await slotChanged(); await nextFrame(); };
+async function create(...l: string[]): Promise<any> {
+  root = document.createElement('div');
+  root.innerHTML = `<button id="before">b</button><mx-chip-set id="set" aria-label="Chips">${chipsOf(...l)}</mx-chip-set><button id="after">a</button>`;
+  document.body.append(root);
+  await slotChanged(); await nextFrame();
+  return by('set');
+}
+const probe = (title: string, run: () => Promise<string>) => it(title, async () => {
+  // The reporter hides the console, so each reading is a failure's stack, which Firefox and WebKit write without the message.
+  const reading = new Error();
+  reading.stack = 'PROBE | ' + title + ' | ' + (await run());
+  throw reading;
+});
+const press = (k: string) => userEvent.keyboard(k);
+
+for (const [how, render] of Object.entries({
+  innerHTML: (set: any) => { set.innerHTML = chipsOf('A', 'C', 'D'); },
+  replaceChildren: (set: any) => { const t = document.createElement('template'); t.innerHTML = chipsOf('A', 'C', 'D'); set.replaceChildren(t.content.cloneNode(true)); },
+})) for (const later of [false, true]) probe(`B of A B C D, the page renders the set again by ${how}, ${later ? '50 ms later' : 'in the handler'}; C took the place`, async () => {
+  const set = await create('A', 'B', 'C', 'D');
+  set.addEventListener('remove', () => { later ? setTimeout(() => render(set), 50) : render(set); });
+  by('B').focus();
+  await press('{Delete}'); await wait(120);
+  return name();
+});
+probe('D of A B C D, the last, the page renders the set again in the handler; C is the previous', async () => {
+  const set = await create('A', 'B', 'C', 'D');
+  set.addEventListener('remove', () => { set.innerHTML = chipsOf('A', 'B', 'C'); });
+  by('D').focus(); await press('{Delete}'); await wait(50);
+  return name();
+});
+
+const lose: Record<string, (b: any, set: any) => void> = {
+  'hidden on the chip': (b) => { b.hidden = true; },
+  'disabled on the chip': (b) => { b.disabled = true; },
+  'inert on the chip': (b) => { b.inert = true; },
+  'display: none on the chip': (b) => { b.style.display = 'none'; },
+  'inert on the set': (_, set) => { set.inert = true; },
+  'hidden on the set': (_, set) => { set.hidden = true; },
+  'a move in the set': (b, set) => { set.prepend(b); },
+};
+for (const [how, act] of Object.entries(lose)) for (const page of ['focuses #after', 'focuses nothing']) for (const mode of ['later', 'one task']) {
+  if (mode === 'one task' && page === 'focuses nothing') continue;
+  probe(`Delete on B, ${how}, the page ${page}, removal: ${mode}`, async () => {
+    const set = await create('A', 'B', 'C');
+    const b = by('B');
+    const outs: string[] = [];
+    set.addEventListener('focusout', (e: any) => outs.push(e.relatedTarget ? 'to ' + e.relatedTarget.id : 'to none'));
+    b.focus(); await press('{Delete}');
+    act(b, set);
+    if (mode === 'later') await wait(50);
+    const between = name();
+    if (page === 'focuses #after') by('after').focus();
+    if (mode === 'later') await wait(50);
+    const pre = name();
+    set.inert = false; set.hidden = false;
+    b.remove(); await wait(50);
+    return `after the change ${between}, before the removal ${pre}, end ${name()}, focusout [${outs.join(', ')}]`;
+  });
+}
+
+probe('literal witness: each chip removed 200 ms after its remove; Delete, ArrowRight x2, Delete; C expected', async () => {
+  const set = await create('A', 'B', 'C', 'D'); const times: number[] = [];
+  const t0 = performance.now();
+  set.addEventListener('remove', (e: any) => { const c = e.target; times.push(performance.now() - t0); setTimeout(() => { c.remove(); times.push(performance.now() - t0); }, 200); });
+  by('A').focus();
+  for (const k of ['{Delete}', '{ArrowRight}', '{ArrowRight}', '{Delete}']) await press(k);
+  await wait(400);
+  return name() + ' left ' + [...set.children].map((c: any) => c.id).join('') + ' at ' + times.map(Math.round).join(' ');
+});
+probe('literal witness: removed 300 ms after Delete, with Tab and Shift+Tab between; C expected', async () => {
+  const set = await create('A', 'B', 'C');
+  let gone = false; set.addEventListener('remove', (e: any) => { const c = e.target; setTimeout(() => { c.remove(); gone = true; }, 300); });
+  by('B').focus(); const stops: string[] = [];
+  for (const k of ['{Delete}', TAB, SHIFT_TAB]) { await press(k); stops.push(name() + (gone ? ' (removed)' : '')); }
+  await wait(450);
+  return stops.join(', ') + ', end ' + name();
+});
+for (const tag of ['dialog', 'mx-dialog']) for (const sync of [true, false]) probe(`${tag}, the page removes ${sync ? 'right after close() in the click handler' : '50 ms after close()'}; C expected`, async () => {
+  const set = await create('A', 'B', 'C');
+  const d: any = document.createElement(tag); d.innerHTML = '<button id="ok">ok</button>'; root.append(d); await nextFrame();
+  const b = by('B');
+  set.addEventListener('remove', () => d.showModal());
+  by('ok').addEventListener('click', () => { d.close(); sync ? b.remove() : setTimeout(() => b.remove(), 50); });
+  b.focus(); await press('{Delete}'); await press('{Enter}'); await wait(150);
+  return name();
+});
+probe('B had focus before the set was created, then a dialog; C expected', async () => {
+  root = document.createElement('div');
+  root.innerHTML = '<div id="w">' + chipsOf('A', 'B', 'C') + '</div><button id="after">a</button><dialog id="d"><button id="ok">ok</button></dialog>';
+  document.body.append(root); by('B').focus();
+  by('w').attachShadow({ mode: 'open' }).innerHTML = '<mx-chip-set aria-label="Chips"><slot></slot></mx-chip-set>';
+  await wait(20);
+  by('w').addEventListener('remove', () => by('d').showModal());
+  by('ok').addEventListener('click', () => { by('d').close(); by('B').remove(); });
+  await press('{Delete}'); await press('{Enter}'); await wait(50);
+  return name();
+});
+for (const mode of ['later', 'one task']) probe('B had focus before the set was created, Delete, the page focuses #after, removal: ' + mode, async () => {
+  root = document.createElement('div');
+  root.innerHTML = '<div id="w">' + chipsOf('A', 'B', 'C') + '</div><button id="after">a</button>';
+  document.body.append(root); by('B').focus();
+  by('w').attachShadow({ mode: 'open' }).innerHTML = '<mx-chip-set aria-label="Chips"><slot></slot></mx-chip-set>';
+  await wait(20); await press('{Delete}'); by('after').focus();
+  if (mode === 'later') await wait(20);
+  by('B').remove(); await wait(50);
+  return name();
+});
+probe('Delete on B, the page moves B to the start and focuses it again, removes it later; A expected', async () => {
+  const set = await create('A', 'B', 'C'); const b = by('B');
+  b.focus(); await press('{Delete}'); set.prepend(b); b.focus(); await wait(50); b.remove(); await wait(50);
+  return name();
+});
+probe('Delete on B, moveBefore() to the start keeps focus, removal later; A expected', async () => {
+  const set = await create('A', 'B', 'C'); const b = by('B');
+  if (!set.moveBefore) return 'no moveBefore()';
+  b.focus(); await press('{Delete}'); set.moveBefore(b, set.firstChild); await wait(50); const m = name(); b.remove(); await wait(50);
+  return 'after the move ' + m + ', end ' + name();
+});
+probe('Delete on B, the page focuses a plain button in the set, removal later', async () => {
+  const set = await create('A', 'B', 'C'); const b = by('B');
+  const p = document.createElement('button'); p.id = 'plain'; set.append(p); await wait(20);
+  b.focus(); await press('{Delete}'); p.focus(); await wait(20); b.remove(); await wait(50);
+  return name();
+});
+for (const mode of ['later', 'one task']) probe('Delete on B, the page focuses a button in an iframe, removal: ' + mode, async () => {
+  await create('A', 'B', 'C'); const b = by('B');
+  const f = document.createElement('iframe'); f.id = 'frame'; f.srcdoc = '<button>f</button>';
+  const loaded = new Promise((r) => f.addEventListener('load', r, { once: true })); root.append(f); await loaded;
+  b.focus(); await press('{Delete}'); f.contentDocument!.querySelector('button')!.focus();
+  if (mode === 'later') await wait(50);
+  b.remove(); await wait(50);
+  return name();
+});
+probe('Delete on B, the page moves B to another set, #after focused in the same task before', async () => {
+  await create('A', 'B', 'C'); const b = by('B');
+  const o: any = document.createElement('mx-chip-set'); o.id = 'other'; root.append(o); await wait(20);
+  b.focus(); await press('{Delete}'); by('after').focus(); o.append(b); await wait(50);
+  return name();
+});
+
+for (const mode of ['later', 'one task']) probe('Delete on B, the page calls blur() on B and focuses #after, removal: ' + mode, async () => {
+  await create('A', 'B', 'C'); const b = by('B');
+  b.focus(); await press('{Delete}'); (b.shadowRoot.activeElement as HTMLElement).blur(); by('after').focus();
+  if (mode === 'later') await wait(50);
+  const pre = name(); b.remove(); await wait(50);
+  return 'before the removal ' + pre + ', end ' + name();
+});
+probe('two removals pending, the page focuses #after, both removed later', async () => {
+  const set = await create('A', 'B', 'C', 'D'); const [a, b] = [by('A'), by('B')];
+  a.focus(); await press('{Delete}'); await press('{ArrowRight}'); await press('{ArrowRight}'); await press('{Delete}');
+  by('after').focus(); a.remove(); await wait(30); b.remove(); await wait(30);
+  return name() + ' left ' + [...set.children].map((c: any) => c.id).join('');
+});
+probe('the chip leaves with the whole set, which comes back without it, after the page focused #after in another task', async () => {
+  const set = await create('A', 'B', 'C'); const b = by('B');
+  b.focus(); await press('{Delete}'); set.remove(); await wait(30); by('after').focus(); await wait(30);
+  b.remove(); root.prepend(set); await wait(50);
+  return name();
+});
+
+const make = (x: string) => { const c: any = document.createElement('mx-input-chip'); c.id = x; c.setAttribute('removelabel', 'Remove ' + x); c.textContent = x; return c; };
+for (const [gone, rest, want] of [['B', ['A', 'C', 'D'], 'C'], ['C', ['A', 'B', 'D'], 'D'], ['D', ['A', 'B', 'C'], 'C']] as const) for (const later of [false, true])
+  probe(`${gone} of A B C D, the page renders the set again with chips from createElement(), ${later ? '50 ms later' : 'in the handler'}; ${want} expected`, async () => {
+    const set = await create('A', 'B', 'C', 'D');
+    const render = () => set.replaceChildren(...rest.map(make));
+    set.addEventListener('remove', () => { later ? setTimeout(render, 50) : render(); });
+    by(gone).focus(); await press('{Delete}'); await wait(120);
+    return name();
+  });
+probe('C of A B C D, the page renders the set again with chips from createElement(), and keeps A; D expected', async () => {
+  const set = await create('A', 'B', 'C', 'D');
+  set.addEventListener('remove', () => set.replaceChildren(by('A'), make('B'), make('D')));
+  by('C').focus(); await press('{Delete}'); await wait(50);
+  return name();
+});

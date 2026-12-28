@@ -1,0 +1,45 @@
+The two probes of the place with the final code of #1210: readings by the implementer, 2026-12-28
+
+../probes/place-count.browser.test.ts.txt (G) and ../../reviews/focus-return-1/probes/recheck-focus.browser.test.ts.txt (the others), in
+Playwright's Chromium, Firefox and WebKit, one engine at a time. Each line is a row and, after the last "|", the element that has focus at the
+end. A line without FF and WK is the same in the three engines.
+
+  G1 Delete on A and B, the page removes both and adds X: draws C D X by createElement(); C was the place, given up | D/impl
+  G2 A asked and kept, C asked, Delete on B; the page removes B and C: draws A D by createElement(); D expected | A/impl
+  G3 C asked and kept, A asked, Delete on B; the page removes A and B: draws C D by createElement(); C was the place, not promised | C/impl
+  G4 A and B asked, the page removes both without drawing again; C expected | C/impl
+  G1 Delete on A and B, the page removes both and adds X: draws C D X by innerHTML; C was the place, given up | D/impl
+  G2 A asked and kept, C asked, Delete on B; the page removes B and C: draws A D by innerHTML; D expected | A/impl
+  G3 C asked and kept, A asked, Delete on B; the page removes A and B: draws C D by innerHTML; C was the place, not promised | C/impl
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by createElement(); C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by createElement(), then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by createElement(); C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by createElement(); D expected | after the cancels B/impl, left ABD, end D/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by createElement() in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by createElement() in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by createElement() with one more chip at the start | A/impl
+  P1 Delete on A, the page keeps A (the person cancels); Delete on B, the page draws A C D by innerHTML; C expected | C/impl
+  P2 Delete on A and B, both pending; the page answers B first and draws A C D by innerHTML, then draws C D; C expected, then C | C/impl, then body
+  P3 A and B cancelled, Delete on D the last; the page draws A B C by innerHTML; C expected | C/impl
+  P4 A and B cancelled with a real dialog, C confirmed in it, the page draws A B D by innerHTML; D expected | after the cancels B/impl, left ABD, end D/impl
+  P5 Delete on B, the handler removes B and the page draws A C D by innerHTML in a microtask; C expected | C/impl
+  P6 Delete on B, the page draws A C D by innerHTML in a microtask of the handler; C expected | C/impl
+  P7 Delete on B, the page draws X A C D by innerHTML with one more chip at the start | A/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task; C expected | after close() B/impl, end C/impl
+  W1 Delete on B opens a mx-dialog; the page closes it and removes B in one task, with no focus event as while another window has focus; C expected | after close() B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal in the same task; C expected | before B/impl, end body
+  W2 Delete on B, #after gets focus, then the page calls B.focus() with no focus event, removal later; C expected | before B/impl, end body
+  F1 Delete on B, blur() on B, the removal in the next message task, before a 0 ms timer; body expected | body
+  F2 the handler removes B, awaits, and focuses #after; #after expected | after
+  F3 the set and #in are in one shadow root; the page removes B and focuses #in; host/in expected | host/
+  F4 the set in one shadow root, plain removal of B; host/C expected | host/
+  F5 Delete on B, the page removes the whole set in the handler, then puts it back without B later | body
+      FF C/impl
+      WK C/impl
+  R1 the reads of document.activeElement by the set, and its focus() calls, in order | |remove event |unfocused removal |removal read read read | end D/impl | chip overrides focus: true
+
+P1 to P4 are recheck-1, and each is on the chip in the place. W1 and W2 with no focus event are recheck-2, which property 10 doesn't promise.
+G2 and G3 are the other way round than in the architect's trial (place-count.txt): the trial takes the later chips that fired remove as removed
+first, and the final code the earlier ones. One of the two is always wrong, and property 10 promises neither.

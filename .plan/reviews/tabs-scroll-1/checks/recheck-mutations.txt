@@ -1,0 +1,128 @@
+The 12 mutations of the element in .plan/tabs-scroll-1/probes/mutate.mjs at 7b0b65931, without its
+`--project browser`, with MX_TEST_ENGINES set to one engine at a time.
+
+#### chromium
+== 508dbd585: only the former item counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== A: the selected item is looked for only at a read of the items: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== B: the first selected item, for each scroll: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+== D: an appended item counts as one that the page selects: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:280 > the scroll position of a scrollable mx-tabs > should stay where it is when the page appends a selected hidden tab and shows it in the same task
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:280 > the scroll position of a scrollable mx-link-tabs > should stay where it is when the page appends a selected hidden tab and shows it in the same task
+== no start at a read of the items: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:384 > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends to a bar without one
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:384 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends to a bar without one
+== no start at a new selection: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-tabs > should stay where the user scrolled it after a selection, when its width changes
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it after a selection, when its width changes
+== no start at a change of the layout: 4 fail; Tests  4 failed | 30 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:398 > the first frame of a scrollable mx-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:398 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== an item wider than the bar shows its left in both directions: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:349 > the first frame of a scrollable mx-tabs > should show the start of a selected tab that is wider than the bar, rtl
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:349 > the first frame of a scrollable mx-link-tabs > should show the start of a selected tab that is wider than the bar, rtl
+== a hidden item counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:453 > the first frame of a scrollable mx-tabs > should stay at its start when it selects a hidden tab, dir rtl
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:453 > the first frame of a scrollable mx-link-tabs > should stay at its start when it selects a hidden tab, dir rtl
+== the page's scroll-behavior applies: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+== a bar without a width counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:368 > the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:368 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+== scrollIntoView: 4 fail; Tests  4 failed | 30 passed | 38 skipped (72)
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:439 > the first frame of a scrollable mx-tabs > should leave the page where it is when the bar is below the end of the window
+  FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:439 > the first frame of a scrollable mx-link-tabs > should leave the page where it is when the bar is below the end of the window
+
+#### firefox
+== 508dbd585: only the former item counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== A: the selected item is looked for only at a read of the items: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== B: the first selected item, for each scroll: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+== D: an appended item counts as one that the page selects: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:280 > the scroll position of a scrollable mx-tabs > should stay where it is when the page appends a selected hidden tab and shows it in the same task
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:280 > the scroll position of a scrollable mx-link-tabs > should stay where it is when the page appends a selected hidden tab and shows it in the same task
+== no start at a read of the items: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:384 > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends to a bar without one
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:384 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends to a bar without one
+== no start at a new selection: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-tabs > should stay where the user scrolled it after a selection, when its width changes
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it after a selection, when its width changes
+== no start at a change of the layout: 4 fail; Tests  4 failed | 30 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:398 > the first frame of a scrollable mx-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:398 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== an item wider than the bar shows its left in both directions: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:349 > the first frame of a scrollable mx-tabs > should show the start of a selected tab that is wider than the bar, rtl
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:349 > the first frame of a scrollable mx-link-tabs > should show the start of a selected tab that is wider than the bar, rtl
+== a hidden item counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:453 > the first frame of a scrollable mx-tabs > should stay at its start when it selects a hidden tab, dir rtl
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:453 > the first frame of a scrollable mx-link-tabs > should stay at its start when it selects a hidden tab, dir rtl
+== the page's scroll-behavior applies: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+== a bar without a width counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:368 > the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:368 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+== scrollIntoView: 4 fail; Tests  4 failed | 30 passed | 38 skipped (72)
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:439 > the first frame of a scrollable mx-tabs > should leave the page where it is when the bar is below the end of the window
+  FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:439 > the first frame of a scrollable mx-link-tabs > should leave the page where it is when the bar is below the end of the window
+
+#### webkit
+== 508dbd585: only the former item counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== A: the selected item is looked for only at a read of the items: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== B: the first selected item, for each scroll: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+== D: an appended item counts as one that the page selects: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:280 > the scroll position of a scrollable mx-tabs > should stay where it is when the page appends a selected hidden tab and shows it in the same task
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:280 > the scroll position of a scrollable mx-link-tabs > should stay where it is when the page appends a selected hidden tab and shows it in the same task
+== no start at a read of the items: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:384 > the first frame of a scrollable mx-tabs > should show a selected tab that the page appends to a bar without one
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:384 > the first frame of a scrollable mx-link-tabs > should show a selected tab that the page appends to a bar without one
+== no start at a new selection: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-tabs > should stay where the user scrolled it after a selection, when its width changes
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:461 > the first frame of a scrollable mx-link-tabs > should stay where the user scrolled it after a selection, when its width changes
+== no start at a change of the layout: 4 fail; Tests  4 failed | 30 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:398 > the first frame of a scrollable mx-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:398 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab once a fixed layout becomes scrollable
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:409 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab a frame after the append
+== an item wider than the bar shows its left in both directions: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:349 > the first frame of a scrollable mx-tabs > should show the start of a selected tab that is wider than the bar, rtl
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:349 > the first frame of a scrollable mx-link-tabs > should show the start of a selected tab that is wider than the bar, rtl
+== a hidden item counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:453 > the first frame of a scrollable mx-tabs > should stay at its start when it selects a hidden tab, dir rtl
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:453 > the first frame of a scrollable mx-link-tabs > should stay at its start when it selects a hidden tab, dir rtl
+== the page's scroll-behavior applies: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab at once where the page's part bar scrolls smoothly
+== a bar without a width counts: 2 fail; Tests  2 failed | 32 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:368 > the first frame of a scrollable mx-tabs > should show the whole selected tab in the first frame of a shown element
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:368 > the first frame of a scrollable mx-link-tabs > should show the whole selected tab in the first frame of a shown element
+== scrollIntoView: 4 fail; Tests  4 failed | 30 passed | 38 skipped (72)
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:297 > the scroll position of a scrollable mx-link-tabs > should bring a tab into view that the page selects before it deselects the former one
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:439 > the first frame of a scrollable mx-tabs > should leave the page where it is when the bar is below the end of the window
+  FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:439 > the first frame of a scrollable mx-link-tabs > should leave the page where it is when the bar is below the end of the window

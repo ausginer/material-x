@@ -22,6 +22,23 @@ export async function nextFrame(): Promise<void> {
 }
 
 /**
+ * Awaited in an animation frame's callback, as after `nextFrame()`, resolves
+ * before that frame is drawn, after the resize observers that existed before
+ * the call have run. So a row reads what the frame draws.
+ */
+export async function resizeObserved(): Promise<void> {
+  await new Promise<void>((resolve) => {
+    // The newest observer's callback comes last, and an observer's first
+    // report comes in the frame that it is created in.
+    const observer = new ResizeObserver(() => {
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.documentElement);
+  });
+}
+
+/**
  * Emulates `prefers-reduced-motion` and resolves once the page has delivered
  * the change: the `change` event of a query created in the call has run, so
  * every listener of a query created earlier has run before it. With the
@@ -157,7 +174,9 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * `.mx-test-fixture *` does not match through a shadow boundary; and
  * `Document.getAnimations()` does not report them, so each shadow root has to
  * be asked directly. Infinite animations are skipped: `finish()` throws on
- * them, and they have no end state to settle to.
+ * them, and they have no end state to settle to. An animation on the timeline
+ * of a scroll is skipped too: it has no end in time, and `finish()` would take
+ * it off the scroll.
  *
  * In WebKit, an animation that ends by itself between two frames is
  * `finished` at once, while a computed style keeps the last frame's value
@@ -196,7 +215,8 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
       .filter(
         (animation) =>
           (animation.playState !== 'finished' || !settled.has(animation)) &&
-          animation.effect?.getComputedTiming().iterations !== Infinity,
+          animation.effect?.getComputedTiming().iterations !== Infinity &&
+          !(animation.timeline instanceof ScrollTimeline),
       );
 
     if (unsettled.length === 0) {

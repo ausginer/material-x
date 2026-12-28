@@ -1,0 +1,67 @@
+Computed 2026-12-28 by probes/over-limit.mjs, with the source of f7e7c6bc5.
+
+From 320 to 1300 by 0.25, with 1000 items. "Over": a large item is wider than the limit. "At that width": the fewest that keep to the limit would not be wider than the next item. "At a wider one": they would be, but the bound is lower than their number. "Neither": the bound allows them, or more than are shown.
+  multi-browse 64: over 3733, at that width 3042, at a wider one 691, neither 0
+  multi-browse 70: over 3443, at that width 1874, at a wider one 1503, neither 66; such as 448.5px: 3 x 85, the bound 4
+  multi-browse 75: over 2845, at that width 960, at a wider one 1753, neither 132; such as 448.5px: 3 x 85, the bound 4
+  multi-browse 80: over 1763, at that width 296, at a wider one 1210, neither 257; such as 448.5px: 3 x 85, the bound 4
+  multi-browse 84: over 573, at that width 44, at a wider one 343, neither 186; such as 448.5px: 3 x 85, the bound 4
+  multi-browse 90: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 91: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 92: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 93: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 94: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 95: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 96: over 0, at that width 0, at a wider one 0, neither 0
+  multi-browse 100: over 0, at that width 0, at a wider one 0, neither 0
+  hero 64: over 3562, at that width 2289, at a wider one 1200, neither 73; such as 433px: 4 x 78, the bound 5
+  hero 70: over 2205, at that width 548, at a wider one 1331, neither 326; such as 433px: 4 x 78, the bound 5
+  hero 75: over 256, at that width 16, at a wider one 56, neither 184; such as 433px: 4 x 78, the bound 5
+  hero 80: over 0, at that width 0, at a wider one 0, neither 0
+  hero 84: over 0, at that width 0, at a wider one 0, neither 0
+  hero 90: over 0, at that width 0, at a wider one 0, neither 0
+  hero 91: over 0, at that width 0, at a wider one 0, neither 0
+  hero 92: over 0, at that width 0, at a wider one 0, neither 0
+  hero 93: over 0, at that width 0, at a wider one 0, neither 0
+  hero 94: over 0, at that width 0, at a wider one 0, neither 0
+  hero 95: over 0, at that width 0, at a wider one 0, neither 0
+  hero 96: over 0, at that width 0, at a wider one 0, neither 0
+  hero 100: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 64: over 2579, at that width 1223, at a wider one 1049, neither 307; such as 416px: 3 x 80, the bound 4
+  center-aligned-hero 70: over 312, at that width 196, at a wider one 52, neither 64; such as 416px: 3 x 80, the bound 4
+  center-aligned-hero 75: over 72, at that width 42, at a wider one 8, neither 22; such as 416px: 3 x 80, the bound 4
+  center-aligned-hero 80: over 4, at that width 0, at a wider one 0, neither 4; such as 419px: 3 x 81, the bound 4
+  center-aligned-hero 84: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 90: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 91: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 92: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 93: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 94: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 95: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 96: over 0, at that width 0, at a wider one 0, neither 0
+  center-aligned-hero 100: over 0, at that width 0, at a wider one 0, neither 0
+
+With few items, at the default limits: the widths of the items at the first stop, large / others.
+  multi-browse 200, 1 items: 412px: 1 x 380 / none (over); 840px: 1 x 808 / none (over); 1300px: 1 x 1268 / none (over)
+  multi-browse 200, 2 items: 412px: 2 x 186 / none; 840px: 2 x 400 / none (over); 1300px: 2 x 630 / none (over)
+  multi-browse 200, 3 items: 412px: 1 x 186 / 122, 56; 840px: 3 x 264 / none (over); 1300px: 3 x 417 / none (over)
+  multi-browse 200, 4 items: 412px: 1 x 186 / 122, 56; 840px: 4 x 196 / none; 1300px: 4 x 311 / none (over)
+  multi-browse 200, 5 items: 412px: 1 x 186 / 122, 56; 840px: 3 x 197 / 129, 56; 1300px: 5 x 247 / none (over)
+  multi-browse 200, 6 items: 412px: 1 x 186 / 122, 56; 840px: 3 x 197 / 129, 56; 1300px: 6 x 205 / none (over)
+  hero 560, 1 items: 412px: 1 x 380 / none; 840px: 1 x 808 / none (over); 1300px: 1 x 1268 / none (over)
+  hero 560, 2 items: 412px: 1 x 316 / 56; 840px: 2 x 400 / none; 1300px: 2 x 630 / none (over)
+  hero 560, 3 items: 412px: 1 x 316 / 56; 840px: 2 x 368 / 56; 1300px: 3 x 417 / none
+  hero 560, 4 items: 412px: 1 x 316 / 56; 840px: 2 x 368 / 56; 1300px: 3 x 396 / 56
+  hero 560, 5 items: 412px: 1 x 316 / 56; 840px: 2 x 368 / 56; 1300px: 3 x 396 / 56
+  hero 560, 6 items: 412px: 1 x 316 / 56; 840px: 2 x 368 / 56; 1300px: 3 x 396 / 56
+  center-aligned-hero 560, 1 items: 412px: 1 x 380 / none; 840px: 1 x 808 / none (over); 1300px: 1 x 1268 / none (over)
+  center-aligned-hero 560, 2 items: 412px: 2 x 186 / none; 840px: 2 x 400 / none; 1300px: 2 x 630 / none (over)
+  center-aligned-hero 560, 3 items: 412px: 1 x 252 / 56, 56; 840px: 3 x 264 / none; 1300px: 3 x 417 / none
+  center-aligned-hero 560, 4 items: 412px: 1 x 252 / 56, 56; 840px: 2 x 336 / 56, 56; 1300px: 4 x 311 / none
+  center-aligned-hero 560, 5 items: 412px: 1 x 252 / 56, 56; 840px: 2 x 336 / 56, 56; 1300px: 3 x 374 / 57, 57
+  center-aligned-hero 560, 6 items: 412px: 1 x 252 / 56, 56; 840px: 2 x 336 / 56, 56; 1300px: 3 x 374 / 57, 57
+
+With few items and other widths beside the large one: from 173 to 1300, the limits from 96 on at which a large item is over the limit.
+  multi-browse: 0
+  hero: 0
+  center-aligned-hero: 0

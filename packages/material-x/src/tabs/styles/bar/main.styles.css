@@ -23,6 +23,15 @@
   scrollbar-width: none;
 }
 
+/*
+ * A tab that upgrades before its container hasn't its `tabs-scrollable` state
+ * yet. It keeps its width, because in a bar that has nothing to scroll the
+ * visitor's scroll position would be lost.
+ */
+:host([layout='scrollable']:not(:defined)) ::slotted(*) {
+  --_flex: none;
+}
+
 /* Forced colors remove the divider's image, so it is a border. */
 @media (forced-colors: active) {
   .bar {

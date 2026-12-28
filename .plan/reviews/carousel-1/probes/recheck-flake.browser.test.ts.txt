@@ -1,0 +1,33 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { arranged, boxOf, createCarousel } from './carousel.fixtures.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('flake', async () => {
+  const lines: string[] = [];
+  for (const [name, busy, between] of [['idle', 0, 0], ['idle, the key 120ms after focus', 0, 120], ['main thread busy 80ms a frame', 80, 0], ['busy 80ms, the key 120ms after focus', 80, 120], ['busy 300ms a frame', 300, 0]] as const) {
+    const times: number[] = []; const ends: string[] = []; const odd: string[] = [];
+    for (let run = 0; run < (busy === 300 ? 8 : 15); run++) {
+      const { carousel, items } = await createCarousel();
+      const frame = document.createElement('div'); frame.style.cssText = 'inline-size: 412px;'; carousel.before(frame); frame.append(carousel); await arranged();
+      let on = true; let block = busy;
+      const burn = () => { if (!on) return; const end = performance.now() + block; while (performance.now() < end); setTimeout(burn, 4); };
+      if (busy) burn();
+      items[1]!.focus(); if (between) await wait(between);
+      const from = carousel.scrollLeft;
+      await userEvent.keyboard('{Home}');
+      const start = performance.now(); const trace: string[] = []; let still = 0; let last = NaN; let at = -1;
+      while (performance.now() - start < 6000 && still < 12) {
+        const left = boxOf(items[0]!).getBoundingClientRect().left - carousel.getBoundingClientRect().left; const s = carousel.scrollLeft;
+        if (left !== last) { trace.push(Math.round(performance.now() - start) + ':' + s.toFixed(1) + '/' + left.toFixed(1)); still = 0; } else still++;
+        if (Math.round(left) === 16 && at < 0) at = performance.now() - start; if (Math.round(left) !== 16) at = -1;
+        last = left; await nextFrame();
+      }
+      on = false; times.push(Math.round(at)); ends.push(last.toFixed(1));
+      if (Math.round(last) !== 16) odd.push('from ' + from + ' ' + trace.slice(-12).join(' '));
+      frame.remove(); await wait(busy + 10);
+    }
+    lines.push(name + ': at 16 after ' + times.join(' ') + ' ms; ends ' + [...new Set(ends)].join(' ') + (odd.length ? '; ODD ' + odd.join(' || ') : ''));
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 280_000);

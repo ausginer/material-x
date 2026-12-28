@@ -1,0 +1,38 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { centreOf, settleAnimations } from '../browser.ts';
+import { arranged, boxOf, createItem, finishMotion } from './carousel.fixtures.ts';
+const n = (v: number) => Math.round(v * 2) / 2;
+const mk = (name: string, slot = '') => { const i = createItem('mx-carousel-button-item', name); if (slot) i.slot = slot; return i; };
+async function rest(c: HTMLElement) { await arranged(); await finishMotion(c); await settleAnimations(c); await arranged(); }
+const places = (c: HTMLElement, items: HTMLElement[]) => { const o = c.getBoundingClientRect(); return items.filter((i) => i.checkVisibility()).map((i) => { const b = boxOf(i).getBoundingClientRect(); return i.textContent!.trim() + n(b.left - o.left) + '+' + n(b.width); }).join(' ') + ' tab ' + c.getAttribute('tabindex'); };
+const carousel = (inner: string, extra = '') => '<mx-carousel aria-label="L" ' + extra + ' style="inline-size: 412px; block-size: 200px">' + inner + '</mx-carousel>';
+it('last', { tags: ['playwright'], timeout: 200_000 }, async () => {
+  const lines: string[] = [];
+  { // the slot of the inner wrapper is hidden, and the items come through the outer one's
+    const top = document.createElement('div'); const outer = top.attachShadow({ mode: 'open' }); const inner = document.createElement('div'); outer.append(inner);
+    inner.innerHTML = '<slot name="a" slot="a"></slot><slot></slot>'; const root = inner.attachShadow({ mode: 'open' }); root.innerHTML = carousel('<slot name="a"></slot><slot></slot>');
+    const items = [mk('X', 'a'), mk('A'), mk('B'), mk('C')]; top.append(...items); document.body.append(top); const c = root.firstElementChild as HTMLElement; await rest(c);
+    root.querySelector('slot')!.hidden = true; await rest(c); lines.push('two wrappers, inner slot hidden: ' + places(c, items)); top.remove();
+  }
+  { // the neighbor of a held item, over a hidden slot
+    const host = document.createElement('div'); const root = host.attachShadow({ mode: 'open' }); root.innerHTML = carousel('<slot></slot><slot name="x" hidden></slot><slot name="y"></slot>');
+    const items = [mk('A'), mk('X', 'x'), mk('B', 'y'), mk('C', 'y')]; host.append(...items); document.body.append(host); const c = root.firstElementChild as HTMLElement; await rest(c);
+    await commands.pointerPress(...centreOf(boxOf(items[0]!))); await rest(c); lines.push('A held, a hidden slot after it: ' + places(c, items)); await commands.pointerRelease(); host.remove();
+  }
+  // An instant scroll to the start soon after a smooth one and a removal, right to left, uncontained.
+  for (const kind of ['direct', 'wrapped', 'plain scroller']) {
+    const at: number[] = [];
+    for (let k = 0; k < 12; k++) {
+      const host = document.createElement('div'); const items = ['A', 'B', 'C', 'D', 'E', 'F'].map((s) => mk(s)); let c: HTMLElement;
+      if (kind === 'wrapped') { const root = host.attachShadow({ mode: 'closed' }); root.innerHTML = carousel('<slot></slot>', 'layout="uncontained" dir="rtl"'); c = root.firstElementChild as HTMLElement; host.append(...items); }
+      else if (kind === 'direct') { host.innerHTML = carousel('', 'layout="uncontained" dir="rtl"'); c = host.firstElementChild as HTMLElement; c.append(...items); }
+      else { host.innerHTML = '<div dir="rtl" style="inline-size: 412px; block-size: 200px; overflow: auto; display: flex">' + '<div style="flex: none; inline-size: 184px"></div>'.repeat(6) + '</div>'; c = host.firstElementChild as HTMLElement; }
+      document.body.append(host); await arranged(); await arranged();
+      c.scrollTo({ left: -(100 + k * 45), behavior: 'smooth' }); c.children[3] ? c.children[3].remove() : items[3]!.remove(); await arranged(); await arranged(); if (kind !== 'plain scroller') await finishMotion(c);
+      c.scrollTo({ left: 0, behavior: 'instant' }); await arranged(); at.push(n(c.scrollLeft)); host.remove();
+    }
+    lines.push(kind + ', scrollLeft two frames after scrollTo 0: ' + at.join(' '));
+  }
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

@@ -4,13 +4,15 @@
  * an item, include what a page's own element passes on through a slot of its own
  * (#1142). A row that names the content runs once with the component's own.
  */
-import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
 import '../src/badge/badge.ts';
 import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
 import '../src/button/button.ts';
 import '../src/button/switch-button.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/carousel/carousel.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
@@ -36,7 +38,13 @@ import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/toolbar/docked-toolbar.ts';
 import '../src/toolbar/floating-toolbar.ts';
-import { clickCentre, nextFrame } from './browser.ts';
+import {
+  centreOf,
+  clickCentre,
+  nextFrame,
+  settleAnimations,
+} from './browser.ts';
+import { arranged, boxOf, finishMotion } from './carousel/carousel.fixtures.ts';
 import {
   CORNER,
   isOpen,
@@ -113,6 +121,42 @@ function recordMoves(list: HTMLElement): unknown[] {
   return moves;
 }
 
+function renderCarousel(content: string): string {
+  return `<mx-carousel aria-label="Letters" style="inline-size: 412px; block-size: 200px">${content}</mx-carousel>`;
+}
+
+function createCarouselItem(text: string, slot = ''): string {
+  return `<mx-carousel-button-item slot="${slot}">${text}</mx-carousel-button-item>`;
+}
+
+/** The places of the large, the medium and the small item of {@link renderCarousel}. */
+const CAROUSEL_PLACES = [
+  { start: 16, width: 186 },
+  { start: 210, width: 122 },
+  { start: 340, width: 56 },
+];
+
+/** Where the box of each item of an `mx-carousel` that is drawn is. */
+function carouselPlaces({
+  find,
+  findAll,
+}: Pick<Mounted, 'find' | 'findAll'>): ReadonlyArray<
+  Readonly<{ start: number; width: number }>
+> {
+  const { left } = find('mx-carousel').getBoundingClientRect();
+
+  return findAll('mx-carousel-button-item')
+    .filter((item) => item.checkVisibility())
+    .map((item) => {
+      const box = boxOf(item).getBoundingClientRect();
+
+      return {
+        start: Math.round(box.left - left),
+        width: Math.round(box.width),
+      };
+    });
+}
+
 /** The wrapper's element that has focus, by its text. */
 function focusedText({ wrapper }: Mounted): string | null | undefined {
   const { activeElement } = document;
@@ -167,6 +211,11 @@ describe.each(CONTENT)('a parent with %s', (_, forwarded) => {
       '<mx-filter-chip>A</mx-filter-chip><mx-filter-chip>B</mx-filter-chip>',
     ],
     [
+      'mx-carousel',
+      'mx-carousel-button-item',
+      '<mx-carousel-button-item>A</mx-carousel-button-item><mx-carousel-button-item>B</mx-carousel-button-item>',
+    ],
+    [
       'mx-docked-toolbar',
       'mx-button',
       '<mx-button>A</mx-button><mx-button>B</mx-button>',
@@ -191,6 +240,17 @@ describe.each(CONTENT)('a parent with %s', (_, forwarded) => {
       expect([stops, focusedText(mounted)]).toEqual([[null, '-1'], 'B']);
     },
   );
+
+  it('should give the items of mx-carousel their places', async () => {
+    const mounted = await mount(
+      renderCarousel,
+      ['A', 'B', 'C', 'D'].map((text) => createCarouselItem(text)).join(''),
+      forwarded,
+    );
+    await arranged();
+
+    expect(carouselPlaces(mounted).slice(0, 3)).toEqual(CAROUSEL_PLACES);
+  });
 
   it('should give the values of mx-button-group to its members', async () => {
     const mounted = await mount(
@@ -612,7 +672,108 @@ describe.each(['open', 'closed'] as const)(
       expect(document.activeElement?.textContent).toBe('X');
     });
 
+    it('should take the items of mx-carousel out of the arrangement while it is hidden', async () => {
+      const mounted = createWrapper(
+        renderCarousel(
+          '<slot name="first"></slot><slot name="extra" hidden></slot><slot></slot>',
+        ),
+        createCarouselItem('A', 'first') +
+          createCarouselItem('X', 'extra') +
+          ['B', 'C', 'D'].map((text) => createCarouselItem(text)).join(''),
+        mode,
+      );
+      const slot = mounted.find('slot[name=extra]');
+      await arranged();
+      const places = [carouselPlaces(mounted).slice(0, 3)];
+
+      for (const hidden of [false, true]) {
+        slot.hidden = hidden;
+        // oxlint-disable-next-line no-await-in-loop -- each change is read before the next
+        await arranged();
+        // oxlint-disable-next-line no-await-in-loop -- the places are read at rest
+        await finishMotion(mounted.find('mx-carousel'));
+        places.push(carouselPlaces(mounted).slice(0, 3));
+      }
+
+      expect(places).toEqual([
+        CAROUSEL_PLACES,
+        CAROUSEL_PLACES,
+        CAROUSEL_PLACES,
+      ]);
+    });
+
+    it('should take the items of mx-carousel that an outer wrapper passes on out of the arrangement', async () => {
+      const inner = createWrapper(
+        renderCarousel('<slot name="extra" hidden></slot><slot></slot>'),
+        '<slot name="extra" slot="extra"></slot><slot></slot>',
+        mode,
+      );
+      const outer = createWrapper(
+        '',
+        createCarouselItem('X', 'extra') +
+          ['A', 'B', 'C'].map((text) => createCarouselItem(text)).join(''),
+        mode,
+      );
+      outer.root.append(inner.wrapper);
+      await arranged();
+
+      expect(
+        carouselPlaces({ find: inner.find, findAll: outer.findAll }),
+      ).toEqual(CAROUSEL_PLACES);
+    });
+
+    it('should let the visible item beside its items give way to a pressed one in mx-carousel', async () => {
+      const mounted = createWrapper(
+        renderCarousel(
+          '<slot name="first"></slot><slot name="extra" hidden></slot><slot></slot>',
+        ),
+        createCarouselItem('A', 'first') +
+          createCarouselItem('X', 'extra') +
+          ['B', 'C'].map((text) => createCarouselItem(text)).join(''),
+        mode,
+      );
+      await arranged();
+      await commands.pointerPress(
+        ...centreOf(boxOf(mounted.find('mx-carousel-button-item'))),
+      );
+      onTestFinished(async () => {
+        await commands.pointerRelease();
+      });
+      await nextFrame();
+      // The springs of a press are on the items.
+      await Promise.all(
+        mounted.findAll('mx-carousel-button-item').map(settleAnimations),
+      );
+
+      expect(carouselPlaces(mounted)).toEqual([
+        { start: 12, width: 194 },
+        { start: 214, width: 118 },
+        { start: 340, width: 56 },
+      ]);
+    });
+
+    it('should make mx-carousel a tab stop while it hides every item', async () => {
+      const mounted = createWrapper(
+        renderCarousel('<slot hidden></slot>'),
+        createCarouselItem('A'),
+        mode,
+      );
+      await arranged();
+      const carousel = mounted.find('mx-carousel');
+      const stops = [carousel.getAttribute('tabindex')];
+      mounted.find('slot').hidden = false;
+      await arranged();
+      stops.push(carousel.getAttribute('tabindex'));
+
+      expect(stops).toEqual(['0', null]);
+    });
+
     it.each([
+      [
+        'mx-carousel',
+        'mx-carousel-button-item',
+        '<mx-carousel-button-item slot="extra">X</mx-carousel-button-item><mx-carousel-button-item>A</mx-carousel-button-item>',
+      ],
       [
         'mx-tabs',
         'mx-tab',

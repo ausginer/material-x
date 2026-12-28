@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf } from './tabs.fixtures.ts';
+
+const L = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+const out = (name: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + name + ' ' + JSON.stringify(v));
+
+// The recheck of case b, and of the first position when the former tab is deselected later, by `dir`.
+describe.each(['tabs', 'link-tabs'] as const)('recheck %s', (kind) => {
+  for (const dir of ['ltr', 'rtl'] as const) {
+    const bar = (o: object = {}) => createTabs({ kind, labels: L, layout: 'scrollable', width: 400, selected: 0, dir, ...o } as any);
+    const add = (tabs: HTMLElement) => { const t = createTab(kind, 'Added'); t.toggleAttribute('selected', true); tabs.append(t); return t; };
+
+    it('b ' + dir, async () => {
+      const { tabs, items } = await bar();
+      items[0]!.toggleAttribute('selected', false);
+      const t = add(tabs);
+      const read = () => [Math.round(barOf(tabs).scrollLeft), ...cutOf(tabs, t)];
+      // An observer made at once, one made after the container's microtask, and the start of the next
+      // frame, before any resize observer of that frame: what the frame before it drew.
+      const order: unknown[] = [];
+      const at = (name: string) => { const o = new ResizeObserver(() => { o.disconnect(); order.push([name, ...read()]); }); o.observe(document.documentElement); };
+      at('at once');
+      const next = new Promise<void>((done) => requestAnimationFrame(() => { order.push(['next frame starts', ...read()]); done(); }));
+      await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+      at('after the microtask');
+      await next;
+      out(kind + ' ' + dir + ' b [reader, scrollLeft, cut left, cut right]', order);
+      expect(1).toBe(1);
+    });
+
+    for (const later of [0, 1] as const) {
+      it('k ' + dir + later, async () => {
+        const { tabs, items } = await bar({ layout: undefined });
+        await nextFrame();
+        const t = add(tabs);
+        if (later) await nextFrame();
+        items[0]!.toggleAttribute('selected', false);
+        await nextFrame();
+        tabs.setAttribute('layout', 'scrollable');
+        await nextFrame(); await resizeObserved();
+        const first = cutOf(tabs, t);
+        // After that frame the bar is the user's.
+        barOf(tabs).scrollLeft = 0;
+        await nextFrame();
+        items[0]!.remove();
+        tabs.style.inlineSize = '300px';
+        await nextFrame(); await resizeObserved();
+        out(kind + ' ' + dir + ' k, deselected ' + later + ' frames later', { first, laterAt: barOf(tabs).scrollLeft });
+        expect(1).toBe(1);
+      });
+    }
+  }
+});

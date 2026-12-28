@@ -1,0 +1,64 @@
+/* The reviewer's probe for the second recheck of #1210, 2026-12-28: a real change of the window after a dialog that the page closes when the
+ * person answers. It is recheck-window.ts.txt with other steps, and runs as that one says. */
+import '../src/snackbar/snackbar.ts';
+import '../src/button/button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import '../src/dialog/dialog.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const log = (m: string) => fetch('/log', { method: 'POST', body: m });
+const x = (c: string) => fetch('/x?' + encodeURIComponent(c)).then(() => wait(200));
+const by = (id: string): any => document.getElementById(id);
+const name = () => { const e: any = document.activeElement; return e ? e.id || e.localName : String(e); };
+async function chips(label: string, steps: string[]) {
+  document.body.innerHTML = '<button id=before>b</button><mx-chip-set aria-label=Chips>' + ['A', 'B', 'C', 'D'].map((c) => `<mx-input-chip id=${c} removelabel="Remove ${c}">${c}</mx-input-chip>`).join('') + '</mx-chip-set><button id=after>a</button>';
+  await wait(200);
+  const out: string[] = [];
+  const events: string[] = [];
+  for (const t of ['focusin', 'focusout']) document.body.firstElementChild!.nextElementSibling!.addEventListener(t, (e: any) => events.push(t + ' ' + e.target.id));
+  by('B').focus();
+  const b = by('B');
+  if (steps[0] === 'remove-last') {
+    by('D').focus(); await x('key Delete'); await x('away'); by('D').remove(); await wait(100); const r = name(); await x('back'); await x('key Delete');
+    await log('  chips | ' + label + ' | after the removal ' + r + ', back ' + name() + ' | ' + events.join(', '));
+    return;
+  }
+  for (const s of steps) {
+    if (s === 'remove') { b.remove(); await wait(100); }
+    else if (s === 'focus after and remove') { by('after').focus(); b.remove(); await wait(100); }
+    else if (s === 'blur') { b.shadowRoot.activeElement.blur(); await wait(50); }
+    else if (s === 'ask C') by('C').dispatchEvent(new Event('remove', { bubbles: true }));
+    else if (s === 'remove C') { by('C').remove(); await wait(100); }
+    else if (s === 'focus after') by('after').focus();
+    else if (s === 'draw again') { document.querySelector('mx-chip-set')!.innerHTML = ['A', 'C', 'D'].map((c) => `<mx-input-chip id=${c} removelabel="Remove ${c}">${c}</mx-input-chip>`).join(''); await wait(100); }
+    else if (s === 'remove A') { by('A').remove(); await wait(100); }
+    else await x(s);
+    out.push(s + ' -> ' + name());
+  }
+  await log('  chips | ' + label + ' | hasFocus ' + document.hasFocus() + ' | ' + out.join('; ') + ' | ' + events.join(', '));
+}
+
+await customElements.whenDefined("mx-chip-set");
+
+async function answered(tag: string, redraw: boolean) {
+  const chip = (c: string) => '<mx-input-chip id=' + c + ' removelabel="Remove ' + c + '">' + c + '</mx-input-chip>';
+  document.body.innerHTML = '<mx-chip-set aria-label=Chips>' + ['A', 'B', 'C', 'D'].map(chip).join('') + '</mx-chip-set><' + tag + ' id=dialog><button id=ok>ok</button></' + tag + '>';
+  await wait(200);
+  const out: string[] = [], events: string[] = []; const set: any = document.querySelector('mx-chip-set'); const d = by('dialog');
+  for (const t of ['focusin', 'focusout']) set.addEventListener(t, (e: any) => events.push(t + ' ' + e.target.id));
+  set.addEventListener('remove', () => d.showModal());
+  by('ok').addEventListener('click', () => d.close());
+  if (redraw) { by('A').focus(); await x('key Delete'); await x('key Escape'); out.push('A cancelled -> ' + name()); }
+  by('B').focus();
+  for (const s of ['key Delete', 'key Enter', 'away']) { await x(s); out.push(s + ' -> ' + name()); }
+  if (redraw) set.innerHTML = ['A', 'C', 'D'].map(chip).join(''); else by('B').remove();
+  await wait(150); out.push((redraw ? 'the page draws A C D' : 'the page removes B') + ' -> ' + name());
+  await x('back'); out.push('back -> ' + name());
+  await log('  ' + tag + ' | closed when the person answers' + (redraw ? ', after a cancelled removal of A' : '') + ' | ' + out.join('; ') + ' | ' + events.join(', '));
+}
+await wait(1500);
+await log(navigator.userAgent);
+await x('click');
+await chips('the removal while another window has focus', ['key Delete', 'away', 'remove', 'back']);
+for (const tag of ['dialog', 'mx-dialog']) for (const redraw of [false, true]) await answered(tag, redraw);
+await log('END');

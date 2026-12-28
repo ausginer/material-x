@@ -121,6 +121,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     dockedToolbar,
     floatingToolbar,
     bottomSheet,
+    carouselItem,
     fabMenu,
     sideSheet,
   ] = await Promise.all([
@@ -176,6 +177,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/toolbar/styles/docked/tokens.ts'),
     import('../../src/toolbar/styles/floating/tokens.ts'),
     import('../../src/bottom-sheet/styles/tokens.ts'),
+    import('../../src/carousel/styles/item/tokens.ts'),
     import('../../src/fab-menu/styles/default/tokens.ts'),
     import('../../src/side-sheet/styles/tokens.ts'),
   ]);
@@ -256,6 +258,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'fab.extended.tonal.tertiary': fabExtended.extendedTokens[1]!,
     'fab.extended.tonal.primary': fabExtended.extendedTokens[5]!,
     'fab.extended.tonal.secondary': fabExtended.extendedTokens[6]!,
+    'carousel-item': carouselItem.itemTokens,
     'card.filled': card.defaultTokens,
     'card.elevated': elevatedCard.elevatedTokens,
     'card.outlined': outlinedCard.outlinedTokens,

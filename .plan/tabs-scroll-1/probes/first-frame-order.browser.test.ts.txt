@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf } from './tabs.fixtures.ts';
+
+// The steps of the feature proof's case b. Both reads are in the frame whose callback the row goes on
+// in: `early` by an observer that observes before the container's microtask observes the bar again,
+// `late` by one that observes after that microtask. `frames` counts the frames that started since.
+describe.each(['tabs', 'link-tabs'] as const)('order %s', (kind) => {
+  it('b', async () => {
+    const errors: string[] = [];
+    addEventListener('error', ({ message }) => errors.push(message));
+    const { tabs, items } = await createTabs({
+      kind, labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), layout: 'scrollable', width: 400, selected: 0,
+    });
+    let frames = 0;
+    requestAnimationFrame(() => { frames += 1; });
+    const added = createTab(kind, 'Added');
+    added.toggleAttribute('selected', true);
+    items[0]!.toggleAttribute('selected', false);
+    tabs.append(added);
+    const read = () => ({ frames, at: Math.round(barOf(tabs).scrollLeft), cut: cutOf(tabs, added) });
+    const early = resizeObserved().then(read);
+    for (let turn = 0; turn < 5; turn += 1) await Promise.resolve();
+    const late = resizeObserved().then(read);
+    const result = { early: await early, late: await late };
+    await new Promise((done) => setTimeout(done, 200));
+    console.log('PROBE ' + server.browser + ' ' + kind + ' ' + JSON.stringify({ ...result, errors }));
+    expect(1).toBe(1);
+  });
+});

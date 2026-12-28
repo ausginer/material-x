@@ -1,0 +1,66 @@
+/* The reviewer's model for the second recheck of #1210, 2026-12-28. It holds findPlace() of useRemovedFocus.ts as at c9940eb96, and compares it with
+ * the place for every run of one to six chips that adds none and removes only chips that asked. It runs with node, without .txt. */
+type ControlledElement = any;
+/** The chips from `start` on, up to the first one that `others` holds too. */
+function takeUnshared(
+  chips: readonly ControlledElement[],
+  start: number,
+  others: readonly ControlledElement[],
+): readonly ControlledElement[] {
+  const rest = chips.slice(start);
+  const end = rest.findIndex((chip) => others.includes(chip));
+
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
+/**
+ * Finds the place that a removed chip had: after the last chip before it that
+ * stays, and after the new chips that replaced the ones between the two.
+ *
+ * The page removed as many chips there as left, less the new ones. A `remove`
+ * alone doesn't show a removal, because the page may have kept the chip and
+ * replaced it now.
+ */
+function findPlace(
+  current: readonly ControlledElement[],
+  previous: readonly ControlledElement[],
+  removed: ControlledElement,
+  asked: WeakSet<ControlledElement>,
+): number {
+  const before = new Set(previous.slice(0, previous.indexOf(removed)));
+  const start = current.findLastIndex((chip) => before.has(chip)) + 1;
+  const left = takeUnshared(
+    previous,
+    previous.indexOf(current[start - 1]!) + 1,
+    current,
+  );
+  const added = takeUnshared(current, start, previous).length;
+  const earlier = left.slice(0, left.indexOf(removed));
+  // The removals besides this one. The page may also add chips in the same
+  // script, which would make the number negative.
+  const others = Math.max(left.length - added - 1, 0);
+  const replaced =
+    earlier.length -
+    Math.min(earlier.filter((chip) => asked.has(chip)).length, others);
+
+  // A chip that left without a `remove` may have no new chip in its place.
+  return start + Math.min(replaced, added);
+}
+
+
+// Chips 0..n-1. f is removed and asked. Each other chip: asked or not; stays, is drawn again, or is removed (only when it asked). No chip is added.
+let promised = 0, bad = 0, mixed = 0, mixedBad = 0, never = 0; const ex: string[] = [];
+for (const n of [1, 2, 3, 4, 5, 6]) for (let f = 0; f < n; f++) for (let c = 0; c < 5 ** (n - 1); c++) {
+  let k = c; const st: string[] = [];
+  for (let i = 0; i < n; i++) { if (i === f) { st.push('askX'); continue; } st.push(['stay', 'draw', 'askstay', 'askdraw', 'askX'][k % 5]!); k = Math.floor(k / 5); }
+  const prev = st.map((s, i) => ({ i, s })); const asked = new WeakSet<any>(prev.filter((p) => p.s.startsWith('ask')));
+  const cur = prev.filter((p) => !p.s.endsWith('X')).map((p) => (p.s.endsWith('stay') ? p : { i: p.i, s: 'new' }));
+  const want = cur.filter((p) => p.i < f).length; const got = findPlace(cur, prev, prev[f], asked);
+  const others = prev.filter((p) => p.i !== f && p.s.startsWith('ask'));
+  const isMixed = others.some((p) => p.s === 'askX') && others.some((p) => p.s !== 'askX');
+  if (got < 0 || got > cur.length || Number.isNaN(got)) never++;
+  if (isMixed) { mixed++; if (got !== want) mixedBad++; } else { promised++; if (got !== want) { bad++; if (ex.length < 8) ex.push(st.join(',') + ' want ' + want + ' got ' + got); } }
+}
+console.log(JSON.stringify({ promised, bad, ex, mixed, mixedBad, outOfRange: never }));
+// The other order, which takes the later chips that asked as removed first, replaces the Math.min(...) of `replaced` with:
+// Math.max(Math.min(others - left.slice(left.indexOf(removed) + 1).filter((chip) => asked.has(chip)).length, earlier.filter((chip) => asked.has(chip)).length), 0)

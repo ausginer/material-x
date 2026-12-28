@@ -1,8 +1,14 @@
-/** Focuses `element`, and tells whether it took focus. */
+/**
+ * Focuses `element`, and tells whether it took focus. It asks the element's
+ * tree, because an `<iframe>` that has the focus doesn't match `:focus`.
+ */
 function focuses(element: HTMLElement): boolean {
   element.focus();
 
-  return element.matches(':focus');
+  return (
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    (element.getRootNode() as Document | ShadowRoot).activeElement === element
+  );
 }
 
 /**
