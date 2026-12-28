@@ -1,0 +1,123 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { settleAnimations } from '../browser.ts';
+import { arranged, boxOf, createItem, finishMotion, scrollRested } from './carousel.fixtures.ts';
+
+type Mode = 'open' | 'closed';
+type Tree = { top: HTMLElement; carousel: HTMLElement; slots: HTMLSlotElement[]; hosts: HTMLElement[] };
+const STYLE = 'inline-size: 412px; block-size: 200px';
+const attrs = (layout: string, dir: string) => 'aria-label="L" layout="' + layout + '" dir="' + dir + '" style="' + STYLE + '"';
+const LAYOUTS = ['multi-browse', 'hero', 'center-aligned-hero', 'uncontained', 'full-screen'];
+
+function direct(layout: string, dir: string): Tree {
+  const top = document.createElement('div');
+  top.innerHTML = '<mx-carousel ' + attrs(layout, dir) + '></mx-carousel>';
+  document.body.append(top);
+  return { top, carousel: top.firstElementChild as HTMLElement, slots: [], hosts: [] };
+}
+/** Slots a, (default), z in the carousel, by one or two wrappers. */
+function wrapped(layout: string, dir: string, mode: Mode, deep: boolean): Tree {
+  const top = document.createElement('div');
+  const inner = document.createElement('div');
+  const root = inner.attachShadow({ mode });
+  root.innerHTML = '<mx-carousel ' + attrs(layout, dir) + '><slot name="a"></slot><slot></slot><slot name="z"></slot></mx-carousel>';
+  const carousel = root.firstElementChild as HTMLElement;
+  let slots = [...root.querySelectorAll('slot')];
+  if (deep) {
+    const outer = top.attachShadow({ mode });
+    inner.innerHTML = '<slot name="a" slot="a"></slot><slot></slot><slot name="z" slot="z"></slot>';
+    outer.append(inner);
+    slots = [...slots, ...inner.querySelectorAll('slot')];
+    document.body.append(top);
+    return { top, carousel, slots, hosts: [top] };
+  }
+  document.body.append(inner);
+  return { top: inner, carousel, slots, hosts: [inner] };
+}
+const n = (v: number) => Math.round(v * 2) / 2;
+const LATE: string[] = [];
+const labelOf = (i: Element | null | undefined) => i?.textContent?.trim() ?? '-';
+async function rest(c: HTMLElement) { await arranged(); await finishMotion(c); await settleAnimations(c); await arranged(); }
+
+async function state(c: HTMLElement, items: HTMLElement[]) {
+  const out: unknown[] = [];
+  const max = c.scrollWidth - c.clientWidth; const maxY = c.scrollHeight - c.clientHeight;
+  out.push('tab ' + c.getAttribute('tabindex'), 'max ' + n(max) + ' ' + n(maxY));
+  const rtl = getComputedStyle(c).direction === 'rtl';
+  const snap = c.style.scrollSnapType; c.style.scrollSnapType = 'none';
+  for (const at of [0, 0.35, 1]) {
+    c.scrollTo({ left: (rtl ? -1 : 1) * Math.round(max * at), top: Math.round(maxY * at), behavior: 'instant' });
+    await arranged();
+    if (!at && (Math.abs(c.scrollLeft) > 1 || c.scrollTop > 1)) { const was = n(c.scrollLeft) + ',' + n(c.scrollTop); await scrollRested(c); LATE.push('scrollTo 0 at once, two frames later at ' + was + ', at rest ' + n(c.scrollLeft) + ',' + n(c.scrollTop)); c.scrollTo({ left: 0, top: 0, behavior: 'instant' }); await arranged(); }
+    const o = c.getBoundingClientRect();
+    for (const i of items) {
+      if (!i.checkVisibility()) continue;
+      const b = boxOf(i).getBoundingClientRect(); const h = i.getBoundingClientRect();
+      out.push(labelOf(i) + ' ' + [b.left - o.left, b.top - o.top, b.width, h.left - o.left, h.width].map(n).join(' '));
+    }
+  }
+  // Which item is the stop depends on where focus was. That there is one doesn't.
+  const enabled = items.filter((i) => i.checkVisibility() && !i.hasAttribute('disabled'));
+  out.push('stops ' + enabled.filter((i) => boxOf(i).getAttribute('tabindex') !== '-1').length + ' of ' + (enabled.length > 0));
+  c.style.scrollSnapType = snap;
+  c.scrollTo({ left: 0, top: 0, behavior: 'instant' }); await arranged();
+  return out;
+}
+async function keys(c: HTMLElement, items: HTMLElement[]) {
+  const out: string[] = [];
+  const first = items.find((i) => i.checkVisibility() && !i.hasAttribute('disabled'));
+  if (!first) return ['none'];
+  first.focus(); await scrollRested(c);
+  const v = c.getAttribute('layout') === 'full-screen'; const rtl = getComputedStyle(c).direction === 'rtl';
+  const next = v ? '{ArrowDown}' : rtl ? '{ArrowLeft}' : '{ArrowRight}';
+  for (const k of [next, next, '{End}', '{Home}']) { await userEvent.keyboard(k); await scrollRested(c); out.push(k + labelOf(document.activeElement) + '@' + n(c.scrollLeft) + ',' + n(c.scrollTop) + ' stop ' + items.filter((i) => boxOf(i).getAttribute('tabindex') !== '-1' && i.checkVisibility() && !i.hasAttribute('disabled')).map(labelOf).join('')); }
+  (document.activeElement as HTMLElement).blur();
+  return out;
+}
+const mk = (name: string, slot = '') => { const i = createItem('mx-carousel-button-item', name); if (slot) i.slot = slot; return i; };
+let seed = 7; const rnd = (k: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * k); };
+
+it('wrapped', { tags: ['playwright'], timeout: 900_000 }, async () => {
+  const lines: string[] = [];
+  // A wrapped carousel, after random changes, against a new direct one with the shown items.
+  const order = (host: HTMLElement) => { const all = [...host.children].filter((e) => e.localName !== 'slot') as HTMLElement[]; return [...all.filter((i) => i.slot === 'a'), ...all.filter((i) => !i.slot), ...all.filter((i) => i.slot === 'z')]; };
+  let same = 0; let differ = 0;
+  const compare = async (what: string, t: Tree, host: HTMLElement, layout: string, dir: string, withKeys: boolean) => {
+    const items = order(host); const shown = items.filter((i) => i.checkVisibility());
+    await rest(t.carousel);
+    const a = await state(t.carousel, items); const ak = withKeys ? await keys(t.carousel, items) : [];
+    const d = direct(layout, dir); const copies = shown.map((i) => { const m = mk(labelOf(i)); m.toggleAttribute('disabled', i.hasAttribute('disabled')); return m; });
+    d.carousel.append(...copies); await rest(d.carousel);
+    const b = await state(d.carousel, copies); const bk = withKeys ? await keys(d.carousel, copies) : [];
+    d.top.remove();
+    if (LATE.length) lines.push('LATE ' + what + ': ' + LATE.splice(0).join('; '));
+    if (JSON.stringify([a, ak]) === JSON.stringify([b, bk])) same++;
+    else { differ++; const x = [...a, ...ak].map(String); const y = [...b, ...bk].map(String); const at = x.findIndex((s, k) => s !== y[k]); if (differ < 20) lines.push('DIFFERS ' + what + ' shown ' + shown.map(labelOf).join('') + ' #' + at + ': ' + x[at] + ' | direct: ' + y[at]); }
+  };
+  for (const layout of LAYOUTS) for (const dir of ['ltr', 'rtl']) for (const [mode, deep] of [['open', false], ['closed', false], ['closed', true]] as const) {
+    const t = wrapped(layout, dir, mode, deep); const host = t.hosts[0]!;
+    host.append(mk('A', 'a'), mk('B'), mk('C'), mk('D'), mk('E'), mk('F', 'z'));
+    const what = [layout, dir, mode, deep ? 'two wrappers' : 'one'].join(' ');
+    await compare(what + ', all', t, host, layout, dir, true);
+    let id = 0;
+    for (let round = 0; round < 6; round++) {
+      const ops: string[] = [];
+      if (rnd(2)) t.carousel.scrollTo({ left: (dir === 'rtl' ? -1 : 1) * rnd(600), top: layout === 'full-screen' ? rnd(600) : 0, behavior: rnd(2) ? 'smooth' : 'instant' });
+      for (let k = 0; k <= rnd(4); k++) {
+        const kids = [...host.children].filter((e) => e.localName !== 'slot') as HTMLElement[]; const pick = kids[rnd(kids.length)]!;
+        const op = rnd(8);
+        if (op < 3) { const s = t.slots[rnd(t.slots.length)]!; s.hidden = !s.hidden; ops.push('slot ' + t.slots.indexOf(s) + (s.hidden ? ' hidden' : ' shown')); }
+        else if (op === 3) { pick.hidden = !pick.hidden; ops.push(labelOf(pick) + ' hidden ' + pick.hidden); }
+        else if (op === 4) { const m = mk('N' + id++, ['', 'a', 'z'][rnd(3)]); host.insertBefore(m, pick); ops.push('add'); }
+        else if (op === 5 && kids.length > 3) { pick.remove(); ops.push('remove ' + labelOf(pick)); }
+        else if (op === 6) { pick.slot = ['', 'a', 'z'][rnd(3)]!; if (!pick.slot) pick.removeAttribute('slot'); ops.push('reslot ' + labelOf(pick)); }
+        else { pick.toggleAttribute('disabled'); ops.push('disable ' + labelOf(pick)); }
+        if (rnd(3) === 0) await arranged();
+      }
+      await compare(what + ' round ' + round + ' [' + ops.join('; ') + ']', t, host, layout, dir, round % 3 === 2);
+    }
+    t.top.remove();
+  }
+  lines.push('same ' + same + ', differ ' + differ);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+});

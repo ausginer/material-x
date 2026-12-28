@@ -79,8 +79,12 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
         // An icon counts by its element's box: its name in letters, which
         // the icon font draws as one glyph, is wider. An SVG's shapes are
         // in its own viewport. A text clipped to nothing is read and not
-        // painted, as a badge's label.
-        if (element.matches('mx-icon, svg') || clipPath !== 'none') {
+        // painted, as a badge's label. A carousel cuts its items and has some
+        // out of view.
+        if (
+          element.matches('mx-icon, svg, mx-carousel') ||
+          clipPath !== 'none'
+        ) {
           continue;
         }
 

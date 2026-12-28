@@ -1,0 +1,841 @@
+The witnesses of the production source, 2026-12-26. Each mutation was applied alone, and the
+rows that then failed are below it.
+
+C1 to C25 and C31: node .plan/carousel-1/probes/witnesses.mjs, in a copy of the branch without git.
+C2, C18 to C25 and C31 ran on 769f78f4a, the others on the same source before the repair of C31.
+C26 to C30: the site's rows, with a new build of the site, and of material-x where it changed.
+C26a and C26b need no build. C27a, C27c, C28 and C29 ran in the copy.
+C20f and C32 to C35, 2026-12-28, are at the end: witnesses.mjs on 53a888569, in the three engines.
+
+C1 chromium: the end keeps the first arrangement
+  16 of 92 rows of tests/carousel/carousel-layout fail
+  - multi-browse, 412 px wide ltr should draw the items at stop 8 (C1)
+    AssertionError: expected [ [ 8, +0, 186 ], [ 9, 194, 122 ] ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 9 (C1)
+    AssertionError: expected [ [ 9, +0, 186 ] ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+  - multi-browse, 412 px wide rtl should draw the items at stop 8 (C1)
+    AssertionError: expected [ [ 8, +0, 186 ], [ 9, 194, 122 ] ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+  - multi-browse, 412 px wide rtl should draw the items at stop 9 (C1)
+    AssertionError: expected [ [ 9, +0, 186 ] ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+C2 chromium: the width and the place use different timings
+  6 of 93 rows of tests/carousel/carousel-layout fail
+  - multi-browse, 412 px wide should move and widen the items linearly between two stops, 8px apart (C2)
+    AssertionError: expected [ …(6) ] to deeply equal [ …(6) ]
+  - multi-browse, 600 px wide should move and widen the items linearly between two stops, 8px apart (C2)
+    AssertionError: expected [ { start: -80, width: 56 }, …(5) ] to deeply equal [ …(6) ]
+  - hero, 412 px wide should move and widen the items linearly between two stops, 8px apart (C2)
+    AssertionError: expected [ { start: -80, width: 56 }, …(5) ] to deeply equal [ …(6) ]
+  - hero, 1000 px wide should move and widen the items linearly between two stops, 8px apart (C2)
+    AssertionError: expected [ { start: -80, width: 56 }, …(5) ] to deeply equal [ …(6) ]
+C3 chromium: the arrangement counts places without items
+  2 of 92 rows of tests/carousel/carousel-layout fail
+  - few items (C3) should arrange the others when an item is hidden, and it again when it is shown
+    AssertionError: expected [ [ [ +0, +0, 186 ], …(1) ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 2, …(2) ] ], …(1) ]
+  - an item’s own place (C24) should go when the item is hidden
+    AssertionError: expected 5 to be +0 // Object.is equality
+C4 firefox: the cells and the padding have no size before the first arrangement
+  11 of 92 rows of tests/carousel/carousel-layout fail
+  - few items (C3) should show two items as a large and a small one in hero
+  - few items (C3) should show three items as a large, a medium and a small one
+  - the scroll position should start with the first item large (C4)
+  - largemaxwidth (C13) should apply when the carousel is created with it
+C5 chromium: the scroll position is kept in pixels
+  1 of 93 rows of tests/carousel/carousel-layout fail
+  - the scroll position should keep the first large item of hero when the carousel gets another width (C5)
+    AssertionError: expected [ 1536, [ 3, +0, 504 ] ] to deeply equal [ NumberCloseTo 2048 (1 digit), …(1) ]
+C6 chromium: focus() alone brings the item into view
+  4 of 20 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be brought to the large width when a key moves the focus on in the same frame
+    Error: expected false to be true // Object.is equality
+  - the item with visible focus (C6) should be brought to the large width by the keys, ltr
+    Error: expected false to be true // Object.is equality
+  - the item with visible focus (C6) should be brought to the large width by the keys, rtl
+    Error: expected false to be true // Object.is equality
+  - the item with visible focus (C6) should be brought to the large width by Tab
+    Error: expected false to be true // Object.is equality
+C7a chromium: the host has -1 beside interactive items
+  6 of 20 rows of tests/carousel/carousel-focus fail
+  - the items’ tab stop (C6) should be one, which the arrow keys move
+    AssertionError: expected [ …(10) ] to deeply equal [ …(10) ]
+  - the items’ tab stop (C6) should skip plain, disabled and hidden items
+    AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-carousel-button-item>…(2)</mx-carousel-button-item> // Object.is equality
+  - the item with visible focus (C6) should be brought to the large width by Tab
+    AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-carousel-button-item>…(2)</mx-carousel-button-item> // Object.is equality
+  - the host’s tabindex (C7) should be absent with an item that takes focus
+    Error: [2mexpect([22m[31melement[39m[2m).not.toHaveAttribute([22m[32m[32m"tabindex"[32m[39m[2m) // element.hasAttribute("tabindex")[22m
+C7b chromium: the host has 0 beside interactive items
+  4 of 20 rows of tests/carousel/carousel-focus fail
+  - the items’ tab stop (C6) should skip plain, disabled and hidden items
+    AssertionError: expected <mx-carousel …(3)>…(5)</mx-carousel> to be <mx-carousel-button-item>…(2)</mx-carousel-button-item> // Object.is equality
+  - the host’s tabindex (C7) should be absent with an item that takes focus
+    Error: [2mexpect([22m[31melement[39m[2m).not.toHaveAttribute([22m[32m[32m"tabindex"[32m[39m[2m) // element.hasAttribute("tabindex")[22m
+  - the host’s tabindex (C7) should come and go with the last item that takes focus
+    AssertionError: expected [ '0', '0', '0', '0', '0', '0' ] to deeply equal [ '0', null, '0', null, '0', null ]
+  - the host’s tabindex (C7) should let Tab reach an item
+    AssertionError: expected <mx-carousel …(3)>…(10)</mx-carousel> to be <mx-carousel-button-item>…(2)</mx-carousel-button-item> // Object.is equality
+C7c chromium: the component knows its own value by comparing it
+  2 of 20 rows of tests/carousel/carousel-focus fail
+  - the host’s tabindex (C7) should be the page’s own 0 with items that take focus and without
+    AssertionError: expected [ null, '0' ] to deeply equal [ '0', '0' ]
+  - the host’s tabindex (C7) should stay the page’s 0 over the component’s 0 when an item that takes focus comes
+    Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"tabindex"[32m[39m[2m, [22m[32m[32m"0"[32m[39m[2m) // element.getAttribute
+C8a chromium: the animation ignores the preference
+  5 of 92 rows of tests/carousel/carousel-layout fail
+  - an item’s own place (C24) with reduced motion should be the same after an arrangement at another stop
+    AssertionError: expected [ [ 4, +0, 192 ], …(2) ] to deeply equal [ [ 4, NumberCloseTo{…}, …(1) ], …(3) ]
+  - reduced motion (C8) should keep every item of multi-browse at the large width on its cell along the scroll
+    AssertionError: expected 122 to be close to 186, received difference is 64, but expected 0.05
+  - reduced motion (C8) should keep every item of hero at the large width on its cell along the scroll
+    AssertionError: expected 56 to be close to 316, received difference is 260, but expected 0.05
+  - reduced motion (C8) should keep every item of center-aligned-hero at the large width on its cell along the scroll
+    AssertionError: expected 56 to be close to 252, received difference is 196, but expected 0.05
+C8b chromium: the places leave out the end space
+  4 of 92 rows of tests/carousel/carousel-layout fail
+  - an item’s own place (C24) with reduced motion should be the same after an arrangement at another stop
+    AssertionError: expected [ [ 4, +0, 192 ], [ 5, 200, 192 ] ] to deeply equal [ [ 4, NumberCloseTo{…}, …(1) ], …(2) ]
+  - reduced motion (C8) should keep every item of multi-browse at the large width on its cell along the scroll
+    AssertionError: expected -287.375 to be close to -251, received difference is 36.375, but expected 0.5
+  - reduced motion (C8) should keep every item of hero at the large width on its cell along the scroll
+    AssertionError: expected -456.890625 to be close to -446, received difference is 10.890625, but expected 0.5
+  - reduced motion (C8) should keep every item of center-aligned-hero at the large width on its cell along the scroll
+    AssertionError: expected -372.5625 to be close to -350, received difference is 22.5625, but expected 0.5
+C9 chromium: the label leaves the tree when it fades
+  1 of 20 rows of tests/carousel/carousel-focus fail
+  - the roles and the names (C9) should be a list of items named by their labels, also a faded one
+    AssertionError: expected [ [ 'list', 'Places', …(1) ] ] to deeply equal [ [ 'list', 'Places', …(1) ] ]
+C10 chromium: the cut has no room for the indicator
+  2 of 16 rows of tests/carousel/carousel.spec fail
+  - the focus indicator should be drawn whole beside the first item
+    AssertionError: expected [ [ 255, 255, 255 ], …(2) ] to deeply equal [ Array(3) ]
+  - the focus indicator should be drawn whole beside the last item
+    AssertionError: expected [ [ 255, 255, 255 ], …(2) ] to deeply equal [ Array(3) ]
+C11 chromium: the box is placed inside its cell
+  67 of 92 rows of tests/carousel/carousel-layout fail
+  - multi-browse, 412 px wide ltr should draw the items at stop 0 (C1)
+    AssertionError: expected [ [ +0, +0, 186 ] ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 4 (C1)
+    AssertionError: expected [ [ 3, 92.34375, 152.890625 ], …(1) ] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 8 (C1)
+    AssertionError: expected [ [ 7, -8, 56 ], [ 8, 64, 186 ] ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 9 (C1)
+    AssertionError: expected [ [ 8, 56, 122 ], [ 9, 194, 186 ] ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+C12 chromium: far items stand at the carousel's edge
+  2 of 93 rows of tests/carousel/carousel-layout fail
+  - the scroll position should bring an item into view by focus(), from stop 0 to item 7 (C12)
+    Error: expected false to be true // Object.is equality
+  - the scroll position should bring an item into view by focus(), from stop 9 to item 2 (C12)
+    Error: expected false to be true // Object.is equality
+C13 chromium: the arrangement doesn't run at its change
+  2 of 92 rows of tests/carousel/carousel-layout fail
+  - largemaxwidth (C13) should follow the attribute when it is set, changed and removed
+    AssertionError: expected [ 186, 186, 186 ] to deeply equal [ NumberCloseTo 108 (1 digit), …(2) ]
+  - largemaxwidth (C13) should follow the property when it is set, changed and removed
+    AssertionError: expected [ 186, 186, 186 ] to deeply equal [ NumberCloseTo 108 (1 digit), …(2) ]
+C14 chromium: the carousel reads a private property that its host doesn't declare
+  1 of 70 rows of tests/private-properties fail
+  - private custom properties (#217) should declare on the host of mx-carousel every private custom property that its stylesheets read, unconditionally
+    AssertionError: mx-carousel reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expec
+C15a firefox: the keyframes read the press value
+  10 of 15 rows of tests/carousel/carousel-press fail
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen the first item while it is held, and its neighbors give way
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen an item between two others while it is held, and its neighbors give way
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+  - mx-carousel-link-item, pressed by a pointer (C15) should widen the first item while it is held, and its neighbors give way
+C15b chromium: items without keyframes don't widen
+  2 of 15 rows of tests/carousel/carousel-press fail
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    AssertionError: expected [ [ [ +0, +0, 186 ] ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 1, …(2) ] ], …(1) ]
+  - mx-carousel-link-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    AssertionError: expected [ [ [ +0, +0, 186 ] ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 1, …(2) ] ], …(1) ]
+C16 chromium: the content keeps the large width
+  1 of 15 rows of tests/carousel/carousel-press fail
+  - should lay out the content of a pressed large item at least as wide as its box (C16)
+    AssertionError: expected [ 186, 194, 186 ] to deeply equal [ NumberCloseTo 186 (1 digit), …(2) ]
+C17 chromium: the press value ignores the preference
+  1 of 15 rows of tests/carousel/carousel-press fail
+  - should change the width at once under reduced motion (C17)
+    AssertionError: expected [ [ +0, -0.359375, 186.71875 ], …(1) ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ] ]
+C18a chromium: the motion starts at the new places
+  17 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - when an item is added after the first shown (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [ 122 ] ] to deeply equal [ NumberCloseTo 776 (1 digit), …(2) ]
+  - when an item is added after the first shown (C18) should be on the way at 60ms
+    AssertionError: expected [ { start: +0, width: 186 }, …(2) ] to not deeply equal [ …(3) ]
+  - when an item is added at the end of two (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ +0, [ …(2) ], [ 56 ] ] to deeply equal [ NumberCloseTo 0 (1 digit), …(2) ]
+  - when an item is added at the end of two (C18) should be on the way at 60ms
+    AssertionError: expected [ { start: +0, width: 186 }, …(2) ] to not deeply equal [ …(3) ]
+C18b chromium: a second motion starts from rest
+  1 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - a second change at 60ms (C18) should start at the speed that the items have
+    AssertionError: expected 0.4901185770750988 to be greater than 0.5
+C18c chromium: the cells move with the drawing
+  11 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - when the layout changes to hero (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [] ] to deeply equal [ NumberCloseTo 1296 (1 digit), …(2) ]
+  - when the layout changes to hero (C18) should end each item in its place
+    AssertionError: expected [ { start: -20.59375, …(1) }, …(2) ] to deeply equal [ …(2) ]
+  - when largemaxwidth changes the numbers (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [] ] to deeply equal [ NumberCloseTo 464 (1 digit), …(2) ]
+  - when largemaxwidth changes the numbers (C18) should end each item in its place
+    AssertionError: expected [ { start: -40.609375, …(1) }, …(4) ] to deeply equal [ …(4) ]
+C19a chromium: every arrangement starts the springs
+  2 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - nothing moves (C19) should draw the items in their places at once for a new order of the same items
+    AssertionError: expected [ [ …(3) ], 2 ] to deeply equal [ Array(2) ]
+  - nothing moves (C19) should draw the items in their places at once when the width keeps the numbers
+    AssertionError: expected [ [ { start: +0, …(1) }, …(2) ], 2 ] to deeply equal [ Array(2) ]
+C19b chromium: a change that replaces every item starts the springs
+  1 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - nothing moves (C19) should draw the items in their places at once when every item is replaced
+    AssertionError: expected [ [ …(3) ], 2 ] to deeply equal [ Array(2) ]
+C20a chromium: a neighbor's spring starts apart from the rearrangement's
+  4 of 18 rows of tests/carousel/carousel-styles fail
+  - style updates (C20) with the second item pressed: true should be few when the third item is removed
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be few when the third item is hidden
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be few when the third and the fourth item are hidden
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be at most two when an item is shown
+    AssertionError: expected 3 to be less than or equal to 2
+C20b chromium: the springs start one after another
+  16 of 18 rows of tests/carousel/carousel-styles fail
+  - style updates (C20) should be at most one for layout
+    AssertionError: expected 3 to be less than or equal to 1
+  - style updates (C20) should be at most one for largemaxwidth
+    AssertionError: expected 3 to be less than or equal to 1
+  - style updates (C20) with the second item pressed: false should be few when the first item is removed
+    AssertionError: expected 4 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: false should be few when the third item is removed
+    AssertionError: expected 4 to be less than or equal to 2
+C20c chromium: getAnimations() is read
+  13 of 18 rows of tests/carousel/carousel-styles fail
+  - style updates (C20) should be at most one for layout
+    AssertionError: expected 2 to be less than or equal to 1
+  - style updates (C20) should be at most one for largemaxwidth
+    AssertionError: expected 2 to be less than or equal to 1
+  - style updates (C20) with the second item pressed: false should be few when the first item is removed
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: false should be few when the third item is removed
+    AssertionError: expected 3 to be less than or equal to 2
+C20d chromium: the tab stop is chosen twice
+  1 of 18 rows of tests/carousel/carousel-styles fail
+  - choices of the tab stop (C20) should be one when an item is removed
+    AssertionError: expected 2 to be 1 // Object.is equality
+C20e chromium: a change of the layout chooses the tab stop
+  2 of 18 rows of tests/carousel/carousel-styles fail
+  - choices of the tab stop (C20) should be none when the layout changes
+    AssertionError: expected 1 to be +0 // Object.is equality
+  - style updates (C20) should be at most one for layout
+    AssertionError: expected 2 to be less than or equal to 1
+C21a chromium: the host has no snapping
+  6 of 93 rows of tests/carousel/carousel-layout fail
+  - the scroll position should keep the first large item of multi-browse when the carousel gets another width (C5)
+    AssertionError: expected [ 776, [ 4, -2.65625, 178.65625 ] ] to deeply equal [ NumberCloseTo 768 (1 digit), …(1) ]
+  - the scroll position should keep the first large item of hero when the carousel gets another width (C5)
+    AssertionError: expected [ 1296, [ 2, -34, 266 ] ] to deeply equal [ NumberCloseTo 2048 (1 digit), …(1) ]
+  - the scroll position should keep it in the first frame of a width that keeps the numbers (C5)
+    AssertionError: expected [ [ 3, -56.3125, 72.3125 ], …(3) ] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ], …(1) ]
+  - snapping (C21) should rest at a stop in multi-browse
+    AssertionError: expected 437 to be close to 388, received difference is 49, but expected 0.5
+C21b chromium: the page's own doesn't replace it
+  1 of 93 rows of tests/carousel/carousel-layout fail
+  - snapping (C21) should stay where it is in uncontained, until the page snaps it
+    AssertionError: expected [ 250, 250 ] to deeply equal [ NumberCloseTo 250 (1 digit), …(1) ]
+C22a chromium: the arrangement's cells stay in uncontained
+  3 of 93 rows of tests/carousel/carousel-layout fail
+  - snapping (C21) should stay where it is in uncontained, until the page snaps it
+    AssertionError: expected [ 250, 250 ] to deeply equal [ NumberCloseTo 250 (1 digit), …(1) ]
+  - the layouts without places (C22) should draw uncontained items at the page’s widths, 8px apart, 16px from both ends
+    AssertionError: expected [ [ …(4) ], 396 ] to deeply equal [ [ { …(2) }, { …(2) }, …(2) ], …(1) ]
+  - the layouts without places (C22) should draw as a new carousel of uncontained after a change from multi-browse, and back
+    AssertionError: expected [ [ [ 40, 186, 186 ], …(9) ], …(1) ] to deeply equal [ [ [ 40, 1912, 1912 ], …(9) ], …(1) ]
+C22b chromium: the arrangement's axis stays in full-screen
+  1 of 20 rows of tests/carousel/carousel-focus fail
+  - the items’ tab stop (C6) should take the block axis’ arrow keys in full-screen
+    AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+C23a chromium: the label's widths don't follow the arrangement
+  1 of 93 rows of tests/carousel/carousel-layout fail
+  - the label and the cut (C23) should show the label at the large and the medium width, and not at the small one
+    AssertionError: expected [ [ …(3) ], [ …(4) ] ] to deeply equal [ [ 1, 1, +0 ], [ 1, 1, 1, +0 ] ]
+C23b chromium: the cut doesn't follow the arrangement
+  68 of 93 rows of tests/carousel/carousel-layout fail
+  - multi-browse, 412 px wide ltr should draw the items at stop 0 (C1)
+    AssertionError: expected [ [ +0, -11, 186 ], …(3) ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 4 (C1)
+    AssertionError: expected [ [ 4, -14.265625, 179.359375 ], …(3) ] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 8 (C1)
+    AssertionError: expected [ [ 7, -11, 56 ], …(2) ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+  - multi-browse, 412 px wide ltr should draw the items at stop 9 (C1)
+    AssertionError: expected [ Array(3) ] to deeply equal [ [ 7, …(2) ], [ 8, …(2) ], …(1) ]
+C24a chromium: the place goes when the animation starts
+  6 of 93 rows of tests/carousel/carousel-layout fail
+  - an item’s own place (C24) should be the same at the start without the animation
+    AssertionError: expected [] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - an item’s own place (C24) should be the same after an arrangement at another stop
+    AssertionError: expected [] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ], …(1) ]
+  - an item’s own place (C24) with reduced motion should be the same at the start without the animation
+    AssertionError: expected [] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ] ]
+  - an item’s own place (C24) with reduced motion should be the same after an arrangement at another stop
+    AssertionError: expected [] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ] ]
+C24b chromium: the place keeps the first arrangement
+  2 of 93 rows of tests/carousel/carousel-layout fail
+  - an item’s own place (C24) should be the same after an arrangement at another stop
+    AssertionError: expected [ [ +0, +0, 186 ], …(2) ] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ], …(1) ]
+  - an item’s own place (C24) with reduced motion should be the same after an arrangement at another stop
+    AssertionError: expected [ [ +0, +0, 186 ], [ 1, 194, 186 ] ] to deeply equal [ [ 4, …(2) ], [ 5, …(2) ] ]
+C25 chromium: the item doesn't connect the hook
+  10 of 158 rows of tests/core/utils/useFocusVisible fail
+  - the focus-visible state should equal the real :focus-visible of mx-carousel-button-item after Tab
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+  - the focus-visible state should equal the real :focus-visible of mx-carousel-link-item after Tab
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+  - the focus-visible state should equal the real :focus-visible of mx-carousel-button-item after a key that follows a click
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+  - the focus-visible state should equal the real :focus-visible of mx-carousel-link-item after a key that follows a click
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+C31a webkit: the keyframes of the placed box have the numbers of the motion
+  4 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 0.5 of an item
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 1 of an item
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 0.5 of an item
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
+C31b chromium: the items' part in the motion doesn't follow the scroll
+  4 of 45 rows of tests/carousel/carousel-rearrangement fail
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 0.5 of an item
+    AssertionError: expected { position: 1458, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 1 of an item
+    AssertionError: expected { position: 1620, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 0.5 of an item
+    AssertionError: expected { position: 864, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
+    AssertionError: expected { position: 960, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+
+C30a: the position isn't read before the root is replaced
+  webkit tests/rows/snapshot.node.test.ts -t C30: 0 passed, 10 failed of 78
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of multi-browse with the containers defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of multi-browse with the items defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of hero with the containers defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of hero with the items defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+
+C30b: the position is set before the first arrangement
+  webkit tests/rows/snapshot.node.test.ts -t C30: 4 passed, 6 failed of 78
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of multi-browse with the containers defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of multi-browse with the items defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of hero with the containers defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+✗ C30: a scroll of the carousel before its upgrade should keep the scroll position of hero with the items defined first
+   AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+
+C26a: the check counts every running animation
+  chromium tests/rows/snapshot-rest.node.test.ts: 9 passed, 5 failed of 14
+✗ CR1: rest with an infinite CSS animation should report rest on /components/ before the bound, while its indicators run
+   AssertionError: expected [ 'div.place: Animation', …(4) ] to deeply equal []
+✗ C26: rest with an animation on a scroll timeline (repo:RD-256) should report rest before the bound while a script's animation follows a scroll
+   AssertionError: expected [ 'div.long.script: Animation' ] to deeply equal []
+✗ C26: rest with an animation on a scroll timeline (repo:RD-256) should still wait for a transition b
+
+C26b: the check leaves out every animation of a script
+  chromium tests/rows/snapshot-rest.node.test.ts: 11 passed, 3 failed of 14
+✗ CR2: every other animation still holds off rest should wait out its bound for a script's infinite animate(), and report it
+   AssertionError: expected [] to deeply equal [ 'div.script: Animation' ]
+✗ C26: rest with an animation on a scroll timeline (repo:RD-256) should report rest before the bound while a sheet's animation follows a scroll
+   AssertionError: expected [ 'div.long.sheet: CSSAnimation' ] to deeply equal []
+✗ C26: rest with an animation on a scroll timeline (repo:RD-256) should still wait for a transitiC27c: the build opens the page on screen
+  chromium tests/rows/components.node.test.ts -t "should draw /components": 10 passed, 2 failed of 228
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+C27b: an instance's width follows the window
+  chromium tests/rows/components.node.test.ts -t "should draw /components": 8 passed, 4 failed of 228
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, held, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, held, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+C29: the carousel arranges its items one frame after its observer
+  chromium tests/rows/snapshot.node.test.ts -t PL-4: 7 passed, 4 failed of 78
+✗ PL-4: the upgrade should keep the layout of /components/ at 800px with the containers defined first
+   AssertionError: expected { Object (animations, microtasks, ...) } to deeply equal { Object (animations, microtasks, ...) }
+✗ PL-4: the upgrade should keep the layout of /components/ at 800px with the items defined first
+   AssertionError: expected { Object (animations, microtasks, ...) } to deeply equal { Object (animations, microtasks, ...) }
+✗ PL-4: the upgrade should keep the layout of /components/ at 1280px with the containers defined first
+   AssertionError: expected { Object (animations, microtasks, ...) } to deeply equal { Object (animations, microtasks, ...) }
+✗ PL-4: the upgrade should keep the layout of /components/ at 1280px with the items defined first
+   AssertionError: expected { Object (animations, microtasks, ...) } to deeply equal { Object (animations, microt
+
+C28: the carousel of the tile keeps its width in the narrowest tile
+  chromium tests/rows/components.node.test.ts -t CP6: 7 passed, 1 failed of 228
+✗ CP6: whole previews should draw each tile in its column and each preview whole at 1280px
+   AssertionError: expected [ 'Carousel: mx-carousel is outside' ] to deeply equal []
+
+C27a: an item has no place without its animation
+  chromium tests/rows/components.node.test.ts -t "should draw /components/carousel": 0 passed, 4 failed of 228
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, held, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, held, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+C27c: the build opens the page on screen
+  chromium tests/rows/components.node.test.ts -t "should draw /components/carousel": 2 passed, 2 failed of 228
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 599px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+✗ CG1: no jump, no flash, no runtime should draw /components/carousel/ at 1280px, off, as upgraded
+   Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+C20f and C32 to C35, 2026-12-28, on 53a888569. C20 counts style updates, which only Chromium has.
+
+C20f chromium: the neighbors are told of a returned press apart from the arrangement
+  4 of 19 rows of tests/carousel/carousel-styles fail
+  - style updates (C20) with the second item pressed: true should be few when the third item is hidden
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be few when the third and the fourth item are hidden
+    AssertionError: expected 4 to be less than or equal to 2
+  - style updates (C20) with the second item pressed: true should be at most two when an item is shown
+    AssertionError: expected 3 to be less than or equal to 2
+  - style updates (C20) should be at most two when a pressed item is shown again
+    AssertionError: expected 3 to be less than or equal to 2
+C32 chromium: the return of a held item is taken for a press alone
+  3 of 18 rows of tests/carousel/carousel-press fail
+  - a held item that is hidden and shown again (C32) should have the places of a held item
+    AssertionError: expected [ [ +0, +0, 182 ], …(3) ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - a held item that is hidden and shown again (C32) should have its place at rest after the release
+    AssertionError: expected [ [ +0, +0, 186 ], …(3) ] to deeply equal [ [ +0, …(2) ], [ 1, …(2) ], …(1) ]
+  - a held item that is hidden and shown again (C32) should take the tab stop back from the host
+    AssertionError: expected [ '0', '0' ] to deeply equal [ '0', null ]
+C33 chromium: the items have no scroll-snap-stop
+  3 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll by three items (C33) should rest in hero after 1 of them
+    AssertionError: expected 972 to be close to 324, received difference is 648, but expected 0.5
+  - a scroll by three items (C33) should rest in center-aligned-hero after 1 of them
+    AssertionError: expected 780 to be close to 260, received difference is 520, but expected 0.5
+  - a scroll by three items (C33) should rest in full-screen after one of them
+    AssertionError: expected 648 to be close to 216, received difference is 432, but expected 0.5
+C34a chromium: the inline axis has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around multi-browse where it is
+    AssertionError: expected [ 311, +0 ] to deeply equal [ +0, +0 ]
+  - a scroll at the carousel’s end (C34) should be contained along the axis of multi-browse
+    AssertionError: expected 'auto' to be 'contain' // Object.is equality
+C34b chromium: the block axis of full-screen has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around full-screen where it is
+    AssertionError: expected [ +0, 300 ] to deeply equal [ +0, +0 ]
+  - a scroll at the carousel’s end (C34) should be contained along the axis of full-screen
+    AssertionError: expected 'auto' to be 'contain' // Object.is equality
+C35 chromium: the scroll to a focused item is smooth under reduced motion
+  1 of 21 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    AssertionError: expected +0 to be close to 1552, received difference is 1552, but expected 0.5
+C32 firefox: the return of a held item is taken for a press alone
+  3 of 18 rows of tests/carousel/carousel-press fail
+  - a held item that is hidden and shown again (C32) should have the places of a held item
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798432052764:168:29
+  - a held item that is hidden and shown again (C32) should have its place at rest after the release
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798432052764:174:29
+  - a held item that is hidden and shown again (C32) should take the tab stop back from the host
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798432052764:178:68
+C33 firefox: the items have no scroll-snap-stop
+  3 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll by three items (C33) should rest in hero after 1 of them
+    @http://127.0.0.1:23320/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432071975:517:31
+  - a scroll by three items (C33) should rest in center-aligned-hero after 1 of them
+    @http://127.0.0.1:23320/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432071975:517:31
+  - a scroll by three items (C33) should rest in full-screen after one of them
+    @http://127.0.0.1:23320/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432071975:526:30
+C34a firefox: the inline axis has no overscroll-behavior
+  1 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should be contained along the axis of multi-browse
+    @http://127.0.0.1:23317/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432105626:559:48
+C34b firefox: the block axis of full-screen has no overscroll-behavior
+  1 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should be contained along the axis of full-screen
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts?import&browserv=1798432137084:559:48
+C35 firefox: the scroll to a focused item is smooth under reduced motion
+  1 of 21 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    @http://127.0.0.1:23321/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798432174715:155:29
+C32 webkit: the return of a held item is taken for a press alone
+  3 of 18 rows of tests/carousel/carousel-press fail
+  - a held item that is hidden and shown again (C32) should have the places of a held item
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts:168:36
+  - a held item that is hidden and shown again (C32) should have its place at rest after the release
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts:174:36
+  - a held item that is hidden and shown again (C32) should take the tab stop back from the host
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts:178:75
+C33 webkit: the items have no scroll-snap-stop
+  3 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll by three items (C33) should rest in hero after 1 of them
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:517:42
+  - a scroll by three items (C33) should rest in center-aligned-hero after 1 of them
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:517:42
+  - a scroll by three items (C33) should rest in full-screen after one of them
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:526:41
+C34a webkit: the inline axis has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around multi-browse where it is
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:555:60
+  - a scroll at the carousel’s end (C34) should be contained along the axis of multi-browse
+    @http://127.0.0.1:23315/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:559:52
+C34b webkit: the block axis of full-screen has no overscroll-behavior
+  2 of 101 rows of tests/carousel/carousel-layout fail
+  - a scroll at the carousel’s end (C34) should leave the scroller around full-screen where it is
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:555:60
+  - a scroll at the carousel’s end (C34) should be contained along the axis of full-screen
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-layout.browser.test.ts:559:52
+C35 webkit: the scroll to a focused item is smooth under reduced motion
+  1 of 21 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    @[native code]
+
+After the repair for a CSS zoom, 2026-12-28, on bd1a4bbf0: its own mutation, and those of C15, C18 and C31, whose sheet or keyframes it changes.
+
+C15a firefox: the keyframes read the press value
+  12 of 18 rows of tests/carousel/carousel-press fail
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen the first item while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen an item between two others while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+  - mx-carousel-link-item, pressed by a pointer (C15) should widen the first item while it is held, and its neighbors give way
+    @http://127.0.0.1:23325/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-press.browser.test.ts?import&browserv=1798435042109:74:40
+RD-265 firefox: the shifts are registered as lengths
+  6 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a motion under a zoom of 0.75 should start each item where it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 0.75 should move the items on from a speed as it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should start each item where it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should move the items on from a speed as it does without the zoom
+    JestExtendError@http://127.0.0.1:23325/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+C15b chromium: items without keyframes don't widen
+  2 of 18 rows of tests/carousel/carousel-press fail
+  - mx-carousel-button-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    AssertionError: expected [ [ [ +0, +0, 186 ] ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 1, …(2) ] ], …(1) ]
+  - mx-carousel-link-item, pressed by a pointer (C15) should widen one of two equally wide items while it is held, and its neighbors give way
+    AssertionError: expected [ [ [ +0, +0, 186 ] ], …(1) ] to deeply equal [ [ [ +0, …(2) ], [ 1, …(2) ] ], …(1) ]
+C18a chromium: the motion starts at the new places
+  17 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - when an item is added after the first shown (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [ 122 ] ] to deeply equal [ NumberCloseTo 776 (1 digit), …(2) ]
+  - when an item is added after the first shown (C18) should be on the way at 60ms
+    AssertionError: expected [ { start: +0, width: 186 }, …(2) ] to not deeply equal [ …(3) ]
+  - when an item is added at the end of two (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ +0, [ …(2) ], [ 56 ] ] to deeply equal [ NumberCloseTo 0 (1 digit), …(2) ]
+  - when an item is added at the end of two (C18) should be on the way at 60ms
+    AssertionError: expected [ { start: +0, width: 186 }, …(2) ] to not deeply equal [ …(3) ]
+C18b chromium: a second motion starts from rest
+  1 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a second change at 60ms (C18) should start at the speed that the items have
+    AssertionError: expected 0.4901185770750988 to be greater than 0.5
+C18c chromium: the cells move with the drawing
+  10 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - when the layout changes to hero (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [] ] to deeply equal [ NumberCloseTo 1296 (1 digit), …(2) ]
+  - when the layout changes to hero (C18) should end each item in its place
+    AssertionError: expected [ { start: -20.59375, …(1) }, …(2) ] to deeply equal [ …(2) ]
+  - when largemaxwidth changes the numbers (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, [ …(3) ], [] ] to deeply equal [ NumberCloseTo 464 (1 digit), …(2) ]
+  - when the width changes the numbers (C18) should start each item where it was drawn, a new one with no width
+    AssertionError: expected [ 776, …(2) ] to deeply equal [ NumberCloseTo 768 (1 digit), …(2) ]
+C31b chromium: the items' part in the motion doesn't follow the scroll
+  4 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 0.5 of an item
+    AssertionError: expected { position: 1458, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 1 of an item
+    AssertionError: expected { position: 1620, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 0.5 of an item
+    AssertionError: expected { position: 864, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
+    AssertionError: expected { position: 960, openGaps: +0, …(1) } to deeply equal { position: NumberCloseTo{…}, …(2) }
+C31a webkit: the keyframes of the placed box have the numbers of the motion
+  4 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 0.5 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+  - a scroll after the layout changes to hero, at 60ms (C31) should take the items along by 1 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 0.5 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+  - a scroll after the width changes the numbers, at 60ms (C31) should take the items along by 1 of an item
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-rearrangement.browser.test.ts:253:13
+
+GrayText-a to c, 2026-12-28: node .plan/carousel-1/probes/witnesses.mjs GrayText chromium, then firefox,
+on the merge 8fa97cda5 with the repair. Playwright doesn't emulate forced colors in WebKit.
+
+GrayText-a chromium: the forced color of a disabled item is on its edge alone
+  3 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+GrayText-b chromium: only a button item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+GrayText-c chromium: only a link item has the forced color on its text
+  1 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+GrayText-a firefox: the forced color of a disabled item is on its edge alone
+  4 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440159387:239:6
+GrayText-b firefox: only a button item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440171093:239:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440171093:239:6
+GrayText-c firefox: only a link item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440183863:239:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn
+    @http://127.0.0.1:23323/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798440183863:239:6
+
+Names since 2026-12-28: RD-265 above is C36 in the plan and in witnesses.mjs, and GrayText-a to GrayText-c are C39a to C39c.
+
+C35, C36, C38 and C39, 2026-12-28: witnesses.mjs on 3af549052 with the repair of a second key (C38).
+C38 was run three times, and failed its row in each.
+
+C38 firefox: the scroll is smooth also when the page reads the carousel at the item's stop
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at its stop when a second key soon after the first moves the focus back (C38)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798441025968:189:21
+C38 firefox: the scroll is smooth also when the page reads the carousel at the item's stop
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at its stop when a second key soon after the first moves the focus back (C38)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798441049143:189:21
+C38 firefox: the scroll is smooth also when the page reads the carousel at the item's stop
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at its stop when a second key soon after the first moves the focus back (C38)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel-focus.browser.test.ts?import&browserv=1798441069595:189:21
+C35 chromium: the scroll to a focused item is smooth under reduced motion
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the item with visible focus (C6) should be at the last stop in the frame after End under reduced motion (C35)
+    AssertionError: expected +0 to be close to 1552, received difference is 1552, but expected 0.5
+C36 firefox: the shifts are registered as lengths
+  6 of 51 rows of tests/carousel/carousel-rearrangement fail
+  - a motion under a zoom of 0.75 should start each item where it does without the zoom (C36)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 0.75 should move the items on from a speed as it does without the zoom (C37)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should start each item where it does without the zoom (C36)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+  - a motion under a zoom of 1.5 should move the items on from a speed as it does without the zoom (C37)
+    JestExtendError@http://127.0.0.1:23318/node_modules/.vite/vitest/037f49d46fd9503d9beaaf315c2770a30529ab93/deps/index.CZzC1gGg-BLmOKDDB.js?v=9a3163b7:2443:3
+C39a chromium: the forced color of a disabled item is on its edge alone
+  3 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39b chromium: only a button item has the forced color on its text
+  2 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39c chromium: only a link item has the forced color on its text
+  1 of 20 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+W1 chromium: the items are the elements assigned to the slot itself
+  51 of 112 rows of tests/forwarded-children fail
+  - a parent with content that a wrapper passes on should show the option of the value of mx-select in its field
+    AssertionError: expected [ '', [ [], [] ] ] to deeply equal [ 'One', [ [ 'selected' ], [] ] ]
+  - a parent with content that a wrapper passes on should fire input at the option of mx-select that a key chooses
+    AssertionError: expected [] to deeply equal [ <mx-option value="2"></mx-option> ]
+  - a parent with content that a wrapper passes on should show the panel of the selected tab of mx-tabs, with one tab stop
+    AssertionError: expected [ [], [ null, null ] ] to deeply equal [ [ 'Panel A' ], [ null, '-1' ] ]
+  - a parent with content that a wrapper passes on should give one tab stop to the children of mx-link-tabs, and move focus by an arrow
+    AssertionError: expected [ [ null, null ], 'A' ] to deeply equal [ [ null, '-1' ], 'B' ]
+W2 chromium: a hidden slot of a wrapper is not followed
+  6 of 112 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+  - a slot that hides what a wrapper with a shadow root open passes on should make mx-carousel a tab stop while it hides every item
+    AssertionError: expected [ '0', '0' ] to deeply equal [ '0', null ]
+  - a slot that hides what a wrapper with a shadow root open passes on should move the tab stop of mx-carousel when it is hidden and shown again
+    AssertionError: expected [ [ null, '-1' ], [ null, '-1' ] ] to deeply equal [ [ '-1', null ], [ null, '-1' ] ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+W3 chromium: the items of a hidden slot of a wrapper have places
+  4 of 112 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+  - a slot that hides what a wrapper with a shadow root open passes on should make mx-carousel a tab stop while it hides every item
+    AssertionError: expected [ null, null ] to deeply equal [ '0', null ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should take the items of mx-carousel out of the arrangement while it is hidden
+    AssertionError: expected [ [ …(3) ], [ …(3) ], …(1) ] to deeply equal [ [ …(3) ], [ …(3) ], …(1) ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should make mx-carousel a tab stop while it hides every item
+    AssertionError: expected [ null, null ] to deeply equal [ '0', null ]
+W4 chromium: a report of hidden or disabled moves no tab stop
+  4 of 52 rows of tests/roving-children fail
+  - a parent with one tab stop should be entered at the next mx-carousel-button-item of mx-carousel while the first has hidden, and at the first again aft
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+  - a parent with one tab stop should be entered at the next mx-carousel-link-item of mx-carousel while the first has hidden, and at the first again after
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+  - a parent with one tab stop should be entered at the next mx-carousel-button-item of mx-carousel while the first has disabled, and at the first again a
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+  - a parent with one tab stop should be entered at the next mx-carousel-link-item of mx-carousel while the first has disabled, and at the first again aft
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+C9, C39, C40, W5, W6 and H-no-release, 2026-12-28: witnesses.mjs on ea79f54b9, with the edge of an item drawn over its content.
+C39 and C40 ran in Firefox too. Playwright doesn't emulate forced colors in WebKit.
+W5 and W6 are R2 and R3 of the second recheck. H-no-release is the mutation of that name in .plan/parent-child-1/parent-child-plan.md.
+
+C9 chromium: the label leaves the tree when it fades
+  1 of 22 rows of tests/carousel/carousel-focus fail
+  - the roles and the names (C9) should be a list of items named by their labels, also a faded one
+    AssertionError: expected [ [ 'list', 'Places', …(1) ] ] to deeply equal [ [ 'list', 'Places', …(1) ] ]
+C39a chromium: the forced color of a disabled item is on its edge alone
+  3 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39b chromium: only a button item has the forced color on its text
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C39c chromium: only a link item has the forced color on its text
+  1 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    AssertionError: expected { gray: false, enabled: true } to deeply equal { gray: true, enabled: false }
+C40a chromium: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    AssertionError: expected { width: 122, …(3) } to deeply equal { width: 122, opacity: '1', …(2) }
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    AssertionError: expected { width: 60, opacity: '0.5', …(2) } to deeply equal { width: 60, opacity: '1', …(2) }
+C40b chromium: the edge is an outline inside the item's box
+  10 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the edge of mx-carousel-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+  - forced colors should paint the edge of mx-carousel-button-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+  - forced colors should paint the edge of mx-carousel-link-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+  - forced colors should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
+    AssertionError: expected { …(4) } to deeply equal { Object (left, right, ...) }
+W5 chromium: a hidden slot hides only what is assigned to it itself
+  2 of 116 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should take the items of mx-carousel that an outer wrapper passes on out of the arr
+    AssertionError: expected [ { start: 210, width: 122 }, …(2) ] to deeply equal [ { start: 16, width: 186 }, …(2) ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should take the items of mx-carousel that an outer wrapper passes on out of the a
+    AssertionError: expected [ { start: 210, width: 122 }, …(2) ] to deeply equal [ { start: 16, width: 186 }, …(2) ]
+W6 chromium: the neighbors of a pressed item are counted with the items of a hidden slot
+  2 of 116 rows of tests/forwarded-children fail
+  - a slot that hides what a wrapper with a shadow root open passes on should let the visible item beside its items give way to a pressed one in mx-carous
+    AssertionError: expected [ { start: 12, width: 194 }, …(2) ] to deeply equal [ { start: 12, width: 194 }, …(2) ]
+  - a slot that hides what a wrapper with a shadow root closed passes on should let the visible item beside its items give way to a pressed one in mx-caro
+    AssertionError: expected [ { start: 12, width: 194 }, …(2) ] to deeply equal [ { start: 12, width: 194 }, …(2) ]
+H-no-release chromium: a join doesn't run the release of the parent that holds the child
+  7 of 11 rows of tests/parent-child-sequences fail
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the button groups and 
+    AssertionError: expected [ …(470) ] to deeply equal []
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the navigation bar and
+    AssertionError: expected [ …(78) ] to deeply equal []
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the tabs and their tab
+    AssertionError: expected [ …(78) ] to deeply equal []
+  - a child moved by every sequence of up to three operations in one task should have the values of the parent it is assigned to in the link tabs and thei
+    AssertionError: expected [ …(78) ] to deeply equal []
+C39a firefox: the forced color of a disabled item is on its edge alone
+  4 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23319/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459954655:329:6
+C39b firefox: only a button item has the forced color on its text
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459972917:329:6
+  - forced colors should paint the label of mx-carousel-link-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459972917:329:6
+C39c firefox: only a link item has the forced color on its text
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled before it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459994101:329:6
+  - forced colors should paint the label of mx-carousel-button-item in GrayText, disabled after it is drawn (C39)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798459994101:329:6
+C40a firefox: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460012752:300:18
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    @http://127.0.0.1:23316/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460012752:300:18
+C40b firefox: the edge is an outline inside the item's box
+  10 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should paint the edge of mx-carousel-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+  - forced colors should paint the edge of mx-carousel-button-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+  - forced colors should paint the edge of mx-carousel-link-item, enabled in multi-browse, in CanvasText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+  - forced colors should paint the edge of mx-carousel-button-item, disabled in multi-browse, in GrayText over its picture (C40)
+    @http://127.0.0.1:23318/workspaces/worktrees/q/packages/material-x/tests/carousel/carousel.spec.browser.test.ts?import&browserv=1798460036226:258:36
+
+C40a, C41a and C41b, 2026-12-28, after the repair of recheck-6: witnesses.mjs on e4e4326b4, in Chromium.
+
+C40a chromium: the edge is a border of the item's box
+  2 of 29 rows of tests/carousel/carousel.spec fail
+  - forced colors should draw the label of a medium item opaque and in its place with the default widths (C40)
+    AssertionError: expected { width: 122, …(3) } to deeply equal { width: 122, opacity: '1', …(2) }
+  - forced colors should draw the label of a medium item opaque and in its place with largemaxwidth="70" (C40)
+    AssertionError: expected { Object (width, opacity, ...) } to deeply equal { width: 67, opacity: '1', …(2) }
+C41a chromium: the number of large items comes from the limit alone
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(31) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(23) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(14) ] to deeply equal []
+C41b chromium: the number of large items comes from a comparison of the rounded widths
+  3 of 104 rows of tests/carousel/carousel-layout fail
+  - a small largemaxwidth (C41) should keep the large items of multi-browse the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(5) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ …(4) ] to deeply equal []
+  - a small largemaxwidth (C41) should keep the large items of center-aligned-hero the widest, with their labels, and never show fewer in a wider carousel
+    AssertionError: expected [ Array(1) ] to deeply equal []

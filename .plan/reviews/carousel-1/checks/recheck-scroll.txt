@@ -1,0 +1,44 @@
+Two smooth scrolls, one soon after the other, read 2026-12-28 at 56b1bd587.
+
+By probes/recheck-flake.browser.test.ts.txt, the steps of the row "should be drawn whole beside the first item". "at 16" is the time after the key at which
+the first item stands 16px from the edge, or -1. ODD lists scrollLeft / the item's distance from the edge.
+PROBE firefox
+idle: at 16 after 28 1 0 1 0 0 0 0 0 0 0 0 0 0 0 ms; ends 16.0
+idle, the key 120ms after focus: at 16 after 431 446 470 461 422 455 458 437 496 451 458 453 471 441 462 ms; ends 16.0
+main thread busy 80ms a frame: at 16 after 336 423 419 337 339 420 421 419 417 420 0 416 339 337 -1 ms; ends 16.0 -7.6; ODD from 0 0:71.6/-7.6
+busy 80ms, the key 120ms after focus: at 16 after 354 338 334 334 419 338 336 339 338 426 334 335 334 340 425 ms; ends 16.0
+busy 300ms a frame: at 16 after 0 0 0 0 303 -1 0 0 ms; ends 16.0 -44.6; ODD from 0 0:183.6/-44.6
+
+By probes/recheck-stuck.browser.test.ts.txt. "gap" is the time between the two scrolls. "from" is scrollLeft at the second one, "at" 1.4s later.
+The plain scroller has no component in it. Its first scroll starts in the next frame, so its rows with a gap below 17ms at 194 only
+say that the first scroll came last, and don't count.
+PROBE firefox
+carousel, Home by the driver, busy 80ms: 0 of 12 off the start
+carousel, Home by script, busy 80ms: 1 of 10 off the start
+    gap 20ms from 0.0 at 69.5, 5s later 69.5 [[0,-23,139],[1,125,145],[2,277,80],[3,365,56]]
+carousel, Home by script, busy 0ms: 3 of 10 off the start
+    gap 17ms from 0.0 at 3.8, 5s later 3.8 [[0,-1,183],[1,190,123],[2,321,57]]
+    gap 30ms from 0.0 at 4.8, 5s later 4.8 [[0,-2,183],[1,189,124],[2,321,58]]
+    gap 35ms from 0.0 at 17.0, 5s later 17.0 [[0,-6,175],[1,177,128],[2,313,62]]
+carousel, ArrowRight then ArrowLeft by script, busy 80ms: 2 of 8 off the start
+    gap 20ms from 0.0 at 63.4, 5s later 63.4 [[0,-21,144],[1,131,143],[2,282,78],[3,367,56]]
+    gap 60ms from 0.0 at 62.8, 5s later 62.8 [[0,-21,144],[1,131,143],[2,282,77],[3,367,56]]
+carousel, ArrowRight then ArrowLeft by script, busy 0ms: 1 of 8 off the start
+    gap 20ms from 0.0 at 5.3, 5s later 5.3 [[0,-2,182],[1,189,124],[2,320,58]]
+plain scroller, busy 80ms: 2 of 10 off the start
+    gap 0ms from 0.0 at 194.0, 5s later 194.0
+    gap 20ms from 0.0 at 59.3, 5s later 59.3
+plain scroller, busy 0ms: 8 of 10 off the start
+    gap 0ms, 8ms and 14ms at 194.0
+    gap 17ms at 5.1, 20ms at 4.7, 25ms at 5.6, 30ms at 5.1, 40ms at 16.5, each the same 5s later
+plain scroller, mandatory snap, busy 80ms: 0 of 10 off the start
+
+The same probe with shorter lists of gaps, 17 to 60ms for the plain scroller and 8 to 80ms for the carousel, on an idle page.
+PROBE firefox
+carousel, Home by script: 2 of 8, at 4.8 and 5.1
+carousel, ArrowRight then ArrowLeft by script: 1 of 10, at 17.0
+plain scroller: 5 of 7, at 4.8 to 18.3
+plain scroller, mandatory snap: 6 of 7, at 5.3 to 18.3
+each the same 5s later
+PROBE chromium: 0 of 32
+PROBE webkit: 0 of 32

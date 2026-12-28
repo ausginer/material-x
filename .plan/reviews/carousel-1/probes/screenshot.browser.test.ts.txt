@@ -1,0 +1,57 @@
+// What a screenshot shows of an arranged carousel between two stops, with Playwright's
+// `animations: 'allow'` and with `'disabled'`, which `toMatchScreenshot` takes by default.
+// Copy it into packages/material-x/tests/carousel/ as a `.browser.test.ts` and run that file. Each
+// row throws its reading. A run is a range of columns of one color, at 30% of the height.
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { arranged, createCarousel, placeBoxOf, scrollInline, shownOf } from './carousel.fixtures.ts';
+
+async function pixels(el: HTMLElement, animations: 'allow' | 'disabled') {
+  const image = new Image();
+  image.src = 'data:image/png;base64,' + (await page.screenshot({ element: el, save: false, animations } as any));
+  await image.decode();
+  const c = document.createElement('canvas');
+  c.width = image.width;
+  c.height = image.height;
+  const x = c.getContext('2d', { willReadFrequently: true })!;
+  x.drawImage(image, 0, 0);
+  const row = x.getImageData(0, Math.floor(c.height * 0.3), c.width, 1).data;
+  const runs: string[] = [];
+  let start = -1;
+  let prev = '';
+  for (let i = 0; i <= c.width; i++) {
+    const k = i < c.width ? [row[i * 4], row[i * 4 + 1], row[i * 4 + 2]].join(',') : 'end';
+    if (k !== prev) {
+      if (prev && start >= 0 && i - start > 3) runs.push(start + '-' + i + ':' + prev);
+      start = i;
+      prev = k;
+    }
+  }
+  return runs;
+}
+
+for (const [layout, pos] of [['multi-browse', 485], ['hero', 810], ['center-aligned-hero', 650]] as const)
+  it('shot ' + layout, async () => {
+    const { carousel, items } = await createCarousel({ layout });
+    items.forEach((item, i) => {
+      (item.firstElementChild as HTMLElement).style.background = 'rgb(' + i * 20 + ' 100 0)';
+    });
+    carousel.style.scrollSnapType = 'none';
+    await arranged();
+    await scrollInline(carousel, pos);
+    await nextFrame();
+    const out: any = { layout, scroll: carousel.scrollLeft, before: shownOf(carousel) };
+    let cancels = 0;
+    const a = placeBoxOf(items[3]!).getAnimations()[0]!;
+    a.addEventListener('cancel', () => { cancels++; });
+    out.allow = await pixels(carousel, 'allow');
+    out.disabled = await pixels(carousel, 'disabled');
+    out.cancels = cancels;
+    out.endTime = String(a.effect!.getComputedTiming().endTime);
+    await nextFrame();
+    await nextFrame();
+    out.after = shownOf(carousel);
+    out.scrollAfter = carousel.scrollLeft;
+    throw new Error('PROBE ' + JSON.stringify(out));
+  });
