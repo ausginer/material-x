@@ -17,6 +17,7 @@ import {
 } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { FABLike } from './fab-like.ts';
+import './space.runtime.ts';
 import colorStyles from './styles/color/main.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import extendedStyles from './styles/extended/main.css.ts' with { type: 'css' };

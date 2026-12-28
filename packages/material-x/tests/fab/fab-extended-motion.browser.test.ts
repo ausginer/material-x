@@ -1,7 +1,7 @@
 /**
  * How the box of an extended FAB moves between closed and open: its label's
- * column (#1186). The transitions are held at a time, so a row reads what an
- * engine draws there and not a frame.
+ * column (#1186) and its inline padding (#1177). The transitions are held at a
+ * time, so a row reads what an engine draws there and not a frame.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import '../../src/fab/fab.ts';
@@ -39,6 +39,14 @@ function columnOf(fab: HTMLElement): number {
   return fab.shadowRoot!.querySelector('.label')!.getBoundingClientRect().width;
 }
 
+function paddingOf(fab: HTMLElement): readonly [left: number, right: number] {
+  const { paddingLeft, paddingRight } = getComputedStyle(
+    fab.shadowRoot!.querySelector('.host')!,
+  );
+
+  return [Number.parseFloat(paddingLeft), Number.parseFloat(paddingRight)];
+}
+
 /**
  * Changes `extended` to `to`, together with the elevation's level when
  * `levelMoves`, and returns what `read` gives at each time of {@link HELD}.
@@ -60,7 +68,7 @@ function readHeld<T>(
   columnOf(fab);
   const animations = fab.shadowRoot!.getAnimations();
 
-  // The row's condition.
+  // The row's condition: without it, the padding moves in every engine.
   expect(
     animations.some(
       (animation) =>
@@ -117,6 +125,32 @@ describe.each(
         true,
         true,
       ]);
+    });
+  },
+);
+
+describe.each(
+  (['mx-fab', 'mx-link-fab'] as const).flatMap((tag) =>
+    DIRECTIONS.map((direction) => ({ tag, ...direction })),
+  ),
+)(
+  '#1177: large $tag from $from to $to while the elevation moves',
+  ({ tag, from, to }) => {
+    it('should have its inline padding between closed and open', async () => {
+      const [closed] = paddingOf(await create(tag, 'large', 'closed'));
+      const [open] = paddingOf(await create(tag, 'large', 'open'));
+      document.body.replaceChildren();
+
+      const paddings = readHeld(
+        await create(tag, 'large', from),
+        to,
+        true,
+        paddingOf,
+      );
+
+      expect(
+        paddings.flat().map((padding) => padding < closed && padding > open),
+      ).toEqual([true, true, true, true]);
     });
   },
 );

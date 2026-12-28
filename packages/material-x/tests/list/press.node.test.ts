@@ -1,7 +1,7 @@
 /**
  * `repo:RD-164` properties 5, 8 and 10, over the built package: the names that
- * the list's and the shared press's runtime modules register are those that
- * the sheets use, after the build renames them; no name is registered by two
+ * the list's, the shared press's and the FAB's (#1177) runtime modules register
+ * are those that the sheets use, after the build renames them; no name is registered by two
  * modules; and the public surface has no press timing.
  */
 import { glob, readFile } from 'node:fs/promises';
@@ -44,6 +44,11 @@ describe('repo:RD-164 properties 5 and 8: the registered names', () => {
         'list/styles/item/interactive-box.css.js',
         'button/styles/default/main.css.js',
       ],
+    ],
+    [
+      'src/fab/space.runtime.ts',
+      'fab/space.runtime.js',
+      ['fab/styles/extended/main.css.js'],
     ],
   ])(
     'should register in %s the names that the built sheets use',
