@@ -1,5 +1,5 @@
 /**
- * The witnesses of rows C1 to C25 and C31 to C40 of the carousel's plan: each
+ * The witnesses of rows C1 to C25 and C31 to C41 of the carousel's plan: each
  * mutation of the production source, applied alone, and the rows that then
  * fail. W1 to W6 are the items that a page's own element passes on, and their
  * reports. H-no-release is the mutation of that name in
@@ -625,6 +625,24 @@ const MUTATIONS = [
         ITEM_CSS,
         '    &::after {\n      border-color: GrayText;\n    }\n',
         '    outline-color: GrayText;\n',
+      ],
+    ],
+  ],
+  [
+    'C41a',
+    'the number of large items comes from the limit alone',
+    LAYOUT,
+    [['Arrangement.ts', '    largeCount > 1 &&\n', '    largeCount < 1 &&\n']],
+  ],
+  [
+    'C41b',
+    'the number of large items comes from a comparison of the rounded widths',
+    LAYOUT,
+    [
+      [
+        'Arrangement.ts',
+        '(1 - mediumShare) * (getLargeWidth(largeCount) - small) <\n      1 + largeCount / remainderCount',
+        'Math.floor(getLargeWidth(largeCount)) <=\n      (room - largeCount * Math.floor(getLargeWidth(largeCount)) - (largeCount + restCount - 1) * GAP - (isMultiBrowse ? small : 0)) / remainderCount',
       ],
     ],
   ],

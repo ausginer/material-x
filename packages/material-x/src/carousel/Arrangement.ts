@@ -18,8 +18,9 @@ type Widths = Readonly<{
 }>;
 
 /**
- * Fills `room` with the fewest large items that keep to `largeMaxWidth` and
- * the layout's smaller ones. With too few items for the layout,
+ * Fills `room` with large items and the layout's smaller ones. It takes the
+ * fewest large items that keep to `largeMaxWidth`, or fewer where those
+ * wouldn't be wider than each smaller one. With too few items for the layout,
  * `multi-browse` falls back to `hero`, and then all items are equally wide.
  */
 function measure(
@@ -29,68 +30,55 @@ function measure(
   count: number,
 ): Widths {
   const small = Math.min(56, Math.max(40, room * 0.15));
+  const isMultiBrowse = layout === 'multi-browse';
+  const restCount = layout === 'hero' ? 1 : 2;
+  // The medium width is aimed at halfway between the other two.
+  const mediumShare = isMultiBrowse ? 0.5 : 0;
+  // How many smaller items share what the whole pixels leave.
+  const remainderCount = isMultiBrowse ? 1 : restCount;
+  const free = room - (restCount - mediumShare) * small - (restCount - 1) * GAP;
+  const getLargeWidth = (large: number) =>
+    (free - large * GAP) / (large + mediumShare);
 
-  if (layout === 'multi-browse') {
-    // The medium width is aimed at halfway between the other two.
-    const largeCount = Math.max(
-      1,
-      Math.ceil(
-        (room - 1.5 * small - GAP - largeMaxWidth / 2) / (largeMaxWidth + GAP),
-      ),
-    );
-
-    if (largeCount + 2 > count) {
-      return measure('hero', room, largeMaxWidth, count);
-    }
-
-    // A whole pixel, because an engine can round the scroll position to one.
-    const largeWidth = Math.floor(
-      (room - 1.5 * small - (largeCount + 1) * GAP) / (largeCount + 0.5),
-    );
-
-    return {
-      largeCount,
-      largeWidth,
-      restWidths: [
-        room - largeCount * largeWidth - small - (largeCount + 1) * GAP,
-        small,
-      ],
-      leadingCount: 0,
-    };
-  }
-
-  const smallCount = layout === 'center-aligned-hero' ? 2 : 1;
-  const largeCount = Math.max(
+  let largeCount = Math.max(
     1,
-    Math.ceil(
-      (room - smallCount * small - (smallCount - 1) * GAP) /
-        (largeMaxWidth + GAP),
-    ),
+    Math.ceil((free - mediumShare * largeMaxWidth) / (largeMaxWidth + GAP)),
   );
 
-  if (largeCount + smallCount > count) {
-    return {
-      largeCount: count,
-      largeWidth: (room - (count - 1) * GAP) / count,
-      restWidths: [],
-      leadingCount: 0,
-    };
+  // The smaller items get what the rounding takes, up to a pixel from each
+  // large one. The comparison allows for the most that this can be. With what
+  // it is at each width, the count could fall while the carousel gets wider.
+  while (
+    largeCount > 1 &&
+    (1 - mediumShare) * (getLargeWidth(largeCount) - small) <
+      1 + largeCount / remainderCount
+  ) {
+    largeCount -= 1;
   }
 
-  const gaps = (largeCount + smallCount - 1) * GAP;
-  const largeWidth = Math.floor(
-    (room - smallCount * small - gaps) / largeCount,
-  );
+  if (largeCount + restCount > count) {
+    return isMultiBrowse
+      ? measure('hero', room, largeMaxWidth, count)
+      : {
+          largeCount: count,
+          largeWidth: (room - (count - 1) * GAP) / count,
+          restWidths: [],
+          leadingCount: 0,
+        };
+  }
 
-  // The small items share what the whole pixels leave.
+  // A whole pixel, because an engine can round the scroll position to one.
+  const largeWidth = Math.floor(getLargeWidth(largeCount));
+  const rest =
+    room - largeCount * largeWidth - (largeCount + restCount - 1) * GAP;
+
   return {
     largeCount,
     largeWidth,
-    restWidths: Array.from(
-      { length: smallCount },
-      () => (room - largeCount * largeWidth - gaps) / smallCount,
-    ),
-    leadingCount: smallCount - 1,
+    restWidths: isMultiBrowse
+      ? [rest - small, small]
+      : Array.from({ length: restCount }, () => rest / restCount),
+    leadingCount: isMultiBrowse ? 0 : restCount - 1,
   };
 }
 

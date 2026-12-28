@@ -1,7 +1,7 @@
 /**
  * `repo:RD-222` properties 2 to 8, 13 and 14: where the carousel draws its
  * items at each scroll position, by the rows C1 to C5, C8, C11 to C13, C21, C22,
- * C24, C33 and C34 of `.plan/carousel-1/carousel-plan.md`.
+ * C24, C33, C34 and C41 of `.plan/carousel-1/carousel-plan.md`.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { server, userEvent } from 'vitest/browser';
@@ -540,6 +540,59 @@ describe('largemaxwidth (C13)', () => {
       placesNear(0, [0, 108], [116, 108], [232, 84], [324, 56]),
     );
   });
+});
+
+describe('a small largemaxwidth (C41)', () => {
+  it.each([
+    { layout: 'multi-browse', smallerCount: 2 },
+    { layout: 'hero', smallerCount: 1 },
+    { layout: 'center-aligned-hero', smallerCount: 2 },
+  ] as const)(
+    'should keep the large items of $layout the widest, with their labels, and never show fewer in a wider carousel',
+    async ({ layout, smallerCount }) => {
+      const { carousel, items } = await createCarousel({
+        layout,
+        width: 400,
+        largeMaxWidth: 70,
+      });
+      const faults: string[] = [];
+      let lastCount = 0;
+
+      for (let width = 400; width <= 440; width++) {
+        carousel.style.inlineSize = `${width}px`;
+        // oxlint-disable-next-line no-await-in-loop -- one width after another
+        await arranged();
+        // oxlint-disable-next-line no-await-in-loop -- as above
+        await finishMotion(carousel);
+        // At the first stop the large items come first.
+        const widths = shownOf(carousel).map(([, , size]) => size);
+        const largeCount = widths.length - smallerCount;
+        const labels = items
+          .slice(0, largeCount)
+          .map((item) =>
+            Number(
+              getComputedStyle(item.shadowRoot!.querySelector('.label')!)
+                .opacity,
+            ),
+          );
+
+        if (
+          largeCount < Math.max(lastCount, 1) ||
+          Math.min(...widths.slice(0, largeCount)) <=
+            Math.max(...widths.slice(largeCount)) ||
+          labels.some((opacity) => opacity < 1)
+        ) {
+          faults.push(
+            `${width}px: ${largeCount} large, after ${lastCount}, of ${widths.map((size) => size.toFixed(1)).join(' ')}, labels ${labels.join(' ')}`,
+          );
+        }
+
+        lastCount = largeCount;
+      }
+
+      expect(faults).toEqual([]);
+    },
+  );
 });
 
 describe('snapping (C21)', () => {

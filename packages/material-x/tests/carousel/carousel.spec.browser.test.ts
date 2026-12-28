@@ -382,7 +382,7 @@ describe.skipIf(server.browser === 'webkit')(
 
     it.each([
       { limit: 'the default widths', index: 1, width: 122 },
-      { limit: 'largemaxwidth="70"', largeMaxWidth: 70, index: 4, width: 60 },
+      { limit: 'largemaxwidth="70"', largeMaxWidth: 70, index: 3, width: 67 },
     ])(
       'should draw the label of a medium item opaque and in its place with $limit (C40)',
       async ({ largeMaxWidth, index, width }) => {
