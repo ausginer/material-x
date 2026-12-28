@@ -8,6 +8,8 @@
 
 **`verify` passed on this head:** [run 52200536679](https://github.com/ausginer/material-x/actions/runs/52200536679), with Chromium alone.
 
+**Rechecked at `da914b111`: accepted,** and the four findings are answered ([below](#recheck-at-da914b111)).
+
 | Finding | Tier | Since | Whose |
 | --- | --- | --- | --- |
 | `reviewer-1`: an `mx-icon` in the slot takes the `<label>`'s name away, and the documentation doesn't say so | A, on the contract | before the unit | the architect |
@@ -66,3 +68,39 @@
 - **Lint and types:** `static` passed in the same run.
 - **Not read:** a screen reader, Safari itself, and a framework.
 - **Other sessions used the machine at the same time.** No run was repeated.
+
+## Recheck at `da914b111`
+
+**Files read at `da914b111`,** `2323205a6..da914b111`, against [#1184](https://github.com/ausginer/material-x/issues/1184) r4 and the [ruling](../../slider-blank-label-1/slider-blank-label-ruling.md#ruling-on-the-feature-proof) on this review. Written on 2026-12-28, on the coordinator's task.
+
+**Verdict: accepted, with no new finding.** `verify` was still running on this head, [run 52218321126](https://github.com/ausginer/material-x/actions/runs/52218321126), with its `chromium` and `site-chromium` jobs unfinished. The unit isn't accepted for merging before it passes.
+
+### What was checked
+
+- **The slider's code is unchanged since `d93f3a0b1`.** In the package, only `slider.mdx`, the JSDoc in `slider.ts` and `slider.browser.test.ts` differ.
+- **Text that isn't rendered, or is hidden from assistive technology, gives no name** beside a `<label>`, in the three engines: with `hidden`, `display: none`, `visibility: hidden` and `aria-hidden`, and in an `mx-icon`, also inside another element. A text beside it still names the control.
+- **The way out works in the three engines.** An `mx-icon` with `role="img"` and `aria-label` names the control, also inside another element and when it gets both attributes later. Without the icon, the `<label>` names the control.
+- **A no-break space takes the `aria-label`'s name away** in the three engines, with and without a `<label>`, and also when it is forwarded. With an ordinary space the name is the `aria-label`'s.
+- **The new row fails under `every-node`** in the three engines, and no other row of the file does. In Chromium it reads "S L" in place of "S".
+- **`slider.mdx`, the JSDoc and the report's text for `accessibility.md`** say what property 5 of r4 asks. The sentences that place the text are in that file on `main`.
+
+### The architect's answers
+
+| Finding      | Answer             | The reviewer |
+| ------------ | ------------------ | ------------ |
+| `reviewer-1` | A documented limit | Agrees       |
+| `reviewer-2` | Accepted as it is  | Agrees       |
+| `reviewer-3` | A documented limit | Agrees       |
+| `reviewer-4` | The row is owed    | Repaired     |
+
+- **`reviewer-1`:** the documentation now names the case and a way out that works. A test for `mx-icon` alone would miss an icon inside another element, which loses the name in the same way.
+- **`reviewer-2`:** no name is lost, and both simpler references lose one. One case is nearer than the ruling's "we know no page that has both": an `mx-icon` with an SVG that takes the documented `role="img"` and `aria-label`, in a slider with a `<label>` around it, gives "Own Page Own" in Chromium and WebKit. Both parts are documented use, but no page is known that has them together, and the answer stays right.
+- **`reviewer-3`:** the documentation told the page before this unit not to use an `aria-label` with the slot, so this isn't correct use (`CONTRIBUTING.md` §1.1). The new sentence stops "white space counts as empty" from being read as allowing it.
+
+### What ran in the recheck
+
+- **Unmutated, in the three engines:** `slider.browser.test.ts`, the only affected file. Chromium 312 rows, Firefox 240 and WebKit 249 pass, and the others are skipped there.
+- **Mutations repeated in the three engines:** `every-node`. The others weren't repeated, because the code they change is the same.
+- **Names:** 97 cases in each engine's own accessibility tree, on built packages ([readings](checks/readings.txt), section 5, with [the cases](probes/limits-cases.ts.txt)).
+- **Images:** nothing that is drawn changed. No inspection is owed.
+- **Not read:** a screen reader, and Safari itself.
