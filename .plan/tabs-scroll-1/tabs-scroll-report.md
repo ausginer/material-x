@@ -18,6 +18,7 @@ Contract: [#1173](https://github.com/ausginer/material-x/issues/1173) r0 and [#1
 
 ## How it works
 
+- **The selected tab is looked for when the bar scrolls:** the tab that the page selected last, while it is selected, and otherwise the first selected one. Where the indicator's next motion starts is a separate question, and its answer didn't change.
 - **[`useBarScroll`](../../packages/material-x/src/tabs/hooks/useBarScroll.ts)** gives the bar its first position in a resize observer's callback, which runs after the frame's layout and before it is drawn. It restores the visitor's position, and otherwise brings the selected tab into view. It then stops observing.
 - **A bar that isn't at its start isn't moved to the selected tab.** That is the rule for #1174 property 3, with no flag for it.
 - **The position is read in the constructor,** before the root is replaced. Without a declarative root nothing is read (#1173 property 4).
@@ -30,7 +31,24 @@ Contract: [#1173](https://github.com/ausginer/material-x/issues/1173) r0 and [#1
 - A hidden tab that the page selects no longer moves the bar. In right-to-left text the bar would go to its end.
 - A tab that is selected and appended to a bar that had no selected tab is brought into view, because that is the first frame that draws the bar with one.
 
-## Rows
+## After the feature proof
+
+The [ruling](feature-proof-ruling.md) on the [feature proof](../reviews/tabs-scroll-1/feature-proof-claude.md) asked for a repair, two new rows, a changed row and the format of `scroll.astro`. It is `2ee536dc2`, and `main` is merged at `1e7e0e20a`.
+
+- **The repair is in [`TabsCore.ts`](../../packages/material-x/src/tabs/TabsCore.ts) alone.** A selected tab that the page adds before the first frame is in view in that frame, also when the page deselects the former tab a frame later. In the three engines, the ruling's four cases read as its state C ([readings](checks/repair.txt)). The indicator's motion starts where it started before the repair, in each case that the ruling's table names.
+- **The row for an appended tab** does its steps after a frame has drawn the bar, and also reads the frame after them once the resize observers have run.
+- **In Firefox, the feature proof's case `b` still reads the tab out of view, and the frame that is drawn has it in view.** That probe reads in a resize observer that Firefox calls before the container's, in the same frame. [`first-frame-order`](probes/first-frame-order.browser.test.ts.txt) reads both sides of the container's callback in one frame: 0 and then 1093. No row of the tabs reads that early.
+
+| Rows after the repair | Read at | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- | --- |
+| material-x: `tests/tabs`, `forwarded-children`, `forwarded-slots`, `roving-children` | `cf51a8f73` | 407 pass | 394 pass, 13 skipped | 389 pass, 18 skipped |
+| the site, #1173 and #1174 | `cf51a8f73` | 7 pass | 7 pass | 7 pass |
+| the site, `rows/snapshot` | `cf51a8f73` | 68 pass | not run | not run |
+| the site: `snapshot-fixture` and `components`, in Chromium with `tests/snapshot` | the repair on `main` at `994d493ea` | 331 pass | 293 pass, 4 skipped | 293 pass, 4 skipped |
+
+The mutations of the element ran on the repair with `main` at `994d493ea`. Those of the site weren't run again, because the repair doesn't change the code that they edit. The commits of `main` since then don't touch the tabs.
+
+## Rows before the feature proof
 
 | Rows | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- |
@@ -56,12 +74,16 @@ In Chromium, with [`mutate.mjs`](probes/mutate.mjs). Each fails only the rows th
 | slots marked at their `slotchange` alone, as before #1138 | the 2 of the rail |
 | no start at a read of the items | 2, the appended tab |
 | no start at a new selection | 2, the bar that changes its width |
-| no start at a change of the layout | 2, the layout that becomes scrollable |
+| no start at a change of the layout | 4, the two rows of a layout that becomes scrollable |
 | a tab wider than the bar shows its left in both directions | 2, right-to-left |
 | a hidden tab counts | 2 |
 | the page's `scroll-behavior` applies | 2 |
 | a bar without a width counts | 2, the element that is shown later |
-| `scrollIntoView` in place of the bar's own scroll | 2, the page that scrolls |
+| `scrollIntoView` in place of the bar's own scroll | 4, the page that scrolls, and the tab selected before the former is deselected, because the mutation scrolls to the first selected tab |
+| the former tab alone counts, as at `508dbd585` | 2, the appended tab whose former tab is deselected a frame later |
+| state A of the ruling: the selected tab is looked for only at a read of the items | the same 2 |
+| state B: the first selected tab, for each scroll | 2, the tab selected before the former is deselected |
+| state D: an appended tab counts as one that the page selects | 2, the appended tab after the first frame |
 
 ## The carousel
 

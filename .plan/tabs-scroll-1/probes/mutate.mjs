@@ -1,5 +1,6 @@
 // The mutations of the report: node mutate.mjs element|site, from the repository's root. Each one
 // edits a source, runs the rows in Chromium, prints the rows that fail and restores the source.
+// Words after the kind take only the mutations whose name has one of them.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -9,8 +10,39 @@ const CORE = TABS + 'TabsCore.ts';
 const BAR = TABS + 'styles/bar/main.styles.css';
 const HAS_SLOTTED = 'packages/material-x/src/core/polyfills/has-slotted.ts';
 
+// The first position's item, and the read of the items that keeps `shown`.
+const TARGET =
+  'shown?.selected\n      ? shown\n      : items.get().find((item) => item.selected);';
+const KEPT = 'if (!shown || !current.includes(shown))';
+
 const MUTATIONS = {
   element: [
+    [
+      '508dbd585: only the former item counts',
+      CORE,
+      TARGET,
+      'shown?.selected ? shown : undefined;',
+    ],
+    [
+      'A: the selected item is looked for only at a read of the items',
+      CORE,
+      TARGET,
+      'shown?.selected ? shown : undefined;',
+      KEPT,
+      'if (!shown?.selected || !current.includes(shown))',
+    ],
+    [
+      'B: the first selected item, for each scroll',
+      CORE,
+      TARGET,
+      'items.get().find((item) => item.selected);',
+    ],
+    [
+      'D: an appended item counts as one that the page selects',
+      CORE,
+      '      append: look,\n',
+      '',
+    ],
     [
       'no start at a read of the items',
       CORE,
@@ -101,15 +133,18 @@ const RUNS = {
 };
 
 const kind = process.argv[2];
+const words = process.argv.slice(3);
 const [cwd, args] = RUNS[kind];
-for (const [name, path, from, to] of MUTATIONS[kind]) {
+for (const [name, path, ...edits] of MUTATIONS[kind]) {
+  if (words.length > 0 && !words.some((word) => name.includes(word))) continue;
   const source = readFileSync(path, 'utf8');
-  if (source.split(from).length !== 2)
-    throw new Error('not one place: ' + name);
-  writeFileSync(
-    path,
-    source.replace(from, () => to),
-  );
+  let mutated = source;
+  for (let index = 0; index < edits.length; index += 2) {
+    if (mutated.split(edits[index]).length !== 2)
+      throw new Error('not one place: ' + name);
+    mutated = mutated.replace(edits[index], () => edits[index + 1]);
+  }
+  writeFileSync(path, mutated);
   try {
     const run = spawnSync(
       'aube',
