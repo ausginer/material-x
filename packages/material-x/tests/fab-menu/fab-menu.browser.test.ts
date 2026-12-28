@@ -157,6 +157,14 @@ describe('mx-fab-menu opening', () => {
     expect([isOpen(parts), hasFocus(parts.fab)]).toEqual([true, true]);
   });
 
+  it("should open by a script's click on the FAB while another element has focus, with focus on the FAB", async () => {
+    const parts = await render(`${PAGE_BUTTONS}${markup()}`);
+    document.querySelector<HTMLElement>('#before')!.focus();
+    parts.fab.click();
+
+    expect([isOpen(parts), hasFocus(parts.fab)]).toEqual([true, true]);
+  });
+
   it('should have one button, which has focus and takes the press closed, open and closed again', async () => {
     const parts = await render();
     const onClick = vi.fn<(event: Event) => void>();
