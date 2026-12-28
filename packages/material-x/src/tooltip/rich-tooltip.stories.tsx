@@ -7,7 +7,7 @@ import type RichTooltip from './rich-tooltip.ts';
 import './rich-tooltip.ts';
 
 const meta: Meta = {
-  title: 'Rich tooltip',
+  title: 'Communication/Tooltip/Rich',
 };
 
 export default meta;

@@ -21,6 +21,11 @@ import {
   readDialog,
   recordClosing,
 } from '../moved-dialog.fixtures.ts';
+import {
+  createLongText,
+  isAtEnd,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from './search.a11y.ts';
 import {
   createPageText,
@@ -383,7 +388,7 @@ describe('mx-search-view results', () => {
     const listBox = list.getBoundingClientRect();
 
     expect([
-      view.results.assignedElements(),
+      view.results.querySelector('slot')!.assignedElements(),
       statusBox.top >= results.top,
       listBox.top >= statusBox.bottom,
     ]).toEqual([[status, list], true, true]);
@@ -407,6 +412,45 @@ describe('mx-search-view results', () => {
       view.view.querySelector('mx-icon-button'),
       items[0],
     ]);
+  });
+});
+
+describe.each([
+  ['full-screen', undefined],
+  ['docked', 'docked'],
+] as const)('mx-search-view long text, %s (#1051)', (_, layout) => {
+  it('should scroll from the keyboard after Tab from the field, where the browser stops at a scroller', async ({
+    skip,
+  }) => {
+    skip(!(await stopsAtScroller()), 'the browser stops at no scroller');
+    const view = await createView({ layout });
+    view.view.append(createLongText());
+    await open(view);
+    await userEvent.keyboard(TAB);
+
+    expect(deepActiveElement()).toBe(view.results);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(view.results)).toBe(true);
+  });
+
+  it('should move Tab from the field to a text with tabindex="0", and scroll from the keyboard', async () => {
+    const text = createLongText();
+    text.tabIndex = 0;
+    const view = await createView({ layout });
+    view.view.append(text);
+    await open(view);
+    await userEvent.keyboard(TAB);
+
+    // Firefox makes the scroller a stop also when an element in it takes focus.
+    if (deepActiveElement() === view.results) {
+      await userEvent.keyboard(TAB);
+    }
+
+    expect(deepActiveElement()).toBe(text);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(view.results)).toBe(true);
   });
 });
 

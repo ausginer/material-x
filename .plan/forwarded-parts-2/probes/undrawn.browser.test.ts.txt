@@ -1,0 +1,43 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/button/button.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+const stopOf = (e: Element) => e.getAttribute('tabindex') ?? e.shadowRoot!.querySelector('.host')!.getAttribute('tabindex') ?? 'none';
+// Each component is built in a section of the document with display: none, as in recheck-parity.
+// name, child, light, shadow, whether the wrapper shows #t before the section is drawn
+const CASES: Array<[string, string, string, string, boolean]> = [
+  ['tabs, the third is selected, their slot is shown', 'mx-tab', '<mx-tab>A</mx-tab><mx-tab>B</mx-tab><mx-tab selected>C</mx-tab>', '<mx-tabs aria-label="N"><slot id="t" hidden></slot></mx-tabs>', true],
+  ['tabs, the third is selected and alone in the slot that is shown', 'mx-tab', '<mx-tab>A</mx-tab><mx-tab>B</mx-tab><mx-tab selected slot="x">C</mx-tab>', '<mx-tabs aria-label="N"><slot></slot><slot name="x" id="t" hidden></slot></mx-tabs>', true],
+  ['toolbar, a first button with display none, then a slot that is shown', 'mx-button', '<mx-button slot="a" style="display: none">A</mx-button><mx-button>B</mx-button>', '<mx-docked-toolbar aria-label="N"><slot name="a"></slot><slot id="t" hidden></slot></mx-docked-toolbar>', true],
+  ['toolbar, a slot that is shown, then a button with display none', 'mx-button', '<mx-button>B</mx-button><mx-button slot="a" style="display: none">A</mx-button>', '<mx-docked-toolbar aria-label="N"><slot id="t" hidden></slot><slot name="a"></slot></mx-docked-toolbar>', true],
+  ['toolbar, every button with display none', 'mx-button', '<mx-button style="display: none">A</mx-button><mx-button style="display: none">B</mx-button>', '<mx-docked-toolbar aria-label="N"><slot id="t"></slot></mx-docked-toolbar>', false],
+  ['toolbar, the slot stays hidden', 'mx-button', '<mx-button>A</mx-button>', '<mx-docked-toolbar aria-label="N"><slot id="t" hidden></slot></mx-docked-toolbar>', false],
+];
+it('own', { timeout: 100000 }, async () => {
+  const o: string[] = [];
+  for (const [name, child, light, shadow, shows] of CASES) for (const mode of ['open', 'closed'] as const) {
+    document.body.innerHTML = '<button id="before">before</button>';
+    const section = document.createElement('section');
+    section.style.display = 'none';
+    document.body.append(section);
+    const w = document.createElement('div');
+    section.append(w);
+    w.innerHTML = light;
+    const r = w.attachShadow({ mode });
+    r.innerHTML = shadow;
+    await nextFrame();
+    if (shows) r.querySelector<HTMLElement>('#t')!.hidden = false;
+    await nextFrame(); await nextFrame();
+    section.style.display = '';
+    await nextFrame(); await nextFrame();
+    document.getElementById('before')!.focus();
+    await userEvent.keyboard(server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}');
+    const a = document.activeElement!;
+    const items = [...w.querySelectorAll(child)];
+    o.push([name, mode].join(', ') + ': ' + items.map((i) => i.textContent + ':' + stopOf(i)).join(' ') + ', Tab: ' + (items.includes(a) ? a.textContent : a.localName));
+  }
+  await commands.writeFile('zz-out/own-' + server.browser + '.txt', o.join('\n') + '\n');
+});

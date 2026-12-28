@@ -11,7 +11,7 @@ import type { SearchViewLayout } from './search-view.ts';
 import './search-view.ts';
 
 const meta: Meta = {
-  title: 'Search',
+  title: 'Text input/Search',
 };
 
 export default meta;

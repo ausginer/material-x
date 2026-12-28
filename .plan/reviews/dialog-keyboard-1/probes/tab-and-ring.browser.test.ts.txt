@@ -1,0 +1,194 @@
+// Feature-proof probe of PR #1196. It always fails, and prints its readings as
+// the error. Copy it to packages/material-x/tests/dialog/zz-proof.browser.test.ts, then, from
+// packages/material-x: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project browser tests/dialog/zz-proof
+import { describe, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/search/search-view.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { deepActiveElement, part, type DialogElement } from './dialog.fixtures.ts';
+
+const wait = async (ms: number) => await new Promise((resolve) => setTimeout(resolve, ms));
+const LONG = '<div id="text" style="height:2000px">Terms</div>';
+const STOP = '<div id="text" tabindex="0" style="height:2000px">Terms</div>';
+const ACTIONS = '<mx-button slot="actions" id="cancel">Cancel</mx-button><mx-button slot="actions" id="ok">OK</mx-button>';
+const CLOSE = '<mx-icon-button slot="close" id="close" aria-label="Close"></mx-icon-button>';
+const LIST = '<mx-list>' + Array.from({ length: 40 }, (_, i) => `<mx-list-link-item id="r${i}" href="#r">Result ${i}</mx-list-link-item>`).join('') + '</mx-list>';
+
+function name(): string {
+  const active = deepActiveElement();
+  if (!active || active === document.body) return 'body';
+  const root = active.getRootNode();
+  const host = root instanceof ShadowRoot ? root.host : null;
+  if (host && host.id) return '#' + host.id;
+  return active.id && !host ? '#' + active.id : active.localName + (active.className ? '.' + active.className : '');
+}
+
+const CASES = [
+  ['dialog, short text, actions', 'mx-dialog', '', 'Short' + ACTIONS],
+  ['dialog, short text, no action', 'mx-dialog', '', 'Short'],
+  ['dialog, long text, no action', 'mx-dialog', '', LONG],
+  ['dialog, long text, actions', 'mx-dialog', '', LONG + ACTIONS],
+  ['dialog, long text with a button in it, actions', 'mx-dialog', '', '<div style="height:2000px">Terms <button id="in">In</button></div>' + ACTIONS],
+  ['dialog, tabindex text, actions', 'mx-dialog', '', STOP + ACTIONS],
+  ['dialog, tabindex text, autofocus action', 'mx-dialog', '', STOP + ACTIONS.replace('id="ok"', 'id="ok" autofocus')],
+  ['full-screen, close, long text, actions', 'mx-dialog', 'full-screen', CLOSE + LONG + ACTIONS],
+  ['full-screen, close, tabindex text, actions', 'mx-dialog', 'full-screen', CLOSE + STOP + ACTIONS],
+  ['full-screen, tabindex text, actions', 'mx-dialog', 'full-screen', STOP + ACTIONS],
+  ['view, short text', 'mx-search-view', '', '<p>Short</p>'],
+  ['view, long text', 'mx-search-view', '', LONG],
+  ['view, tabindex text', 'mx-search-view', '', STOP],
+  ['view, long list', 'mx-search-view', '', LIST],
+] as const;
+
+describe('readings', { tags: ['playwright'] }, () => {
+  it('should print', async () => {
+    const lines: string[] = [];
+
+    for (const [label, tag, layout, html] of CASES) {
+      const opener = document.createElement('button');
+      opener.id = 'opener';
+      const host = document.createElement(tag) as DialogElement;
+      if (layout) host.setAttribute('layout', layout);
+      host.innerHTML = html;
+      document.body.append(opener, host);
+      await nextFrame();
+      opener.focus();
+      host.showModal();
+      await wait(350);
+      const scroller = part(host, tag === 'mx-dialog' ? '.content' : '.results');
+      const stops = [name()];
+      for (let i = 0; i < 6; i++) {
+        await userEvent.keyboard(TAB);
+        stops.push(name());
+      }
+      const back: string[] = [];
+      for (let i = 0; i < 3; i++) {
+        await userEvent.keyboard(SHIFT_TAB);
+        back.push(name());
+      }
+      lines.push(`TAB  ${label}: ${stops.join(' > ')} | back ${back.join(' > ')} | scroller <${scroller.localName}> tabindex ${scroller.getAttribute('tabindex')}`);
+      host.close();
+      await wait(250);
+
+      // A press in the content, and what the keys scroll after it.
+      const pressed = host.querySelector<HTMLElement>('#text');
+      if (pressed) {
+        host.showModal();
+        await wait(350);
+        const box = scroller.getBoundingClientRect();
+        const before = name();
+        await userEvent.click(scroller, { position: { x: box.width / 2, y: box.height / 2 } });
+        const after = name();
+        const ring = deepActiveElement()!.matches(':focus-visible');
+        const keys: string[] = [];
+        for (const key of ['{ArrowDown}', '{PageDown}', ' ', '{End}']) {
+          await userEvent.keyboard(key);
+          await wait(350);
+          keys.push(key + ' ' + Math.round(scroller.scrollTop));
+        }
+        lines.push(`PRESS ${label}: ${before} -> ${after}, focus-visible ${ring}; ${keys.join(', ')} of ${scroller.scrollHeight - scroller.clientHeight}`);
+        host.close();
+      }
+      host.remove();
+      opener.remove();
+    }
+
+    // Every key from the scroller that Tab reached.
+    for (const [tag, layout, sel] of [['mx-dialog', '', '.content'], ['mx-dialog', 'full-screen', '.content'], ['mx-search-view', '', '.results']] as const) {
+      const host = document.createElement(tag) as DialogElement;
+      if (layout) host.setAttribute('layout', layout);
+      host.innerHTML = LONG;
+      document.body.append(host);
+      host.showModal();
+      await wait(350);
+      await userEvent.keyboard(TAB);
+      const scroller = part(host, sel);
+      const keys: string[] = [];
+      for (const key of ['{ArrowDown}', '{PageDown}', ' ', '{Home}', '{End}']) {
+        await userEvent.keyboard(key);
+        await wait(350);
+        keys.push(key + ' ' + Math.round(scroller.scrollTop));
+      }
+      lines.push(`KEYS ${tag} ${layout}: at ${name()}, ${keys.join(', ')}, scrolled state ${host.matches(':state(scrolled)')}`);
+      host.close();
+      host.remove();
+    }
+
+    if (server.browser !== 'webkit') {
+      const shot = async (file: string): Promise<ImageData> => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${(await page.screenshot({ element: document.documentElement, base64: true, path: `./zz-shots/${server.browser}-${file}.png` })).base64}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d')!;
+        context.drawImage(image, 0, 0);
+        return context.getImageData(0, 0, image.width, image.height);
+      };
+      const differ = (a: ImageData, b: ImageData): number => {
+        let count = 0;
+        for (let i = 0; i < a.data.length; i += 4) {
+          if (a.data[i] !== b.data[i] || a.data[i + 1] !== b.data[i + 1] || a.data[i + 2] !== b.data[i + 2]) count += 1;
+        }
+        return count;
+      };
+
+      for (const forced of [true, false]) {
+        for (const layout of ['', 'full-screen']) {
+          await commands.emulateForcedColors(forced);
+          const host = document.createElement('mx-dialog');
+          if (layout) host.setAttribute('layout', layout);
+          host.innerHTML = '<h2 slot="headline">Headline</h2><p>Text</p>';
+          const opener = document.createElement('button');
+          opener.addEventListener('click', () => host.showModal());
+          document.body.append(opener, host);
+          await nextFrame();
+          const dialog = part(host, '.host');
+          const read = () => {
+            const { outlineStyle, outlineWidth, outlineOffset, outlineColor } = getComputedStyle(dialog);
+            return `focus ${dialog.matches(':focus')} visible ${dialog.matches(':focus-visible')} outline ${outlineStyle} ${outlineWidth} ${outlineOffset} ${outlineColor}`;
+          };
+          const label = `${layout || 'basic'}, forced ${forced}`;
+          opener.focus();
+          await userEvent.keyboard('{Enter}');
+          await wait(400);
+          lines.push(`RING ${label}, opened by Enter: ${read()}`);
+          const focused = await shot(`${layout || 'basic'}-${forced}-focused`);
+          dialog.blur();
+          await nextFrame();
+          lines.push(`RING ${label}, blurred: ${read()}`);
+          const blurred = await shot(`${layout || 'basic'}-${forced}-blurred`);
+          lines.push(`RING ${label}: ${differ(focused, blurred)} pixels differ of ${focused.width}x${focused.height}`);
+          host.close();
+          await wait(250);
+          await userEvent.click(opener);
+          await wait(400);
+          lines.push(`RING ${label}, opened by a click: ${read()}`);
+          // The layout changes while the dialog has the keyboard's focus.
+          host.close();
+          await wait(250);
+          opener.focus();
+          await userEvent.keyboard('{Enter}');
+          await wait(400);
+          host.toggleAttribute('layout', false);
+          if (!layout) host.setAttribute('layout', 'full-screen');
+          await wait(100);
+          lines.push(`RING ${label}, then the other layout: ${read()}`);
+          host.close();
+          host.remove();
+          opener.remove();
+        }
+      }
+      await commands.emulateForcedColors(false);
+    }
+
+    throw new Error(`READING\n${lines.join('\n')}\nENDREADING`);
+  }, 180_000);
+});

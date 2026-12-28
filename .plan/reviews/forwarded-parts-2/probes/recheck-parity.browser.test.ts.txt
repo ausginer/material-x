@@ -1,0 +1,52 @@
+
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/search/search-view.ts';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+const K: Array<[string, string]> = [['mx-docked-toolbar', 'mx-button'], ['mx-tabs', 'mx-tab'], ['mx-chip-set', 'mx-filter-chip'], ['mx-connected-button-group', 'mx-switch-button'], ['mx-search-view', 'mx-list-button-item']];
+const stopOf = (e: Element) => e.getAttribute('tabindex') ?? e.shadowRoot!.querySelector('.host')!.getAttribute('tabindex') ?? 'none';
+it('parity', { timeout: 280000 }, async () => {
+  const o: string[] = [];
+  for (const [tag, child] of K) for (const kind of ['own children hidden', 'own list hidden', 'slot, open', 'slot, closed']) for (const start of ['hidden from the start', 'hidden while drawn']) for (const other of [false, true]) {
+    const search = tag === 'mx-search-view';
+    if (kind === 'own list hidden' && !search) continue;
+    const wrap = kind.startsWith('slot');
+    document.body.innerHTML = '<button id="before">before</button>';
+    const section = document.createElement('section');
+    section.style.display = search ? '' : 'none';
+    document.body.append(section);
+    const w = document.createElement('div');
+    section.append(w);
+    const kids = '<' + child + ' id="x">X</' + child + '>', more = other ? '<' + child + ' slot="more">Y</' + child + '>' : '';
+    const L = (c: string, s = '') => (search ? '<mx-list' + s + '>' + c + '</mx-list>' : c);
+    let root: ParentNode = w; let target: HTMLElement;
+    const H = start === 'hidden from the start' ? ' hidden' : '';
+    if (wrap) { w.innerHTML = kids + more; const r = w.attachShadow({ mode: kind === 'slot, open' ? 'open' : 'closed' }); r.innerHTML = '<' + tag + ' aria-label="N">' + L('<slot id="t"' + H + '></slot>' + (other ? '<slot name="more"></slot>' : '')) + '</' + tag + '>'; root = r; target = r.querySelector('#t')!; }
+    else if (kind === 'own list hidden') { w.innerHTML = '<' + tag + ' aria-label="N">' + L(kids, ' id="t"' + H) + (other ? L(more.replace(' slot="more"', '')) : '') + '</' + tag + '>'; target = w.querySelector('#t')!; }
+    else { w.innerHTML = '<' + tag + ' aria-label="N">' + L(kids.replace('id="x"', 'id="x"' + H) + more.replace(' slot="more"', '')) + '</' + tag + '>'; target = w.querySelector('#x')!; }
+    const comp = root.querySelector(tag) as any;
+    const show = () => { if (search) comp.showModal(); else section.style.display = ''; };
+    const hide = () => { if (search) comp.close(); else section.style.display = 'none'; };
+    await nextFrame();
+    if (!H) { show(); await nextFrame(); target.hidden = true; await nextFrame(); hide(); await nextFrame(); }
+    target.hidden = false; await nextFrame(); await nextFrame();
+    show(); await nextFrame(); await nextFrame();
+    const items = [...w.querySelectorAll(child)];
+    if (!search) document.getElementById('before')!.focus();
+    await userEvent.keyboard(server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}');
+    const a = document.activeElement!;
+    o.push((items.includes(a) ? 'ok   ' : 'SKIP ') + [tag, kind, start, other ? 'with a visible one beside it' : 'alone'].join(', ') + ': ' + items.map((i) => i.textContent + ':' + stopOf(i)).join(' ') + ', Tab: ' + (items.includes(a) ? a.textContent : a.localName));
+    hide();
+  }
+  await commands.writeFile('zz-out/parity-' + server.browser + '.txt', o.join('\n') + '\n');
+});

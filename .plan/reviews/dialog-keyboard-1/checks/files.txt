@@ -1,0 +1,44 @@
+The affected files at 9411f936c, unmutated, one engine at a time, 2026-12-28.
+In Chromium the behavior files ran in two parts, 17 and 6 files.
+
+beh-chromium: 17 files, 1242 passed, 0 failed, 4 skipped
+extra-chromium: 6 files, 971 passed, 0 failed, 11 skipped
+spec-chromium: 4 files, 239 passed, 0 failed, 0 skipped
+beh-firefox: 23 files, 1994 passed, 0 failed, 234 skipped
+spec-firefox: 4 files, 239 passed, 0 failed, 0 skipped
+beh-webkit: 23 files, 1983 passed, 0 failed, 245 skipped
+spec-webkit: 4 files, 232 passed, 0 failed, 7 skipped
+
+Files:
+tests/axe.browser.test.ts
+tests/bottom-sheet/bottom-sheet-drag.browser.test.ts
+tests/bottom-sheet/bottom-sheet-motion.browser.test.ts
+tests/bottom-sheet/bottom-sheet.browser.test.ts
+tests/core/utils/useFocusVisible.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/dialog/dialog-motion.browser.test.ts
+tests/dialog/dialog.browser.test.ts
+tests/first-paint.browser.test.ts
+tests/forwarded-slots.browser.test.ts
+tests/reduced-motion.browser.test.ts
+tests/search/search-bar.browser.test.ts
+tests/search/search-view-motion.browser.test.ts
+tests/search/search-view-window.browser.test.ts
+tests/search/search-view.browser.test.ts
+tests/tooltip/rich-tooltip.browser.test.ts
+tests/tooltip/tooltip.browser.test.ts
+tests/core/animations/ripple-wiring.browser.test.ts
+tests/core/hidden.browser.test.ts
+tests/core/utils/useARIAReferences.browser.test.ts
+tests/press-target.browser.test.ts
+tests/private-properties.browser.test.ts
+tests/traits-baseline.browser.test.ts
+tests/bottom-sheet/bottom-sheet.spec.browser.test.ts
+tests/dialog/dialog.spec.browser.test.ts
+tests/search/search-bar.spec.browser.test.ts
+tests/search/search-view.spec.browser.test.ts
+
+The row "mx-dialog moved or removed while open, full-screen layout (#1045) should fire one close and return the focus when the page closes it before the removal", WebKit, alone, 200 times in each of its two layouts:
+stress-unit: 1 files, 400 passed, 0 failed, 87 skipped
+stress-base: 1 files, 400 passed, 0 failed, 87 skipped
+(The other rows of the file are the skipped ones. Its durations in the 12 whole runs, in ms, are 119 to 714, and 1038 in the one that failed.)

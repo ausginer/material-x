@@ -1,0 +1,28 @@
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { dirname, resolve, join, relative } from 'node:path';
+const R = process.argv[2]; const MX = join(R, 'packages/material-x');
+const files = []; const walk = (d) => { for (const n of readdirSync(d)) { if (n === 'node_modules' || n === 'dist' || n === '.docs' || n === '.git' || n === '.plan' || n === 'm3-spec') continue; const p = join(d, n); const s = statSync(p); if (s.isDirectory()) walk(p); else if (/\.(ts|tsx|mdx|astro|js|mjs|html|md)$/.test(n) && !/\.d\.ts$/.test(n)) files.push(p); } };
+walk(join(R, 'packages/material-x/src')); walk(join(R, 'packages/material-x/tests')); walk(join(R, 'packages/site')); walk(join(R, '.storybook')); walk(join(R, '.scripts'));
+const cache = new Map(); const code = (p) => { if (!cache.has(p)) cache.set(p, readFileSync(p, 'utf8')); return cache.get(p); };
+const strip = (p) => code(p).replace(/^\s*import type [^;]*;/gm, '');
+const resolveSpec = (from, spec) => {
+  spec = spec.split('?')[0]; let base;
+  if (spec.startsWith('.')) base = resolve(dirname(from), spec);
+  else if (spec.startsWith('@ydinjs/material-x/')) base = join(MX, 'src', spec.slice(19).replace(/\.js$/, '.ts'));
+  else return null;
+  for (const c of [base, base + '.ts', base + '.tsx', base.replace(/\.js$/, '.ts'), base + '/index.ts']) if (existsSync(c) && statSync(c).isFile()) return c; return null; };
+const deps = (p, removed) => { const o = new Set(); const t = strip(p); for (const m of t.matchAll(/(?:from\s*|import\s*\(?\s*|new URL\(\s*)['"]([^'"]+)['"]/g)) { const r = resolveSpec(p, m[1]); if (r) o.add(r); } if (!removed && p === join(MX, 'src/text-field/text-field.ts')) { o.add(join(MX, 'src/icon/icon.ts')); o.add(join(MX, 'src/button/icon-button.ts')); } return o; };
+const closure = (p, removed) => { const s = new Set([p]); const q = [p]; while (q.length) for (const d of deps(q.pop(), removed)) if (!s.has(d)) { s.add(d); q.push(d); } return s; };
+const icon = join(MX, 'src/icon/icon.ts'), ib = join(MX, 'src/button/icon-button.ts'), tf = join(MX, 'src/text-field/text-field.ts');
+let reach = 0;
+for (const f of files) {
+  if (f.startsWith(join(MX, 'src')) && !/\.(stories\.tsx|mdx)$/.test(f)) continue;
+  const old = closure(f, false); if (!old.has(tf)) continue; reach += 1;
+  const now = closure(f, true);
+  const text = [...now].filter((p) => !(p.startsWith(join(MX, 'src')) && !/\.(stories\.tsx|mdx)$/.test(p))).map(code).join('\n');
+  const res = [];
+  if (old.has(icon) && !now.has(icon) && /<mx-icon[\s>]|createElement\(['"]mx-icon['"]|mx-icon(?![-\w])/.test(text)) res.push('mx-icon');
+  if (old.has(ib) && !now.has(ib) && /mx-icon-button/.test(text)) res.push('mx-icon-button');
+  if (res.length) console.log(relative(R, f), 'loses', res.join(' '), '| text in:', [...now].filter((p) => !(p.startsWith(join(MX, 'src')) && !/\.(stories\.tsx|mdx)$/.test(p)) && /mx-icon/.test(code(p))).map((p) => relative(R, p)).join(', '));
+}
+console.log('entries that reach text-field.ts:', reach);

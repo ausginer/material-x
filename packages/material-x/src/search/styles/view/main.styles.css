@@ -136,8 +136,9 @@
   opacity: 1;
 }
 
+/* The scroller isn't the slot, which Chromium doesn't make a Tab stop for the
+ * keyboard to scroll. */
 .results {
-  display: block;
   flex: 1;
   min-block-size: 0;
   overflow: auto;

@@ -113,9 +113,9 @@
   font: inherit;
 }
 
-/* The content's scrolling doesn't reach the page. */
+/* The content's scrolling doesn't reach the page. The scroller isn't the slot,
+ * which Chromium doesn't make a Tab stop for the keyboard to scroll. */
 .content {
-  display: block;
   flex: 1 1 auto;
   min-block-size: 0;
   overflow: auto;
@@ -248,15 +248,12 @@
 
 /* Forced colors replace the container's fill and its elevation, so the basic
  * container keeps an edge, and the full-screen header one while the content
- * is scrolled under it. */
+ * is scrolled under it. The container's edge would hide the dialog's focus
+ * ring, so it gives way to it. */
 @media (forced-colors: active) {
-  .host {
+  :host(:not([layout='full-screen'])) .host:not(:focus-visible) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
-  }
-
-  :host([layout='full-screen']) .host {
-    outline: none;
   }
 
   :host([layout='full-screen']:state(scrolled)) .host::before {

@@ -12,7 +12,7 @@ import type {
 } from './switch-button.ts';
 
 const meta: Meta = {
-  title: 'Button/Switch',
+  title: 'Actions/Button/Switch',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div className={css['layout']}>
