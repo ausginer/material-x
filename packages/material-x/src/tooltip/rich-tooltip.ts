@@ -17,7 +17,7 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { useActionClickFocus } from './hooks/useActionClickFocus.ts';
+import { useFocusAfterDialog } from './hooks/useFocusAfterDialog.ts';
 import {
   useTooltipBehavior,
   type TooltipControl,
@@ -80,11 +80,8 @@ const RichTooltipConstructor: Composed<
  * The actions take focus after the anchor, and focus in them keeps the tooltip
  * open. When Escape or `close()` closes the tooltip with focus in it, the
  * tooltip focuses the anchor. A press outside leaves focus where it put it. A
- * `click` on an action focuses the anchor before the page's listeners on the
- * action run, so a modal dialog that one opens returns focus to the anchor. If
- * the tooltip is still open afterwards, the action has the focus again. A page
- * that cancels the `mousedown` of a press on an action, to keep focus in a
- * field, keeps it there: the `click` moves focus only from an action then.
+ * modal dialog that opens while an element in the tooltip has focus, such as an
+ * action, closes the tooltip. When the dialog closes, focus is on the anchor.
  *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
@@ -120,6 +117,7 @@ const RichTooltipConstructor: Composed<
  */
 export default class RichTooltip extends RichTooltipConstructor {
   readonly #control: TooltipControl;
+  readonly #forgetFocus: () => void;
 
   constructor() {
     super();
@@ -137,7 +135,7 @@ export default class RichTooltip extends RichTooltipConstructor {
       slots.slice(2),
       () => this.persistent,
     );
-    useActionClickFocus(this, popover, anchorSlot!, slots.at(-1)!);
+    this.#forgetFocus = useFocusAfterDialog(this, popover, anchorSlot!);
   }
 
   /** Whether the tooltip is open. */
@@ -157,6 +155,10 @@ export default class RichTooltip extends RichTooltipConstructor {
 
   /** Closes the tooltip. Does nothing on a closed tooltip. */
   close(): void {
+    if (this.open) {
+      this.#forgetFocus();
+    }
+
     this.#control.close();
   }
 }

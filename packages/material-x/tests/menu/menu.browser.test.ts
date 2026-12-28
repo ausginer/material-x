@@ -1,9 +1,10 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { server, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/menu/menu.ts';
 import type MenuItem from '../../src/menu/menu-item.ts';
 import type Menu from '../../src/menu/menu.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
 import { AWAY, frameAndTask, openAfterPresses, press } from './menu-opener.ts';
 import {
   countWhole,
@@ -439,7 +440,7 @@ describe('mx-menu activation and closing', () => {
   });
 });
 
-describe("mx-menu focus at an item's click (#1170)", () => {
+describe('mx-menu focus after a dialog and at a click (#1170)', () => {
   /** A menu, a modal dialog and a field of the page. */
   const setUp = () => {
     const fixture = createMenu();
@@ -458,7 +459,7 @@ describe("mx-menu focus at an item's click (#1170)", () => {
   /** Waits for the dialog, and closes it by `Escape`. */
   const closeDialog = async (dialog: HTMLDialogElement) => {
     await expect.poll(() => dialog.open).toBe(true);
-    // The tasks after the `click` end.
+    // The menu's `toggle` fires.
     await frameAndTask();
     await frameAndTask();
     await userEvent.keyboard('{Escape}');
@@ -491,6 +492,30 @@ describe("mx-menu focus at an item's click (#1170)", () => {
     },
   );
 
+  it('should return focus to the button after a dialog that a task of a canceled click opened', async () => {
+    const { button, menu, items, dialog } = setUp();
+    items[0]!.addEventListener('click', (event) => {
+      event.preventDefault();
+      setTimeout(() => dialog.showModal());
+    });
+    await openByKey(button, menu);
+    await byEnter();
+    await closeDialog(dialog);
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, button]);
+  });
+
+  it('should return focus to the button after a dialog that opened with focus in a field of the menu', async () => {
+    const { button, menu, dialog, field } = setUp();
+    menu.append(field);
+    await openByKey(button, menu);
+    field.focus();
+    dialog.showModal();
+    await closeDialog(dialog);
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, button]);
+  });
+
   it('should return focus to the button when the page focused an item right after showPopover()', async () => {
     const { button, menu, items, dialog } = setUp();
     items[0]!.addEventListener('click', () => dialog.showModal());
@@ -507,95 +532,133 @@ describe("mx-menu focus at an item's click (#1170)", () => {
     expect(document.activeElement).toBe(button);
   });
 
+  it('should not focus the button of an earlier opening after a dialog, when nothing had focus at this one', async () => {
+    const { button, menu, items, dialog } = setUp();
+    items[0]!.addEventListener('click', () => dialog.showModal());
+    await openByKey(button, menu);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => isOpen(menu)).toBe(false);
+    button.blur();
+    await openBy(async () => {
+      menu.showPopover();
+      await Promise.resolve();
+    }, menu);
+    await byEnter();
+    await closeDialog(dialog);
+
+    expect(document.activeElement).not.toBe(button);
+  });
+
+  it.each([
+    ['a modal dialog', '<dialog><button>OK</button></dialog>'],
+    ["a page's popover", '<div popover><button>OK</button></div>'],
+  ])(
+    'should not be drawn or take a press, closed under %s that has the focus',
+    async (_, markup) => {
+      const { button, menu, items } = setUp();
+      const layer = document.createElement('div');
+      layer.innerHTML = markup;
+      document.body.append(layer);
+      const surface = layer.firstElementChild as HTMLElement;
+      const target = vi.fn<EventListener>();
+      menu.addEventListener('pointerdown', target);
+      await openByKey(button, menu);
+
+      if (surface instanceof HTMLDialogElement) {
+        surface.showModal();
+      } else {
+        surface.showPopover();
+        surface.querySelector('button')!.focus();
+      }
+
+      await expect.poll(() => getComputedStyle(menu).opacity).toBe('0');
+
+      const { x, y, width, height } = items[0]!.getBoundingClientRect();
+      const pressItem = async () => {
+        await commands.pointerPress(x + width / 2, y + height / 2);
+        await commands.pointerRelease();
+      };
+      await pressItem();
+
+      if (surface instanceof HTMLDialogElement) {
+        surface.close();
+      }
+
+      // The box is there until the `display` transition ends.
+      await pressItem();
+
+      // The box is what lets the item take the focus back.
+      expect([isOpen(menu), width > 0, target.mock.calls.length]).toEqual([
+        false,
+        true,
+        0,
+      ]);
+    },
+  );
+
   it.each(['preventDefault', 'stopPropagation'] as const)(
-    'should have focus on the item, with the menu open, after a click on which a listener called %s()',
+    'should leave focus on the item, with the menu open, at a click on which a listener called %s()',
     async (method) => {
       const { button, menu, items } = setUp();
       const during: Array<Element | null> = [];
+      const buttonFocus = vi.fn<EventListener>();
       items[0]!.addEventListener('click', (event) => {
         during.push(document.activeElement);
         event[method]();
+      });
+      await openByKey(button, menu);
+      button.addEventListener('focus', buttonFocus);
+      await byEnter();
+      await frameAndTask();
+      await frameAndTask();
+
+      expect([
+        isOpen(menu),
+        during,
+        document.activeElement,
+        buttonFocus.mock.calls.length,
+      ]).toEqual([true, [items[0]], items[0], 0]);
+    },
+  );
+
+  it.each([
+    ['a field of the page', ({ field }: ReturnType<typeof setUp>) => field],
+    ['the button', ({ button }: ReturnType<typeof setUp>) => button],
+  ] as const)(
+    'should leave focus on %s that the listener of a canceled click focused',
+    async (_, getTarget) => {
+      const fixture = setUp();
+      const { button, menu, items } = fixture;
+      items[0]!.addEventListener('click', (event) => {
+        event.preventDefault();
+        getTarget(fixture).focus();
       });
       await openByKey(button, menu);
       await byEnter();
       await frameAndTask();
       await frameAndTask();
 
-      expect([isOpen(menu), during, document.activeElement]).toEqual([
+      expect([isOpen(menu), document.activeElement]).toEqual([
         true,
-        [button],
-        items[0],
+        getTarget(fixture),
       ]);
     },
   );
 
-  it.each(['preventDefault', 'stopPropagation'] as const)(
-    'should click the item again, and not the button, at a repeat of the Enter on whose click a listener called %s()',
-    async (method) => {
-      const { button, menu, items } = setUp();
-      const click = vi.fn<EventListener>((event) => event[method]());
-      const buttonClick = vi.fn<EventListener>();
-      items[0]!.addEventListener('click', click);
-      button.addEventListener('click', buttonClick);
-      await openByKey(button, menu);
-      buttonClick.mockClear();
-      // No task that the `click` queues runs before the repeat.
-      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-      onTestFinished(() => {
-        vi.useRealTimers();
-      });
-      await userEvent.keyboard('{Enter>}');
-      await userEvent.keyboard('{Enter>}');
-      await userEvent.keyboard('{/Enter}');
-
-      expect([
-        click.mock.calls.length,
-        buttonClick.mock.calls.length,
-        isOpen(menu),
-      ]).toEqual([2, 0, true]);
-    },
-  );
-
-  it('should leave focus on the button that a task of a canceled click by Enter focused', async () => {
+  it('should not click the button at a second Enter after a canceled click that removed its item', async () => {
     const { button, menu, items } = setUp();
+    const buttonClick = vi.fn<EventListener>();
     items[0]!.addEventListener('click', (event) => {
       event.preventDefault();
-      setTimeout(() => button.focus());
+      items[0]!.remove();
     });
     await openByKey(button, menu);
+    button.addEventListener('click', buttonClick);
     await byEnter();
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([isOpen(menu), document.activeElement]).toEqual([true, button]);
-  });
-
-  it('should leave focus on a field that the listener of a canceled click focused', async () => {
-    const { button, menu, items, field } = setUp();
-    items[0]!.addEventListener('click', (event) => {
-      event.preventDefault();
-      field.focus();
-    });
-    await openByKey(button, menu);
     await byEnter();
-    await frameAndTask();
-    await frameAndTask();
 
-    expect([isOpen(menu), document.activeElement]).toEqual([true, field]);
-  });
-
-  it('should leave focus on a field at a click() of an item by a script', async () => {
-    const { button, menu, items, field } = setUp();
-    const blur = vi.fn<EventListener>();
-    await openByKey(button, menu);
-    field.focus();
-    field.addEventListener('blur', blur);
-    items[0]!.click();
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([document.activeElement, blur.mock.calls.length]).toEqual([
-      field,
+    expect([items[0]!.isConnected, buttonClick.mock.calls.length]).toEqual([
+      false,
       0,
     ]);
   });
@@ -639,21 +702,87 @@ describe("mx-menu focus at an item's click (#1170)", () => {
     },
   );
 
-  it('should not focus the button of an earlier opening after a dialog, when nothing had focus at this one', async () => {
-    const { button, menu, items, dialog } = setUp();
-    items[0]!.addEventListener('click', () => dialog.showModal());
+  /**
+   * Whether `item` has the focus, and whether its `focus()` moves it: a menu
+   * that waits for a dialog passes the focus on.
+   */
+  const readFocusable = async (menu: Menu, item: HTMLElement) => {
+    // The `display` transition can start at the `toggle`.
+    await frameAndTask();
+    await frameAndTask();
+    await settleAnimations(menu);
+    await frameAndTask();
+    await frameAndTask();
+    const before = document.activeElement;
+    item.focus();
+
+    return [before === item, document.activeElement !== before];
+  };
+
+  it('should have no focusable item after Escape when its button is disabled by then', async () => {
+    const { button, menu, items } = setUp();
     await openByKey(button, menu);
+    button.disabled = true;
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => isOpen(menu)).toBe(false);
-    button.blur();
-    await openBy(async () => {
-      menu.showPopover();
-      await Promise.resolve();
-    }, menu);
-    await byEnter();
-    await closeDialog(dialog);
 
-    expect(document.activeElement).not.toBe(button);
+    expect(await readFocusable(menu, items[0]!)).toEqual([false, false]);
+  });
+
+  it('should have no focusable item after hidePopover() and a focus() of a field', async () => {
+    const { button, menu, items, field } = setUp();
+    await openByKey(button, menu);
+    menu.hidePopover();
+    field.focus();
+
+    expect(await readFocusable(menu, items[0]!)).toEqual([false, false]);
+  });
+
+  it('should have no focusable item once removed while open and inserted again', async () => {
+    const { button, menu, items } = setUp();
+    await openByKey(button, menu);
+    menu.remove();
+    document.body.append(menu);
+
+    expect(await readFocusable(menu, items[0]!)).toEqual([false, false]);
+  });
+
+  describe("whose items a page's own element passes on", () => {
+    const setUpPassedOn = async () => {
+      const button = document.createElement('button');
+      const dialog = document.createElement('dialog');
+      document.body.append(button, dialog);
+      const { find } = createWrapper(
+        '<mx-menu><slot></slot></mx-menu>',
+        '<mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item>',
+      );
+      const menu = find('mx-menu');
+      const item = find('mx-menu-item');
+      button.focus();
+      await openBy(async () => {
+        menu.showPopover();
+        await Promise.resolve();
+      }, menu);
+
+      return { button, dialog, menu, item };
+    };
+
+    it('should return focus to the button after a dialog that an item opened', async () => {
+      const { button, dialog, menu, item } = await setUpPassedOn();
+      item.addEventListener('click', () => dialog.showModal());
+      await byEnter();
+      await closeDialog(dialog);
+
+      expect([isOpen(menu), document.activeElement]).toEqual([false, button]);
+    });
+
+    it('should have no focusable item after Escape', async () => {
+      const { menu, item } = await setUpPassedOn();
+      await userEvent.keyboard('{Escape}');
+      await expect.poll(() => isOpen(menu)).toBe(false);
+
+      expect(await readFocusable(menu, item)).toEqual([false, false]);
+    });
   });
 });
 

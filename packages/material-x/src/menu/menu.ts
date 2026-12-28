@@ -10,7 +10,7 @@ import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
 import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
-import { useItemClickFocus } from './hooks/useItemClickFocus.ts';
+import { useFocusAfterDialog } from './hooks/useFocusAfterDialog.ts';
 import { useMenuKeyboard } from './hooks/useMenuKeyboard.ts';
 import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
@@ -124,11 +124,9 @@ const MenuConstructor: Composed<
  * open: close it with `hidePopover()`. The menu listens to nothing outside
  * itself.
  *
- * A modal dialog that an item's `click` opens returns focus, when it closes, to
- * the element that had it when the menu opened. For that, the menu focuses that
- * element before the page's listeners on the item run, so a `click` listener
- * finds the focus there and not on the item. If the menu stays open, the item
- * has the focus again afterwards.
+ * A modal dialog that opens from the menu, such as at an item's `click`,
+ * returns focus, when it closes, to the element that had it when the menu
+ * opened.
  *
  * **Content.** The keys, focus and activation apply to the menu's
  * `mx-menu-item` children. Put an `mx-divider` with `role="separator"`
@@ -209,9 +207,8 @@ export default class Menu extends MenuConstructor {
       }
     });
 
-    const clickItem = useItemClickFocus(this, getItems);
-
-    useMenuKeyboard(this, slot, getItems, clickItem);
+    useFocusAfterDialog(this);
+    useMenuKeyboard(this, slot, getItems);
   }
 }
 

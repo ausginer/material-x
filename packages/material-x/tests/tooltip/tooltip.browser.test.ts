@@ -495,6 +495,26 @@ describe.each([
   );
 });
 
+describe('mx-rich-tooltip that a dialog closes with focus on its action (#1169)', () => {
+  it('should fire one close while the dialog is open', async () => {
+    const host = await createRichTooltip();
+    const closes = countCloses(host);
+    const dialog = document.createElement('dialog');
+    document.body.append(dialog);
+    host.show();
+    await queuedTogglesFired();
+    host.querySelector<HTMLElement>('[slot="action"]')!.focus();
+    dialog.showModal();
+    await expect.poll(() => closes.count).toBe(1);
+    await settleAnimations(popoverOf(host));
+    dialog.close();
+    await nextPaint();
+    await queuedTogglesFired();
+
+    expect(closes.count).toBe(1);
+  });
+});
+
 describe.each([
   ['mx-tooltip', createTooltip],
   ['mx-rich-tooltip', async () => await createRichTooltip()],

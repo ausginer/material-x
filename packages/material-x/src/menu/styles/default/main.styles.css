@@ -135,6 +135,15 @@ slot {
   animation: menu-anchored 1s step-end infinite;
 }
 
+/* A dialog that closed the menu gives focus back to the menu's content, which
+ * takes it only while it has a box. The box is as unseen as at the end of the
+ * exit. */
+:host(:state(returns-focus):not(:popover-open)) {
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
 /* The entry is an animation, because a transition from `@starting-style`
  * resets the slot's scroll position after its first frame in Chromium. */
 :host(:popover-open) {

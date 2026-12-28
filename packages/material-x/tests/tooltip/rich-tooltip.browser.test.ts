@@ -29,6 +29,7 @@ import {
   createMenuAnchor,
   createRichTooltip,
   createTooltip,
+  type AnyTooltip,
   dispatchTouch,
   dispatchTouchEnd,
   focusedHost,
@@ -41,6 +42,7 @@ import {
   LONG_PRESS,
   NATIVE_BUTTON,
   type RichOptions,
+  type RichTooltipElement,
   popoverOf,
   queuedTogglesFired,
   whenToggledClosed,
@@ -448,7 +450,7 @@ describe('mx-rich-tooltip focus order (T14)', () => {
   });
 });
 
-describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
+describe('mx-rich-tooltip focus after a dialog and at a click (#1170)', () => {
   /** An open rich tooltip, its action, and a modal dialog's opener. */
   async function setUp(options?: RichOptions) {
     const host = await createRichTooltip(options);
@@ -472,6 +474,14 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     await userEvent.keyboard('{Enter}');
   };
 
+  /** Waits for the dialog, and closes it by `Escape`. */
+  const closeDialog = async (dialog: HTMLDialogElement) => {
+    await expect.poll(() => dialog.open).toBe(true);
+    await frameAndTask();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => dialog.open).toBe(false);
+  };
+
   it.each([
     ['Enter', 'the listener', byEnter, (open: () => void) => open()],
     [
@@ -489,150 +499,137 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
       const { host, dialog, action, open } = await setUp();
       action.addEventListener('click', () => run(open));
       await activate(action);
-      await expect.poll(() => dialog.open).toBe(true);
-      await frameAndTask();
-      await userEvent.keyboard('{Escape}');
-      await expect.poll(() => dialog.open).toBe(false);
+      await closeDialog(dialog);
 
       expect(focusedHost()).toBe(anchorOf(host));
     },
   );
 
-  it('should have focus on the action again when its click leaves the tooltip open', async () => {
-    const { host, action } = await setUp();
-    const during: Array<Element | null> = [];
-    action.addEventListener('click', () => {
-      during.push(focusedHost());
-    });
-    await byEnter(action);
-    await expect.poll(focusedHost).toBe(action);
-
-    expect([host.open, during]).toEqual([true, [anchorOf(host)]]);
-  });
-
-  it('should leave focus where a listener of the click puts it', async () => {
-    const { host, action } = await setUp();
-    const field = document.createElement('input');
-    document.body.append(field);
-    action.addEventListener('click', () => field.focus());
-    await byEnter(action);
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([host.open, focusedHost()]).toEqual([true, field]);
-  });
-
-  it('should move no focus at a click() of the action with focus outside the tooltip', async () => {
-    const { action } = await setUp();
-    const field = document.createElement('input');
-    document.body.append(field);
-    field.focus();
-    const blur = vi.fn<EventListener>();
-    field.addEventListener('blur', blur);
-    action.click();
-    await frameAndTask();
-
-    expect([focusedHost(), blur.mock.calls.length]).toEqual([field, 0]);
-  });
-
-  it('should move no focus at a click() of the action after a press on it that ended outside', async () => {
-    const { action } = await setUp();
-    const field = document.createElement('input');
-    document.body.append(field);
-    await commands.pointerPress(...centreOf(action));
-    await hoverAway();
-    await commands.pointerRelease();
-    field.focus();
-    const blur = vi.fn<EventListener>();
-    field.addEventListener('blur', blur);
-    action.click();
-    await frameAndTask();
-
-    expect([focusedHost(), blur.mock.calls.length]).toEqual([field, 0]);
-  });
-
   it.each([
-    ['a field outside the tooltip', BUTTON],
     [
-      'an anchor that is a text field',
-      '<mx-text-field><span slot="label">Album</span></mx-text-field>',
+      'a link in the text',
+      '<a href="#photos" slot="supporting-text">Photos</a>',
     ],
-  ] as const)(
-    'should leave focus in %s at a press on the action whose mousedown the page cancels',
-    async (where, anchor) => {
-      const { host, action } = await setUp({ anchor });
-      const outside = document.createElement('input');
-      document.body.append(outside);
-      const field = where.startsWith('an anchor') ? anchorOf(host) : outside;
-      field.focus();
-      const blur = vi.fn<EventListener>();
-      field.addEventListener('blur', blur);
-      const clicks = countClicks(action);
-      action.addEventListener('mousedown', (event) => event.preventDefault());
-      await click(action);
-      await frameAndTask();
-      await frameAndTask();
+    [
+      'a button inside an element in the action slot',
+      '<div slot="action"><button type="button">More</button></div>',
+    ],
+  ])(
+    'should have focus on the anchor once a dialog that %s opened has closed',
+    async (_, markup) => {
+      const { host, dialog, open } = await setUp();
+      host.insertAdjacentHTML('beforeend', markup);
+      const control = host.querySelector<HTMLElement>('a, div > button')!;
+      control.addEventListener('click', (event) => {
+        event.preventDefault();
+        open();
+      });
+      await byEnter(control);
+      await closeDialog(dialog);
 
-      expect([
-        host.open,
-        clicks.count,
-        focusedHost(),
-        blur.mock.calls.length,
-      ]).toEqual([true, 1, field, 0]);
+      expect(focusedHost()).toBe(anchorOf(host));
     },
   );
 
-  it('should leave focus in a field at a press whose pointerdown and mousedown the page cancels, after another press', async () => {
-    const { host, action } = await setUp();
-    const field = document.createElement('input');
-    document.body.append(field);
-    await click(action);
+  it('should have focus on the anchor once a dialog of show() has closed', async () => {
+    const { host, dialog, action } = await setUp();
+    action.focus();
+    dialog.show();
     await frameAndTask();
-    await frameAndTask();
-    field.focus();
-    action.addEventListener('pointerdown', (event) => event.preventDefault());
-    action.addEventListener('mousedown', (event) => event.preventDefault());
-    const clicks = countClicks(action);
-    await click(action);
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([host.open, clicks.count, focusedHost()]).toEqual([true, 1, field]);
-  });
-
-  it('should have focus on the anchor once a dialog has closed that a press on an action that takes no focus opened', async () => {
-    const { host, dialog, action, open } = await setUp();
-    // A press gives it no focus in every engine, as a button's in Safari.
-    const label = document.createElement('span');
-    label.slot = 'action';
-    label.textContent = 'More';
-    action.replaceWith(label);
-    label.addEventListener('click', open);
-    await click(label);
-    await expect.poll(() => dialog.open).toBe(true);
-    await frameAndTask();
-    await userEvent.keyboard('{Escape}');
-    await expect.poll(() => dialog.open).toBe(false);
+    dialog.close();
 
     expect(focusedHost()).toBe(anchorOf(host));
   });
 
-  it('should have focus on a button inside an element in the action slot again when its click leaves the tooltip open', async () => {
+  it.each([
+    ['a modal dialog', '<dialog><button>OK</button></dialog>'],
+    ["a page's popover", '<div popover><button>OK</button></div>'],
+  ])(
+    'should not be drawn or take a press, closed under %s that has the focus',
+    async (_, markup) => {
+      const { host, action } = await setUp({ persistent: true });
+      const layer = document.createElement('div');
+      layer.innerHTML = markup;
+      document.body.append(layer);
+      const surface = layer.firstElementChild as HTMLElement;
+      const target = vi.fn<EventListener>();
+      popoverOf(host).addEventListener('pointerdown', target);
+      action.focus();
+
+      if (surface instanceof HTMLDialogElement) {
+        surface.showModal();
+      } else {
+        surface.showPopover();
+        surface.querySelector('button')!.focus();
+      }
+
+      await expect
+        .poll(() => getComputedStyle(popoverOf(host)).opacity)
+        .toBe('0');
+
+      const { width } = popoverOf(host).getBoundingClientRect();
+      const centre = centreOf(action);
+      const pressAction = async () => {
+        await commands.pointerPress(...centre);
+        await commands.pointerRelease();
+      };
+      await pressAction();
+
+      if (surface instanceof HTMLDialogElement) {
+        surface.close();
+      }
+
+      // The box is there until the `display` transition ends.
+      await pressAction();
+
+      // The box is what lets the action take the focus back.
+      expect([host.open, width > 0, target.mock.calls.length]).toEqual([
+        false,
+        true,
+        0,
+      ]);
+    },
+  );
+
+  it('should leave focus on the action, and give the anchor none, at a click that leaves the tooltip open', async () => {
     const { host, action } = await setUp();
-    const wrapper = document.createElement('div');
-    wrapper.slot = 'action';
-    const button = document.createElement('button');
-    button.textContent = 'More';
-    wrapper.append(button);
-    action.replaceWith(wrapper);
     const during: Array<Element | null> = [];
-    button.addEventListener('click', () => {
+    const anchorFocus = vi.fn<EventListener>();
+    anchorOf(host).addEventListener('focus', anchorFocus);
+    action.addEventListener('click', () => {
       during.push(focusedHost());
     });
-    await byEnter(button);
-    await expect.poll(focusedHost).toBe(button);
+    await byEnter(action);
+    await frameAndTask();
+    await frameAndTask();
 
-    expect([host.open, during]).toEqual([true, [anchorOf(host)]]);
+    expect([
+      host.open,
+      during,
+      focusedHost(),
+      anchorFocus.mock.calls.length,
+    ]).toEqual([true, [action], action, 0]);
+  });
+
+  it('should leave focus in a field outside the tooltip at a press on the action whose mousedown the page cancels', async () => {
+    const { host, action } = await setUp();
+    const field = document.createElement('input');
+    document.body.append(field);
+    field.focus();
+    const blur = vi.fn<EventListener>();
+    field.addEventListener('blur', blur);
+    const clicks = countClicks(action);
+    action.addEventListener('mousedown', (event) => event.preventDefault());
+    await click(action);
+    await frameAndTask();
+    await frameAndTask();
+
+    expect([
+      host.open,
+      clicks.count,
+      focusedHost(),
+      blur.mock.calls.length,
+    ]).toEqual([true, 1, field, 0]);
   });
 
   /** An open rich tooltip in a form, with focus on `action`, its one action. */
@@ -652,40 +649,29 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     return { host, action, submit };
   }
 
+  const createButton = () =>
+    Object.assign(document.createElement('button'), { type: 'button' });
+
   /**
-   * The same with a page's own `<div>` as the action. A `keydown` listener,
-   * which `listen` adds, clicks it and doesn't cancel the key.
+   * A page's own `<div>`, whose `keydown` listener clicks it and doesn't cancel
+   * the key.
    */
-  async function setUpOwnAction(
-    anchor: string,
-    listen = (action: HTMLElement) => {
-      action.addEventListener('keydown', () => action.click(), { once: true });
-    },
-  ) {
+  const createOwnAction = () => {
     const action = document.createElement('div');
     action.role = 'button';
     action.tabIndex = 0;
-    listen(action);
+    action.addEventListener('keydown', () => action.click(), { once: true });
 
-    return await setUpInForm(anchor, action);
-  }
-
-  /** The same with a `<button>` as the action, and with the timers faked. */
-  async function setUpButton(anchor: string) {
-    const fixture = await setUpInForm(
-      anchor,
-      Object.assign(document.createElement('button'), { type: 'button' }),
-    );
-    // No task that a `click` queues runs, so each key comes before them.
-    fakeTimers();
-
-    return fixture;
-  }
+    return action;
+  };
 
   const SUBMIT = '<button type="submit">Send</button>';
 
   it("should neither click a submit button that is the anchor nor send its form at Enter on a page's own action", async () => {
-    const { host, action, submit } = await setUpOwnAction(SUBMIT);
+    const { host, action, submit } = await setUpInForm(
+      SUBMIT,
+      createOwnAction(),
+    );
     const clicks = [countClicks(action), countClicks(anchorOf(host))];
     await userEvent.keyboard('{Enter}');
     await frameAndTask();
@@ -697,170 +683,126 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
     ]).toEqual([1, 0, 0]);
   });
 
-  it.each([
-    [
-      'a capture listener on the document',
-      (action: HTMLElement) => {
-        document.addEventListener('keydown', () => action.click(), {
-          capture: true,
-          once: true,
-        });
-      },
-    ],
-    [
-      'a capture listener on the document that stops the event',
-      (action: HTMLElement) => {
-        document.addEventListener(
-          'keydown',
-          (event) => {
-            event.stopPropagation();
-            action.click();
-          },
-          { capture: true, once: true },
-        );
-      },
-    ],
-    [
-      'a passive listener on the action',
-      (action: HTMLElement) => {
-        action.addEventListener('keydown', () => action.click(), {
-          once: true,
-          passive: true,
-        });
-      },
-    ],
-  ] as const)(
-    "should not click a submit button that is the anchor at Enter when %s clicks a page's own action",
-    async (_, listen) => {
-      const { host, action } = await setUpOwnAction(SUBMIT, listen);
-      const clicks = [countClicks(action), countClicks(anchorOf(host))];
-      await userEvent.keyboard('{Enter}');
-      await frameAndTask();
-      await frameAndTask();
-
-      expect(clicks.map(({ count }) => count)).toEqual([1, 0]);
-    },
-  );
-
-  it("should type nothing into an <input> that is the anchor at Space on a page's own action", async () => {
-    const { host, action } = await setUpOwnAction('<input>');
-    const clicks = countClicks(action);
-    await userEvent.keyboard('[Space]');
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([clicks.count, host.querySelector('input')!.value]).toEqual([1, '']);
-  });
-
-  it("should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip", async () => {
-    const { host, action } = await setUpOwnAction(SUBMIT);
-    action.addEventListener('click', () => host.close());
-    const clicks = countClicks(anchorOf(host));
-    await userEvent.keyboard('{Enter}');
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([host.open, clicks.count]).toEqual([false, 0]);
-  });
-
-  it('should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action', async () => {
-    const { host, action } = await setUp();
-    const wrapper = document.createElement('div');
-    wrapper.slot = 'action';
-    const field = document.createElement('input');
-    wrapper.append(field);
-    host.append(wrapper);
-    action.addEventListener('click', () => field.focus());
-    // The character comes before the tasks that the `click` queues have run.
-    fakeTimers();
-    await byEnter(action);
-    await userEvent.keyboard('x');
-
-    expect(field.value).toBe('x');
-  });
-
-  it.each([
-    ['a repeat of the Enter', ['{Enter>}', '{Enter>}', '{/Enter}']],
-    ['a second Enter right after the first', ['{Enter}', '{Enter}']],
-  ] as const)(
-    'should not click a submit button that is the anchor at %s on the action',
-    async (_, keys) => {
-      const { host, action } = await setUpButton(SUBMIT);
-      const clicks = [countClicks(action), countClicks(anchorOf(host))];
-
-      for (const key of keys) {
-        // oxlint-disable-next-line no-await-in-loop -- the keys come one after another
-        await userEvent.keyboard(key);
-      }
-
-      expect(clicks.map(({ count }) => count)).toEqual([1, 0]);
-    },
-  );
-
-  it("should not run the keydown listener of a page's own anchor at a repeat of the Enter that clicked the action", async () => {
-    const { host, action } = await setUpButton(
-      '<div role="button" tabindex="0">Share</div>',
+  it("should delete nothing from an <input> that is the anchor at Backspace on a page's own action", async () => {
+    const { host, action } = await setUpInForm(
+      '<input value="Album">',
+      createOwnAction(),
     );
-    const keydown = vi.fn<EventListener>(() => anchorOf(host).click());
-    anchorOf(host).addEventListener('keydown', keydown);
     const clicks = countClicks(action);
+    await userEvent.keyboard('{Backspace}');
+    await frameAndTask();
+
+    expect([clicks.count, host.querySelector('input')!.value]).toEqual([
+      1,
+      'Album',
+    ]);
+  });
+
+  it('should not click a submit button that is the anchor at a repeat of the Enter on the action', async () => {
+    const { host, action } = await setUpInForm(SUBMIT, createButton());
+    const anchorClicks = countClicks(anchorOf(host));
+    const actionClicks = countClicks(action);
+    // No task that the `click` queues runs before the repeat.
+    fakeTimers();
     await userEvent.keyboard('{Enter>}');
     await userEvent.keyboard('{Enter>}');
     await userEvent.keyboard('{/Enter}');
 
-    expect([clicks.count, keydown.mock.calls.length]).toEqual([1, 0]);
+    expect([actionClicks.count > 0, anchorClicks.count]).toEqual([true, 0]);
   });
 
-  it('should click the anchor at Enter on it after the action has its focus again', async () => {
-    const { host, action } = await setUpInForm(
-      SUBMIT,
-      Object.assign(document.createElement('button'), { type: 'button' }),
-    );
+  it('should neither click a submit button that is the anchor nor send its form at a second Enter after the action disabled itself', async () => {
+    const action = createButton();
+    const { host, submit } = await setUpInForm(SUBMIT, action);
     const clicks = countClicks(anchorOf(host));
+    action.addEventListener('click', () => {
+      action.disabled = true;
+    });
     await userEvent.keyboard('{Enter}');
-    await frameAndTask();
-    await expect.poll(focusedHost).toBe(action);
-    anchorOf(host).focus();
     await userEvent.keyboard('{Enter}');
 
-    expect(clicks.count).toBe(1);
-  });
-
-  it('should close on Escape right after the Enter that clicked the action', async () => {
-    const { host } = await setUpButton(SUBMIT);
-    await userEvent.keyboard('{Enter}');
-    const states = [host.open];
-    await userEvent.keyboard('{Escape}');
-    states.push(host.open);
-
-    expect(states).toEqual([true, false]);
-  });
-
-  it('should type a character into an <input> that is the anchor right after the Enter whose click closed the tooltip', async () => {
-    const { host, action } = await setUpButton('<input>');
-    action.addEventListener('click', () => host.close());
-    await userEvent.keyboard('{Enter}');
-    await userEvent.keyboard('x');
-
-    expect(host.querySelector('input')!.value).toBe('x');
-  });
-
-  it("should close once on Escape and focus the anchor when a listener clicks a page's own action at that key", async () => {
-    const { host, action } = await setUpOwnAction(SUBMIT);
-    const clicks = countClicks(action);
-    const closes = countCloses(host);
-    await userEvent.keyboard('{Escape}');
-    await expect.poll(() => closes.count).toBe(1);
-    await frameAndTask();
-    await frameAndTask();
-
-    expect([clicks.count, host.open, closes.count, focusedHost()]).toEqual([
-      1,
-      false,
-      1,
-      anchorOf(host),
+    expect([action.disabled, clicks.count, submit.mock.calls.length]).toEqual([
+      true,
+      0,
+      0,
     ]);
   });
+
+  it('should leave focus on an <input> that is the anchor and that the click focused, which takes the next character', async () => {
+    const { host, action } = await setUpInForm('<input>', createButton());
+    const input = host.querySelector('input')!;
+    action.addEventListener('click', () => input.focus());
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    await frameAndTask();
+    await userEvent.keyboard('x');
+
+    expect([focusedHost(), input.value]).toEqual([input, 'x']);
+  });
+
+  /**
+   * Whether the tooltip is open, whether `action` has focus, and whether its
+   * `focus()` moves it: a tooltip that waits for a dialog passes focus on.
+   */
+  const readFocusable = async (host: AnyTooltip, action: HTMLElement) => {
+    // The `display` transition can start at the `toggle`.
+    await queuedTogglesFired();
+    await settleAnimations(popoverOf(host));
+    await frameAndTask();
+    await frameAndTask();
+    const before = focusedHost();
+    action.focus();
+
+    return [host.open, before === action, focusedHost() !== before];
+  };
+
+  it.each([
+    [
+      'Escape with an anchor that takes no focus',
+      { anchor: '<span>Album</span>' },
+      async () => await userEvent.keyboard('{Escape}'),
+    ],
+    [
+      'close() and a focus() of a field',
+      {},
+      async (host: RichTooltipElement) => {
+        const field = document.createElement('input');
+        document.body.append(field);
+        host.close();
+        field.focus();
+        await Promise.resolve();
+      },
+    ],
+    [
+      'a close whose listener focuses a field',
+      {},
+      async (host: RichTooltipElement) => {
+        const field = document.createElement('input');
+        document.body.append(field);
+        host.addEventListener('close', () => field.focus());
+        await userEvent.keyboard('{Escape}');
+        await expect.poll(focusedHost).toBe(field);
+      },
+    ],
+    [
+      'a removal while open and an insertion',
+      {},
+      async (host: RichTooltipElement) => {
+        host.remove();
+        document.body.append(host);
+        await Promise.resolve();
+      },
+    ],
+  ] as const)(
+    'should have no focusable action after %s',
+    async (_, options, end) => {
+      const { host, action } = await setUp(options);
+      action.focus();
+      await end(host);
+
+      expect(await readFocusable(host, action)).toEqual([false, false, false]);
+    },
+  );
 });
 
 describe('mx-rich-tooltip role (T15)', () => {

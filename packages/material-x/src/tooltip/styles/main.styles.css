@@ -63,6 +63,14 @@
   animation: tooltip-anchored 1s step-end infinite;
 }
 
+/* A dialog that closed the rich tooltip gives focus back to the tooltip's
+ * content, which takes it only while it has a box. The box is as unseen as at
+ * the end of the exit. */
+:host(:state(returns-focus)) [popover]:not(:popover-open) {
+  display: block;
+  pointer-events: none;
+}
+
 @keyframes tooltip-anchored {
   from {
     --_anchored: ;
