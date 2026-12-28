@@ -384,7 +384,7 @@ He runs `tests/carousel/` in Chromium. **The recheck** reads C38 with its mutati
   - **Why here and not in an issue:** no version with `largemaxwidth` is on `main`. After the merge, a repair would change the widths of pages that already set it. It is a few lines in one function, and the branch owes a merge of `main` and a run of `verify` in any case.
   - **The fault is wider than the review read.** It named 90 and 96 as limits from which the order holds. They hold up to the widths that it read, and in a wider carousel neither does ([output](checks/large-count.txt), [probe](probes/large-count.mjs)). So no smallest value can be documented.
   - **A rule that does it:** the number of large items that the limit gives, and then fewer, until the large width before its rounding is wider than the next item with all that the rounding can leave. In the probe, _steady_, the order then holds at each width from 173 to 4000, the number never falls, and nothing changes at the default limits. Another rule is welcome if it keeps property 4.
-- **recheck-7: not this unit's.** The line is on `main` in a file that this unit doesn't change. An issue has it, and the reading in Firefox and WebKit is [here](checks/release-update.txt).
+- **recheck-7: not this unit's.** The line is on `main` in a file that this unit doesn't change. #1218 has it, and the reading in Firefox and WebKit is [here](checks/release-update.txt).
 
 #### What the implementer owes after the third recheck
 
