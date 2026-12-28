@@ -135,3 +135,106 @@ AssertionError: expected [ false, false ] to deeply equal [ true, true ]
 ## The FAB's sheets and FABCore.ts of ab464709a, before #1177's repair: the 12 rows of property 3
  Test Files  3 passed (3)
       Tests  36 passed | 66 skipped (102)
+
+# At a2dfb553d (#1177 r3): tests/fab/fab-extended-* and tests/fab/fab-container-size, 104 rows in each engine
+A line with a count stands for that many rows, with <size>, <tag> and <form> in the place of what differs.
+## The repair
+chromium, firefox, webkit: 104 passed in each
+## src/fab/ of 7729387a6, with the two registered lengths
+chromium: Tests 6 failed | 98 passed (104)
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+firefox: Tests 44 failed | 60 passed (104)
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 18 × #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on an ancestor
+FAIL 18 × #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on the FAB
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+webkit: Tests 6 failed | 98 passed (104)
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## src/fab/ of ab464709a, before #1177's repair
+chromium: Tests 6 failed | 98 passed (104)
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+firefox: Tests 6 failed | 98 passed (104)
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+webkit: Tests 10 failed | 94 passed (104)
+FAIL 2 × #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## --_square-space registered as a <length>
+chromium: Tests 12 failed | 92 passed (104)
+FAIL 12 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+firefox: Tests 38 failed | 66 passed (104)
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 12 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 12 × #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on an ancestor
+FAIL 12 × #1177: <size> <tag> with `extended=<form>` under a zoom > should have its size and its inline padding multiplied once by a zoom on the FAB
+webkit: Tests 12 failed | 92 passed (104)
+FAIL 12 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+## transition-property names padding-inline in the place of the number
+chromium: Tests 6 failed | 98 passed (104)
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+firefox: Tests 6 failed | 98 passed (104)
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+webkit: Tests 12 failed | 92 passed (104)
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × extended <tag> transitions > should transition only the level, the columns, the gap and the unfolding of its anchor, with the unfold duration and easing
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+## The number isn't registered
+chromium: Tests 28 failed | 76 passed (104)
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+FAIL 6 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 6 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 6 × #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+firefox: Tests 28 failed | 76 passed (104)
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+FAIL 6 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 6 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 6 × #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+webkit: Tests 28 failed | 76 passed (104)
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the FAB
+FAIL 1 × #1177: <size> <tag> from closed to open under a zoom > should have its inline padding and its width at each time multiplied once by a zoom on the ancestor
+FAIL 2 × #1177: <size> <tag> from closed to open while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × #1177: <size> <tag> from open to closed while the elevation moves > should have its inline padding between closed and open
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it closes
+FAIL 2 × extended <tag> transitions > should transition the columns, the gap and the unfolding of its anchor and the opacity of its label when it opens
+FAIL 6 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 120 px wide in a box of 400px by --md-fab-container-width: 120px
+FAIL 6 × #1177: <size> <tag> with `extended=<form>` and a width of its own > should be 200 px wide in a box of 400px by --md-fab-container-width: 50%
+FAIL 6 × #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+## A FAB without `extended` has the number 1, and a closed one 0
+chromium: Tests 2 failed | 102 passed (104)
+FAIL 2 × #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+firefox: Tests 2 failed | 102 passed (104)
+FAIL 2 × #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
+webkit: Tests 2 failed | 102 passed (104)
+FAIL 2 × #1177: drawn <size> <tag> that gets `extended` > should keep its inline padding and its width when it becomes a closed one
