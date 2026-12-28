@@ -1,0 +1,330 @@
+Readings of the review of #1200 at 7729387a6 (H), and with src/fab/ of its merge base afc77c186 (B), 2026-12-28.
+Playwright's Chromium 158, Firefox 159 and WebKit 27.2. Probe: ../probes/motion.browser.test.ts.txt.
+
+# Each change, held at each millisecond from 0 to 260
+before>end, s: the largest step of the width between two milliseconds @ its time, p: the largest step of the left padding, [least, greatest width].
+One reading stands for the three engines where they agree; otherwise chromium ; firefox ; webkit.
+"reversal": Firefox's step at 0 ms comes from the probe, which pauses the transition that is reversed. The merge base has it too, and it isn't there when nothing is paused (slow-reversal.txt, and the drawn frames below).
+
+reversal regular closed>open>closed at 30 level false :: H 75.3>56 s1.1@12 p0 [56,75.3] ; 75.3>56 s17.3@0 p0 [56,75.3] ; 75.3>56 s1.1@12 p0 [56,75.3] || B 58>56 s0.1@12 p0 [56,58] ; 58>56 s1.8@0 p0 [56,58] ; 58>56 s0.1@12 p0 [56,58]
+reversal regular closed>open>closed at 30 level true :: H 75.3>56 s1.1@12 p0 [56,75.3] ; 75.3>56 s18@0 p0 [56,75.3] ; 75.3>56 s1.1@12 p0 [56,75.3] || B 58>56 s0.1@12 p0 [56,58] ; 58>56 s1.8@0 p0 [56,58] ; 58>56 s0.1@12 p0 [56,58]
+reversal regular closed>open>closed at 80 level false :: H 123.5>56 s1.1@33 p0 [56,123.5] ; 123.6>56 s66.6@0 p0 [56,123.6] ; 123.5>56 s1.1@33 p0 [56,123.5] || B 132.4>56 s69.5@42 p0 [56,132.4] ; 132.4>56 s76.3@0 p0 [56,132.4] ; 132.4>56 s69.5@42 p0 [56,132.4]
+reversal regular closed>open>closed at 80 level true :: H 123.5>56 s1.1@33 p0 [56,123.5] ; 123.6>56 s66.4@0 p0 [56,123.6] ; 123.5>56 s1.1@33 p0 [56,123.5] || B 132.4>56 s69.5@42 p0 [56,132.4] ; 132.4>56 s76.3@0 p0 [56,132.4] ; 132.4>56 s69.5@42 p0 [56,132.4]
+reversal regular closed>open>closed at 150 level false :: H 134.1>56 s1.2@34 p0 [56,134.1] ; 134.1>56 s77.3@0 p0 [56,134.1] ; 134.1>56 s1.2@34 p0 [56,134.1] || B 134.1>56 s69.5@49 p0 [56,134.1] ; 134.1>56 s77.7@0 p0 [56,134.1] ; 134.1>56 s69.5@49 p0 [56,134.1]
+reversal regular closed>open>closed at 150 level true :: H 134.1>56 s1.2@34 p0 [56,134.1] ; 134.1>56 s76@0 p0 [56,134.1] ; 134.1>56 s1.2@34 p0 [56,134.1] || B 134.1>56 s69.5@49 p0 [56,134.1] ; 134.1>56 s78@0 p0 [56,134.1] ; 134.1>56 s69.5@49 p0 [56,134.1]
+reversal regular open>closed>open at 30 level false :: H 114>133.4 s1.1@12 p0 [114,133.6] ; 114.1>133.4 s19@0 p0 [114.1,133.4] ; 114>133.4 s1.1@12 p0 [114,133.6] || B 131.4>133.4 s0.1@12 p0 [131.4,133.6] ; 131.4>133.4 s2@0 p0 [131.4,133.4] ; 131.4>133.4 s0.1@12 p0 [131.4,133.6]
+reversal regular open>closed>open at 30 level true :: H 114>133.4 s1.1@12 p0 [114,133.6] ; 114.1>133.4 s18.8@0 p0 [114.1,133.4] ; 114>133.4 s1.1@12 p0 [114,133.6] || B 131.4>133.4 s0.1@12 p0 [131.4,133.6] ; 131.4>133.4 s2@0 p0 [131.4,133.4] ; 131.4>133.4 s0.1@12 p0 [131.4,133.6]
+reversal regular open>closed>open at 80 level false :: H 65.8>133.4 s1.1@33 p0 [65.8,134] ; 65.8>133.4 s67.1@0 p0 [65.8,133.4] ; 65.8>133.4 s1.1@33 p0 [65.8,134] || B 57>133.4 s69.5@42 p0 [57,134] ; 57>133.4 s76.4@0 p0 [57,133.4] ; 57>133.4 s69.5@42 p0 [57,134]
+reversal regular open>closed>open at 80 level true :: H 65.8>133.4 s1.1@33 p0 [65.8,134] ; 65.8>133.4 s67.4@0 p0 [65.8,133.4] ; 65.8>133.4 s1.1@33 p0 [65.8,134] || B 57>133.4 s69.5@42 p0 [57,134] ; 57>133.4 s76.4@0 p0 [57,133.4] ; 57>133.4 s69.5@42 p0 [57,134]
+reversal regular open>closed>open at 150 level false :: H 56>133.4 s1.2@37 p0 [56,134.1] ; 56>133.4 s76.4@0 p0 [56,133.4] ; 56>133.4 s1.1@36 p0 [56,134.1] || B 56>133.4 s69.5@49 p0 [56,134.1] ; 56>133.4 s77.4@0 p0 [56,133.4] ; 56>133.4 s69.5@49 p0 [56,134.1]
+reversal regular open>closed>open at 150 level true :: H 56>133.4 s1.2@37 p0 [56,134.1] ; 56>133.4 s76.7@0 p0 [56,133.4] ; 56>133.4 s1.1@36 p0 [56,134.1] || B 56>133.4 s69.5@49 p0 [56,134.1] ; 56>133.4 s77.3@0 p0 [56,133.4] ; 56>133.4 s69.5@49 p0 [56,134.1]
+reversal large closed>open>closed at 30 level false :: H 124.6>96 s1.6@12 p0.1 [96,124.6] ; 124.6>96 s27.9@0 p0.5 [96,124.6] ; 124.6>96 s1.6@12 p0.1 [96,124.6] || B 99>96 s0.2@8 p0.1 [96,99] ; 99>96 s2.9@0 p0.5 [96,99] ; 99>96 s0.2@8 p0.1 [96,99]
+reversal large closed>open>closed at 30 level true :: H 124.6>96 s1.6@12 p0.1 [96,124.6] ; 124.6>96 s27.4@0 p0.5 [96,124.6] ; 124.6>96 s1.6@12 p0.1 [96,124.6] || B 99>96 s0.2@8 p0.1 [96,99] ; 99>96 s2.8@0 p0.5 [96,99] ; 96>96 s4@0 p2 [96,100]
+reversal large closed>open>closed at 80 level false :: H 196>96 s1.6@30 p0.1 [96,196] ; 196.1>96 s98.9@0 p1.7 [96,196.1] ; 196>96 s1.6@30 p0.1 [96,196] || B 209.1>96 s102.8@42 p0.1 [96,209.1] ; 209.1>96 s112.9@0 p1.7 [96,209.1] ; 209.1>96 s102.8@42 p0.1 [96,209.1]
+reversal large closed>open>closed at 80 level true :: H 196>96 s1.6@30 p0.1 [96,196] ; 196.1>96 s98.3@0 p1.7 [96,196.1] ; 196>96 s1.6@30 p0.1 [96,196] || B 209.1>96 s102.8@42 p0.1 [96,209.1] ; 209.1>96 s113@0 p1.7 [96,209.1] ; 208.6>96 s102.9@42 p2 [96,212.6]
+reversal large closed>open>closed at 150 level false :: H 211.7>96 s1.8@41 p0.1 [96,211.7] ; 211.7>96 s112.3@0 p2.1 [96,211.7] ; 211.7>96 s1.8@41 p0.1 [96,211.7] || B 211.7>96 s102.8@49 p0.1 [96,211.7] ; 211.7>96 s115.4@0 p2.1 [96,211.7] ; 211.7>96 s102.8@49 p0.1 [96,211.7]
+reversal large closed>open>closed at 150 level true :: H 211.7>96 s1.8@41 p0.1 [96,211.7] ; 211.7>96 s114.2@0 p2.2 [96,211.7] ; 211.7>96 s1.8@41 p0.1 [96,211.7] || B 211.7>96 s102.8@49 p0.1 [96,211.7] ; 211.7>96 s115.6@0 p2.2 [96,211.7] ; 212.1>96 s102.9@49 p2 [96,216.1]
+reversal large open>closed>open at 30 level false :: H 182>210.6 s1.6@12 p0.1 [182,210.9] ; 182>210.6 s27.9@0 p0.5 [182,210.6] ; 182>210.6 s1.6@12 p0.1 [182,210.9] || B 207.6>210.6 s0.2@8 p0.1 [207.6,210.9] ; 207.6>210.6 s2.9@0 p0.5 [207.6,210.6] ; 207.6>210.6 s0.2@8 p0.1 [207.6,210.9]
+reversal large open>closed>open at 30 level true :: H 182>210.6 s1.6@12 p0.1 [182,210.9] ; 182>210.6 s27.9@0 p0.5 [182,210.6] ; 182>210.6 s1.6@12 p0.1 [182,210.9] || B 207.6>210.6 s0.2@8 p0.1 [207.6,210.9] ; 207.6>210.6 s2.9@0 p0.5 [207.6,210.6] ; 210.6>210.6 s4@0 p2 [206.6,211]
+reversal large open>closed>open at 80 level false :: H 110.5>210.6 s1.6@30 p0.1 [110.5,211.6] ; 110.6>210.6 s99.7@0 p1.7 [110.6,210.6] ; 110.5>210.6 s1.6@30 p0.1 [110.5,211.6] || B 97.5>210.6 s102.8@42 p0.1 [97.5,211.6] ; 97.5>210.6 s113@0 p1.7 [97.5,210.6] ; 97.5>210.6 s102.8@42 p0.1 [97.5,211.6]
+reversal large open>closed>open at 80 level true :: H 110.5>210.6 s1.6@30 p0.1 [110.5,211.6] ; 110.6>210.6 s98.7@0 p1.7 [110.6,210.6] ; 110.5>210.6 s1.6@30 p0.1 [110.5,211.6] || B 97.5>210.6 s102.8@42 p0.1 [97.5,211.6] ; 97.5>210.6 s113@0 p1.7 [97.5,210.6] ; 98>210.6 s102.9@42 p2 [94,212]
+reversal large open>closed>open at 150 level false :: H 96.3>210.6 s1.8@37 p0.1 [96.3,211.7] ; 96.4>210.6 s113.6@0 p2.2 [96.4,210.6] ; 96.3>210.6 s1.6@34 p0.1 [96.3,211.7] || B 96.3>210.6 s102.8@49 p0.1 [96.3,211.7] ; 96.4>210.6 s114.2@0 p2.2 [96.4,210.6] ; 96.3>210.6 s102.8@49 p0.1 [96.3,211.7]
+reversal large open>closed>open at 150 level true :: H 96.3>210.6 s1.8@37 p0.1 [96.3,211.7] ; 96.4>210.6 s112.4@0 p2.2 [96.4,210.6] ; 96.3>210.6 s1.6@34 p0.1 [96.3,211.7] || B 96.3>210.6 s102.8@49 p0.1 [96.3,211.7] ; 96.4>210.6 s114.2@0 p2.2 [96.4,210.6] ; 96>210.6 s102.9@49 p2 [92,212.1]
+width regular [] closed>open :: H 56>133.4 s1.1@36 p0 [56,134.1] ; 56>133.4 s1.1@34 p0 [56,134.1] ; 56>133.4 s1.1@36 p0 [56,134.1] || B 56>133.4 s69.5@49 p0 [56,134.1]
+width regular [] open>closed :: H 133.4>56 s1.1@36 p0 [56,133.4] ; 133.4>56 s1.1@34 p0 [56,133.4] ; 133.4>56 s1.1@36 p0 [56,133.4] || B 133.4>56 s69.5@49 p0 [56,133.4]
+width regular [] none>closed :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [] none>open :: H 56>133.4 s77.4@0 p0 [56,133.4] || B 56>133.4 s77.4@0 p0 [56,133.4]
+width regular [] open>none :: H 133.4>56 s77.4@0 p0 [56,133.4] || B 133.4>56 s77.4@0 p0 [56,133.4]
+width regular [] closed>none :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-container-width:120px] closed>open :: H 120>133.4 s0.3@99 p0.5 [120,133.4] || B 120>133.4 s68.6@49 p0.5 [92,160.6]
+width regular [--md-fab-container-width:120px] open>closed :: H 133.4>120 s0.3@99 p0.5 [120,133.4] ; 133.4>120 s0.3@102 p0.5 [120,133.4] ; 133.4>120 s0.3@99 p0.5 [120,133.4] || B 133.4>120 s68.6@49 p0.5 [92.7,161.4] ; 133.4>120 s68.6@49 p0.5 [92.8,161.4] ; 133.4>120 s68.6@49 p0.5 [92.7,161.4]
+width regular [--md-fab-container-width:120px] none>closed :: H 120>120 s0@-1 p0 [120,120] || B 120>120 s0@-1 p0 [120,120]
+width regular [--md-fab-container-width:120px] none>open :: H 120>133.4 s77.4@0 p0.5 [120,197.4] || B 120>133.4 s77.4@0 p0.5 [120,197.4]
+width regular [--md-fab-container-width:120px] open>none :: H 133.4>120 s13.4@0 p32 [120,133.4] || B 133.4>120 s13.4@0 p32 [120,133.4]
+width regular [--md-fab-container-width:120px] closed>none :: H 120>120 s0@-1 p0 [120,120] || B 120>120 s0@-1 p0 [120,120]
+width regular [--md-fab-container-width:50%] closed>open :: H 200>133.4 s1@35 p1.1 [120.5,200] ; 200>133.4 s1@39 p1.1 [120.5,200] ; 200>133.4 s1@35 p1.1 [120.5,200] || B 200>133.4 s67.5@49 p1.1 [120.5,200]
+width regular [--md-fab-container-width:50%] open>closed :: H 133.4>200 s1@35 p1.1 [133.4,213.6] ; 133.4>200 s1@39 p1.1 [133.4,213.6] ; 133.4>200 s1@35 p1.1 [133.4,213.6] || B 133.4>200 s67.5@49 p1.1 [133.4,213.6]
+width regular [--md-fab-container-width:50%] none>closed :: H 200>200 s0@-1 p0 [200,200] || B 200>200 s0@-1 p0 [200,200]
+width regular [--md-fab-container-width:50%] none>open :: H 200>133.4 s77.4@0 p1.1 [119.8,277.4] || B 200>133.4 s77.4@0 p1.1 [119.8,277.4]
+width regular [--md-fab-container-width:50%] open>none :: H 133.4>200 s66.6@0 p72 [133.4,200] || B 133.4>200 s66.6@0 p72 [133.4,200]
+width regular [--md-fab-container-width:50%] closed>none :: H 200>200 s0@-1 p0 [200,200] || B 200>200 s0@-1 p0 [200,200]
+width regular [--md-fab-container-width:6em] closed>open :: H 96>133.4 s0.5@35 p0.3 [96,133.4] ; 96>133.4 s0.6@40 p0.3 [96,133.4] ; 96>133.4 s0.5@35 p0.3 [96,133.4] || B 96>133.4 s68.9@49 p0.3 [80,148.9] ; 96>133.4 s69@49 p0.3 [80,149] ; 96>133.4 s68.9@49 p0.3 [80,148.9]
+width regular [--md-fab-container-width:6em] open>closed :: H 133.4>96 s0.5@35 p0.3 [96,133.4] ; 133.4>96 s0.6@40 p0.3 [96,133.4] ; 133.4>96 s0.5@35 p0.3 [96,133.4] || B 133.4>96 s68.9@49 p0.3 [80.4,149.4] ; 133.4>96 s69@49 p0.3 [80.4,149.4] ; 133.4>96 s68.9@49 p0.3 [80.4,149.4]
+width regular [--md-fab-container-width:6em] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width regular [--md-fab-container-width:6em] none>open :: H 96>133.4 s77.4@0 p0.3 [96,173.4] || B 96>133.4 s77.4@0 p0.3 [96,173.4]
+width regular [--md-fab-container-width:6em] open>none :: H 133.4>96 s37.4@0 p20 [96,133.4] || B 133.4>96 s37.4@0 p20 [96,133.4]
+width regular [--md-fab-container-width:6em] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width regular [--md-fab-container-width:10px] closed>open :: H 24>133.4 s1.8@37 p0.4 [24,138.5] ; 24>133.4 s1.8@38 p0.4 [24,138.5] ; 24>133.4 s1.8@37 p0.4 [24,138.5] || B 24>133.4 s69.9@49 p0.3 [24,137.1] ; 24>133.4 s69.9@49 p0.3 [24,137.2] ; 24>133.4 s69.9@49 p0.3 [24,137.1]
+width regular [--md-fab-container-width:10px] open>closed :: H 133.4>24 s1.8@37 p0.4 [24,133.4] ; 133.4>24 s1.8@38 p0.4 [24,133.4] ; 133.4>24 s1.8@37 p0.4 [24,133.4] || B 133.4>24 s69.9@49 p0.3 [24,133.4]
+width regular [--md-fab-container-width:10px] none>closed :: H 24>24 s0@-1 p0 [24,24] || B 24>24 s0@-1 p0 [24,24]
+width regular [--md-fab-container-width:10px] none>open :: H 24>133.4 s77.4@0 p0.4 [24,137.7] || B 24>133.4 s77.4@0 p0.3 [24,136.4]
+width regular [--md-fab-container-width:10px] open>none :: H 133.4>24 s109.4@0 p16 [24,133.4] || B 133.4>24 s109.4@0 p16 [24,133.4]
+width regular [--md-fab-container-width:10px] closed>none :: H 24>24 s0@-1 p0 [24,24] || B 24>24 s0@-1 p0 [24,24]
+width regular [--md-fab-container-width:auto] closed>open :: H 24>133.4 s1.6@37 p0.3 [24,137.1] ; 24>133.4 s1.6@34 p0.3 [24,137.2] ; 24>133.4 s1.6@37 p0.3 [24,137.1] || B 24>133.4 s69.9@49 p0.3 [24,137.1] ; 24>133.4 s69.9@49 p0.3 [24,137.2] ; 24>133.4 s69.9@49 p0.3 [24,137.1]
+width regular [--md-fab-container-width:auto] open>closed :: H 133.4>24 s1.6@37 p0.3 [24,133.4] ; 133.4>24 s1.6@34 p0.3 [24,133.4] ; 133.4>24 s1.6@37 p0.3 [24,133.4] || B 133.4>24 s69.9@49 p0.3 [24,133.4]
+width regular [--md-fab-container-width:auto] none>closed :: H 24>24 s0@-1 p0 [24,24] || B 24>24 s0@-1 p0 [24,24]
+width regular [--md-fab-container-width:auto] none>open :: H 24>133.4 s77.4@0 p0.3 [24,136.4] || B 24>133.4 s77.4@0 p0.3 [24,136.4]
+width regular [--md-fab-container-width:auto] open>none :: H 133.4>24 s109.4@0 p16 [24,133.4] || B 133.4>24 s109.4@0 p16 [24,133.4]
+width regular [--md-fab-container-width:auto] closed>none :: H 24>24 s0@-1 p0 [24,24] || B 24>24 s0@-1 p0 [24,24]
+width regular [--md-fab-icon-size:40px] closed>open :: H 56>149.4 s1.3@37 p0.2 [56,151.6] ; 56>149.4 s1.3@41 p0.2 [56,151.6] ; 56>149.4 s1.3@37 p0.2 [56,151.6] || B 56>149.4 s69.7@49 p0.2 [56,151.6] ; 56>149.4 s69.8@49 p0.2 [56,151.6] ; 56>149.4 s69.7@49 p0.2 [56,151.6]
+width regular [--md-fab-icon-size:40px] open>closed :: H 149.4>56 s1.3@37 p0.2 [54.5,149.4] ; 149.4>56 s1.3@38 p0.2 [54.5,149.4] ; 149.4>56 s1.3@37 p0.2 [54.5,149.4] || B 149.4>56 s69.7@49 p0.2 [54.5,149.4] ; 149.4>56 s69.8@49 p0.2 [54.5,149.4] ; 149.4>56 s69.7@49 p0.2 [54.5,149.4]
+width regular [--md-fab-icon-size:40px] none>closed :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-icon-size:40px] none>open :: H 56>149.4 s77.4@0 p0.2 [56,150.9] || B 56>149.4 s77.4@0 p0.2 [56,150.9]
+width regular [--md-fab-icon-size:40px] open>none :: H 149.4>56 s93.4@0 p8 [56,149.4] || B 149.4>56 s93.4@0 p8 [56,149.4]
+width regular [--md-fab-icon-size:40px] closed>none :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-container-height:100px] closed>open :: H 56>133.4 s1.1@36 p0 [56,134.1] ; 56>133.4 s1.1@34 p0 [56,134.1] ; 56>133.4 s1.1@36 p0 [56,134.1] || B 56>133.4 s69.5@49 p0 [56,134.1]
+width regular [--md-fab-container-height:100px] open>closed :: H 133.4>56 s1.1@36 p0 [56,133.4] ; 133.4>56 s1.1@34 p0 [56,133.4] ; 133.4>56 s1.1@36 p0 [56,133.4] || B 133.4>56 s69.5@49 p0 [56,133.4]
+width regular [--md-fab-container-height:100px] none>closed :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-container-height:100px] none>open :: H 56>133.4 s77.4@0 p0 [56,133.4] || B 56>133.4 s77.4@0 p0 [56,133.4]
+width regular [--md-fab-container-height:100px] open>none :: H 133.4>56 s77.4@0 p0 [56,133.4] || B 133.4>56 s77.4@0 p0 [56,133.4]
+width regular [--md-fab-container-height:100px] closed>none :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-container-width:calc(20% + 20px)] closed>open :: H 100>133.4 s0.5@34 p0.4 [100,133.4] ; 100>133.4 s0.5@41 p0.4 [100,133.4] ; 100>133.4 s0.5@34 p0.4 [100,133.4] || B 100>133.4 s68.9@49 p0.4 [82,150.9]
+width regular [--md-fab-container-width:calc(20% + 20px)] open>closed :: H 133.4>100 s0.5@34 p0.4 [100,133.4] ; 133.4>100 s0.5@41 p0.4 [100,133.4] ; 133.4>100 s0.5@34 p0.4 [100,133.4] || B 133.4>100 s68.9@49 p0.4 [82.5,151.4] ; 133.4>100 s68.9@49 p0.4 [82.4,151.4] ; 133.4>100 s68.9@49 p0.4 [82.5,151.4]
+width regular [--md-fab-container-width:calc(20% + 20px)] none>closed :: H 100>100 s0@-1 p0 [100,100] || B 100>100 s0@-1 p0 [100,100]
+width regular [--md-fab-container-width:calc(20% + 20px)] none>open :: H 100>133.4 s77.4@0 p0.4 [100,177.4] || B 100>133.4 s77.4@0 p0.4 [100,177.4]
+width regular [--md-fab-container-width:calc(20% + 20px)] open>none :: H 133.4>100 s33.4@0 p22 [100,133.4] || B 133.4>100 s33.4@0 p22 [100,133.4]
+width regular [--md-fab-container-width:calc(20% + 20px)] closed>none :: H 100>100 s0@-1 p0 [100,100] || B 100>100 s0@-1 p0 [100,100]
+width regular [--md-fab-icon-label-space:30px] closed>open :: H 56>155.4 s1.4@36 p0 [56,158.2] ; 56>155.4 s1.4@38 p0 [56,158.2] ; 56>155.4 s1.4@36 p0 [56,158.2] || B 56>155.4 s69.8@49 p0 [56,158.2]
+width regular [--md-fab-icon-label-space:30px] open>closed :: H 155.4>56 s1.4@36 p0 [56,155.4] ; 155.4>56 s1.4@37 p0 [56,155.4] ; 155.4>56 s1.4@36 p0 [56,155.4] || B 155.4>56 s69.8@49 p0 [56,155.4]
+width regular [--md-fab-icon-label-space:30px] none>closed :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-icon-label-space:30px] none>open :: H 56>155.4 s99.4@0 p0 [56,155.4] || B 56>155.4 s99.4@0 p0 [56,155.4]
+width regular [--md-fab-icon-label-space:30px] open>none :: H 155.4>56 s99.4@0 p0 [56,155.4] || B 155.4>56 s99.4@0 p0 [56,155.4]
+width regular [--md-fab-icon-label-space:30px] closed>none :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-icon-size:0px] closed>open :: H 56>109.4 s0.8@36 p0.2 [56,109.4] ; 56>109.4 s0.8@34 p0.2 [56,109.4] ; 56>109.4 s0.8@36 p0.2 [56,109.4] || B 56>109.4 s69.2@49 p0.2 [48,117.1] ; 56>109.4 s69.2@49 p0.2 [48,117.2] ; 56>109.4 s69.2@49 p0.2 [48,117.1]
+width regular [--md-fab-icon-size:0px] open>closed :: H 109.4>56 s0.8@36 p0.2 [56,109.4] ; 109.4>56 s0.8@34 p0.2 [56,109.4] ; 109.4>56 s0.8@36 p0.2 [56,109.4] || B 109.4>56 s69.2@49 p0.2 [48.2,117.4]
+width regular [--md-fab-icon-size:0px] none>closed :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width regular [--md-fab-icon-size:0px] none>open :: H 56>109.4 s77.4@0 p0.2 [56,133.4] || B 56>109.4 s77.4@0 p0.2 [56,133.4]
+width regular [--md-fab-icon-size:0px] open>none :: H 109.4>56 s53.4@0 p12 [56,109.4] || B 109.4>56 s53.4@0 p12 [56,109.4]
+width regular [--md-fab-icon-size:0px] closed>none :: H 56>56 s0@-1 p0 [56,56] || B 56>56 s0@-1 p0 [56,56]
+width large [] closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+width large [] open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+width large [] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [] none>open :: H 96>210.6 s118.6@0 p0.1 [96,214.6] || B 96>210.6 s118.6@0 p0.1 [96,214.6]
+width large [] open>none :: H 210.6>96 s114.6@0 p2 [96,210.6] || B 210.6>96 s114.6@0 p2 [96,210.6]
+width large [] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-container-width:120px] closed>open :: H 120>210.6 s1.3@37 p0.2 [120,210.6] ; 120>210.6 s1.3@34 p0.2 [120,210.6] ; 120>210.6 s1.3@37 p0.2 [120,210.6] || B 120>210.6 s102.5@49 p0.2 [114,216.4] ; 120>210.6 s102.5@49 p0.2 [114,216.5] ; 120>210.6 s102.5@49 p0.2 [114,216.4]
+width large [--md-fab-container-width:120px] open>closed :: H 210.6>120 s1.3@37 p0.2 [120,210.6] ; 210.6>120 s1.3@34 p0.2 [120,210.6] ; 210.6>120 s1.3@37 p0.2 [120,210.6] || B 210.6>120 s102.5@49 p0.2 [114.2,216.6] ; 210.6>120 s102.5@49 p0.2 [114.1,216.6] ; 210.6>120 s102.5@49 p0.2 [114.2,216.6]
+width large [--md-fab-container-width:120px] none>closed :: H 120>120 s0@-1 p0 [120,120] || B 120>120 s0@-1 p0 [120,120]
+width large [--md-fab-container-width:120px] none>open :: H 120>210.6 s118.6@0 p0.2 [120,238.6] || B 120>210.6 s118.6@0 p0.2 [120,238.6]
+width large [--md-fab-container-width:120px] open>none :: H 210.6>120 s90.6@0 p14 [120,210.6] || B 210.6>120 s90.6@0 p14 [120,210.6]
+width large [--md-fab-container-width:120px] closed>none :: H 120>120 s0@-1 p0 [120,120] || B 120>120 s0@-1 p0 [120,120]
+width large [--md-fab-container-width:50%] closed>open :: H 200>210.6 s0.5@99 p0.8 [200,210.6] || B 200>210.6 s101.3@49 p0.8 [154,255.3] ; 200>210.6 s101.4@49 p0.8 [154,255.4] ; 200>210.6 s101.3@49 p0.8 [154,255.3]
+width large [--md-fab-container-width:50%] open>closed :: H 210.6>200 s0.5@99 p0.8 [200,210.6] || B 210.6>200 s101.3@49 p0.8 [155.3,256.6] ; 210.6>200 s101.4@49 p0.8 [155.3,256.6] ; 210.6>200 s101.3@49 p0.8 [155.3,256.6]
+width large [--md-fab-container-width:50%] none>closed :: H 200>200 s0@-1 p0 [200,200] || B 200>200 s0@-1 p0 [200,200]
+width large [--md-fab-container-width:50%] none>open :: H 200>210.6 s118.6@0 p0.8 [200,318.6] || B 200>210.6 s118.6@0 p0.8 [200,318.6]
+width large [--md-fab-container-width:50%] open>none :: H 210.6>200 s10.6@0 p54 [200,210.6] || B 210.6>200 s10.6@0 p54 [200,210.6]
+width large [--md-fab-container-width:50%] closed>none :: H 200>200 s0@-1 p0 [200,200] || B 200>200 s0@-1 p0 [200,200]
+width large [--md-fab-container-width:6em] closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+width large [--md-fab-container-width:6em] open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+width large [--md-fab-container-width:6em] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-container-width:6em] none>open :: H 96>210.6 s118.6@0 p0.1 [96,214.6] || B 96>210.6 s118.6@0 p0.1 [96,214.6]
+width large [--md-fab-container-width:6em] open>none :: H 210.6>96 s114.6@0 p2 [96,210.6] || B 210.6>96 s114.6@0 p2 [96,210.6]
+width large [--md-fab-container-width:6em] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-container-width:10px] closed>open :: H 36>210.6 s2.8@37 p0.6 [36,219.9] ; 36>210.6 s2.8@39 p0.6 [36,219.9] ; 36>210.6 s2.8@37 p0.6 [36,219.9] || B 36>210.6 s103.6@49 p0.4 [36,217.4] ; 36>210.6 s103.7@49 p0.4 [36,217.4] ; 36>210.6 s103.6@49 p0.4 [36,217.4]
+width large [--md-fab-container-width:10px] open>closed :: H 210.6>36 s2.8@34 p0.6 [36,210.6] ; 210.6>36 s2.8@36 p0.6 [36,210.6] ; 210.6>36 s2.8@34 p0.6 [36,210.6] || B 210.6>36 s103.6@49 p0.4 [36,210.6] ; 210.6>36 s103.7@49 p0.4 [36,210.6] ; 210.6>36 s103.6@49 p0.4 [36,210.6]
+width large [--md-fab-container-width:10px] none>closed :: H 36>36 s0@-1 p0 [36,36] || B 36>36 s0@-1 p0 [36,36]
+width large [--md-fab-container-width:10px] none>open :: H 36>210.6 s118.6@0 p0.6 [36,218.4] || B 36>210.6 s118.6@0 p0.4 [36,215.9]
+width large [--md-fab-container-width:10px] open>none :: H 210.6>36 s174.6@0 p28 [36,210.6] || B 210.6>36 s174.6@0 p28 [36,210.6]
+width large [--md-fab-container-width:10px] closed>none :: H 36>36 s0@-1 p0 [36,36] || B 36>36 s0@-1 p0 [36,36]
+width large [--md-fab-container-width:auto] closed>open :: H 36>210.6 s2.5@39 p0.4 [36,217.4] ; 36>210.6 s2.5@34 p0.4 [36,217.4] ; 36>210.6 s2.5@39 p0.4 [36,217.4] || B 36>210.6 s103.6@49 p0.4 [36,217.4] ; 36>210.6 s103.7@49 p0.4 [36,217.4] ; 36>210.6 s103.6@49 p0.4 [36,217.4]
+width large [--md-fab-container-width:auto] open>closed :: H 210.6>36 s2.5@39 p0.4 [36,210.6] ; 210.6>36 s2.5@36 p0.4 [36,210.6] ; 210.6>36 s2.5@39 p0.4 [36,210.6] || B 210.6>36 s103.6@49 p0.4 [36,210.6] ; 210.6>36 s103.7@49 p0.4 [36,210.6] ; 210.6>36 s103.6@49 p0.4 [36,210.6]
+width large [--md-fab-container-width:auto] none>closed :: H 36>36 s0@-1 p0 [36,36] || B 36>36 s0@-1 p0 [36,36]
+width large [--md-fab-container-width:auto] none>open :: H 36>210.6 s118.6@0 p0.4 [36,215.9] || B 36>210.6 s118.6@0 p0.4 [36,215.9]
+width large [--md-fab-container-width:auto] open>none :: H 210.6>36 s174.6@0 p28 [36,210.6] || B 210.6>36 s174.6@0 p28 [36,210.6]
+width large [--md-fab-container-width:auto] closed>none :: H 36>36 s0@-1 p0 [36,36] || B 36>36 s0@-1 p0 [36,36]
+width large [--md-fab-icon-size:40px] closed>open :: H 96>214.6 s1.7@34 p0 [96,216.1] || B 96>214.6 s102.9@49 p0 [96,216.1]
+width large [--md-fab-icon-size:40px] open>closed :: H 214.6>96 s1.7@34 p0 [96,214.6] || B 214.6>96 s102.9@49 p0 [96,214.6] ; 214.6>96 s102.8@49 p0 [96,214.6] ; 214.6>96 s102.9@49 p0 [96,214.6]
+width large [--md-fab-icon-size:40px] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-icon-size:40px] none>open :: H 96>214.6 s118.6@0 p0 [96,214.6] || B 96>214.6 s118.6@0 p0 [96,214.6]
+width large [--md-fab-icon-size:40px] open>none :: H 214.6>96 s118.6@0 p0 [96,214.6] || B 214.6>96 s118.6@0 p0 [96,214.6]
+width large [--md-fab-icon-size:40px] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-container-height:100px] closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+width large [--md-fab-container-height:100px] open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+width large [--md-fab-container-height:100px] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-container-height:100px] none>open :: H 96>210.6 s118.6@0 p0.1 [96,214.6] || B 96>210.6 s118.6@0 p0.1 [96,214.6]
+width large [--md-fab-container-height:100px] open>none :: H 210.6>96 s114.6@0 p2 [96,210.6] || B 210.6>96 s114.6@0 p2 [96,210.6]
+width large [--md-fab-container-height:100px] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-container-width:calc(20% + 20px)] closed>open :: H 100>210.6 s1.6@34 p0.1 [100,211.4] ; 100>210.6 s1.6@48 p0.1 [100,211.4] ; 100>210.6 s1.6@34 p0.1 [100,211.4] || B 100>210.6 s102.7@49 p0.1 [100,211.4]
+width large [--md-fab-container-width:calc(20% + 20px)] open>closed :: H 210.6>100 s1.6@34 p0.1 [100,210.6] || B 210.6>100 s102.7@49 p0.1 [100,210.6]
+width large [--md-fab-container-width:calc(20% + 20px)] none>closed :: H 100>100 s0@-1 p0 [100,100] || B 100>100 s0@-1 p0 [100,100]
+width large [--md-fab-container-width:calc(20% + 20px)] none>open :: H 100>210.6 s118.6@0 p0.1 [100,218.6] || B 100>210.6 s118.6@0 p0.1 [100,218.6]
+width large [--md-fab-container-width:calc(20% + 20px)] open>none :: H 210.6>100 s110.6@0 p4 [100,210.6] || B 210.6>100 s110.6@0 p4 [100,210.6]
+width large [--md-fab-container-width:calc(20% + 20px)] closed>none :: H 100>100 s0@-1 p0 [100,100] || B 100>100 s0@-1 p0 [100,100]
+width large [--md-fab-icon-label-space:30px] closed>open :: H 96>224.6 s1.8@34 p0.1 [96,227.1] || B 96>224.6 s103@49 p0.1 [96,227.1]
+width large [--md-fab-icon-label-space:30px] open>closed :: H 224.6>96 s1.8@34 p0.1 [96,224.6] || B 224.6>96 s103@49 p0.1 [96,224.6]
+width large [--md-fab-icon-label-space:30px] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-icon-label-space:30px] none>open :: H 96>224.6 s132.6@0 p0.1 [96,228.6] || B 96>224.6 s132.6@0 p0.1 [96,228.6]
+width large [--md-fab-icon-label-space:30px] open>none :: H 224.6>96 s128.6@0 p2 [96,224.6] || B 224.6>96 s128.6@0 p2 [96,224.6]
+width large [--md-fab-icon-label-space:30px] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-icon-size:0px] closed>open :: H 96>174.6 s1.1@46 p0.3 [96,174.6] ; 96>174.6 s1.1@36 p0.3 [96,174.6] ; 96>174.6 s1.1@46 p0.3 [96,174.6] || B 96>174.6 s102.3@49 p0.3 [84,186.3]
+width large [--md-fab-icon-size:0px] open>closed :: H 174.6>96 s1.1@46 p0.3 [96,174.6] ; 174.6>96 s1.1@36 p0.3 [96,174.6] ; 174.6>96 s1.1@46 p0.3 [96,174.6] || B 174.6>96 s102.3@49 p0.3 [84.3,186.6]
+width large [--md-fab-icon-size:0px] none>closed :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+width large [--md-fab-icon-size:0px] none>open :: H 96>174.6 s118.6@0 p0.3 [96,214.6] || B 96>174.6 s118.6@0 p0.3 [96,214.6]
+width large [--md-fab-icon-size:0px] open>none :: H 174.6>96 s78.6@0 p20 [96,174.6] || B 174.6>96 s78.6@0 p20 [96,174.6]
+width large [--md-fab-icon-size:0px] closed>none :: H 96>96 s0@-1 p0 [96,96] || B 96>96 s0@-1 p0 [96,96]
+container block 100px closed>open :: H 96>108 s0.7@9 p0.1 [96,109.1] || B 96>108 s0.2@34 p0.1 [96,109.1]
+container block 100px open>closed :: H 108>96 s0.7@93 p0.1 [96,108] || B 108>96 s0.2@34 p0.1 [96,108]
+container block 150px closed>open :: H 96>150 s1.6@34 p0.1 [96,150] || B 96>150 s48@49 p0.1 [96,150]
+container block 150px open>closed :: H 150>96 s1.6@52 p0.1 [96,150] ; 150>96 s1.6@53 p0.1 [96,150] ; 150>96 s1.6@52 p0.1 [96,150] || B 150>96 s48.2@49 p0.1 [96,150] ; 150>96 s48.1@49 p0.1 [96,150] ; 150>96 s48.2@49 p0.1 [96,150]
+container flex 100px closed>open :: H 96>108 s0.7@9 p0.1 [96,109.1] || B 96>108 s0.2@34 p0.1 [96,109.1]
+container flex 100px open>closed :: H 108>96 s0.7@93 p0.1 [96,108] || B 108>96 s0.2@34 p0.1 [96,108]
+container flex column closed>open :: H 300>300 s0@-1 p0.1 [300,300] || B 300>300 s0@-1 p0.1 [300,300]
+container flex column open>closed :: H 300>300 s0@-1 p0.1 [300,300] || B 300>300 s0@-1 p0.1 [300,300]
+container grid closed>open :: H 300>300 s0@-1 p0.1 [300,300] || B 300>300 s0@-1 p0.1 [300,300]
+container grid open>closed :: H 300>300 s0@-1 p0.1 [300,300] || B 300>300 s0@-1 p0.1 [300,300]
+container inline-block closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+container inline-block open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+container abs closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+container abs open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+container fit closed>open :: H 96>140 s1.6@34 p0.1 [96,140] || B 96>140 s38@49 p0.1 [96,140]
+container fit open>closed :: H 140>96 s1.5@59 p0.1 [96,140] ; 140>96 s1.5@58 p0.1 [96,140] ; 140>96 s1.5@59 p0.1 [96,140] || B 140>96 s38.2@49 p0.1 [96,140] ; 140>96 s38.1@49 p0.1 [96,140] ; 140>96 s38.2@49 p0.1 [96,140]
+container rtl closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+container rtl open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+part own closed>open :: H 300>300 s0@-1 p0.1 [300,300] || B 300>300 s0@-1 p0.1 [300,300]
+part own open>closed :: H 300>300 s0@-1 p0.1 [300,300] || B 300>300 s0@-1 p0.1 [300,300]
+part full closed>open :: H 1232>1232 s0@-1 p0.1 [1232,1232] || B 1232>1232 s0@-1 p0.1 [1232,1232]
+part full open>closed :: H 1232>1232 s0@-1 p0.1 [1232,1232] || B 1232>1232 s0@-1 p0.1 [1232,1232]
+part min closed>open :: H 200>210.6 s0.9@86 p0.1 [200,211.8] || B 200>210.6 s4.8@49 p0.1 [200,211.8]
+part min open>closed :: H 210.6>200 s1@16 p0.1 [200,210.6] ; 210.6>200 s1.1@15 p0.1 [200,210.6] ; 210.6>200 s1@16 p0.1 [200,210.6] || B 210.6>200 s4.6@49 p0.1 [200,210.6]
+label bold closed>open :: H 96>207.9 s1.6@34 p0.1 [96,209] ; 96>209.9 s1.6@38 p0.1 [96,211.1] ; 96>207.9 s1.6@34 p0.1 [96,209] || B 96>207.9 s100.1@49 p0.1 [96,209] ; 96>209.9 s102.1@49 p0.1 [96,211.1] ; 96>207.9 s100.1@49 p0.1 [96,209]
+label bold open>closed :: H 207.9>96 s1.6@34 p0.1 [96,207.9] ; 209.9>96 s1.6@38 p0.1 [96,209.9] ; 207.9>96 s1.6@34 p0.1 [96,207.9] || B 207.9>96 s100.1@49 p0.1 [96,207.9] ; 209.9>96 s102@49 p0.1 [96,209.9] ; 207.9>96 s100.1@49 p0.1 [96,207.9]
+label padded closed>open :: H 96>238 s2@34 p0.1 [96,239.1] || B 96>238 s130.2@49 p0.1 [96,239.1] ; 96>238 s130.1@49 p0.1 [96,239.1] ; 96>238 s130.2@49 p0.1 [96,239.1]
+label padded open>closed :: H 238>96 s2@34 p0.1 [96,238] || B 238>96 s130.2@49 p0.1 [96,238] ; 238>96 s130.1@49 p0.1 [96,238] ; 238>96 s130.2@49 p0.1 [96,238]
+label block closed>open :: H 96>228 s1.9@34 p0.1 [96,229.1] ; 96>228 s1.9@41 p0.1 [96,229.1] ; 96>228 s1.9@34 p0.1 [96,229.1] || B 96>228 s120.2@49 p0.1 [96,229.1] ; 96>228 s120.1@49 p0.1 [96,229.1] ; 96>228 s120.2@49 p0.1 [96,229.1]
+label block open>closed :: H 228>96 s1.9@34 p0.1 [96,228] ; 228>96 s1.9@41 p0.1 [96,228] ; 228>96 s1.9@34 p0.1 [96,228] || B 228>96 s120.2@49 p0.1 [96,228] ; 228>96 s120.1@49 p0.1 [96,228] ; 228>96 s120.2@49 p0.1 [96,228]
+label long closed>open :: H 96>899.3 s11.3@34 p0.1 [96,900.4] ; 96>899.2 s11.3@34 p0.1 [96,900.3] ; 96>899.3 s11.3@34 p0.1 [96,900.4] || B 96>899.3 s791.4@49 p0.1 [96,900.4] ; 96>899.2 s791.3@49 p0.1 [96,900.3] ; 96>899.3 s791.4@49 p0.1 [96,900.4]
+label long open>closed :: H 899.3>96 s11.3@34 p0.1 [96,899.3] ; 899.2>96 s11.3@34 p0.1 [96,899.2] ; 899.3>96 s11.3@34 p0.1 [96,899.3] || B 899.3>96 s791.4@49 p0.1 [96,899.3] ; 899.2>96 s791.3@49 p0.1 [96,899.2] ; 899.3>96 s791.4@49 p0.1 [96,899.3]
+label no label closed>open :: H 96>108 s0.2@34 p0.1 [96,109.1] || B 96>108 s0.2@34 p0.1 [96,109.1]
+label no label open>closed :: H 108>96 s0.2@34 p0.1 [96,108] || B 108>96 s0.2@34 p0.1 [96,108]
+label no icon closed>open :: H 96>210.6 s1.6@34 p0.1 [96,211.8] || B 96>210.6 s102.8@49 p0.1 [96,211.8]
+label no icon open>closed :: H 210.6>96 s1.6@34 p0.1 [96,210.6] || B 210.6>96 s102.8@49 p0.1 [96,210.6]
+easing cubic-bezier(0.34, 3, 0.64, 1) closed>open :: H 96>210.6 s2.9@2 p0.1 [96,218.5] ; 96>210.6 s2.9@1 p0.1 [96,218.5] ; 96>210.6 s2.9@2 p0.1 [96,218.5] || B 96>210.6 s102.9@22 p0.1 [96,218.5]
+easing cubic-bezier(0.34, 3, 0.64, 1) open>closed :: H 210.6>96 s2.9@1 p0.1 [96,210.6] ; 210.6>96 s2.9@1 p0.1 [96.1,210.6] ; 210.6>96 s2.9@1 p0.1 [96,210.6] || B 210.6>96 s102.9@22 p0.1 [96,210.6]
+easing linear closed>open :: H 96>210.6 s0.3@2 p0.1 [96,181.4] ; 96>210.6 s0.4@1 p0.1 [96,181.4] ; 96>210.6 s0.3@2 p0.1 [96,181.4] || B 96>210.6 s102.7@175 p0.1 [96,207.5] ; 96>210.6 s102.7@175 p0.1 [96,207.6] ; 96>210.6 s102.7@175 p0.1 [96,207.5]
+easing linear open>closed :: H 210.6>96 s0.3@1 p0.1 [125.2,210.6] ; 210.6>96 s0.4@6 p0.1 [125.2,210.6] ; 210.6>96 s0.3@1 p0.1 [125.2,210.6] || B 210.6>96 s102.7@175 p0.1 [99,210.6] ; 210.6>96 s102.7@175 p0.1 [99.1,210.6] ; 210.6>96 s102.7@175 p0.1 [99,210.6]
+easing steps(4) closed>open :: H 96>210.6 s28.7@88 p0.5 [96,153.3] || B 96>210.6 s105.6@175 p0.5 [96,204.6]
+easing steps(4) open>closed :: H 210.6>96 s28.7@88 p0.5 [153.3,210.6] ; 210.6>96 s28.7@175 p0.5 [153.3,210.6] ; 210.6>96 s28.7@88 p0.5 [153.3,210.6] || B 210.6>96 s105.6@175 p0.5 [102,210.6]
+easing cubic-bezier(0.3,-1,0.7,1) closed>open :: H 96>210.6 s0.8@199 p0.1 [96,173.2] ; 96>210.6 s0.8@229 p0.1 [96,173.2] ; 96>210.6 s0.8@199 p0.1 [96,173.2] || B 96>210.6 s102.7@233 p0.1 [96,206.7]
+easing cubic-bezier(0.3,-1,0.7,1) open>closed :: H 210.6>96 s0.8@199 p0.1 [133.4,214] ; 210.6>96 s0.8@229 p0.1 [133.4,214] ; 210.6>96 s0.8@199 p0.1 [133.4,214] || B 210.6>96 s102.7@233 p0.1 [99.9,214]
+
+# The width in each drawn frame, by the FAB's own motion, with the pointer on it
+drawn frames, pointer on it, reverse false
+   headchromium [96,106.3,129.6,156.2,180.4,199.2,210.7,211.5,211.7,211.5,211.3,211,210.8,210.6,210.1,209.7,209.6,209.7,210,210.3,210.6]
+   headfirefox [96,107,129.6,156.9,180.3,199.5,210.7,211.5,211.8,211.7,211.5,211.3,211,210.8,210.7,210.1,209.7,209.6,209.8,210.1,210.4,210.6]
+   headwebkit [96,104.7,127.7,153.3,186.1,210.6,211.5,211.8,211.4,211,210.8,210.5,209.8,209.6,209.7,210.1,210.6]
+   basefirefox [96,97.1,99.5,205,207.5,209.4,210.8,211.5,211.8,211.7,211.5,211.3,211,210.8,210.7,210.6,210.5,210.6]
+drawn frames, pointer on it, reverse true
+   headchromium [96,106.5,129.8,156.5,140,114.3,97.1,96.2,96.1,96,96.3,96.5,96.3,96]
+   headfirefox [96,105.9,129.9,155.4,146.2,116.4,96.3,96.2,96.1,96,96.5,96.6,96.3,96]
+   headwebkit [96,105.7,135.6,174.3,138,98.6,96.3,96.1,96.7,96.4,96]
+   basefirefox [96,97.1,99.7,205.1,203.9,98.2,96.2,96.1,96,96.1,96]
+
+# The level starts to move when the motion is at 30 ms: width and paddings before and just after
+level starts halfway closed>open
+   headchromium {"w0":[124.6,[29.5,29.5]],"w1":[124.6,[29.5,29.5]]}
+   headfirefox {"w0":[124.6,[29.5,29.5]],"w1":[124.6,[29.5,29.5]]}
+   headwebkit {"w0":[124.6,[29.5,29.5]],"w1":[124.6,[29.5,29.5]]}
+   basewebkit {"w0":[99,[29.5,29.5]],"w1":[96,[28,28]]}
+level starts halfway open>closed
+   headchromium {"w0":[182,[28.5,28.5]],"w1":[182,[28.5,28.5]]}
+   headfirefox {"w0":[182,[28.5,28.5]],"w1":[182,[28.5,28.5]]}
+   headwebkit {"w0":[182,[28.5,28.5]],"w1":[182,[28.5,28.5]]}
+   basewebkit {"w0":[207.6,[28.5,28.5]],"w1":[210.6,[30,30]]}
+
+# prefers-reduced-motion: reduce. w: before, now: at once after the change of extended and of the level
+reduced [] closed>open
+   headchromium {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":["opacity:348"],"end":[210.6,[28,28]]}
+   headfirefox {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":["opacity:348"],"end":[210.6,[28,28]]}
+   headwebkit {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":["opacity:348"],"end":[210.6,[28,28]]}
+reduced [] open>closed
+   headchromium {"w":[210.6,[28,28]],"now":[96,[30,30],4],"running":["opacity:348"],"end":[96,[30,30]]}
+   headfirefox {"w":[210.6,[28,28]],"now":[96,[30,30],4],"running":["opacity:348"],"end":[96,[30,30]]}
+   headwebkit {"w":[210.6,[28,28]],"now":[96,[30,30],4],"running":["opacity:348"],"end":[96,[30,30]]}
+reduced [] none>closed
+   headchromium {"w":[96,[30,30]],"now":[96,[30,30],4],"running":["opacity:348"],"end":[96,[30,30]]}
+   headfirefox {"w":[96,[30,30]],"now":[96,[30,30],4],"running":["opacity:348"],"end":[96,[30,30]]}
+   headwebkit {"w":[96,[30,30]],"now":[96,[30,30],4],"running":["opacity:348"],"end":[96,[30,30]]}
+reduced [] none>open
+   headchromium {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":[],"end":[210.6,[28,28]]}
+   headfirefox {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":[],"end":[210.6,[28,28]]}
+   headwebkit {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":[],"end":[210.6,[28,28]]}
+reduced [--md-fab-unfold-duration:1s] closed>open
+   headchromium {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":["opacity:1000"],"end":[210.6,[28,28]]}
+   headfirefox {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":["opacity:1000"],"end":[210.6,[28,28]]}
+   headwebkit {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":["opacity:1000"],"end":[210.6,[28,28]]}
+reduced [--md-fab-unfold-duration:1s] open>closed
+   headchromium {"w":[210.6,[28,28]],"now":[96,[30,30],4],"running":["opacity:1000"],"end":[96,[30,30]]}
+   headfirefox {"w":[210.6,[28,28]],"now":[96,[30,30],4],"running":["opacity:1000"],"end":[96,[30,30]]}
+   headwebkit {"w":[210.6,[28,28]],"now":[96,[30,30],4],"running":["opacity:1000"],"end":[96,[30,30]]}
+reduced [--md-fab-unfold-duration:1s] none>closed
+   headchromium {"w":[96,[30,30]],"now":[96,[30,30],4],"running":["opacity:1000"],"end":[96,[30,30]]}
+   headfirefox {"w":[96,[30,30]],"now":[96,[30,30],4],"running":["opacity:1000"],"end":[96,[30,30]]}
+   headwebkit {"w":[96,[30,30]],"now":[96,[30,30],4],"running":["opacity:1000"],"end":[96,[30,30]]}
+reduced [--md-fab-unfold-duration:1s] none>open
+   headchromium {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":[],"end":[210.6,[28,28]]}
+   headfirefox {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":[],"end":[210.6,[28,28]]}
+   headwebkit {"w":[96,[30,30]],"now":[210.6,[28,28],4],"running":[],"end":[210.6,[28,28]]}
+reduced set halfway, then closed
+   headchromium {"w":96,"pad":[30,30]}
+   headfirefox {"w":96,"pad":[30,30]}
+   headwebkit {"w":96,"pad":[30,30]}
+
+# In a floating toolbar's fab slot: [level, opacity of the state layer] in each state, then the motion
+toolbar
+   headchromium {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headfirefox {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headwebkit {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   basechromium {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0"],"open":{"before":56,"some":["0ms 56/16/16","20ms 57/16/16","50ms 129.6/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 132.4/16/16","50ms 59.8/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+toolbar color="primary"
+   headchromium {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headfirefox {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headwebkit {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   basechromium {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0"],"open":{"before":56,"some":["0ms 56/16/16","20ms 57/16/16","50ms 129.6/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 132.4/16/16","50ms 59.8/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+toolbar tonal
+   headchromium {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headfirefox {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headwebkit {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   basechromium {"rest":[1,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[1,"0"],"open":{"before":56,"some":["0ms 56/16/16","20ms 57/16/16","50ms 129.6/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 132.4/16/16","50ms 59.8/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+toolbar size="medium"
+   headchromium {"rest":[3,"0"],"hover":[3,"0.08"],"press":[3,"0.08"],"released":[3,"0.08"],"focus":[3,"0.1"],"open":{"before":80,"some":["0ms 80/26/26","20ms 93.4/26/26","50ms 135.9/26/26","100ms 186.2/26/26","200ms 186.5/26/26"],"end":186.1,"step":1.5,"at":37,"padStep":0,"lo":80,"hi":187.2,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":186.1,"some":["0ms 186.1/26/26","20ms 172.7/26/26","50ms 130.2/26/26","100ms 80/26/26","200ms 80/26/26"],"end":80,"step":1.5,"at":37,"padStep":0,"lo":80,"hi":186.1,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headfirefox {"rest":[3,"0"],"hover":[3,"0.08"],"press":[3,"0.08"],"released":[3,"0.08"],"focus":[3,"0.1"],"open":{"before":80,"some":["0ms 80/26/26","20ms 93.4/26/26","50ms 135.9/26/26","100ms 186.2/26/26","200ms 186.5/26/26"],"end":186.1,"step":1.5,"at":43,"padStep":0,"lo":80,"hi":187.2,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":186.1,"some":["0ms 186.1/26/26","20ms 172.7/26/26","50ms 130.1/26/26","100ms 80/26/26","200ms 80/26/26"],"end":80,"step":1.5,"at":43,"padStep":0,"lo":80,"hi":186.1,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headwebkit {"rest":[3,"0"],"hover":[3,"0.08"],"press":[3,"0.08"],"released":[3,"0.08"],"focus":[3,"0.1"],"open":{"before":80,"some":["0ms 80/26/26","20ms 93.4/26/26","50ms 135.9/26/26","100ms 186.2/26/26","200ms 186.5/26/26"],"end":186.1,"step":1.5,"at":37,"padStep":0,"lo":80,"hi":187.2,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":186.1,"some":["0ms 186.1/26/26","20ms 172.7/26/26","50ms 130.2/26/26","100ms 80/26/26","200ms 80/26/26"],"end":80,"step":1.5,"at":37,"padStep":0,"lo":80,"hi":186.1,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   basechromium {"rest":[3,"0"],"hover":[3,"0.08"],"press":[3,"0.08"],"released":[3,"0.08"],"focus":[3,"0"],"open":{"before":80,"some":["0ms 80/26/26","20ms 81.5/26/26","50ms 180.4/26/26","100ms 186.2/26/26","200ms 186.5/26/26"],"end":186.1,"step":94.3,"at":49,"padStep":0,"lo":80,"hi":187.2,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":186.1,"some":["0ms 186.1/26/26","20ms 184.6/26/26","50ms 85.7/26/26","100ms 80/26/26","200ms 80/26/26"],"end":80,"step":94.3,"at":49,"padStep":0,"lo":80,"hi":186.1,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+toolbar style="--md-fab-level:2"
+   headchromium {"rest":[2,"0"],"hover":[1,"0.08"],"press":[2,"0.08"],"released":[1,"0.08"],"focus":[2,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headfirefox {"rest":[2,"0"],"hover":[1,"0.08"],"press":[2,"0.08"],"released":[1,"0.08"],"focus":[2,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":34,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   headwebkit {"rest":[2,"0"],"hover":[1,"0.08"],"press":[2,"0.08"],"released":[1,"0.08"],"focus":[2,"0.1"],"open":{"before":56,"some":["0ms 56/16/16","20ms 65.8/16/16","50ms 96.8/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 123.6/16/16","50ms 92.6/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":1.1,"at":36,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+   basechromium {"rest":[2,"0"],"hover":[1,"0.08"],"press":[1,"0.08"],"released":[1,"0.08"],"focus":[2,"0"],"open":{"before":56,"some":["0ms 56/16/16","20ms 57/16/16","50ms 129.6/16/16","100ms 133.5/16/16","200ms 133.6/16/16"],"end":133.4,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":134.1,"n":"column-gap,grid-template-columns,opacity,row-gap"},"close":{"before":133.4,"some":["0ms 133.4/16/16","20ms 132.4/16/16","50ms 59.8/16/16","100ms 56/16/16","200ms 56/16/16"],"end":56,"step":69.5,"at":49,"padStep":0,"lo":56,"hi":133.4,"n":"column-gap,grid-template-columns,opacity,row-gap"}}
+
+# The states: [level, opacity of the state layer]. Level 6 is Material's level 3, and 8 is its level 4.
+In WebKit the hover stays after the pointer has gone off with the button down. The merge base has the same rule there.
+states <mx-navigation-rail><mx-fab slot="fab" extended="closed"></mx-fab></mx-navigation-rail>
+   headchromium {"rest":[0,"0"],"hover":[8,"0.08"],"press":[0,"0.08"],"pressed, dragged off":[0,"0"],"released off":[0,"0"],"key focus":[true,0,"0.1"],"space down":[false,0,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[0,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   headfirefox {"rest":[0,"0"],"hover":[8,"0.08"],"press":[0,"0.08"],"pressed, dragged off":[0,"0"],"released off":[0,"0"],"key focus":[true,0,"0.1"],"space down":[false,0,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[0,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   headwebkit {"rest":[0,"0"],"hover":[8,"0.08"],"press":[0,"0.08"],"pressed, dragged off":[0,"0.08"],"released off":[8,"0.08"],"key focus":[true,8,"0.1"],"space down":[false,8,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[0,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   basechromium {"rest":[0,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[0,"0"],"released off":[0,"0"],"key focus":[true,0,"0"],"space down":[false,0,"0"],"key focus, hover":[8,"0.08"],"key focus, press":[8,"0.08"],"key focus, after click":[true,8,"0.08"],"script focus after the mouse":[true,8,"0.08"]}
+states <mx-fab extended="closed"></mx-fab>
+   headchromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[true,6,"0.1"],"space down":[false,6,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[6,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   headfirefox {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[true,6,"0.1"],"space down":[false,6,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[6,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   headwebkit {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0.08"],"released off":[8,"0.08"],"key focus":[true,8,"0.1"],"space down":[false,8,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[6,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   basechromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[true,6,"0"],"space down":[false,6,"0"],"key focus, hover":[8,"0.08"],"key focus, press":[8,"0.08"],"key focus, after click":[true,8,"0.08"],"script focus after the mouse":[true,8,"0.08"]}
+states <mx-link-fab extended="closed"></mx-link-fab>
+   headchromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+   headfirefox {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+   headwebkit {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0.08"],"released off":[8,"0.08"],"key focus":[false,8,"0.08"]}
+   basechromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+states <mx-link-fab href="#"></mx-link-fab>
+   headchromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[true,6,"0.1"],"space down":[false,6,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[6,"0.1"],"key focus, after click":[true,6,"0.1"],"script focus after the mouse":[true,6,"0.1"]}
+   headfirefox {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[true,6,"0.1"],"space down":[true,6,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[6,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   headwebkit {"rest":[6,"0"],"hover":[8,"0.08"],"press":[6,"0.08"],"pressed, dragged off":[6,"0.08"],"released off":[8,"0.08"],"key focus":[true,8,"0.1"],"space down":[false,8,"0.1"],"key focus, hover":[8,"0.1"],"key focus, press":[6,"0.1"],"key focus, after click":[true,8,"0.1"],"script focus after the mouse":[true,8,"0.1"]}
+   basechromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[true,6,"0"],"space down":[false,6,"0"],"key focus, hover":[8,"0.08"],"key focus, press":[8,"0.08"],"key focus, after click":[true,6,"0"],"script focus after the mouse":[true,6,"0"]}
+states <mx-fab disabled></mx-fab>
+   headchromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+   headfirefox {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+   headwebkit {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[8,"0.08"],"released off":[8,"0.08"],"key focus":[false,8,"0.08"]}
+   basechromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+states <fieldset disabled><mx-fab></mx-fab></fieldset>
+   headchromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+   headfirefox {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}
+   headwebkit {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[8,"0.08"],"released off":[8,"0.08"],"key focus":[false,8,"0.08"]}
+   basechromium {"rest":[6,"0"],"hover":[8,"0.08"],"press":[8,"0.08"],"pressed, dragged off":[6,"0"],"released off":[6,"0"],"key focus":[false,6,"0"]}

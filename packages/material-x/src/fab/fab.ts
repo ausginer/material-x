@@ -58,7 +58,7 @@ const FABConstructor: Composed<
  *   Under `prefers-reduced-motion: reduce`, the unfolding and the elevation
  *   change at once, and the label's fade keeps this duration.
  * @cssprop --md-fab-unfold-easing - Overrides unfold transition easing.
- * @cssprop --md-fab-level - Overrides default elevation level.
+ * @cssprop --md-fab-level - Overrides the elevation level, at rest and pressed.
  * @cssprop --md-fab-hover-level - Overrides hovered elevation level.
  *
  * @event click - Fired when the FAB is activated.
