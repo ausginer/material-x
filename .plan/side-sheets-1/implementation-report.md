@@ -150,7 +150,11 @@ The Firefox and WebKit runs read the change's focus, whose code depends on the e
 
 ### For the architect
 
-**Answered on 2026-12-28:** the two cases are limits, and the call on the opener is right. `RD-221` property 7 now says so. _Focus at a change of variant_ in the documentation page names both, with what a page can do about them, and Firefox's case after `Tab`, which the architect's [probe](checks/frame-cases.txt) found. No code and no row changed. The points as they were sent:
+**Answered on 2026-12-28:** the two cases are limits, and the call on the opener is right. `RD-221` property 7 now says so. _Focus at a change of variant_ in the documentation page names both, with what a page can do about them, and Firefox's case after `Tab`, which the architect's [probe](checks/frame-cases.txt) found. No code and no row changed.
+
+**The way out for a frame has two steps,** by the architect's second [probe](checks/frame-way-out.txt) of that day: the page calls `focus()` on the frame's `contentWindow`, and the frame's own `focus()` only if the frame isn't `document.activeElement` afterwards. The probe also corrects the first point below. WebKit takes the focus from the field as Chromium does, and still types into it at its caret. My row read only what the next key typed.
+
+The points as they were sent:
 
 Two cases of a frame in the sheet differ from property 7's first limit, and the repair covers neither.
 
