@@ -33,6 +33,11 @@ export function useActionClickFocus(
   // Whether a `click` has moved focus and its two tasks haven't run yet.
   let hasMovedFocus = false;
 
+  const isActionFocused = () =>
+    actionSlot
+      .assignedElements()
+      .some((element) => element.matches(':focus-within'));
+
   actionSlot.addEventListener('focusin', ({ target }) => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     focused = target as HTMLElement;
@@ -51,8 +56,11 @@ export function useActionClickFocus(
     (event) => {
       keydown = event;
 
-      // A capture listener above the tooltip has clicked the action.
-      if (hasMovedFocus) {
+      // A key goes to the focused element. One that reaches an action without
+      // focus was pressed before the `click` moved it: a capture listener above
+      // the tooltip has clicked the action. With focus in an action, the key is
+      // a new one, such as a character for a field that the `click` focused.
+      if (hasMovedFocus && !isActionFocused()) {
         event.preventDefault();
       }
     },
@@ -69,9 +77,8 @@ export function useActionClickFocus(
         return;
       }
 
-      const hasFocus = actionSlot
-        .assignedElements()
-        .some((element) => element.matches(':focus-within'));
+      // Kept because the `click` moves focus below.
+      const hasFocus = isActionFocused();
 
       // A `click` from a key or a script has a `detail` of 0. Such a
       // `click` can follow a press that ended outside the actions.

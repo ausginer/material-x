@@ -709,6 +709,22 @@ describe('mx-rich-tooltip focus at the click of an action (#1170)', () => {
 
     expect([host.open, clicks.count]).toEqual([false, 0]);
   });
+
+  it('should type a character into a field in the action slot that the click focuses, right after the Enter that clicked the action', async () => {
+    const { host, action } = await setUp();
+    const wrapper = document.createElement('div');
+    wrapper.slot = 'action';
+    const field = document.createElement('input');
+    wrapper.append(field);
+    host.append(wrapper);
+    action.addEventListener('click', () => field.focus());
+    // The character comes before the tasks that the `click` queues have run.
+    fakeTimers();
+    await byEnter(action);
+    await userEvent.keyboard('x');
+
+    expect(field.value).toBe('x');
+  });
 });
 
 describe('mx-rich-tooltip role (T15)', () => {
