@@ -1,0 +1,118 @@
+Mutations at 5a498845d, each alone, on tests/button/button-disabled.spec.browser.test.ts (42 rows), 2026-12-28.
+M1 to M9 are the plan's, written again by the reviewer. N1 to N4 are the reviewer's.
+Chromium, Firefox and WebKit fail the same rows for each, compared by name.
+
+M1 the checked rules have no guard: 12 of 42 fail in each engine
+  a button disabled by its own attribute should draw a checked mx-switch-button with color=tonal in the disabled colors (#1188)
+  a button disabled by its own attribute should draw a checked mx-switch-button with color=elevated in the disabled colors (#1188)
+  a button disabled by its own attribute should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its own attribute should draw a checked tonal mx-switch-icon-button in the disabled colors (#1188)
+  a button disabled by its own attribute should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its own attribute should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+  a button disabled by its group should draw a checked mx-switch-button with color=tonal in the disabled colors (#1188)
+  a button disabled by its group should draw a checked mx-switch-button with color=elevated in the disabled colors (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked tonal mx-switch-icon-button in the disabled colors (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+
+M2 every checked button gets the disabled colors: 2 of 42 fail in each engine
+  a checked button that is not disabled should draw a tonal mx-switch-button in its checked colors (#1188)
+  a checked button that is not disabled should draw a tonal mx-switch-icon-button in its checked colors (#1188)
+
+M3 the icon sheet has no rule: 14 of 42 fail in each engine
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its own attribute should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+
+M4 the icon rule names standard alone: 6 of 42 fail in each engine
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+
+M5 the icon rule names outlined alone: 8 of 42 fail in each engine
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its own attribute should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+
+M6 the opacity of 0 is in the outlined sheet: 2 of 42 fail in each engine
+  a button disabled by its own attribute should draw the disabled container of an outlined mx-button (#1185)
+  a button disabled by its group should draw the disabled container of an outlined mx-button (#1185)
+
+M7 the opacity of 0 is in a rule for every disabled button: 2 of 42 fail in each engine
+  a button disabled by its own attribute should draw the disabled container of an icon button with color=filled (#1185)
+  a button disabled by its group should draw the disabled container of an icon button with color=filled (#1185)
+
+M8 selected.disabled has no opacity: 4 of 42 fail in each engine
+  a button disabled by its own attribute should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its own attribute should keep the container of a checked outlined mx-switch-icon-button (#1185)
+  a button disabled by its group should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should keep the container of a checked outlined mx-switch-icon-button (#1185)
+
+M9 selected.disabled has no outline: 4 of 42 fail in each engine
+  a button disabled by its own attribute should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its own attribute should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+
+N1 the icon rule reads :disabled in place of :state(disabled): 9 of 42 fail in each engine
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+
+N2 the guard reads :disabled in place of :state(disabled): 6 of 42 fail in each engine
+  a button disabled by its group should draw a checked mx-switch-button with color=tonal in the disabled colors (#1188)
+  a button disabled by its group should draw a checked mx-switch-button with color=elevated in the disabled colors (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked tonal mx-switch-icon-button in the disabled colors (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+
+N3 the guard is given to selected.disabled too: 6 of 42 fail in each engine
+  a button disabled by its own attribute should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its own attribute should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its own attribute should keep the container of a checked outlined mx-switch-icon-button (#1185)
+  a button disabled by its group should draw a checked outlined mx-switch-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should draw a checked outlined mx-switch-icon-button in the disabled colors, with no outline (#1188)
+  a button disabled by its group should keep the container of a checked outlined mx-switch-icon-button (#1185)
+
+N4 the icon rule has no specificity, in :where(): 14 of 42 fail in each engine
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its own attribute should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+  a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+  a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
