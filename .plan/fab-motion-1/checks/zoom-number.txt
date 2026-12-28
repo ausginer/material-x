@@ -1,0 +1,34 @@
+The number of #1177 r3 against the two registered lengths, at a2dfb553d, 2026-12-28, in Playwright's Chromium, Firefox and WebKit.
+A probe is copied into packages/material-x/tests/fab/ and run with --reporter=default, which prints its lines.
+
+# At zoom: 1: ../probes/becoming-extended.browser.test.ts.txt, at a2dfb553d and with src/fab/ of 7729387a6
+126 readings in each, 42 for each engine. The width and the paddings before, at each time and at the end are the same in all 126.
+Only the names of the transitions differ: the number in the place of the two lengths.
+
+# Under a zoom: ../../reviews/fab-motion-1/probes/zoom.browser.test.ts.txt, at a2dfb553d
+Each size at rest at 0.75, 1.5 and 2 is the one at 1 multiplied by the zoom, within 0.35px, in 134 of the 135 readings of each engine.
+The other is a large open mx-fab with zoom: 2 on itself: 400px wide and not 421, in the three engines, because its box is 400px wide.
+Firefox at a2dfb553d, the readings of the motion and of a zoom that changes:
+firefox | motion zoom 1 closed>open | {"before":"96 96 icon at 30","at":["0ms 96 96 icon at 30","20ms 110.5 96 icon at 29.8","50ms 156.4 96 icon at 28.9","100ms 210.8 96 icon at 28","200ms 211 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+firefox | motion zoom 1 none>closed | {"before":"96 96 icon at 30","at":["0ms 96 96 icon at 30","20ms 96 96 icon at 30","50ms 96 96 icon at 30","100ms 96 96 icon at 30","200ms 96 96 icon at 30"],"end":"96 96 icon at 30"}
+firefox | motion zoom 1 none>open | {"before":"96 96 icon at 30","at":["0ms 214.6 96 icon at 30","20ms 214.1 96 icon at 29.8","50ms 212.5 96 icon at 28.9","100ms 210.6 96 icon at 28","200ms 210.5 96 icon at 27.9"],"end":"210.6 96 icon at 28"}
+firefox | motion zoom 1 open>closed | {"before":"210.6 96 icon at 28","at":["0ms 210.6 96 icon at 28","20ms 196.2 96 icon at 28.3","50ms 150.2 96 icon at 29.1","100ms 96 96 icon at 30","200ms 96.1 96 icon at 30.1"],"end":"96 96 icon at 30"}
+firefox | motion zoom 2 closed>open | {"before":"192 192 icon at 60","at":["0ms 192 192 icon at 60","20ms 220.9 192 icon at 59.5","50ms 312.9 192 icon at 57.9","100ms 421.5 192 icon at 55.9","200ms 422 192 icon at 55.9"],"end":"421.3 192 icon at 56"}
+firefox | motion zoom 2 none>closed | {"before":"192 192 icon at 60","at":["0ms 192 192 icon at 60","20ms 192 192 icon at 60","50ms 192 192 icon at 60","100ms 192 192 icon at 60","200ms 192 192 icon at 60"],"end":"192 192 icon at 60"}
+firefox | motion zoom 2 none>open | {"before":"192 192 icon at 60","at":["0ms 429.3 192 icon at 60","20ms 428.3 192 icon at 59.5","50ms 425 192 icon at 57.9","100ms 421.2 192 icon at 55.9","200ms 421 192 icon at 55.9"],"end":"421.3 192 icon at 56"}
+firefox | motion zoom 2 open>closed | {"before":"421.3 192 icon at 56","at":["0ms 421.3 192 icon at 56","20ms 392.4 192 icon at 56.5","50ms 300.4 192 icon at 58.1","100ms 192.1 192 icon at 60.1","200ms 192.3 192 icon at 60.1"],"end":"192 192 icon at 60"}
+firefox | zoom changes 1>2 closed | {"before":"96 96 icon at 30","now":"192 192 icon at 60","running":[],"end":"192 192 icon at 60"}
+firefox | zoom changes 1>2 none | {"before":"96 96 icon at 30","now":"192 192 icon at 60","running":[],"end":"192 192 icon at 60"}
+firefox | zoom changes 1>2 open | {"before":"210.6 96 icon at 28","now":"421.3 192 icon at 56","running":[],"end":"421.3 192 icon at 56"}
+
+# The affected files, unmutated, at a2dfb553d
+tests/fab, tests/toolbar, tests/navigation, tests/forced-colors, tests/axe, and the private-properties, preflight, reduced-motion, first-paint, default-keywords and custom-states files, with no failure
+chromium: Tests  1493 passed (1493) | Test Files  31 passed (31)
+firefox: Tests  1286 passed | 207 skipped (1493) | Test Files  30 passed | 1 skipped (31)
+webkit: Tests  1103 passed | 390 skipped (1493) | Test Files  29 passed | 2 skipped (31)
+The Firefox and the WebKit run overlapped.
+
+The elevation, focus-layer and hover-layer files of tests/core, one engine at a time, with no failure
+chromium: Tests  178 passed (178) | Test Files  3 passed (3)
+firefox: Tests  178 passed (178) | Test Files  3 passed (3)
+webkit: Tests  178 passed (178) | Test Files  3 passed (3)

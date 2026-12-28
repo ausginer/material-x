@@ -1,0 +1,122 @@
+/**
+ * Probe for repo:RD-221 property 7 as its third amendment of 2026-12-28 states it (#1164), on mx-side-sheet itself.
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts and run that file with MX_TEST_ENGINES set to
+ * one engine. Each row throws its reading, so that the run prints it.
+ *
+ * It ran at 748496b67 with two temporary changes of useDialogLayer, and the element's use of what it returns:
+ * the dialog isn't hidden during the native close, and when the focused element takes no focus, the hook doesn't focus
+ * the opener, and the element calls focusDialog() in both directions.
+ */
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { createButton, createSheet, deepActiveElement, open, start, VARIANTS } from './side-sheet.fixtures.ts';
+
+/** The run prints what a row throws. */
+const out = (name: string, value: unknown): never => { const line = 'PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value); const error = new Error(line); error.stack = line; throw error; };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.slot ? '@' + e.slot : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+
+const SRC = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef"><script>const f = document.querySelector("input"); f.onclick = () => { f.setSelectionRange(3, 3); parent.postMessage("pressed", "*"); }; f.oninput = () => parent.postMessage("value:" + f.value, "*"); addEventListener("message", () => f.focus());<' + '/script>';
+function createFrame(isOther: boolean) {
+  const frame = document.createElement('iframe'); frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+  if (isOther) frame.setAttribute('sandbox', 'allow-scripts');
+  frame.srcdoc = SRC;
+  return frame;
+}
+const loadOf = (frame: HTMLIFrameElement) => new Promise((r) => { frame.addEventListener('load', r, { once: true }); });
+function holder(mode: 'open' | 'closed', child: Element) { const h = document.createElement('div'); h.attachShadow({ mode }).append(child); return h; }
+
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  it('text fields, there and back three times, reached by a press or by Tab', async () => {
+    const r: Record<string, unknown> = {};
+    for (const how of ['press', 'tab']) for (const kind of ['text', 'search', 'password', 'email', 'number', 'tel', 'url', 'textarea', 'mx-text-field', 'mx-multiline-text-field', 'open tree', 'forwarded open', 'forwarded closed']) {
+      const isMx = kind.startsWith('mx-');
+      const field = document.createElement(isMx || kind === 'textarea' ? kind : 'input') as HTMLInputElement;
+      if (!isMx && kind !== 'textarea') field.type = kind.includes(' ') ? 'text' : kind;
+      const before = createButton('Before');
+      let sheet: Awaited<ReturnType<typeof createSheet>>;
+      if (kind.startsWith('forwarded')) {
+        sheet = await createSheet({ content: [] });
+        const h = holder(kind === 'forwarded open' ? 'open' : 'closed', sheet.host); h.append(before, field); sheet.row.append(h); sheet.host.append(document.createElement('slot'));
+      } else sheet = await createSheet({ content: [before, kind === 'open tree' ? holder('open', field) : field] });
+      await nextFrame(); await open(sheet, !modal);
+      field.value = '123456';
+      if (how === 'press') await clickCentre(field); else { before.focus(); await userEvent.keyboard(TAB); }
+      await userEvent.keyboard('{End}{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+      for (const [i, m] of [modal, !modal, modal].entries()) { start(sheet, m); await nextFrame(); await userEvent.keyboard(String(7 + i)); }
+      r[how + ' ' + kind] = field.value;
+      sheet.host.close(); sheet.row.remove(); await nextFrame();
+    }
+    const odd = Object.entries(r).filter(([, v]) => v !== '123789456');
+    out('text fields to ' + variant, { count: Object.keys(r).length, odd });
+  });
+
+  for (const opened of ['from a button', 'from nothing']) for (const isOther of [false, true]) for (const isAgain of [false, true]) for (const run of [1, 2, 3])
+    it(['frame', opened, isOther, isAgain, run].join(), async () => {
+      const frame = createFrame(isOther); const loaded = loadOf(frame); let value = 'abcdef'; let presses = 0;
+      const listener = ({ data }: MessageEvent) => { if (data === 'pressed') presses += 1; if (String(data).startsWith('value:')) value = data.slice(6); };
+      addEventListener('message', listener);
+      const sheet = await createSheet({ content: [frame] }); await loaded;
+      if (opened === 'from nothing') sheet.opener.blur();
+      await open(sheet, !modal); await clickCentre(frame); await wait(150); const pressed = presses;
+      const reads: unknown[] = [];
+      for (const [i, m] of [modal, !modal, modal, !modal].entries()) {
+        start(sheet, m);
+        // The page puts the focus back in the same task, by script where it can and by a message where it can't.
+        if (isAgain) { if (isOther) frame.contentWindow!.postMessage('again', '*'); else frame.contentDocument!.querySelector('input')!.focus(); }
+        await nextFrame(); await wait(80);
+        await userEvent.keyboard(String(i + 1)); await userEvent.keyboard(' '); await wait(80);
+        reads.push([m ? 'modal' : 'standard', nameOf(document.activeElement), value, sheet.host.open]);
+      }
+      removeEventListener('message', listener);
+      out(['frame, first to ' + variant, 'opened ' + opened, isOther ? 'other origin' : 'same origin', isAgain ? 'the page focuses the field again' : 'the page does nothing', 'presses that reached the field ' + pressed].join(', '), reads);
+    });
+
+  it.each(['component open', 'component closed', 'sheet in closed', 'forwarded open', 'forwarded closed'])('frame placed %s', async (place) => {
+    const frame = createFrame(false); let sheet; let last: Promise<unknown>;
+    if (place.startsWith('component')) { last = loadOf(frame); sheet = await createSheet({ content: [holder(place === 'component open' ? 'open' : 'closed', frame)] }); }
+    else {
+      sheet = await createSheet({ content: [] }); const h = holder(place === 'forwarded open' ? 'open' : 'closed', sheet.host);
+      if (place === 'sheet in closed') sheet.host.append(frame); else { h.append(frame); sheet.host.append(document.createElement('slot')); }
+      last = loadOf(frame); sheet.row.append(h);
+    }
+    await last; await open(sheet, !modal); await clickCentre(frame); await wait(50);
+    const before = nameOf(deepActiveElement()); start(sheet, modal); await nextFrame(); await wait(50);
+    const after = [nameOf(document.activeElement), nameOf(deepActiveElement()), nameOf(sheet.host.getRootNode() instanceof ShadowRoot ? (sheet.host.getRootNode() as ShadowRoot).activeElement : null)];
+    out('frame ' + place + ' to ' + variant, { before, after });
+  });
+
+  it.each(['popover', 'mx-menu'])('an open %s', async (kind) => {
+    const trigger = createButton('Menu'); trigger.id = 'trigger';
+    let pop: HTMLElement; let item: HTMLElement;
+    if (kind === 'popover') { pop = document.createElement('div'); pop.popover = 'auto'; item = createButton('Item'); pop.append(item); }
+    else { pop = document.createElement('mx-menu'); item = document.createElement('mx-menu-item'); item.textContent = 'One'; pop.append(item); }
+    item.id = 'item';
+    trigger.addEventListener('click', () => { (pop as any).showPopover({ source: trigger }); item.focus(); });
+    const box = document.createElement('div'); box.append(trigger, pop);
+    const sheet = await createSheet({ content: [box] }); await open(sheet, !modal);
+    trigger.focus(); await userEvent.keyboard('{Enter}'); await wait(300);
+    const before = [nameOf(document.activeElement), pop.matches(':popover-open')];
+    start(sheet, modal); await nextFrame(); await wait(300);
+    out('open ' + kind + ' to ' + variant, { before, after: [nameOf(document.activeElement), pop.matches(':popover-open')], open: sheet.host.open });
+  });
+
+  it.each(['at once', 'once the field has lost focus'])('a date field, the page changes the sheet %s', async (how) => {
+    const field = document.createElement('input'); field.type = 'date'; field.value = '2026-01-15'; const next = document.createElement('input');
+    const sheet = await createSheet({ content: [field, next] }); await open(sheet, !modal);
+    field.focus(); await userEvent.keyboard('12');
+    const change = () => { start(sheet, modal); };
+    if (how === 'at once') change(); else field.addEventListener('blur', () => { setTimeout(change); }, { once: true });
+    await nextFrame(); await userEvent.keyboard('25'); const value = field.value;
+    await clickCentre(next); await wait(80); await userEvent.keyboard('a');
+    out('date to ' + variant + ', changed ' + how, { value, focus: document.activeElement === next, next: next.value, modal: sheet.dialog.matches(':modal') });
+  });
+});

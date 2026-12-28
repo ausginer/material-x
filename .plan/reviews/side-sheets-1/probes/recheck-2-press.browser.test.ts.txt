@@ -1,0 +1,74 @@
+/**
+ * Probe for the second recheck of #1164 at 2c19e742c, by the reviewer.
+ * The documented date code: short and long presses on a button in the sheet, and a tap (Chromium).
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-recheck.browser.test.ts and run that file with MX_TEST_ENGINES set
+ * to one engine. Each row throws its reading, so that the run prints it.
+ */
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { afterEach, describe, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import mdx from '../../src/side-sheet/side-sheet.mdx?raw';
+import { createButton, animations, createSheet, deepActiveElement, finish, open, pauseAt, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown): never => { const line = 'PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value); const error = new Error(line); error.stack = line; throw error; };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') + (e.className ? '.' + e.className : '') + (e.slot ? '@' + e.slot : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const get = (n: string) => new RegExp('export const ' + n + ' = `([^]*?)`;').exec(mdx)![1]!;
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+function holder(mode: 'open' | 'closed', child: Element) { const h = document.createElement('div'); h.attachShadow({ mode }).append(child); return h; }
+const KINDS = ['text', 'search', 'password', 'email', 'number', 'tel', 'url', 'textarea', 'mx-text-field', 'mx-multiline-text-field', 'open tree', 'nested open trees', 'sheet in closed', 'forwarded open', 'forwarded closed', 'mx in closed'];
+async function build(kind: string, opts: object = {}) {
+  const isMx = kind.startsWith('mx-');
+  const field = document.createElement(kind === 'mx in closed' ? 'mx-text-field' : isMx || kind === 'textarea' ? kind : 'input') as HTMLInputElement;
+  if (!isMx && kind !== 'textarea' && !kind.includes(' ')) field.type = kind;
+  const before = createButton('Before');
+  let sheet: Awaited<ReturnType<typeof createSheet>>;
+  if (kind.startsWith('forwarded')) {
+    sheet = await createSheet({ content: [] });
+    const h = holder(kind === 'forwarded open' ? 'open' : 'closed', sheet.host); h.append(before, field); sheet.row.append(h); sheet.host.append(document.createElement('slot'));
+  } else if (kind.endsWith('in closed')) {
+    sheet = await createSheet({ content: [before, field], ...opts }); sheet.row.append(holder('closed', sheet.host));
+  } else sheet = await createSheet({ content: [before, kind === 'open tree' ? holder('open', field) : kind === 'nested open trees' ? holder('open', holder('open', field)) : field], ...opts });
+  await nextFrame();
+  return { field, before, sheet };
+}
+const reach = async (how: string, field: HTMLElement, before: HTMLElement) => { if (how === 'press') await clickCentre(field); else { before.focus(); await userEvent.keyboard(TAB); } };
+
+
+import { cdp } from 'vitest/browser';
+describe.each(VARIANTS)('to %s', (variant, modal) => {
+  for (const waits of [true, false]) for (const hold of [0, 15, 80]) it('H repeated ' + waits + hold, { timeout: 60000 }, async () => {
+    const r: Record<string, number> = {};
+    for (let n = 0; n < 12; n += 1) {
+      const field = document.createElement('input'); field.type = 'date'; field.value = '2026-01-15'; const button = createButton('In');
+      const sheet = await createSheet({ content: [field, button] }); await page.viewport(modal ? 1000 : 500, 600);
+      new Function('sheet', get('responsiveSnippet').replace(/wide\.addEventListener[^]*/, '') + get('dateSnippet'))(sheet.host);
+      const clicks: string[] = []; button.addEventListener('click', () => clicks.push('in'));
+      await open(sheet, !modal); field.focus(); if (waits) await page.viewport(modal ? 500 : 1000, 600); await nextFrame(); await nextFrame();
+      const box = button.getBoundingClientRect(); await commands.pointerPress(box.left + box.width / 2, box.top + box.height / 2); if (hold) await wait(hold); await commands.pointerRelease(); await wait(120);
+      const key = 'clicks ' + clicks.length + ', open ' + sheet.host.open + ', changed ' + (sheet.dialog.matches(':modal') === modal); r[key] = (r[key] ?? 0) + 1;
+      sheet.host.close(); sheet.row.remove(); await nextFrame();
+    }
+    out('H 12 presses on a button in the sheet, to ' + variant + (waits ? ', a change waits' : ', control') + ', held ' + hold + 'ms', r);
+  });
+  it.runIf(server.browser === 'chromium').each(['page button', 'page'])('I a tap on the %s', async (where) => {
+    const field = document.createElement('input'); field.type = 'date'; field.value = '2026-01-15';
+    const sheet = await createSheet({ content: [field] }); await page.viewport(modal ? 1000 : 500, 600);
+    new Function('sheet', get('responsiveSnippet').replace(/wide\.addEventListener[^]*/, '') + get('dateSnippet'))(sheet.host);
+    const clicks: string[] = []; sheet.opener.addEventListener('click', () => clicks.push('opener'));
+    await open(sheet, !modal); field.focus(); await page.viewport(modal ? 500 : 1000, 600); await nextFrame(); await nextFrame();
+    const box = (where === 'page' ? sheet.body : sheet.opener).getBoundingClientRect();
+    const f = window.frameElement!.getBoundingClientRect(); const scale = f.width / innerWidth;
+    const pt = { x: f.left + (box.left + Math.min(box.width / 2, 60)) * scale, y: f.top + (box.top + box.height / 2) * scale };
+    const pointers: string[] = []; addEventListener('pointerdown', (e) => pointers.push(e.pointerType + ':' + nameOf(e.target as Element)), { capture: true, once: true });
+    const s = cdp() as any; await s.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] }); await wait(60); await s.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await wait(400);
+    const r = { pointers, clicks, modal: sheet.dialog.matches(':modal'), open: sheet.host.open, events: [...sheet.events], focus: nameOf(deepActiveElement()) }; sheet.host.close();
+    out('I a tap on the ' + where + ' to ' + variant, r);
+  });
+});
