@@ -8,6 +8,7 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import chipSetTemplate from './chip-set.tpl.html' with { type: 'html' };
@@ -52,6 +53,7 @@ export default class ChipSet extends ChipSetConstructor {
       setStyles,
     ]);
 
+    const slot = root.querySelector('slot')!;
     const isBackward = useBackwardKey(this);
 
     const updateTabStop: RovingTabStopUpdate = useRovingTabindex(
@@ -72,13 +74,15 @@ export default class ChipSet extends ChipSetConstructor {
 
     const restoreFocus = useRemovedFocus(this, () => chips.get());
 
-    const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
+    const chips = useChildren(this, slot, chipContext, {
       update(current) {
         updateTabStop();
         restoreFocus(current);
       },
       change: updateTabStop,
     });
+
+    followForwardedSlots(slot, updateTabStop);
   }
 }
 

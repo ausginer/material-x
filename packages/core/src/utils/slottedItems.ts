@@ -40,7 +40,8 @@ function isForwardedSlot(element: Element): element is HTMLSlotElement {
  * items, and gives `useRovingTabindex` the function that returns them.
  *
  * `onChange` runs after each of these changes: the slot's content; an item's
- * `hidden` or `disabled` attribute; and the definition of a slotted element
+ * `hidden` or `disabled` attribute; the `hidden` attribute of a `<slot>` that
+ * passes elements on; and the definition of a slotted element
  * that is defined later. With `options.nested`, it also runs when an element is
  * added to or removed from those elements' subtrees, when a `<slot>` in them
  * passes other elements on, when `hidden` or `disabled` changes on any element
@@ -71,6 +72,9 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
   // The elements that reach the slot and, with `nested`, the ones that a
   // forwarded slot inside them passes on. Their subtrees have the items.
   let roots: Element[] = [];
+  // The forwarded slots on the way to the roots, whose `hidden` hides what they
+  // pass on.
+  let forwarded: HTMLSlotElement[] = [];
   // The names whose definition is awaited. A wait holds the name and not the
   // element, so an element that leaves the items isn't kept reachable when its
   // name is never defined.
@@ -89,30 +93,37 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
   // Finds the roots again, and returns the elements that can be items, in the
   // order in which the slot shows them.
   const getCandidates = (): readonly Element[] => {
-    roots = slot.assignedElements({ flatten: true });
-
-    if (!nested) {
-      return roots;
-    }
-
+    roots = [];
+    forwarded = [];
     const candidates: Element[] = [];
 
+    const addRoot = (element: Element) => {
+      if (!isForwardedSlot(element)) {
+        roots.push(element);
+      }
+
+      add(element);
+    };
+
     const add = (element: Element) => {
+      if (isForwardedSlot(element)) {
+        forwarded.push(element);
+        // The slot shows its fallback content while no node is assigned to it.
+        const passed = element.assignedNodes().length
+          ? element.assignedElements()
+          : [...element.children];
+        passed.forEach(addRoot);
+        return;
+      }
+
       candidates.push(element);
 
-      for (const child of element.children) {
-        if (isForwardedSlot(child)) {
-          const passed = child.assignedElements({ flatten: true });
-          roots.push(...passed);
-          passed.forEach(add);
-        } else {
-          add(child);
-        }
+      if (nested) {
+        [...element.children].forEach(add);
       }
     };
 
-    // A copy, because `add` appends to the roots.
-    [...roots].forEach(add);
+    slot.assignedElements().forEach(addRoot);
 
     return candidates;
   };
@@ -130,6 +141,10 @@ export function trackSlottedItems<T extends HTMLElement = HTMLElement>(
         childList: nested,
         subtree: nested,
       });
+    }
+
+    for (const element of forwarded) {
+      observer.observe(element, { attributeFilter: ['hidden'] });
     }
 
     for (const element of candidates) {

@@ -30,16 +30,16 @@ const DESCRIPTION = 'Use the arrow keys to move';
 
 /**
  * The handle: the first element with `data-handle` that reaches one of `slots`,
- * also through a forwarded slot. Only the item reads it, in its own slots, and
+ * also through a forwarded slot. It can be any element, such as an `<svg>`, and
+ * has the type that drag gives a handle. Only the item reads it, in its own slots, and
  * drag's `handle(item)` asks the item for the one that it found.
  */
 function handleOf(slots: readonly HTMLSlotElement[]): HTMLElement | null {
   return (
     slots
       .flatMap((slot) => slot.assignedElements({ flatten: true }))
-      .find(
-        (element): element is HTMLElement =>
-          element instanceof HTMLElement && 'handle' in element.dataset,
+      .find((element): element is HTMLElement =>
+        element.hasAttribute('data-handle'),
       ) ?? null
   );
 }

@@ -9,6 +9,7 @@ import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/text-field.ts';
 import { nextFrame } from '../browser.ts';
+import { findRole } from '../search/search.a11y.ts';
 import {
   CONTENT,
   createWrapper,
@@ -297,6 +298,125 @@ describe('the description of an anchor that a wrapper passes on', () => {
       attribute: 'page',
       mark: false,
     });
+  });
+});
+
+/** The wrapper's own anchor, and the slot that passes the text on. */
+const OWN_ANCHOR = '<button id="anchor" aria-label="Help">?</button>';
+const OWN_FIELD =
+  '<mx-text-field id="anchor" aria-label="Name"></mx-text-field>';
+const PLAIN_SLOT = '<slot id="text" slot="supporting-text"></slot>';
+
+/** The description of the anchor in Chromium's tree. */
+async function readDescription(wrapper: HTMLElement): Promise<string> {
+  wrapper.id = 'wrapper';
+  const tree = await commands.readAccessibilityTree('#wrapper');
+
+  return (findRole(tree, 'button') ?? findRole(tree, 'textbox'))!.description;
+}
+
+describe.each([
+  ['mx-tooltip around a button', renderPlain, OWN_ANCHOR],
+  ['mx-rich-tooltip around a button', renderRich, OWN_ANCHOR],
+  ['mx-tooltip around mx-text-field', renderPlain, OWN_FIELD],
+] as const)(
+  'the description by a text in no element that a wrapper passes to %s',
+  (_, render, anchor) => {
+    const TEXTS = [
+      ['a plain text', 'Explains the field', 'Explains the field', PLAIN_SLOT],
+      [
+        'a text with an element inside it',
+        'Explains <b>this</b> field',
+        'Explains this field',
+        PLAIN_SLOT,
+      ],
+      [
+        'the fallback text of the slot',
+        '',
+        'Fallback',
+        '<slot id="text" name="none" slot="supporting-text">Fallback</slot>',
+      ],
+    ] as const;
+
+    it.each(TEXTS)(
+      'should be the slot alone for %s',
+      async (__, light, ___, slot) => {
+        const { find } = createWrapper(render(anchor + slot), light);
+        await nextFrame();
+        const element = find('#anchor');
+        const control = element.shadowRoot?.querySelector('.input') ?? element;
+
+        expect(control.ariaDescribedByElements).toEqual([find('#text')]);
+      },
+    );
+
+    // The command reads Chromium's own tree.
+    it.runIf(server.browser === 'chromium').each(TEXTS)(
+      'should be the whole text for %s',
+      async (__, light, text, slot) => {
+        const { wrapper } = createWrapper(render(anchor + slot), light);
+        await nextFrame();
+
+        expect(await readDescription(wrapper)).toBe(text);
+      },
+    );
+  },
+);
+
+describe('the description by a text in no element', () => {
+  it('should be the slot of the outer wrapper, which has the anchor', async () => {
+    const inner = createWrapper(
+      renderPlain(
+        '<slot></slot><slot name="text" slot="supporting-text"></slot>',
+      ),
+      `${OWN_ANCHOR}<slot id="text" slot="text"></slot>`,
+    );
+    const { root } = createWrapper('', 'Explains the field');
+    root.append(inner.wrapper);
+    await nextFrame();
+
+    expect(root.querySelector('#anchor')!.ariaDescribedByElements).toEqual([
+      root.querySelector('#text'),
+    ]);
+  });
+
+  it('should leave the anchor as it is when the page passes both on', async () => {
+    const { find } = createWrapper(
+      renderPlain(`<slot name="anchor"></slot>${PLAIN_SLOT}`),
+      'Explains <b>this</b> field<button id="anchor" slot="anchor">Save</button>',
+    );
+    await nextFrame();
+
+    expect(descriptionOf(find('#anchor'))).toEqual(UNDESCRIBED);
+  });
+
+  it('should be the element alone when only white space is around it', async () => {
+    const { find } = createWrapper(
+      renderPlain(OWN_ANCHOR + PLAIN_SLOT),
+      '\n  <span>Explains</span>\n',
+    );
+    await nextFrame();
+
+    expect(find('#anchor').ariaDescribedByElements).toEqual([find('span')]);
+  });
+
+  it('should be the slot while the text has no character yet', async () => {
+    const { find } = createWrapper(renderPlain(OWN_ANCHOR + PLAIN_SLOT), ' ');
+    await nextFrame();
+
+    expect(find('#anchor').ariaDescribedByElements).toEqual([find('#text')]);
+  });
+
+  it('should be the element that replaces the text', async () => {
+    const { wrapper, find } = createWrapper(
+      renderPlain(OWN_ANCHOR + PLAIN_SLOT),
+      'Explains',
+    );
+    await nextFrame();
+    wrapper.innerHTML = '<span>Explains</span>';
+    await nextFrame();
+
+    expect(find('#anchor').ariaDescribedByElements).toEqual([find('span')]);
   });
 });
 

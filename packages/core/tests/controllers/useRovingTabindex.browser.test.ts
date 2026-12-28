@@ -2448,6 +2448,22 @@ describe('useRovingTabindex', () => {
       });
 
       it.each(['open', 'closed'] as const)(
+        'should be out of the tab stop while the slot is hidden, with the shadow root %s',
+        async (mode) => {
+          const { containers, items } = await mountForwarded(mode);
+          const slot = containers[0]!.firstElementChild as HTMLSlotElement;
+
+          slot.hidden = true;
+          await nextFrame();
+          expectTabStop(items, items[2]);
+
+          slot.hidden = false;
+          await nextFrame();
+          expectTabStop(items, items[0]);
+        },
+      );
+
+      it.each(['open', 'closed'] as const)(
         'should have a tab stop when the page shows the %s element after it was built hidden',
         async (mode) => {
           document.body.hidden = true;
@@ -2480,6 +2496,116 @@ describe('useRovingTabindex', () => {
         expectTabStop(items, items[0]);
       },
     );
+
+    describe.each([false, true])(
+      'that slots of two wrappers pass on straight to the host, with nested: %s',
+      (nested) => {
+        /** The first two of three items come through the slots `first`. */
+        async function mountTwice(mode: ShadowRootMode) {
+          const element = createHost({ roving: { isItem: isButton, nested } });
+          const items = createButtons(3);
+          const page = document.createElement('div');
+          const inner = document.createElement('div');
+          const slots = [0, 1, 2, 3].map(() => document.createElement('slot'));
+          const [outerFirst, outerRest, innerFirst, innerRest] = slots;
+
+          items[0]!.slot = 'first';
+          items[1]!.slot = 'first';
+          outerFirst!.name = 'first';
+          outerFirst!.slot = 'first';
+          innerFirst!.name = 'first';
+          element.append(innerFirst!, innerRest!);
+          inner.append(outerFirst!, outerRest!);
+          page.append(...items);
+          document.body.append(page);
+          page.attachShadow({ mode }).append(inner);
+          inner.attachShadow({ mode }).append(element);
+          await nextFrame();
+
+          return { items, outer: outerFirst!, inner: innerFirst! };
+        }
+
+        it.each([
+          ['outer', 'open'],
+          ['outer', 'closed'],
+          ['inner', 'open'],
+          ['inner', 'closed'],
+        ] as const)(
+          'should be out of the tab stop while the %s slot is hidden, with the shadow roots %s',
+          async (which, mode) => {
+            const { items, ...slots } = await mountTwice(mode);
+
+            slots[which].hidden = true;
+            await nextFrame();
+            expectTabStop(items, items[2]);
+
+            slots[which].hidden = false;
+            await nextFrame();
+            expectTabStop(items, items[0]);
+          },
+        );
+      },
+    );
+
+    it.each(['open', 'closed'] as const)(
+      'should be out of the tab stop while a slot inside an element that a further wrapper passes on is hidden, with the shadow roots %s',
+      async (mode) => {
+        const element = createHost({
+          roving: { isItem: isButton, nested: true },
+        });
+        const items = createButtons(2);
+        const page = document.createElement('div');
+        const inner = document.createElement('div');
+        const container = document.createElement('div');
+        const slot = document.createElement('slot');
+
+        slot.name = 'first';
+        items[0]!.slot = 'first';
+        container.append(slot);
+        inner.append(container, document.createElement('slot'));
+        element.append(document.createElement('slot'));
+        page.append(...items);
+        document.body.append(page);
+        page.attachShadow({ mode }).append(inner);
+        inner.attachShadow({ mode }).append(element);
+        await nextFrame();
+        slot.hidden = true;
+        await nextFrame();
+
+        expectTabStop(items, items[1]);
+      },
+    );
+
+    it.each([false, true])(
+      'should be the fallback content that a forwarded slot shows, with nested: %s',
+      async (nested) => {
+        const element = createHost({ roving: { isItem: isButton, nested } });
+        const items = createButtons(2);
+        const page = document.createElement('div');
+        const slot = document.createElement('slot');
+
+        slot.append(...items);
+        element.append(slot);
+        document.body.append(page);
+        page.attachShadow({ mode: 'open' }).append(element);
+        await nextFrame();
+
+        expectTabStop(items, items[0]);
+      },
+    );
+
+    it('should not be the content of a slot outside any shadow tree without nested', async () => {
+      const element = createHost({ roving: { isItem: isButton } });
+      const [inside, item] = createButtons(2);
+      const slot = document.createElement('slot');
+
+      slot.append(inside!);
+      element.append(slot, item!);
+      document.body.append(element);
+      await nextFrame();
+
+      expect([inside!, item!].map((button) => button.tabIndex)).toEqual([0, 0]);
+    });
 
     it('should leave a slot outside any shadow tree an element like any other', async () => {
       const { containers, items } = await mountNested();

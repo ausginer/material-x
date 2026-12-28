@@ -35,6 +35,7 @@ import '../src/tabs/tabs.ts';
 import '../src/toolbar/docked-toolbar.ts';
 import '../src/toolbar/floating-toolbar.ts';
 import { nextFrame } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
 import {
   CONTENT,
   createWrapper,
@@ -527,6 +528,170 @@ describe('children that come through two wrappers, the outer one closed', () => 
   });
 });
 
+describe('children that are defined after a wrapper with a closed shadow root passes them on', () => {
+  it('should have one tab stop in mx-docked-toolbar', async () => {
+    const mounted = createWrapper(
+      '<mx-docked-toolbar><slot></slot></mx-docked-toolbar>',
+      '<mx-link-button href="#a">A</mx-link-button><mx-link-button href="#b">B</mx-link-button>',
+      'closed',
+    );
+    await nextFrame();
+    const isDefinedLater = !customElements.get('mx-link-button');
+    await import('../src/button/link-button.ts');
+    await nextFrame();
+
+    expect([isDefinedLater, tabIndexes(mounted, 'mx-link-button')]).toEqual([
+      true,
+      [null, '-1'],
+    ]);
+  });
+});
+
+describe.each(['open', 'closed'] as const)(
+  'a slot that hides what a wrapper with a shadow root %s passes on',
+  (mode) => {
+    const BUTTONS =
+      '<mx-button slot="extra">X</mx-button><mx-button>A</mx-button><mx-button>B</mx-button>';
+
+    /**
+     * A toolbar after a focused button of the page. Its first button comes
+     * through the slot `extra`.
+     */
+    async function mountToolbar(attribute = ''): Promise<HTMLElement> {
+      const before = document.createElement('button');
+      document.body.replaceChildren(before);
+      const { find } = createWrapper(
+        `<mx-docked-toolbar><slot name="extra" ${attribute}></slot><slot></slot></mx-docked-toolbar>`,
+        BUTTONS,
+        mode,
+      );
+      await nextFrame();
+      before.focus();
+
+      return find('slot[name=extra]');
+    }
+
+    it.each(['hidden', 'style="display: none"'])(
+      'should leave Tab the first visible button of mx-docked-toolbar with %s from the start',
+      async (attribute) => {
+        await mountToolbar(attribute);
+        await userEvent.keyboard(TAB);
+
+        expect(document.activeElement?.textContent).toBe('A');
+      },
+    );
+
+    it('should leave Tab the first visible button of mx-docked-toolbar once it is hidden', async () => {
+      const slot = await mountToolbar();
+      slot.hidden = true;
+      await nextFrame();
+      await userEvent.keyboard(TAB);
+
+      expect(document.activeElement?.textContent).toBe('A');
+    });
+
+    it('should give Tab the first button of mx-docked-toolbar once it is shown again', async () => {
+      const slot = await mountToolbar();
+      slot.hidden = true;
+      await nextFrame();
+      slot.hidden = false;
+      await nextFrame();
+      await userEvent.keyboard(TAB);
+
+      expect(document.activeElement?.textContent).toBe('X');
+    });
+
+    it.each([
+      [
+        'mx-tabs',
+        'mx-tab',
+        '<mx-tab slot="extra">X</mx-tab><mx-tab>A</mx-tab>',
+      ],
+      [
+        'mx-chip-set',
+        'mx-filter-chip',
+        '<mx-filter-chip slot="extra">X</mx-filter-chip><mx-filter-chip>A</mx-filter-chip>',
+      ],
+      [
+        'mx-connected-button-group',
+        'mx-switch-button',
+        '<mx-switch-button slot="extra">X</mx-switch-button><mx-switch-button>A</mx-switch-button>',
+      ],
+    ])(
+      'should move the tab stop of %s when it is hidden and shown again',
+      async (tag, child, content) => {
+        const mounted = createWrapper(
+          `<${tag} aria-label="Group"><slot name="extra"></slot><slot></slot></${tag}>`,
+          content,
+          mode,
+        );
+        await nextFrame();
+        const stops: unknown[] = [];
+
+        for (const hidden of [true, false]) {
+          mounted.find('slot[name=extra]').hidden = hidden;
+          // oxlint-disable-next-line no-await-in-loop -- each change is read before the next
+          await nextFrame();
+          stops.push(tabIndexes(mounted, child));
+        }
+
+        expect(stops).toEqual([
+          ['-1', null],
+          [null, '-1'],
+        ]);
+      },
+    );
+
+    it('should follow a slot of the outer one of two wrappers', async () => {
+      const inner = createWrapper(
+        '<mx-docked-toolbar><slot name="extra"></slot><slot></slot></mx-docked-toolbar>',
+        '<slot name="extra" slot="extra"></slot><slot></slot>',
+        mode,
+      );
+      const outer = createWrapper('', BUTTONS, mode);
+      const slot = inner.wrapper.querySelector('slot')!;
+      outer.root.append(inner.wrapper);
+      await nextFrame();
+      slot.hidden = true;
+      await nextFrame();
+
+      expect(tabIndexes(outer, 'mx-button')).toEqual(['-1', null, '-1']);
+    });
+
+    it('should follow a slot in the fallback content of another', async () => {
+      const mounted = createWrapper(
+        '<mx-docked-toolbar><slot name="none"><slot name="extra"></slot></slot><slot></slot></mx-docked-toolbar>',
+        BUTTONS,
+        mode,
+      );
+      await nextFrame();
+      mounted.find('slot[name=extra]').hidden = true;
+      await nextFrame();
+
+      expect(tabIndexes(mounted, 'mx-button')).toEqual(['-1', null, '-1']);
+    });
+
+    it('should leave out the results of a hidden mx-list of mx-search-view', async () => {
+      const { find } = createWrapper(
+        '<mx-search-view aria-label="Search"><mx-list hidden><slot name="extra"></slot></mx-list><mx-list><slot></slot></mx-list></mx-search-view>',
+        `<mx-list-button-item slot="extra">X</mx-list-button-item>${RESULTS}`,
+        mode,
+      );
+      find('mx-search-view').showModal();
+      await nextFrame();
+      const texts: unknown[] = [];
+
+      for (const key of ['{ArrowDown}', '{ArrowDown}', '{Home}']) {
+        // oxlint-disable-next-line no-await-in-loop -- each key follows the one before it
+        await userEvent.keyboard(key);
+        texts.push(document.activeElement?.textContent);
+      }
+
+      expect(texts).toEqual(['1', '2', '1']);
+    });
+  },
+);
+
 describe.each(CONTENT)('a part of an item with %s', (_, forwarded) => {
   it('should be the label of mx-option in the field, before and after its text changes', async () => {
     const mounted = await mount(
@@ -578,6 +743,25 @@ describe.each(CONTENT)('a part of an item with %s', (_, forwarded) => {
       ]);
     },
   );
+
+  it('should be the handle that moves mx-list-item as an svg', async () => {
+    const mounted = await mount(
+      (inner) =>
+        `<mx-sortable-list><mx-list-item>A${inner}</mx-list-item><mx-list-item>B</mx-list-item></mx-sortable-list>`,
+      '<svg slot="lead" data-handle></svg>',
+      forwarded,
+      '<slot name="lead" slot="lead"></slot>',
+    );
+    const moves = recordMoves(mounted.find('mx-sortable-list'));
+    const handle = mounted.find('svg');
+    handle.focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect([handle.getAttribute('role'), moves]).toEqual([
+      'button',
+      [['A', 0, 1]],
+    ]);
+  });
 
   it('should give nothing to a data-handle in lead of an interactive item', async () => {
     const mounted = await mount(
@@ -683,6 +867,33 @@ describe.each(CONTENT)('mx-snackbar with %s', (_, forwarded) => {
 
     expect(document.activeElement).toBe(before);
   });
+});
+
+describe('mx-snackbar with an element of the wrapper around the slot', () => {
+  it.each(['open', 'closed'] as const)(
+    'should return focus to the page’s button after it moved between two buttons, with the shadow root %s',
+    async (mode) => {
+      const before = document.createElement('button');
+      document.body.append(before);
+      const { wrapper, find } = createWrapper(
+        '<mx-snackbar>Saved<div slot="action"><slot></slot></div></mx-snackbar>',
+        '<button>Undo</button><button>Close</button>',
+        mode,
+      );
+      await nextFrame();
+      const snackbar = find('mx-snackbar');
+      before.focus();
+      snackbar.show();
+
+      for (const button of wrapper.querySelectorAll('button')) {
+        button.focus();
+      }
+
+      snackbar.close();
+
+      expect(document.activeElement).toBe(before);
+    },
+  );
 });
 
 describe.each(CONTENT)(

@@ -13,6 +13,8 @@ export const CONTENT = [
 export type Mounted = Readonly<{
   /** The page's element, whose light tree the page changes. */
   wrapper: HTMLElement;
+  /** The wrapper's shadow root, which can be closed. */
+  root: ShadowRoot;
   /** The first element that matches, in the wrapper's light or shadow tree. */
   find: (<K extends keyof HTMLElementTagNameMap>(
     tag: K,
@@ -41,6 +43,7 @@ export function createWrapper(
 
   return {
     wrapper,
+    root,
     findAll,
     find: (selector: string) => findAll(selector)[0] as any,
   };

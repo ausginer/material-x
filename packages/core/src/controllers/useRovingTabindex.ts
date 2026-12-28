@@ -67,66 +67,86 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
 }
 
 /**
- * Says that the component's items, its current item, or an item's `hidden` or
- * `disabled` may have changed. The tab stop is chosen again in a microtask,
+ * Says that the component's items, its current item, an item's `hidden` or
+ * `disabled`, or the `hidden` of a `<slot>` that passes items on may have
+ * changed. The tab stop is chosen again in a microtask,
  * once for all the calls of one task.
  */
 export type RovingTabStopUpdate = () => void;
 
 /**
- * `host`, and each element whose shadow tree holds the one before it: the
- * page's own elements that wrap the host, from the innermost out.
+ * The slots that pass elements on to `host` from outside it, each under the
+ * elements that are assigned to it: the slots in the host's light tree, which a
+ * page's own element that wraps the host has there, and the slots of further
+ * wrappers in what those pass on. It reads from the host down, because an
+ * element's `assignedSlot` is `null` in a wrapper with a closed shadow root. A
+ * slot outside any shadow tree has no assigned elements.
  */
-function getWrappers(host: Element): readonly Element[] {
-  const root = host.getRootNode();
+function getForwardedSlots(
+  host: Element,
+): ReadonlyMap<Element, HTMLSlotElement> {
+  const slots = new Map<Element, HTMLSlotElement>();
 
-  return root instanceof ShadowRoot
-    ? [host, ...getWrappers(root.host)]
-    : [host];
+  const readSlot = (slot: HTMLSlotElement) => {
+    for (const element of slot.assignedElements()) {
+      slots.set(element, slot);
+
+      if (element instanceof HTMLSlotElement) {
+        readSlot(element);
+      }
+
+      readDescendants(element);
+    }
+  };
+
+  const readDescendants = (element: Element) => {
+    element.querySelectorAll('slot').forEach(readSlot);
+  };
+
+  readDescendants(host);
+
+  return slots;
 }
 
 /**
- * The slot of a wrapper's shadow tree that passes `element` on to the host, the
- * first of `wrappers`. It is `null` when that shadow root is closed.
+ * Returns the function that says whether an item of `host` can take focus. It
+ * reads the forwarded slots at most once, and only for an item that isn't the
+ * host's descendant, so use it within one operation.
  */
-function getForwardedSlot(
-  element: Element,
-  wrappers: readonly Element[],
-): HTMLSlotElement | null {
-  const slot = element.assignedSlot;
-  const root = slot?.getRootNode();
+function createFocusCheck(
+  host: ControlledElement,
+): (item: HTMLElement) => boolean {
+  let slots: ReadonlyMap<Element, HTMLSlotElement> | undefined;
 
-  return root instanceof ShadowRoot && wrappers.indexOf(root.host) > 0
-    ? slot
-    : null;
-}
-
-function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
-  if (item.hasAttribute('disabled')) {
-    return false;
-  }
-
-  const wrappers = getWrappers(host);
-
-  // The item and the elements between it and the host. A nested item's
-  // computed `display` isn't `none` when only an ancestor's is. An item that a
-  // wrapper passes on isn't a descendant of the host, and the wrapper itself is
-  // around the host, so it doesn't count.
-  for (
-    let element: HTMLElement | null = item;
-    element && !wrappers.includes(element);
-    element = getForwardedSlot(element, wrappers) ?? element.parentElement
-  ) {
-    // `hidden` is read first because it is never stale: an engine can keep the
-    // former computed `display` in a subtree that isn't rendered. The computed
-    // `display` is empty while the host is out of the document, and the item
-    // counts then.
-    if (element.hidden || getComputedStyle(element).display === 'none') {
+  return (item) => {
+    if (item.hasAttribute('disabled')) {
       return false;
     }
-  }
 
-  return true;
+    if (!host.contains(item)) {
+      slots ??= getForwardedSlots(host);
+    }
+
+    // The item and the elements between it and the host. A nested item's
+    // computed `display` isn't `none` when only an ancestor's is. An item that
+    // a wrapper passes on isn't a descendant of the host, and the way goes
+    // through the slot that passes it on.
+    for (
+      let element: HTMLElement | null = item;
+      element && element !== host;
+      element = slots?.get(element) ?? element.parentElement
+    ) {
+      // `hidden` is read first because it is never stale: an engine can keep the
+      // former computed `display` in a subtree that isn't rendered. The computed
+      // `display` is empty while the host is out of the document, and the item
+      // counts then.
+      if (element.hidden || getComputedStyle(element).display === 'none') {
+        return false;
+      }
+    }
+
+    return true;
+  };
 }
 
 // Don't hijack modified key combos; let the browser handle them.
@@ -167,7 +187,7 @@ class RovingItems<T extends HTMLElement> {
    * that adds it.
    */
   refresh(focused: T | undefined): void {
-    if (focused && canTakeFocus(focused, this.#host)) {
+    if (focused && createFocusCheck(this.#host)(focused)) {
       this.#chosen = focused;
     } else if (this.#chosen && !this.#getItems().includes(this.#chosen)) {
       this.#chosen = undefined;
@@ -178,7 +198,7 @@ class RovingItems<T extends HTMLElement> {
    * The items that can take focus.
    */
   get eligible(): readonly T[] {
-    return this.#getItems().filter((item) => canTakeFocus(item, this.#host));
+    return this.#getItems().filter(createFocusCheck(this.#host));
   }
 
   /**
@@ -239,14 +259,15 @@ class RovingItems<T extends HTMLElement> {
     getCurrent?: (items: readonly T[]) => T | null | undefined,
   ): T | undefined {
     const items = this.#getItems();
+    const canTakeFocus = createFocusCheck(this.#host);
 
     // The search stops at the first that can take focus, because each answer
     // reads a computed style.
     return (
       [focused, getCurrent?.(items), this.#chosen].find(
         (item): item is T =>
-          !!item && items.includes(item) && canTakeFocus(item, this.#host),
-      ) ?? items.find((item) => canTakeFocus(item, this.#host))
+          !!item && items.includes(item) && canTakeFocus(item),
+      ) ?? items.find(canTakeFocus)
     );
   }
 
@@ -257,8 +278,9 @@ class RovingItems<T extends HTMLElement> {
    * goes to its neighbor.
    */
   step(from: T, step: -1 | 1, stops: boolean): T | undefined {
+    const canTakeFocus = createFocusCheck(this.#host);
     const places = this.#getItems().filter(
-      (item) => item === from || canTakeFocus(item, this.#host),
+      (item) => item === from || canTakeFocus(item),
     );
     const index = places.indexOf(from) + step;
 
@@ -268,9 +290,7 @@ class RovingItems<T extends HTMLElement> {
 
     const target = places.at(index % places.length);
 
-    return target === from && !canTakeFocus(from, this.#host)
-      ? undefined
-      : target;
+    return target === from && !canTakeFocus(from) ? undefined : target;
   }
 }
 
@@ -280,13 +300,15 @@ class RovingItems<T extends HTMLElement> {
  *
  * The items are the elements that `getItems` returns, in tree order, from the
  * host's slots or its shadow tree. The controller calls it at each choice of the
- * tab stop and at each key, reads no slot and observes nothing. A component
- * whose items are the elements of a slot gets the function from
+ * tab stop and at each key, finds no item in a slot itself and observes nothing.
+ * A component whose items are the elements of a slot gets the function from
  * `trackSlottedItems` in `@ydinjs/core/utils/slottedItems.js`.
  *
  * An item can take focus when it has no `disabled` attribute, and neither it
  * nor an element between it and the host has a `hidden` attribute or a computed
- * `display` of `none`. Exactly one item that can take focus is the tab stop,
+ * `display` of `none`. For an item that a page's own element around the host
+ * passes on, the `<slot>` that does so is such an element, with an open or a
+ * closed shadow root. Exactly one item that can take focus is the tab stop,
  * or none when no item can. By default, the controller gives the tab stop
  * `tabIndex` 0 and every other item -1. An element that stops being an item
  * then gets back the `tabindex` attribute that it had before the controller
@@ -300,8 +322,8 @@ class RovingItems<T extends HTMLElement> {
  * focus was in last, while it is an item; the first item. The tab stop is chosen again when focus enters or
  * leaves an item, when the host connects, and when the component calls the
  * returned function. The component calls it after each change of its items, of
- * its current item, and of an item's `hidden` or `disabled` attribute. The
- * calls of one task make one choice, in a microtask, and a call reads no style.
+ * its current item, of an item's `hidden` or `disabled` attribute, and of
+ * `hidden` on a `<slot>` that passes items on. The calls of one task make one choice, in a microtask, and a call reads no style.
  *
  * `Home` and `End` move focus to the first and the last item that can take
  * focus, and the arrows of `options.getAxis` to the previous and the next one,

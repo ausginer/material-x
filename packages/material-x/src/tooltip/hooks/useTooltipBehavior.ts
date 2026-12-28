@@ -40,6 +40,34 @@ function canDescribe(anchor: Element, element: Element): boolean {
 }
 
 /**
+ * The elements that describe an anchor with the text that `slot` shows: the
+ * elements that reach it. A text that is in no element has only its slot to
+ * name it, so the forwarded slot that such a text is assigned to, or that shows
+ * it as its fallback content, stands for all that it passes on
+ * (`repo:RD-155` property 7). White space beside an element isn't such a text.
+ * Without an element it is, because its characters can come later without a
+ * `slotchange`.
+ */
+function getDescribing(slot: HTMLSlotElement): readonly Element[] {
+  const assigned = slot.assignedNodes();
+  const nodes = assigned.length ? assigned : [...slot.childNodes];
+  const texts = nodes.filter((node) => node instanceof Text);
+  const elements = nodes
+    .filter((node) => node instanceof Element)
+    .flatMap((element) =>
+      element instanceof HTMLSlotElement &&
+      element.getRootNode() instanceof ShadowRoot
+        ? getDescribing(element)
+        : [element],
+    );
+
+  return texts.length &&
+    (!elements.length || texts.some(({ data }) => data.trim()))
+    ? [slot]
+    : elements;
+}
+
+/**
  * Attaches a tooltip's behaviour to the elements of its shadow tree that the
  * component finds and passes: the default slot, whose first element is the
  * anchor, the popover, the slots whose elements describe the anchor, in
@@ -69,9 +97,10 @@ function canDescribe(anchor: Element, element: Element): boolean {
  * A press outside has already moved focus when the platform closes the
  * tooltip.
  *
- * The anchor's `ariaDescribedByElements` is the text slots' elements that are in
- * the anchor's tree or in a tree around it, because the anchor can refer to no
- * other (`repo:RD-155` property 7). The tooltip sets none without such an
+ * The anchor's `ariaDescribedByElements` is the text slots' elements, or the
+ * forwarded slot of a text that is in no element, that are in the anchor's tree
+ * or in a tree around it, because the anchor can refer to no other
+ * (`repo:RD-155` property 7). The tooltip sets none without such an
  * element, or when the anchor has a description of the page's: an
  * `aria-describedby` attribute, which setting `ariaDescribedByElements` also
  * writes, that the tooltip didn't set. The list that the tooltip set is its own until the page writes an
@@ -103,7 +132,7 @@ export function useTooltipBehavior(
   isPersistent: () => boolean = () => false,
 ): TooltipControl {
   let anchor: HTMLElement | undefined;
-  // The elements of the text slots, in order.
+  // The elements that describe the anchor with the text slots' text, in order.
   let text: readonly Element[] = [];
   // The anchor, unless it takes the text as a value: the element on which the
   // tooltip writes its list.
@@ -277,9 +306,7 @@ export function useTooltipBehavior(
   });
 
   const readText = () => {
-    text = textSlots.flatMap((slot) =>
-      slot.assignedElements({ flatten: true }),
-    );
+    text = textSlots.flatMap(getDescribing);
   };
 
   // The insertion of a tooltip that was built earlier with a forwarded slot can
