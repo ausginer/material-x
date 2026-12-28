@@ -67,19 +67,6 @@ wide.addEventListener('change', () => {
     openSheet();
   }
 });`;
-export const dateSnippet = `const date = sheet.querySelector('input[type="date"]');
-
-function changeSheet() {
-  // The change waits while the date field has focus.
-  if (sheet.open && document.activeElement !== date) {
-    openSheet();
-  }
-}
-
-wide.addEventListener('change', changeSheet);
-date.addEventListener('blur', () => {
-  setTimeout(changeSheet);
-});`;
 export const gridSnippet = `.page {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
@@ -311,14 +298,11 @@ With `divider`, the sheet draws a line above its actions, when it has any, and a
 
 A person who types in a text field goes on typing after a change of variant: the field keeps focus, its text, the caret and the selection. That holds for `mx-text-field`, `mx-multiline-text-field`, a `<textarea>` and an `<input>` that takes text, also inside an element of the page with an open shadow tree.
 
-Any other focus in the sheet stays in the sheet. The sheet focuses the same element again, and when that element takes no focus, it moves focus as an opening does. What an element does when it gets focus again is its own, so try the change with what your sheet has. For example:
+Any other focus in the sheet stays in the sheet. The sheet focuses the same element again. When that element takes no focus, the sheet itself gets it, and none of its controls, so the next key presses nothing. What an element does when it gets focus again is its own, so try the change with what your sheet has. For example:
 
-- **A native date or time field** starts again at its first part. The day that a person was about to type then goes into the month. If your sheet has such a field, wait with the change until the field has lost focus, and make it in a task after its `blur` event:
-
-<Source code={dateSnippet} language="js" />
-
+- **A native date or time field** starts again at its first part. The day that a person was about to type then goes into the month. If your sheet has such a field, leave the change out while the field has focus. The sheet then keeps its variant until the page next calls `show()` or `showModal()`, such as at the next opening. Don't make the change when the field loses focus: a press on the page takes the focus too, and its release would then be a click on the scrim and close the sheet.
 - **An editor in an `<iframe>`:** focus stays in the frame, but the browser can take it from the editor. Call the editor's own `focus()` right after `show()` or `showModal()`.
-- **An open menu** closes, and focus goes to the sheet's first control.
+- **An open menu** closes, and the sheet itself gets the focus.
 
 ### A move or a removal
 

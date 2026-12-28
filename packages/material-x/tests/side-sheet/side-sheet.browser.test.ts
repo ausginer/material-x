@@ -394,17 +394,17 @@ describe('mx-side-sheet change of variant (S8)', () => {
     });
   });
 
-  it('should move focus from the page into the modal sheet, and return it there at a close', async () => {
+  it('should move focus from the page to the modal sheet itself and to no control, and return it there at a close', async () => {
     const other = createButton('Other');
-    const sheet = await createSheet({ close: false });
+    const sheet = await createSheet();
     sheet.body.append(other);
     await open(sheet, false);
     other.focus();
     start(sheet, true);
-    const focused = document.activeElement;
+    const focused = deepActiveElement();
     sheet.host.close();
 
-    expect([focused, document.activeElement]).toEqual([sheet.first, other]);
+    expect([focused, document.activeElement]).toEqual([sheet.dialog, other]);
   });
 
   // The native close returns focus to the opener, and the sheet takes it away
@@ -457,6 +457,19 @@ describe('mx-side-sheet focus (S9)', () => {
       expect(document.activeElement).toBe(
         sheet.host.querySelector('[slot=back]'),
       );
+    });
+
+    it('should focus the first element that a page’s own element passes on to it', async () => {
+      const wrapper = document.createElement('div');
+      const sheet = await createSheet({ headline: false, close: false });
+      sheet.row.append(wrapper);
+      const slot = document.createElement('slot');
+      wrapper.append(...sheet.host.childNodes);
+      sheet.host.append(slot);
+      wrapper.attachShadow({ mode: 'closed' }).append(sheet.host);
+      await open(sheet, modal);
+
+      expect(document.activeElement).toBe(sheet.first);
     });
 
     it('should focus the dialog when nothing slotted takes focus', async () => {

@@ -10,17 +10,17 @@ import { use, type ControlledElement } from '@ydinjs/core/element.js';
  * On an open dialog, only the other variant of an in-page dialog may be asked
  * for. The dialog then changes its variant with no motion and no `close`, and
  * is above everything that is open when it becomes modal. Focus in the dialog
- * goes back to the element that had it.
+ * goes back to the element that had it. The dialog itself gets the focus when
+ * that element takes none again, or is outside a dialog that becomes modal: a
+ * control could be pressed by the next key, which was meant for something else.
  *
- * Returns whether the caller has to move focus into the dialog: after an
- * opening that isn't `initial`, and after a change when the element that had
- * focus takes none again, or is outside a dialog that becomes modal.
+ * Moving focus into the dialog after an opening is the caller's.
  *
  * Throws an `InvalidStateError` while another popover opens or closes, and
  * leaves the dialog and a running closing as they were. An opening that doesn't
  * show the layer never throws.
  */
-export type OpenDialogLayer = (modal: boolean, initial?: boolean) => boolean;
+export type OpenDialogLayer = (modal: boolean, initial?: boolean) => void;
 
 /**
  * The element that has focus, inside the open shadow trees of the element that
@@ -285,16 +285,14 @@ export function useDialogLayer(
           dialog.blur();
         }
       }
+
+      if (hadFocus ? !isKept() : modal) {
+        dialog.focus({ preventScroll: true });
+      }
     }
 
     if (initial || isChange) {
       finish();
     }
-
-    if (hadFocus) {
-      return !isKept();
-    }
-
-    return isChange ? modal : !initial;
   };
 }

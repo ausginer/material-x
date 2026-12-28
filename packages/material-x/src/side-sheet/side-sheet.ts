@@ -233,17 +233,19 @@ export default class SideSheet extends SideSheetConstructor {
       return;
     }
 
-    const movesFocus = this.#openLayer(modal, initial);
+    this.#openLayer(modal, initial);
     // A click outside closes only the modal sheet.
     this.#dialog.setAttribute('closedby', modal ? 'any' : 'none');
 
-    if (!wasOpen) {
-      // Engines differ on the value that a reopened dialog keeps after a close
-      // request, so each opening starts from none.
-      this.#dialog.returnValue = '';
+    if (wasOpen) {
+      return;
     }
 
-    if (movesFocus) {
+    // Engines differ on the value that a reopened dialog keeps after a close
+    // request, so each opening starts from none.
+    this.#dialog.returnValue = '';
+
+    if (!initial) {
       focusDialog(this.#dialog, this.#slots);
     }
   }

@@ -106,6 +106,26 @@ async function openWithFrame(
   return [sheet, frame, field];
 }
 
+/** The sheet's close button, which closes it as a page's does. */
+function connectClose({ host }: Sheet): HTMLElement {
+  const close = host.querySelector<HTMLElement>('[slot=close]')!;
+  close.addEventListener('click', () => {
+    host.requestClose();
+  });
+
+  return close;
+}
+
+/** What has focus, whether a Space leaves the sheet open, and Tab's next stop. */
+async function pressAfterChange({ host }: Sheet): Promise<readonly unknown[]> {
+  const focused = deepActiveElement();
+  await userEvent.keyboard(' ');
+  const isOpen = host.open;
+  await userEvent.keyboard(TAB);
+
+  return [focused, isOpen, document.activeElement];
+}
+
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
 });
@@ -248,22 +268,24 @@ describe.each(VARIANTS)(
       expect(focused).toEqual([sheet.first]);
     });
 
-    it('should move focus to the first control when a closed shadow tree takes none', async () => {
+    it('should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none', async () => {
       const element = document.createElement('test-closed-fields') as Fields;
-      const sheet = await createSheet({ close: false, content: [element] });
-      sheet.host.append(createButton('Second'));
+      const sheet = await createSheet({ content: [element] });
+      const close = connectClose(sheet);
       await open(sheet, !modal);
       element.fields[0]!.focus();
       const before = document.activeElement;
       start(sheet, modal);
 
-      expect([before, document.activeElement]).toEqual([
+      expect([before, ...(await pressAfterChange(sheet))]).toEqual([
         element,
-        sheet.host.lastElementChild,
+        sheet.dialog,
+        true,
+        close,
       ]);
     });
 
-    it('should move focus to the first control from the item of an auto popover, which closes', async () => {
+    it('should move focus to the sheet itself, where a Space presses nothing, from the item of an auto popover, which closes', async () => {
       const popover = document.createElement('div');
       popover.popover = 'auto';
       const item = createButton('Item');
@@ -271,18 +293,21 @@ describe.each(VARIANTS)(
       const trigger = createButton('Menu');
       trigger.popoverTargetElement = popover;
       const sheet = await createSheet({ content: [trigger, popover] });
+      const close = connectClose(sheet);
       await open(sheet, !modal);
       await clickCentre(trigger);
       item.focus();
       const before = [document.activeElement, popover.matches(':popover-open')];
       start(sheet, modal);
 
-      expect([
-        before,
-        [document.activeElement, popover.matches(':popover-open')],
-      ]).toEqual([
+      const isShown = popover.matches(':popover-open');
+
+      expect([before, isShown, ...(await pressAfterChange(sheet))]).toEqual([
         [item, true],
-        [sheet.host.querySelector('[slot=close]'), false],
+        false,
+        sheet.dialog,
+        true,
+        close,
       ]);
     });
   },
