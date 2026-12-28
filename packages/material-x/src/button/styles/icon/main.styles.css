@@ -21,6 +21,16 @@
   );
 }
 
+/*
+ * A disabled standard or outlined icon button draws no container. The rule for
+ * every disabled button gives it one, and so does the outlined sheet, which is
+ * `mx-button`'s. A checked outlined button has a rule of its own, which is more
+ * specific and draws the container.
+ */
+:host(:is(:state(standard), :state(outlined)):state(disabled)) {
+  --_container-opacity: 0;
+}
+
 /* The private properties that this sheet reads and that the host doesn't
  * always declare, unset so that no ancestor's value reaches them. Every other
  * declaration of the element stands above the layer (#217). */
