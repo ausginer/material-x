@@ -289,6 +289,47 @@ describe.each(GROUP_SIZE_CASES)(
   },
 );
 
+/** The middle button of a connected group with this public inner corner. */
+async function createInnerMember(corner: string): Promise<HTMLElement> {
+  const group = document.createElement('mx-connected-button-group');
+  group.style.setProperty('--md-button-group-inner-corner-size', corner);
+  const members = ['one', 'two', 'three'].map((label) => {
+    const member = document.createElement('mx-button');
+    member.textContent = label;
+
+    return member;
+  });
+  group.append(...members);
+  document.body.append(group);
+  await nextFrame();
+
+  return members[1]!;
+}
+
+describe('repo:RD-268: a long --md-button-group-inner-corner-size', () => {
+  it.each(['9999px', 'calc(infinity * 1px)'])(
+    'should draw full inner corners for %s',
+    async (value) => {
+      const member = await createInnerMember(value);
+
+      expect(Math.min(...(await readCorners(member)))).toBeGreaterThan(
+        member.shadowRoot!.querySelector<HTMLElement>('.host')!.offsetWidth,
+      );
+    },
+  );
+});
+
+describe('repo:RD-268: a percentage in --md-button-group-inner-corner-size', () => {
+  it.each(['50%', 'calc(10% + 4px)'])(
+    'should draw inner corners of 0px for %s',
+    async (value) => {
+      expect(await readCorners(await createInnerMember(value))).toEqual([
+        0, 0, 0, 0,
+      ]);
+    },
+  );
+});
+
 describe('mx-connected-button-group corners with hidden members', () => {
   const testCase = GROUP_SIZE_CASES.find(({ name }) => name === 'small')!;
 

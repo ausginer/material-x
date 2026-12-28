@@ -434,13 +434,13 @@ async function checkChangeWhilePressed(
   const value = valueOf(implementationOf(host), '--_press');
   const style = getComputedStyle(implementation);
   const outer = mix(
-    pixels(style.getPropertyValue('--_rest-outer-corner')),
-    pixels(style.getPropertyValue('--_pressed-outer-corner')),
+    Number(style.getPropertyValue('--_rest-outer-corner')),
+    Number(style.getPropertyValue('--_pressed-outer-corner')),
     value,
   );
   const inner = mix(
-    pixels(style.getPropertyValue('--_rest-inner-corner')),
-    pixels(style.getPropertyValue('--_pressed-inner-corner')),
+    Number(style.getPropertyValue('--_rest-inner-corner')),
+    Number(style.getPropertyValue('--_pressed-inner-corner')),
     value,
   );
   const corners = cornersOf(implementation);

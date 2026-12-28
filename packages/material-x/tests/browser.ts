@@ -78,6 +78,27 @@ export function pixels(value: string | number): number {
   return Number.parseFloat(value);
 }
 
+/** A corner's radius: the sum of a length in pixels and a percentage. */
+export type Radius = Readonly<{ length: number; percentage: number }>;
+
+/** Reads a computed radius: `"4px"`, `"50%"` or `"calc(50% - 4px)"`. */
+export function radiusOf(value: string): Radius {
+  const TERM = /([+-] )?(-?[\d.]+(?:e[+-]?\d+)?)(px|%)/gu;
+  const radius = { length: 0, percentage: 0 };
+
+  // Whatever isn't a term, such as a second radius, makes the value unreadable.
+  if (!/^(?:calc\( ?\))?$/u.test(value.replaceAll(TERM, ''))) {
+    throw new Error(`Expected a radius, received ${value}`);
+  }
+
+  for (const [, sign, number, unit] of value.matchAll(TERM)) {
+    radius[unit === '%' ? 'percentage' : 'length'] +=
+      Number(number) * (sign === '- ' ? -1 : 1);
+  }
+
+  return radius;
+}
+
 /**
  * Resolves a CSS value the browser way: applies `value` to `property` on a
  * throwaway element mounted in the live document (so it inherits the same theme

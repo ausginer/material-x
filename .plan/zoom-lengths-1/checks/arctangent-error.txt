@@ -1,0 +1,45 @@
+The implementer's readings, 2026-12-28, by ../probes/arctangent-error.mjs.txt: the largest error of tan(atan2(<length>, 1px)) over each
+range of lengths, alone and rounded to 0.001. The error isn't steady from one length to the next, so a single length can have less.
+
+== chromium 158.0.8127.18
+0 to 50px by 0.005px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 50px by 0.005px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 100px by 0.01px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 100px by 0.01px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 500px by 0.05px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 500px by 0.05px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 1000px by 0.1px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 1000px by 0.1px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 2000px by 0.2px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 2000px by 0.2px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 9999px by 1px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 9999px by 1px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+100000px = 100000 | 1000000px = 1000000 | 5000000px = 5000000 | 6000000px = 6000000 | 7000000px = 7000000 | 8000000px = 8000000 | 10000000px = 10000000
+== firefox 159.0
+0 to 50px by 0.005px, not rounded: largest error 0.00040 at 46.605px, first over 0.0005 at none
+0 to 50px by 0.005px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 100px by 0.01px, not rounded: largest error 0.0017 at 98.18px, first over 0.0005 at 52.54px
+0 to 100px by 0.01px, rounded: largest error 0.0020 at 97.96px, first over 0.0005 at 56.05px
+0 to 500px by 0.05px, not rounded: largest error 0.043 at 494.2px, first over 0.0005 at 56.05px
+0 to 500px by 0.05px, rounded: largest error 0.042 at 488.7px, first over 0.0005 at 56.05px
+0 to 1000px by 0.1px, not rounded: largest error 0.17 at 993.9px, first over 0.0005 at 58px
+0 to 1000px by 0.1px, rounded: largest error 0.17 at 993.9px, first over 0.0005 at 58.1px
+0 to 2000px by 0.2px, not rounded: largest error 0.69 at 1974.2px, first over 0.0005 at 58px
+0 to 2000px by 0.2px, rounded: largest error 0.69 at 1974.2px, first over 0.0005 at 58.2px
+0 to 9999px by 1px, not rounded: largest error 18 at 9973px, first over 0.0005 at 58px
+0 to 9999px by 1px, rounded: largest error 18 at 9973px, first over 0.0005 at 74px
+100000px = 100302 | 1000000px = 971655 | 5000000px = 5135920 | 6000000px = 5135920 | 7000000px = 5135920 | 8000000px = -22877300 | 10000000px = -22877300
+== webkit 27.2
+0 to 50px by 0.005px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 50px by 0.005px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 100px by 0.01px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 100px by 0.01px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 500px by 0.05px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 500px by 0.05px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 1000px by 0.1px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 1000px by 0.1px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 2000px by 0.2px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 2000px by 0.2px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 9999px by 1px, not rounded: largest error 0.0 at 0px, first over 0.0005 at none
+0 to 9999px by 1px, rounded: largest error 0.0 at 0px, first over 0.0005 at none
+100000px = 100000 | 1000000px = 1000000 | 5000000px = 5000000.001 | 6000000px = 5999999.997 | 7000000px = 7000000.001 | 8000000px = 8000000.002 | 10000000px = 10000000.032

@@ -1,0 +1,20 @@
+// The architect's probe for repo:RD-268: a public length of the buttons, by value and by zoom.
+import { commands, server } from 'vitest/browser';
+import { it } from 'vitest';
+import { drawingOf, mountZoomed } from './zoom.fixtures.ts';
+import { nextFrame } from './browser.ts';
+const V=import.meta.env['VITE_ZZ']; const out:Record<string,unknown>={};
+const vals=['','10px','1em','10%','50%','0','0px','calc(10% + 4px)','calc(4px + 1em)'];
+const host=(f:HTMLElement,s:string)=>{const c=getComputedStyle(f.querySelector(s)!.shadowRoot!.querySelector('.host')!); return [c.paddingLeft,c.paddingRight,c.borderTopLeftRadius,c.borderTopRightRadius].join(' ');};
+it('b',{timeout:300000},async()=>{
+ for(const z of [1,1.5]) for(const v of vals) for(const [n,p,h,s] of [
+  ['leading','--md-button-leading-space','<mx-button style="STYLE">Label</mx-button>','mx-button'],
+  ['trailing','--md-button-trailing-space','<mx-button style="STYLE">Label</mx-button>','mx-button'],
+  ['icon leading','--md-button-leading-space','<mx-icon-button aria-label="a" style="STYLE"><mx-icon>add</mx-icon></mx-icon-button>','mx-icon-button'],
+  ['inner','--md-button-group-inner-corner-size','<mx-connected-button-group style="STYLE"><mx-switch-button id="p" value="a">One</mx-switch-button><mx-switch-button value="b">Two</mx-switch-button></mx-connected-button-group>','#p']] as const){
+   const f=await mountZoomed(h.replace('STYLE',v?p+':'+v:''),z); out[[z,n,v||'unset'].join(' | ')]=host(f,s); f.remove(); }
+ // motion of a leading space: 10px to 40px at 50 ms, then back
+ const f=await mountZoomed('<mx-button size="medium" style="--md-button-leading-space:10px">Label</mx-button>',1); const e=f.querySelector<HTMLElement>('mx-button')!; const b=e.shadowRoot!.querySelector('.host')!; const r:string[]=[];
+ for(const v of ['40px','10%','10px']){ getComputedStyle(b).paddingLeft; e.style.setProperty('--md-button-leading-space',v); getComputedStyle(b).paddingLeft; await nextFrame(); for(const a of b.getAnimations()) if(a instanceof CSSTransition){a.pause(); a.currentTime=60;} r.push(v+'='+getComputedStyle(b).paddingLeft);} out['motion']=r.join(' '); f.remove();
+ await commands.writeFile('./zz-out/btn-'+server.browser+'-'+V+'.json',JSON.stringify(out));
+});
