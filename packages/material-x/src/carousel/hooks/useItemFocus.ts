@@ -2,7 +2,7 @@ import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import type { CarouselLike } from '../carousel-like.ts';
-import { carouselItemContext, type CarouselItems } from '../utils.ts';
+import { carouselItemContext, type CarouselItems, getShown } from '../utils.ts';
 import type { CarouselArrangement } from './useArrangement.ts';
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,10 +14,11 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
  * a default `tabindex`: one that the page writes stands, whatever its value.
  *
  * @returns The function that follows a change of the items, of their `hidden`
- * or of their `disabled`.
+ * or `disabled`, or of the `hidden` of a slot that passes them on.
  */
 export function useItemFocus(
   host: CarouselLike & ControlledElement,
+  slot: HTMLSlotElement,
   items: CarouselItems,
   getStop: CarouselArrangement['getStop'],
 ): () => void {
@@ -25,10 +26,10 @@ export function useItemFocus(
   // The scroll position before the key that is being handled, or `null`.
   let keyPosition: number | null = null;
 
-  const getInteractive = () =>
-    items
-      .get()
-      .filter((item) => carouselItemContext.get(item)!.accepts('tabStop'));
+  const isInteractive = (item: ControlledElement) =>
+    carouselItemContext.get(item)!.accepts('tabStop');
+
+  const getInteractive = () => items.get().filter(isInteractive);
 
   // Scrolls from `position` to the nearest stop at which the item is large. The
   // browser's own scroll at a focus, which brings only the box into view, may
@@ -99,8 +100,8 @@ export function useItemFocus(
       // Not `-1`, which takes the slotted items out of the tab order too.
       // Firefox makes a scroll container a tab stop of its own, before its
       // items.
-      tabindex: getInteractive().some(
-        (item) => !item.hidden && !item.hasAttribute('disabled'),
+      tabindex: getShown(items, slot).some(
+        (item) => isInteractive(item) && !item.hasAttribute('disabled'),
       )
         ? null
         : '0',

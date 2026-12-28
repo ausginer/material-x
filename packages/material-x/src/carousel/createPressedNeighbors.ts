@@ -19,7 +19,10 @@ export type PressedNeighbors = Readonly<{
  * Tells the shown items beside a pressed one that it is pressed, so that they
  * give way to it. The item widens itself.
  */
-export function createPressedNeighbors(items: CarouselItems): PressedNeighbors {
+export function createPressedNeighbors(
+  items: CarouselItems,
+  slot: HTMLSlotElement,
+): PressedNeighbors {
   // The items that were shown when the neighbors were told last, and whether
   // each was pressed. An item reports its `hidden` and `disabled` too, and only
   // this tells those from a press.
@@ -29,7 +32,7 @@ export function createPressedNeighbors(items: CarouselItems): PressedNeighbors {
     items.actionsOf(item).isPressed();
 
   const update = () => {
-    const shown = getShown(items);
+    const shown = getShown(items, slot);
     told = new Map(shown.map((item) => [item, isPressed(item)]));
 
     startTogether(() => {

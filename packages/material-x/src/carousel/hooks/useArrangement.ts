@@ -93,10 +93,11 @@ export function useArrangement(
     const layout = host.layout ?? 'multi-browse';
     const from = arrangement;
     const isArranged = layout !== 'uncontained' && layout !== 'full-screen';
-    const shown = getShown(items);
+    const shown = getShown(items, slot);
+    const placed = new Set(isArranged ? shown : []);
 
     for (const item of items.get()) {
-      if (!isArranged || item.hidden) {
+      if (!placed.has(item)) {
         items.giveTo(item, { placement: undefined });
       }
     }

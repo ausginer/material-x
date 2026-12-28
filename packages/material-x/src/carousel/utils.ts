@@ -1,4 +1,5 @@
 import type { ControlledElement } from '@ydinjs/core/element.js';
+import { getForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import type { ChildContext } from '../core/utils/useChildContext.ts';
 import type { Children } from '../core/utils/useChildren.ts';
 
@@ -66,9 +67,21 @@ export const carouselItemContext: ChildContext<
   CarouselItemActions
 > = new WeakMap();
 
-/** The items without `hidden`, which have a place. */
-export function getShown(items: CarouselItems): readonly ControlledElement[] {
-  return items.get().filter((item) => !item.hidden);
+/**
+ * The items that have a place: those without `hidden` that no hidden forwarded
+ * slot passes on to `slot`, the carousel's own.
+ */
+export function getShown(
+  items: CarouselItems,
+  slot: HTMLSlotElement,
+): readonly ControlledElement[] {
+  const hidden = new Set(
+    getForwardedSlots(slot)
+      .filter((forwarded) => forwarded.hidden)
+      .flatMap((forwarded) => forwarded.assignedElements({ flatten: true })),
+  );
+
+  return items.get().filter((item) => !item.hidden && !hidden.has(item));
 }
 
 /**

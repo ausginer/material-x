@@ -7,6 +7,7 @@ import {
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
+import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { CarouselLike, CarouselLikeProps } from './carousel-like.ts';
@@ -97,9 +98,11 @@ export default class Carousel extends CarouselConstructor {
       },
     });
 
-    const neighbors = createPressedNeighbors(items);
+    const neighbors = createPressedNeighbors(items, slot);
     const arrangement = useArrangement(this, slot, items, scrolled);
-    const updateFocus = useItemFocus(this, items, arrangement.getStop);
+    const updateFocus = useItemFocus(this, slot, items, arrangement.getStop);
+
+    followForwardedSlots(slot, updateItems);
 
     // A layout or a greatest width changes neither which items are shown nor
     // which take focus, so the tab stop, whose choice forces style, stays.
