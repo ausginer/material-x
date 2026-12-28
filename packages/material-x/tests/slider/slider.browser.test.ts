@@ -1543,6 +1543,23 @@ describe('mx-slider name', () => {
     expect(inputName(slider)).toBe('L');
   });
 
+  it('should follow slot text that changes in place when it takes focus', async () => {
+    const slider = await createNamedSlider(['label']);
+    const text = document.createTextNode('');
+    addLabelContent(slider).replaceChildren(text);
+    await nextFrame();
+    const names = [inputName(slider).trim()];
+
+    for (const data of ['S', ' ']) {
+      text.data = data;
+      getInput(slider).focus();
+      names.push(inputName(slider).trim());
+      getInput(slider).blur();
+    }
+
+    expect(names).toEqual(['L', 'S', 'L']);
+  });
+
   it.each(['', ' '])(
     'should refer to a label beside the aria-label "%s"',
     async (value) => {
@@ -1794,6 +1811,151 @@ describe.runIf(server.browser === 'chromium')(
       // The reader gives text nodes, the label's among them.
       expect(tree).toContain('"role":"StaticText","name":"S"');
       expect(tree).not.toMatch(/"name":"Shown"/u);
+    });
+  },
+);
+
+describe.runIf(['chromium', 'webkit'].includes(server.browser))(
+  'mx-slider name in the accessibility tree by its label content',
+  () => {
+    /** The name that the browser exposes for the control. */
+    async function readName(): Promise<string> {
+      if (server.browser === 'webkit') {
+        const exposed = await commands.readWebKitAccessibility(
+          'mx-slider',
+          '.input',
+        );
+
+        return exposed!.name;
+      }
+
+      let node = await commands.readAccessibilityTree('#fixture');
+
+      while (node.role !== 'slider') {
+        node = node.children.at(-1)!;
+      }
+
+      return node.name;
+    }
+
+    /** A slider with `content` in its slot, after a `<label>` if `hasLabel`. */
+    async function render(content: Element, hasLabel = true): Promise<Slider> {
+      const fixture = document.createElement('div');
+      fixture.id = 'fixture';
+      document.body.append(fixture);
+
+      if (hasLabel) {
+        const label = document.createElement('label');
+        label.htmlFor = 'slider';
+        label.textContent = 'Page';
+        fixture.append(label);
+      }
+
+      const slider = createSlider({ id: 'slider' }, fixture);
+      content.slot = 'label';
+      slider.append(content);
+      await nextFrame();
+
+      return slider;
+    }
+
+    function createText(text: string): HTMLElement {
+      const content = document.createElement('span');
+      content.append(document.createTextNode(text));
+
+      return content;
+    }
+
+    function createImage(): HTMLElement {
+      const image = document.createElement('img');
+      image.alt = 'Own';
+
+      return image;
+    }
+
+    function createShadowText(): HTMLElement {
+      const content = document.createElement('span');
+      content.attachShadow({ mode: 'open' }).append('Own');
+
+      return content;
+    }
+
+    it.each([
+      ['an empty element', ''],
+      ['an element with a space', ' '],
+    ])('should be the <label> with %s', async (_, text) => {
+      await render(createText(text));
+
+      expect(await readName()).toBe('Page');
+    });
+
+    // WebKit's command reads no slider in a shadow tree.
+    it.runIf(server.browser === 'chromium')(
+      'should be the <label> with a forwarded slot whose fallback is a space',
+      async () => {
+        const forwarded = document.createElement('slot');
+        forwarded.name = 'label';
+        forwarded.textContent = ' ';
+        const slider = await render(forwarded);
+        const fixture = slider.parentElement!;
+        fixture.attachShadow({ mode: 'open' }).append(...fixture.children);
+        await nextFrame();
+
+        expect(await readName()).toBe('Page');
+      },
+    );
+
+    it('should be the aria-label before the <label> with an empty element', async () => {
+      const slider = await render(createText(''));
+      slider.ariaLabel = 'Aria';
+      await nextFrame();
+
+      expect(await readName()).toBe('Aria');
+    });
+
+    describe.each([
+      ['an image with an alt', createImage],
+      ['an element with text in its own shadow tree', createShadowText],
+    ])('with %s', (_, create) => {
+      it('should start with the content before a <label>', async () => {
+        await render(create());
+
+        expect(await readName()).toMatch(/^Own/u);
+      });
+
+      it('should be the content before an aria-label', async () => {
+        const slider = await render(create());
+        slider.ariaLabel = 'Aria';
+        await nextFrame();
+
+        expect(await readName()).toBe('Own');
+      });
+    });
+
+    it('should be text that comes later in place, without a focus', async () => {
+      const content = createText('');
+      await render(content, false);
+
+      (content.firstChild as Text).data = 'Own';
+      await nextFrame();
+
+      expect(await readName()).toBe('Own');
+    });
+
+    it('should follow text that changes in place beside a <label> after each focus', async () => {
+      const content = createText('');
+      const slider = await render(content);
+
+      (content.firstChild as Text).data = 'Own';
+      getInput(slider).focus();
+      await nextFrame();
+      expect(await readName()).toBe('Own');
+
+      getInput(slider).blur();
+      (content.firstChild as Text).data = '';
+      getInput(slider).focus();
+      await nextFrame();
+      expect(await readName()).toBe('Page');
     });
   },
 );

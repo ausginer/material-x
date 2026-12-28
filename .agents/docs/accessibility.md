@@ -363,7 +363,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 ### Fulfilled requirements
 
 - `mx-slider` renders a native `<input type="range">`, which is the focus target, the pointer target and the accessible node, so the slider role, the value, the bounds and the keyboard are the browser's (`src/slider/slider.tpl.html`, `src/slider/slider.ts`, [`repo:RD-55`](../../.plan/decisions/RD-55.md)). The slider is one tab stop.
-- The name comes from the first of these that is present: the host's `aria-labelledby`, the `label` slot, the host's `aria-label`, a `<label>`. An empty `aria-label` isn't a source. The host's `aria-describedby` describes the input (`src/slider/slider.ts`, `src/core/utils/useARIAReferences.ts`).
+- The name comes from the first of these that is present: the host's `aria-labelledby`, the `label` slot, the host's `aria-label`, a `<label>`. An empty `aria-label` isn't a source, and neither is a `label` slot with nothing to read, such as white space or an empty element. The host's `aria-describedby` describes the input (`src/slider/slider.ts`, `src/core/utils/useARIAReferences.ts`).
 - The host's other `aria-*` attributes are mirrored to the input by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`: the native range reports its own value and bounds.
 - `valuetext` is the input's `aria-valuetext`, so a value with a unit is announced as the page writes it. A host's `aria-valuetext` comes first. The value indicator shows the same text and is `aria-hidden`, so the value isn't announced twice.
 - `error` gives the input its own `aria-invalid="true"`, and a host's `aria-invalid` comes first (`packages/core/src/traits/validatable.ts`).
@@ -375,7 +375,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 - **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and a `<label>` don't. `[Docs]`
 - **In WebKit, the horizontal arrow keys don't mirror from right to left:** `ArrowRight` increases the value there. It is the native range's behavior. `[Docs]`
-- A `<label>` or a referenced element that the page adds after the slider names it once the slider takes focus. `[Docs]`
+- A `<label>` or a referenced element that the page adds after the slider names it once the slider takes focus. A change of the `label` slot's text in place between empty and not empty is read then too. `[Docs]`
 - `error` draws nothing. The page shows the error itself. `[Docs]`
 - The slider's accessibility tree wasn't read in Safari, and the slider wasn't read with a screen reader.
 

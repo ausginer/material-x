@@ -120,9 +120,9 @@ Use the live example below to inspect interaction states:
 
 ## Accessibility
 
-- **Name:** Use the `label` slot or a `<label>`. If several sources are present, the order is a host `aria-labelledby`, the slot, a host `aria-label`, a `<label>`.
+- **Name:** Use the `label` slot or a `<label>`. If several sources are present, the order is a host `aria-labelledby`, the slot, a host `aria-label`, a `<label>`. A `label` slot with nothing to read, such as white space or an empty element, counts as empty.
 - **`aria-label` on the host** also names the host's own accessible node, so some assistive technology may meet the name twice. Don't use it with the slot or a `<label>`.
-- **A late `<label>`:** A `<label>` or a referenced element that appears after the slider is read when the slider takes focus.
+- **A late `<label>`:** A `<label>` or a referenced element that appears after the slider is read when the slider takes focus. So is a change of the slot's text in place between empty and not empty.
 - **Keyboard:** The native range's keys. In WebKit the horizontal arrow keys don't mirror from right to left: `ArrowRight` increases the value there.
 - **Value:** `valuetext` is announced in place of the number. A host `aria-valuetext` replaces it for assistive technology only.
 - **Press target:** at the default size and `small`, the slider takes presses 2 px above and below its 44 px track, a target 48 px high and as wide as the track, without changing its layout. A press there sets the value at its position along the track. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end padding edge, it lengthens the scrollable area by up to 2 px: a container whose block-end padding is at least that much doesn't scroll for it.
