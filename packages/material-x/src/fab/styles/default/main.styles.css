@@ -7,8 +7,11 @@
  * every state, and a FAB with no `color` and no `tonal` takes the toolbar's
  * colors (`repo:RD-199` property 3). The toolbar declares them on the host,
  * so a FAB with a color unsets the colors below it.
+ *
+ * A pressed FAB has the level at rest, which every set gives its pressed state
+ * too. A disabled FAB matches `:active` under a press, and doesn't answer it.
  */
-:host(:hover) .host {
+:host(:hover:is(:disabled, :not(:active))) .host {
   --_level: var(
     --md-fab-hover-level,
     var(--_toolbar-fab-elevation, var(--_elevation-hovered))
@@ -105,6 +108,15 @@
   .host:disabled .icon::slotted(*) {
     color: GrayText;
   }
+}
+
+/*
+ * The focus layer: the focused state's opacity, over hover too, with the focus
+ * indicator. Every set gives the focused state the color of its other state
+ * layers. The rule is more specific than the ripple's hover rule.
+ */
+:host .host:focus-visible > .ripple::before {
+  opacity: var(--_focus-layer-opacity);
 }
 
 /*
