@@ -20,6 +20,8 @@ Written 2026-12-28 by the architect, on `material-x/focus-return-1` at `86aeb498
 
 ## What the implementer does
 
+**Replaced 2026-12-28** by the [list](document-focus-answers.md#what-the-implementer-does) that follows the owner's answer to RD-154 Q4. The list below is what held before it.
+
 1. **The place,** by property 10: the chip in the removed one's place gets focus when the page draws all or some of the chips again, by script and from HTML text. The design is the implementer's, and the trial is one form that has the property.
 2. **The end of the search,** by property 10: at the first chip that has focus, also when no `focus` event came. The set learns it from the chip, not from the document.
 3. **The rows** of #1207 r2 on chips drawn again and on a chip that gets focus without an event, with their mutations. The rows that are there stay.
