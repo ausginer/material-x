@@ -1,7 +1,8 @@
 /**
  * The witnesses of rows C1 to C25 and C31 to C39 of the carousel's plan: each
  * mutation of the production source, applied alone, and the rows that then
- * fail. C36's serves C37 too. C38's can pass by chance, so run it up to three
+ * fail. W1 to W4 are the items that a page's own element passes on, and their
+ * reports. C36's serves C37 too. C38's can pass by chance, so run it up to three
  * times.
  *
  * node .plan/carousel-1/probes/witnesses.mjs [<id prefix>,…] [<engine>]
@@ -63,7 +64,7 @@ const MUTATIONS = [
     'C3',
     'the arrangement counts places without items',
     LAYOUT,
-    [['utils.ts', 'items.get().filter((item) => !item.hidden)', 'items.get()']],
+    [['utils.ts', '!item.hidden && !hidden.has(item)', '!hidden.has(item)']],
   ],
   [
     'C4',
@@ -589,6 +590,42 @@ const MUTATIONS = [
         ITEM_CSS,
         '    border-color: GrayText;\n    color: GrayText;\n    opacity: 1;\n  }',
         '    border-color: GrayText;\n    opacity: 1;\n  }\n\n  :host(:state(disabled)) a.host {\n    color: GrayText;\n  }',
+      ],
+    ],
+  ],
+  [
+    'W1',
+    'the items are the elements assigned to the slot itself',
+    'tests/forwarded-children',
+    [
+      [
+        '../core/utils/useChildren.ts',
+        'assignedElements({ flatten: true })',
+        'assignedElements()',
+      ],
+    ],
+  ],
+  [
+    'W2',
+    'a hidden slot of a wrapper is not followed',
+    'tests/forwarded-children',
+    [['carousel.ts', '    followForwardedSlots(slot, updateItems);\n', '']],
+  ],
+  [
+    'W3',
+    'the items of a hidden slot of a wrapper have places',
+    'tests/forwarded-children',
+    [['utils.ts', '!item.hidden && !hidden.has(item)', '!item.hidden']],
+  ],
+  [
+    'W4',
+    'a report of hidden or disabled moves no tab stop',
+    'tests/roving-children',
+    [
+      [
+        'carousel.ts',
+        'if (!neighbors.followPress(item)) {\n          updateItems();\n        }',
+        'neighbors.followPress(item);',
       ],
     ],
   ],
