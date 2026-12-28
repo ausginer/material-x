@@ -195,6 +195,7 @@ Use the live example below to inspect interaction states:
 - A wheel or a finger that starts on the field moves its value and not the page.
 - One notch of a mouse wheel goes 2 or 3 numbers, by the browser. The arrow keys, a press and a typing reach each one.
 - Notches that come after the field has begun to go to its number are each rounded up, so a slow series goes farther than the wheel asks for. Each can fire a `change`.
+- When the wheel turns back while the field goes to its number, the browser can first go on with the rest of that way. The field then rests where the wheel asked.
 - After a fling or small steps of a trackpad, the field can stop and then go up to half a number's height to its number.
 - A press on the typed field selects the whole number. Move the caret with the arrow keys.
 - The digits are 0 to 9 in every language.

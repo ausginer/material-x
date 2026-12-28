@@ -58,7 +58,7 @@ export function createCells(
         drawn[at] = place;
         cell.hidden = text === null;
         cell.dataset['text'] = text ?? '';
-        cell.style.translate = `0 calc(${place} * var(--_row-height))`;
+        cell.style.setProperty('--_place', String(place));
       }
     }
 

@@ -704,6 +704,7 @@ describe('The glide of a notch', () => {
 
     return {
       goings,
+      spy,
       notch: () => {
         scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
       },
@@ -745,6 +746,27 @@ describe('The glide of a notch', () => {
       before: [],
       goings: [43 * ROW],
     });
+  });
+
+  it("should end the field's own way at the place of a notch that leaps during it", async () => {
+    const { goings, spy, notch, scroll } = await createGlide();
+    notch();
+    await scroll(110);
+    await scroll(10);
+    const before = [...goings];
+
+    notch();
+    await scroll(NOTCH);
+    const reached = 40 * ROW + 2 * NOTCH;
+
+    expect(before).toStrictEqual([43 * ROW]);
+    expect(spy).toHaveBeenLastCalledWith({ top: reached, behavior: 'instant' });
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, REST_MS / 2);
+    });
+
+    expect(goings).toStrictEqual([43 * ROW, reached]);
   });
 
   it('should not go on at once after two notches that the browser scrolls without a glide', async () => {

@@ -36,6 +36,8 @@ type Turn = Readonly<{
   asked: number;
   /** The pixels of its last step, negative towards the start of the list. */
   delta: number;
+  /** Whether the browser may still be on the field's own way. */
+  isOnOwnWay: boolean;
 }>;
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
@@ -147,25 +149,30 @@ export function useScrolling(
   };
 
   /**
-   * Puts the row at an index in the middle at once, as far from both ends of the
-   * container as the list allows.
+   * Draws the rows around the one at an index, whose place is as far from both
+   * ends of the container as the list allows. It needs no box, so a field that
+   * is prerendered in a hidden part of a page has its rows too.
    */
-  const place = (at: number) => {
+  const lay = (at: number) => {
     const half = MAX_PLACES / 2;
     places = rows.isLooping ? MAX_PLACES : Math.min(rows.count, MAX_PLACES);
     base = rows.isLooping
       ? at - half
       : clamp(at - half, 0, rows.count - places);
     middle = at - base;
+
+    scroller.style.setProperty('--_places', String(places));
+    scroller.style.setProperty('--_middle', String(middle));
+    redraw(middle);
+  };
+  /** Puts the row at an index in the middle at once. */
+  const place = (at: number) => {
+    lay(at);
     rested = middle;
     destination = null;
     turn = undefined;
     isPlaced = true;
     clearTimeout(rest);
-
-    scroller.style.setProperty('--_places', String(places));
-    scroller.style.setProperty('--_middle', String(middle));
-    redraw(middle);
     scrollTo(middle, 'instant');
     top = scroller.scrollTop;
   };
@@ -193,15 +200,17 @@ export function useScrolling(
   };
   /** Whether the last step asked for a row or more, as a notch does. */
   const isNotch = ({ delta }: Turn) => Math.abs(delta) >= rowHeight();
+  /** Whether the last scroll event is a notch that the browser didn't glide. */
+  const isLeap = (current: Turn) =>
+    isNotch(current) && way >= Math.abs(current.delta) - 1;
   /**
    * Whether the last scroll event is the glide of a notch, less than a row from
-   * the place that the notches asked for. Without a glide, the position leaps
-   * by a whole notch or more. The field's own way, which a notch can interrupt,
-   * ends a row or more before that place.
+   * the place that the notches asked for. The field's own way, which a notch can
+   * interrupt, ends a row or more before that place.
    */
   const isGlideNearEnd = (current: Turn) =>
     isNotch(current) &&
-    way < Math.abs(current.delta) - 1 &&
+    !isLeap(current) &&
     Math.abs(top - current.asked) < rowHeight();
   /** The place that the user's scrolling ends at. */
   const aim = () => {
@@ -336,6 +345,13 @@ export function useScrolling(
       destination = null;
     }
 
+    // Chromium goes on with the field's own way after such a step, and back to
+    // it. A scroll of the field's ends that way. It would also end a glide.
+    if (turn?.isOnOwnWay && isLeap(turn)) {
+      turn = { ...turn, isOnOwnWay: false };
+      scroller.scrollTo({ top, behavior: 'instant' });
+    }
+
     take(indexAt(middle));
 
     // The glide slows down, or has reached its place, also with a large step
@@ -392,6 +408,7 @@ export function useScrolling(
         start,
         asked: clamp(from + deltaY, 0, (places - 1) * height),
         delta: deltaY,
+        isOnOwnWay: destination !== null || turn?.isOnOwnWay === true,
       };
       // The wheel takes over from the field's own way. A scroll to end that way
       // makes Firefox drop the glide.
@@ -447,6 +464,8 @@ export function useScrolling(
 
         if (isPlaced) {
           present();
+        } else {
+          lay(index);
         }
       }
     },

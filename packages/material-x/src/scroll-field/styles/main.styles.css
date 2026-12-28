@@ -89,7 +89,7 @@
     padding-inline: 24px;
   }
 
-  /* The script gives each one its place. */
+  /* The script gives each one its place in `--_place`. */
   div {
     position: absolute;
     inset-block-start: calc(50% - var(--_row-height) / 2);
@@ -99,6 +99,7 @@
     direction: ltr;
     line-height: var(--_row-height);
     transition: font-size var(--_selection-duration) var(--_selection-easing);
+    translate: 0 calc(var(--_place) * var(--_row-height));
     white-space: nowrap;
 
     &::before {

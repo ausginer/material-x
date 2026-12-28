@@ -836,6 +836,24 @@ describe('The hint of the Enter key', () => {
 });
 
 describe('A prerendered field', () => {
+  /** An element that is never defined, with the root that a build serializes. */
+  const prerender = (field: ScrollField): ScrollField => {
+    const before = document.createElement('div');
+    const styles = field
+      .shadowRoot!.adoptedStyleSheets.flatMap((sheet) =>
+        Array.from(sheet.cssRules, ({ cssText }) => cssText),
+      )
+      .join('\n');
+    before.setHTMLUnsafe(
+      `<x-prerendered-field><template shadowrootmode="open"><style>${styles}</style>${field.shadowRoot!.getHTML()}</template></x-prerendered-field>`,
+    );
+    document.body.append(before);
+    onTestFinished(() => before.remove());
+
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return before.firstElementChild as ScrollField;
+  };
+
   it.each<Attributes>([
     { value: '40' },
     { value: '40', loop: '' },
@@ -845,20 +863,7 @@ describe('A prerendered field', () => {
     'should draw its number before its script as after it, with %o',
     async (attributes) => {
       const field = await createField(attributes);
-      // An element that is never defined, with the root that a build serializes.
-      const before = document.createElement('div');
-      const styles = field
-        .shadowRoot!.adoptedStyleSheets.flatMap((sheet) =>
-          Array.from(sheet.cssRules, ({ cssText }) => cssText),
-        )
-        .join('\n');
-      before.setHTMLUnsafe(
-        `<x-prerendered-field><template shadowrootmode="open"><style>${styles}</style>${field.shadowRoot!.getHTML()}</template></x-prerendered-field>`,
-      );
-      document.body.append(before);
-      onTestFinished(() => before.remove());
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const undefinedField = before.firstElementChild as ScrollField;
+      const undefinedField = prerender(field);
 
       expect([
         readShown(undefinedField),
@@ -866,4 +871,18 @@ describe('A prerendered field', () => {
       ]).toStrictEqual([readShown(field), readMiddle(field)]);
     },
   );
+
+  it('should draw its number before its script when it was prerendered without a box', async () => {
+    const hidden = await createField({ value: '40', style: 'display: none' });
+    const undefinedField = prerender(hidden);
+    hidden.style.display = '';
+    await expect
+      .poll(() => readMiddle(hidden))
+      .toStrictEqual({ text: '40', offset: 0, fontSize: 57 });
+
+    expect([
+      readShown(undefinedField),
+      readMiddle(undefinedField),
+    ]).toStrictEqual([readShown(hidden), readMiddle(hidden)]);
+  });
 });
