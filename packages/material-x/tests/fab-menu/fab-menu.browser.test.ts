@@ -823,8 +823,9 @@ describe('mx-fab-menu under a CSS zoom', () => {
       stopAt(parts, 80);
       const width = widthOf(parts.fab);
 
-      expect(width).toBeGreaterThan(60 * ZOOM);
-      expect(width).toBeLessThan(92 * ZOOM);
+      // It has moved about half of the way.
+      expect(width).toBeGreaterThan(66 * ZOOM);
+      expect(width).toBeLessThan(82 * ZOOM);
     },
   );
 });
