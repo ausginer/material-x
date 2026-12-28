@@ -47,7 +47,7 @@ On recheck-1 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude
   | on the text of a link item alone | the button item disabled later | both of the button item |
 
 - **The images,** taken here before and after the repair: `carousel-forced-colors` differs, and the other 12 are the same files. In the new one the label and the edge of the disabled item are `GrayText`, and the focused item and the third are as before. CI records the baseline.
-- **One case stays: a link item in Chromium whose label the page colors itself** is drawn in `CanvasText` when it is disabled. Chromium replaces the page's color with one of its own there, and not with the box's. `mx-link-button` does the same, read beside it, and Firefox draws both in `GrayText`. Only an `!important` color on the page's element could change it, which the owner's answer to `repo:RD-127` Q1 rules out for a selected part. So I left it, and no row reads it.
+- **One case stays: a link item in Chromium whose label the page colors itself** is drawn in `CanvasText` when it is disabled. Chromium replaces the page's color with one of its own there, and not with the box's. `mx-link-button` does the same, and Firefox draws both in `GrayText` ([reading](checks/forced-label.txt), [probe](probes/forced-label.browser.test.ts.txt)). Of three rules for the page's element that I tried, only an `!important` color changes it, which the owner's answer to `repo:RD-127` Q1 rules out for a selected part. So I left it, and no row reads it.
 
 ## Rows and witnesses
 
