@@ -6,9 +6,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, server, userEvent } from 'vitest/browser';
 import { expectedColor, pixels, resolveComputed, srgb } from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { createLongText } from '../scroller.fixtures.ts';
 import {
   boxOf,
-  createLongText,
   createSheet,
   deepActiveElement,
   open,
