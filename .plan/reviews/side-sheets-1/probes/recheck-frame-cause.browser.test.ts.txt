@@ -1,0 +1,39 @@
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { createSheet, open, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+it('standard, then modal, a press before each', async () => {
+  for (const calls of ['the page calls nothing', 'the page calls contentWindow.focus() before the second press']) {
+    const r: unknown[] = [];
+    for (let i = 0; i < 5; i += 1) {
+      const frame = document.createElement('iframe'); frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+      frame.srcdoc = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef">';
+      const loaded = new Promise((x) => { frame.addEventListener('load', x); });
+      const sheet = await createSheet({ content: [frame] }); await loaded;
+      const field = frame.contentDocument!.querySelector('input')!;
+      await open(sheet, true);
+      await clickCentre(frame); await wait(30);
+      start(sheet, false); await nextFrame(); await wait(30);
+      if (calls !== 'the page calls nothing') { frame.contentWindow!.focus(); await wait(30); }
+      await clickCentre(frame); field.setSelectionRange(3, 3); await wait(30);
+      const before = field.matches(':focus');
+      start(sheet, true); await nextFrame(); await wait(30);
+      const kept = field.matches(':focus');
+      await userEvent.keyboard('X'); await wait(30);
+      r.push([before, kept, field.value]);
+      sheet.host.close(); sheet.row.remove(); await nextFrame();
+    }
+    out('modal to standard, press, to modal; ' + calls, r);
+  }
+});
+it.each(VARIANTS)('focus events of other controls at a change to %s', async (variant, modal) => {
+  const field = document.createElement('input'); const sheet = await createSheet({ content: [field] });
+  await open(sheet, !modal); field.focus();
+  const log: string[] = [];
+  sheet.host.addEventListener('focusin', (e) => { log.push((e.target as Element).localName); });
+  start(sheet, modal); await nextFrame();
+  out('focusin in the sheet at a change to ' + variant, log);
+});

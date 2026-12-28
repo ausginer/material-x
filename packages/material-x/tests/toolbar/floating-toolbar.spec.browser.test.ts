@@ -1,6 +1,15 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
-import { expectedColor, nextFrame, paintedColor, pixels } from '../browser.ts';
+import {
+  centreOf,
+  expectedColor,
+  nextFrame,
+  paintedColor,
+  pixels,
+  resolveComputed,
+  settleAnimations,
+} from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
 import { expectedLayers, renderedLayers } from '../support/elevation-layers.ts';
 import { describeButtonColors, describeButtonStates } from './button-colors.ts';
 import { control, iconButton, renderToolbar } from './toolbar.fixtures.ts';
@@ -399,6 +408,61 @@ describe("mx-floating-toolbar FAB's colors and elevation", () => {
     await expect
       .poll(() => [rest, renderedLayers(box)])
       .toEqual([expected, expected]);
+  });
+
+  it("should keep the FAB set's container elevation under a press of the mouse", async () => {
+    const values = await resolve(
+      'toolbar.floating.fab',
+      ['toolbar.fab.elevation'],
+      'fab',
+    );
+    const toolbar = await renderToolbar('mx-floating-toolbar', THREE + FAB);
+    const fab = toolbar.querySelector('mx-fab')!;
+    fab.style.setProperty('--md-fab-unfold-duration', '0s');
+    const box = control(fab);
+    await commands.pointerPress(...centreOf(box));
+
+    try {
+      await expect.poll(() => fab.matches(':active')).toBe(true);
+      await nextFrame();
+
+      expect(renderedLayers(box)).toEqual(
+        expectedLayers(
+          values['toolbar.fab.elevation']!,
+          await fabShadowColor(),
+        ),
+      );
+    } finally {
+      await commands.pointerRelease();
+    }
+  });
+
+  it("should draw the FAB's own focused state layer on keyboard focus", async () => {
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [
+        'md.comp.fab.tertiary.focused.state-layer.color',
+        'md.comp.fab.tertiary.focused.state-layer.opacity',
+      ],
+    });
+    const [color, opacity] = Object.values(values);
+    const toolbar = await renderToolbar('mx-floating-toolbar', FAB);
+    const fab = toolbar.querySelector('mx-fab')!;
+    await focusFirst(toolbar);
+    await settleAnimations(fab);
+    const layer = getComputedStyle(
+      fab.shadowRoot!.querySelector('.ripple')!,
+      '::before',
+    );
+
+    expect([
+      fab.matches(':focus-within'),
+      layer.backgroundColor,
+      Number(layer.opacity),
+    ]).toEqual([
+      true,
+      resolveComputed('background-color', String(color)),
+      Number(opacity),
+    ]);
   });
 
   it("should draw the FAB set's medium container elevation for a medium FAB", async () => {

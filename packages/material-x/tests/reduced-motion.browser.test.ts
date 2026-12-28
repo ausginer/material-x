@@ -23,6 +23,7 @@ import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
 import '../src/chip/suggestion-chip.ts';
 import '../src/dialog/dialog.ts';
+import '../src/side-sheet/side-sheet.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/fab/fab.ts';
 import '../src/list/list-button-item.ts';
@@ -194,9 +195,11 @@ async function openDialog(element: HTMLElement): Promise<void> {
   await nextFrame();
 }
 
-/** Opens a modal bottom sheet, which starts its slide and its scrim's fade. */
+/** Opens a modal sheet, which starts its slide and its scrim's fade. */
 async function openSheet(element: HTMLElement): Promise<void> {
-  (element as HTMLElementTagNameMap['mx-bottom-sheet']).showModal();
+  (
+    element as HTMLElementTagNameMap['mx-bottom-sheet' | 'mx-side-sheet']
+  ).showModal();
   await nextFrame();
 }
 
@@ -432,6 +435,23 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-bottom-sheet>Text</mx-bottom-sheet>'),
     act: openSheet,
     expects: 'translate',
+  },
+  {
+    // The modal sheet slides, and its scrim fades (`repo:RD-221` property 12).
+    name: 'mx-side-sheet, opening, modal',
+    mount: () => mount('<mx-side-sheet>Text</mx-side-sheet>'),
+    act: openSheet,
+    expects: 'translate',
+  },
+  {
+    // The standard sheet's width grows, and the page's body gives way to it.
+    name: 'mx-side-sheet, opening, standard',
+    mount: () => mount('<mx-side-sheet>Text</mx-side-sheet>'),
+    act: async (element) => {
+      (element as HTMLElementTagNameMap['mx-side-sheet']).show();
+      await nextFrame();
+    },
+    expects: 'inline-size',
   },
   ...['tooltip', 'rich-tooltip'].map((kind): Case => ({
     // The container scales and fades in (`repo:RD-155` property 10).
