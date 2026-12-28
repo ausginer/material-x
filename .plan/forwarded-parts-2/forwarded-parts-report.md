@@ -1,13 +1,13 @@
 # Components find what a page's own element passes on to them: the report
 
-Contract: [#1142](https://github.com/ausginer/material-x/issues/1142), revision 4, with the [plan](forwarded-parts-plan.md), on the merge of `main` at `8c5457c5d`, and later at `7943425f5`. The [repairs](#the-repairs-after-the-feature-proof) after the [feature proof](../reviews/forwarded-parts-2/feature-proof-claude.md) follow revision 5 of #1142 and the plan's section on them, at `df9954dcf`. The [repairs after the recheck](#the-repairs-after-the-recheck) follow revision 6 and the plan's section _The rulings on the recheck_, at `7a670a336`, and are in `2050d12db`. The implementation adds [#1172](https://github.com/ausginer/material-x/issues/1172)'s part 1, three imports, on the owner's request.
+Contract: [#1142](https://github.com/ausginer/material-x/issues/1142), revision 4, with the [plan](forwarded-parts-plan.md), on the merge of `main` at `8c5457c5d`, and later at `7943425f5`. The [repairs](#the-repairs-after-the-feature-proof) after the [feature proof](../reviews/forwarded-parts-2/feature-proof-claude.md) follow revision 5 of #1142 and the plan's section on them, at `df9954dcf`. The [repairs after the recheck](#the-repairs-after-the-recheck) follow revision 6 and the plan's section _The rulings on the recheck_, at `7a670a336`, and are in `2050d12db`. The [repairs after the second recheck](#the-repairs-after-the-second-recheck) follow revision 8 and the plan's section _The rulings on the second recheck_, at `37b0fef50`, and are in `3c1127b54`. The implementation adds [#1172](https://github.com/ausginer/material-x/issues/1172)'s part 1, three imports, on the owner's request.
 
 ## What a page's author sees
 
 - An `mx-select`, `mx-tabs`, a chip set, a toolbar, a button group, a navigation element, a list or a search view in an element of the page's own works with the options, tabs or items that the page passes on, through any number of wrappers, with open and closed shadow roots.
 - A tooltip in such an element describes the page's button, and shows and closes on it as on a button of its own. A text that the page passes to a button of the wrapper's own describes it whole, also when it is in no element. A snackbar there gives focus back when it closes.
 - A slot that the wrapper hides takes what it passes on out of the tab stop and the keys, from the start and later. In Safari's engine too, Tab reaches the component when the slot is shown while the component isn't drawn, such as in a closed search view.
-- When the page removes an input chip that has focus, focus goes past each chip that can't take it, also one that a style alone or a hidden slot of a wrapper hides.
+- When the page removes an input chip that has focus, focus goes past each chip that can't take it, also one that a style alone or a hidden slot of a wrapper hides. When the page moves focus to an element of its own before the removal, or in a `focus` listener of the next chip, focus stays there.
 - A page without such wrappers sees one change: a static list item with several elements with `data-handle` takes the first in the order of its slots, and took the first in document order.
 - A page with a text field alone no longer gets `mx-icon` and `mx-icon-button`. A page that uses one of the two and imported only the text field now imports it.
 
@@ -122,9 +122,8 @@ In Chromium: core's `browser` project, 592 rows, and material-x's `browser` file
 On the [recheck](../reviews/forwarded-parts-2/recheck-claude.md)'s three findings.
 
 - **`recheck-1`:** `useRovingTabindex` chooses a second time when no item can take focus, by the attributes `disabled` and `hidden` alone: the current item, the one that focus was in last, the first. That is `repo:RD-111` property 3. The second choice leaves out an item that still has focus while a style hides it, because the property names only those three. The architect's trial had it first. The two differ only until that item loses focus.
-- **`recheck-2`:** `useRemovedFocus` focuses the chips in turn and stops at the first that has focus then. It has no check of its own. A page that moves focus away in a chip's own `focus` listener makes the set try the next chip.
+- **`recheck-2`:** `useRemovedFocus` focuses the chips in turn and stops at the first that has focus then. It has no check of its own.
 - **`recheck-3`:** a row puts an empty `<slot>` of the document into a tooltip's `supporting-text`.
-- **`main` isn't merged into the branch.** It has moved by six commits, which touch none of these source files and merge without a conflict.
 
 ### Rows of these repairs
 
@@ -152,7 +151,7 @@ One at a time. The numbers are failed rows, of the same 223 and 194. A dash is a
 | the chip set's check by `checkVisibility()` | — | — | 1 | — |
 | `getDescribing` without its check of the shadow tree | — | — | 1 | — |
 
-The fourth isn't one of the plan's six. Its row fails in WebKit alone, and why Chromium doesn't show it wasn't read.
+The fourth isn't one of the plan's six. Its row fails in Firefox and WebKit, by the [second recheck](../reviews/forwarded-parts-2/recheck-2-claude.md). Chromium doesn't show it, because setting `tabIndex` on a focused element that a style hides takes focus from it at once there, and the controller then chooses again (section 9 of the recheck's [readings](../reviews/forwarded-parts-2/checks/recheck-2-readings.txt)).
 
 ### What ran after these repairs
 
@@ -160,6 +159,32 @@ The fourth isn't one of the plan's six. Its row fails in WebKit alone, and why C
 - **In Chromium:** core's `browser` project, 598 rows.
 - **In WebKit:** the recheck's 64 cases of a component that isn't drawn, and none is skipped by Tab. The plan's [probe](probes/undrawn.browser.test.ts.txt) gives the lines that [`undrawn.txt`](checks/undrawn.txt) has for the trial.
 - Format, lint and typecheck of the two packages pass, and the scan for legacy patterns has no finding. The `spec` and visual rows weren't run.
+
+## The repairs after the second recheck
+
+On the [second recheck](../reviews/forwarded-parts-2/recheck-2-claude.md)'s three findings, by the plan's rulings on them and `repo:RD-154` property 10 as amended a third time.
+
+- **`recheck-4` and `recheck-5`:** `useRemovedFocus` leaves focus where the page moves it. A `focusout` whose `relatedTarget` is outside the chip ends the record of the chip to be removed at once, and ends the search for a chip to focus. A `focusout` without a `relatedTarget` still ends the record after the task.
+- **The limit of property 10 stays:** when the page first removes the chip and then focuses its own element in the same task, the set moves focus to a chip. The pages of the set and of the input chip say to focus the element first.
+- **`recheck-6`:** the JSDoc of `getCurrent` says that it isn't called while the tab stop goes to an item that has focus and can take it.
+- **`main` is merged,** at `4a8230012`, without a conflict.
+
+Three rows of `chip-set.browser.test.ts` are new. In the first two, the page focuses a button and then removes the chip, or sets a timer of 0 ms for the removal and then focuses the button. In the third, a `focus` listener on the next chip focuses the button. The three fail in Chromium with the hook at `e4e523c33`, before the repair.
+
+### Mutations of the second recheck's repairs
+
+One at a time, on the 43 rows of that file. The numbers are failed rows, and are the same in Chromium, Firefox and WebKit.
+
+| Mutation | Rows that fail |
+| --- | --- |
+| the timer for every `focusout` | 2, the first two of the new rows |
+| the chip's own `:focus-within` alone as the end of the search | 1, the third |
+
+### What ran after the second recheck's repairs
+
+- **In Chromium, Firefox and WebKit:** core's roving file, 223 rows in each, and material-x's files of the chips with `roving-children` and `forwarded-children`, 349 rows in each. None fails. Of the 349, 12 are skipped in Firefox and 12 in WebKit.
+- **The plan's [probe](probes/focus-lost.browser.test.ts.txt)** gives the 21 lines of the second trial in [`focus-lost.txt`](checks/focus-lost.txt), in the three engines.
+- The root's typecheck, the lint of the changed files and the scan for legacy patterns pass. The `spec` and visual rows weren't run.
 
 ## Outside the unit
 
@@ -174,15 +199,15 @@ The fourth isn't one of the plan's six. Its row fails in WebKit alone, and why C
 
 ## Sizes
 
-`just size`, on `main` at `58ebc6642` and on this branch with all the repairs, in Brotli bytes. An element that isn't in the table has the same size. Every budget holds.
+`just size`, on `main` at `4a8230012` and on this branch at `3c1127b54`, with all the repairs, in Brotli bytes. An element that isn't in the table has the same size. Every budget holds.
 
 | Element                               | Before | After | Change |
 | ------------------------------------- | -----: | ----: | -----: |
 | `badge/badge`                         |   1629 |  1647 |    +18 |
-| `button/split-button`                 |  11678 | 11881 |   +203 |
+| `button/split-button`                 |  11687 | 11919 |   +232 |
 | `button-group/button-group`           |   4463 |  4520 |    +57 |
 | `button-group/connected-button-group` |   5697 |  5920 |   +223 |
-| `chip/chip-set`                       |   3817 |  4055 |   +238 |
+| `chip/chip-set`                       |   3817 |  4079 |   +262 |
 | `menu/menu`                           |   4876 |  4905 |    +29 |
 | `navigation/navigation-bar`           |   1991 |  2042 |    +51 |
 | `navigation/navigation-rail`          |   2884 |  2924 |    +40 |
@@ -190,21 +215,21 @@ The fourth isn't one of the plan's six. Its row fails in WebKit alone, and why C
 | `list/list-button-item`               |   8079 |  8094 |    +15 |
 | `list/list-link-item`                 |   8329 |  8352 |    +23 |
 | `list/sortable-list`                  |  10774 | 10814 |    +40 |
-| `search/search-view`                  |   5677 |  5861 |   +184 |
+| `search/search-view`                  |   5717 |  5843 |   +126 |
 | `select/option`                       |   2680 |  2681 |     +1 |
 | `select/select`                       |  10116 | 10198 |    +82 |
 | `snackbar/snackbar`                   |   2741 |  2768 |    +27 |
 | `tabs/tabs`                           |   3708 |  3935 |   +227 |
 | `tabs/link-tabs`                      |   3312 |  3530 |   +218 |
 | `text-field/multiline-text-field`     |   5907 |  5903 |     −4 |
-| `text-field/text-field`               |  12511 |  6117 |  −6394 |
+| `text-field/text-field`               |  12588 |  6117 |  −6471 |
 | `toolbar/docked-toolbar`              |   2937 |  3159 |   +222 |
 | `toolbar/floating-toolbar`            |   3339 |  3579 |   +240 |
 | `tooltip/rich-tooltip`                |   3914 |  4110 |   +196 |
 | `tooltip/tooltip`                     |   3175 |  3394 |   +219 |
-| `complete`                            |  59874 | 60273 |   +399 |
+| `complete`                            |  59963 | 60339 |   +376 |
 
-`text-field/text-field`, which has 6394 bytes less, is #1172's part. The two imports change nothing in `complete`, which has both elements anyway. The repairs after the feature proof and the recheck are 164 of the bytes in `complete`. The elements with a tab stop pay about 185 to 240 bytes, for the walk through the forwarded slots, what follows their `hidden` and the second choice of the tab stop. The repairs after the recheck add 6 to 35 of these bytes to each, and take 10 from `complete`.
+`text-field/text-field`, which has 6471 bytes less, is #1172's part. The two imports change nothing in `complete`, which has both elements anyway. The elements with a tab stop pay about 125 to 260 bytes, for the walk through the forwarded slots, what follows their `hidden` and the second choice of the tab stop. The repairs after the second recheck are 24 of the bytes of `chip/chip-set`, which had 4055 at `e4e523c33`, and change no other element.
 
 The time of an insertion of 200 to 500 children, and of 20 moves among them, was read on a build of each side, on a loaded machine. The runs of one side differ among themselves by up to two times, and the two sides don't differ by more than that. So there is no figure for a difference.
 
