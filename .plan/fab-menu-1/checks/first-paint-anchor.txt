@@ -1,0 +1,12 @@
+Which closed element with anchor() holds the page's first frame in WebKit: readings by the architect, 2026-12-28
+
+At 0b6c8e11f, in Playwright's WebKit, the two mx-fab-menu rows of tests/first-paint.browser.test.ts, before the
+element's script and after it. Each change was made alone in src/fab-menu/styles/default/main.styles.css and restored.
+
+no change                                                                                    2 pass
+the closed .popover, display: contents, with position: fixed, position-anchor, and right and
+  bottom by anchor()                                                                         2 pass
+the same, and display: none in place of display: contents                                    2 fail, no paint within 1 s
+the closed .items, display: none, with position: fixed, position-anchor and bottom by
+  anchor()                                                                                   2 fail, no paint within 1 s
+the closed .items, display: none, with bottom by anchor() alone                              2 pass

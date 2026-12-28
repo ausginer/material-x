@@ -1,0 +1,67 @@
+/**
+ * Probe of the ruling on proof-1 and proof-2 of #1223, on the source with the native dialog inert during the
+ * native show() of the standard side sheet, and the content inert at every other opening.
+ *
+ * "source" is that source. "base" is the source without any inert: the probe takes it away before the native
+ * call. "source+quiet" gives the dialog's own focus() preventScroll. The page is the documentation's sticky
+ * column under a header of 64px, in a window of 1000 by 600, and in "below" the sheet's place is 1500px down.
+ * A reading: scrollY after the opening, the focus and its ring, the element that the opener's blur names, and
+ * the focus after close().
+ *
+ * Copy it to packages/material-x/tests/side-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/side-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { commands, page, userEvent } from 'vitest/browser';
+import '../../src/side-sheet/side-sheet.ts';
+
+let mode = 'source';
+const nativeShow = HTMLDialogElement.prototype.show;
+HTMLDialogElement.prototype.show = function show(this: HTMLDialogElement) {
+  if (mode === 'base') { this.inert = false; }
+  nativeShow.call(this);
+};
+const nativeFocus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function focus(this: HTMLElement, o?: FocusOptions) {
+  nativeFocus.call(this, mode.endsWith('quiet') && this instanceof HTMLDialogElement ? { preventScroll: true } : o);
+};
+const CLOSE = '<h2 slot="headline">Filters</h2><button id="x" slot="close">X</button><p>text</p>';
+const COLUMN = 'position:sticky;inset-block-start:0;block-size:100dvh;display:flex;';
+const wait = async (ms: number) => await new Promise((r) => setTimeout(r, ms));
+const name = () => { const a = document.activeElement as any; return (a.id || a.localName) + ' ring=' + (a.shadowRoot?.activeElement ?? a).matches(':focus-visible'); };
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+
+for (const [content, html] of [['close button', CLOSE], ['text alone', '<p>text</p>']] as const) {
+  for (const action of ['mouse', 'key', 'script', 'mouse, reopened in one task', 'mouse, reopened while it closes', 'mouse, below']) {
+    for (const m of ['base', 'source', 'source+quiet']) {
+      if (m === 'source+quiet' && content === 'close button') { continue; }
+      it([content, action, m].join(' | '), async () => {
+        mode = m;
+        await page.viewport(1000, 600);
+        document.body.style.margin = '0';
+        const column = '<div style="' + COLUMN + '"><mx-side-sheet>' + html + '</mx-side-sheet></div>';
+        const opener = '<button id="o" style="block-size:30px">Open</button>';
+        document.body.innerHTML = action.endsWith('below')
+          ? opener + '<div style="block-size:1500px"></div>' + column + '<div style="block-size:1500px"></div>'
+          : '<header style="block-size:64px"></header><div style="display:flex;align-items:flex-start"><main style="flex:1">' + opener + '<div style="block-size:3000px"></div></main>' + column + '</div>';
+        const host = document.querySelector('mx-side-sheet') as any;
+        const o = document.querySelector('#o') as HTMLElement;
+        const named: string[] = [];
+        o.addEventListener('blur', (e) => { const r = e.relatedTarget as any; named.push(r ? r.id || r.localName : 'null'); });
+        o.addEventListener('click', () => { host.show(); });
+        await wait(60);
+        if (action === 'key') { o.focus({ preventScroll: true }); await userEvent.keyboard('{Enter}'); }
+        else if (action === 'script') { o.focus({ preventScroll: true }); host.show(); }
+        else { const b = o.getBoundingClientRect(); await commands.pointerPress(b.x + 5, b.y + 5); await commands.pointerRelease(); }
+        await wait(700);
+        if (action.includes('one task')) { host.close(); host.show(); await wait(700); }
+        if (action.includes('while')) { host.close(); await wait(60); host.show(); await wait(700); }
+        const s = ['scrollY ' + Math.round(window.scrollY), name(), 'blur names ' + named.join(',')];
+        host.close(); await wait(500); s.push('closed ' + name());
+        const error = new Error(s.join(' | ')); error.stack = error.message; throw error;
+      });
+    }
+  }
+}

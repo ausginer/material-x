@@ -1,0 +1,107 @@
+The bar's first position, read by probes/recheck-first-position.browser.test.ts.txt, 2026-12-28. In one task the page
+deselects the first of 20 tabs, appends a selected one and sets layout="scrollable". Each reading is a page of its own.
+"without the search": the scroll reads `shown` alone, when it is selected. "observer made later": the container's
+ResizeObserver is constructed after the scroll's. "main" is TabsCore.ts of 6e7add69e.
+
+In Firefox, "joins in a frame callback" may read before the bar's own observer has run, on main too. It says nothing of
+what that frame draws.
+
+== chromium, 4bd0af7a1, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: shown | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== chromium, main, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: shown | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== chromium, without the search, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: shown | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== chromium, observer made later, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: shown | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== chromium, observer made later, without the search, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: cut off, bar at its start
+1 x link-tabs | joins in a task | first frame: cut off | later: cut off, bar at its start
+1 x tabs | joins in a frame callback | first frame: cut off | later: cut off, bar at its start
+1 x tabs | joins in a task | first frame: cut off | later: cut off, bar at its start
+
+== firefox, 4bd0af7a1, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== firefox, main, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== firefox, without the search, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== firefox, observer made later, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== firefox, observer made later, without the search, 4 pages
+1 x link-tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x link-tabs | joins in a task | first frame: shown | later: shown
+1 x tabs | joins in a frame callback | first frame: cut off | later: shown
+1 x tabs | joins in a task | first frame: shown | later: shown
+
+== webkit, 4bd0af7a1, 48 pages
+7 x link-tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+5 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+12 x link-tabs | joins in a task | first frame: shown | later: shown
+6 x tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+6 x tabs | joins in a frame callback | first frame: shown | later: shown
+12 x tabs | joins in a task | first frame: shown | later: shown
+
+== webkit, main, 48 pages
+5 x link-tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+7 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+12 x link-tabs | joins in a task | first frame: shown | later: shown
+5 x tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+7 x tabs | joins in a frame callback | first frame: shown | later: shown
+12 x tabs | joins in a task | first frame: shown | later: shown
+
+== webkit, without the search, 48 pages
+6 x link-tabs | joins in a frame callback | first frame: cut off (no indicator box) | later: cut off, bar at its start
+6 x link-tabs | joins in a frame callback | first frame: cut off | later: cut off, bar at its start
+12 x link-tabs | joins in a task | first frame: cut off | later: cut off, bar at its start
+7 x tabs | joins in a frame callback | first frame: cut off (no indicator box) | later: cut off, bar at its start
+5 x tabs | joins in a frame callback | first frame: cut off | later: cut off, bar at its start
+12 x tabs | joins in a task | first frame: cut off | later: cut off, bar at its start
+
+== webkit, observer made later, 48 pages
+2 x link-tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+10 x link-tabs | joins in a frame callback | first frame: shown | later: shown
+12 x link-tabs | joins in a task | first frame: shown | later: shown
+6 x tabs | joins in a frame callback | first frame: shown (no indicator box) | later: cut off
+6 x tabs | joins in a frame callback | first frame: shown | later: shown
+12 x tabs | joins in a task | first frame: shown | later: shown
+
+== webkit, observer made later, without the search, 48 pages
+3 x link-tabs | joins in a frame callback | first frame: cut off (no indicator box) | later: cut off, bar at its start
+9 x link-tabs | joins in a frame callback | first frame: cut off | later: cut off, bar at its start
+12 x link-tabs | joins in a task | first frame: cut off | later: cut off, bar at its start
+5 x tabs | joins in a frame callback | first frame: cut off (no indicator box) | later: cut off, bar at its start
+7 x tabs | joins in a frame callback | first frame: cut off | later: cut off, bar at its start
+12 x tabs | joins in a task | first frame: cut off | later: cut off, bar at its start

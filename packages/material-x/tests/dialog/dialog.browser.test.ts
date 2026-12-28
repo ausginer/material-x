@@ -13,6 +13,10 @@ import {
 } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame, nextPaint } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
 import { createFrameCase, FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
@@ -181,6 +185,23 @@ describe('mx-dialog initial focus (D12)', () => {
       expect([document.activeElement, others]).toEqual([target, []]);
     },
   );
+
+  it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+    const { content, target, loaded } = create();
+    const dialog = await createDialog({ content, actions: [] });
+    await loaded;
+    await open(dialog);
+
+    expect(deepActiveElement()).toBe(target ?? dialog.dialog);
+  });
+
+  it('should focus a text field with no blur event on it', async () => {
+    const { content, field, events } = createTextFieldCase();
+    const dialog = await createDialog({ content, actions: [] });
+    await open(dialog);
+
+    expect([document.activeElement, events]).toEqual([field, ['focus']]);
+  });
 
   // The document sees the closed tree's host alone. One element is enough,
   // because the sheets share `focusDialog`.

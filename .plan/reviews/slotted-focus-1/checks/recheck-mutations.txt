@@ -1,0 +1,134 @@
+Mutations at 6dec391a0, 2026-12-28, on bottom-sheet, dialog, side-sheet, side-sheet-change and useDialogLayer (.browser files), one engine at a time.
+
+# chromium, the content inert at the opening of the standard side sheet
+{"passed":391,"failed":3} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the close button in view gets the focus, in a sticky column
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the close button in view gets the focus, in a sticky column with a transform
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# firefox, the content inert at the opening of the standard side sheet
+{"skipped":13,"passed":381} files 5 suitesFailed 0
+
+# webkit, the content inert at the opening of the standard side sheet
+{"passed":369,"skipped":24,"failed":1} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# chromium, the dialog's focus() without preventScroll
+{"passed":393,"failed":1} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# firefox, the dialog's focus() without preventScroll
+{"skipped":13,"passed":381} files 5 suitesFailed 0
+
+# webkit, the dialog's focus() without preventScroll
+{"passed":369,"skipped":24,"failed":1} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# chromium, each slotted element's focus() with preventScroll
+{"passed":393,"failed":1} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+
+# firefox, each slotted element's focus() with preventScroll
+{"skipped":13,"passed":380,"failed":1} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+
+# webkit, each slotted element's focus() with preventScroll
+{"passed":369,"skipped":24,"failed":1} files 5 suitesFailed 1
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+
+# chromium, no inert element
+{"passed":376,"failed":18} files 5 suitesFailed 4
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the dialog around a page’s element alone that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a button in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button after a page’s element that has a frame in it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the dialog around a page’s element alone that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a button in it
+  F dialog mx-dialog initial focus (D12) should focus the button after a page’s element that has a frame in it
+  F dialog mx-dialog initial focus (D12) should focus the dialog around a page’s element alone that has a button in it
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the dialog around a page’s element alone that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a button in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button after a page’s element that has a frame in it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the dialog around a page’s element alone that has a button in it
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# firefox, no inert element
+{"skipped":13,"passed":379,"failed":2} files 5 suitesFailed 1
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+
+# webkit, no inert element
+{"passed":367,"skipped":24,"failed":3} files 5 suitesFailed 2
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# chromium, no inert element, and the dialog's focus() after the native opening
+{"passed":384,"failed":10} files 5 suitesFailed 4
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus a text field with no blur event on it
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus a text field with no blur event on it
+  F dialog mx-dialog initial focus (D12) should focus a text field with no blur event on it
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus a text field with no blur event on it
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the close button in view gets the focus, in a sticky column
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the close button in view gets the focus, in a sticky column with a transform
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# firefox, no inert element, and the dialog's focus() after the native opening
+{"skipped":13,"passed":379,"failed":2} files 5 suitesFailed 1
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+
+# webkit, no inert element, and the dialog's focus() after the native opening
+{"passed":367,"skipped":24,"failed":3} files 5 suitesFailed 2
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet-change mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) should focus no other element of the sheet meanwhile
+  F side-sheet mx-side-sheet scroll position at an opening (repo:RD-271) should keep the page where it is when the sheet itself gets the focus
+
+# chromium, the dialog inert at every opening
+{"passed":390,"failed":4} files 5 suitesFailed 2
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should take the focus from the opener, whose blur event names the sheet
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should take the focus from the opener, whose blur event names the sheet
+  F useDialogLayer useDialogLayer: a closing should give a closing standard dialog no focus and no press, which the page gets
+  F useDialogLayer useDialogLayer: the opening should return focus from a standard dialog that closed and opened in one task
+
+# firefox, the dialog inert at every opening
+{"skipped":13,"passed":379,"failed":2} files 5 suitesFailed 1
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should take the focus from the opener, whose blur event names the sheet
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should take the focus from the opener, whose blur event names the sheet
+
+# webkit, the dialog inert at every opening
+{"passed":368,"skipped":24,"failed":2} files 5 suitesFailed 1
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should take the focus from the opener, whose blur event names the sheet
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should take the focus from the opener, whose blur event names the sheet
+
+# chromium, every frame counts as focused
+{"passed":389,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+# firefox, every frame counts as focused
+{"skipped":13,"passed":376,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+
+# webkit, every frame counts as focused
+{"passed":365,"skipped":24,"failed":5} files 5 suitesFailed 3
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F bottom-sheet mx-bottom-sheet initial focus (B11) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F dialog mx-dialog initial focus (D12) should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a modal sheet should focus the button before a hidden frame with autofocus, and no other slotted element
+  F side-sheet mx-side-sheet focus (S9) a standard sheet should focus the button before a hidden frame with autofocus, and no other slotted element

@@ -1,0 +1,30 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, nextFrame } from '../browser.ts';
+import { CORNER, markup, open, render } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+for (const p of ['--_m-inline', '--_m-block', '--_m-radius']) CSS.registerProperty({ name: p, syntax: '<length>', inherits: false, initialValue: '0px' });
+const E = 'var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)', F = 'var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)';
+const SHEETS: Record<string, string> = {
+  now: '',
+  'level at once': '.layer:popover-open .fab::part(impl){transition:padding ' + E + ',border-radius ' + E + ',background-color ' + F + '}',
+  'size by registered properties': '.fab::part(impl){--_m-inline:calc((var(--md-fab-container-width, var(--_container-width)) - var(--md-fab-icon-size, var(--_icon-size))) / 2);--_m-block:calc((var(--md-fab-container-height, var(--_container-height)) - var(--md-fab-icon-size, var(--_icon-size))) / 2);--_m-radius:var(--_container-shape);padding:var(--_m-block) var(--_m-inline);border-radius:var(--_m-radius)} :host(:state(open)) .fab::part(impl){--_m-radius:var(--_close-button-container-shape);border-radius:var(--_m-radius)} .layer:popover-open .fab::part(impl){transition:--_m-inline ' + E + ',--_m-block ' + E + ',--_m-radius ' + E + ',background-color ' + F + ',--_level ' + F + '}',
+};
+const r1 = (v: number) => Math.round(v * 10) / 10;
+/* Each frame, for large: ms since the press's click, width, corner radius, red of the container, 10 times the level. Each of width, radius and bg: first, last, largest step, largest step back. */
+for (const [name, css] of Object.entries(SHEETS)) for (const size of ['regular', 'large']) for (const way of ['rest', 'arrive and open', 'open, then leave', 'close, then leave', 'arrive and close']) it(name + size + way, async () => {
+  await commands.pointerMove(0, 0, 1);
+  const p = await render(markup('size="' + size + '" tonal style="' + CORNER + '"')); const root = p.menu.shadowRoot!; if (css) { const s = new CSSStyleSheet(); s.replaceSync(css); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; }
+  let [x, y] = centreOf(p.fab); const isClose = way.includes('close') ;
+  if (isClose || way === 'rest') { await open(p); await wait(600); [x, y] = centreOf(p.fab); }
+  if (way.startsWith('arrive')) { await commands.pointerMove(0, 0, 1); await wait(400); } else { await commands.pointerMove(x, y, 1); await wait(400); }
+  const l: number[][] = []; let on = true; let t0 = 0; p.fab.addEventListener('click', () => { t0 = performance.now(); }, { capture: true });
+  const loop = (async () => { while (on) { const c = getComputedStyle(p.fab); if (t0) l.push([Math.round(performance.now() - t0), r1(p.fab.getBoundingClientRect().width), r1(parseFloat(c.borderTopLeftRadius)), Number(c.backgroundColor.match(/[0-9.]+/g)![0]), r1(Number(c.getPropertyValue('--_level')) * 10)]); await nextFrame(); } })();
+  if (way.startsWith('arrive')) await commands.pointerMove(x, y, 1);
+  await commands.pointerPress(x, y); await commands.pointerRelease();
+  if (way.includes('leave')) { await wait(40); await commands.pointerMove(5, 5, 1); }
+  await wait(650); on = false; await loop;
+  const steps = (k: number) => { const v = l.map((a) => a[k]!); const d = v.slice(1).map((a, i) => a - v[i]!); const dir = Math.sign(v.at(-1)! - v[0]!); return [v[0], v.at(-1), r1(Math.max(0, ...d.map(Math.abs))), r1(Math.max(0, ...d.map((a) => -a * dir)))]; };
+  out([name, size, way].join(' | '), { n: l.length, width: steps(1), radius: steps(2), bg: steps(3), level: [...new Set(l.map((a) => a[4]))].slice(0, 9), frames: size === 'large' ? l.slice(0, 13).map((a) => a.join(' ')) : 0 });
+}, 20000);

@@ -1,0 +1,90 @@
+A dialog that opens over an open part: readings by the architect, 2026-12-26
+
+At 10cdf21d2, the package's source as it is there, without a patch, in Playwright's
+Chromium, Firefox and WebKit. The probe is probes/dialog-over-open-parts.browser.test.ts.txt.
+
+"state" is :state(open), "menu" whether the menu matches :popover-open, "act" the
+focused element. "expanded" is null because the select has it in its internals, where
+the same line sets it with the state. "log" has the menu's events: b for beforetoggle,
+t for toggle. "closes" counts the tooltip's close events after the first dialog.
+
+PROBE chromium select showModal press press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select showModal press ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select showModal press nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE chromium select showModal key press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select showModal key ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select showModal key nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE chromium select show press press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select show press ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select show press nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE chromium select show key press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select show key ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE chromium select show key nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE chromium select change {"o":[true,{"state":false,"expanded":null,"menu":false}],"act":"mx-select#s"}
+PROBE chromium menu key listener {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium menu key task {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium menu key 20ms {"dialogOpened":true,"act":"button#b","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium menu press listener {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium menu press task {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium menu press 20ms {"dialogOpened":true,"act":"button#b","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium menu script {"act":"body","log":["b:open","t:open","b:closed","t:closed"]}
+PROBE chromium native {"o":true,"act":"body","open":false}
+PROBE chromium mx-tooltip {"open":true,"under":false,"after":false,"closes":1}
+PROBE chromium mx-rich-tooltip {"open":true,"under":false,"after":false,"closes":1,"o":true,"popUnder":false,"act":"body"}
+PROBE chromium search view {"o":true,"act":"button#b"}
+PROBE chromium snackbar {"o":true,"act":"mx-button#a","open":true}
+      Tests  6 passed (6)
+
+PROBE firefox select showModal press press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select showModal press ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select showModal press nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE firefox select showModal key press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select showModal key ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select showModal key nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE firefox select show press press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select show press ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select show press nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE firefox select show key press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select show key ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE firefox select show key nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":false,"expanded":null,"menu":false},"after":{"state":false,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":false,"expanded":null,"menu":false}}
+PROBE firefox select change {"o":[true,{"state":false,"expanded":null,"menu":false}],"act":"mx-select#s"}
+PROBE firefox menu key listener {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox menu key task {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox menu key 20ms {"dialogOpened":true,"act":"button#b","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox menu press listener {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox menu press task {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox menu press 20ms {"dialogOpened":true,"act":"button#b","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox menu script {"act":"body","log":["b:open","t:open","b:closed","t:closed"]}
+PROBE firefox native {"o":true,"act":"body","open":false}
+PROBE firefox mx-tooltip {"open":true,"under":false,"after":false,"closes":1}
+PROBE firefox mx-rich-tooltip {"open":true,"under":false,"after":false,"closes":1,"o":true,"popUnder":false,"act":"body"}
+PROBE firefox search view {"o":true,"act":"button#b"}
+PROBE firefox snackbar {"o":true,"act":"mx-button#a","open":true}
+      Tests  6 passed (6)
+
+PROBE webkit select showModal press press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select showModal press ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select showModal press nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":false}}
+PROBE webkit select showModal key press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select showModal key ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select showModal key nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":false}}
+PROBE webkit select show press press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select show press ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select show press nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":false}}
+PROBE webkit select show key press {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select show key ArrowDown {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":true}}
+PROBE webkit select show key nothing {"open":{"state":true,"expanded":null,"menu":true},"under":{"state":true,"expanded":null,"menu":false},"after":{"state":true,"expanded":null,"menu":false,"act":"mx-select#s"},"next":{"state":true,"expanded":null,"menu":false}}
+PROBE webkit select change {"o":[true,{"state":false,"expanded":null,"menu":false}],"act":"mx-select#s"}
+PROBE webkit menu key listener {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open"]}
+PROBE webkit menu key task {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open"]}
+PROBE webkit menu key 20ms {"dialogOpened":true,"act":"button#b","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE webkit menu press listener {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open"]}
+PROBE webkit menu press task {"dialogOpened":true,"act":"body","menuOpen":false,"log":["b:open","t:open"]}
+PROBE webkit menu press 20ms {"dialogOpened":true,"act":"button#b","menuOpen":false,"log":["b:open","t:open","b:closed","t:closed"]}
+PROBE webkit menu script {"act":"body","log":["b:open","t:open"]}
+PROBE webkit native {"o":true,"act":"body","open":false}
+PROBE webkit mx-tooltip {"open":true,"under":false,"after":false,"closes":0}
+PROBE webkit mx-rich-tooltip {"open":true,"under":false,"after":false,"closes":0,"o":true,"popUnder":false,"act":"body"}
+PROBE webkit search view {"o":true,"act":"button#b"}
+PROBE webkit snackbar {"o":true,"act":"mx-button#a","open":true}
+      Tests  6 passed (6)

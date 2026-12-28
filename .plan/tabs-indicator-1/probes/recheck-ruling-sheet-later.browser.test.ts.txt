@@ -1,0 +1,31 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf } from './tabs.fixtures.ts';
+
+// The architect's probe for a witness of recheck-3 of #1228 that doesn't depend
+// on WebKit's timing: the row takes the added tab's sheets away for the first
+// frame, and gives them back in the next one. It fails on purpose: the message
+// has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+
+it('reads the first position', async () => {
+  const { tabs, items } = await createTabs({ kind: KIND, labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), width: 400, layout: 'scrollable' });
+  const added = createTab(KIND, 'Added');
+  added.toggleAttribute('selected', true);
+  await nextPaint();
+  await new Promise((resolve) => { setTimeout(resolve); });
+  const root = added.shadowRoot!;
+  const sheets = [...root.adoptedStyleSheets];
+  root.adoptedStyleSheets = [];
+  items[19]!.after(added);
+  await nextFrame();
+  await resizeObserved();
+  const box = indicatorOf(added).getBoundingClientRect().width > 0 ? 'with an indicator box' : 'no indicator box';
+  const cut = cutOf(tabs, added);
+  await nextFrame();
+  root.adoptedStyleSheets = sheets;
+  await nextPaint();
+  await nextPaint();
+  const [left, right] = cutOf(tabs, added);
+  expect.fail('READING #%N% ' + KIND + ' | first frame, ' + box + ': ' + (cut[0] + cut[1] > 0 ? 'cut off' : 'shown') + ' | later: ' + (left + right > 0 ? 'cut off by ' + (left + right) + 'px' : 'shown') + (barOf(tabs).scrollLeft > 0 ? '' : ', bar at its start') + ' ENDR');
+});

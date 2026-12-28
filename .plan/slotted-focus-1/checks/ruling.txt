@@ -1,0 +1,596 @@
+Readings of 2026-12-28 for the answers to the feature proof of #1223, by the architect, in Playwright's
+Chromium, Firefox and WebKit, one engine at a time, at 0a266bda0, whose source is that of 6e283c82e.
+
+# 1. probes/ruling-ways.browser.test.ts.txt: the ways to open the standard side sheet
+
+## chromium
+documented | close button | head
+    0->88 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 114 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | close button | fixed
+    0->0 | scroll events false | x | in window true | top 114 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | close button | quiet
+    0->88 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 114 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | text alone | head
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | text alone | inert dialog
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | text alone | quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | autofocus in the actions | head
+    0->88 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | autofocus in the actions | inert dialog
+    0->348 | scroll events true | a | in window true | top 550 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | autofocus in the actions | fixed
+    0->348 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | autofocus in the actions | quiet
+    0->88 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | autofocus in the actions | fixed+quiet
+    0->348 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | long text with tabindex | head
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | long text with tabindex | inert dialog
+    0->88 | scroll events true | t | in window false | top 0 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | long text with tabindex | fixed
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+documented | long text with tabindex | quiet
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | long text with tabindex | fixed+quiet
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | close button | head
+    0->1554 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | close button | inert dialog
+    0->1290 | scroll events true | x | in window true | top 290 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+below | close button | fixed
+    0->1290 | scroll events true | x | in window true | top 290 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | close button | quiet
+    0->1554 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | close button | fixed+quiet
+    0->1290 | scroll events true | x | in window true | top 290 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | text alone | head
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | text alone | inert dialog
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+below | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 1554 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | text alone | quiet
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 1554 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | autofocus in the actions | head
+    0->1554 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | autofocus in the actions | inert dialog
+    0->1814 | scroll events true | a | in window true | top 550 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+below | autofocus in the actions | fixed
+    0->1814 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | autofocus in the actions | quiet
+    0->1554 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | autofocus in the actions | fixed+quiet
+    0->1814 | scroll events true | a | in window true | top 550 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | long text with tabindex | head
+    0->1554 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | long text with tabindex | inert dialog
+    0->1554 | scroll events true | t | in window false | top 0 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+below | long text with tabindex | fixed
+    0->1554 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+below | long text with tabindex | quiet
+    0->1554 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+below | long text with tabindex | fixed+quiet
+    0->1554 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+transform | close button | head
+    0->88 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 114 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | close button | fixed
+    0->88 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+transform | close button | quiet
+    0->88 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | close button | fixed+quiet
+    0->88 | scroll events true | x | in window true | top 26 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+transform | text alone | head
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | text alone | inert dialog
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | text alone | fixed
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+transform | text alone | quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | text alone | fixed+quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+smooth | close button | head
+    0->0 | scroll events false | x | in window true | top 114 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+smooth | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 114 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+smooth | close button | fixed
+    0->0 | scroll events false | x | in window true | top 114 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+smooth | close button | quiet
+    0->0 | scroll events false | x | in window true | top 114 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+smooth | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 114 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+smooth | text alone | head
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+smooth | text alone | inert dialog
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names null | ring false | widths 0,11,38,72..256 | style null | closed o
+smooth | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+smooth | text alone | quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+smooth | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style  | closed o
+
+## firefox
+documented | close button | head
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,12,40,73..256 | style null | closed o
+documented | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 113 | blur names x | ring false | widths 0,0,12,38..256 | style null | closed o
+documented | close button | fixed
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,7,30,63..256 | style null | closed o
+documented | close button | quiet
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,4,4,26..256 | style null | closed o
+documented | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,12,40,74..256 | style null | closed o
+documented | text alone | head
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,70..256 | style null | closed o
+documented | text alone | inert dialog
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,36,71..256 | style null | closed o
+documented | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,70..256 | style null | closed o
+documented | text alone | quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,6,30,62..256 | style null | closed o
+documented | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,8,32,66..256 | style null | closed o
+documented | autofocus in the actions | head
+    0->348 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+documented | autofocus in the actions | inert dialog
+    0->348 | scroll events true | a | in window true | top 549 | blur names a | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | autofocus in the actions | fixed
+    0->348 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,0,11,38..256 | style null | closed o
+documented | autofocus in the actions | quiet
+    0->348 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,0,12,38..256 | style null | closed o
+documented | autofocus in the actions | fixed+quiet
+    0->348 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+documented | long text with tabindex | head
+    0->0 | scroll events false | t | in window false | top 112 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+documented | long text with tabindex | inert dialog
+    0->0 | scroll events false | t | in window false | top 112 | blur names t | ring false | widths 0,6,29,62..256 | style null | closed o
+documented | long text with tabindex | fixed
+    0->0 | scroll events false | t | in window false | top 112 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+documented | long text with tabindex | quiet
+    0->0 | scroll events false | t | in window false | top 112 | blur names mx-side-sheet | ring false | widths 0,11,38,71..256 | style null | closed o
+documented | long text with tabindex | fixed+quiet
+    0->0 | scroll events false | t | in window false | top 112 | blur names mx-side-sheet | ring false | widths 0,11,38,71..256 | style null | closed o
+below | close button | head
+    0->1554 | scroll events true | x | in window true | top 25 | blur names mx-side-sheet | ring false | widths 0,8,31,65..256 | style null | closed o
+below | close button | inert dialog
+    0->1290 | scroll events true | x | in window true | top 289 | blur names x | ring false | widths 0,8,32,65..256 | style null | closed o
+below | close button | fixed
+    0->1290 | scroll events true | x | in window true | top 289 | blur names mx-side-sheet | ring false | widths 0,6,6,28..256 | style null | closed o
+below | close button | quiet
+    0->1554 | scroll events true | x | in window true | top 25 | blur names mx-side-sheet | ring false | widths 0,10,35,69..256 | style null | closed o
+below | close button | fixed+quiet
+    0->1290 | scroll events true | x | in window true | top 289 | blur names mx-side-sheet | ring false | widths 0,8,34,66..256 | style null | closed o
+below | text alone | head
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,10,35,69..256 | style null | closed o
+below | text alone | inert dialog
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+below | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 1554 | blur names mx-side-sheet | ring false | widths 0,2,2,22..256 | style null | closed o
+below | text alone | quiet
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,38,70..256 | style null | closed o
+below | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 1554 | blur names mx-side-sheet | ring false | widths 0,4,4,24..256 | style null | closed o
+below | autofocus in the actions | head
+    0->1554 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,0,11,38..256 | style null | closed o
+below | autofocus in the actions | inert dialog
+    0->1814 | scroll events true | a | in window true | top 549 | blur names a | ring false | widths 0,11,38,72..256 | style null | closed o
+below | autofocus in the actions | fixed
+    0->1814 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,12,38,71..256 | style null | closed o
+below | autofocus in the actions | quiet
+    0->1554 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,0,12,38..256 | style null | closed o
+below | autofocus in the actions | fixed+quiet
+    0->1814 | scroll events true | a | in window true | top 549 | blur names mx-side-sheet | ring false | widths 0,7,32,63..256 | style null | closed o
+below | long text with tabindex | head
+    0->1554 | scroll events true | t | in window false | top 24 | blur names mx-side-sheet | ring false | widths 0,11,38,71..256 | style null | closed o
+below | long text with tabindex | inert dialog
+    0->2278 | scroll events true | t | in window false | top 24 | blur names t | ring false | widths 0,5,27,60..256 | style null | closed o
+below | long text with tabindex | fixed
+    0->2278 | scroll events true | t | in window false | top 24 | blur names mx-side-sheet | ring false | widths 0,8,33,65..256 | style null | closed o
+below | long text with tabindex | quiet
+    0->1554 | scroll events true | t | in window false | top 24 | blur names mx-side-sheet | ring false | widths 0,11,38,71..256 | style null | closed o
+below | long text with tabindex | fixed+quiet
+    0->2278 | scroll events true | t | in window false | top 24 | blur names mx-side-sheet | ring false | widths 0,9,35,68..256 | style null | closed o
+transform | close button | head
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,12,40,73..256 | style null | closed o
+transform | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 113 | blur names x | ring false | widths 0,12,38,73..256 | style null | closed o
+transform | close button | fixed
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,0,12,38..256 | style null | closed o
+transform | close button | quiet
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,4,4,26..256 | style null | closed o
+transform | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,11,38,70..256 | style null | closed o
+transform | text alone | head
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,9,34,68..256 | style null | closed o
+transform | text alone | inert dialog
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,72..256 | style null | closed o
+transform | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,7,31,64..256 | style null | closed o
+transform | text alone | quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,36,70..256 | style null | closed o
+transform | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,38,70..256 | style null | closed o
+smooth | close button | head
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+smooth | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 113 | blur names x | ring false | widths 0,12,38,73..256 | style null | closed o
+smooth | close button | fixed
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+smooth | close button | quiet
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,0,15,42..256 | style null | closed o
+smooth | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 113 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+smooth | text alone | head
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+smooth | text alone | inert dialog
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,12,38,73..256 | style null | closed o
+smooth | text alone | fixed
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,11,37,70..256 | style null | closed o
+smooth | text alone | quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,0,12,38..256 | style null | closed o
+smooth | text alone | fixed+quiet
+    0->0 | scroll events false | mx-side-sheet | in window false | top 88 | blur names mx-side-sheet | ring false | widths 0,10,34,68..256 | style null | closed o
+
+## webkit
+documented | close button | head
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,13,39,72..256 | style null | closed o
+documented | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 109 | blur names x | ring false | widths 0,11,36,68..256 | style null | closed o
+documented | close button | fixed
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+documented | close button | quiet
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,12,36,70..256 | style null | closed o
+documented | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+documented | text alone | head
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+documented | text alone | inert dialog
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,37,70..256 | style null | closed o
+documented | text alone | fixed
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,70..256 | style  | closed o
+documented | text alone | quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+documented | text alone | fixed+quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+documented | autofocus in the actions | head
+    0->348 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,11,37,70..256 | style null | closed o
+documented | autofocus in the actions | inert dialog
+    0->348 | scroll events true | a | in window true | top 545 | blur names a | ring false | widths 0,11,36,68..256 | style null | closed o
+documented | autofocus in the actions | fixed
+    0->348 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,7,30,61..256 | style  | closed o
+documented | autofocus in the actions | quiet
+    0->348 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+documented | autofocus in the actions | fixed+quiet
+    0->348 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+documented | long text with tabindex | head
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,12,37,82..256 | style null | closed o
+documented | long text with tabindex | inert dialog
+    0->88 | scroll events true | t | in window false | top 0 | blur names t | ring false | widths 0,11,36,68..256 | style null | closed o
+documented | long text with tabindex | fixed
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+documented | long text with tabindex | quiet
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,70..256 | style null | closed o
+documented | long text with tabindex | fixed+quiet
+    0->88 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+below | close button | head
+    0->1290 | scroll events true | x | in window true | top 285 | blur names mx-side-sheet | ring true | widths 0,11,36,70..256 | style null | closed o
+below | close button | inert dialog
+    0->1290 | scroll events true | x | in window true | top 285 | blur names x | ring false | widths 0,11,36,68..256 | style null | closed o
+below | close button | fixed
+    0->1290 | scroll events true | x | in window true | top 285 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+below | close button | quiet
+    0->1290 | scroll events true | x | in window true | top 285 | blur names mx-side-sheet | ring true | widths 0,12,37,70..256 | style null | closed o
+below | close button | fixed+quiet
+    0->1290 | scroll events true | x | in window true | top 285 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+below | text alone | head
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,12,37,70..256 | style null | closed o
+below | text alone | inert dialog
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,39,70..256 | style null | closed o
+below | text alone | fixed
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,9,36,68..256 | style  | closed o
+below | text alone | quiet
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+below | text alone | fixed+quiet
+    0->1554 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,12,37,91..256 | style  | closed o
+below | autofocus in the actions | head
+    0->1814 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,6,32,66..256 | style null | closed o
+below | autofocus in the actions | inert dialog
+    0->1814 | scroll events true | a | in window true | top 545 | blur names a | ring false | widths 0,11,37,70..256 | style null | closed o
+below | autofocus in the actions | fixed
+    0->1814 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,12,37,70..256 | style  | closed o
+below | autofocus in the actions | quiet
+    0->1814 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+below | autofocus in the actions | fixed+quiet
+    0->1814 | scroll events true | a | in window true | top 545 | blur names mx-side-sheet | ring true | widths 0,6,29,61..256 | style  | closed o
+below | long text with tabindex | head
+    0->2254 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,12,36,68..256 | style null | closed o
+below | long text with tabindex | inert dialog
+    0->2254 | scroll events true | t | in window false | top 0 | blur names t | ring false | widths 0,11,37,70..256 | style null | closed o
+below | long text with tabindex | fixed
+    0->2254 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,12,37,70..256 | style  | closed o
+below | long text with tabindex | quiet
+    0->2254 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,9,34,66..256 | style null | closed o
+below | long text with tabindex | fixed+quiet
+    0->2254 | scroll events true | t | in window false | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+transform | close button | head
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,37,68..256 | style null | closed o
+transform | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 109 | blur names x | ring false | widths 0,6,29,66..256 | style null | closed o
+transform | close button | fixed
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,8,36,70..256 | style  | closed o
+transform | close button | quiet
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,36,70..256 | style null | closed o
+transform | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,37,76..256 | style  | closed o
+transform | text alone | head
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,16,59,91..256 | style null | closed o
+transform | text alone | inert dialog
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,37,70..256 | style null | closed o
+transform | text alone | fixed
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+transform | text alone | quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,12,36,68..256 | style null | closed o
+transform | text alone | fixed+quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,12,37,70..256 | style  | closed o
+smooth | close button | head
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,37,70..256 | style null | closed o
+smooth | close button | inert dialog
+    0->0 | scroll events false | x | in window true | top 109 | blur names x | ring false | widths 0,11,36,68..256 | style null | closed o
+smooth | close button | fixed
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,36,72..256 | style  | closed o
+smooth | close button | quiet
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+smooth | close button | fixed+quiet
+    0->0 | scroll events false | x | in window true | top 109 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style  | closed o
+smooth | text alone | head
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+smooth | text alone | inert dialog
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring false | widths 0,11,37,70..256 | style null | closed o
+smooth | text alone | fixed
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,37,70..256 | style  | closed o
+smooth | text alone | quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,11,36,68..256 | style null | closed o
+smooth | text alone | fixed+quiet
+    0->88 | scroll events true | mx-side-sheet | in window true | top 0 | blur names mx-side-sheet | ring true | widths 0,12,36,68..256 | style  | closed o
+
+# 2. The trial: the native dialog inert during the native show() of the standard side sheet, and the content inert at every other opening. It isn't committed.
+
+diff --git a/packages/material-x/src/core/utils/focusDialog.ts b/packages/material-x/src/core/utils/focusDialog.ts
+index f400323f7..d49021309 100644
+--- a/packages/material-x/src/core/utils/focusDialog.ts
++++ b/packages/material-x/src/core/utils/focusDialog.ts
+@@ -23,9 +23,9 @@ function focuses(element: HTMLElement): boolean {
+  * focus, and the `blur` of the element that had it would then name no element
+  * that takes it, as if focus left the page.
+  */
+-export function openDialog(dialog: HTMLDialogElement, modal: boolean): void {
++export function openDialog(dialog: HTMLDialogElement, modal: boolean, whole = false): void {
+   const setInert = (inert: boolean) => {
+-    for (const child of dialog.children) {
++    for (const child of whole ? [dialog] : dialog.children) {
+       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+       (child as HTMLElement).inert = inert;
+     }
+diff --git a/packages/material-x/src/core/utils/useDialogLayer.ts b/packages/material-x/src/core/utils/useDialogLayer.ts
+index 95def2438..71ae05a9f 100644
+--- a/packages/material-x/src/core/utils/useDialogLayer.ts
++++ b/packages/material-x/src/core/utils/useDialogLayer.ts
+@@ -253,7 +253,7 @@ export function useDialogLayer(
+       // The attribute alone opens the dialog with no move of focus.
+       dialog.open = true;
+     } else {
+-      openDialog(dialog, modal);
++      openDialog(dialog, modal, !showsLayer);
+     }
+ 
+     if (isChange) {
+
+# 3. probes/ruling-inert-sheet.browser.test.ts.txt, on the trial
+
+## chromium
+close button | mouse | base
+    scrollY 0 | x ring=false | blur names x | closed o ring=false
+close button | mouse | source
+    scrollY 0 | x ring=false | blur names null | closed o ring=false
+close button | key | base
+    scrollY 0 | x ring=true | blur names x | closed o ring=true
+close button | key | source
+    scrollY 0 | x ring=true | blur names null | closed o ring=true
+close button | script | base
+    scrollY 0 | x ring=true | blur names x | closed o ring=true
+close button | script | source
+    scrollY 0 | x ring=true | blur names null | closed o ring=true
+close button | mouse, reopened in one task | base
+    scrollY 0 | x ring=false | blur names x,x | closed o ring=false
+close button | mouse, reopened in one task | source
+    scrollY 0 | x ring=false | blur names null,null | closed o ring=false
+close button | mouse, reopened while it closes | base
+    scrollY 0 | x ring=false | blur names x,x | closed o ring=false
+close button | mouse, reopened while it closes | source
+    scrollY 0 | x ring=false | blur names null,null | closed o ring=false
+close button | mouse, below | base
+    scrollY 1290 | x ring=false | blur names x | closed o ring=false
+close button | mouse, below | source
+    scrollY 1290 | x ring=false | blur names null | closed o ring=false
+text alone | mouse | base
+    scrollY 88 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | mouse | source
+    scrollY 88 | mx-side-sheet ring=false | blur names null | closed o ring=false
+text alone | mouse | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names null | closed o ring=false
+text alone | key | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | key | source
+    scrollY 88 | mx-side-sheet ring=true | blur names null | closed o ring=true
+text alone | key | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names null | closed o ring=true
+text alone | script | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | source
+    scrollY 88 | mx-side-sheet ring=true | blur names null | closed o ring=true
+text alone | script | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names null | closed o ring=true
+text alone | mouse, reopened in one task | base
+    scrollY 88 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened in one task | source
+    scrollY 88 | mx-side-sheet ring=false | blur names null,null | closed o ring=false
+text alone | mouse, reopened in one task | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names null,null | closed o ring=false
+text alone | mouse, reopened while it closes | base
+    scrollY 88 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened while it closes | source
+    scrollY 88 | mx-side-sheet ring=false | blur names null,null | closed o ring=false
+text alone | mouse, reopened while it closes | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names null,null | closed o ring=false
+text alone | mouse, below | base
+    scrollY 1554 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | mouse, below | source
+    scrollY 1554 | mx-side-sheet ring=false | blur names null | closed o ring=false
+text alone | mouse, below | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names null | closed o ring=false
+
+## firefox
+close button | mouse | base
+    scrollY 0 | x ring=false | blur names mx-side-sheet | closed o ring=false
+close button | mouse | source
+    scrollY 0 | x ring=false | blur names x | closed o ring=false
+close button | key | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet | closed o ring=true
+close button | key | source
+    scrollY 0 | x ring=true | blur names x | closed o ring=true
+close button | script | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet | closed o ring=true
+close button | script | source
+    scrollY 0 | x ring=true | blur names x | closed o ring=true
+close button | mouse, reopened in one task | base
+    scrollY 0 | x ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+close button | mouse, reopened in one task | source
+    scrollY 0 | x ring=false | blur names x,x | closed o ring=false
+close button | mouse, reopened while it closes | base
+    scrollY 0 | x ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+close button | mouse, reopened while it closes | source
+    scrollY 0 | x ring=false | blur names x,x | closed o ring=false
+close button | mouse, below | base
+    scrollY 1554 | x ring=false | blur names mx-side-sheet | closed o ring=false
+close button | mouse, below | source
+    scrollY 1290 | x ring=false | blur names x | closed o ring=false
+text alone | mouse | base
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | mouse | source
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | mouse | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | key | base
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | key | source
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | key | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | base
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | source
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | mouse, reopened in one task | base
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened in one task | source
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened in one task | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened while it closes | base
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened while it closes | source
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, reopened while it closes | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet,mx-side-sheet | closed o ring=false
+text alone | mouse, below | base
+    scrollY 1554 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | mouse, below | source
+    scrollY 1554 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+text alone | mouse, below | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=false
+
+## webkit
+close button | mouse | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet | closed o ring=true
+close button | mouse | source
+    scrollY 0 | x ring=false | blur names x | closed o ring=true
+close button | key | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet | closed o ring=true
+close button | key | source
+    scrollY 0 | x ring=true | blur names x | closed o ring=true
+close button | script | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet | closed o ring=true
+close button | script | source
+    scrollY 0 | x ring=true | blur names x | closed o ring=true
+close button | mouse, reopened in one task | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+close button | mouse, reopened in one task | source
+    scrollY 0 | x ring=true | blur names x,x | closed o ring=true
+close button | mouse, reopened while it closes | base
+    scrollY 0 | x ring=true | blur names mx-side-sheet,x | closed o ring=true
+close button | mouse, reopened while it closes | source
+    scrollY 0 | x ring=true | blur names x,x | closed o ring=true
+close button | mouse, below | base
+    scrollY 1290 | x ring=true | blur names mx-side-sheet | closed o ring=true
+close button | mouse, below | source
+    scrollY 1290 | x ring=false | blur names x | closed o ring=true
+text alone | mouse | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | mouse | source
+    scrollY 88 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=true
+text alone | mouse | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=true
+text alone | key | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | key | source
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | key | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | source
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | script | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | mouse, reopened in one task | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+text alone | mouse, reopened in one task | source
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+text alone | mouse, reopened in one task | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+text alone | mouse, reopened while it closes | base
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+text alone | mouse, reopened while it closes | source
+    scrollY 88 | mx-side-sheet ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+text alone | mouse, reopened while it closes | source+quiet
+    scrollY 0 | mx-side-sheet ring=true | blur names mx-side-sheet,mx-side-sheet | closed o ring=true
+text alone | mouse, below | base
+    scrollY 1554 | mx-side-sheet ring=true | blur names mx-side-sheet | closed o ring=true
+text alone | mouse, below | source
+    scrollY 1554 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=true
+text alone | mouse, below | source+quiet
+    scrollY 0 | mx-side-sheet ring=false | blur names mx-side-sheet | closed o ring=true
+
+# 4. The behavior files of mx-side-sheet, mx-bottom-sheet and mx-dialog, and useDialogLayer's, on the trial: tests/side-sheet, tests/core/utils/useDialogLayer.browser.test.ts, tests/bottom-sheet/bottom-sheet.browser.test.ts and tests/dialog/dialog.browser.test.ts, without the visual rows, 7 files
+
+chromium: 501 passed, 0 failed, 0 skipped
+firefox: 488 passed, 0 failed, 13 skipped
+webkit: 469 passed, 0 failed, 32 skipped

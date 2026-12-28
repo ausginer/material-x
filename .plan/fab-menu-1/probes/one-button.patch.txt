@@ -1,0 +1,630 @@
+diff --git a/packages/material-x/src/fab-menu/fab-menu.tpl.html b/packages/material-x/src/fab-menu/fab-menu.tpl.html
+index 044544869..1b29be415 100644
+--- a/packages/material-x/src/fab-menu/fab-menu.tpl.html
++++ b/packages/material-x/src/fab-menu/fab-menu.tpl.html
+@@ -1,19 +1,13 @@
+-<mx-fab class="fab" part="fab" aria-expanded="false">
+-  <slot name="icon" slot="icon"></slot>
+-</mx-fab>
+ <div class="layer" popover="manual">
+   <div class="popover" popover="auto">
+-    <button class="close" type="button" aria-expanded="true">
+-      <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">
++    <mx-fab class="fab" part="fab" aria-expanded="false">
++      <slot class="icon" name="icon" slot="icon"></slot>
++      <svg class="glyph" slot="icon" viewBox="0 -960 960 960" aria-hidden="true">
+         <path
+           d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+         />
+       </svg>
+-      <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+-    </button>
+-    <!--
+-      Firefox makes a scroll container a tab stop, which tabindex="-1" prevents.
+-    -->
++    </mx-fab>
+     <div class="items" tabindex="-1"><slot></slot></div>
+   </div>
+ </div>
+diff --git a/packages/material-x/src/fab-menu/fab-menu.ts b/packages/material-x/src/fab-menu/fab-menu.ts
+index f57761a02..f7cb9b925 100644
+--- a/packages/material-x/src/fab-menu/fab-menu.ts
++++ b/packages/material-x/src/fab-menu/fab-menu.ts
+@@ -9,7 +9,6 @@ import {
+ } from '@ydinjs/core/element.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+-import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+ import '../core/styles/elevation/elevation.runtime.ts';
+ import focusStyles from '../core/styles/focus/focus.css.ts' with { type: 'css' };
+@@ -119,34 +118,31 @@ export default class FABMenu extends FABMenuConstructor {
+     );
+     const fab = root.querySelector<HTMLElement>('.fab')!;
+     const popover = root.querySelector<HTMLElement>('.popover')!;
+-    const close = root.querySelector<HTMLElement>('.close')!;
+     const list = root.querySelector<HTMLElement>('.items')!;
+     const slot = root.querySelector<HTMLSlotElement>('.items > slot')!;
+     const innards = internals(this);
++    const drawTonal = () => { fab.toggleAttribute('tonal', this.hasAttribute('tonal') && !innards.states.has('open')); };
+
+     useAttributes(this, {
+       size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
+       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
+       tonal: (_, newValue) => toggleState(innards, 'tonal', newValue !== null),
+-      'aria-label': transfer(close, 'aria-label'),
+     });
+     useAttributes(this, {
+       size: transfer(fab, 'size'),
+       color: transfer(fab, 'color'),
+-      tonal: transfer(fab, 'tonal'),
++      tonal: () => { drawTonal(); },
+       'aria-label': transfer(fab, 'aria-label'),
+     });
+-    useARIAReferences(this, [fab, close], [fab, close]);
++    useARIAReferences(this, [fab], [fab]);
+
+-    // The FAB and the items are in the host too, and have ripples of their own.
+-    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, close, close);
+
+     useOpenPart(this, {
+       fab,
+       layer: root.querySelector<HTMLElement>('.layer')!,
+       popover,
+-      close,
+       list,
++      drawTonal,
+     });
+     useRevealedFocus(this, list);
+     useCloseOnTab(this, popover);
+diff --git a/packages/material-x/src/fab-menu/hooks/useOpenPart.ts b/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
+index 2aa1f0e87..bd471ed19 100644
+--- a/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
++++ b/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
+@@ -1,113 +1,82 @@
+-import {
+-  internals,
+-  use,
+-  type ControlledElement,
+-} from '@ydinjs/core/element.js';
++import { internals, use, type ControlledElement } from '@ydinjs/core/element.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+
+-/** The elements of the FAB menu's shadow tree that open and close. */
+-export type OpenPart = Readonly<{
+-  /** The FAB, which opens the popover. */
+-  fab: HTMLElement;
+-  /** The `manual` popover around `popover`. */
+-  layer: HTMLElement;
+-  /** The `auto` popover that holds the close button and the items. */
+-  popover: HTMLElement;
+-  /** The button that takes the FAB's place while the popover is open. */
+-  close: HTMLElement;
+-  /** The scroll container of the items. */
+-  list: HTMLElement;
+-}>;
++export type OpenPart = Readonly<{ fab: HTMLElement; layer: HTMLElement; popover: HTMLElement; list: HTMLElement; drawTonal: () => void }>;
+
+-/**
+- * Opens the FAB menu's popover from its FAB and closes it from its close
+- * button, moves focus between the two buttons, and keeps the custom state
+- * `open` and the FAB's expanded state. Each opening scrolls the items to their
+- * end, which is next to the FAB.
+- *
+- * An `auto` popover leaves the top layer when it closes, before its closing is
+- * drawn. So the layer around it stays shown until the motion has ended, and
+- * the FAB menu is closing while the layer is shown without the state `open`.
+- * The styles read the two in the same way.
+- */
+-export function useOpenPart(
+-  host: ControlledElement,
+-  { fab, layer, popover, close, list }: OpenPart,
+-): void {
++export function useOpenPart(host: ControlledElement, { fab, layer, popover, list, drawTonal }: OpenPart): void {
+   const innards = internals(host);
+-
++  const isPopoverOpen = () => popover.matches(':popover-open');
++  const isLayerShown = () => layer.matches(':popover-open');
+   const reflectOpen = (isOpen: boolean) => {
+     toggleState(innards, 'open', isOpen);
+     fab.setAttribute('aria-expanded', String(isOpen));
+-    // The closing popover is still drawn, and takes no press and no focus.
+-    popover.inert = !isOpen;
++    list.inert = !isOpen;
++    drawTonal();
+   };
+-
+-  const isLayerShown = () => layer.matches(':popover-open');
+-
+-  // The close button's motion is the last to end. The read computes the style,
+-  // so the list has the transitions that the close has just started. A new
+-  // opening cancels them, which settles their promises too.
+   const hideLayerAfterMotion = async () => {
+     await Promise.allSettled(
+-      close.getAnimations().map(async ({ finished }) => await finished),
++      [...fab.getAnimations({ subtree: true }), ...list.getAnimations()].map(async ({ finished }) => await finished),
+     );
+-
+-    // A layer that has left the document is hidden and can't be hidden again.
+     if (!innards.states.has('open') && isLayerShown()) {
+       layer.hidePopover();
+     }
+   };
+-
+-  // Each close runs it, whether by `Escape`, a press outside or the FAB menu,
+-  // and before the popover's own return of focus. So the state is off, and the
+-  // FAB can take focus, when focus returns to it.
+-  popover.addEventListener('beforetoggle', ({ newState }) => {
+-    const isOpen = newState === 'open';
+-    // Read before the popover is inert.
+-    const hasFocus = popover.matches(':focus-within');
+-
+-    reflectOpen(isOpen);
+-
+-    if (isOpen) {
+-      return;
+-    }
+-
+-    // The popover's own return isn't enough. It returns focus to the element
+-    // that had it before, and a press gives the FAB none in WebKit.
++  const close = () => {
++    const hasFocus = list.matches(':focus-within');
++    reflectOpen(false);
+     if (hasFocus) {
+       fab.focus({ preventScroll: true });
+     }
+-
+     void hideLayerAfterMotion();
++  };
++  popover.addEventListener('beforetoggle', ({ newState }) => {
++    if (newState === 'open') {
++      reflectOpen(true);
++    } else {
++      close();
++    }
++  });
++  // WebKit closes the popover without an event when a dialog opens.
++  popover.addEventListener('animationstart', () => {
++    if (innards.states.has('open') && !isPopoverOpen()) {
++      close();
++    }
+   });
+-
+   use(host, {
+-    // The browser closes a popover that leaves the document and fires no
+-    // `beforetoggle`. `moveBefore()` may leave it open.
+     disconnected() {
+-      reflectOpen(popover.matches(':popover-open'));
++      reflectOpen(isPopoverOpen());
+     },
+   });
+-
++  reflectOpen(false);
++  // Before the page's listeners, so that a dialog that one of them opens returns focus to the FAB.
++  host.addEventListener('click', ({ target }) => {
++    const item = (target as Element).closest<HTMLElement>('mx-fab-menu-item');
++    if (!item || !isPopoverOpen()) {
++      return;
++    }
++    const hadFocus = item.matches(':focus-within') || item.shadowRoot!.activeElement !== null;
++    fab.focus({ preventScroll: true });
++    if (hadFocus) {
++      setTimeout(() => setTimeout(() => {
++        if (isPopoverOpen()) {
++          item.focus({ preventScroll: true });
++        }
++      }));
++    }
++  }, { capture: true });
+   fab.addEventListener('click', () => {
+-    // A popover that is out of the document can't be shown.
++    if (isPopoverOpen()) {
++      popover.hidePopover();
++      return;
++    }
+     if (!host.isConnected) {
+       return;
+     }
+-
+-    // An opening during closing finds the layer shown.
++    fab.focus({ preventScroll: true });
+     if (!isLayerShown()) {
+       layer.showPopover();
+     }
+-
+     popover.showPopover();
+-    // A scroll position can outlive the close.
+     list.scrollTop = list.scrollHeight;
+-    close.focus();
+-  });
+-
+-  close.addEventListener('click', () => {
+-    popover.hidePopover();
+   });
+ }
+diff --git a/packages/material-x/src/fab-menu/hooks/useRevealedFocus.ts b/packages/material-x/src/fab-menu/hooks/useRevealedFocus.ts
+index 6496018cd..a4dffe572 100644
+--- a/packages/material-x/src/fab-menu/hooks/useRevealedFocus.ts
++++ b/packages/material-x/src/fab-menu/hooks/useRevealedFocus.ts
+@@ -28,8 +28,9 @@ export function useRevealedFocus(host: HTMLElement, list: HTMLElement): void {
+
+     // An item's offset is from the top of the list's popover, which is the
+     // window's top. It leaves out transforms and the scroll position.
+-    const top = focused.offsetTop - list.scrollTop;
++    const scale = list.getBoundingClientRect().height / list.offsetHeight;
++    const top = (focused.offsetTop - list.scrollTop) * scale;
+
+-    revealBox(list, { top, bottom: top + focused.offsetHeight });
++    revealBox(list, { top, bottom: top + focused.offsetHeight * scale });
+   });
+ }
+diff --git a/packages/material-x/src/fab-menu/styles/default/main.styles.css b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+index fc7ff39ef..05249fe77 100644
+--- a/packages/material-x/src/fab-menu/styles/default/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+@@ -1,130 +1,73 @@
+-/*
+- * The host is a box as large as its FAB, and draws nothing of its own. A page
+- * places it where it would place the FAB.
+- *
+- * The FAB menu is open while the host has the state `open`, and closing while
+- * `.layer` is shown without it.
+- */
+ :host {
+-  /*
+-   * When the FAB takes over from the closing close button: the button has the
+-   * FAB's size and shape then, and fades out in the time that is left.
+-   */
+-  --_takeover: calc(
+-    var(--_fab-menu-spatial-duration) - var(--_fab-menu-effects-duration)
+-  );
+-
+-  display: inline-flex;
+-  vertical-align: top;
+-}
+-
+-/* The open part is anchored to the FAB's native button. */
+-.fab::part(impl) {
++  --_place-width: var(--md-fab-container-width, var(--_fab-container-width));
++  --_place-height: var(--md-fab-container-height, var(--_fab-container-height));
++  display: inline-grid; vertical-align: top;
++}
++/* The FAB's place in the page, which the open part is anchored to. */
++:host::before {
++  content: '';
++  grid-area: 1 / 1;
++  inline-size: var(--_place-width);
++  block-size: var(--_place-height);
+   anchor-name: --fab;
+ }
+-
+-/* The FAB keeps its box, and isn't drawn, pressed or announced. */
+-:host(:state(open)) .fab {
+-  visibility: hidden;
+-}
+-
+-/*
+- * Until it takes over, the FAB isn't drawn during closing. It isn't hidden by
+- * `visibility`, because it has focus and takes a press.
+- */
+-:host(:not(:state(open))) .fab:has(~ .layer:popover-open)::part(impl) {
+-  animation: fab-held var(--_takeover);
+-}
+-
+-/*
+- * A filter and not `opacity`, because the build scales a filter's time by the
+- * reduced-motion multiplier. Under reduced motion, the FAB is drawn from the
+- * close on, and the close button, which has its size and shape at once, covers
+- * it until its own fade, whose delay isn't scaled.
+- */
+-@keyframes fab-held {
+-  from,
+-  to {
+-    filter: opacity(0);
+-  }
+-}
+-
+-.layer,
+-.popover,
+-.close {
+-  all: unset;
+-}
+-
+-/* Draws nothing. The close button and the items take the presses. */
+-.layer {
+-  position: fixed;
+-  pointer-events: none;
+-}
+-
+-.layer:not(:popover-open) {
+-  display: none;
++.layer, .popover { all: unset; display: contents; }
++.fab::part(impl) { grid-area: 1 / 1; }
++.items { display: none; }
++.glyph {
++  position: absolute; inset: 0; margin: auto;
++  inline-size: var(--_close-button-icon-size); block-size: var(--_close-button-icon-size);
++  fill: currentColor; opacity: 0; rotate: -90deg;
+ }
++.icon { display: grid; place-items: center; }
+
+-/*
+- * From the window's top to the FAB's bottom edge, with the FAB's trailing edge.
+- * It has the insets only while it is drawn: in WebKit, a closed element whose
+- * styles have `anchor()` keeps the page from drawing anything until every
+- * image and font has loaded (#858). `position-area` would misplace it in
+- * Firefox where its direction isn't the page's.
+- */
++.layer:popover-open { display: block; position: fixed; pointer-events: none; }
+ .layer:popover-open > .popover {
+   --_fab-menu-item-shown: 1;
+-
+-  position: fixed;
+-  position-anchor: --fab;
+-  /* The FAB is hidden, and would hide what is anchored to it. */
+-  position-visibility: always;
+-  top: 0;
+-  right: anchor(right);
+-  bottom: anchor(bottom);
+-  display: flex;
+-  flex-direction: column;
+-  justify-content: flex-end;
+-
+-  &:dir(rtl) {
+-    right: auto;
+-    left: anchor(left);
+-  }
++  position: fixed; position-anchor: --fab; position-visibility: always;
++  top: 0; left: 16px; right: anchor(right); bottom: anchor(bottom);
++  display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch;
++  &:dir(rtl) { right: 16px; left: anchor(left); }
++}
++:host(:not(:state(open))) .layer:popover-open > .popover { --_fab-menu-item-shown: 0; }
++.layer:popover-open > .popover:not(:popover-open) { animation: popover-closed 1ms; }
++@keyframes popover-closed { from { --_x: 0; } }
++
++.layer:popover-open .fab::part(impl) {
++  position: absolute; z-index: 1; pointer-events: auto;
++  inset-block-start: calc(100% - var(--_place-height));
++  inset-inline-end: 0;
++  transition:
++    padding var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
++    border-radius var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
++    background-color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing),
++    --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+ }
+-
+-:host(:not(:state(open))) .layer:popover-open > .popover {
+-  --_fab-menu-item-shown: 0;
++.layer:popover-open .icon, .layer:popover-open .glyph {
++  transition:
++    rotate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
++    opacity var(--_fab-menu-icon-duration) var(--_fab-menu-icon-easing),
++    color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+ }
+-
+-/*
+- * The items' scroll container ends with the FAB's box, so the items scroll
+- * behind the close button, which is at that box's top. The padding keeps the last
+- * item above the close button, and has room at the other edges for the items'
+- * shadows and focus indicators, which the container clips.
+- */
+-.items {
+-  display: flex;
+-  flex-direction: column;
+-  align-items: flex-end;
+-  gap: var(--_fab-menu-item-between-space);
+-  min-block-size: 0;
+-  margin-inline: -16px;
+-  padding: 16px;
+-  padding-block-end: calc(
+-    var(--_fab-container-height) + var(--_close-button-between-space)
+-  );
+-  scroll-padding-block: 16px
+-    calc(var(--_fab-container-height) + var(--_close-button-between-space));
+-  overflow-y: auto;
+-  overscroll-behavior: contain;
+-  scrollbar-width: none;
++.layer:popover-open .icon::slotted(*) { transition: color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing); }
++:host(:state(open)) .fab {
++  --md-fab-container-width: var(--_close-button-container-width);
++  --md-fab-container-height: var(--_close-button-container-height);
+ }
++:host(:state(open)) .fab::part(impl) { border-radius: var(--_close-button-container-shape); }
++:host(:state(open)) .icon { opacity: 0; rotate: 90deg; }
++:host(:state(open)) .glyph { opacity: 1; rotate: 0deg; }
+
+-.close,
+-.items ::slotted(*) {
+-  pointer-events: auto;
++.layer:popover-open .items {
++  display: flex; flex-direction: column; align-items: flex-end;
++  gap: var(--_fab-menu-item-between-space);
++  min-block-size: 0; margin-inline: -16px; padding: 16px;
++  padding-block-end: calc(var(--_place-height) + var(--_close-button-between-space));
++  scroll-padding-block: 16px calc(var(--_place-height) + var(--_close-button-between-space));
++  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+ }
+-
++:host(:not(:state(open))) .layer:popover-open .items { visibility: hidden; transition: visibility 0s linear 288ms; }
++.items ::slotted(*) { pointer-events: auto; }
+ /*
+  * An item's place in the order in which the items move, which delays it. On
+  * opening, the item next to the FAB is the first, and on closing the last. No
+@@ -178,139 +121,6 @@
+   }
+ }
+
+-/*
+- * The close button's top trailing corner is the FAB's at every size that it
+- * has while it moves: its top is the FAB's height above the open part's end. It
+- * is before the items in the tree, so that Tab reaches it first, and above them.
+- */
+-.close {
+-  --_level: var(--_close-button-container-elevation);
+-  --_shadow-color: var(--_close-button-container-shadow-color);
+-  --_ripple-color: var(--_close-button-state-layer-color);
+-  --_ripple-opacity: var(--_close-button-state-layer-opacity);
+-
+-  box-sizing: border-box;
+-  position: absolute;
+-  z-index: 1;
+-  inset-block-start: calc(100% - var(--_fab-container-height));
+-  inset-inline-end: 0;
+-  display: grid;
+-  place-items: center;
+-  inline-size: var(--_close-button-container-width);
+-  block-size: var(--_close-button-container-height);
+-  border-radius: var(--_close-button-container-shape);
+-  background-color: var(--_close-button-container-color);
+-  color: var(--_close-button-icon-color);
+-  box-shadow:
+-    var(--_elevation-umbra), var(--_elevation-penumbra),
+-    var(--_elevation-ambient);
+-  transition:
+-    inline-size var(--_fab-menu-spatial-duration)
+-      var(--_fab-menu-spatial-easing),
+-    block-size var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+-    border-radius var(--_fab-menu-spatial-duration)
+-      var(--_fab-menu-spatial-easing),
+-    background-color var(--_fab-menu-effects-duration)
+-      var(--_fab-menu-effects-easing),
+-    color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing),
+-    --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+-
+-  &:focus-visible {
+-    outline: var(--_focus-indicator-thickness) solid
+-      var(--_focus-indicator-color);
+-    outline-offset: var(--_focus-indicator-outline-offset);
+-  }
+-}
+-
+-.glyph {
+-  inline-size: var(--_close-button-icon-size);
+-  block-size: var(--_close-button-icon-size);
+-  fill: currentColor;
+-  transition:
+-    rotate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+-    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+-}
+
+-/* Opening starts as the FAB. */
+-@starting-style {
+-  .close {
+-    inline-size: var(--_fab-container-width);
+-    block-size: var(--_fab-container-height);
+-    border-radius: var(--_fab-container-shape);
+-    background-color: var(--_fab-container-color);
+-    color: var(--_fab-icon-color);
+-  }
+
+-  .glyph {
+-    rotate: -90deg;
+-    opacity: 0;
+-  }
+-}
+-
+-/*
+- * Closing goes back to the FAB, and the close button then fades out over it. The
+- * FAB draws its own shadow from the takeover on, so the button's goes at once
+- * then. The level stays, because in WebKit a transition of a custom property ends
+- * the others that start with it on the element. The close icon stays as it is
+- * and goes with the button's fade, because the FAB's icon appears only by it.
+- */
+-:host(:not(:state(open))) {
+-  .close {
+-    inline-size: var(--_fab-container-width);
+-    block-size: var(--_fab-container-height);
+-    border-radius: var(--_fab-container-shape);
+-    background-color: var(--_fab-container-color);
+-    color: var(--_fab-icon-color);
+-    box-shadow: none;
+-    opacity: 0;
+-    transition:
+-      inline-size var(--_fab-menu-spatial-duration)
+-        var(--_fab-menu-spatial-easing),
+-      block-size var(--_fab-menu-spatial-duration)
+-        var(--_fab-menu-spatial-easing),
+-      border-radius var(--_fab-menu-spatial-duration)
+-        var(--_fab-menu-spatial-easing),
+-      background-color var(--_fab-menu-effects-duration)
+-        var(--_fab-menu-effects-easing),
+-      color var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing),
+-      opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
+-        var(--_takeover),
+-      box-shadow 0s linear calc(var(--_takeover));
+-  }
+-}
+-
+-/*
+- * The state layer follows the close button's own hover, and not the host's. In
+- * Chromium, a pointer over the open part, which is in the top layer, doesn't
+- * hover the host.
+- */
+-:host .close:not(:hover, :focus-visible) > .ripple::before {
+-  opacity: 0;
+-}
+-
+-:host .close:is(:hover, :focus-visible) > .ripple::before {
+-  opacity: var(--_close-button-state-layer-opacity);
+-}
+-
+-/* The press wave, at the pressed state's opacity, hovered or not. */
+-:host .ripple::after {
+-  opacity: var(--_close-button-press-layer-opacity);
+-}
+-
+-/* Forced colors replace the container's fill and its elevation, so it keeps an
+- * edge. The focus indicator replaces it while it shows. */
+-@media (forced-colors: active) {
+-  .close:not(:focus-visible) {
+-    outline: 1px solid CanvasText;
+-    outline-offset: -1px;
+-  }
+-}
+-
+-/* An unset value falls back, and an ancestor's doesn't reach it. */
+-@layer {
+-  :host {
+-    --_ripple-color: initial;
+-    --_ripple-opacity: initial;
+-    --_shadow-color: initial;
+-  }
+-}
++@media (forced-colors: active) { .glyph { fill: ButtonText; } }
+diff --git a/packages/material-x/src/fab-menu/styles/default/tokens.ts b/packages/material-x/src/fab-menu/styles/default/tokens.ts
+index 80ab31613..0aa846e19 100644
+--- a/packages/material-x/src/fab-menu/styles/default/tokens.ts
++++ b/packages/material-x/src/fab-menu/styles/default/tokens.ts
+@@ -32,6 +32,8 @@ const MOTION_TOKENS: TokenSet = {
+   'fab-menu.effects.easing': motionEffects['expressive.fast-effects'],
+   'fab-menu.effects.duration':
+     motionEffects['expressive.fast-effects.duration'],
++  'fab-menu.icon.easing': motionEffects['expressive.default-effects'],
++  'fab-menu.icon.duration': motionEffects['expressive.default-effects.duration'],
+ };
+
+ /**
+diff --git a/packages/material-x/src/fab-menu/styles/item/main.styles.css b/packages/material-x/src/fab-menu/styles/item/main.styles.css
+index 48792f76a..d2ba9a1aa 100644
+--- a/packages/material-x/src/fab-menu/styles/item/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/item/main.styles.css
+@@ -23,7 +23,9 @@
+   align-items: center;
+   gap: var(--_fab-menu-item-icon-label-space);
+   max-inline-size: 100%;
+-  block-size: var(--_fab-menu-item-container-height);
++  min-inline-size: min-content;
++  min-block-size: var(--_fab-menu-item-container-height);
++  padding-block: calc((var(--_fab-menu-item-container-height) - var(--_fab-menu-item-label-text-line-height)) / 2);
+   padding-inline: var(--_fab-menu-item-leading-space)
+     var(--_fab-menu-item-trailing-space);
+   border-radius: var(--_fab-menu-item-container-shape);
+@@ -34,7 +36,6 @@
+   font-weight: var(--_fab-menu-item-label-text-font-weight);
+   letter-spacing: var(--_fab-menu-item-label-text-font-tracking);
+   line-height: var(--_fab-menu-item-label-text-line-height);
+-  white-space: nowrap;
+   /* `all: unset` resets the elevation stylesheet's penumbra. */
+   box-shadow: var(--_elevation-penumbra);
+   opacity: var(--_fab-menu-item-shown);

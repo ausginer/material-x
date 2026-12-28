@@ -1,0 +1,8 @@
+
+import { readFileSync, writeFileSync, copyFileSync, rmSync } from 'node:fs'; import { spawnSync, execSync } from 'node:child_process';
+const R='<repo>/packages/material-x/', S='<scratch>/', P='<repo>/.plan/fab-menu-1/probes/', H='src/fab-menu/hooks/useItemClickFocus.ts';
+const src=readFileSync(R+H,'utf8'); const E="          hasBorrowedFocus = false;\n\n";
+const V={ 'none':src, 'no-keydown':src.replace("  fab.addEventListener('keydown', cancelKey);\n",''), 'no-keyup':src.replace("  fab.addEventListener('keyup', cancelKey);\n",''), 'end-early':src.replace(E,'').replace("      setTimeout(() => {\n        setTimeout(() => {","      setTimeout(() => {\n        hasBorrowedFocus = false;\n        setTimeout(() => {") };
+copyFileSync(P+'click-keys-config.ts.txt',R+'zz-config.ts'); copyFileSync(P+'click-keys.browser.test.ts.txt',R+'tests/zz-arch.browser.test.ts');
+try { for (const [n,s] of Object.entries(V)) { if(n!=='none'&&s===src) { console.log(n,'NO MATCH'); continue; } writeFileSync(R+H,s); for (const e of ['chromium','firefox','webkit']) { const r=spawnSync('aube',['exec','--','vitest','run','-c','zz-config.ts','tests/zz-arch','-t','F2|F3','--silent=false','--reporter=verbose'],{cwd:R,env:{...process.env,MX_TEST_ENGINES:e},encoding:'utf8',maxBuffer:1e8}); const l=[...new Set(r.stdout.match(/PROBE .*/g)??[])]; writeFileSync(S+'arch-'+n+'-'+e+'.out',l.join('\n')+'\n'); console.log(n,e,l.length); } } } finally { writeFileSync(R+H,src); rmSync(R+'zz-config.ts'); rmSync(R+'tests/zz-arch.browser.test.ts'); }
+console.log('git:',execSync('git status --porcelain',{cwd:R}).toString()||'clean');

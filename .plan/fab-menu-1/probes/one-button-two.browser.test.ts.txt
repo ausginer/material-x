@@ -1,0 +1,121 @@
+import { it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import { centreOf, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { createTooltip, deepActiveElement } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, SIX_LABELS, markup, partsOf, render as render0, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const act = () => { let e = document.activeElement; const p: string[] = []; while (e) { p.push(e.localName + (e.id ? '#' + e.id : '')); e = e.shadowRoot?.activeElement ?? null; } const d = deepActiveElement(); const it = (d?.getRootNode() as ShadowRoot)?.host; return p.join('>') + (it?.localName === 'mx-fab-menu-item' ? ':' + it.textContent : ''); };
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(r1); };
+type P = FABMenuParts & { icon: HTMLElement; glyph: HTMLElement; fabEl: HTMLElement; items2: HTMLElement };
+const more = (p: FABMenuParts): P => { const root = p.menu.shadowRoot!; return { ...p, icon: root.querySelector<HTMLElement>('.icon')!, glyph: root.querySelector<HTMLElement>('.glyph')!, fabEl: root.querySelector<HTMLElement>('.fab')!, items2: root.querySelector<HTMLElement>('.items')! }; };
+const render = async (html?: string) => more(await render0(html));
+const st = (p: P) => ({ pop: p.popover.matches(':popover-open'), layer: p.layer.matches(':popover-open'), open: p.menu.matches(':state(open)'), exp: p.fab.getAttribute('aria-expanded') });
+const look = (p: P) => { const c = getComputedStyle(p.fab); const b = p.fab.getBoundingClientRect(); const m = p.menu.getBoundingClientRect(); return { w: r1(b.width), h: r1(b.height), dt: r1(b.top - m.top), dr: r1(m.right - b.right), dl: r1(b.left - m.left), rad: c.borderTopLeftRadius, bg: c.backgroundColor, ic: r1(Number(getComputedStyle(p.icon).opacity)), gl: r1(Number(getComputedStyle(p.glyph).opacity)), hov: getComputedStyle(p.fab.querySelector('.ripple')!, '::before').opacity, sh: c.boxShadow.length, lay: p.layer.matches(':popover-open'), last: r1(Number(getComputedStyle(p.buttons.at(-1)!).opacity)) }; };
+const trace = async (p: P, go: () => void, ms = 700) => { const t0 = performance.now(); const l: any[] = []; go(); while (performance.now() - t0 < ms) { l.push([Math.round(performance.now() - t0), look(p)]); await nextFrame(); } return l; };
+const short = (l: any[]) => l.map(([t, x]) => [t, x.w, x.h, x.dt, x.dr, x.rad, x.bg.replace(/[^0-9,.]/g, ''), x.ic, x.gl, x.hov, x.lay ? 1 : 0, x.last].join(' '));
+
+
+const roots = (p: P) => [p.menu.shadowRoot!, p.fabEl.shadowRoot!, ...p.items.map((i) => i.shadowRoot!)];
+const anims = (p: P) => roots(p).flatMap((r) => r.getAnimations()).concat(p.menu.getAnimations({ subtree: true })).filter((a) => a.effect?.getComputedTiming().iterations !== Infinity && (a as CSSAnimation).animationName !== 'popover-closed');
+const FX = CORNER;
+it('G container surfaces', async () => {
+  const res: any = {};
+  for (const kind of ['modal', 'auto popover']) {
+    const inner = markup('style="position:absolute;right:8px;bottom:8px"');
+    const p = await render(kind === 'modal' ? '<dialog id="o" style="width:300px;height:300px">' + inner + '</dialog>' : '<div id="o" popover style="width:300px;height:300px">' + inner + '</div>');
+    const o = document.querySelector<any>('#o')!; kind === 'modal' ? o.showModal() : o.showPopover();
+    const isO = () => kind === 'modal' ? o.open : o.matches(':popover-open');
+    await clickCentre(p.fab); await wait(600); const a = [isO(), st(p).open, act()]; await userEvent.keyboard('{Escape}'); await wait(600); const b = [isO(), st(p).open, act()];
+    await clickCentre(p.fab); await wait(600); const lk = look(p); await clickCentre(p.fab); await wait(600); const c = [isO(), st(p).open];
+    res[kind] = { a, b, c, corner: [lk.dt, lk.dr] };
+    // the container closes while the FAB menu is open
+    await clickCentre(p.fab); await wait(600); kind === 'modal' ? o.close() : o.hidePopover(); await wait(600); const d = st(p); kind === 'modal' ? o.showModal() : o.showPopover(); await wait(900); res[kind].reshown = [d, st(p), look(p).w, look(p).gl]; await clickCentre(p.fab); await wait(600); res[kind].press = st(p).open;
+  }
+  out('G', res);
+}, 40000);
+it('S a dialog that opens over it', async () => {
+  const ways: Record<string, (d: HTMLDialogElement) => void> = { showModal: (d) => d.showModal(), show: (d) => d.show(), timer: (d) => { setTimeout(() => d.showModal(), 20); } };
+  for (const [n, way] of Object.entries(ways)) {
+    const p = await render(markup() + '<dialog id="d"><button id="ok">OK</button></dialog>'); const d = document.querySelector('dialog')!;
+    p.items[0]!.addEventListener('click', () => way(d)); await clickCentre(p.fab); await wait(600); await clickCentre(p.buttons[0]!); await wait(60); const early = st(p); await wait(800); const under = { ...st(p), gl: look(p).gl, rad: look(p).rad };
+    if (n === 'show') d.close(); else await userEvent.keyboard('{Escape}'); await wait(700); const after = { ...st(p), act: act() };
+    await clickCentre(p.fab); await wait(600); const re = st(p).open; await userEvent.keyboard('{Escape}'); await wait(600);
+    out('S ' + n, { early, under, after, re, end: st(p) });
+  }
+  // opened without an item press
+  const p = await render(markup() + '<dialog id="d"><button id="ok">OK</button></dialog>'); const d = document.querySelector('dialog')!; await clickCentre(p.fab); await wait(600); d.showModal(); await wait(700); const u = { ...st(p), gl: look(p).gl }; d.close(); await wait(100); out('S script', { u, act: act() });
+}, 40000);
+it('Q focus after a dialog', async () => {
+  const res: any = {};
+  const D = '<dialog id="d"><button id="ok">OK</button></dialog>';
+  const run = async (n: string, key: boolean, go: (p: P, d: HTMLDialogElement) => void) => {
+    const p = await render(markup() + D); const d = document.querySelector('dialog')!; go(p, d);
+    p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(500);
+    if (key) { await userEvent.keyboard(TAB); await userEvent.keyboard('{Enter}'); } else { await clickCentre(p.buttons[0]!); }
+    await wait(500); const o = d.open; await userEvent.keyboard('{Escape}'); await wait(300); res[n + (key ? ' key' : ' press')] = [o, act()];
+  };
+  for (const key of [true, false]) {
+    await run('listener', key, (p, d) => p.items[0]!.addEventListener('click', () => d.showModal()));
+    await run('timeout', key, (p, d) => p.items[0]!.addEventListener('click', () => { setTimeout(() => d.showModal()); }));
+    await run('raf', key, (p, d) => p.items[0]!.addEventListener('click', () => { requestAnimationFrame(() => d.showModal()); }));
+    await run('timeout20', key, (p, d) => p.items[0]!.addEventListener('click', () => { setTimeout(() => d.showModal(), 20); }));
+    await run('focusHostFirst', key, (p, d) => p.items[0]!.addEventListener('click', () => { p.menu.focus(); d.showModal(); }));
+  }
+  document.body.innerHTML = '<button id="b">b</button><mx-menu><mx-menu-item id="i">a</mx-menu-item></mx-menu>' + D; await nextFrame();
+  for (const mode of ['listener', 'timeout']) { const b = document.querySelector<HTMLElement>('#b')!; const m = document.querySelector('mx-menu')!; const d = document.querySelector('dialog')!; const ac = new AbortController(); b.addEventListener('click', () => m.showPopover({ source: b }), ac); document.querySelector('#i')!.addEventListener('click', () => { mode === 'listener' ? d.showModal() : setTimeout(() => d.showModal()); }, ac); b.focus(); await userEvent.keyboard('{Enter}'); await wait(300); await userEvent.keyboard('{Enter}'); await wait(300); const o = d.open; await userEvent.keyboard('{Escape}'); await wait(200); res['mx-menu ' + mode] = [o, act()]; ac.abort(); }
+  document.body.innerHTML = '<mx-select id="s"><span slot="label">L</span><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select>' + D; await nextFrame();
+  { const s = document.querySelector<HTMLElement>('#s')!; const d = document.querySelector('dialog')!; const read = () => [s.matches(':state(open)'), s.shadowRoot!.querySelector('mx-menu')!.matches(':popover-open')]; const ac = new AbortController(); s.addEventListener('change', () => d.showModal(), ac); await clickCentre(s); await wait(300); const o1 = read(); await userEvent.keyboard('{ArrowDown}'); await userEvent.keyboard('{Enter}'); await wait(400); const c1 = read(); if (d.open) d.close(); ac.abort(); await wait(300); if (!read()[1]) await clickCentre(s); await wait(300); const o2 = read(); d.showModal(); await wait(400); const u = read(); d.close(); await wait(300); res.select = { o1, c1, o2, underDialog: u, after: read() }; }
+  out('Q', res);
+}, 60000);
+it('L labels', async () => {
+  const L = 'Share with everyone in the organization';
+  for (const [w, place] of [[320, FX], [320, 'position:fixed;left:16px;bottom:16px'], [320, 'position:fixed;right:120px;bottom:16px'], [1280, FX]] as const) for (const dir of ['ltr', 'rtl']) {
+    await setWindow(w, 480);
+    const p = await render('<div dir="' + dir + '">' + markup('style="' + place + '"', [L, 'Share', 'Internationalization']) + '</div>'); await clickCentre(p.fab); await wait(600);
+    out('L ' + w + ' ' + place.slice(15) + ' ' + dir, { items: p.buttons.map(box), fab: box(p.fab), clip: p.buttons.map((b) => [b.scrollWidth - b.clientWidth, b.scrollHeight - b.clientHeight]), rad: getComputedStyle(p.buttons[0]!).borderRadius });
+    if (w === 320 && place === FX && dir === 'ltr') await page.screenshot({ path: './zz-label-' + server.browser + '.png' });
+  }
+}, 60000);
+it('Z zoom', async () => {
+  await setWindow(500, 500);
+  for (const z of [0.75, 1.5]) { const p = await render('<div style="zoom:' + z + '">' + markup('style="' + FX + '"', SIX_LABELS) + '</div>'); p.fab.focus(); await userEvent.keyboard('{Enter}'); await wait(600); const tabs: any[] = []; for (let i = 0; i < 6; i++) { await userEvent.keyboard(TAB); await wait(60); const b = p.buttons[i]!.getBoundingClientRect(); tabs.push([r1(b.top - p.items2.getBoundingClientRect().top), r1(p.fab.getBoundingClientRect().top - b.bottom)]); } out('Z ' + z, { tabs, l: [look(p).dt, look(p).dr] }); }
+}, 30000);
+it('M reduced motion', async () => {
+  await setReducedMotion(true);
+  try { const p = await render(markup('style="' + FX + '" size="large" tonal')); await clickCentre(p.fab); await wait(600); const l = await trace(p, () => p.fab.click(), 600); out('M', short(l).slice(0, 34)); const ends = l.findIndex(([, x]) => !x.lay); out('M end', [l[ends]?.[0], p.buttons.map((b) => getComputedStyle(b).opacity)]); } finally { await setReducedMotion(false); }
+}, 30000);
+it('N page overrides', async () => {
+  const p = await render('<style>mx-fab-menu{anchor-name:--page;--md-fab-container-height:72px;--md-fab-container-width:72px}</style>' + markup()); const c = look(p); const h = box(p.menu); await clickCentre(p.fab); await wait(600); out('N', { c, o: look(p), same: String(h) === String(box(p.menu)), gap: r1(box(p.fab)[1]! - box(p.buttons.at(-1)!)[3]!) });
+});
+it('R removal', async () => {
+  const res: any = {};
+  for (const when of ['open', 'closing']) { const p = await render(markup()); await clickCentre(p.fab); await wait(600); if (when === 'closing') { p.fab.click(); await wait(80); } p.menu.remove(); const outd = st(p); await wait(100); document.body.append(p.menu); await wait(100); const back = { ...st(p), l: look(p).gl, inert: p.items2.inert }; await clickCentre(p.fab); await wait(600); res[when] = { outd, back, re: st(p).open }; }
+  const p = await render(markup()); p.menu.remove(); p.fab.click(); res.outClick = st(p); out('R', res);
+}, 30000);
+it('K layering and frames', async () => {
+  const clip = '<div style="position:absolute;left:100px;top:300px;width:200px;height:140px;overflow:hidden;transform:translate(0);background:#eee">' + markup('size="large" tonal style="position:absolute;right:8px;bottom:8px"') + '</div><div style="position:fixed;left:0;right:0;top:380px;height:30px;background:orange;z-index:9"></div><div id="pp" popover="manual" style="margin:0;left:120px;top:200px;width:60px;height:60px;background:red"></div>';
+  const p = await render(clip); await clickCentre(p.fab); await wait(600); document.querySelector<HTMLElement>('#pp')!.showPopover(); await wait(50);
+  p.fab.click(); getComputedStyle(p.fab).width; const as = anims(p); as.forEach((a) => a.pause());
+  const times = [0, 50, 100, 150, 212, 300, 410]; const canvas = document.createElement('canvas'); canvas.width = 210 * times.length; canvas.height = 300; const ctx = canvas.getContext('2d')!; const ink: any[] = [];
+  for (const [i, t] of times.entries()) { as.forEach((a) => { a.currentTime = t; }); await nextFrame(); await nextFrame(); const im = new Image(); im.src = 'data:image/png;base64,' + (await page.screenshot({ save: false }) as any); await im.decode(); ctx.drawImage(im, 95, 160, 210, 300, 210 * i, 0, 210, 300); ink.push([look(p).w, look(p).ic, look(p).gl]); }
+  as.forEach((a) => a.play()); await wait(700); const end = st(p); document.body.replaceChildren(canvas); await page.screenshot({ element: canvas, path: './zz-frames-' + server.browser + '.png' }); out('K', { ink, end });
+}, 40000);
+it('F forced colors', async () => {
+  if (server.browser === 'webkit') return;
+  await commands.emulateForcedColors(true);
+  try { const p = await render(markup('style="' + FX + '"')); await clickCentre(p.fab); await wait(600); const c = getComputedStyle(p.fab); out('F', { outline: c.outline, glyph: getComputedStyle(p.glyph).fill, bg: c.backgroundColor }); await page.screenshot({ path: './zz-forced-' + server.browser + '.png' }); } finally { await commands.emulateForcedColors(false); }
+});
+it('T tree', async () => {
+  if (server.browser !== 'chromium') return;
+  const p = await render('<p id="n">Message actions</p><p id="ds">Acts</p><div id="wrap">' + markup('aria-labelledby="n" aria-describedby="ds" style="' + FX + '"').replace('aria-label="Actions" ', '') + '</div>');
+  const flat = (n: any): any[] => [[n.role, n.name, n.description, n.properties?.expanded, n.properties?.focused], ...n.children.flatMap(flat)];
+  const rd = async () => flat(await (commands as any).readAccessibilityTree('#wrap')).filter((x) => x[0] !== 'generic' && x[0] !== 'none');
+  const closed = await rd(); await clickCentre(p.fab); await wait(600); const open = await rd(); p.fab.click(); await wait(60); const closing = await rd(); out('T', { closed, open, closing });
+});

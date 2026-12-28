@@ -146,7 +146,7 @@ Ruled on 2026-12-13 by the architect, on the coordinator's task, from the implem
 
 ## RM5 without a component that has no elements
 
-**Ruled 2026-12-28 by the architect,** on the coordinator's task, on `repo/roadmap-row-1` from `main` at `6e7add69e`. It changes how RM5 reads `RD-169` property 5, and not the property. **Not built yet:** the first of #1157 and #1178 to merge builds it.
+**Ruled 2026-12-28 by the architect,** on the coordinator's task, on `repo/roadmap-row-1` from `main` at `6e7add69e`. It changes how RM5 reads `RD-169` property 5, and not the property. **Not built yet:** the first of #1157 and #1178 to merge builds it. **Implemented** by #1157.
 
 **The problem.** RM5 read the three statuses of a component without elements from the page built with the fixture. That build takes the fixture's entries, but the site's own mapping of components to elements. So each component that got elements broke the row, and its unit named another one. On `main` three components have none: the FAB menu, the date pickers and the time pickers. #1157 and #1178 leave one.
 
@@ -178,6 +178,8 @@ With the fixture as it is on `main`, the last column is 0 once #1178 is in. The 
 - **Another component without elements.** After both merges only the time pickers are left, and the row needs three.
 
 **Witnesses,** in place of RM5's first one: _in progress_ before _available_, _planned_ left out, and _Next_ read as _Now_ each fail 1; a map that draws one status for every component fails 2; and a count of _Now_'s entries in place of the components in progress fails 3. The witness with the 34 components stays.
+
+**Found after the ruling** _(2026-12-28)_: since the row on the page takes its texts from the site's own map, no row reads the texts of the statuses, which RM5 read before. A status with another status's text passes, and [#1231](https://github.com/ausginer/material-x/issues/1231) owes the row.
 
 ### What each merge does
 

@@ -1,0 +1,158 @@
+Where the next motion starts, read by probes/next-motion-start.browser.test.ts.txt in
+packages/material-x/tests/tabs/. Playwright's engines, 2026-12-28. "added" is the tab that joins
+selected, "first" the tab that was selected before it. "repair" is a38d66492, and "base" is the same
+tree with TabsCore.ts of 6e7add69e.
+
+# Part 1: 40 rounds in one page
+
+== chromium, repair
+40 x frame later: append, deselect first, select third | link-tabs | starts at added
+40 x frame later: append, deselect first, select third | tabs | starts at added
+40 x frame later: deselect first, append, select third | link-tabs | starts at added
+40 x frame later: deselect first, append, select third | tabs | starts at added
+40 x frame later: inserted as HTML by the parser | link-tabs | starts at added
+40 x frame later: inserted as HTML by the parser | tabs | starts at added
+40 x frame later: the selected first tab moves to the end | link-tabs | starts at first
+40 x frame later: the selected first tab moves to the end | tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | link-tabs | starts at added
+40 x frame later: the tabs are passed on by a page element | tabs | starts at added
+40 x same task: append, deselect first, select third | link-tabs | starts at added
+40 x same task: append, deselect first, select third | tabs | starts at added
+40 x same task: deselect first, append, select third | link-tabs | starts at added
+40 x same task: deselect first, append, select third | tabs | starts at added
+40 x same task: deselect first, prepend, select third | link-tabs | starts at added
+40 x same task: deselect first, prepend, select third | tabs | starts at added
+40 x same task: remove first, append, select third | link-tabs | no motion
+40 x same task: remove first, append, select third | tabs | no motion
+
+== chromium, base
+40 x frame later: append, deselect first, select third | link-tabs | starts at first
+40 x frame later: append, deselect first, select third | tabs | starts at first
+40 x frame later: deselect first, append, select third | link-tabs | starts at first
+40 x frame later: deselect first, append, select third | tabs | starts at first
+40 x frame later: inserted as HTML by the parser | link-tabs | starts at first
+40 x frame later: inserted as HTML by the parser | tabs | starts at first
+40 x frame later: the selected first tab moves to the end | link-tabs | starts at first
+40 x frame later: the selected first tab moves to the end | tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | link-tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | tabs | starts at first
+40 x same task: append, deselect first, select third | link-tabs | starts at first
+40 x same task: append, deselect first, select third | tabs | starts at first
+40 x same task: deselect first, append, select third | link-tabs | starts at first
+40 x same task: deselect first, append, select third | tabs | starts at first
+40 x same task: deselect first, prepend, select third | link-tabs | starts at first
+40 x same task: deselect first, prepend, select third | tabs | starts at first
+40 x same task: remove first, append, select third | link-tabs | no motion
+40 x same task: remove first, append, select third | tabs | no motion
+
+== firefox, repair
+40 x frame later: append, deselect first, select third | link-tabs | starts at added
+40 x frame later: append, deselect first, select third | tabs | starts at added
+40 x frame later: deselect first, append, select third | link-tabs | starts at added
+40 x frame later: deselect first, append, select third | tabs | starts at added
+40 x frame later: inserted as HTML by the parser | link-tabs | starts at added
+40 x frame later: inserted as HTML by the parser | tabs | starts at added
+40 x frame later: the selected first tab moves to the end | link-tabs | starts at first
+40 x frame later: the selected first tab moves to the end | tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | link-tabs | starts at added
+40 x frame later: the tabs are passed on by a page element | tabs | starts at added
+40 x same task: append, deselect first, select third | link-tabs | starts at added
+40 x same task: append, deselect first, select third | tabs | starts at added
+40 x same task: deselect first, append, select third | link-tabs | starts at added
+40 x same task: deselect first, append, select third | tabs | starts at added
+40 x same task: deselect first, prepend, select third | link-tabs | starts at added
+40 x same task: deselect first, prepend, select third | tabs | starts at added
+40 x same task: remove first, append, select third | link-tabs | no motion
+40 x same task: remove first, append, select third | tabs | no motion
+
+== firefox, base
+40 x frame later: append, deselect first, select third | link-tabs | starts at first
+40 x frame later: append, deselect first, select third | tabs | starts at first
+40 x frame later: deselect first, append, select third | link-tabs | starts at first
+40 x frame later: deselect first, append, select third | tabs | starts at first
+40 x frame later: inserted as HTML by the parser | link-tabs | starts at first
+40 x frame later: inserted as HTML by the parser | tabs | starts at first
+40 x frame later: the selected first tab moves to the end | link-tabs | starts at first
+40 x frame later: the selected first tab moves to the end | tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | link-tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | tabs | starts at first
+40 x same task: append, deselect first, select third | link-tabs | starts at first
+40 x same task: append, deselect first, select third | tabs | starts at first
+40 x same task: deselect first, append, select third | link-tabs | starts at first
+40 x same task: deselect first, append, select third | tabs | starts at first
+40 x same task: deselect first, prepend, select third | link-tabs | starts at first
+40 x same task: deselect first, prepend, select third | tabs | starts at first
+40 x same task: remove first, append, select third | link-tabs | no motion
+40 x same task: remove first, append, select third | tabs | no motion
+
+== webkit, repair
+40 x frame later: append, deselect first, select third | link-tabs | starts at added
+40 x frame later: append, deselect first, select third | tabs | starts at added
+40 x frame later: deselect first, append, select third | link-tabs | starts at added
+40 x frame later: deselect first, append, select third | tabs | starts at added
+40 x frame later: inserted as HTML by the parser | link-tabs | starts at added
+40 x frame later: inserted as HTML by the parser | tabs | starts at added
+40 x frame later: the selected first tab moves to the end | link-tabs | starts at first
+40 x frame later: the selected first tab moves to the end | tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | link-tabs | starts at added
+40 x frame later: the tabs are passed on by a page element | tabs | starts at added
+40 x same task: append, deselect first, select third | link-tabs | starts at added
+40 x same task: append, deselect first, select third | tabs | starts at added
+40 x same task: deselect first, append, select third | link-tabs | starts at added
+40 x same task: deselect first, append, select third | tabs | starts at added
+40 x same task: deselect first, prepend, select third | link-tabs | starts at added
+40 x same task: deselect first, prepend, select third | tabs | starts at added
+40 x same task: remove first, append, select third | link-tabs | no motion
+40 x same task: remove first, append, select third | tabs | no motion
+
+== webkit, base
+40 x frame later: append, deselect first, select third | link-tabs | starts at first
+40 x frame later: append, deselect first, select third | tabs | starts at first
+40 x frame later: deselect first, append, select third | link-tabs | starts at first
+40 x frame later: deselect first, append, select third | tabs | starts at first
+40 x frame later: inserted as HTML by the parser | link-tabs | starts at first
+40 x frame later: inserted as HTML by the parser | tabs | starts at first
+40 x frame later: the selected first tab moves to the end | link-tabs | starts at first
+40 x frame later: the selected first tab moves to the end | tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | link-tabs | starts at first
+40 x frame later: the tabs are passed on by a page element | tabs | starts at first
+40 x same task: append, deselect first, select third | link-tabs | starts at first
+40 x same task: append, deselect first, select third | tabs | starts at first
+40 x same task: deselect first, append, select third | link-tabs | starts at first
+40 x same task: deselect first, append, select third | tabs | starts at first
+40 x same task: deselect first, prepend, select third | link-tabs | starts at first
+40 x same task: deselect first, prepend, select third | tabs | starts at first
+40 x same task: remove first, append, select third | link-tabs | no motion
+40 x same task: remove first, append, select third | tabs | no motion
+
+# Part 2: WebKit, 12 runs of the probe with ROUNDS = 3, each in a new page, beside tabs-reduced-motion.browser.test.ts
+# The cases in the same task, summed over the runs
+
+== webkit, repair
+36 x same task: append, deselect first, select third | link-tabs | starts at added
+36 x same task: append, deselect first, select third | tabs | starts at added
+36 x same task: deselect first, append, select third | link-tabs | starts at added
+10 x same task: deselect first, append, select third | tabs | no motion
+26 x same task: deselect first, append, select third | tabs | starts at added
+36 x same task: deselect first, prepend, select third | link-tabs | starts at added
+36 x same task: deselect first, prepend, select third | tabs | starts at added
+36 x same task: remove first, append, select third | link-tabs | no motion
+36 x same task: remove first, append, select third | tabs | no motion
+
+== webkit, base
+36 x same task: append, deselect first, select third | link-tabs | starts at first
+36 x same task: append, deselect first, select third | tabs | starts at first
+36 x same task: deselect first, append, select third | link-tabs | starts at first
+36 x same task: deselect first, append, select third | tabs | starts at first
+36 x same task: deselect first, prepend, select third | link-tabs | starts at first
+36 x same task: deselect first, prepend, select third | tabs | starts at first
+36 x same task: remove first, append, select third | link-tabs | no motion
+36 x same task: remove first, append, select third | tabs | no motion
+
+# Part 3: WebKit, the unit's row for the same task with its skip removed, 8 runs of tabs-reduced-motion.browser.test.ts
+
+repair, mx-tabs: 7 passed, 1 failed because the third tab had no motion
+repair, mx-link-tabs: 8 passed
+base, mx-tabs: 8 failed at the comparison, so each had a motion, which didn't start at the added tab
+base, mx-link-tabs: 8 failed, the same
+The other rows of the file passed in each of the 8 runs with the repair.

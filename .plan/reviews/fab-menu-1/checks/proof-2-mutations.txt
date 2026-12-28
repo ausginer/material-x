@@ -1,0 +1,719 @@
+Mutations of the second feature proof, 2026-12-28, on 9bd77541d. Each was made alone in the source, run in each engine, and
+restored. The numbers are failing rows of the rows run. The rows were chosen by their names (the filter in brackets), so a change can
+fail other rows of the package too. The unmutated rows pass, apart from one timing row in Firefox (reviewer-3).
+
+mutation            Chromium  Firefox   WebKit
+focusFab            1/36      1/36      1/36
+noTabClose          2/6       2/6       2/6
+noItemClose         1/9       1/9       1/9
+noItemClickFocus    2/18      2/18      2/18
+noFocusBack         2/9       2/9       2/9
+noReveal            0/18      3/18      0/18
+revealNoZoom        0/18      2/18      0/18
+revealDrawn         0/18      0/18      2/18
+noScrollEnd         6/18      6/18      6/18
+endUnchecked        1/6       1/6       1/6
+noRemoval           2/12      2/12      2/12
+noSilentClose       0/9       0/9       7/9
+layerAtClose        3/6       3/6       3/6
+layerReshown        3/6       3/6       3/6
+noInert             3/15      2/11      2/11
+noFocusReturn       2/20      2/20      2/20
+noStyleRead         0/76      0/76      11/76
+stateLate           7/11      7/11      7/11
+tonalOpen           1/5       1/5       1/5
+noExpanded          7/18      4/14      4/14
+manual              4/15      4/15      4/15
+fabLast             4/6       4/6       4/6
+listTabStop         0/24      6/24      0/24
+noColor             3/5       3/5       3/5
+noRefs              3/9       1/5       1/5
+noAriaLabel         5/9       2/5       2/5
+noAnchor            13/19     13/19     13/19
+noRTL               6/19      6/19      6/19
+posVisibility       0/25      0/25      0/25
+padCloseHeight      2/18      2/18      2/18
+noScrollPad         4/18      4/18      4/18
+areaAtClose         1/18      1/18      1/18
+paddingMoves        0/8       0/8       8/8
+noLevelMove         9/9       9/9       7/9
+noButtonMove        7/11      7/11      7/11
+itemsTogether       12/12     12/12     12/12
+iconAtOnce          2/12      2/12      2/12
+fabNoPointerClosing  4/8       4/8       4/8
+nowrap              1/19      1/19      1/19
+noMaxWidth          0/19      0/19      0/19
+noStartingStyle     0/76      0/76      0/76
+noZ                 2/18      0/18      2/18
+listVisibleGone     1/18      1/18      1/18
+layerTakesPress     1/19      1/19      1/19
+originRTL           0/95      0/95      0/95
+cornerRegular       4/31      4/31      4/31
+microTab            22/41     0/41      24/41
+itemClickCanceled   2/13      2/13      2/13
+itemClickMicro      2/24      2/24      2/24
+revealNoPad         0/18      3/18      0/18
+glyph24             1/7       1/7       1/7
+effectsForSpatial   2/2       2/2       2/2
+noGlyphForced       1/4       0/4       0/0
+anchorClosedList    0/2       0/2       2/2
+noReducedIcon       1/14      1/14      1/14
+
+=== What each one changes
+focusFab [opening|during closing]
+    fab-menu/hooks/useOpenPart.ts: "    // A press gives a button no focus in Safari.\n    fab.focus({ preventScroll: true });\n" -> ""
+noTabClose [order of focus]
+    fab-menu/fab-menu.ts: "    useCloseOnTab(this, popover);\n" -> ""
+noItemClose [mx-fab-menu closing]
+    fab-menu/fab-menu.ts: "    useCloseOnItemClick(this, popover, getItems);\n" -> ""
+noItemClickFocus [mx-fab-menu closing|and a dialog]
+    fab-menu/fab-menu.ts: "    useItemClickFocus(this, fab, popover, list, getItems);\n" -> ""
+noFocusBack [mx-fab-menu closing]
+    fab-menu/hooks/useItemClickFocus.ts: "            focused.focus({ preventScroll: true });" -> ""
+noReveal [scrolling]
+    fab-menu/fab-menu.ts: "    useRevealedFocus(this, list);\n" -> ""
+revealNoZoom [scrolling]
+    fab-menu/hooks/useRevealedFocus.ts: "list.getBoundingClientRect().height / list.offsetHeight" -> "1"
+revealDrawn [scrolling]
+    fab-menu/hooks/useRevealedFocus.ts: "revealBox(list, { top, bottom: top + focused.offsetHeight * zoom });" -> "revealItem(list, focused);"
+noScrollEnd [scrolling]
+    fab-menu/hooks/useOpenPart.ts: "    list.scrollTop = list.scrollHeight;\n" -> ""
+endUnchecked [during closing]
+    fab-menu/hooks/useOpenPart.ts: "if (!innards.states.has('open') && isLayerShown())" -> "if (isLayerShown())"
+noRemoval [removal|state open]
+    fab-menu/hooks/useOpenPart.ts: "      reflectOpen(isPopoverOpen());" -> ""
+noSilentClose [and a dialog]
+    fab-menu/hooks/useOpenPart.ts: "    if (innards.states.has('open') && !isPopoverOpen()) {" -> "    if (Math.random() > 2) {"
+layerAtClose [layering|with size="large" should (move the button|end)]
+    fab-menu/hooks/useOpenPart.ts: "    void hideLayerAfterMotion();" -> "    void hideLayerAfterMotion;\n    layer.hidePopover();"
+layerReshown [layering]
+    fab-menu/hooks/useOpenPart.ts: "    void hideLayerAfterMotion();" -> "    layer.hidePopover();\n    layer.showPopover();\n    void hideLayerAfterMotion();"
+noInert [during closing|accessibility]
+    fab-menu/hooks/useOpenPart.ts: "    list.inert = !isOpen;\n" -> ""
+noFocusReturn [mx-fab-menu closing|state open|in an mx-tooltip]
+    fab-menu/hooks/useOpenPart.ts: "    if (hasFocus) {\n      fab.focus({ preventScroll: true });\n    }\n" -> ""
+noStyleRead [motion]
+    fab-menu/hooks/useOpenPart.ts: "    getComputedStyle(fab).getPropertyValue('opacity');\n" -> ""
+stateLate [state open|in an mx-tooltip]
+    fab-menu/hooks/useOpenPart.ts: "    reflectOpen(false);\n" -> ""
+    fab-menu/hooks/useOpenPart.ts: "      layer.hidePopover();\n    }\n  };" -> "      layer.hidePopover();\n    }\n  };\n  layer.addEventListener('toggle', ({ newState }) => { if (newState === 'closed') { reflectOpen(false); } });"
+tonalOpen [attributes]
+    fab-menu/hooks/useOpenPart.ts: "host.hasAttribute('tonal') && !innards.states.has('open')" -> "host.hasAttribute('tonal')"
+noExpanded [during closing|accessibility|removal]
+    fab-menu/hooks/useOpenPart.ts: "    fab.setAttribute('aria-expanded', String(isOpen));\n" -> ""
+manual [layering|mx-fab-menu closing]
+    fab-menu/fab-menu.tpl.html: "popover=\"auto\"" -> "popover=\"manual\""
+fabLast [order of focus]
+    fab-menu/fab-menu.tpl.html: "/( {4}<mx-fab[\\s\\S]*?<\\/mx-fab>\\n)([\\s\\S]*?<\\/slot><\\/div>\\n)/" -> "$2$1"
+listTabStop [order of focus|scrolling]
+    fab-menu/fab-menu.tpl.html: "<div class=\"items\" tabindex=\"-1\">" -> "<div class=\"items\">"
+noColor [attributes]
+    fab-menu/fab-menu.ts: "      color: transfer(fab, 'color'),\n" -> ""
+noRefs []
+    fab-menu/fab-menu.ts: "    useARIAReferences(this, [fab], [fab]);\n" -> ""
+noAriaLabel []
+    fab-menu/fab-menu.ts: "      'aria-label': transfer(fab, 'aria-label'),\n" -> ""
+noAnchor [placement]
+    fab-menu/styles/default/main.styles.css: "    right: anchor(right);\n    bottom: anchor(bottom);" -> "    right: 16px;\n    bottom: 16px;"
+noRTL [placement]
+    fab-menu/styles/default/main.styles.css: "      right: 16px;\n      left: anchor(left);" -> ""
+posVisibility [layering|placement]
+    fab-menu/styles/default/main.styles.css: "    position-visibility: always;\n" -> ""
+padCloseHeight [scrolling]
+    fab-menu/styles/default/main.styles.css: "    scroll-padding-block: 16px\n      calc(var(--_place-height) +" -> "    scroll-padding-block: 16px\n      calc(var(--_close-button-container-height) +"
+noScrollPad [scrolling]
+    fab-menu/styles/default/main.styles.css: "    scroll-padding-block: 16px\n      calc(var(--_place-height) + var(--_close-button-between-space));\n" -> ""
+areaAtClose [scrolling]
+    fab-menu/styles/default/main.styles.css: "    bottom: anchor(bottom);" -> "    bottom: calc(anchor(bottom) + var(--_place-height) - var(--_close-button-container-height));"
+paddingMoves [while the elevation moves]
+    fab-menu/styles/default/main.styles.css: "      --_fab-menu-button-width var(--_fab-menu-spatial-duration)\n        var(--_fab-menu-spatial-easing),\n      --_fab-menu-button-height var(--_fab-m…" -> "      padding var(--_fab-menu-spatial-duration)\n        var(--_fab-menu-spatial-easing),\n      border-radius var(--_fab-menu-spatial-duration)"
+noLevelMove [while the elevation moves|elevation when]
+    fab-menu/styles/default/main.styles.css: "        var(--_fab-menu-effects-easing),\n      --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);\n  }\n\n  .icon," -> "        var(--_fab-menu-effects-easing);\n  }\n\n  .icon,"
+noButtonMove [with size="large" should|regular button|during closing]
+    fab-menu/styles/default/main.styles.css: "      --_fab-menu-button-width var(--_fab-menu-spatial-duration)\n        var(--_fab-menu-spatial-easing),\n      --_fab-menu-button-height var(--_fab-m…" -> ""
+itemsTogether [one after the other]
+    fab-menu/styles/item/main.styles.css: "/calc\\(var\\(--_fab-menu-item-order\\) \\* 30ms\\)/g" -> "0ms"
+iconAtOnce [an icon in every frame]
+    fab-menu/styles/default/main.styles.css: "  .icon {\n    opacity: 0;\n    rotate: 90deg;" -> "  .icon {\n    transition: none !important;\n    opacity: 0;\n    rotate: 90deg;"
+fabNoPointerClosing [keep the state layer|during closing]
+    fab-menu/styles/default/main.styles.css: "@keyframes popover-closed {" -> "\n:host(:not(:state(open))) .layer:popover-open .fab::part(impl) { pointer-events: none; }\n@keyframes popover-closed {"
+nowrap [placement]
+    fab-menu/styles/item/main.styles.css: "  display: inline-flex;" -> "  white-space: nowrap;\n  display: inline-flex;"
+noMaxWidth [placement]
+    fab-menu/styles/item/main.styles.css: "  max-inline-size: 100%;\n" -> ""
+noStartingStyle [motion]
+    fab-menu/styles/item/main.styles.css: "/@starting-style \\{[\\s\\S]*?\\n\\}\\n/" -> ""
+noZ [scrolling]
+    fab-menu/styles/default/main.styles.css: "    z-index: 1;\n" -> ""
+listVisibleGone [layering|motion mx-fab|one after the other]
+    fab-menu/styles/default/main.styles.css: "    transition: visibility 0s linear\n      calc(var(--_fab-menu-effects-duration) + 150ms);\n" -> ""
+layerTakesPress [placement]
+    fab-menu/styles/default/main.styles.css: "  position: fixed;\n  pointer-events: none;\n" -> "  position: fixed;\n  pointer-events: auto;\n"
+originRTL [placement|motion]
+    fab-menu/styles/item/main.styles.css: "  &:dir(rtl) {\n    transform-origin: bottom left;\n  }\n" -> ""
+cornerRegular [opening]
+    fab-menu/styles/default/main.styles.css: "var(--_fab-container-shape)" -> "16px"
+microTab [order of focus|Tab]
+    core/utils/useCloseOnTab.ts: "setTimeout(() => {" -> "queueMicrotask(() => {"
+itemClickCanceled [mx-fab-menu closing|cancel]
+    core/utils/useCloseOnItemClick.ts: "!event.defaultPrevented && " -> ""
+itemClickMicro [mx-fab-menu closing|cancel|click]
+    core/utils/useCloseOnItemClick.ts: "setTimeout(() => {" -> "queueMicrotask(() => {"
+revealNoPad [scrolling]
+    core/utils/revealItem.ts: "(parseFloat(scrollPaddingBottom) || 0)" -> "0"
+    core/utils/revealItem.ts: "(parseFloat(scrollPaddingTop) || 0)" -> "0"
+glyph24 [measurements]
+    fab-menu/styles/default/main.styles.css: "  inline-size: var(--_close-button-icon-size);" -> "  inline-size: 24px;"
+effectsForSpatial [motion contract]
+    fab-menu/styles/default/main.styles.css: "      --_fab-menu-button-width var(--_fab-menu-spatial-duration)" -> "      --_fab-menu-button-width var(--_fab-menu-effects-duration)"
+noGlyphForced [FAB menu]
+    fab-menu/styles/default/main.styles.css: "    fill: ButtonText;" -> ""
+anchorClosedList [mx-fab-menu]
+    fab-menu/styles/default/main.styles.css: ".items {\n  display: none;\n}" -> ".items {\n  display: none;\n  position: fixed;\n  position-anchor: --place;\n  bottom: anchor(bottom);\n}"
+noReducedIcon [FAB menu|fab-menu]
+    fab-menu/styles/default/main.styles.css: "  .icon {\n    opacity: 0;\n    rotate: 90deg;" -> "  .icon {\n    transition: none !important;\n    opacity: 0;\n    rotate: 90deg;"
+
+=== The rows that fail, by engine
+focusFab, chromium:
+    mx-fab-menu opening should open by a script's click on the FAB while another element has focus, with focus on the FAB
+focusFab, firefox:
+    mx-fab-menu opening should open by a script's click on the FAB while another element has focus, with focus on the FAB
+focusFab, webkit:
+    mx-fab-menu opening should open by a script's click on the FAB while another element has focus, with focus on the FAB
+noTabClose, chromium:
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+noTabClose, firefox:
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+noTabClose, webkit:
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+noItemClose, chromium:
+    mx-fab-menu closing should close by a press on an item, with focus on the FAB
+noItemClose, firefox:
+    mx-fab-menu closing should close by a press on an item, with focus on the FAB
+noItemClose, webkit:
+    mx-fab-menu closing should close by a press on an item, with focus on the FAB
+noItemClickFocus, chromium:
+    mx-fab-menu and a dialog should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    mx-fab-menu and a dialog should have focus on its FAB when Escape closes a dialog that an item opened by a press
+noItemClickFocus, firefox:
+    mx-fab-menu and a dialog should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    mx-fab-menu and a dialog should have focus on its FAB when Escape closes a dialog that an item opened by a press
+noItemClickFocus, webkit:
+    mx-fab-menu and a dialog should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    mx-fab-menu and a dialog should have focus on its FAB when Escape closes a dialog that an item opened by a press
+noFocusBack, chromium:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-fab-menu closing should stay open with focus on the item when the item's click is stopped at the item
+noFocusBack, firefox:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-fab-menu closing should stay open with focus on the item when the item's click is stopped at the item
+noFocusBack, webkit:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-fab-menu closing should stay open with focus on the item when the item's click is stopped at the item
+noReveal, firefox:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+revealNoZoom, firefox:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+revealDrawn, webkit:
+    mx-fab-menu scrolling with size="regular" should have the first item whole in view after a Tab during the opening
+    mx-fab-menu scrolling with size="large" should have the first item whole in view after a Tab during the opening
+noScrollEnd, chromium:
+    mx-fab-menu scrolling with size="regular" should open at the end of the items, with the last one 8 above the button
+    mx-fab-menu scrolling with size="regular" should open at the end of the items again after a scroll to the top
+    mx-fab-menu scrolling with size="regular" should show the first item by a scroll
+    mx-fab-menu scrolling with size="large" should open at the end of the items, with the last one 8 above the button
+    mx-fab-menu scrolling with size="large" should open at the end of the items again after a scroll to the top
+    mx-fab-menu scrolling with size="large" should show the first item by a scroll
+noScrollEnd, firefox:
+    mx-fab-menu scrolling with size="regular" should open at the end of the items, with the last one 8 above the button
+    mx-fab-menu scrolling with size="regular" should open at the end of the items again after a scroll to the top
+    mx-fab-menu scrolling with size="regular" should show the first item by a scroll
+    mx-fab-menu scrolling with size="large" should open at the end of the items, with the last one 8 above the button
+    mx-fab-menu scrolling with size="large" should open at the end of the items again after a scroll to the top
+    mx-fab-menu scrolling with size="large" should show the first item by a scroll
+noScrollEnd, webkit:
+    mx-fab-menu scrolling with size="regular" should open at the end of the items, with the last one 8 above the button
+    mx-fab-menu scrolling with size="regular" should open at the end of the items again after a scroll to the top
+    mx-fab-menu scrolling with size="regular" should show the first item by a scroll
+    mx-fab-menu scrolling with size="large" should open at the end of the items, with the last one 8 above the button
+    mx-fab-menu scrolling with size="large" should open at the end of the items again after a scroll to the top
+    mx-fab-menu scrolling with size="large" should show the first item by a scroll
+endUnchecked, chromium:
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+endUnchecked, firefox:
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+endUnchecked, webkit:
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+noRemoval, chromium:
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is open, and open by a press
+    mx-fab-menu state open should be off once the FAB menu is out of the document, and when it is connected again
+noRemoval, firefox:
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is open, and open by a press
+    mx-fab-menu state open should be off once the FAB menu is out of the document, and when it is connected again
+noRemoval, webkit:
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is open, and open by a press
+    mx-fab-menu state open should be off once the FAB menu is out of the document, and when it is connected again
+noSilentClose, webkit:
+    mx-fab-menu and a dialog should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press
+    mx-fab-menu and a dialog should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press
+    mx-fab-menu and a dialog should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press
+    mx-fab-menu and a dialog should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion
+    mx-fab-menu and a dialog should be closed under a dialog that opens and after it by show() in an item's click under reduced motion
+    mx-fab-menu and a dialog should be closed under a dialog that opens and after it by showModal() in a script under reduced motion
+    and 1 more
+layerAtClose, chromium:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+    mx-fab-menu layering should stay below a page's popover that opens before its closing
+    mx-fab-menu layering should stay below a page's popover that opens during its closing
+layerAtClose, firefox:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+    mx-fab-menu layering should stay below a page's popover that opens before its closing
+    mx-fab-menu layering should stay below a page's popover that opens during its closing
+layerAtClose, webkit:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+    mx-fab-menu layering should stay below a page's popover that opens before its closing
+    mx-fab-menu layering should stay below a page's popover that opens during its closing
+layerReshown, chromium:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+    mx-fab-menu layering should stay below a page's popover that opens before its closing
+    mx-fab-menu layering should stay below a page's popover that opens during its closing
+layerReshown, firefox:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+    mx-fab-menu layering should stay below a page's popover that opens before its closing
+    mx-fab-menu layering should stay below a page's popover that opens during its closing
+layerReshown, webkit:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+    mx-fab-menu layering should stay below a page's popover that opens before its closing
+    mx-fab-menu layering should stay below a page's popover that opens during its closing
+noInert, chromium:
+    mx-fab-menu accessibility tree should have the collapsed FAB alone while it closes and after
+    mx-fab-menu accessibility of its elements should reach the collapsed FAB alone while it closes
+    mx-fab-menu during closing should have items that take no press and no focus
+noInert, firefox:
+    mx-fab-menu accessibility of its elements should reach the collapsed FAB alone while it closes
+    mx-fab-menu during closing should have items that take no press and no focus
+noInert, webkit:
+    mx-fab-menu accessibility of its elements should reach the collapsed FAB alone while it closes
+    mx-fab-menu during closing should have items that take no press and no focus
+noFocusReturn, chromium:
+    mx-fab-menu state open should be off when Escape in an item returns focus to the FAB
+    mx-fab-menu in an mx-tooltip should have the tooltip closed while it is open, and shown when Escape returns focus to the FAB
+noFocusReturn, firefox:
+    mx-fab-menu state open should be off when Escape in an item returns focus to the FAB
+    mx-fab-menu in an mx-tooltip should have the tooltip closed while it is open, and shown when Escape returns focus to the FAB
+noFocusReturn, webkit:
+    mx-fab-menu state open should be off when Escape in an item returns focus to the FAB
+    mx-fab-menu in an mx-tooltip should have the tooltip closed while it is open, and shown when Escape returns focus to the FAB
+noStyleRead, webkit:
+    mx-fab-menu motion with size="large" should move the button between its two sizes with its corner at the FAB's, and fade the items, by opening by a press on the button
+    mx-fab-menu motion with size="large" should have no step in the size, shape and color of the button by opening by a press on the button
+    mx-fab-menu motion with size="large" should have an icon in every frame by opening by a press on the button
+    mx-fab-menu motion with size="large" tonal should move the button between its two sizes with its corner at the FAB's, and fade the items, by opening by a press on the button
+    mx-fab-menu motion with size="large" tonal should have no step in the size, shape and color of the button by opening by a press on the button
+    mx-fab-menu motion with size="large" tonal should have an icon in every frame by opening by a press on the button
+    and 5 more
+stateLate, chromium:
+    mx-fab-menu state open should be off when Escape in an item returns focus to the FAB
+    mx-fab-menu state open should be off in every frame of the closing by a press on the button
+    mx-fab-menu state open should be off in every frame of the closing by Escape
+    mx-fab-menu state open should be off in every frame of the closing by a press on an item
+    mx-fab-menu state open should be off in every frame of the closing by a press outside
+    mx-fab-menu state open should be off in every frame of the closing by Tab out of it
+    and 1 more
+stateLate, firefox:
+    mx-fab-menu state open should be off when Escape in an item returns focus to the FAB
+    mx-fab-menu state open should be off in every frame of the closing by a press on the button
+    mx-fab-menu state open should be off in every frame of the closing by Escape
+    mx-fab-menu state open should be off in every frame of the closing by a press on an item
+    mx-fab-menu state open should be off in every frame of the closing by a press outside
+    mx-fab-menu state open should be off in every frame of the closing by Tab out of it
+    and 1 more
+stateLate, webkit:
+    mx-fab-menu state open should be off when Escape in an item returns focus to the FAB
+    mx-fab-menu state open should be off in every frame of the closing by a press on the button
+    mx-fab-menu state open should be off in every frame of the closing by Escape
+    mx-fab-menu state open should be off in every frame of the closing by a press on an item
+    mx-fab-menu state open should be off in every frame of the closing by a press outside
+    mx-fab-menu state open should be off in every frame of the closing by Tab out of it
+    and 1 more
+tonalOpen, chromium:
+    mx-fab-menu attributes should draw the closed FAB alone with tonal, and a change of it at the close
+tonalOpen, firefox:
+    mx-fab-menu attributes should draw the closed FAB alone with tonal, and a change of it at the close
+tonalOpen, webkit:
+    mx-fab-menu attributes should draw the closed FAB alone with tonal, and a change of it at the close
+noExpanded, chromium:
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-labelledby and aria-describedby
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label and the text of a tooltip
+    mx-fab-menu accessibility of its elements should reach its FAB, collapsed while it is closed and expanded while it is open
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is open, and open by a press
+    and 1 more
+noExpanded, firefox:
+    mx-fab-menu accessibility of its elements should reach its FAB, collapsed while it is closed and expanded while it is open
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is open, and open by a press
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is closing, and open by a press
+noExpanded, webkit:
+    mx-fab-menu accessibility of its elements should reach its FAB, collapsed while it is closed and expanded while it is open
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is open, and open by a press
+    mx-fab-menu removal should be closed when it is connected again after a removal while it is closing, and open by a press
+manual, chromium:
+    mx-fab-menu closing should close by Escape, with focus on the FAB
+    mx-fab-menu closing should close by a press outside
+    mx-fab-menu layering should leave a page's popover around it open, when it opens and when Escape closes it
+    mx-fab-menu layering should leave a modal dialog around it open, when it opens and when Escape closes it
+manual, firefox:
+    mx-fab-menu closing should close by Escape, with focus on the FAB
+    mx-fab-menu closing should close by a press outside
+    mx-fab-menu layering should leave a page's popover around it open, when it opens and when Escape closes it
+    mx-fab-menu layering should leave a modal dialog around it open, when it opens and when Escape closes it
+manual, webkit:
+    mx-fab-menu closing should close by Escape, with focus on the FAB
+    mx-fab-menu closing should close by a press outside
+    mx-fab-menu layering should leave a page's popover around it open, when it opens and when Escape closes it
+    mx-fab-menu layering should leave a modal dialog around it open, when it opens and when Escape closes it
+fabLast, chromium:
+    mx-fab-menu order of focus should move from the FAB through the items from the top by Tab
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should stay open by Shift+Tab from the first item, with focus on the FAB
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+fabLast, firefox:
+    mx-fab-menu order of focus should move from the FAB through the items from the top by Tab
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should stay open by Shift+Tab from the first item, with focus on the FAB
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+fabLast, webkit:
+    mx-fab-menu order of focus should move from the FAB through the items from the top by Tab
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should stay open by Shift+Tab from the first item, with focus on the FAB
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+listTabStop, firefox:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="regular" should have the first item whole in view after a Tab during the opening
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should have the first item whole in view after a Tab during the opening
+noColor, chromium:
+    mx-fab-menu attributes should give its size, color and tonal to its FAB
+    mx-fab-menu attributes should draw the button as the FAB of color="primary", open and closed, and an item as its tonal FAB
+    mx-fab-menu attributes should draw the button as the FAB of color="secondary", open and closed, and an item as its tonal FAB
+noColor, firefox:
+    mx-fab-menu attributes should give its size, color and tonal to its FAB
+    mx-fab-menu attributes should draw the button as the FAB of color="primary", open and closed, and an item as its tonal FAB
+    mx-fab-menu attributes should draw the button as the FAB of color="secondary", open and closed, and an item as its tonal FAB
+noColor, webkit:
+    mx-fab-menu attributes should give its size, color and tonal to its FAB
+    mx-fab-menu attributes should draw the button as the FAB of color="primary", open and closed, and an item as its tonal FAB
+    mx-fab-menu attributes should draw the button as the FAB of color="secondary", open and closed, and an item as its tonal FAB
+noRefs, chromium:
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-labelledby and aria-describedby
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label and the text of a tooltip
+    mx-fab-menu accessibility of its elements should give its FAB the elements of the host's aria-labelledby and aria-describedby
+noRefs, firefox:
+    mx-fab-menu accessibility of its elements should give its FAB the elements of the host's aria-labelledby and aria-describedby
+noRefs, webkit:
+    mx-fab-menu accessibility of its elements should give its FAB the elements of the host's aria-labelledby and aria-describedby
+noAriaLabel, chromium:
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label
+    mx-fab-menu accessibility tree should have one button for the FAB menu, collapsed and then expanded, with its aria-label and the text of a tooltip
+    mx-fab-menu accessibility tree should have the collapsed FAB alone while it closes and after
+    mx-fab-menu accessibility of its elements should reach its FAB, collapsed while it is closed and expanded while it is open
+    mx-fab-menu accessibility of its elements should reach the collapsed FAB alone while it closes
+noAriaLabel, firefox:
+    mx-fab-menu accessibility of its elements should reach its FAB, collapsed while it is closed and expanded while it is open
+    mx-fab-menu accessibility of its elements should reach the collapsed FAB alone while it closes
+noAriaLabel, webkit:
+    mx-fab-menu accessibility of its elements should reach its FAB, collapsed while it is closed and expanded while it is open
+    mx-fab-menu accessibility of its elements should reach the collapsed FAB alone while it closes
+noAnchor, chromium:
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="large"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+    and 7 more
+noAnchor, firefox:
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="large"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+    and 7 more
+noAnchor, webkit:
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a ltr page and a ltr part should have the open button's top trailing corner at the closed FAB's with size="large"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+    and 7 more
+noRTL, chromium:
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+noRTL, firefox:
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+noRTL, webkit:
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a rtl page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="regular"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="medium"
+    mx-fab-menu placement in a ltr page and a rtl part should have the open button's top trailing corner at the closed FAB's with size="large"
+padCloseHeight, chromium:
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+padCloseHeight, firefox:
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+padCloseHeight, webkit:
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+noScrollPad, chromium:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+noScrollPad, firefox:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+noScrollPad, webkit:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+areaAtClose, chromium:
+    mx-fab-menu scrolling with size="large" should end the items' area at the closed FAB's bottom edge
+areaAtClose, firefox:
+    mx-fab-menu scrolling with size="large" should end the items' area at the closed FAB's bottom edge
+areaAtClose, webkit:
+    mx-fab-menu scrolling with size="large" should end the items' area at the closed FAB's bottom edge
+paddingMoves, webkit:
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    and 2 more
+noLevelMove, chromium:
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    and 3 more
+noLevelMove, firefox:
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    and 3 more
+noLevelMove, webkit:
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a large button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    and 1 more
+noButtonMove, chromium:
+    mx-fab-menu motion should have no step in the shape of a regular button
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu during closing should open again from the size that the button has during its closing
+    and 1 more
+noButtonMove, firefox:
+    mx-fab-menu motion should have no step in the shape of a regular button
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu during closing should open again from the size that the button has during its closing
+    and 1 more
+noButtonMove, webkit:
+    mx-fab-menu motion should have no step in the shape of a regular button
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on opening should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer arrives and the press follows
+    mx-fab-menu motion while the elevation moves, on closing should have no step in the size and shape of a regular button when the pointer leaves after the press
+    mx-fab-menu during closing should open again from the size that the button has during its closing
+    and 1 more
+itemsTogether, chromium:
+    mx-fab-menu motion with size="large" should move the items one after the other by opening by a press on the button
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press on the button
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Escape
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press on an item
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press outside
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Tab out of it
+    and 6 more
+itemsTogether, firefox:
+    mx-fab-menu motion with size="large" should move the items one after the other by opening by a press on the button
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press on the button
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Escape
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press on an item
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press outside
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Tab out of it
+    and 6 more
+itemsTogether, webkit:
+    mx-fab-menu motion with size="large" should move the items one after the other by opening by a press on the button
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press on the button
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Escape
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press on an item
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by a press outside
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Tab out of it
+    and 6 more
+iconAtOnce, chromium:
+    mx-fab-menu motion with size="large" should have an icon in every frame by opening by a press on the button
+    mx-fab-menu motion with size="large" tonal should have an icon in every frame by opening by a press on the button
+iconAtOnce, firefox:
+    mx-fab-menu motion with size="large" should have an icon in every frame by opening by a press on the button
+    mx-fab-menu motion with size="large" tonal should have an icon in every frame by opening by a press on the button
+iconAtOnce, webkit:
+    mx-fab-menu motion with size="large" should have an icon in every frame by opening by a press on the button
+    mx-fab-menu motion with size="large" tonal should have an icon in every frame by opening by a press on the button
+fabNoPointerClosing, chromium:
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by a press
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+    mx-fab-menu state open should be on again after a press on the FAB during closing
+fabNoPointerClosing, firefox:
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by a press
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+    mx-fab-menu state open should be on again after a press on the FAB during closing
+fabNoPointerClosing, webkit:
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by a press
+    mx-fab-menu motion should keep the state layer of a pointer that rests on the button in every frame by the keyboard
+    mx-fab-menu during closing should open again by a press on the FAB, and stay open after the motion
+    mx-fab-menu state open should be on again after a press on the FAB during closing
+nowrap, chromium:
+    mx-fab-menu placement should have a label that is wider than the window on more lines, 16 inside it
+nowrap, firefox:
+    mx-fab-menu placement should have a label that is wider than the window on more lines, 16 inside it
+nowrap, webkit:
+    mx-fab-menu placement should have a label that is wider than the window on more lines, 16 inside it
+noZ, chromium:
+    mx-fab-menu scrolling with size="regular" should have the button above an item that is behind it, and take its press
+    mx-fab-menu scrolling with size="large" should have the button above an item that is behind it, and take its press
+noZ, webkit:
+    mx-fab-menu scrolling with size="regular" should have the button above an item that is behind it, and take its press
+    mx-fab-menu scrolling with size="large" should have the button above an item that is behind it, and take its press
+listVisibleGone, chromium:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+listVisibleGone, firefox:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+listVisibleGone, webkit:
+    mx-fab-menu layering should be drawn whole and above the page there while it closes
+layerTakesPress, chromium:
+    mx-fab-menu placement should let a press beside an item reach the page
+layerTakesPress, firefox:
+    mx-fab-menu placement should let a press beside an item reach the page
+layerTakesPress, webkit:
+    mx-fab-menu placement should let a press beside an item reach the page
+cornerRegular, chromium:
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size medium while it is closed, with the style ""
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size medium while it is closed, with the style "--md-fab-container-width: 70px; --md-fab-container-height: 60px;"
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size large while it is closed, with the style ""
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size large while it is closed, with the style "--md-fab-container-width: 70px; --md-fab-container-height: 60px;"
+cornerRegular, firefox:
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size medium while it is closed, with the style ""
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size medium while it is closed, with the style "--md-fab-container-width: 70px; --md-fab-container-height: 60px;"
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size large while it is closed, with the style ""
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size large while it is closed, with the style "--md-fab-container-width: 70px; --md-fab-container-height: 60px;"
+cornerRegular, webkit:
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size medium while it is closed, with the style ""
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size medium while it is closed, with the style "--md-fab-container-width: 70px; --md-fab-container-height: 60px;"
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size large while it is closed, with the style ""
+    mx-fab-menu opening should have the box and the shape of an mx-fab of size large while it is closed, with the style "--md-fab-container-width: 70px; --md-fab-container-height: 60px;"
+microTab, chromium:
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+    mx-fab-menu motion with size="large" should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by Tab out of it
+    mx-fab-menu motion with size="large" should have no step in the size, shape and color of the button by closing by Tab out of it
+    mx-fab-menu motion with size="large" should have an icon in every frame by closing by Tab out of it
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Tab out of it
+    and 16 more
+microTab, webkit:
+    mx-fab-menu order of focus should close and let focus go on by Tab from the last item
+    mx-fab-menu order of focus should close by Shift+Tab from the FAB
+    mx-fab-menu motion with size="large" should move the button between its two sizes with its corner at the FAB's, and fade the items, by closing by Tab out of it
+    mx-fab-menu motion with size="large" should have no step in the size, shape and color of the button by closing by Tab out of it
+    mx-fab-menu motion with size="large" should have an icon in every frame by closing by Tab out of it
+    mx-fab-menu motion with size="large" should move the items one after the other by closing by Tab out of it
+    and 18 more
+itemClickCanceled, chromium:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-menu activation and closing should stay open when a listener cancels the click
+itemClickCanceled, firefox:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-menu activation and closing should stay open when a listener cancels the click
+itemClickCanceled, webkit:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-menu activation and closing should stay open when a listener cancels the click
+itemClickMicro, chromium:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-menu activation and closing should stay open when a listener cancels the click
+itemClickMicro, firefox:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-menu activation and closing should stay open when a listener cancels the click
+itemClickMicro, webkit:
+    mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+    mx-menu activation and closing should stay open when a listener cancels the click
+revealNoPad, firefox:
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1
+    mx-fab-menu scrolling with size="regular" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+    mx-fab-menu scrolling with size="large" should bring each item that Tab focuses whole into view, clear of the button, with zoom: 1.5
+glyph24, chromium:
+    mx-fab-menu close button measurements should render its icon at the icon size
+glyph24, firefox:
+    mx-fab-menu close button measurements should render its icon at the icon size
+glyph24, webkit:
+    mx-fab-menu close button measurements should render its icon at the icon size
+effectsForSpatial, chromium:
+    mx-fab-menu motion contract should open on the springs of its motion
+    mx-fab-menu motion contract should close on the same springs
+effectsForSpatial, firefox:
+    mx-fab-menu motion contract should open on the springs of its motion
+    mx-fab-menu motion contract should close on the same springs
+effectsForSpatial, webkit:
+    mx-fab-menu motion contract should open on the springs of its motion
+    mx-fab-menu motion contract should close on the same springs
+noGlyphForced, chromium:
+    forced colors a FAB menu should draw mx-fab-menu's close icon in the text color of its button
+anchorClosedList, webkit:
+    a closed element and the first frame (#858) mx-fab-menu should let the page draw its first frame while an image loads, before the element's script has run
+    a closed element and the first frame (#858) mx-fab-menu should let the page draw its first frame while an image loads, after the element's script has run
+noReducedIcon, chromium:
+    #183 reduced motion should give a FAB menu its size at once in its opening under reduced motion, and fade its icons and items
+noReducedIcon, firefox:
+    #183 reduced motion should give a FAB menu its size at once in its opening under reduced motion, and fade its icons and items
+noReducedIcon, webkit:
+    #183 reduced motion should give a FAB menu its size at once in its opening under reduced motion, and fade its icons and items

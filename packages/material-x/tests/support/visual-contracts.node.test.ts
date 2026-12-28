@@ -148,6 +148,17 @@ describe('resolveTokenContract', () => {
     ['dialog', 'container.elevation', '6'],
     ['full-screen-dialog', 'header.container.height', '56px'],
     ['bottom-sheet', 'drag-handle.width', '32px'],
+    ['fab-menu', 'close-button.between-space', '8px'],
+    [
+      'fab-menu.close-button.primary',
+      'close-button.container.color',
+      'var(--md-sys-color-primary, #4C662B)',
+    ],
+    [
+      'fab-menu.item.secondary',
+      'fab-menu-item.container.color',
+      'var(--md-sys-color-secondary-container, #DCE7C8)',
+    ],
     ['side-sheet', 'container.width', '256px'],
     ['plain-tooltip', 'gap.trigger-tooltip', '4px'],
     ['rich-tooltip', 'container.elevation', '3'],

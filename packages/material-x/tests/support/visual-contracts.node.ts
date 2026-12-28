@@ -41,6 +41,32 @@ type ContractRegistry = Readonly<Record<string, ReadonlySignal<TokenPackage>>>;
  */
 let registry: Promise<ContractRegistry> | undefined;
 
+/**
+ * The close button's own set in `color`. The FAB draws the open button from its
+ * own sets, so the FAB menu's styles don't have this one.
+ */
+async function createFABMenuCloseButtonTokens(
+  color: string,
+): Promise<ReadonlySignal<TokenPackage>> {
+  const { computed } = await import('@preact/signals-core');
+  const { t } = await import('@ydinjs/tproc/index.js');
+
+  return computed(() =>
+    t
+      .set(`md.comp.fab-menu.${color}.close-button`)
+      .group((tokenName) => {
+        const [first, ...rest] = tokenName.split('.');
+        const isState = ['hovered', 'focused', 'pressed'].includes(first!);
+
+        return {
+          path: isState ? first! : 'default',
+          tokenName: `close-button.${isState ? rest.join('.') : tokenName}`,
+        };
+      })
+      .build(),
+  );
+}
+
 async function loadRegistry(): Promise<ContractRegistry> {
   const [
     size,
@@ -96,6 +122,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     floatingToolbar,
     bottomSheet,
     carouselItem,
+    fabMenu,
     sideSheet,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
@@ -151,6 +178,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/toolbar/styles/floating/tokens.ts'),
     import('../../src/bottom-sheet/styles/tokens.ts'),
     import('../../src/carousel/styles/item/tokens.ts'),
+    import('../../src/fab-menu/styles/default/tokens.ts'),
     import('../../src/side-sheet/styles/tokens.ts'),
   ]);
 
@@ -259,6 +287,21 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'toolbar.docked.color.standard': dockedToolbar.standardColorTokens,
     'toolbar.docked.color.vibrant': dockedToolbar.vibrantColorTokens,
     'bottom-sheet': bottomSheet.bottomSheetTokens,
+    'fab-menu': fabMenu.commonTokens,
+    // The items' array is in this order of colors.
+    ...Object.fromEntries(
+      (
+        await Promise.all(
+          ['tertiary', 'primary', 'secondary'].map(async (color, index) => [
+            [
+              `fab-menu.close-button.${color}`,
+              await createFABMenuCloseButtonTokens(color),
+            ],
+            [`fab-menu.item.${color}`, fabMenu.itemTokens[index]!],
+          ]),
+        )
+      ).flat(),
+    ),
     'side-sheet': sideSheet.sideSheetTokens,
     'toolbar.floating': floatingToolbar.floatingTokens,
     'toolbar.floating.fab': floatingToolbar.fabTokens,

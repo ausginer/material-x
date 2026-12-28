@@ -1,0 +1,93 @@
+/**
+ * Probe of the feature proof of #1223: what an opening does to each kind of content, in the five places.
+ * "log" is each focus, blur and transitionrun event of a slotted element or of one inside it, in order.
+ * "scroll" is the content's scrollTop and the page's scrollY after the opening.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/button/button.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+const define = (name: string, mode: 'open' | 'closed', html: string, delegatesFocus = false, focus?: (root: ShadowRoot) => void) => {
+  customElements.define(name, class extends HTMLElement {
+    r = this.attachShadow({ mode, delegatesFocus });
+    constructor() { super(); this.r.innerHTML = html; if (focus) { (this as any).focus = () => { focus(this.r); }; } }
+  });
+};
+define('p-plain', 'open', '<button>in</button>');
+define('p-closed', 'closed', '<button>in</button>');
+define('p-auto', 'open', '<button autofocus>in</button>');
+define('p-nested', 'open', '<p-plain></p-plain>');
+define('p-slot', 'open', '<slot></slot>');
+define('p-delegates', 'open', '<button>in</button>', true);
+define('p-own', 'open', '<button>in</button>', false, (r) => { r.querySelector('button')!.focus(); });
+define('p-late', 'open', '<button>in</button>', false, (r) => { void Promise.resolve().then(() => { r.querySelector('button')!.focus(); }); });
+const B = '<button id="b">B</button>';
+const CONTENTS: Record<string, string> = {
+  'plain, button': '<p-plain></p-plain>' + B,
+  'plain alone': '<p-plain></p-plain>',
+  'two plain, button': '<p-plain></p-plain><p-plain></p-plain>' + B,
+  'plain, text field': '<p-plain></p-plain><mx-text-field id="t"></mx-text-field>',
+  'closed, button': '<p-closed></p-closed>' + B,
+  'inner autofocus, button': '<p-auto></p-auto>' + B,
+  'plain autofocus, button': '<p-plain autofocus></p-plain>' + B,
+  'nested, button': '<p-nested></p-nested>' + B,
+  'element with a slotted link, button': '<p-slot><a href="#x">x</a></p-slot>' + B,
+  'plain, button autofocus last': '<p-plain></p-plain>' + B + '<button id="z" autofocus>Z</button>',
+  'delegates, button': '<p-delegates></p-delegates>' + B,
+  'own focus, button': '<p-own></p-own>' + B,
+  'late focus, button': '<p-late></p-late>' + B,
+  'plain tabindex, button': '<p-plain tabindex="0"></p-plain>' + B,
+  'form with an input': '<form><input></form>',
+  'form with an autofocus input, button': '<form><input autofocus></form>' + B,
+  'div of plain, button': '<div><p-plain></p-plain></div>' + B,
+  'inert button, button': '<button inert>I</button>' + B,
+  'disabled button, button': '<button disabled>D</button>' + B,
+  'mx-text-field autofocus last': B + '<mx-text-field id="t" autofocus></mx-text-field>',
+  'input with a selection': '<input id="i" value="abcdef">',
+  'text': '<p>text</p>',
+  'tall, then button': '<p-plain></p-plain><div style="height:3000px;transition:all 1s allow-discrete">tall</div>' + B,
+};
+const HOSTS = [['mx-dialog','showModal'],['mx-bottom-sheet','showModal'],['mx-bottom-sheet','show'],['mx-side-sheet','showModal'],['mx-side-sheet','show']] as const;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const name = (e: any) => e ? (e.id || e.localName) : 'null';
+const active = () => { let a: any = document.activeElement; const path = [name(a)]; while (a?.shadowRoot?.activeElement) { a = a.shadowRoot.activeElement; path.push(name(a)); } return path.join('>'); };
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+for (const [tag, method] of HOSTS) for (const [key, html] of Object.entries(CONTENTS)) {
+  it([tag, method, key].join(' | '), async () => {
+    const opener = document.createElement('button'); opener.id = 'opener';
+    const host = document.createElement(tag) as any; host.innerHTML = html;
+    document.body.append(opener, host);
+    const log: string[] = [];
+    for (const child of host.children) for (const type of ['focus', 'blur', 'transitionrun']) child.addEventListener(type, (e: any) => log.push(type + ' ' + name(child) + (e.propertyName ? ':' + e.propertyName : '')), true);
+    host.querySelector('#i')?.setSelectionRange(1, 3);
+    await wait(30);
+    const read = async () => { log.length = 0; opener.focus(); host[method](); const now = active(); const l = log.join(','); await wait(60);
+      const i = host.querySelector('#i'); const content = host.shadowRoot.querySelector('.content');
+      return now + ' later=' + active() + ' log=[' + l + '] scroll=' + Math.round(content.scrollTop) + '/' + Math.round(scrollY) + (i ? ' sel=' + i.selectionStart + '-' + i.selectionEnd : '')
+        + ' inert=' + [...host.shadowRoot.querySelectorAll('[inert]')].length; };
+    const first = await read();
+    host.close(); const during = await read(); // again while the closing runs
+    host.close(); await wait(400); const closed = active();
+    const third = await read();
+    host.close();
+    const s = first + (during === first ? ' | during closing: same' : ' | during closing: ' + during) + (third === first ? ' | again: same' : ' | again: ' + third) + ' | closed=' + closed;
+    const error = new Error(s); error.stack = s; throw error;
+  });
+}
+for (const [tag, method] of HOSTS) it([tag, method, 'called while disconnected, then connected'].join(' | '), async () => {
+  const host = document.createElement(tag) as any; host.innerHTML = '<p-plain></p-plain>' + B;
+  let thrown = 'none'; try { host[method](); } catch (e: any) { thrown = e.name; }
+  const inert = host.shadowRoot.querySelectorAll('[inert]').length;
+  document.body.append(host); await wait(30);
+  let second = 'none'; try { if (!host.open) host[method](); } catch (e: any) { second = e.name; }
+  await wait(30);
+  const s = 'thrown=' + thrown + ' inert after=' + inert + ' second=' + second + ' open=' + host.open + ' active=' + active() + ' inert now=' + host.shadowRoot.querySelectorAll('[inert]').length;
+  const error = new Error(s); error.stack = s; throw error;
+});
