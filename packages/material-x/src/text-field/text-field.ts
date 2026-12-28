@@ -1,10 +1,8 @@
-import '../button/icon-button.ts';
 import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useImplicitSubmission } from '@ydinjs/core/controllers/useImplicitSubmission.js';
-import '../icon/icon.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
 

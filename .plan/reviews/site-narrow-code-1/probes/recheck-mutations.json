@@ -1,0 +1,37 @@
+{
+  "wrap-removed": [
+    [
+      "dist/_astro/components.*.css",
+      "white-space:pre-wrap;overflow-wrap:anywhere;flex:1",
+      "white-space:pre-wrap;flex:1"
+    ]
+  ],
+  "end-tag-inline": [
+    [
+      "dist/_astro/components.*.css",
+      ".playground-tag,.playground-attribute,.playground-content,.playground-end-tag{display:block}",
+      ".playground-tag,.playground-attribute,.playground-content{display:block}"
+    ]
+  ],
+  "content-inline": [
+    [
+      "dist/_astro/components.*.css",
+      ".playground-tag,.playground-attribute,.playground-content,.playground-end-tag{display:block}",
+      ".playground-tag,.playground-attribute,.playground-end-tag{display:block}"
+    ]
+  ],
+  "tag-inline": [
+    [
+      "dist/_astro/components.*.css",
+      ".playground-tag,.playground-attribute,.playground-content,.playground-end-tag{display:block}",
+      ".playground-attribute,.playground-content,.playground-end-tag{display:block}"
+    ]
+  ],
+  "attribute-inline": [
+    [
+      "dist/_astro/components.*.css",
+      ".playground-tag,.playground-attribute,.playground-content,.playground-end-tag{display:block}",
+      ".playground-tag,.playground-content,.playground-end-tag{display:block}"
+    ]
+  ]
+}

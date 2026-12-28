@@ -1,0 +1,41 @@
+# Mutations of the third recheck at f0de0918f, 2026-12-28. packages/material-x/src/chip/hooks/useRemovedFocus.ts, one at a time.
+# Failed rows of tests/chip/chip-set.browser.test.ts, 43 rows, of which Firefox and WebKit skip 1. The three engines give the same rows.
+
+## timer-for-every-focusout
+chromium 2, firefox 2, webkit 2
+a focusout with a relatedTarget outside the chip sets hasMoved and leaves the record to the timer
+fails browser.test.ts:546 > mx-chip-set focus after a removal > should leave focus on the element that the page focuses before it removes the chip
+fails browser.test.ts:546 > mx-chip-set focus after a removal > should leave focus on the element that the page focuses after it sets a 0 ms timeout for the re…
+
+## own-focus-within-alone
+chromium 1, firefox 1, webkit 1
+- return hasMoved || chip.matches(':focus-within');
++ return chip.matches(':focus-within');
+fails browser.test.ts:560 > mx-chip-set focus after a removal > should leave focus on the element that the page focuses in the next chip's focus listener
+
+## hasMoved-alone (mine)
+chromium 6, firefox 6, webkit 6
+- return hasMoved || chip.matches(':focus-within');
++ return hasMoved;
+fails browser.test.ts:419 > mx-chip-set focus after a removal > should focus the next chip's first action after a removal in the handler
+fails browser.test.ts:431 > mx-chip-set focus after a removal > should focus the next chip's first action after a removal in the chip's own remove listener
+fails browser.test.ts:445 > mx-chip-set focus after a removal > should focus the next chip's first action after Delete on the remove button
+fails browser.test.ts:457 > mx-chip-set focus after a removal > should focus the previous chip's first action after the removal of the last chip
+fails browser.test.ts:491 > mx-chip-set focus after a removal > should focus an mx-filter-chip after the removal of the input chip before it
+fails browser.test.ts:505 > mx-chip-set focus after a removal > should focus the next chip's first action after a removal in a 50 ms timeout
+
+## no-reset (mine)
+chromium 0, firefox 0, webkit 0
+- hasMoved = false;   (the one before the search)
+
+## no-contains (mine)
+chromium 0, firefox 0, webkit 0
+- if (!(target as Element).contains(relatedTarget as Node)) {
++ if (target) {
+
+## record-for-any-chip (mine)
+chromium 0, firefox 0, webkit 0
+- if (removed?.chip === target) {
+          removed = undefined;
+        }
++ removed = undefined;

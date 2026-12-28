@@ -43,10 +43,15 @@ export type Children<
 }>;
 
 /**
- * Finds a parent's children among the elements assigned to `slot`: those that
+ * Finds a parent's children among the elements that reach `slot`: those that
  * have a link in `context`, which a child of the same copy of the package
- * registers at construction. Every other assigned element is slotted content,
- * and the parent gives it nothing.
+ * registers at construction. Every other element there is slotted content, and
+ * the parent gives it nothing.
+ *
+ * An element reaches `slot` when it is assigned to it, or when a forwarded
+ * slot, a `<slot>` of a page's own element that is assigned to `slot`, passes
+ * the element on or shows it as its fallback content. The forwarded slot itself
+ * is no child (`repo:RD-126` property 2).
  *
  * It reads the slot on each `slotchange` and each connection of its own. Each
  * read compares the children with the last read's, so an element that leaves
@@ -56,10 +61,10 @@ export type Children<
  * A child that upgrades or connects after the read fires no `slotchange`, so
  * every child announces its connections with `useConnectionAnnouncement`. The
  * parent reads only the announcing element and its position after the last
- * child. When it is assigned to `slot`, isn't a child yet and follows the last
- * child, as each child of an insertion in order does, it joins alone, without
- * `update`, and the join queues one read in a microtask. When it isn't a child
- * yet and doesn't follow the last child, the parent reads the slot. So a child
+ * child. When it isn't a child yet and follows the last child, with the same
+ * parent and the same `slot` attribute, as each child of an insertion in order
+ * does, it joins alone, without `update`, and the join queues one read in a
+ * microtask. Any other new child makes the parent read the slot. So a child
  * joins before the call that inserts it returns, and an insertion in order
  * costs a number of reads that doesn't depend on its children.
  *
@@ -111,7 +116,7 @@ export function useChildren<
 
     // Only an element of class `C` registers in `context`.
     const next = slot
-      .assignedElements()
+      .assignedElements({ flatten: true })
       .filter((element): element is C => context.has(element));
     const kept = new Set(next);
 
@@ -135,20 +140,39 @@ export function useChildren<
   };
 
   // Joins the element that announced its connection, which an element nested
-  // in an assigned one can also be.
-  const join = (child: C): void => {
+  // in a slotted one can also be.
+  const join = (event: Event): void => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const child = event.target as C;
     const link = context.get(child);
 
-    if (!link || held.has(child) || child.assignedSlot !== slot) {
+    if (!link || held.has(child)) {
+      return;
+    }
+
+    // Only slots are between `slot` and an element that reaches it. The path
+    // has them also when a wrapper's shadow root is closed, where the element's
+    // `assignedSlot` is `null`.
+    const path = event.composedPath();
+
+    if (
+      !path
+        .slice(1, path.indexOf(slot))
+        .every((node) => node instanceof HTMLSlotElement)
+    ) {
       return;
     }
 
     const last = children.at(-1);
 
-    // A sibling that precedes the last child, or a last child that left the
-    // tree, doesn't give the exact `FOLLOWING`.
+    // Document order is the slots' order only for two elements with one parent
+    // and one `slot` attribute. The two also reach `slot` alike, which the path
+    // alone doesn't tell: it has a forwarded slot whose fallback content isn't
+    // shown.
     if (
-      last &&
+      !last ||
+      last.parentNode !== child.parentNode ||
+      last.slot !== child.slot ||
       last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING
     ) {
       read();
@@ -171,13 +195,7 @@ export function useChildren<
   };
 
   // The event doesn't bubble, so only the capture phase reaches the slot.
-  slot.addEventListener(
-    CHILD_CONNECTED,
-    ({ target }) => {
-      join(target as C);
-    },
-    { capture: true },
-  );
+  slot.addEventListener(CHILD_CONNECTED, join, { capture: true });
 
   slot.addEventListener('slotchange', read);
   useConnected(host, read);

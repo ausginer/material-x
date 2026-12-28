@@ -1,0 +1,79 @@
+# Where focus is after the page removes a focused input chip, 2026-12-28. Playwright's Chromium, Firefox and WebKit give the same lines.
+# The probe is ../probes/focus-lost.browser.test.ts.txt. It ran in packages/material-x/tests. Three input chips a, b and c are in a set, unless the line says otherwise. Delete on a makes the page remove it.
+# "focusin" has each element that took focus after the key. In a wrapper with forwarded chips, the event is heard twice.
+
+## The source at 1f62f7ebd
+nothing special: b | focusin b
+a style hides the next: c | focusin c
+the next is disabled, then a filter chip: c | focusin c
+in a modal dialog: b | focusin b
+in a wrapper, open: b | focusin b,b
+in a wrapper, closed: b | focusin b,b
+the chips in the shadow tree of a wrapper, closed: b | focusin b
+the page focuses a button, then removes the chip: b | focusin out,b
+the page removes the chip, then focuses a button: b | focusin out,b
+the page focuses a button beside the set in a closed wrapper, then removes the chip: b | focusin near,b
+the page sets a timer for the removal, then focuses a button: b | focusin out,b
+the page focuses a button, and removes the chip 20 ms later: out | focusin out
+the page focuses the last chip, then removes the chip: b | focusin c,b
+the page blurs the chip, then removes it: b | focusin b
+the page blurs the chip, and removes it 20 ms later: body | focusin 
+the page removes the chip 20 ms later: b | focusin b
+the next chip moves focus to a button in its focus listener: c | focusin out,c
+the next chip moves focus to a button in the same closed wrapper: c | focusin near,c
+the set moves focus to a button at each focusin: out | focusin out,b,out,c
+the next chip moves focus to the last one: c | focusin d,c
+the next chip blurs itself in its focus listener: c | focusin c
+
+## The trial at 1f62f7ebd: before each chip, the set stops when document.activeElement is an element other than the body
+nothing special: b | focusin b
+a style hides the next: c | focusin c
+the next is disabled, then a filter chip: c | focusin c
+in a modal dialog: b | focusin b
+in a wrapper, open: b | focusin b,b
+in a wrapper, closed: b | focusin b,b
+the chips in the shadow tree of a wrapper, closed: b | focusin b
+the page focuses a button, then removes the chip: out | focusin out
+the page removes the chip, then focuses a button: out | focusin out
+the page focuses a button beside the set in a closed wrapper, then removes the chip: near | focusin near
+the page sets a timer for the removal, then focuses a button: out | focusin out
+the page focuses a button, and removes the chip 20 ms later: out | focusin out
+the page focuses the last chip, then removes the chip: c | focusin c
+the page blurs the chip, then removes it: b | focusin b
+the page blurs the chip, and removes it 20 ms later: body | focusin 
+the page removes the chip 20 ms later: b | focusin b
+the next chip moves focus to a button in its focus listener: out | focusin out
+the next chip moves focus to a button in the same closed wrapper: near | focusin near
+the set moves focus to a button at each focusin: out | focusin out,b
+the next chip moves focus to the last one: d | focusin d
+the next chip blurs itself in its focus listener: c | focusin c
+
+## The rows with that trial, Chromium
+chip-set, chip, forwarded-children and roving-children: 346 passed
+
+## A second trial, at e4e523c33, which reads no document: a focusout at the set whose relatedTarget is outside the chip says that another element took focus
+# The record of the removed chip ends at that focusout and not in a timer after it, and the set doesn't go on to the next chip when it hears one from the chip that it gave focus to.
+# This trial was chosen. The first one reads document.activeElement, which RD-125 property 1 doesn't allow.
+nothing special: b | focusin b
+a style hides the next: c | focusin c
+the next is disabled, then a filter chip: c | focusin c
+in a modal dialog: b | focusin b
+in a wrapper, open: b | focusin b,b
+in a wrapper, closed: b | focusin b,b
+the chips in the shadow tree of a wrapper, closed: b | focusin b
+the page focuses a button, then removes the chip: out | focusin out
+the page removes the chip, then focuses a button: b | focusin out,b
+the page focuses a button beside the set in a closed wrapper, then removes the chip: near | focusin near
+the page sets a timer for the removal, then focuses a button: out | focusin out
+the page focuses a button, and removes the chip 20 ms later: out | focusin out
+the page focuses the last chip, then removes the chip: c | focusin c
+the page blurs the chip, then removes it: b | focusin b
+the page blurs the chip, and removes it 20 ms later: body | focusin 
+the page removes the chip 20 ms later: b | focusin b
+the next chip moves focus to a button in its focus listener: out | focusin out
+the next chip moves focus to a button in the same closed wrapper: near | focusin near
+the set moves focus to a button at each focusin: out | focusin out,b
+the next chip moves focus to the last one: d | focusin d
+the next chip blurs itself in its focus listener: c | focusin c
+
+The rows with it, Chromium: the same four files, 346 passed

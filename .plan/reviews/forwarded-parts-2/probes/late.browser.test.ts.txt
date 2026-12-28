@@ -1,0 +1,20 @@
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/toolbar/docked-toolbar.ts';
+import { nextFrame } from './browser.ts';
+const out: string[] = [];
+it('late', async () => {
+  const places = (['open', 'closed'] as const).map((mode) => {
+    const w = document.createElement('div'); document.body.append(w);
+    w.attachShadow({ mode }).innerHTML = '<mx-docked-toolbar aria-label="T"><slot></slot></mx-docked-toolbar>';
+    w.innerHTML = '<mx-button>A</mx-button><mx-button>B</mx-button><mx-button>C</mx-button>';
+    return [mode, w] as const;
+  });
+  const direct = document.createElement('mx-docked-toolbar'); direct.innerHTML = '<mx-button>A</mx-button><mx-button>B</mx-button><mx-button>C</mx-button>'; document.body.append(direct);
+  await nextFrame();
+  out.push('defined before: ' + !!customElements.get('mx-button'));
+  await import('../src/button/button.ts'); await nextFrame(); await nextFrame();
+  for (const [n, w] of [...places, ['direct', direct]] as const) out.push(n + ': ' + [...w.children].map((e) => e.shadowRoot!.querySelector('.host')!.getAttribute('tabindex')).join(' '));
+  await commands.writeFile('zz-out/late-NAME.txt', out.join('\n') + '\n');
+  expect(out.length).toBe(4);
+});

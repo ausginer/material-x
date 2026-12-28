@@ -1,0 +1,62 @@
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { createSheet, open, start, VARIANTS } from './side-sheet.fixtures.ts';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+const tally = (list: readonly string[]) => Object.fromEntries([...new Set(list)].map((v) => [v, list.filter((x) => x === v).length]));
+describe.runIf(server.browser === 'webkit').each(VARIANTS)('to %s', (variant, modal) => {
+  for (const place of ['light', 'open tree']) for (const size of ['', '40px']) for (const text of ['typed', 'there before'])
+    it.each(['change', 'blur and focus'])([place, size, text].join() + ', %s', async (how) => {
+      const r: string[] = [];
+      for (let i = 0; i < 6; i += 1) {
+        const host = document.createElement('div'); const rich = document.createElement('div'); rich.contentEditable = 'true'; rich.style.blockSize = size;
+        if (text !== 'typed') rich.textContent = 'abcdef';
+        (place === 'light' ? host : host.attachShadow({ mode: 'open' })).append(rich);
+        const sheet = await createSheet({ content: [host] });
+        await open(sheet, !modal);
+        if (text === 'typed') { rich.focus(); await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}'); }
+        else { await clickCentre(rich); await userEvent.keyboard('{Home}{ArrowRight}{ArrowRight}{ArrowRight}'); }
+        if (how === 'change') start(sheet, modal);
+        else { sheet.host.querySelector<HTMLElement>('[slot=close]')!.focus(); rich.focus({ preventScroll: true }); }
+        await nextFrame();
+        await userEvent.keyboard('X');
+        r.push(rich.textContent!);
+        sheet.host.close(); sheet.row.remove(); await nextFrame();
+      }
+      out(['rich', place, size || 'no height', 'text ' + text, how, 'to ' + variant].join(', '), tally(r));
+    });
+});
+
+describe.runIf(server.browser === 'chromium')('way out', () => {
+  for (const isOther of [false, true]) it.each(['none', 'window', 'sequence', 'element'])((isOther ? 'other' : 'same') + ' origin, %s', { timeout: 120_000 }, async (how) => {
+    const r: string[] = [];
+    for (let i = 0; i < 20; i += 1) {
+      const frame = document.createElement('iframe'); frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+      if (isOther) frame.setAttribute('sandbox', 'allow-scripts');
+      frame.srcdoc = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef"><script>const f = document.querySelector("input"); f.onclick = () => { f.setSelectionRange(3, 3); parent.postMessage("click", "*"); }; f.oninput = () => parent.postMessage("value:" + f.value, "*"); addEventListener("message", () => parent.postMessage("focus:" + f.matches(":focus"), "*"));<' + '/script>';
+      const log: string[] = []; const listener = ({ data }: MessageEvent) => { log.push(String(data)); }; addEventListener('message', listener);
+      const loaded = new Promise((x) => { frame.addEventListener('load', x); });
+      const sheet = await createSheet({ content: [frame] }); await loaded;
+      await open(sheet, false);
+      let called = false;
+      const go = () => {
+        if (how === 'element') frame.focus();
+        if (how === 'window' || how === 'sequence') frame.contentWindow!.focus();
+        if (how === 'sequence' && document.activeElement !== frame) { called = true; frame.focus(); }
+      };
+      sheet.opener.addEventListener('click', go);
+      await clickCentre(sheet.opener); await wait(150);
+      await clickCentre(frame); await wait(100);
+      const pressed = log.includes('click');
+      frame.contentWindow!.postMessage('read', '*'); await wait(50);
+      const before = log.filter((x) => x.startsWith('focus:')).at(-1);
+      start(sheet, true); await nextFrame(); await wait(80);
+      await userEvent.keyboard('X'); await wait(80);
+      r.push([called ? 'second step called' : 'one step', 'pressed ' + pressed, 'before ' + before, log.find((x) => x.startsWith('value:')) ?? 'nothing typed'].join(', '));
+      removeEventListener('message', listener); sheet.host.close(); sheet.row.remove(); await nextFrame();
+    }
+    out('way out ×20, ' + (isOther ? 'other' : 'same') + ' origin, ' + how, tally(r));
+  });
+});

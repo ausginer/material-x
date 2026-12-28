@@ -1,0 +1,284 @@
+# Readings of the third recheck at f0de0918f, 2026-12-28. Playwright's Chromium, Firefox and WebKit.
+# The probe is ../probes/recheck-3-focus.browser.test.ts.txt. It ran in packages/material-x/tests.
+# "head" is f0de0918f. "before" and "main" have only useRemovedFocus.ts from 1f62f7ebd and from origin/main at 4a8230012.
+# Four input chips a, b, c and d are in a set unless the line says otherwise. Delete on a fires remove, and the page answers as the line says.
+# A result is the element that has focus at the end, or a list of them by step, and then each element that took focus. "[a]" is the focused element just before the removal.
+# frame/in is a button in an iframe. parent(...) is a button in the document around the test's own iframe, which stands for focus that leaves the window.
+
+## 1. Where focus is at the end
+
+handler focuses button, removes at once
+    out | removed yes | focusin out   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin out,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses button, removes in a 0 ms timer set before
+    out | removed yes | focusin out   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin out,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses button, removes 20 ms later
+    out | removed yes | focusin out   <= all nine
+
+focus listener on b focuses button
+    out | removed yes | focusin out   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    c | removed yes | focusin out,c   <= before chromium, before firefox, before webkit
+
+handler focuses a button in an open shadow tree, removes at once
+    open/btn | removed yes | focusin open   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin open,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses a button in an open shadow tree, removes in a 0 ms timer set before
+    open/btn | removed yes | focusin open   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin open,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses a button in an open shadow tree, removes 20 ms later
+    open/btn | removed yes | focusin open   <= all nine
+
+focus listener on b focuses a button in an open shadow tree
+    open/btn | removed yes | focusin open   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    c | removed yes | focusin open,c   <= before chromium, before firefox, before webkit
+
+handler focuses a button in a closed shadow tree, removes at once
+    closed/btn | removed yes | focusin closed   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin closed,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses a button in a closed shadow tree, removes in a 0 ms timer set before
+    closed/btn | removed yes | focusin closed   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin closed,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses a button in a closed shadow tree, removes 20 ms later
+    closed/btn | removed yes | focusin closed   <= all nine
+
+focus listener on b focuses a button in a closed shadow tree
+    closed/btn | removed yes | focusin closed   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    c | removed yes | focusin closed,c   <= before chromium, before firefox, before webkit
+
+handler focuses a modal dialog with a button, removes at once
+    yes | removed yes | focusin yes   <= all nine
+
+handler focuses a modal dialog with a button, removes in a 0 ms timer set before
+    yes | removed yes | focusin yes   <= all nine
+
+handler focuses a modal dialog with a button, removes 20 ms later
+    yes | removed yes | focusin yes   <= all nine
+
+focus listener on b focuses a modal dialog with a button
+    yes | removed yes | focusin yes   <= all nine
+
+handler focuses a modal dialog without a button, removes at once
+    empty | removed yes | focusin empty   <= all nine
+
+handler focuses a modal dialog without a button, removes in a 0 ms timer set before
+    empty | removed yes | focusin empty   <= all nine
+
+handler focuses a modal dialog without a button, removes 20 ms later
+    empty | removed yes | focusin empty   <= all nine
+
+focus listener on b focuses a modal dialog without a button
+    empty | removed yes | focusin empty   <= all nine
+
+handler focuses mx-dialog, removes at once
+    mxyes | removed yes | focusin mxyes   <= head chromium, before chromium, main chromium
+    mxyes | removed yes | focusin mxd,mxyes   <= head firefox, head webkit, before firefox, before webkit, main firefox, main webkit
+
+handler focuses mx-dialog, removes in a 0 ms timer set before
+    mxyes | removed yes | focusin mxyes   <= head chromium, before chromium, main chromium
+    mxyes | removed yes | focusin mxd,mxyes   <= head firefox, head webkit, before firefox, before webkit, main firefox, main webkit
+
+handler focuses mx-dialog, removes 20 ms later
+    mxyes | removed yes | focusin mxyes   <= head chromium, before chromium, main chromium
+    mxyes | removed yes | focusin mxd,mxyes   <= head firefox, head webkit, before firefox, before webkit, main firefox, main webkit
+
+focus listener on b focuses mx-dialog
+    mxyes | removed yes | focusin mxyes   <= head chromium, before chromium, main chromium
+    mxyes | removed yes | focusin mxd,mxyes   <= head firefox, head webkit, before firefox, before webkit, main firefox, main webkit
+
+handler focuses a popover with autofocus, removes at once
+    popb | removed yes | focusin popb   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin popb,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses a popover with autofocus, removes in a 0 ms timer set before
+    popb | removed yes | focusin popb   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin popb,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses a popover with autofocus, removes 20 ms later
+    popb | removed yes | focusin popb   <= all nine
+
+focus listener on b focuses a popover with autofocus
+    popb | removed yes | focusin popb   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    c | removed yes | focusin popb,c   <= before chromium, before firefox, before webkit
+
+handler focuses the iframe element, removes at once
+    frame | removed yes | focusin frame   <= head chromium, head webkit
+    b | removed yes | focusin b   <= head firefox, before firefox, main firefox
+    b | removed yes | focusin frame,b   <= before chromium, before webkit, main chromium, main webkit
+
+handler focuses the iframe element, removes in a 0 ms timer set before
+    frame | removed yes | focusin frame   <= head chromium, head webkit
+    b | removed yes | focusin b   <= head firefox, before firefox, main firefox
+    b | removed yes | focusin frame,b   <= before chromium, before webkit, main chromium, main webkit
+
+handler focuses the iframe element, removes 20 ms later
+    frame | removed yes | focusin frame   <= head chromium, head webkit, before chromium, before webkit, main chromium, main webkit
+    frame | removed yes | focusin    <= head firefox, before firefox, main firefox
+
+focus listener on b focuses the iframe element
+    frame | removed yes | focusin frame   <= head chromium, head webkit, main chromium, main webkit
+    c | removed yes | focusin c   <= head firefox, before firefox
+    c | removed yes | focusin frame,c   <= before chromium, before webkit
+    frame | removed yes | focusin    <= main firefox
+
+handler focuses a button in the iframe, removes at once
+    b | removed yes | focusin b   <= all nine
+
+handler focuses a button in the iframe, removes in a 0 ms timer set before
+    b | removed yes | focusin b   <= all nine
+
+handler focuses a button in the iframe, removes 20 ms later
+    frame/in | removed yes | focusin    <= all nine
+
+focus listener on b focuses a button in the iframe
+    c | removed yes | focusin c   <= head chromium, head firefox, head webkit, before chromium, before firefox, before webkit
+    frame/in | removed yes | focusin    <= main chromium, main firefox, main webkit
+
+handler focuses the parent document, removes at once
+    b | removed yes | focusin b   <= all nine
+
+handler focuses the parent document, removes in a 0 ms timer set before
+    b | removed yes | focusin b   <= all nine
+
+handler focuses the parent document, removes 20 ms later
+    parent(body) | removed yes | focusin    <= all nine
+
+focus listener on b focuses the parent document
+    c | removed yes | focusin c   <= head chromium, head firefox, head webkit, before chromium, before firefox, before webkit
+    parent(body) | removed yes | focusin    <= main chromium, main firefox, main webkit
+
+handler focuses the set itself, tabindex -1, removes at once
+    set | removed yes | focusin set   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin set,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses the set itself, tabindex -1, removes in a 0 ms timer set before
+    set | removed yes | focusin set   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin set,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses the set itself, tabindex -1, removes 20 ms later
+    set | removed yes | focusin set   <= all nine
+
+focus listener on b focuses the set itself, tabindex -1
+    set | removed yes | focusin set   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    c | removed yes | focusin set,c   <= before chromium, before firefox, before webkit
+
+handler focuses an ancestor of the set, tabindex -1, removes at once
+    place | removed yes | focusin place   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin place,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses an ancestor of the set, tabindex -1, removes in a 0 ms timer set before
+    place | removed yes | focusin place   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin place,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+handler focuses an ancestor of the set, tabindex -1, removes 20 ms later
+    place | removed yes | focusin place   <= all nine
+
+focus listener on b focuses an ancestor of the set, tabindex -1
+    place | removed yes | focusin place   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    c | removed yes | focusin place,c   <= before chromium, before firefox, before webkit
+
+handler focuses blur, then the button, removes at once
+    b | removed yes | focusin out,b   <= all nine
+
+handler focuses blur, then the button, removes in a 0 ms timer set before
+    b | removed yes | focusin out,b   <= all nine
+
+handler focuses blur, then the button, removes 20 ms later
+    out | removed yes | focusin out   <= all nine
+
+focus listener on b focuses blur, then the button
+    c | removed yes | focusin out,c   <= head chromium, head firefox, head webkit, before chromium, before firefox, before webkit
+    out | removed yes | focusin out   <= main chromium, main firefox, main webkit
+
+focus listener on b removes b
+    c | removed yes | focusin c   <= head chromium, head firefox, head webkit, before chromium, before firefox, before webkit
+    body | removed yes | focusin    <= main chromium, main firefox, main webkit
+
+focus listener on b disables b
+    body | removed yes | focusin b   <= all nine
+
+focus listener on b hides b
+    c | removed yes | focusin c   <= head chromium, before chromium
+    body | removed yes | focusin b   <= head firefox, head webkit, before firefox, before webkit, main firefox, main webkit
+    body | removed yes | focusin    <= main chromium
+
+focus listener on b focuses the button in a microtask
+    out | removed yes | focusin b,out   <= all nine
+
+focus listener on every chip focuses the button
+    out | removed yes | focusin out   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    out | removed yes | focusin out,out,out   <= before chromium, before firefox, before webkit
+
+b is disabled, focus listener on c focuses the button
+    out | removed yes | focusin out   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    d | removed yes | focusin out,d   <= before chromium, before firefox, before webkit
+
+handler focuses the button and focuses the chip again, removes at once
+    body | removed yes | focusin out,a   <= head chromium, head firefox, head webkit
+    b | removed yes | focusin out,a,b   <= before chromium, before firefox, before webkit, main chromium, main firefox, main webkit
+
+confirm in a native dialog: Enter closes it, focus returns to the chip, the page removes the chip
+    body | removed yes | focusin yes,a,[a]   <= all nine
+
+confirm in a native dialog, the page removes the chip 50 ms after
+    body | removed yes | focusin yes,a,[a]   <= all nine
+
+confirm in a native dialog, the page removes the chip and then closes
+    body | removed yes | focusin yes   <= all nine
+
+confirm in mx-dialog, removes at its close
+    body | removed yes | focusin mxyes,a,[a]   <= head chromium, before chromium, main chromium
+    body | removed yes | focusin mxd,mxyes,a,[a]   <= head firefox, head webkit, before firefox, before webkit, main firefox, main webkit
+
+removal 300 ms later, Tab out and Shift+Tab back before it
+    body | removed yes | focusin after,a,[a]   <= all nine
+
+removal 100 ms later, the parent document takes focus and gives it back
+    body | removed yes | focusin a,[a]   <= all nine
+
+Delete, ArrowRight twice to b, Delete, both removed 200 ms after their keys
+    b then d | removed yes | focusin b,d   <= all nine
+
+click on the remove button
+    b | removed yes | focusin b   <= all nine
+
+Delete five times in a, b disabled, c, d hidden, e, f display none, g, h
+    c e g h body | removed yes | focusin c,e,g,h   <= head chromium, head firefox, head webkit, before chromium, before firefox, before webkit
+    c e body body body | removed yes | focusin c,e   <= main chromium, main firefox, main webkit
+
+the same from the end, Backspace
+    c e g h body | removed yes | focusin c,e,g,h   <= head chromium, head firefox, head webkit, before chromium, before firefox, before webkit
+    c e body body body | removed yes | focusin c,e   <= main chromium, main firefox, main webkit
+
+four Deletes in one go, removed at once
+    b then d | removed yes | focusin b,c,d   <= all nine
+
+one after another, the page takes focus at the second
+    b out c d | removed yes | focusin b,out,c,d   <= head chromium, head firefox, head webkit, main chromium, main firefox, main webkit
+    b d c d | removed yes | focusin b,out,d,c,d   <= before chromium, before firefox, before webkit
+
+## 2. ArrowRight twice from a to b, Delete on b, which the page removes, c is disabled
+head: d in the three engines
+without the line "hasMoved = false": body in the three engines
+
+## 3. Unmutated files
+tests/chip/chip-set.browser.test.ts
+tests/chip/chip.browser.test.ts
+tests/forwarded-children.browser.test.ts
+tests/forwarded-slots.browser.test.ts
+tests/roving-children.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/parent-child-sequences.browser.test.ts
+tests/search/search-view.browser.test.ts
+tests/dialog/dialog.browser.test.ts
+tests/slider/slider.browser.test.ts
+chromium 1052 passed; firefox 954 passed, 98 skipped; webkit 955 passed, 96 skipped, 1 failed
+The failed row is parent-child-sequences.browser.test.ts:437, "the tabs and their panels": Test timed out in 60000ms. Other sessions used the machine.
+That file alone in webkit, three times: 10 passed each time. The row took 22.5 s in the one run that gave the time of each row.
+chip-set.browser.test.ts, five more times in each engine: chromium 43 passed, firefox and webkit 42 passed and 1 skipped, each time.

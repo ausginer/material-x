@@ -1,0 +1,40 @@
+import '../../src/text-field/text-field.ts';
+import { afterEach, describe, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { createButton, createSheet, deepActiveElement, open, start } from './side-sheet.fixtures.ts';
+import mdx from '../../src/side-sheet/side-sheet.mdx?raw';
+const out = (name: string, value: unknown) => { console.log('PROBE|' + server.browser + '|' + name + '|' + JSON.stringify(value)); };
+const nameOf = (e: Element | null) => e ? e.localName + (e.id ? '#' + e.id : '') : null;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); await page.viewport(1280, 720); document.body.replaceChildren(); });
+const snippet = (name: string) => mdx.split('export const ' + name + ' = ' + String.fromCharCode(96))[1]!.split(String.fromCharCode(96) + ';')[0]!;
+describe.each([['wide to narrow', 1000, 700], ['narrow to wide', 700, 1000]] as const)('%s', (name, from, to) => {
+  it.each(['keep', 'discard', 'Escape', 'no dialog'])('the documentation’s code, %s', async (answer) => {
+    const field = document.createElement('mx-text-field');
+    const sheet = await createSheet({ content: [field] });
+    const confirm = document.createElement('dialog'); const keep = createButton('Keep'); const discard = createButton('Discard'); confirm.append(keep, discard); document.body.append(confirm);
+    keep.addEventListener('click', () => confirm.close());
+    discard.addEventListener('click', () => { confirm.close(); sheet.host.close('discard'); });
+    await page.viewport(from, 600); await nextFrame();
+    // The first listener of responsiveSnippet is replaced by the second snippet's.
+    const code = snippet('responsiveSnippet').split('wide.addEventListener')[0] + snippet('unsavedSnippet') + ';' + snippet('unsavedResponsiveSnippet') + '; return openSheet;';
+    const openSheet = new Function('sheet', 'confirm', 'field', code)(sheet.host, confirm, field) as () => void;
+    openSheet(); await wait(50);
+    field.focus(); await userEvent.keyboard('abcdef{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    const modalBefore = sheet.dialog.matches(':modal');
+    if (answer !== 'no dialog') { sheet.host.requestClose(); await nextFrame(); }
+    const asked = confirm.open;
+    await page.viewport(to, 600); await wait(100);
+    const during = [sheet.dialog.matches(':modal'), nameOf(document.activeElement)];
+    const r = keep.getBoundingClientRect();
+    const reach = answer === 'no dialog' ? null : document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === keep;
+    if (answer === 'keep') await clickCentre(keep);
+    if (answer === 'discard') await clickCentre(discard);
+    if (answer === 'Escape') await userEvent.keyboard('{Escape}');
+    await wait(150);
+    const after = [confirm.open, sheet.host.open, sheet.dialog.matches(':modal'), nameOf(document.activeElement)];
+    if (sheet.host.open) await userEvent.keyboard('X');
+    out('documented code, ' + name + ', ' + answer, { modalBefore, asked, during, reach, after, value: field.value, events: sheet.events });
+  });
+});

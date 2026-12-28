@@ -1,0 +1,65 @@
+# One mutation at a time at ffc1e0136, one engine at a time. The numbers are failed rows: core / material-x.
+# core: useRovingTabindex.browser.test.ts, 223 rows. material-x: chip-set, forwarded-children and tooltip-forwarded, 194 rows, of which Firefox and WebKit skip 12.
+# A dash: core doesn't have the code. Core was built again with each mutation of it.
+# * One of these rows is chip-set.browser.test.ts:517, "should leave focus on the page element after a real Tab out of the set before a removal in a timeout". The mutation doesn't cause it. See recheck-5 in the report.
+
+## none
+chromium 6 / 0, firefox 6 / 0, webkit 6 / 7
+packages/core/src/controllers/useRovingTabindex.ts
+- findFirst(canTakeFocus) ?? findFirst(createFocusCheck(this.#host, true))
++ findFirst(canTakeFocus)
+
+## first-there
+chromium 3 / 1 *, firefox 3 / 0, webkit 3 / 3 *
+packages/core/src/controllers/useRovingTabindex.ts
+- findFirst(canTakeFocus) ?? findFirst(createFocusCheck(this.#host, true))
++ findFirst(canTakeFocus) ?? items.find(createFocusCheck(this.#host, true))
+
+## hidden-between
+chromium 1 / 0, firefox 1 / 0, webkit 1 / 0
+packages/core/src/controllers/useRovingTabindex.ts
+- findFirst(canTakeFocus) ?? findFirst(createFocusCheck(this.#host, true))
++ findFirst(canTakeFocus) ?? findFirst((item) => !item.hidden && !item.hasAttribute('disabled'))
+
+## focused-first
+chromium 0 / 0, firefox 1 / 0, webkit 1 / 0
+packages/core/src/controllers/useRovingTabindex.ts
+- findFirst(canTakeFocus) ?? findFirst(createFocusCheck(this.#host, true))
++ findFirst(canTakeFocus) ?? (focused && createFocusCheck(this.#host, true)(focused) ? focused : undefined) ?? findFirst(createFocusCheck(this.#host, true))
+
+## disabled-ignored (mine)
+chromium 4 / 0, firefox 4 / 0, webkit 4 / 0
+packages/core/src/controllers/useRovingTabindex.ts
+- if (item.hasAttribute('disabled')) {
++ if (!ignoresDisplay && item.hasAttribute('disabled')) {
+
+## chip-own-check
+chromium - / 6, firefox - / 6, webkit - / 6
+packages/material-x/src/chip/hooks/useRemovedFocus.ts
+- candidates.some((chip) => {
+        chip.focus();
+        return chip.matches(':focus-within');
+      });
++ candidates.find((chip) => !chip.hidden && !chip.hasAttribute('disabled'))?.focus();
+
+## chip-checkVisibility
+chromium - / 1, firefox - / 1, webkit - / 2 *
+packages/material-x/src/chip/hooks/useRemovedFocus.ts
+- candidates.some((chip) => {
+        chip.focus();
+        return chip.matches(':focus-within');
+      });
++ candidates.find((chip) => !chip.hasAttribute('disabled') && chip.checkVisibility())?.focus();
+
+## chip-no-reverse (mine)
+chromium - / 1, firefox - / 1, webkit - / 1
+packages/material-x/src/chip/hooks/useRemovedFocus.ts
+- .toReversed()
++ (nothing)
+
+## tooltip-any-slot
+chromium - / 1, firefox - / 1, webkit - / 1
+packages/material-x/src/tooltip/hooks/useTooltipBehavior.ts
+- element instanceof HTMLSlotElement &&
+      element.getRootNode() instanceof ShadowRoot
++ element instanceof HTMLSlotElement

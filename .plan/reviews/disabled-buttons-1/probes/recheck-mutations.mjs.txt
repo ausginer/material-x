@@ -1,0 +1,56 @@
+// Run with node as `mutations.mjs mut` and `mutations.mjs all`. It restores src/button after each mutation.
+import {readFileSync as R,writeFileSync as Wr,appendFileSync as A} from 'node:fs';
+import {spawnSync,execSync} from 'node:child_process';
+const P="/workspaces/worktrees/r/packages/material-x", S="/tmp/claude-1000/s/366574154612/scratchpad/r", B=P+'/src/button/styles/';
+const U=B+'utils.ts',I=B+'icon/main.styles.css',O=B+'outlined/main.styles.css',OT=B+'outlined/tokens.ts',D=B+'default/disabled.styles.css',ST=B+'split/tokens.ts',SM=B+'split/main.css.ts',SC=B+'split/main.styles.css';
+const rep=(f,a,b)=>()=>{const s=R(f,'utf8');if(!s.includes(a))throw new Error('no match '+f+' '+a);Wr(f,s.replace(a,()=>b));};
+const add=(f,b)=>()=>A(f,b);
+const rule=`:host(:is(:state(standard), :state(outlined)):state(disabled)) {
+  --_container-opacity: 0;
+}`;
+const guard=`selection === 'selected' && state !== 'disabled'
+        ? notDisabled
+        : pointerStateGuard(state)`;
+const M={
+ S1:[rep(SM,'  ...sizeTokens,\n  disabledOutlinedTokens,\n','  ...sizeTokens,\n')],
+ S2:[rep(ST,'.tail:state(outlined):state(disabled)','.tail:state(disabled)')],
+ S3:[rep(ST,'.tail:state(outlined):state(disabled)','.tail:state(outlined):disabled')],
+ S4:[rep(SM,'  ...sizeTokens,\n  disabledOutlinedTokens,\n','  ...sizeTokens,\n'),add(SC,'.lead:state(outlined):state(disabled) { --_container-opacity: 0; }')],
+ S5:[rep(ST,'.tail:state(outlined):state(disabled)','.tail:state(outlined)')],
+ M1:[rep(U,guard,'pointerStateGuard(state)')],
+ M2:[rep(U,"? [BUTTON_STATE_MAP['disabled'], disabledState]","? selection ? [BUTTON_STATE_MAP['disabled'], disabledState] : [BUTTON_STATE_MAP['disabled'], disabledState, checkedState]"),rep(U,'    const guard =',"    if (selection === 'selected' && state !== 'disabled') return null;\n    const guard =")],
+ M3:[rep(I,rule,'')],
+ M4:[rep(I,':is(:state(standard), :state(outlined))',':state(standard)')],
+ M5:[rep(I,':is(:state(standard), :state(outlined))',':state(outlined)')],
+ M6:[rep(I,rule,''),add(O,rule)],
+ M7:[add(D,':host(:state(disabled)) { --_container-opacity: 0; }')],
+ M8:[rep(OT,"  'container.opacity': `${SET_NAME}.disabled.container.opacity`,\n",'')],
+ M9:[rep(OT,"disabled.container.opacity`,\n  'outline.color': 'transparent',","disabled.container.opacity`,")],
+ N1:[rep(I,':state(disabled)) {',':disabled) {')],
+ N2:[rep(U,"pseudoClass('not', disabledState)","pseudoClass('not', ':disabled' as never)")],
+ N3:[rep(U,"selection === 'selected' && state !== 'disabled'","selection === 'selected'")],
+ N4:[rep(I,rule,':host(:where(:is(:state(standard), :state(outlined)):state(disabled))) { --_container-opacity: 0; }')],
+};
+const mem=()=>JSON.parse(execSync('.scripts/coordinator.sh status memory',{cwd:P+'/../..',encoding:'utf8'}).match(/\{.*\}/)[0]).memory.anon;
+const log=(s)=>A(S+'/results.txt',s+'\n');
+const run=(e,args,name)=>{let n=0;while(mem()>10900)spawnSync('sleep',['5']);log('start '+name+' '+e+' '+new Date().toISOString());
+ const j=S+'/j-'+name+'-'+e+'.json';
+ const r=spawnSync('aube',['exec','just','test',...args,'--reporter=json','--outputFile='+j],{cwd:P,env:{...process.env,MX_TEST_ENGINES:e},encoding:'utf8',timeout:1500000});
+ Wr(S+'/o-'+name+'-'+e+'.txt',r.stdout+r.stderr);
+ try{const d=JSON.parse(R(j,'utf8'));const f=d.testResults.flatMap(t=>t.assertionResults.filter(a=>a.status==='failed').map(a=>a.fullName));
+ log(['##',name,e,'exit',r.status,'passed',d.numPassedTests,'failed',d.numFailedTests,'skipped',d.numPendingTests,'todo',d.numTodoTests,'files',d.testResults.length].join(' '));f.forEach(x=>log('   '+x));}
+ catch(x){log(['##',name,e,'exit',r.status,'NO JSON',String(x).slice(0,200)].join(' '));}};
+const mode=process.argv[2];
+if(mode==='probe'){const T=P+'/tests/button/zz-recheck.browser.test.ts';const G=T.replace('zz-recheck','zz-shot');
+ try{Wr(T,R(S+'/probe.ts','utf8'));Wr(G,R(S+'/shot.ts','utf8'));run('chromium',['tests/button/zz-shot.browser.test.ts'],'shot');execSync('rm -f '+G);
+ for(const v of ['head']){if(v==='base')execSync('git checkout 58ebc6642 -- src/button',{cwd:P});
+  for(const e of ['chromium','firefox']){run(e,['tests/button/zz-recheck.browser.test.ts'],v);try{execSync('mv zz-out-'+e+'.txt '+S+'/out-'+v+'-'+e+'.txt',{cwd:P});}catch(x){log('no out '+v+e);}}}
+ }finally{execSync('rm -f '+T+' '+G+'; mv tests/button/zz-split.png '+S+'/ 2>/dev/null; git checkout HEAD -- src/button',{cwd:P});}}
+else if(mode==='mut'){for(const e of ['chromium','firefox','webkit'])for(const [k,fs] of Object.entries(M)){if(process.argv[3]&&!process.argv[3].split(',').includes(k))continue;try{fs.forEach(f=>f());run(e,['tests/button/button-disabled.spec.browser.test.ts'],k);}finally{execSync('git checkout HEAD -- src/button',{cwd:P});}}}
+else if(mode==='baserows'){const T=P+'/tests/button/zz-forced.browser.test.ts';try{Wr(T,R(S+'/forced.ts','utf8'));
+ run('chromium',['tests/button/zz-forced.browser.test.ts'],'forced-head');execSync('mv zz-forced.txt '+S+'/forced-head.txt',{cwd:P});
+ execSync('git checkout 58ebc6642 -- src/button',{cwd:P});
+ run('chromium',['tests/button/zz-forced.browser.test.ts'],'forced-base');execSync('mv zz-forced.txt '+S+'/forced-base.txt',{cwd:P});execSync('rm -f '+T);
+ for(const e of ['chromium','firefox','webkit'])run(e,['tests/button/button-disabled.spec.browser.test.ts'],'baserows');}finally{execSync('rm -f '+T+'; git checkout HEAD -- src/button',{cwd:P});}}
+else for(const e of process.argv[3].split(','))run(e,['tests/button/','tests/button-group/','tests/toolbar/','tests/forced-colors/','tests/fieldset-disabled','tests/private-properties'],'all');
+log('FIN '+mode);

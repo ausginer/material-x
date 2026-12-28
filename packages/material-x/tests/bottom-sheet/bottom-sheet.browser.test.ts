@@ -6,13 +6,17 @@ import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import {
+  createLongText,
+  isAtEnd,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   animations,
   boxOf,
   COLLAPSED,
   createCover,
-  createLongText,
   createSheet,
   deepActiveElement,
   EXPANDED,
@@ -212,25 +216,6 @@ describe('mx-bottom-sheet handle (B5)', () => {
 });
 
 describe('mx-bottom-sheet long text (B19)', () => {
-  const isAtEnd = ({ scrollTop, scrollHeight, clientHeight }: Element) =>
-    scrollTop > 0 && Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
-
-  /** Whether the browser makes a plain scroller of the page a Tab stop. */
-  async function stopsAtScroller(): Promise<boolean> {
-    const before = createButton('Before');
-    const scroller = document.createElement('div');
-    scroller.style.cssText = 'overflow: auto; block-size: 100px;';
-    scroller.append(createLongText());
-    document.body.append(before, scroller);
-    before.focus();
-    await userEvent.keyboard(TAB);
-    const stops = deepActiveElement() === scroller;
-    before.remove();
-    scroller.remove();
-
-    return stops;
-  }
-
   it('should scroll from the keyboard after Tab from the handle, where the browser stops at a scroller', async ({
     skip,
   }) => {

@@ -1,0 +1,194 @@
+// Copy to packages/material-x/tests/platform.browser.test.ts, make the directory
+// packages/zz-forwarded-out, set ENGINE, and run it there with
+// MX_TEST_ENGINES=<engine> aube exec just test tests/platform.browser.test.ts
+import { expect, it } from 'vitest';
+import { userEvent, commands } from 'vitest/browser';
+import '../src/snackbar/snackbar.ts';
+import '../src/button/button.ts';
+import '../src/search/search-view.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+
+const lines: string[] = [];
+const say = (name: string, value: unknown) => lines.push(name + ': ' + JSON.stringify(value));
+const tick = (ms = 30) => new Promise((r) => setTimeout(r, ms));
+const name = (n: any) => n === document ? 'document' : n === window ? 'window' : n instanceof ShadowRoot ? 'root(' + n.host.id + ')' : n.id || n.localName;
+
+function wrapper(id: string, html: string, mode: ShadowRootMode = 'open') {
+  const w = document.createElement('div');
+  w.id = id;
+  const root = w.attachShadow({ mode });
+  root.innerHTML = html;
+  return { w, root };
+}
+// a component: a host with one open root and one slot
+function component(id: string, css = '') {
+  const c = document.createElement('div');
+  c.id = id;
+  const root = c.attachShadow({ mode: 'open' });
+  root.innerHTML = '<style>' + css + '</style><slot id="' + id + '-slot"></slot>';
+  return { c, slot: root.querySelector('slot')! };
+}
+
+const ENGINE = 'chromium';
+it('reads', async () => {
+  say('browser', navigator.userAgent.replace(/.*?(Chrome|Firefox|Version)/, '$1'));
+
+  // A. a child's announcement, which neither bubbles nor is composed
+  for (const mode of ['open', 'closed'] as const) {
+    for (const depth of [1, 2]) {
+      const { c, slot } = component('c');
+      const inner = wrapper('w1', '', mode);
+      const s1 = document.createElement('slot'); s1.id = 's1';
+      c.append(s1); inner.root.append(c);
+      let outerHost = inner.w; 
+      if (depth === 2) {
+        const outer = wrapper('w2', '', mode);
+        const s2 = document.createElement('slot'); s2.id = 's2';
+        inner.w.append(s2); outer.root.append(inner.w); outerHost = outer.w;
+      }
+      const kid = document.createElement('b'); kid.id = 'kid';
+      const nested = document.createElement('i'); nested.id = 'nested'; kid.append(nested);
+      outerHost.append(kid);
+      document.body.append(outerHost);
+      const seen: unknown[] = [];
+      slot.addEventListener('mx-x', (e) => { const p = e.composedPath(); seen.push(p.slice(0, p.indexOf(slot) + 1).map(name)); }, { capture: true });
+      kid.dispatchEvent(new Event('mx-x'));
+      nested.dispatchEvent(new Event('mx-x'));
+      say('A ' + mode + ' x' + depth, { seen, assignedSlot: kid.assignedSlot && name(kid.assignedSlot), flat: slot.assignedElements({ flatten: true }).map(name), plain: slot.assignedElements().map(name) });
+      outerHost.remove();
+    }
+  }
+
+  // B. slotchange at the insertion of a component built before with its forwarded slot
+  for (const content of [true, false]) {
+    const { c, slot } = component('c');
+    const s1 = document.createElement('slot'); s1.id = 's1'; s1.textContent = '';
+    c.append(s1);
+    let n = 0; slot.addEventListener('slotchange', () => { n += 1; });
+    await tick();
+    const before = { n, flat: slot.assignedNodes({ flatten: true }).map(name) };
+    const { w, root } = wrapper('w', '');
+    if (content) w.innerHTML = '<b id="kid"></b>';
+    document.body.append(w);
+    await tick();
+    n = 0; root.append(c);
+    const at = slot.assignedNodes({ flatten: true }).map(name);
+    await tick();
+    const after = n;
+    n = 0; c.remove(); await tick();
+    say('B insertion, wrapper ' + (content ? 'with content' : 'empty'), { before, flatAtInsertion: at, slotchanges: after, slotchangesAtRemoval: n, flatAfterRemoval: slot.assignedNodes({ flatten: true }).map(name) });
+    w.remove();
+  }
+
+  // C. ::slotted()
+  {
+    const { c, slot } = component('c', '::slotted(*) { outline: 3px solid red } ::slotted(b) { opacity: .5 }');
+    const { w, root } = wrapper('w', '');
+    const filled = document.createElement('slot'); filled.id = 'filled';
+    const fallback = document.createElement('slot'); fallback.id = 'fallback'; fallback.name = 'none'; fallback.innerHTML = '<b id="fb">x</b>';
+    c.append(filled, fallback); root.append(c);
+    w.innerHTML = '<b id="kid">y</b>';
+    document.body.append(w);
+    const of = (e: Element) => { const s = getComputedStyle(e); return s.outlineWidth + ' ' + s.outlineStyle + ' ' + s.opacity; };
+    say('C ::slotted', { forwarded: of(w.querySelector('#kid')!), fallbackContent: of(fallback.querySelector('#fb')!), forwardedSlot: of(filled), flat: slot.assignedElements({ flatten: true }).map(name) });
+    w.remove();
+  }
+
+  // D. a list with an element of the page and one of the wrapper's shadow tree, on the page's button
+  {
+    const { w, root } = wrapper('w', '<slot></slot><p id="own">own</p>');
+    w.innerHTML = '<button id="b">b</button><p id="page">page</p>';
+    document.body.append(w);
+    const b = w.querySelector('button')!; const own = root.querySelector('#own')!; const page = w.querySelector('#page')!;
+    const get = () => ({ list: b.ariaDescribedByElements?.map(name) ?? null, attribute: b.getAttribute('aria-describedby') });
+    b.ariaDescribedByElements = [page, own]; const mixed = get();
+    b.ariaDescribedByElements = [own]; const only = get();
+    const ob = root.querySelector('#own') as HTMLElement; ob.ariaDescribedByElements = [page];
+    say('D list on the page\'s button', { mixed, only, ownFromPage: ob.ariaDescribedByElements?.map(name) });
+    w.remove();
+  }
+
+
+  // E. a tab of the wrapper's shadow tree names a panel of the page
+  {
+    class E extends HTMLElement { i = this.attachInternals(); }
+    if (!customElements.get('x-e')) customElements.define('x-e', E);
+    const { w, root } = wrapper('w', '<b id="tab">Tab</b><slot></slot>');
+    w.innerHTML = '<x-e id="panel"></x-e><b id="own">Own</b>';
+    document.body.append(w);
+    const panel = w.querySelector('#panel') as any; const tab = root.querySelector('#tab')!; const own = w.querySelector('#own')!;
+    panel.ariaLabelledByElements = [tab]; const host = panel.ariaLabelledByElements.map(name); panel.ariaLabelledByElements = null;
+    let inner: unknown; try { panel.i.ariaLabelledByElements = [tab, own]; inner = panel.i.ariaLabelledByElements?.map(name); } catch (e) { inner = String(e); }
+    say('E panel of the page labelled by a tab of the wrapper', { byHost: host, byInternalsWithAnElementOfItsOwnTree: inner });
+    w.remove();
+  }
+
+  // J. the panel's name in Chromium's own tree
+  if (ENGINE === 'chromium') {
+    const { cdp } = await import('vitest/browser');
+    const { w, root } = wrapper('w', '<b id="tab">Tab</b><slot></slot>');
+    w.innerHTML = '<x-e id="panel">text</x-e>'; document.body.append(w);
+    const panel = w.querySelector('#panel') as any; panel.i.role = 'tabpanel'; panel.i.ariaLabelledByElements = [root.querySelector('#tab')];
+    await tick(100);
+    const session = cdp() as any; const { nodes } = await session.send('Accessibility.getFullAXTree');
+    let found = nodes.filter((n: any) => n.role?.value === 'tabpanel').map((n: any) => n.name?.value);
+    if (!found.length) { const { frameTree } = await session.send('Page.getFrameTree'); for (const f of frameTree.childFrames ?? []) { const r = await session.send('Accessibility.getFullAXTree', { frameId: f.frame.id }); found = found.concat(r.nodes.filter((n: any) => n.role?.value === 'tabpanel').map((n: any) => n.name?.value)); } }
+    say('J name of the page panel whose tab is in the wrapper, in Chromium', found);
+    w.remove();
+  }
+
+  // H. a slotchange of a slot inside an assigned element
+  {
+    const { c: view, slot: results } = component('view'); const { c: list } = component('list');
+    const { w, root } = wrapper('w', ''); const s = document.createElement('slot'); s.id = 's';
+    const box = document.createElement('div'); box.append(s); list.append(box); view.append(list); root.append(view); document.body.append(w);
+    await tick(); const seen: string[] = []; results.addEventListener('slotchange', (e) => seen.push(name(e.target)));
+    w.append(document.createElement('b')); await tick();
+    say('H slotchange of a slot inside an assigned element, heard at the component', seen);
+    w.remove();
+  }
+  // I. the time of a read, 1000 children
+  {
+    const { c, slot } = component('c'); const { w, root } = wrapper('w', ''); const s = document.createElement('slot');
+    const d = component('d');
+    for (let i = 0; i < 1000; i += 1) { w.append(document.createElement('b')); d.c.append(document.createElement('b')); }
+    c.append(s); root.append(c); document.body.append(w, d.c);
+    const time = (f: () => unknown) => { f(); const t = performance.now(); for (let i = 0; i < 300; i += 1) f(); return +((performance.now() - t) / 300).toFixed(4); };
+    say('I ms for a read of 1000', { direct: time(() => d.slot.assignedElements()), directFlat: time(() => d.slot.assignedElements({ flatten: true })), forwardedFlat: time(() => slot.assignedElements({ flatten: true })) });
+    w.remove(); d.c.remove();
+  }
+
+  // F. snackbar: focus returns from its action
+  for (const forwarded of [false, true]) {
+    const before = document.createElement('button'); before.id = 'before'; document.body.append(before);
+    let snack: any; let action: HTMLElement; let top: Element;
+    if (forwarded) {
+      const { w, root } = wrapper('w', '<mx-snackbar><slot></slot><slot name="action" slot="action"></slot></mx-snackbar>');
+      w.innerHTML = 'Saved<button slot="action" id="act">Undo</button>'; document.body.append(w); top = w;
+      snack = root.querySelector('mx-snackbar'); action = w.querySelector('#act')!;
+    } else {
+      snack = document.createElement('mx-snackbar'); snack.innerHTML = 'Saved<button slot="action" id="act">Undo</button>'; document.body.append(snack); top = snack; action = snack.querySelector('#act');
+    }
+    await tick(); before.focus(); snack.show(); action.focus(); snack.close(); await tick();
+    say('F snackbar closed with focus in its ' + (forwarded ? 'forwarded' : 'own') + ' action, focus on', name(document.activeElement));
+    top.remove(); before.remove();
+  }
+
+  // G. the items forwarded into a list that the wrapper puts into a search view
+  for (const forwarded of [false, true]) {
+    const items = '<mx-list-button-item id="r1">1</mx-list-button-item><mx-list-button-item id="r2">2</mx-list-button-item>';
+    const { w, root } = wrapper('w', '<mx-search-view aria-label="s"><mx-list>' + (forwarded ? '<slot></slot>' : items) + '</mx-list></mx-search-view>');
+    if (forwarded) w.innerHTML = items;
+    document.body.append(w); await tick();
+    const view = root.querySelector('mx-search-view') as any;
+    view.show?.(); view.showModal?.(); await tick(200);
+    const field = view.shadowRoot.querySelector('input'); field.focus();
+    await userEvent.keyboard('{ArrowDown}'); await tick(100);
+    say('G search view, items ' + (forwarded ? 'forwarded into the list' : 'in the list'), { open: view.open, focus: name(forwarded ? document.activeElement : root.activeElement) });
+    w.remove();
+  }
+
+  await commands.writeFile('../zz-forwarded-out/' + ENGINE + '.txt', lines.join('\n') + '\n');
+  expect(true).toBe(true);
+});

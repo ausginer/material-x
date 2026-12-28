@@ -1,0 +1,511 @@
+A CSS zoom and the lengths that registered custom properties hold.
+Readings by the architect, 2026-12-28, in Playwright's Chromium 158.0.8127.18,
+Firefox 159.0 and WebKit 27.2.
+
+== 1. A page without components (probes/zoom-page.mjs.txt) ==
+Each box is 100px wide at zoom 1, so 150 is right at zoom 1.5. lit: a literal
+width. l, li (inh), em, chain, pad, unl: from a registered <length>. lp, lpc: from
+a registered <length-percentage>. n, nx: from a registered <number>. div, divrem:
+a registered <number> that is a length divided by 1px. at, atrem: the same by
+tan(atan2()).
+
+chromium 158.0.8127.18 zoom 1 the computed value of the registered 100px: 100px {"lit":100,"l":100,"lp":100,"lpc":100,"n":100,"nx":100,"em":100,"div":100,"at":100,"divrem":100,"atrem":100,"chain":100,"pad":100,"unl":100,"inh":100}
+chromium 158.0.8127.18 zoom 1.5 the computed value of the registered 100px: 100px {"lit":150,"l":150,"lp":150,"lpc":150,"n":150,"nx":150,"em":150,"div":150,"at":150,"divrem":150,"atrem":150,"chain":150,"pad":150,"unl":150,"inh":150}
+firefox 159.0 zoom 1 the computed value of the registered 100px: 100px {"lit":100,"l":100,"lp":100,"lpc":100,"n":100,"nx":100,"em":100,"div":100,"at":100,"divrem":100,"atrem":100,"chain":100,"pad":100,"unl":100,"inh":100}
+firefox 159.0 zoom 1.5 the computed value of the registered 100px: 100px {"lit":150,"l":225,"lp":225,"lpc":225,"n":150,"nx":150,"em":225,"div":150,"at":150,"divrem":150,"atrem":150,"chain":225,"pad":225,"unl":225,"inh":225}
+webkit 27.2 zoom 1 the computed value of the registered 100px: 100px {"lit":100,"l":100,"lp":100,"lpc":100,"n":100,"nx":100,"em":100,"div":100,"at":100,"divrem":100,"atrem":100,"chain":100,"pad":100,"unl":100,"inh":100}
+webkit 27.2 zoom 1.5 the computed value of the registered 100px: 100px {"lit":150,"l":150,"lp":150,"lpc":150,"n":150,"nx":150,"em":150,"div":150,"at":150,"divrem":150,"atrem":150,"chain":150,"pad":150,"unl":150,"inh":150}
+== 2. The components of main at ae82d5ac2 (probes/zoom-components.browser.test.ts.txt) ==
+Each size is divided by the zoom, so it should be what it is at zoom 1. "a -> b"
+is the value at zoom 1 and the value at that zoom. The width of a button group's
+host is its container's and no fault, and neither is the height of an inline slot.
+
+PROBE main chromium zoom 0.75 mx-button xsmall as at zoom 1
+PROBE main chromium zoom 1.5 mx-button xsmall as at zoom 1
+PROBE main chromium zoom 2 mx-button xsmall as at zoom 1
+PROBE main chromium zoom 0.75 mx-button small as at zoom 1
+PROBE main chromium zoom 1.5 mx-button small as at zoom 1
+PROBE main chromium zoom 2 mx-button small as at zoom 1
+PROBE main chromium zoom 0.75 mx-button medium as at zoom 1
+PROBE main chromium zoom 1.5 mx-button medium as at zoom 1
+PROBE main chromium zoom 2 mx-button medium as at zoom 1
+PROBE main chromium zoom 0.75 mx-button large as at zoom 1
+PROBE main chromium zoom 1.5 mx-button large as at zoom 1
+PROBE main chromium zoom 2 mx-button large as at zoom 1
+PROBE main chromium zoom 0.75 mx-button xlarge as at zoom 1
+PROBE main chromium zoom 1.5 mx-button xlarge as at zoom 1
+PROBE main chromium zoom 2 mx-button xlarge as at zoom 1
+PROBE main chromium zoom 0.75 mx-button square as at zoom 1
+PROBE main chromium zoom 1.5 mx-button square as at zoom 1
+PROBE main chromium zoom 2 mx-button square as at zoom 1
+PROBE main chromium zoom 0.75 mx-icon-button slot: height 28 -> 29.3
+PROBE main chromium zoom 1.5 mx-icon-button slot: height 28 -> 29.3
+PROBE main chromium zoom 2 mx-icon-button slot: height 28 -> 29
+PROBE main chromium zoom 0.75 mx-link-button as at zoom 1
+PROBE main chromium zoom 1.5 mx-link-button as at zoom 1
+PROBE main chromium zoom 2 mx-link-button as at zoom 1
+PROBE main chromium zoom 0.75 mx-switch-button checked as at zoom 1
+PROBE main chromium zoom 1.5 mx-switch-button checked as at zoom 1
+PROBE main chromium zoom 2 mx-switch-button checked as at zoom 1
+PROBE main chromium zoom 0.75 mx-split-button mx-connected-button-group.host: width 1232 -> 1642.7; slot: height 26 -> 26.7
+PROBE main chromium zoom 1.5 mx-split-button mx-connected-button-group.host: width 1232 -> 821.3
+PROBE main chromium zoom 2 mx-split-button mx-connected-button-group.host: width 1232 -> 616
+PROBE main chromium zoom 0.75 mx-button-group mx-button-group: width 1232 -> 1642.7
+PROBE main chromium zoom 1.5 mx-button-group mx-button-group: width 1232 -> 821.3
+PROBE main chromium zoom 2 mx-button-group mx-button-group: width 1232 -> 616
+PROBE main chromium zoom 0.75 mx-connected-button-group mx-connected-button-group: width 1232 -> 1642.7
+PROBE main chromium zoom 1.5 mx-connected-button-group mx-connected-button-group: width 1232 -> 821.3
+PROBE main chromium zoom 2 mx-connected-button-group mx-connected-button-group: width 1232 -> 616
+PROBE main chromium zoom 0.75 mx-list button item as at zoom 1
+PROBE main chromium zoom 1.5 mx-list button item as at zoom 1
+PROBE main chromium zoom 2 mx-list button item as at zoom 1
+PROBE main chromium zoom 0.75 mx-switch as at zoom 1
+PROBE main chromium zoom 1.5 mx-switch as at zoom 1
+PROBE main chromium zoom 2 mx-switch as at zoom 1
+PROBE main chromium zoom 0.75 mx-switch checked as at zoom 1
+PROBE main chromium zoom 1.5 mx-switch checked as at zoom 1
+PROBE main chromium zoom 2 mx-switch checked as at zoom 1
+PROBE main chromium zoom 0.75 mx-fab slot: height 28 -> 29.3
+PROBE main chromium zoom 1.5 mx-fab slot: height 28 -> 29.3
+PROBE main chromium zoom 2 mx-fab slot: height 28 -> 29
+PROBE main firefox zoom 0.75 mx-button xsmall button.host: width 58.6 -> 52.6, corner 16|16 -> 12|12, padding 12|12 -> 9|9; span.press-target: width 58.6 -> 52.6; div.ripple: width 58.6 -> 52.6, corner 16|16 -> 12|12
+PROBE main firefox zoom 1.5 mx-button xsmall button.host: width 58.6 -> 70.5, corner 16|16 -> 24|24, padding 12|12 -> 18|18; span.press-target: width 58.6 -> 70.5; div.ripple: width 58.6 -> 70.5, corner 16|16 -> 24|24
+PROBE main firefox zoom 2 mx-button xsmall button.host: width 58.6 -> 82.5, corner 16|16 -> 32|32, padding 12|12 -> 24|24; span.press-target: width 58.6 -> 82.5; div.ripple: width 58.6 -> 82.5, corner 16|16 -> 32|32
+PROBE main firefox zoom 0.75 mx-button small button.host: width 66.6 -> 58.6, corner 20|20 -> 15|15, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 20|20 -> 15|15
+PROBE main firefox zoom 1.5 mx-button small button.host: width 66.6 -> 82.5, corner 20|20 -> 30|30, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 20|20 -> 30|30
+PROBE main firefox zoom 2 mx-button small button.host: width 66.6 -> 98.5, corner 20|20 -> 40|40, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 20|20 -> 40|40
+PROBE main firefox zoom 0.75 mx-button medium button.host: width 87.7 -> 75.7, corner 28|28 -> 21|21, padding 24|24 -> 18|18; span.press-target: width 87.7 -> 75.7; div.ripple: width 87.7 -> 75.7, corner 28|28 -> 21|21
+PROBE main firefox zoom 1.5 mx-button medium button.host: width 87.7 -> 111.7, corner 28|28 -> 42|42, padding 24|24 -> 36|36; span.press-target: width 87.7 -> 111.7; div.ripple: width 87.7 -> 111.7, corner 28|28 -> 42|42
+PROBE main firefox zoom 2 mx-button medium button.host: width 87.7 -> 135.6, corner 28|28 -> 56|56, padding 24|24 -> 48|48; span.press-target: width 87.7 -> 135.6; div.ripple: width 87.7 -> 135.6, corner 28|28 -> 56|56
+PROBE main firefox zoom 0.75 mx-button large button.host: width 154 -> 130, corner 48|48 -> 36|36, padding 48|48 -> 36|36; span.press-target: width 154 -> 130; div.ripple: width 154 -> 130, corner 48|48 -> 36|36
+PROBE main firefox zoom 1.5 mx-button large button.host: width 154 -> 202, corner 48|48 -> 72|72, padding 48|48 -> 72|72; span.press-target: width 154 -> 202; div.ripple: width 154 -> 202, corner 48|48 -> 72|72
+PROBE main firefox zoom 2 mx-button large button.host: width 154 -> 250, corner 48|48 -> 96|96, padding 48|48 -> 96|96; span.press-target: width 154 -> 250; div.ripple: width 154 -> 250, corner 48|48 -> 96|96
+PROBE main firefox zoom 0.75 mx-button xlarge button.host: width 205.4 -> 173.4, corner 68|68 -> 51|51, padding 64|64 -> 48|48; span.press-target: width 205.4 -> 173.4; div.ripple: width 205.4 -> 173.4, corner 68|68 -> 51|51
+PROBE main firefox zoom 1.5 mx-button xlarge button.host: width 205.4 -> 269.4, corner 68|68 -> 102|102, padding 64|64 -> 96|96; span.press-target: width 205.4 -> 269.4; div.ripple: width 205.4 -> 269.4, corner 68|68 -> 102|102
+PROBE main firefox zoom 2 mx-button xlarge button.host: width 205.4 -> 333.4, corner 68|68 -> 136|136, padding 64|64 -> 128|128; span.press-target: width 205.4 -> 333.4; div.ripple: width 205.4 -> 333.4, corner 68|68 -> 136|136
+PROBE main firefox zoom 0.75 mx-button square button.host: width 66.6 -> 58.6, corner 12|12 -> 9|9, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 12|12 -> 9|9
+PROBE main firefox zoom 1.5 mx-button square button.host: width 66.6 -> 82.5, corner 12|12 -> 18|18, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 12|12 -> 18|18
+PROBE main firefox zoom 2 mx-button square button.host: width 66.6 -> 98.5, corner 12|12 -> 24|24, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 12|12 -> 24|24
+PROBE main firefox zoom 0.75 mx-icon-button button.host: width 40 -> 36, corner 20|20 -> 15|15, padding 8|8 -> 6|6; div.ripple: width 40 -> 36, corner 20|20 -> 15|15; slot: height 28 -> 29.3
+PROBE main firefox zoom 1.5 mx-icon-button button.host: width 40 -> 48, corner 20|20 -> 30|30, padding 8|8 -> 12|12; div.ripple: width 40 -> 48, corner 20|20 -> 30|30; slot: height 28 -> 29.3
+PROBE main firefox zoom 2 mx-icon-button button.host: width 40 -> 56, corner 20|20 -> 40|40, padding 8|8 -> 16|16; span.press-target: width 48 -> 56; div.ripple: width 40 -> 56, corner 20|20 -> 40|40; slot: height 28 -> 29
+PROBE main firefox zoom 0.75 mx-link-button a.host: width 66.6 -> 58.6, corner 20|20 -> 15|15, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 20|20 -> 15|15
+PROBE main firefox zoom 1.5 mx-link-button a.host: width 66.6 -> 82.5, corner 20|20 -> 30|30, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 20|20 -> 30|30
+PROBE main firefox zoom 2 mx-link-button a.host: width 66.6 -> 98.5, corner 20|20 -> 40|40, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 20|20 -> 40|40
+PROBE main firefox zoom 0.75 mx-switch-button checked button.host: width 66.6 -> 58.6, corner 12|12 -> 9|9, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 12|12 -> 9|9
+PROBE main firefox zoom 1.5 mx-switch-button checked button.host: width 66.6 -> 82.5, corner 12|12 -> 18|18, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 12|12 -> 18|18
+PROBE main firefox zoom 2 mx-switch-button checked button.host: width 66.6 -> 98.5, corner 12|12 -> 24|24, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 12|12 -> 24|24
+PROBE main firefox zoom 0.75 mx-split-button mx-connected-button-group.host: width 1232 -> 1642.7; button.host: width 62.6 -> 55.6, corner 20|4 -> 15|3, padding 16|12 -> 12|9; span.press-target: width 62.6 -> 55.6; div.ripple: width 62.6 -> 55.6, corner 20|4 -> 15|3; button.host: width 48 -> 41.5, corner 4|20 -> 3|15, padding 12|14 -> 9|10.5; span.press-target: width 48 -> 41.5; div.ripple: width 48 -> 41.5, corner 4|20 -> 3|15; slot: height 26 -> 26.7
+PROBE main firefox zoom 1.5 mx-split-button mx-connected-button-group.host: width 1232 -> 821.3; button.host: width 62.6 -> 76.5, corner 20|4 -> 30|6, padding 16|12 -> 24|18; span.press-target: width 62.6 -> 76.5; div.ripple: width 62.6 -> 76.5, corner 20|4 -> 30|6; button.host: width 48 -> 61, corner 4|20 -> 6|30, padding 12|14 -> 18|21; span.press-target: width 48 -> 61; div.ripple: width 48 -> 61, corner 4|20 -> 6|30
+PROBE main firefox zoom 2 mx-split-button mx-connected-button-group.host: width 1232 -> 616; button.host: width 62.6 -> 90.5, corner 20|4 -> 40|8, padding 16|12 -> 32|24; span.press-target: width 62.6 -> 90.5; div.ripple: width 62.6 -> 90.5, corner 20|4 -> 40|8; button.host: width 48 -> 74, corner 4|20 -> 8|40, padding 12|14 -> 24|28; span.press-target: width 48 -> 74; div.ripple: width 48 -> 74, corner 4|20 -> 8|40
+PROBE main firefox zoom 0.75 mx-button-group mx-button-group: width 1232 -> 1642.7; button.host: width 66.6 -> 58.6, corner 20|20 -> 15|15, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 20|20 -> 15|15; button.host: width 66.6 -> 58.6, corner 20|20 -> 15|15, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 20|20 -> 15|15
+PROBE main firefox zoom 1.5 mx-button-group mx-button-group: width 1232 -> 821.3; button.host: width 66.6 -> 82.5, corner 20|20 -> 30|30, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 20|20 -> 30|30; button.host: width 66.6 -> 82.5, corner 20|20 -> 30|30, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 20|20 -> 30|30
+PROBE main firefox zoom 2 mx-button-group mx-button-group: width 1232 -> 616; button.host: width 66.6 -> 98.5, corner 20|20 -> 40|40, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 20|20 -> 40|40; button.host: width 66.6 -> 98.5, corner 20|20 -> 40|40, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 20|20 -> 40|40
+PROBE main firefox zoom 0.75 mx-connected-button-group mx-connected-button-group: width 1232 -> 1642.7; button.host: width 66.6 -> 58.6, corner 20|8 -> 15|6, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 20|8 -> 15|6; button.host: width 66.6 -> 58.6, corner 8|20 -> 6|15, padding 16|16 -> 12|12; span.press-target: width 66.6 -> 58.6; div.ripple: width 66.6 -> 58.6, corner 8|20 -> 6|15
+PROBE main firefox zoom 1.5 mx-connected-button-group mx-connected-button-group: width 1232 -> 821.3; button.host: width 66.6 -> 82.5, corner 20|8 -> 30|12, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 20|8 -> 30|12; button.host: width 66.6 -> 82.5, corner 8|20 -> 12|30, padding 16|16 -> 24|24; span.press-target: width 66.6 -> 82.5; div.ripple: width 66.6 -> 82.5, corner 8|20 -> 12|30
+PROBE main firefox zoom 2 mx-connected-button-group mx-connected-button-group: width 1232 -> 616; button.host: width 66.6 -> 98.5, corner 20|8 -> 40|16, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 20|8 -> 40|16; button.host: width 66.6 -> 98.5, corner 8|20 -> 16|40, padding 16|16 -> 32|32; span.press-target: width 66.6 -> 98.5; div.ripple: width 66.6 -> 98.5, corner 8|20 -> 16|40
+PROBE main firefox zoom 0.75 mx-list button item button.host: corner 4|4 -> 3|3; div.ripple: corner 4|4 -> 3|3; a.host: corner 4|4 -> 3|3; div.ripple: corner 4|4 -> 3|3
+PROBE main firefox zoom 1.5 mx-list button item button.host: corner 4|4 -> 6|6; div.ripple: corner 4|4 -> 6|6; a.host: corner 4|4 -> 6|6; div.ripple: corner 4|4 -> 6|6
+PROBE main firefox zoom 2 mx-list button item button.host: corner 4|4 -> 8|8; div.ripple: corner 4|4 -> 8|8; a.host: corner 4|4 -> 8|8; div.ripple: corner 4|4 -> 8|8
+PROBE main firefox zoom 0.75 mx-switch as at zoom 1
+PROBE main firefox zoom 1.5 mx-switch as at zoom 1
+PROBE main firefox zoom 2 mx-switch as at zoom 1
+PROBE main firefox zoom 0.75 mx-switch checked as at zoom 1
+PROBE main firefox zoom 1.5 mx-switch checked as at zoom 1
+PROBE main firefox zoom 2 mx-switch checked as at zoom 1
+PROBE main firefox zoom 0.75 mx-fab slot: height 28 -> 29.3
+PROBE main firefox zoom 1.5 mx-fab slot: height 28 -> 29.3
+PROBE main firefox zoom 2 mx-fab slot: height 28 -> 29
+PROBE main webkit zoom 0.75 mx-button xsmall as at zoom 1
+PROBE main webkit zoom 1.5 mx-button xsmall as at zoom 1
+PROBE main webkit zoom 2 mx-button xsmall as at zoom 1
+PROBE main webkit zoom 0.75 mx-button small as at zoom 1
+PROBE main webkit zoom 1.5 mx-button small as at zoom 1
+PROBE main webkit zoom 2 mx-button small as at zoom 1
+PROBE main webkit zoom 0.75 mx-button medium as at zoom 1
+PROBE main webkit zoom 1.5 mx-button medium as at zoom 1
+PROBE main webkit zoom 2 mx-button medium as at zoom 1
+PROBE main webkit zoom 0.75 mx-button large as at zoom 1
+PROBE main webkit zoom 1.5 mx-button large as at zoom 1
+PROBE main webkit zoom 2 mx-button large as at zoom 1
+PROBE main webkit zoom 0.75 mx-button xlarge as at zoom 1
+PROBE main webkit zoom 1.5 mx-button xlarge as at zoom 1
+PROBE main webkit zoom 2 mx-button xlarge as at zoom 1
+PROBE main webkit zoom 0.75 mx-button square as at zoom 1
+PROBE main webkit zoom 1.5 mx-button square as at zoom 1
+PROBE main webkit zoom 2 mx-button square as at zoom 1
+PROBE main webkit zoom 0.75 mx-icon-button slot: height 28 -> 29.3
+PROBE main webkit zoom 1.5 mx-icon-button slot: height 28 -> 29.3
+PROBE main webkit zoom 2 mx-icon-button slot: height 28 -> 29
+PROBE main webkit zoom 0.75 mx-link-button as at zoom 1
+PROBE main webkit zoom 1.5 mx-link-button as at zoom 1
+PROBE main webkit zoom 2 mx-link-button as at zoom 1
+PROBE main webkit zoom 0.75 mx-switch-button checked as at zoom 1
+PROBE main webkit zoom 1.5 mx-switch-button checked as at zoom 1
+PROBE main webkit zoom 2 mx-switch-button checked as at zoom 1
+PROBE main webkit zoom 0.75 mx-split-button mx-connected-button-group.host: width 1232 -> 1642.7; slot: height 26 -> 26.7
+PROBE main webkit zoom 1.5 mx-split-button mx-connected-button-group.host: width 1232 -> 821.3
+PROBE main webkit zoom 2 mx-split-button mx-connected-button-group.host: width 1232 -> 616
+PROBE main webkit zoom 0.75 mx-button-group mx-button-group: width 1232 -> 1642.7
+PROBE main webkit zoom 1.5 mx-button-group mx-button-group: width 1232 -> 821.3
+PROBE main webkit zoom 2 mx-button-group mx-button-group: width 1232 -> 616
+PROBE main webkit zoom 0.75 mx-connected-button-group mx-connected-button-group: width 1232 -> 1642.7
+PROBE main webkit zoom 1.5 mx-connected-button-group mx-connected-button-group: width 1232 -> 821.3
+PROBE main webkit zoom 2 mx-connected-button-group mx-connected-button-group: width 1232 -> 616
+PROBE main webkit zoom 0.75 mx-list button item as at zoom 1
+PROBE main webkit zoom 1.5 mx-list button item as at zoom 1
+PROBE main webkit zoom 2 mx-list button item as at zoom 1
+PROBE main webkit zoom 0.75 mx-switch as at zoom 1
+PROBE main webkit zoom 1.5 mx-switch as at zoom 1
+PROBE main webkit zoom 2 mx-switch as at zoom 1
+PROBE main webkit zoom 0.75 mx-switch checked as at zoom 1
+PROBE main webkit zoom 1.5 mx-switch checked as at zoom 1
+PROBE main webkit zoom 2 mx-switch checked as at zoom 1
+PROBE main webkit zoom 0.75 mx-fab slot: height 28 -> 29.3
+PROBE main webkit zoom 1.5 mx-fab slot: height 28 -> 29.3
+PROBE main webkit zoom 2 mx-fab slot: height 28 -> 29
+
+== 3. mx-switch of main at ae82d5ac2, by computed styles (probes/zoom-switch.browser.test.ts.txt) ==
+span.handle::before is the handle that is drawn.
+
+PROBE main chromium zoom 1 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 1 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 0.75 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 0.75 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 1.5 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 1.5 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 2 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main chromium zoom 2 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 1 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 1 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 0.75 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 12px 12px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 0.75 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 18px 18px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 1.5 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 1.5 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 36px 36px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 2 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 32px 32px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main firefox zoom 2 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 48px 48px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 1 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 1 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 0.75 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 0.75 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 1.5 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 1.5 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 2 mx-switch unchecked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 16px 16px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+PROBE main webkit zoom 2 mx-switch checked button.activator 52px 32px; span.press-target 52px 48px; span.handle::before 24px 24px; span.handle 40px 40px; slot.selected-icon auto auto; slot.unselected-icon auto auto; div.ripple::before 40px 40px; div.ripple::after 0px 0px; div.ripple 40px 40px
+
+== 4. The button family with registered numbers (probes/button-number.patch.txt on main, the probe of 2) ==
+At rest only. Its motion and its rows weren't read.
+
+PROBE main chromium zoom 0.75 mx-button xsmall as at zoom 1
+PROBE main chromium zoom 1.5 mx-button xsmall as at zoom 1
+PROBE main chromium zoom 2 mx-button xsmall as at zoom 1
+PROBE main chromium zoom 0.75 mx-button small as at zoom 1
+PROBE main chromium zoom 1.5 mx-button small as at zoom 1
+PROBE main chromium zoom 2 mx-button small as at zoom 1
+PROBE main chromium zoom 0.75 mx-button medium as at zoom 1
+PROBE main chromium zoom 1.5 mx-button medium as at zoom 1
+PROBE main chromium zoom 2 mx-button medium as at zoom 1
+PROBE main chromium zoom 0.75 mx-button large as at zoom 1
+PROBE main chromium zoom 1.5 mx-button large as at zoom 1
+PROBE main chromium zoom 2 mx-button large as at zoom 1
+PROBE main chromium zoom 0.75 mx-button xlarge as at zoom 1
+PROBE main chromium zoom 1.5 mx-button xlarge as at zoom 1
+PROBE main chromium zoom 2 mx-button xlarge as at zoom 1
+PROBE main chromium zoom 0.75 mx-button square as at zoom 1
+PROBE main chromium zoom 1.5 mx-button square as at zoom 1
+PROBE main chromium zoom 2 mx-button square as at zoom 1
+PROBE main chromium zoom 0.75 mx-icon-button slot: height 28 -> 29.3
+PROBE main chromium zoom 1.5 mx-icon-button slot: height 28 -> 29.3
+PROBE main chromium zoom 2 mx-icon-button slot: height 28 -> 29
+PROBE main chromium zoom 0.75 mx-link-button as at zoom 1
+PROBE main chromium zoom 1.5 mx-link-button as at zoom 1
+PROBE main chromium zoom 2 mx-link-button as at zoom 1
+PROBE main chromium zoom 0.75 mx-switch-button checked as at zoom 1
+PROBE main chromium zoom 1.5 mx-switch-button checked as at zoom 1
+PROBE main chromium zoom 2 mx-switch-button checked as at zoom 1
+PROBE main chromium zoom 0.75 mx-split-button mx-connected-button-group.host: width 1232 -> 1642.7; slot: height 26 -> 26.7
+PROBE main chromium zoom 1.5 mx-split-button mx-connected-button-group.host: width 1232 -> 821.3
+PROBE main chromium zoom 2 mx-split-button mx-connected-button-group.host: width 1232 -> 616
+PROBE main chromium zoom 0.75 mx-button-group mx-button-group: width 1232 -> 1642.7
+PROBE main chromium zoom 1.5 mx-button-group mx-button-group: width 1232 -> 821.3
+PROBE main chromium zoom 2 mx-button-group mx-button-group: width 1232 -> 616
+PROBE main chromium zoom 0.75 mx-connected-button-group mx-connected-button-group: width 1232 -> 1642.7
+PROBE main chromium zoom 1.5 mx-connected-button-group mx-connected-button-group: width 1232 -> 821.3
+PROBE main chromium zoom 2 mx-connected-button-group mx-connected-button-group: width 1232 -> 616
+PROBE main firefox zoom 0.75 mx-button xsmall as at zoom 1
+PROBE main firefox zoom 1.5 mx-button xsmall as at zoom 1
+PROBE main firefox zoom 2 mx-button xsmall as at zoom 1
+PROBE main firefox zoom 0.75 mx-button small as at zoom 1
+PROBE main firefox zoom 1.5 mx-button small as at zoom 1
+PROBE main firefox zoom 2 mx-button small as at zoom 1
+PROBE main firefox zoom 0.75 mx-button medium as at zoom 1
+PROBE main firefox zoom 1.5 mx-button medium as at zoom 1
+PROBE main firefox zoom 2 mx-button medium as at zoom 1
+PROBE main firefox zoom 0.75 mx-button large as at zoom 1
+PROBE main firefox zoom 1.5 mx-button large as at zoom 1
+PROBE main firefox zoom 2 mx-button large as at zoom 1
+PROBE main firefox zoom 0.75 mx-button xlarge as at zoom 1
+PROBE main firefox zoom 1.5 mx-button xlarge as at zoom 1
+PROBE main firefox zoom 2 mx-button xlarge as at zoom 1
+PROBE main firefox zoom 0.75 mx-button square as at zoom 1
+PROBE main firefox zoom 1.5 mx-button square as at zoom 1
+PROBE main firefox zoom 2 mx-button square as at zoom 1
+PROBE main firefox zoom 0.75 mx-icon-button slot: height 28 -> 29.3
+PROBE main firefox zoom 1.5 mx-icon-button slot: height 28 -> 29.3
+PROBE main firefox zoom 2 mx-icon-button slot: height 28 -> 29
+PROBE main firefox zoom 0.75 mx-link-button as at zoom 1
+PROBE main firefox zoom 1.5 mx-link-button as at zoom 1
+PROBE main firefox zoom 2 mx-link-button as at zoom 1
+PROBE main firefox zoom 0.75 mx-switch-button checked as at zoom 1
+PROBE main firefox zoom 1.5 mx-switch-button checked as at zoom 1
+PROBE main firefox zoom 2 mx-switch-button checked as at zoom 1
+PROBE main firefox zoom 0.75 mx-split-button mx-connected-button-group.host: width 1232 -> 1642.7; slot: height 26 -> 26.7
+PROBE main firefox zoom 1.5 mx-split-button mx-connected-button-group.host: width 1232 -> 821.3
+PROBE main firefox zoom 2 mx-split-button mx-connected-button-group.host: width 1232 -> 616
+PROBE main firefox zoom 0.75 mx-button-group mx-button-group: width 1232 -> 1642.7
+PROBE main firefox zoom 1.5 mx-button-group mx-button-group: width 1232 -> 821.3
+PROBE main firefox zoom 2 mx-button-group mx-button-group: width 1232 -> 616
+PROBE main firefox zoom 0.75 mx-connected-button-group mx-connected-button-group: width 1232 -> 1642.7
+PROBE main firefox zoom 1.5 mx-connected-button-group mx-connected-button-group: width 1232 -> 821.3
+PROBE main firefox zoom 2 mx-connected-button-group mx-connected-button-group: width 1232 -> 616
+PROBE main webkit zoom 0.75 mx-button xsmall as at zoom 1
+PROBE main webkit zoom 1.5 mx-button xsmall as at zoom 1
+PROBE main webkit zoom 2 mx-button xsmall as at zoom 1
+PROBE main webkit zoom 0.75 mx-button small as at zoom 1
+PROBE main webkit zoom 1.5 mx-button small as at zoom 1
+PROBE main webkit zoom 2 mx-button small as at zoom 1
+PROBE main webkit zoom 0.75 mx-button medium as at zoom 1
+PROBE main webkit zoom 1.5 mx-button medium as at zoom 1
+PROBE main webkit zoom 2 mx-button medium as at zoom 1
+PROBE main webkit zoom 0.75 mx-button large as at zoom 1
+PROBE main webkit zoom 1.5 mx-button large as at zoom 1
+PROBE main webkit zoom 2 mx-button large as at zoom 1
+PROBE main webkit zoom 0.75 mx-button xlarge as at zoom 1
+PROBE main webkit zoom 1.5 mx-button xlarge as at zoom 1
+PROBE main webkit zoom 2 mx-button xlarge as at zoom 1
+PROBE main webkit zoom 0.75 mx-button square as at zoom 1
+PROBE main webkit zoom 1.5 mx-button square as at zoom 1
+PROBE main webkit zoom 2 mx-button square as at zoom 1
+PROBE main webkit zoom 0.75 mx-icon-button slot: height 28 -> 29.3
+PROBE main webkit zoom 1.5 mx-icon-button slot: height 28 -> 29.3
+PROBE main webkit zoom 2 mx-icon-button slot: height 28 -> 29
+PROBE main webkit zoom 0.75 mx-link-button as at zoom 1
+PROBE main webkit zoom 1.5 mx-link-button as at zoom 1
+PROBE main webkit zoom 2 mx-link-button as at zoom 1
+PROBE main webkit zoom 0.75 mx-switch-button checked as at zoom 1
+PROBE main webkit zoom 1.5 mx-switch-button checked as at zoom 1
+PROBE main webkit zoom 2 mx-switch-button checked as at zoom 1
+PROBE main webkit zoom 0.75 mx-split-button mx-connected-button-group.host: width 1232 -> 1642.7; slot: height 26 -> 26.7
+PROBE main webkit zoom 1.5 mx-split-button mx-connected-button-group.host: width 1232 -> 821.3
+PROBE main webkit zoom 2 mx-split-button mx-connected-button-group.host: width 1232 -> 616
+PROBE main webkit zoom 0.75 mx-button-group mx-button-group: width 1232 -> 1642.7
+PROBE main webkit zoom 1.5 mx-button-group mx-button-group: width 1232 -> 821.3
+PROBE main webkit zoom 2 mx-button-group mx-button-group: width 1232 -> 616
+PROBE main webkit zoom 0.75 mx-connected-button-group mx-connected-button-group: width 1232 -> 1642.7
+PROBE main webkit zoom 1.5 mx-connected-button-group mx-connected-button-group: width 1232 -> 821.3
+PROBE main webkit zoom 2 mx-connected-button-group mx-connected-button-group: width 1232 -> 616
+
+== 5. mx-fab and mx-link-fab of #1200 at 7729387a6, "head" (probes/zoom-fab.browser.test.ts.txt) ==
+Width / height / inline padding, left / right. The sizes are divided by the zoom.
+"plain" has no extended. A motion is held at 0, 20, 60, 100, 160 and 240 ms.
+
+PROBE head chromium rest zoom 0.75 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head chromium rest zoom 0.75 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head chromium rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head chromium rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head chromium rest zoom 1.5 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head chromium rest zoom 1.5 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head chromium rest zoom 2 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head chromium rest zoom 2 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head chromium motion zoom 1 large closed to open ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE head chromium motion zoom 1 large closed to open, level moves ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE head chromium motion zoom 1 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE head chromium motion zoom 1 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE head chromium motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head chromium motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head chromium motion zoom 1 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head chromium motion zoom 1 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head chromium motion zoom 1.5 large closed to open ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE head chromium motion zoom 1.5 large closed to open, level moves ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE head chromium motion zoom 1.5 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE head chromium motion zoom 1.5 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE head chromium motion zoom 1.5 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head chromium motion zoom 1.5 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head chromium motion zoom 1.5 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head chromium motion zoom 1.5 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head chromium size medium to large, open ["194.64/96/26/26","205.16/96/27.32/27.32","211.91/96/28.16/28.16"]
+PROBE head firefox rest zoom 0.75 mx-fab {"regular plain":"48/56/12/12","regular closed":"48/56/12/12","regular open":"125.47/56/12/12","medium plain":"67.02/80/19.5/19.5","medium closed":"67.02/80/19.5/19.5","medium open":"173.11/80/19.5/19.5","large plain":"81.02/96/22.5/22.5","large closed":"81.02/96/22.5/22.5","large open":"196.62/96/21/21","regular plain 50%":"206/56/91/91","regular open 50%":"125.47/56/12/12"}
+PROBE head firefox rest zoom 0.75 mx-link-fab {"regular plain":"48/56/12/12","regular closed":"48/56/12/12","regular open":"125.47/56/12/12","medium plain":"67.02/80/19.5/19.5","medium closed":"67.02/80/19.5/19.5","medium open":"173.11/80/19.5/19.5","large plain":"81.02/96/22.5/22.5","large closed":"81.02/96/22.5/22.5","large open":"196.62/96/21/21","regular plain 50%":"206/56/91/91","regular open 50%":"125.47/56/12/12"}
+PROBE head firefox rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head firefox rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head firefox rest zoom 1.5 mx-fab {"regular plain":"72/56/24/24","regular closed":"72/56/24/24","regular open":"149.41/56/24/24","medium plain":"106/80/39/39","medium closed":"106/80/39/39","medium open":"212.08/80/39/39","large plain":"126/96/45/45","large closed":"126/96/45/45","large open":"238.63/96/42/42","regular plain 50%":"188/56/82/82","regular open 50%":"149.41/56/24/24"}
+PROBE head firefox rest zoom 1.5 mx-link-fab {"regular plain":"72/56/24/24","regular closed":"72/56/24/24","regular open":"149.41/56/24/24","medium plain":"106/80/39/39","medium closed":"106/80/39/39","medium open":"212.08/80/39/39","large plain":"126/96/45/45","large closed":"126/96/45/45","large open":"238.63/96/42/42","regular plain 50%":"188/56/82/82","regular open 50%":"149.41/56/24/24"}
+PROBE head firefox rest zoom 2 mx-fab {"regular plain":"88/56/32/32","regular closed":"88/56/32/32","regular open":"165.38/56/32/32","medium plain":"132/80/52/52","medium closed":"132/80/52/52","medium open":"238.08/80/52/52","large plain":"156/96/60/60","large closed":"156/96/60/60","large open":"266.64/96/56/56","regular plain 50%":"176/56/76/76","regular open 50%":"165.38/56/32/32"}
+PROBE head firefox rest zoom 2 mx-link-fab {"regular plain":"88/56/32/32","regular closed":"88/56/32/32","regular open":"165.38/56/32/32","medium plain":"132/80/52/52","medium closed":"132/80/52/52","medium open":"238.08/80/52/52","large plain":"156/96/60/60","large closed":"156/96/60/60","large open":"266.64/96/56/56","regular plain 50%":"176/56/76/76","regular open 50%":"165.38/56/32/32"}
+PROBE head firefox motion zoom 1 large closed to open ["96/96/30/30","110.47/96/29.75/29.75","171.5/96/28.68/28.68","210.77/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE head firefox motion zoom 1 large closed to open, level moves ["96/96/30/30","110.47/96/29.75/29.75","171.5/96/28.68/28.68","210.77/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE head firefox motion zoom 1 large open to closed ["210.63/96/28/28","196.17/96/28.25/28.25","135.13/96/29.32/29.32","96.03/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE head firefox motion zoom 1 large open to closed, level moves ["210.63/96/28/28","196.17/96/28.25/28.25","135.13/96/29.32/29.32","96.03/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE head firefox motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head firefox motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head firefox motion zoom 1 large null to open ["214.63/96/30/30","214.13/96/29.75/29.75","212/96/28.68/28.68","210.6/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE head firefox motion zoom 1 large null to open, level moves ["214.63/96/30/30","214.13/96/29.75/29.75","212/96/28.68/28.68","210.6/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE head firefox motion zoom 1.5 large closed to open ["120/96/42/42","134.98/96/42/42","198.13/96/42/42","238.8/96/42/42","239.93/96/42/42","238.47/96/42/42"]
+PROBE head firefox motion zoom 1.5 large closed to open, level moves ["120/96/42/42","134.98/96/42/42","198.13/96/42/42","238.8/96/42/42","239.93/96/42/42","238.47/96/42/42"]
+PROBE head firefox motion zoom 1.5 large open to closed ["244.63/96/45/45","229.66/96/45/45","166.5/96/45/45","126/96/45/45","126/96/45/45","126.17/96/45/45"]
+PROBE head firefox motion zoom 1.5 large open to closed, level moves ["244.63/96/45/45","229.66/96/45/45","166.5/96/45/45","126/96/45/45","126/96/45/45","126.17/96/45/45"]
+PROBE head firefox motion zoom 1.5 large null to closed ["126/96/45/45","126/96/45/45","126/96/45/45","126/96/45/45","126/96/45/45","126/96/45/45"]
+PROBE head firefox motion zoom 1.5 large null to closed, level moves ["126/96/45/45","126/96/45/45","126/96/45/45","126/96/45/45","126/96/45/45","126/96/45/45"]
+PROBE head firefox motion zoom 1.5 large null to open ["238.63/96/42/42","238.63/96/42/42","238.63/96/42/42","238.63/96/42/42","238.63/96/42/42","238.63/96/42/42"]
+PROBE head firefox motion zoom 1.5 large null to open, level moves ["238.63/96/42/42","238.63/96/42/42","238.63/96/42/42","238.63/96/42/42","238.63/96/42/42","238.63/96/42/42"]
+PROBE head firefox size medium to large, open ["194.63/96/26/26","205.17/96/27.32/27.32","211.93/96/28.16/28.16"]
+PROBE head webkit rest zoom 0.75 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head webkit rest zoom 0.75 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head webkit rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head webkit rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head webkit rest zoom 1.5 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head webkit rest zoom 1.5 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE head webkit rest zoom 2 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head webkit rest zoom 2 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE head webkit motion zoom 1 large closed to open ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.58/96/27.84/27.84","210.45/96/28/28"]
+PROBE head webkit motion zoom 1 large closed to open, level moves ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.58/96/27.84/27.84","210.45/96/28/28"]
+PROBE head webkit motion zoom 1 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE head webkit motion zoom 1 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE head webkit motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head webkit motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head webkit motion zoom 1 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head webkit motion zoom 1 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head webkit motion zoom 1.5 large closed to open ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE head webkit motion zoom 1.5 large closed to open, level moves ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE head webkit motion zoom 1.5 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE head webkit motion zoom 1.5 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE head webkit motion zoom 1.5 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head webkit motion zoom 1.5 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE head webkit motion zoom 1.5 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head webkit motion zoom 1.5 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE head webkit size medium to large, open ["194.64/96/26/26","205.16/96/27.32/27.32","211.91/96/28.16/28.16"]
+
+== 6. The same with one registered number, "number" (probes/fab-number.patch.txt on 7729387a6) ==
+
+PROBE number chromium rest zoom 0.75 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number chromium rest zoom 0.75 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number chromium rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number chromium rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number chromium rest zoom 1.5 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number chromium rest zoom 1.5 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number chromium rest zoom 2 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number chromium rest zoom 2 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number chromium motion zoom 1 large closed to open ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE number chromium motion zoom 1 large closed to open, level moves ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE number chromium motion zoom 1 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE number chromium motion zoom 1 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE number chromium motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number chromium motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number chromium motion zoom 1 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number chromium motion zoom 1 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number chromium motion zoom 1.5 large closed to open ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE number chromium motion zoom 1.5 large closed to open, level moves ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE number chromium motion zoom 1.5 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE number chromium motion zoom 1.5 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE number chromium motion zoom 1.5 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number chromium motion zoom 1.5 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number chromium motion zoom 1.5 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number chromium motion zoom 1.5 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number chromium size medium to large, open ["198.64/96/28/28","206.53/96/28/28","211.59/96/28/28"]
+PROBE number firefox rest zoom 0.75 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.47/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.62/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.47/56/16/16"}
+PROBE number firefox rest zoom 0.75 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.47/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.62/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.47/56/16/16"}
+PROBE number firefox rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number firefox rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number firefox rest zoom 1.5 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.41/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.41/56/16/16"}
+PROBE number firefox rest zoom 1.5 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.41/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.41/56/16/16"}
+PROBE number firefox rest zoom 2 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.38/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.38/56/16/16"}
+PROBE number firefox rest zoom 2 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.38/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.38/56/16/16"}
+PROBE number firefox motion zoom 1 large closed to open ["96/96/30/30","110.47/96/29.75/29.75","171.5/96/28.68/28.68","210.77/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE number firefox motion zoom 1 large closed to open, level moves ["96/96/30/30","110.47/96/29.75/29.75","171.5/96/28.68/28.68","210.77/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE number firefox motion zoom 1 large open to closed ["210.63/96/28/28","196.17/96/28.25/28.25","135.13/96/29.32/29.32","96.03/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE number firefox motion zoom 1 large open to closed, level moves ["210.63/96/28/28","196.17/96/28.25/28.25","135.13/96/29.32/29.32","96.03/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE number firefox motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number firefox motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number firefox motion zoom 1 large null to open ["214.63/96/30/30","214.13/96/29.75/29.75","212/96/28.68/28.68","210.6/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE number firefox motion zoom 1 large null to open, level moves ["214.63/96/30/30","214.13/96/29.75/29.75","212/96/28.68/28.68","210.6/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE number firefox motion zoom 1.5 large closed to open ["96/96/30/30","110.47/96/29.75/29.75","171.49/96/28.68/28.68","210.76/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE number firefox motion zoom 1.5 large closed to open, level moves ["96/96/30/30","110.47/96/29.75/29.75","171.49/96/28.68/28.68","210.76/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE number firefox motion zoom 1.5 large open to closed ["210.63/96/28/28","196.17/96/28.25/28.25","135.14/96/29.32/29.32","96.04/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE number firefox motion zoom 1.5 large open to closed, level moves ["210.63/96/28/28","196.17/96/28.25/28.25","135.14/96/29.32/29.32","96.04/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE number firefox motion zoom 1.5 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number firefox motion zoom 1.5 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number firefox motion zoom 1.5 large null to open ["214.63/96/30/30","214.12/96/29.75/29.75","211.99/96/28.68/28.68","210.59/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE number firefox motion zoom 1.5 large null to open, level moves ["214.63/96/30/30","214.12/96/29.75/29.75","211.99/96/28.68/28.68","210.59/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE number firefox size medium to large, open ["198.63/96/28/28","206.53/96/28/28","211.6/96/28/28"]
+PROBE number webkit rest zoom 0.75 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number webkit rest zoom 0.75 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.65/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number webkit rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number webkit rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number webkit rest zoom 1.5 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number webkit rest zoom 1.5 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE number webkit rest zoom 2 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number webkit rest zoom 2 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.39/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.39/56/16/16"}
+PROBE number webkit motion zoom 1 large closed to open ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.58/96/27.84/27.84","210.45/96/28/28"]
+PROBE number webkit motion zoom 1 large closed to open, level moves ["96/96/30/30","110.42/96/29.75/29.75","171.47/96/28.68/28.68","210.73/96/27.98/27.98","211.58/96/27.84/27.84","210.45/96/28/28"]
+PROBE number webkit motion zoom 1 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE number webkit motion zoom 1 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.03/96/30.02/30.02","96.31/96/30.16/30.16","96.13/96/30/30"]
+PROBE number webkit motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number webkit motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number webkit motion zoom 1 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number webkit motion zoom 1 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.98/96/28.68/28.68","210.58/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number webkit motion zoom 1.5 large closed to open ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE number webkit motion zoom 1.5 large closed to open, level moves ["96/96/30/30","110.44/96/29.75/29.75","171.48/96/28.68/28.68","210.74/96/27.98/27.98","211.59/96/27.84/27.84","210.45/96/28/28"]
+PROBE number webkit motion zoom 1.5 large open to closed ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE number webkit motion zoom 1.5 large open to closed, level moves ["210.64/96/28/28","196.16/96/28.25/28.25","135.11/96/29.32/29.32","96.04/96/30.02/30.02","96.31/96/30.16/30.16","96.15/96/30/30"]
+PROBE number webkit motion zoom 1.5 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number webkit motion zoom 1.5 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE number webkit motion zoom 1.5 large null to open ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number webkit motion zoom 1.5 large null to open, level moves ["214.64/96/30/30","214.11/96/29.75/29.75","211.99/96/28.68/28.68","210.57/96/27.98/27.98","210.3/96/27.84/27.84","210.64/96/28/28"]
+PROBE number webkit size medium to large, open ["198.64/96/28/28","206.53/96/28/28","211.59/96/28/28"]
+
+Compared by a script: at zoom 1, 0.75, 1.5 and 2 in Chromium and WebKit and at
+zoom 1 in Firefox, each of 58 readings equals the one of part 5. The three on a
+change of size differ. With the number, Firefox and WebKit differ from Chromium by
+at most 0.07px at every zoom.
+
+The rows of tests/fab on that form, without the visual ones, in the three engines:
+988 pass and 18 fail. The 18 are the 6 rows of fab-extended-transition that name
+the registered properties, 3 for each element, in each engine:
+{
+  'fab-extended-transition.browser.test.ts | extended mx-fab transitions should transition only the level, the columns, the gap and the inline spaces of its anchor, with the unfold duration and easing': 3,
+  'fab-extended-transition.browser.test.ts | extended mx-fab transitions should transition the columns, the gap and the inline spaces of its anchor and the opacity of its label when it opens': 3,
+  'fab-extended-transition.browser.test.ts | extended mx-fab transitions should transition the columns, the gap and the inline spaces of its anchor and the opacity of its label when it closes': 3,
+  'fab-extended-transition.browser.test.ts | extended mx-link-fab transitions should transition only the level, the columns, the gap and the inline spaces of its anchor, with the unfold duration and easing': 3,
+  'fab-extended-transition.browser.test.ts | extended mx-link-fab transitions should transition the columns, the gap and the inline spaces of its anchor and the opacity of its label when it opens': 3,
+  'fab-extended-transition.browser.test.ts | extended mx-link-fab transitions should transition the columns, the gap and the inline spaces of its anchor and the opacity of its label when it closes': 3
+}
+
+== 7. mx-fab and mx-link-fab at ab464709a, where the padding itself moves, in Firefox alone (the probe of 5) ==
+No registered length, so the sizes are right. In WebKit the padding steps while
+the elevation moves, which is #1177.
+
+PROBE ab464709a firefox rest zoom 0.75 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.47/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.62/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.47/56/16/16"}
+PROBE ab464709a firefox rest zoom 0.75 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.47/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.09/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.62/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.47/56/16/16"}
+PROBE ab464709a firefox rest zoom 1 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE ab464709a firefox rest zoom 1 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.4/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.4/56/16/16"}
+PROBE ab464709a firefox rest zoom 1.5 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.41/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.41/56/16/16"}
+PROBE ab464709a firefox rest zoom 1.5 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.41/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.63/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.41/56/16/16"}
+PROBE ab464709a firefox rest zoom 2 mx-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.38/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.38/56/16/16"}
+PROBE ab464709a firefox rest zoom 2 mx-link-fab {"regular plain":"56/56/16/16","regular closed":"56/56/16/16","regular open":"133.38/56/16/16","medium plain":"80/80/26/26","medium closed":"80/80/26/26","medium open":"186.08/80/26/26","large plain":"96/96/30/30","large closed":"96/96/30/30","large open":"210.64/96/28/28","regular plain 50%":"200/56/88/88","regular open 50%":"133.38/56/16/16"}
+PROBE ab464709a firefox motion zoom 1 large closed to open ["96/96/30/30","110.47/96/29.75/29.75","171.5/96/28.68/28.68","210.77/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE ab464709a firefox motion zoom 1 large closed to open, level moves ["96/96/30/30","110.47/96/29.75/29.75","171.5/96/28.68/28.68","210.77/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE ab464709a firefox motion zoom 1 large open to closed ["210.63/96/28/28","196.17/96/28.25/28.25","135.13/96/29.32/29.32","96.03/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE ab464709a firefox motion zoom 1 large open to closed, level moves ["210.63/96/28/28","196.17/96/28.25/28.25","135.13/96/29.32/29.32","96.03/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE ab464709a firefox motion zoom 1 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE ab464709a firefox motion zoom 1 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE ab464709a firefox motion zoom 1 large null to open ["214.63/96/30/30","214.13/96/29.75/29.75","212/96/28.68/28.68","210.6/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE ab464709a firefox motion zoom 1 large null to open, level moves ["214.63/96/30/30","214.13/96/29.75/29.75","212/96/28.68/28.68","210.6/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE ab464709a firefox motion zoom 1.5 large closed to open ["96/96/30/30","110.47/96/29.75/29.75","171.49/96/28.68/28.68","210.76/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE ab464709a firefox motion zoom 1.5 large closed to open, level moves ["96/96/30/30","110.47/96/29.75/29.75","171.49/96/28.68/28.68","210.76/96/27.98/27.98","211.6/96/27.84/27.84","210.47/96/28/28"]
+PROBE ab464709a firefox motion zoom 1.5 large open to closed ["210.63/96/28/28","196.17/96/28.25/28.25","135.14/96/29.32/29.32","96.04/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE ab464709a firefox motion zoom 1.5 large open to closed, level moves ["210.63/96/28/28","196.17/96/28.25/28.25","135.14/96/29.32/29.32","96.04/96/30.02/30.02","96.33/96/30.16/30.16","96.17/96/30/30"]
+PROBE ab464709a firefox motion zoom 1.5 large null to closed ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE ab464709a firefox motion zoom 1.5 large null to closed, level moves ["96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30","96/96/30/30"]
+PROBE ab464709a firefox motion zoom 1.5 large null to open ["214.63/96/30/30","214.12/96/29.75/29.75","211.99/96/28.68/28.68","210.59/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE ab464709a firefox motion zoom 1.5 large null to open, level moves ["214.63/96/30/30","214.12/96/29.75/29.75","211.99/96/28.68/28.68","210.59/96/27.98/27.98","210.3/96/27.84/27.84","210.63/96/28/28"]
+PROBE ab464709a firefox size medium to large, open ["194.63/96/26/26","205.17/96/27.32/27.32","211.93/96/28.16/28.16"]

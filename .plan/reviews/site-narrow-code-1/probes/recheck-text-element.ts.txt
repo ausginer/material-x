@@ -1,0 +1,46 @@
+
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { readContentEntries } from './src/components/content.ts';
+import { serveSite } from './tests/support/serve.ts';
+const engine = process.argv[2]! as 'chromium'|'firefox'|'webkit';
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const server = await serveSite(resolve('dist'));
+const content = await readContentEntries(resolve('src/components/content'));
+const read = () => {
+  const code = document.querySelector('.code-block code')!; const b = code.closest('pre')!.getBoundingClientRect();
+  const out: string[] = []; let past = 0; const w = document.createTreeWalker(code, NodeFilter.SHOW_TEXT); const r = document.createRange();
+  while (w.nextNode()) { const n = w.currentNode as Text; for (let i = 0; i < n.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1);
+    const x = [...r.getClientRects()].find((q) => q.width > 0); if (!x) continue; if (x.right > b.right + 0.5) past++;
+    out.push(n.data[i] + (x.left - b.left).toFixed(1) + ',' + (x.top - b.top).toFixed(1)); } }
+  return { out, past, height: b.height };
+};
+const total: Record<string, number> = { pages: 0, texts: 0, blockTextDiffers: 0, wideBlockTextDiffers: 0, past: 0, widthsRead: 0, selectionChars: 0, selectionBreaks: 0, textIsMarkup: 0 };
+const notes: string[] = [];
+for (const [name, { entry }] of content) {
+  const context = await browser.newContext({ viewport: { width: 412, height: 900 }, deviceScaleFactor: 1 });
+  await context.route(({ hostname, protocol }) => protocol.startsWith('http') && hostname !== '127.0.0.1', (x) => x.abort());
+  const page = await context.newPage();
+  await page.goto(server.url + 'components/' + name + '/');
+  await page.waitForFunction(() => document.readyState === 'complete' && document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts'));
+  total.pages!++;
+  const { selected, text } = await page.evaluate(() => { const code = document.querySelector('.code-block code')!; getSelection()!.selectAllChildren(code); const selected = getSelection()!.toString(); getSelection()!.removeAllRanges(); return { selected, text: code.textContent }; });
+  const bare = (s: string) => s.replace(/\s/gu, '');
+  if (text === entry.playground.markup) total.textIsMarkup!++;
+  if (bare(selected) === bare(entry.playground.markup)) total.selectionChars!++; else notes.push(name + ' selection');
+  if (/\n/u.test(selected)) total.selectionBreaks!++;
+  for (let width = 360; width < 600; width += 7) { await page.setViewportSize({ width, height: 900 }); const { past } = await page.evaluate(read); total.widthsRead!++; if (past) { total.past!++; notes.push(name + ' ' + width + ' past ' + past); } }
+  const before: Record<number, string> = {};
+  for (const width of [360, 412, 599, 600, 1280]) { await page.setViewportSize({ width, height: 900 }); before[width] = JSON.stringify(await page.evaluate(read)); }
+  // The form at bfe39d9b2: each text in an element of its own, a block below 600px.
+  total.texts! += await page.evaluate(() => { const s = document.createElement('style'); s.textContent = '@media (width < 600px) { .rv-text { display: block } }'; document.head.append(s); let n = 0;
+    for (const holder of [document.querySelector('.code-block code')!, ...document.querySelectorAll('.code-block .playground-content')]) for (const c of [...holder.childNodes]) if (c.nodeType === 3 && c.textContent!.trim() !== '') { const e = document.createElement('span'); e.className = 'rv-text'; c.replaceWith(e); e.append(c); n++; } return n; });
+  for (const width of [360, 412, 599, 600, 1280]) { await page.setViewportSize({ width, height: 900 }); const now = await page.evaluate(read); const was = JSON.parse(before[width]!) as typeof now;
+    if (now.height !== was.height || now.out.length !== was.out.length) total['rowsOrHeightDiffer'] = (total['rowsOrHeightDiffer'] ?? 0) + 1;
+    now.out.forEach((x, i) => { const p = (s: string) => s.slice(1).split(',').map(Number); const [ax, ay] = p(x); const [bx, by] = p(was.out[i]!); if (x[0] !== was.out[i]![0] || Math.abs(ay! - by!) > 0.05) total['rowsOrHeightDiffer'] = (total['rowsOrHeightDiffer'] ?? 0) + 1; total['maxShiftPx'] = Math.max(total['maxShiftPx'] ?? 0, Math.abs(ax! - bx!)); });
+    if (JSON.stringify(now) !== before[width]) { total[width < 600 ? 'blockTextDiffers' : 'wideBlockTextDiffers']!++; notes.push(name + ' ' + width + ' differs'); } }
+  if (name === 'navigation-rail' ) { await page.setViewportSize({ width: 412, height: 900 }); await page.locator('.playground-code').screenshot({ path: process.argv[3]! + '/rail-' + engine + '.png' }); }
+  await context.close();
+}
+console.log(engine, browser.version(), JSON.stringify(total)); console.log(notes.slice(0, 20).join('\n'));
+await browser.close(); await server.close();

@@ -20,6 +20,7 @@ import '../src/search/search-bar.ts';
 import '../src/search/search-view.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
+import '../src/side-sheet/side-sheet.ts';
 import '../src/slider/slider.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/switch/switch.ts';
@@ -71,6 +72,7 @@ const MARKED = [
   ['mx-search-bar', [DEFAULT, 'icon', 'trail']],
   ['mx-search-view', [DEFAULT, 'lead', 'trail']],
   ['mx-select', [DEFAULT, 'label', 'lead', 'support']],
+  ['mx-side-sheet', ['actions', 'back', 'close', DEFAULT, 'headline']],
   ['mx-snackbar', ['action', 'close', DEFAULT]],
   ['mx-suggestion-chip', ['icon']],
   ['mx-switch', ['selected-icon', 'unselected-icon']],
@@ -545,7 +547,6 @@ describe('mx-slider ARIA in a wrapper', () => {
   it.each([
     ['an element', ''],
     ['fallback text alone', 'Named'],
-    ['white space alone', ' '],
   ])('should be named by a forwarded label with %s', async (_, fallback) => {
     const { wrapper, element } = createWrapped('mx-slider', ['label'], {
       fallback,
@@ -562,14 +563,27 @@ describe('mx-slider ARIA in a wrapper', () => {
     expect(namesOf(element)).toEqual([labelContainerOf(element)]);
   });
 
-  it("should be named by a page's own empty slot outside a shadow tree", async () => {
+  it('should be named by a <label> beside a forwarded label with white space alone', async () => {
+    const { wrapper, element } = createWrapped('mx-slider', ['label'], {
+      fallback: ' ',
+    });
+    const label = addNativeLabel(element);
+    document.body.append(wrapper);
+    await nextFrame();
+
+    // The container has no text, so it adds nothing to the name.
+    expect(namesOf(element)).toEqual([labelContainerOf(element), label]);
+  });
+
+  it("should be named by a <label> beside a page's own empty slot outside a shadow tree", async () => {
     const slider = document.createElement('mx-slider');
     slider.append(createForwardedSlot('label'));
     document.body.append(slider);
-    addNativeLabel(slider);
+    const label = addNativeLabel(slider);
     await nextFrame();
 
-    expect(namesOf(slider)).toEqual([labelContainerOf(slider)]);
+    // Such a slot is an ordinary element, so it is content without text.
+    expect(namesOf(slider)).toEqual([labelContainerOf(slider), label]);
   });
 
   it.each([1, 2])(

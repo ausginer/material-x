@@ -1,0 +1,88 @@
+$ probes/frame-way-out.browser.test.ts.txt, once for each engine, on 5f66b401f
+chromium
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, none, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcdef
+  same origin, element, in a click, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcdef
+  same origin, window, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, window, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence later, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence later, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, field abcdef
+  same origin, element, at iframe then iframe, got true; to standard, after iframe, inner body false 1, field abcdef
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, again, field abcXdef
+  same origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, again, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, none, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcdef
+  other origin, element, in a click, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcdef
+  other origin, window, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, window, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence later, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence later, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, field abcdef
+  other origin, element, at iframe then iframe, got true; to standard, after iframe, inner body false 1, field abcdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, again, field abcXdef
+  other origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, again, field abcXdef
+firefox
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, none, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, element, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, element, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, window, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, window, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence later, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence later, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner input true 0, field abcXdef
+  same origin, element, at iframe then iframe, got true; to standard, after iframe, inner input true 0, field abcXdef
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner input true 0, again, field abcXdef
+  same origin, element, at iframe then iframe, got true; to modal, after iframe, inner input true 0, again, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, none, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, element, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, element, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, window, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, window, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence later, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence later, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner input true 0, field abcXdef
+  other origin, element, at iframe then iframe, got true; to standard, after iframe, inner input true 0, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner input true 0, again, field abcXdef
+  other origin, element, at iframe then iframe, got true; to modal, after iframe, inner input true 0, again, field abcXdef
+webkit
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, none, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  same origin, element, in a click, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  same origin, window, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, window, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence later, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, sequence later, in a click, at iframe then iframe, got true; to modal, after iframe, inner input true 0, field abcXdef
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, field abcXdef
+  same origin, element, at iframe then iframe, got true; to standard, after iframe, inner body false 1, field abcXdef
+  same origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, again, field abcXdef
+  same origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, again, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, none, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  other origin, element, in a click, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  other origin, window, at mx-icon-button then mx-icon-button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, window, in a click, at button then button, got false; to modal, after iframe, inner input true 0, field abcXdef
+  other origin, sequence, frame.focus() called, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  other origin, sequence, in a click, frame.focus() called, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  other origin, sequence later, frame.focus() called, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  other origin, sequence later, in a click, frame.focus() called, at iframe then iframe, got true; to modal, after iframe, inner body false 1, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, field abcXdef
+  other origin, element, at iframe then iframe, got true; to standard, after iframe, inner body false 1, field abcXdef
+  other origin, none, at mx-icon-button then mx-icon-button, got false; to standard, after iframe, inner body false 1, again, field abcXdef
+  other origin, element, at iframe then iframe, got true; to modal, after iframe, inner body false 1, again, field abcXdef

@@ -1,0 +1,82 @@
+Written by probes/mutations.mjs.txt at 9411f936c, 2026-12-28. Each run is dialog.browser, dialog.spec and search-view.browser, whole.
+"base-sources" is packages/material-x/src of afc77c186 under the unit's tests.
+
+chromium unmutated: 245 passed, 0 failed, 0 skipped
+chromium base-sources: 238 passed, 7 failed, 0 skipped
+    mx-dialog long text, basic (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+    mx-dialog long text, full-screen (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+    mx-search-view results should lay out the slotted content in the results, in order
+    mx-search-view long text, full-screen (#1051) should scroll from the keyboard after Tab from the field, where the browser stops at a scroller
+    mx-search-view long text, docked (#1051) should scroll from the keyboard after Tab from the field, where the browser stops at a scroller
+    mx-dialog forced colors (D19) should draw the browser’s ring on the basic dialog that the keyboard opened and focused, and not without the focus (#1052)
+    mx-dialog forced colors (D19) should draw the browser’s ring on the full-screen dialog that the keyboard opened and focused, and not without the focus (#1052)
+chromium dialog-slot-scrolls: 243 passed, 2 failed, 0 skipped
+    mx-dialog long text, basic (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+    mx-dialog long text, full-screen (#1051) should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller
+chromium view-slot-scrolls: 242 passed, 3 failed, 0 skipped
+    mx-search-view results should lay out the slotted content in the results, in order
+    mx-search-view long text, full-screen (#1051) should scroll from the keyboard after Tab from the field, where the browser stops at a scroller
+    mx-search-view long text, docked (#1051) should scroll from the keyboard after Tab from the field, where the browser stops at a scroller
+chromium basic-edge-under-focus: 244 passed, 1 failed, 0 skipped
+    mx-dialog forced colors (D19) should draw the browser’s ring on the basic dialog that the keyboard opened and focused, and not without the focus (#1052)
+chromium full-screen-outline-none: 244 passed, 1 failed, 0 skipped
+    mx-dialog forced colors (D19) should draw the browser’s ring on the full-screen dialog that the keyboard opened and focused, and not without the focus (#1052)
+chromium full-screen-edge: 244 passed, 1 failed, 0 skipped
+    mx-dialog forced colors (D19) should draw the browser’s ring on the full-screen dialog that the keyboard opened and focused, and not without the focus (#1052)
+chromium reveal-in-slot: 245 passed, 0 failed, 0 skipped
+chromium dialog-scroller-tabindex: 243 passed, 2 failed, 0 skipped
+    mx-dialog Tab (D15) should move Tab through the close button, the content’s field, then the actions
+    mx-dialog Tab (D15) should move Shift+Tab back through them
+chromium view-scroller-tabindex: 243 passed, 2 failed, 0 skipped
+    mx-search-view results should move Tab from the field through the trail to the results
+    mx-search-view result items that leave the results (#594) a link item disabled and enabled again while it is not the tab stop should let Tab from the field reach it once it is the tab stop
+chromium mine-edge-gone-on-any-focus: 245 passed, 0 failed, 0 skipped
+chromium mine-no-content-id: 243 passed, 2 failed, 0 skipped
+    mx-dialog role and name (D16) should describe an alert dialog by its content slot
+    mx-dialog accessibility tree (D16) should expose an alertdialog described by its content
+firefox unmutated: 237 passed, 0 failed, 8 skipped
+firefox base-sources: 234 passed, 3 failed, 8 skipped
+    mx-search-view results should lay out the slotted content in the results, in order
+    mx-dialog forced colors (D19) should draw the browser’s ring on the basic dialog that the keyboard opened and focused, and not without the focus (#1052)
+    mx-dialog forced colors (D19) should draw the browser’s ring on the full-screen dialog that the keyboard opened and focused, and not without the focus (#1052)
+firefox dialog-slot-scrolls: 237 passed, 0 failed, 8 skipped
+firefox view-slot-scrolls: 236 passed, 1 failed, 8 skipped
+    mx-search-view results should lay out the slotted content in the results, in order
+firefox basic-edge-under-focus: 236 passed, 1 failed, 8 skipped
+    mx-dialog forced colors (D19) should draw the browser’s ring on the basic dialog that the keyboard opened and focused, and not without the focus (#1052)
+firefox full-screen-outline-none: 236 passed, 1 failed, 8 skipped
+    mx-dialog forced colors (D19) should draw the browser’s ring on the full-screen dialog that the keyboard opened and focused, and not without the focus (#1052)
+firefox full-screen-edge: 236 passed, 1 failed, 8 skipped
+    mx-dialog forced colors (D19) should draw the browser’s ring on the full-screen dialog that the keyboard opened and focused, and not without the focus (#1052)
+firefox reveal-in-slot: 235 passed, 2 failed, 8 skipped
+    mx-search-view results that scroll (#780) should keep the whole item that each ArrowDown and ArrowUp focuses within the results
+    mx-search-view results that scroll (#780) should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px
+firefox dialog-scroller-tabindex: 235 passed, 2 failed, 8 skipped
+    mx-dialog Tab (D15) should move Tab through the close button, the content’s field, then the actions
+    mx-dialog Tab (D15) should move Shift+Tab back through them
+firefox view-scroller-tabindex: 235 passed, 2 failed, 8 skipped
+    mx-search-view results should move Tab from the field through the trail to the results
+    mx-search-view result items that leave the results (#594) a link item disabled and enabled again while it is not the tab stop should let Tab from the field reach it once it is the tab stop
+firefox mine-edge-gone-on-any-focus: 237 passed, 0 failed, 8 skipped
+firefox mine-no-content-id: 236 passed, 1 failed, 8 skipped
+    mx-dialog role and name (D16) should describe an alert dialog by its content slot
+webkit unmutated: 226 passed, 0 failed, 19 skipped
+webkit base-sources: 225 passed, 1 failed, 19 skipped
+    mx-search-view results should lay out the slotted content in the results, in order
+webkit dialog-slot-scrolls: 226 passed, 0 failed, 19 skipped
+webkit view-slot-scrolls: 225 passed, 1 failed, 19 skipped
+    mx-search-view results should lay out the slotted content in the results, in order
+webkit basic-edge-under-focus: 226 passed, 0 failed, 19 skipped
+webkit full-screen-outline-none: 226 passed, 0 failed, 19 skipped
+webkit full-screen-edge: 226 passed, 0 failed, 19 skipped
+webkit reveal-in-slot: 225 passed, 1 failed, 19 skipped
+    mx-dialog moved or removed while open, full-screen layout (#1045) should fire one close and return the focus when the page closes it before the removal
+webkit dialog-scroller-tabindex: 224 passed, 2 failed, 19 skipped
+    mx-dialog Tab (D15) should move Tab through the close button, the content’s field, then the actions
+    mx-dialog Tab (D15) should move Shift+Tab back through them
+webkit view-scroller-tabindex: 224 passed, 2 failed, 19 skipped
+    mx-search-view results should move Tab from the field through the trail to the results
+    mx-search-view result items that leave the results (#594) a link item disabled and enabled again while it is not the tab stop should let Tab from the field reach it once it is the tab stop
+webkit mine-edge-gone-on-any-focus: 226 passed, 0 failed, 19 skipped
+webkit mine-no-content-id: 225 passed, 1 failed, 19 skipped
+    mx-dialog role and name (D16) should describe an alert dialog by its content slot

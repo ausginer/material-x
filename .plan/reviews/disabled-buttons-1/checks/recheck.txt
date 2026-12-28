@@ -1,0 +1,176 @@
+The recheck of reviewer-1 at 2ed06be76, 2026-12-28.
+
+1. Computed styles at 58ebc6642 and at 2ed06be76, by probes/recheck-readings.browser.test.ts.txt.
+The states are those of before-and-after.txt. A docked and a vibrant floating toolbar, a docked toolbar in a disabled
+fieldset, and a split button in a toolbar or a group are added. The format is the same, with the part of a split button last in the first field.
+Chromium, Firefox and WebKit: 1456 of 7840 readings differ in each, and the lines are the same in the three.
+Every state that isn't listed is the same before and after. "standard" isn't a documented color of mx-split-button.
+
+dark/mx-icon-button/outlined/-/ background-color: #e6e1e5@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-icon-button/standard/-/ background-color: #e6e1e5@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-link-icon-button/outlined/-/ background-color: #e6e1e5@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant]
+dark/mx-link-icon-button/standard/-/ background-color: #e6e1e5@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant]
+dark/mx-split-button/standard/-/tail background-color: #e6e1e5@0.1 => #000000@0 [own,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-button/elevated/checked/ background-color: #d0bcff@0.1 => #e6e1e5@0.1 ; color: #381e72@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #381e72@0.38 => #e6e1e5@0.38 ; icon: #381e72@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-button/outlined/checked/ color: #322f35@0.38 => #e6e1e5@0.38 ; icon: #322f35@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-button/tonal/checked/ background-color: #ccc2dc@0.1 => #e6e1e5@0.1 ; color: #332d41@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #332d41@0.38 => #e6e1e5@0.38 ; icon: #332d41@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-icon-button/elevated/checked/ background-color: #d0bcff@0.1 => #e6e1e5@0.1 ; color: #381e72@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #381e72@0.38 => #e6e1e5@0.38 ; icon: #381e72@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-icon-button/outlined/-/ background-color: #e6e1e5@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-icon-button/outlined/checked/ color: #322f35@0.38 => #e6e1e5@0.38 ; icon: #322f35@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-icon-button/standard/-/ background-color: #e6e1e5@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-icon-button/standard/checked/ icon: #d0bcff@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+dark/mx-switch-icon-button/tonal/checked/ background-color: #ccc2dc@0.1 => #e6e1e5@0.1 ; color: #332d41@0.38 => #e6e1e5@0.38 ; border-inline-start-color: #332d41@0.38 => #e6e1e5@0.38 ; icon: #332d41@0.38 => #e6e1e5@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-icon-button/outlined/-/ background-color: #1a1c16@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-icon-button/standard/-/ background-color: #1a1c16@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-link-icon-button/outlined/-/ background-color: #1a1c16@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant]
+light/mx-link-icon-button/standard/-/ background-color: #1a1c16@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant]
+light/mx-split-button/standard/-/tail background-color: #1a1c16@0.1 => #000000@0 [own,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-button/elevated/checked/ background-color: #4c662b@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-button/outlined/checked/ color: #f1f2e6@0.38 => #1a1c16@0.38 ; icon: #f1f2e6@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-button/tonal/checked/ background-color: #586249@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-icon-button/elevated/checked/ background-color: #4c662b@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-icon-button/outlined/-/ background-color: #1a1c16@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-icon-button/outlined/checked/ color: #f1f2e6@0.38 => #1a1c16@0.38 ; icon: #f1f2e6@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-icon-button/standard/-/ background-color: #1a1c16@0.1 => #000000@0 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-icon-button/standard/checked/ icon: #4c662b@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+light/mx-switch-icon-button/tonal/checked/ background-color: #586249@0.1 => #1a1c16@0.1 ; color: #ffffff@0.38 => #1a1c16@0.38 ; border-inline-start-color: #ffffff@0.38 => #1a1c16@0.38 ; icon: #ffffff@0.38 => #1a1c16@0.38 [own,group,connected,toolbar,toolbar-docked,toolbar-vibrant,toolbar-fieldset,fieldset]
+
+2. The containers of a disabled split button at 2ed06be76: leading | trailing. The same in the three engines, and in each size and shape read.
+"toolbar" is a floating one, "toolbar-fieldset" a docked one in a disabled fieldset.
+
+light / no color / own: #1a1c16@0.1 | #1a1c16@0.1
+light / no color / toolbar: #000000@0 | #000000@0
+light / no color / toolbar-docked: #000000@0 | #000000@0
+light / no color / toolbar-vibrant: #000000@0 | #000000@0
+light / no color / toolbar-fieldset: #000000@0 | #000000@0
+light / no color / fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / filled / own: #1a1c16@0.1 | #1a1c16@0.1
+light / filled / toolbar: #1a1c16@0.1 | #1a1c16@0.1
+light / filled / toolbar-docked: #1a1c16@0.1 | #1a1c16@0.1
+light / filled / toolbar-vibrant: #1a1c16@0.1 | #1a1c16@0.1
+light / filled / toolbar-fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / filled / fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / tonal / own: #1a1c16@0.1 | #1a1c16@0.1
+light / tonal / toolbar: #1a1c16@0.1 | #1a1c16@0.1
+light / tonal / toolbar-docked: #1a1c16@0.1 | #1a1c16@0.1
+light / tonal / toolbar-vibrant: #1a1c16@0.1 | #1a1c16@0.1
+light / tonal / toolbar-fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / tonal / fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / elevated / own: #1a1c16@0.1 | #1a1c16@0.1
+light / elevated / toolbar: #1a1c16@0.1 | #1a1c16@0.1
+light / elevated / toolbar-docked: #1a1c16@0.1 | #1a1c16@0.1
+light / elevated / toolbar-vibrant: #1a1c16@0.1 | #1a1c16@0.1
+light / elevated / toolbar-fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / elevated / fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / outlined / own: #1a1c16@0.1 | #1a1c16@0.1
+light / outlined / toolbar: #1a1c16@0.1 | #1a1c16@0.1
+light / outlined / toolbar-docked: #1a1c16@0.1 | #1a1c16@0.1
+light / outlined / toolbar-vibrant: #1a1c16@0.1 | #1a1c16@0.1
+light / outlined / toolbar-fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / outlined / fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / text / own: #1a1c16@0.1 | #1a1c16@0.1
+light / text / toolbar: #1a1c16@0.1 | #1a1c16@0.1
+light / text / toolbar-docked: #1a1c16@0.1 | #1a1c16@0.1
+light / text / toolbar-vibrant: #1a1c16@0.1 | #1a1c16@0.1
+light / text / toolbar-fieldset: #1a1c16@0.1 | #1a1c16@0.1
+light / text / fieldset: #1a1c16@0.1 | #1a1c16@0.1
+dark / no color / own: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / no color / toolbar: #000000@0 | #000000@0
+dark / no color / toolbar-docked: #000000@0 | #000000@0
+dark / no color / toolbar-vibrant: #000000@0 | #000000@0
+dark / no color / toolbar-fieldset: #000000@0 | #000000@0
+dark / no color / fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / filled / own: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / filled / toolbar: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / filled / toolbar-docked: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / filled / toolbar-vibrant: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / filled / toolbar-fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / filled / fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / tonal / own: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / tonal / toolbar: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / tonal / toolbar-docked: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / tonal / toolbar-vibrant: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / tonal / toolbar-fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / tonal / fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / elevated / own: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / elevated / toolbar: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / elevated / toolbar-docked: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / elevated / toolbar-vibrant: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / elevated / toolbar-fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / elevated / fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / outlined / own: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / outlined / toolbar: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / outlined / toolbar-docked: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / outlined / toolbar-vibrant: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / outlined / toolbar-fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / outlined / fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / text / own: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / text / toolbar: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / text / toolbar-docked: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / text / toolbar-vibrant: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / text / toolbar-fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+dark / text / fieldset: #e6e1e5@0.1 | #e6e1e5@0.1
+
+3. A disabled split button in forced colors, Chromium, by probes/recheck-forced-colors.browser.test.ts.txt:
+background, text and border of the leading | the trailing half. The same at 58ebc6642.
+
+- | own | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+- | fieldset | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+- | toolbar | rgba(255, 255, 255, 0) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0) rgb(96, 0, 0) rgb(96, 0, 0)
+filled | own | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+filled | fieldset | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+filled | toolbar | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+elevated | own | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+elevated | fieldset | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+elevated | toolbar | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+tonal | own | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+tonal | fieldset | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+tonal | toolbar | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+outlined | own | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+outlined | fieldset | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+outlined | toolbar | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+text | own | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+text | fieldset | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+text | toolbar | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0) | rgba(255, 255, 255, 0.1) rgb(96, 0, 0) rgb(96, 0, 0)
+
+4. Mutations of the source, each alone, in button-disabled.spec.browser.test.ts. The same rows fail in the three engines.
+
+S1 the split button's sheet has no rule: 1 of 48 fail in each engine
+   a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+S2 the rule names no color: 1 of 48 fail in each engine
+   a disabled split button should draw no container in either half in a toolbar, without a color (#1185)
+
+S3 the rule names :disabled in place of the state: 1 of 48 fail in each engine
+   a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+S4 no rule, and the leading half has an opacity of 0: both halves are empty: 1 of 48 fail in each engine
+   a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+S5 the rule doesn't name the disabled state: 0 of 48 fail in each engine
+
+M3 the icon sheet's rule is removed: 14 of 48 fail in each engine
+   a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+   a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+   a button disabled by its own attribute an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+   a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+   a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+   a button disabled by its own attribute an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+   a button disabled by its own attribute should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+   a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-icon-button (#1185)
+   a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-link-icon-button (#1185)
+   a button disabled by its group an icon button with color=standard should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+   a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-icon-button (#1185)
+   a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-link-icon-button (#1185)
+   a button disabled by its group an icon button with color=outlined should draw no container and a disabled icon in mx-switch-icon-button (#1185)
+   a button disabled by its group should draw a checked standard mx-switch-icon-button with a disabled icon and no container (#1188)
+
+M6 the opacity of 0 is in the outlined sheet: 3 of 48 fail in each engine
+   a button disabled by its own attribute should draw the disabled container of an outlined mx-button (#1185)
+   a button disabled by its group should draw the disabled container of an outlined mx-button (#1185)
+   a disabled split button should draw the disabled container in both halves with color=outlined (#1185)
+
+M7 the opacity of 0 is in a rule for every disabled button: 3 of 48 fail in each engine
+   a button disabled by its own attribute should draw the disabled container of an icon button with color=filled (#1185)
+   a button disabled by its group should draw the disabled container of an icon button with color=filled (#1185)
+   a disabled split button should draw the disabled container in both halves with color=filled (#1185)
