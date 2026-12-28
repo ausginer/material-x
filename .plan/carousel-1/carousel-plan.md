@@ -30,7 +30,9 @@
 
 **Revised a fourteenth time 2026-12-28 by the architect,** on the two findings of the [third recheck](../reviews/carousel-1/feature-proof-recheck-3-claude.md), read at `2c51e7859` and relayed by the coordinator. Row C41 is new, and so are [the answers and what the implementer owes](#the-third-rechecks-findings). `RD-222` property 4 is amended.
 
-**What comes next:** the implementer does [what those answers ask for](#what-the-implementer-owes-after-the-third-recheck). It waits for nothing, and no question of the owner's is open for it.
+**Revised a fifteenth time 2026-12-28 by the architect,** on recheck-8 of the [fourth recheck](../reviews/carousel-1/feature-proof-recheck-4-claude.md), read at `4cceff039` and relayed by the coordinator. [The answer and what the implementer owes](#the-fourth-rechecks-finding) are new, and `RD-222` property 4 is amended in its words alone. No row changes.
+
+**What comes next:** the implementer corrects [two texts](#the-fourth-rechecks-finding). It waits for nothing, and no question of the owner's is open for it.
 
 ## Inputs
 
@@ -400,6 +402,20 @@ He runs `tests/carousel/` in Chromium. **The recheck** reads C38 with its mutati
 **The recheck** reads only what changed after `5848d465d`: C41 with its two mutations and C40 in Chromium, `tests/carousel/` in the three engines, and the review's own [probe](../reviews/carousel-1/probes/recheck-3-narrow-large.spec.browser.test.ts.txt) again in Chromium, in which no large label is hidden or partly transparent at any of its widths and limits. It also reads how the conflicts with `main` were resolved.
 
 **It returns to the architect** when no rule keeps the order and the number that never falls together, when a width changes at a default limit, or when an image changes.
+
+### The fourth recheck's finding
+
+**Answered 2026-12-28 by the architect,** on the [fourth recheck](../reviews/carousel-1/feature-proof-recheck-4-claude.md) of `f7e7c6bc5`. **recheck-8 is accepted, and this unit repairs it, in words alone.** The sentence that I gave the implementer was too narrow. The behavior stays.
+
+- **The gap is wider than the review read.** With too few items for the carousel's width, all items share it equally and are wider than the limit, also at the default one: in `multi-browse` at 1300px, three items are 417px wide and six are 205px, with a limit of 200 ([output](checks/over-limit.txt), [probe](probes/over-limit.mjs)). So a page that never sets `largemaxwidth` finds the documentation wrong too.
+- **Why here and not in an issue:** the page and the attribute's description are published for the first time by this pull request, and would be wrong from the start. An issue would need a pull request, a review and a run of `verify` of its own for two sentences. Here they take one commit, a recheck of those sentences and one run.
+
+**The implementer owes:**
+
+1. **The sentence on the limit,** in `carousel.mdx` and in the JSDoc of `largemaxwidth` in `carousel.ts`. Each says that the items can be wider than the limit, and names both cases: too few items for the carousel's width, where all are equally wide, and a small limit, where the large items stay wider than the items beside them. Neither says or implies that these large items exceed a small limit only where they must. For example: _"The items always fill the carousel, so they can be wider than that. With too few items for its width, all of them are equally wide. With a small limit, the large items stay wider than the items beside them."_
+2. **The [report](implementation-report.md),** in a line, and the checks of a unit's end for the two files. No test, mutation or image is owed, because no behavior changes.
+
+**The recheck** reads the two texts against `RD-222` property 4 and confirms that the diff since `f7e7c6bc5` has nothing else outside `.plan/`. It runs no engine. `verify` passes on the new head before the merge.
 
 ### The lists that take the elements
 
