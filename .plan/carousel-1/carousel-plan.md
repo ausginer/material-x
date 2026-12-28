@@ -24,7 +24,9 @@
 
 **Revised an eleventh time 2026-12-28 by the architect,** on the four findings of the [feature proof](../reviews/carousel-1/feature-proof-claude.md), read at `a9e32a744` and relayed by the coordinator. What changed here is row C20, the sentences on C4's witness and on the visual rows, and one sentence of the documentation. Rows C32 to C35 are new, and so are [the answers and what the implementer owes](#the-feature-proofs-findings). No decision changes.
 
-**What comes next:** one implementer does [what the feature proof's answers ask for](#the-feature-proofs-findings). It waits for nothing, and no question of the owner's is open for it.
+**Revised a twelfth time 2026-12-28 by the architect,** on recheck-2 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude.md), read at `cde55960d`, and on the coordinator's task to number the rows that have no number. Rows C36 to C39 are new, and so is [the ruling on a second key](#a-second-key-soon-after-the-first). `RD-222` doesn't change. [`repo:RD-267`](../decisions/RD-267.md) is new, on the one case that the repair of recheck-1 leaves, read at `8eba8d30e`.
+
+**What comes next:** the implementer does [what that ruling asks for](#what-the-implementer-owes-after-the-recheck). It waits for nothing, and no question of the owner's is open for it.
 
 ## Inputs
 
@@ -260,8 +262,12 @@ The names are examples of what to look for. `mx-list` and `mx-tabs` are the clos
 | C33 | `scrollBy()` by three items from the first one comes to rest one item on in `hero`, `center-aligned-hero` and `full-screen`, and three items on in `multi-browse` | the items have no `scroll-snap-stop` |
 | C34 | At the carousel's end, a wheel along its axis doesn't move the scroller around it, in `multi-browse` and in `full-screen`, by an engine condition not in Firefox. In every engine, the computed `overscroll-behavior` of each one's axis is `contain` | either `overscroll-behavior` is removed, each a mutation of its own |
 | C35 | Under reduced motion, `End` from the first item has the carousel at its last stop in the next frame | the scroll to a focused item is smooth under reduced motion |
+| C36 | Under a CSS `zoom` of 0.75, 1.5 and 2, a rearrangement starts each item where it does without the `zoom` | the numbers that move an item are registered as lengths (`repo:RD-265`) |
+| C37 | At the same three zooms, a second rearrangement, 60ms into the first, moves the items on as it does without the `zoom` | as C36 |
+| C38 | A key moves the focus on, and a second key moves it back before the page has seen the carousel scroll. The carousel comes to rest at the stop of the focused item, in both directions, by an arrow key and by `Home` | the scroll to a focused item is smooth also when the page reads the carousel at that item's stop |
+| C39 | In forced colors, the label of a disabled item is painted in `GrayText`, in a button item and in a link item, disabled before and after it is drawn. The row reads the pixels, and the page gives the label no color (`repo:RD-267`) | the forced color is on the item's edge alone, on a button item's text alone, or on a link item's text alone, each a mutation of its own |
 
-**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only: C15's by the keyframes, which Chromium doesn't show, and C4's, whose own row Chromium passes. C30's run in WebKit, that file only: Chromium finds its position again by snapping, and Firefox loses it in the arranged layouts alone. C31's by the keyframes also runs in WebKit, that file only, which alone shows it. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21, C33 to C35), the animation (C2, C11, C15, C18, C24, C31), the pointer (C32), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
+**Engines** (`repo:RD-248`). The implementer runs the rows and the witnesses in Chromium, and the pull request's `verify` does too. Two witnesses run in Firefox instead, that file only: C15's by the keyframes, which Chromium doesn't show, and C4's, whose own row Chromium passes. C30's run in WebKit, that file only: Chromium finds its position again by snapping, and Firefox loses it in the arranged layouts alone. C31's by the keyframes also runs in WebKit, that file only, which alone shows it. C36's, C37's and C38's run in Firefox, that file only, which alone shows them. **The unit asks for a feature proof,** which runs the affected files in the three engines and repeats there the mutations of what engines do differently: scrolling and snapping (C1, C5, C6, C12, C21, C33 to C35, C38), the animation (C2, C11, C15, C18, C24, C31, C36, C37), the pointer (C32), forced colors (C39), `Tab` and focus (C6, C7, C25) and the accessibility tree (C9). C20 reads Chromium's own count, so it has an engine condition.
 
 C4's own row fails with its mutation in Firefox alone, so its witness runs there. In Chromium and WebKit the same mutation fails one row of C21 and two of C22, all of `uncontained`. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The carousel's grows by `AttributeClaimer`, which P3 doesn't have. The [suites and lists](#the-lists-that-take-the-elements) that name every element take the four. The visual rows are each of the five layouts at the start, which is a stop, and between two stops; `multi-browse` from right to left between two stops; and a focused and a disabled item at the start, also in forced colors. That is 13 images. **Each image shows its carousel at the position that its row sets,** drawn by the running animation: every row of the file takes its screenshot with Playwright's animations allowed ([why](#the-feature-proofs-findings)). The pull request opens with `record-baselines`.
 
@@ -297,6 +303,38 @@ C4's own row fails with its mutation in Firefox alone, so its witness runs there
 **The recheck** reads the change in the three engines, with the mutations of C32 to C35, and inspects all 13 images, because each is recorded anew. It holds each against the position that its row sets, and no two of them are the same file.
 
 **It returns to the architect** when an image still doesn't show its row's position with animations allowed, or when the repair can't keep C20's limit.
+
+### A second key soon after the first
+
+**Ruled 2026-12-28 by the architect,** on recheck-2 of the [recheck](../reviews/carousel-1/feature-proof-recheck-claude.md). **The finding is accepted, and this unit repairs it,** because one condition does it. `RD-222` properties 7 and 9 already ask for it, so no decision changes, and Firefox gets no named limit.
+
+- **The property:** when the page reads the carousel at the stop of the item to bring into view, the scroll to that stop is made at once, and not smoothly. At rest it moves nothing. While an earlier scroll runs that the page hasn't seen yet, it ends that scroll at the stop. Every other scroll to a focused item stays as it is.
+- **The reading** ([output](checks/second-key.txt)): in Firefox, 10 of 40 runs stop between two stops as the source is, and none of 40 with the condition ([probe](probes/second-key.browser.test.ts.txt)). With twelve carousels at once it is 60 of 240, and none of 240 with the condition made in the source ([probe](probes/second-key-row.browser.test.ts.txt)). There Chromium and WebKit have none of 240 each. The rows of `tests/carousel/` pass with it in the three engines, without the visual ones.
+- **What a visitor sees of it:** the items go back at once by the way that the first scroll has made, instead of smoothly. In the runs that stopped off the stop, that way was 1 to 72px, and the longer ones came on a busy page.
+
+**Rejected:**
+
+- **A named limit in Firefox.** The focused item stays cut until the next scroll, and the repair is shorter than the sentence that would explain it. A text for Mozilla isn't needed for this unit either. The fault stays in any other scroller, and the review's reading has it.
+- **A scroll to the read position at once before every smooth one.** It repairs the case too, but it would also stop a scroll that the page follows, and start the next one from rest.
+- **One pixel aside and then a smooth scroll.** It works, and is a trick that needs its explanation.
+- **The scroll one frame later.** It had no failure in 40 runs, but it depends on the page having seen the scroll by then, which nothing promises on a busy page.
+- **A listener for `scrollend` that scrolls again.** It would repair the place after the visitor has seen it, with more code.
+
+**The row on the focus indicator beside the first and the last item (C10)** focuses the second item and presses the key at once. **It waits until the carousel is at rest at the second item's stop, and presses the key then.** It reads the indicator, and C38 reads the second key, so C10 owes this also with the repair. No other row of `tests/carousel/` presses a key while a scroll to an item may be starting and then reads a position.
+
+**C38's form.** One pair of keys shows the fault in about a quarter of the runs, so the row has twelve carousels at once, with the second key 8 to 41ms after the first. With the source as it was, 18 of 20 such runs have at least one carousel off its stop. **The row can't fail by the time alone:** a second key that comes late finds a scroll that the page has seen, which every engine turns back. So it waits for the places at rest, by a poll, and names no engine. Its mutation can pass by chance, in about one run of ten: run it up to three times, and record how many runs it took. Another form is welcome if it shows the mutation at least as often.
+
+#### What the implementer owes after the recheck
+
+1. **The repair,** in `useItemFocus.ts`, with a comment that says why. Nothing else in the source changes for it.
+2. **Row C38,** and its mutation in [`witnesses.mjs`](probes/witnesses.mjs) with its output, in Firefox.
+3. **The wait in C10's two rows,** as above.
+4. **The numbers.** C36 and C37 are the six rows under a `zoom`, and C39 is the four rows on the label in forced colors, which are on the branch since `91b9289eb`. The rows' titles name them, as the others do. In `witnesses.mjs` the mutation `RD-265` becomes `C36`, which serves C37 too, and `GrayText-a` to `GrayText-c` become `C39a` to `C39c`. An output that is already committed keeps the old names, with one line that says which is which.
+5. **The [report](implementation-report.md):** the repair, the reason why the row on the indicator failed once, the sentences that say that rows have no number, and `repo:RD-267` at the case that stays in forced colors. That case owes no code and no row.
+
+He runs `tests/carousel/` in Chromium. **The recheck** reads C38 with its mutation, C10's two rows and `tests/carousel/` in the three engines.
+
+**It returns to the architect** when C38 fails in an engine with the repair.
 
 ### The lists that take the elements
 
@@ -407,7 +445,7 @@ Whichever of these merges second merges `main` and adds its lines.
 A documentation unit of its own brings these to `main` after this unit's merge:
 
 - **`architecture.md` §Components:** `mx-carousel` and `mx-carousel-item` in the list of host boxes, `mx-carousel-button-item` and `mx-carousel-link-item` in the list of native containers and among those whose host is a box because it is a `listitem`, and _"carousels"_ in what the package contains.
-- **`accessibility.md`,** a section _Carousel_. _Fulfilled:_ the `list` and the `listitem`s with their names, also when a label has faded; one tab stop with the arrow keys, `Home` and `End`; the focused item is brought into view at the large width; the keyboard scrolls a carousel in which nothing takes focus; reduced motion and forced colors. _Missing, `[Docs]`:_ the page names the carousel, gives buttons for a visitor who can't scroll it, and moves the focus before it removes the focused item. In Firefox the carousel is a tab stop before its items.
+- **`accessibility.md`,** a section _Carousel_. _Fulfilled:_ the `list` and the `listitem`s with their names, also when a label has faded; one tab stop with the arrow keys, `Home` and `End`; the focused item is brought into view at the large width; the keyboard scrolls a carousel in which nothing takes focus; reduced motion and forced colors. _Missing, `[Docs]`:_ the page names the carousel, gives buttons for a visitor who can't scroll it, and moves the focus before it removes the focused item. In Firefox the carousel is a tab stop before its items. A page that colors a link item's label does it inside `@media (forced-colors: none)`, because Chromium otherwise draws the label of a disabled one as plain text (`repo:RD-267`). The same holds for `mx-link-button`, in its own section. _(The last two sentences were added 2026-12-28.)_
 - **The skill `test-component`, §Determinism:** a visual row whose drawing follows a scroll timeline takes its screenshot with `screenshotOptions: { animations: 'allow' }`, because Playwright cancels such an animation by default and the image then shows the element without it. _(Added 2026-12-28, by the [feature proof](#the-feature-proofs-findings).)_
 
 **What the plan said before 2026-12-26.** The unit started _"after #1009, unit 8 of #900, #682, #883 and #1034 have merged"_, and the implementer made the two merges. The feature proof was one sentence, without the engines. Rows C24 to C28, the lists, the site's page and this section didn't exist, C7 didn't have a page's `0` over the component's, and C20 didn't say how to show a second choice of the tab stop.
