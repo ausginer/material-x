@@ -69,3 +69,10 @@ All at `2f1dc80bd`.
 
 - The words of the two texts: the implementer writes them, and the review reads them against property 3.
 - Whether any other site, such as Storybook, names the two as components: Storybook's sidebar has no section for either (`RD-258` property 3).
+
+## Ruling on the feature proof
+
+_Added 2026-12-28 by the architect,_ on the coordinator's task, on #1235's [feature proof](../reviews/site-replaced-components-1/feature-proof-claude.md) at `4515be749`, which proved the unit.
+
+- **`reviewer-1` (C) is answered by a correction of the records.** No row, witness or code changes. [`RD-272`](../decisions/RD-272.md) now names two sentences of [`RD-172`](../decisions/RD-172.md) that it makes untrue: the sentence of _Differences from the boards_ that counts 36 components, which it supersedes, and property 15's list of what Pagefind indexes, to which it adds the text of its property 3. `RD-172` marks both where they stand.
+- **Outside the unit:** the reviewer's note that `connected-button-group.mdx` gives Material's segmented buttons as its reference is #1237, which covers three other pages of Storybook with the same reference. It contradicts neither `RD-272` nor a written rule, because `RD-272` decides the site and not Storybook.
