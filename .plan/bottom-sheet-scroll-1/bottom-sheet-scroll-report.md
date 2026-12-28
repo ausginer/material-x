@@ -58,19 +58,26 @@ The repair, its two witness rows and the pull request wait for the answer.
 
 Safari itself, a page inside an `<iframe>`, a touch keyboard, and whether typing brings the caret into view after A.
 
-## State of the repair
+## The repair
 
-**Unfinished.** The work paused on 2026-12-28, on the coordinator's message. The [ruling](bottom-sheet-scroll-ruling.md) and [`repo:RD-273`](../decisions/RD-273.md) answered the question above.
+The [ruling](bottom-sheet-scroll-ruling.md) and [`repo:RD-273`](../decisions/RD-273.md) answered the question above with A, and widened it to the modal `mx-side-sheet`. The contract is #1230, revision 2.
 
-**Done:**
+- **The source:** `focusDialog`, in [`focusDialog.ts`](../../packages/material-x/src/core/utils/focusDialog.ts), has a third parameter, `slidesIn`. With it, the slotted element gets the focus with `preventScroll`, and is then scrolled into view by the least amount. `mx-bottom-sheet` sets it for each opening that moves the focus, and `mx-side-sheet` for its modal one. `mx-dialog` and the standard side sheet keep the browser's own scroll.
+- **The documentation:** `bottom-sheet.mdx` says how a page focuses a field itself.
 
-- The source: `focusDialog` has a third parameter, `slidesIn`, which `mx-bottom-sheet` sets, and `mx-side-sheet` for its modal opening.
-- The six rows of #1230, revision 2. Each fails under its mutation: the three of the page's position in WebKit, the two of the button in Chromium and Firefox, and the one of `mx-dialog` in the three engines ([readings](checks/repair.txt)). In WebKit the rows of the button pass without `scrollIntoView()`.
-- The text in `bottom-sheet.mdx`.
-- Format, lint and the root typecheck. The three behavior files pass in the three engines, and the wider set of 29 files in Chromium and WebKit.
+### Rows and mutations
 
-**Next:**
+The rows of the page's position leave the opening's motion running. The fixtures' `open()` ends the motion at once, so WebKit finds the field in the window, and a row that used it would pass with the defect.
 
-1. The wider set in Firefox, which was stopped before its end.
-2. The scan for legacy patterns and the size rows. Neither has run.
-3. The pull request with `Closes #1230`, and then `RD-273`'s status sentence, which names it.
+| Rows | Mutation | Fails in |
+| --- | --- | --- |
+| A field with a selection: both variants of `mx-bottom-sheet`, and the modal `mx-side-sheet` | The browser's own `focus()` in both sheets | WebKit: 3 |
+| A button far below: `mx-bottom-sheet`, and the modal `mx-side-sheet` | `preventScroll` and no `scrollIntoView()` | Chromium and Firefox: 2 each |
+| A long text in `mx-dialog` | `mx-dialog` focuses as the sheets do | The three engines: 1 each |
+| `RD-271`'s row of an action below the window's edge | The standard side sheet focuses as the modal one does | Firefox: 1 |
+
+In WebKit, `preventScroll` alone still scrolls the sheet's content, so the rows of the button can't show their mutation there. The failures are in the [readings](checks/repair.txt).
+
+### Suites
+
+The three behavior files, and a set of 29 files with the three elements' directories, `tests/search` and the shared suites that list the elements, pass in Chromium, WebKit and Firefox. The size rows pass. The scan for legacy patterns names two lines of `dialog.browser.test.ts` that this unit doesn't change. Links were checked by hand.

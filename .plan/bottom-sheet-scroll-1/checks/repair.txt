@@ -9,7 +9,7 @@ firefox: passed 273 failed 0 skipped 13
 # The wider set of 29 files: the three elements' directories, tests/search and the shared suites that list them
 chromium: passed 2194 failed 0 skipped 4 files 29
 webkit: passed 1936 failed 0 skipped 262 files 29
-firefox: stopped before its end, no reading
+firefox: passed 1966 failed 0 skipped 232 files 29
 
 # The mutations, on the three behavior files
 # Mutation 1: the browser's own focus() in both sheets
