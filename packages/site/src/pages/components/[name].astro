@@ -1,10 +1,11 @@
 ---
 /**
- * `/components/<name>/`: the page of each available component whose page
- * the spec copy holds (`repo:RD-172` properties 6 to 11). Pagefind indexes
- * the summary, the header card, the section headings, the variants' labels
- * and the accessibility notes, and not the controls, the code, the instances
- * or the token tables, which the spec pages already index.
+ * `/components/<name>/`: the page of each available component (`repo:RD-172`
+ * properties 6 to 11). Pagefind indexes the summary, the text on a component
+ * that Material 3 replaced (`repo:RD-272` property 3), the header card, the
+ * section headings, the variants' labels and the accessibility notes, and not
+ * the controls, the code, the instances or the token tables, which the spec
+ * pages already index.
  */
 import type { GetStaticPaths } from 'astro';
 import { highlightPlayground } from '../../code/highlight.ts';
@@ -82,6 +83,7 @@ const valueOf = (attribute: string) =>
   </ul>
   <div class="component-body" data-pagefind-body>
     <p class="component-summary">{entry.summary}</p>
+    {entry.replaces && <p class="component-replaces">{entry.replaces}</p>}
     <mx-snackbar class="copy-status" data-pagefind-ignore></mx-snackbar>
     <mx-card class="component-header">
       <div class="table-scroll">

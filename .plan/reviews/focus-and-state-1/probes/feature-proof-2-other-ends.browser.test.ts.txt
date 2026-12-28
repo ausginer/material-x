@@ -1,0 +1,32 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/tooltip/rich-tooltip.ts';
+import '../src/button/button.ts'; import '../src/dialog/dialog.ts'; import '../src/button/split-button.ts'; import '../src/button/icon-button.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const REST = '<input id="f"><dialog id="d"><button id="in">in</button></dialog><div id="p" popover><button id="pin">pin</button></div><button id="after">after</button><p id="o" style="margin-top:300px">outside</p>';
+const TIP = '<mx-rich-tooltip id="t"><button id="b" type="button">b</button><span slot="supporting-text">T</span><button type="button" id="a" slot="action">Go</button></mx-rich-tooltip>';
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item id="c">Two</mx-menu-item>';
+const KINDS: Record<string, string> = { tooltip: TIP, menu: '<button id="b">b</button><mx-menu id="t">' + ITEMS + '</mx-menu>', 'menu passed on': '<button id="b">b</button><x-w id="w">' + ITEMS + '</x-w>' };
+let m: any;
+const mount = async (kind: string) => { document.body.innerHTML = KINDS[kind] + REST; m = $('#t'); if (kind === 'menu passed on') { const r = $('#w').attachShadow({ mode: 'open' }); r.innerHTML = '<mx-menu><slot></slot></mx-menu>'; m = r.firstElementChild; } await nextFrame(); await nextFrame(); };
+const open = async (kind: string) => { $('#b').focus(); if (kind === 'tooltip') m.show(); else m.showPopover(); await wait(400); $('#a').focus(); };
+const isOpen = (kind: string) => (kind === 'tooltip' ? m.open : m.matches(':popover-open'));
+/** What the closed part still lets happen: focus() on its content, and Tab from the opener. */
+const rest = async (kind: string) => { await wait(500); const at = act(), up = isOpen(kind); const box = Math.round($('#a')?.getBoundingClientRect().width ?? -1); const before = document.activeElement; let moved: any = null; if ($('#a') && !up) { $('#a').focus(); moved = document.activeElement !== before ? act() : false; } return { open: up, act: at, box, focusMoves: moved }; };
+const CHANGE: Record<string, (a: any) => void> = { nothing: () => {}, 'disabled': (a) => { a.disabled = true; }, 'hidden': (a) => { a.hidden = true; }, 'removed': (a) => a.remove(), 'replaced': (a) => a.replaceWith(a.cloneNode(true)) };
+
+const has = (n: any, name: string): any => { if (n.name === name && !['StaticText', 'InlineTextBox'].includes(n.role)) return n.role; for (const c of n.children) { const r = has(c, name); if (r) return r; } return null; };
+const ax = async (kind: string) => { if (server.browser === 'chromium') { const t = await commands.readAccessibilityTree('html', true); return kind === 'tooltip' ? has(t, 'Go') : [has(t, 'One'), has(t, 'Two')]; } if (server.browser === 'webkit' && kind === 'menu passed on') return await commands.readWebKitAccessibility('#w', 'mx-menu'); return 'not read'; };
+
+it('M', async () => { for (const kind of Object.keys(KINDS)) for (const [how, act2] of Object.entries({
+  'dialog closedby=any, a press outside': async () => { await userEvent.click($('#o'), { force: true, timeout: 2000 } as any).catch(() => {}); },
+  'dialog of show(), the person moves to a field, then close()': async () => { $('#f').focus(); await wait(50); $('#d').close(); },
+  'a popover, the person moves to a field, then hidePopover()': async () => { $('#f').focus(); await wait(50); $('#p').hidePopover(); },
+  'an mx-menu of the page, a press outside': async () => { await userEvent.click($('#o')); },
+  'an mx-menu of the page, Escape': async () => { await userEvent.keyboard('{Escape}'); },
+})) { await mount(kind); $('#o').insertAdjacentHTML('afterend', '<mx-menu id="m2"><mx-menu-item id="x">X</mx-menu-item></mx-menu>'); $('#d').setAttribute('closedby', how.includes('any') ? 'any' : 'closerequest'); $('#a').addEventListener('click', () => { if (how.startsWith('dialog closedby')) $('#d').showModal(); else if (how.startsWith('dialog')) $('#d').show(); else if (how.startsWith('a pop')) { $('#p').showPopover(); $('#pin').focus(); } else $('#m2').showPopover(); });
+  await open(kind); await userEvent.keyboard('{Enter}'); await wait(500); const mid = act(); await act2(); await wait(700); const at = act(); const seen = await ax(kind); out('M ' + kind + ', ' + how, { mid, dialog: $('#d').open, at, ax: seen, ...(await rest(kind)) }); } }, 200000);

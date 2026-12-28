@@ -53,24 +53,26 @@ export type SpecPage = Readonly<{
   sentence: string;
 }>;
 
-/** A component that the copy's _Components_ page lists. */
+/**
+ * A component of the site: one that the copy's _Components_ page lists and
+ * whose page the copy holds (`repo:RD-272` property 1).
+ */
 export type CopyComponent = Readonly<{
   title: string;
-  /**
-   * Its address, such as `components/navigation-rail`. A component whose
-   * page the copy doesn't hold has the address that its page would have,
-   * from Material's address of the page.
-   */
+  /** Its address, such as `components/navigation-rail`. */
   address: string;
   /** The page's sentence of the component, as plain text, or `null`. */
   sentence: string | null;
-  /** Whether the copy holds its page. */
-  held: boolean;
-  /**
-   * For a component whose page the copy leaves out, the address of the
-   * component that the copy names instead, or `null`.
-   */
-  instead: string | null;
+}>;
+
+/**
+ * A component that the copy's _Components_ page lists, whose page the copy
+ * leaves out, and for which the copy names another component.
+ */
+export type ReplacedComponent = Readonly<{
+  title: string;
+  /** The address of the component that the copy names instead. */
+  instead: string;
 }>;
 
 export type SpecCopy = Readonly<{
@@ -80,11 +82,10 @@ export type SpecCopy = Readonly<{
   notice: string;
   /** Each page that the copy holds, in the order of its index. */
   pages: readonly SpecPage[];
-  /**
-   * Each component of the copy's _Components_ page, in its order, including a
-   * component whose page the copy doesn't hold.
-   */
+  /** The components of the site, in the order of the _Components_ page. */
   components: readonly CopyComponent[];
+  /** The components that the copy leaves out for another one, in that order. */
+  replaced: readonly ReplacedComponent[];
 }>;
 
 type ManifestPage = Readonly<{
@@ -124,9 +125,16 @@ const TOKEN_TABLE = /^\| Token \| Value \|$/gmu;
 const COMPONENT_LINK =
   /^\*\*\[(?<title>[^\]]*)\]\((?:(?<held>components\/[^)#]+)\.md|https:\/\/m3\.material\.io\/(?<official>components\/[^)/#]+))[^)]*\)\*\*$/u;
 
-/** Each component of the copy's _Components_ page. */
-export function readComponents(text: string): CopyComponent[] {
-  const components: CopyComponent[] = [];
+/**
+ * An entry of the copy's _Components_ page. One whose page the copy doesn't
+ * hold has the address that its page would have, from Material's address of
+ * the page.
+ */
+type ListedComponent = CopyComponent & Readonly<{ held: boolean }>;
+
+/** Each entry of the copy's _Components_ page. */
+function readListedComponents(text: string): ListedComponent[] {
+  const components: ListedComponent[] = [];
   const lines = text.split('\n');
 
   for (const [index, line] of lines.entries()) {
@@ -141,7 +149,6 @@ export function readComponents(text: string): CopyComponent[] {
         sentence:
           next && !COMPONENT_LINK.test(next) ? readParagraph(next) : null,
         held: link['held'] !== undefined,
-        instead: null,
       });
     }
   }
@@ -167,7 +174,7 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
   const componentsIndex = held.findIndex(
     ({ address }) => address === 'components',
   );
-  const components = readComponents(texts[componentsIndex] ?? '');
+  const components = readListedComponents(texts[componentsIndex] ?? '');
   const replacements = new Map(
     pages.flatMap(({ address, leftOut }) =>
       typeof leftOut === 'object' && leftOut.replacement
@@ -193,10 +200,12 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
       sentence:
         readOpening(texts[index]!) ?? listed.get(address)?.sentence ?? title,
     })),
-    components: components.map((component) => ({
-      ...component,
-      instead: replacements.get(component.address) ?? null,
-    })),
+    components: components.filter((component) => component.held),
+    replaced: components.flatMap(({ title, address, held: isHeld }) => {
+      const instead = replacements.get(address);
+
+      return !isHeld && instead ? [{ title, instead }] : [];
+    }),
   };
 }
 

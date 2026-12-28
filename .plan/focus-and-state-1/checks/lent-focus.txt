@@ -1,0 +1,578 @@
+Which keys reach the element that has the focus only for a click: readings by the architect,
+2026-12-28, for #1170, #1203, repo:RD-155 and repo:RD-263
+
+In Playwright's Chromium (C), Firefox (F) and WebKit (W) on Linux, one engine at a time.
+  head   c52e4d715
+  main   head without useActionClickFocus and without the move of focus in useItemClickFocus, as on main
+  final  head with probes/lent-focus.patch.txt: the tooltip drops the key events that go to its anchor
+         while the anchor has the focus for a click, and the menu gives the focus back when the click()
+         that it makes for a key returns
+  close  the tooltip's part of final, with probes/lent-focus-close.patch.txt: the time also begins when
+         a close gives the anchor the focus (#1203)
+
+The probe is probes/lent-focus.browser.test.ts.txt, run as tests/zz-arch.browser.test.ts with the
+configuration .plan/reviews/focus-and-state-1/probes/recheck-config.ts.txt, whose command sends keys at
+the times of a keyboard. "held" is a press, 15 repeats 33 ms apart after 500 ms, and a release. "busy"
+is the time in ms that the click listener takes. "seen" counts the key events and clicks at the anchor.
+
+# 1. Enter held on an action, a listener of 50 ms, by anchor (K1)
+K1 Enter held, busy 50, action div, anchor submit
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:9,anchor:7,submits:7,closes:0,seen:22,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor submit
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head CFW: {actions:9,anchor:7,submits:7,closes:0,seen:22,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor plain
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:9,anchor:7,submits:0,closes:0,seen:22,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor plain
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head CFW: {actions:9,anchor:7,submits:0,closes:0,seen:22,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor mx-button submit
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:9,anchor:7,submits:7,closes:0,seen:22,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor mx-button submit
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head CW: {actions:8,anchor:8,submits:8,closes:0,seen:24,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head F: {actions:9,anchor:7,submits:7,closes:0,seen:22,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor input
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CF: {actions:9,anchor:0,submits:0,closes:0,seen:15,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head W: {actions:9,anchor:0,submits:0,closes:0,seen:14,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor input
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head CF: {actions:9,anchor:0,submits:0,closes:0,seen:15,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head W: {actions:11,anchor:0,submits:0,closes:0,seen:10,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor link
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head C: {actions:9,anchor:0,submits:0,closes:0,seen:15,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head F: {actions:9,anchor:7,submits:0,closes:0,hash:#gone,seen:22,open:true,act:div#a}
+  head W: {actions:9,anchor:7,submits:0,closes:0,hash:#gone,seen:15,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor link
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head C: {actions:9,anchor:0,submits:0,closes:0,seen:15,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head F: {actions:9,anchor:7,submits:0,closes:0,hash:#gone,seen:22,open:true,act:button#a}
+  head W: {actions:9,anchor:7,submits:0,closes:0,hash:#gone,seen:15,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor select
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+  head C: {actions:8,anchor:2,submits:0,closes:0,value:1,seen:15,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+  head FW: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:15,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor select
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:button#a}
+  head C: {actions:8,anchor:1,submits:0,closes:0,value:1,seen:15,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:button#a}
+  head F: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:15,open:true,act:button#a}
+  head W: {actions:9,anchor:0,submits:0,closes:0,value:1,seen:14,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor mx-select
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:2,anchor:0,submits:0,closes:1,seen:15,open:false,act:mx-select#b}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor mx-select
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head CFW: {actions:2,anchor:0,submits:0,closes:1,seen:15,open:false,act:mx-select#b}
+  final CF: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  final W: {actions:8,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor summary
+  main CFW, head CFW, final CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor summary
+  main CFW, head CFW, final CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor checkbox
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+  head CW: {actions:9,anchor:0,submits:0,closes:0,value:on,seen:15,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+  head F: {actions:9,anchor:0,submits:7,closes:0,value:on,seen:15,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor checkbox
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:button#a}
+  head CW: {actions:9,anchor:0,submits:0,closes:0,value:on,seen:15,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:button#a}
+  head F: {actions:9,anchor:0,submits:7,closes:0,value:on,seen:15,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor own div with a keydown listener
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:9,anchor:7,submits:0,closes:0,seen:22,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor own div with a keydown listener
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head CF: {actions:9,anchor:7,submits:0,closes:0,seen:22,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head W: {actions:9,anchor:7,submits:0,closes:0,seen:21,open:true,act:button#a}
+K1 Enter held, busy 50, action div, anchor mx-text-field
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CF: {actions:9,anchor:0,submits:0,closes:0,seen:15,open:true,act:div#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head W: {actions:8,anchor:0,submits:0,closes:0,seen:16,open:true,act:div#a}
+K1 Enter held, busy 50, action button, anchor mx-text-field
+  main CFW: {actions:16,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head C: {actions:8,anchor:0,submits:0,closes:0,seen:17,open:true,act:button#a}
+  final CFW: {actions:9,anchor:0,submits:0,closes:0,seen:0,open:true,act:button#a}
+  head FW: {actions:9,anchor:0,submits:0,closes:0,seen:15,open:true,act:button#a}
+
+# 2. One key whose keydown a capture listener on the document stops, or whose listener is passive (K2)
+K2 Enter stopped, anchor submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:1,submits:1,closes:0,seen:2,open:true,act:div#a}
+K2 Enter passive, anchor submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:1,submits:1,closes:0,seen:2,open:true,act:div#a}
+K2 Enter stopped, anchor plain
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:1,submits:0,closes:0,seen:2,open:true,act:div#a}
+K2 Enter passive, anchor plain
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:1,submits:0,closes:0,seen:2,open:true,act:div#a}
+K2 Enter stopped, anchor mx-button submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:1,submits:1,closes:0,seen:2,open:true,act:div#a}
+K2 Enter passive, anchor mx-button submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:1,submits:1,closes:0,seen:2,open:true,act:div#a}
+K2 Enter stopped, anchor input
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter passive, anchor input
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter stopped, anchor link
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+  head F: {actions:1,anchor:1,submits:0,closes:0,hash:#gone,seen:2,open:true,act:div#a}
+K2 Enter passive, anchor link
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+  head F: {actions:1,anchor:1,submits:0,closes:0,hash:#gone,seen:2,open:true,act:div#a}
+K2 Enter stopped, anchor select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:1,open:true,act:div#a}
+K2 Enter passive, anchor select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:1,open:true,act:div#a}
+K2 Enter stopped, anchor mx-select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter passive, anchor mx-select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter stopped, anchor summary
+  main CFW, head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter passive, anchor summary
+  main CFW, head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Enter stopped, anchor checkbox
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+  head CW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:1,open:true,act:div#a}
+  head F: {actions:1,anchor:0,submits:1,closes:0,value:on,seen:1,open:true,act:div#a}
+K2 Enter passive, anchor checkbox
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+  head CW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:1,open:true,act:div#a}
+  head F: {actions:1,anchor:0,submits:1,closes:0,value:on,seen:1,open:true,act:div#a}
+K2 Enter stopped, anchor own div with a keydown listener
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter passive, anchor own div with a keydown listener
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter stopped, anchor mx-text-field
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Enter passive, anchor mx-text-field
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space passive, anchor submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor plain
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space passive, anchor plain
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor mx-button submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space passive, anchor mx-button submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor input
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value: ,seen:1,open:true,act:div#a}
+K2 Space passive, anchor input
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value: ,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor link
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space passive, anchor link
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:1,open:true,act:div#a}
+K2 Space passive, anchor select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value:1,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor mx-select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space passive, anchor mx-select
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor summary
+  main CFW, head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space passive, anchor summary
+  main CFW, head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K2 Space stopped, anchor checkbox
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:1,open:true,act:div#a}
+K2 Space passive, anchor checkbox
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value:on,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor own div with a keydown listener
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space passive, anchor own div with a keydown listener
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K2 Space stopped, anchor mx-text-field
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value: ,seen:1,open:true,act:div#a}
+K2 Space passive, anchor mx-text-field
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,value: ,seen:1,open:true,act:div#a}
+
+# 3. The click closes the tooltip, then a character (K3), and a held key (K4)
+K3 Enter clicks and closes, then xy, busy 0 , anchor input
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:input#b}
+  head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 200 , anchor input
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:input#b}
+  head CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:input#b}
+  final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 0 , anchor mx-text-field
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:mx-text-field#b}
+  head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:mx-text-field#b}
+K3 Enter clicks and closes, then xy, busy 200 , anchor mx-text-field
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:mx-text-field#b}
+  head CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:mx-text-field#b}
+  final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:mx-text-field#b}
+K3 Enter clicks and closes, then xy, busy 0 persistent, anchor input
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:input#b}
+  head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 200 persistent, anchor input
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:input#b}
+  head CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:input#b}
+  final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:input#b}
+K3 Enter clicks and closes, then xy, busy 0 persistent, anchor mx-text-field
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:mx-text-field#b}
+  head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:mx-text-field#b}
+K3 Enter clicks and closes, then xy, busy 200 persistent, anchor mx-text-field
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:8,open:false,act:mx-text-field#b}
+  head CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:7,open:false,act:mx-text-field#b}
+  final CFW: {actions:1,anchor:0,submits:0,closes:1,value:xy,seen:6,open:false,act:mx-text-field#b}
+K4 Enter held, the click closes, busy 0, action div , anchor submit
+  main CFW: {actions:1,anchor:16,submits:16,closes:1,seen:48,open:false,act:button#b}
+  head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 50, action div , anchor submit
+  main CFW: {actions:1,anchor:16,submits:16,closes:1,seen:48,open:false,act:button#b}
+  head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 0, action button , anchor submit
+  main CFW, head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 50, action button , anchor submit
+  main CFW, head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:1,seen:46,open:false,act:button#b}
+K4 Enter held, the click closes, busy 0, action div persistent, anchor submit
+  main CFW: {actions:1,anchor:16,submits:16,closes:8,seen:48,open:false,act:button#b}
+  head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K4 Enter held, the click closes, busy 50, action div persistent, anchor submit
+  main CFW: {actions:1,anchor:16,submits:16,closes:8,seen:48,open:false,act:button#b}
+  head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K4 Enter held, the click closes, busy 0, action button persistent, anchor submit
+  main CFW, head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+K4 Enter held, the click closes, busy 50, action button persistent, anchor submit
+  main CFW, head CFW, final CFW: {actions:1,anchor:15,submits:15,closes:8,seen:46,open:true,act:button#b}
+
+# 4. A keydown listener that calls close(), #1203 (K5)
+K5 Enter closes, anchor submit
+  main CFW, head CFW, final CFW: {actions:0,anchor:1,submits:1,closes:1,seen:3,open:false,act:button#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:1,open:false,act:button#b}
+K5 Enter closes then Enter again, anchor submit
+  main CFW, head CFW, final CFW: {actions:0,anchor:2,submits:2,closes:1,seen:7,open:false,act:button#b}
+  close CFW: {actions:0,anchor:1,submits:1,closes:1,seen:5,open:false,act:button#b}
+K5 Enter closes then x, anchor submit
+  main CFW, head CFW, final CFW: {actions:0,anchor:1,submits:1,closes:1,seen:6,open:false,act:button#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:4,open:false,act:button#b}
+K5 Space closes, anchor input
+  main CFW, head CFW, final CFW: {actions:0,anchor:0,submits:0,closes:1,value: ,seen:2,open:false,act:input#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:1,open:false,act:input#b}
+K5 Space closes then Enter again, anchor input
+  main CFW, head CFW, final CFW: {actions:0,anchor:0,submits:0,closes:1,value: ,seen:5,open:false,act:input#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:4,open:false,act:input#b}
+K5 Space closes then x, anchor input
+  main CFW, head CFW, final CFW: {actions:0,anchor:0,submits:0,closes:1,value: x,seen:5,open:false,act:input#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,value:x,seen:4,open:false,act:input#b}
+K5 Enter closes, anchor link
+  main CW, head CW, final CW: {actions:0,anchor:0,submits:0,closes:1,seen:2,open:false,act:a#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:1,open:false,act:a#b}
+  main F, head F, final F: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:3,open:false,act:a#b}
+K5 Enter closes then Enter again, anchor link
+  main CW, head CW, final CW, close F: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:5,open:false,act:a#b}
+  close CW: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:4,open:false,act:a#b}
+  main F, head F, final F: {actions:0,anchor:2,submits:0,closes:1,hash:#gone,seen:7,open:false,act:a#b}
+K5 Enter closes then x, anchor link
+  main CW, head CW, final CW: {actions:0,anchor:0,submits:0,closes:1,seen:5,open:false,act:a#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:4,open:false,act:a#b}
+  main F, head F, final F: {actions:0,anchor:1,submits:0,closes:1,hash:#gone,seen:6,open:false,act:a#b}
+K5 Enter closes, anchor input
+  main CFW, head CFW, final CFW: {actions:0,anchor:0,submits:0,closes:1,seen:2,open:false,act:input#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:1,open:false,act:input#b}
+K5 Enter closes then Enter again, anchor input
+  main CFW, head CFW, final CFW: {actions:0,anchor:0,submits:0,closes:1,seen:5,open:false,act:input#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,seen:4,open:false,act:input#b}
+K5 Enter closes then x, anchor input
+  main CFW, head CFW, final CFW: {actions:0,anchor:0,submits:0,closes:1,value:x,seen:5,open:false,act:input#b}
+  close CFW: {actions:0,anchor:0,submits:0,closes:1,value:x,seen:4,open:false,act:input#b}
+
+# 5. A key while the listener runs, and a listener that clicks the action at Escape (K6)
+K6 Enter, busy 200, then Escape, anchor input
+  main CFW: {actions:1,anchor:0,submits:0,closes:1,seen:1,open:false,act:input#b}
+  head CFW: {actions:1,anchor:0,submits:0,closes:1,seen:3,open:false,act:input#b}
+  final CFW: {actions:1,anchor:0,submits:0,closes:1,seen:2,open:false,act:input#b}
+K6 Enter, busy 200, then Tab, anchor input
+  main CFW, final W: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:input#i}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:2,open:true,act:div#a}
+  final CF: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+K6 Enter, busy 200, then Enter, anchor input
+  main CFW: {actions:2,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CF: {actions:1,anchor:0,submits:0,closes:0,seen:4,open:true,act:div#a}
+  final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head W: {actions:1,anchor:0,submits:0,closes:0,seen:3,open:true,act:div#a}
+K6 Enter, busy 200, then x, anchor input
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+  head CF: {actions:1,anchor:0,submits:0,closes:0,value:x,seen:4,open:true,act:div#a}
+  head W: {actions:1,anchor:0,submits:0,closes:0,seen:1,open:true,act:div#a}
+K6 Escape clicks the action, anchor submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:1,seen:1,open:false,act:button#b}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:div#a}
+
+# 6. A click that focuses a field in the action slot (K7)
+K7 Enter, listener on action, anchor submit
+  main CFW, final CFW: {actions:1,anchor:1,submits:1,closes:0,seen:1,open:true,act:input#i}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:input#i}
+K7 Enter, listener on document capture, anchor submit
+  main CFW, head CFW, final CFW: {actions:1,anchor:1,submits:1,closes:0,seen:1,open:true,act:input#i}
+K7 Space, listener on action, anchor submit
+  main CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,field: ,seen:0,open:true,act:input#i}
+  head CFW: {actions:1,anchor:0,submits:0,closes:0,seen:0,open:true,act:input#i}
+K7 Space, listener on document capture, anchor submit
+  main CFW, head CFW, final CFW: {actions:1,anchor:0,submits:0,closes:0,field: ,seen:0,open:true,act:input#i}
+
+# 7. mx-menu (K8, twice each, and K9)
+K8 Enter held on an item, click canceled, busy 0, opener submit #0
+  main CFW, head CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 0, opener submit #1
+  main CFW, head CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 0, opener plain with popovertarget #0
+  main CFW, head CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 0, opener plain with popovertarget #1
+  main CFW, head CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener submit #0
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CFW: {items:9,opener:7,submits:7,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener submit #1
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CFW: {items:9,opener:7,submits:7,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener plain with popovertarget #0
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CFW: {items:6,opener:10,submits:0,toggles:11,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 50, opener plain with popovertarget #1
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CFW: {items:6,opener:10,submits:0,toggles:11,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener submit #0
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CF: {items:5,opener:11,submits:11,toggles:1,open:true,act:mx-menu-item#a}
+  head W: {items:7,opener:9,submits:9,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener submit #1
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CF: {items:5,opener:11,submits:11,toggles:1,open:true,act:mx-menu-item#a}
+  head W: {items:7,opener:9,submits:9,toggles:1,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener plain with popovertarget #0
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CF: {items:4,opener:12,submits:0,toggles:7,open:true,act:mx-menu-item#a}
+  head W: {items:6,opener:10,submits:0,toggles:8,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click canceled, busy 100, opener plain with popovertarget #1
+  main CFW, final CFW: {items:16,opener:0,submits:0,toggles:1,open:true,act:mx-menu-item#a}
+  head CF: {items:4,opener:12,submits:0,toggles:7,open:true,act:mx-menu-item#a}
+  head W: {items:5,opener:11,submits:0,toggles:8,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 0, opener submit #0
+  main CFW, head CFW, final CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 0, opener submit #1
+  main CFW, head CFW, final CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 0, opener plain with popovertarget #0
+  main CFW, head CFW, final CFW: {items:8,opener:8,submits:0,toggles:17,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click plain, busy 0, opener plain with popovertarget #1
+  main CFW, head CFW, final CFW: {items:8,opener:8,submits:0,toggles:17,open:true,act:mx-menu-item#a}
+K8 Enter held on an item, click plain, busy 50, opener submit #0
+  main CFW, head CFW, final CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 50, opener submit #1
+  main CFW, head CFW, final CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 50, opener plain with popovertarget #0
+  main C: {items:15,opener:1,submits:0,toggles:4,open:false,act:button#b}
+  head C: {items:5,opener:11,submits:0,toggles:11,open:true,act:mx-menu-item#a}
+  final C: {items:6,opener:10,submits:0,toggles:12,open:false,act:button#b}
+  main F: {items:7,opener:9,submits:0,toggles:8,open:false,act:button#b}
+  head F, final F: {items:8,opener:8,submits:0,toggles:10,open:true,act:mx-menu-item#a}
+  main W: {items:14,opener:2,submits:0,toggles:6,open:false,act:button#b}
+  head W, final W: {items:6,opener:10,submits:0,toggles:13,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 50, opener plain with popovertarget #1
+  main C: {items:15,opener:1,submits:0,toggles:4,open:false,act:button#b}
+  head CW, final CW: {items:6,opener:10,submits:0,toggles:12,open:false,act:button#b}
+  main F: {items:7,opener:9,submits:0,toggles:8,open:false,act:button#b}
+  head F, final F: {items:8,opener:8,submits:0,toggles:10,open:true,act:mx-menu-item#a}
+  main W: {items:8,opener:8,submits:0,toggles:9,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener submit #0
+  main CFW, head CFW, final CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener submit #1
+  main CFW, head CFW, final CFW: {items:1,opener:15,submits:15,toggles:2,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener plain with popovertarget #0
+  main C: {items:15,opener:1,submits:0,toggles:4,open:false,act:button#b}
+  head C, final C: {items:4,opener:12,submits:0,toggles:8,open:false,act:button#b}
+  main F: {items:6,opener:10,submits:0,toggles:5,open:false,act:button#b}
+  head F, final F: {items:5,opener:11,submits:0,toggles:7,open:true,act:mx-menu-item#a}
+  main W: {items:11,opener:5,submits:0,toggles:8,open:false,act:button#b}
+  head W: {items:6,opener:10,submits:0,toggles:12,open:false,act:button#b}
+  final W: {items:6,opener:10,submits:0,toggles:11,open:false,act:button#b}
+K8 Enter held on an item, click plain, busy 100, opener plain with popovertarget #1
+  main C: {items:15,opener:1,submits:0,toggles:4,open:false,act:button#b}
+  head C, final C: {items:4,opener:12,submits:0,toggles:8,open:false,act:button#b}
+  main F: {items:8,opener:8,submits:0,toggles:5,open:false,act:button#b}
+  head F, final F: {items:5,opener:11,submits:0,toggles:7,open:true,act:mx-menu-item#a}
+  main W: {items:13,opener:3,submits:0,toggles:6,open:false,act:button#b}
+  head W: {items:5,opener:11,submits:0,toggles:10,open:false,act:button#b}
+  final W: {items:5,opener:11,submits:0,toggles:11,open:false,act:button#b}
+K9 Space held, click canceled, busy 100, opener input
+  main CFW, final CFW: {items:16,submits:0,toggles:1,value:,open:true,act:mx-menu-item#a}
+  head CFW: {items:5,submits:0,toggles:1,value:           ,open:true,act:mx-menu-item#a}
+K9 Space held, click plain, busy 100, opener input
+  main CFW, head CFW, final CFW: {items:1,submits:0,toggles:2,value:               ,open:false,act:input#b}
+K9 Enter twice, click canceled, busy 100, opener input
+  main CFW, final CFW, head W: {items:2,submits:0,toggles:1,value:,open:true,act:mx-menu-item#a}
+  head CF: {items:1,submits:1,toggles:1,value:,open:true,act:mx-menu-item#a}
+K9 Enter twice, click plain, busy 100, opener input
+  main CF: {items:2,submits:0,toggles:2,value:,open:false,act:input#b}
+  head CFW, final CFW, main W: {items:1,submits:1,toggles:2,value:,open:false,act:input#b}
+K9 Enter then Escape, click canceled, busy 100, opener input
+  main CFW, head CFW, final CFW: {items:1,submits:0,toggles:2,value:,open:false,act:input#b}
+K9 Enter then Escape, click plain, busy 100, opener input
+  main CFW, head CFW, final CFW: {items:1,submits:0,toggles:2,value:,open:false,act:input#b}
+K9 Enter then x, click canceled, busy 100, opener input
+  main CFW, final CFW, head W: {items:1,submits:0,toggles:1,value:,open:true,act:mx-menu-item#a}
+  head CF: {items:1,submits:0,toggles:1,value:x,open:true,act:mx-menu-item#a}
+K9 Enter then x, click plain, busy 100, opener input
+  main CF: {items:1,submits:0,toggles:2,value:,open:false,act:input#b}
+  head CFW, final CFW, main W: {items:1,submits:0,toggles:2,value:x,open:false,act:input#b}
+
+# 8. The reviewer's probes with final
+recheck.browser.test.ts, part 1: 88 cases in each engine, and the anchor gets nothing in any.
+recheck-timed.browser.test.ts: 201 runs in the three engines, and the anchor gets nothing in any.
+Enter twice, 120 ms apart, with a listener of 200 ms: the action gets one click. With 0 or 50 ms: two.
+Parts 3 and 8, which depend on where the page's own listener puts the focus:
+3 Enter, the action
+  final {actions:1,anchor:1,submits:1,field:,act:input#i}
+3 Enter, document capture
+  final {actions:1,anchor:1,submits:1,field:,act:input#i}
+3 Space, the action
+  final {actions:1,anchor:0,submits:0,field: ,act:input#i}
+3 Space, document capture
+  final {actions:1,anchor:0,submits:0,field: ,act:input#i}
+3 r, the action
+  final {actions:1,anchor:0,submits:0,field:r,act:input#i}
+3 r, document capture
+  final {actions:1,anchor:0,submits:0,field:r,act:input#i}
+8 Enter, the action, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:1,dialog:true,after:button#b}
+8 Enter, the action, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, the action, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, the action, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Enter, document capture, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:1,dialog:true,after:button#b}
+8 Enter, document capture, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, document capture, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, document capture, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Enter, window capture, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:1,dialog:true,after:button#b}
+8 Enter, window capture, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, window capture, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, window capture, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Enter, document capture, propagation stopped, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:1,dialog:true,after:button#b}
+8 Enter, document capture, propagation stopped, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, document capture, propagation stopped, dialog at once
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+8 Space, document capture, propagation stopped, dialog in a task
+  final {actions:1,anchor:0,submits:0,ok:0,dialog:true,after:button#b}
+
+# 9. The suites tests/tooltip and tests/menu with final, projects browser and spec
+Chromium 545 passed, 0 failed, 4 other. Firefox 501, 0, 48. WebKit 499, 0, 50.
+
+# 10. The witnesses of #1170 r6, as a probe (probes/lent-focus-witnesses.browser.test.ts.txt)
+Four changes of the tooltip's part of final, with the menu's part as in head:
+  nokeys  no rule for the keys
+  escape  Escape is kept from the anchor too
+  nostop  the key is canceled and not stopped
+  nonew   no exception for a new press after a close
+W1 Enter, listener action
+  head CFW, final CFW, escape CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:0}
+  nokeys CFW: {action:1,anchor:1,closes:0}
+W1 Enter, listener capture
+  head CFW, final CFW, escape CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:0}
+  nokeys CFW: {action:1,anchor:1,closes:0}
+W1 Enter, listener stopped
+  head CFW, nokeys CFW: {action:1,anchor:1,closes:0}
+  final CFW, escape CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:0}
+W1 Enter, listener passive
+  head CFW, nokeys CFW: {action:1,anchor:1,closes:0}
+  final CFW, escape CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:0}
+W2 a repeat
+  head CFW, nokeys CFW: {one:{action:1,anchor:0,closes:0},action:1,anchor:1,closes:0}
+  final CFW, escape CFW, nostop CFW, nonew CFW: {one:{action:1,anchor:0,closes:0},action:1,anchor:0,closes:0}
+W3 a second Enter
+  head CFW, nokeys CFW: {action:1,anchor:1,closes:0}
+  final CFW, escape CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:0}
+W4 a repeat, own anchor
+  head CFW, nokeys CFW, nostop CFW: {action:1,anchor:1,closes:0,runs:1}
+  final CFW, escape CFW, nonew CFW: {action:1,anchor:0,closes:0,runs:0}
+W5 then Escape
+  head CFW, final CFW, nokeys CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:1,open:false}
+  escape CFW: {action:1,anchor:0,closes:0,open:true}
+W6 the click closes, then x
+  head CFW, final CFW, nokeys CFW, escape CFW, nostop CFW: {value:x,open:false}
+  nonew CFW: {value:,open:false}
+W7 a listener clicks at Escape
+  head CFW: {action:1,anchor:0,closes:0,open:true,act:div#a}
+  final CFW, nokeys CFW, escape CFW, nostop CFW, nonew CFW: {action:1,anchor:0,closes:1,open:false,act:button#b}
+W8 menu, canceled, a repeat
+  head CFW, nokeys CFW, escape CFW, nostop CFW, nonew CFW: {item:1,opener:1,open:true}
+  final CFW: {item:2,opener:0,open:true}
+W8 menu, stopped, a repeat
+  head CFW, nokeys CFW, escape CFW, nostop CFW, nonew CFW: {item:1,opener:1,open:true}
+  final CFW: {item:2,opener:0,open:true}

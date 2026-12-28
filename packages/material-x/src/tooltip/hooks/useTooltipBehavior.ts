@@ -2,6 +2,7 @@ import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 import { descriptionContext } from '../../core/utils/descriptionContext.ts';
 import { useChildren } from '../../core/utils/useChildren.ts';
+import { useUnreportedClose } from '../../core/utils/useUnreportedClose.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -470,15 +471,20 @@ export function useTooltipBehavior(
       anchor?.focus();
     }
   });
+  const fireClose = () => {
+    host.dispatchEvent(new Event('close'));
+  };
+
   // The platform queues no `toggle` for a popover that is removed from the
   // document while open. It merges the `toggle` events of a popover that shows
   // again before the first has fired, in the same task or in a later one, into
   // one to `open`. Neither fires `close`.
   popover.addEventListener('toggle', ({ newState }) => {
     if (newState === 'closed') {
-      host.dispatchEvent(new Event('close'));
+      fireClose();
     }
   });
+  useUnreportedClose(host, popover, fireClose);
 
   return { isOpen, show, close };
 }
